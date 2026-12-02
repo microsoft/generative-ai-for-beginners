@@ -1,0 +1,4 @@
+Flask
+Flask-WTF
+MarkupSafe
+WTForms[email]

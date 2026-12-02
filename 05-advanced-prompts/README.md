@@ -588,6 +588,18 @@ Here are some good practices to consider:
 
 ## Assignment
 
+From the repository root, install the dependencies for the Flask assignment and reference solution.
+
+```bash
+python -m pip install -r 05-advanced-prompts/python/requirements.txt
+```
+
+Run the starter from the repository root.
+
+```bash
+python 05-advanced-prompts/python/aoai-assignment.py
+```
+
 Here's code in Python showing how to build a simple API using Flask:
 
 ```python
@@ -614,6 +626,12 @@ Please attempt to solve the assignment by adding suitable prompts to the code.
 > Phrase a prompt to ask it to improve, it's a good idea to limit how many improvements. You can also ask to improve it in a certain way, for example architecture, performance, security, etc.
 
 [Solution](./python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
+
+After stopping the starter server, run the solution using the same Python environment.
+
+```bash
+python 05-advanced-prompts/python/aoai-solution.py
+```
 
 ## Knowledge check
 
