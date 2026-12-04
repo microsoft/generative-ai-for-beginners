@@ -12,7 +12,9 @@ const markdown = new MarkdownIt();
 function visit(tokens, callback) {
 	for (const token of tokens) {
 		callback(token);
-		if (token.children) visit(token.children, callback);
+		if (token.children) {
+			visit(token.children, callback);
+		}
 	}
 }
 
@@ -21,17 +23,23 @@ async function convert() {
 	for (const contents of config.contents) {
 		const sidebar = path.resolve(root, contents);
 		visit(markdown.parse(await readFile(sidebar, 'utf8'), {}), token => {
-			if (token.type !== 'link_open') return;
+			if (token.type !== 'link_open') {
+				return;
+			}
 			const target = new URL(token.attrGet('href'), pathToFileURL(sidebar));
 			if (target.protocol === 'file:' && target.pathname.endsWith('.md')) {
 				target.search = '';
 				target.hash = '';
 				const chapter = fileURLToPath(target);
-				if (!chapters.includes(chapter)) chapters.push(chapter);
+				if (!chapters.includes(chapter)) {
+					chapters.push(chapter);
+				}
 			}
 		});
 	}
-	if (!chapters.length) throw new Error('No Markdown chapters found in the configured contents.');
+	if (!chapters.length) {
+		throw new Error('No Markdown chapters found in the configured contents.');
+	}
 
 	const sections = [];
 	for (const chapter of chapters) {
@@ -63,7 +71,9 @@ section + section { break-before: page; } h1, h2, h3 { break-after: avoid; }
 		await page.goto(pathToFileURL(html).href, { waitUntil: 'load' });
 		const brokenImages = await page.locator('img').evaluateAll(images =>
 			images.filter(image => !image.complete || image.naturalWidth === 0).map(image => image.src));
-		if (brokenImages.length) throw new Error(`Could not load PDF images: ${brokenImages.join(', ')}`);
+		if (brokenImages.length) {
+			throw new Error(`Could not load PDF images: ${brokenImages.join(', ')}`);
+		}
 		await page.emulateMedia({ media: config.emulateMedia });
 		const output = path.resolve(root, config.pathToPublic);
 		await mkdir(path.dirname(output), { recursive: true });
@@ -71,7 +81,9 @@ section + section { break-before: page; } h1, h2, h3 { break-after: avoid; }
 		console.log(`PDF written to ${output} (${chapters.length} chapters)`);
 	} finally {
 		try {
-			if (browser) await browser.close();
+			if (browser) {
+				await browser.close();
+			}
 		} finally {
 			await rm(temporary, { recursive: true, force: true });
 		}
