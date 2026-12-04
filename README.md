@@ -8,18 +8,18 @@
 [![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/Generative-AI-For-Beginners.svg)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/pulls/?WT.mc_id=academic-105485-koreyst)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/watchers/?WT.mc_id=academic-105485-koreyst)
+[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Watch)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![GitHub forks](https://img.shields.io/github/forks/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/network/?WT.mc_id=academic-105485-koreyst)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/stargazers/?WT.mc_id=academic-105485-koreyst)
+[![GitHub stars](https://img.shields.io/github/stars/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Star)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
 ### 🌐 Multi-Language Support
 
-#### Translations maintained with [Co-op Translator](https://github.com/Azure/co-op-translator)
+#### Translations maintained with [Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](./translations/ar/README.md) | [Bengali](./translations/bn/README.md) | [Bulgarian](./translations/bg/README.md) | [Burmese (Myanmar)](./translations/my/README.md) | [Chinese (Simplified)](./translations/zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](./translations/zh-HK/README.md) | [Chinese (Traditional, Macau)](./translations/zh-MO/README.md) | [Chinese (Traditional, Taiwan)](./translations/zh-TW/README.md) | [Croatian](./translations/hr/README.md) | [Czech](./translations/cs/README.md) | [Danish](./translations/da/README.md) | [Dutch](./translations/nl/README.md) | [Estonian](./translations/et/README.md) | [Finnish](./translations/fi/README.md) | [French](./translations/fr/README.md) | [German](./translations/de/README.md) | [Greek](./translations/el/README.md) | [Hebrew](./translations/he/README.md) | [Hindi](./translations/hi/README.md) | [Hungarian](./translations/hu/README.md) | [Indonesian](./translations/id/README.md) | [Italian](./translations/it/README.md) | [Japanese](./translations/ja/README.md) | [Kannada](./translations/kn/README.md) | [Khmer](./translations/km/README.md) | [Korean](./translations/ko/README.md) | [Lithuanian](./translations/lt/README.md) | [Malay](./translations/ms/README.md) | [Malayalam](./translations/ml/README.md) | [Marathi](./translations/mr/README.md) | [Nepali](./translations/ne/README.md) | [Nigerian Pidgin](./translations/pcm/README.md) | [Norwegian](./translations/no/README.md) | [Persian (Farsi)](./translations/fa/README.md) | [Polish](./translations/pl/README.md) | [Portuguese (Brazil)](./translations/pt-BR/README.md) | [Portuguese (Portugal)](./translations/pt-PT/README.md) | [Punjabi (Gurmukhi)](./translations/pa/README.md) | [Romanian](./translations/ro/README.md) | [Russian](./translations/ru/README.md) | [Serbian (Cyrillic)](./translations/sr/README.md) | [Slovak](./translations/sk/README.md) | [Slovenian](./translations/sl/README.md) | [Spanish](./translations/es/README.md) | [Swahili](./translations/sw/README.md) | [Swedish](./translations/sv/README.md) | [Tagalog (Filipino)](./translations/tl/README.md) | [Tamil](./translations/ta/README.md) | [Telugu](./translations/te/README.md) | [Thai](./translations/th/README.md) | [Turkish](./translations/tr/README.md) | [Ukrainian](./translations/uk/README.md) | [Urdu](./translations/ur/README.md) | [Vietnamese](./translations/vi/README.md)
+[Arabic](./translations/ar/README.md?WT.mc_id=academic-105485-koreyst) | [Bengali](./translations/bn/README.md?WT.mc_id=academic-105485-koreyst) | [Bulgarian](./translations/bg/README.md?WT.mc_id=academic-105485-koreyst) | [Burmese (Myanmar)](./translations/my/README.md?WT.mc_id=academic-105485-koreyst) | [Chinese (Simplified)](./translations/zh-CN/README.md?WT.mc_id=academic-105485-koreyst) | [Chinese (Traditional, Hong Kong)](./translations/zh-HK/README.md?WT.mc_id=academic-105485-koreyst) | [Chinese (Traditional, Macau)](./translations/zh-MO/README.md?WT.mc_id=academic-105485-koreyst) | [Chinese (Traditional, Taiwan)](./translations/zh-TW/README.md?WT.mc_id=academic-105485-koreyst) | [Croatian](./translations/hr/README.md?WT.mc_id=academic-105485-koreyst) | [Czech](./translations/cs/README.md?WT.mc_id=academic-105485-koreyst) | [Danish](./translations/da/README.md?WT.mc_id=academic-105485-koreyst) | [Dutch](./translations/nl/README.md?WT.mc_id=academic-105485-koreyst) | [Estonian](./translations/et/README.md?WT.mc_id=academic-105485-koreyst) | [Finnish](./translations/fi/README.md?WT.mc_id=academic-105485-koreyst) | [French](./translations/fr/README.md?WT.mc_id=academic-105485-koreyst) | [German](./translations/de/README.md?WT.mc_id=academic-105485-koreyst) | [Greek](./translations/el/README.md?WT.mc_id=academic-105485-koreyst) | [Hebrew](./translations/he/README.md?WT.mc_id=academic-105485-koreyst) | [Hindi](./translations/hi/README.md?WT.mc_id=academic-105485-koreyst) | [Hungarian](./translations/hu/README.md?WT.mc_id=academic-105485-koreyst) | [Indonesian](./translations/id/README.md?WT.mc_id=academic-105485-koreyst) | [Italian](./translations/it/README.md?WT.mc_id=academic-105485-koreyst) | [Japanese](./translations/ja/README.md?WT.mc_id=academic-105485-koreyst) | [Kannada](./translations/kn/README.md?WT.mc_id=academic-105485-koreyst) | [Khmer](./translations/km/README.md?WT.mc_id=academic-105485-koreyst) | [Korean](./translations/ko/README.md?WT.mc_id=academic-105485-koreyst) | [Lithuanian](./translations/lt/README.md?WT.mc_id=academic-105485-koreyst) | [Malay](./translations/ms/README.md?WT.mc_id=academic-105485-koreyst) | [Malayalam](./translations/ml/README.md?WT.mc_id=academic-105485-koreyst) | [Marathi](./translations/mr/README.md?WT.mc_id=academic-105485-koreyst) | [Nepali](./translations/ne/README.md?WT.mc_id=academic-105485-koreyst) | [Nigerian Pidgin](./translations/pcm/README.md?WT.mc_id=academic-105485-koreyst) | [Norwegian](./translations/no/README.md?WT.mc_id=academic-105485-koreyst) | [Persian (Farsi)](./translations/fa/README.md?WT.mc_id=academic-105485-koreyst) | [Polish](./translations/pl/README.md?WT.mc_id=academic-105485-koreyst) | [Portuguese (Brazil)](./translations/pt-BR/README.md?WT.mc_id=academic-105485-koreyst) | [Portuguese (Portugal)](./translations/pt-PT/README.md?WT.mc_id=academic-105485-koreyst) | [Punjabi (Gurmukhi)](./translations/pa/README.md?WT.mc_id=academic-105485-koreyst) | [Romanian](./translations/ro/README.md?WT.mc_id=academic-105485-koreyst) | [Russian](./translations/ru/README.md?WT.mc_id=academic-105485-koreyst) | [Serbian (Cyrillic)](./translations/sr/README.md?WT.mc_id=academic-105485-koreyst) | [Slovak](./translations/sk/README.md?WT.mc_id=academic-105485-koreyst) | [Slovenian](./translations/sl/README.md?WT.mc_id=academic-105485-koreyst) | [Spanish](./translations/es/README.md?WT.mc_id=academic-105485-koreyst) | [Swahili](./translations/sw/README.md?WT.mc_id=academic-105485-koreyst) | [Swedish](./translations/sv/README.md?WT.mc_id=academic-105485-koreyst) | [Tagalog (Filipino)](./translations/tl/README.md?WT.mc_id=academic-105485-koreyst) | [Tamil](./translations/ta/README.md?WT.mc_id=academic-105485-koreyst) | [Telugu](./translations/te/README.md?WT.mc_id=academic-105485-koreyst) | [Thai](./translations/th/README.md?WT.mc_id=academic-105485-koreyst) | [Turkish](./translations/tr/README.md?WT.mc_id=academic-105485-koreyst) | [Ukrainian](./translations/uk/README.md?WT.mc_id=academic-105485-koreyst) | [Urdu](./translations/ur/README.md?WT.mc_id=academic-105485-koreyst) | [Vietnamese](./translations/vi/README.md?WT.mc_id=academic-105485-koreyst)
 
 > **Prefer to Clone Locally?**
 >
@@ -80,7 +80,7 @@ If you are looking for more advanced code samples, check out our [collection of 
 
 Join our [official Microsoft Foundry Discord server](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) to meet and network with other learners taking this course and get support.
 
-Ask questions or share product feedback in our [Microsoft Foundry Developer Forum](https://aka.ms/azureaifoundry/forum) on Github.
+Ask questions or share product feedback in our [Microsoft Foundry Developer Forum](https://aka.ms/azureaifoundry/forum?WT.mc_id=academic-105485-koreyst) on Github.
 
 ## 🚀 Building a Startup?
 
@@ -126,9 +126,9 @@ Do you have suggestions or found spelling or code errors? [Raise an issue](https
 
 ### 🌟 Special thanks
 
-Special thanks to [**John Aziz**](https://www.linkedin.com/in/john0isaac/) for creating all of the GitHub Actions and workflows
+Special thanks to [**John Aziz**](https://github.com/john0isaac?WT.mc_id=academic-105485-koreyst) for creating all of the GitHub Actions and workflows
 
-[**Bernhard Merkle**](https://www.linkedin.com/in/bernhard-merkle-738b73/) for making key contributions to each lesson to improve the learner and code experience. 
+[**Bernhard Merkle**](https://github.com/bmerkle?WT.mc_id=academic-105485-koreyst) for making key contributions to each lesson to improve the learner and code experience.
 
 ## 🎒 Other Courses
 
@@ -136,7 +136,7 @@ Our team produces other courses! Check out:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j for Beginners](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![LangChain4j for Beginners](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![LangChain.js for Beginners](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
 [![LangChain for Beginners](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
@@ -182,4 +182,4 @@ If you get stuck or have any questions about building AI apps. Join fellow learn
 
 If you have product feedback or errors while building visit:
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum?WT.mc_id=academic-105485-koreyst)
