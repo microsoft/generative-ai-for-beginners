@@ -26,6 +26,11 @@
     "dotenv": "^16.3.1",
     "rimraf": "^6.1.4"
   },
+  "overrides": {
+    "nodemon": {
+      "minimatch": "^11.0.8"
+    }
+  },
   "nodemonConfig": {
     "watch": [
       "src"

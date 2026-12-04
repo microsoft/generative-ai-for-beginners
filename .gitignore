@@ -160,6 +160,7 @@ cython_debug/
 #.idea/
 
 node_modules/
+pdf/
 
 .DS_Store
 
