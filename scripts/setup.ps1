@@ -3,7 +3,16 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location $root
 
 $pythonCommand = Get-Command python -ErrorAction SilentlyContinue
-if (-not $pythonCommand) {
+$pythonWorks = $false
+if ($pythonCommand) {
+    try {
+        & python -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)" *> $null
+        $pythonWorks = ($LASTEXITCODE -eq 0)
+    } catch {
+        $pythonWorks = $false
+    }
+}
+if (-not $pythonWorks) {
     $pyLauncher = Get-Command py -ErrorAction SilentlyContinue
     if ($pyLauncher) {
         $python = 'py'
