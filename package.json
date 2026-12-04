@@ -28,6 +28,6 @@
 		"playwright": "~1.65.0"
 	},
 	"dependencies": {
-		"openai": "^7.62.0"
+		"openai": "^7.66.0"
 	}
 }
