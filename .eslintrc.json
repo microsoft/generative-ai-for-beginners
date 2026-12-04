@@ -48,6 +48,7 @@
     "node_modules/",
     "dist/",
     "build/",
-    "*.min.js"
+    "*.min.js",
+    "05-advanced-prompts/javascript/solution.js"
   ]
 }
