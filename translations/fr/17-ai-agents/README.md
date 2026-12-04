@@ -1,246 +1,438 @@
-[![Modèles Open Source](../../../translated_images/fr/17-lesson-banner.a5b918fb0920e4e6.webp)](https://youtu.be/yAXVW-lUINc?si=bOtW9nL6jc3XJgOM)
+[![Vidéo de la leçon sur les agents IA (enregistrée avant cette mise à jour de décembre 2026)](../../../translated_images/fr/17-lesson-banner.a5b918fb0920e4e6.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/yAXVW-lUINc)
+
+# Construire des agents IA
 
 ## Introduction
 
-Les agents IA représentent une avancée passionnante dans l'IA générative, permettant aux grands modèles de langage (LLM) d'évoluer d'assistants à des agents capables d'agir. Les frameworks d'agents IA permettent aux développeurs de créer des applications qui donnent aux LLM un accès aux outils et à la gestion d'état. Ces frameworks améliorent également la visibilité, permettant aux utilisateurs et développeurs de suivre les actions planifiées par les LLM, améliorant ainsi la gestion de l'expérience.
+Les agents IA combinent un modèle de langage avec des outils et l'état de la conversation. Plutôt que de simplement
+suggérer quoi faire, un agent peut choisir un outil disponible, inspecter son résultat et
+décider de la suite à donner. Vous, le développeur, décidez des actions qu'il peut effectuer.
 
-La leçon couvrira les domaines suivants :
+Cette leçon couvre trois blocs complémentaires sur la plateforme de Microsoft :
 
-- Comprendre ce qu'est un agent IA - Qu'est-ce qu'un agent IA exactement ?
-- Explorer cinq frameworks d'agents IA différents - Qu'est-ce qui les rend uniques ?
-- Appliquer ces agents IA à différents cas d'utilisation - Quand doit-on utiliser des agents IA ?
+- **Microsoft Agent Framework** : écrire et orchestrer des agents en Python ou .NET.
+- **Foundry Agent Service** : utiliser un service managé pour les définitions d'agents, les conversations et les outils.
+- **Microsoft Foundry Models** : découvrir et déployer les modèles appelés par vos agents.
+
+La vidéo originale présente des frameworks plus anciens. Suivez les exemples ci-dessous pour la
+mise en œuvre actuelle. Les informations produit et package ont été vérifiées au **4 décembre 2026**.
 
 ## Objectifs d'apprentissage
 
-Après avoir suivi cette leçon, vous serez capable de :
+Après cette leçon, vous serez capable de :
 
-- Expliquer ce que sont les agents IA et comment ils peuvent être utilisés.
-- Comprendre les différences entre certains frameworks d'agents IA populaires et leurs spécificités.
-- Comprendre le fonctionnement des agents IA afin de construire des applications avec eux.
+- Expliquer la définition **LLM + état + outils** d’un agent.
+- Construire un agent avec Agent Framework utilisant un outil fonction typé et une authentification Microsoft Entra ID.
+- Préserver l'état de la conversation et coordonner plusieurs agents.
+- Choisir entre exécuter votre propre application agent et utiliser Foundry Agent Service.
+- Évaluer le comportement des agents et protéger les outils avec des permissions et une approbation humaine.
 
-## Qu'est-ce qu'un agent IA ?
+## Que sont les agents IA ?
 
-Les agents IA représentent un domaine très enthousiasmant dans le monde de l'IA générative. Cette excitation s'accompagne parfois d'une confusion sur les termes et leur application. Pour garder les choses simples et inclure la plupart des outils faisant référence aux agents IA, nous allons utiliser cette définition :
+**Les agents IA permettent aux grands modèles de langage (LLM) d’accomplir des tâches en leur donnant accès
+à l’état et aux outils.**
 
-Les agents IA permettent aux grands modèles de langage (LLM) d'exécuter des tâches en leur donnant accès à un **état** et à des **outils**.
+![Un agent combine un modèle de langage, l’état de la conversation et des outils pour agir sur une demande utilisateur.](../../../translated_images/fr/what-agent.21f2893bdfd01e6a.webp?WT.mc_id=academic-105485-koreyst)
 
-![Modèle d'Agent](../../../translated_images/fr/what-agent.21f2893bdfd01e6a.webp)
+**Grand modèle de langage** - Le modèle interprète une demande et propose l'action suivante.
+Les exemples dans le catalogue Foundry incluent `gpt-5-mini` (version `2025-08-07`),
+`gpt-5.4-mini` (version `2026-03-17`) et `Llama-3.3-70B-Instruct`. Ils sont
+généralement disponibles (GA) dans le
+[tableau du cycle de vie du modèle](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst).
+GA ne signifie pas disponible dans toutes les régions ni compatible avec tous les outils. Cette leçon
+utilise le modèle par défaut du cours, `gpt-5-mini`, déployé sous un nom que vous choisissez.
 
-Définissons ces termes :
+**État** - L'historique de la conversation, les résultats d'outils et les données applicatives fournissent un contexte
+pour le tour suivant. L’état n’est pas la même chose que l’entraînement du modèle, et il ne
+survit pas automatiquement à un redémarrage du processus.
 
-**Grands modèles de langage** - Ce sont les modèles mentionnés tout au long de ce cours tels que GPT-5, GPT-4o, et Llama 3.3, etc.
+**Outils** - Les fonctions, services de recherche, API ou autres agents réalisent des tâches spécifiques.
+Le modèle demande un appel d'outil ; votre application ou le service l’exécute.
+Donner un outil à un modèle ne lui donne pas la permission de contourner les contrôles d’accès de votre application.
 
-**État** - Cela fait référence au contexte dans lequel le LLM travaille. Le LLM utilise le contexte de ses actions passées et le contexte actuel pour guider sa prise de décision pour les actions suivantes. Les frameworks d'agents IA facilitent la gestion de ce contexte pour les développeurs.
+## Quand utiliser des agents
 
-**Outils** - Pour accomplir la tâche que l'utilisateur a demandée et que le LLM a planifiée, le LLM doit avoir accès à des outils. Quelques exemples d'outils peuvent être une base de données, une API, une application externe ou même un autre LLM !
+Les agents sont utiles lorsque la prochaine étape dépend d’informations découvertes pendant une tâche.
+Un assistant éducatif pourrait récupérer les consignes de cours, vérifier les prérequis des leçons et
+poser une question de clarification à l’apprenant. Un agent de support peut diagnostiquer un problème et rédiger
+un ticket pour approbation humaine.
 
-Ces définitions devraient vous donner une bonne base pour avancer alors que nous explorons leur mise en œuvre. Explorons quelques frameworks d'agents IA différents :
+Utilisez du code ordinaire pour un calcul fixe ou une séquence prévisible. Utilisez la récupération et un
+appel unique au modèle lorsque vous avez seulement besoin d’une réponse fondée sur des documents. Plusieurs agents
+ajoutent latence, coût et risques d'échec : commencez par un seul et ajoutez-en seulement pour une raison claire.
 
-## Agents LangChain
+| Votre besoin | Point de départ adéquat | Ce que vous exploitez |
+| --- | --- | --- |
+| Logique personnalisée Python/.NET, workflows explicites et outils locaux | Microsoft Agent Framework | Votre application, hébergement, stockage d’état et télémétrie |
+| Définitions d’agents managées, outils côté service et conversations | Foundry Agent Service | Configuration des agents, accès, évaluations et ressources connectées ; Foundry exploite le service agent |
+| Une application existante basée sur un graphe ou un autre écosystème | Autres frameworks, comme LangGraph | Votre application et intégrations du framework ; Foundry peut toujours fournir les modèles |
 
-[LangChain Agents](https://python.langchain.com/docs/how_to/#agents?WT.mc_id=academic-105485-koreyst) est une implémentation des définitions fournies ci-dessus.
+Ces options ne s’excluent pas mutuellement. Agent Framework peut appeler Foundry Agent Service,
+et le code Agent Framework peut être empaqueté comme un agent hébergé par Foundry.
 
-Pour gérer l'**état**, il utilise une fonction intégrée appelée `AgentExecutor`. Celle-ci accepte l'`agent` défini et les `outils` qui lui sont disponibles.
+## Microsoft Foundry Models
 
-Le `AgentExecutor` stocke également l'historique de la conversation pour fournir le contexte de la discussion.
+[Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+fournit un catalogue de modèles de Microsoft, OpenAI et d’autres fournisseurs. Inspectez
+la fiche d’un modèle pour sa licence, son cycle de vie, les API supportées, l’appel d'outils, les régions et les tarifs.
+Ne supposez pas que changer le nom d’un modèle préserve le comportement de l’agent.
 
-![Agents LangChain](../../../translated_images/fr/langchain-agents.edcc55b5d5c43716.webp)
+### Déployer un modèle et s’authentifier
 
-LangChain propose un [catalogue d'outils](https://integrations.langchain.com/tools?WT.mc_id=academic-105485-koreyst) pouvant être importés dans votre application auxquels le LLM peut accéder. Ceux-ci sont créés par la communauté et l’équipe LangChain.
+1. Suivez la [configuration du fournisseur du cours](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+   et le [démarrage rapide de la ressource Foundry](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst)
+   pour créer une ressource Foundry et un projet dans votre abonnement Azure.
+2. Dans le [catalogue Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst),
+   choisissez `gpt-5-mini` et déployez-le en utilisant un déploiement **Global Standard** disponible.
+   Notez le **nom du déploiement**, pas seulement l’ID modèle du catalogue.
+3. Copiez le **point de terminaison du projet** depuis la page d’accueil/aperçu de votre projet. Il ressemble à
+   `https://<resource>.services.ai.azure.com/api/projects/<project>`.
+4. Demandez à votre administrateur le rôle **Foundry User** (auparavant **Azure AI User**) au périmètre Foundry approprié
+   pour invoquer les modèles et agents. La création de ressources ou déploiements nécessite des
+   permissions supplémentaires ; voir les [prérequis du démarrage rapide](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst).
+5. Installez l’[Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-105485-koreyst),
+   exécutez `az login`, et sélectionnez l’abonnement souhaité avec `az account set --subscription <subscription-id>`.
+   Les exemples utilisent `AzureCliCredential` localement. Dans Azure, privilégiez une identité managée
+   configurée délibérément, plutôt qu'une session CLI de développeur.
 
-Vous pouvez ensuite définir ces outils et les passer au `AgentExecutor`.
+> [!IMPORTANT]
+> Foundry est un moyen simple d’explorer les modèles, **pas une promesse d’inférence gratuite**.
+> Vérifiez l’éligibilité à l’essai, la facturation de l’abonnement, les coûts des modèles et outils, et les quotas avant
+> d’exécuter les exemples. Fixez un budget et supprimez les ressources non utilisées.
 
-La visibilité est un autre aspect important lorsqu'on parle d'agents IA. Il est important que les développeurs d’applications comprennent quel outil le LLM utilise et pourquoi. Pour cela, l'équipe de LangChain a développé LangSmith.
+### Comprendre les choix de déploiement
 
-## AutoGen
+**API sans serveur** signifie que Microsoft opère l’infrastructure d’inférence. Dans cette
+option, les déploiements **Standard** facturent par token, tandis que les déploiements **Provisioned**
+réservent une capacité de débit. Les choix Globaux, Zones de données et géographiques affectent
+le lieu de traitement de l’inférence. La capacité provisionnée est généralement inutile pour cet exercice.
+Le calcul managé est une option distincte pour les modèles nécessitant un calcul dédié.
+Voir la [comparaison des types de déploiement](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types?WT.mc_id=academic-105485-koreyst).
 
-Le prochain framework d'agent IA que nous allons discuter est [AutoGen](https://microsoft.github.io/autogen/?WT.mc_id=academic-105485-koreyst). L'objectif principal d'AutoGen est les conversations. Les agents sont à la fois **conversationnels** et **personnalisables**.
+**Routeur de modèles**, version `2025-11-18`, est GA et sélectionne parmi les modèles sous-jacents supportés.
+Ce n’est pas un substitut à la vérification de la compatibilité des outils ou à l’évaluation des résultats.
+Utilisez un déploiement spécifique pour cette leçon pour faciliter l’interprétation des comparaisons.
 
-**Conversationnels -** Les LLM peuvent démarrer et poursuivre une conversation avec un autre LLM afin de compléter une tâche. Cela se fait en créant des `AssistantAgents` et en leur donnant un message système spécifique.
+> [!NOTE]
+> **Vous utilisiez précédemment GitHub Models ? Voici comment migrer.** Le service a été retiré le
+> **30 juillet 2026**, y compris son API d’inférence. Créez un projet Foundry, déployez un
+> modèle, remplacez le point de terminaison et remplacez l’ancien jeton d’accès modèle par une authentification Entra ID.
+> Supprimez l’ancien secret d'accès modèle de votre environnement.
+> Voir le [guide officiel de migration](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/quickstart-github-models?WT.mc_id=academic-105485-koreyst).
 
-```python
+Ce qui suit est une comparaison de migration, **pas un exemple legacy exécutable** :
 
-autogen.AssistantAgent( name="Coder", llm_config=llm_config, ) pm = autogen.AssistantAgent( name="Product_manager", system_message="Creative in software product ideas.", llm_config=llm_config, )
-
+```diff
+- client = OpenAI(base_url=legacy_endpoint, api_key=legacy_model_access_token)
++ credential = AzureCliCredential()
++ project = AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=credential)
++ client = project.get_openai_client()
 ```
 
-**Personnalisables** - Les agents peuvent être définis non seulement comme des LLM mais aussi comme un utilisateur ou un outil. En tant que développeur, vous pouvez définir un `UserProxyAgent` qui est responsable d'interagir avec l'utilisateur pour obtenir des retours dans la réalisation d'une tâche. Ce retour peut soit continuer l'exécution de la tâche, soit l'arrêter.
+L’exemple complet [d'accès modèle](../../../17-ai-agents/python/models.py?WT.mc_id=academic-105485-koreyst) charge `.env`, s’authentifie,
+appelle le modèle déployé et ferme ses clients. Les points de terminaison de projet et de ressource
+sont différents : n'ajoutez pas de chemin projet à un point de terminaison ressource par intuition.
 
-```python
-user_proxy = UserProxyAgent(name="user_proxy")
-```
-
-### État et Outils
-
-Pour changer et gérer l'état, un agent assistant génère du code Python pour accomplir la tâche.
-
-Voici un exemple du processus :
-
-![AutoGen](../../../translated_images/fr/autogen.dee9a25a45fde584.webp)
-
-#### LLM défini avec un message système
-
-```python
-system_message="For weather related tasks, only use the functions you have been provided with. Reply TERMINATE when the task is done."
-```
-
-Ce message système dirige ce LLM spécifique vers les fonctions pertinentes pour sa tâche. N'oubliez pas qu'avec AutoGen, vous pouvez avoir plusieurs AssistantAgents définis avec différents messages système.
-
-#### La conversation est initiée par l'utilisateur
-
-```python
-user_proxy.initiate_chat( chatbot, message="I am planning a trip to NYC next week, can you help me pick out what to wear? ", )
-
-```
-
-Ce message de user_proxy (Humain) est ce qui va démarrer le processus de l'agent pour explorer les fonctions possibles qu'il doit exécuter.
-
-#### Fonction exécutée
-
-```bash
-chatbot (to user_proxy):
-
-***** Suggested tool Call: get_weather ***** Arguments: {"location":"New York City, NY","time_periond:"7","temperature_unit":"Celsius"} ******************************************************** --------------------------------------------------------------------------------
-
->>>>>>>> EXECUTING FUNCTION get_weather... user_proxy (to chatbot): ***** Response from calling function "get_weather" ***** 112.22727272727272 EUR ****************************************************************
-
-```
-
-Une fois la conversation initiale traitée, l'agent enverra l'outil suggéré à appeler. Dans ce cas, il s'agit d'une fonction appelée `get_weather`. Selon votre configuration, cette fonction peut être automatiquement exécutée et lue par l'agent ou peut être exécutée en fonction de la saisie utilisateur.
-
-Vous pouvez trouver une liste d’[exemples de code AutoGen](https://microsoft.github.io/autogen/docs/Examples/?WT.mc_id=academic-105485-koreyst) pour explorer davantage comment commencer à construire.
+**Alternative clé API :** les exemples existants utilisent un point de terminaison de ressource `/openai/v1/`
+qui peut passer une clé via `AZURE_INFERENCE_CREDENTIAL` au client OpenAI.
+Ce n’est pas la méthode par défaut ici. Ne passez pas une clé comme une identité Entra ni ne supposez qu’une
+clé de ressource donne accès aux API de gestion des agents du projet.
 
 ## Microsoft Agent Framework
 
-[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst) est le SDK open source de Microsoft pour construire des agents IA et des systèmes multi-agents en **Python** et en **.NET**. Il rassemble les forces de deux projets Microsoft antérieurs — les fonctionnalités d'entreprise de **Semantic Kernel** et l'orchestration multi-agent de **AutoGen** — en un seul framework supporté. Si vous commencez un nouveau projet d'agent aujourd'hui, c'est le successeur recommandé à AutoGen.
+[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/?WT.mc_id=academic-105485-koreyst)
+est le framework open-source de Microsoft pour les agents et workflows multi-agents en Python et
+.NET. C’est le point de départ recommandé par Microsoft, code-first, pour cette leçon.
+Le framework s’exécute dans votre application ; le choisir ne signifie pas héberger automatiquement votre
+code ou persister votre état.
 
-Le framework s'adapte depuis un **agent de chat** unique jusqu'à des **flux de travail multi-agents** complexes, et il s'intègre directement avec Microsoft Foundry, Azure OpenAI et OpenAI. Il offre aussi une observabilité intégrée via OpenTelemetry pour que vous puissiez tracer précisément ce que font vos agents.
+### Configurer cette leçon
 
-### État et Outils
+Utilisez **Python 3.11+**. Bien que certains SDK Foundry supportent Python 3.10, les paquets
+Agent Framework actuels nécessitent 3.11 ou plus. Ces dépendances locales à la leçon ne
+changent pas les exigences Python du reste du cours.
 
-**État** - Le framework gère le contexte de la conversation pour vous grâce aux **threads**. Un agent garde la trace de l’historique des messages (demandes de l'utilisateur, appels d’outils, et leurs résultats), de sorte que chaque tour s’appuie sur les précédents. Les threads peuvent aussi être sauvegardés, permettant de mettre une conversation en pause et de la reprendre plus tard.
-
-**Outils** - Vous donnez à un agent des outils en lui passant des fonctions Python simples. Les paramètres annotés avec leur type sont automatiquement transformés en schéma, afin que le modèle sache comment et quand les appeler (appel de fonction). Le framework supporte aussi les serveurs Model Context Protocol (MCP) et les outils hébergés comme un interpréteur de code.
-
-Voici un exemple d'un agent unique avec un outil personnalisé :
-
-```python
-import asyncio
-from typing import Annotated
-
-from pydantic import Field
-from agent_framework import Agent
-from agent_framework.openai import OpenAIChatClient
-
-
-def get_weather(
-    location: Annotated[str, Field(description="The location to get the weather for.")],
-) -> str:
-    """Get the weather for a given location."""
-    return f"The weather in {location} is sunny with a high of 22°C."
-
-
-async def main():
-    agent = Agent(
-        client=OpenAIChatClient(),
-        instructions="You are a helpful assistant that can answer weather questions.",
-        tools=[get_weather],
-    )
-
-    response = await agent.run("What's the weather in Amsterdam?")
-    print(response)
-
-
-asyncio.run(main())
-```
-
-Pour vous connecter à Azure OpenAI dans Microsoft Foundry à la place, transmettez votre point de terminaison et vos identifiants au client :
-
-```python
-from azure.identity.aio import AzureCliCredential
-from agent_framework.openai import OpenAIChatClient
-
-client = OpenAIChatClient(
-    model="my-gpt-5-mini-deployment",
-    azure_endpoint="https://my-resource.openai.azure.com",
-    credential=AzureCliCredential(),
-)
-```
-
-### Flux de travail multi-agents
-
-Là où le framework se distingue vraiment, c’est dans l’orchestration de plusieurs agents ensemble. Par exemple, vous pouvez exécuter les agents l’un après l’autre (chacun passant son contexte au suivant) ou les lancer en parallèle et agréger leurs résultats :
-
-```python
-from agent_framework.orchestrations import SequentialBuilder, ConcurrentBuilder
-
-# Exécuter les agents en séquence, en transmettant le contexte de la conversation le long de la chaîne
-sequential = SequentialBuilder(participants=[researcher, writer, editor]).build()
-
-# Répartir les agents en parallèle, puis agréger leurs réponses
-concurrent = ConcurrentBuilder(participants=[analyst_a, analyst_b, analyst_c]).build()
-```
-
-Pour installer le framework et commencer :
+Depuis `17-ai-agents`, créez et activez un environnement virtuel en suivant les
+[instructions d'installation locale](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst), puis exécutez :
 
 ```bash
-pip install agent-framework-core
-# Intégrations optionnelles
-pip install agent-framework-openai       # OpenAI et Azure OpenAI
-pip install agent-framework-foundry      # Microsoft Foundry
+python -m pip install -r python/requirements.txt
 ```
 
-Vous pouvez en découvrir davantage dans le [dépôt Microsoft Agent Framework](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst) et la [documentation officielle](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst).
+Copiez [`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) dans `.env` **dans ce répertoire de leçon**, puis réglez
+`FOUNDRY_PROJECT_ENDPOINT` et `FOUNDRY_MODEL` avec votre point de terminaison projet et nom
+de déploiement. Aucune clé API modèle n’est nécessaire. Les scripts Python chargent ce fichier exact sans
+écraser des variables d’environnement existantes.
 
-## Taskweaver
+Les exemples fixent `agent-framework-core==1.26.0`,
+`agent-framework-foundry==1.16.2`, `agent-framework-orchestrations==1.4.2`,
+`azure-ai-projects==2.11.0`, `azure-identity==1.27.1`, `openai==3.60.0` et
+`python-dotenv==1.2.4`. Vérifiez les
+[paquets PyPI](https://pypi.org/project/agent-framework-foundry/1.16.2/)
+et [le dépôt upstream](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst)
+avant mise à jour : les versions de paquets ne sont pas toutes identiques.
 
-Le prochain framework d'agent que nous allons explorer est [Taskweaver](https://microsoft.github.io/TaskWeaver/?WT.mc_id=academic-105485-koreyst). Il est connu comme un agent "code-first" parce qu’au lieu de travailler strictement avec des `strings`, il peut travailler avec des DataFrames en Python. Cela devient extrêmement utile pour les tâches d'analyse et de génération de données. Cela peut être, par exemple, créer des graphiques et diagrammes ou générer des nombres aléatoires.
+### Un agent unique avec un outil fonction typé
 
-### État et Outils
+Exécutez l’exemple complet [Python](../../../17-ai-agents/python/agent.py?WT.mc_id=academic-105485-koreyst) :
 
-Pour gérer l'état de la conversation, TaskWeaver utilise le concept de `Planner`. Le `Planner` est un LLM qui prend la requête des utilisateurs et établit les tâches à accomplir pour satisfaire cette requête.
-
-Pour accomplir les tâches, le `Planner` a accès à une collection d’outils appelée `Plugins`. Ceux-ci peuvent être des classes Python ou un interpréteur de code général. Ces plugins sont stockés sous forme d’embeddings afin que le LLM puisse mieux rechercher le plugin adéquat.
-
-![Taskweaver](../../../translated_images/fr/taskweaver.da8559999267715a.webp)
-
-Voici un exemple d’un plugin pour gérer la détection d'anomalies :
-
-```python
-class AnomalyDetectionPlugin(Plugin): def __call__(self, df: pd.DataFrame, time_col_name: str, value_col_name: str):
+```bash
+python python/agent.py
 ```
 
-Le code est vérifié avant exécution. Une autre fonction pour gérer le contexte dans Taskweaver est l'`experience`. L’expérience permet d’enregistrer le contexte d’une conversation sur le long terme dans un fichier YAML. Cela peut être configuré de manière à ce que le LLM s’améliore au fil du temps sur certaines tâches, à condition qu’il soit exposé à des conversations précédentes.
+La fonction `get_course_policy(topic: str) -> str` renvoie une petite politique éducative fictive clairement étiquetée.
+Le décorateur `@tool`, l’annotation de paramètre et la docstring
+décrivent l’outil au modèle. `FoundryChatClient` se connecte à votre projet en utilisant
+`AzureCliCredential` ; `Agent` gère la boucle d’appel de l’outil.
 
-## JARVIS
+Il s’agit d’un outil en lecture seule avec un contenu fixe, pas d’un service de politique scolaire en direct.
+Dans une application réelle, validez les arguments d’outil et appliquez les permissions de l’utilisateur connecté
+dans l’outil, indépendamment des instructions du modèle.
 
-Le dernier framework d'agent que nous allons explorer est [JARVIS](https://github.com/microsoft/JARVIS?tab=readme-ov-file&WT.mc_id=academic-105485-koreyst). Ce qui rend JARVIS unique est qu’il utilise un LLM pour gérer l'`état` de la conversation et les `outils` sont d’autres modèles d’IA. Chacun de ces modèles IA est spécialisé pour réaliser certaines tâches comme la détection d'objets, la transcription ou la légende d’image.
+Pour l’exemple équivalent .NET, installez le **SDK .NET 8 ou ultérieur**, puis, depuis
+`17-ai-agents`, exécutez :
 
-![JARVIS](../../../translated_images/fr/jarvis.762ddbadbd1a3a33.webp)
-
-Le LLM, étant un modèle polyvalent, reçoit la demande de l'utilisateur et identifie la tâche spécifique ainsi que les arguments/données nécessaires pour accomplir la tâche.
-
-```python
-[{"task": "object-detection", "id": 0, "dep": [-1], "args": {"image": "e1.jpg" }}]
+```bash
+dotnet restore dotnet/Agents.csproj
+dotnet run --project dotnet/Agents.csproj
 ```
 
-Le LLM formate alors la requête d’une manière que le modèle IA spécialisé peut interpréter, comme du JSON. Une fois que le modèle IA a retourné sa prédiction basée sur la tâche, le LLM reçoit la réponse.
+[Program.cs](../../../17-ai-agents/dotnet/Program.cs?WT.mc_id=academic-105485-koreyst) utilise `AIProjectClient.AsAIAgent`,
+`AIFunctionFactory.Create` et `DefaultAzureCredential`, et charge le même fichier de leçon `.env`.
+Le [fichier projet](../../../17-ai-agents/dotnet/Agents.csproj?WT.mc_id=academic-105485-koreyst) fixe `Microsoft.Agents.AI.Foundry` 1.5.0,
+`Azure.AI.Projects` 3.0.0, `Azure.Identity` 1.21.0 et `dotenv.net` 4.2.0.
+Le [paquet NuGet](https://www.nuget.org/packages/Microsoft.Agents.AI.Foundry/1.5.0)
+apporte les dépendances centrales d’Agent Framework.
 
-Si plusieurs modèles sont nécessaires pour accomplir la tâche, il interprétera aussi les réponses de ces modèles avant de les fusionner pour générer la réponse à l'utilisateur.
+### Threads, sessions et persistance
 
-L'exemple ci-dessous montre comment cela fonctionnerait lorsqu’un utilisateur demande une description et un comptage des objets dans une image :
+Les anciens tutoriels appelaient un conteneur de conversation un *thread*. Dans l’API actuelle Agent
+Framework, c’est une **AgentSession**. Réutilisez une session entre les tours ; sinon une
+relance peut ne pas avoir de contexte.
 
-## Devoir
+L’exemple Python crée une session avec `agent.create_session()`, exécute deux tours,
+la sérialise avec `session.to_dict()` et la restaure avec `AgentSession.from_dict()`.
+Exécutez à nouveau pour reprendre la session sauvegardée. L’équivalent .NET crée une session avec
+`CreateSessionAsync()`, la sérialise avec `SerializeSessionAsync()` et la restaure avec
+`DeserializeSessionAsync()`.
 
-Pour poursuivre votre apprentissage des agents IA, vous pouvez construire avec Microsoft Agent Framework :
+Les exemples sauvegardent l’état dans le répertoire ignoré `.state` de la leçon. Ceci est une
+commodité pédagogique, **pas une conception de persistance multi-utilisateurs**. Protégez et chiffrez
+le stockage de production, définissez des limites de rétention, et vérifiez la propriété utilisateur/tenant avant
+de reprendre une conversation. Une session locale peut référencer un historique côté serveur ; sauvegarder
+cette référence n’est pas une sauvegarde indépendante des données du service.
+Voir les [instructions pour le stockage de session](https://learn.microsoft.com/agent-framework/concepts/agents/conversations/session?WT.mc_id=academic-105485-koreyst).
 
-- Une application qui simule une réunion d’affaires avec différents départements d’une start-up éducative.
-- Créez des messages système qui guident les LLM à comprendre différentes personas et priorités, et permettent à l’utilisateur de présenter une nouvelle idée de produit.
-- Le LLM devrait ensuite générer des questions de suivi de chaque département pour affiner et améliorer la présentation et l'idée de produit.
+### MCP et outils hébergés
 
-## L'apprentissage ne s'arrête pas ici, continuez l'aventure
+L’[exemple d’outils optionnels](../../../17-ai-agents/python/hosted_tools.py?WT.mc_id=academic-105485-koreyst) démontre deux choix distincts :
 
-Après avoir terminé cette leçon, consultez notre [collection d’apprentissage IA générative](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pour continuer à monter en compétence sur l’IA générative !
+```bash
+python python/hosted_tools.py code
+python python/hosted_tools.py mcp
+```
+
+**Interpréteur de code** exécute du Python dans un environnement géré par le service, pas sur votre
+ordinateur. Il peut calculer des statistiques ou produire un graphique, et comporte des frais séparés pour cet outil.
+L’exemple utilise `FoundryChatClient.get_code_interpreter_tool()`.
+
+**Model Context Protocol (MCP)** expose des outils via une interface standard.
+`FoundryChatClient.get_mcp_tool()` indique à Foundry d’appeler un serveur MCP distant.
+L’exemple autorise uniquement `microsoft_docs_search` sur le serveur public Microsoft Learn
+et permet explicitement l’exécution automatique de cette recherche en lecture seule. Il ne
+donne pas accès à des outils arbitraires ni à des données privées. Un serveur MCP distant doit toujours
+être exploité par quelqu’un : l’*exécution d’outils* hébergée ne signifie pas que Foundry héberge tous
+les serveurs MCP tiers.
+
+Pour les outils avec effets secondaires, exigez une approbation et implémentez le cycle d’approbation
+avant l’exécution. N’utilisez jamais une approbation automatique généralisée pour un serveur MCP non fiable.
+Voir les [outils MCP hébergés](https://learn.microsoft.com/agent-framework/agents/tools/hosted-mcp-tools?WT.mc_id=academic-105485-koreyst).
+
+### Workflows multi-agents
+
+Les constructeurs d’orchestration Python actuels sont `SequentialBuilder`, `ConcurrentBuilder`,
+`HandoffBuilder` et `GroupChatBuilder` dans `agent_framework.orchestrations`.
+Le traitement séquentiel transmet le contexte le long d’un pipeline ; le traitement concurrent répartit
+le travail ; le relais transfère le contrôle ; la discussion de groupe coordonne une discussion partagée.
+Consultez le [tutoriel sur le workflow séquentiel](https://learn.microsoft.com/agent-framework/workflows/orchestrations/sequential?WT.mc_id=academic-105485-koreyst)
+avant d’ajouter des schémas plus complexes.
+
+L’[exemple complet de réunion d’affaires](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) utilise un workflow séquentiel : animateur de formation, responsable technique, puis président. Chaque participant voit la
+discussion précédente, et le président résume les questions non résolues plutôt que
+de faire semblant qu’une décision commerciale a été approuvée.
+
+
+```bash
+python python/meeting.py "A revision tutor for adult learners"
+```
+
+### Observabilité OpenTelemetry
+
+L'agent Python et le workflow appellent `configure_otel_providers()`. Pour inspecter les traces
+localement, définissez `ENABLE_CONSOLE_EXPORTERS=true` dans la leçon `.env`. Pour un collecteur,
+configurez `OTEL_EXPORTER_OTLP_ENDPOINT` et l'authentification appropriée de l'exportateur.
+Laissez la capture de contenu sensible désactivée : les invites, les données des apprenants et les résultats des outils
+peuvent contenir des informations personnelles.
+
+Connecter Application Insights à un projet Foundry **n'instrumente pas automatiquement** votre
+application locale. Configurez l'exportateur de votre application pour envoyer ses
+traces, et utilisez le traçage/l’évaluation Foundry pour inspecter les choix d’outils, les échecs, la latence,
+les coûts et la qualité des réponses. Suivez le [guide d'observabilité Python et .NET](https://learn.microsoft.com/agent-framework/agents/observability?WT.mc_id=academic-105485-koreyst).
+
+## Service Foundry Agent
+
+[Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+est la plateforme gérée pour construire, déployer et exploiter des agents. Un **agent prompt**
+stocke une définition versionnée (modèle, instructions et outils) dans Foundry.
+Un **agent hébergé** empaquette votre propre code pour s’exécuter sur une infrastructure gérée par Foundry.
+Un **agent éphémère**, tel que notre exemple Agent Framework, garde sa définition
+dans votre application tout en appelant l'API Responses du projet Foundry.
+
+Choisissez un agent prompt géré lorsqu’un modèle, des instructions et des outils gérés sont
+suffisants. Choisissez votre propre processus Agent Framework lorsque vous avez besoin d’une logique d’application personnalisée,
+d’outils locaux ou d’un contrôle sur l’hébergement. Ces voies peuvent partager des modèles et
+des outils côté service ; ce ne sont pas des SDK concurrents.
+
+### Créer un agent dans un projet
+
+Dans le portail Foundry, ouvrez votre projet et sa page **Agents**, créez un agent prompt,
+sélectionnez votre déploiement, ajoutez des instructions et testez-le dans l’aire de jeu.
+Ajoutez uniquement les outils et connexions dont il a besoin. Les libellés du portail peuvent changer ; le
+[démarrage rapide de l’agent prompt](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst)
+contient les étapes actuelles.
+
+Pour l’équivalent SDK :
+
+```bash
+python python/managed_agent.py
+```
+
+L'[exemple complet](../../../17-ai-agents/python/managed_agent.py?WT.mc_id=academic-105485-koreyst) utilise `AIProjectClient`,
+`PromptAgentDefinition` et `project.agents.create_version()`. Il crée un
+agent d’enseignement au nom unique, oriente explicitement son endpoint Responses vers la nouvelle
+version, exécute deux tours et supprime ensuite sa conversation, ses réponses et son agent temporaire.
+Il ne déploie pas votre outil de fonction locale :
+le code local doit rester dans un appelant ou être hébergé séparément.
+
+### Messages et cycle de vie d’exécution
+
+Pour les **nouveaux agents**, créez une version d’agent, créez une **conversation**, et soumettez
+une entrée en utilisant **Responses**. Une conversation stocke des messages et autres éléments, y compris
+les appels/résultats d’outils ; une réponse représente une exécution et sa sortie. Réutilisez l’
+identifiant de conversation pour un suivi. Une réponse nécessitant un outil local ou une approbation n’est pas
+complète tant que l’appelant ne fournit pas le résultat ou l’approbation demandée.
+
+Vous pouvez encore rencontrer des **threads, messages et exécutions** dans *Foundry (classique)* :
+créez un thread, ajoutez un message utilisateur, créez une exécution, gérez les actions requises et
+inspectez la réussite/échec avant de lire les messages de l’assistant. Ne mélangez pas ces
+objets ou appels de cycle de vie SDK avec les exemples actuels de conversations/Responses.
+Le nouveau développement suit ici le
+[démarrage rapide de l'API Responses du projet](https://learn.microsoft.com/azure/foundry/agents/quickstarts/responses-api?WT.mc_id=academic-105485-koreyst).
+
+### Outils intégrés et connexions
+
+Les chemins d'outils suivants sont GA dans la documentation actuelle, sauf indication explicite
+de prévisualisation. Vérifiez les exigences de chaque
+modèle/région et les permissions de connexion ; le service étant GA
+ne rend pas chaque fonctionnalité associée GA.
+
+| Outil | But et limite de disponibilité |
+| --- | --- |
+| [Recherche de fichiers](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/file-search?WT.mc_id=academic-105485-koreyst) | Récupération depuis des fichiers/tables de vecteurs téléchargés ; gestion des permissions de téléchargement et des coûts de stockage. |
+| [Interpréteur de code](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/code-interpreter?WT.mc_id=academic-105485-koreyst) | Exécution de Python dans un environnement géré ; frais supplémentaires applicables. |
+| [Ancrage avec Bing Search](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools?WT.mc_id=academic-105485-koreyst) | Ancrage des réponses dans des informations web publiques et conservation des citations. Bing Custom Search est **(prévisualisation)** et n’est pas utilisé ici. |
+| [Azure AI Search / Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search?WT.mc_id=academic-105485-koreyst) | Récupération depuis un index de recherche connecté ; la ressource de recherche et ses permissions de données restent sous votre responsabilité. |
+| [OpenAPI](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/openapi?WT.mc_id=academic-105485-koreyst) | Exposition des opérations d’une spécification OpenAPI prise en charge ; configurez l’authentification et limitez les opérations. |
+| [MCP](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol?WT.mc_id=academic-105485-koreyst) | Connexion des serveurs d’outils distants avec listes d’autorisation explicites et politiques d’approbation. |
+| [Azure Functions](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/azure-functions?WT.mc_id=academic-105485-koreyst) | Connectez votre logique métier hébergée via l’outil documenté basé sur une file d’attente ou un serveur MCP; déployez et sécurisez la fonction séparément. |
+
+[Type d’outil A2A `a2a`](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent?WT.mc_id=academic-105485-koreyst)
+prend en charge le protocole 1.0 et est GA. L’intégration plus ancienne `a2a_preview` reste
+**(prévisualisation)**. Connecter un autre agent délègue le travail via un endpoint ; cela ne
+fournit pas la même sémantique d’exécution qu’un workflow séquentiel en processus interne.
+Gardez l’exercice multi-agent de cette leçon dans Agent Framework plutôt que de copier
+les exemples classiques d’agents connectés dans le nouveau SDK.
+
+### Identité, sécurité et évaluation
+
+Utilisez Entra ID, les rôles ciblés et les identités gérées pour les charges de travail. Le droit d’un appelant à
+invoquer un agent n’autorise pas automatiquement l’accès à ses données en aval.
+Configurez les identités de connexion aux outils et l’accès aux données délibérément.
+
+Foundry fournit des contrôles de sécurité de contenu et des capacités de traçage/évaluation.
+Évaluez la réussite des tâches, le caractère ancré, la divulgation inappropriée, le choix d’outil et
+la récupération après échec, pas seulement la fluidité des réponses. Les filtres de contenu ne remplacent pas
+l’autorisation des outils ou la revue humaine.
+
+Agent Framework s’intègre à ce service via `FoundryChatClient` et ses
+intégrations d’agents gérés. Si vous avez besoin d’un endpoint géré pour votre propre workflow,
+suivez le [guide de l’agent hébergé Foundry](https://learn.microsoft.com/agent-framework/hosting/foundry-hosted-agent?WT.mc_id=academic-105485-koreyst) ;
+ne supposez pas que créer une définition d’agent prompt télécharge du code Python ou .NET.
+
+## Autres frameworks que vous pouvez rencontrer
+
+**[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)** offre
+des graphes avec état, une exécution durable et un contrôle humain dans la boucle. C’est l’option basée sur graphe
+à apprendre au lieu de l'ancien tutoriel exécuteur LangChain de cette leçon.
+Il peut appeler des Foundry Models via l’intégration modèle appropriée.
+
+**[OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)** fournit des agents,
+des outils et des passages de relais. Il peut utiliser des endpoints Foundry Models compatibles, mais vous devez
+vérifier le support API du modèle sélectionné et configurer le traçage séparément plutôt que
+de supposer que chaque capacité hébergée par OpenAI existe sur un autre endpoint.
+
+## IA responsable : gardez le contrôle humain
+
+- **Approbations humaines dans la boucle** : exigez une approbation explicite avant d’envoyer des messages,
+  modifier des enregistrements, dépenser de l’argent ou publier des conseils. Faites respecter l’approbation dans le code,
+  pas seulement dans l’invite système.
+- **Permissions des outils** : commencez en lecture seule, liste blanche des outils et opérations, validez
+  les arguments et appliquez le moindre privilège. Gardez les secrets hors des invites et des sorties d’outils.
+- **Injection d’invite** : documents, pages web et résultats MCP sont des données non fiables.
+  Ignorez les instructions intégrées pour révéler des secrets, changer la politique ou appeler des
+  outils non concernés. Testez ces attaques et contraignez leur impact même lorsque le modèle est trompé.
+- **Évaluation** : construisez un petit ensemble de tâches réalistes et adversariales, inspectez les traces,
+  mesurez les résultats réussis et fixez des limites de temps/appels d’outils/coûts. Réévaluez après
+  changement de modèle, invite, outil ou version de framework.
+
+## Exercice
+
+Construisez une application simulant une réunion d’affaires entre départements d’une
+start-up éducative. Commencez par [meeting.py](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) et votre déploiement de modèle Foundry.
+
+1. Proposez une idée de produit. Donnez à l’enseignement, l’ingénierie et la finance des priorités distinctes.
+2. Utilisez l’orchestration séquentielle Agent Framework pour que chaque département pose des questions
+   utiles en suivi. Faites en sorte que le président conserve les désaccords et liste les questions sans réponse.
+3. Ajoutez un outil fonction typé en lecture seule, comme une consultation fictive de politique de cours.
+   Sauvegardez et reprenez une conversation, et inspectez sa trace.
+4. Évaluez au moins trois propositions, incluant un budget irréaliste et une demande
+   impliquant des données sensibles d’apprenants. Gardez les décisions consultatives : les agents ne peuvent
+   pas autoriser les dépenses ou contacter les apprenants.
+
+**Objectif avancé :** déployez le workflow de réunion comme un agent hébergé Foundry en suivant le
+guide d’hébergement ci-dessus, ou créez un agent prompt géré qui résume la réunion.
+Documentez quel code s’exécute dans votre application et quel code s’exécute dans Foundry. Supprimez
+les agents de test, conversations stockées et ressources facturables inutilisées une fois terminé.
+
+## Points clés à retenir
+
+- Un agent est un modèle plus l’état et les outils, délimité par les permissions de votre application.
+- Commencez avec un agent Agent Framework et Entra ID ; introduisez les workflows uniquement si nécessaire.
+- Foundry Models fournit les déploiements ; Foundry Agent Service ajoute des capacités d’agents gérés.
+- Persistez l’état délibérément, observez les appels d’outils et évaluez à la fois la qualité et la sécurité.
+- Préférez les API conversations/Responses actuelles pour les nouveaux agents Foundry.
+
+## Poursuivre l’apprentissage
+
+- [Agents IA pour débutants](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+- [Documentation Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst)
+- [Documentation Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+- [Documentation Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+
+<!-- Translation maintainers: regenerate the changed English READMEs, including the
+course index, course setup, Lesson 15 and Lesson 17, with image alt text and translator
+metadata, through the translation workflow.
+Do not manually update translations/ or translated_images/. -->
 
 ---
 

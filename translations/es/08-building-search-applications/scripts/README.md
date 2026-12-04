@@ -37,17 +37,17 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. Desplegar los siguientes modelos:
-   - `text-embedding-ada-002` versión `2` o superior, llamado `text-embedding-ada-002`
+1. Despliegue los siguientes modelos:
+   - versión `1` de `text-embedding-3-small`, llamado `text-embedding-3-small`
    - `gpt-5-mini` llamado `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
