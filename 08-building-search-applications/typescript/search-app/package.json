@@ -22,7 +22,7 @@
     "typescript": "^5.3.3"
   },
   "dependencies": {
-    "openai": "^4.77.0",
+    "openai": "^7.66.0",
     "dotenv": "^16.3.1",
     "rimraf": "^6.1.4"
   },
