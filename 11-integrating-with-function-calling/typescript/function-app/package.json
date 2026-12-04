@@ -24,7 +24,7 @@
   "dependencies": {
     "openai": "^4.77.0",
     "axios": "^1.20.0",
-    "dotenv": "^16.3.1",
+    "dotenv": "^18.0.10",
     "rimraf": "^6.1.4"
   },
   "overrides": {
