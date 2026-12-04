@@ -48,7 +48,12 @@ async function convert() {
 			for (const attribute of ['src', 'href']) {
 				const value = token.attrGet(attribute);
 				if (value && !value.startsWith('#')) {
-					token.attrSet(attribute, new URL(value, pathToFileURL(chapter)).href);
+					const base = attribute === 'href'
+						? new URL(
+							path.relative(root, chapter).split(path.sep).map(encodeURIComponent).join('/'),
+							'https://github.com/microsoft/generative-ai-for-beginners/blob/main/')
+						: pathToFileURL(chapter);
+					token.attrSet(attribute, new URL(value, base).href);
 				}
 			}
 		});
