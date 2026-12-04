@@ -2,7 +2,7 @@ import OpenAI from "openai";
 import axios, { AxiosError } from "axios";
 import * as dotenv from "dotenv";
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 // SECURITY: Validate required environment variables
 const endpoint = process.env.AZURE_OPENAI_ENDPOINT;
@@ -126,7 +126,7 @@ async function main() {
           continue;
         }
 
-        let response = await findWeather(location, unit || 'C');
+        const response = await findWeather(location, unit || 'C');
         console.log("Result from Bing Maps API..: ", response);
       }
     }

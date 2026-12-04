@@ -1,0 +1,3 @@
+.state/
+dotnet/bin/
+dotnet/obj/

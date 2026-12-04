@@ -8,9 +8,104 @@ updates:
 
   # For Node.js dependencies
   - package-ecosystem: "npm"
-    directory: "/" # Location of the package.json file
+    directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      all-npm:
+        applies-to: "version-updates"
+        patterns: ["*"]
+      npm-security:
+        applies-to: "security-updates"
+        patterns: ["*"]
+
+  - package-ecosystem: "npm"
+    directory: "/06-text-generation-apps/typescript/recipe-app"
+    schedule:
+      interval: "weekly"
+    groups:
+      all-npm:
+        applies-to: "version-updates"
+        patterns: ["*"]
+      npm-security:
+        applies-to: "security-updates"
+        patterns: ["*"]
+    ignore:
+      # ts-node needs the JavaScript compiler API, absent in TypeScript 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # Match the Node 22 runtime used by the samples and CI.
+      - dependency-name: "@types/node"
+        versions: [">=23"]
+
+  - package-ecosystem: "npm"
+    directory: "/07-building-chat-applications/typescript/chat-completions-app"
+    schedule:
+      interval: "weekly"
+    groups:
+      all-npm:
+        applies-to: "version-updates"
+        patterns: ["*"]
+      npm-security:
+        applies-to: "security-updates"
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        versions: [">=23"]
+
+  - package-ecosystem: "npm"
+    directory: "/08-building-search-applications/typescript/search-app"
+    schedule:
+      interval: "weekly"
+    groups:
+      all-npm:
+        applies-to: "version-updates"
+        patterns: ["*"]
+      npm-security:
+        applies-to: "security-updates"
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        versions: [">=23"]
+
+  - package-ecosystem: "npm"
+    directory: "/09-building-image-applications/typescript/image-generation-app"
+    schedule:
+      interval: "weekly"
+    groups:
+      all-npm:
+        applies-to: "version-updates"
+        patterns: ["*"]
+      npm-security:
+        applies-to: "security-updates"
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        versions: [">=23"]
+
+  - package-ecosystem: "npm"
+    directory: "/11-integrating-with-function-calling/typescript/function-app"
+    schedule:
+      interval: "weekly"
+    groups:
+      all-npm:
+        applies-to: "version-updates"
+        patterns: ["*"]
+      npm-security:
+        applies-to: "security-updates"
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # Node 22 is GA on Azure Functions; Node 26 is Linux-only preview.
+      - dependency-name: "@types/node"
+        versions: [">=23"]
 
   # Optional: For GitHub Actions dependencies
   - package-ecosystem: "github-actions"
@@ -19,3 +114,7 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+    groups:
+      codeql:
+        patterns:
+          - "github/codeql-action/*"

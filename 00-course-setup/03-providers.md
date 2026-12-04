@@ -4,7 +4,7 @@ Assignments **may** also be setup to work against one or more Large Language Mod
 
  - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) with diverse models including the core GPT series.
  - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) for OpenAI models with enterprise readiness in focus
- - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) for a single endpoint and API key to access hundreds of models from OpenAI, Meta, Mistral, Cohere, Microsoft and more (replaces GitHub Models, which was retired at the end of July 2026)
+ - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) for models from OpenAI, Meta, Mistral, Cohere, Microsoft and more, with Microsoft Entra ID or resource API key authentication as supported by the endpoint
  - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) for open-source models and inference server
  - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) or [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) if you'd rather run models fully offline on your own device, with no cloud subscription required
 
@@ -14,7 +14,7 @@ Assignments **may** also be setup to work against one or more Large Language Mod
 |:---|:---|:---|:---|:---|
 | [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [Pricing](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [Project-based](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [No-Code, Web](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | Multiple Models Available |
 | [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [Pricing](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [SDK Quickstart](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [Studio Quickstart](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [Must Apply Ahead For Access](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
-| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [Pricing](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [Project Overview page](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) | [Foundry Playground](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | Free tier available; one endpoint + key for many model providers |
+| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [Pricing](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [Project setup](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [Foundry Playground](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | Azure subscription required; check model/tool charges, trial eligibility and quotas |
 | [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [Pricing](https://huggingface.co/pricing) | [Access Tokens](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chat has limited models](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
 | [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | Free (runs on your device) | Not required | [Local CLI/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | Fully offline, OpenAI-compatible endpoint |
 | | | | | |
@@ -24,7 +24,7 @@ Follow the directions below to _configure_ this repository for use with differen
 - `aoai` - requires Azure OpenAI endpoint, key
 - `oai` - requires OpenAI endpoint, key
 - `hf` - requires Hugging Face token
-- `githubmodels` - requires Microsoft Foundry Models endpoint, key (GitHub Models was retired at the end of July 2026)
+- `githubmodels` - legacy filename prefix; these migrated samples require a Microsoft Foundry Models endpoint and key
 
 You can configure one, none, or all providers. Related assignments will simply error out on missing credentials.
 
@@ -48,7 +48,7 @@ The next step is to configure your **local environment variables** as follows:
    AZURE_OPENAI_DEPLOYMENT='<add your chat completion model deployment name here, e.g. gpt-5-mini>'
    AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='<add your embeddings model deployment name here, e.g. text-embedding-3-small>'
 
-   ## Microsoft Foundry Models (multi-provider model catalog, replaces GitHub Models, which was retired at the end of July 2026)
+   ## Microsoft Foundry Models (multi-provider model catalogue)
    AZURE_INFERENCE_ENDPOINT='<add your Microsoft Foundry resource endpoint here, e.g. https://<resource-name>.services.ai.azure.com>'
    AZURE_INFERENCE_CREDENTIAL='<add your Microsoft Foundry Models API key here>'
 
@@ -130,12 +130,34 @@ Your Hugging Face token can be found in your profile under [Access Tokens](https
 
 ## Configure Microsoft Foundry Models: From Portal
 
-> **Note:** GitHub Models was retired at the end of July 2026. Microsoft Foundry Models is the direct replacement, offering the same free-to-try model catalog. The samples call it with the standard OpenAI SDK through the Foundry OpenAI-compatible `/openai/v1/` endpoint (the beta Azure AI Inference SDK has been retired).
+> **Note:** Microsoft Foundry Models offers a multi-provider model catalogue. Usage is not necessarily free: check subscription billing, model pricing and quotas. Existing course samples use the standard OpenAI SDK through a resource's `/openai/v1/` endpoint.
 
 1. Go to [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) and create (or open) a Foundry project.
 1. Browse the [model catalog](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) and deploy a model, for example `gpt-5-mini`.
 1. On the project's **Overview** page, copy the **endpoint** and **API key**.
 1. Use the key value for `AZURE_INFERENCE_CREDENTIAL` and the resource's base URL for `AZURE_INFERENCE_ENDPOINT` in your `.env` file - just `https://<resource-name>.services.ai.azure.com`, without any `/models` or `/api/projects/...` suffix. The samples append `/openai/v1/` to it and use the `openai` SDK, so the same endpoint works for OpenAI models (e.g. `gpt-5-mini`) and other catalog models (e.g. `Llama-3.3-70B-Instruct`).
+
+### Lesson 17: keyless agent setup
+
+[Lesson 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) uses the **project
+endpoint**, not the resource base URL above. It requires Python 3.11+ (or the .NET 8
+SDK), a model deployment and an Entra identity with the **Foundry User** role
+(previously **Azure AI User**) at the
+appropriate scope. Resource/deployment creation requires additional permissions.
+Follow the [Foundry resource quickstart](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst).
+
+Run `az login`, select your subscription, then copy Lesson 17's
+[`.env.example`](../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) to `.env` in that lesson directory:
+
+```env
+FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
+FOUNDRY_MODEL=<your-gpt-5-mini-deployment-name>
+```
+
+Install the lesson's pinned requirements instead of adding Agent Framework to the
+course-wide environment. The examples use `AzureCliCredential` in Python and
+`DefaultAzureCredential` in .NET. For deployed applications, configure a managed
+identity explicitly. No model API key or GitHub credential is needed.
 
 ## Offline / Local Providers
 
