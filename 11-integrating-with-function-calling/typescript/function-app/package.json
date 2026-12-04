@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "a simple application how to use functions with Azure Open AI and TypeScript",
   "main": "main.js",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "build": "rimraf build && tsc",
     "preserve": "npm run build",
@@ -16,15 +19,15 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "@types/node": "^20.10.8",
+    "@types/node": "^22.20.7",
     "nodemon": "^3.1.14",
     "ts-node": "^10.9.2",
     "typescript": "^5.3.3"
   },
   "dependencies": {
-    "openai": "^4.77.0",
+    "openai": "^7.65.0",
     "axios": "^1.20.0",
-    "dotenv": "^16.3.1",
+    "dotenv": "^18.0.10",
     "rimraf": "^6.1.4"
   },
   "overrides": {

@@ -2,7 +2,7 @@ import OpenAI from "openai";
 import axios, { AxiosError } from "axios";
 import * as dotenv from "dotenv";
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 // SECURITY: Validate required environment variables
 const endpoint = process.env.AZURE_OPENAI_ENDPOINT;

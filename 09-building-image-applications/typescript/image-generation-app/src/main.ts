@@ -2,7 +2,7 @@ import { AzureOpenAI } from "openai";
 import * as dotenv from "dotenv";
 import * as fs from "fs";
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const endpoint = process.env.AZURE_OPENAI_ENDPOINT || '';
 const apiKey = process.env.AZURE_OPENAI_API_KEY || '';
