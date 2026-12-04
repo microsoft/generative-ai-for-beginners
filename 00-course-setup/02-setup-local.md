@@ -9,12 +9,15 @@ Choose whichever feels easier—both lead to the same lessons.
 | Tool               | Version / Notes                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
 | **Python**         | 3.10 + (get it from <https://python.org>)                                            |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) for the TypeScript samples in lessons 6-9 and 11 |
 | **Git**            | Latest (comes with Xcode / Git for Windows / Linux package manager)                   |
 | **VS Code**        | Optional but recommended <https://code.visualstudio.com>                             |
 | **Docker Desktop** | *Only* for Option B. Free install: <https://docs.docker.com/desktop/>                |
 
 > 💡 **Tip** – Verify tools in a terminal:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
+
+For the TypeScript samples, check `node --version` before installing dependencies. In each sample directory, run `npm ci`, `npm run build`, and `npm start`. Keep the included TypeScript 5 compiler: the samples use `ts-node`, which needs a compiler API that TypeScript 7 doesn't provide.
 
 ## 2.  Option A – Native Python (quickest)
 

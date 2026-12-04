@@ -23,11 +23,11 @@
 	},
 	"homepage": "https://github.com/microsoft/generative-ai-for-beginners#readme",
 	"devDependencies": {
-		"@types/node": "^26.6.6",
+		"@types/node": "^26.6.11",
 		"markdown-it": "^15.0.3",
 		"playwright": "~1.65.0"
 	},
 	"dependencies": {
-		"openai": "^7.62.0"
+		"openai": "^7.65.0"
 	}
 }
