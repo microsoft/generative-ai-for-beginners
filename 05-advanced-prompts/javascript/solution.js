@@ -1,4 +1,5 @@
 // starter code
+/*
 const express = require('express')
 
 const app = express()
@@ -10,6 +11,7 @@ app.get('/', (req, res) => {
 app.listen(3000, () => {
   console.log('Example app listening on port 3000!')
 })
+*/
 
 
 // prompt in Copilot Chat, find 3 improvements to the code and apply
@@ -25,7 +27,6 @@ Sure, here are three improvements that can be made to the code:
 1. The console.log() statement in the app.listen() method can be replaced with a more descriptive message. For example, "Server is running on port 3000" would be a more informative message.
 
 Here is the updated code with the suggested improvements:
-*/
 import express from 'express';
 
 const app = express();
@@ -37,6 +38,7 @@ app.get('/', (_, res) => {
 app.listen(3000, () => {
   console.log('Server is running on port 3000');
 });
+*/
 
 // Prompt: improve the code and make it more secure
 
@@ -106,13 +108,11 @@ https.createServer(options, app).listen(PORT, () => {
 
 /*
 Note that the server.key and server.cert files are required to create an HTTPS server. You can generate a self-signed certificate using the following command:
-*/
 
 ```bash
 openssl req -nodes -new -x509 -keyout server.key -out server.cert
 ```
 
-/* 
 This will generate a `server.key` and `server.cert` file in the current directory. However, for production use, you should obtain a TLS/SSL certificate from a trusted certificate authority.
 */
 

@@ -1,0 +1,8 @@
+# Python 3.11+. Verified against these releases on 2026-12-04.
+agent-framework-core==1.26.0
+agent-framework-foundry==1.16.2
+agent-framework-orchestrations==1.4.2
+azure-ai-projects==2.11.0
+azure-identity==1.27.1
+openai==3.60.0
+python-dotenv==1.2.4

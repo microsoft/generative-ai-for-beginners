@@ -5,6 +5,18 @@ All notable changes to the Generative AI for Beginners curriculum are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Because this is a
 learning curriculum rather than a versioned software package, entries are grouped by date.
 
+## [2026-12-04] — Refresh Lesson 17 agent development
+
+### Changed
+
+- Made Microsoft Agent Framework the primary Lesson 17 framework, replacing legacy
+  executor and research-project tutorials with Foundry Models, managed agent
+  lifecycles, tool permissions, observability and an education start-up workflow.
+- Added pinned Python 3.11+ samples and a .NET equivalent using Entra ID, typed tools
+  and persisted sessions; updated shared setup guidance and image alt text.
+- Flagged generated translations and image metadata for workflow regeneration;
+  translated files remain unchanged.
+
 ## [2026-11-03] — Migrate off the retired Azure AI Inference SDK
 
 ### Changed
