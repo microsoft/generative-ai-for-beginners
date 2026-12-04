@@ -243,7 +243,7 @@ There are many different use cases where RAG can improve your app, such as:
 
 ## Summary
 
-We have covered the fundamental areas of RAG from adding our data to the application, the user query and output. To simplify creation of RAG, you can use frameworks such as Semantic Kernel, LangChain or AutoGen.
+This lesson covered the fundamentals of RAG, from adding data to your application to processing a query and generating a response. Frameworks such as Semantic Kernel and LangChain can help organise retrieval pipelines. If your application needs an agent to choose when to retrieve information or call other tools, continue with [Lesson 17: Building AI agents](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), which uses Microsoft Agent Framework and Microsoft Foundry.
 
 ## Assignment
 
