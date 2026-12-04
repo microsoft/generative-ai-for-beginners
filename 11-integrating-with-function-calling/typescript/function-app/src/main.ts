@@ -126,7 +126,7 @@ async function main() {
           continue;
         }
 
-        let response = await findWeather(location, unit || 'C');
+        const response = await findWeather(location, unit || 'C');
         console.log("Result from Bing Maps API..: ", response);
       }
     }
