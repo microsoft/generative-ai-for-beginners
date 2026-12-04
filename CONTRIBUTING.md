@@ -50,6 +50,9 @@ Contributors must disclose any relevant employment, ownership, sponsorship, or o
 
 ## GitHub Workflows
 
+For PDF export setup and TypeScript dependency maintenance, see
+[Repository tooling](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
+
 When you submit a pull request, four different workflows will be triggered to validate the previous rules.
 Simply follow the instructions listed here to pass the workflow checks.
 
