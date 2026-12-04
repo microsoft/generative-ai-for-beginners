@@ -1,7 +1,7 @@
 name: Welcome to the Microsoft Generative AI
 on:
-  # Trigger the workflow on pull request
-  pull_request:
+  # Use the base repository workflow and token without checking out pull request code
+  pull_request_target:
     types: [opened]
 permissions:
   contents: read
