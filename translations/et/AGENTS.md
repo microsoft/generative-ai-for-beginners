@@ -2,323 +2,324 @@
 
 ## Projekti ülevaade
 
-See hoidla sisaldab põhjalikku 21-õppeüksuse õppekava, mis õpetab generatiivse tehisintellekti põhialuseid ja rakenduste arendust. Kursus on mõeldud algajatele ja käsitleb kõike alates põhimõistetest kuni tootmiseks valmis rakenduste ehitamiseni.
+See hoidla sisaldab põhjalikku 21-õppeplaani kursust Generatiivse tehisintellekti põhialuste ja rakenduste arenduse õpetamiseks. Kursus on mõeldud algajatele ja hõlmab kõike alates põhimõistetest kuni tootmiskõlblike rakenduste loomisega.
 
-**Põhilised tehnoloogiad:**
-- Python 3.9+ koos teekidega: `openai`, `python-dotenv`, `tiktoken`, `azure-ai-inference`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript Node.js-ga ja teekidega: `openai` (Azure OpenAI v1 lõpp-punkti ja Responses API kaudu), `@azure-rest/ai-inference` (Microsoft Foundry mudelid)
-- Azure OpenAI teenus, OpenAI API ja Microsoft Foundry mudelid (GitHubi mudelid lõpetavad tuge 2026. aasta juuli lõpus)
-- Jupyter märkmikud interaktiivseks õppimiseks
-- Dev konteinerid ühtlase arenduskeskkonna jaoks
+**Põhitehnoloogiad:**
+- Python 3.9+ koos teekidega: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript Node.js-iga ja teekidega: `openai` (Azure OpenAI ja Microsoft Foundry mudelid, mõlemad `/openai/v1/` lõpp-punkti kaudu)
+- Beetaversiooni `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK pensionile jäeti 2026-08-26; ära kasuta seda - kasuta `openai` SDK-d Foundry `/openai/v1/` lõpp-punkti vastu
+- Azure OpenAI teenus, OpenAI API ja Microsoft Foundry mudelid (GitHub Mudelid pensionile jäeti 2026. aasta juuli lõpus)
+- Jupyteri märkmikud interaktiivseks õppimiseks
+- Arendus konteinerid ühtlase arenduskeskkonna jaoks
 
 **Hoidla struktuur:**
-- 21 nummerdatud õppetükki (00–21) sisaldavad READMEd, koodinäiteid ja ülesandeid
-- Mitmed teostused: Python, TypeScript ja mõnikord .NET näited
+- 21 nummerdatud õppetunni kataloogi (00-21), sisaldavad README-sid, koodinäiteid ja ülesandeid
+- Mitmed rakendused: Python, TypeScript ja vahel .NET näited
 - Tõlkekataloog üle 40 keeleversiooniga
-- Keskne konfiguratsioon `.env` failis (kasutage `.env.copy` mallina)
+- Keskne konfiguratsioon `.env` failiga (kasuta `.env.copy` mallina)
 
-## Seadistamise käsud
+## Seadistus käsud
 
-### Hoidla algne seadistamine
+### Hoidla esmane seadistus
 
 ```bash
-# Klooni hoidla
+# Clone the repository
 git clone https://github.com/microsoft/generative-ai-for-beginners.git
 cd generative-ai-for-beginners
 
-# Kopeeri keskkonna mall
+# Copy environment template
 cp .env.copy .env
-# Muuda .env oma API võtmete ja lõpp-punktidega
+# Edit .env with your API keys and endpoints
 ```
 
-### Pythoni keskkonna seadistamine
+### Pythoni keskkonna seadistus
 
 ```bash
-# Loo virtuaalne keskkond
+# Create virtual environment
 python3 -m venv venv
 
-# Aktiveeri virtuaalne keskkond
-# macOS/Linuxil:`
+# Activate virtual environment
+# On macOS/Linux:
 source venv/bin/activate
-# Windowsil:
+# On Windows:
 venv\Scripts\activate
 
-# Paigalda sõltuvused
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-### Node.js/TypeScript seadistamine
+### Node.js/TypeScript seadistus
 
 ```bash
-# Paigalda juurdepõhised sõltuvused (dokumentatsiooni tööriistade jaoks)
+# Install root-level dependencies (for documentation tooling)
 npm install
 
-# Üksikute õppetükkide TypeScripti näidete jaoks liigu konkreetse õppetüki kausta:
+# For individual lesson TypeScript examples, navigate to the specific lesson:
 cd 06-text-generation-apps/typescript/recipe-app
 npm install
 ```
 
-### Dev konteineri seadistamine (soovitatav)
+### Arenduse konteineri seadistus (soovitatav)
 
-Hoidla sisaldab `.devcontainer` konfiguratsiooni GitHub Codespaces või VS Code Dev konteinerite jaoks:
+Hoidla sisaldab `.devcontainer` konfiguratsiooni GitHub Codespaces või VS Code Dev Containers jaoks:
 
-1. Ava hoidla GitHub Codespaces’is või VS Code’is koos Dev konteinerite laiendusega
-2. Dev konteiner installib automaatselt:
-   - Pythoni sõltuvused `requirements.txt` failist
+1. Ava hoidla GitHub Codespaces'is või VS Code'is Dev Containers laiendusega
+2. Arenduse konteiner teeb automaatselt:
+   - Paigaldab Pythoni sõltuvused `requirements.txt` failist
    - Käivitab post-create skripti (`.devcontainer/post-create.sh`)
-   - Seadistab Jupyter tuuma
+   - Seadistab Jupyteri tuuma
 
-## Arendusprotsess
+## Arenduse töövoog
 
 ### Keskkonnamuutujad
 
-Kõik õppetükid, mis vajavad API ligipääsu, kasutavad `.env` failis määratletud keskkonnamuutujaid:
+Kõik õppetunnid, mis nõuavad API ligipääsu, kasutavad keskkonnamuutujaid, mis on määratletud `.env`:
 
 - `OPENAI_API_KEY` - OpenAI API jaoks
-- `AZURE_OPENAI_API_KEY` - Azure OpenAI jaoks Microsoft Foundry raames (Azure OpenAI Service on nüüd osa Microsoft Foundry’st: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI lõpp-punkti URL (Foundry ressursi lõpp-punkt)
-- `AZURE_OPENAI_DEPLOYMENT` - Chat-komplekteerimise mudeli levitamisnimi (kursuse vaikimisi: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Manuste mudeli levitamisnimi (kursuse vaikimisi: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - API versioon (vaikimisi: `2024-10-21`)
+- `AZURE_OPENAI_API_KEY` - Azure OpenAI Microsoft Foundry's (Azure OpenAI teenus on nüüd osa Microsoft Foundry'st: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI lõpp-punkti URL (Foundry ressurssi lõpp-punkt)
+- `AZURE_OPENAI_DEPLOYMENT` - Vestluse lõpetamise mudeli juurutuse nimi (kursuse vaikeväärtus: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Embeddingute mudeli juurutuse nimi (kursuse vaikeväärtus: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - API versioon (vaikeväärtus: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Hugging Face mudelite jaoks
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry mudelite lõpp-punkt (mitmekülgne mudelitelogistika)
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry mudelite API võti (asendab lõpetava `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - Loogiliselt mitte põhinev mudel (nt `Llama-3.3-70B-Instruct`), mida kasutavad `temperature` näited, kuna loogikamudelid ei toeta proovimise juhtnuppe
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry ressurssi baasu URL (nt `https://<resource-name>.services.ai.azure.com`, ilma `/models` lõputa) mitme teenusepakkuja mudelikataloogile; näited lisavad `/openai/v1/` ja kasutavad `openai` SDK-d
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry mudelite API võti (asendab pensionile jäänud `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - Mitte-põhjustav mudel (nt `Llama-3.3-70B-Instruct`), mida kasutavad `temperature` näited, sest põhjendavad mudelid ei toeta proovivõtu juhtimist
 
 ### Mudeli konventsioonid (tähtis)
 
-- **Vaikimisi jutustamismudel on `gpt-5-mini`** - ajakohane, mitte aegunud **loogikamudel**. Alates 2026. aastast lõpetatakse vanemad temperatuuriga mini-mudelid (`gpt-4o-mini`, `gpt-4.1-mini`), seega standardiseerib õppekava GPT-5 perekonnale.
-- **Loogikamudelid ei luba `temperature` ega `top_p`;** need kasutavad `max_output_tokens` (Responses API) / `max_completion_tokens` (chat-komplekteerimises) `max_tokens` asemel. Ärge lisage `temperature`/`top_p`/`max_tokens` näidetele, mis kutsuvad `gpt-5-mini`.
-- **`temperature` demonstreerimiseks** kasutatakse **Llama** mudelit (`Llama-3.3-70B-Instruct`) Microsoft Foundry mudelite lõpp-punkti kaudu (`AZURE_INFERENCE_CHAT_MODEL`). Loogikamudeleid juhitakse prompt-insenerimise ja loogikakontrollidega, mitte proovimise juhtnuppudega.
-- **Peenhäälestus (õppetund 18)** hoiab `gpt-4.1-mini`: GPT-5 toetab ainult tugevdatud peenhäälestust (RFT), mitte seal näidatud järelevalve all olevat peenhäälestust (SFT).
-- Õppetunnid 20 (Mistral) ja 21 (Meta) hoiavad `temperature`/`max_tokens`, kuna nad kasutavad Mistral/Llama mudeleid, mis neid toetavad.
+- **Vaikimisi vestlusmudel on `gpt-5-mini`** - praegune, mitteardepeerunud **järeldus** mudel. Alates 2026. aastast vanemad temperatuuri toetavad "mini" mudelid (`gpt-4o-mini`, `gpt-4.1-mini`) jäetakse *ära*, seega standardiseerib õppekava GPT-5 perekonnale.
+- **Järeldusmudelid keelduvad `temperature` ja `top_p` kasutamisest** ning kasutavad `max_output_tokens` (Responses API) / `max_completion_tokens` (vestluste täitmine) asemel `max_tokens`. Ära **lisa** `temperature`/`top_p`/`max_tokens` proovidele, mis kutsuvad `gpt-5-mini`.
+- **`temperature` demonstreerimiseks** kasutavad proovimudelid **Llama** mudelit (`Llama-3.3-70B-Instruct`) Microsoft Foundry Models lõppu (`AZURE_INFERENCE_CHAT_MODEL`). Juhi järeldusmudeleid prompti inseneeria ja järelduskontrollidega, mitte proovimisseadistustega.
+- **Peenhäälestus (õppetund 18)** hoiab alles `gpt-4.1-mini`: GPT-5 toetab ainult tugevdatud peenhäälestust (RFT), mitte seal näidatud juhendatud peenhäälestust (SFT).
+- Õppetunnid 20 (Mistral) ja 21 (Meta) hoiavad `temperature`/`max_tokens`, sest need sihivad Mistral/Llama mudeleid, mis neid toetavad.
 
 ### Python näidete käivitamine
 
 ```bash
-# Liigu õppetüki kataloogi
+# Navigate to lesson directory
 cd 06-text-generation-apps/python
 
-# Käivita Python skript
+# Run a Python script
 python aoai-app.py
 ```
 
 ### TypeScript näidete käivitamine
 
 ```bash
-# Liigu TypeScript rakenduse kausta
+# Navigate to TypeScript app directory
 cd 06-text-generation-apps/typescript/recipe-app
 
-# Koosta TypeScript kood
+# Build the TypeScript code
 npm run build
 
-# Käivita rakendus
+# Run the application
 npm start
 ```
 
 ### Jupyter märkmike käivitamine
 
 ```bash
-# Käivita Jupyter hoidla juurkataloogis
+# Start Jupyter in the repository root
 jupyter notebook
 
-# Või kasuta VS Code'i koos Jupyter laiendusega
+# Or use VS Code with Jupyter extension
 ```
 
-### Töötamine erinevat tüüpi õppetükkidega
+### Töö erinevat tüüpi õppetundidega
 
-- **"Õpi" õppetunnid**: keskenduvad README.md dokumentatsioonile ja mõistetele
-- **"Ehituse" õppetunnid**: sisaldavad töötavaid koodinäiteid Pythonis ja TypeScriptis
-- Igal õppetunnil on README.md teooria, kood-samm-sammult ja videosisu lingid
+- **"Õpi" õppetunnid**: Keskendu README.md dokumentatsioonile ja kontseptsioonidele
+- **"Ehituse" õppetunnid**: Sisalda töötavad koodi näited Pythonis ja TypeScriptis
+- Igal õppetunnil on README.md koos teooria, koodi läbivaatuste ja videomaterjalide linkidega
 
-## Koodi stiilijuhised
+## Koodi stiili juhised
 
 ### Python
 
 - Kasuta `python-dotenv` keskkonnamuutujate haldamiseks
 - Impordi `openai` teek API interaktsioonide jaoks
-- Kasuta `pylint` lintimiseks (mõned näited sisaldavad lihtsustamiseks `# pylint: disable=all`)
-- Järgi PEP 8 nimetamiskonventsioone
-- Hoia API võtmed `.env` failis, mitte kunagi koodis
+- Kasuta `pylint` lintimiseks (mõned näited hõlmavad lihtsustamiseks `# pylint: disable=all`)
+- Järgi PEP 8 nimetamise konventsioone
+- Hoia API mandaadid `.env` failis, mitte kunagi koodis
 
 ### TypeScript
 
 - Kasuta `dotenv` paketti keskkonnamuutujate jaoks
-- TypeScript konfiguratsioon `tsconfig.json` iga rakenduse jaoks
-- Kasuta `openai` paketti Azure OpenAI jaoks (suuna klient `/openai/v1/` lõpp-punkti ja kutsu `client.responses.create`); kasuta `@azure-rest/ai-inference` Microsoft Foundry mudelite jaoks
-- Arendamisel kasuta `nodemon` automaatse taaskäivitusega
-- Enne käivitamist ehita: `npm run build`, seejärel `npm start`
+- TypeScripti konfiguratsioon iga rakenduse jaoks failis `tsconfig.json`
+- Kasuta `openai` paketti nii Azure OpenAI kui Microsoft Foundry mudelite jaoks (suuna klient `/openai/v1/` lõpp-punktile). Kutsu `client.responses.create` OpenAI mudelite jaoks, näiteks `gpt-5-mini`; kasuta `client.chat.completions.create` mitte-OpenAI mudelite (nt Llama, Mistral) ja `temperature` demonstreerimiseks
+- Kasuta `nodemon` arendamisel automaatseks uuesti laadimiseks
+- Ehitamisel enne käivitamist: `npm run build`, siis `npm start`
 
-### Üldised konventsioonid
+### Üldsätted
 
-- Hoia koodinäited lihtsad ja õppeeesmärkidega
-- Lisa kommentaarid, mis selgitavad peamisi mõisteid
-- Iga õppetüki kood peaks olema iseseisev ja täidetav
-- Kasuta järjepidevat nimetamist: `aoai-` egiidi all Azure OpenAI jaoks, `oai-` OpenAI API jaoks, `githubmodels-` Microsoft Foundry mudelite jaoks (pärandprefix GitHubi mudelite ajastust)
+- Hoia koodi näited lihtsad ja hariduslikud
+- Lisa kommentaare, mis seletavad võtmekontseptsioone
+- Iga õppetunni kood peaks olema iseseisev ja käivitatav
+- Kasutage järjepidevat nimetust: `aoai-` esiülend Azure OpenAI jaoks, `oai-` OpenAI API jaoks, `githubmodels-` Microsoft Foundry mudelite jaoks (vana esiüli GitHubi mudelite ajastust säilitatud)
 
-## Dokumentatsiooni juhised
+## Dokumenteerimise juhised
 
 ### Markdown stiil
 
-- Kõik URL-id peavad olema vormindatud `[tekst](../../url)` kujul ilma täiendavate tühikuteta
+- Kõik URL-id peavad olema ümbritsetud `[text](../../url)` formaadis ilma lisatühikuteta
 - Suhtelised lingid peavad algama `./` või `../`
-- Kõik lingid Microsofti domeenidele peavad sisaldama jälgimis-ID-d: `?WT.mc_id=academic-105485-koreyst`
-- Ärge kasutage riigipõhiseid keelekode URL-ides (vältige `/en-us/`)
-- Pildid hoitakse `./images` kaustas kirjeldavate nimedega
-- Kasutage failinimedes inglise tähti, numbreid ja kriipse
+- Kõik Microsofti domeenide lingid peavad sisaldama jälgimise ID-d: `?WT.mc_id=academic-105485-koreyst`
+- URL-ides ei tohi olla riigipõhiseid piirkondi (vältida `/en-us/`)
+- Pildid hoitakse kaustas `./images` kirjeldavate nimedega
+- Failinimedes kasutada inglise tähti, numbreid ja kriipse
 
 ### Tõlke tugi
 
-- Hoidla toetab 40+ keelt automatiseeritud GitHub Actions kaudu
-- Tõlked asuvad kataloogis `translations/`
+- Repositoorium toetab 40+ keelt automaatsete GitHub Actionsi kaudu
+- Tõlked hoitakse kaustas `translations/`
 - Ärge esitage osalisi tõlkeid
 - Masintõlked ei ole aktsepteeritud
-- Tõlgitud pildid hoiustatakse kataloogis `translated_images/`
+- Tõlgitud pildid hoitakse kaustas `translated_images/`
 
 ## Testimine ja valideerimine
 
-### Enne esitamist tehtavad kontrollid
+### Enne esitust tehtavad kontrollid
 
-See hoidla kasutab valideerimiseks GitHub Actions’i. Enne PR-i esitamist:
+See repositoorium kasutab valideerimiseks GitHub Actionsi. Enne PR esitamist:
 
 1. **Kontrolli Markdown linke**:
    ```bash
-   # validate-markdown.yml töövoog kontrollib:
-   # - Katkised suhtelised teed
-   # - Puuduvad jälgimis-ID-d teedel
-   # - Puuduvad jälgimis-ID-d URL-idel
-   # - URL-id riigi kohandusega
-   # - Katkised välised URL-id
+   # The validate-markdown.yml workflow checks:
+   # - Broken relative paths
+   # - Missing tracking IDs on paths
+   # - Missing tracking IDs on URLs
+   # - URLs with country locale
+   # - Broken external URLs
    ```
 
 2. **Manuaalne testimine**:
-   - Testi Python näiteid: aktiveeri venv ja käivita skriptid
-   - Testi TypeScripti näiteid: `npm install`, `npm run build`, `npm start`
-   - Veendu, et keskkonnamuutujad on õigesti seadistatud
-   - Kontrolli API võtmete toimimist näidete juures
+   - Testi Python'i näiteid: aktiveeri venv ja käivita skriptid
+   - Testi TypeScript'i näiteid: `npm install`, `npm run build`, `npm start`
+   - Kontrolli, et keskkonnamuutujad on õigesti konfigureeritud
+   - Kontrolli, et API võtmed töötavad koodinäidetega
 
-3. **Koodi näited**:
+3. **Koodinäited**:
    - Veendu, et kogu kood töötab ilma vigadeta
-   - Testi nii Azure OpenAI kui ka OpenAI API kasutamist, kus see on võimalik
-   - Veendu, et näited töötavad seal, kus on Microsoft Foundry mudelite tugi
+   - Testi nii Azure OpenAI kui ka OpenAI API-ga, kui see on kohaldatav
+   - Kontrolli, et näited töötavad Microsoft Foundry mudelitega, kus see on toetatud
 
 ### Automaatseid teste ei ole
 
-See on hariduslik hoidla, mis keskendub juhenditele ja näidetele. Üksusteste ega integratsiooniteste ei ole. Valideerimine põhineb peamiselt:
+See on hariduslik repositoorium, mis keskendub juhenditele ja näidetele. Üksusteste või integreerimisteste ei ole. Valideerimine põhineb peamiselt:
 - Koodinäidete manuaalsel testimisel
-- GitHub Actions’i kasutamisel Markdown valideerimiseks
-- Haridusliku sisu kogukonna ülevaatel
+- GitHub Actionsil Markdowni valideerimiseks
+- Kogukonna ülevaatel haridusliku sisu osas
 
-## Pull Requesti juhised
+## Pull Request'i juhised
 
 ### Enne esitamist
 
-1. Testi koodi muudatusi nii Pythonis kui TypeScriptis, kui võimalik
-2. Käivita Markdown valideerimine (käivitatakse automaatselt PR-i korral)
-3. Veendu, et kõik Microsofti URL-id sisaldavad jälgimis-ID-sid
+1. Testi koodimuudatusi nii Python'is kui ka TypeScript'is, kui see on kohaldatav
+2. Käivita Markdown valideerimine (käivitatakse automaatselt PR-l)
+3. Veendu, et kõigil Microsofti URL-idel on jälgimise ID-d
 4. Kontrolli, et suhtelised lingid on kehtivad
-5. Veendu, et pildid on õigesti viidatud
+5. Veendu, et pilte on õigesti viidatud
 
 ### PR pealkirja formaat
 
-- Kasuta kirjeldavaid pealkirju: `[Lesson 06] Paranda Python näite kirjaviga` või `Uuenda README-d õppetunni 08 jaoks`
-- Viita vajadusel arvetele: `Fixes #123`
+- Kasuta kirjeldavaid pealkirju: `[Lesson 06] Fix Python example typo` või `Update README for lesson 08`
+- Viita probleeminumbritele, kui see on kohaldatav: `Fixes #123`
 
 ### PR kirjeldus
 
-- Selgita, mida muudeti ja miks
-- Lisa siduvad arved
-- Koodi muudatuste korral täpsusta, millised näited testiti
-- Tõlke PR-ide puhul lisa kõik failid täielikuks tõlkeks
+- Selgita, mis muutus ja miks
+- Lisa lingid seotud probleemidele
+- Koodimuudatuste korral märgi, milliseid näiteid testiti
+- Tõlkepull-requestide puhul lisa kõik failid täielikuks tõlkeks
 
-### Panusnõuded
+### Panustamise nõuded
 
 - Allkirjasta Microsoft CLA (automaatne esimesel PR-il)
-- Tee fork oma kontole enne muudatuste tegemist
-- Üks PR ühe loogilise muudatuse kohta (ära ühenda mittevastavaid parandusi)
-- Hoia PR-id fookustatud ja võimaluse korral väikesed
+- Tee fork repositooriumist oma kontole enne muudatuste tegemist
+- Üks PR ühe loogilise muudatuse kohta (ära kombineeri mitteseotud parandusi)
+- Hoia PR-id fookustatud ja väikesed võimalusel
 
-## Levinumad töövood
+## Levinumad töölõigud
 
 ### Uue koodinäite lisamine
 
-1. Liigu õige õppetüki kataloogi
-2. Loo näide alamkataloogi `python/` või `typescript/` all
-3. Järgi nimetamiskonventsiooni: `{provider}-{example-name}.{py|ts|js}`
+1. Liigu vastavasse õppetunni kausta
+2. Loo näide kaustadesse `python/` või `typescript/`
+3. Järgi nimetamise konventsiooni: `{provider}-{example-name}.{py|ts|js}`
 4. Testi tegelike API volitustega
-5. Dokumenteeri kõik uued keskkonnamuutujad õppetüki README-s
+5. Dokumenteeri kõik uued keskkonnamuutujad õppetunni README's
 
 ### Dokumentatsiooni uuendamine
 
-1. Muuda README.md faili õppetüki kataloogis
-2. Järgi Markdown juhiseid (jälgimis-ID-d, suhtelised lingid)
-3. Tõlked uuenevad GitHub Actions’iga automaatselt (ära toimetage käsitsi)
-4. Testi, et kõik lingid on kehtivad
+1. Muutke õppetunni kataloogis README.md
+2. Järgige Markdowni juhiseid (tuvastusnumbrite jälgimine, suhtelised lingid)
+3. Tõlkeid uuendatakse GitHub Actions abil (ära redigeeri käsitsi)
+4. Kontrollige, et kõik lingid oleksid kehtivad
 
 ### Töötamine Dev konteineritega
 
-1. Hoidla sisaldab `.devcontainer/devcontainer.json` faili
-2. Post-create skript paigaldab Pythoni sõltuvused automaatselt
-3. Pythonile ja Jupytrile on laiendused eelkonfigureeritud
+1. Hoidla sisaldab `.devcontainer/devcontainer.json`
+2. Post-create skript installib Python sõltuvused automaatselt
+3. Pythonile ja Jupyterile mõeldud laiendused on eelkonfigureeritud
 4. Keskkond põhineb `mcr.microsoft.com/devcontainers/universal:2.11.2`
 
-## Väljastamine ja avaldamine
+## Rakendamine ja avaldamine
 
-See on õppehoidla - siin pole väljastamise protsessi. Õppekava tarbitakse:
+See on õppematerjalide hoidla – rakendamisprotsessi ei ole. Õppetöö toimub järgmiste vahendite kaudu:
 
-1. **GitHubi hoidla**: otsepääs koodile ja dokumentatsioonile
-2. **GitHub Codespaces**: kohene arenduskeskkond eelseadistusega
-3. **Microsoft Learn**: sisu võib jõuda ametlikule õppimisplatvormile
-4. **docsify**: dokumentatsioonisait ehitatud Markdownist (vaata `docsifytopdf.js` ja `package.json`)
+1. **GitHubi hoidla**: Otsejuurdepääs koodile ja dokumentatsioonile
+2. **GitHub Codespaces**: Vahetu arenduskeskkond eelkonfigureeritud seadistusega
+3. **Microsoft Learn**: Sisu võib olla saadetud ametlikule õppeplatvormile
+4. **docsify**: Dokumentatsiooni sait, mis põhineb Markdownil (võrdle `docsifytopdf.js` ja `package.json`)
 
 ### Dokumentatsiooni saidi ehitamine
 
 ```bash
-# Genereeri PDF dokumentatsioonist (kui vajalik)
+# Generate PDF from documentation (if needed)
 npm run convert
 ```
 
-## Tõrkeotsing
+## Vigade otsimine
 
 ### Levinud probleemid
 
-**Pythoni importimisvead**:
-- Veendu, et virtuaal keskkond on aktiveeritud
+**Python importimise vead**:
+- Veendu, et virtuaalne keskkond on aktiveeritud
 - Käivita `pip install -r requirements.txt`
-- Kontrolli Pythoni versiooni 3.9+ peal
+- Kontrolli, et Python versioon on 3.9 või uuem
 
-**TypeScripti ehitusvead**:
-- Käivita `npm install` vastavas rakenduse kataloogis
-- Kontrolli, et Node.js versioon on sobiv
-- Vajadusel kustuta `node_modules` ja paigalda uuesti
+**TypeScripti ehitamise vead**:
+- Käivita `npm install` konkreetse rakenduse kataloogis
+- Kontrolli, et Node.js versioon on ühilduv
+- Kustuta `node_modules` ja vajadusel paigalda uuesti
 
-**API autentimisvead**:
-- Kontrolli, et `.env` fail on olemas ja õigesti täidetud
-- Kontrolli API võtmete kehtivust ja aegumata olekut
-- Veendu, et lõpp-punkti URL-id on sinu regiooni jaoks õiged
+**API autentimise vead**:
+- Kontrolli, et `.env` fail eksisteerib ja sisaldab õigeid väärtusi
+- Kontrolli, et API võtmed on kehtivad ega ole aegunud
+- Veendu, et lõpp-punktide URL-id on sinu piirkonna jaoks õiged
 
 **Puuduvad keskkonnamuutujad**:
-- Kopeeri `.env.copy` nimega `.env`
-- Täida kõik vajalikud väärtused aktiivse õppetüki jaoks
-- Taaskäivita rakendus peale `.env` uuendamist
+- Kopeeri `.env.copy` faili `.env`
+- Täida kõik nõutud väärtused õppetunni jaoks, millega tegeled
+- Taaskäivita rakendus pärast `.env` uuendamist
 
-## Lisavahendid
+## Lisamaterjalid
 
 - [Kursuse seadistamise juhend](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
 - [Panustamise juhised](./CONTRIBUTING.md)
 - [Käitumiskoodeks](./CODE_OF_CONDUCT.md)
 - [Turvapoliitika](./SECURITY.md)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [Täpsemate koodinäidete kogu](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [Arendatud koodinäidiste kogu](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
-## Projekti spetsiifilised märkused
+## Projekti-spetsiifilised märkused
 
-- See on **hariduslik hoidla**, mis keskendub õppimisele, mitte tootmiskoodile
-- Näited on teadlikult lihtsad ja keskenduvad kontseptsioonide õpetamisele
-- Koodikvaliteet on tasakaalus haridusliku selgusega
-- Iga õppetükk on iseseisev ja võimalik sõltumatult lõpetada
+- See on **õppehoidla**, keskendudes õppimisele, mitte tootmiskoodile
+- Näited on tahtlikult lihtsad ja mõeldud kontseptsioonide õpetamiseks
+- Koodi kvaliteet on tasakaalus õppekaare selgusega
+- Iga õppetükk on iseseisev ja saab eraldi lõpetada
 - Hoidla toetab mitut API pakkujat: Azure OpenAI, OpenAI, Microsoft Foundry mudelid ja võrguühenduseta pakkujad nagu Foundry Local ja Ollama
-- Sisu on mitmekeelne automatiseeritud tõlketöövoogudega
+- Sisu on mitmekeelne automatiseeritud tõlkevooludega
 - Aktiivne kogukond Discordis küsimuste ja toe jaoks
 
 ---
