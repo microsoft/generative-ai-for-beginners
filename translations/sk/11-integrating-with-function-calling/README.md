@@ -1,55 +1,55 @@
 # Integrácia s volaním funkcií
 
-[![Integrácia s volaním funkcií](../../../translated_images/sk/11-lesson-banner.d78860d3e1f041e2.webp)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
+[![Integrácia s volaním funkcií](../../../translated_images/sk/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-Doteraz ste sa v predchádzajúcich lekciách naučili celkom dosť. Môžeme sa však ďalej zlepšovať. Niektoré veci môžeme vyriešiť tak, aby sme získali konzistentnejší formát odpovede, čo uľahčí prácu s odpoveďou v ďalšom spracovaní. Tiež môžeme chcieť pridať údaje z iných zdrojov, aby sme našu aplikáciu ešte viac obohatili.
+Doteraz ste sa v predchádzajúcich lekciách veľa naučili. Môžeme sa však ešte zlepšiť. Niektoré veci, ktoré môžeme riešiť, sú napríklad ako dosiahnuť konzistentnejší formát odpovede, aby bolo jednoduchšie s ňou ďalej pracovať. Tiež môžeme chcieť pridať dáta z iných zdrojov, aby sme ešte viac obohatili našu aplikáciu.
 
-Vyššie spomenuté problémy sú tým, čo sa táto kapitola snaží riešiť.
+Vyššie spomenuté problémy sú tie, ktoré sa táto kapitola snaží riešiť.
 
 ## Úvod
 
 Táto lekcia pokryje:
 
-- Vysvetlenie, čo je volanie funkcií a na čo sa používa.
+- Vysvetlí čo je volanie funkcií a na čo sa používa.
 - Vytvorenie volania funkcie pomocou Azure OpenAI.
 - Ako integrovať volanie funkcie do aplikácie.
 
-## Výučbové ciele
+## Ciele učenia
 
-Na konci tejto lekcie budete schopní:
+Po skončení tejto lekcie budete schopní:
 
-- Vysvetliť účel používania volania funkcií.
-- Nastaviť volanie funkcie pomocou služby Azure OpenAI.
-- Navrhnúť efektívne volania funkcií pre prípad použitia vo vašej aplikácii.
+- Vysvetliť účel použitia volania funkcií.
+- Nastaviť volanie funkcie pomocou Azure OpenAI služby.
+- Navrhnúť efektívne volania funkcií pre použitie vo vašej aplikácii.
 
-## Scenár: Zlepšovanie nášho chatbota pomocou funkcií
+## Scenár: Vylepšenie nášho chatbotu funkciami
 
-Pre túto lekciu chceme vytvoriť funkciu pre našu vzdelávaciu startupovú platformu, ktorá umožní používateľom využiť chatbota na vyhľadávanie technických kurzov. Odporučíme kurzy, ktoré zodpovedajú ich úrovni znalostí, aktuálnej pozícii a technológii záujmu.
+Pre túto lekciu chceme vytvoriť funkciu pre naše vzdelávacie startup, ktorá umožní používateľom nájsť technické kurzy pomocou chatbota. Budeme odporúčať kurzy, ktoré zodpovedajú ich úrovni zručností, aktuálnej pozícii a záujmu o technológiu.
 
 Na dokončenie tohto scenára použijeme kombináciu:
 
 - `Azure OpenAI` na vytvorenie chatovacieho zážitku pre používateľa.
-- `Microsoft Learn Catalog API` na pomoc používateľom nájsť kurzy podľa požiadaviek.
-- `Volanie funkcií` na spracovanie dotazu používateľa a odoslanie ho do funkcie na vykonanie API požiadavky.
+- `Microsoft Learn Catalog API` na pomoc používateľom nájsť kurzy na základe požiadaviek používateľa.
+- `Function Calling` na spracovanie otázky používateľa a odoslanie jej do funkcie, ktorá vykoná API požiadavku.
 
-Na začiatok sa pozrime, prečo by sme vlastne chceli používať volanie funkcií:
+Aby sme začali, pozrime sa, prečo by sme vôbec chceli používať volanie funkcií:
 
-## Prečo volanie funkcií
+## Prečo Volanie Funkcií
 
-Pred volaním funkcií boli odpovede z LLM neštruktúrované a nekonzistentné. Vývojári museli písať zložité validačné kódy, aby zabezpečili správnu manipuláciu s každou verziou odpovede. Používatelia nemohli získať odpovede na otázky ako "Aké je aktuálne počasie v Štokholme?". Je to preto, že modely boli limitované dátami, na ktorých boli trénované.
+Pred zavedením volania funkcií boli odpovede z LLM neštruktúrované a neboli konzistentné. Vývojári museli písať zložitý validačný kód, aby vedeli spracovať každú možnú variantu odpovede. Používatelia nemohli získať odpoveď na otázky ako „Aké je aktuálne počasie v Štokholme?“. Je to preto, že modely boli obmedzené dátumom trénovania údajov.
 
-Volanie funkcií je funkcia služby Azure OpenAI, ktorá prekonáva nasledujúce obmedzenia:
+Volanie funkcií je funkcia služby Azure OpenAI, ktorá prekonáva nasledovné obmedzenia:
 
-- **Konzistentný formát odpovede**. Ak môžeme lepšie kontrolovať formát odpovede, ľahšie integrovať odpoveď do dalších systémov.
-- **Externé údaje**. Schopnosť použiť údaje z iných zdrojov aplikácie v kontexte chatu.
+- **Konzistentný formát odpovede**. Ak môžeme lepšie kontrolovať formát odpovede, môžeme ju jednoduchšie integrovať ďalej do iných systémov.
+- **Externé dáta**. Schopnosť používať dáta z iných zdrojov aplikácie v chatovacom kontexte.
 
-## Ilustrácia problému na scenári
+## Ilustrovanie problému na príklade
 
-> Odporúčame vám použiť [vložený notebook](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst), ak chcete spustiť nasledujúci scenár. Môžete si však len prečítať, pretože sa snažíme ilustrovať problém, kde funkcie môžu pomôcť vyriešiť problém.
+> Odporúčame použiť [priložený notebook](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst), ak chcete spustiť nižšie uvedený scenár. Môžete však len čítať, pretože sa snažíme ilustrovať problém, kde funkcie môžu pomôcť tento problém vyriešiť.
 
 Pozrime sa na príklad, ktorý ilustruje problém s formátom odpovede:
 
-Predpokladajme, že chceme vytvoriť databázu študentských údajov, aby sme im mohli navrhnúť správny kurz. Nižšie máme dva popisy študentov, ktoré sú veľmi podobné v údajoch, ktoré obsahujú.
+Povedzme, že chceme vytvoriť databázu údajov o študentoch, aby sme im mohli odporučiť správny kurz. Nižšie máme dva popisy študentov, ktoré sú veľmi podobné v údajoch, ktoré obsahujú.
 
 1. Vytvorte pripojenie k nášmu zdroju Azure OpenAI:
 
@@ -60,8 +60,8 @@ Predpokladajme, že chceme vytvoriť databázu študentských údajov, aby sme i
    from dotenv import load_dotenv
    load_dotenv()
 
-   # API odpovedí je poskytované z Azure OpenAI (Microsoft Foundry) v1
-   # koncového bodu, takže ukazujeme klienta OpenAI na <your-endpoint>/openai/v1/.
+   # The Responses API is served from the Azure OpenAI (Microsoft Foundry) v1
+   # endpoint, so we point the OpenAI client at <your-endpoint>/openai/v1/.
    endpoint = os.environ['AZURE_OPENAI_ENDPOINT']
    client = OpenAI(
    api_key=os.environ['AZURE_OPENAI_API_KEY'],
@@ -71,7 +71,7 @@ Predpokladajme, že chceme vytvoriť databázu študentských údajov, aby sme i
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   Nižšie je kód v Pythone na nastavenie nášho pripojenia k Azure OpenAI. Keďže používame koncový bod v1, potrebujeme len nastaviť `api_key` a `base_url` (nie je potrebné `api_version`).
+   Nižšie je Python kód na nastavenie nášho pripojenia k Azure OpenAI. Pretože používame endpoint verzie v1, potrebujeme nastaviť len `api_key` a `base_url` (nie je potrebné `api_version`).
 
 1. Vytvorenie dvoch popisov študentov pomocou premenných `student_1_description` a `student_2_description`.
 
@@ -81,9 +81,9 @@ Predpokladajme, že chceme vytvoriť databázu študentských údajov, aby sme i
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   Chceme odoslať vyššie popisy študentov do LLM, aby sme dáta vyparsovali. Tieto dáta potom môžu byť použité v našej aplikácii, odoslané do API alebo uložené do databázy.
+   Chceme odoslať vyššie uvedené popisy študentov do LLM na rozparsovanie údajov. Tieto údaje môžu byť neskôr použité v našej aplikácii a odoslané na API alebo uložené v databáze.
 
-1. Vytvorme dva identické prompt-y, v ktorých inštruujeme LLM, aké informácie nás zaujímajú:
+1. Vytvorme dva zhodné požiadavky, v ktorých inštruujeme LLM, aké informácie nás zaujímajú:
 
    ```python
    prompt1 = f'''
@@ -113,12 +113,12 @@ Predpokladajme, že chceme vytvoriť databázu študentských údajov, aby sme i
    '''
    ```
 
-   Vyššie prompt-y inštruujú LLM, aby extrahoval informácie a vrátil odpoveď v JSON formáte.
+   Vyššie uvedené požiadavky inštruujú LLM, aby vytiahol informácie a vrátil odpoveď vo formáte JSON.
 
-1. Po nastavení promptov a pripojenia k Azure OpenAI teraz odosielame prompt-y do LLM použitím `client.responses.create`. Prompt ukladáme do premennej `input` a priraďujeme rolu `user`. To má imitovať správu od používateľa pre chatbota.
+1. Po nastavení požiadaviek a pripojenia k Azure OpenAI teraz odošleme požiadavky LLM pomocou `client.responses.create`. Uložíme požiadavku do premennej `input` a priradíme rolu `user`. Toto má napodobniť správu od používateľa do chatbota.
 
    ```python
-   # odpoveď z prvého promptu
+   # response from prompt one
    openai_response1 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt1}],
@@ -126,7 +126,7 @@ Predpokladajme, že chceme vytvoriť databázu študentských údajov, aby sme i
    )
    openai_response1.output_text
 
-   # odpoveď z druhého promptu
+   # response from prompt two
    openai_response2 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt2}],
@@ -135,12 +135,12 @@ Predpokladajme, že chceme vytvoriť databázu študentských údajov, aby sme i
    openai_response2.output_text
    ```
 
-Teraz môžeme odoslať obe požiadavky do LLM a preskúmať odpoveď, ktorú dostaneme, pomocou prístupu ako `openai_response1.output_text`.
+Teraz môžeme odoslať obe požiadavky LLM a prezrieť si odpoveď, ktorú dostaneme, nájdenú takto `openai_response1.output_text`.
 
-1. Nakoniec môžeme odpoveď konvertovať do JSON formátu zavolaním `json.loads`:
+1. Nakoniec môžeme odpoveď konvertovať do formátu JSON volaním `json.loads`:
 
    ```python
-   # Načítanie odpovede ako JSON objektu
+   # Loading the response as a JSON object
    json_response1 = json.loads(openai_response1.output_text)
    json_response1
    ```
@@ -169,55 +169,55 @@ Teraz môžeme odoslať obe požiadavky do LLM a preskúmať odpoveď, ktorú do
    }
    ```
 
-   Aj keď sú prompt-y rovnaké a popisy podobné, vidíme, že hodnoty v atribúte `Grades` sú naformátované rôzne, napríklad môžeme dostať formát `3.7` alebo `3.7 GPA`.
+   Aj keď sú požiadavky rovnaké a opisy podobné, vidíme hodnoty vlastnosti `Grades` naformátované rôzne, napríklad niekedy v formáte `3.7` alebo `3.7 GPA`.
 
-   Tento výsledok je preto, že LLM spracováva neštruktúrované dáta vo forme písomného promptu a tiež neštruktúrovane vracia dáta. Potrebujeme mať štruktúrovaný formát, aby sme vedeli, čo očakávať pri ukladaní alebo používaní týchto dát.
+   Tento výsledok je spôsobený tým, že LLM berie neštruktúrované dáta vo forme napísanej požiadavky a vracia tiež neštruktúrované dáta. Potrebujeme mať štruktúrovaný formát, aby sme vedeli, čo očakávať pri ukladaní alebo používaní týchto dát.
 
-Ako teda vyriešiť problém s formátovaním? Použitím volania funkcií môžeme zabezpečiť, že dostaneme späť štruktúrované dáta. Pri volaní funkcií LLM v skutočnosti nevolá ani nespúšťa žiadne funkcie. Namiesto toho vytvoríme štruktúru, ktorú má LLM dodržiavať pri odpovediach. Táto štruktúrovaná odpoveď nám pomáha určiť, ktorú funkciu máme v aplikácii spustiť.
+Ako teda vyriešime problém s formátovaním? Použitím volania funkcií môžeme zabezpečiť, že dostaneme späť štruktúrované dáta. Pri použití volania funkcií LLM vlastne nevolá ani nespúšťa žiadne funkcie. Namiesto toho vytvoríme štruktúru, ktorú má LLM dodržiavať vo svojich odpovediach. Potom použijeme tieto štruktúrované odpovede na určenie, ktorú funkciu spustiť v našich aplikáciách.
 
-![priebeh funkcie](../../../translated_images/sk/Function-Flow.083875364af4f4bb.webp)
+![tok funkcie](../../../translated_images/sk/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-Potom môžeme vziať, čo funkcia vrátila, a odoslať to späť LLM. LLM následne odpovie v prirodzenom jazyku na dotaz používateľa.
+Následne môžeme vziať, čo vrátila funkcia, a poslať to späť do LLM. LLM potom odpovie prirodzeným jazykom na otázku používateľa.
 
-## Prípad použitia použitia volania funkcií
+## Prípady použitia volania funkcií
 
-Existuje mnoho rôznych prípadov použitia, kde volania funkcií môžu zlepšiť vašu aplikáciu, napríklad:
+Existuje mnoho rôznych prípadov použitia, kde volania funkcií môžu zlepšiť vašu aplikáciu, ako napríklad:
 
-- **Volanie externých nástrojov**. Chatboti sú výborní v poskytovaní odpovedí na otázky od používateľov. Použitím volania funkcií môžu chatboti využiť správy od používateľov na dokončenie určitých úloh. Napríklad študent môže požiadať chatbota: "Pošli e-mail môjmu inštruktorovi, že potrebujem viac pomoci s týmto predmetom". Toto môže byť volanie funkcie `send_email(to: string, body: string)`
+- **Volanie externých nástrojov**. Chatboty sú skvelé na poskytovanie odpovedí na otázky používateľov. Použitím volania funkcií môžu chatboty použiť správy od používateľov na vykonanie určitých úloh. Napríklad študent môže požiadať chatbota: „Pošli e-mail môjmu lektorovi, že potrebujem väčšiu pomoc s týmto predmetom“. Toto môže vyvolať volanie funkcie do `send_email(to: string, body: string)`.
 
-- **Tvorba API alebo databázových dopytov**. Používatelia môžu vyhľadávať informácie v prirodzenom jazyku, ktoré sa konvertujú na formátovaný dopyt alebo API požiadavku. Napríklad učiteľ môže požiadať: "Kto sú študenti, ktorí dokončili poslednú úlohu", čo môže volať funkciu nazvanú `get_completed(student_name: string, assignment: int, current_status: string)`
+- **Vytváranie API alebo databázových dotazov**. Používatelia môžu nájsť informácie pomocou prirodzeného jazyka, ktorý sa konvertuje na formátovaný dotaz alebo API požiadavku. Príkladom môže byť učiteľ, ktorý požiada: „Ktorí študenti dokončili poslednú úlohu“, čo môže vyvolať volanie funkcie `get_completed(student_name: string, assignment: int, current_status: string)`.
 
-- **Vytváranie štruktúrovaných dát**. Používatelia môžu zobrať blok textu alebo CSV a použiť LLM na extrakciu dôležitých informácií. Napríklad študent môže previesť článok z Wikipédie o mierových dohodách na vytvorenie AI flashkariet. Toto môže byť realizované použitím funkcie `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
+- **Vytváranie štruktúrovaných dát**. Používatelia môžu vziať blok textu alebo CSV a použiť LLM na extrakciu dôležitých informácií. Napríklad študent môže konvertovať článok z Wikipédie o mierových dohodách na AI flashkarty. Toto je možné urobiť pomocou funkcie nazvanej `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`.
 
-## Vytvorenie vášho prvého volania funkcie
+## Vytvorenie prvého volania funkcie
 
-Proces vytvorenia volania funkcie zahŕňa 3 hlavné kroky:
+Proces vytvárania volania funkcie zahŕňa 3 hlavné kroky:
 
 1. **Volanie** Responses API so zoznamom vašich funkcií (nástrojov) a správou používateľa.
-2. **Čítanie** odpovede modelu na vykonanie akcie, t.j. vykonanie funkcie alebo API volania.
-3. **Vykonanie** ďalšieho volania Responses API s odpoveďou z vašej funkcie, aby sme túto informáciu použili na vytvorenie odpovede pre používateľa.
+2. **Čítanie** odpovede modelu na vykonanie akcie, tj. spustenie funkcie alebo API volania.
+3. **Vykonanie** ďalšieho volania Responses API s odpoveďou z vašej funkcie na použitie týchto informácií pre vytvorenie odpovede používateľovi.
 
-![Priebeh LLM](../../../translated_images/sk/LLM-Flow.3285ed8caf4796d7.webp)
+![priebeh LLM](../../../translated_images/sk/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
-### Krok 1 - vytvorenie správ
+### Krok 1 - tvorba správ
 
-Prvým krokom je vytvoriť správu používateľa. Táto môže byť dynamicky priradená napríklad hodnotou z textového vstupu, alebo jej môžete priradiť hodnotu tu. Ak pracujete s API Responses prvýkrát, musíme definovať `role` a `content` správy.
+Prvým krokom je vytvoriť správu používateľa. Tá môže byť dynamicky priradená odobraním hodnoty z textového vstupu alebo môžete priradiť hodnotu tu. Ak je toto váš prvýkrát s Responses API, musíme definovať `role` a `content` správy.
 
-`role` môže byť `system` (vytvára pravidlá), `assistant` (model) alebo `user` (koncový používateľ). Pre volanie funkcií ju nastavíme na `user` a pridáme príklad otázky.
+`role` môže byť buď `system` (vytváranie pravidiel), `assistant` (model), alebo `user` (koncový používateľ). Pri volaní funkcií to nastavíme ako `user` s príkladom otázky.
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Priradením rôznych rolí je pre LLM jasné, či niečo hovorí systém alebo používateľ, čo pomáha budovať históriu konverzácie, na ktorú sa LLM môže odvolávať.
+Priradením odlišných rolí je pre LLM jasné, či to hovorí systém alebo používateľ, čo pomáha vytvárať históriu konverzácie, na ktorú sa LLM môže odvolávať.
 
-### Krok 2 - vytvorenie funkcií
+### Krok 2 - tvorba funkcií
 
-Ďalej definujeme funkciu a jej parametre. Použijeme tu len jednu funkciu nazvanú `search_courses`, ale môžete vytvoriť viac funkcií.
+Ďalej definujeme funkciu a parametre tej funkcie. Tu použijeme len jednu funkciu nazvanú `search_courses`, ale môžete vytvoriť viac funkcií.
 
-> **Dôležité** : Funkcie sú zahrnuté v systémovej správe pre LLM a zaberajú toky tokenov, ktoré máte dostupné.
+> **Dôležité**: Funkcie sú zahrnuté v systémovej správe do LLM a sú započítané do dostupného počtu tokenov.
 
-Nižšie vytvárame funkcie ako pole položiek. Každá položka je nástroj v plochom formáte Responses API s vlastnosťami `type`, `name`, `description` a `parameters`:
+Nižšie vytvárame funkcie ako pole položiek. Každá položka je nástroj v flat formáte Responses API s vlastnosťami `type`, `name`, `description` a `parameters`:
 
 ```python
 functions = [
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-Popíšme si detailnejšie jednotlivé časti funkcie:
+Podrobnejšie popíšme každú inštanciu funkcie:
 
-- `name` - Názov funkcie, ktorú chceme volať.
-- `description` - Popis ako funkcia funguje. Tu je dôležité byť špecifický a jasný.
-- `parameters` - Zoznam hodnôt a formát, ktoré očakávame od modelu v odpovedi. Pole parametrov obsahuje položky s nasledovnými vlastnosťami:
-  1.  `type` - Dátový typ vlastností, v ktorom budú uložené.
-  1.  `properties` - Zoznam špecifických hodnôt, ktoré model použije vo svojej odpovedi.
-      1. `name` - Kľúč je názov vlastnosti, ktorú model použije vo formátovanej odpovedi, napríklad `product`.
-      1. `type` - Dátový typ tejto vlastnosti, napríklad `string`.
-      1. `description` - Popis danej vlastnosti.
+- `name` - Meno funkcie, ktorú chceme volať.
+- `description` - Popis toho, ako funkcia funguje. Je dôležité byť konkrétny a jasný.
+- `parameters` - Zoznam hodnôt a formát, ktorý chcete, aby model vyprodukoval vo svojej odpovedi. Pole parametrov obsahuje položky s nasledujúcimi vlastnosťami:
+  1.  `type` - Typ dát, v ktorom budú vlastnosti uložené.
+  1.  `properties` - Zoznam konkrétnych hodnôt, ktoré model použije vo svojej odpovedi
+      1. `name` - Kľúč je názov vlastnosti, ktorý model použije vo svojej formátovanej odpovedi, napríklad `product`.
+      1. `type` - Typ dát tejto vlastnosti, napríklad `string`.
+      1. `description` - Popis konkrétnej vlastnosti.
 
-Je tu tiež nepovinná vlastnosť `required` - požadovaná vlastnosť pre dokončenie volania funkcie.
+Existuje tiež voliteľná vlastnosť `required` - požadovaná vlastnosť, ktorá musí byť zahrnutá, aby sa volanie funkcie dokončilo.
 
-### Krok 3 - vykonanie volania funkcie
+### Krok 3 - Volanie funkcie
 
 Po definovaní funkcie ju musíme zahrnúť do volania Responses API. Robíme to pridaním `tools` do požiadavky. V tomto prípade `tools=functions`.
 
-Je tiež možné nastaviť `tool_choice` na `auto`. Znamená to, že necháme LLM rozhodnúť, ktorá funkcia sa volá na základe správy používateľa namiesto, aby sme ju explicitne určili.
+Je tu tiež možnosť nastaviť `tool_choice` na `auto`. Znamená to, že necháme LLM rozhodnúť, ktorá funkcia sa má volať na základe správy používateľa, namiesto toho, aby sme to priradili my.
 
-Nižšie je kód, kde voláme `client.responses.create`, všimnite si, že nastavujeme `tools=functions` a `tool_choice="auto"`, čím dávame LLM možnosť rozhodnúť, kedy volať funkcie, ktoré mu poskytneme:
+Nižšie je kód, kde voláme `client.responses.create`, všimnite si, ako nastavujeme `tools=functions` a `tool_choice="auto"` a tak dávame LLM možnosť rozhodnúť, kedy volať funkcie, ktoré mu poskytujeme:
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-Odpoveď teraz obsahuje položku `function_call` v `response.output`, ktorá vyzerá nasledovne:
+Odpoveď teraz obsahuje položku `function_call` v `response.output` vyzerajúcu takto:
 
 ```json
 {
@@ -291,34 +291,34 @@ Odpoveď teraz obsahuje položku `function_call` v `response.output`, ktorá vyz
 }
 ```
 
-Tu vidíme, ako bola funkcia `search_courses` volaná a s akými argumentmi, ktoré sú uvedené vo vlastnosti `arguments` v JSON odpovedi.
+Tu vidíme, ako bola volaná funkcia `search_courses` a s akými argumentmi, uvedenými v vlastnosti `arguments` v JSON odpovedi.
 
-Záver je, že LLM dokázal nájsť dáta na zaplnenie argumentov funkcie, pretože ich extrahoval z hodnoty, ktorá bola poskytnutá parametru `input` v volaní Responses API. Nižšie je pripomienka hodnoty `messages`:
+Záver je, že LLM dokázalo nájsť dáta, ktoré zodpovedajú argumentom funkcie, keď ich extrahovalo z hodnoty poskytnutej parametru `input` v volaní Responses API. Nižšie je pripomienka hodnoty `messages`:
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Ako vidíte, `student`, `Azure` a `beginner` boli extrahované zo `messages` a nastavené ako vstup do funkcie. Používanie funkcií týmto spôsobom je skvelý spôsob, ako extrahovať informácie z promptu, ale aj ako poskytnúť štruktúru LLM a mať znovupoužiteľnú funkcionalitu.
+Ako vidíte, `student`, `Azure` a `beginner` bolo extrahované z `messages` a nastavené ako vstup pre funkciu. Použitie funkcií týmto spôsobom je skvelý spôsob, ako extrahovať informácie z požiadavky, ale aj poskytnúť LLM štruktúru a mať opakovateľnú funkcionalitu.
 
-Teraz sa pozrime, ako môžeme toto použiť v našej aplikácii.
+Ďalej musíme vidieť, ako to môžeme použiť v našej aplikácii.
 
 ## Integrácia volaní funkcií do aplikácie
 
-Po otestovaní formátovanej odpovede z LLM môžeme túto integrovať do aplikácie.
+Po otestovaní formátovanej odpovede z LLM ju teraz môžeme integrovať do aplikácie.
 
 ### Riadenie toku
 
-Pre integráciu do našej aplikácie urobme nasledovné kroky:
+Na integráciu do našej aplikácie vykonáme nasledovné kroky:
 
-1. Najprv spravme volanie na OpenAI služby a extrahujme položky volania funkcie z odpovede `output`.
+1. Najskôr vykonáme volanie na OpenAI služby a extrahujeme položky volaní funkcií z odpovede `output`.
 
    ```python
    response_items = response.output
    tool_calls = [item for item in response_items if item.type == "function_call"]
    ```
 
-1. Teraz definujeme funkciu, ktorá zavolá Microsoft Learn API na získanie zoznamu kurzov:
+1. Teraz definujeme funkciu, ktorá bude volať Microsoft Learn API, aby získala zoznam kurzov:
 
    ```python
    import requests
@@ -340,21 +340,21 @@ Pre integráciu do našej aplikácie urobme nasledovné kroky:
      return str(results)
    ```
 
-   Všimnite si, že teraz vytvárame skutočnú Python funkciu mapujúcu sa na názvy funkcií definované v premennej `functions`. Tiež vykonávame skutočné externé API volania, aby sme získali potrebné dáta. V tomto prípade sa dopytujeme Microsoft Learn API na vyhľadávanie vzdelávacích modulov.
+   Všimnite si, že teraz vytvárame reálnu Python funkciu, ktorá mapuje mená funkcií predstavené v premennej `functions`. Tiež vykonávame reálne externé API volania na získanie dát, ktoré potrebujeme. V tomto prípade voláme Microsoft Learn API na vyhľadávanie trénovacích modulov.
 
-Dobre, vytvorili sme premennú `functions` a zodpovedajúcu Python funkciu, ako teda oznámime LLM, ako tieto dve spojiť, aby sa naša Python funkcia volala?
+Dobre, vytvorili sme premenné `functions` a zodpovedajúcu Python funkciu, ako teda LLM poviem, ako tieto dve prepojiť tak, aby bola zavolaná naša Python funkcia?
 
-1. Aby sme zistili, či potrebujeme zavolať Python funkciu, musíme prezrieť odpoveď LLM a overiť, či obsahuje položku `function_call`, a zavolať uvedenú funkciu. Nižšie je ukážka, ako túto kontrolu vykonať:
+1. Aby sme vedeli, či máme volať Python funkciu, musíme sa pozrieť do odpovede LLM a skontrolovať, či obsahuje položku `function_call`, a zavolať danú funkciu. Tu je, ako vykonať túto kontrolu:
 
    ```python
-   # Skontrolujte, či model chce zavolať funkciu
+   # Check if the model wants to call a function
    if tool_calls:
     for tool_call in tool_calls:
      print("Recommended Function call:")
      print(tool_call.name)
      print()
 
-     # Zavolajte funkciu.
+     # Call the function.
      function_name = tool_call.name
 
      available_functions = {
@@ -369,10 +369,10 @@ Dobre, vytvorili sme premennú `functions` a zodpovedajúcu Python funkciu, ako 
      print(function_response)
      print(type(function_response))
 
-     # Pridajte volanie funkcie a jeho výsledok späť do konverzácie.
-     # Položka function_call modelu musí byť pridaná pred jeho výstup.
-     messages.append(tool_call)  # položka function_call asistenta
-     messages.append( # výsledok funkcie
+     # Add the function call and its result back to the conversation.
+     # The model's function_call item must be appended before its output.
+     messages.append(tool_call)  # the assistant's function_call item
+     messages.append( # the function result
          {
              "type": "function_call_output",
              "call_id": tool_call.call_id,
@@ -381,7 +381,7 @@ Dobre, vytvorili sme premennú `functions` a zodpovedajúcu Python funkciu, ako 
      )
    ```
 
-   Tieto tri riadky zabezpečia extrakciu názvu funkcie, argumentov a vykonanie volania:
+   Tieto tri riadky zabezpečia extrakciu mena funkcie, argumentov a vykonanie volania:
 
    ```python
    function_to_call = available_functions[function_name]
@@ -390,7 +390,7 @@ Dobre, vytvorili sme premennú `functions` a zodpovedajúcu Python funkciu, ako 
    function_response = function_to_call(**function_args)
    ```
 
-   Nižšie je výstup spustenia nášho kódu:
+   Nižšie je výstup po spustení nášho kódu:
 
    **Výstup**
 
@@ -411,7 +411,7 @@ Dobre, vytvorili sme premennú `functions` a zodpovedajúcu Python funkciu, ako 
    <class 'str'>
    ```
 
-1. Teraz odosielame aktualizovanú správu `messages` do LLM, aby sme mohli dostať odpoveď v prirodzenom jazyku namiesto API JSON formátu.
+1. Teraz odošleme aktualizovanú správu, `messages`, do LLM, aby sme dostali odpoveď v prirodzenom jazyku namiesto API JSON formátovanej odpovede.
 
    ```python
    print("Messages in next request:")
@@ -423,9 +423,8 @@ Dobre, vytvorili sme premennú `functions` a zodpovedajúcu Python funkciu, ako 
       model=deployment,
       tool_choice="auto",
       tools=functions,
-      temperature=0,
       store=False,
-         )  # získať novú odpoveď od modelu, kde môže vidieť odpoveď funkcie
+         )  # get a new response from the model where it can see the function response
 
 
    print(second_response.output_text)
@@ -445,22 +444,21 @@ Dobre, vytvorili sme premennú `functions` a zodpovedajúcu Python funkciu, ako 
    You can click on the links to access the courses.
    ```
 
-## Zadanie
+## Úloha
 
-Ak chcete pokračovať v učení Azure OpenAI funkcií volania, môžete vytvoriť:
+Na pokračovanie v učení o Azure OpenAI Function Calling môžete vytvoriť:
 
 - Viac parametrov funkcie, ktoré môžu pomôcť študentom nájsť viac kurzov.
+- Vytvoriť ďalší volanie funkcie, ktoré od študenta vyžaduje viac informácií, napríklad ich materinský jazyk
+- Pridať spracovanie chýb, keď volanie funkcie a/alebo volanie API nevrátia žiadne vhodné kurzy
 
-- Vytvorte ďalší volanie funkcie, ktoré od používateľa získa viac informácií, napríklad jeho materinský jazyk
-- Vytvorte spracovanie chýb, keď volanie funkcie a/alebo volanie API nevráti žiadne vhodné kurzy
-
-Tip: Postupujte podľa stránky [Learn API reference documentation](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst), kde uvidíte, ako a kde sú tieto údaje dostupné.
+Nápoveda: Sledujte stránku [Learn API reference documentation](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst), aby ste videli, ako a kde sú tieto dáta dostupné.
 
 ## Skvelá práca! Pokračujte v ceste
 
-Po dokončení tejto lekcie si pozrite našu [kolekciu Generative AI Learning](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), aby ste naďalej rozširovali svoje znalosti o generatívnej umelej inteligencii!
+Po dokončení tejto lekcie si prezrite náš [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), aby ste pokračovali vo zvyšovaní svojich znalostí o generatívnej umelej inteligencii!
 
-Prejdite na lekciu 12, kde sa pozrieme na to, ako [navrhnúť UX pre AI aplikácie](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Prejdite na Lekciu 12, kde sa pozrieme na to, ako [navrhovať UX pre AI aplikácie](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

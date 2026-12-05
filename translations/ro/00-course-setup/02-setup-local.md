@@ -1,24 +1,27 @@
 # Configurare locală 🖥️
 
-**Folosește acest ghid dacă preferi să rulezi totul pe propriul laptop.**   
-Ai două opțiuni: **(A) Python nativ + virtual-env** sau **(B) Container VS Code Dev cu Docker**.  
-Alege ce ți se pare mai ușor—ambele duc la aceleași lecții.
+**Folosește acest ghid dacă preferi să rulezi totul pe laptopul tău.**  
+Ai două opțiuni: **(A) Python nativ + virtual-env** sau **(B) VS Code Dev Container cu Docker**.  
+Alege ce ți se pare mai ușor — ambele duc la aceleași lecții.
 
 ## 1.  Cerințe preliminare
 
-| Unealtă            | Versiune / Observații                                                              |
-|--------------------|--------------------------------------------------------------------------------------|
-| **Python**         | 3.10 + (descarcă de la <https://python.org>)                                        |
-| **Git**            | Ultima versiune (vine cu Xcode / Git pentru Windows / manager pachete Linux)         |
-| **VS Code**        | Opcțional, dar recomandat <https://code.visualstudio.com>                           |
-| **Docker Desktop** | *Doar* pentru Opțiunea B. Instalare gratuită: <https://docs.docker.com/desktop/>    |
+| Unealtă            | Versiune / Note                                                                       |
+|--------------------|-------------------------------------------------------------------------------------|
+| **Python**         | 3.10 + (obține-l de la <https://python.org>)                                   |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) pentru mostrele TypeScript din lecțiile 6-9 și 11 |
+| **Git**            | Ultima versiune (vine cu Xcode / Git pentru Windows / manager pachete Linux)        |
+| **VS Code**        | Opțional, dar recomandat <https://code.visualstudio.com>                                  |
+| **Docker Desktop** | *Numai* pentru Opțiunea B. Instalare gratuită: <https://docs.docker.com/desktop/>            |
 
 > 💡 **Sfat** – Verifică uneltele în terminal:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
+Pentru mostrele TypeScript, verifică `node --version` înainte de a instala dependențele. În fiecare director al mostrei, rulează `npm ci`, `npm run build` și `npm start`. Păstrează compilatorul TypeScript 5 inclus: mostrele folosesc `ts-node`, care necesită o API de compilator pe care TypeScript 7 nu o oferă.
+
 ## 2.  Opțiunea A – Python nativ (cel mai rapid)
 
-### Pasul 1  Clonează acest repository
+### Pasul 1  Clonează acest repo
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
@@ -28,12 +31,12 @@ cd generative-ai-for-beginners
 ### Pasul 2 Creează și activează un mediu virtual
 
 ```bash
-python -m venv .venv          # fă unul
+python -m venv .venv          # make one
 source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ Promptul ar trebui acum să înceapă cu (.venv)—asta înseamnă că ești în mediul virtual.
+✅ Promptul ar trebui acum să înceapă cu (.venv) — asta înseamnă că ești în mediu.
 
 ### Pasul 3 Instalează dependențele
 
@@ -41,39 +44,39 @@ source .venv/bin/activate     # macOS / Linux
 pip install -r requirements.txt
 ```
 
-Sari la Secțiunea 3 despre [Cheile API](#3-adaugă-cheile-api)
+Sari la Secțiunea 3 despre [Chei API](#3-add-your-api-keys)
 
-## 2. Opțiunea B – Container VS Code Dev (Docker)
+## 2. Opțiunea B – VS Code Dev Container (Docker)
 
-Am configurat acest repository și curs cu un [container de dezvoltare](https://containers.dev?WT.mc_id=academic-105485-koreyst) care are un runtime universal ce poate susține dezvoltare Python3, .NET, Node.js și Java. Configurația aferentă este definită în fișierul `devcontainer.json`, localizat în folderul `.devcontainer/` din rădăcina acestui repository.
+Am configurat acest depozit și curs cu un [container de dezvoltare](https://containers.dev?WT.mc_id=academic-105485-koreyst) care are un runtime Universal ce poate suporta dezvoltarea Python3, .NET, Node.js și Java. Configurația asociată este definită în fișierul `devcontainer.json` aflat în dosarul `.devcontainer/` din rădăcina acestui depozit.
 
 >**De ce să alegi asta?**
->Mediu identic cu Codespaces; fără derapaje de dependențe.
+>Mediu identic cu Codespaces; fără devieri în dependențe.
 
 ### Pasul 0 Instalează suplimentele
 
 Docker Desktop – confirmă că ```docker --version``` funcționează.
 Extensia VS Code Remote – Containers (ID: ms-vscode-remote.remote-containers).
 
-### Pasul 1 Deschide repository-ul în VS Code
+### Pasul 1 Deschide repo-ul în VS Code
 
 File ▸ Open Folder…  → generative-ai-for-beginners
 
-VS Code detectează `.devcontainer/` și afișează un prompt.
+VS Code detectează .devcontainer/ și afișează un prompt.
 
 ### Pasul 2 Redeschide în container
 
-Apasă “Reopen in Container”. Docker construiește imaginea (≈ 3 min prima dată).
-Când apare promptul în terminal, ești în container.
+Apasă „Reopen in Container”. Docker construiește imaginea (≈ 3 min la prima rulare).
+Când apare promptul terminalului, ești în container.
 
 ## 2.  Opțiunea C – Miniconda
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) este un instalator ușor pentru instalarea [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python și câteva pachete.
-Conda este un manager de pachete, care face ușoară configurarea și schimbarea între diferite [medii virtuale](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) și pachete Python. Este util și pentru instalarea pachetelor care nu sunt disponibile prin `pip`.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) este un instalator ușor pentru a instala [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python, precum și câteva pachete.
+Conda este un manager de pachete care face ușoară configurarea și schimbarea între diferite [**medii virtuale**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) și pachete Python. De asemenea, este util pentru instalarea pachetelor care nu sunt disponibile prin `pip`.
 
 ### Pasul 0  Instalează Miniconda
 
-Urmează [ghidul de instalare MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) pentru a-l configura.
+Urmează [ghidul de instalare MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) pentru a îl configura.
 
 ```bash
 conda --version
@@ -81,7 +84,7 @@ conda --version
 
 ### Pasul 1 Creează un mediu virtual
 
-Creează un fișier nou pentru mediu (*environment.yml*). Dacă folosești Codespaces, crează-l în directorul `.devcontainer`, adică `.devcontainer/environment.yml`.
+Creează un fișier de mediu nou (*environment.yml*). Dacă urmezi folosind Codespaces, creează-l în directorul `.devcontainer`, adică `.devcontainer/environment.yml`.
 
 ### Pasul 2  Completează fișierul de mediu
 
@@ -102,16 +105,16 @@ dependencies:
 
 ```
 
-### Pasul 3 Creează-ți mediul Conda
+### Pasul 3 Creează mediul Conda
 
-Rulează comenzile de mai jos în linia de comandă/terminal
+Rulează comenzile de mai jos în linia de comandă/terminalul tău
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # Sub-calea .devcontainer se aplică doar pentru configurațiile Codespace
+conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
 conda activate ai4beg
 ```
 
-Consultă [ghidul pentru mediile Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) dacă întâmpini probleme.
+Consultă [ghidul mediilor Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) dacă întâmpini probleme.
 
 ## 2  Opțiunea D – Jupyter clasic / Jupyter Lab (în browser)
 
@@ -132,92 +135,92 @@ sau
 jupyterhub
 ```
 
-Aceasta va porni o instanță Jupyter și URL-ul pentru accesare va fi afișat în fereastra terminalului.
+Aceasta va porni o instanță Jupyter iar URL-ul de acces va fi afișat în fereastra liniei de comandă.
 
-Odată ce accesezi URL-ul, ar trebui să vezi planul cursului și să poți naviga către orice fișier `*.ipynb`. De exemplu, `08-building-search-applications/python/oai-solution.ipynb`.
+Odată ce accesezi URL-ul, ar trebui să vezi cuprinsul cursului și să poți naviga către orice fișier `*.ipynb`. De exemplu, `08-building-search-applications/python/oai-solution.ipynb`.
 
 ## 3. Adaugă Cheile API
 
-Păstrarea cheilor API în siguranță este importantă atunci când construiești orice tip de aplicație. Recomandăm să nu stochezi niciodată chei API direct în cod. Comițând aceste detalii într-un repository public poate duce la probleme de securitate și chiar costuri nedorite dacă sunt folosite de o persoană rău intenționată.
-Iată un ghid pas cu pas pentru a crea un fișier `.env` pentru Python și a adăuga acreditările tale Microsoft Foundry Models:
+Păstrarea cheilor API în siguranță este importantă când construiești orice fel de aplicație. Recomandăm să nu stochezi cheile API direct în codul tău. Încadrarea acestor detalii într-un depozit public poate cauza probleme de securitate și chiar costuri nedorite dacă sunt folosite de o persoană rău intenționată.
+Iată un ghid pas cu pas despre cum să creezi un fișier `.env` pentru Python și să adaugi datele tale de conectare Microsoft Foundry Models:
 
-> **Notă:** Modelele GitHub (și variabila `GITHUB_TOKEN`) se vor retrage la sfârșitul lunii iulie 2026. Acest ghid folosește [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) în schimb. Preferi să lucrezi complet offline? Vezi [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Notă:** Acest ghid folosește [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [Lecția 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) necesită Python 3.11+ și folosește autentificare Microsoft Entra ID în loc de chei API; urmează configurarea locală a lecției. Preferi să lucrezi complet offline? Vezi [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **Navighează la Directorul Proiectului**: Deschide terminalul sau command prompt și navighează în directorul rădăcină al proiectului unde vrei să creezi fișierul `.env`.
+1. **Navighează la directorul proiectului**: Deschide terminalul sau promptul de comandă și navighează la directorul rădăcină al proiectului unde dorești să creezi fișierul `.env`.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **Creează fișierul `.env`**: Folosește editorul tău preferat pentru a crea un fișier nou numit `.env`. Dacă folosești linia de comandă, poți folosi `touch` (pe sisteme Unix) sau `echo` (pe Windows):
+2. **Creează fișierul `.env`**: Folosește editorul tău preferat pentru a crea un fișier nou numit `.env`. Dacă folosești linia de comandă, poți folosi `touch` (pe sisteme bazate pe Unix) sau `echo` (pe Windows):
 
-   Pe sisteme Unix:
+   Sisteme bazate pe Unix:
 
    ```bash
    touch .env
    ```
 
-   Pe Windows:
+   Windows:
 
    ```cmd
    echo . > .env
    ```
 
-3. **Editează fișierul `.env`**: Deschide fișierul `.env` într-un editor de text (de exemplu, VS Code, Notepad++, sau alt editor). Adaugă următoarele linii în fișier, înlocuind valorile cu endpoint-ul și cheia API reale Microsoft Foundry ale proiectului tău:
+3. **Editează fișierul `.env`**: Deschide fișierul `.env` într-un editor de text (de ex. VS Code, Notepad++, sau orice alt editor). Adaugă următoarele linii în fișier, înlocuind locurile rezervate cu endpoint-ul tău Microsoft Foundry și cheia API reală:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
 4. **Salvează fișierul**: Salvează modificările și închide editorul de text.
 
-5. **Instalează `python-dotenv`**: Dacă nu ai făcut-o deja, trebuie să instalezi pachetul `python-dotenv` pentru a încărca variabilele de mediu din fișierul `.env` în aplicația ta Python. Poți instala folosind `pip`:
+5. **Instalează `python-dotenv`**: Dacă nu ai făcut-o deja, va trebui să instalezi pachetul `python-dotenv` pentru a încărca variabilele de mediu din fișierul `.env` în aplicația ta Python. Îl poți instala folosind `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Încarcă variabilele de mediu în scriptul Python**: În scriptul tău Python, folosește pachetul `python-dotenv` pentru a încărca variabilele de mediu din fișierul `.env`:
+6. **Încarcă variabilele de mediu în scriptul tău Python**: În scriptul Python, folosește pachetul `python-dotenv` pentru a încărca variabilele de mediu din fișierul `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Încarcă variabilele de mediu din fișierul .env
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Accesează variabilele Microsoft Foundry Models
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-Gata! Ai creat cu succes un fișier `.env`, ai adăugat acreditările Microsoft Foundry Models și le-ai încărcat în aplicația ta Python.
+Gata! Ai creat cu succes fișierul `.env`, ai adăugat datele Microsoft Foundry Models și le-ai încărcat în aplicația ta Python.
 
-🔐 Nu comite niciodată `.env`—este deja în `.gitignore`.
-Instrucțiunile complete ale furnizorului sunt în [`providers.md`](03-providers.md).
+🔐 Nu face commit la .env — este deja în .gitignore.
+Instrucțiunile complete ale furnizorului sunt disponibile în [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. Ce urmează?
 
-| Vreau să…          | Merg la…                                                               |
-|---------------------|-------------------------------------------------------------------------|
-| Încep Lecția 1     | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| Configurare Furnizor LLM | [`providers.md`](03-providers.md)                                       |
-| Cunoaște alți cursanți | [Alătură-te Discord-ului nostru](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Vreau să…            | Merg la…                                                      |
+|---------------------|----------------------------------------------------------------|
+| Să încep Lecția 1   | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)                   |
+| Să configurez un furnizor LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)              |
+| Să cunosc alți cursanți | [Alătură-te Discord-ului nostru](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)    |
 
 ## 5. Depanare
 
-| Simptom                                  | Soluție                                                          |
-|------------------------------------------|-----------------------------------------------------------------|
-| `python not found`                       | Adaugă Python în PATH sau redeschide terminalul după instalare  |
-| `pip` nu poate construi roți (Windows) | `pip install --upgrade pip setuptools wheel` apoi încearcă din nou.|
-| `ModuleNotFoundError: dotenv`            | Rulează `pip install -r requirements.txt` (mediul nu a fost instalat).|
-| Docker build eșuează *No space left*   | Docker Desktop ▸ *Settings* ▸ *Resources* → mărește spațiul disk.|
-| VS Code tot cere să redeschizi           | S-ar putea să ai active ambele Opțiuni; alege doar una (venv **sau** container)|
-| Erori OpenAI 401 / 429                   | Verifică valoarea `OPENAI_API_KEY` / limitele de rată a cererilor.|
-| Erori folosind Conda                     | Instalează librăriile Microsoft AI folosind `conda install -c microsoft azure-ai-ml`|
+| Simptom                                       | Soluție                                                          |
+|-----------------------------------------------|-----------------------------------------------------------------|
+| `python not found`                            | Adaugă Python în PATH sau redeschide terminalul după instalare  |
+| `pip` nu poate construi wheels (Windows) | Instalează `pip install --upgrade pip setuptools wheel` apoi încearcă din nou.            |
+| `ModuleNotFoundError: dotenv`                             | Rulează `pip install -r requirements.txt` (mediul nu a fost instalat).         |
+| Docker build eșuează *No space left*          | Docker Desktop ▸ *Settings* ▸ *Resources* → mărește spațiul pe disc. |
+| VS Code continuă să ceară redeschiderea         | Poate ai ambele opțiuni active; alege una (venv **sau** container)|
+| Erori OpenAI 401 / 429                         | Verifică valoarea `OPENAI_API_KEY` / limitele de rate ale cererilor.|
+| Erori folosind Conda                            | Instalează librăriile Microsoft AI folosind `conda install -c microsoft azure-ai-ml`  |
 
 ---
 

@@ -1,10 +1,10 @@
 # Explorarea și compararea diferitelor LLM-uri
 
-[![Explorarea și compararea diferitelor LLM-uri](../../../translated_images/ro/02-lesson-banner.ef94c84979f97f60.webp)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
+[![Explorarea și compararea diferitelor LLM-uri](../../../translated_images/ro/02-lesson-banner.ef94c84979f97f60.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
 
 > _Faceți clic pe imaginea de mai sus pentru a viziona videoclipul acestei lecții_
 
-În lecția precedentă, am văzut cum Generative AI schimbă peisajul tehnologic, cum funcționează Modelele Mari de Limbaj (LLM-uri) și cum o afacere — precum startup-ul nostru — le poate aplica cazurilor sale de utilizare pentru a crește! În acest capitol ne propunem să comparăm și să diferențiem diferitele tipuri de modele mari de limbaj (LLM-uri) pentru a înțelege avantajele și dezavantajele lor.
+În lecția anterioară, am văzut cum AI Generativ schimbă peisajul tehnologic, cum funcționează Modelele Mari de Limbaj (LLM-uri) și cum o afacere - precum startup-ul nostru - le poate aplica în cazurile lor de utilizare și poate crește! În acest capitol, ne propunem să comparăm și să contrastăm diferite tipuri de modele mari de limbaj (LLM-uri) pentru a înțelege avantajele și dezavantajele acestora.
 
 Pasul următor în călătoria startup-ului nostru este explorarea peisajului actual al LLM-urilor și înțelegerea celor potrivite pentru cazul nostru de utilizare.
 
@@ -12,196 +12,195 @@ Pasul următor în călătoria startup-ului nostru este explorarea peisajului ac
 
 Această lecție va acoperi:
 
-- Diferitele tipuri de LLM-uri în peisajul actual.
-- Testarea, iterarea și compararea diferitelor modele pentru cazul dvs. de utilizare în Azure.
+- Diferite tipuri de LLM-uri în peisajul actual.
+- Testarea, iterarea și compararea diferitelor modele pentru cazul dumneavoastră de utilizare în Azure.
 - Cum să implementați un LLM.
 
 ## Obiective de învățare
 
-După finalizarea acestei lecții, veți putea:
+După finalizarea acestei lecții, veți putea să:
 
-- Selecta modelul potrivit pentru cazul dvs. de utilizare.
-- Înțelege cum să testați, iterati și să îmbunătățiți performanța modelului.
-- Să știți cum implementează modelele afacerile.
+- Selectați modelul potrivit pentru cazul dumneavoastră de utilizare.
+- Înțelegeți cum să testați, să iterați și să îmbunătățiți performanța modelului.
+- Cunoașteți modul în care afacerile implementează modele.
 
 ## Înțelegerea diferitelor tipuri de LLM-uri
 
-LLM-urile pot avea multiple categorii bazate pe arhitectura lor, datele de instruire și cazul de utilizare. Înțelegerea acestor diferențe ne va ajuta startup-ul să selecteze modelul potrivit pentru scenariu și să înțeleagă cum să testeze, să itereze și să îmbunătățească performanța.
+LLM-urile pot avea multiple clasificări bazate pe arhitectura lor, datele de antrenament și cazul de utilizare. Înțelegerea acestor diferențe va ajuta startup-ul nostru să selecteze modelul potrivit pentru scenariu și să înțeleagă cum să testeze, să itereze și să îmbunătățească performanța.
 
-Există multe tipuri diferite de modele LLM, alegerea modelului depinde de scopul pentru care doriți să le folosiți, datele dumneavoastră, cât sunteți dispus să plătiți și altele.
+Există multe tipuri diferite de modele LLM, alegerea modelului depinde de scopul pentru care le folosiți, datele dumneavoastră, cât sunteți dispus să plătiți și altele.
 
-În funcție de faptul dacă doriți să folosiți modelele pentru text, audio, video, generare de imagini și așa mai departe, ați putea opta pentru un tip diferit de model.
+În funcție de dacă intenționați să folosiți modelele pentru text, audio, video, generare de imagini și așa mai departe, s-ar putea să optați pentru un tip diferit de model.
 
-- **Recunoaștere audio și vorbire**. Modelele de tip Whisper sunt încă utile ca modele generaliste de recunoaștere a vorbirii, dar opțiunile de producție includ acum modele noi de vorbire în text, cum ar fi `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, și variante de diarizare. Evaluați acoperirea limbilor, diarizarea, suportul în timp real, latența și costul pentru scenariul dvs. Aflați mai multe în [documentația OpenAI pentru speech-to-text](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst).
+- **Recunoaștere audio și vocală**. Modelele de tip Whisper sunt încă utile ca modele generale pentru recunoașterea vocală, dar opțiunile pentru producție includ acum și modele mai noi de speech-to-text precum `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` și variante de diarizare. Evaluați acoperirea limbilor, diarizarea, suportul în timp real, latența și costul pentru scenariul dumneavoastră. Aflați mai multe în [documentația OpenAI speech-to-text](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst).
 
-- **Generare de imagini**. DALL-E și Midjourney sunt opțiuni cunoscute pentru generarea imaginilor, dar actualele API-uri OpenAI pentru imagini se concentrează pe modelele GPT Image precum `gpt-image-2`, în timp ce Stable Diffusion, Imagen, Flux și alte familii de modele sunt de asemenea opțiuni comune. Comparați aderarea la prompt, suportul pentru editare, controlul stilului, cerințele de siguranță și licențiere. Aflați mai multe în [ghidul OpenAI pentru generarea imaginilor](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) și în Capitolul 9 al acestui curriculum.
+- **Generare de imagini**. DALL-E și Midjourney sunt opțiuni bine cunoscute pentru generarea de imagini, dar actualele API-uri OpenAI pentru imagini se concentrează pe modelele GPT Image precum `gpt-image-2`, în timp ce Stable Diffusion, Imagen, Flux și alte familii de modele sunt de asemenea alegeri comune. Comparați respectarea promptului, suportul pentru editare, controlul stilului, cerințele de siguranță și licențiere. Aflați mai multe în [ghidul de generare de imagini OpenAI](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) și în Capitolul 9 al acestui curriculum.
 
-- **Generare de text**. Modelele de text acum acoperă modele frontieră, modele de raționament, modele mai mici cu latență redusă și modele open-weight. Exemple actuale includ modelele OpenAI GPT-5.x, modelele Anthropic Claude 4.x, modelele Google Gemini 3.x, modelele Meta Llama 4 și modelele Mistral. Nu alegeți doar după data lansării sau preț; comparați calitatea sarcinii, latența, fereastra de context, folosirea instrumentelor, comportamentul de siguranță, disponibilitatea regională și costul total. [Catalogul de modele Microsoft Foundry](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) este un loc bun pentru a compara modelele disponibile pe Azure.
+- **Generare de text**. Modelele de text acoperă acum modele de frontieră, modele de raționament, modele mai mici cu latență joasă și modele cu greutate deschisă. Exemple actuale includ modelele OpenAI GPT-5.x, modelele Anthropic Claude 4.x, modelele Google Gemini 3.x, modelele Meta Llama 4 și modelele Mistral. Nu alegeți doar după data lansării sau preț; comparați calitatea sarcinii, latența, fereastra de context, utilizarea instrumentelor, comportamentul de siguranță, disponibilitatea regională și costul total. Catalogul de modele [Microsoft Foundry](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) este un loc bun pentru a compara modelele disponibile pe Azure.
 
-- **Multi-modalitate**. Multe modele actuale pot procesa mai mult decât text. Unele acceptă inputuri de imagine, audio sau video; unele pot apela instrumente; iar modelele specializate pot genera imagini, audio sau video. De exemplu, modelele OpenAI actuale suportă inputuri text și imagine, modelele Gemini pot suporta texte, cod, imagine, audio și video în funcție de variantă, iar Llama 4 Scout și Maverick sunt modele open-weight nativ multimodale. Verificați întotdeauna fiecare fișă a modelului pentru modalitățile de input și output suportate înainte de a construi un flux de lucru în jurul lui.
+- **Multi-modalitate**. Multe modele actuale pot procesa mai mult decât text. Unele acceptă intrări de tip imagine, audio sau video; unele pot apela instrumente; și modele specializate pot genera imagini, audio sau video. De exemplu, modelele curente OpenAI suportă intrări text și imagine, modelele Gemini pot suporta text, cod, imagine, audio și video în funcție de variantă, iar Llama 4 Scout și Maverick sunt modele native multimodale cu greutate deschisă. Verificați întotdeauna fiecare carte de model pentru modalitățile de intrare și ieșire suportate înainte de a construi un flux de lucru în jurul lor.
 
-Selectarea unui model înseamnă că aveți anumite capabilități de bază, care însă s-ar putea să nu fie suficiente. Adesea aveți date specifice companiei pe care trebuie să le comunicați cumva LLM-ului. Există câteva opțiuni diferite pentru a aborda aceasta, despre care vom discuta în secțiunile următoare.
+Selectarea unui model înseamnă că obțineți unele capabilități de bază, care s-ar putea să nu fie însă suficiente. De multe ori aveți date specifice companiei pe care trebuie într-un fel să le comunicați LLM-ului. Există câteva opțiuni diferite pentru abordarea asta, despre care vom vorbi în secțiunile următoare.
 
 ### Modele fundamentale versus LLM-uri
 
-Termenul de Model Fundamental a fost [inventat de cercetătorii de la Stanford](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) și definit ca un model AI care respectă anumite criterii, cum ar fi:
+Termenul Model Fundamental a fost [introdus de cercetătorii Stanford](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) și definit ca un model AI care respectă anumite criterii, precum:
 
-- **Sunt antrenate folosind învățare nesupravegheată sau învățare auto-supervizată**, ceea ce înseamnă că sunt antrenate pe date multimodale neetichetate și nu necesită etichetare umană a datelor pentru procesul de instruire.
+- **Sunt antrenate folosind învățare nesupravegheată sau învățare auto-supervizată**, ceea ce înseamnă că sunt antrenate pe date multimodale neetichetate și nu necesită adnotare sau etichetare umană pentru procesul de instruire.
 - **Sunt modele foarte mari**, bazate pe rețele neuronale foarte adânci antrenate pe miliarde de parametri.
-- **Sunt de obicei destinate să servească ca „fundament” pentru alte modele**, ceea ce înseamnă că pot fi folosite ca punct de plecare pentru construirea altor modele prin ajustare fină.
+- **Sunt în mod normal destinate să servească drept „fundament” pentru alte modele**, ceea ce înseamnă că pot fi folosite ca punct de plecare pentru construirea altor modele prin ajustare fină.
 
-![Modele fundamentale versus LLM-uri](../../../translated_images/ro/FoundationModel.e4859dbb7a825c94.webp)
+![Modele fundamentale versus LLM-uri](../../../translated_images/ro/FoundationModel.e4859dbb7a825c94.webp?WT.mc_id=academic-105485-koreyst)
 
-Sursa imaginii: [Essential Guide to Foundation Models and Large Language Models | by Babar M Bhatti | Medium
+Sursa imaginii: [Essential Guide to Foundation Models and Large Language Models | de Babar M Bhatti | Medium
 ](https://thebabar.medium.com/essential-guide-to-foundation-models-and-large-language-models-27dab58f7404)
 
-Pentru a clarifica această distincție, să luăm ChatGPT ca exemplu istoric. Versiunile timpurii ale ChatGPT au folosit GPT-3.5 ca model fundamental. OpenAI a folosit apoi date specifice chatului și tehnici de aliniere pentru a crea o versiune ajustată care performa mai bine în scenarii conversaționale, precum chatbots. Serviciile AI moderne adesea rotează între mai multe variante de modele, astfel că numele serviciului și numele modelului de bază nu sunt întotdeauna același lucru.
+Pentru a clarifica și mai mult această distincție, să luăm ChatGPT ca exemplu istoric. Versiunile timpurii ale ChatGPT au folosit GPT-3.5 ca model fundamental. OpenAI a folosit apoi date specifice pentru chat și tehnici de aliniere pentru a crea o versiune ajustată care performa mai bine în scenarii conversaționale, cum ar fi chatbot-urile. Serviciile moderne AI adesea folosesc mai multe variante de modele, așa că numele serviciului și cel al modelului subiacente nu sunt întotdeauna aceleași.
 
-![Model fundamental](../../../translated_images/ro/Multimodal.2c389c6439e0fc51.webp)
+![Model fundamental](../../../translated_images/ro/Multimodal.2c389c6439e0fc51.webp?WT.mc_id=academic-105485-koreyst)
 
 Sursa imaginii: [2108.07258.pdf (arxiv.org)](https://arxiv.org/pdf/2108.07258.pdf?WT.mc_id=academic-105485-koreyst)
 
-### Modele Open-Weight/Open-Source versus Modele Proprietare
+### Modele cu greutate deschisă / open-source versus modele proprietare
 
-O altă modalitate de a categorisi LLM-urile este dacă sunt open-weight, open-source sau proprietare.
+Un alt mod de a categorisi LLM-urile este dacă sunt cu greutate deschisă, open-source sau proprietare.
 
-Modelele open-source și open-weight pun la dispoziție artefactele modelului pentru inspecție, descărcare sau personalizare, dar licențele lor diferă. Unele sunt complet open source, în timp ce altele sunt modele open-weight cu restricții de utilizare. Ele pot fi utile când o afacere are nevoie de un control mai mare asupra implementării, localizării datelor, costului sau personalizării. Totuși, echipele trebuie să revizuiască termenii licenței, costurile de servire, întreținerea, actualizările de securitate și calitatea evaluării înainte de a le folosi în producție. Exemple includ [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), unele [modele Mistral](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst) și multe modele găzduite pe [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst).
+Modelele open-source și cele cu greutate deschisă oferă acces la artefactele modelului pentru inspecție, descărcare sau personalizare, dar licențele lor diferă. Unele sunt complet open-source, în timp ce altele sunt modele cu greutate deschisă cu restricții de utilizare. Acestea pot fi utile atunci când o afacere are nevoie de mai mult control asupra implementării, localității datelor, costurilor sau personalizării. Totuși, echipele trebuie să revizuiască termenii licenței, costurile de servire, întreținerea, actualizările de securitate și calitatea evaluărilor înainte de a le folosi în producție. Exemple includ [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), unele [modele Mistral](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst) și multe modele găzduite pe [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst).
 
-Modelele proprietare sunt deținute și găzduite de un furnizor. Aceste modele sunt adesea optimizate pentru utilizare gestionată în producție și pot oferi suport puternic, sisteme de siguranță, integrare a instrumentelor și scalare. Totuși, clienții de obicei nu pot inspecta sau modifica greutățile modelului și trebuie să revizuiască termenii furnizorului privind confidențialitatea, păstrarea datelor, conformitatea și utilizarea acceptabilă. Exemple includ [modelele OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst) și [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst).
+Modelele proprietare sunt deținute și găzduite de un furnizor. Aceste modele sunt adesea optimizate pentru utilizare gestionată în producție și pot oferi suport puternic, sisteme de siguranță, integrare de instrumente și scalare. Totuși, clienții de obicei nu pot inspecta sau modifica greutățile modelului și trebuie să revizuiască termenii furnizorului privind confidențialitatea, reținerea, conformitatea și utilizarea acceptabilă. Exemple includ [modelele OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst) și [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst).
 
-### Generare de embedding versus imagine versus text și cod
+### Generare de embedding-uri versus generare de imagini versus generare de text și cod
 
-LLM-urile pot fi de asemenea categorizate după tipul de output pe care îl generează.
+LLM-urile pot fi de asemenea clasificate după tipul de ieșire pe care îl generează.
 
-Embedding-urile sunt un set de modele care pot transforma textul într-o formă numerică, numită embedding, care reprezintă numeric textul de intrare. Embedding-urile facilitează înțelegerea relațiilor dintre cuvinte sau fraze de către mașini și pot fi folosite ca inputuri pentru alte modele, precum modelele de clasificare sau cele de clustering, care au performanțe mai bune pe date numerice. Modelele de embedding sunt frecvent folosite pentru transfer learning, unde un model este construit pentru o sarcină surrogate pentru care există o abundență de date, iar apoi greutățile modelului (embedding-urile) sunt reutilizate pentru alte sarcini ulterioare. Un exemplu al acestei categorii este [embedding-urile OpenAI](https://platform.openai.com/docs/models/embeddings?WT.mc_id=academic-105485-koreyst).
+Embedding-urile sunt un set de modele care pot converti textul într-o formă numerică, numită embedding, care este o reprezentare numerică a textului de intrare. Embedding-urile facilitează înțelegerea relațiilor dintre cuvinte sau propoziții de către mașini și pot fi utilizate ca intrări de către alte modele, cum ar fi modelele de clasificare sau modelele de clusterizare care performează mai bine pe date numerice. Modelele de embedding sunt adesea folosite pentru transfer learning, unde un model este construit pentru o sarcină surrogat pentru care există o abundență de date, iar apoi greutățile modelului (embedding-urile) sunt reutilizate pentru alte sarcini ulterioare. Un exemplu din această categorie este [embedding-urile OpenAI](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
 
-![Embedding](../../../translated_images/ro/Embedding.c3708fe988ccf760.webp)
+![Embedding](../../../translated_images/ro/Embedding.c3708fe988ccf760.webp?WT.mc_id=academic-105485-koreyst)
 
-Modelele de generare de imagini sunt modele care generează imagini. Aceste modele sunt adesea folosite pentru editarea imaginilor, sinteza imaginilor și traducerea imaginilor. Modelele de generare de imagini sunt antrenate pe seturi mari de date de imagini, precum [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), și pot fi utilizate pentru a genera imagini noi sau pentru a edita imagini existente folosind tehnici de inpainting, super-rezoluție și colorizare. Exemple includ [modelele GPT Image](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [modelele Stable Diffusion](https://github.com/Stability-AI/StableDiffusion?WT.mc_id=academic-105485-koreyst) și modelele Imagen.
+Modelele de generare de imagini sunt modele care generează imagini. Aceste modele sunt adesea folosite pentru editarea imaginilor, sinteza imaginilor și traducerea imaginilor. Modelele de generare de imagini sunt adesea antrenate pe seturi mari de imagini, cum ar fi [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), și pot fi folosite pentru a genera imagini noi sau pentru a edita imagini existente cu tehnici de inpainting, super-rezoluție și colorizare. Exemple includ [modelele GPT Image](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [modelele Stable Diffusion](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst) și modelele Imagen.
 
-![Generare de imagini](../../../translated_images/ro/Image.349c080266a763fd.webp)
+![Generare de imagini](../../../translated_images/ro/Image.349c080266a763fd.webp?WT.mc_id=academic-105485-koreyst)
 
-Modelele de generare de text și cod sunt modele care generează text sau cod. Aceste modele sunt folosite adesea pentru sumarizarea textului, traducere și răspuns la întrebări. Modelele de generare de text sunt antrenate pe seturi mari de date de text, cum ar fi [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst), și pot genera text nou sau pot răspunde la întrebări. Modelele de generare a codului, precum [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst), sunt antrenate pe seturi mari de date de cod, cum ar fi GitHub, și pot genera cod nou sau pot repara erori în codul existent.
+Modelele de generare de text și cod sunt modele care generează text sau cod. Aceste modele sunt adesea folosite pentru sumarizarea textelor, traducere și răspunsuri la întrebări. Modelele de generare text sunt de obicei antrenate pe seturi mari de texte, cum ar fi [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst), și pot fi folosite pentru a genera text nou sau pentru a răspunde la întrebări. Modelele de generare de cod, precum [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst), sunt adesea antrenate pe seturi mari de cod, cum ar fi GitHub, și pot fi folosite pentru a genera cod nou sau pentru a repara erori în codul existent.
 
-![Generare de text și cod](../../../translated_images/ro/Text.a8c0cf139e5cc2a0.webp)
+![Generare de text și cod](../../../translated_images/ro/Text.a8c0cf139e5cc2a0.webp?WT.mc_id=academic-105485-koreyst)
 
-### Encoder-Decoder versus Decoder-only
+### Encoder-Decoder versus doar Decoder
 
-Pentru a discuta despre diferitele tipuri de arhitecturi ale LLM-urilor, să folosim o analogie.
+Pentru a discuta diferitele tipuri de arhitecturi ale LLM-urilor, să folosim o analogie.
 
-Imaginează-ți că managerul tău ți-a dat sarcina să scrii un quiz pentru studenți. Ai doi colegi; unul supraveghează crearea conținutului, iar celălalt supraveghează revizuirea acestuia.
+Imaginează-ți că managerul tău ți-a dat sarcina de a scrie un quiz pentru studenți. Ai doi colegi; unul se ocupă de crearea conținutului, iar celălalt de revizuirea lui.
 
-Creatorul de conținut este ca un model doar decoder: poate privi subiectul, vede ce ai scris deja și continuă generarea de conținut pe baza acelui context. Ei sunt foarte buni la scrierea unui conținut captivant și informativ, dar nu sunt întotdeauna cea mai bună alegere când sarcina este doar clasificare, preluare sau codificare a informației. Exemple de familii de modele decoder-only includ modelele GPT și Llama.
+Creatorul de conținut este ca un model doar decoder: poate vedea subiectul, vede ce ai scris deja și apoi continuă să genereze conținut pe baza acelui context. Sunt foarte buni la a scrie conținut captivant și informativ, dar nu sunt întotdeauna cea mai bună alegere când sarcina este doar clasificare, recuperare sau codificare a informațiilor. Exemple de familii de modele doar decoder includ modelele GPT și Llama.
 
-Recenzorul este ca un model doar encoder; ei privesc cursul scris și răspunsurile, observând relația dintre ele și înțelegând contextul, dar nu sunt buni la generarea de conținut. Un exemplu de model doar encoder este BERT.
+Revizorul este ca un model doar encoder, se uită la cursul scris și răspunsuri, observând relația dintre ele și înțelegând contextul, dar nu este bun la generarea de conținut. Un exemplu de model doar encoder ar fi BERT.
 
-Imaginează-ți că am putea avea pe cineva care să creeze și să revizuiască quizul; acesta este un model Encoder-Decoder. Câteva exemple ar fi BART și T5.
+Imaginează-ți că am putea avea pe cineva care să creeze și să revizuiască quiz-ul; acesta este un model Encoder-Decoder. Exemple ar fi BART și T5.
 
 ### Serviciu versus Model
 
-Acum, să vorbim despre diferența dintre un serviciu și un model. Un serviciu este un produs oferit de un Furnizor de Servicii Cloud și este adesea o combinație de modele, date și alte componente. Un model este componenta centrală a unui serviciu și este adesea un model fundamental, precum un LLM.
+Acum, să vorbim despre diferența dintre un serviciu și un model. Un serviciu este un produs oferit de un Furnizor de Servicii Cloud, și este adesea o combinație de modele, date și alte componente. Un model este componenta de bază a unui serviciu și este adesea un model fundamental, cum ar fi un LLM.
 
-Serviciile sunt adesea optimizate pentru utilizarea în producție și sunt mai ușor de utilizat decât modelele, printr-o interfață grafică. Totuși, serviciile nu sunt întotdeauna disponibile gratuit și pot necesita abonament sau plată în schimbul utilizării echipamentului și resurselor proprietarului de serviciu, optimizând costurile și scalarea facilă. Un exemplu de serviciu este [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst), care oferă un plan tarifar pay-as-you-go, adică utilizatorii sunt taxați proporțional cu cât folosesc serviciul. Azure OpenAI Service oferă, de asemenea, securitate la nivel enterprise și un cadru AI responsabil pe deasupra capabilităților modelelor.
+Serviciile sunt adesea optimizate pentru utilizare în producție și sunt adesea mai ușor de utilizat decât modelele, printr-o interfață grafică. Totuși, serviciile nu sunt întotdeauna disponibile gratuit și pot necesita abonament sau plată pentru utilizare, în schimbul folosirii echipamentelor și resurselor proprietarului serviciului, optimizând cheltuielile și scalarea ușoară. Un exemplu de serviciu este [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst), care oferă un plan de tarifare pay-as-you-go, adică utilizatorii sunt taxați proporțional cu cât folosesc serviciul. Azure OpenAI Service oferă, de asemenea, securitate de nivel enterprise și un cadru responsabil de AI peste capabilitățile modelelor.
 
-Modelele sunt artefactele rețelelor neuronale: parametrii, greutățile, arhitectura, tokenizer-ul și configurația suport. Rularea unui model local sau într-un mediu privat necesită hardware adecvat, infrastructură de servire, monitorizare și fie o licență open-source/open-weight compatibilă, fie o licență comercială. Modelele open-weight precum Llama 4 sau modelele Mistral pot fi găzduite independent, dar necesită în continuare putere de calcul și expertiză operațională.
+Modelele sunt artefacte ale rețelei neuronale: parametri, greutăți, arhitectură, tokenizer și configurația suport. Rularea unui model local sau într-un mediu privat necesită hardware adecvat, infrastructură de servire, monitorizare și fie o licență open-source/open-weight compatibilă, fie o licență comercială. Modelele cu greutate deschisă precum Llama 4 sau modelele Mistral pot fi găzduite autonom, dar necesită totuși putere de calcul și expertiză operațională.
 
-## Cum să testați și să iterați cu diferite modele pentru a înțelege performanța pe Azure
+## Cum să testați și să iterați cu diferite modele pentru a înțelege performanța în Azure
 
-
-Odată ce echipa noastră a explorat peisajul actual al LLM-urilor și a identificat câțiva candidați buni pentru scenariile lor, următorul pas este testarea lor pe datele și pe volumul lor de lucru. Acesta este un proces iterativ, realizat prin experimente și măsurători.
-Majoritatea modelelor menționate în paragrafele precedente (modele OpenAI, modele cu greutate deschisă precum Llama 4 și Mistral și modele Hugging Face) sunt disponibile în [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).
+Odată ce echipa noastră a explorat peisajul curent al LLM-urilor și a identificat câțiva candidați buni pentru scenariile lor, pasul următor este să îi testeze pe datele proprii și pe volumul lor de lucru. Acesta este un proces iterativ, realizat prin experimente și măsurători.
+Majoritatea modelelor menționate în paragrafele anterioare (modele OpenAI, modele cu greutate deschisă ca Llama 4 și Mistral, și modele Hugging Face) sunt disponibile în [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).
 
 [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), anterior Azure AI Studio/Azure AI Foundry, este o platformă unificată Azure pentru construirea aplicațiilor și agenților AI. Ajută dezvoltatorii să gestioneze ciclul de viață de la experimentare și evaluare până la implementare, monitorizare și guvernanță. Catalogul de modele din Microsoft Foundry permite utilizatorului să:
 
-- Găsească modelul de bază de interes în catalog, inclusiv modelele vândute de Azure și modelele de la parteneri și furnizori din comunitate. Utilizatorii pot filtra după sarcină, furnizor, licență, opțiune de implementare sau nume.
+- Găsească modelul fundamental de interes în catalog, inclusiv modelele vândute de Azure și modele de la parteneri și furnizori comunitari. Utilizatorii pot filtra după sarcină, furnizor, licență, opțiune de implementare sau nume.
 
-![Model catalog](../../../translated_images/ro/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp)
+![Catalog de modele](../../../translated_images/ro/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp?WT.mc_id=academic-105485-koreyst)
 
-- Revizuiască fișa modelului, inclusiv o descriere detaliată a utilizării intenționate și a datelor de antrenament, exemple de cod și rezultate de evaluare în biblioteca internă de evaluări.
+- Revizuiască cartea modelului, inclusiv o descriere detaliată a utilizării intenționate și datele de antrenament, exemple de cod și rezultate de evaluare din biblioteca internă de evaluări.
 
-![Model card](../../../translated_images/ro/ModelCard.598051692c6e400d.webp)
+![Cartea modelului](../../../translated_images/ro/ModelCard.598051692c6e400d.webp?WT.mc_id=academic-105485-koreyst)
 
-- Compare benchmark-urile între modele și seturile de date disponibile în industrie pentru a evalua care se potrivește scenariului de afaceri, prin panoul [Model Benchmarks](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst).
+- Compare benchmark-uri între modele și seturi de date disponibile în industrie pentru a evalua care se potrivește scenariului de afaceri, prin panoul [Model Benchmarks](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst).
 
-![Model benchmarks](../../../translated_images/ro/ModelBenchmarks.254cb20fbd06c03a.webp)
+![Benchmark-uri de modele](../../../translated_images/ro/ModelBenchmarks.254cb20fbd06c03a.webp?WT.mc_id=academic-105485-koreyst)
 
-- Ajustează fin modelele suportate pe date proprii de antrenament pentru a îmbunătăți performanța modelului într-un volum specific de lucru, valorificând capabilitățile de experimentare și urmărire ale Microsoft Foundry.
+- Ajusteze fin modelele suportate pe date proprii de antrenament pentru a îmbunătăți performanța într-un anumit volum de lucru, folosind capabilitățile de experimentare și urmărire ale Microsoft Foundry.
 
-![Model fine-tuning](../../../translated_images/ro/FineTuning.aac48f07142e36fd.webp)
+![Ajustare fină a modelului](../../../translated_images/ro/FineTuning.aac48f07142e36fd.webp?WT.mc_id=academic-105485-koreyst)
 
-- Implementează modelul pre-antrenat original sau versiunea ajustată fin la un punct de inferență real-time la distanță, folosind opțiuni de calcul gestionat sau implementare serverless, pentru a permite aplicațiilor să-l consume.
+- Implementați modelul pre-antrenat original sau versiunea ajustată fin către un punct final de inferență în timp real la distanță, folosind opțiuni gestionate de calcul sau serverless, pentru a permite aplicațiilor să îl utilizeze.
 
-![Model deployment](../../../translated_images/ro/ModelDeploy.890da48cbd0bccdb.webp)
+![Implementare model](../../../translated_images/ro/ModelDeploy.890da48cbd0bccdb.webp?WT.mc_id=academic-105485-koreyst)
 
 > [!NOTE]
-> Nu toate modelele din catalog sunt în prezent disponibile pentru fine-tuning și/sau implementare pay-as-you-go. Verificați fișa modelului pentru detalii despre capabilitățile și limitările modelului.
+> Nu toate modelele din catalog sunt în prezent disponibile pentru ajustare fină și/sau implementare pay-as-you-go. Verificați fișa modelului pentru detalii privind capabilitățile și limitările modelului.
 
 ## Îmbunătățirea rezultatelor LLM
 
-Echipa noastră startup a explorat diferite tipuri de LLM-uri și o platformă cloud (Microsoft Foundry) care ne permite să comparăm diferite modele, să le evaluăm pe date de test, să îmbunătățim performanța și să le implementăm pe puncte de inferență.
+Echipa noastră de startup a explorat diferite tipuri de LLM-uri și o platformă cloud (Microsoft Foundry) care ne permite să comparăm diferite modele, să le evaluăm pe date de test, să îmbunătățim performanța și să le implementăm pe endpointuri de inferență.
 
-Dar când ar trebui să ia în considerare ajustarea fină a unui model în loc să folosească unul pre-antrenat? Există alte abordări pentru îmbunătățirea performanței modelului pe volume specifice de lucru?
+Dar când ar trebui să ia în considerare ajustarea fină a unui model în loc să utilizeze unul pre-antrenat? Există și alte abordări pentru a îmbunătăți performanța modelului pe sarcini specifice?
 
-Există mai multe abordări pe care o afacere le poate folosi pentru a obține rezultatele dorite dintr-un LLM. Poți selecta diferite tipuri de modele cu diferite grade de antrenament atunci când implementezi un LLM în producție, cu niveluri diferite de complexitate, cost și calitate. Iată câteva abordări diferite:
+Există mai multe abordări pe care o afacere le poate folosi pentru a obține rezultatele dorite de la un LLM. Puteți selecta diferite tipuri de modele cu diferite grade de antrenament când implementați un LLM în producție, cu niveluri diferite de complexitate, cost și calitate. Iată câteva abordări diferite:
 
-- **Inginerie de prompt cu context**. Ideea este să oferi suficient context când formulezi promptul pentru a te asigura că primești răspunsurile necesare.
+- **Ingineria prompturilor cu context**. Ideea este să oferiți suficient context când formulați promptul pentru a vă asigura că primiți răspunsurile dorite.
 
-- **Retrieval Augmented Generation, RAG**. Datele tale ar putea exista într-o bază de date sau un endpoint web, de exemplu, pentru a te asigura că aceste date, sau un subset al lor, sunt incluse în momentul promptului, poți prelua datele relevante și să le faci parte din prompt-ul utilizatorului.
+- **Retrieval Augmented Generation, RAG**. Datele dvs. pot exista într-o bază de date sau un endpoint web, de exemplu, iar pentru a vă asigura că aceste date, sau un subset al acestora, sunt incluse în momentul promptului, puteți prelua datele relevante și le puteți face parte din promptul utilizatorului.
 
-- **Model ajustat fin**. Aici, ai antrenat modelul mai departe pe propriile tale date, ceea ce a făcut ca modelul să fie mai exact și mai receptiv la nevoile tale, dar poate fi costisitor.
+- **Model ajustat fin**. Aici, modelul a fost antrenat suplimentar pe datele dvs., ceea ce a făcut ca modelul să fie mai exact și mai receptiv la nevoile dvs., dar poate fi costisitor.
 
-![LLMs deployment](../../../translated_images/ro/Deploy.18b2d27412ec8c02.webp)
+![LLMs deployment](../../../translated_images/ro/Deploy.18b2d27412ec8c02.webp?WT.mc_id=academic-105485-koreyst)
 
-Sursă imagine: [Four Ways that Enterprises Deploy LLMs | Fiddler AI Blog](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
+Sursa imaginii: [Four Ways that Enterprises Deploy LLMs | Fiddler AI Blog](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
 
-### Ingineria prompt-ului cu context
+### Ingineria prompturilor cu context
 
-LLM-urile pre-antrenate funcționează foarte bine pe task-uri generalizate de limbaj natural, chiar și atunci când sunt apelate cu un prompt scurt, cum ar fi o propoziție de completat sau o întrebare – învățarea numită „zero-shot”.
+LLM-urile pre-antrenate funcționează foarte bine pentru sarcini generalizate de limbaj natural, chiar și apelându-le cu un prompt scurt, cum ar fi o propoziție de completat sau o întrebare – așa-numita învățare „zero-shot”.
 
-Totuși, cu cât utilizatorul poate încadra mai bine interogarea, cu o cerere detaliată și exemple – Contextul – cu atât răspunsul va fi mai exact și mai aproape de așteptările utilizatorului. În acest caz, vorbim despre „one-shot” learning dacă promptul include un singur exemplu și „few-shot learning” dacă include mai multe exemple.
-Ingineria prompt-ului cu context este cea mai rentabilă metodă pentru a începe.
+Cu toate acestea, cu cât utilizatorul poate încadră mai bine interogarea, cu o cerere detaliată și exemple – Contextul – cu atât răspunsul va fi mai precis și mai apropiat de așteptările utilizatorului. În acest caz, vorbim despre „one-shot” learning dacă promptul include un singur exemplu și „few-shot learning” dacă include mai multe exemple.
+Ingineria prompturilor cu context este abordarea cea mai rentabilă pentru a începe.
 
 ### Retrieval Augmented Generation (RAG)
 
-LLM-urile au limitarea că pot folosi doar datele folosite în timpul antrenamentului pentru a genera un răspuns. Aceasta înseamnă că nu știu nimic despre faptele care s-au întâmplat după procesul lor de antrenament și nu pot accesa informații non-publice (cum ar fi datele companiei).
-Aceasta poate fi depășită prin RAG, o tehnică care completează promptul cu date externe sub formă de bucăți de documente, ținând cont de limitele de lungime ale promptului. Aceasta este susținută de instrumente de baze de date Vector (precum [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)) care preiau bucățile utile din surse de date variate și predefinite și le adaugă în Contextul promptului.
+LLM-urile au limitarea că pot folosi doar datele care au fost folosite în timpul antrenamentului lor pentru a genera un răspuns. Aceasta înseamnă că nu știu nimic despre faptele care s-au întâmplat după procesul lor de antrenament și nu pot accesa informații non-publice (cum ar fi datele companiei).
+Aceasta se poate depăși prin RAG, o tehnică care suplimentează promptul cu date externe sub forma unor fragmente de documente, ținând cont de limitele lungimii promptului. Aceasta este susținută de unelte de baze de date Vector (cum ar fi [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)) care recuperează fragmentele utile din diverse surse de date predefinite și le adaugă în Contextul promptului.
 
-Această tehnică este foarte utilă când o afacere nu are suficiente date, timp sau resurse pentru a face fine-tuning unui LLM, dar dorește totuși să îmbunătățească performanța pe un volum specific de lucru și să reducă riscurile răspunsurilor halucinate, depășite sau nesusținute.
+Această tehnică este foarte utilă atunci când o afacere nu dispune de suficiente date, timp sau resurse pentru a ajusta fin un LLM, dar dorește totuși să îmbunătățească performanța pe o sarcină specifică și să reducă riscurile unor răspunsuri halucinante, depășite sau nesusținute.
 
 ### Model ajustat fin
 
-Fine-tuning-ul este un proces care valorifică transferul de învățare pentru a „adapta” modelul la o sarcină ulterioară sau pentru a rezolva o problemă specifică. Spre deosebire de few-shot learning și RAG, rezultă într-un nou model generat, cu greutăți și biasuri actualizate. Necesită un set de exemple de antrenament alcătuit dintr-o singură intrare (promptul) și ieșirea sa asociată (completarea).
+Ajustarea fină este un proces care valorifică învățarea prin transfer pentru a „adapta” modelul la o sarcină specifică sau pentru a rezolva o problemă anume. Spre deosebire de few-shot learning și RAG, rezultă într-un model nou generat, cu ponderi și bias-uri actualizate. Necesită un set de exemple de antrenament constând într-un singur input (promptul) și output-ul asociat (completarea).
 Aceasta ar fi abordarea preferată dacă:
 
-- **Folosirea modelelor mai mici, specifice sarcinii**. O afacere ar prefera să ajusteze fin un model mai mic pentru o sarcină restrânsă în loc să apeleze în mod repetat un model frontieră mai mare, rezultând într-o soluție mai eficientă din punct de vedere al costului și mai rapidă.
+- **Se folosesc modele mai mici specifice pentru sarcini**. O afacere dorește să ajusteze fin un model mai mic pentru o sarcină restrânsă, în loc să apeleze repetat un model de frontieră mai mare, ceea ce duce la o soluție mai eficientă din punct de vedere al costurilor și mai rapidă.
 
-- **Considerarea latenței**. Latența este importantă pentru un caz de utilizare specific, deci nu este posibil să se folosească prompturi foarte lungi sau numărul de exemple de la care modelul ar trebui să învețe nu se potrivește cu limita de lungime a promptului.
+- **Se ia în considerare latența**. Latența este importantă pentru o anumită utilizare, astfel încât nu este posibil să se folosească prompturi foarte lungi sau numărul de exemple din care modelul trebuie să învețe nu se potrivește cu limita de lungime a promptului.
 
-- **Adaptarea unui comportament stabil**. O afacere are multe exemple de înaltă calitate și dorește ca modelul să urmeze constant un șablon de sarcină, un format al ieșirii, un ton sau un stil specific domeniului. Dacă problema principală sunt fapte proaspete sau cunoștințe private care se schimbă des, folosește RAG în loc să te bazezi doar pe fine-tuning.
+- **Adaptarea unui comportament stabil**. O afacere are multe exemple de înaltă calitate și dorește ca modelul să urmeze în mod constant un anumit tipar de sarcină, format de ieșire, ton sau stil specific domeniului. Dacă problema principală sunt fapte proaspete sau cunoștințe private care se schimbă des, folosiți RAG în loc să vă bazați doar pe ajustarea fină.
 
 ### Model antrenat
 
-Antrenarea unui LLM de la zero este fără îndoială cea mai dificilă și mai complexă abordare, necesitând cantități masive de date, resurse specializate și putere computațională adecvată. Această opțiune ar trebui considerată doar într-un scenariu în care o afacere are un caz de utilizare specific domeniului și un volum mare de date centrate pe domeniu.
+Antrenarea unui LLM de la zero este fără îndoială cea mai dificilă și complexă abordare, necesitând cantități uriașe de date, resurse calificate și putere computațională adecvată. Această opțiune ar trebui luată în considerare doar într-un scenariu în care o afacere are un caz de utilizare specific domeniului și o cantitate mare de date centrate pe domeniu.
 
-## Verificarea cunoștințelor
+## Verificare a cunoștințelor
 
-Care ar putea fi o abordare bună pentru a îmbunătăți rezultatele completării unui LLM?
+Care ar putea fi o abordare bună pentru a îmbunătăți rezultatele completărilor LLM?
 
-1. Ingineria prompt-ului cu context
+1. Ingineria prompturilor cu context
 1. RAG
 1. Model ajustat fin
 
-Răspuns: Toate trei pot ajuta. Începe cu ingineria prompt-ului și context pentru îmbunătățiri rapide și folosește RAG când modelul are nevoie de fapte curente sau date private de afaceri. Alege fine-tuning-ul când ai suficiente exemple de înaltă calitate și ai nevoie ca modelul să respecte constant un șablon de sarcină, format, ton sau domeniu.
+R: Toate trei pot ajuta. Începeți cu ingineria prompturilor și contextul pentru îmbunătățiri rapide și folosiți RAG când modelul are nevoie de fapte actuale sau date private de afaceri. Alegeți ajustarea fină când aveți suficiente exemple de înaltă calitate și aveți nevoie ca modelul să urmeze în mod constant o sarcină, format, ton sau tipar specific domeniului.
 
 ## 🚀 Provocare
 
-Citește mai mult despre cum poți [folosi RAG](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst) pentru afacerea ta.
+Citiți mai multe despre cum puteți [folosi RAG](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst) pentru afacerea dvs.
 
-## Foarte bine, Continuă să înveți
+## Treabă grozavă, continuați să învățați
 
-După ce ai finalizat această lecție, consultă colecția noastră [Generative AI Learning](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pentru a continua să-ți îmbunătățești cunoștințele despre AI Generativ!
+După ce ați terminat această lecție, explorați colecția noastră de [Învățare Generativă AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pentru a vă continua creșterea în cunoștințele de Generative AI!
 
-Mergi la Lecția 3 unde vom vedea cum să [construim cu AI generativ în mod responsabil](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)!
+Mutați-vă la Lecția 3 unde vom vedea cum să [construiți responsabil cu Generative AI](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 
