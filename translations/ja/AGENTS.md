@@ -2,324 +2,325 @@
 
 ## プロジェクト概要
 
-このリポジトリには、生成AIの基礎と応用開発を教える21回の包括的なカリキュラムが含まれています。このコースは初心者向けに設計されており、基本概念から本番対応アプリケーションの構築までを網羅しています。
+このリポジトリには、生成AIの基礎とアプリケーション開発を教える、全21レッスンの包括的なカリキュラムが含まれています。初心者向けに設計されており、基本概念から本番環境対応のアプリケーション構築までを扱います。
 
-**主要技術：**
-- ライブラリ付きPython 3.9+：`openai`、`python-dotenv`、`tiktoken`、`azure-ai-inference`、`pandas`、`numpy`、`matplotlib`
-- Node.js用TypeScript/JavaScriptとライブラリ：`openai`（Azure OpenAIのv1エンドポイント+Responses API）、`@azure-rest/ai-inference`（Microsoft Foundry Models）
-- Azure OpenAI Service、OpenAI API、Microsoft Foundry Models（GitHub Modelsは2026年7月末で廃止予定）
-- インタラクティブラーニング用Jupyterノートブック
-- 一貫した開発環境のためのDev Containers
+**主な技術:**
+- ライブラリを含むPython 3.9以降： `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/Node.jsとライブラリを含むJavaScript： `openai` (Azure OpenAIとMicrosoft Foundry Models。どちらも `/openai/v1/` エンドポイントを使用)
+- ベータ版 `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDKは2026-08-26に廃止されました。使用せず、Foundry `openai` エンドポイントに対して `/openai/v1/` SDKを使用してください
+- Azure OpenAI Service、OpenAI API、Microsoft Foundry Models (GitHub Modelsは2026年7月末に廃止されました)
+- 対話型学習用のJupyter Notebook
+- 一貫した開発環境を実現するDev Container
 
-**リポジトリ構成：**
-- 21の番号付きレッスンディレクトリ（00-21）にはREADME、コード例、課題を含む
-- 複数の実装：Python、TypeScript、時に.NET例
-- 40以上の言語版を含むtranslationsディレクトリ
-- `.env`ファイルによる集中設定（テンプレートとして`.env.copy`を使用）
+**リポジトリ構成:**
+- 番号付きの21個のレッスンディレクトリ (00-21) README、コード例、課題を収録
+- 複数の実装：Python、TypeScript、および場合によっては.NETの例
+- 40以上の言語版を含むTranslationsディレクトリ
+- 一元管理された設定ファイル： `.env` ファイル (テンプレートとして `.env.copy` 使用)
 
 ## セットアップコマンド
 
-### 初期リポジトリセットアップ
+### リポジトリの初期セットアップ
 
 ```bash
-# リポジトリをクローンする
+# Clone the repository
 git clone https://github.com/microsoft/generative-ai-for-beginners.git
 cd generative-ai-for-beginners
 
-# 環境テンプレートをコピーする
+# Copy environment template
 cp .env.copy .env
-# APIキーとエンドポイントを含む.envファイルを編集する
+# Edit .env with your API keys and endpoints
 ```
 
-### Python環境セットアップ
+### Python環境のセットアップ
 
 ```bash
-# 仮想環境を作成する
+# Create virtual environment
 python3 -m venv venv
 
-# 仮想環境を有効にする
-# macOS/Linuxの場合：
+# Activate virtual environment
+# On macOS/Linux:
 source venv/bin/activate
-# Windowsの場合：
+# On Windows:
 venv\Scripts\activate
 
-# 依存関係をインストールする
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-### Node.js/TypeScriptセットアップ
+### Node.js/TypeScriptのセットアップ
 
 ```bash
-# ルートレベルの依存関係をインストールします（ドキュメント用ツールのため）
+# Install root-level dependencies (for documentation tooling)
 npm install
 
-# 個々のレッスンのTypeScript例については、特定のレッスンに移動してください：
+# For individual lesson TypeScript examples, navigate to the specific lesson:
 cd 06-text-generation-apps/typescript/recipe-app
 npm install
 ```
 
-### Dev Containerセットアップ（推奨）
+### Dev Containerのセットアップ (推奨)
 
-このリポジトリにはGitHub CodespacesやVS Code Dev Containers用の`.devcontainer`設定が含まれています：
+このリポジトリには、GitHub CodespacesまたはVS Code Dev Containers用の `.devcontainer` 設定が含まれています：
 
-1. GitHub CodespacesまたはDev Containers拡張付きVS Codeでリポジトリを開く
-2. Dev Containerが自動的に以下を行います：
-   - `requirements.txt`からPython依存関係をインストール
-   - ポストクリエイトスクリプト（`.devcontainer/post-create.sh`）を実行
+1. GitHub Codespaces、またはDev Containers拡張機能を導入したVS Codeでリポジトリを開く
+2. Dev Containerは次の処理を自動的に行います：
+   - からPython依存関係をインストール `requirements.txt`
+   - 作成後スクリプトを実行 (`.devcontainer/post-create.sh`)
    - Jupyterカーネルをセットアップ
 
 ## 開発ワークフロー
 
 ### 環境変数
 
-APIアクセスを必要とするすべてのレッスンは`.env`で定義された環境変数を使用します：
+APIアクセスが必要なすべてのレッスンでは、 `.env`:
 
-- `OPENAI_API_KEY` - OpenAI API用
-- `AZURE_OPENAI_API_KEY` - Microsoft FoundryのAzure OpenAI用（Azure OpenAI Serviceは現在Microsoft Foundryの一部です: https://ai.azure.com）
-- `AZURE_OPENAI_ENDPOINT` - Azure OpenAIエンドポイントURL（Foundryリソースエンドポイント）
-- `AZURE_OPENAI_DEPLOYMENT` - チャット完了モデルのデプロイ名（コースデフォルト：`gpt-5-mini`）
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - 埋め込みモデルのデプロイ名（コースデフォルト：`text-embedding-3-small`）
-- `AZURE_OPENAI_API_VERSION` - APIバージョン（デフォルト：`2024-10-21`）
-- `HUGGING_FACE_API_KEY` - Hugging Faceモデル用
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry Modelsエンドポイント（マルチプロバイダモデルカタログ）
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models APIキー（廃止予定の`GITHUB_TOKEN`に代わるもの）
-- `AZURE_INFERENCE_CHAT_MODEL` - サンプリング制御をサポートしない推論モデル以外のモデル（例：`Llama-3.3-70B-Instruct`）、`temperature`例で使用
+- `OPENAI_API_KEY` で定義された環境変数を使用します
+- `AZURE_OPENAI_API_KEY` OpenAI APIの場合 (Microsoft FoundryのAzure OpenAIの場合。 https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` Azure OpenAI Serviceは現在Microsoft Foundryの一部です： (Azure OpenAIのエンドポイントURL)
+- `AZURE_OPENAI_DEPLOYMENT` Foundryリソースのエンドポイント (チャット補完モデルのデプロイ名 `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` コースの既定値： (埋め込みモデルのデプロイ名 `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` コースの既定値： (APIバージョン `2024-10-21`)
+- `HUGGING_FACE_API_KEY` 既定値：
+- `AZURE_INFERENCE_ENDPOINT` Hugging Faceモデルの場合 (Microsoft FoundryリソースのベースURL `https://<resource-name>.services.ai.azure.com`例： `/models` サフィックスなし) 複数プロバイダー対応のモデルカタログ用。サンプルでは `/openai/v1/` を追加し、 `openai` SDKを使用します
+- `AZURE_INFERENCE_CREDENTIAL` Microsoft Foundry Models APIキー (廃止された `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` 非推論モデル (例： `Llama-3.3-70B-Instruct`) サンプリング制御に対応していない推論モデルではなく、 `temperature` の例で使用
 
-### モデルの慣例（重要）
+### モデルに関する規則 (重要)
 
-- **デフォルトチャットモデルは`gpt-5-mini`<strong> - 現行の非廃止済みの</strong>推論**モデル。2026年時点で古い`gpt-4o-mini`、`gpt-4.1-mini`の温度対応モデルは<em>廃止予定</em>なので、カリキュラムはGPT-5系に標準化しています。
-- **推論モデルは`temperature`や`top_p`を拒否**し、`max_output_tokens`（Responses API）/`max_completion_tokens`（チャット完了）を`max_tokens`の代わりに使用しています。`gpt-5-mini`を呼び出すサンプルには`temperature`/`top_p`/`max_tokens`を追加しないでください。
-- **`temperature`を示すために<strong>、サンプルはMicrosoft Foundry Modelsエンドポイントの</strong>Llama**モデル（`Llama-3.3-70B-Instruct`）を使用し（`AZURE_INFERENCE_CHAT_MODEL`）、推論モデルはプロンプトエンジニアリング＋推論制御で操作し、サンプリングノブは使いません。
-- <strong>ファインチューニング（レッスン18）</strong>は`gpt-4.1-mini`を保持：GPT-5は強化学習ファインチューニング（RFT）のみ対応し、そこで示された教師ありファインチューニング（SFT）は非対応です。
-- レッスン20（Mistral）と21（Meta）は`temperature`/`max_tokens`を保持、対象モデルであるMistral/Llamaはこれをサポートしています。
+- **既定のチャットモデルは `gpt-5-mini`** 現在サポートされている、非推奨ではない <strong>推論</strong> モデルです。2026年現在、温度パラメーターに対応する旧世代の「mini」モデルは (`gpt-4o-mini`, `gpt-4.1-mini`) です <em>非推奨化が進んでいる</em>, ため、カリキュラムではGPT-5ファミリーを標準として採用しています。
+- **推論モデルでは `temperature` および `top_p`**, が拒否され、 `max_output_tokens` (を使用します) / `max_completion_tokens` (Responses API) Chat Completions `max_tokens`ではなく <strong>をサンプルに</strong> 追加しないでください `temperature`/`top_p`/`max_tokens` を呼び出すサンプルに `gpt-5-mini`.
+- **実演するため、 `temperature`**, サンプルでは **Llama** モデルを (`Llama-3.3-70B-Instruct`) Microsoft Foundry Modelsエンドポイント経由で使用します (`AZURE_INFERENCE_CHAT_MODEL`)推論モデルはサンプリング設定ではなく、プロンプトエンジニアリングと推論制御で調整してください。
+- **ファインチューニング (レッスン18)** では `gpt-4.1-mini`GPT-5がサポートするのは強化学習ファインチューニングのみです (RFT)であり、教師ありファインチューニングではありません (SFT) そこで紹介しているもの。
+- レッスン20の (Mistral) とレッスン21の (Meta) では、 `temperature`/`max_tokens` を使用します。対象となるのはMistralモデルと/Llamaモデルで、どちらもこれらに対応しています。
 
-### Python例の実行方法
+### Pythonの例を実行する
 
 ```bash
-# レッスンディレクトリに移動する
+# Navigate to lesson directory
 cd 06-text-generation-apps/python
 
-# Pythonスクリプトを実行する
+# Run a Python script
 python aoai-app.py
 ```
 
-### TypeScript例の実行方法
+### TypeScriptの例を実行する
 
 ```bash
-# TypeScriptアプリのディレクトリに移動する
+# Navigate to TypeScript app directory
 cd 06-text-generation-apps/typescript/recipe-app
 
-# TypeScriptコードをビルドする
+# Build the TypeScript code
 npm run build
 
-# アプリケーションを実行する
+# Run the application
 npm start
 ```
 
-### Jupyterノートブックの実行方法
+### Jupyter Notebookを実行する
 
 ```bash
-# リポジトリのルートでJupyterを開始する
+# Start Jupyter in the repository root
 jupyter notebook
 
-# またはJupyter拡張機能を使用してVS Codeを使用する
+# Or use VS Code with Jupyter extension
 ```
 
-### 複数タイプのレッスンでの作業
+### レッスンの種類別の取り組み方
 
-- **「学ぶ」レッスン**：README.mdのドキュメントと概念に注力
-- **「作る」レッスン**：PythonとTypeScriptの動作するコード例を含む
-- 各レッスンには理論、コード解説、ビデオリンクを含むREADME.mdがある
+- **"「Learn」レッスン**: README.mdのドキュメントと概念の理解に重点を置きます
+- **"「Build」レッスン**: PythonとTypeScriptの実行可能なコード例を含みます
+- 各レッスンには、理論、コードの解説、動画コンテンツへのリンクを含むREADME.mdがあります
 
-## コードスタイルガイドライン
+## コードスタイルのガイドライン
 
 ### Python
 
-- 環境変数管理に`python-dotenv`を使用
-- API操作に`openai`ライブラリをインポート
-- リンターに`pylint`を使用（一部例では簡易のため`# pylint: disable=all`あり）
-- PEP 8のネーミング規約に従う
-- API認証情報は`.env`に保存し、コード内には記述しない
+- を使用 `python-dotenv` して環境変数を管理
+- API操作には `openai` ライブラリをインポート
+- リンティングには `pylint` を使用 (簡潔さを優先して、いくつかの例では `# pylint: disable=all` を含めています)
+- PEP 8の命名規則に従う
+- API認証情報は `.env` ファイルに保存し、コードには記述しない
 
 ### TypeScript
 
-- 環境変数に`dotenv`パッケージを使用
-- 各アプリで`tsconfig.json`にてTypeScript設定
-- Azure OpenAIには`openai`パッケージ（クライアントを`/openai/v1/`エンドポイントに設定し`client.responses.create`呼び出し）、Microsoft Foundry Modelsには`@azure-rest/ai-inference`を使用
-- 開発には`nodemon`で自動リロード
-- 実行前に`npm run build`、次に`npm start`
+- 環境変数には `dotenv` パッケージを使用
+- 各アプリの `tsconfig.json` でTypeScriptを設定
+- Azure OpenAIとMicrosoft Foundry Modelsの両方に `openai` パッケージを使用 (クライアントの接続先を `/openai/v1/` エンドポイントに設定)OpenAIモデル（例： `client.responses.create` など）には `gpt-5-mini`を呼び出し、OpenAI以外のモデル（例： `client.chat.completions.create` など）には (Llama、Mistral) をデモで `temperature` 使用
+- 自動再読み込みを使った開発には `nodemon` を使用
+- 実行前にビルド： `npm run build` その後、 `npm start`
 
-### 一般的慣例
+### 一般的な規則
 
-- コード例はシンプルかつ教育的に
-- 主要概念はコメントで説明
-- 各レッスンのコードは自己完結的で実行可能
-- Azure OpenAIには`aoai-`プレフィックス、OpenAI APIには`oai-`、Microsoft Foundry Modelsには`githubmodels-`プレフィックス（GitHub Models時代からのレガシーネーム）を使う
+- コード例はシンプルで学習に役立つものにする
+- 重要な概念を説明するコメントを含める
+- 各レッスンのコードは単独で実行できるようにする
+- 一貫した命名を使用： `aoai-` Azure OpenAIには接頭辞 `oai-` OpenAI APIには `githubmodels-` Microsoft Foundry Modelsには (を使用（GitHub Models時代から引き継いだ旧接頭辞）)
 
-## ドキュメントガイドライン
+## ドキュメントのガイドライン
 
-### Markdownスタイル
+### Markdownのスタイル
 
-- URLはすべて`[text](../../url)`形式で余分なスペースなしに記述
-- 相対リンクは`./`または`../`から始める
-- Microsoftドメインのリンクには追跡ID`?WT.mc_id=academic-105485-koreyst`を必ず含める
-- 国別ロケールはURLに含めない（例：`/en-us/`は避ける）
-- 画像は`./images`フォルダーに説明的な名前で保存
-- ファイル名は英数字とダッシュのみ使用
+- すべてのURLを `[text](../../url)` 形式で囲み、余分なスペースを入れない
+- 相対リンクは `./` または `../`
+- で始める `?WT.mc_id=academic-105485-koreyst`
+- MicrosoftドメインへのリンクにはすべてトラッキングIDを含める： (URLに国別ロケールを含めない `/en-us/`)
+- を避ける `./images` 画像は
+- フォルダーにわかりやすい名前で保存
 
-### 翻訳サポート
+### ファイル名には英字、数字、ハイフンを使用
 
-- リポジトリは40言語以上のGitHub Actionsによる自動翻訳をサポート
-- 翻訳は`translations/`ディレクトリに格納
-- 部分翻訳は提出しない
-- 機械翻訳は受け付けない
-- 翻訳済み画像は`translated_images/`ディレクトリに保存
+- 翻訳への対応
+- リポジトリはGitHub Actionsによる自動化で40以上の言語に対応 `translations/` 翻訳は
+- ディレクトリに保存
+- 不完全な翻訳を提出しない
+- 機械翻訳は受け付けない `translated_images/` 翻訳済み画像は
 
-## テストと検証
+## ディレクトリに保存
 
-### 提出前チェック
+### テストと検証
 
-このリポジトリは検証にGitHub Actionsを使用しています。PRを提出する前に：
+提出前の確認
 
-1. **Markdownリンクをチェック**：
+1. **このリポジトリでは検証にGitHub Actionsを使用しています。PRを提出する前に、次を確認してください：**:
    ```bash
-   # validate-markdown.yml ワークフローは以下をチェックします:
-   # - 壊れた相対パス
-   # - パスのトラッキングIDの欠如
-   # - URLのトラッキングIDの欠如
-   # - 国別ロケール付きURL
-   # - 壊れた外部URL
+   # The validate-markdown.yml workflow checks:
+   # - Broken relative paths
+   # - Missing tracking IDs on paths
+   # - Missing tracking IDs on URLs
+   # - URLs with country locale
+   # - Broken external URLs
    ```
 
-2. <strong>手動テスト</strong>：
-   - Python例をテスト：仮想環境をアクティブにしてスクリプトを実行
-   - TypeScript例をテスト：`npm install`、`npm run build`、`npm start`
-   - 環境変数が正しく設定されているか確認
-   - APIキーがコード例で機能するか確認
+2. **Markdownリンクを確認**:
+   - 手動テスト
+   - Pythonの例をテスト：venvを有効にしてスクリプトを実行 `npm install`, `npm run build`, `npm start`
+   - TypeScriptの例をテスト：
+   - 環境変数が正しく設定されていることを確認
 
-3. <strong>コード例</strong>：
-   - 全てのコードがエラーなしで動作するか確認
-   - 対応する場合はAzure OpenAIとOpenAI API両方でテスト
-   - Microsoft Foundry Models対応例も検証
+3. **APIキーがコード例で機能することを確認**:
+   - コード例
+   - すべてのコードがエラーなく実行されることを確認
+   - 該当する場合はAzure OpenAIとOpenAI APIの両方でテスト
 
-### 自動化テストは無し
+### 対応している場合、Microsoft Foundry Modelsで例が動作することを確認
 
-このリポジトリはチュートリアルと例に焦点を当てた教育用で、ユニットテストや統合テストはありません。検証は主に：
+自動テストなし
+- このリポジトリはチュートリアルと例を中心とした教育用リポジトリです。実行する単体テストや統合テストはありません。検証は主に次の方法で行います：
 - コード例の手動テスト
 - Markdown検証のためのGitHub Actions
-- 教育コンテンツのコミュニティレビュー
 
-## プルリクエストガイドライン
+## 教育コンテンツに対するコミュニティレビュー
 
-### 提出前に
+### プルリクエストのガイドライン
 
-1. 可能な場合はPythonとTypeScript両方でコード変更をテスト
-2. Markdown検証を実行（PRで自動トリガー）
-3. MicrosoftのURLに追跡IDがあることを確認
-4. 相対リンクが正しいことを確認
-5. 画像の参照が正しいか確認
+1. 提出前
+2. 該当する場合はPythonとTypeScriptの両方でコード変更をテスト (Markdown検証を実行)
+3. PRで自動的に実行
+4. すべてのMicrosoft URLにトラッキングIDが含まれていることを確認
+5. 相対リンクが有効であることを確認
 
-### PRタイトル形式
+### 画像が正しく参照されていることを確認
 
-- 説明的なタイトルを使う：例 `[Lesson 06] Python例のタイポ修正` または `レッスン08のREADME更新`
-- 該当する場合はイシュー番号を参照：`Fixes #123`
+- PRタイトルの形式 `[Lesson 06] Fix Python example typo` 内容がわかるタイトルを使用： `Update README for lesson 08`
+- または `Fixes #123`
 
-### PR説明
+### 該当する場合はイシュー番号を記載：
 
-- 何が変更され、なぜかを説明
-- 関連するイシューへのリンク
-- コード変更の場合、どの例をテストしたかを明記
-- 翻訳PRの場合は完全な翻訳のためすべてのファイルを含める
+- PRの説明
+- 変更内容とその理由を説明
+- 関連するイシューへのリンクを記載
+- コード変更の場合、テストした例を明記
 
-### 貢献要件
+### 翻訳PRの場合、翻訳を完成させるために必要なすべてのファイルを含める
 
-- Microsoft CLAに署名（初回PRで自動的に）
-- 変更前にリポジトリをフォーク
-- 論理的な変更ごとに1つのPR（無関係な修正をまとめない）
-- 可能な限りPRは集中かつ小規模に保つ
+- コントリビューションの要件 (Microsoft CLAに署名)
+- 初回PR時に自動で実施
+- 変更を加える前にリポジトリを自分のアカウントにフォーク (論理的に関連する変更ごとにPRを1つ作成)
+- 無関係な修正をまとめない
 
-## よくあるワークフロー
+## 可能な限り、PRの対象を絞り小規模に保つ
 
-### 新しいコード例の追加
+### 一般的なワークフロー
 
-1. 該当のレッスンディレクトリに移動
-2. `python/` または `typescript/` サブディレクトリに例を作成
-3. 命名規則に従う：`{provider}-{example-name}.{py|ts|js}`
-4. 実際のAPI認証情報でテスト
-5. 新しい環境変数があればレッスンREADMEに記述
+1. 新しいコード例を追加する
+2. 該当するレッスンのディレクトリに移動 `python/` 例を `typescript/` または
+3. サブディレクトリに作成 `{provider}-{example-name}.{py|ts|js}`
+4. 命名規則に従う：
+5. 実際のAPI認証情報を使ってテスト
 
-### ドキュメントの更新
+### 新しい環境変数はレッスンのREADMEに記載
 
-1. レッスンディレクトリのREADME.mdを編集
-2. Markdownガイドラインに従う（追跡ID、相対リンク）
-3. 翻訳はGitHub Actionsで処理（手動編集禁止）
-4. リンクがすべて有効かテスト
+1. ドキュメントを更新する
+2. レッスンディレクトリのREADME.mdを編集 (Markdownのガイドラインに従う)
+3. トラッキングID、相対リンク (翻訳の更新はGitHub Actionsで処理されます)
+4. 手動で編集しない
 
-### Dev Containersの利用
+### すべてのリンクが有効であることをテスト
 
-1. リポジトリには`.devcontainer/devcontainer.json`が含まれる
-2. ポストクリエイトスクリプトでPython依存関係自動インストール
-3. PythonとJupyter用の拡張が事前設定済み
-4. 環境は`mcr.microsoft.com/devcontainers/universal:2.11.2`ベース
+1. Dev Containerを使用する `.devcontainer/devcontainer.json`
+2. リポジトリには
+3. が含まれています
+4. 作成後スクリプトがPythonの依存関係を自動インストール `mcr.microsoft.com/devcontainers/universal:2.11.2`
 
-## デプロイと公開
+## PythonとJupyterの拡張機能は事前設定済み
 
-これは学習用リポジトリであり、デプロイプロセスはありません。カリキュラムは以下で利用されます：
+環境のベースは
 
-1. **GitHubリポジトリ**：コードとドキュメントに直接アクセス
-2. **GitHub Codespaces**：事前設定済みの即時開発環境
-3. **Microsoft Learn**：公式学習プラットフォームへ配信される可能性
-4. **docsify**：Markdownから構築されたドキュメントサイト（`docsifytopdf.js`と`package.json`を参照）
+1. <strong>デプロイと公開</strong>: これは学習用リポジトリであり、デプロイプロセスはありません。カリキュラムの利用先は次のとおりです：
+2. **GitHubリポジトリ**: コードとドキュメントに直接アクセス
+3. **GitHub Codespaces**: 事前設定済みの環境をすぐに利用可能
+4. **Microsoft Learn**: コンテンツは公式の学習プラットフォームに再掲載される場合があります (docsify `docsifytopdf.js` Markdownから構築されたドキュメントサイト `package.json`)
 
-### ドキュメントサイトの構築
+### 「Building Documentation Site」を参照：
 
 ```bash
-# ドキュメントからPDFを生成（必要に応じて）
+# Generate PDF from documentation (if needed)
 npm run convert
 ```
 
-## トラブルシューティング
+## ドキュメントサイトの構築
 
-### よくある問題
+### トラブルシューティング
 
-**Pythonインポートエラー**：
-- 仮想環境がアクティブか確認
-- `pip install -r requirements.txt`を実行
-- Pythonバージョンが3.9以上か確認
+<strong>よくある問題</strong>:
+- Pythonのインポートエラー
+- 仮想環境が有効になっていることを確認 `pip install -r requirements.txt`
+- を実行
 
-**TypeScriptビルドエラー**：
-- 該当アプリディレクトリで`npm install`を実行
-- Node.jsバージョンが対応しているか確認
-- `node_modules`をクリアし再インストールを試みる
+**Pythonのバージョンが3.9以降であることを確認**:
+- TypeScriptのビルドエラー `npm install` を実行
+- 該当するアプリのディレクトリで
+- Node.jsのバージョンに互換性があることを確認 `node_modules` をクリア
 
-**API認証エラー**：
-- `.env`ファイルが存在し正しい値か確認
-- APIキーが有効か期限切れでないか確認
-- エンドポイントURLが地域に合っているか確認
+<strong>必要に応じて再インストール</strong>:
+- API認証エラー `.env` が存在し、正しい値が設定されていることを確認
+- APIキーが有効で、期限切れでないことを確認
+- エンドポイントURLがリージョンに合っていることを確認
 
-<strong>環境変数が不足している場合</strong>：
-- `.env.copy`を`.env`にコピー
-- 作業中のレッスンに必要な値をすべて填入
-- `.env`を更新後アプリを再起動
+<strong>環境変数が見つからない</strong>:
+- をコピー `.env.copy` して `.env`
+- 作業中のレッスンで必要な値をすべて入力
+- 更新後にアプリケーションを再起動 `.env`
 
 ## 追加リソース
 
-- [Course Setup Guide](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Contributing Guidelines](./CONTRIBUTING.md)
-- [Code of Conduct](./CODE_OF_CONDUCT.md)
-- [Security Policy](./SECURITY.md)
+- [コースのセットアップガイド](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [コントリビューションガイドライン](./CONTRIBUTING.md)
+- [行動規範](./CODE_OF_CONDUCT.md)
+- [セキュリティポリシー](./SECURITY.md)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [Collection of Advanced Code Samples](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [高度なコードサンプル集](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
-## プロジェクト特記事項
+## プロジェクト固有の注意事項
 
-- これは<strong>教育用リポジトリ</strong>であり、本番コードではありません
-- 例は意図的にシンプルで概念理解に集中しています
-- コードの品質は教育的明瞭性とバランスを取っています
-- 各レッスンは自己完結型で独立して完了可能
-- 複数のAPIプロバイダをサポート：Azure OpenAI、OpenAI、Microsoft Foundry Models、Foundry LocalやOllamaなどのオフラインプロバイダも含む
-- コンテンツは多言語対応で自動翻訳ワークフローを採用
-- Discord上に活発なコミュニティがあり、質問やサポートが可能
+- これは <strong>教育用リポジトリ</strong> であり、本番コードではなく学習を目的としています
+- 例は概念を教えることに重点を置き、意図的にシンプルにしています
+- コード品質と学習しやすさのバランスを取っています
+- 各レッスンは独立しており、単独で完了できます
+- このリポジトリは複数のAPIプロバイダーに対応しています：Azure OpenAI、OpenAI、Microsoft Foundry Models、およびFoundry LocalやOllamaなどのオフラインプロバイダー
+- コンテンツは多言語に対応しており、翻訳ワークフローは自動化されています
+- 質問やサポートを受けられる、Discord上の活発なコミュニティ
 
 ---
 
