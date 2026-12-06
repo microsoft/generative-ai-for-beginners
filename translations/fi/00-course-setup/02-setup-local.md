@@ -6,15 +6,18 @@ Valitse se, mikä tuntuu helpommalta—molemmat johtavat samoihin oppitunteihin.
 
 ## 1. Esivaatimukset
 
-| Työkalu            | Versio / Huomautukset                                                             |
-|--------------------|----------------------------------------------------------------------------------|
-| **Python**         | 3.10+ (lataa osoitteesta <https://python.org>)                                   |
-| **Git**            | Uusin (sisältyy Xcodeen / Git for Windowsiin / Linux-paketinhallintaan)          |
-| **VS Code**        | Valinnainen mutta suositeltu <https://code.visualstudio.com>                      |
-| **Docker Desktop** | *Vain* vaihtoehtoon B. Ilmainen asennus: <https://docs.docker.com/desktop/>      |
+| Työkalu            | Versio / huomautukset                                                                  |
+|--------------------|--------------------------------------------------------------------------------------|
+| **Python**         | 3.10 + (hanki osoitteesta <https://python.org>)                                            |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) TypeScript-esimerkeille oppitunneilla 6-9 ja 11 |
+| **Git**            | Uusin (sisältyy Xcodeen / Git for Windowsiin / Linuxin paketinhallintaan)                   |
+| **VS Code**        | Valinnainen mutta suositeltu <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *Vain* vaihtoehdolle B. Maksuton asennus: <https://docs.docker.com/desktop/>                |
 
 > 💡 **Vinkki** – Varmista työkalut terminaalissa:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
+
+TypeScript-esimerkeissä tarkista `node --version` ennen riippuvuuksien asentamista. Suorita kussakin esimerkkihakemistossa `npm ci`, `npm run build` ja `npm start`. Säilytä mukana toimitettu TypeScript 5 -kääntäjä: esimerkeissä käytetään `ts-node`, joka tarvitsee kääntäjän ohjelmointirajapinnan, jota TypeScript 7 ei tarjoa.
 
 ## 2. Vaihtoehto A – natiiv Python (nopein)
 
@@ -141,53 +144,53 @@ Kun avaat URL:n, näet kurssin rungon ja voit siirtyä mihin tahansa `*.ipynb`-t
 API-avainten pitäminen turvassa on tärkeää missä tahansa sovelluksen rakentamisessa. Suosittelemme, ettei API-avaimia tallenneta suoraan koodiin. Näiden tietojen tallentaminen julkiseen repositorioon voi aiheuttaa tietoturvaongelmia ja jopa ei-toivottuja kustannuksia, jos niitä käyttää väärinkäyttäjä.
 Tässä on yksityiskohtainen opas siitä, miten luot `.env`-tiedoston Pythonille ja lisäät Microsoft Foundry Models -tunnistautumistiedot:
 
-> **Huom:** GitHub Models (ja sen `GITHUB_TOKEN`-muuttuja) poistuvat käytöstä heinäkuun 2026 lopussa. Tämä opas käyttää sen sijaan [Microsoft Foundry Modelsia](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). Haluatko työskennellä täysin offline-tilassa? Katso [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Huomautus:** Tässä oppaassa käytetään [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [Oppitunti 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) vaatii Python 3.11+:n ja käyttää Microsoft Entra ID -todennusta mallin API-avainten sijaan; noudata oppitunnin omia asennusohjeita. Haluatko työskennellä täysin offline-tilassa? Katso [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **Siirry projektihakemistoon**: Avaa terminaali tai komentokehote ja mene projektisi juurihakemistoon, johon haluat luoda `.env`-tiedoston.
+1. **Siirry projektihakemistoosi**: Avaa pääte tai komentokehote ja siirry projektisi juurihakemistoon, johon haluat luoda `.env`-tiedoston.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **Luo `.env`-tiedosto**: Käytä haluamaasi tekstieditoria luodaksesi uuden tiedoston nimeltä `.env`. Jos käytät komentoriviä, voit käyttää `touch`-komentoa (Unix-järjestelmissä) tai `echo`-komentoa (Windowsissa):
+2. **Luo `.env`-tiedosto**: Luo uusi tiedosto nimeltä `.env` haluamallasi tekstieditorilla. Jos käytät komentoriviä, voit käyttää komentoa `touch` (Unix-pohjaisissa järjestelmissä) tai `echo` (Windowsissa):
 
-   Unix-järjestelmissä:
+   Unix-pohjaiset järjestelmät:
 
    ```bash
    touch .env
    ```
 
-   Windowsissa:
+   Windows:
 
    ```cmd
    echo . > .env
    ```
 
-3. **Muokkaa `.env`-tiedostoa**: Avaa `.env`-tiedosto tekstieditorissa (esimerkiksi VS Code, Notepad++ tai muu editori). Lisää tiedostoon seuraavat rivit korvaten paikkamerkit oikeilla Microsoft Foundry -projektisi päätepisteellä ja API-avaimella:
+3. **Muokkaa `.env`-tiedostoa**: Avaa `.env`-tiedosto tekstieditorissa (esim. VS Codessa, Notepad++:ssa tai jossakin muussa editorissa). Lisää tiedostoon seuraavat rivit ja korvaa paikkamerkit Microsoft Foundry -projektisi päätepisteellä ja API-avaimella:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Tallenna tiedosto**: Tallenna muutokset ja sulje editori.
+4. **Tallenna tiedosto**: Tallenna muutokset ja sulje tekstieditori.
 
-5. **Asenna `python-dotenv`**: Jos et ole vielä tehnyt niin, sinun täytyy asentaa `python-dotenv`-paketti, jotta Python-sovelluksesi voi lukea `.env`-tiedoston ympäristömuuttujat. Voit asentaa sen `pip`-komennolla:
+5. **Asenna `python-dotenv`**: Jos et ole vielä tehnyt niin, sinun on asennettava `python-dotenv`-paketti, jotta voit ladata ympäristömuuttujat `.env`-tiedostosta Python-sovellukseesi. Voit asentaa sen komennolla `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Lataa ympäristömuuttujat Python-skriptissäsi**: Käytä Python-skriptissäsi `python-dotenv`-pakettia ladataksesi ympäristömuuttujat `.env`-tiedostosta:
+6. **Lataa ympäristömuuttujat Python-skriptissäsi**: Käytä Python-skriptissäsi `python-dotenv`-pakettia ympäristömuuttujien lataamiseen `.env`-tiedostosta:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Lataa ympäristömuuttujat .env-tiedostosta
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Käytä Microsoft Foundry Models -muuttujia
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
@@ -196,16 +199,16 @@ Tässä on yksityiskohtainen opas siitä, miten luot `.env`-tiedoston Pythonille
 
 Siinä kaikki! Olet onnistuneesti luonut `.env`-tiedoston, lisännyt Microsoft Foundry Models -tunnistautumistietosi ja ladannut ne Python-sovellukseen.
 
-🔐 Älä koskaan commitoi `.env`-tiedostoa—se on jo .gitignore-tiedostossa.
-Täydelliset tarjoajaohjeet löytyvät tiedostosta [`providers.md`](03-providers.md).
+🔐 Älä koskaan commitoi .env-tiedostoa – se on jo .gitignoressa.
+Palveluntarjoajakohtaiset täydelliset ohjeet löytyvät kohdasta [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. Mitä seuraavaksi?
 
-| Haluan…             | Mene kohtaan…                                                           |
+| Haluan…          | Siirry…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Aloita Oppitunti 1  | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| Määritä LLM-palveluntarjoaja | [`providers.md`](03-providers.md)                                       |
-| Tapaa muita oppijoita | [Liity Discordiin](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)  |
+| Aloita oppitunti 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Määritä LLM-palveluntarjoaja | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| Tutustu muihin oppijoihin | [Liity Discord-palvelimellemme](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## 5. Vianetsintä
 

@@ -1,126 +1,126 @@
 # Oprettelse af avancerede prompts
 
-[![Oprettelse af avancerede prompts](../../../translated_images/da/05-lesson-banner.522610fd4a2cd82d.webp)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
+[![Oprettelse af avancerede prompts](../../../translated_images/da/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
 Lad os opsummere nogle af de ting, vi lærte i det forrige kapitel:
 
-> Prompt _engineering_ er processen, hvor vi **leder modellen mod mere relevante svar** ved at give mere nyttige instruktioner eller kontekst.
+> Prompt_ engineering_ er den proces, hvor vi **vejleder modellen mod mere relevante svar** ved at give den mere nyttige instruktioner eller kontekst.
 
-Der er også to trin til at skrive prompts: at konstruere prompten ved at give relevant kontekst og _optimering_, hvordan man gradvist forbedrer prompten.
+Der er også to trin i arbejdet med prompts: at konstruere prompten ved at give relevant kontekst og _optimering_, dvs. gradvist at forbedre prompten.
 
-På nuværende tidspunkt har vi en grundlæggende forståelse af, hvordan man skriver prompts, men vi skal dykke dybere. I dette kapitel vil du gå fra at prøve forskellige prompts til at forstå, hvorfor én prompt er bedre end en anden. Du vil lære, hvordan man konstruerer prompts ved hjælp af nogle grundlæggende teknikker, der kan anvendes på enhver LLM.
+På dette tidspunkt har vi en grundlæggende forståelse af, hvordan man skriver prompts, men vi er nødt til at gå mere i dybden. I dette kapitel går du fra at afprøve forskellige prompts til at forstå, hvorfor én prompt er bedre end en anden. Du lærer at konstruere prompts ved hjælp af nogle grundlæggende teknikker, der kan anvendes på enhver LLM.
 
 ## Introduktion
 
-I dette kapitel vil vi dække følgende emner:
+I dette kapitel gennemgår vi følgende emner:
 
 - Udvid din viden om prompt engineering ved at anvende forskellige teknikker på dine prompts.
-- Konfigurér dine prompts til at variere output.
+- Konfigurer dine prompts, så outputtet varierer.
 
 ## Læringsmål
 
-Efter at have gennemført denne lektion vil du kunne:
+Når du har gennemført denne lektion, kan du:
 
 - Anvende prompt engineering-teknikker, der forbedrer resultatet af dine prompts.
-- Udføre prompting, der enten er varieret eller deterministisk.
+- Bruge prompting, der enten giver varierede eller deterministiske resultater.
 
 ## Prompt engineering
 
-Prompt engineering er processen med at skabe prompts, der vil producere det ønskede resultat. Der er mere til prompt engineering end blot at skrive en tekstprompt. Prompt engineering er ikke en ingeniørdisciplin, det er mere et sæt teknikker, du kan anvende for at opnå det ønskede resultat.
+Prompt engineering er processen med at skabe prompts, der giver det ønskede resultat. Prompt engineering handler om mere end blot at skrive en tekstprompt. Prompt engineering er ikke en ingeniørdisciplin, men snarere et sæt teknikker, som du kan anvende for at opnå det ønskede resultat.
 
 ### Et eksempel på en prompt
 
 Lad os tage en grundlæggende prompt som denne:
 
-> Generér 10 spørgsmål om geografi.
+> Generer 10 spørgsmål om geografi.
 
-I denne prompt anvender du faktisk et sæt forskellige prompt-teknikker.
+I denne prompt anvender du faktisk et sæt forskellige promptteknikker.
 
-Lad os bryde det ned.
+Lad os gennemgå det.
 
-- **Kontekst**, du specificerer, at det skal handle om "geografi".
-- **Begrænsning af output**, du ønsker ikke mere end 10 spørgsmål.
+- **Kontekst**, du angiver, at det skal handle om "geografi".
+- **Begrænsning af outputtet**, du ønsker højst 10 spørgsmål.
 
-### Begrænsninger ved simple prompts
+### Begrænsninger ved simpel prompting
 
-Du får måske ikke det ønskede resultat. Du vil få dine spørgsmål genereret, men geografi er et stort emne, og du får måske ikke det, du ønsker, af følgende grunde:
+Du får måske det ønskede resultat, eller måske gør du ikke. Du får genereret dine spørgsmål, men geografi er et bredt emne, og du får måske ikke det, du ønsker, af følgende grunde:
 
-- **Stort emne**, du ved ikke, om det vil handle om lande, hovedstæder, floder osv.
-- **Format**, hvad hvis du ønskede, at spørgsmålene skulle være formateret på en bestemt måde?
+- **Bredt emne**, du ved ikke, om det kommer til at handle om lande, hovedstæder, floder osv.
+- **Format**, hvad nu hvis du ville have spørgsmålene formateret på en bestemt måde?
 
-Som du kan se, er der meget at overveje, når man skaber prompts.
+Som du kan se, er der meget at tage højde for, når man opretter prompts.
 
-Indtil videre har vi set et simpelt prompt-eksempel, men generativ AI er i stand til meget mere for at hjælpe folk i en række roller og industrier. Lad os udforske nogle grundlæggende teknikker næste.
+Indtil videre har vi set et simpelt eksempel på en prompt, men generativ AI kan meget mere og kan hjælpe mennesker i en lang række roller og brancher. Lad os derefter udforske nogle grundlæggende teknikker.
 
-### Teknikker til prompting
+### Promptingteknikker
 
-Først skal vi forstå, at prompting er en _emergent_ egenskab ved en LLM, hvilket betyder, at det ikke er en funktion, der er indbygget i modellen, men snarere noget, vi opdager, mens vi bruger modellen.
+Først skal vi forstå, at prompting er en _emergent_ egenskab ved en LLM, hvilket betyder, at det ikke er en funktion, der er indbygget i modellen, men snarere noget, vi opdager, når vi bruger modellen.
 
-Der er nogle grundlæggende teknikker, vi kan bruge til at prompt en LLM. Lad os udforske dem.
+Der er nogle grundlæggende teknikker, vi kan bruge til at prompte en LLM. Lad os udforske dem.
 
-- **Zero-shot prompting**, dette er den mest grundlæggende form for prompting. Det er en enkelt prompt, der anmoder om et svar fra LLM baseret udelukkende på dens træningsdata.
-- **Few-shot prompting**, denne type prompting guider LLM ved at give 1 eller flere eksempler, den kan basere sig på for at generere sit svar.
-- **Chain-of-thought**, denne type prompting fortæller LLM, hvordan man bryder et problem ned i trin.
-- **Genereret viden**, for at forbedre svaret på en prompt kan du give genererede fakta eller viden som supplement til din prompt.
-- **Mindst til mest**, ligesom chain-of-thought handler denne teknik om at bryde et problem ned i en række trin og derefter bede om, at disse trin udføres i rækkefølge.
-- **Self-refine**, denne teknik handler om at kritisere LLM's output og derefter bede den om at forbedre det.
-- **Maieutisk prompting**, her ønsker du at sikre, at LLM's svar er korrekt, og du beder den forklare forskellige dele af svaret. Dette er en form for self-refine.
+- **Zero-shot prompting**, dette er den mest grundlæggende form for prompting. Det er en enkelt prompt, der anmoder LLM'en om et svar udelukkende baseret på dens træningsdata.
+- **Few-shot prompting**, denne type prompting vejleder LLM'en ved at give et eller flere eksempler, som den kan støtte sig til, når den genererer sit svar.
+- **Chain-of-thought**, denne type prompting fortæller LLM'en, hvordan den skal opdele et problem i trin.
+- **Genereret viden**, for at forbedre svaret på en prompt kan du supplere prompten med genererede fakta eller viden.
+- **Fra mindst til mest**, ligesom chain-of-thought handler denne teknik om at opdele et problem i en række trin og derefter bede om, at trinnene udføres i rækkefølge.
+- **Selvforbedring**, denne teknik handler om at kritisere LLM'ens output og derefter bede den om at forbedre det.
+- **Maieutisk prompting**. Her vil du sikre dig, at LLM'ens svar er korrekt, så du beder den om at forklare forskellige dele af svaret. Dette er en form for selvforbedring.
 
 ### Zero-shot prompting
 
-Denne stil af prompting er meget enkel, den består af en enkelt prompt. Denne teknik er sandsynligvis, hvad du bruger, når du begynder at lære om LLM'er. Her er et eksempel:
+Denne form for prompting er meget enkel og består af en enkelt prompt. Det er sandsynligvis denne teknik, du bruger, når du begynder at lære om LLM'er. Her er et eksempel:
 
 - Prompt: "Hvad er algebra?"
-- Svar: "Algebra er en gren af matematik, der studerer matematiske symboler og reglerne for at manipulere disse symboler."
+- Svar: "Algebra er en gren af matematikken, der studerer matematiske symboler og reglerne for at manipulere disse symboler."
 
 ### Few-shot prompting
 
-Denne stil af prompting hjælper modellen ved at give nogle få eksempler sammen med anmodningen. Den består af en enkelt prompt med yderligere opgavespecifikke data. Her er et eksempel:
+Denne form for prompting hjælper modellen ved at give nogle få eksempler sammen med anmodningen. Den består af en enkelt prompt med yderligere opgavespecifikke data. Her er et eksempel:
 
-- Prompt: "Skriv et digt i stil med Shakespeare. Her er nogle eksempler på Shakespeare-sonetter:
-  Sonet 18: 'Skal jeg sammenligne dig med en sommerdag? Du er mere skøn og mere tempereret...'
-  Sonet 116: 'Lad mig ikke til ægteskabet af sande sind Indrømme hindringer. Kærlighed er ikke kærlighed, Som ændrer sig, når den finder ændring...'
-  Sonet 132: 'Dine øjne elsker jeg, og de, som har medlidenhed med mig, Ved dit hjerte plager mig med foragt,...'
-  Nu, skriv en sonet om månens skønhed."
-- Svar: "På himlen skinner månen blidt, I sølvlys, der kaster sin milde nåde,..."
+- Prompt: "Skriv et digt i Shakespeares stil. Her er et par eksempler på Shakespeare-sonetter.:
+  Sonet 18: 'Skal jeg sammenligne dig med en sommerdag? Du er mere yndig og mere mild...'
+  Sonet 116: 'Lad mig ikke hindre ægte sjæles ægteskab. Kærlighed er ikke kærlighed, hvis den ændrer sig, når forandring viser sig...'
+  Sonet 132: 'Dine øjne elsker jeg, og de, som ynker mig, ved, at dit hjerte piner mig med foragt,...'
+  Skriv nu en sonet om månens skønhed."
+- Svar: "På himlen skinner månen blidt, i sølvskær, der spreder sin milde ynde,..."
 
-Eksempler giver LLM konteksten, formatet eller stilen for det ønskede output. De hjælper modellen med at forstå den specifikke opgave og generere mere præcise og relevante svar.
+Eksempler giver LLM'en konteksten, formatet eller stilen for det ønskede output. De hjælper modellen med at forstå den specifikke opgave og generere mere præcise og relevante svar.
 
 ### Chain-of-thought
 
-Chain-of-thought er en meget interessant teknik, da den handler om at tage LLM gennem en række trin. Ideen er at instruere LLM på en sådan måde, at den forstår, hvordan man gør noget. Overvej følgende eksempel, med og uden chain-of-thought:
+Chain-of-thought er en meget interessant teknik, fordi den fører LLM'en gennem en række trin. Ideen er at instruere LLM'en på en sådan måde, at den forstår, hvordan den skal gøre noget. Se på følgende eksempel med og uden chain-of-thought:
 
-    - Prompt: "Alice har 5 æbler, kaster 3 æbler, giver 2 til Bob, og Bob giver et tilbage, hvor mange æbler har Alice?"
-    - Svar: 5
+    - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
+    - Answer: 5
 
-LLM svarer med 5, hvilket er forkert. Det korrekte svar er 1 æble, givet beregningen (5 -3 -2 + 1 = 1).
+LLM'en svarer 5, hvilket er forkert. Det korrekte svar er 1 æble, ud fra beregningen (5 -3 -2 + 1 = 1).
 
-Så hvordan kan vi lære LLM at gøre dette korrekt?
+Så hvordan kan vi lære LLM'en at gøre dette korrekt?
 
-Lad os prøve chain-of-thought. Anvendelse af chain-of-thought betyder:
+Lad os prøve chain-of-thought. At anvende chain-of-thought betyder:
 
-1. Giv LLM et lignende eksempel.
-1. Vis beregningen, og hvordan man beregner det korrekt.
-1. Giv den oprindelige prompt.
+1. Giv LLM'en et lignende eksempel.
+1. Vis beregningen, og hvordan den udføres korrekt.
+1. Angiv den oprindelige prompt.
 
-Her er hvordan:
+Sådan gør du:
 
 - Prompt: "Lisa har 7 æbler, kaster 1 æble, giver 4 æbler til Bart, og Bart giver et tilbage:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alice har 5 æbler, kaster 3 æbler, giver 2 til Bob, og Bob giver et tilbage, hvor mange æbler har Alice?"
+  Alice har 5 æbler, kaster 3 æbler, giver 2 til Bob, og Bob giver et tilbage. Hvor mange æbler har Alice?"
   Svar: 1
 
-Bemærk, hvordan vi skriver væsentligt længere prompts med et andet eksempel, en beregning og derefter den oprindelige prompt, og vi når frem til det korrekte svar 1.
+Bemærk, hvordan vi skriver betydeligt længere prompts med et andet eksempel, en beregning og derefter den oprindelige prompt, og hvordan vi når frem til det korrekte svar 1.
 
-Som du kan se, er chain-of-thought en meget kraftfuld teknik.
+Som du kan se, er chain-of-thought en meget effektiv teknik.
 
 ### Genereret viden
 
-Mange gange, når du vil konstruere en prompt, ønsker du at gøre det ved hjælp af din egen virksomheds data. Du vil have en del af prompten til at komme fra virksomheden, og den anden del skal være den faktiske prompt, du er interesseret i.
+Når du vil konstruere en prompt, vil du ofte gøre det ved hjælp af din egen virksomheds data. Du vil have, at en del af prompten kommer fra virksomheden, mens den anden del skal være den egentlige prompt, du er interesseret i.
 
-Som et eksempel kan din prompt se sådan ud, hvis du er i forsikringsbranchen:
+Her er et eksempel på, hvordan din prompt kan se ud, hvis du arbejder i forsikringsbranchen:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Ovenfor ser du, hvordan prompten er konstrueret ved hjælp af en skabelon. I skabelonen er der en række variabler, angivet med `{{variable}}`, som vil blive erstattet med faktiske værdier fra en virksomheds-API.
+Ovenfor kan du se, hvordan prompten konstrueres ved hjælp af en skabelon. I skabelonen er der en række variabler, angivet med `{{variable}}`, som erstattes med faktiske værdier fra en virksomheds-API.
 
-Her er et eksempel på, hvordan prompten kunne se ud, når variablerne er blevet erstattet med indhold fra din virksomhed:
+Her er et eksempel på, hvordan prompten kan se ud, når variablerne er erstattet med indhold fra din virksomhed:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Når denne prompt køres gennem en LLM, vil den producere et svar som dette:
+Når denne prompt køres gennem en LLM, får man et svar som dette:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Som du kan se, foreslår den også livsforsikring, hvilket den ikke burde. Dette resultat er en indikation på, at vi skal optimere prompten ved at ændre den, så den er tydeligere om, hvad den kan tillade. Efter noget _trial and error_ når vi frem til følgende prompt:
+Som du kan se, foreslår den også livsforsikring, hvilket den ikke burde. Dette resultat viser, at vi er nødt til at optimere prompten ved at gøre det tydeligere, hvad den må tillade. Efter lidt _prøven og fejlen_ når vi frem til følgende prompt:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,7 +174,7 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Bemærk, hvordan tilføjelse af _type_ og _cost_ og også brugen af nøgleordet _restrict_ hjælper LLM med at forstå, hvad vi ønsker.
+Bemærk, hvordan det hjælper LLM'en med at forstå, hvad vi ønsker, når vi tilføjer _type_ og _cost_ og også bruger nøgleordet _restrict_.
 
 Nu får vi følgende svar:
 
@@ -182,38 +182,38 @@ Nu får vi følgende svar:
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Pointen med dette eksempel var at vise, at selvom vi bruger en grundlæggende teknik som _genereret viden_, skal vi stadig optimere prompten i de fleste tilfælde for at få det ønskede resultat.
+Formålet med dette eksempel var at vise, at selvom vi bruger en grundlæggende teknik som _genereret viden_, er vi stadig nødt til i de fleste tilfælde at optimere prompten for at opnå det ønskede resultat.
 
-### Mindst til mest
+### Fra mindst til mest
 
-Ideen med Mindst til mest prompting er at bryde et større problem ned i delproblemer. På den måde hjælper du med at guide LLM til at "erobre" det større problem. Et godt eksempel kunne være inden for data science, hvor du kan bede LLM om at dele et problem op som følger:
+Ideen med prompting fra mindst til mest er at opdele et større problem i delproblemer. På den måde hjælper du med at vejlede LLM'en i, hvordan den kan "overvinde" det større problem. Et godt eksempel kunne være datavidenskab, hvor du kan bede LLM'en om at opdele et problem sådan her:
 
-> Prompt: Hvordan udfører man data science i 5 trin?
+> Prompt: Hvordan udfører man datavidenskab i 5 trin?
 
-Med din AI-assistent, der svarer med:
+Din AI-assistent svarer:
 
-1. Indsamle data
-1. Rense data
-1. Analysere data
-1. Visualisere data
-1. Præsentere data
+1. Indsaml data
+1. Rens data
+1. Analysér data
+1. Visualisér data
+1. Præsentér data
 
-### Self-refine, kritiser resultaterne
+### Selvforbedring: kritisér resultaterne
 
-Med generative AI'er og LLM'er kan du ikke stole blindt på output. Du skal verificere det. Trods alt præsenterer LLM'en dig kun det, der mest sandsynligt kommer næste, ikke nødvendigvis det, der er korrekt. Derfor er det en god idé at bede LLM om at kritisere sig selv, hvilket fører os til self-refine teknikken.
+Med generativ AI og LLM'er kan du ikke stole på outputtet. Du er nødt til at kontrollere det. Når alt kommer til alt, præsenterer LLM'en blot det, der mest sandsynligt kommer som det næste, ikke det, der er korrekt. Derfor er det en god idé at bede LLM'en om at kritisere sig selv, hvilket fører os til teknikken selvforbedring.
 
-Sådan fungerer det:
+Sådan fungerer det: Følg disse trin:
 
-1. Indledende prompt, der beder LLM om at løse et problem
-1. LLM svarer
+1. Indledende prompt, hvor LLM'en bliver bedt om at løse et problem
+1. LLM'en svarer
 1. Du kritiserer svaret og beder AI'en om at forbedre det
-1. LLM svarer igen, denne gang med hensyntagen til kritikken og foreslår løsninger, den er kommet frem til
+1. LLM'en svarer igen, denne gang med kritikpunkterne i betragtning og med forslag til løsninger, den er nået frem til
 
 Du kan gentage denne proces så mange gange, du vil.
 
-Her er et eksempel, der bruger denne teknik:
+Her er et eksempel på brug af denne teknik:
 
-> Prompt: "Opret en Python Web API med ruter for produkter og kunder"
+> Prompt: "Opret en Python-web-API med ruterne products og customers"
 
 AI-svar:
 
@@ -230,7 +230,7 @@ def customers():
     return 'Customers'
 ```
 
-> Prompt: foreslå 3 forbedringer af ovenstående kode
+> Prompt: foreslå 3 forbedringer af koden ovenfor
 
 AI-svar:
 
@@ -261,21 +261,21 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Som du kan se, forbedrer det ovenstående AI-svar den første foreslåede kode takket være kritikken af det første svar.
+Som du kan se, forbedrer AI-svaret ovenfor den først foreslåede kode ved at kritisere det første svar.
 
 ### Maieutisk prompting
 
-Maieutisk prompting er en teknik, der ligner self-refine, men det handler mere om at bede LLM om at forklare sig selv. Målet er at reducere inkonsistenser i LLM's output for at sikre, at det når frem til det korrekte svar. Arbejdsgangen, der skal følges, er:
+Maieutisk prompting er en teknik, der minder om selvforbedring, men handler mere om at bede LLM'en om at forklare sig selv. Målet er at reducere uoverensstemmelser i LLM'ens output for at sikre, at den når frem til det korrekte svar. Arbejdsgangen er:
 
-1. Bed LLM om at besvare et spørgsmål
-1. For hver del af svaret, bed LLM om at forklare det mere detaljeret.
-1. Hvis der er inkonsistenser, kassér de dele, der er inkonsistente.
+1. Bed LLM'en om at besvare et spørgsmål
+1. Bed LLM'en om at forklare hver del af svaret mere indgående.
+1. Hvis der er uoverensstemmelser, skal du forkaste de dele, der ikke stemmer overens.
 
-Gentag 2 og 3, indtil du har gennemgået alle dele og er tilfreds med svaret.
+Gentag trin 2 og 3, indtil du har gennemgået alle delene og er tilfreds med svaret.
 
 Her er et eksempel på en prompt:
 
-> prompt: Hvordan kan jeg oprette en kriseplan for at afbøde en pandemi i 5 trin?
+> prompt: Hvordan kan jeg udarbejde en kriseplan til at afbøde en pandemi i 5 trin?
 > LLM-svar:
 
 ```text
@@ -286,9 +286,9 @@ Her er et eksempel på en prompt:
 1. Identify the communication channels
 ```
 
-Den har identificeret 5 trin, men kan vi afgøre, om dette er korrekt? Lad os bede LLM om at forklare hvert trin mere detaljeret:
+Den har identificeret 5 trin, men kan vi afgøre, om det er korrekt? Lad os bede LLM'en om at forklare hvert trin:
 
-> prompt: Forklar det første trin mere detaljeret, hvad er risiciene i detaljer ved en pandemi?
+> prompt: Forklar det første trin mere detaljeret. Hvilke risici er der i detaljer i forbindelse med en pandemi?
 
 ```text
 The risks are the following:
@@ -300,27 +300,27 @@ The risks are the following:
 - Loss of employees
 ```
 
-På dette tidspunkt vil vi sikre os, at LLM er korrekt, så vi beder den om at forklare den første risiko mere detaljeret og håber, at det er konsistent med svaret ovenfor:
+På dette tidspunkt vil vi sikre os, at LLM'en har ret, så vi beder den om at forklare den første risiko mere detaljeret og håber, at svaret stemmer overens med svaret ovenfor:
 
-> prompt: I en pandemi, hvad er den største risiko og hvorfor?
+> prompt: Hvad er den største risiko ved en pandemi, og hvorfor?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
 ```
 
-> Hvad er de to største risici i en pandemi?
+> Hvad er de to største risici ved en pandemi?
 
 ```text
 The two biggest risks are loss of life and loss of business.
 ```
 
-På dette tidspunkt er LLM konsistent og nævner "liv" og "forretning" som de to største risici. Vi kan nu fortsætte til næste trin og føle os ret sikre. Men vi bør ikke stole blindt på LLM, vi bør altid verificere output.
+På dette tidspunkt er LLM'en konsekvent og nævner "liv" og "forretning" som de to største risici. Nu kan vi fortsætte til næste trin med forholdsvis stor sikkerhed. Vi bør dog ikke stole blindt på LLM'en; vi bør altid kontrollere outputtet.
 
 ## Variér dit output
 
-LLM'er er ikke-deterministiske af natur, hvilket betyder, at du vil få forskellige resultater hver gang du kører den samme prompt. Prøv for eksempel følgende prompt:
+LLM'er er ikke-deterministiske af natur, hvilket betyder, at du får forskellige resultater, hver gang du kører den samme prompt. Prøv for eksempel følgende prompt:
 
-> "Generér kode til en Python Web API"
+> "Generér kode til en Python-web-API"
 
 ```python
 # Import necessary modules
@@ -356,7 +356,7 @@ if __name__ == '__main__':
 
 ```
 
-At køre den samme prompt igen genererer et lidt anderledes svar:
+Hvis du kører den samme prompt igen, får du et lidt anderledes svar:
 
 ```python
 #import necessary packages
@@ -424,17 +424,17 @@ def api_id():
 app.run()
 ```
 
-> Så er det varierede output et problem?
+> Er varieret output så et problem?
 
-Det afhænger af, hvad du prøver at gøre. Hvis du ønsker et specifikt svar, er det et problem. Hvis du er okay med et varieret output som "Generér 3 spørgsmål om geografi", så er det ikke et problem.
+Det afhænger af, hvad du prøver at gøre. Hvis du ønsker et bestemt svar, er det et problem. Hvis du er tilfreds med varieret output som "Generér 3 vilkårlige spørgsmål om geografi", er det ikke et problem.
 
-### Brug af temperatur til at variere dit output
+### Brug temperatur til at variere dit output
 
-Okay, så vi har besluttet, at vi vil begrænse output til at være mere forudsigeligt, det vil sige mere deterministisk. Hvordan gør vi det?
+Okay, vi har besluttet, at vi vil begrænse outputtet, så det bliver mere forudsigeligt, altså mere deterministisk. Hvordan gør vi det?
 
-Temperatur er en værdi mellem 0 og 1, hvor 0 er det mest deterministiske og 1 er det mest varierede. Standardværdien er 0.7. Lad os se, hvad der sker med to kørsel af den samme prompt med temperaturen sat til 0.1:
+Temperatur er en værdi mellem 0 og 1, hvor 0 er mest deterministisk, og 1 giver størst variation. Standardværdien er 0.7. Lad os se, hvad der sker ved to kørsler af den samme prompt med temperaturen indstillet til 0.1:
 
-> "Generér kode til en Python Web API"
+> "Generér kode til en Python-web-API"
 
 ```python
 #import necessary libraries
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-At køre prompten igen giver os dette resultat:
+Hvis vi kører prompten igen, får vi dette resultat:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Der er kun en lille forskel mellem disse to outputs. Lad os gøre det modsatte denne gang, lad os sætte temperaturen til 0.9:
+Der er kun en lille forskel mellem disse to output. Lad os gøre det modsatte denne gang og indstille temperaturen til 0.9:
 
 ```python
 # Import necessary libraries
@@ -568,27 +568,39 @@ def home():
 
 ```
 
-Som du kan se, kunne resultaterne ikke være mere forskellige.
+Som du kan se, kunne resultaterne næsten ikke være mere forskellige.
 
-> Bemærk, at der er flere parametre, du kan ændre for at variere output, såsom top-k, top-p, gentagelsesstraf, længdestraf og diversitetsstraf, men disse ligger uden for denne lektions omfang.
+> Bemærk, at der er flere parametre, du kan ændre for at variere outputtet, såsom top-k, top-p, gentagelsesstraf, længdestraf og diversitetsstraf, men de ligger uden for denne læseplans omfang.
 
-## Gode praksisser
+## God praksis
 
-Der er mange metoder, du kan anvende for at opnå det ønskede resultat. Du vil finde din egen stil, jo mere du bruger prompting.
+Der er mange metoder, du kan bruge til at forsøge at få det, du ønsker. Du finder din egen stil, efterhånden som du bruger prompting mere og mere.
 
-Ud over de teknikker, vi har dækket, er der nogle gode praksisser at overveje, når du arbejder med en LLM.
+Ud over de teknikker, vi har gennemgået, er der nogle gode fremgangsmåder, du bør overveje, når du prompter en LLM.
 
-Her er nogle gode praksisser at tage i betragtning:
+Her er nogle gode fremgangsmåder, du bør overveje:
 
-- **Angiv kontekst**. Kontekst er vigtigt; jo mere du kan specificere som domæne, emne osv., jo bedre.
-- Begræns output. Hvis du ønsker et specifikt antal elementer eller en bestemt længde, så angiv det.
-- **Angiv både hvad og hvordan**. Husk at nævne både hvad du vil have, og hvordan du vil have det, for eksempel "Opret en Python Web API med ruter for produkter og kunder, del det op i 3 filer".
-- **Brug skabeloner**. Ofte vil du berige dine prompts med data fra din virksomhed. Brug skabeloner til dette. Skabeloner kan have variabler, som du erstatter med faktiske data.
+- **Angiv kontekst**. Kontekst er vigtig. Jo mere du kan angive, f.eks. domæne, emne osv., desto bedre.
+- Begræns outputtet. Hvis du ønsker et bestemt antal elementer eller en bestemt længde, så angiv det.
+- **Angiv både hvad og hvordan**. Husk at nævne både, hvad du ønsker, og hvordan du ønsker det, for eksempel "Opret en Python Web API med ruterne products og customers, og fordel den på 3 filer".
+- **Brug skabeloner**. Ofte vil du gerne berige dine prompts med data fra din virksomhed. Brug skabeloner til det. Skabeloner kan indeholde variabler, som du erstatter med faktiske data.
 - **Stav korrekt**. LLM'er kan give dig et korrekt svar, men hvis du staver korrekt, får du et bedre svar.
 
 ## Opgave
 
-Her er kode i Python, der viser, hvordan man bygger en simpel API ved hjælp af Flask:
+Installer afhængighederne til Flask-opgaven og referenceløsningen fra roden af repository'et.
+
+```bash
+python -m pip install -r 05-advanced-prompts/python/requirements.txt
+```
+
+Kør startprojektet fra roden af repository'et.
+
+```bash
+python 05-advanced-prompts/python/aoai-assignment.py
+```
+
+Her er Python-kode, der viser, hvordan man bygger en simpel API ved hjælp af Flask:
 
 ```python
 from flask import Flask, request
@@ -604,38 +616,46 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Brug en AI-assistent som GitHub Copilot eller ChatGPT og anvend "self-refine"-teknikken til at forbedre koden.
+Brug en AI-assistent som GitHub Copilot eller ChatGPT, og anvend teknikken "self-refine" til at forbedre koden.
 
 ## Løsning
 
-Prøv at løse opgaven ved at tilføje passende prompts til koden.
+Prøv at løse opgaven ved at føje passende prompts til koden.
 
 > [!TIP]
-> Formuler en prompt for at bede om forbedringer; det er en god idé at begrænse, hvor mange forbedringer der skal laves. Du kan også bede om forbedringer på en bestemt måde, for eksempel arkitektur, ydeevne, sikkerhed osv.
+> Formulér en prompt, der beder den om at forbedre koden. Det er en god idé at begrænse antallet af forbedringer. Du kan også bede om at forbedre den på en bestemt måde, f.eks. med hensyn til arkitektur, ydeevne, sikkerhed osv.
 
-[Løsning](../../../05-advanced-prompts/python/aoai-solution.py)
+[Løsning](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
 
-## Videnscheck
+Når du har stoppet startserveren, skal du køre løsningen i det samme Python-miljø.
 
-Hvorfor ville jeg bruge chain-of-thought prompting? Vis mig 1 korrekt svar og 2 forkerte svar.
+```bash
+python 05-advanced-prompts/python/aoai-solution.py
+```
 
-1. For at lære LLM'en, hvordan man løser et problem.
+## Videnstest
+
+Hvorfor skulle jeg bruge chain-of-thought-prompting? Vis mig 1 korrekt svar og 2 forkerte svar.
+
+1. For at lære LLM'en, hvordan den løser et problem.
 1. B, For at lære LLM'en at finde fejl i kode.
-1. C, For at instruere LLM'en i at komme med forskellige løsninger.
+1. C, For at instruere LLM'en i at finde på forskellige løsninger.
 
-A: 1, fordi chain-of-thought handler om at vise LLM'en, hvordan man løser et problem ved at give den en række trin, og lignende problemer og hvordan de blev løst.
+S: 1, fordi chain-of-thought handler om at vise LLM'en, hvordan den løser et problem, ved at give den en række trin samt lignende problemer og vise, hvordan de blev løst.
 
 ## 🚀 Udfordring
 
-Du har lige brugt self-refine-teknikken i opgaven. Tag et hvilket som helst program, du har bygget, og overvej, hvilke forbedringer du gerne vil anvende på det. Brug nu self-refine-teknikken til at implementere de foreslåede ændringer. Hvad syntes du om resultatet, bedre eller dårligere?
+Du har netop brugt teknikken self-refine i opgaven. Vælg et hvilket som helst program, du har bygget, og overvej, hvilke forbedringer du gerne vil anvende på det. Brug nu teknikken self-refine til at gennemføre de foreslåede ændringer. Hvad synes du om resultatet – var det bedre eller dårligere?
 
 ## Godt arbejde! Fortsæt din læring
 
-Efter at have afsluttet denne lektion, kan du tjekke vores [Generative AI Learning-samling](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) for at fortsætte med at opbygge din viden om Generative AI!
+Når du har gennemført denne lektion, kan du se vores [samling om læring i generativ AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) for at fortsætte med at udvide din viden om generativ AI!
 
-Gå videre til Lektion 6, hvor vi vil anvende vores viden om Prompt Engineering ved [at bygge tekstgenereringsapps](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
+Gå videre til lektion 6, hvor vi anvender vores viden om prompt engineering ved at [bygge apps til tekstgenerering](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal det bemærkes, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
