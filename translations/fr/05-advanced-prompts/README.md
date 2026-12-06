@@ -1,32 +1,32 @@
-# Création de prompts avancés
+# Créer des prompts avancés
 
-[![Création de prompts avancés](../../../translated_images/fr/05-lesson-banner.522610fd4a2cd82d.webp)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
+[![Créer des prompts avancés](../../../translated_images/fr/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Récapitulons quelques apprentissages du chapitre précédent :
+Récapitulons certaines leçons du chapitre précédent :
 
-> Le _prompt engineering_ est le processus par lequel nous **guidons le modèle vers des réponses plus pertinentes** en fournissant des instructions ou un contexte plus utiles.
+> L’_ingénierie_ des prompts est le processus par lequel nous **guidons le modèle vers des réponses plus pertinentes** en fournissant des instructions ou un contexte plus utiles.
 
-Il y a aussi deux étapes dans la rédaction de prompts : construire le prompt en fournissant un contexte pertinent, et l’_optimisation_, comment améliorer progressivement le prompt.
+Il y a aussi deux étapes pour écrire des prompts : construire le prompt, en fournissant un contexte pertinent, et _l’optimisation_, comment améliorer progressivement le prompt.
 
-À ce stade, nous avons une compréhension de base sur comment rédiger des prompts, mais il faut aller plus loin. Dans ce chapitre, vous passerez de l’essai de différents prompts à comprendre pourquoi un prompt est meilleur qu’un autre. Vous apprendrez à construire des prompts en suivant des techniques de base qui peuvent s’appliquer à n’importe quel LLM.
+À ce stade, nous avons une compréhension basique de la manière d’écrire des prompts, mais nous devons aller plus loin. Dans ce chapitre, vous passerez de l’essai de divers prompts à la compréhension des raisons pour lesquelles un prompt est meilleur qu’un autre. Vous apprendrez comment construire des prompts en suivant quelques techniques de base applicables à tout LLM.
 
 ## Introduction
 
-Dans ce chapitre, nous couvrons les sujets suivants :
+Dans ce chapitre, nous aborderons les sujets suivants :
 
-- Étendre vos connaissances en prompt engineering en appliquant différentes techniques à vos prompts.
-- Configurer vos prompts pour varier les sorties.
+- Approfondir vos connaissances en ingénierie des prompts en appliquant différentes techniques à vos prompts.
+- Configurer vos prompts pour varier la sortie.
 
-## Objectifs d’apprentissage
+## Objectifs d'apprentissage
 
-Après avoir terminé cette leçon, vous saurez :
+Après avoir terminé cette leçon, vous serez capable de :
 
-- Appliquer des techniques de prompt engineering qui améliorent les résultats de vos prompts.
-- Réaliser des prompts avec des sorties soit variées soit déterministes.
+- Appliquer des techniques d'ingénierie des prompts qui améliorent le résultat de vos prompts.
+- Effectuer des sollicitations soit variées soit déterministes.
 
-## Prompt engineering
+## Ingénierie des prompts
 
-Le prompt engineering est le processus de création de prompts qui produisent le résultat souhaité. Ce processus va au-delà de la simple écriture d’un prompt texte. Le prompt engineering n’est pas une discipline d’ingénierie, c’est plutôt un ensemble de techniques que vous pouvez appliquer pour obtenir le résultat désiré.
+L’ingénierie des prompts est le processus de création de prompts qui produiront le résultat souhaité. Il y a plus dans l’ingénierie des prompts que simplement écrire un prompt texte. L’ingénierie des prompts n’est pas une discipline d’ingénierie, c’est plutôt un ensemble de techniques que vous pouvez appliquer pour obtenir le résultat désiré.
 
 ### Un exemple de prompt
 
@@ -34,93 +34,93 @@ Prenons un prompt basique comme celui-ci :
 
 > Génère 10 questions sur la géographie.
 
-Dans ce prompt, vous appliquez en réalité un ensemble de différentes techniques de prompt.
+Dans ce prompt, vous appliquez en fait un ensemble de différentes techniques de prompt.
 
 Décomposons cela.
 
 - **Contexte**, vous spécifiez que cela doit porter sur la "géographie".
-- **Limitation de la sortie**, vous voulez au plus 10 questions.
+- **Limiter la sortie**, vous voulez pas plus de 10 questions.
 
-### Limitations d’un prompt simple
+### Limites du prompt simple
 
-Le résultat souhaité peut être obtenu ou non. Vous obtiendrez des questions, mais la géographie est un sujet vaste et vous n’obtiendrez peut-être pas ce que vous voulez pour les raisons suivantes :
+Vous obtiendrez peut-être ou non le résultat souhaité. Vos questions seront générées, mais la géographie est un vaste sujet et vous n’obtiendrez peut-être pas ce que vous voulez pour les raisons suivantes :
 
-- **Sujet large**, vous ne savez pas si ça portera sur les pays, les capitales, les rivières, etc.
+- **Sujet vaste**, vous ne savez pas si ce sera à propos des pays, capitales, rivières, etc.
 - **Format**, que faire si vous vouliez que les questions soient formatées d’une certaine manière ?
 
-Comme vous le voyez, il y a beaucoup à considérer lors de la création de prompts.
+Comme vous pouvez le voir, il y a beaucoup à prendre en compte lors de la création de prompts.
 
-Jusqu’à présent, nous avons vu un exemple simple de prompt, mais l’IA générative est capable de bien plus pour aider les personnes dans différents rôles et secteurs. Explorons maintenant quelques techniques de base.
+Jusqu’à présent, nous avons vu un exemple simple de prompt, mais l'IA générative est capable de bien plus pour aider des personnes dans divers rôles et industries. Explorons maintenant quelques techniques de base.
 
-### Techniques de prompting
+### Techniques pour le prompting
 
-Premièrement, il faut comprendre que le prompting est une propriété _émergente_ d’un LLM, ce qui signifie que ce n’est pas une fonctionnalité intégrée au modèle mais plutôt quelque chose que l’on découvre en l’utilisant.
+D’abord, il faut comprendre que le prompting est une propriété _émergente_ d’un LLM, ce qui signifie que ce n’est pas une fonctionnalité intégrée au modèle mais plutôt quelque chose que nous découvrons en l’utilisant.
 
-Il existe quelques techniques de base pour faire du prompt à un LLM. Explorons-les.
+Il existe quelques techniques de base que nous pouvons utiliser pour solliciter un LLM. Explorons-les.
 
-- **Prompting zero-shot**, c’est la forme la plus basique de prompting. Il s’agit d’un prompt unique demandant une réponse basée uniquement sur les données d’entraînement du LLM.
-- **Prompting few-shot**, ce type de prompt guide le LLM en fournissant un ou plusieurs exemples dont il peut se servir pour générer sa réponse.
-- **Chain-of-thought**, ce type de prompt indique au LLM comment décomposer un problème en étapes.
-- **Savoir généré**, pour améliorer la réponse d’un prompt, vous pouvez fournir des faits ou des connaissances générées en plus de votre prompt.
-- **Least to most**, comme chain-of-thought, cette technique consiste à décomposer un problème en une série d’étapes et demander que ces étapes soient effectuées dans l’ordre.
-- **Auto-affinement (self-refine)**, cette technique consiste à critiquer la sortie du LLM puis à lui demander de l’améliorer.
-- **Prompting maïeutique**. Ici, vous voulez vous assurer que la réponse du LLM est correcte et vous lui demandez d’expliquer différentes parties de la réponse. C’est une forme d’auto-affinement.
+- **Zero-shot prompting**, c’est la forme la plus basique de prompting. Il s’agit d’un prompt unique demandant une réponse au LLM basée uniquement sur ses données d’entraînement.
+- **Few-shot prompting**, ce type de prompting guide le LLM en fournissant un ou plusieurs exemples sur lesquels il peut s’appuyer pour générer sa réponse.
+- **Chain-of-thought**, ce type de prompting indique au LLM comment décomposer un problème en étapes.
+- **Savoir généré**, pour améliorer la réponse à un prompt, vous pouvez fournir des faits ou connaissances générés en plus de votre prompt.
+- **Moins au plus**, comme chain-of-thought, cette technique consiste à décomposer un problème en une série d’étapes et à demander que ces étapes soient effectuées dans l’ordre.
+- **Auto-affinage**, cette technique consiste à critiquer la sortie du LLM puis à lui demander de s’améliorer.
+- **Prompting maïeutique**. Ce que vous voulez ici, c’est garantir que la réponse du LLM est correcte et lui demander d’expliquer diverses parties de la réponse. C’est une forme d’auto-affinage.
 
-### Prompting zero-shot
+### Zero-shot prompting
 
-Ce style de prompting est très simple, il consiste en un prompt unique. C’est probablement la technique que vous utilisez en commençant à apprendre à utiliser les LLM. Voici un exemple :
+Ce style de prompting est très simple, il consiste en un prompt unique. Cette technique est probablement celle que vous utilisez en commençant à apprendre sur les LLMs. Voici un exemple :
 
 - Prompt : "Qu’est-ce que l’algèbre ?"
 - Réponse : "L’algèbre est une branche des mathématiques qui étudie les symboles mathématiques et les règles pour manipuler ces symboles."
 
-### Prompting few-shot
+### Few-shot prompting
 
-Ce style de prompting aide le modèle en fournissant quelques exemples avec la demande. Il s’agit d’un seul prompt avec des données supplémentaires spécifiques à la tâche. Voici un exemple :
+Ce style de prompting aide le modèle en fournissant quelques exemples avec la demande. Il consiste en un prompt unique avec des données spécifiques à la tâche. Voici un exemple :
 
 - Prompt : "Écris un poème dans le style de Shakespeare. Voici quelques exemples de sonnets shakespearien :
-  Sonnet 18 : 'Dois-je te comparer à un jour d’été ? Tu es plus charmant et plus tempéré...'
-  Sonnet 116 : 'Ne permets point au mariage des esprits vrais d’entrer d’empêchements. L’amour n’est pas amour qui change quand le changement le trouve...'
-  Sonnet 132 : 'Tes yeux que j’aime, et eux, en me plaignant, sachant ton cœur me tourmente avec mépris,...'
+  Sonnet 18 : 'Dois-je te comparer à un jour d'été ? Tu es plus charmant et plus tempéré...'
+  Sonnet 116 : 'Ne permets pas au mariage des esprits vrais D'admettre des obstacles. L'amour n'est pas amour Qui change en découvrant un changement...'
+  Sonnet 132 : 'Tes yeux j’aime, et eux, compatissants envers moi, Sachant que ton cœur me tourmente avec mépris,...'
   Maintenant, écris un sonnet sur la beauté de la lune."
-- Réponse : "Sur le ciel, la lune luit doucement, Dans une lumière argentée qui jette sa douce grâce,..."
+- Réponse : "Dans le ciel, la lune brille doucement, Dans une lumière argentée qui projette sa douce grâce,..."
 
 Les exemples fournissent au LLM le contexte, le format ou le style de la sortie désirée. Ils aident le modèle à comprendre la tâche spécifique et à générer des réponses plus précises et pertinentes.
 
 ### Chain-of-thought
 
-Chain-of-thought est une technique très intéressante car elle consiste à faire passer le LLM par une série d’étapes. L’idée est d’instruire le LLM de façon à ce qu’il comprenne comment faire quelque chose. Considérez l’exemple suivant, avec et sans chain-of-thought :
+Chain-of-thought est une technique très intéressante car il s’agit de faire passer le LLM par une série d’étapes. L’idée est d’instruire le LLM de manière à ce qu’il comprenne comment faire quelque chose. Considérez l’exemple suivant, avec et sans chain-of-thought :
 
-    - Prompt : "Alice a 5 pommes, jette 3 pommes, donne 2 à Bob et Bob en rend une, combien de pommes Alice a-t-elle ?"
-    - Réponse : 5
+    - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
+    - Answer: 5
 
-Le LLM répond 5, ce qui est incorrect. La bonne réponse est 1 pomme, selon le calcul (5 -3 -2 + 1 = 1).
+Le LLM répond 5, ce qui est incorrect. La réponse correcte est 1 pomme, donné le calcul (5 - 3 - 2 + 1 = 1).
 
-Alors comment apprendre au LLM à faire cela correctement ?
+Alors, comment pouvons-nous apprendre au LLM à faire cela correctement ?
 
-Essayons la chain-of-thought. Appliquer cette technique signifie :
+Essayons chain-of-thought. Appliquer chain-of-thought signifie :
 
 1. Donner au LLM un exemple similaire.
-1. Montrer le calcul, et comment le faire correctement.
+1. Montrer le calcul, et comment le calculer correctement.
 1. Fournir le prompt original.
 
-Voici comment faire :
+Voici comment :
 
 - Prompt : "Lisa a 7 pommes, jette 1 pomme, donne 4 pommes à Bart et Bart en rend une :
-  7 -1 = 6
-  6 -4 = 2
-  2 +1 = 3  
+  7 - 1 = 6
+  6 - 4 = 2
+  2 + 1 = 3  
   Alice a 5 pommes, jette 3 pommes, donne 2 à Bob et Bob en rend une, combien de pommes Alice a-t-elle ?"
   Réponse : 1
 
-Remarquez comment nous écrivons des prompts beaucoup plus longs avec un autre exemple, un calcul, puis le prompt original et nous obtenons la bonne réponse 1.
+Notez comment nous écrivons des prompts sensiblement plus longs avec un autre exemple, un calcul, puis le prompt original et nous obtenons la bonne réponse 1.
 
-Comme vous le voyez, la chain-of-thought est une technique très puissante.
+Comme vous pouvez le voir, chain-of-thought est une technique très puissante.
 
 ### Savoir généré
 
-Souvent, lorsque vous souhaitez construire un prompt, vous voulez le faire en utilisant les données de votre propre entreprise. Vous voulez qu’une partie du prompt provienne de l’entreprise et que l’autre partie soit le prompt proprement dit qui vous intéresse.
+Souvent, lorsque vous voulez construire un prompt, vous souhaitez le faire en utilisant les données de votre propre entreprise. Vous souhaitez qu’une partie du prompt provienne de l’entreprise et l’autre partie soit le prompt réel qui vous intéresse.
 
-Par exemple, voici à quoi votre prompt peut ressembler si vous êtes dans le secteur des assurances :
+Par exemple, voici à quoi pourrait ressembler votre prompt si vous êtes dans le secteur de l’assurance :
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Ci-dessus, vous voyez comment le prompt est construit avec un template. Dans le template, plusieurs variables, notées `{{variable}}`, seront remplacées par des valeurs réelles provenant d’une API d’entreprise.
+Ci-dessus, vous voyez comment le prompt est construit en utilisant un modèle. Dans le modèle, il y a un certain nombre de variables, notées `{{variable}}`, qui seront remplacées par des valeurs réelles provenant d’une API d’entreprise.
 
-Voici un exemple de ce à quoi le prompt pourrait ressembler une fois les variables remplacées par le contenu de votre entreprise :
+Voici un exemple de ce à quoi pourrait ressembler le prompt une fois les variables remplacées par du contenu provenant de votre entreprise :
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Exécuter ce prompt dans un LLM produira une réponse comme celle-ci :
+Envoyer ce prompt à un LLM produira une réponse comme celle-ci :
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Comme vous le voyez, il suggère aussi l’assurance vie, ce qu’il ne devrait pas faire. Ce résultat indique que nous devons optimiser le prompt en le rendant plus clair sur ce qu’il doit autoriser. Après quelques _essais-erreurs_, nous obtenons le prompt suivant :
+Comme vous pouvez le voir, il suggère également l’assurance vie, ce qu’il ne devrait pas faire. Ce résultat indique que nous devons optimiser le prompt en le rendant plus clair sur ce qui est autorisé. Après quelques _essais et erreurs_, nous parvenons au prompt suivant :
 
 ```text
 Insurance company: ACME Insurance
@@ -174,7 +174,7 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Remarquez comment l’ajout de _type_ et _coût_ ainsi que l’utilisation du mot-clé _restreindre_ aide le LLM à comprendre ce que nous voulons.
+Notez comment ajouter _type_ et _cost_ et aussi utiliser le mot-clé _restrict_ aide le LLM à comprendre ce que nous voulons.
 
 Maintenant nous obtenons la réponse suivante :
 
@@ -182,32 +182,32 @@ Maintenant nous obtenons la réponse suivante :
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Le but de cet exemple est de montrer que même si nous utilisons une technique basique comme le _savoir généré_, nous devons souvent optimiser le prompt pour obtenir le résultat souhaité.
+L’objectif de cet exemple était de montrer que même en utilisant une technique basique comme le _savoir généré_, il faut quand même optimiser le prompt dans la plupart des cas pour obtenir le résultat souhaité.
 
-### Least-to-most
+### Moins au plus
 
-L’idée du prompting Least-to-most est de décomposer un problème plus large en sous-problèmes. De cette façon, vous guidez le LLM sur comment "conquérir" le problème plus complexe. Un bon exemple pourrait être en science des données où vous pouvez demander au LLM de diviser un problème ainsi :
+L’idée du prompt Moins-au-plus est de décomposer un problème plus grand en sous-problèmes. De cette façon, vous aidez à guider le LLM sur la manière de "conquérir" le problème plus grand. Un bon exemple pourrait être en science des données où vous pouvez demander au LLM de diviser un problème ainsi :
 
-> Prompt : Comment réaliser une science des données en 5 étapes ?
+> Prompt : Comment réaliser une data science en 5 étapes ?
 
 Avec votre assistant IA répondant :
 
 1. Collecter les données
 1. Nettoyer les données
 1. Analyser les données
-1. Visualiser les données
+1. Tracer les données
 1. Présenter les données
 
-### Auto-affinement, critique des résultats
+### Auto-affinage, critique des résultats
 
-Avec les IA génératives et les LLM, on ne peut pas faire confiance aux résultats. Il faut les vérifier. Après tout, le LLM ne fait que présenter ce qu’il estime être la chose la plus probable à dire, pas forcément ce qui est correct. Par conséquent, une bonne idée est de demander au LLM de se critiquer lui-même, ce qui nous amène à la technique d’auto-affinement.
+Avec les IA génératives et les LLM, vous ne pouvez pas faire totalement confiance à la sortie. Vous devez la vérifier. Après tout, le LLM ne vous présente que la chose la plus probable à dire ensuite, pas ce qui est correct. Donc, une bonne idée est de demander au LLM de se critiquer lui-même, ce qui nous mène à la technique d’auto-affinage.
 
-Voici comment cela fonctionne en suivant ces étapes :
+Le fonctionnement est le suivant :
 
-1. Prompt initial demandant au LLM de résoudre un problème
-1. Le LLM répond
-1. Vous critiquez la réponse et demandez à l’IA d’améliorer
-1. Le LLM répond à nouveau, cette fois en tenant compte de la critique et suggère des solutions
+1. Demande initiale demandant au LLM de résoudre un problème
+1. Réponse du LLM
+1. Vous critiquez la réponse et demandez à l’IA de s’améliorer
+1. Le LLM répond à nouveau, cette fois en tenant compte de la critique et suggère des solutions qu’il a imaginées
 
 Vous pouvez répéter ce processus autant de fois que vous le souhaitez.
 
@@ -230,7 +230,7 @@ def customers():
     return 'Customers'
 ```
 
-> Prompt : suggère 3 améliorations du code ci-dessus
+> Prompt : suggérer 3 améliorations du code ci-dessus
 
 Réponse IA :
 
@@ -261,22 +261,22 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Comme vous le voyez, la réponse IA ci-dessus améliore le premier code suggéré grâce à la critique de la première réponse.
+Comme vous pouvez le voir, la réponse IA ci-dessus améliore le premier code suggéré grâce à la critique de la première réponse.
 
 ### Prompting maïeutique
 
-Le prompting maïeutique est une technique similaire à l’auto-affinement mais concerne davantage le fait de demander au LLM de s’expliquer lui-même. L’objectif est de réduire les incohérences dans la sortie du LLM afin de s’assurer qu’il arrive à la bonne réponse. Le flux de travail à suivre est :
+Le prompting maïeutique est une technique similaire à l’auto-affinage mais qui consiste plutôt à demander au LLM de s’expliquer. Le but est de réduire les incohérences dans la sortie du LLM afin de s’assurer qu’il arrive à la bonne réponse. Le flux de travail à suivre est :
 
 1. Demander au LLM de répondre à une question
 1. Pour chaque partie de la réponse, demander au LLM de l’expliquer plus en détail.
-1. S’il y a des incohérences, écarter les parties incohérentes.
+1. Si des incohérences existent, écarter les parties incohérentes.
 
-Répéter les étapes 2 et 3 jusqu’à avoir passé en revue toutes les parties et être satisfait de la réponse.
+Répétez 2 et 3 jusqu’à ce que vous ayez parcouru toutes les parties et que vous soyez satisfait de la réponse.
 
 Voici un exemple de prompt :
 
 > prompt : Comment puis-je créer un plan de crise pour atténuer une pandémie en 5 étapes ?
-> Réponse LLM :
+> Réponse du LLM :
 
 ```text
 1. Identify the risks
@@ -286,9 +286,9 @@ Voici un exemple de prompt :
 1. Identify the communication channels
 ```
 
-Cinq étapes sont identifiées, mais peut-on déterminer si c’est correct ? Demandons au LLM d’expliquer chaque étape :
+Il identifie 5 étapes, mais pouvons-nous déterminer si c’est correct ? Demandons au LLM d’expliquer chaque étape :
 
-> prompt : Explique la première étape en plus de détail, quels sont les risques en détail avec une pandémie ?
+> prompt : Explique la première étape plus en détail, quels sont les risques en détail avec une pandémie ?
 
 ```text
 The risks are the following:
@@ -300,9 +300,9 @@ The risks are the following:
 - Loss of employees
 ```
 
-À ce stade, nous voulons nous assurer que le LLM est correct, alors nous lui demandons d’expliquer le premier risque plus en détail en espérant qu’il soit cohérent avec la réponse précédente :
+À ce stade, nous voulons nous assurer que le LLM est correct, alors nous lui demandons d’expliquer le premier risque plus en détail et espérons que ce soit cohérent avec la réponse ci-dessus :
 
-> prompt : Dans une pandémie, quel est le plus grand risque et pourquoi ?
+> prompt : Dans une pandémie, quel est le risque le plus important et pourquoi ?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
@@ -314,60 +314,60 @@ The biggest risk is loss of life because it's the most important thing to protec
 The two biggest risks are loss of life and loss of business.
 ```
 
-À ce stade, le LLM est cohérent et mentionne "la vie" et "l’entreprise" comme les deux principaux risques. Nous pouvons maintenant passer à l’étape suivante avec une confiance raisonnable. Cependant, nous ne devons jamais faire confiance aveuglément au LLM, il faut toujours vérifier la sortie.
+À ce stade, le LLM est cohérent et mentionne "vie" et "entreprises" comme les deux plus grands risques. Nous pouvons maintenant passer à l’étape suivante et avoir assez confiance. Cependant, nous ne devons pas faire confiance aveuglément au LLM, il faut toujours vérifier la sortie.
 
-## Variez votre sortie
+## Varier votre sortie
 
-Les LLM sont par nature non déterministes, ce qui signifie que vous obtiendrez des résultats différents à chaque fois que vous exécutez le même prompt. Essayez le prompt suivant par exemple :
+Les LLM sont non déterministes par nature, ce qui signifie que vous obtenez des résultats différents à chaque fois que vous lancez le même prompt. Essayez par exemple le prompt suivant :
 
 > "Génère du code pour une API Web Python"
 
 ```python
-# Importer les modules nécessaires
+# Import necessary modules
 import flask
 from flask import request, jsonify
 
-# Créer une application Flask
+# Create a Flask app
 app = flask.Flask(__name__)
 
-# Créer une route pour l'API
+# Create a route for the API
 @app.route('/api', methods=['GET'])
 def api():
-    # Obtenir les données de la requête
+    # Get the data from the request
     data = request.args
 
-    # Traiter les données
+    # Process the data
     result = process_data(data)
 
-    # Retourner le résultat au format JSON
+    # Return the result as JSON
     return jsonify(result)
 
-# Fonction pour traiter les données
+# Function to process the data
 def process_data(data):
-    # Faire quelque chose avec les données
+    # Do something with the data
     result = data + 1
 
-    # Retourner le résultat
+    # Return the result
     return result
 
-# Exécuter l'application
+# Run the app
 if __name__ == '__main__':
     app.run()
 
 ```
 
-Exécuter le même prompt à nouveau génère une réponse légèrement différente :
+Relancer le même prompt génère une réponse légèrement différente :
 
 ```python
-#importer les packages nécessaires
+#import necessary packages
 import flask
 from flask import request, jsonify
 
-#créer l'application Flask
+#create the Flask application
 app = flask.Flask(__name__)
 app.config["DEBUG"] = True
 
-#créer une liste de livres
+#create a list of books
 books = [
     {'id': 0,
      'title': 'A Fire Upon the Deep',
@@ -386,180 +386,180 @@ books = [
      'published': '1975'}
 ]
 
-#créer un point de terminaison pour l'API
+#create an endpoint for the API
 @app.route('/', methods=['GET'])
 def home():
     return '''<h1>Books API</h1>
 <p>A prototype API for retrieving books.</p>'''
 
-#créer un point de terminaison pour retourner tous les livres
+#create an endpoint to return all books
 @app.route('/api/v1/resources/books/all', methods=['GET'])
 def api_all():
     return jsonify(books)
 
-#créer un point de terminaison pour retourner un seul livre
+#create an endpoint to return a single book
 @app.route('/api/v1/resources/books', methods=['GET'])
 def api_id():
-    #vérifier si un ID a été fourni dans l'URL
-    #si l'ID est fourni, l'assigner à une variable
-    #si aucun ID n'est fourni, afficher une erreur
+    #check if an ID was provided as part of the URL
+    #if ID is provided, assign it to a variable
+    #if no ID is provided, display an error
     if 'id' in request.args:
         id = int(request.args['id'])
     else:
         return "Error: No id field provided. Please specify an id."
 
-    #créer une liste vide pour nos résultats
+    #create an empty list for our results
     results = []
 
-    #parcourir les données et correspondre aux résultats qui conviennent à l'ID demandé
-    #les IDs sont uniques, mais d'autres champs peuvent retourner plusieurs résultats
+    #loop through the data and match results that fit the requested ID
+    #IDs are unique, but other fields might return many results
     for book in books:
         if book['id'] == id:
             results.append(book)
 
-    #utiliser la fonction jsonify de Flask pour convertir notre liste de
-    #dictionnaires Python au format JSON
+    #use the jsonify function from Flask to convert our list of
+    #Python dictionaries to the JSON format
     return jsonify(results)
 
 app.run()
 ```
 
-> Est-ce que la sortie variée est un problème ?
+> Alors la sortie variée est-elle un problème ?
 
-Cela dépend de ce que vous essayez de faire. Si vous voulez une réponse spécifique, alors c’est un problème. Si vous êtes d’accord avec une sortie variée comme "Génère n’importe quelles 3 questions sur la géographie", alors ce n’en est pas un.
+Cela dépend de ce que vous essayez de faire. Si vous voulez une réponse spécifique, alors c’est un problème. Si une sortie variée comme "Générer n’importe quelles 3 questions sur la géographie" vous convient, alors ce n’est pas un problème.
 
 ### Utiliser la température pour varier votre sortie
 
-D’accord, nous avons décidé de limiter la sortie afin d’avoir quelque chose de plus prévisible, donc plus déterministe. Comment faire cela ?
+Ok, nous avons décidé que nous voulons limiter la sortie pour qu’elle soit plus prévisible, c’est-à-dire plus déterministe. Comment faire cela ?
 
-La température est une valeur comprise entre 0 et 1, où 0 est la valeur la plus déterministe et 1 la plus variée. La valeur par défaut est 0,7. Voyons ce qui se passe avec deux exécutions du même prompt avec la température réglée à 0,1 :
+La température est une valeur comprise entre 0 et 1, où 0 est la plus déterministe et 1 la plus variée. La valeur par défaut est 0,7. Voyons ce qui se passe avec deux exécutions du même prompt avec la température réglée à 0,1 :
 
 > "Génère du code pour une API Web Python"
 
 ```python
-#importer les bibliothèques nécessaires
+#import necessary libraries
 import flask
 from flask import request, jsonify
 
-#créer une instance de la classe Flask
+#create an instance of the Flask class
 app = flask.Flask(__name__)
 
-#créer un point de terminaison pour l'API
+#create an endpoint for the API
 @app.route('/api/v1/endpoint', methods=['GET'])
 def api_endpoint():
-    #obtenir les données de la requête
+    #get the request data
     data = request.get_json()
 
-    #traiter les données
+    #process the data
     result = process_data(data)
 
-    #retourner le résultat
+    #return the result
     return jsonify(result)
 
-#fonction pour traiter les données
+#function to process the data
 def process_data(data):
-    #traiter les données
+    #process the data
     result = {'result': 'success'}
 
-    #retourner le résultat
+    #return the result
     return result
 
-#exécuter l'application Flask
+#run the Flask app
 if __name__ == '__main__':
     app.run()
 
 ```
 
-Une nouvelle exécution du prompt donne ce résultat :
+Relancer ce prompt nous donne ce résultat :
 
 ```python
-#importer les bibliothèques nécessaires
+#import necessary libraries
 import flask
 from flask import request, jsonify
 
-#créer une application Flask
+#create a Flask app
 app = flask.Flask(__name__)
 
-#créer une route pour l'API
+#create a route for the API
 @app.route('/api', methods=['GET'])
 def api_call():
-    #obtenir les données de la requête
+    #get the data from the request
     data = request.get_json()
 
-    #traiter les données
+    #process the data
     result = process_data(data)
 
-    #retourner le résultat
+    #return the result
     return jsonify(result)
 
-#définir la fonction process_data
+#define the process_data function
 def process_data(data):
-    #faire quelque chose avec les données
+    #do something with the data
     result = data + 1
 
-    #retourner le résultat
+    #return the result
     return result
 
-#exécuter l'application
+#run the app
 if __name__ == '__main__':
     app.run()
 
 ```
 
-Il n’y a qu’une toute petite différence entre ces deux sorties. Faisons l’inverse cette fois et réglons la température à 0,9 :
+Il y a seulement une toute petite différence entre ces deux sorties. Faisons l’inverse cette fois, réglons la température à 0,9 :
 
 ```python
-# Importer les bibliothèques nécessaires
+# Import necessary libraries
 import flask
 from flask import request, jsonify
 
-# Créer une application Flask
+# Create a Flask app
 app = flask.Flask(__name__)
 
-# Créer une route pour l'API
+# Create a route for the API
 @app.route('/api', methods=['GET'])
 def api_call():
-    # Obtenir les données de la requête
+    # Get the data from the request
     data = request.args
 
-    # Traiter les données
+    # Process the data
     result = process_data(data)
 
-    # Retourner le résultat
+    # Return the result
     return jsonify(result)
 
-# Fonction pour traiter les données
+# Function to process the data
 def process_data(data):
-    # Faire quelque chose avec les données
+    # Do something with the data
     result = data + 1
 
-    # Retourner le résultat
+    # Return the result
     return result
 
-# Exécuter l'application
+# Run the app
 if __name__ == '__main__':
     app.run()
 
 ```
 
-et la deuxième tentative à 0,9 comme valeur de température :
+et la deuxième tentative avec la température à 0,9 :
 
 ```python
 import flask
 from flask import request, jsonify
 
-# créer l'application Flask
+# create the Flask app
 app = flask.Flask(__name__)
 app.config['DEBUG'] = True
 
-# créer quelques données de test
+# create some test data
 books = [
     {'id': 0, 'title': 'A Fire Upon The Deep', 'author': 'Vernor Vinge', 'first_sentence': 'The coldsleep itself was dreamless.', 'year_published': '1992'},
     {'id': 1, 'title': 'The Ones Who Walk Away From Omelas', 'author': 'Ursula K. Le Guin', 'first_sentence': 'With a clamor of bells that set the swallows soaring, the Festival of Summer came to the city Omelas, bright-towered by the sea.', 'published': '1973'},
     {'id': 2, 'title': 'Dhalgren', 'author': 'Samuel R. Delany', 'first_sentence': 'to wound the autumnal city.', 'published': '1975'}
 ]
 
-# créer un point de terminaison
+# create an endpoint
 @app.route('/', methods=['GET'])
 def home():
     return '''<h1>Welcome to our book API!</h1>'''
@@ -570,26 +570,37 @@ def home():
 
 Comme vous le voyez, les résultats ne pourraient pas être plus variés.
 
-
-> Notez qu'il existe plus de paramètres que vous pouvez modifier pour varier la sortie, comme top-k, top-p, la pénalité de répétition, la pénalité de longueur et la pénalité de diversité, mais ceux-ci sont hors du cadre de ce programme.
+> Notez qu’il existe plus de paramètres que vous pouvez modifier pour varier la sortie, comme top-k, top-p, pénalité de répétition, pénalité de longueur et pénalité de diversité mais ils sont hors du cadre de ce curriculum.
 
 ## Bonnes pratiques
 
-Il existe de nombreuses pratiques que vous pouvez appliquer pour essayer d'obtenir ce que vous voulez. Vous trouverez votre propre style au fur et à mesure que vous utiliserez le prompting de plus en plus.
+Il existe de nombreuses pratiques que vous pouvez appliquer pour essayer d’obtenir ce que vous voulez. Vous trouverez votre propre style à mesure que vous utiliserez de plus en plus le prompting.
 
-En plus des techniques que nous avons couvertes, il y a quelques bonnes pratiques à considérer lors du prompting d'un LLM.
+En plus des techniques que nous avons abordées, il y a quelques bonnes pratiques à considérer lors du prompting d’un LLM.
 
-Voici quelques bonnes pratiques à considérer :
+Voici quelques bonnes pratiques à prendre en compte :
 
-- **Spécifiez le contexte**. Le contexte importe, plus vous pouvez spécifier comme le domaine, le sujet, etc., mieux c'est.
-- Limitez la sortie. Si vous souhaitez un nombre spécifique d'éléments ou une longueur spécifique, précisez-le.
-- **Spécifiez à la fois quoi et comment**. N'oubliez pas de mentionner à la fois ce que vous voulez et comment vous le voulez, par exemple « Créez une API Web Python avec les routes products et customers, divisez-la en 3 fichiers ».
-- **Utilisez des modèles**. Souvent, vous voudrez enrichir vos prompts avec des données de votre entreprise. Utilisez des modèles pour cela. Les modèles peuvent avoir des variables que vous remplacez par les données réelles.
-- **Épelez correctement**. Les LLM peuvent vous fournir une réponse correcte, mais si vous vous exprimez correctement, vous obtiendrez une meilleure réponse.
+- **Spécifiez le contexte**. Le contexte est important, plus vous pouvez spécifier comme le domaine, le sujet, etc., mieux c’est.
+- Limitez la sortie. Si vous voulez un nombre spécifique d’éléments ou une longueur précise, précisez-le.
+- **Spécifiez à la fois quoi et comment**. N’oubliez pas de mentionner à la fois ce que vous voulez et comment vous le voulez, par exemple « Créez une API Web Python avec les routes produits et clients, divisez-la en 3 fichiers ».
+- **Utilisez des modèles**. Souvent, vous voudrez enrichir vos prompts avec des données de votre entreprise. Utilisez des modèles pour cela. Les modèles peuvent contenir des variables que vous remplacerez par des données réelles.
+- **Orthographiez correctement**. Les LLM peuvent vous fournir une réponse correcte, mais si vous orthographiez correctement, vous obtiendrez une meilleure réponse.
 
 ## Exercice
 
-Voici un code en Python montrant comment créer une API simple avec Flask :
+Depuis la racine du dépôt, installez les dépendances pour l’exercice Flask et la solution de référence.
+
+```bash
+python -m pip install -r 05-advanced-prompts/python/requirements.txt
+```
+
+Lancez le starter depuis la racine du dépôt.
+
+```bash
+python 05-advanced-prompts/python/aoai-assignment.py
+```
+
+Voici un code en Python montrant comment construire une API simple avec Flask :
 
 ```python
 from flask import Flask, request
@@ -609,30 +620,36 @@ Utilisez un assistant IA comme GitHub Copilot ou ChatGPT et appliquez la techniq
 
 ## Solution
 
-Veuillez essayer de résoudre l'exercice en ajoutant des prompts appropriés au code.
+Veuillez essayer de résoudre l’exercice en ajoutant des prompts appropriés dans le code.
 
 > [!TIP]
-> Formulez un prompt pour demander à l'améliorer, il est judicieux de limiter le nombre d'améliorations. Vous pouvez aussi demander une amélioration dans un certain domaine, par exemple architecture, performance, sécurité, etc.
+> Formulez un prompt pour demander une amélioration, il est judicieux de limiter le nombre d’améliorations. Vous pouvez aussi demander d’améliorer d’une certaine manière, par exemple l’architecture, la performance, la sécurité, etc.
 
-[Solution](../../../05-advanced-prompts/python/aoai-solution.py)
+[Solution](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
+
+Après avoir arrêté le serveur starter, lancez la solution avec le même environnement Python.
+
+```bash
+python 05-advanced-prompts/python/aoai-solution.py
+```
 
 ## Vérification des connaissances
 
-Pourquoi utiliserais-je le prompting en chaîne de pensée ? Montrez-moi 1 réponse correcte et 2 réponses incorrectes.
+Pourquoi utiliserais-je le chain-of-thought prompting ? Montrez-moi 1 réponse correcte et 2 réponses incorrectes.
 
-1. Pour enseigner au LLM comment résoudre un problème.
+1. Pour apprendre au LLM comment résoudre un problème.
 1. B, Pour apprendre au LLM à trouver des erreurs dans le code.
 1. C, Pour instruire le LLM à proposer différentes solutions.
 
-A : 1, parce que le chaînage de pensée consiste à montrer au LLM comment résoudre un problème en lui fournissant une série d’étapes, ainsi que des problèmes similaires et la manière dont ils ont été résolus.
+A : 1, parce que le chain-of-thought consiste à montrer au LLM comment résoudre un problème en lui fournissant une série d’étapes, ainsi que des problèmes similaires et comment ils ont été résolus.
 
-## 🚀 Challenge
+## 🚀 Défi
 
-Vous venez d'utiliser la technique de self-refine dans l'exercice. Prenez un programme que vous avez construit et réfléchissez aux améliorations que vous souhaiteriez y apporter. Utilisez maintenant la technique de self-refine pour appliquer les changements proposés. Quel a été, selon vous, le résultat, meilleur ou pire ?
+Vous venez d’utiliser la technique de self-refine dans l’exercice. Prenez un programme que vous avez créé et réfléchissez aux améliorations que vous souhaiteriez lui appliquer. Maintenant, utilisez la technique de self-refine pour appliquer les changements proposés. Que pensez-vous du résultat, meilleur ou pire ?
 
 ## Excellent travail ! Continuez votre apprentissage
 
-Après avoir terminé cette leçon, consultez notre [collection d’apprentissage de l’IA générative](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pour continuer à progresser dans votre connaissance de l’IA générative !
+Après avoir terminé cette leçon, consultez notre [collection d’apprentissage sur l’IA générative](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pour continuer à renforcer vos connaissances sur l’IA générative !
 
 Rendez-vous à la Leçon 6 où nous appliquerons nos connaissances en Prompt Engineering en [créant des applications de génération de texte](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 

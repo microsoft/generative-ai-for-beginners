@@ -1,21 +1,21 @@
 # Transcription data prep
 
-Di transcription data prep scripts dey download YouTube video transcripts and prepare dem for use wit di Semantic Search wit OpenAI Embeddings and Functions sample.
+Di transcription data prep script dem dey download YouTube video transcript dem and prepare dem for use wit di Semantic Search wit OpenAI Embeddings and Functions sample.
 
-Di transcription data prep scripts don tested for di latest releases Windows 11, macOS Ventura and Ubuntu 22.04 (and above).
+Di transcription data prep script dem don test am for di latest release dem like Windows 11, macOS Ventura and Ubuntu 22.04 (and above).
 
-## Create required Azure OpenAI Service resources
+## Create di required Azure OpenAI Service resources
 
 > [!IMPORTANT]
-> We dey suggest make you update di Azure CLI to di latest version so dat e go fit work well wit OpenAI
+> We suggest sey make you update di Azure CLI to di latest version to make sure sey e dey compatible wit OpenAI
 > See [Documentation](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Create resource group
 
 > [!NOTE]
-> For dis instructions, we dey use di resource group wey dem call "semantic-video-search" for East US.
-> You fit change di name of di resource group, but if you dey change di location for di resources,
-> make you check di [model availability table](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> For dis instruction, we dey use resource group wey dem call "semantic-video-search" for East US.
+> You fit change di name of di resource group, but if you wan change di location for di resources,
+> check di [model availability table](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Get di endpoint and keys wey you go use for dis application
+1. Get di endpoint and keys for use dis app
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,16 +38,16 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Deploy di models wey follow:
-   - `text-embedding-ada-002` version `2` or higher, wey dem name `text-embedding-ada-002`
-   - `gpt-5-mini` wey dem name `gpt-5-mini`
+   - `text-embedding-3-small` version `1`, wey dem call `text-embedding-3-small`
+   - `gpt-5-mini` wey dem call `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -62,15 +62,15 @@ az cognitiveservices account deployment create \
 
 ## Required software
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) or higher
+- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) or any beta version wey big pass am
 
 ## Environment variables
 
-Di following environment variables you need to run di YouTube transcription data prep scripts.
+Dis environment variables dem required to run YouTube transcription data prep script dem.
 
-### For Windows
+### On Windows
 
-We recommend say add di variables to your `user` environment variables.
+We recommend sey you add di variables to your `user` environment variables.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` for [USER] > `New`.
 
 ```text
@@ -89,9 +89,9 @@ $env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model depl
 $env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
 ``` -->
 
-### For Linux and macOS
+### On Linux and macOS
 
-We recommend say add di following exports to your `~/.bashrc` or `~/.zshrc` file.
+We recommend sey you add dis exports to your `~/.bashrc` or `~/.zshrc` file.
 
 ```bash
 export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
@@ -102,8 +102,8 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ## Install di required Python libraries
 
-1. Install di [git client](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) if e never install before.
-1. From `Terminal` window, clone di sample to your preferred repo folder.
+1. Install di [git client](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) if e never install.
+1. From `Terminal` window, clone di sample go your preferred repo folder.
 
     ```bash
     git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
@@ -145,7 +145,7 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 1. Install di required libraries.
 
-   For Windows:
+   For windows:
 
    ```powershell
    pip install -r requirements.txt
@@ -157,9 +157,9 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
    pip3 install -r requirements.txt
    ```
 
-## Run di YouTube transcription data prep scripts
+## Run YouTube transcription data prep script dem
 
-### For Windows
+### For windows
 
 ```powershell
 .\transcripts_prepare.ps1

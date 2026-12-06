@@ -1,91 +1,94 @@
-# Lokalna Postava 🖥️
+# Lokalno postavljanje 🖥️
 
-**Koristite ovaj vodič ako radije sve pokrećete na vlastitom laptopu.**   
-Imate dva puta: **(A) nativni Python + virtual-env** ili **(B) VS Code Dev Container s Dockerom**.  
-Odaberite što vam je lakše—obje opcije vode do istih lekcija.
+**Upotrijebite ovaj vodič ako sve radije pokrećete na vlastitom prijenosnom računalu.**   
+Imate dvije mogućnosti: **(A) izvorni Python + virtualno okruženje** ili **(B) VS Code Dev Container s Dockerom**.  
+Odaberite što vam se čini jednostavnijim — obje mogućnosti vode do istih lekcija.
 
 ## 1.  Preduvjeti
 
-| Alat               | Verzija / Napomene                                                                   |
+| Alat               | Verzija / napomene                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
-| **Python**         | 3.10 + (dohvatite ga sa <https://python.org>)                                        |
-| **Git**            | Najnoviji (dolazi s Xcode / Git za Windows / paketni upravitelj za Linux)            |
-| **VS Code**        | Opcionalno, ali preporučeno <https://code.visualstudio.com>                          |
-| **Docker Desktop** | *Samo* za Opciju B. Besplatna instalacija: <https://docs.docker.com/desktop/>       |
+| **Python**         | 3.10 + (preuzmite ga s <https://python.org>)                                            |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) za primjere TypeScript u lekcijama 6–9 i 11 |
+| **Git**            | Najnovija verzija (dolazi uz Xcode / Git za Windows / upravitelj paketa za Linux)                   |
+| **VS Code**        | Nije obavezan, ali preporučuje se <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *Samo* za mogućnost B. Besplatna instalacija: <https://docs.docker.com/desktop/>                |
 
 > 💡 **Savjet** – Provjerite alate u terminalu:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-## 2.  Opcija A – Nativni Python (najbrže)
+Za primjere TypeScript provjerite `node --version` prije instaliranja ovisnosti. U svakom direktoriju s primjerima pokrenite `npm ci`, `npm run build` i `npm start`. Zadržite uključeni prevoditelj TypeScript 5: primjeri koriste `ts-node`, kojem je potreban API prevoditelja koji TypeScript 7 ne nudi.
 
-### Korak 1  Klonirajte ovaj repozitorij
+## 2.  Mogućnost A – Izvorni Python (najbrže)
+
+### 1. korak  Klonirajte ovaj repozitorij
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-### Korak 2 Kreirajte i aktivirajte virtualno okruženje
+### 2. korak Stvorite i aktivirajte virtualno okruženje
 
 ```bash
-python -m venv .venv          # napravi jedan
+python -m venv .venv          # make one
 source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ Prompt sada treba početi s (.venv)—to znači da ste unutar okruženja.
+✅ Poziv bi sada trebao počinjati s (.venv) — to znači da ste unutar okruženja.
 
-### Korak 3 Instalirajte ovisnosti
+### 3. korak Instalirajte ovisnosti
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Preskočite na Odjeljak 3 za [API ključeve](#3-dodajte-vaše-api-ključeve)
+Prijeđite na 3. odjeljak o [API ključevima](#3-add-your-api-keys)
 
-## 2. Opcija B – VS Code Dev Container (Docker)
+## 2. Mogućnost B – VS Code Dev Container (Docker)
 
-Postavili smo ovaj repozitorij i tečaj s [razvojnim kontejnerom](https://containers.dev?WT.mc_id=academic-105485-koreyst) koji ima univerzalno okruženje za Python3, .NET, Node.js i Java razvoj. Povezana konfiguracija definirana je u datoteci `devcontainer.json` koja se nalazi u mapi `.devcontainer/` u korijenu ovog repozitorija.
+Ovaj smo repozitorij i tečaj postavili pomoću [razvojnog spremnika](https://containers.dev?WT.mc_id=academic-105485-koreyst) s univerzalnim okruženjem koje podržava razvoj u Pythonu 3, .NET-u, Node.jsu i Javi. Povezana konfiguracija definirana je u datoteci `devcontainer.json`, koja se nalazi u mapi `.devcontainer/` u korijenu ovog repozitorija.
 
->**Zašto odabrati ovo?**
->Identično okruženje kao Codespaces; nema problema s ovisnostima.
+>**Zašto odabrati ovu mogućnost?**
+>Okruženje je jednako onome u Codespacesu; nema razilaženja u ovisnostima.
 
-### Korak 0 Instalirajte dodatke
+### 0. korak Instalirajte dodatne komponente
 
-Docker Desktop – potvrdite da ```docker --version``` radi.
-VS Code Remote – Containers ekstenzija (ID: ms-vscode-remote.remote-containers).
+Docker Desktop – provjerite radi li ```docker --version```.
+VS Code Remote – proširenje Containers (ID: ms-vscode-remote.remote-containers).
 
-### Korak 1 Otvorite repozitorij u VS Code-u
+### 1. korak Otvorite repozitorij u VS Codeu
 
 Datoteka ▸ Otvori mapu…  → generative-ai-for-beginners
 
-VS Code detektira .devcontainer/ i pojavit će se prompt.
+VS Code prepoznaje .devcontainer/ i prikazuje upit.
 
-### Korak 2 Ponovno otvaranje u kontejneru
+### 2. korak Ponovno otvorite u spremniku
 
-Kliknite “Reopen in Container”. Docker gradi sliku (≈ 3 min prvi put).
-Kada terminal prompt bude vidljiv, unutar ste kontejnera.
+Kliknite „Reopen in Container”. Docker će izraditi sliku (prvi put traje ≈ 3 min).
+Kad se pojavi upit terminala, nalazite se unutar spremnika.
 
-## 2.  Opcija C – Miniconda
+## 2.  Mogućnost C – Miniconda
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) je lagani instalacijski program za instalaciju [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python-a i nekoliko paketa.
-Conda sama po sebi je upravitelj paketa koji olakšava postavljanje i prebacivanje između različitih Python [**virtualnih okruženja**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) i paketa. Također je korisna za instalaciju paketa koji nisu dostupni putem `pip`.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) je lagani instalacijski program za instalaciju [Conde](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Pythona i nekoliko paketa.
+Sama Conda je upravitelj paketa koji olakšava postavljanje i prebacivanje između različitih [**virtualnih okruženja**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) za Python i paketa. Korisna je i za instalaciju paketa koji nisu dostupni putem `pip`.
 
-### Korak 0  Instalirajte Miniconda
+### 0. korak  Instalirajte Minicondu
 
-Slijedite [Vodič za instalaciju MiniConde](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) za postavljanje.
+Slijedite [vodič za instalaciju MiniConde](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) da biste je postavili.
 
 ```bash
 conda --version
 ```
 
-### Korak 1 Kreirajte virtualno okruženje
+### 1. korak Stvorite virtualno okruženje
 
-Kreirajte novu datoteku okruženja (*environment.yml*). Ako koristite Codespaces, kreirajte je unutar direktorija `.devcontainer`, dakle `.devcontainer/environment.yml`.
+Stvorite novu datoteku okruženja (*environment.yml*). Ako pratite upute koristeći Codespaces, izradite je unutar direktorija `.devcontainer`, odnosno `.devcontainer/environment.yml`.
 
-### Korak 2  Popunite datoteku okruženja
+### 2. korak  Ispunite datoteku okruženja
 
-Dodajte sljedeći isječak u vašu `environment.yml`
+Dodajte sljedeći isječak u  `environment.yml`
 
 ```yml
 name: <environment-name>
@@ -102,25 +105,25 @@ dependencies:
 
 ```
 
-### Korak 3 Kreirajte Conda okruženje
+### 3. korak Izradite okruženje Conda
 
-Pokrenite donje naredbe u svom naredbenom retku/terminalu
+Pokrenite naredbe u nastavku u naredbenom retku/terminalu
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer podputanja odnosi se samo na Codespace postavke
+conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
 conda activate ai4beg
 ```
 
-Pogledajte [Vodič za Conda okruženja](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) ako naiđete na poteškoće.
+Ako naiđete na probleme, pogledajte [vodič za okruženja Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst).
 
-## 2  Opcija D – Klasični Jupyter / Jupyter Lab (u vašem pregledniku)
+## 2  Mogućnost D – Klasični Jupyter / Jupyter Lab (u pregledniku)
 
-> **Za koga je ovo?**  
-> Za sve koji vole klasični Jupyter ili žele pokretati bilježnice bez VS Code-a.  
+> **Kome je ovo namijenjeno?**  
+> Svima koji vole klasično sučelje Jupytera ili žele pokretati bilježnice bez VS Codea.  
 
-### Korak 1  Provjerite je li Jupyter instaliran
+### 1. korak  Provjerite je li Jupyter instaliran
 
-Za pokretanje Jupyter-a lokalno, otvorite terminal/naredbeni redak, idite u direktorij tečaja i izvršite:
+Da biste lokalno pokrenuli Jupyter, otvorite terminal/naredbeni redak, prijeđite u direktorij tečaja i izvršite:
 
 ```bash
 jupyter notebook
@@ -132,26 +135,26 @@ ili
 jupyterhub
 ```
 
-Ovo će pokrenuti Jupyter instancu i URL za pristup bit će prikazan u prozoru naredbenog retka.
+Time će se pokrenuti instanca Jupytera, a URL za pristup prikazat će se u prozoru naredbenog retka.
 
-Kada pristupite URL-u, trebali biste vidjeti sadržaj tečaja i moći pristupiti bilo kojoj `*.ipynb` datoteci. Na primjer, `08-building-search-applications/python/oai-solution.ipynb`.
+Nakon što otvorite URL, trebali biste vidjeti pregled tečaja i moći prijeći na bilo koju datoteku `*.ipynb`. Na primjer, `08-building-search-applications/python/oai-solution.ipynb`.
 
-## 3. Dodajte Vaše API Ključeve
+## 3. Dodajte svoje API ključeve
 
-Čuvanje vaših API ključeva sigurnim je važno kod izrade bilo koje vrste aplikacije. Preporučujemo da ne spremate API ključeve izravno u vaš kod. Spremanje ovih podataka u javni repozitorij može dovesti do sigurnosnih problema pa čak i neželjenih troškova ako ih iskoristi zlonamjerna osoba.
-Evo korak-po-korak vodiča kako kreirati `.env` datoteku za Python i dodati svoje Microsoft Foundry modele akreditive:
+Važno je čuvati svoje API ključeve na sigurnom prilikom izrade bilo koje vrste aplikacije. Preporučujemo da API ključeve ne pohranjujete izravno u kod. Objavljivanje tih podataka u javnom repozitoriju moglo bi uzrokovati sigurnosne probleme, pa čak i neželjene troškove ako ih iskoristi zlonamjerna osoba.
+U nastavku je vodič korak po korak za izradu datoteke `.env` za Python i dodavanje vjerodajnica za Microsoft Foundry Models:
 
-> **Napomena:** GitHub modeli (i njegova varijabla `GITHUB_TOKEN`) bit će povučeni krajem srpnja 2026. Ovaj vodič koristi [Microsoft Foundry Modele](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) umjesto toga. Radite li radije potpuno offline? Pogledajte [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Napomena:** Ovaj vodič koristi [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). Za [lekciju 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) potreban je Python 3.11+ i koristi se provjera autentičnosti Microsoft Entra ID umjesto API ključeva modela; slijedite upute za postavljanje u samoj lekciji. Želite raditi potpuno izvan mreže? Pogledajte [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **Idite do direktorija vašeg projekta**: Otvorite terminal ili naredbeni redak i idite do korijenskog direktorija vašeg projekta gdje želite kreirati `.env` datoteku.
+1. **Prijeđite u direktorij projekta**: Otvorite terminal ili naredbeni redak i prijeđite u korijenski direktorij projekta u kojem želite izraditi datoteku `.env`.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **Kreirajte `.env` datoteku**: Koristite omiljeni uređivač teksta da kreirate novu datoteku nazvanu `.env`. Ako koristite naredbeni redak, možete koristiti `touch` (na Unix-based sustavima) ili `echo` (na Windowsu):
+2. **Izradite datoteku `.env`**: Pomoću željenog uređivača teksta izradite novu datoteku pod nazivom `.env`. Ako koristite naredbeni redak, možete upotrijebiti `touch` (u sustavima temeljenima na Unixu) ili `echo` (u sustavu Windows):
 
-   Unix-based sustavi:
+   Sustavi temeljeni na Unixu:
 
    ```bash
    touch .env
@@ -163,61 +166,61 @@ Evo korak-po-korak vodiča kako kreirati `.env` datoteku za Python i dodati svoj
    echo . > .env
    ```
 
-3. **Uredite `.env` datoteku**: Otvorite `.env` datoteku u uređivaču teksta (npr. VS Code, Notepad++, ili bilo kojem drugom). Dodajte sljedeće retke u datoteku, zamjenjujući pokazatelje stvarnim Microsoft Foundry projekt endpointom i API ključem:
+3. **Uredite datoteku `.env`**: Otvorite datoteku `.env` u uređivaču teksta (npr. VS Codeu, Notepadu++ ili nekom drugom uređivaču). U datoteku dodajte sljedeće retke i zamijenite rezervirana mjesta stvarnom krajnjom točkom projekta Microsoft Foundry i API ključem:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
 4. **Spremite datoteku**: Spremite promjene i zatvorite uređivač teksta.
 
-5. **Instalirajte `python-dotenv`**: Ako ga još nemate, instalirajte paket `python-dotenv` kako biste mogli učitati varijable okruženja iz `.env` datoteke u vašu Python aplikaciju. Možete ga instalirati pomoću `pip`:
+5. **Instalirajte `python-dotenv`**: Ako to već niste učinili, morat ćete instalirati paket `python-dotenv` da biste učitali varijable okruženja iz datoteke `.env` u Python aplikaciju. Možete ga instalirati pomoću naredbe `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Učitajte varijable okruženja u vaš Python skript**: U vašem Python skriptu koristite paket `python-dotenv` za učitavanje varijabli okruženja iz `.env` datoteke:
+6. **Učitajte varijable okruženja u Python skriptu**: U Python skripti upotrijebite paket `python-dotenv` da biste učitali varijable okruženja iz datoteke `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Učitaj varijable okoline iz .env datoteke
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Pristupi varijablama Microsoft Foundry Models
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-To je to! Uspješno ste kreirali `.env` datoteku, dodali svoje Microsoft Foundry modele akreditive i učitali ih u svoju Python aplikaciju.
+To je to! Uspješno ste izradili datoteku `.env`, dodali vjerodajnice za Microsoft Foundry Models i učitali ih u Python aplikaciju.
 
-🔐 Nikada ne commitajte `.env`—već je u `.gitignore`.
-Cjelovite upute za providere nalaze se u [`providers.md`](03-providers.md).
+🔐 Nikad nemojte uvrstiti .env u repozitorij — već se nalazi u .gitignoreu.
+Potpune upute za davatelje usluga nalaze se u [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
-## 4. Što slijedi?
+## 4. Što dalje?
 
-| Želim…                | Idi na…                                                                 |
-|-----------------------|-------------------------------------------------------------------------|
-| Početak Lekcije 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| Postaviti LLM Providera | [`providers.md`](03-providers.md)                                       |
-| Upoznati druge učenike | [Pridruži se našem Discordu](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Želim…              | Idite na…                                                                  |
+|---------------------|-------------------------------------------------------------------------|
+| Započeti 1. lekciju | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Postaviti davatelja LLM-a | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| Upoznati druge polaznike | [Pridružite se našem Discordu](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
-## 5. Rješavanje problema
+## 5. Otklanjanje poteškoća
 
-| Simptom                                  | Rješenje                                                           |
-|------------------------------------------|-------------------------------------------------------------------|
-| `python not found`                       | Dodajte Python u PATH ili ponovno otvorite terminal nakon instalacije |
-| `pip` ne može graditi wheels (Windows)   | Pokrenite `pip install --upgrade pip setuptools wheel` i pokušajte ponovno. |
-| `ModuleNotFoundError: dotenv`             | Pokrenite `pip install -r requirements.txt` (okruženje nije instalirano). |
-| Docker build ne uspijeva *Nema prostora*  | Docker Desktop ▸ *Settings* ▸ *Resources* → povećajte veličinu diska. |
-| VS Code stalno traži ponovno otvaranje   | Možda imate aktivne obje opcije; odaberite jednu (venv **ili** kontejner) |
-| OpenAI 401 / 429 pogreške                 | Provjerite vrijednost `OPENAI_API_KEY` / ograničenja brzine zahtjeva. |
-| Pogreške pri korištenju Conde             | Instalirajte Microsoft AI biblioteke pomoću `conda install -c microsoft azure-ai-ml` |
+| Simptom                                   | Rješenje                                                             |
+|-------------------------------------------|-----------------------------------------------------------------|
+| `python not found`                        | Dodajte Python u PATH ili nakon instalacije ponovno otvorite terminal            |
+| `pip` ne može izraditi wheels (Windows)       | `pip install --upgrade pip setuptools wheel` pa pokušajte ponovno.        |
+| `ModuleNotFoundError: dotenv`             | Pokrenite `pip install -r requirements.txt` (okruženje nije instalirano).   |
+| Izrada Docker slike ne uspijeva *Nema više prostora*        | Docker Desktop ▸ *Postavke* ▸ *Resursi* → povećajte veličinu diska. |
+| VS Code stalno traži ponovno otvaranje         | Možda su aktivne obje mogućnosti; odaberite jednu (venv **ili** spremnik)|
+| Pogreške OpenAI 401 / 429                   | Provjerite vrijednost `OPENAI_API_KEY` / ograničenja učestalosti zahtjeva.             |
+| Pogreške pri korištenju Conde                        | Instalirajte biblioteke Microsoft AI pomoću `conda install -c microsoft azure-ai-ml`|
 
 ---
 

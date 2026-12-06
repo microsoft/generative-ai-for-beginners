@@ -1,147 +1,147 @@
-# Täiendatud funktsioonide ja parenduste teekaart
+# Täiustatud funktsioonide ja paranduste teekaart
 
-See dokument kirjeldab soovitatud täiustusi ja parandusi Generative AI for Beginners kursuse jaoks, tuginedes põhjalikule koodiülevaatele ja tööstuse parimate tavade analüüsile.
+See dokument kirjeldab soovitatud täiustusi ja parandusi Generative AI for Beginners õppekavale, tuginedes põhjalikule koodi ülevaatele ja tööstusharu parimate tavade analüüsile.
 
 ## Kokkuvõte
 
-Koodibaasi on analüüsitud turvalisuse, koodi kvaliteedi ja haridusliku tõhususe osas. See dokument annab soovitused kiirete paranduste, lühiajaliste täiustuste ja tulevaste täiustuste kohta.
+Koodibaasi on analüüsitud turvalisuse, koodi kvaliteedi ja haridusliku efektiivsuse osas. See dokument annab soovitusi koheseks parandamiseks, lähiajal tehtavateks täiustusteks ja tulevasteks täiustusteks.
 
 ---
 
-## 1. Turvalisuse täiustused (Prioriteet: kriitiline)
+## 1. Turvalisuse täiustused (Prioriteet: Kriitiline)
 
-### 1.1 Kiired parandused (tehtud)
+### 1.1 Kohesed parandused (Lõpetatud)
 
 | Probleem | Mõjutatud failid | Staatus |
 |-------|----------------|--------|
 | Kõvakodeeritud SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Parandatud |
-| Puuduv keskkonnavalideerimine | Mitmed JS/TS failid | Parandatud |
-| Ebaturvalised funktsioonikutsed | `11-integrating-with-function-calling/js-githubmodels/app.js` | Parandatud |
-| Failikäepideme lekked | `08-building-search-applications/scripts/` | Parandatud |
-| Puuduvad päringu ajaülesanded | `09-building-image-applications/python/` | Parandatud |
+| Keskkonnamuutujate valideerimise puudumine | Mitmed JS/TS failid | Parandatud |
+| Ebaturvalised funktsioonikutseid | `11-integrating-with-function-calling/js-githubmodels/app.js` | Parandatud |
+| Failikäitlejate lekked | `08-building-search-applications/scripts/` | Parandatud |
+| Puuduvad päringu ajalõpud | `09-building-image-applications/python/` | Parandatud |
 
 ### 1.2 Soovitatud täiendavad turvafunktsioonid
 
-1. **Kiirusepiirangute näited**
-   - Lisa näidiskood, mis demonstreerib API kutsete kiirusepiirangu rakendamist
-   - Näita eksponentsiaalse taandumise mustreid
+1. **Kiirusepiirangu näited**
+   - Lisa näitekood API kutsete kiiruse piiramiseks
+   - Tutvusta eksponentsiaalse tagasilöögi mustreid
 
-2. **API võtme rotatsioon**
-   - Lisa dokumentatsioon parimate tavade kohta API võtmete rotatsiooniks
+2. **API võtmete pööramine**
+   - Lisa dokumentatsioon API võtmete rotatsiooni parimate tavade kohta
    - Kaasa näited Azure Key Vaulti või sarnaste teenuste kasutamisest
 
 3. **Sisuturvalisuse integreerimine**
    - Lisa näited Azure Content Safety API kasutamisest
-   - Demonstreeri sisendi/väljundi modereerimise mustreid
+   - Näita sisendi/väljundi modereerimise mustreid
 
 ---
 
-## 2. Koodi kvaliteedi parendused
+## 2. Koodi kvaliteedi parandused
 
 ### 2.1 Lisatud konfiguratsioonifailid
 
 | Fail | Eesmärk |
 |------|---------|
-| `.eslintrc.json` | JavaScript/TypeScript lintimisreeglid |
-| `.prettierrc` | Koodi vormindamise standardid |
+| `.eslintrc.json` | JavaScript/TypeScript lintimise reeglid |
+| `.prettierrc` | Koodi vormistamise standardid |
 | `pyproject.toml` | Pythoni tööriistade konfiguratsioon (Black, Ruff, mypy) |
 
 ### 2.2 Loodud jagatud utiliidid
 
-Uus `shared/python/` moodul koos:
-- `env_utils.py` - Keskkonnamuutujate haldus
-- `input_validation.py` - Sisendi valideerimine ja puhastus
-- `api_utils.py` - Turvalised API päringute kapslid
+Uus `shared/python/` moodul sisaldab:
+- `env_utils.py` - Keskkonnamuutujate haldamine
+- `input_validation.py` - Sisendi valideerimine ja sanitiseerimine
+- `api_utils.py` - Turvalised API päringute mähised
 
-### 2.3 Soovitatud koodi parendused
+### 2.3 Soovitatud koodiparandused
 
-1. **Tüübiviidete (type hints) ulatus**
-   - Lisa tüübiviited kõigile Pythoni failidele
-   - Luba ranget tüüpi kontrolli TypeScripti projektides
+1. **Tüüpide vihjete katvus**
+   - Lisa tüübimärgendid kõikidesse Pythoni failidesse
+   - Lülita kõigis TS projektides sisse range TypeScripti režiim
 
-2. **Dokumentatsiooni standardid**
-   - Lisa dokstrings kõikidele Python funktsioonidele
-   - Lisa JSDoc kommentaarid kõigile JavaScript/TypeScript funktsioonidele
+2. **Dokumenteerimise standardid**
+   - Lisa docstringid kõikidele Python funktsioonidele
+   - Lisa JSDoc kommentaarid kõikidele JavaScript/TypeScript funktsioonidele
 
 3. **Testimisraamistik**
-   - Lisa pytest konfiguratsioon ja näidistestid _(tehtud: pytest konfig `pyproject.toml` failis; jagatud utiliitide näidistestid asuvad [`tests/`](../../../tests) kaustas ja jooksevad CI-s)_
+   - Lisa pytest konfiguratsioon ja näidetestid _(valmis: pytest konfiguratsioon `pyproject.toml`; näitetestid jagatud utiliitide jaoks [`tests/`](../../../tests), mida CI-s jooksutatakse)_
    - Lisa Jest konfiguratsioon JavaScript/TypeScript jaoks
 
 ---
 
 ## 3. Hariduslikud täiustused
 
-### 3.1 Uued õppetemad
+### 3.1 Uued loenguteemad
 
-1. **Turvalisus AI rakendustes** (ettepanek õppetund 22)
-   - Prompt'i süstimise rünnakud ja kaitsed
-   - API võtmete haldus
-   - Sisu modereerimine
-   - Kiiruse piiramine ja väärkasutuse ennetamine
+1. **Turvalisus tehisintellekti rakendustes** (Soovitatud loeng 22)
+   - Prompt-süstimise rünnakud ja kaitsemeetodid
+   - API võtmete haldamine
+   - Sisumodereerimine
+   - Kiirusepiirang ja väärkasutuse ennetamine
 
-2. **Tootmisesse juurutamine** (ettepanek õppetund 23)
-   - Konteineriseerimine Dockeriga
+2. **Tootmiskeskkonna juurutamine** (Soovitatud loeng 23)
+   - Konteinerite haldus Dockeriga
    - CI/CD torujuhtmed
    - Jälgimine ja logimine
-   - Kulude haldamine
+   - Kulu jälgimine
 
-3. **Arenenud RAG tehnikad** (ettepanek õppetund 24)
+3. **Täpsemad RAG meetodid** (Soovitatud loeng 24)
    - Hübriidotsing (märksõna + semantiline)
-   - Ümberjärjestamise strateegiad
-   - Mitme modaaliga RAG
-   - Hindamismeetrikad
+   - Taaskorraldamise strateegiad
+   - Mitmemodaalne RAG
+   - Hindamismeetrikud
 
-### 3.2 Olemasolevate õppetundide parendused
+### 3.2 Olemasolevate loengute täiustused
 
-| Õppetund | Soovitatud parendus |
+| Loeng | Soovitatud täiustus |
 |--------|------------------------|
-| 06 - Teksti genereerimine | Lisa voogedastusvastuste näited |
+| 06 - Teksti genereerimine | Lisa voogedastuse vastuste näited |
 | 07 - Vestlusrakendused | Lisa vestluse mälu mustrid |
-| 08 - Otsingurakendused | Lisa vektoriandmebaasi võrdlus |
-| 09 - Pildi genereerimine | Lisa pildi redigeerimise/muutmise näited |
-| 11 - Funktsioonikutsed | Lisa paralleelsed funktsioonikutsed |
+| 08 - Otsingurakendused | Lisa võrdlus vektordatabaasidega |
+| 09 - Pildi genereerimine | Lisa pildi redigeerimise ja variatsiooni näited |
+| 11 - Funktsioonide kutsumine | Lisa paralleelsete funktsioonikõnede tugi |
 | 15 - RAG | Lisa tükkide strateegiate võrdlus |
-| 17 - AI agendid | Lisa mitme agendi orkestreerimine |
+| 17 - AI Agendid | Lisa mitmeagendi korraldus |
 
 ---
 
 ## 4. API moderniseerimine
 
-### 4.1 Aegunud API mustrid (Migratsioon tehtud)
+### 4.1 Mahakantud API mustrid (Migratsioon lõpetatud)
 
-Kõik Python ja TypeScripti **vestluse** näited on üle viidud Chat Completions API-st Responses API-le (`client.responses.create(...)` → `response.output_text`).
+Kõik Python ja TypeScript **vestluse** näited on üle viidud Chat Completions API-st **Responses API-sse** (`client.responses.create(...)` → `response.output_text`).
 
-| Vana muster | Uus muster | Staatus |
+| Vana Muster | Uus Muster | Staatus |
 |-------------|-------------|--------|
-| `openai.api_type = "azure"` / `AzureOpenAI()` (vestlus) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Tehtud |
-| `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Tehtud |
-| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` paketist `client.responses.create()` → `response.output_text` | Tehtud |
-| `df.append()` (pandas) | `pd.concat()` | Tehtud |
+| `openai.api_type = "azure"` / `AzureOpenAI()` (vestlus) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Lõpetatud |
+| `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Lõpetatud |
+| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` pakett `client.responses.create()` → `response.output_text` | Lõpetatud |
+| `df.append()` (pandas) | `pd.concat()` | Lõpetatud |
 
-> **Märkus:** Microsoft Foundry mudelite näited, mis kasutavad `azure-ai-inference` / `@azure-rest/ai-inference` SDK-d (`client.complete()`), jäävad Model Inference API kasutajaks, mis ei toeta Responses API-d. `AzureOpenAI()` on teadlikult alles hoitud seal, kus see on endiselt sobilik (embedid ja pildigeneratsioon).
+> **Märkus:** Beetaversiooni `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) pensionile viidi 2026-08-26. Microsoft Foundry mudelite näited kasutavad nüüd `openai` SDK-d Foundry `/openai/v1/` lõpp-punkti vastu: `client.responses.create()` OpenAI mudelite jaoks nagu `gpt-5-mini`, ja `client.chat.completions.create()` mittek-OpenAI mudelite (nt Llama) ning `temperature` demo-de jaoks. `AzureOpenAI()` hoitakse teadlikult alles seal, kus see on endiselt kehtiv (embeddingud ja pildigeneratsioon).
 
-### 4.2 Uued API funktsioonid näitamiseks
+### 4.2 Uued API-funktsioonid demonstreerimiseks
 
 1. **Struktureeritud väljundid** (OpenAI)
    - JSON režiim
-   - Funktsioonikutsed rangete skeemidega
+   - Funktsioonide kutsumine rangete skeemidega
 
-2. **Visuaalsed võimed**
-   - Pildianalüüs GPT-4o (vision) abil
-   - Mitme modaaliga promptid
+2. **Nägemisvõimed**
+   - Pildi analüüs GPT-4o (nägemine) abil
+   - Mitmemodaalsed promptid
 
-3. **Responses API sisseehitatud tööriistad** (asendab vanade Assistants API)
+3. **Responses API sisseehitatud tööriistad** (asendab vananenud Assistants API)
    - Koodi tõlgendaja
-   - Failiotsing
-   - Veebipõhine otsing ja kohandatud tööriistad
+   - Faili otsing
+   - Veebi otsing ja kohandatud tööriistad
 
 ---
 
-## 5. Taristu täiustused
+## 5. Taristu paranemised
 
 ### 5.1 CI/CD täiustused
 
-Rakendatud failis [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): Python lintimine/vormindamine (Ruff + Black) on **kohustuslik** hallatavale `shared/` utiliitide moodulile ja **soovitav** ülejäänud kursusele, samuti on soovitav ESLinti läbimine JavaScript/TypeScripti jaoks. Illustreeriv algväärtus oli:
+Rakendatud [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): Python koodi kontroll/formaateerimine (Ruff + Black) on **sunni korras** hoitud maintenis olevas `shared/` abimoodulis ja jookseb **soovitavalt** ülejäänud õppekavas, lisaks on soovitav ESLinti kontroll JavaScript/TypeScript puhul. Illustratiivne baas oli:
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -172,9 +172,9 @@ jobs:
       - run: npx eslint .
 ```
 
-### 5.2 Turvalisuse skaneerimine
+### 5.2 Turvalisuskontroll
 
-Rakendatud failis [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): CodeQL analüüs Pythonile ja JavaScript/TypeScriptile (pushi, pull requesti ja nädalapõhise graafiku ajal) ning sõltuvuste ülevaatus pull requestidel. Illustreeriv algväärtus oli:
+Rakendatud [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): CodeQL analüüs Pythonile ja JavaScript/TypeScriptile (push'i, pull request’i ja iganädalase ajakava alusel) ning sõltuvuste ülevaade pull request’idel. Illustreeriv baas oli:
 
 ```yaml
 # .github/workflows/security.yml
@@ -201,11 +201,11 @@ jobs:
 
 ---
 
-## 6. Arendajakogemuse parandused
+## 6. Arendajakogemuse parendused
 
-### 6.1 DevContainer täiustused
+### 6.1 DevContaineri täiustused
 
-Rakendatud failides [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) ja [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): konteinerisse on nüüd lisatud Pylance, Black vormindaja, Ruff, ESLint, Prettier ja Copiloti laiendused, lubatud on salvestamisel vormindamine, mis on ühendatud repomallide Black/Prettier konfiguratsiooniga, ning paigaldatud arendustööriistad (`ruff`, `black`, `mypy`, `pytest`), mis võimaldavad [code-quality workflow't](../../../.github/workflows/code-quality.yml) lokaalselt korrata. Base Image `mcr.microsoft.com/devcontainers/universal` sisaldab juba Pythonit ja Node'i, nii et lisafunktsionaalsust pole vaja. Illustreeriv algväärtus oli:
+Rakendatud [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) ja [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): konteiner sisaldab nüüd Pylance’i, Black vormindajat, Ruffi, ESLinti, Prettierit ja Copiloti laiendusi, võimaldab salvestamisel vormindamist repo Black/Prettier konfiguratsiooni alusel ja installeerib arendustööriistad (`ruff`, `black`, `mypy`, `pytest`), et [koodi kvaliteedi töövoog](../../../.github/workflows/code-quality.yml) saaks lokaalselt reprodutseerida. `mcr.microsoft.com/devcontainers/universal` baaspilt sisaldab juba Pythoni ja Node’i, seega lisafunktsioone pole vaja. Illustreeriv baas oli:
 
 ```json
 {
@@ -239,56 +239,56 @@ Rakendatud failides [`.devcontainer/devcontainer.json`](../../../.devcontainer/d
 }
 ```
 
-### 6.2 Interaktiivne mänguväljak
+### 6.2 Interaktiivne mänguplats
 
 Kaalu lisamist:
-- Jupyter märkmikud eelväidetud API võtmestega (keskkonna kaudu)
-- Gradio/Streamlit demo visuaalsetele õppijatele
+- Jupyter märkmikud eeltäidetud API võtmest (keskkonna kaudu)
+- Gradio/Streamlit demo’d visuaalsetele õppijatele
 - Interaktiivsed viktoriinid teadmiste hindamiseks
 
 ---
 
 ## 7. Mitmekeelne tugi
 
-### 7.1 Praegune keelte katvus
+### 7.1 Praegune keeled katvus
 
-| Tehnoloogia | Katvusega õppetunnid | Staatus |
+| Tehnoloogia | Kaetud õppetunnid | Staatus |
 |------------|-----------------|--------|
 | Python | Kõik | Täielik |
 | TypeScript | 06-09, 11 | Osaline |
 | JavaScript | 06-08, 11 | Osaline |
 | .NET/C# | Mõned | Osaline |
 
-### 7.2 Soovitatud lisandused
+### 7.2 Soovitatud lisandid
 
-1. **Go** - kasvav AI/ML tööriistades
-2. **Rust** - jõudlust vajavad rakendused
+1. **Go** - kasvav AI/ML tööriistade tugi
+2. **Rust** - jõudlust kriitilised rakendused
 3. **Java/Kotlin** - ettevõtte rakendused
 
 ---
 
 ## 8. Jõudluse optimeerimine
 
-### 8.1 Kooditase optimeerimine
+### 8.1 Koodi taseme optimeerimised
 
-1. **Async/Await mustrid**
-   - Lisa asünkroonsed näited eraldi töötluseks
-   - Demonstreeri samaaegsete API kutsede mustreid
+1. **Async/Await muster**
+   - Lisa asünkroonsed näited partiitöötluseks
+   - Näita samaaegseid API kõnesid
 
-2. **Vahemälustrateegiad**
-   - Lisa näited embed'de vahemällu salvestamisest
-   - Demonstreeri vastuste vahemälu mustreid
+2. **Vahemällu salvestamise strateegiad**
+   - Lisa manuste vahemällu salvestamise näited
+   - Näita vastuse vahemällu salvestamise mustreid
 
 3. **Tokeni optimeerimine**
-   - Lisa tiktoken kasutamisnäited
-   - Demonstreeri prompt'i tihendamise tehnikaid
+   - Lisa tiktoken kasutusnäited
+   - Näita prompti pakkimise tehnikaid
 
-### 8.2 Kulu optimeerimise näited
+### 8.2 Kuluoptimeerimise näited
 
-Lisa näited, mis demonstreerivad:
-- Mudeli valik vastavalt ülesande keerukusele
-- Prompt inseneritöö tokenite efektiivsuseks
-- Pakkide töötlemine hulgitöödeks
+Lisa näited, mis näitavad:
+- Mudeli valikut vastavalt ülesande keerukusele
+- Prompt inseneeriat tokenite efektiivseks kasutamiseks
+- Partiilise töötluse kasutamist mahulisteks operatsioonideks
 
 ---
 
@@ -296,56 +296,56 @@ Lisa näited, mis demonstreerivad:
 
 ### 9.1 Praegune tõlke staatus
 
-Kõik tõlked on **täielikud** ja genereeritud automaatselt [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) poolt, mis toodab ja hoiab enam kui 50 keeles kursuse sisu inglise allikale sünkroonis. Tõlgitud materjalid on kaustas `translations/` ja lokaliseeritud pildid `translated_images/`; saadaval olevate keelte täielik nimekiri on avaldatud hoidla README faili alguses.
+Kõik tõlked on **valmis** ja genereeritud automaatselt [Azure Co-op Translator’i](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) poolt, mis toodab ja hoiab 50+ keeleversiooni õppekavast sünkroonis ingliskeelse lähtega. Tõlgitud sisu asub all `translations/` ja lokaliseeritud pildid `translated_images/`; täispikk nimekiri kättesaadavatest keeltest on avaldatud repositooriumi README alguses.
 
 | Aspekt | Staatus |
 |--------|--------|
-| Tõlke katvus | Täielik — üle 50 keele, kõik õppetunnid |
-| Tõlke meetod | Automatiseeritud [Azure Co-op Translator'i](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) abil |
-| Inglise lähtekoodiga sünkroonis | Jah — automaatselt uuendatud |
+| Tõlke katvus | Täielik — 50+ keelt, kõik õppetunnid |
+| Tõlkemeetod | Automatiseeritud kaudu [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
+| Hoitud kooskõlas ingliskeelse originaaliga | Jah — automaatselt uuesti genereeritud |
 
-### 9.2 Juurdepääsetavuse parandused
+### 9.2 Juurdepääsetavuse parendused
 
 1. Lisa kõigile piltidele alt-tekst
-2. Tagada koodinäidete korrektne süntaksitoe esitus
-3. Lisa videote tekstilised transkriptsioonid
-4. Tagada värvikontrasti kooskõla WCAG juhistega
+2. Tagada koodinäidete korralik süntaksi esiletõstmine
+3. Lisa videote tekstiväljatrükid kogu videomaterjalile
+4. Tagada värvikontrasti vastavus WCAG juhistele
 
 ---
 
-## 10. Rakendamise prioriteet
+## 10. Rakenduse prioriteet
 
-### Faas 1: Kiire (1.-2. nädal)
-- [x] Paranda kriitilised turvaprobleemid
-- [x] Lisa koodi kvaliteedi konfiguratsioon
-- [x] Loo jagatud utiliidid
-- [x] Dokumenteeri turvalisuse juhised
+### Faas 1: Kohene (nädal 1-2)
+- [x] Paranda kriitilised turvaaugud
+- [x] Lisa koodikvaliteedi konfiguratsioon
+- [x] Loo jagatud abivahendid
+- [x] Dokumenteeri turva juhised
 
-### Faas 2: Lühiajaline (3.-4. nädal)
-- [x] Uuenda aegunud API mustrid (Chat Completions → Responses API, Python + TypeScript)
-- [ ] Lisa tüübiviited kõigile Python failidele (tehtud hallatavale `shared/` moodulile; õppetundide näited lihtsana)
-- [x] Lisa CI/CD töövood koodi kvaliteedile
-- [x] Loo turvalisuse skaneerimise töövoog
+### Faas 2: Lühiajaline (nädal 3-4)
+- [x] Uuenda aegunud API-mustreid (Chat Completions → Responses API, Python + TypeScript)
+- [ ] Lisa tüübimärgendid kõigile Python-failidele (tehtud hooldatud `shared/` mooduli jaoks; õppekavade näited jäid lihtsaks)
+- [x] Lisa CI/CD töövood koodikvaliteedile
+- [x] Loo turvakontrolli töövoog
 
-### Faas 3: Keskmise tähtajaga (2.-3. kuu)
-- [ ] Lisa uus turvalisuse õppetund
-- [ ] Lisa tootmisse juurutamise õppetund
-- [x] Paranda DevContainer seadistus
+### Faas 3: Keskmise tähtajaga (kuu 2-3)
+- [ ] Lisa uus turvakursus
+- [ ] Lisa tootmisse juurutamise kursus
+- [x] Paranda DevContainer seadistust
 - [ ] Lisa interaktiivsed demo'd
 
-### Faas 4: Pikaajaline (4. kuu ja edaspidi)
-- [ ] Lisa arenenud RAG õppetund
-- [ ] Laienda keelekatvust
-- [ ] Lisa põhjalik testide komplekt
+### Faas 4: Pikaajaline (kuu 4+)
+- [ ] Lisa täiustatud RAG-kursus
+- [ ] Laienda keeltevalikut
+- [ ] Lisa põhjalik testikomplekt
 - [ ] Loo sertifitseerimisprogramm
 
 ---
 
 ## Kokkuvõte
 
-See teekaart pakub struktureeritud lähenemist Generative AI for Beginners kursuse parendamiseks. Turvaprobleemide käsitlemine, API-de moderniseerimine ja haridusliku sisu lisamine valmistab kursuse paremini ette tudengeid reaalse AI rakenduste arendamiseks.
+See tegevusplaan annab struktureeritud lähenemise Generative AI for Beginners õppekava parandamiseks. Turvaaukude käsitlemise, API-de moderniseerimise ja haridusliku sisu lisamise kaudu valmistab kursus õppijaid paremini ette pärismaailma AI-rakenduste arenduseks.
 
-Küsimuste või panuste puhul palun avage probleem GitHubi hoidlas.
+Küsimuste või panuste korral palun ava probleem GitHubi hoidlas.
 
 ---
 

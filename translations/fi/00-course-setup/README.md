@@ -20,19 +20,21 @@ Forkissasi: **Code -> Codespaces -> New on main**
 
 ![Dialogi, jossa näkyy napit codespacen luomiseen](../../../translated_images/fi/who-will-pay.4c0609b1c7780f44.webp)
 
-#### 2.1 Lisää salaisuus
+#### 2.1 Lisää salaisuus OpenAI-esimerkkejä varten
 
 1. ⚙️ Hammasratas-kuvake -> Command Pallete -> Codespaces : Manage user secret -> Add a new secret.
 2. Nimeä se OPENAI_API_KEY, liitä avaimesi, tallenna.
 
+Ohita [oppitunnin 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) kohdalla tämä API-avaimen vaihe. Sen Python- ja .NET-esimerkeissä käytetään Microsoft Entra ID -kirjautumista Foundry-projektin kanssa. Noudata oppitunnin omia riippuvuus- ja ympäristöasennusohjeita, mukaan lukien Python 3.11+ tai .NET 8 SDK tai uudempi.
+
 ### 3. Mitä seuraavaksi?
 
-| Haluan…            | Siirry kohtaan…                                                        |
+| Haluan…          | Siirry…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Aloita Oppitunti 1 | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| Työskennellä offline | [`setup-local.md`](02-setup-local.md)                                   |
-| Määritä LLM-palveluntarjoaja | [`providers.md`](03-providers.md)                                        |
-| Tapaa muita oppijoita | [Liity Discord-ryhmäämme](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Aloita oppitunti 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Työskentele offline-tilassa        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| Määritä LLM-palveluntarjoaja | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| Tapaa muita oppijoita | [Liity Discord-palvelimellemme](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## Vianmääritys
 
@@ -57,33 +59,33 @@ Forkissasi: **Code -> Codespaces -> New on main**
    echo . > .env
    ```
 
-3. **Muokkaa `.env`-tiedostoa**: Avaa `.env`-tiedosto tekstieditorissa (esim. VS Code, Notepad++ tai muu editori). Lisää tiedostoon seuraavat rivit korvaten paikkamerkit omalla Microsoft Foundry Models -päätepisteellä ja avaimella (katso [`providers.md`](03-providers.md) ohjeet niiden hankintaan):
+3. **Muokkaa `.env`-tiedostoa**: Avaa `.env`-tiedosto tekstieditorissa (esim. VS Code, Notepad++ tai jokin muu editori). Lisää tiedostoon seuraavat rivit ja korvaa paikkamerkit omalla Microsoft Foundry Models -päätepisteelläsi ja avaimellasi (katso [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst), miten saat ne):
 
-   > **Huom:** GitHub Models (ja sen `GITHUB_TOKEN`-muuttuja) poistuu käytöstä heinäkuun 2026 lopussa. Käytä sen sijaan [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+   > **Huomautus:** Käytä isännöityihin malleihin [Microsoft Foundry Modelsia](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [Oppitunnilla 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) käytetään Microsoft Entra ID:tä mallin API-avainten sijaan; noudata kyseisen oppitunnin paikallisia määritysohjeita.
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Tallenna tiedosto**: Tallenna tekemäsi muutokset ja sulje tekstieditori.
+4. **Tallenna tiedosto**: Tallenna muutokset ja sulje tekstieditori.
 
-5. **Asenna `python-dotenv`**: Jos et ole vielä asentanut, sinun täytyy asentaa `python-dotenv`-paketti ympäristömuuttujien lataamista varten Python-sovellukseesi `.env`-tiedostosta. Asenna se käyttämällä `pip`-komentoa:
+5. **Asenna `python-dotenv`**: Jos et ole vielä tehnyt niin, sinun on asennettava `python-dotenv`-paketti, jotta voit ladata ympäristömuuttujat `.env`-tiedostosta Python-sovellukseesi. Voit asentaa sen komennolla `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Lataa ympäristömuuttujat Python-skriptissäsi**: Käytä `python-dotenv`-pakettia Python-koodissasi ladataksesi ympäristömuuttujat `.env`-tiedostosta:
+6. **Lataa ympäristömuuttujat Python-skriptiisi**: Käytä Python-skriptissäsi `python-dotenv`-pakettia ympäristömuuttujien lataamiseen `.env`-tiedostosta:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Lataa ympäristömuuttujat .env-tiedostosta
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Käytä Microsoft Foundry Models -muuttujia
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
@@ -94,7 +96,7 @@ Siinä kaikki! Olet luonut `.env`-tiedoston, lisännyt Microsoft Foundry Models 
 
 ## Kuinka ajaa paikallisesti omalla tietokoneellasi
 
-Ajaaksesi koodia paikallisesti koneellasi, sinulla tulee olla asennettuna jonkinlainen [Python-versio](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Python-esimerkkien suorittaminen paikallisesti edellyttää [Pythonin asentamista](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ja oppitunnin vaatimusten tarkistamista. Oppitunti 17 edellyttää Python 3.11+:aa ja omia riippuvuuksiaan; sen .NET-vaihtoehto edellyttää .NET 8 SDK:ta tai uudempaa.
 
 Käyttääksesi repositoriota sinun täytyy kloonata se:
 
@@ -140,7 +142,7 @@ Jos saat virheitä condaa käytettäessä, voit asentaa Microsoft AI Libraries -
 conda install -c microsoft azure-ai-ml
 ```
 
-Ympäristötiedosto määrittelee tarvittavat riippuvuudet. `<environment-name>` on Conda-ympäristön nimi ja `<python-version>` Pythonin versio, esimerkiksi `3` on uusin pääversio.
+Ympäristötiedosto määrittää tarvitsemamme riippuvuudet. `<environment-name>` viittaa nimeen, jota haluat käyttää Conda-ympäristössäsi, ja `<python-version>` on Python-versio, jota haluat käyttää. Oppitunnilla 17 valitse `3.11` tai uudempi versio ja asenna sen oppituntikohtaiset vaatimukset sen sijaan, että luottaisit pelkästään tähän yleiseen ympäristöön.
 
 Tämän jälkeen voit luoda Conda-ympäristösi suorittamalla ala olevat komennot komentorivillä/terminaalissa
 
@@ -225,7 +227,7 @@ Tärkeää: Kun käännät tekstejä tässä repositoriossa, varmista, että et 
 
 Kun lähetät vetopyynnön, CLA-botti määrittää automaattisesti, tarvitseeko sinun toimittaa CLA ja merkitsee PR:n asianmukaisesti (esim. tunniste, kommentti). Noudata vain botin antamia ohjeita. Sinun tarvitsee tehdä tämä vain kerran kaikissa CLA:ta käyttävissä repositorioissa.
 
-Tämä hanke on ottanut käyttöön [Microsoftin avoimen lähdekoodin käytännesäännöt](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Lisätietoja saat lukemalla Käytännesääntöjen UKK:n tai ottamalla yhteyttä sähköpostitse [Email opencode](opencode@microsoft.com) mahdollisissa lisäkysymyksissä tai -kommenteissa.
+Tämä projekti on ottanut käyttöön [Microsoftin avoimen lähdekoodin käytännesäännöt](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Lisätietoja saat lukemalla käytännesääntöjen usein kysytyt kysymykset tai ottamalla yhteyttä [opencode-tiimiin sähköpostitse](mailto:opencode@microsoft.com), jos sinulla on muita kysymyksiä tai kommentteja.
 
 ## Aloitetaan
 

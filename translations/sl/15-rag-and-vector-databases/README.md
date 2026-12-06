@@ -1,90 +1,90 @@
-# Generiranje z nadgradnjo pridobivanja (RAG) in vektorske baze podatkov
+# Retrieval Augmented Generation (RAG) in vektorske podatkovne zbirke
 
-[![Generiranje z nadgradnjo pridobivanja (RAG) in vektorske baze podatkov](../../../translated_images/sl/15-lesson-banner.ac49e59506175d4f.webp)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
+[![Retrieval Augmented Generation (RAG) in vektorske podatkovne zbirke](../../../translated_images/sl/15-lesson-banner.ac49e59506175d4f.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
 
-V lekciji o iskalnih aplikacijah smo na kratko spoznali, kako integrirati lastne podatke v velike jezikovne modele (LLM). V tej lekciji bomo podrobneje raziskali koncepte utemeljevanja vaših podatkov v vaši LLM aplikaciji, mehaniko procesa in metode shranjevanja podatkov, vključno z vdelavami (embeddings) in besedilom.
+V lekciji o iskalnih aplikacijah smo na kratko spoznali, kako lastne podatke vključiti v velike jezikovne modele (LLM). V tej lekciji bomo podrobneje obravnavali pojme, povezane z utemeljevanjem vaše aplikacije LLM na vaših podatkih, mehaniko postopka ter načine shranjevanja podatkov, vključno z vdelavami in besedilom.
 
-> **Video kmalu na voljo**
+> **Videoposnetek bo kmalu na voljo**
 
 ## Uvod
 
-V tej lekciji bomo pokrili naslednje:
+V tej lekciji bomo obravnavali:
 
 - Uvod v RAG, kaj je in zakaj se uporablja v umetni inteligenci (UI).
 
-- Razumevanje, kaj so vektorske baze podatkov in ustvarjanje ene za našo aplikacijo.
+- Razumevanje vektorskih podatkovnih zbirk in ustvarjanje ene za našo aplikacijo.
 
-- Praktični primer, kako integrirati RAG v aplikacijo.
+- Praktičen primer vključevanja RAG v aplikacijo.
 
 ## Cilji učenja
 
 Po zaključku te lekcije boste znali:
 
-- Razložiti pomen RAG pri pridobivanju in obdelavi podatkov.
+- Pojasniti pomen RAG pri pridobivanju in obdelavi podatkov.
 
-- Nastaviti RAG aplikacijo in utemeljiti svoje podatke na LLM.
+- Nastaviti aplikacijo RAG in utemeljiti LLM na svojih podatkih
 
-- Učinkovita integracija RAG in vektorskih baz podatkov v LLM aplikacijah.
+- Učinkovito vključiti RAG in vektorske podatkovne zbirke v aplikacije LLM.
 
-## Naš scenarij: nadgradnja naših LLM z lastnimi podatki
+## Naš scenarij: izboljšanje naših LLM z lastnimi podatki
 
-Za to lekcijo želimo dodati svoje lastne zapiske v izobraževalni startup, kar omogoča chatbotu pridobiti več informacij o različnih predmetih. Z uporabo naših zapiskov bodo učenci lahko bolje študirali in razumeli različne teme, kar olajša pripravo na izpite. Za naš scenarij bomo uporabili:
+V tej lekciji želimo v zagonsko izobraževalno podjetje dodati lastne zapiske, da bo klepetalnik lahko pridobil več informacij o različnih predmetih. Z uporabo naših zapiskov se bodo učenci lahko bolje učili in razumeli različne teme, zato se bodo lažje pripravili na izpite. Za pripravo našega scenarija bomo uporabili:
 
-- `Azure OpenAI:` LLM, ki ga bomo uporabili za ustvarjanje chatbota
+- `Azure OpenAI:`, LLM, ki ga bomo uporabili za ustvarjanje klepetalnika
 
-- `Lekcijo AI za začetnike o nevronskih mrežah`: podatke, na katerih bomo utemeljili naš LLM
+- `AI for beginners' lesson on Neural Networks`: to bodo podatki, na katerih bomo utemeljili naš LLM
 
-- `Azure AI Search` in `Azure Cosmos DB:` vektorsko bazo podatkov za shranjevanje podatkov in ustvarjanje iskalnega indeksa
+- `Azure AI Search` in `Azure Cosmos DB:`, vektorsko podatkovno zbirko za shranjevanje naših podatkov in ustvarjanje iskalnega indeksa
 
-Uporabniki bodo lahko ustvarjali vaje iz svojih zapiskov, pregledne kartice za ponavljanje ter povzema v jedrnate preglede. Za začetek si poglejmo, kaj je RAG in kako deluje:
+Uporabniki bodo lahko iz svojih zapiskov ustvarjali kvize za vajo in kartice za ponavljanje ter jih povzeli v kratke preglede. Za začetek si poglejmo, kaj je RAG in kako deluje:
 
-## Generiranje z nadgradnjo pridobivanja (RAG)
+## Retrieval Augmented Generation (RAG)
 
-LLM-podprt chatbot obdeluje uporabniške pozive za generiranje odgovorov. Namenjen je interaktivnosti in vključenosti uporabnikov v številne teme. Njegovi odgovori so omejeni na kontekst in osnovne podatke za usposabljanje. Na primer, GPT-4 ima mejni datum znanja september 2021, kar pomeni, da ne pozna dogodkov po tem obdobju. Poleg tega podatki za usposabljanje LLM izključujejo zaupne informacije, kot so osebni zapiski ali priročniki podjetja.
+Klepetalnik, ki ga poganja LLM, obdeluje uporabniške pozive in ustvarja odgovore. Zasnovan je za interaktivnost in sodelovanje z uporabniki pri številnih temah. Vendar so njegovi odgovori omejeni na podani kontekst in podatke, uporabljene pri njegovem temeljnem učenju. GPT-4 na primer kot skrajni datum svojega znanja navaja september 2021, kar pomeni, da ne pozna dogodkov po tem obdobju. Poleg tega podatki, uporabljeni za učenje LLM-jev, ne vključujejo zaupnih informacij, kot so osebni zapiski ali priročnik za izdelke podjetja.
 
-### Kako delujejo RAG (Generiranje z nadgradnjo pridobivanja)
+### Kako delujejo RAG-i (Retrieval Augmented Generation)
 
-![risba, ki prikazuje, kako delujejo RAG](../../../translated_images/sl/how-rag-works.f5d0ff63942bd3a6.webp)
+![risba, ki prikazuje delovanje RAG-ov](../../../translated_images/sl/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
 
-Predpostavimo, da želite namestiti chatbota, ki ustvarja kvize iz vaših zapiskov. Potrebovali boste povezavo z bazo znanja. Tu pride RAG na pomoč. RAG deluje tako:
+Recimo, da želite uvesti klepetalnik, ki ustvarja kvize iz vaših zapiskov. Za to boste potrebovali povezavo z zbirko znanja. Tu priskoči na pomoč RAG. RAG-i delujejo takole:
 
-- **Baza znanja:** Pred pridobivanjem je treba te dokumente vnesti in predprocesirati, običajno z razbijanjem večjih dokumentov v manjše dele, pretvorbo v besedilne vdelave in shranjevanjem v bazo podatkov.
+- **Zbirka znanja:** Pred pridobivanjem je treba te dokumente vnesti in predhodno obdelati; običajno se veliki dokumenti razdelijo na manjše odseke, pretvorijo v besedilne vdelave in shranijo v podatkovno zbirko.
 
-- **Uporabniško vprašanje:** uporabnik postavi vprašanje.
+- **Uporabniška poizvedba:** uporabnik zastavi vprašanje
 
-- **Pridobivanje:** Ko uporabnik postavi vprašanje, model vdelave poišče ustrezne informacije v naši bazi znanja, da zagotovi dodatni kontekst, ki bo vključen v poziv.
+- **Pridobivanje:** Ko uporabnik zastavi vprašanje, model za vdelave iz naše zbirke znanja pridobi ustrezne informacije, da zagotovi dodaten kontekst, ki bo vključen v poziv.
 
-- **Nadgrajeno generiranje:** LLM izboljša svoj odgovor na podlagi pridobljenih podatkov. To omogoča, da generirani odgovor ni le na podlagi vnaprej usposobljenih podatkov, ampak tudi na ustreznih informacijah iz dodanega konteksta. Pridobljeni podatki se uporabijo za nadgradnjo LLM odgovorov. LLM nato vrne odgovor na uporabnikovo vprašanje.
+- **Razširjeno generiranje:** LLM izboljša svoj odgovor na podlagi pridobljenih podatkov. Tako ustvarjeni odgovor ne temelji samo na vnaprej naučenih podatkih, temveč tudi na ustreznih informacijah iz dodanega konteksta. Pridobljeni podatki se uporabijo za razširitev odgovorov LLM-ja. LLM nato odgovori na uporabnikovo vprašanje.
 
-![risba, ki prikazuje arhitekturo RAG](../../../translated_images/sl/encoder-decode.f2658c25d0eadee2.webp)
+![Diagram, ki prikazuje arhitekturo RAG](../../../translated_images/sl/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-Arhitektura RAG je izvedena z uporabo transformatorjev, sestavljenih iz dveh delov: kodirnika in dekodirnika. Na primer, ko uporabnik postavi vprašanje, se vhodno besedilo 'kodira' v vektorje, ki zajamejo pomen besed, ti vektorji pa se 'dekodirajo' v indeks dokumentov in generirajo novo besedilo glede na uporabnikovo vprašanje. LLM uporablja model kodirnik-dekodirnik za ustvarjanje izhoda.
+RAG združuje iskalnik in generator: poizvedba se pretvori v vektor, primerja z indeksom dokumentov za iskanje ustreznih besedilnih odsekov, ti odseki pa se posredujejo kot kontekst LLM-ju, ki ustvari odgovor. Iskalnik in generator lahko uporabljata različna modela; RAG ne zahteva transformatorja vrste kodirnik-dekodirnik.
 
-Po predlaganem članku: [Retrieval-Augmented Generation for Knowledge intensive NLP Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) obstajata dva pristopa za implementacijo RAG:
+Dva pristopa k izvajanju RAG-a, opisana v predlaganem članku: [Retrieval-Augmented Generation for Knowledge intensive NLP (naloge obdelave naravnega jezika) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst), sta:
 
-- **_RAG-Sequence_** uporaba pridobljenih dokumentov za napoved najbolj možnega odgovora na uporabnikovo vprašanje
+- **_RAG-Sequence_** za napoved najboljšega možnega odgovora na uporabniško poizvedbo z uporabo pridobljenih dokumentov
 
-- **RAG-Token** uporaba dokumentov za generiranje naslednjega tokena, nato pa pridobivanje dokumentov za odgovor na uporabnikovo vprašanje
+- **RAG-Token** za ustvarjanje naslednjega žetona z uporabo dokumentov, nato pa za pridobivanje teh dokumentov pri odgovarjanju na uporabniško poizvedbo
 
-### Zakaj uporabljati RAG? 
+### Zakaj bi uporabljali RAG-e?
 
-- **Bogastvo informacij:** zagotavlja, da so besedilni odgovori aktualni in sodobni. S tem izboljša delovanje na nalogah, specifičnih za domeno, z dostopom do notranje baze znanja.
+- **Bogastvo informacij:** zagotavlja, da so besedilni odgovori posodobljeni in aktualni. Tako izboljša učinkovitost pri specifičnih nalogah na določenem področju z dostopom do interne zbirke znanja.
 
-- Zmanjšuje izmišljanje z uporabo **preverljivih podatkov** iz baze znanja, ki zagotavljajo kontekst za uporabniške poizvedbe.
+- Z uporabo **preverljivih podatkov** v zbirki znanja za zagotavljanje konteksta uporabniškim poizvedbam zmanjšuje izmišljanje dejstev.
 
-- Je **stroškovno učinkovit**, saj je cenejši od dodatnega prilagajanja LLM.
+- Je **stroškovno učinkovit**, saj je ekonomičnejši od dodatnega učenja LLM-ja
 
-## Ustvarjanje baze znanja
+## Ustvarjanje zbirke znanja
 
-Naša aplikacija temelji na naših osebnih podatkih, tj. lekciji o nevronskih mrežah iz kurikuluma AI za začetnike.
+Naša aplikacija temelji na naših osebnih podatkih, tj. lekciji o nevronskih mrežah iz učnega načrta AI for Beginners.
 
-### Vektorske baze podatkov
+### Vektorske podatkovne zbirke
 
-Vektorska baza podatkov, v nasprotju s tradicionalnimi bazami, je specializirana baza za shranjevanje, upravljanje in iskanje vektorskih vdelav. Shranjuje numerične predstavitve dokumentov. Razbijanje podatkov v numerične vdelave olajša našemu AI sistemu razumevanje in obdelavo podatkov.
+Vektorska podatkovna zbirka je za razliko od tradicionalnih podatkovnih zbirk specializirana zbirka, zasnovana za shranjevanje, upravljanje in iskanje vdelanih vektorjev. Shranjuje številske predstavitve dokumentov. Pretvorba podatkov v številske vdelave našemu sistemu UI olajša razumevanje in obdelavo podatkov.
 
-Naše vdelave shranjujemo v vektorskih bazah podatkov, saj imajo LLM omejitev števila tokenov, ki jih sprejmejo kot vhod. Ker celotnih vdelav ne morete poslati v LLM, jih moramo razdeliti na dele, ko uporabnik postavi vprašanje, se vrnejo najbolj ustrezne vdelave skupaj s pozivom. Razbijanje na dele tudi zmanjša stroške glede števila tokenov, poslanih skozi LLM.
+Ker je število vhodnih žetonov za LLM-je omejeno, dokumente pred vdelavo razdelimo na odseke. Če delate z velikimi dokumenti ali dolgimi besedili, jih lahko razdelite glede na pričakovane poizvedbe. Odseke lahko ustvarite na ravni stavkov ali odstavkov. Ker se pomen odseka določa tudi na podlagi okoliških besed, mu lahko dodate dodaten kontekst, na primer naslov dokumenta ali nekaj besedila pred odsekom ali za njim. Podatke lahko razdelite takole:
 
-Nekatere priljubljene vektorske baze vključujejo Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant in DeepLake. Azure Cosmos DB model lahko ustvarite z uporabo Azure CLI z naslednjim ukazom:
+Med priljubljene vektorske podatkovne zbirke sodijo Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant in DeepLake. Model Azure Cosmos DB lahko ustvarite z Azure CLI z naslednjim ukazom:
 
 ```bash
 az login
@@ -95,7 +95,7 @@ az cosmosdb list-keys -n <cosmos-db-name> -g <resource-group-name>
 
 ### Od besedila do vdelav
 
-Preden shranimo podatke, jih moramo pretvoriti v vektorske vdelave, preden se shranijo v bazo podatkov. Če delate z velikimi dokumenti ali dolgimi besedili, jih lahko razdelite glede na pričakovane poizvedbe. Razbijanje je možno na ravni stavka ali odstavka. Ker razbijanje izhaja iz pomena okoliških besed, lahko dodate tudi drugi kontekst, npr. naslov dokumenta ali vključite nekaj besedila pred ali za delom. Podatke lahko razdelite tako:
+Preden shranimo podatke, jih moramo pretvoriti v vektorske vdelave. Če delate z velikimi dokumenti ali dolgimi besedili, jih lahko razdelite na odseke glede na poizvedbe, ki jih pričakujete. Odseke lahko ustvarite na ravni stavkov ali odstavkov. Ker se pomen odseka določa na podlagi okoliških besed, mu lahko dodate dodaten kontekst, na primer naslov dokumenta ali nekaj besedila pred odsekom ali za njim. Podatke lahko razdelite takole:
 
 ```python
 def split_text(text, max_length, min_length):
@@ -109,107 +109,102 @@ def split_text(text, max_length, min_length):
             chunks.append(' '.join(current_chunk))
             current_chunk = []
 
-    # Če zadnji kos ni dosegel minimalne dolžine, ga vseeno dodajte
+    # If the last chunk didn't reach the minimum length, add it anyway
     if current_chunk:
         chunks.append(' '.join(current_chunk))
 
     return chunks
 ```
 
-Ko so podatki razdeljeni, jih lahko vdelamo z različnimi modeli vdelav. Nekateri modeli, ki jih lahko uporabite, so: word2vec, ada-002 od OpenAI, Azure Computer Vision in še mnogo drugih. Izbira modela je odvisna od jezikov, ki jih uporabljate, tipa vsebine, ki jo kodira (besedilo/slike/zvok), velikosti vhoda, ki ga lahko kodira, in dolžine rezultata vdelave.
+Ko besedilo razdelimo na odseke, ga lahko vdelamo z različnimi modeli za vdelave. Uporabite lahko na primer word2vec, OpenAI-jev ada-002, Azure Computer Vision in številne druge. Izbira modela je odvisna od jezikov, ki jih uporabljate, vrste kodirane vsebine (besedilo/slike/zvok), velikosti vhodnih podatkov, ki jih lahko kodira, in dolžine izhoda vdelave.
 
-Primer vdelanega besedila z uporabo OpenAI-jevega modela `text-embedding-ada-002` je:
-![vdelava besede mačka](../../../translated_images/sl/cat.74cbd7946bc9ca38.webp)
+Primer vdelanega besedila z uporabo modela OpenAI `text-embedding-ada-002`:
+![vdelava besede cat](../../../translated_images/sl/cat.74cbd7946bc9ca38.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Pridobivanje in vektorsko iskanje
 
-Ko uporabnik postavi vprašanje, ga model za pridobivanje pretvori v vektor z uporabo kodirnika poizvedb, nato pa išče v našem indeksu iskanja dokumentov ustrezne vektorje, povezane z vhodom. Ko je to opravljeno, pretvori tako vhodni vektor kot vektorje dokumentov v besedilo in jih posreduje LLM.
+Ko uporabnik zastavi vprašanje, iskalnik z uporabo kodirnika poizvedb pretvori vprašanje v vektor, nato pa v našem iskalnem indeksu dokumentov poišče ustrezne vektorje, povezane z vhodnimi podatki. Ko je to končano, vhodni vektor in vektorje dokumentov pretvori v besedilo ter jih posreduje LLM-ju.
 
 ### Pridobivanje
 
-Pridobivanje se zgodi, ko sistem poskuša hitro najti dokumente iz indeksa, ki ustrezajo iskalnim kriterijem. Cilj pridobitelja je dobiti dokumente, ki bodo uporabljeni za zagotavljanje konteksta in utemeljitev LLM na vaših podatkih.
+Do pridobivanja pride, ko sistem poskuša hitro poiskati dokumente v indeksu, ki ustrezajo iskalnim kriterijem. Cilj iskalnika je pridobiti dokumente, ki bodo uporabljeni za zagotavljanje konteksta in utemeljevanje LLM-ja na vaših podatkih.
 
-Obstaja več načinov iskanja v naši bazi, kot so:
+V naši podatkovni zbirki lahko iščemo na več načinov, na primer:
 
-- **Iskanje po ključnih besedah** - za iskanje besedila
+- **Iskanje po ključnih besedah** - uporablja se za iskanje besedila
 
-- **Vektorsko iskanje** - pretvori dokumente iz besedila v vektorske predstavitve z uporabo modelov vdelav, kar omogoča **semantično iskanje** na podlagi pomena besed. Pridobivanje poteka z iskanjem dokumentov, katerih vektorske predstavitve so najbližje uporabnikovemu vprašanju.
+- **Vektorsko iskanje** - dokumente pretvori iz besedila v vektorske predstavitve z uporabo modelov za vdelave, kar omogoča **semantično iskanje** na podlagi pomena besed. Iskanje poteka tako, da poizvedujemo po dokumentih, katerih vektorske predstavitve so najbližje uporabnikovemu vprašanju.
 
-- **Hibridno** - kombinacija iskanja po ključnih besedah in vektorskega iskanja.
+- **Hibridno iskanje** - kombinacija iskanja po ključnih besedah in vektorskega iskanja.
 
-Izziv pri pridobivanju nastane, ko ni podobnega odgovora na poizvedbo v bazi; sistem nato vrne najboljše informacije, ki jih lahko dobi. Vendar lahko uporabite taktike, kot je nastavitev maksimalne razdalje za ustreznost ali uporabo hibridnega iskanja, ki združuje ključne besede in vektorsko iskanje. V tej lekciji bomo uporabili hibridno iskanje, kombinacijo obeh pristopov. Podatke bomo shranili v podatkovni okvir s stolpci, ki vsebujejo razdelke in vdelave.
+Pri pridobivanju nastane težava, če v podatkovni zbirki ni odgovora, podobnega poizvedbi. Sistem bo takrat vrnil najboljše informacije, ki jih lahko najde. Uporabite pa lahko pristope, kot je določitev največje razdalje za ustreznost, ali hibridno iskanje, ki združuje iskanje po ključnih besedah in vektorsko iskanje. V tej lekciji bomo uporabili hibridno iskanje, ki združuje vektorsko iskanje in iskanje po ključnih besedah. Podatke bomo shranili v podatkovni okvir s stolpci, ki vsebujejo odseke in vdelave.
 
 ### Vektorska podobnost
 
-Pridobitelj bo iskal v bazi znanja vdelave, ki so si med seboj blizu, najbližji sosed, saj so to podobna besedila. V scenariju, ko uporabnik postavi vprašanje, je to najprej vdelano, nato pa se ujema s podobnimi vdelavami. Pogosta mera podobnosti, ki se uporablja za ugotavljanje, kako so različni vektorji podobni, je kosinusna podobnost, ki temelji na kotu med dvema vektorjema.
+Iskalnik bo v zbirki znanja poiskal vdelave, ki so si blizu — najbližje sosede — saj predstavljajo podobna besedila. V tem scenariju se uporabniška poizvedba najprej vgradi, nato pa primerja s podobnimi vdelavami. Najpogostejše merilo za primerjavo vektorske podobnosti je kosinusna podobnost, ki temelji na kotu med dvema vektorjema.
 
-Ukrepe podobnosti lahko izmerimo tudi z drugimi možnostmi, kot sta evklidska razdalja, ki predstavlja najkrajšo razdaljo med končnimi točkami vektorjev, in skalarni produkt, ki meri vsoto produktov ustreznih elementov dveh vektorjev.
+Za merjenje podobnosti lahko uporabimo tudi druge metrike, vključno z evklidsko razdaljo, ki je ravna črta med krajiščema vektorjev, in skalarnim produktom, ki meri vsoto produktov ustreznih elementov dveh vektorjev.
 
 ### Iskalni indeks
 
-Pri pridobivanju moramo najprej ustvariti iskalni indeks za našo bazo znanja. Indeks shrani vdelave in lahko hitro vrne najbolj podobne razdelke tudi v veliki bazi podatkov. Indeks lahko ustvarimo lokalno z uporabo:
+Pred iskanjem moramo za zbirko znanja ustvariti iskalni indeks. Indeks bo shranil naše vdelave in lahko hitro pridobi najpodobnejše odseke, tudi v veliki podatkovni zbirki. Indeks lahko ustvarimo lokalno z uporabo:
 
 ```python
 from sklearn.neighbors import NearestNeighbors
 
 embeddings = flattened_df['embeddings'].to_list()
 
-# Ustvari iskalni indeks
+# Create the search index
 nbrs = NearestNeighbors(n_neighbors=5, algorithm='ball_tree').fit(embeddings)
 
-# Za poizvedbo indeksa lahko uporabiš metodo kneighbors
+# To query the index, you can use the kneighbors method
 distances, indices = nbrs.kneighbors(embeddings)
 ```
 
 ### Ponovno razvrščanje
 
-Ko poizvedujete bazo podatkov, boste morda morali rezultate razvrstiti po relevantnosti. LLM za ponovno razvrščanje uporablja strojno učenje za izboljšanje relevantnosti rezultatov iskanja tako, da jih ureja od najbolj do najmanj relevantnih. Z uporabo Azure AI Search se ponovno razvrščanje samodejno izvaja z uporabo semantičnega prerazvrščevalnika. Primer, kako deluje ponovno razvrščanje s najbližjimi sosedi:
+Po poizvedbi v podatkovni zbirki boste morda morali rezultate razvrstiti od najbolj do najmanj ustreznih. LLM za ponovno razvrščanje uporablja strojno učenje za izboljšanje ustreznosti rezultatov iskanja, tako da jih razvrsti od najbolj ustreznih naprej. Azure AI Search ponovno razvrščanje samodejno izvede s semantičnim modelom za ponovno razvrščanje. Primer delovanja ponovnega razvrščanja z uporabo najbližjih sosedov:
 
 ```python
-# Poišči najbolj podobne dokumente
+# Find the most similar documents
 distances, indices = nbrs.kneighbors([query_vector])
 
-index = []
-# Izpiši najbolj podobne dokumente
-for i in range(3):
-    index = indices[0][i]
-    for index in indices[0]:
-        print(flattened_df['chunks'].iloc[index])
-        print(flattened_df['path'].iloc[index])
-        print(flattened_df['distances'].iloc[index])
-    else:
-        print(f"Index {index} not found in DataFrame")
+# Print the three most similar documents with their distance to the question
+for distance, index in zip(distances[0][:3], indices[0][:3]):
+    print(flattened_df['chunks'].iloc[index])
+    print(flattened_df['path'].iloc[index])
+    print(distance)
 ```
 
-## Združevanje vsega
+## Združimo vse
 
-Zadnji korak je dodati naš LLM v zmes, da lahko dobimo odgovore, ki so utemeljeni na naših podatkih. To lahko izvedemo tako:
+Zadnji korak je dodajanje LLM-ja, da bomo lahko dobili odgovore, utemeljene na naših podatkih. Izvedemo ga lahko takole:
 
 ```python
 user_input = "what is a perceptron?"
 
 def chatbot(user_input):
-    # Pretvori vprašanje v vektor poizvedbe
+    # Convert the question to a query vector
     query_vector = create_embeddings(user_input)
 
-    # Najdi najbolj podobne dokumente
+    # Find the most similar documents
     distances, indices = nbrs.kneighbors([query_vector])
 
-    # dodaj dokumente k poizvedbi za zagotavljanje konteksta
+    # add documents to query  to provide context
     history = []
     for index in indices[0]:
         history.append(flattened_df['chunks'].iloc[index])
 
-    # združi zgodovino in vnos uporabnika
+    # combine the history and the user input
     history.append(user_input)
 
-    # ustvari objekt sporočila
+    # create a message object
     messages=[
         {"role": "system", "content": "You are an AI assistant that helps with AI questions."},
         {"role": "user", "content": "\n\n".join(history) }
     ]
 
-    # uporabi API Odgovori za ustvarjanje odgovora
+    # use the Responses API to generate a response
     response = client.responses.create(
         model="gpt-5-mini",
         max_output_tokens=800,
@@ -226,43 +221,43 @@ chatbot(user_input)
 
 ### Merila vrednotenja
 
-- Kakovost podanih odgovorov, ki zagotavlja, da zvenijo naravno, tekoče in človeško
+- Kakovost podanih odgovorov: preverimo, ali zvenijo naravno, tekoče in človeško
 
-- Utemeljenost podatkov: vrednotenje, ali odgovor izvira iz podanih dokumentov
+- Utemeljenost na podatkih: preverimo, ali odgovor izhaja iz podanih dokumentov
 
-- Relevantnost: vrednotenje, ali je odgovor skladen in povezan z zastavljenim vprašanjem
+- Ustreznost: preverimo, ali se odgovor ujema z zastavljenim vprašanjem in je z njim povezan
 
-- Tekočnost - ali je odgovor slovnično smiseln
+- Tekočnost: preverimo, ali je odgovor slovnično smiseln
 
-## Primeri uporabe RAG (Generiranje z nadgradnjo pridobivanja) in vektorskih baz podatkov
+## Primeri uporabe RAG-a (Retrieval Augmented Generation) in vektorskih podatkovnih zbirk
 
-Obstaja veliko različnih primerov, kjer lahko funkcijski klici izboljšajo vašo aplikacijo, kot so:
+Obstaja veliko primerov uporabe, pri katerih lahko RAG izboljša vašo aplikacijo, na primer:
 
-- Vprašanja in odgovori: utemeljitev podatkov vašega podjetja v klepetu, ki ga lahko zaposleni uporabljajo za postavljanje vprašanj.
+- Vprašanja in odgovori: utemeljitev klepeta na podatkih podjetja, ki ga zaposleni lahko uporabljajo za zastavljanje vprašanj.
 
-- Sistemi priporočil: kjer lahko ustvarite sistem, ki primerja najbolj podobne vrednosti, npr. filme, restavracije in še veliko več.
+- Priporočilni sistemi: ustvarite lahko sistem, ki poišče najbolj podobne vrednosti, npr. filme, restavracije in še veliko drugega.
 
-- Storitve chatbotov: lahko shranjujete zgodovino klepetov in personalizirate pogovor glede na podatke uporabnika.
+- Storitve klepetalnikov: shranite lahko zgodovino klepetov in prilagodite pogovor glede na uporabnikove podatke.
 
-- Iskanje slik na podlagi vektorskih vdelav, uporabno pri prepoznavanju slik in odkrivanju anomalij.
+- Iskanje slik na podlagi vektorskih vdelav, uporabno pri prepoznavanju slik in zaznavanju anomalij.
 
 ## Povzetek
 
-Pokrili smo osnovna področja RAG, od dodajanja naših podatkov v aplikacijo, uporabniške poizvedbe do izhoda. Za poenostavitev ustvarjanja RAG lahko uporabite ogrodja, kot so Semanti Kernel, Langchain ali Autogen.
+V tej lekciji smo obravnavali osnove RAG-a, od dodajanja podatkov v aplikacijo do obdelave poizvedbe in ustvarjanja odgovora. Ogrodja, kot sta Semantic Kernel in LangChain, lahko pomagajo pri organizaciji cevovodov za pridobivanje. Če vaša aplikacija potrebuje agenta, ki se odloči, kdaj pridobiti informacije ali poklicati druga orodja, nadaljujte z [Lekcijo 17: Izdelava agentov UI](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), v kateri uporabljamo Microsoft Agent Framework in Microsoft Foundry.
 
 ## Naloga
 
-Za nadaljevanje učenja o Generiranju z nadgradnjo pridobivanja (RAG) lahko ustvarite:
+Če želite nadaljevati učenje o Retrieval Augmented Generation (RAG), lahko izdelate:
 
-- Prednji del aplikacije z uporabo poljubnega ogrodja
+- Ustvarite sprednji del aplikacije z izbranim ogrodjem
 
-- Uporabite ogrodje, bodisi LangChain ali Semantic Kernel, in znova ustvarite svojo aplikacijo.
+- Uporabite ogrodje LangChain ali Semantic Kernel in znova ustvarite svojo aplikacijo.
 
-Čestitke za zaključek lekcije 👏.
+Čestitamo, zaključili ste lekcijo 👏.
 
-## Učenje se tukaj ne konča, nadaljujte pot
+## Učenje se tu ne konča, nadaljujte svojo pot
 
-Po zaključku lekcije si oglejte našo [zbirko za učenje generativne umetne inteligence](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) in še naprej nadgrajujte svoje znanje o generativni UI!
+Po zaključku te lekcije si oglejte našo [zbirko učnih gradiv o generativni UI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) in še naprej nadgrajujte svoje znanje o generativni UI!
 
 ---
 

@@ -1,124 +1,124 @@
-# Vytváranie pokročilých promptov
+# Tvorba pokročilých promptov
 
-[![Vytváranie pokročilých promptov](../../../translated_images/sk/05-lesson-banner.522610fd4a2cd82d.webp)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
+[![Tvorba pokročilých promptov](../../../translated_images/sk/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
 Zhrňme si niektoré poznatky z predchádzajúcej kapitoly:
 
-> Prompt _engineering_ je proces, ktorým **usmerňujeme model k relevantnejším odpovediam** poskytovaním užitočnejších inštrukcií alebo kontextu.
+> Prompt _inžinierstvo_ je proces, ktorým **nasmerujeme model k relevantnejším odpovediam** tým, že poskytneme užitočnejšie inštrukcie alebo kontext.
 
-Existujú dva kroky pri písaní promptov: konštrukcia promptu, kde poskytujeme relevantný kontext, a _optimalizácia_, teda postupné zlepšovanie promptu.
+Existujú tiež dva kroky pri písaní promptov: konštrukcia promptu, poskytnutím relevantného kontextu, a _optimalizácia_, ako prompt postupne vylepšovať.
 
-V tomto bode už máme základné pochopenie toho, ako písať prompty, ale potrebujeme ísť hlbšie. V tejto kapitole prejdete od skúšania rôznych promptov k pochopeniu, prečo je jeden prompt lepší ako druhý. Naučíte sa, ako konštruovať prompty podľa základných techník, ktoré sa dajú aplikovať na akýkoľvek LLM.
+V tomto bode už máme základné porozumenie, ako písať prompty, ale musíme ísť do hĺbky. V tejto kapitole prejdete od skúšania rôznych promptov k pochopeniu, prečo je jeden prompt lepší ako druhý. Naučíte sa, ako konštruovať prompty podľa základných techník, ktoré možno použiť na akýkoľvek LLM.
 
 ## Úvod
 
-V tejto kapitole sa budeme venovať nasledujúcim témam:
+V tejto kapitole pokryjeme nasledujúce témy:
 
-- Rozšírenie vašich znalostí o prompt engineeringu aplikovaním rôznych techník na vaše prompty.
-- Konfigurácia vašich promptov na zmenu výstupu.
+- Rozšírte svoje vedomosti o prompt inžinierstve aplikovaním rôznych techník na svoje prompty.
+- Konfigurácia promptov na variabilitu výstupu.
 
 ## Ciele učenia
 
 Po dokončení tejto lekcie budete schopní:
 
-- Aplikovať techniky prompt engineeringu, ktoré zlepšujú výsledok vašich promptov.
-- Vykonávať prompting, ktorý je buď variabilný alebo deterministický.
+- Použiť techniky prompt inžinierstva na zlepšenie výsledku svojich promptov.
+- Vykonávať promptovanie, ktoré je buď variabilné, alebo deterministické.
 
-## Prompt engineering
+## Prompt inžinierstvo
 
-Prompt engineering je proces vytvárania promptov, ktoré produkujú požadovaný výsledok. Prompt engineering nie je inžinierska disciplína, ale skôr súbor techník, ktoré môžete aplikovať na dosiahnutie požadovaného výsledku.
+Prompt inžinierstvo je proces vytvárania promptov, ktoré prinesú želaný výsledok. Prompt inžinierstvo nie je len o písaní textového promptu. Nie je to inžinierska disciplína, skôr súbor techník, ktoré môžete použiť na dosiahnutie požadovaného výsledku.
 
 ### Príklad promptu
 
-Pozrime sa na základný prompt, ako je tento:
+Zoberme si základný prompt ako tento:
 
 > Vygeneruj 10 otázok o geografii.
 
 V tomto prompte vlastne aplikujete súbor rôznych techník promptovania.
 
-Rozložme si to.
+Pozrime sa na to podrobnejšie.
 
-- **Kontext**, špecifikujete, že by to malo byť o "geografii".
+- **Kontext**, špecifikujete, že má byť o "geografii".
 - **Obmedzenie výstupu**, chcete maximálne 10 otázok.
 
 ### Obmedzenia jednoduchého promptovania
 
-Možno dosiahnete požadovaný výsledok, možno nie. Otázky sa vygenerujú, ale geografia je veľká téma a možno nedosiahnete to, čo chcete, z nasledujúcich dôvodov:
+Výsledok nemusí byť vždy použitelný. Otázky budú vygenerované, ale geografii je rozsiahla téma a možno nedostanete to, čo chcete z týchto dôvodov:
 
-- **Veľká téma**, neviete, či to bude o krajinách, hlavných mestách, riekach a podobne.
-- **Formát**, čo ak chcete, aby otázky boli naformátované určitým spôsobom?
+- **Rozsiahla téma**, neviete, či pôjde o krajiny, hlavné mestá, rieky atď.
+- **Formát**, čo ak chcete, aby boli otázky naformátované určitým spôsobom?
 
-Ako vidíte, pri vytváraní promptov je veľa vecí, ktoré treba zvážiť.
+Ako vidíte, pri tvorbe promptov treba zvážiť mnoho vecí.
 
-Doteraz sme videli jednoduchý príklad promptu, ale generatívna AI je schopná oveľa viac, aby pomohla ľuďom v rôznych rolách a odvetviach. Poďme preskúmať niektoré základné techniky.
+Doposiaľ sme videli jednoduchý príklad promptu, ale generatívna AI dokáže oveľa viac, aby pomáhala ľuďom v rôznych oblastiach a odvetviach. Poďme si teda prezrieť základné techniky.
 
 ### Techniky promptovania
 
-Najprv musíme pochopiť, že promptovanie je _emergentná_ vlastnosť LLM, čo znamená, že to nie je funkcia zabudovaná do modelu, ale skôr niečo, čo objavujeme pri používaní modelu.
+Najprv si musíme uvedomiť, že promptovanie je _emergentnou_ vlastnosťou LLM, čo znamená, že to nie je vlastnosť zabudovaná priamo do modelu, ale niečo, čo objavujeme pri jeho používaní.
 
-Existujú niektoré základné techniky, ktoré môžeme použiť na promptovanie LLM. Poďme ich preskúmať.
+Existujú základné techniky, ktoré môžeme použiť na promptovanie LLM. Poďme si ich pozrieť.
 
-- **Zero-shot prompting**, ide o najzákladnejšiu formu promptovania. Je to jediný prompt, ktorý žiada odpoveď od LLM na základe jeho tréningových dát.
-- **Few-shot prompting**, tento typ promptovania usmerňuje LLM poskytovaním 1 alebo viacerých príkladov, na ktoré sa môže spoľahnúť pri generovaní odpovede.
-- **Chain-of-thought**, tento typ promptovania učí LLM, ako rozložiť problém na kroky.
-- **Generated knowledge**, na zlepšenie odpovede promptu môžete poskytnúť generované fakty alebo znalosti navyše k vášmu promptu.
-- **Least to most**, podobne ako chain-of-thought, táto technika spočíva v rozdelení problému na sériu krokov a následnom požiadaní o vykonanie týchto krokov v poradí.
-- **Self-refine**, táto technika spočíva v kritike výstupu LLM a následnom požiadaní o jeho zlepšenie.
-- **Maieutic prompting**, tu chcete zabezpečiť, že odpoveď LLM je správna, a požiadate ho, aby vysvetlilo rôzne časti odpovede. Ide o formu self-refine.
+- **Zero-shot prompting**, najzákladnejšia forma promptovania. Je to jediný prompt požadujúci odpoveď od LLM založený výlučne na jeho trénovacích dátach.
+- **Few-shot prompting**, táto forma promptovania vedie LLM tým, že mu poskytne 1 alebo viac príkladov, na ktoré sa môže spoľahnúť pri generovaní odpovede.
+- **Chain-of-thought**, táto technika promptovania ukazuje LLM, ako si rozložiť problém na jednotlivé kroky.
+- **Vygenerované znalosti**, na zlepšenie odpovede môžete ku promptu pribaliť vygenerované fakty alebo znalosti.
+- **Least to most**, podobné chain-of-thought, táto technika rozkladá problém do série krokov a potom žiada o ich vykonanie v poradí.
+- **Self-refine**, táto technika spočíva v kritike výstupu LLM a následnom žiadaní o zlepšenie.
+- **Maieutic prompting**. Tu chcete zabezpečiť správnosť odpovede LLM a žiadate ho, aby vysvetlil rôzne časti odpovede. Je to forma self-refine.
 
 ### Zero-shot prompting
 
-Tento štýl promptovania je veľmi jednoduchý, pozostáva z jediného promptu. Táto technika je pravdepodobne to, čo používate, keď začínate učiť sa o LLM. Tu je príklad:
+Tento štýl promptovania je veľmi jednoduchý, pozostáva z jedného promptu. Pravdepodobne túto techniku používate, keď sa začínate učiť o LLM. Príklad:
 
 - Prompt: "Čo je algebra?"
-- Odpoveď: "Algebra je odvetvie matematiky, ktoré skúma matematické symboly a pravidlá na manipuláciu s týmito symbolmi."
+- Odpoveď: "Algebra je odvetvie matematiky, ktoré skúma matematické symboly a pravidlá ich manipulácie."
 
 ### Few-shot prompting
 
-Tento štýl promptovania pomáha modelu poskytovaním niekoľkých príkladov spolu s požiadavkou. Pozostáva z jediného promptu s dodatočnými dátami špecifickými pre úlohu. Tu je príklad:
+Tento štýl promptovania pomáha modelu tým, že poskytuje niekoľko príkladov spolu so žiadosťou. Skladá sa z jedného promptu s dodatočnými dátami špecifickými pre úlohu. Príklad:
 
-- Prompt: "Napíš báseň v štýle Shakespeara. Tu je niekoľko príkladov Shakespearových sonetov:
-  Sonet 18: 'Mám ťa prirovnať k letnému dňu? Si krajší a miernejší...'
-  Sonet 116: 'Nech mi nie je prekážkou spojenie pravých myslí. Láska nie je láskou, ktorá sa mení, keď sa mení...'
-  Sonet 132: 'Tvoje oči milujem, a ony, akoby ma ľutovali, poznajúc tvoje srdce, mučia ma pohŕdaním,...'
+- Prompt: "Napíš báseň v štýle Shakespeara. Tu je niekoľko príkladov Shakespearových sonetov.:
+  Sonet 18: 'Porovnám ťa s letným dňom? Si krásnejšia a miernejšia...'
+  Sonet 116: 'Nech nebránim zväzku pravých duší žiadnej prekážke. Láska nie je láska, ktorá sa mení,...'
+  Sonet 132: 'Tvoje oči milujem, a ony, akože soľadia so mnou, poznajú tvoje srdce, ktoré ma trápi s opovrhnutím,...'
   Teraz napíš sonet o kráse mesiaca."
-- Odpoveď: "Na oblohe mesiac jemne žiari, v striebristom svetle, ktoré vrhá svoju jemnú milosť,..."
+- Odpoveď: "Na oblohe mesiac jemne žiari, v striebornej sile, ktorá vrhá nežnú milosť,..."
 
 Príklady poskytujú LLM kontext, formát alebo štýl požadovaného výstupu. Pomáhajú modelu pochopiť konkrétnu úlohu a generovať presnejšie a relevantnejšie odpovede.
 
 ### Chain-of-thought
 
-Chain-of-thought je veľmi zaujímavá technika, pretože ide o vedenie LLM cez sériu krokov. Myšlienka je inštruovať LLM takým spôsobom, aby pochopilo, ako niečo urobiť. Zvážte nasledujúci príklad, s a bez chain-of-thought:
+Chain-of-thought je veľmi zaujímavá technika, pretože vedie LLM cez sériu krokov. Ide o inštrukciu, ako má LLM niečo urobiť. Pozrite sa na nasledujúci príklad, s a bez chain-of-thought:
 
-    - Prompt: "Alice má 5 jabĺk, hodí 3 jablká, dá 2 Bobovi a Bob jej jedno vráti, koľko jabĺk má Alice?"
-    - Odpoveď: 5
+    - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
+    - Answer: 5
 
-LLM odpovie 5, čo je nesprávne. Správna odpoveď je 1 jablko, podľa výpočtu (5 -3 -2 + 1 = 1).
+LLM odpovedá 5, čo je nesprávne. Správna odpoveď je 1 jablko podľa výpočtu (5 - 3 - 2 + 1 = 1).
 
-Ako môžeme naučiť LLM, aby to urobilo správne?
+Ako teda naučiť LLM urobiť to správne?
 
-Skúsme chain-of-thought. Aplikácia chain-of-thought znamená:
+Skúsme chain-of-thought. Použitie chain-of-thought znamená:
 
-1. Dajte LLM podobný príklad.
-1. Ukážte výpočet a ako ho správne vypočítať.
-1. Poskytnite pôvodný prompt.
+1. Dá LLM podobný príklad.
+1. Ukáže výpočet a ako ho správne vypočítať.
+1. Poskytne pôvodný prompt.
 
-Tu je postup:
+Takto:
 
-- Prompt: "Lisa má 7 jabĺk, hodí 1 jablko, dá 4 jablká Bartovi a Bart jej jedno vráti:
+- Prompt: "Lisa má 7 jabĺk, hodí jedno preč, dá 4 jablká Bartovi a Bart jedno vráti:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alice má 5 jabĺk, hodí 3 jablká, dá 2 Bobovi a Bob jej jedno vráti, koľko jabĺk má Alice?"
+  Alice má 5 jabĺk, hodí 3 preč, dá 2 Bobovi a Bob jedno vráti, koľko jabĺk má Alice?"
   Odpoveď: 1
 
-Všimnite si, ako píšeme podstatne dlhšie prompty s ďalším príkladom, výpočtom a potom pôvodným promptom, a dospejeme k správnej odpovedi 1.
+Všimnite si, že sme napísali podstatne dlhšie prompt s ďalším príkladom, výpočtom a potom pôvodným promptom a dostali správnu odpoveď 1.
 
 Ako vidíte, chain-of-thought je veľmi silná technika.
 
-### Generated knowledge
+### Vygenerované znalosti
 
-Mnohokrát, keď chcete zostaviť prompt, chcete to urobiť pomocou údajov vašej vlastnej spoločnosti. Chcete, aby časť promptu pochádzala od spoločnosti a druhá časť by mala byť skutočný prompt, ktorý vás zaujíma.
+Často keď chcete vytvoriť prompt, chcete tak urobiť na základe vlastných firemných údajov. Časť promptu pochádza z firmy a druhá časť je samotný prompt, o ktorý máte záujem.
 
 Ako príklad, takto môže vyzerať váš prompt, ak ste v poisťovníctve:
 
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Vyššie vidíte, ako je prompt zostavený pomocou šablóny. V šablóne je niekoľko premenných, označených `{{variable}}`, ktoré budú nahradené skutočnými hodnotami z API spoločnosti.
+Vyššie vidíte, ako je prompt konštruovaný pomocou šablóny. V šablóne je množstvo premenných, označených `{{variable}}`, ktoré sa nahradia reálnymi hodnotami z firemného API.
 
-Tu je príklad, ako by prompt mohol vyzerať po nahradení premenných obsahom z vašej spoločnosti:
+Tu je príklad, ako môže prompt vyzerať po nahradení premenných obsahom z vašej firmy:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Spustenie tohto promptu cez LLM vyprodukuje odpoveď ako táto:
+Spustenie tohto promptu cez LLM vygeneruje odpoveď ako táto:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Ako vidíte, navrhuje aj životné poistenie, čo by nemalo. Tento výsledok naznačuje, že musíme optimalizovať prompt tým, že ho zmeníme, aby bol jasnejší v tom, čo môže povoliť. Po niekoľkých _pokusoch a omyloch_ dospejeme k nasledujúcemu promptu:
+Ako vidíte, navrhuje aj životné poistenie, čo by nemalo. Toto je indikácia, že treba prompt optimalizovať, aby bol jasnejší, čo môže povoliť. Po niekoľkých _pokuse a omyle_ sme dospeli k nasledujúcemu promptu:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,7 +174,7 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Všimnite si, ako pridanie _type_ a _cost_ a tiež použitie kľúčového slova _restrict_ pomáha LLM pochopiť, čo chceme.
+Všimnite si, že pridaním _type_ a _cost_ a tiež použitím kľúčového slova _restrict_ pomáhame LLM pochopiť, čo chceme.
 
 Teraz dostaneme nasledujúcu odpoveď:
 
@@ -182,40 +182,40 @@ Teraz dostaneme nasledujúcu odpoveď:
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Cieľom tohto príkladu bolo ukázať, že aj keď používame základnú techniku ako _generated knowledge_, stále musíme vo väčšine prípadov optimalizovať prompt, aby sme dosiahli požadovaný výsledok.
+Pointou tohto príkladu bolo ukázať, že aj když používame základnú techniku ako _vygenerované znalosti_, väčšinou je potrebné prompt optimalizovať, aby sme dosiahli želaný výsledok.
 
 ### Least-to-most
 
-Myšlienka Least-to-most promptovania je rozdelenie väčšieho problému na podproblémy. Týmto spôsobom pomáhate usmerniť LLM, ako "zdolať" väčší problém. Dobrým príkladom môže byť dátová veda, kde môžete požiadať LLM, aby rozdelil problém takto:
+Idea Least-to-most promptovania je rozložiť väčší problém na podproblémy. Tým pomáhate viesť LLM, ako "dobyť" väčší problém. Dobrou ukážkou môže byť data science, kde môžete LLM požiadať rozdeliť problém takto:
 
-> Prompt: Ako vykonať dátovú analýzu v 5 krokoch?
+> Prompt: Ako vykonať data science v 5 krokoch?
 
-Vaša AI asistentka odpovie:
+Asistent AI odpovedá:
 
-1. Zber dát
-1. Čistenie dát
-1. Analýza dát
-1. Vizualizácia dát
-1. Prezentácia dát
+1. Zozbierať dáta
+1. Vyčistiť dáta
+1. Analyzovať dáta
+1. Nakresliť dáta
+1. Predstaviť dáta
 
 ### Self-refine, kritika výsledkov
 
-Pri generatívnych AI a LLM nemôžete dôverovať výstupu. Musíte ho overiť. Napokon, LLM vám len prezentuje, čo je najpravdepodobnejšia vec, ktorú povedať, nie čo je správne. Preto je dobrý nápad požiadať LLM, aby samo seba kritizovalo, čo nás vedie k technike self-refine.
+Pri generatívnych AI a LLM nemôžete výstup slepo dôverovať. Je potrebné ho overiť. LLM len predkladá ďalšiu pravdepodobnú vec na povedanie, nie to, čo je správne. Preto je dobré nechať LLM kritizovať seba samého, čo vedie k technike self-refine.
 
-Ako to funguje, je nasledovné:
+Princíp je nasledovný:
 
-1. Počiatočný prompt, ktorý žiada LLM vyriešiť problém
-1. LLM odpovie
-1. Kritizujete odpoveď a požiadate AI o zlepšenie
-1. LLM odpovie znova, tentoraz zohľadňujúc kritiku a navrhne riešenia, ktoré vymyslelo
+1. Počiatočný prompt žiada LLM vyriešiť problém
+1. LLM odpovedá
+1. Vy kritizujete odpoveď a žiadate AI o zlepšenie
+1. LLM odpovedá znova, tentokrát zvažuje kritiku a navrhuje riešenia, ktoré vymyslel
 
-Tento proces môžete opakovať toľkokrát, koľko chcete.
+Tento proces môžete opakovaťľubovoľne veľa krát.
 
 Tu je príklad použitia tejto techniky:
 
-> Prompt: "Vytvor Python Web API s routami products a customers"
+> Prompt: "Vytvor Python Web API s trasami products a customers"
 
-AI odpoveď:
+Odpoveď AI:
 
 ```python
 import flask
@@ -230,9 +230,9 @@ def customers():
     return 'Customers'
 ```
 
-> Prompt: navrhni 3 vylepšenia vyššie uvedeného kódu
+> Prompt: navrhni 3 vylepšenia hore uvedeného kódu
 
-AI odpoveď:
+Odpoveď AI:
 
 ```text
 Sure, here are three suggestions to improve the code:
@@ -261,22 +261,22 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Ako vidíte, vyššie uvedená odpoveď AI zlepšuje prvý navrhnutý kód vďaka kritike prvej odpovede.
+Ako vidíte, vyššie uvedená odpoveď AI vylepšuje pôvodný kód vďaka kritike pôvodnej odpovede.
 
 ### Maieutic prompting
 
-Maieutic prompting je technika podobná self-refine, ale ide skôr o to, aby LLM vysvetlilo samo seba. Cieľom je znížiť nekonzistencie vo výstupe LLM, aby sa zabezpečilo, že dosiahne správnu odpoveď. Postup, ktorý treba dodržiavať, je:
+Maieutic prompting je technika podobná self-refine, ale spočíva viac v žiadaní, aby sa LLM vysvetlil. Cieľ je zredukovať nezrovnalosti v odpovediach LLM a zabezpečiť, aby dospel k správnej odpovedi. Workflow je:
 
-1. Požiadajte LLM, aby odpovedalo na otázku
-1. Pre každú časť odpovede požiadajte LLM, aby ju vysvetlilo podrobnejšie.
-1. Ak sú nekonzistencie, vyraďte časti, ktoré sú nekonzistentné.
+1. Požiadať LLM odpovedať na otázku
+1. Ku každej časti odpovede žiadať LLM detailnejšie vysvetlenie
+1. Ak sú nezrovnalosti, vynechať nezhodné časti
 
-Opakujte kroky 2 a 3, kým neprejdete všetky časti a nebudete spokojní s odpoveďou.
+Opakovať kroky 2 a 3, kým prejdete všetky časti a budete spokojní s odpoveďou.
 
-Tu je príklad promptu:
+Príklad promptu:
 
-> prompt: Ako môžem vytvoriť krízový plán na zmiernenie pandémie v 5 krokoch?
-> LLM odpoveď:
+> prompt: Ako vytvoriť plán krízového riadenia na zmiernenie pandémie v 5 krokoch?
+> Odpoveď LLM:
 
 ```text
 1. Identify the risks
@@ -286,9 +286,9 @@ Tu je príklad promptu:
 1. Identify the communication channels
 ```
 
-Identifikovalo 5 krokov, ale môžeme určiť, či je to správne? Poďme požiadať LLM, aby vysvetlilo každý krok podrobnejšie:
+Identifikovalo 5 krokov, ale môžeme určiť, či je to správne? Požiadajme LLM, aby vysvetlil každý krok:
 
-> prompt: Vysvetli prvý krok podrobnejšie, aké sú riziká pandémie podrobne?
+> prompt: Vysvetli prvý krok podrobnejšie, aké sú riziká spojené s pandémiou?
 
 ```text
 The risks are the following:
@@ -300,27 +300,27 @@ The risks are the following:
 - Loss of employees
 ```
 
-V tomto bode chceme zabezpečiť, že LLM je správne, takže ho požiadame, aby vysvetlilo prvé riziko podrobnejšie a dúfame, že je konzistentné s vyššie uvedenou odpoveďou:
+V tomto bode chceme mať istotu, že LLM hovorí pravdu, preto žiadame o podrobnejšie vysvetlenie prvého rizika a dúfame, že to bude konzistentné s predchádzajúcou odpoveďou:
 
-> prompt: V pandémii, ktoré je najväčšie riziko a prečo?
+> prompt: Aké je najväčšie riziko počas pandémie a prečo?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
 ```
 
-> Aké sú dve najväčšie riziká v pandémii?
+> Aké sú dve najväčšie riziká počas pandémie?
 
 ```text
 The two biggest risks are loss of life and loss of business.
 ```
 
-V tomto bode je LLM konzistentné a spomína "život" a "biznis" ako dve najväčšie riziká. Teraz môžeme pokračovať na ďalší krok a cítiť sa pomerne istí. Avšak, nemali by sme slepo dôverovať LLM, vždy by sme mali overiť výstup.
+LLM je v tomto bode konzistentný a uvádza "život" a "podnikanie" ako dve najväčšie riziká. Môžeme pokračovať k ďalšiemu kroku a mať dosť dôveru. Napriek tomu by sme nemali LLM slepo dôverovať, výstup je vždy treba overiť.
 
 ## Variabilita výstupu
 
-LLM sú zo svojej podstaty nedeterministické, čo znamená, že dostanete rôzne výsledky zakaždým, keď spustíte ten istý prompt. Skúste napríklad nasledujúci prompt:
+LLM sú nedeterministické z podstaty, znamená to, že pri opakovanom spustení rovnakého promptu dostanete rôzne výsledky. Vyskúšajte nasledujúci prompt, napríklad:
 
-> "Vygeneruj kód pre Python Web API"
+> "Generuj kód pre Python Web API"
 
 ```python
 # Import necessary modules
@@ -356,7 +356,7 @@ if __name__ == '__main__':
 
 ```
 
-Spustenie toho istého promptu znova generuje mierne odlišnú odpoveď:
+Opätovné spustenie rovnakého promptu vygeneruje mierne odlišnú odpoveď:
 
 ```python
 #import necessary packages
@@ -426,15 +426,15 @@ app.run()
 
 > Je variabilný výstup problém?
 
-Záleží na tom, čo sa snažíte dosiahnuť. Ak chcete konkrétnu odpoveď, potom je to problém. Ak vám nevadí variabilný výstup, ako napríklad "Vygeneruj akékoľvek 3 otázky o geografii", potom to nie je problém.
+Závisí od toho, čo chcete robiť. Ak chcete konkrétnu odpoveď, problém to je. Ak vám nevadí rôznorodý výstup ako napríklad "Generuj akékoľvek 3 otázky o geografii", potom problém to nie je.
 
 ### Použitie teploty na variabilitu výstupu
 
-Dobre, rozhodli sme sa, že chceme obmedziť výstup, aby bol predvídateľnejší, teda viac deterministický. Ako to urobiť?
+Rozhodli sme sa teda výstup obmedziť, aby bol predvídateľnejší, teda deterministickejší. Ako to urobiť?
 
-Teplota je hodnota medzi 0 a 1, kde 0 je najviac deterministická a 1 je najviac variabilná. Predvolená hodnota je 0.7. Pozrime sa, čo sa stane pri dvoch spusteniach toho istého promptu s teplotou nastavenou na 0.1:
+Teplota je hodnota medzi 0 a 1, kde 0 je najdeterministickejšie a 1 najviac variabilné. Predvolená hodnota je 0.7. Pozrime sa, čo sa stane pri dvoch spusteniach rovnakého promptu s teplotou nastavenou na 0.1:
 
-> "Vygeneruj kód pre Python Web API"
+> "Generuj kód pre Python Web API"
 
 ```python
 #import necessary libraries
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-Spustenie promptu znova nám dáva tento výsledok:
+Opätovné spustenie promptu prináša výsledok:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Medzi týmito dvoma výstupmi je len malý rozdiel. Tentoraz urobme opak, nastavme teplotu na 0.9:
+Medzi týmito dvoma výstupmi je len malý rozdiel. Skúsme teraz opak, nastavme teplotu na 0.9:
 
 ```python
 # Import necessary libraries
@@ -542,7 +542,7 @@ if __name__ == '__main__':
 
 ```
 
-a druhý pokus s hodnotou teploty 0.9:
+a druhý pokus s teplotou 0.9:
 
 ```python
 import flask
@@ -568,25 +568,37 @@ def home():
 
 ```
 
-Ako vidíte, výsledky nemohli byť rozmanitejšie.
+Ako vidíte, výsledky mohli byť rôznorodejšie.
 
-> Všimnite si, že existuje viac parametrov, ktoré môžete zmeniť na ovplyvnenie výstupu, ako napríklad top-k, top-p, penalizácia opakovania, penalizácia dĺžky a penalizácia rozmanitosti, ale tieto sú mimo rozsah tejto učebnej osnovy.
+> Poznámka, že existuje viac parametrov na úpravu variabilného výstupu, ako top-k, top-p, penalty za opakovanie, penalty za dĺžku a penalty za diverzitu, ale tie sú mimo rozsah tohto kurzu.
 
 ## Dobré praktiky
 
-Existuje mnoho praktík, ktoré môžete použiť na dosiahnutie požadovaného výsledku. Ako budete používať prompting častejšie, nájdete svoj vlastný štýl.
+Existuje mnoho praktík, ktoré môžete použiť, aby ste získali to, čo chcete. Vlastný štýl si nájdete, ako budete promptovanie používať čoraz častejšie.
 
-Okrem techník, ktoré sme prebrali, existujú niektoré dobré praktiky, ktoré je vhodné zvážiť pri práci s LLM.
+Okrem techník, ktoré sme prebrali, existujú aj niektoré dobré praktiky, na ktoré treba pri promptovaní LLM pamätať.
 
-Tu sú niektoré dobré praktiky, ktoré je vhodné zvážiť:
+Tu sú niektoré dobré praktiky, ktoré treba zvážiť:
 
-- **Špecifikujte kontext**. Kontext je dôležitý, čím viac môžete špecifikovať, ako napríklad oblasť, tému atď., tým lepšie.
-- Obmedzte výstup. Ak chcete konkrétny počet položiek alebo konkrétnu dĺžku, špecifikujte to.
-- **Špecifikujte čo a ako**. Nezabudnite uviesť, čo chcete a ako to chcete, napríklad "Vytvorte Python Web API s trasami products a customers, rozdeľte ho do 3 súborov".
-- **Používajte šablóny**. Často budete chcieť obohatiť svoje prompty údajmi z vašej spoločnosti. Používajte šablóny na tento účel. Šablóny môžu obsahovať premenné, ktoré nahradíte skutočnými údajmi.
-- **Píšte správne**. LLM vám môže poskytnúť správnu odpoveď, ale ak píšete správne, dostanete lepšiu odpoveď.
+- **Špecifikujte kontext**. Kontext je dôležitý, čím viac môžete špecifikovať ako doménu, tému atď., tým lepšie.
+- Obmedzte výstup. Ak chcete určitý počet položiek alebo konkrétnu dĺžku, uveďte to.
+- **Špecifikujte, čo aj ako**. Nezabudnite uviesť, čo chcete a aj ako to chcete, napríklad "Vytvor Python Web API s routami products a customers, rozdeľ ho do 3 súborov".
+- **Používajte šablóny**. Často budete chcieť obohatiť svoje prompty o údaje z vašej spoločnosti. Používajte na to šablóny. Šablóny môžu mať premenné, ktoré nahradíte aktuálnymi dátami.
+- **Správne hláskujte**. LLM vám môže poskytnúť správnu odpoveď, ale ak správne hláskujete, dostanete lepšiu odpoveď.
 
 ## Zadanie
+
+Z koreňa repozitára nainštalujte závislosti pre zadanie Flask a referenčné riešenie.
+
+```bash
+python -m pip install -r 05-advanced-prompts/python/requirements.txt
+```
+
+Spustite starter z koreňa repozitára.
+
+```bash
+python 05-advanced-prompts/python/aoai-assignment.py
+```
 
 Tu je kód v Pythone, ktorý ukazuje, ako vytvoriť jednoduché API pomocou Flask:
 
@@ -604,38 +616,46 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Použite AI asistenta, ako je GitHub Copilot alebo ChatGPT, a aplikujte techniku "self-refine" na zlepšenie kódu.
+Použite AI asistenta ako GitHub Copilot alebo ChatGPT a aplikujte techniku "self-refine" na zlepšenie kódu.
 
 ## Riešenie
 
 Pokúste sa vyriešiť zadanie pridaním vhodných promptov do kódu.
 
 > [!TIP]
-> Formulujte prompt na požiadanie o zlepšenie, je dobré obmedziť počet zlepšení. Môžete tiež požiadať o zlepšenie konkrétnym spôsobom, napríklad architektúra, výkon, bezpečnosť atď.
+> Formulujte prompt, aby požiadal o zlepšenie, je dobré obmedziť, koľko zlepšení chcete. Môžete tiež požiadať o zlepšenie v konkrétnom smere, napríklad architektúra, výkon, bezpečnosť atď.
 
-[Riešenie](../../../05-advanced-prompts/python/aoai-solution.py)
+[Riešenie](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
+
+Po zastavení starter servera spustite riešenie v rovnakej Python prostredí.
+
+```bash
+python 05-advanced-prompts/python/aoai-solution.py
+```
 
 ## Kontrola vedomostí
 
-Prečo by som mal použiť chain-of-thought prompting? Ukážte mi 1 správnu odpoveď a 2 nesprávne odpovede.
+Prečo by som mal použiť chain-of-thought prompting? Ukáž mi 1 správnu odpoveď a 2 nesprávne.
 
-1. Naučiť LLM, ako vyriešiť problém.
-1. B, Naučiť LLM nájsť chyby v kóde.
-1. C, Inštruovať LLM, aby prišlo s rôznymi riešeniami.
+1. Aby som naučil LLM, ako vyriešiť problém.
+1. B, Aby som naučil LLM hľadať chyby v kóde.
+1. C, Aby som inštruoval LLM nájsť rôzne riešenia.
 
-A: 1, pretože chain-of-thought je o tom, ako ukázať LLM, ako vyriešiť problém poskytnutím série krokov, podobných problémov a spôsobov, akými boli vyriešené.
+A: 1, pretože chain-of-thought znamená ukázať LLM, ako riešiť problém tým, že mu poskytujete sériu krokov a podobné problémy a ich riešenia.
 
 ## 🚀 Výzva
 
-Práve ste použili techniku self-refine v zadaní. Vezmite akýkoľvek program, ktorý ste vytvorili, a zvážte, aké zlepšenia by ste chceli aplikovať. Teraz použite techniku self-refine na aplikáciu navrhovaných zmien. Čo si myslíte o výsledku, je lepší alebo horší?
+Práve ste v zadaní použili techniku self-refine. Vezmite si akýkoľvek program, ktorý ste vytvorili, a zvážte, aké zlepšenia by ste chceli použiť. Teraz použite techniku self-refine, aby ste navrhnuté zmeny aplikovali. Ako sa vám výsledok zdá, lepší alebo horší?
 
-## Skvelá práca! Pokračujte vo svojom vzdelávaní
+## Skvelá práca! Pokračujte v učení
 
-Po dokončení tejto lekcie si pozrite našu [kolekciu Generative AI Learning](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), aby ste pokračovali v rozširovaní svojich znalostí o generatívnej AI!
+Po dokončení tejto lekcie si pozrite našu [kolekciu Generative AI Learning](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), aby ste pokračovali v zdokonaľovaní svojich znalostí o generatívnej AI!
 
-Prejdite na Lekciu 6, kde aplikujeme naše znalosti o Prompt Engineering [vytvorením aplikácií na generovanie textu](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst).
+Prejdite na Lekciu 6, kde uplatníme naše znalosti Prompt Engineering pri [tvorbe aplikácií na generovanie textu](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 
-**Zrieknutie sa zodpovednosti**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

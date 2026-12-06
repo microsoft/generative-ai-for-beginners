@@ -1,57 +1,57 @@
-# Integrointi funktiokutsuun
+# Integrointi funktiokutsuihin
 
-[![Integrointi funktiokutsuun](../../../translated_images/fi/11-lesson-banner.d78860d3e1f041e2.webp)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
+[![Integrointi funktiokutsuihin](../../../translated_images/fi/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-Olet oppinut tähän mennessä melko paljon edellisissä oppitunneissa. Voimme kuitenkin parantaa vielä lisää. Jotkut asiat, joita voimme käsitellä, ovat kuinka voimme saada johdonmukaisemman vastausformaatin, jotta vastauksen käsittely jälkikäteen olisi helpompaa. Lisäksi voimme haluta lisätä dataa muista lähteistä sovelluksemme rikastamiseksi.
+Olet oppinut jo melko paljon aiemmilla oppitunneilla. Voimme kuitenkin parantaa vielä lisää. Voimme esimerkiksi selvittää, miten voimme saada vastaukset yhdenmukaisemmassa muodossa, jotta niitä olisi helpompi käsitellä myöhemmässä vaiheessa. Haluamme ehkä myös lisätä sovellukseemme tietoja muista lähteistä ja rikastaa sitä entisestään.
 
-Edellä mainitut ongelmat ovat tämän luvun käsittelyn kohteena.
+Tässä luvussa käsitellään edellä mainittuja ongelmia.
 
 ## Johdanto
 
-Tässä oppitunnissa käsittelemme:
+Tällä oppitunnilla käsitellään seuraavia aiheita:
 
-- Selitetään, mitä funktiokutsu tarkoittaa ja sen käyttötapaukset.
-- Funktiokutsun luominen Azure OpenAI:lla.
-- Kuinka integroida funktiokutsu sovellukseen.
+- Selitetään, mitä funktiokutsu tarkoittaa ja mihin sitä voidaan käyttää.
+- Funktion kutsun luominen Azure OpenAI -palvelun avulla.
+- Funktion kutsun integrointi sovellukseen.
 
 ## Oppimistavoitteet
 
-Oppitunnin lopussa osaat:
+Tämän oppitunnin päätteeksi osaat:
 
-- Selittää, miksi funktiokutsua käytetään.
-- Määrittää Funktiokutsu Azure OpenAI -palvelussa.
-- Suunnitella tehokkaita funktiokutsuja sovelluksesi käyttötarkoitukseen.
+- Selittää funktiokutsujen käytön tarkoituksen.
+- Määrittää funktiokutsun Azure OpenAI -palvelun avulla.
+- Suunnitella tehokkaita funktiokutsuja sovelluksesi käyttötapaukseen.
 
-## Tilanne: Parannetaan chatbotiamme funktioilla
+## Skenaario: Chatbotin parantaminen funktioiden avulla
 
-Tässä oppitunnissa rakennamme ominaisuuden koulutusstartup-sovellukseemme, jonka avulla käyttäjät voivat käyttää chatbotia löytääkseen teknisiä kursseja. Suositamme kursseja, jotka sopivat heidän taitotasoonsa, nykyiseen rooliinsa ja kiinnostuksen kohteisiin teknologiassa.
+Tällä oppitunnilla haluamme kehittää koulutusalan startup-yrityksellemme ominaisuuden, jonka avulla käyttäjät voivat etsiä teknisiä kursseja chatbotin avulla. Suosittelemme kursseja, jotka vastaavat heidän taitotasoaan, nykyistä tehtävänkuvaansa ja kiinnostuksen kohteena olevaa teknologiaa.
 
-Tämän tilanteen suorittamiseen käytämme yhdistelmää:
+Tämän skenaarion toteuttamiseen käytämme seuraavien yhdistelmää:
 
-- `Azure OpenAI`:ta luodaksemme käyttäjälle chat-kokemuksen.
-- `Microsoft Learn Catalog API`:a auttamaan käyttäjiä löytämään kursseja käyttäjän pyynnön perusteella.
-- `Function Calling`:ia käyttääksemme käyttäjän kyselyn ja lähettääksemme sen funktiolle API-kutsun tekemiseksi.
+- `Azure OpenAI` käyttäjälle tarkoitetun keskustelukokemuksen luomiseen.
+- `Microsoft Learn Catalog API` käyttäjien auttamiseen heille sopivien kurssien löytämisessä käyttäjän pyynnön perusteella.
+- `Function Calling` käyttäjän kyselyn välittämiseen funktiolle API-pyynnön tekemistä varten.
 
-Aloitetaan katsomalla, miksi haluamme käyttää funktiokutsua ylipäätään:
+Aloitetaan tarkastelemalla, miksi haluaisimme ylipäätään käyttää funktiokutsuja:
 
-## Miksi Funktiokutsu
+## Miksi funktiokutsuja käytetään
 
-Ennen funktiokutsua LLM:n vastaukset olivat jäsentämättömiä ja epäjohdonmukaisia. Kehittäjien täytyi kirjoittaa monimutkaista validointikoodia varmistaakseen, että he pystyivät käsittelemään kaikki vastausvaihtoehdot. Käyttäjät eivät voineet saada vastauksia esimerkiksi kysymykseen "Mikä on tämänhetkinen sää Tukholmassa?". Tämä johtui siitä, että mallit olivat koulutettujen tietojen aikarajoitettuja.
+Ennen funktiokutsujen käyttöönottoa LLM:n vastaukset olivat rakenteettomia ja epäyhtenäisiä. Kehittäjien piti kirjoittaa monimutkaista validointikoodia varmistaakseen, että he pystyivät käsittelemään vastausten kaikki erilaiset muunnelmat. Käyttäjät eivät voineet saada vastauksia kysymyksiin, kuten "Mikä on tämänhetkinen sää Tukholmassa?". Tämä johtui siitä, että mallit rajoittuivat niihin tietoihin, joilla ne oli koulutettu.
 
-Funktiokutsu on Azure OpenAI -palvelun ominaisuus, joka ratkaisee seuraavat rajoitukset:
+Funktiokutsu on Azure OpenAI -palvelun ominaisuus, jolla voidaan ylittää seuraavat rajoitukset:
 
-- **Johdonmukainen vastausformaatio.** Jos voimme paremmin hallita vastausformaatia, voimme helpommin integroida vastauksen muihin järjestelmiin.
-- **Ulkoinen data.** Kyky käyttää dataa sovelluksen muista lähteistä chat-kontekstissa.
+- **Yhdenmukainen vastausmuoto**. Jos pystymme hallitsemaan vastausmuotoa paremmin, voimme integroida vastauksen helpommin myöhemmässä vaiheessa muihin järjestelmiin.
+- **Ulkoiset tiedot**. Mahdollisuus käyttää sovelluksen muista lähteistä peräisin olevia tietoja keskustelussa.
 
-## Ongelman havainnollistaminen esimerkin kautta
+## Ongelman havainnollistaminen skenaarion avulla
 
-> Suosittelemme käyttämään [sisällytettyä muistikirjaa](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst), jos haluat suorittaa alla olevan skenaarion. Voit myös vain lukea, kun yritämme havainnollistaa ongelmaa, johon funktiot voivat auttaa.
+> Suosittelemme käyttämään [mukana olevaa muistikirjaa](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst), jos haluat suorittaa alla olevan skenaarion. Voit myös vain seurata mukana, kun havainnollistamme ongelmaa, jonka ratkaisemisessa funktioista voi olla apua.
 
-Tarkastellaan esimerkkiä, joka havainnollistaa vastausformaatin ongelmaa:
+Tarkastellaan esimerkkiä, joka havainnollistaa vastausmuotoon liittyvää ongelmaa:
 
-Oletetaan, että haluamme luoda opiskelijatietokannan, jotta voimme ehdottaa heille sopivaa kurssia. Alla on kaksi kuvausta opiskelijoista, jotka ovat hyvin samankaltaisia sisällöltään.
+Oletetaan, että haluamme luoda opiskelijatiedoista tietokannan, jotta voimme ehdottaa opiskelijoille sopivia kursseja. Alla on kaksi opiskelijakuvausta, joiden sisältämät tiedot ovat hyvin samankaltaisia.
 
-1. Luo yhteys Azure OpenAI -resurssiimme:
+1. Muodostetaan yhteys Azure OpenAI -resurssiimme:
 
    ```python
    import os
@@ -60,8 +60,8 @@ Oletetaan, että haluamme luoda opiskelijatietokannan, jotta voimme ehdottaa hei
    from dotenv import load_dotenv
    load_dotenv()
 
-   # Responses API palvellaan Azure OpenAI (Microsoft Foundry) v1 -päätepisteestä
-   # joten osoitamme OpenAI-asiakkaan osoitteeseen <your-endpoint>/openai/v1/.
+   # The Responses API is served from the Azure OpenAI (Microsoft Foundry) v1
+   # endpoint, so we point the OpenAI client at <your-endpoint>/openai/v1/.
    endpoint = os.environ['AZURE_OPENAI_ENDPOINT']
    client = OpenAI(
    api_key=os.environ['AZURE_OPENAI_API_KEY'],
@@ -71,9 +71,9 @@ Oletetaan, että haluamme luoda opiskelijatietokannan, jotta voimme ehdottaa hei
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   Alla on Python-koodia, jolla konfiguroidaan yhteys Azure OpenAI:hin. Koska käytämme v1-päätepistettä, meidän tarvitsee määrittää vain `api_key` ja `base_url` (ei tarvita `api_version`ia).
+   Alla on Python-koodia, jolla yhteys Azure OpenAIhin määritetään. Koska käytämme v1-päätepistettä, meidän tarvitsee määrittää vain `api_key` ja `base_url` (`api_version` ei tarvita).
 
-1. Tehdään kaksi opiskelijakuvausta muuttujilla `student_1_description` ja `student_2_description`.
+1. Luodaan kaksi opiskelijakuvausta muuttujien `student_1_description` ja `student_2_description` avulla.
 
    ```python
    student_1_description="Emily Johnson is a sophomore majoring in computer science at Duke University. She has a 3.7 GPA. Emily is an active member of the university's Chess Club and Debate Team. She hopes to pursue a career in software engineering after graduating."
@@ -81,9 +81,9 @@ Oletetaan, että haluamme luoda opiskelijatietokannan, jotta voimme ehdottaa hei
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   Haluamme lähettää yllä olevat opiskelijakuvaukset LLM:lle datan jäsentämistä varten. Tätä dataa voidaan myöhemmin käyttää sovelluksessa ja lähettää API:lle tai tallentaa tietokantaan.
+   Haluamme lähettää edellä mainitut opiskelijakuvaukset LLM:lle tietojen jäsentämistä varten. Näitä tietoja voidaan myöhemmin käyttää sovelluksessamme ja lähettää API-rajapintaan tai tallentaa tietokantaan.
 
-1. Luodaan kaksi identtistä kehotetta, joissa annetaan LLM:lle ohjeet siitä, mitä tietoja haluamme:
+1. Luodaan kaksi keskenään samanlaista kehotetta, joissa ohjeistamme LLM:ää siitä, mitkä tiedot meitä kiinnostavat:
 
    ```python
    prompt1 = f'''
@@ -113,12 +113,12 @@ Oletetaan, että haluamme luoda opiskelijatietokannan, jotta voimme ehdottaa hei
    '''
    ```
 
-   Yllä olevat kehotteet ohjeistavat LLM:ää poimimaan tiedot ja palauttamaan vastauksen JSON-muodossa.
+   Edellä mainitut kehotteet ohjeistavat LLM:ää poimimaan tietoja ja palauttamaan vastauksen JSON-muodossa.
 
-1. Kun kehotteet ja yhteys Azure OpenAI:hin on asetettu, lähetämme kehotteet LLM:lle käyttämällä `client.responses.create`. Tallennamme kehotteen `input`-muuttujaan ja määritämme roolin `user`:ksi. Tämä jäljittelee käyttäjän kirjoittamaa viestiä chatbotille.
+1. Kun kehotteet ja yhteys Azure OpenAIhin on määritetty, lähetämme kehotteet LLM:lle käyttämällä `client.responses.create`. Tallennamme kehotteen muuttujaan `input` ja määritämme rooliksi `user`. Näin jäljittelemme chatbotille kirjoitettua käyttäjän viestiä.
 
    ```python
-   # vastaus kehotteeseen yksi
+   # response from prompt one
    openai_response1 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt1}],
@@ -126,7 +126,7 @@ Oletetaan, että haluamme luoda opiskelijatietokannan, jotta voimme ehdottaa hei
    )
    openai_response1.output_text
 
-   # vastaus kehotteeseen kaksi
+   # response from prompt two
    openai_response2 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt2}],
@@ -135,12 +135,12 @@ Oletetaan, että haluamme luoda opiskelijatietokannan, jotta voimme ehdottaa hei
    openai_response2.output_text
    ```
 
-Nyt voimme lähettää molemmat pyynnöt LLM:lle ja tarkastella saamamme vastauksen, joka löytyy kohdasta `openai_response1.output_text`.
+Nyt voimme lähettää molemmat pyynnöt LLM:lle ja tarkastella saamaamme vastausta etsimällä sen näin: `openai_response1.output_text`.
 
-1. Lopuksi voimme muuntaa vastauksen JSON-muotoon kutsumalla `json.loads`:
+1. Lopuksi voimme muuntaa vastauksen JSON-muotoon kutsumalla funktiota `json.loads`:
 
    ```python
-   # Ladataan vastaus JSON-objektina
+   # Loading the response as a JSON object
    json_response1 = json.loads(openai_response1.output_text)
    json_response1
    ```
@@ -169,55 +169,55 @@ Nyt voimme lähettää molemmat pyynnöt LLM:lle ja tarkastella saamamme vastauk
    }
    ```
 
-   Vaikka kehotteet ovat samat ja kuvaukset samankaltaiset, näemme `Grades`-ominaisuuden arvot muotoiltuina eri tavoin, esimerkiksi joskus saamme arvon `3.7` tai `3.7 GPA`.
+   Vaikka kehotteet ovat samat ja kuvaukset samankaltaisia, näemme, että ominaisuuden `Grades` arvot on muotoiltu eri tavoin. Esimerkiksi muotona voi olla `3.7` tai `3.7 GPA`.
 
-   Tämä tulos johtuu siitä, että LLM ottaa vastaan rakenteettoman datan kirjoitetussa kehotteessa ja myös palauttaa rakenteetonta dataa. Tarvitsemme jäsennellyn formaatin, jotta tiedämme mitä odottaa tietojen tallennukselta tai käytöltä.
+   Tämä johtuu siitä, että LLM ottaa syötteekseen kehotteen muodossa olevia rakenteettomia tietoja ja palauttaa niin ikään rakenteettomia tietoja. Tarvitsemme rakenteisen muodon, jotta tiedämme, mitä odottaa tallentaessamme tai käyttäessämme näitä tietoja
 
-Joten, miten ratkaistaan muotoiluongelma? Käyttämällä funktiokutsua varmistamme, että saamme jäsenneltyä dataa takaisin. Funktiokutsua käytettäessä LLM ei itse asiassa kutsu tai suorita mitään funktioita. Sen sijaan luomme rakenteen, jota LLM seuraa vastauksissaan. Käytämme sitten näitä jäsenneltyjä vastauksia tietääksemme, mitä funktiota ajaa sovelluksissamme.
+Miten siis ratkaisemme muotoiluongelman? Funktiokutsujen avulla voimme varmistaa, että saamamme tiedot ovat rakenteisessa muodossa. Funktiokutsuja käytettäessä LLM ei itse asiassa kutsu tai suorita mitään funktioita. Sen sijaan luomme rakenteen, jota LLM noudattaa vastauksissaan. Tämän jälkeen käytämme rakenteisia vastauksia sen määrittämiseen, mikä funktio sovelluksissamme suoritetaan.
 
-![function flow](../../../translated_images/fi/Function-Flow.083875364af4f4bb.webp)
+![funktiovirta](../../../translated_images/fi/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-Voimme sitten ottaa funktiosta saadun vastauksen ja lähettää sen takaisin LLM:lle. LLM vastaa luonnollisella kielellä käyttäjän kyselyyn.
+Voimme sitten ottaa funktion palauttaman tuloksen ja lähettää sen takaisin LLM:lle. LLM vastaa tämän jälkeen luonnollisella kielellä käyttäjän kyselyyn.
 
 ## Funktiokutsujen käyttötapaukset
 
-On monia erilaisia käyttötapauksia, joissa funktiokutsut voivat parantaa sovellustasi, kuten:
+Funktiokutsuista voi olla sovelluksessasi hyötyä monissa eri käyttötapauksissa, esimerkiksi:
 
-- **Ulkoisten työkalujen kutsuminen.** Chatbotit ovat hyviä vastaamaan käyttäjien kysymyksiin. Funktiokutsun avulla chatbot voi käyttää käyttäjän viestejä suorittaakseen tiettyjä tehtäviä. Esimerkiksi opiskelija voi pyytää chatbotia "Lähettämään sähköpostin ohjaajalleni, jossa sanotaan, että tarvitsen lisää apua aiheessa". Tämä voi kutsua funktion `send_email(to: string, body: string)`
+- **Ulkoisten työkalujen kutsuminen**. Chatbotit vastaavat erinomaisesti käyttäjien kysymyksiin. Funktiokutsujen avulla chatbotit voivat käyttää käyttäjien viestejä tiettyjen tehtävien suorittamiseen. Opiskelija voi esimerkiksi pyytää chatbotia: "Lähetä sähköpostia opettajalleni ja kerro, että tarvitsen lisää apua tässä aiheessa." Tällöin voidaan kutsua funktiota `send_email(to: string, body: string)`
 
-- **API- tai tietokantakyselyjen luominen.** Käyttäjät voivat hakea tietoa luonnollisella kielellä, joka muunnetaan muotoilluksi kyselyksi tai API-pyynnöksi. Esimerkkinä on opettaja, joka pyytää "Ketkä opiskelijat suorittivat viimeisen tehtävän", mikä voisi kutsua funktion nimeltä `get_completed(student_name: string, assignment: int, current_status: string)`
+- **API- tai tietokantakyselyjen luominen**. Käyttäjät voivat etsiä tietoja luonnollisella kielellä, jolloin kysely tai API-pyyntö muunnetaan muotoiltuun muotoon. Esimerkiksi opettaja voi kysyä: "Ketkä opiskelijoista tekivät viimeisimmän tehtävän?", jolloin voidaan kutsua funktiota nimeltä `get_completed(student_name: string, assignment: int, current_status: string)`
 
-- **Jäsennellyn datan luominen.** Käyttäjät voivat ottaa tekstiblokin tai CSV-tiedoston ja käyttää LLM:ää tärkeän tiedon poimimiseen siitä. Esimerkiksi opiskelija voi muuntaa Wikipedia-artikkelin rauhansopimuksista luodakseen tekoälymuistilappuja. Tämä onnistuu käyttäen funktiota `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
+- **Rakenteisten tietojen luominen**. Käyttäjät voivat poimia LLM:n avulla tärkeitä tietoja tekstistä tai CSV-tiedostosta. Opiskelija voi esimerkiksi muuntaa rauhansopimuksia käsittelevän Wikipedia-artikkelin tekoälyn avulla luotaviksi opiskelukorteiksi. Tämä voidaan tehdä funktiolla nimeltä `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
 
 ## Ensimmäisen funktiokutsun luominen
 
-Funktiokutsun luomisprosessi sisältää kolme päävaihetta:
+Funktiokutsun luomiseen kuuluu kolme päävaihetta:
 
-1. **Soitto** Responses-API:lle, jossa on luettelo toiminnoistasi (työkaluista) ja käyttäjän viesti.
-2. **Mallin vastauksen lukeminen** ja toiminnon eli funktion tai API-kutsun suorittaminen.
-3. **Toisen kutsun tekeminen** Responses-API:lle funktion vastauksella, jotta tämä tieto voidaan käyttää vastauksen luomiseksi käyttäjälle.
+1. **Kutsutaan** Responses APIa funktioiden (työkalujen) luettelolla ja käyttäjän viestillä.
+2. **Luetaan** mallin vastaus toiminnon suorittamiseksi, eli funktion tai API-kutsun tekemiseksi.
+3. **Tehdään** uusi kutsu Responses APIlle funktion vastauksella, jotta näitä tietoja voidaan käyttää käyttäjälle annettavan vastauksen luomiseen.
 
-![LLM Flow](../../../translated_images/fi/LLM-Flow.3285ed8caf4796d7.webp)
+![LLM-virta](../../../translated_images/fi/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
-### Vaihe 1 - viestien luominen
+### Vaihe 1 – viestien luominen
 
-Ensimmäinen vaihe on luoda käyttäjän viesti. Tämä voidaan määrittää dynaamisesti ottamalla esimerkiksi tekstikentän arvo tai voit määrittää arvon tässä. Jos tämä on ensimmäinen kerta, kun työskentelet Responses API:n kanssa, meidän tulee määrittää viestin `role` ja `content`.
+Ensimmäiseksi luodaan käyttäjän viesti. Sen arvo voidaan määrittää dynaamisesti tekstikentän arvon perusteella, tai voit määrittää arvon tässä. Jos Responses API ei ole sinulle ennestään tuttu, meidän on määritettävä viestin `role` ja `content`.
 
-`role` voi olla `system` (sääntöjen luominen), `assistant` (malli) tai `user` (loppukäyttäjä). Funktiokutsua varten määritämme tämän arvoksi `user` ja annamme esimerkkinä kysymyksen.
+`role` voi olla joko `system` (sääntöjen luominen), `assistant` (malli) tai `user` (loppukäyttäjä). Funktiokutsuissa määritämme tämän arvoksi `user` ja annamme esimerkkikysymyksen.
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Roolien määrittely tekee LLM:lle selväksi, onko viestin lähettäjä järjestelmä vai käyttäjä, mikä auttaa rakentamaan keskusteluhistoriaa, jonka LLM voi käyttää.
+Eri roolien avulla LLM:lle tehdään selväksi, puhuuko järjestelmä vai käyttäjä, mikä auttaa rakentamaan keskusteluhistorian, jonka pohjalta LLM voi jatkaa.
 
-### Vaihe 2 - funktioiden luominen
+### Vaihe 2 – funktioiden luominen
 
-Seuraavaksi määrittelemme funktion ja sen parametrit. Käytämme vain yhtä funktiota nimeltä `search_courses`, mutta voit luoda myös useita funktioita.
+Seuraavaksi määritellään funktio ja sen parametrit. Käytämme tässä yhtä funktiota nimeltä `search_courses`, mutta voit luoda useita funktioita.
 
-> **Tärkeää** : Funktiot sisällytetään järjestelmäviestiin LLM:lle, ja ne lasketaan saatavilla olevien tokenien määrään.
+> **Tärkeää** : Funktiot sisällytetään LLM:lle lähetettävään järjestelmäviestiin, ja ne kuluttavat osan käytettävissä olevista tokeneista.
 
-Alla luomme funktiot taulukoksi. Jokainen osa on työkalu Responses API:n tasaisessa muodossa, jossa on ominaisuudet `type`, `name`, `description` ja `parameters`:
+Alla luomme funktiot kohteiden taulukkona. Kukin kohde on työkalu Responses API:n litteässä muodossa, ja sillä on ominaisuudet `type`, `name`, `description` ja `parameters`:
 
 ```python
 functions = [
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-Kuvataan kunkin funktion osa tarkemmin alla:
+Tarkastellaan seuraavaksi kutakin funktioinstanssia tarkemmin:
 
-- `name` - funktion nimi, jota haluamme kutsuttavan.
-- `description` - kuvaus siitä, miten funktio toimii. Täällä on tärkeää olla täsmällinen ja selkeä.
-- `parameters` - luettelo arvoista ja muodosta, jonka haluat mallin tuottavan vastauksessaan. Parametritaulukko sisältää kohtia, joilla on seuraavat ominaisuudet:
-  1. `type` - ominaisuuden tietotyyppi.
-  1. `properties` - lista erityisistä arvoista, joita malli käyttää vastauksessaan
-      1. `name` - avain on ominaisuuden nimi, jota malli käyttää muotoillussa vastauksessa, esimerkiksi `product`.
-      1. `type` - ominaisuuden tietotyyppi, esimerkiksi `string`.
-      1. `description` - erityisen ominaisuuden kuvaus.
+- `name` - Kutsuttavan funktion nimi.
+- `description` - Funktion toimintaa kuvaava selite. Tässä on tärkeää olla täsmällinen ja selkeä.
+- `parameters` - Luettelo arvoista ja muodosta, jotka haluat mallin tuottavan vastauksessaan. Parametritaulukko koostuu kohteista, joilla on seuraavat ominaisuudet:
+  1.  `type` - Tietotyyppi, johon ominaisuuksien arvot tallennetaan.
+  1.  `properties` - Luettelo niistä arvoista, joita malli käyttää vastauksessaan.
+      1. `name` - Avain on sen ominaisuuden nimi, jota malli käyttää muotoillussa vastauksessaan, esimerkiksi `product`.
+      1. `type` - Tämän ominaisuuden tietotyyppi, esimerkiksi `string`.
+      1. `description` - Ominaisuuden kuvaus.
 
-On myös valinnainen ominaisuus `required` - vaadittu ominaisuus funktion kutsun suorittamiseksi.
+Lisäksi käytettävissä on valinnainen ominaisuus `required`, jolla määritetään, onko ominaisuus pakollinen funktion kutsumista varten.
 
-### Vaihe 3 - Funktiokutsun tekeminen
+### Vaihe 3 – funktion kutsuminen
 
-Kun olemme määrittäneet funktion, meidän täytyy nyt sisällyttää se kutsuun Responses API:lle. Teemme tämän lisäämällä pyynnön `tools`-parametriin. Tällä kertaa `tools=functions`.
+Kun funktio on määritetty, se on lisättävä Responses API -kutsuun. Tämä tehdään lisäämällä pyyntöön `tools`. Tässä tapauksessa se on `tools=functions`.
 
-On myös vaihtoehto asettaa `tool_choice` arvoksi `auto`. Tämä tarkoittaa, että annamme LLM:n päättää, mitä funktiota kutsutaan käyttäjän viestin perusteella sen sijaan, että määrittäisimme sen itse.
+Voit myös määrittää `tool_choice`-arvoksi `auto`. Tällöin LLM saa valita käyttäjän viestin perusteella kutsuttavan funktion sen sijaan, että määrittäisimme sen itse.
 
-Alla on koodia, jossa kutsutaan `client.responses.create`. Huomaa, että asetamme `tools=functions` ja `tool_choice="auto"`, antaen LLM:lle valinnan milloin kutsua tarjoamiamme funktioita:
+Alla on esimerkki koodista, jossa kutsumme funktiota `client.responses.create`. Huomaa, että asetamme arvot `tools=functions` ja `tool_choice="auto"`, jolloin LLM voi itse valita, milloin se kutsuu sille antamiamme funktioita:
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-Vastauksessa on nyt mukana `function_call`-kohta kohdassa `response.output`, joka näyttää tältä:
+Palautuva vastaus sisältää nyt kohteen `function_call` kohdassa `response.output`, kuten tässä:
 
 ```json
 {
@@ -291,34 +291,34 @@ Vastauksessa on nyt mukana `function_call`-kohta kohdassa `response.output`, jok
 }
 ```
 
-Tässä näemme, miten funktio `search_courses` kutsuttiin ja millä argumenteilla, jotka ovat `arguments`-ominaisuudessa JSON-vastauksessa.
+Tästä näemme, että funktiota `search_courses` kutsuttiin ja mitä argumentteja sille annettiin, kuten JSON-vastauksen ominaisuudessa `arguments` on lueteltu.
 
-Johtopäätös on, että LLM pystyi löytämään tiedot, jotka vastaavat funktion argumentteja, kun se poimi ne arvoista, jotka annettiin `input`-parametrille Responses API -kutsussa. Alla muistutus `messages`-arvosta:
+LLM pystyi siis päättelemään, mitkä tiedot sopivat funktion argumenteiksi, poimimalla ne Responses API -kutsun parametrille `input` annetusta arvosta. Alla muistutuksena arvo `messages`:
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Kuten näet, `student`, `Azure` ja `beginner` poimittiin `messages`-kohdasta ja asetettiin funktion syötteeksi. Funktioiden käyttäminen tällä tavalla on hyvä tapa poimia tietoa kehotteesta, mutta myös tarjota LLM:lle rakenne ja uudelleenkäytettävä toiminnallisuus.
+Kuten näet, arvot `student`, `Azure` ja `beginner` poimittiin arvosta `messages` ja asetettiin funktion syötteeksi. Funktioiden käyttö tällä tavoin on erinomainen keino poimia tietoja kehotteesta, mutta myös antaa LLM:lle rakennetta ja luoda uudelleenkäytettävää toiminnallisuutta.
 
-Seuraavaksi katsomme, kuinka tätä voidaan käyttää sovelluksessamme.
+Seuraavaksi selvitetään, miten voimme käyttää tätä sovelluksessamme.
 
 ## Funktiokutsujen integrointi sovellukseen
 
-Kun olemme testanneet jäsennetyn vastauksen LLM:ltä, voimme nyt integroida sen sovellukseen.
+Kun olemme testanneet LLM:n muotoillun vastauksen, voimme integroida sen sovellukseen.
 
-### Virran hallinta
+### Kulun hallinta
 
-Integroidaksemme tämän sovellukseen, teemme seuraavat vaiheet:
+Integroidaan tämä sovellukseemme seuraavasti:
 
-1. Ensin tehdään kutsu OpenAI-palveluihin ja poimitaan funktiokutsu-vastaukset vastauksen `output`-kohdasta.
+1. Kutsutaan ensin OpenAI-palveluita ja poimitaan vastauksesta funktiokutsun kohteet `output`.
 
    ```python
    response_items = response.output
    tool_calls = [item for item in response_items if item.type == "function_call"]
    ```
 
-1. Nyt määrittelemme funktion, joka kutsuu Microsoft Learn API:a saadakseen listan kursseista:
+1. Määritetään nyt funktio, joka kutsuu Microsoft Learn -rajapintaa saadakseen kurssiluettelon:
 
    ```python
    import requests
@@ -340,21 +340,21 @@ Integroidaksemme tämän sovellukseen, teemme seuraavat vaiheet:
      return str(results)
    ```
 
-   Huomaa, että luomme nyt varsinaisen Python-funktion, joka vastaa `functions`-muuttujassa määritettyjä funktioita. Teemme myös oikeita ulkoisia API-kutsuja saadaksemme tarvitsemaamme dataa. Tässä tapauksessa kutsumme Microsoft Learn API:a hakeaksemme koulutusmoduuleja.
+   Huomaa, että luomme nyt varsinaisen Python-funktion, joka vastaa muuttujassa `functions` määritettyjä funktionimiä. Teemme myös todellisia ulkoisia API-kutsuja tarvitsemiemme tietojen noutamiseksi. Tässä tapauksessa käytämme Microsoft Learn -rajapintaa koulutusmoduulien etsimiseen.
 
-Okei, olemme luoneet `functions`-muuttujan ja vastaavan Python-funktion, miten kerromme LLM:lle, miten nämä yhdistetään siten, että Python-funktiota kutsutaan?
+Olemme siis luoneet `functions`-muuttujat ja niitä vastaavan Python-funktion. Miten kerromme LLM:lle, miten nämä yhdistetään, jotta Python-funktiota kutsutaan?
 
-1. Nähtäväksi, pitääkö kutsua Python-funktiota, katsomme LLM:n vastauksesta löytyykö sieltä `function_call`-kohta ja kutsumme osoitettua funktiota. Näin teet mainitun tarkastuksen:
+1. Selvittääksemme, pitääkö Python-funktiota kutsua, tarkistamme LLM:n vastauksesta, sisältääkö se kohteen `function_call`, ja kutsumme siinä ilmoitettua funktiota. Näin voit tehdä tämän tarkistuksen:
 
    ```python
-   # Tarkista, haluaako malli kutsua funktiota
+   # Check if the model wants to call a function
    if tool_calls:
     for tool_call in tool_calls:
      print("Recommended Function call:")
      print(tool_call.name)
      print()
 
-     # Kutsu funktiota.
+     # Call the function.
      function_name = tool_call.name
 
      available_functions = {
@@ -369,10 +369,10 @@ Okei, olemme luoneet `functions`-muuttujan ja vastaavan Python-funktion, miten k
      print(function_response)
      print(type(function_response))
 
-     # Lisää funktiokutsu ja sen tulos takaisin keskusteluun.
-     # Mallin function_call-kohde on liitettävä sen tuloksen ennen.
-     messages.append(tool_call)  # avustajan function_call-kohde
-     messages.append( # funktion tulos
+     # Add the function call and its result back to the conversation.
+     # The model's function_call item must be appended before its output.
+     messages.append(tool_call)  # the assistant's function_call item
+     messages.append( # the function result
          {
              "type": "function_call_output",
              "call_id": tool_call.call_id,
@@ -381,7 +381,7 @@ Okei, olemme luoneet `functions`-muuttujan ja vastaavan Python-funktion, miten k
      )
    ```
 
-   Nämä kolme riviä varmistavat, että saamme funktion nimen, argumentit ja teemme kutsun:
+   Näillä kolmella rivillä poimitaan funktion nimi ja argumentit sekä tehdään kutsu:
 
    ```python
    function_to_call = available_functions[function_name]
@@ -390,9 +390,9 @@ Okei, olemme luoneet `functions`-muuttujan ja vastaavan Python-funktion, miten k
    function_response = function_to_call(**function_args)
    ```
 
-   Alla on tuloste suorituksestamme:
+   Alla on koodin suorittamisen tulos:
 
-   **Tuloste**
+   **Tulos**
 
    ```Recommended Function call:
    {
@@ -411,7 +411,7 @@ Okei, olemme luoneet `functions`-muuttujan ja vastaavan Python-funktion, miten k
    <class 'str'>
    ```
 
-1. Lähetämme nyt päivitetyn viestin, `messages` LLM:lle, jotta voimme saada luonnolliskielisen vastauksen API:n JSON-vastauksen sijaan.
+1. Lähetämme nyt päivitetyn viestin `messages` LLM:lle, jotta saamme vastaukseksi luonnollisen kielen vastauksen emmekä JSON-muotoista API-vastausta.
 
    ```python
    print("Messages in next request:")
@@ -423,15 +423,14 @@ Okei, olemme luoneet `functions`-muuttujan ja vastaavan Python-funktion, miten k
       model=deployment,
       tool_choice="auto",
       tools=functions,
-      temperature=0,
       store=False,
-         )  # hae uusi vastaus mallilta, jossa se voi nähdä funktiovastauksen
+         )  # get a new response from the model where it can see the function response
 
 
    print(second_response.output_text)
    ```
 
-   **Tuloste**
+   **Tulos**
 
    ```text
    I found some good courses for beginner students to learn Azure:
@@ -447,20 +446,19 @@ Okei, olemme luoneet `functions`-muuttujan ja vastaavan Python-funktion, miten k
 
 ## Tehtävä
 
-Jatkaaksesi oppimista Azure OpenAI Funktiokutsusta voit rakentaa:
+Voit jatkaa Azure OpenAI -toimintokutsujen opiskelua rakentamalla seuraavaa:
 
-- Lisää parametreja funktiolle, jotka voivat auttaa oppijoita löytämään lisää kursseja.
+- Lisää funktiolle parametreja, jotka voivat auttaa oppijoita löytämään lisää kursseja.
+- Luo toinen funktiokutsu, joka kerää oppijalta lisää tietoja, kuten hänen äidinkielensä
+- Lisää virheenkäsittely tilanteisiin, joissa funktiokutsu ja/tai API-kutsu ei palauta sopivia kursseja
 
-- Luo toinen funktiokutsu, joka ottaa oppijalta lisää tietoa, kuten heidän äidinkielensä
-- Luo virheenkäsittely, kun funktiokutsu ja/tai API-kutsu ei palauta sopivia kursseja
-
-Vihje: Seuraa [Learn API reference documentation](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) -sivua nähdäksesi, miten ja mistä nämä tiedot ovat saatavilla.
+Vinkki: Katso [Learn API:n viitedokumentaatiosta](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst), miten ja mistä nämä tiedot löytyvät.
 
 ## Hienoa työtä! Jatka matkaa
 
-Tämän oppitunnin suorittamisen jälkeen tutustu [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) -kokoelmaamme jatkaaksesi generatiivisen tekoälyn osaamisesi kehittämistä!
+Kun olet suorittanut tämän oppitunnin, tutustu [Generatiivisen tekoälyn oppimiskokoelmaamme](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ja syvennä generatiiviseen tekoälyyn liittyvää osaamistasi!
 
-Siirry oppitunnille 12, jossa tarkastelemme, kuinka [suunnitella UX:ää tekoälysovelluksille](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Siirry oppituntiin 12, jossa tutustumme siihen, miten [suunnitellaan tekoälysovellusten käyttökokemus](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

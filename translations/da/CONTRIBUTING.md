@@ -1,126 +1,146 @@
-# Bidrag
+# Sådan bidrager du
 
-Dette projekt byder velkommen til bidrag og forslag. De fleste bidrag kræver, at du accepterer en Contributor License Agreement (CLA), der erklærer, at du har ret til, og faktisk giver os rettighederne til at bruge dit bidrag. For detaljer, besøg <https://cla.microsoft.com>.
+Dette projekt tager gerne imod bidrag og forslag. De fleste bidrag kræver, at du
+accepterer en Contributor License Agreement (CLA), hvor du erklærer, at du har ret til
+og faktisk giver os rettighederne til at bruge dit bidrag. Du kan finde flere oplysninger på
+<https://cla.microsoft.com>.
 
-> Vigtigt: når du oversætter tekst i dette repo, skal du sikre dig, at du ikke bruger maskinoversættelse. Vi vil verificere oversættelser via fællesskabet, så vær venlig kun at melde dig til oversættelser på sprog, du mestrer.
+> Vigtigt: Når du oversætter tekst i dette repository, skal du sørge for ikke at bruge maskinoversættelse. Vi får oversættelserne kontrolleret af fællesskabet, så meld dig kun til at oversætte til sprog, du behersker.
 
-Når du indsender en pull request, vil en CLA-bot automatisk afgøre, om du skal levere en CLA og mærke PR’en passende (f.eks. label, kommentar). Følg blot instruktionerne fra botten. Du skal kun gøre dette én gang på tværs af alle repositories, der bruger vores CLA.
+Når du indsender en pull request, vil en CLA-bot automatisk afgøre, om du skal
+indsende en CLA, og markere din PR i overensstemmelse hermed (f.eks. med en etiket eller kommentar). Følg blot
+instruktionerne fra botten. Du skal kun gøre dette én gang på tværs af alle repositories, der bruger vores CLA.
 
 ## Adfærdskodeks
 
-Dette projekt har vedtaget [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).  
-For mere information læs [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) eller kontakt [opencode@microsoft.com](mailto:opencode@microsoft.com) med eventuelle yderligere spørgsmål eller kommentarer.
+Dette projekt har tilsluttet sig [Microsofts adfærdskodeks for open source](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
+Du kan finde flere oplysninger i [ofte stillede spørgsmål om adfærdskodekset](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) eller kontakte [opencode@microsoft.com](mailto:opencode@microsoft.com), hvis du har yderligere spørgsmål eller kommentarer.
 
 ## Spørgsmål eller problem?
 
-Åbn venligst ikke GitHub issues for generelle supportspørgsmål, da GitHub-listen bør bruges til funktionsønsker og fejlrapporter. På den måde kan vi lettere holde styr på faktiske problemer eller fejl i koden og holde den generelle diskussion adskilt fra den faktiske kode.
+Opret ikke GitHub-issues med generelle supportspørgsmål, da GitHub-listen skal bruges til funktionsønsker og fejlrapporter. På den måde kan vi lettere holde styr på faktiske problemer eller fejl i koden og holde den generelle diskussion adskilt fra selve koden.
 
 ## Tastefejl, problemer, fejl og bidrag
 
-Når du indsender ændringer til Generative AI for Beginners-repositoriet, bedes du følge disse anbefalinger.
+Følg disse anbefalinger, når du indsender ændringer til Generative AI for Beginners-repositoriet.
 
-* Fork altid repositoriet til din egen konto, før du laver dine ændringer  
-* Kombiner ikke flere ændringer i én pull request. For eksempel, indsend fejlrettelser og dokumentationsopdateringer som separate PR’er  
-* Hvis din pull request viser merge-konflikter, skal du sørge for at opdatere din lokale main, så den spejler hovedrepositoriet, før du laver dine ændringer  
-* Hvis du indsender en oversættelse, bedes du lave én PR for alle de oversatte filer, da vi ikke accepterer delvise oversættelser af indholdet  
-* Hvis du indsender en tastefejl eller dokumentationsrettelse, kan du kombinere ændringer i én PR, hvor det er passende
+* Lav altid en fork af repositoriet til din egen konto, før du foretager dine ændringer
+* Kombiner ikke flere ændringer i én pull request. Indsend for eksempel fejlrettelser og dokumentationsopdateringer i separate PR'er
+* Hvis din pull request viser merge-konflikter, skal du sørge for at opdatere din lokale main, så den afspejler indholdet i hovedrepositoriet, før du foretager dine ændringer
+* Hvis du indsender en oversættelse, skal du oprette én PR for alle de oversatte filer, da vi ikke accepterer delvise oversættelser af indholdet
+* Hvis du indsender en rettelse af en tastefejl eller dokumentation, kan du samle ændringerne i én PR, hvor det er passende
+
+## Redaktionelt omfang og tredjepartsprodukter
+
+Dette undervisningsmateriale fokuserer på Microsoft-teknologier og leverandørneutrale åbne standarder. Bidrag skal have et klart undervisningsformål og må ikke primært have til hensigt at introducere eller promovere et kommercielt tredjepartsprodukt, en hostet tjeneste, en modelrouter, et SDK, en MCP-server eller et andet leverandørspecifikt tilbud.
+
+Der må henvises til open source-software og tredjepartsafhængigheder, når de er nødvendige for at forklare en åben standard eller et interoperabilitetsscenarie, præsenteres neutralt og ikke er centreret om en leverandørs produkt eller hostede endpoint. Hvis dit foreslåede bidrag indeholder et leverandørspecifikt produkt eller en leverandørspecifik tjeneste, skal du oprette et issue og få godkendelse fra en vedligeholder, før du indsender en pull request.
+
+Bidragydere skal oplyse om enhver relevant ansættelse, ethvert ejerskab, sponsorat eller anden tilknytning til et produkt eller en tjeneste, der omtales i deres bidrag. Medtag ikke udokumenterede påstande om priser, ydeevne, sikkerhed eller privatliv eller udokumenterede sammenligninger. Eksempler, der kan køres, må som standard ikke sende deltagerdata eller udføre offentlige handlinger gennem en ekstern tredjepartstjeneste.
 
 ## Generelle retningslinjer for skrivning
 
-- Sørg for, at alle dine URL’er er indkapslet i firkantede parenteser efterfulgt af en parentes uden ekstra mellemrum `[](../..)`.  
-- Sørg for, at ethvert relativt link (dvs. links til andre filer og mapper i repositoriet) starter med `./` for en fil eller mappe i den aktuelle arbejdsmappe eller `../` for en fil eller mappe i en overordnet mappe.  
-- Sørg for, at ethvert relativt link har en tracking-ID (dvs. `?` eller `&` efterfulgt af `wt.mc_id=` eller `WT.mc_id=`) i slutningen.  
-- Sørg for, at URL’er fra følgende domæner _github.com, microsoft.com, visualstudio.com, aka.ms og azure.com_ har en tracking-ID i slutningen.  
-- Sørg for, at dine links ikke indeholder landespecifikke lokaliteter (f.eks. `/en-us/` eller `/en/`).  
-- Sørg for, at alle billeder er gemt i `./images`-mappen.  
-- Sørg for, at billederne har beskrivende navne med engelske tegn, tal og bindestreger.
+- Sørg for, at alle dine URL'er er omsluttet af kantede parenteser efterfulgt af en parentes uden ekstra mellemrum omkring eller inde i dem `[]()`.
+- Sørg for, at alle relative links (dvs. links til andre filer og mapper i repositoriet) begynder med `./`, som henviser til en fil eller mappe i den aktuelle arbejdsmappe, eller `../`, som henviser til en fil eller mappe i en overordnet arbejdsmappe.
+- Sørg for, at alle relative links (dvs. links til andre filer og mapper i repositoriet) har et sporings-ID (dvs. `?` eller `&` efterfulgt af `wt.mc_id=` eller `WT.mc_id=`) til sidst.
+- Sørg for, at alle URL'er fra følgende domæner _github.com, microsoft.com, visualstudio.com, aka.ms og azure.com_ har et sporings-ID (dvs. `?` eller `&` efterfulgt af `wt.mc_id=` eller `WT.mc_id=`) til sidst.
+- Sørg for, at dine links ikke indeholder en landespecifik landestandard (dvs. `/en-us/` eller `/en/`).
+- Sørg for, at alle billeder gemmes i mappen `./images`.
+- Sørg for, at billederne har beskrivende navne med engelske bogstaver, tal og bindestreger.
 
-## GitHub Workflows
+## GitHub-workflows
 
-Når du indsender en pull request, vil fire forskellige workflows blive udløst for at validere de tidligere regler.  
-Følg blot instruktionerne herunder for at bestå workflow-tjek.
+Se oplysninger om opsætning af PDF-eksport og vedligeholdelse af TypeScript-afhængigheder i
+[Værktøjer til repositoriet](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-- [Check Broken Relative Paths](../..)  
-- [Check Paths Have Tracking](../..)  
-- [Check URLs Have Tracking](../..)  
-- [Check URLs Don't Have Locale](../..)
+Når du indsender en pull request, udløses fire forskellige workflows, som kontrollerer ovenstående regler.
+Følg blot instruktionerne her for at bestå workflowkontrollerne.
 
-### Check Broken Relative Paths
+- [Kontrol af ugyldige relative stier](#check-broken-relative-paths)
+- [Kontrol af sporing i stier](#check-paths-have-tracking)
+- [Kontrol af sporing i URL'er](#check-urls-have-tracking)
+- [Kontrol af, at URL'er ikke indeholder landestandarder](#check-urls-dont-have-locale)
 
-Denne workflow sikrer, at alle relative stier i dine filer fungerer.  
-Dette repository er deployeret til GitHub Pages, så du skal være meget opmærksom, når du skriver links, så ingen bliver ledt til forkerte steder.
+### Kontrol af ugyldige relative stier
 
-For at sikre, at dine links fungerer korrekt, kan du bruge VS Code til at tjekke det.
+Dette workflow sikrer, at alle relative stier i dine filer fungerer.
+Dette repository er udgivet på GitHub Pages, så du skal være meget omhyggelig, når du skriver de links, der binder det hele sammen, så ingen ledes til det forkerte sted.
 
-For eksempel, når du holder musen over et link i dine filer, får du mulighed for at følge linket ved at trykke på **ctrl + klik**
+For at sikre, at dine links fungerer korrekt, kan du blot kontrollere dem i VS Code.
 
-![VS code follow links screenshot](../../translated_images/da/vscode-follow-link.85520ab6a1237adc.webp)
+Når du for eksempel holder markøren over et link i dine filer, bliver du bedt om at følge linket ved at trykke på **ctrl + click**
 
-Hvis du klikker på et link, og det ikke virker lokalt, vil det med sikkerhed også udløse workflowet og ikke virke på GitHub.
+![Skærmbillede af, hvordan links følges i VS Code](../../translated_images/da/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Skærmbillede fra VS Code med en opfordring til at følge et link, når du holder markøren over det.")
 
-For at løse dette problem, prøv at skrive linket med hjælp fra VS Code.
+Hvis du klikker på et link, og det ikke fungerer lokalt, vil det med sikkerhed udløse workflowet og heller ikke fungere på GitHub.
 
-Når du skriver `./` eller `../`, vil VS Code foreslå tilgængelige muligheder baseret på det, du har skrevet.
+For at løse problemet kan du prøve at skrive linket med hjælp fra VS Code.
 
-![VS code select relative path screenshot](../../translated_images/da/vscode-select-relative-path.3804eb73c3a9e5f2.webp)
+Når du skriver `./` eller `../`, vil VS Code bede dig vælge mellem de tilgængelige muligheder ud fra det, du har skrevet.
 
-Følg stien ved at klikke på den ønskede fil eller mappe, og du kan være sikker på, at din sti ikke er brudt.
+![Skærmbillede af valg af relativ sti i VS Code](../../translated_images/da/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Skærmbillede fra VS Code med en opfordring til at vælge en relativ sti fra en pop op-liste.")
 
-Når du har tilføjet den korrekte relative sti, gem og push dine ændringer, så vil workflowet blive udløst igen for at verificere dine ændringer.  
-Hvis du består tjekket, er du klar til at gå videre.
+Følg stien ved at klikke på den ønskede fil eller mappe, så kan du være sikker på, at din sti ikke er ugyldig.
 
-### Check Paths Have Tracking
+Når du har tilføjet den korrekte relative sti, gemt og pushet dine ændringer, udløses workflowet igen for at kontrollere dine ændringer.
+Hvis du består kontrollen, er du klar til at fortsætte.
 
-Denne workflow sikrer, at alle relative stier indeholder tracking.  
-Dette repository er deployeret til GitHub Pages, så vi skal kunne spore bevægelsen mellem de forskellige filer og mapper.
+### Kontrol af sporing i stier
 
-For at sikre, at dine relative stier har tracking, skal du blot tjekke, at teksten `?wt.mc_id=` står i slutningen af stien.  
-Hvis det er tilføjet til dine relative stier, vil du bestå dette tjek.
+Dette workflow sikrer, at alle relative stier indeholder sporing.
+Dette repository er udgivet på GitHub Pages, så vi skal spore bevægelsen mellem de forskellige filer og mapper.
 
-Hvis ikke, kan du få følgende fejl.
-
-![GitHub check paths missing tracking comment screenshot](../../translated_images/da/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp)
-
-For at løse dette problem, prøv at åbne den filsti, som workflowet har fremhævet, og tilføj tracking-ID’et til slutningen af de relative stier.
-
-Når du har tilføjet tracking-ID’et, gem og push dine ændringer, så vil workflowet blive udløst igen for at verificere dine ændringer.  
-Hvis du består tjekket, er du klar til at gå videre.
-
-### Check URLs Have Tracking
-
-Denne workflow sikrer, at alle web-URL’er indeholder tracking.  
-Dette repository er tilgængeligt for alle, så du skal sikre, at vi kan spore trafikken og vide, hvor den kommer fra.
-
-For at sikre, at dine URL’er har tracking, skal du blot tjekke, at teksten `?wt.mc_id=` står i slutningen af URL’en.  
-Hvis det er tilføjet til dine URL’er, vil du bestå dette tjek.
+For at sikre, at dine relative stier indeholder sporing, skal du blot kontrollere, om følgende tekst `?wt.mc_id=` står til sidst i stien.
+Hvis den er føjet til dine relative stier, vil du bestå denne kontrol.
 
 Hvis ikke, kan du få følgende fejl.
 
-![GitHub check urls missing tracking comment screenshot](../../translated_images/da/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp)
+![Skærmbillede af GitHub-kommentar om manglende sporing i stier](../../translated_images/da/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Skærmbillede af en GitHub-kommentar, der viser manglende sporing i relative stier")
 
-For at løse dette problem, prøv at åbne den filsti, som workflowet har fremhævet, og tilføj tracking-ID’et til slutningen af URL’erne.
+For at løse problemet kan du prøve at åbne filen på den sti, som workflowet fremhævede, og tilføje sporings-ID'et til sidst i de relative stier.
 
-Når du har tilføjet tracking-ID’et, gem og push dine ændringer, så vil workflowet blive udløst igen for at verificere dine ændringer.  
-Hvis du består tjekket, er du klar til at gå videre.
+Når du har tilføjet sporings-ID'et, gemt og pushet dine ændringer, udløses workflowet igen for at kontrollere dine ændringer.
+Hvis du består kontrollen, er du klar til at fortsætte.
 
-### Check URLs Don't Have Locale
+### Kontrol af sporing i URL'er
 
-Denne workflow sikrer, at ingen web-URL’er indeholder landespecifikke lokaliteter.  
-Dette repository er tilgængeligt for alle i hele verden, så du skal sikre, at du ikke inkluderer dit lands lokalitet i URL’erne.
+Dette workflow sikrer, at alle web-URL'er indeholder sporing.
+Dette repository er tilgængeligt for alle, så du skal sørge for at spore adgangen for at vide, hvor trafikken kommer fra.
 
-For at sikre, at dine URL’er ikke indeholder landelokalitet, skal du blot tjekke, at teksten `/en-us/` eller `/en/` eller andre sproglokaliteter ikke findes i URL’en.  
-Hvis det ikke er til stede i dine URL’er, vil du bestå dette tjek.
+For at sikre, at dine URL'er indeholder sporing, skal du blot kontrollere, om følgende tekst `?wt.mc_id=` står til sidst i URL'en.
+Hvis den er føjet til dine URL'er, vil du bestå denne kontrol.
 
 Hvis ikke, kan du få følgende fejl.
 
-![GitHub check country locale comment screenshot](../../translated_images/da/github-check-country-locale-comment.2f4fe93228161dee.webp)
+![Skærmbillede af GitHub-kommentar om manglende sporing i URL'er](../../translated_images/da/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Skærmbillede af en GitHub-kommentar, der viser manglende sporing i URL'er")
 
-For at løse dette problem, prøv at åbne den filsti, som workflowet har fremhævet, og fjern landelokaliteten fra URL’erne.
+For at løse problemet kan du prøve at åbne filen på den sti, som workflowet fremhævede, og tilføje sporings-ID'et til sidst i URL'erne.
 
-Når du har fjernet landelokaliteten, gem og push dine ændringer, så vil workflowet blive udløst igen for at verificere dine ændringer.  
-Hvis du består tjekket, er du klar til at gå videre.
+Når du har tilføjet sporings-ID'et, gemt og pushet dine ændringer, udløses workflowet igen for at kontrollere dine ændringer.
+Hvis du består kontrollen, er du klar til at fortsætte.
 
-Tillykke! Vi vender tilbage til dig så hurtigt som muligt med feedback på dit bidrag.
+### Kontrol af, at URL'er ikke indeholder landestandarder
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, bedes du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det oprindelige dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+Dette workflow sikrer, at ingen web-URL'er indeholder en landespecifik landestandard.
+Dette repository er tilgængeligt for alle i hele verden, så du skal sørge for ikke at medtage dit lands landestandard i URL'er.
+
+For at sikre, at dine URL'er ikke indeholder en landestandard, skal du blot kontrollere, om følgende tekst `/en-us/` eller `/en/` eller en anden sproglig landestandard findes et sted i URL'en.
+Hvis den ikke findes i dine URL'er, vil du bestå denne kontrol.
+
+Hvis ikke, kan du få følgende fejl.
+
+![Skærmbillede af GitHub-kommentar om landestandard](../../translated_images/da/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Skærmbillede af en GitHub-kommentar, der viser en landestandard tilføjet til URL'er")
+
+For at løse problemet kan du prøve at åbne filen på den sti, som workflowet fremhævede, og fjerne landestandarden fra URL'erne.
+
+Når du har fjernet landestandarden, gemt og pushet dine ændringer, udløses workflowet igen for at kontrollere dine ændringer.
+Hvis du består kontrollen, er du klar til at fortsætte.
+
+Tillykke! Vi vender tilbage til dig hurtigst muligt med feedback på dit bidrag.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

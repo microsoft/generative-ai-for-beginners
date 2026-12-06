@@ -9,12 +9,15 @@ Choose whichever feels easier—both lead to the same lessons.
 | Tool               | Version / Notes                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
 | **Python**         | 3.10 + (get it from <https://python.org>)                                            |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) for the TypeScript samples in lessons 6-9 and 11 |
 | **Git**            | Latest (comes with Xcode / Git for Windows / Linux package manager)                   |
 | **VS Code**        | Optional but recommended <https://code.visualstudio.com>                             |
 | **Docker Desktop** | *Only* for Option B. Free install: <https://docs.docker.com/desktop/>                |
 
 > 💡 **Tip** – Verify tools in a terminal:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
+
+For the TypeScript samples, check `node --version` before installing dependencies. In each sample directory, run `npm ci`, `npm run build`, and `npm start`. Keep the included TypeScript 5 compiler: the samples use `ts-node`, which needs a compiler API that TypeScript 7 doesn't provide.
 
 ## 2.  Option A – Native Python (quickest)
 
@@ -141,7 +144,7 @@ Once you access the URL, you should see the course outline and be able to naviga
 Keeping your API keys safe and secure is important when building any type of application. We recommend not to store any API keys directly in your code. Committing those details to a public repository could result in security issues and even unwanted costs if used by a bad actor.
 Here's a step-by-step guide on how to create a `.env` file for Python and add your Microsoft Foundry Models credentials:
 
-> **Note:** GitHub Models (and its `GITHUB_TOKEN` variable) is retiring at the end of July 2026. This guide uses [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) instead. Prefer to work fully offline? See [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Note:** This guide uses [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [Lesson 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) requires Python 3.11+ and uses Microsoft Entra ID authentication instead of model API keys; follow its lesson-local setup. Prefer to work fully offline? See [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
 1. **Navigate to Your Project Directory**: Open your terminal or command prompt and navigate to your project's root directory where you want to create the `.env` file.
 
@@ -166,7 +169,7 @@ Here's a step-by-step guide on how to create a `.env` file for Python and add yo
 3. **Edit the `.env` File**: Open the `.env` file in a text editor (e.g., VS Code, Notepad++, or any other editor). Add the following lines to the file, replacing the placeholders with your actual Microsoft Foundry project endpoint and API key:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
@@ -197,14 +200,14 @@ Here's a step-by-step guide on how to create a `.env` file for Python and add yo
 That's it! You've successfully created a `.env` file, added your Microsoft Foundry Models credentials, and loaded them into your Python application.
 
 🔐 Never commit .env—it’s already in .gitignore.
-Full provider instructions live in [`providers.md`](03-providers.md).
+Full provider instructions live in [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. What’s next?
 
 | I want to…          | Go to…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Start Lesson 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| Setup an LLM Provider | [`providers.md`](03-providers.md)                                       |
+| Start Lesson 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Setup an LLM Provider | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
 | Meet other learners | [Join our Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## 5. Troubleshooting

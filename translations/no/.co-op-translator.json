@@ -6,20 +6,20 @@
     "language_code": "no"
   },
   "00-course-setup/02-setup-local.md": {
-    "original_hash": "bd49854b5e453d17188b50f456e143c0",
-    "translation_date": "2026-07-13T21:47:45+00:00",
+    "original_hash": "58b966ae289552bed60053ea11ca14a1",
+    "translation_date": "2026-12-06T06:18:12+00:00",
     "source_file": "00-course-setup/02-setup-local.md",
     "language_code": "no"
   },
   "00-course-setup/03-providers.md": {
-    "original_hash": "fab863173e487cb258f7c6597986b7f8",
-    "translation_date": "2026-07-17T10:01:16+00:00",
+    "original_hash": "affa0fe14b84ca0be9343b932c34e999",
+    "translation_date": "2026-12-06T06:19:03+00:00",
     "source_file": "00-course-setup/03-providers.md",
     "language_code": "no"
   },
   "00-course-setup/README.md": {
-    "original_hash": "05b52bd2a88c87dd834973ed87db21d7",
-    "translation_date": "2026-07-17T10:00:21+00:00",
+    "original_hash": "18be6af43912a55f5aedb27dab517d13",
+    "translation_date": "2026-12-06T06:17:47+00:00",
     "source_file": "00-course-setup/README.md",
     "language_code": "no"
   },
@@ -30,8 +30,8 @@
     "language_code": "no"
   },
   "02-exploring-and-comparing-different-llms/README.md": {
-    "original_hash": "9c0c27569753ea3d503d5f26f8f21cb8",
-    "translation_date": "2026-07-17T09:50:45+00:00",
+    "original_hash": "c0a5914facf4a2e34acc9b53a9b90749",
+    "translation_date": "2026-12-06T06:12:00+00:00",
     "source_file": "02-exploring-and-comparing-different-llms/README.md",
     "language_code": "no"
   },
@@ -54,8 +54,8 @@
     "language_code": "no"
   },
   "04-prompt-engineering-fundamentals/python/githubmodels-assignment.ipynb": {
-    "original_hash": "39f8e87f11abf8e57d65e5a1258866c7",
-    "translation_date": "2026-07-17T08:46:47+00:00",
+    "original_hash": "3614d43b3180a78fdea29e307721b8a7",
+    "translation_date": "2026-12-06T05:43:40+00:00",
     "source_file": "04-prompt-engineering-fundamentals/python/githubmodels-assignment.ipynb",
     "language_code": "no"
   },
@@ -66,14 +66,14 @@
     "language_code": "no"
   },
   "05-advanced-prompts/README.md": {
-    "original_hash": "b2651fb16bcfbc62b8e518751ed90fdb",
-    "translation_date": "2025-10-17T19:17:07+00:00",
+    "original_hash": "94a70833382a4339c87494e7ee916011",
+    "translation_date": "2026-12-06T06:16:42+00:00",
     "source_file": "05-advanced-prompts/README.md",
     "language_code": "no"
   },
   "06-text-generation-apps/README.md": {
-    "original_hash": "bc1399ef83bb3226723a6f2bc7e30cc4",
-    "translation_date": "2026-07-17T09:49:23+00:00",
+    "original_hash": "3e3f0ba2e6aadac88b9b626ca410e0b7",
+    "translation_date": "2026-12-06T06:19:49+00:00",
     "source_file": "06-text-generation-apps/README.md",
     "language_code": "no"
   },
@@ -84,8 +84,8 @@
     "language_code": "no"
   },
   "06-text-generation-apps/python/githubmodels-assignment.ipynb": {
-    "original_hash": "a23279e56fd19d1a5946bab150f39612",
-    "translation_date": "2026-07-17T08:37:57+00:00",
+    "original_hash": "72d8a9e568be2d29a97e5da0b60c861e",
+    "translation_date": "2026-12-06T05:43:22+00:00",
     "source_file": "06-text-generation-apps/python/githubmodels-assignment.ipynb",
     "language_code": "no"
   },
@@ -108,20 +108,20 @@
     "language_code": "no"
   },
   "07-building-chat-applications/python/aoai-assignment.ipynb": {
-    "original_hash": "4ddbb03200b7be60facbfd63bb90064f",
-    "translation_date": "2026-07-17T08:43:40+00:00",
+    "original_hash": "1aecc5589d2006d38b16aa5669986ef7",
+    "translation_date": "2026-12-06T05:42:34+00:00",
     "source_file": "07-building-chat-applications/python/aoai-assignment.ipynb",
     "language_code": "no"
   },
   "07-building-chat-applications/python/githubmodels-assignment-simple.ipynb": {
-    "original_hash": "06771407654ec2ee8cbd61f962905da0",
-    "translation_date": "2026-07-17T08:42:03+00:00",
+    "original_hash": "6ac8f6a44e97373ab9c8fbed0926064b",
+    "translation_date": "2026-12-06T05:40:52+00:00",
     "source_file": "07-building-chat-applications/python/githubmodels-assignment-simple.ipynb",
     "language_code": "no"
   },
   "07-building-chat-applications/python/githubmodels-assignment.ipynb": {
-    "original_hash": "9024a7326edc20acf240b7205ce7c9cd",
-    "translation_date": "2026-07-17T08:40:55+00:00",
+    "original_hash": "e3cedc121da8ca6e8b241fd8e06aae5c",
+    "translation_date": "2026-12-06T05:41:33+00:00",
     "source_file": "07-building-chat-applications/python/githubmodels-assignment.ipynb",
     "language_code": "no"
   },
@@ -132,32 +132,44 @@
     "language_code": "no"
   },
   "07-building-chat-applications/python/oai-assignment.ipynb": {
-    "original_hash": "0d9003e153c0b2cc15257c84c7efe388",
-    "translation_date": "2026-07-17T08:42:03+00:00",
+    "original_hash": "f201cba1c01bf0e9ceeb4db2498badc8",
+    "translation_date": "2026-12-06T05:40:51+00:00",
     "source_file": "07-building-chat-applications/python/oai-assignment.ipynb",
     "language_code": "no"
   },
   "08-building-search-applications/README.md": {
-    "original_hash": "e959debdd9bef3c0dd16818c0f23ea57",
-    "translation_date": "2026-07-17T09:52:42+00:00",
+    "original_hash": "74ac65015aa35aefff455c2228fbc81e",
+    "translation_date": "2026-12-06T06:19:52+00:00",
     "source_file": "08-building-search-applications/README.md",
     "language_code": "no"
   },
   "08-building-search-applications/python/aoai-assignment.ipynb": {
-    "original_hash": "f1068959f5985170715a1babc39684aa",
-    "translation_date": "2026-07-13T20:38:08+00:00",
+    "original_hash": "bf4f20beaa71c340e606fcf525f09d86",
+    "translation_date": "2026-12-06T05:44:08+00:00",
     "source_file": "08-building-search-applications/python/aoai-assignment.ipynb",
     "language_code": "no"
   },
   "08-building-search-applications/python/aoai-solution.ipynb": {
-    "original_hash": "dcb13014f5063c82c1e37ce8ad3794be",
-    "translation_date": "2026-07-13T20:38:08+00:00",
+    "original_hash": "10c7fda05148d1687f86a7dc8ca94c03",
+    "translation_date": "2026-12-06T05:44:08+00:00",
     "source_file": "08-building-search-applications/python/aoai-solution.ipynb",
     "language_code": "no"
   },
+  "08-building-search-applications/python/oai-assignment.ipynb": {
+    "original_hash": "fc2adccd0e3658d9fba97021c00387bc",
+    "translation_date": "2026-12-06T05:43:40+00:00",
+    "source_file": "08-building-search-applications/python/oai-assignment.ipynb",
+    "language_code": "no"
+  },
+  "08-building-search-applications/python/oai-solution.ipynb": {
+    "original_hash": "d28033a119f99cba4abff7db63de5e17",
+    "translation_date": "2026-12-06T05:43:54+00:00",
+    "source_file": "08-building-search-applications/python/oai-solution.ipynb",
+    "language_code": "no"
+  },
   "08-building-search-applications/scripts/README.md": {
-    "original_hash": "d4946101ee3024782ed4fd24f7ad89fb",
-    "translation_date": "2026-07-17T10:02:39+00:00",
+    "original_hash": "8c6ef9f766fc2a70ab5abd1c352faa5e",
+    "translation_date": "2026-12-06T06:20:32+00:00",
     "source_file": "08-building-search-applications/scripts/README.md",
     "language_code": "no"
   },
@@ -174,8 +186,8 @@
     "language_code": "no"
   },
   "09-building-image-applications/python/oai-assignment.ipynb": {
-    "original_hash": "8acc2be376ef79520b92cb1af440979e",
-    "translation_date": "2026-07-17T08:34:25+00:00",
+    "original_hash": "f9a1b49779dadefe398e34578736cb7f",
+    "translation_date": "2026-12-06T05:39:16+00:00",
     "source_file": "09-building-image-applications/python/oai-assignment.ipynb",
     "language_code": "no"
   },
@@ -192,8 +204,8 @@
     "language_code": "no"
   },
   "11-integrating-with-function-calling/README.md": {
-    "original_hash": "4802c8e153bb9e5b13e074ad425d14b2",
-    "translation_date": "2026-07-13T21:41:55+00:00",
+    "original_hash": "f84f7fe8b3f2705331191749a767cc23",
+    "translation_date": "2026-12-06T06:14:15+00:00",
     "source_file": "11-integrating-with-function-calling/README.md",
     "language_code": "no"
   },
@@ -228,8 +240,8 @@
     "language_code": "no"
   },
   "15-rag-and-vector-databases/README.md": {
-    "original_hash": "e38e13008942c909c18b0ac213ab1ff0",
-    "translation_date": "2026-07-17T10:02:20+00:00",
+    "original_hash": "4a30114a515f6eb727c9a1846d4ac219",
+    "translation_date": "2026-12-06T06:20:26+00:00",
     "source_file": "15-rag-and-vector-databases/README.md",
     "language_code": "no"
   },
@@ -252,8 +264,8 @@
     "language_code": "no"
   },
   "15-rag-and-vector-databases/notebook-rag-vector-databases.ipynb": {
-    "original_hash": "ac7310c441ed123bc29fcd17e65351bd",
-    "translation_date": "2026-07-17T08:32:56+00:00",
+    "original_hash": "8c4fd557264e91550c9290b0a9713deb",
+    "translation_date": "2026-12-06T05:39:01+00:00",
     "source_file": "15-rag-and-vector-databases/notebook-rag-vector-databases.ipynb",
     "language_code": "no"
   },
@@ -288,38 +300,38 @@
     "language_code": "no"
   },
   "19-slm/README.md": {
-    "original_hash": "26ec4b144d4756359f666a15e2e8c3b7",
-    "translation_date": "2026-07-17T09:56:44+00:00",
+    "original_hash": "de7d1c113b7fdb2b3c49b077d3c2286e",
+    "translation_date": "2026-12-06T06:11:52+00:00",
     "source_file": "19-slm/README.md",
     "language_code": "no"
   },
   "20-mistral/README.md": {
-    "original_hash": "b57886440bb27329c75e5199a38e984e",
-    "translation_date": "2026-07-17T09:44:45+00:00",
+    "original_hash": "2e1717ade2dfd13650a43d74a39364b1",
+    "translation_date": "2026-12-06T06:13:37+00:00",
     "source_file": "20-mistral/README.md",
     "language_code": "no"
   },
   "20-mistral/python/githubmodels-assignment.ipynb": {
-    "original_hash": "2841e9859e636f52dff6188a9a427cb8",
-    "translation_date": "2026-07-17T08:33:42+00:00",
+    "original_hash": "7337bbd551403affa7b42be7b6bf7889",
+    "translation_date": "2026-12-06T05:40:09+00:00",
     "source_file": "20-mistral/python/githubmodels-assignment.ipynb",
     "language_code": "no"
   },
   "21-meta/README.md": {
-    "original_hash": "3d4a0c57c88ed4b64360ca0d26b24d85",
-    "translation_date": "2026-07-17T09:59:30+00:00",
+    "original_hash": "6e4a749c08324008697c205d35329e3d",
+    "translation_date": "2026-12-06T06:12:39+00:00",
     "source_file": "21-meta/README.md",
     "language_code": "no"
   },
   "21-meta/python/githubmodels-assignment.ipynb": {
-    "original_hash": "4431cd3304d97a25e47ace7cf60455c7",
-    "translation_date": "2026-07-17T08:48:02+00:00",
+    "original_hash": "c2468263419f1d5e8febc3091097c2b4",
+    "translation_date": "2026-12-06T05:39:36+00:00",
     "source_file": "21-meta/python/githubmodels-assignment.ipynb",
     "language_code": "no"
   },
   "AGENTS.md": {
-    "original_hash": "9a83074ad906bc1ddbaeb98ab148c611",
-    "translation_date": "2026-07-17T09:40:27+00:00",
+    "original_hash": "df7ec46bcf75a1f6b656af5c4b993902",
+    "translation_date": "2026-12-06T06:09:01+00:00",
     "source_file": "AGENTS.md",
     "language_code": "no"
   },
@@ -336,14 +348,14 @@
     "language_code": "no"
   },
   "CONTRIBUTING.md": {
-    "original_hash": "57c41f2af71001a2cff9d8eb797cb843",
-    "translation_date": "2025-07-09T06:08:19+00:00",
+    "original_hash": "942743463711c19590ab30691db19e14",
+    "translation_date": "2026-12-06T06:10:58+00:00",
     "source_file": "CONTRIBUTING.md",
     "language_code": "no"
   },
   "README.md": {
-    "original_hash": "bc44817dcd8facb678cee32946cfd5fa",
-    "translation_date": "2026-07-17T09:42:21+00:00",
+    "original_hash": "87899fa13f5be10c01bbe32606845ede",
+    "translation_date": "2026-12-06T06:08:47+00:00",
     "source_file": "README.md",
     "language_code": "no"
   },
@@ -353,9 +365,39 @@
     "source_file": "SECURITY.md",
     "language_code": "no"
   },
+  "__translation_failures__": {
+    "CHANGELOG.md": {
+      "original_hash": "48c759146d160fb4ce94167052b3d19b",
+      "source_file": "CHANGELOG.md",
+      "language_code": "no",
+      "failure_date": "2026-12-06T06:10:32+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 1 of 'CHANGELOG.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'CHANGELOG.md' did not safely preserve protected placeholders (preserved 156 of 156 protected placeholders; first mismatch is @@INLINE_CODE_80@@ on source line 101).",
+      "translator_version": "0.24.2",
+      "failure_policy_version": 1
+    },
+    "17-ai-agents/README.md": {
+      "original_hash": "91558e7ec96553d691fad7f8b187dfc3",
+      "source_file": "17-ai-agents/README.md",
+      "language_code": "no",
+      "failure_date": "2026-12-06T06:15:56+00:00",
+      "status": "failed",
+      "error_type": "MarkdownRecoveryError",
+      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' did not safely preserve protected placeholders (preserved 86 of 86 protected placeholders; first mismatch is @@LINK_DESTINATION_21@@ on source line 188).",
+      "translator_version": "0.24.2",
+      "failure_policy_version": 1
+    }
+  },
+  "comment.md": {
+    "original_hash": "4a44c25aca1b0f290c61f87487377729",
+    "translation_date": "2026-12-06T06:38:03+00:00",
+    "source_file": "comment.md",
+    "language_code": "no"
+  },
   "docs/ENHANCED_FEATURES_ROADMAP.md": {
-    "original_hash": "0bb72722f59786041b413e365a7c8eb7",
-    "translation_date": "2026-07-13T21:36:29+00:00",
+    "original_hash": "5fc2fdb19799526dff78ead9553e2eb8",
+    "translation_date": "2026-12-06T06:17:15+00:00",
     "source_file": "docs/ENHANCED_FEATURES_ROADMAP.md",
     "language_code": "no"
   },
@@ -366,8 +408,8 @@
     "language_code": "no"
   },
   "docs/_navbar.md": {
-    "original_hash": "55168a94c75ef46d671743c607f8f9ff",
-    "translation_date": "2025-07-09T19:16:42+00:00",
+    "original_hash": "9bc936ad84f8708443ed44ab6e3b779c",
+    "translation_date": "2026-12-06T06:17:20+00:00",
     "source_file": "docs/_navbar.md",
     "language_code": "no"
   },
@@ -375,6 +417,12 @@
     "original_hash": "4d1335b77a62c821d972c35ef82c586a",
     "translation_date": "2025-07-09T19:20:03+00:00",
     "source_file": "docs/_sidebar.md",
+    "language_code": "no"
+  },
+  "docs/tooling.md": {
+    "original_hash": "3f6c070dc92c87adf601fbd87f8b5ee1",
+    "translation_date": "2026-12-06T06:38:21+00:00",
+    "source_file": "docs/tooling.md",
     "language_code": "no"
   }
 }

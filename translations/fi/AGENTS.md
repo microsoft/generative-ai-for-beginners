@@ -5,11 +5,12 @@
 Tämä arkisto sisältää kattavan 21 oppitunnin opetussuunnitelman, joka opettaa generatiivisen tekoälyn perusteet ja sovelluskehityksen. Kurssi on suunniteltu aloittelijoille ja kattaa kaiken peruskäsitteistä tuotantovalmiiden sovellusten rakentamiseen.
 
 **Keskeiset teknologiat:**
-- Python 3.9+ kirjastoilla: `openai`, `python-dotenv`, `tiktoken`, `azure-ai-inference`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript Node.js:llä ja kirjastoilla: `openai` (Azure OpenAI v1-päätepisteen kautta + Responses API), `@azure-rest/ai-inference` (Microsoft Foundry -mallit)
-- Azure OpenAI Service, OpenAI API ja Microsoft Foundry Models (GitHub Models poistuu käytöstä heinäkuun 2026 lopussa)
-- Jupyter-muistikirjat interaktiiviseen oppimiseen
-- Dev Containers yhdenmukaiseen kehitysympäristöön
+- Python 3.9+ ja kirjastot: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript ja Node.js sekä kirjastot: `openai` (Azure OpenAI ja Microsoft Foundry Models, molemmat `/openai/v1/`-päätepisteen kautta)
+- Beeta-`azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) -SDK poistettiin käytöstä 2026-08-26; älä käytä sitä – käytä sen sijaan `openai`-SDK:ta Foundry-`/openai/v1/`-päätepisteen kanssa
+- Azure OpenAI Service, OpenAI API ja Microsoft Foundry Models (GitHub Models poistettiin käytöstä heinäkuun 2026 lopussa)
+- Jupyter-muistikirjat vuorovaikutteiseen oppimiseen
+- Dev Containers yhtenäistä kehitysympäristöä varten
 
 **Arkiston rakenne:**
 - 21 numeroitua oppituntihakemistoa (00-21), jotka sisältävät README:t, koodiesimerkit ja tehtävät
@@ -76,14 +77,14 @@ Kaikki oppitunnit, jotka tarvitsevat API-käyttöoikeuden, käyttävät `.env`-t
 
 - `OPENAI_API_KEY` - OpenAI API:lle
 - `AZURE_OPENAI_API_KEY` - Azure OpenAI:lle Microsoft Foundryssa (Azure OpenAI Service on nyt osa Microsoft Foundrya: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI -päätepisteen URL (Foundry-resurssipäätepiste)
-- `AZURE_OPENAI_DEPLOYMENT` - Chat completion -mallin käyttöönoton nimi (kurssin oletus: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Embeddings-mallin käyttöönoton nimi (kurssin oletus: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - API-version (oletus: `2024-10-21`)
+- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI -päätepisteen URL-osoite (Foundry-resurssin päätepiste)
+- `AZURE_OPENAI_DEPLOYMENT` - Chat completion -mallin käyttöönoton nimi (kurssin oletusarvo: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Upotusten mallin käyttöönoton nimi (kurssin oletusarvo: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - API-versio (oletusarvo: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Hugging Face -malleille
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry Models -päätepiste (monitoimittajamallien luettelo)
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models -API-avain (korvaa poistuvan `GITHUB_TOKEN`:in)
-- `AZURE_INFERENCE_CHAT_MODEL` - Ei-päättelymalli (esim. `Llama-3.3-70B-Instruct`), jota käytetään `temperature`-esimerkeissä, koska päättelymallit eivät tue otantaa sääteleviä asetuksia
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry -resurssin perus-URL-osoite (esim. `https://<resource-name>.services.ai.azure.com`, ilman `/models`-päätettä) usean palveluntarjoajan malliluetteloa varten; esimerkeissä lisätään `/openai/v1/` ja käytetään `openai`-SDK:ta
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API -avain (korvaa käytöstä poistetun `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - Malli, joka ei käytä päättelyä (esim. `Llama-3.3-70B-Instruct`) ja jota käytetään `temperature`-esimerkeissä, sillä päättelymallit eivät tue otantaohjaimia
 
 ### Mallikäytännöt (tärkeää)
 
@@ -144,10 +145,10 @@ jupyter notebook
 ### TypeScript
 
 - Käytä `dotenv`-pakettia ympäristömuuttujille
-- TypeScriptin konfiguraatio löytyy kunkin sovelluksen `tsconfig.json` tiedostosta
-- Käytä `openai`-pakettia Azure OpenAI:lle (kohdista asiakas `/openai/v1/` päätepisteeseen ja kutsu `client.responses.create`); käytä `@azure-rest/ai-inference` Microsoft Foundry Models -malleille
-- Käytä `nodemon`-työkalua kehitykseen automaattisella uudelleenkäynnistyksellä
-- Rakenna ennen ajoa: `npm run build` ja sitten `npm start`
+- TypeScript-määritys tiedostossa `tsconfig.json` jokaiselle sovellukselle
+- Käytä `openai`-pakettia sekä Azure OpenAI- että Microsoft Foundry Models -malleille (ohjaa asiakas `/openai/v1/`-päätepisteeseen). Kutsu `client.responses.create` OpenAI-malleille, kuten `gpt-5-mini`; käytä `client.chat.completions.create` ei-OpenAI-malleille (esim. Llama, Mistral) ja `temperature`-demoihin
+- Käytä `nodemon` kehitykseen automaattisella uudelleenlatauksella
+- Käännä ennen suorittamista: `npm run build` ja sitten `npm start`
 
 ### Yleiset käytännöt
 

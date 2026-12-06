@@ -1,55 +1,55 @@
-# Funktsioonikutsega integreerimine
+# Funktsioonikõnede integreerimine
 
-[![Funktsioonikutsega integreerimine](../../../translated_images/et/11-lesson-banner.d78860d3e1f041e2.webp)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
+[![Funktsioonikõnede integreerimine](../../../translated_images/et/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-Oled varasemates õppetundides juba üsna palju õppinud. Kuid me saame veelgi paremaks saada. Mõned asjad, mida saame käsitleda, on kuidas saada järjepidevam vastuse formaat, et vastustega oleks hiljem lihtsam töötada. Samuti võime soovida lisada andmeid teistest allikatest, et meie rakendust veelgi rikastada.
+Oled eelnevates õppetundides juba üsna palju õppinud. Siiski saame veel edasi areneda. Mõningad asjad, mida saame parandada, on see, kuidas saada järjekindlam vastuse formaat, et vastusega oleks allapoole töötamine lihtsam. Samuti võime soovida lisada andmeid muude allikate kaudu, et meie rakendust veelgi rikastada.
 
-Ülalmainitud probleemid on need, mida see peatükk lahendada püüab.
+Ülalmainitud probleemid on need, millele see peatükk püüab lahendust pakkuda.
 
 ## Sissejuhatus
 
-See õppetund hõlmab:
+See õppetund käsitleb:
 
-- Selgitada, mis on funktsioonikutse ja selle kasutusjuhtumid.
-- Funktsioonikutse loomine Azure OpenAI abil.
-- Kuidas integreerida funktsioonikutse rakendusse.
+- Selgitada, mis on funktsioonikõne ja selle kasutusvõimalused.
+- Funktsioonikõne loomist Azure OpenAI abil.
+- Kuidas integreerida funktsioonikõne rakendusse.
 
 ## Õpieesmärgid
 
 Selle õppetunni lõpuks oskad:
 
-- Selgitada funktsioonikutsede kasutamise eesmärki.
-- Seada üles funktsioonikutse Azure OpenAI Teenuse abil.
-- Kujundada tõhusaid funktsioonikutseid oma rakenduse kasutusjuhtumi jaoks.
+- Selgitada, miks kasutada funktsioonikõnesid.
+- Seadistada funktsioonikõne Azure OpenAI teenuse abil.
+- Kujundada tõhusaid funktsioonikõnesid oma rakenduse vajadustele vastavalt.
 
-## Stsenaarium: meie vestlusroboti täiustamine funktsioonidega
+## Stsenaarium: chatbot'i täiustamine funktsioonidega
 
-Selle õppetunni jaoks tahame ehitada funktsiooni meie haridusettevõttele, mis võimaldab kasutajatel vestlusroboti kaudu leida tehnilisi kursuseid. Soovitame kursusi, mis vastavad nende oskuste tasemele, praegusele ametikohale ja huvipakkuvale tehnoloogiale.
+Selle õppetunni jaoks soovime luua funktsiooni meie haridusettevõttele, mis võimaldab kasutajatel leida tehnilisi kursusi chatbot'i abil. Soovitame kursuseid, mis vastavad nende oskuste tasemele, hetkeametile ja huvipakkuvale tehnoloogiale.
 
-Selle stsenaariumi lõpuleviimiseks kasutame kombinatsiooni:
+Selle stsenaariumi lõpetamiseks kasutame kombinatsiooni:
 
-- `Azure OpenAI` kasutamist kasutajale vestluskogemuse loomiseks.
-- `Microsoft Learn Catalog API` kasutamist, et aidata kasutajatel leida kursuseid vastavalt nende päringule.
-- `Funktsioonikutsed` kasutamist, et võtta kasutaja päring ja saata see funktsioonile API-päringuks.
+- `Azure OpenAI` kasutamiseks kasutajakogemuse loomiseks vestluses.
+- `Microsoft Learn Catalog API` kasutamiseks kasutajate kursuste leidmiseks nende päringu põhjal.
+- `Function Calling` kasutamiseks kasutaja päringu saatmiseks funktsioonile API päringu tegemiseks.
 
-Alustamiseks vaatame, miks me üldse tahaksime funktsioonikutsed kasutusele võtta:
+Alustuseks vaatame, miks me üldse soovime kasutada funktsioonikõnesid:
 
-## Miks kasutada funktsioonikutsed
+## Miks funktsioonikõned
 
-Enne funktsioonikutsede kasutamist olid LLM-i vastused struktuurita ja ebajärjekindlad. Arendajad pidid kirjutama keerukat valideerimiskoodi, et igat vastuse varianti toime tulla. Kasutajad ei saanud näiteks vastust küsimusele "Milline on hetke ilm Stockholmis?". See tulenes sellest, et mudelid põhinesid treeningandmetel oma väljaõppe ajal.
+Enne funktsioonikõnede kasutusele võttu olid vastused LLM-ist struktureerimata ja ebajärjekindlad. Arendajad pidid kirjutama keerukat valideerimiskoodi, et käsitleda iga vastuse variatsiooni. Kasutajad ei saanud vastuseid sellistele küsimustele nagu "Mis on praegune ilm Stockholmis?". See tulenes sellest, et mudelid olid piiratud andmete treenimise ajaga.
 
-Funktsioonikutse on Azure OpenAI Teenuse funktsioon, mis aitab ületada järgmisi piiranguid:
+Funktsioonikõne on Azure OpenAI teenuse funktsioon, mis aitab ületada järgmiseid piiranguid:
 
-- **Järjepidev vastuse formaat**. Kui me saame vastuse formaati paremini kontrollida, on lihtsam vastust integreerida edasi teistesse süsteemidesse.
-- **Välised andmed**. Võimalus kasutada rakenduse muid andmeallikaid vestluses.
+- **Järjekindel vastuse formaat**. Kui suudame vastuse formaati paremini kontrollida, saame vastust hõlpsamalt teistesse süsteemidesse integreerida.
+- **Välised andmed**. Võimalus kasutada rakenduse teistest allikatest pärinevaid andmeid vestluses.
 
 ## Probleemi illustreerimine stsenaariumi kaudu
 
-> Soovitame kasutada kaasasolevat [notebooki](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst), kui soovid järgmist stsenaariumi ise töös näha. Võid ka lihtsalt lugeda, kuna püüame näidata probleemi, mida funktsioonid aitavad lahendada.
+> Soovitame kasutada [kaasasolevat märkmikku](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst), kui soovid allpooltoodud stsenaariumi läbi viia. Võid ka lihtsalt lugeda, kuna püüame illustreerida probleemi, mida funktsioonid aitavad lahendada.
 
-Vaatame näidet, mis näitab vastuse formaadi probleemi:
+Vaatame näidet, mis illustreerib vastuse formaadi probleemi:
 
-Oletame, et tahame luua andmebaasi õpilaste andmetest, et neile sobivaid kursuseid soovitada. Allpool on kaks õpilaste kirjeldust, mis andmete poolest on väga sarnased.
+Oletame, et soovime luua õpilaste andmebaasi, et neile sobivat kursust soovitada. Allpool on kaks õpilaste kirjeldust, mis sisaldavad väga sarnaseid andmeid.
 
 1. Loo ühendus meie Azure OpenAI ressursiga:
 
@@ -60,8 +60,8 @@ Oletame, et tahame luua andmebaasi õpilaste andmetest, et neile sobivaid kursus
    from dotenv import load_dotenv
    load_dotenv()
 
-   # Responses API teenindatakse Azure OpenAI (Microsoft Foundry) v1 lõpp-punktist
-   # , nii et suuname OpenAI kliendi aadressile <your-endpoint>/openai/v1/.
+   # The Responses API is served from the Azure OpenAI (Microsoft Foundry) v1
+   # endpoint, so we point the OpenAI client at <your-endpoint>/openai/v1/.
    endpoint = os.environ['AZURE_OPENAI_ENDPOINT']
    client = OpenAI(
    api_key=os.environ['AZURE_OPENAI_API_KEY'],
@@ -71,7 +71,7 @@ Oletame, et tahame luua andmebaasi õpilaste andmetest, et neile sobivaid kursus
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   Allpool on Python kood, mis seadistab meie ühenduse Azure OpenAI-ga. Kuna kasutame v1 lõpp-punkti, piisab `api_key` ja `base_url` määramisest (ei ole vaja `api_version`).
+   Allpool on Python kood, mis konfigureerib meie ühenduse Azure OpenAI-ga. Kuna kasutame v1 lõpp-punkti, peame määrama ainult `api_key` ja `base_url` (ei ole vaja `api_version`).
 
 1. Loome kaks õpilaste kirjeldust muutujatega `student_1_description` ja `student_2_description`.
 
@@ -81,9 +81,9 @@ Oletame, et tahame luua andmebaasi õpilaste andmetest, et neile sobivaid kursus
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   Tahame need kirjeldused saata LLM-ile, et see andmed parsiks. Neid andmeid saab hiljem rakenduses kasutada ja neid kas API-le saata või andmebaasis hoida.
+   Tahame saata need õpilaste kirjeldused LLM-ile, et andmeid parsida. Need andmed saab hiljem rakenduses kasutada ja saata API-le või talletada andmebaasis.
 
-1. Loome kaks identset prompti, milles juhendame LLM-i, millist infot me soovime:
+1. Loome kaks identselt prompti, kus juhendame LLM-i, millist infot soovime:
 
    ```python
    prompt1 = f'''
@@ -113,12 +113,12 @@ Oletame, et tahame luua andmebaasi õpilaste andmetest, et neile sobivaid kursus
    '''
    ```
 
-   Need promptid annavad LLM-ile juhise eraldada info ja tagastada see JSON formaadis.
+   Ülaltoodud promptid juhendavad LLM-i ekstraktima infot ja tagastama vastuse JSON-formaadis.
 
-1. Pärast promptide ja ühenduse seadistamist Azure OpenAI-ga, saadame need `client.responses.create` abil LLM-ile. Salvestame prompti muutujasse `input` ja määrame rolli `user`. See jäljendab kasutaja sõnumi kirjutamist vestlusrobotile.
+1. Pärast promptide ja Azure OpenAI ühenduse seadistamist saadame promptid LLM-ile, kasutades `client.responses.create`. Salvestame prompti muutujasse `input` ja määrame rolliks `user`. See matkib kasutaja sõnumi kirjutamist chatbot'i.
 
    ```python
-   # vastus esimesele küsimusele
+   # response from prompt one
    openai_response1 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt1}],
@@ -126,7 +126,7 @@ Oletame, et tahame luua andmebaasi õpilaste andmetest, et neile sobivaid kursus
    )
    openai_response1.output_text
 
-   # vastus teisele küsimusele
+   # response from prompt two
    openai_response2 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt2}],
@@ -135,12 +135,12 @@ Oletame, et tahame luua andmebaasi õpilaste andmetest, et neile sobivaid kursus
    openai_response2.output_text
    ```
 
-Nüüd saame saata mõlemad päringud LLM-ile ja vaadata saadud vastust, kutsudes seda näiteks `openai_response1.output_text`.
+Nüüd saame saata mõlemad päringud LLM-ile ja uurida vastust, leidmaks seda selliselt: `openai_response1.output_text`.
 
-1. Lõpuks saame vastuse konverteerida JSON formaati, kutsudes `json.loads`:
+1. Lõpuks saame konverteerida vastuse JSON-formaadiks, kutsudes `json.loads`:
 
    ```python
-   # Vastuse laadimine JSON-objektina
+   # Loading the response as a JSON object
    json_response1 = json.loads(openai_response1.output_text)
    json_response1
    ```
@@ -169,55 +169,55 @@ Nüüd saame saata mõlemad päringud LLM-ile ja vaadata saadud vastust, kutsude
    }
    ```
 
-   Kuigi promptid on samad ja kirjeldused sarnased, on `Grades` atribuudi väärtused vormindatud erinevalt, sest mõnikord on see kujul `3.7` ja teinekord `3.7 GPA`.
+   Kuigi promptid on samad ja kirjeldused sarnased, näeme `Grades` atribuudi väärtused vormindatuna erinevalt, kuna mõnikord saame näite formaadis `3.7` või `3.7 GPA`.
 
-   See tulemus tekib, sest LLM võtab sisendiks struktuurita teksti ja tagastab samuti struktuurita andmeid. Vajame struktureeritud vormingut, et täpselt teada, mida oodata andmete salvestamisel või kasutamisel.
+   See tulemus tuleneb sellest, et LLM võtab vastu struktureerimata andmeid kirjutatud prompti kujul ja tagastab samuti struktureerimata andmeid. Meil on vaja struktureeritud vormingut, et teada, mida oodata, kui seda andmet kasutame või talletame.
 
-Kuidas me siis vormindamisprobleemi lahendame? Funktsioonikutsede abil saame tagada, et saame vastuseks struktureeritud andmed. Funktsioonikutset kasutades LLM tegelikult funktsioone ei käivita ega kutsu. Selle asemel loome LLM-i jaoks struktuuri, mida ta peab oma vastustes järgima. Me kasutame neid struktureeritud vastuseid, et teada, millist funktsiooni meie rakendustes käivitada.
+Kuidas siis vormindamisprobleemi lahendada? Funktsioonikõnede abil saame tagada, et saame tagasi struktureeritud andmed. Funktsioonikõnede kasutamisel LLM tegelikult ei kutsu ega käivita ühtegi funktsiooni. Selle asemel loome struktuuri, mida LLM peaks oma vastuste puhul järgima. Seejärel kasutame neid struktureeritud vastuseid, et teada, millist funktsiooni oma rakenduses käivitada.
 
-![function flow](../../../translated_images/et/Function-Flow.083875364af4f4bb.webp)
+![funktsioonide voog](../../../translated_images/et/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-Saame seejärel võtta funktsioonilt saadud tulemuse ja saata selle tagasi LLM-ile. LLM vastab siis loomulikus keeles kasutaja päringule.
+Seejärel võime võtta funktsioonist tagastatu ja saata selle tagasi LLM-ile. LLM vastab siis loomulikus keeles, et vastata kasutaja päringule.
 
-## Funktsioonikutse kasutusjuhtumid
+## Funktsioonikõnede kasutusjuhtumid
 
-On palju erinevaid kasutusjuhte, kus funktsioonikutsed saavad teie rakendust täiustada, näiteks:
+Funktsioonikõned võivad parandada sinu rakendust mitmel viisil, näiteks:
 
-- **Väliste tööriistade kutsumine**. Vestlusrobotid on head kasutajate küsimustele vastamiseks. Funktsioonikutsede abil saavad vestlusrobotid kasutada kasutajate sõnumeid teatud ülesannete täitmiseks. Näiteks võib õpilane paluda robotil: "Saada minu juhendajale e-kiri, et vajan selle aine kohta rohkem abi". See võiks teha funktsioonikutse `send_email(to: string, body: string)`.
+- **Väliste tööriistade kutsumine**. Chatbotid on head kasutajate küsimustele vastuste andmisel. Funktsioonikõnede abil saavad chatbotid kasutada kasutaja sõnumeid teatud ülesannete täitmiseks. Näiteks võib õpilane paluda chatbot'il "Saada minu juhendajale e-kiri, et vajan selle teema kohta rohkem abi". See võib teha funktsioonikõne `send_email(to: string, body: string)`
 
-- **API või andmebaasi päringute loomine**. Kasutajad saavad looduskeeles esitatud päringu muuta vormindatud päringuks või API-päringuks. Näiteks õpetaja võib küsida: "Kes lõpetasid viimase töö", mis võiks kutsuda funktsiooni `get_completed(student_name: string, assignment: int, current_status: string)`.
+- **API või andmebaasi päringute loomine**. Kasutajad leiavad informatsiooni loomulikus keeles, mis konverteeritakse vormindatud päringuks või API päringuks. Näiteks võib õpetaja küsida "Kes lõpetasid viimase ülesande", mis kutsub välja funktsiooni nimega `get_completed(student_name: string, assignment: int, current_status: string)`
 
-- **Struktureeritud andmete loomine**. Kasutajad saavad tekstiploki või CSV ja kasutada LLM-i olulise info ekstraktimiseks. Näiteks võiks õpilane teisendada Wikipedia artikli rahulepingute kohta AI-mälukaartide loomiseks. Selleks saab kasutada funktsiooni `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`.
+- **Struktureeritud andmete loomine**. Kasutajad saavad võtta teksti või CSV ja kasutada LLM-i olulise info ekstraktimiseks. Näiteks võib õpilane konverteerida Wikipedia artikli rahulepingutest AI mälukaartide loomiseks. Seda saab teha, kasutades funktsiooni nimega `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
 
-## Oma esimese funktsioonikutse loomine
+## Esimese funktsioonikõne loomine
 
-Funktsioonikutse loomise protsess sisaldab 3 peamist sammu:
+Funktsioonikõne loomise protsess sisaldab 3 peamist sammu:
 
-1. **Kutsuda** vastuste API funktsioonide (tööriistade) nimekirja ja kasutaja sõnumiga.
-2. **Lugeda** mudeli vastust, et sooritada tegevus ehk käivitada funktsioon või API-kutse.
-3. **Teha** veel üks kutse vastuste API-le oma funktsiooni vastusega, et selle teabega koostada kasutajale vastus.
+1. **Kutsumine** Responses API-le koos nimekirjaga oma funktsioonidest (tööriistadest) ja kasutaja sõnumiga.
+2. **Lugemine** mudeli vastusest, et teha toiming – näiteks käivitada funktsioon või API päring.
+3. **Teine kutsumine** Responses API-le koos funktsioonist saadud vastusega, et seda infot kasutada kasutajale vastamiseks.
 
-![LLM Flow](../../../translated_images/et/LLM-Flow.3285ed8caf4796d7.webp)
+![LLM voog](../../../translated_images/et/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
-### 1. samm - sõnumite loomine
+### Samm 1 - sõnumite loomine
 
-Esimene samm on luua kasutaja sõnum. Seda saab dünaamiliselt määrata tekstisisendi väärtuse kaudu või määrata väärtuse siin. Kui see on sinu esimene kord töötada vastuste API-ga, tuleb määratleda sõnumi `role` ja `content`.
+Esimene samm on luua kasutajasõnum. Seda saab dünaamiliselt määrata teksti sisendist või määrata siin väärtuse. Kui see on sinu esimene kord Responses API-ga töötamisel, peame määratlema sõnumi `role` ja `content`.
 
-`role` võib olla `system` (reeglite loomine), `assistant` (mudel) või `user` (lõppkasutaja). Funktsioonikutsete puhul määrame selle `user`-ks ja anname näite küsimusest.
+`role` võib olla kas `system` (reeglite loomine), `assistant` (mudel) või `user` (lõppkasutaja). Funktsioonikõnede jaoks määrame selle väärtuseks `user` ja näidisena küsimuse.
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Erinevate rollide määramine annab LLM-ile selge arusaama, kas midagi ütleb süsteem või kasutaja, mis aitab luua vestlusajaloo, millele LLM saab tugineda.
+Erinevate rollide määramisega saab LLM selgemalt aru, kas süsteem ütleb midagi või kasutaja, mis aitab koostada vestluse ajalugu, millele LLM saab toetuda.
 
-### 2. samm - funktsioonide loomine
+### Samm 2 - funktsioonide loomine
 
-Järgmisena määratleme funktsiooni ja selle parameetrid. Kasutame siin vaid ühte funktsiooni nimega `search_courses`, aga võid luua mitu funktsiooni.
+Järgmine samm on defineerida funktsioon ja selle parameetrid. Kasutame siin ainult ühte funktsiooni nimega `search_courses`, aga võid luua mitu funktsiooni.
 
-> **Oluline**: funktsioonid lisatakse süsteemisõnumisse LLM-ile ning need hitavad sinu saadaolevate tokenite hulka.
+> **Oluline** : Funktsioonid on kaasatud LLM-ile edastatud süsteemseteadetesse ja neid loetakse kaasatud tokenite hulka.
 
-Allpool loome funktsioonide massiivi. Iga element on tööriist, vormindatud vastuste API formaadis, millel on omadused `type`, `name`, `description` ja `parameters`:
+Allpool loome funktsioonid Response API formaadis massiivina. Igal üksusel on omadused `type`, `name`, `description` ja `parameters`:
 
 ```python
 functions = [
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-Kirjeldame allpool iga funktsiooni osa üksikasjalikumalt:
+Kirjeldame iga funktsiooninäidise üksikasju allpool:
 
-- `name` - Funktsiooni nimi, mida tahame kutsuda.
-- `description` - Selgitus, kuidas funktsioon töötab. On oluline olla konkreetne ja selge.
-- `parameters` - Väärtuste ja vormingu nimekiri, mida mudel peaks vastuseks genereerima. Parameetrite massiiv koosneb elementidest, millel on järgmised omadused:
-  1.  `type` - Andmetüüp, millesse omadused talletatakse.
-  1.  `properties` - Spetsiifiliste väärtuste nimekiri, mida mudel vastuses kasutab.
-      1. `name` - Võti on konkreetse omaduse nimi, mida mudel kasutab oma vormindatud vastuses, näiteks `product`.
+- `name` - Funktsiooni nimi, mida soovime kutsuda.
+- `description` - Kirjeldus funktsiooni toimimisest. Siin on oluline olla konkreetne ja selge.
+- `parameters` - Loend väärtustest ja formaadist, mida mudel peaks vastuses kasutama. Parameetrite massiiv koosneb üksustest, millel on järgmised omadused:
+  1.  `type` - Andmetüüp, milles omadused talletatakse.
+  1.  `properties` - Konkreetsete väärtuste loend, mida mudel kasutab oma vastustes.
+      1. `name` - Võti on omaduse nimi, mida mudel kasutab vormindatud vastuses, näiteks `product`.
       1. `type` - Selle omaduse andmetüüp, näiteks `string`.
       1. `description` - Konkreetse omaduse kirjeldus.
 
-Lisaks on olemas valikuline omadus `required` - vajalik parameeter, et funktsioonikutse õnnestuks.
+On olemas ka valikuline omadus `required` - mis tähendab, et see atribuut on vajalik funktsioonikõne lõpetamiseks.
 
-### 3. samm - funktsioonikutse tegemine
+### Samm 3 - funktsioonikõne tegemine
 
-Pärast funktsiooni määratlemist tuleb see lisada päringusse vastuste API-le, lisades `tools` atribuudi. Selles näites `tools=functions`.
+Pärast funktsiooni määratlemist peame selle lisama kutsele Responses API-le. Teeme seda lisades `tools` päringusse. Antud juhul `tools=functions`.
 
-Võimalik on ka määrata `tool_choice` väärtuseks `auto`. See tähendab, et LLM otsustab, millist funktsiooni kutsuda, mitte me ise ei määra.
+Samuti saab määrata `tool_choice` väärtuseks `auto`. See tähendab, et laseme LLM-il otsustada, millist funktsiooni kutsuda, lähtudes kasutajasõnumist, mitte määrame selle ise.
 
-Allpool on koodinäide, kus kutsume `client.responses.create`, märgi, et oleme seadnud `tools=functions` ja `tool_choice="auto"`, andes LLM-ile valiku, millal kutseid teha:
+Allpool on kood, kus kutsume `client.responses.create`, märkides, kuidas määrame `tools=functions` ja `tool_choice="auto"`, andes LLM-ile võimaluse valida, millal meie pakutud funktsioone kutsuda:
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-Tagastatavas vastuses on nüüd `function_call` element `response.output` sees, mis näeb välja nii:
+Tagastatud vastus sisaldab nüüd `function_call` üksust `response.output`, mis näeb välja järgmiselt:
 
 ```json
 {
@@ -291,34 +291,34 @@ Tagastatavas vastuses on nüüd `function_call` element `response.output` sees, 
 }
 ```
 
-Näeme, kuidas funktsioon `search_courses` kutsuti ja milliste argumentidega, mis on loetletud JSON vastuse `arguments` omaduses.
+Siin näeme, kuidas funktsioon `search_courses` kutsuti välja ning milliste argumentidega, mis on kirjas `arguments` atribuudis JSON vastuses.
 
-Järeldus on, et LLM suutis andmed sobitada funktsiooni argumentidega, kuna ta ekstraktis need `input` parameetrile vastava väärtuse seest Responses API kutses. Allpool on meeldetuletus `messages` väärtusest:
+Järeldus on, et LLM suutis leida andmed funktsiooni argumentide täitmiseks, kuna ekstraktis need väärtusest, mis anti `input` parameetrile Responses API kutsel. Allpool on meeldetuletus `messages` väärtusest:
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Nagu näha, ekstraktiti `student`, `Azure` ja `beginner` `messages` seest ja määrati sisendiks funktsioonile. Funktsioonide kasutamine sellel viisil on suurepärane viis info saamiseks promptist, aga ka LLM struktuuri andmiseks ja taaskasutatava funktsionaalsuse loomiseks.
+Nagu näed, ekstraktiti `student`, `Azure` ja `beginner` muutujast `messages` ning määrati sisendiks funktsioonile. Funktsioonide kasutamine selle viisi abil on suurepärane info ekstraheerimiseks promptist, aga ka struktuuri pakkumiseks LLM-ile ning korduvkasutatava funktsionaalsuse loomiseks.
 
 Järgmiseks vaatame, kuidas seda oma rakenduses kasutada.
 
-## Funktsioonikutsete integreerimine rakendusse
+## Funktsioonikõnede integreerimine rakendusse
 
 Pärast LLM-ilt vormindatud vastuse testimist saame selle nüüd rakendusse integreerida.
 
-### Voogude haldamine
+### Voo juhtimine
 
-Selle rakendusse integreerimiseks järgime järgmisi samme:
+Et seda rakendusse integreerida, võtame järgmised sammud:
 
-1. Kõigepealt teeme OpenAI teenusele päringu ja ekstraheerime vastusest `output` osa, mis sisaldab funktsioonikutsed.
+1. Kõigepealt teeme päringu OpenAI teenustele ja ekstraheerime funktsioonikõne üksused vastusest `output`.
 
    ```python
    response_items = response.output
    tool_calls = [item for item in response_items if item.type == "function_call"]
    ```
 
-1. Nüüd määratleme funktsiooni, mis kutsub Microsoft Learn API-t ja hangib kursuste nimekirja:
+1. Definimeerime funktsiooni, mis kutsub Microsoft Learn API välja, et saada kursuste nimekiri:
 
    ```python
    import requests
@@ -340,21 +340,21 @@ Selle rakendusse integreerimiseks järgime järgmisi samme:
      return str(results)
    ```
 
-   Pööra tähelepanu, et nüüd loome tõelise Python funktsiooni, mis kaardistub `functions` muutuja funktsiooninimedele. Samuti teeme reaalseid väliseid API-kutseid vajalike andmete saamiseks, antud juhul Microsoft Learn API-le otsimiseks.
+   Märka, et nüüd loome tegeliku Python funktsiooni, mis vastab `functions` muutujas määratud funktsiooninimedele. Samuti teeme reaalseid väliseid API kutsusid, et saada vajaminevaid andmeid. Antud juhul teeme päringu Microsoft Learn API-le koolitusmodulite otsimiseks.
 
-No nii, meil on `functions` muutuja ja vastav Python funktsioon loodud, kuidas me LLM-ile ütleme, kuidas neid kaht omavahel seostada, et meie Python funktsioon käivitatakse?
+Ok, oleme loonud `functions` muutujad ja vastava Python funktsiooni, kuidas siis LLM-ile öelda, kuidas need kaks omavahel siduda, et meie Python funktsioon kutsutaks?
 
-1. Selleks, et teada, kas peame Python funktsiooni käivitama, vaatame LLM vastusest, kas seal on `function_call` element ja kutsume välja osutatud funktsiooni. Allpool näide, kuidas seda kontrolli teha:
+1. Paistab, et funktsiooni tuleb kutsuda, kui LLM vastuses on `function_call` üksus, mida kontrollime ja kutsume viidatud funktsiooni. Allpool on näide, kuidas seda kontrolli teha:
 
    ```python
-   # Kontrolli, kas mudel soovib funktsiooni kutsuda
+   # Check if the model wants to call a function
    if tool_calls:
     for tool_call in tool_calls:
      print("Recommended Function call:")
      print(tool_call.name)
      print()
 
-     # Kutsu funktsiooni.
+     # Call the function.
      function_name = tool_call.name
 
      available_functions = {
@@ -369,10 +369,10 @@ No nii, meil on `functions` muutuja ja vastav Python funktsioon loodud, kuidas m
      print(function_response)
      print(type(function_response))
 
-     # Lisa funktsiooni kõne ja selle tulemus vestlusse tagasi.
-     # Mudeli function_call element tuleb lisada enne selle väljundit.
-     messages.append(tool_call)  # abistaja function_call element
-     messages.append( # funktsiooni tulemus
+     # Add the function call and its result back to the conversation.
+     # The model's function_call item must be appended before its output.
+     messages.append(tool_call)  # the assistant's function_call item
+     messages.append( # the function result
          {
              "type": "function_call_output",
              "call_id": tool_call.call_id,
@@ -381,7 +381,7 @@ No nii, meil on `functions` muutuja ja vastav Python funktsioon loodud, kuidas m
      )
    ```
 
-   Need kolm rida tagavad, et eraldame funktsiooni nime, argumendid ja teeme funktsioonikutse:
+   Need kolm rida tagavad, et ekstraheerime funktsiooni nime, argumendid ja teeme funktsioonikõne:
 
    ```python
    function_to_call = available_functions[function_name]
@@ -390,7 +390,7 @@ No nii, meil on `functions` muutuja ja vastav Python funktsioon loodud, kuidas m
    function_response = function_to_call(**function_args)
    ```
 
-   Allpool on selle koodi jooksutamise väljund:
+   Allpool on väljund, mis tekib meie koodi käivitamisel:
 
    **Väljund**
 
@@ -411,7 +411,7 @@ No nii, meil on `functions` muutuja ja vastav Python funktsioon loodud, kuidas m
    <class 'str'>
    ```
 
-1. Nüüd saadame uuendatud sõnumi `messages` edasi LLM-ile, et saada loomulikus keeles vastus, mitte API JSON vormingus.
+1. Nüüd saadame uuendatud sõnumi, `messages` LLM-ile, et saada vastuseks loomulikus keeles vastus, mitte API JSON vormingus.
 
    ```python
    print("Messages in next request:")
@@ -423,9 +423,8 @@ No nii, meil on `functions` muutuja ja vastav Python funktsioon loodud, kuidas m
       model=deployment,
       tool_choice="auto",
       tools=functions,
-      temperature=0,
       store=False,
-         )  # saa mudelilt uus vastus, kus ta näeb funktsiooni vastust
+         )  # get a new response from the model where it can see the function response
 
 
    print(second_response.output_text)
@@ -445,22 +444,21 @@ No nii, meil on `functions` muutuja ja vastav Python funktsioon loodud, kuidas m
    You can click on the links to access the courses.
    ```
 
-## Kodune ülesanne
+## Ülesanne
 
-Et jätkata Azure OpenAI funktsioonikutsete õppimist, võid lisada:
+Azure OpenAI funktsioonikõnede õppimise jätkamiseks võid teha:
 
-- Funktsiooni rohkem parameetreid, mis aitaks õppuritel leida rohkem kursuseid.
+- Funktsiooni rohkem parameetreid, mis võivad aidata õppijatel leida rohkem kursusi.
+- Loo teine funktsioonikõne, mis võtab õppijalt rohkem teavet, näiteks nende emakeele
+- Loo veahaldus, kui funktsioonikõne ja/või API kõne ei tagasta sobivaid kursusi
 
-- Loo teine funktsioonikõne, mis võtab õppijalt vastu rohkem teavet, näiteks nende emakeele
-- Loo veahaldus juhuks, kui funktsiooni- ja/või API-kõne ei tagasta sobivaid kursusi
+Vihje: Järgi [Learn API viite dokumentatsiooni](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) lehte, et näha, kuidas ja kus see teave on saadaval.
 
-Vihje: Järgi [Learn API viitedokumentatsiooni](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) lehte, et näha, kuidas ja kus seda andmeid on saadaval.
+## Tubli töö! Jätka teekonda
 
-## Suurepärane töö! Jätka teekonda
+Pärast selle õppetüki lõpetamist vaata meie [Generatiivse tehisintellekti õppimiskogu](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et jätkata generatiivse tehisintellekti teadlikkuse tõstmist!
 
-Pärast selle õppetunni lõpetamist vaata meie [Generatiivse tehisintellekti õppimise kogu](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et jätkata oma generatiivse tehisintellekti teadmiste taseme tõstmist!
-
-Mine 12. õppetundi, kus vaatleme, kuidas [kujundada kasutajakogemust tehisintellekti rakendustele](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Mine õppetükki 12, kus vaatleme, kuidas [kujundada kasutajakogemust tehisintellekti rakendustele](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

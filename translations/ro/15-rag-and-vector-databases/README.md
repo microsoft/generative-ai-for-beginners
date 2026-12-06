@@ -1,90 +1,90 @@
-# Generarea Augmentată prin Recuperare (RAG) și Baze de Date Vectoriale
+# Generare augmentată prin recuperare (RAG) și baze de date vectoriale
 
-[![Generarea Augmentată prin Recuperare (RAG) și Baze de Date Vectoriale](../../../translated_images/ro/15-lesson-banner.ac49e59506175d4f.webp)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
+[![Generare augmentată prin recuperare (RAG) și baze de date vectoriale](../../../translated_images/ro/15-lesson-banner.ac49e59506175d4f.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
 
-În lecția despre aplicații de căutare, am învățat pe scurt cum să integrăm propriile date în Modele Mari de Limbaj (LLM). În această lecție, vom aprofunda conceptele fundamentării datelor în aplicația noastră LLM, mecanica procesului și metodele de stocare a datelor, incluzând atât embeddings cât și text.
+În lecția despre aplicațiile de căutare, am învățat pe scurt cum să integrăm propriile date în Modelele Mari de Limbaj (LLM-uri). În această lecție, vom aprofunda conceptele legate de fundamentarea datelor în aplicația ta LLM, mecanismele procesului și metodele de stocare a datelor, inclusiv atât embeddings, cât și text.
 
-> **Video În Curând**
+> **Video în curând**
 
 ## Introducere
 
 În această lecție vom acoperi următoarele:
 
-- O introducere în RAG, ce este și de ce este utilizat în AI (inteligența artificială).
+- O introducere în RAG, ce este și de ce este utilizat în AI (inteligență artificială).
 
 - Înțelegerea a ceea ce sunt bazele de date vectoriale și crearea uneia pentru aplicația noastră.
 
 - Un exemplu practic despre cum să integrăm RAG într-o aplicație.
 
-## Obiective de Învățare
+## Obiective de învățare
 
-După ce veți finaliza această lecție, veți putea:
+După finalizarea acestei lecții, vei putea:
 
 - Explica semnificația RAG în recuperarea și procesarea datelor.
 
-- Configura aplicația RAG și să fundamentați datele în LLM-ul vostru.
+- Configura o aplicație RAG și să fundamentezi un LLM cu datele tale
 
-- Integrarea eficientă a RAG și Bazelor de Date Vectoriale în Aplicații LLM.
+- Integra eficient RAG și bazele de date vectoriale în aplicații LLM.
 
-## Scenariul Nostru: îmbunătățirea LLM-urilor noastre cu propriile date
+## Scenariul nostru: îmbunătățirea LLM-urilor cu propriile noastre date
 
-Pentru această lecție, dorim să adăugăm propriile noastre notițe în startup-ul educațional, care permite chatbot-ului să obțină mai multe informații despre diferite subiecte. Folosind notițele pe care le avem, cursanții vor putea studia mai bine și înțelege diferitele teme, făcând mai ușoară revizuirea pentru examenele lor. Pentru a crea scenariul nostru, vom folosi:
+Pentru această lecție, dorim să adăugăm propriile noastre note în startup-ul educațional, ceea ce permite chatbot-ului să obțină mai multe informații despre diferitele subiecte. Folosind notele pe care le avem, cursanții vor putea studia mai bine și vor înțelege diferite subiecte, facilitând astfel revizuirea pentru examene. Pentru a crea scenariul nostru, vom folosi:
 
 - `Azure OpenAI:` LLM-ul pe care îl vom folosi pentru a crea chatbot-ul nostru
 
-- `Lecția AI pentru Începători despre Rețele Neuronale:` aceasta va fi baza de date pe care vom fundamenta LLM-ul nostru
+- `AI for beginners' lesson on Neural Networks`: acestea vor fi datele pe care vom fundamenta LLM-ul nostru
 
-- `Azure AI Search` și `Azure Cosmos DB:` baza de date vectorială pentru stocarea datelor și crearea unui index de căutare
+- `Azure AI Search` și `Azure Cosmos DB:` baza de date vectorială pentru a stoca datele noastre și pentru a crea un index de căutare
 
-Utilizatorii vor putea crea chestionare practice din notițele lor, carduri de revizuire și să le rezume în sinteze concise. Pentru a începe, să ne uităm la ce este RAG și cum funcționează:
+Utilizatorii vor putea crea teste practice și fișe de revizuire din notele lor și vor putea rezuma aceste note în prezentări concise. Pentru a începe, să vedem ce este RAG și cum funcționează:
 
-## Generarea Augmentată prin Recuperare (RAG)
+## Generare augmentată prin recuperare (RAG)
 
-Un chatbot alimentat de LLM procesează prompt-urile utilizatorului pentru a genera răspunsuri. Este conceput să fie interactiv și să interacționeze cu utilizatorii pe o gamă largă de subiecte. Totuși, răspunsurile sale sunt limitate la contextul oferit și la datele sale de bază de antrenament. De exemplu, limita de cunoștințe GPT-4 este septembrie 2021, ceea ce înseamnă că nu are cunoștințe despre evenimentele care au avut loc după această perioadă. În plus, datele utilizate pentru antrenarea LLM-urilor exclud informațiile confidențiale, cum ar fi notițele personale sau manualele produselor unei companii.
+Un chatbot alimentat de un LLM procesează mesajele utilizatorului pentru a genera răspunsuri. Este conceput să fie interactiv și să se angajeze cu utilizatorii pe o gamă largă de subiecte. Totuși, răspunsurile sale sunt limitate la contextul oferit și la datele de antrenament fundamentale. De exemplu, cunoașterea GPT-4 este limitată până în septembrie 2021, ceea ce înseamnă că nu are informații despre evenimentele care au avut loc după această perioadă. În plus, datele folosite pentru antrenarea LLM-urilor exclud informații confidențiale, precum notițe personale sau manualul unui produs al unei companii.
 
-### Cum funcționează RAG-urile (Generarea Augmentată prin Recuperare)
+### Cum funcționează RAG-urile (Generarea augmentată prin recuperare)
 
-![desen care arată cum funcționează RAG-urile](../../../translated_images/ro/how-rag-works.f5d0ff63942bd3a6.webp)
+![desen care arată cum funcționează RAG-urile](../../../translated_images/ro/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
 
-Să presupunem că doriți să implementați un chatbot care creează quiz-uri din notițele voastre, veți avea nevoie de o legătură către baza de cunoștințe. Aici intervine RAG. RAG-urile funcționează astfel:
+Să presupunem că dorești să lansezi un chatbot care creează teste din notele tale, vei avea nevoie de o conexiune la baza de cunoștințe. Aici intervine RAG-ul. RAG-urile funcționează astfel:
 
-- **Bază de cunoștințe:** Înainte de recuperare, aceste documente trebuie ingestate și preprocesate, tipic prin împărțirea documentelor mari în bucăți mai mici, transformarea lor în embeddings de text și stocarea lor într-o bază de date.
+- **Baza de cunoștințe:** Înainte de recuperare, aceste documente trebuie preluate și preprocesate, de obicei împărțind documentele mari în bucăți mai mici, transformându-le în embeddings textuale și stocându-le într-o bază de date.
 
 - **Interogarea utilizatorului:** utilizatorul pune o întrebare
 
-- **Recuperare:** Când utilizatorul pune o întrebare, modelul de embedding recuperează informații relevante din baza de cunoștințe pentru a oferi mai mult context care va fi inclus în prompt.
+- **Recuperarea:** Când un utilizator pune o întrebare, modelul de embedding recuperează informații relevante din baza noastră de cunoștințe pentru a oferi mai mult context care va fi integrat în prompt.
 
-- **Generare augmentată:** LLM-ul își îmbunătățește răspunsul pe baza datelor recuperate. Acest lucru permite ca răspunsul generat să nu fie bazat doar pe datele pre-antrenate, ci și pe informații relevante din contextul adăugat. Datele recuperate sunt folosite pentru a amplifica răspunsurile LLM-ului. Modelul apoi returnează un răspuns la întrebarea utilizatorului.
+- **Generare augmentată:** LLM-ul îmbunătățește răspunsul său bazându-se pe datele recuperate. Acest lucru permite răspunsului generat să nu fie bazat doar pe datele pre-antrenate, ci și pe informațiile relevante din contextul adăugat. Datele recuperate sunt folosite pentru a augmenta răspunsurile LLM-ului. LLM-ul returnează apoi un răspuns la întrebarea utilizatorului.
 
-![desen care arată arhitectura RAG](../../../translated_images/ro/encoder-decode.f2658c25d0eadee2.webp)
+![Diagramă care arată arhitectura RAG](../../../translated_images/ro/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-Arhitectura pentru RAG-uri este implementată folosind transformatoare care constau din două părți: un encoder și un decoder. De exemplu, când un utilizator pune o întrebare, textul de intrare este „encodat” în vectori care surprind semnificația cuvintelor iar acești vectori sunt „decodați” în indexul nostru de documente și generează text nou bazat pe interogarea utilizatorului. LLM-ul folosește un model encoder-decoder pentru a genera ieșirea.
+RAG combină un sistem de recuperare cu un generator: interogarea este convertită într-un vector, potrivită cu indexul documentelor pentru a găsi bucăți relevante de text, iar acele bucăți sunt furnizate ca context unui LLM, care generează răspunsul. Recuperatorul și generatorul pot utiliza modele diferite; RAG nu necesită un transformator encoder-decoder.
 
-Două abordări pentru implementarea RAG conform lucrării propuse: [Retrieval-Augmented Generation for Knowledge intensive NLP Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) sunt:
+Două abordări atunci când se implementează RAG conform lucrării propuse: [Retrieval-Augmented Generation for Knowledge intensive NLP (software de procesare a limbajului natural) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) sunt:
 
-- **_RAG-Sequence_** folosind documentele recuperate pentru a prezice cel mai bun răspuns posibil la o interogare a utilizatorului
+- **_RAG-Sequence_** folosind documentele recuperate pentru a prezice cel mai bun răspuns posibil la o întrebare a utilizatorului
 
-- **RAG-Token** folosind documente pentru a genera următorul token, apoi le recuperează pentru a răspunde la întrebarea utilizatorului
+- **RAG-Token** folosind documentele pentru a genera următorul token, apoi le recuperează pentru a răspunde întrebării utilizatorului
 
-### De ce să folosiți RAG-uri? 
+### De ce ai folosi RAG-uri? 
 
-- **Bogăția informațională:** asigură răspunsuri text actualizate și relevante. Astfel, îmbunătățește performanța în sarcini specifice domeniului prin accesarea bazei de cunoștințe interne.
+- **Bogăția informației:** asigură că răspunsurile textuale sunt actualizate și curente. Astfel, îmbunătățește performanța la sarcini specifice domeniului prin accesarea bazei de cunoștințe interne.
 
-- Reduce fabricarea informațiilor utilizând **date verificabile** din baza de cunoștințe pentru a oferi context întrebărilor utilizatorului.
+- Reduce fabricarea informațiilor utilizând **date verificabile** din baza de cunoștințe pentru a oferi context întrebărilor utilizatorilor.
 
-- Este **cost-eficient** întrucât este mai economic comparativ cu ajustarea fină a unui LLM
+- Este **rentabil** deoarece sunt mai economice comparativ cu ajustarea fină a unui LLM
 
 ## Crearea unei baze de cunoștințe
 
 Aplicația noastră se bazează pe datele noastre personale, adică lecția despre Rețele Neuronale din curriculumul AI pentru Începători.
 
-### Baze de Date Vectoriale
+### Baze de date vectoriale
 
-O bază de date vectorială, spre deosebire de bazele de date tradiționale, este o bază de date specializată concepută pentru a stoca, gestiona și căuta vectori încorporați. Aceasta stochează reprezentări numerice ale documentelor. Descompunerea datelor în embeddings numerice facilitează sistemului nostru AI înțelegerea și procesarea datelor.
+O bază de date vectorială, spre deosebire de bazele de date tradiționale, este o bază specializată concepută pentru a stoca, gestiona și căuta vectori încorporați. Aceasta stochează reprezentări numerice ale documentelor. Descompunerea datelor în embedding-uri numerice face mai ușoară înțelegerea și procesarea de către sistemul nostru AI.
 
-Stocăm embeddings-urile noastre în baze de date vectoriale deoarece LLM-urile au o limită a numărului de tokeni pe care îi pot primi ca intrare. Deoarece nu puteți trimite toate embeddings-urile unui LLM, va trebui să le împărțim în părți și când un utilizator pune o întrebare, embeddings-urile cele mai asemănătoare întrebării vor fi returnate împreună cu promptul. Împărțirea în bucăți reduce și costurile legate de numărul de tokeni trimiși unui LLM.
+Deoarece LLM-urile au o limită a numărului de token-uri de intrare, împărțim documentele în bucăți înainte de a le încorpora. Când un utilizator pune o întrebare, embedding-urile cele mai asemănătoare întrebării identifică fragmentele relevante de text, care sunt returnate împreună cu promptul. Împărțirea în bucăți reduce, de asemenea, numărul de token-uri transmise către LLM și prin urmare poate reduce costurile.
 
-Unele baze de date vectoriale populare includ Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant și DeepLake. Puteți crea un model Azure Cosmos DB folosind Azure CLI cu comanda următoare:
+Unele baze de date vectoriale populare includ Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant și DeepLake. Poți crea un model Azure Cosmos DB folosind Azure CLI cu următoarea comandă:
 
 ```bash
 az login
@@ -93,9 +93,9 @@ az cosmosdb create -n <cosmos-db-name> -r <resource-group-name>
 az cosmosdb list-keys -n <cosmos-db-name> -g <resource-group-name>
 ```
 
-### Din text către embeddings
+### De la text la embedding-uri
 
-Înainte de a stoca datele, trebuie să le convertim în embeddings vectoriale înainte de a fi stocate în bază de date. Dacă lucrați cu documente mari sau texte lungi, le puteți împărți în bucăți pe baza interogărilor pe care le așteptați. Împărțirea în bucăți poate fi realizată la nivel de propoziție sau la nivel de paragraf. Deoarece împărțirea derivă sensul din cuvintele din jur, puteți adăuga context suplimentar unei bucăți, de exemplu, prin adăugarea titlului documentului sau includerea unui text înainte sau după bucata respectivă. Puteți împărți datele astfel:
+Înainte să stocăm datele, trebuie să le convertim în embedding-uri vectoriale înainte de a fi stocate în baza de date. Dacă lucrezi cu documente mari sau texte lungi, le poți împărți în bucăți pe baza întrebărilor pe care le prevezi. Împărțirea poate fi făcută la nivel de propoziție sau la nivel de paragraf. Deoarece împărțirea derivă înțelesuri din cuvintele înconjurătoare, poți adăuga și alt context unei bucăți, de exemplu prin adăugarea titlului documentului sau includerea unui text înainte sau după bucata respectivă. Poți împărți datele astfel:
 
 ```python
 def split_text(text, max_length, min_length):
@@ -109,107 +109,102 @@ def split_text(text, max_length, min_length):
             chunks.append(' '.join(current_chunk))
             current_chunk = []
 
-    # Dacă ultimul fragment nu a atins lungimea minimă, adaugă-l oricum
+    # If the last chunk didn't reach the minimum length, add it anyway
     if current_chunk:
         chunks.append(' '.join(current_chunk))
 
     return chunks
 ```
 
-Odată împărțite, putem apoi să încorporăm textul folosind diferite modele de embedding. Unele modele pe care le puteți folosi includ: word2vec, ada-002 de la OpenAI, Azure Computer Vision și multe altele. Selectarea unui model depinde de limbile folosite, tipul de conținut codificat (text/imagine/audio), dimensiunea intrării pe care o poate codifica și lungimea ieșirii embedding.
+Odată împărțite, putem apoi să încorporăm textul folosind diferite modele de embedding. Unele modele pe care le poți folosi includ: word2vec, ada-002 de la OpenAI, Azure Computer Vision și multe altele. Alegerea unui model depinde de limbile pe care le folosești, de tipul de conținut codificat (text/imagine/audio), dimensiunea intrării pe care o poate codifica și lungimea output-ului embedding.
 
-Un exemplu de text încorporat folosind modelul OpenAI `text-embedding-ada-002` este:
-![o încorporare a cuvântului pisică](../../../translated_images/ro/cat.74cbd7946bc9ca38.webp)
+Un exemplu de text încorporat folosind modelul `text-embedding-ada-002` de la OpenAI este:
+![o încorporare a cuvântului cat](../../../translated_images/ro/cat.74cbd7946bc9ca38.webp?WT.mc_id=academic-105485-koreyst)
 
-## Recuperare și Căutare Vectorială
+## Recuperare și căutare vectorială
 
-Când un utilizator pune o întrebare, sistemul de recuperare o transformă într-un vector folosind encoder-ul de interogare, apoi caută prin indexul nostru de documente vectorii relevanți care sunt legați de intrare. După aceasta, convertește atât vectorul de intrare cât și vectorii documentelor în text și le trece prin LLM.
+Când un utilizator pune o întrebare, mecanismul de recuperare o transformă într-un vector folosind encoderul de interogare, apoi caută în indicele nostru de căutare documente pentru vectori relevanți în document care sunt legați de intrare. Odată făcut, convertește atât vectorul de intrare cât și vectorii documentelor în text și îl transmite LLM-ului.
 
 ### Recuperare
 
-Recuperarea are loc când sistemul încearcă să găsească rapid documentele din index care satisfac criteriile de căutare. Scopul sistemului de recuperare este să obțină documente care vor fi folosite pentru a oferi context și a fundamenta LLM-ul pe datele voastre.
+Recuperarea are loc când sistemul încearcă rapid să găsească documentele din indice care satisfac criteriile de căutare. Scopul mecanismului de recuperare este să obțină documente care vor fi folosite pentru a oferi context și a fundamenta răspunsul LLM pe datele tale.
 
-Există mai multe moduri de a efectua căutări în baza noastră de date, cum ar fi:
+Există mai multe moduri de a efectua căutarea în baza noastră de date, cum ar fi:
 
-- **Căutare după cuvinte cheie** - folosită pentru căutări textuale
+- **Căutare prin cuvinte cheie** - folosită pentru căutări textuale
 
-- **Căutare vectorială** - convertește documentele din text în reprezentări vectoriale folosind modele de embedding, permițând o **căutare semantică** bazată pe sensul cuvintelor. Recuperarea se face interogând documentele ale căror reprezentări vectoriale sunt cele mai apropiate de întrebarea utilizatorului.
+- **Căutare vectorială** - convertește documentele din text în reprezentări vectoriale folosind modele de embedding, permițând o **căutare semantică** folosind sensul cuvintelor. Recuperarea se face interogând documentele ale căror reprezentări vectoriale sunt cele mai apropiate de întrebarea utilizatorului.
 
-- **Hibridă** - o combinație între căutarea după cuvinte cheie și căutarea vectorială.
+- **Hibrid** - o combinație între căutarea prin cuvinte cheie și căutarea vectorială.
 
-O provocare la recuperare apare când nu există un răspuns similar la interogare în baza de date, sistemul va oferi atunci cea mai bună informație găsită, însă puteți folosi tactici precum setarea distanței maxime pentru relevanță sau folosirea căutării hibride care combină atât cuvintele cheie cât și căutarea vectorială. În această lecție vom folosi căutarea hibridă, o combinație de căutare vectorială și după cuvinte cheie. Vom stoca datele noastre într-un dataframe cu coloane ce conțin bucățile precum și embeddings-urile.
+O provocare la recuperare apare atunci când nu există un răspuns similar în baza de date, sistemul va returna atunci cea mai bună informație disponibilă, cu toate acestea, poți folosi tactici precum setarea unei distanțe maxime pentru relevanță sau folosirea căutării hibride care combină cuvintele cheie și căutarea vectorială. În această lecție vom folosi căutarea hibridă, o combinație a ambelor metode. Vom stoca datele noastre într-un dataframe cu coloane ce conțin fragmentele precum și embedding-urile.
 
-### Similaritate Vectorială
+### Similaritatea vectorială
 
-Sistemul de recuperare va căuta în baza de cunoștințe embeddings care sunt apropiate ca semnificație, cel mai apropiat vecin, deoarece sunt texte similare. În scenariu, când un utilizator pune o interogare, aceasta este mai întâi încorporată apoi se potrivește cu embeddings similare. Măsurătorile comune folosite pentru a determina cât de similare sunt vectorii sunt similaritatea cosinus, care se bazează pe unghiul dintre doi vectori.
+Mecanismul de recuperare va căuta în baza de cunoștințe embedding-uri care sunt apropiate—cei mai apropiați vecini—deoarece ele reprezintă texte similare. În acest scenariu, când utilizatorul trimite o interogare, aceasta este mai întâi încorporată și apoi potrivită cu embedding-uri similare. Măsura cea mai comună folosită pentru compararea similarității vectoriale este similaritatea cosinus, care se bazează pe unghiul dintre doi vectori.
 
-Putem măsura similitudinea și cu alte alternative, cum ar fi distanța euclidiană, care este linia dreaptă dintre capetele vectorilor, și produsul scalar care măsoară suma produselor elementelor corespunzătoare a doi vectori.
+Alte metrici pe care le putem folosi pentru măsurarea similarității includ distanța euclidiană, care este linia dreaptă dintre capetele vectorilor, și produsul scalar, care măsoară suma produselor elementelor corespunzătoare din doi vectori.
 
-### Index de căutare
+### Indexul de căutare
 
-Pentru a face recuperarea, trebuie să construim un index de căutare pentru baza noastră de cunoștințe înainte să efectuăm căutarea. Un index va stoca embeddings-urile noastre și poate recupera rapid bucățile cele mai similare chiar și într-o bază de date mare. Putem crea indexul local folosind:
+Când facem recuperare, trebuie să construim un index de căutare pentru baza noastră de cunoștințe înainte de a efectua căutarea. Un index va stoca embedding-urile și poate recupera rapid cele mai similare fragmente chiar și într-o bază de date mare. Putem crea indexul local folosind:
 
 ```python
 from sklearn.neighbors import NearestNeighbors
 
 embeddings = flattened_df['embeddings'].to_list()
 
-# Creează indexul de căutare
+# Create the search index
 nbrs = NearestNeighbors(n_neighbors=5, algorithm='ball_tree').fit(embeddings)
 
-# Pentru a interoga indexul, poți folosi metoda kneighbors
+# To query the index, you can use the kneighbors method
 distances, indices = nbrs.kneighbors(embeddings)
 ```
 
 ### Re-rangare
 
-După ce ați interogat baza de date, poate fi necesar să sortați rezultatele în ordinea relevanței. Un LLM de re-rangare utilizează Machine Learning pentru a îmbunătăți relevanța rezultatelor căutării prin ordonarea lor de la cel mai relevant. Folosind Azure AI Search, re-rangarea este făcută automat pentru dvs. folosind un re-ranker semantic. Un exemplu despre cum funcționează re-rangarea folosind cei mai apropiați vecini:
+Odată ce ai interogat baza de date, este posibil să fie nevoie să sortezi rezultatele de la cele mai relevante. Un LLM de rerangare utilizează Machine Learning pentru a îmbunătăți relevanța rezultatelor căutării ordonându-le de la cele mai relevante. Folosind Azure AI Search, re-rangarea se face automat pentru tine folosind un semantic reranker. Un exemplu al modului în care funcționează re-rangarea folosind cei mai apropiați vecini:
 
 ```python
-# Găsiți cele mai similare documente
+# Find the most similar documents
 distances, indices = nbrs.kneighbors([query_vector])
 
-index = []
-# Afișați cele mai similare documente
-for i in range(3):
-    index = indices[0][i]
-    for index in indices[0]:
-        print(flattened_df['chunks'].iloc[index])
-        print(flattened_df['path'].iloc[index])
-        print(flattened_df['distances'].iloc[index])
-    else:
-        print(f"Index {index} not found in DataFrame")
+# Print the three most similar documents with their distance to the question
+for distance, index in zip(distances[0][:3], indices[0][:3]):
+    print(flattened_df['chunks'].iloc[index])
+    print(flattened_df['path'].iloc[index])
+    print(distance)
 ```
 
 ## Punând totul cap la cap
 
-Ultimul pas este adăugarea LLM-ului nostru în mix pentru a putea obține răspunsuri fundamentate pe datele noastre. Putem implementa astfel:
+Ultimul pas este să adăugăm LLM-ul nostru pentru a putea obține răspunsuri fundamentate pe datele noastre. Putem implementa astfel:
 
 ```python
 user_input = "what is a perceptron?"
 
 def chatbot(user_input):
-    # Convertește întrebarea într-un vector de interogare
+    # Convert the question to a query vector
     query_vector = create_embeddings(user_input)
 
-    # Găsește cele mai similare documente
+    # Find the most similar documents
     distances, indices = nbrs.kneighbors([query_vector])
 
-    # adaugă documente la interogare pentru a oferi context
+    # add documents to query  to provide context
     history = []
     for index in indices[0]:
         history.append(flattened_df['chunks'].iloc[index])
 
-    # combină istoricul și inputul utilizatorului
+    # combine the history and the user input
     history.append(user_input)
 
-    # creează un obiect mesaj
+    # create a message object
     messages=[
         {"role": "system", "content": "You are an AI assistant that helps with AI questions."},
         {"role": "user", "content": "\n\n".join(history) }
     ]
 
-    # folosește API-ul Responses pentru a genera un răspuns
+    # use the Responses API to generate a response
     response = client.responses.create(
         model="gpt-5-mini",
         max_output_tokens=800,
@@ -224,45 +219,45 @@ chatbot(user_input)
 
 ## Evaluarea aplicației noastre
 
-### Metrice de evaluare
+### Metrici de evaluare
 
-- Calitatea răspunsurilor furnizate asigurându-se că sună natural, fluent și omenește
+- Calitatea răspunsurilor furnizate, asigurându-se că sună natural, fluent și asemănător omului
 
 - Fundamentarea datelor: evaluarea dacă răspunsul provine din documentele furnizate
 
-- Relevanța: evaluarea dacă răspunsul corespunde și este legat de întrebarea pusă
+- Relevanță: evaluarea dacă răspunsul se potrivește și este legat de întrebarea pusă
 
-- Fluența - dacă răspunsul are sens din punct de vedere gramatical
+- Fluență - dacă răspunsul are sens din punct de vedere gramatical
 
-## Cazuri de utilizare pentru RAG (Generarea Augmentată prin Recuperare) și baze de date vectoriale
+## Cazuri de utilizare pentru RAG (Generare augmentată cu recuperare) și baze de date vectoriale
 
-Există multe cazuri diferite în care apelurile funcțiilor pot îmbunătăți aplicația dvs. precum:
+Există multe cazuri diferite unde RAG poate îmbunătăți aplicația ta, cum ar fi:
 
-- Întrebări și răspunsuri: fundamentarea datelor companiei pe un chat care poate fi utilizat de angajați pentru a pune întrebări.
+- Întrebări și răspunsuri: fundamentarea datelor companiei tale către un chat care poate fi folosit de angajați pentru a pune întrebări.
 
-- Sisteme de recomandare: unde puteți crea un sistem care potrivește valorile cele mai similare, ex. filme, restaurante și multe altele.
+- Sisteme de recomandare: unde poți crea un sistem care potrivește cele mai similare valori, ex. filme, restaurante și multe altele.
 
-- Servicii chatbot: puteți stoca istoricul conversației și personaliza dialogul pe baza datelor utilizatorului.
+- Servicii chatbot: poți stoca istoricul conversațiilor și personaliza discuția pe baza datelor utilizatorului.
 
-- Căutarea imaginilor bazată pe embeddings vectoriale, utilă pentru recunoașterea imaginilor și detectarea anomaliilor.
+- Căutare de imagini bazată pe embedding-uri vectoriale, utilă în recunoașterea imaginilor și detectarea anomaliilor.
 
 ## Rezumat
 
-Am acoperit zonele fundamentale ale RAG, de la adăugarea datelor în aplicație, la interogarea utilizatorului și ieșire. Pentru a simplifica crearea RAG, puteți folosi framework-uri precum Semantic Kernel, Langchain sau Autogen.
+Această lecție a acoperit fundamentele RAG, de la adăugarea datelor în aplicația ta până la procesarea unei interogări și generarea unui răspuns. Framework-uri precum Semantic Kernel și LangChain pot ajuta la organizarea fluxurilor de recuperare. Dacă aplicația ta are nevoie de un agent care să aleagă când să recupereze informații sau să apeleze alte unelte, continuă cu [Lecția 17: Construirea agenților AI](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), care folosește Microsoft Agent Framework și Microsoft Foundry.
 
 ## Tema
 
-Pentru a continua învățarea Generării Augmentate prin Recuperare (RAG), puteți construi:
+Pentru a-ți continua învățarea despre Retrieval Augmented Generation (RAG) poți construi:
 
-- Creați o interfață front-end pentru aplicație folosind framework-ul preferat
+- Construiește un front-end pentru aplicație folosind framework-ul preferat
 
-- Utilizați un framework, fie LangChain fie Semantic Kernel, și recreați aplicația dvs.
+- Utilizează un framework, fie LangChain sau Semantic Kernel, și recreează aplicația ta.
 
 Felicitări pentru finalizarea lecției 👏.
 
-## Învățarea nu se oprește aici, continuați călătoria
+## Învățarea nu se oprește aici, continuă călătoria
 
-După finalizarea acestei lecții, consultați colecția noastră [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pentru a continua să vă dezvoltați cunoștințele despre Generative AI!
+După ce ai finalizat această lecție, verifică colecția noastră [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pentru a-ți continua dezvoltarea cunoștințelor despre Generative AI!
 
 ---
 

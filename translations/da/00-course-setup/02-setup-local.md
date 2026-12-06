@@ -6,15 +6,18 @@ Vælg den, der føles nemmest – begge fører til de samme lektioner.
 
 ## 1. Forudsætninger
 
-| Værktøj            | Version / Noter                                                                    |
-|--------------------|------------------------------------------------------------------------------------|
-| **Python**         | 3.10 + (hent det fra <https://python.org>)                                         |
-| **Git**            | Seneste (følger med Xcode / Git til Windows / Linux pakkeadministrator)            |
-| **VS Code**        | Valgfrit men anbefalet <https://code.visualstudio.com>                             |
-| **Docker Desktop** | *Kun* til Option B. Gratis installation: <https://docs.docker.com/desktop/>       |
+| Værktøj           | Version / Bemærkninger                                                               |
+|--------------------|--------------------------------------------------------------------------------------|
+| **Python**         | 3.10 + (hent det fra <https://python.org>)                                            |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) til TypeScript-eksemplerne i lektion 6-9 og 11 |
+| **Git**            | Seneste (følger med Xcode / Git for Windows / Linux-pakkehåndtering)                  |
+| **VS Code**        | Valgfrit, men anbefalet <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *Kun* til valgmulighed B. Gratis installation: <https://docs.docker.com/desktop/>                |
 
 > 💡 **Tip** – Verificer værktøjer i en terminal:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
+
+For TypeScript-eksemplerne skal du kontrollere `node --version`, før du installerer afhængighederne. Kør `npm ci`, `npm run build` og `npm start` i hver eksempelmappe. Behold den medfølgende TypeScript 5-kompilator: Eksemplerne bruger `ts-node`, som kræver en compiler-API, der ikke findes i TypeScript 7.
 
 ## 2. Option A – Native Python (hurtigst)
 
@@ -141,15 +144,15 @@ Når du tilgår URL'en, skulle du kunne se kursusoversigten og navigere til enhv
 Det er vigtigt at holde dine API-nøgler sikre, når du bygger enhver form for applikation. Vi anbefaler ikke at gemme API-nøgler direkte i din kode. At tilføje disse detaljer i et offentligt repository kan føre til sikkerhedsproblemer og endda uønskede omkostninger, hvis de misbruges af en ondsindet aktør.
 Her er en trin-for-trin guide til at oprette en `.env` fil til Python og tilføje dine Microsoft Foundry Models legitimationsoplysninger:
 
-> **Bemærk:** GitHub Models (og dets `GITHUB_TOKEN` variabel) udfases ved udgangen af juli 2026. Denne guide bruger i stedet [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). Foretrækker du at arbejde helt offline? Se [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Bemærk:** Denne vejledning bruger [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [Lektion 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) kræver Python 3.11+ og bruger Microsoft Entra ID-godkendelse i stedet for model-API-nøgler; følg vejledningens lokale opsætning. Foretrækker du at arbejde helt offline? Se [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **Naviger til dit projektmappe**: Åbn din terminal eller kommandoprompt og naviger til projektets rodkatalog, hvor du vil oprette `.env` filen.
+1. **Naviger til din projektmappe**: Åbn din terminal eller kommandoprompt, og naviger til projektets rodmappe, hvor du vil oprette filen `.env`.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **Opret `.env` filen**: Brug din foretrukne teksteditor til at oprette en ny fil med navnet `.env`. Hvis du bruger kommandolinjen, kan du bruge `touch` (på Unix-baserede systemer) eller `echo` (på Windows):
+2. **Opret filen `.env`**: Brug din foretrukne teksteditor til at oprette en ny fil med navnet `.env`. Hvis du bruger kommandolinjen, kan du bruge `touch` (på Unix-baserede systemer) eller `echo` (på Windows):
 
    Unix-baserede systemer:
 
@@ -163,31 +166,31 @@ Her er en trin-for-trin guide til at oprette en `.env` fil til Python og tilføj
    echo . > .env
    ```
 
-3. **Rediger `.env` filen**: Åbn `.env` filen i en teksteditor (fx VS Code, Notepad++ eller anden editor). Tilføj følgende linjer til filen, og erstat pladsholderne med dine faktiske Microsoft Foundry projekt endepunkt og API-nøgle:
+3. **Rediger filen `.env`**: Åbn filen `.env` i en teksteditor (f.eks. VS Code, Notepad++ eller en anden editor). Tilføj følgende linjer i filen, og erstat pladsholderne med dit faktiske Microsoft Foundry-projekts slutpunkt og API-nøgle:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Gem filen**: Gem ændringerne og luk teksteditoren.
+4. **Gem filen**: Gem ændringerne, og luk teksteditoren.
 
-5. **Installer `python-dotenv`**: Hvis du ikke allerede har det, skal du installere `python-dotenv` pakken for at kunne indlæse miljøvariabler fra `.env` filen i din Python-applikation. Du kan installere den med `pip`:
+5. **Installer `python-dotenv`**: Hvis du ikke allerede har gjort det, skal du installere pakken `python-dotenv` for at indlæse miljøvariabler fra filen `.env` i din Python-applikation. Du kan installere den ved hjælp af `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Indlæs miljøvariabler i dit Python-script**: Brug `python-dotenv` pakken i dit Python-script til at indlæse miljøvariablerne fra `.env` filen:
+6. **Indlæs miljøvariabler i dit Python-script**: Brug pakken `python-dotenv` i dit Python-script til at indlæse miljøvariablerne fra filen `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Indlæs miljøvariabler fra .env-fil
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Adgang til Microsoft Foundry Models variabler
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
@@ -196,16 +199,16 @@ Her er en trin-for-trin guide til at oprette en `.env` fil til Python og tilføj
 
 Det var det! Du har nu oprettet en `.env` fil, tilføjet dine Microsoft Foundry Models legitimationsoplysninger og indlæst dem i din Python-applikation.
 
-🔐 Skriv aldrig `.env` i git – det er allerede inkluderet i `.gitignore`.
-De komplette udbyderinstruktioner findes i [`providers.md`](03-providers.md).
+🔐 Commit aldrig .env—den er allerede i .gitignore.
+De fulde instruktioner til udbydere findes i [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. Hvad nu?
 
-| Jeg vil…            | Gå til…                                                                 |
-|---------------------|-----------------------------------------------------------------------|
-| Starte Lektion 1    | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)   |
-| Sætte en LLM Udbyder op | [`providers.md`](03-providers.md)                                   |
-| Møde andre kursister | [Deltag i vores Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Jeg vil…          | Gå til…                                                                  |
+|---------------------|-------------------------------------------------------------------------|
+| Start lektion 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Opsæt en LLM-udbyder | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| Mød andre kursister | [Slut dig til vores Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## 5. Fejlfinding
 

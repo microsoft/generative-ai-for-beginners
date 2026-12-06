@@ -6,15 +6,18 @@ Escoge el que te resulte más fácil; ambos llevan a las mismas lecciones.
 
 ## 1.  Requisitos previos
 
-| Herramienta        | Versión / Notas                                                                    |
-|--------------------|-----------------------------------------------------------------------------------|
-| **Python**         | 3.10 + (descárgalo de <https://python.org>)                                       |
-| **Git**            | Última versión (viene con Xcode / Git para Windows / gestor de paquetes en Linux) |
-| **VS Code**        | Opcional pero recomendado <https://code.visualstudio.com>                         |
-| **Docker Desktop** | *Solo* para la Opción B. Instalación gratuita: <https://docs.docker.com/desktop/> |
+| Herramienta        | Versión / Notas                                                                     |
+|--------------------|-------------------------------------------------------------------------------------|
+| **Python**         | 3.10 + (descárgalo desde <https://python.org>)                                    |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) para los ejemplos de TypeScript en las lecciones 6-9 y 11 |
+| **Git**            | Última versión (viene con Xcode / Git para Windows / gestor de paquetes de Linux)    |
+| **VS Code**        | Opcional pero recomendado <https://code.visualstudio.com>                                    |
+| **Docker Desktop** | *Solo* para la Opción B. Instalación gratuita: <https://docs.docker.com/desktop/>               |
 
 > 💡 **Consejo** – Verifica las herramientas en una terminal:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
+
+Para los ejemplos de TypeScript, consulte `node --version` antes de instalar las dependencias. En cada directorio de ejemplo, ejecute `npm ci`, `npm run build` y `npm start`. Mantenga el compilador TypeScript 5 incluido: los ejemplos usan `ts-node`, que necesita una API de compilador que TypeScript 7 no proporciona.
 
 ## 2.  Opción A – Python nativo (la más rápida)
 
@@ -141,17 +144,17 @@ Una vez que accedas a la URL, deberías ver el índice del curso y poder navegar
 Mantener tus llaves API seguras es importante al construir cualquier tipo de aplicación. Recomendamos no almacenar llaves API directamente en tu código. Publicarlas en un repositorio público podría causar problemas de seguridad e incluso costos indeseados si un actor malintencionado las utiliza.
 Aquí hay una guía paso a paso para crear un archivo `.env` para Python y agregar tus credenciales de Microsoft Foundry Models:
 
-> **Nota:** Los Modelos de GitHub (y su variable `GITHUB_TOKEN`) se retirarán a finales de julio de 2026. Esta guía usa [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) en su lugar. ¿Prefieres trabajar completamente offline? Mira [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Nota:** Esta guía utiliza [Modelos Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [La Lección 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) requiere Python 3.11+ y utiliza la autenticación Microsoft Entra ID en lugar de claves API de modelos; sigue la configuración local de la lección. ¿Prefieres trabajar completamente sin conexión? Consulta [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **Navega a tu directorio de proyecto**: Abre tu terminal o línea de comandos y navega al directorio raíz de tu proyecto donde quieres crear el archivo `.env`.
+1. **Navega a tu Directorio del Proyecto**: Abre tu terminal o línea de comandos y navega al directorio raíz de tu proyecto donde quieres crear el archivo `.env`.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **Crea el archivo `.env`**: Usa tu editor de texto preferido para crear un nuevo archivo llamado `.env`. Si usas la línea de comandos, puedes usar `touch` (en sistemas Unix) o `echo` (en Windows):
+2. **Crea el Archivo `.env`**: Usa tu editor de texto preferido para crear un archivo nuevo llamado `.env`. Si usas la línea de comandos, puedes usar `touch` (en sistemas Unix) o `echo` (en Windows):
 
-   Sistemas basados en Unix:
+   Sistemas Unix:
 
    ```bash
    touch .env
@@ -163,31 +166,31 @@ Aquí hay una guía paso a paso para crear un archivo `.env` para Python y agreg
    echo . > .env
    ```
 
-3. **Edita el archivo `.env`**: Abre el archivo `.env` en un editor de texto (ej., VS Code, Notepad++ u otro editor). Añade las siguientes líneas, reemplazando los marcadores con tu punto de enlace y llave API reales de Microsoft Foundry:
+3. **Edita el Archivo `.env`**: Abre el archivo `.env` en un editor de texto (por ejemplo, VS Code, Notepad++ o cualquier otro editor). Agrega las siguientes líneas al archivo, reemplazando los marcadores con tu punto de acceso real del proyecto Microsoft Foundry y tu clave API:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Guarda el archivo**: Guarda los cambios y cierra el editor de texto.
+4. **Guarda el Archivo**: Guarda los cambios y cierra el editor de texto.
 
-5. **Instala `python-dotenv`**: Si aún no lo has hecho, necesitarás instalar el paquete `python-dotenv` para cargar las variables de entorno desde el archivo `.env` en tu aplicación Python. Puedes instalarlo usando `pip`:
+5. **Instala `python-dotenv`**: Si aún no lo has hecho, necesitarás instalar el paquete `python-dotenv` para cargar variables de entorno desde el archivo `.env` en tu aplicación Python. Puedes instalarlo usando `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Carga las variables de entorno en tu script Python**: En tu script Python, usa el paquete `python-dotenv` para cargar las variables de entorno desde el archivo `.env`:
+6. **Carga Variables de Entorno en tu Script de Python**: En tu script Python, usa el paquete `python-dotenv` para cargar las variables de entorno desde el archivo `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Cargar variables de entorno desde el archivo .env
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Acceder a las variables de Microsoft Foundry Models
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
@@ -196,16 +199,16 @@ Aquí hay una guía paso a paso para crear un archivo `.env` para Python y agreg
 
 ¡Eso es todo! Has creado correctamente un archivo `.env`, agregado tus credenciales de Microsoft Foundry Models y cargado esas variables en tu aplicación Python.
 
-🔐 Nunca comites .env—ya está en .gitignore.
-Las instrucciones completas del proveedor están en [`providers.md`](03-providers.md).
+🔐 Nunca cometas .env—ya está en .gitignore.
+Las instrucciones completas del proveedor están en [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. ¿Qué sigue?
 
-| Quiero…            | Ir a…                                                                 |
-|---------------------|---------------------------------------------------------------------|
-| Empezar la Lección 1 | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md) |
-| Configurar un proveedor LLM | [`providers.md`](03-providers.md)                                 |
-| Conocer a otros estudiantes | [Únete a nuestro Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Quiero…            | Ir a…                                                                   |
+|---------------------|-------------------------------------------------------------------------|
+| Comenzar la Lección 1 | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Configurar un Proveedor LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| Conocer a otros aprendices | [Únete a nuestro Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## 5. Solución de problemas
 

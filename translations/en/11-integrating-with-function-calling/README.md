@@ -1,6 +1,6 @@
 # Integrating with function calling
 
-[![Integrating with function calling](../../../translated_images/en/11-lesson-banner.d78860d3e1f041e2.webp)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
+[![Integrating with function calling](../../../translated_images/en/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
 You've learned a fair bit so far in the previous lessons. However, we can improve further. Some things we can address are how we can get a more consistent response format to make it easier to work with the response downstream. Also, we might want to add data from other sources to further enrich our application.
 
@@ -173,9 +173,9 @@ Now we can send both requests to the LLM and examine the response we receive by 
 
    This result is because the LLM takes unstructured data in the form of the written prompt and returns also unstructured data. We need to have a structured format so that we know what to expect when storing or using this data
 
-So how do we solve the formatting problem then? By using functional calling, we can make sure that we receive structured data back. When using function calling, the LLM does not actually call or run any functions. Instead, we create a structure for the LLM to follow for its responses. We then use those structured responses to know what function to run in our applications.
+So how do we solve the formatting problem then? By using function calling, we can make sure that we receive structured data back. When using function calling, the LLM does not actually call or run any functions. Instead, we create a structure for the LLM to follow for its responses. We then use those structured responses to know what function to run in our applications.
 
-![function flow](../../../translated_images/en/Function-Flow.083875364af4f4bb.webp)
+![function flow](../../../translated_images/en/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
 We can then take what is returned from the function and send this back to the LLM. The LLM will then respond using natural language to answer the user's query.
 
@@ -197,7 +197,7 @@ The process of creating a function call includes 3 main steps:
 2. **Reading** the model's response to perform an action i.e. execute a function or API Call.
 3. **Making** another call to the Responses API with the response from your function to use that information to create a response to the user.
 
-![LLM Flow](../../../translated_images/en/LLM-Flow.3285ed8caf4796d7.webp)
+![LLM Flow](../../../translated_images/en/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Step 1 - creating messages
 
@@ -423,7 +423,6 @@ Ok, so we created `functions` variables and a corresponding Python function, how
       model=deployment,
       tool_choice="auto",
       tools=functions,
-      temperature=0,
       store=False,
          )  # get a new response from the model where it can see the function response
 
@@ -450,7 +449,6 @@ Ok, so we created `functions` variables and a corresponding Python function, how
 To continue your learning of Azure OpenAI Function Calling you can build:
 
 - More parameters of the function that might help learners find more courses.
-
 - Create another function call that takes more information from the learner like their native language
 - Create error handling when the function call and/or API call does not return any suitable courses
 

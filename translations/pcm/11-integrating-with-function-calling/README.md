@@ -1,57 +1,57 @@
-# Integrating wit function calling
+# How to combine wit function calling
 
-[![Integrating wit function calling](../../../translated_images/pcm/11-lesson-banner.d78860d3e1f041e2.webp)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
+[![How to combine wit function calling](../../../translated_images/pcm/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-You don learn beta tins so far inside di previous lessons. But, we fit improve more. Some tins we fit try solve na how we fit get one consistent response format wey go make am easy to work wit di response after. Also, we fit want add data from oda sources to make our application better.
+You don learn some level for inside di previous lessons. But we fit still make am beta. Some tins wey we fit do na how to get response format wey go dey steady so e go easy to work with response later. Also, we fit wan add data from oda sources to make our application dey more correct.
 
-Di problems we mention up dere na wetin dis chapter dey try solve.
+Di problems we talk about for top na wetin dis chapter wan solve.
 
 ## Introduction
 
 Dis lesson go cover:
 
-- Explain wetin function calling be and how e fit dey use.
+- Explain wetin function calling be and how e fit take work.
 - How to create function call wit Azure OpenAI.
 - How to join function call inside application.
 
-## Learning Goals
+## Wetin you go learn
 
-By di time we finish dis lesson, you go fit:
+By di end of dis lesson, you go fit:
 
-- Explain the reason why we dey use function calling.
-- Setup Function Call wit Azure OpenAI Service.
-- Design better function calls for your app use case.
+- Explain why e dey important to use function calling.
+- Arrange Function Call wit Azure OpenAI Service.
+- Design correct function calls for your application use case.
 
-## Scenario: Better our chatbot wit functions
+## Scenario: Make our chatbot beta wit functions
 
-For dis lesson, we wan build beta feature for our education startup weh go make users take use chatbot find technical courses. We go recommend courses wey fit dia skill level, current role and technology wey dem like.
+For dis lesson, we wan build beta feature for our education startup wey go allow users use chatbot find technical courses. We go recommend courses wey match their skill level, current role and technology dem like.
 
-To do dis scenario, we go use mix of:
+To complete dis scenario, we go use tori of:
 
-- `Azure OpenAI` to create chat way for user.
-- `Microsoft Learn Catalog API` to help users find courses based on wetin user request.
-- `Function Calling` to carry user question come give function make e do API request.
+- `Azure OpenAI` to build chat experience for user.
+- `Microsoft Learn Catalog API` to help users locate courses based on wetin dem ask.
+- `Function Calling` to carry user query and send am go function to make API request.
 
-Make we start, mek we look why we fit use function calling for first place:
+To start, mek we look why we go want use function calling for first:
 
 ## Why Function Calling
 
-Before function calling, answers wey LLM give no get arrangement or consistency. Developers gats write tori validation code to fit handle each type of answer variation. Users no fit ask question like "Wetin be current weather for Stockholm?" get answer. Na becos model limits to di time data train on.
+Before we get function calling, responses from LLM no be straight and e no dey constant. Developers gats write strong validation code to fit handle each kind response. Users no fit get answer like "Wetyn be current weather for Stockholm?". Na because models limited to time data dem train am.
 
-Function Calling na feature for Azure OpenAI Service to fix dis problems:
+Function Calling na feature for Azure OpenAI Service wey help solve dis kain wahala:
 
-- **Consistent response format**. If we fit control response format well, e go easy to join response with oda systems later.
-- **External data**. Fit use data from oda application sources inside chat.
+- **Consistent response format**. If we fit control response format well, e go easy to join response later to oda systems.
+- **External data**. Fit use data from oda places for application inside chat context.
 
-## Show di problem wit scenario
+## Explain di wahala wit example
 
-> We advise make you use di [included notebook](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) if you want run di below scenario. You fit just read along as we dey try show problem weh functions fit help solve.
+> We recommend make you use di [included notebook](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) if you wan run di scenario wey dey below. You fit just read too as we dey try show where functions fit help solve di wahala.
 
-Make we see example weh show the response format wahala:
+Mek we check example wey show di problem with response format:
 
-Make we say we wan create database of student data to help give correct course suggestion. Below we get two student description wey nearly be the same for the data inside.
+Make we talk say we wan create database of student data so we fit show dem correct course. Below we get two descriptions of students wey almost dey same for di data dem carry.
 
-1. Connect to our Azure OpenAI resource:
+1. Create connection to our Azure OpenAI resource:
 
    ```python
    import os
@@ -60,8 +60,8 @@ Make we say we wan create database of student data to help give correct course s
    from dotenv import load_dotenv
    load_dotenv()
 
-   # Di Responses API dey served from di Azure OpenAI (Microsoft Foundry) v1
-   # endpoint, so we dey point di OpenAI client for <your-endpoint>/openai/v1/.
+   # The Responses API is served from the Azure OpenAI (Microsoft Foundry) v1
+   # endpoint, so we point the OpenAI client at <your-endpoint>/openai/v1/.
    endpoint = os.environ['AZURE_OPENAI_ENDPOINT']
    client = OpenAI(
    api_key=os.environ['AZURE_OPENAI_API_KEY'],
@@ -71,9 +71,9 @@ Make we say we wan create database of student data to help give correct course s
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   Below be some Python code to setup our connection to Azure OpenAI. Because we dey use v1 endpoint, we just need set `api_key` and `base_url` (no `api_version` needed).
+   Below na some Python code wey configure our connection to Azure OpenAI. Because we use v1 endpoint, we just need to set di `api_key` and `base_url` (no need `api_version`).
 
-1. Create two student description wen we put for variables `student_1_description` and `student_2_description`.
+1. Create two student descriptions using variables `student_1_description` and `student_2_description`.
 
    ```python
    student_1_description="Emily Johnson is a sophomore majoring in computer science at Duke University. She has a 3.7 GPA. Emily is an active member of the university's Chess Club and Debate Team. She hopes to pursue a career in software engineering after graduating."
@@ -81,9 +81,9 @@ Make we say we wan create database of student data to help give correct course s
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   We wan send dis student description to LLM to parse di data. Dis data fit later use inside our app or send go API or store for database.
+   We wan send di student descriptions go LLM to parse di data. Dis data fit later use for our app, dem fit send am API or store am inside database.
 
-1. Make we create two same prompts wey we hear LLM wetin info we dey look for:
+1. Make two identical prompts wey go tell LLM wetin info we want:
 
    ```python
    prompt1 = f'''
@@ -113,12 +113,12 @@ Make we say we wan create database of student data to help give correct course s
    '''
    ```
 
-   Di prompts above tell LLM to extract info and return response inside JSON format.
+   Di prompts above dey tell LLM make e extract info and return response for JSON format.
 
-1. After set prompts and connection to Azure OpenAI, we go send prompts to LLM wit `client.responses.create`. We put prompt for `input` and set role to `user`. Dis na to imitate message wey user write give chatbot.
+1. After we don setup di prompts and connection to Azure OpenAI, we go send prompts go LLM with `client.responses.create`. We put prompt inside `input` variable and assign role to `user`. Dis one mean say na like message from user wey dey write for chatbot.
 
    ```python
-   # response wey come from prompt one
+   # response from prompt one
    openai_response1 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt1}],
@@ -126,7 +126,7 @@ Make we say we wan create database of student data to help give correct course s
    )
    openai_response1.output_text
 
-   # response wey come from prompt two
+   # response from prompt two
    openai_response2 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt2}],
@@ -135,12 +135,12 @@ Make we say we wan create database of student data to help give correct course s
    openai_response2.output_text
    ```
 
-Now we fit send both requests to LLM and check the response we receive by finding am like `openai_response1.output_text`.
+Now we fit send both requests go LLM and check how response be by finding am like dis `openai_response1.output_text`.
 
-1. Lastly, we fit convert response go JSON format by calling `json.loads`:
+1. Last last, we fit turn response to JSON format by calling `json.loads`:
 
    ```python
-   # Dey load di response as JSON object
+   # Loading the response as a JSON object
    json_response1 = json.loads(openai_response1.output_text)
    json_response1
    ```
@@ -169,55 +169,55 @@ Now we fit send both requests to LLM and check the response we receive by findin
    }
    ```
 
-   Even tho prompts na di same and descriptions almost same, we see the `Grades` property values no format the same way, sometimes e be `3.7` or `3.7 GPA`.
+   Even though di prompts na same and descriptions dey close, we dey see values of `Grades` property wey get different format, sometimes e fit be `3.7` or `3.7 GPA` for example.
 
-   Dis result na becos LLM just dey take unstructured data form prompt and return unstructured data too. We need structured format so we know wetin dey come when we dey store or use data.
+   Di result na because LLM dey take unstructured data as wetin di prompt write and e also dey return unstructured data. We need make e get structured format so we go sabi wetin to expect when we go store or use di data.
 
-So how we go solve di formatting wahala? By using function calling, we fit make sure say we go get structured data back. When you dey use function calling, LLM no dey call nor run functions. But we go create structure for LLM to follow for e response. Then we fit use structured response know wetin function to run for app.
+So how we fit solve di formatting issue? With function calling, we fit make sure say we dey get structured data back. When you use function calling, LLM no really dey call or run any functions. Na we dey create structure wey LLM go follow for hin response. We go then use those structured responses to sabi which function to run inside our applications.
 
-![function flow](../../../translated_images/pcm/Function-Flow.083875364af4f4bb.webp)
+![function flow](../../../translated_images/pcm/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-We fit take wetin come from function and send am back to LLM. LLM go respond wit natural language answer to user question.
+We fit carry wetin function return come send am back to LLM. LLM go answer user query with natural language.
 
-## Where you fit use function calls
+## Use Cases for funcion calls
 
-Plenty different ways function calls fit improve your app like:
+Plenty use cases dey wey function calls fit help improve your app like:
 
-- **Calling External Tools**. Chatbots dey good for giving answers to user questions. By using function calling, chatbots fit use user message run some tasks. For example, student fit ask chatbot to "Send email to my instructor say I need more help for this subject". E fit call function `send_email(to: string, body: string)`
+- **Calling External Tools**. Chatbots dey sharp for answer user questions. With function calling, chatbots fit use user messages to run some tasks. For example, student fit ask chatbot "Send email to my instructor say I need more help with this subject". Dis one fit call function called `send_email(to: string, body: string)`
 
-- **Create API or Database Queries**. Users fit find info using natural language wey go turn to formatted query or API request. Example na teacher wey talk "Who be the students wey complete last assignment?" e fit call function `get_completed(student_name: string, assignment: int, current_status: string)`
+- **Create API or Database Queries**. Users fit find info using natural language wey fit turn to formatted query or API request. Example na teacher wey dey ask "Who be di students wey finish last assignment" wey fit call function `get_completed(student_name: string, assignment: int, current_status: string)`
 
-- **Creating Structured Data**. Users fit carry text or CSV and use LLM to extract important info. Example na student fit convert Wikipedia article about peace agreements to make AI flashcards. E fit do dis with function `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
+- **Creating Structured Data**. Users fit carry text or CSV and use LLM to extract important info. For example, student fit convert Wikipedia article about peace agreements to create AI flashcards. Dis one fit do wit function `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
 
-## How to Create Your First Function Call
+## How to create your first function call
 
-Di way to create function call get 3 main steps:
+Di process of create function call get 3 main steps:
 
-1. **Call** Responses API wit list of your functions (tools) and user message.
-2. **Read** model response to know to perform action like run function or API Call.
-3. **Make** another call to Responses API wit response from your function to use that info create response to user.
+1. **Calling** Responses API wit list of your functions (tools) and user message.
+2. **Read** di model response to run action e.g. execute function or API Call.
+3. **Make** another call to Responses API with response from your function to use dat info create response for user.
 
-![LLM Flow](../../../translated_images/pcm/LLM-Flow.3285ed8caf4796d7.webp)
+![LLM Flow](../../../translated_images/pcm/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Step 1 - create messages
 
-Di first step na create user message. You fit assign am dynamically by taking text input or assign am here. If dis your first time to work wit Responses API, we gats define `role` and `content` of message.
+First step na to create user message. You fit assign am dynamically by use text input or assign value here. If na your first time you dey work wit Responses API, you gats define `role` and `content` for message.
 
-Di `role` fit be `system` (create rules), `assistant` (the model) or `user` (end-user). For function calling, we go assign am `user` wit example question.
+`role` fit be either `system` (make rules), `assistant` (model) or `user` (end user). For function calling, we go put am as `user` with example question.
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-By assigning different roles, e clear for LLM whether na system dey talk or user, e dey help build conversation history wey LLM fit build upon.
+By assign different roles, e go clear for LLM if na system dey talk or user, e dey help build conversation history wey LLM fit build on top.
 
 ### Step 2 - create functions
 
-Next, we go define function and e parameters. We go use one function called `search_courses` but you fit create many functions.
+Next, make we define function and parameters. We go use single function wey dem call `search_courses` but you fit create many.
 
-> **Important** : Functions dey inside system message for LLM and dem go use tokens from your available tokens.
+> **Important** : Functions go dey inside system message to LLM and dem go take part for tokens wey you get.
 
-Below, we create functions as array with items. Each item na tool for flat Responses API format, with properties `type`, `name`, `description` and `parameters`:
+Below, we create functions as array of items. Each item na tool for flat Responses API format, with properties `type`, `name`, `description` and `parameters`:
 
 ```python
 functions = [
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-Make we explain each function instance better below:
+Make we talk about each function more:
 
-- `name` - Di name of function we want make e call.
-- `description` - Description of how function dey work. E good to clear and specific here.
-- `parameters` - List of values and format wey you want model make e produce for response. Parameters get items with:
-  1.  `type` - Data type where property go store inside.
+- `name` - Name of function we wan make call.
+- `description` - Description of how function dey work. Make e clear and specific.
+- `parameters` - List of values and formats wey you want model to use for response. Parameters array get these properties:
+  1.  `type` - Data type properties go store.
   1.  `properties` - List of specific values model go use for response
-      1. `name` - Key na name of property wey model go use for formatted response for example, `product`.
-      1. `type` - Data type of dis property, example, `string`.
-      1. `description` - Description of di specific property.
+      1 `name` - Key be name of property model go use for formatted response, e.g. `product`.
+      1 `type` - Data type of property, e.g. `string`.
+      1 `description` - Description of specific property.
 
-E get optional property `required` - property wey user must provide for function call complete.
+Optional property dey: `required` - means property dey required for function call to complete.
 
 ### Step 3 - Make function call
 
-After define function, now we gats put am for call to Responses API. We do am by add `tools` to request. For here na `tools=functions`.
+After we define function, we gats add am for call to Responses API. We add `tools` to request. For dis case `tools=functions`.
 
-You fit also set `tool_choice` to `auto`. Mean say we go let LLM decide which function to call base on user message no be we go assign am ourselves.
+You fit set `tool_choice` to `auto`. Dis one mean say LLM go decide which function to call based on user message instead of us do am.
 
-Code dey below weh we call `client.responses.create`, notice we set `tools=functions` and `tool_choice="auto"` to give LLM chance to choose when to call functions we give am:
+Below na code wey call `client.responses.create`, note how we set `tools=functions` and `tool_choice="auto"` and give LLM chance to choose when to call functions:
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-The response we get now get `function_call` item inside `response.output` like dis:
+Response wey dey now get `function_call` inside `response.output` wey look like dis:
 
 ```json
 {
@@ -291,34 +291,34 @@ The response we get now get `function_call` item inside `response.output` like d
 }
 ```
 
-Here we fit see how function `search_courses` call and wetin e arguments be as e show inside `arguments` property for JSON response.
+We fit see how function `search_courses` get called and with arguments as per `arguments` property inside JSON response.
 
-The conclusion be say LLM fit find data to fit function arguments as e dey extract am from value wey we put for `input` parameter of Responses API call. Below na reminder for `messages` value:
+Na so LLM take find data to fit function arguments as e dey extract from value wey dem give for `input` parameter inside Responses API call. Below be reminder of `messages` value:
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-As you fit see, `student`, `Azure` and `beginner` comot from `messages` and dem use as input for function. To use functions dis way na beta way to extract info from prompt and also provide structure for LLM to make reusable function.
+As you fit see, `student`, `Azure` and `beginner` extracted from `messages` and set as input to function. Use functions like dis na beta way to take extract info from prompt and also put structure to LLM for reuse.
 
-Next, we go see how we fit use dis for our app.
+Next, make we see how we go use dis one for our app.
 
-## Join Function Calls into Application
+## How to join Function Calls inside Application
 
-After we don test formatted response from LLM, now we fit join am inside application.
+After we don test di formatted response from LLM, we fit now join am inside application.
 
-### Manage di flow
+### How to manage di flow
 
-To join am for our application, make we take dis steps:
+To join am inside application, mek we do di following:
 
-1. First, make call to OpenAI services and extract function call items from `response.output`.
+1. First, make call to OpenAI services and extract function call items from response `output`.
 
    ```python
    response_items = response.output
    tool_calls = [item for item in response_items if item.type == "function_call"]
    ```
 
-1. Now we go define function wey go call Microsoft Learn API to get list of courses:
+1. Now we define function wey go call Microsoft Learn API to get list of courses:
 
    ```python
    import requests
@@ -340,21 +340,21 @@ To join am for our application, make we take dis steps:
      return str(results)
    ```
 
-   Notice how we create real Python function wey correspond to function names for `functions` variable. We also dey make real external API calls to fetch data. For here, we dey use Microsoft Learn API to search training modules.
+   See how we create real Python function wey map to function names inside `functions` variable. We dey make real external API calls to fetch data. For this time, we dey call Microsoft Learn API to find training modules.
 
-Ok, so we create `functions` variable and Python function, how we talk to LLM to map dem together so Python function call go happen?
+Ok, we don create `functions` variables and Python function, how we fit tell LLM how to join these two so Python function go run?
 
-1. To know if we gats call Python function, we gats check LLM response if `function_call` dey inside and run function wey e point out. See how to do dis check below:
+1. To check if we need call Python function, we go look inside LLM response to see if `function_call` item dey. Then we go call function wey dem talk about. See how you fit run dis check below:
 
    ```python
-   # Check if di model wan call function
+   # Check if the model wants to call a function
    if tool_calls:
     for tool_call in tool_calls:
      print("Recommended Function call:")
      print(tool_call.name)
      print()
 
-     # Call di function.
+     # Call the function.
      function_name = tool_call.name
 
      available_functions = {
@@ -369,10 +369,10 @@ Ok, so we create `functions` variable and Python function, how we talk to LLM to
      print(function_response)
      print(type(function_response))
 
-     # Add di function call plus im result back to di conversation.
-     # Di model function_call item suppose dey put before e output.
-     messages.append(tool_call)  # di assistant function_call item
-     messages.append( # di function result
+     # Add the function call and its result back to the conversation.
+     # The model's function_call item must be appended before its output.
+     messages.append(tool_call)  # the assistant's function_call item
+     messages.append( # the function result
          {
              "type": "function_call_output",
              "call_id": tool_call.call_id,
@@ -381,7 +381,7 @@ Ok, so we create `functions` variable and Python function, how we talk to LLM to
      )
    ```
 
-   These three lines dey make sure we extract function name, arguments and run function:
+   Dis line three make sure say we extract function name, arguments and make call:
 
    ```python
    function_to_call = available_functions[function_name]
@@ -390,7 +390,7 @@ Ok, so we create `functions` variable and Python function, how we talk to LLM to
    function_response = function_to_call(**function_args)
    ```
 
-   Below be output from our code run:
+   Below na output from our code run:
 
    **Output**
 
@@ -411,7 +411,7 @@ Ok, so we create `functions` variable and Python function, how we talk to LLM to
    <class 'str'>
    ```
 
-1. Now we go send updated message, `messages` go LLM so we fit get natural language response no be API JSON formatted response.
+1. Now we go send updated message, `messages` to LLM so we fit get natural language response instead of API JSON formatted response.
 
    ```python
    print("Messages in next request:")
@@ -423,9 +423,8 @@ Ok, so we create `functions` variable and Python function, how we talk to LLM to
       model=deployment,
       tool_choice="auto",
       tools=functions,
-      temperature=0,
       store=False,
-         )  # get new response from di model wey e fit see di function response
+         )  # get a new response from the model where it can see the function response
 
 
    print(second_response.output_text)
@@ -447,20 +446,19 @@ Ok, so we create `functions` variable and Python function, how we talk to LLM to
 
 ## Assignment
 
-To continue your learning about Azure OpenAI Function Calling you fit build:
+To continue your learning of Azure OpenAI Function Calling you fit build:
 
-- More parameters for function wey fit help learners find more courses.
-
-- Create another function call wey go take more information from the learner like their native language
-- Create error handling wen the function call and/or API call no return any suitable courses
+- More parameters of the function we fit help learners find more courses.
+- Create another function call we go take more info from the learner like their native language
+- Create error handling wen the function call and/or API call no return any correct courses
 
 Hint: Follow the [Learn API reference documentation](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) page to see how and where dis data dey available.
 
 ## Great Work! Continue the Journey
 
-After you finish dis lesson, check out our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue to level up your Generative AI knowledge!
+After you don finish dis lesson, check out our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue to improve your Generative AI knowledge!
 
-Head go Lesson 12, wey we go look how to [design UX for AI applications](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Go Lesson 12, where we go check how to [design UX for AI applications](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

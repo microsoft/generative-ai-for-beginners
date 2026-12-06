@@ -1,203 +1,204 @@
-# Johdanto pieniin kielimalleihin generatiivisessa tekoälyssä aloittelijoille
-Generatiivinen tekoäly on kiehtova tekoälyn osa-alue, joka keskittyy järjestelmien luomiseen, jotka pystyvät generoimaan uutta sisältöä. Tämä sisältö voi vaihdella tekstistä ja kuvista musiikkiin ja jopa kokonaisiin virtuaaliympäristöihin. Yksi jännittävimmistä generatiivisen tekoälyn sovelluksista on kielimalleissa.
+# Johdanto generatiivisen tekoälyn pieniin kielimalleihin aloittelijoille
+Generatiivinen tekoäly on kiehtova tekoälyn ala, joka keskittyy luomaan järjestelmiä, jotka pystyvät tuottamaan uutta sisältöä. Sisältö voi vaihdella tekstistä ja kuvista musiikkiin ja jopa kokonaisiin virtuaaliympäristöihin. Yksi generatiivisen tekoälyn jännittävimmistä sovelluksista on kielimallien käyttö.
 
-## Mitä ovat pienet kielimallit?
+## Mitä pienet kielimallit ovat?
 
-Pieni kielimalli (SLM) edustaa pienennettyä versiota suuresta kielimallista (LLM), hyödyntäen monia LLM:ien arkkitehtonisia periaatteita ja tekniikoita, mutta sillä on merkittävästi pienempi laskentaresurssien tarve.
+Pieni kielimalli (SLM) on laajan kielimallin (LLM) pienennetty versio, jossa hyödynnetään monia LLM-mallien arkkitehtonisia periaatteita ja tekniikoita, mutta jonka laskentatarve on huomattavasti pienempi. 
 
-SLM:t ovat kielimalleja, jotka on suunniteltu tuottamaan ihmismäistä tekstiä. Toisin kuin suuremmat mallit, kuten GPT-4, SLM:t ovat kompakteja ja tehokkaita, mikä tekee niistä ihanteellisia sovelluksiin, joissa laskentaresurssit ovat rajalliset. Vaikka ne ovat kooltaan pienempiä, ne voivat silti suorittaa erilaisia tehtäviä. Tyypillisesti SLM:t rakennetaan puristamalla tai tiivistämällä LLM:iä, pyrkien säilyttämään suuri osa alkuperäisen mallin toiminnallisuudesta ja kielitaidoista. Mallin koon pienentäminen vähentää kokonaiskompleksisuutta, jolloin SLM:t ovat tehokkaampia sekä muistin käytön että laskentatarpeiden suhteen. Näistä optimoinneista huolimatta SLM:t voivat edelleen suorittaa laajan valikoiman luonnollisen kielen käsittelyn (NLP) tehtäviä:
+SLM-mallit ovat kielimallien alaryhmä, joka on suunniteltu tuottamaan ihmismäistä tekstiä. Toisin kuin suuremmat vastineensa, kuten GPT-4, SLM-mallit ovat kompaktimpia ja tehokkaampia, joten ne sopivat erinomaisesti sovelluksiin, joissa laskentaresurssit ovat rajalliset. Pienemmästä koostaan huolimatta ne pystyvät suorittamaan monenlaisia tehtäviä. SLM-mallit luodaan tyypillisesti pakkaamalla tai tislaamalla LLM-malleja, ja tavoitteena on säilyttää huomattava osa alkuperäisen mallin toiminnoista ja kielellisistä kyvyistä. Mallin koon pienentäminen vähentää sen yleistä monimutkaisuutta, mikä tehostaa SLM-malleja sekä muistin käytön että laskentavaatimusten osalta. Näistä optimoinneista huolimatta SLM-mallit pystyvät edelleen suorittamaan monenlaisia luonnollisen kielen käsittelyn (NLP) tehtäviä:
 
-- Tekstin generointi: Loogisten ja kontekstuaalisesti relevanttien lauseiden tai kappaleiden luominen.
+- Tekstin tuottaminen: Johdonmukaisten ja asiayhteyteen sopivien lauseiden tai kappaleiden luominen.
 - Tekstin täydentäminen: Lauseiden ennustaminen ja täydentäminen annetun kehotteen perusteella.
 - Kääntäminen: Tekstin muuntaminen kielestä toiseen.
-- Yhteenveto: Pitkien tekstien tiivistäminen lyhyemmiksi, helpommin sulatettaviksi yhteenvetoiksi.
+- Tiivistäminen: Pitkien tekstien tiivistäminen lyhyemmiksi, helpommin omaksuttaviksi yhteenvedoiksi.
 
-Joskin joidenkin suorituskyvyn tai ymmärryksen syvyyden kompromissien kustannuksella verrattuna suurempiin malleihin.
+Niiden suorituskyky tai ymmärryksen syvyys voi kuitenkin olla jonkin verran heikompi kuin suuremmilla vastineillaan. 
 
-## Kuinka pienet kielimallit toimivat?
-SLM:t koulutetaan valtavilla tekstiaineistoilla. Koulutuksen aikana ne oppivat kielen rakenteet ja mallit, mikä mahdollistaa kieliopillisesti oikean ja kontekstuaalisesti sopivan tekstin generoinnin. Koulutusprosessi sisältää:
+## Miten pienet kielimallit toimivat?
+SLM-mallit koulutetaan valtavilla tekstimäärillä. Koulutuksen aikana ne oppivat kielen rakenteita ja malleja, minkä ansiosta ne pystyvät tuottamaan tekstiä, joka on sekä kieliopillisesti oikein että asiayhteyteen sopivaa. Koulutusprosessi sisältää seuraavat vaiheet:
 
-- Datan kerääminen: Suurten tekstiaineistojen kokoaminen eri lähteistä.
-- Esikäsittely: Datan puhdistaminen ja järjestäminen koulutusta varten sopivaksi.
-- Koulutus: Koneoppimisalgoritmien käyttäminen mallin opettamiseksi ymmärtämään ja tuottamaan tekstiä.
-- Hienosäätö: Mallin säätäminen parantamaan sen suorituskykyä tietyissä tehtävissä.
+- Tiedonkeruu: Suurten tekstiaineistojen kerääminen eri lähteistä.
+- Esikäsittely: Tietojen puhdistaminen ja järjestäminen koulutukseen sopiviksi.
+- Koulutus: Koneoppimisalgoritmien käyttäminen mallin opettamiseen, jotta se oppii ymmärtämään ja tuottamaan tekstiä.
+- Hienosäätö: Mallin säätäminen sen suorituskyvyn parantamiseksi tietyissä tehtävissä.
 
-SLM:ien kehitys vastaa kasvavaa tarvetta malleille, jotka voidaan ottaa käyttöön resurssirajoitetuissa ympäristöissä, kuten mobiililaitteissa tai reunalaskentaympäristöissä, joissa täysimittaiset LLM:t saattavat olla epäkäytännöllisiä niiden raskaan resurssivaatimusten vuoksi. Keskittymällä tehokkuuteen, SLM:t tasapainottavat suorituskyvyn ja saavutettavuuden, mahdollistaen laajemman soveltamisen eri alueilla.
+SLM-mallien kehittäminen vastaa kasvavaan tarpeeseen ottaa käyttöön malleja rajallisten resurssien ympäristöissä, kuten mobiililaitteissa tai reunalaskenta-alustoilla, joissa täysikokoiset LLM-mallit voivat olla epäkäytännöllisiä suurten resurssivaatimustensa vuoksi. Tehokkuuteen keskittymällä SLM-mallit tasapainottavat suorituskyvyn ja saatavuuden, mikä mahdollistaa niiden laajemman käytön eri aloilla.
 
-![slm](../../../translated_images/fi/slm.4058842744d0444a.webp)
+![slm](../../../translated_images/fi/slm.4058842744d0444a.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Oppimistavoitteet
 
-Tässä oppitunnissa toivomme esitellä SLM:n tiedon ja yhdistää se Microsoft Phi-3:n kanssa oppiaksemme erilaisista tekstisisällön, kuvan ja MoE:n skenaarioista.
+Tällä oppitunnilla haluamme esitellä SLM-mallien perusteet ja yhdistää ne Microsoft Phi-3:een, jotta opimme erilaisista tekstisisältöön, näkökykyyn ja MoE-malleihin liittyvistä käyttötapauksista.
 
-Oppitunnin lopussa sinun pitäisi pystyä vastaamaan seuraaviin kysymyksiin:
+Oppitunnin päätteeksi sinun pitäisi osata vastata seuraaviin kysymyksiin:
 
 - Mikä on SLM?
-- Mikä on ero SLM:n ja LLM:n välillä?
-- Mikä on Microsoft Phi-3/3.5 perhe?
-- Kuinka suorittaa inferenssi Microsoft Phi-3/3.5 perheellä?
+- Mitä eroa on SLM- ja LLM-malleilla?
+- Mikä on Microsoft Phi-3/3.5 -malliperhe?
+- Miten Microsoft Phi-3/3.5 -malliperheellä suoritetaan päättelyä?
 
 Valmis? Aloitetaan.
 
-## Erot suurten kielimallien (LLM) ja pienten kielimallien (SLM) välillä
+## Suurten kielimallien (LLM) ja pienten kielimallien (SLM) erot
 
-Sekä LLM:t että SLM:t perustuvat todennäköisyyspohjaisen koneoppimisen perustavanlaatuisiin periaatteisiin, noudattaen samanlaisia lähestymistapoja arkkitehtuurinsa suunnittelussa, koulutusmenetelmissä, datan generointiprosesseissa ja mallin arviointitekniikoissa. Kuitenkin useat keskeiset tekijät erottavat nämä kaksi mallityyppiä.
+Sekä LLM- että SLM-mallit perustuvat todennäköisyyksiin pohjautuvan koneoppimisen perusperiaatteisiin, ja niiden arkkitehtuurisuunnittelussa, koulutusmenetelmissä, tiedon generointiprosesseissa ja mallien arviointitekniikoissa noudatetaan samankaltaisia lähestymistapoja. Näiden kahden mallityypin välillä on kuitenkin useita keskeisiä eroja.
 
 ## Pienten kielimallien sovellukset
 
-SLM:illä on laaja sovellusalue, mukaan lukien:
+SLM-malleilla on monenlaisia käyttökohteita, kuten:
 
-- Chatbotit: Asiakastuen tarjoaminen ja käyttäjien kanssa keskusteleminen.
-- Sisällön luominen: Kirjoittajien avustaminen ideoiden generoinnissa tai jopa koko artikkeleiden luonnostelussa.
-- Koulutus: Oppilaiden auttaminen kirjoitustehtävissä tai uusien kielten oppimisessa.
-- Saavutettavuus: Työkalujen luominen vammaisille henkilöille, kuten puheeksi muuttojärjestelmät.
+- Keskustelubotit: Asiakastuen tarjoaminen ja vuorovaikutus käyttäjien kanssa keskustelumuodossa.
+- Sisällöntuotanto: Kirjoittajien avustaminen tuottamalla ideoita tai jopa luonnostelemalla kokonaisia artikkeleita.
+- Koulutus: Opiskelijoiden auttaminen kirjoitustehtävissä tai uusien kielten oppimisessa.
+- Esteettömyys: Työkalujen luominen vammaisille henkilöille, kuten tekstistä puheeksi -järjestelmät.
 
 **Koko**
   
-Keskeinen ero LLM:ien ja SLM:ien välillä liittyy mallien kokoon. LLM:t, kuten ChatGPT (GPT-4), voivat sisältää arviolta 1,76 biljoonaa parametria, kun taas avoimen lähdekoodin SLM:t, kuten Mistral 7B, on suunniteltu merkittävästi pienemmillä parametrijoukoilla — noin 7 miljardia. Tämä ero johtuu pääasiassa erotuksista mallin arkkitehtuurissa ja koulutusprosesseissa. Esimerkiksi ChatGPT käyttää itsehuomiomekanismia kooderi-dekooderi -kehyksessä, kun taas Mistral 7B hyödyntää liukuvan ikkunan huomiota, mikä mahdollistaa tehokkaamman koulutuksen pelkän dekooderimallin sisällä. Tämä arkkitehtoninen ero vaikuttaa syvästi mallien monimutkaisuuteen ja suorituskykyyn.
+LLM- ja SLM-mallien keskeinen ero liittyy niiden kokoon. LLM-malleissa, kuten ChatGPT:ssä (GPT-4), voi olla arviolta 1,76 biljoonaa parametria, kun taas avoimen lähdekoodin SLM-mallit, kuten Mistral 7B, on suunniteltu huomattavasti pienemmällä parametrimäärällä — noin 7 miljardilla parametrilla. Tämä ero johtuu pääasiassa mallien arkkitehtuurin ja koulutusprosessien eroista. ChatGPT käyttää esimerkiksi itsehuomiointimekanismia kooderi-dekooderi-kehyksessä, kun taas Mistral 7B käyttää liukuikkunahuomiota, joka mahdollistaa tehokkaamman koulutuksen vain dekooderia käyttävässä mallissa. Tämä arkkitehtuurien ero vaikuttaa merkittävästi mallien monimutkaisuuteen ja suorituskykyyn.
 
-**Ymmärrys**
+**Ymmärtäminen**
 
-SLM:t on tyypillisesti optimoitu suorituskyvyn suhteen tietyillä alueilla, tehden niistä erittäin erikoistuneita, mutta potentiaalisesti rajallisia kyvyssä tarjota laaja-alaista kontekstuaalista ymmärrystä useilla tieteenaloilla. Sen sijaan LLM:t pyrkivät simuloimaan ihmismäistä älykkyyttä laajemmalla tasolla. Koulutettuna valtavilla, monipuolisilla aineistoilla, LLM:t on suunniteltu toimimaan hyvin monipuolisissa tehtävissä tarjoten suuremman monipuolisuuden ja sopeutumiskyvyn. Tästä syystä LLM:t soveltuvat paremmin laajempaan tehtäväskaalaan, kuten luonnollisen kielen käsittelyyn ja ohjelmointiin.
+SLM-mallit optimoidaan yleensä tiettyjen alojen suorituskykyä varten, joten ne ovat hyvin erikoistuneita, mutta niiden kyky tarjota laaja-alaista kontekstuaalista ymmärrystä eri tieteenaloilta voi olla rajallinen. LLM-mallit sen sijaan pyrkivät jäljittelemään ihmismäistä älykkyyttä kattavammalla tasolla. Laajoilla ja monipuolisilla aineistoilla koulutetut LLM-mallit on suunniteltu toimimaan hyvin monilla eri aloilla, joten ne ovat monipuolisempia ja mukautuvampia. Siksi LLM-mallit sopivat paremmin monenlaisiin jatkotehtäviin, kuten luonnollisen kielen käsittelyyn ja ohjelmointiin.
 
 **Laskenta**
 
-LLM:ien koulutus ja käyttöönotto ovat resurssi-intensiivisiä prosesseja, jotka vaativat usein merkittävää laskenta-infrastruktuuria, mukaan lukien laajamittaiset GPU-klusterit. Esimerkiksi mallin, kuten ChatGPT:n, koulutus tyhjästä voi edellyttää tuhansia GPU:ita pitkiä aikoja. Sen sijaan SLM:t, pienemmillä parametrimäärillä varustettuina, ovat helpommin saavutettavissa laskentaresurssien puolesta. Mallit, kuten Mistral 7B, voidaan kouluttaa ja ajaa paikallisilla koneilla, jotka on varustettu kohtuullisilla GPU-kapasiteeteilla, vaikkakin koulutus vaatii edelleen useita tunteja useilla GPU:illa.
+LLM-mallien koulutus ja käyttöönotto vaativat paljon resursseja, ja niihin tarvitaan usein merkittävää laskentainfrastruktuuria, kuten suuria GPU-klustereita. Esimerkiksi ChatGPT:n kaltaisen mallin kouluttaminen alusta alkaen voi vaatia tuhansia GPU:ita pitkiksi ajoiksi. Pienemmän parametrimäärän ansiosta SLM-mallit ovat laskentaresurssien kannalta helpommin saatavilla. Mistral 7B:n kaltaisia malleja voidaan kouluttaa ja käyttää paikallisissa tietokoneissa, joissa on keskitasoiset GPU-ominaisuudet, vaikka koulutus vaatii silti useita tunteja useilla GPU:illa.
 
-**Vinouma**
+**Vinoumat**
 
-Vinouma on tunnettu ongelma LLM:issä, pääasiassa koulutusdatan luonteen vuoksi. Nämä mallit käyttävät usein raakaa, avoimesti saatavilla olevaa internet-dataa, joka voi aliedustaa tai vääristää tiettyjä ryhmiä, aiheuttaa virheellisiä luokitteluja tai heijastaa kielellisiä vinoumia, joita vaikuttavat murre, maantieteelliset vaihtelut ja kieliopin säännöt. Lisäksi LLM-arkkitehtuurien monimutkaisuus voi tahattomasti pahentaa vinoumaa, mikä saattaa jäädä huomaamatta ilman huolellista hienosäätöä. Toisaalta SLM:t, jotka on koulutettu rajatummilla, alakohtaisilla aineistoilla, ovat luonnostaan vähemmän alttiita tällaisille vinoumille, vaikka eivät ole täysin immuuneja niille.
+Vinoumat ovat tunnettu ongelma LLM-malleissa, mikä johtuu pääasiassa koulutusdatan luonteesta. Nämä mallit käyttävät usein internetistä peräisin olevaa raakadataa, joka voi kuvata joitakin ryhmiä liian vähän tai virheellisesti, sisältää virheellisiä luokitteluja tai heijastaa murteiden, maantieteellisten erojen ja kielioppisääntöjen vaikutuksesta syntyneitä kielellisiä vinoumia. Lisäksi LLM-arkkitehtuurien monimutkaisuus voi tahattomasti pahentaa vinoumia, jotka saattavat jäädä huomaamatta ilman huolellista hienosäätöä. SLM-mallit puolestaan koulutetaan rajatummilla, tiettyihin aloihin keskittyvillä aineistoilla, joten ne ovat lähtökohtaisesti vähemmän alttiita tällaisille vinoumille, mutta eivät kuitenkaan immuuneja niille.
 
-**Inferenssi**
+**Päättely**
 
-Pienempi koko antaa SLM:ille merkittävän edun inferenssin nopeudessa, mahdollistaen tehokkaan suorituskyvyn paikallisella laitteistolla ilman laajamittaista rinnakkaislaskentaa. Sen sijaan LLM:t, koon ja monimutkaisuuden vuoksi, vaativat usein huomattavia rinnakkaisia laskentaresursseja saavuttaakseen hyväksyttävät inferenssiaikojen arvot. Useiden samanaikaisten käyttäjien läsnäolo hidastaa LLM:ien vasteaikoja entisestään, erityisesti laajamittaisessa käytössä.
+SLM-mallien pienempi koko antaa niille merkittävän edun päättelynopeudessa, sillä ne pystyvät tuottamaan tuloksia tehokkaasti paikallisella laitteistolla ilman laajaa rinnakkaislaskentaa. LLM-mallit taas vaativat kokonsa ja monimutkaisuutensa vuoksi usein huomattavia rinnakkaislaskentaresursseja, jotta päättelyajat olisivat hyväksyttäviä. Useat samanaikaiset käyttäjät hidastavat LLM-mallien vastausaikoja entisestään, etenkin laajassa käyttöönotossa.
 
-Yhteenvetona, vaikka sekä LLM:t että SLM:t perustuvat koneoppimisen perusperiaatteisiin, ne eroavat merkittävästi mallin koon, resurssivaatimusten, kontekstuaalisen ymmärryksen, vinoumille alttiuden ja inferenssin nopeuden suhteen. Nämä erot heijastavat niiden soveltuvuutta erilaisiin käyttötarkoituksiin, joissa LLM:t ovat monipuolisempia mutta raskaita resursseiltaan, ja SLM:t tarjoavat alakohtaista tehokkuutta vähentyneiden laskentaresurssivaatimusten kera.
+Yhteenvetona voidaan todeta, että vaikka LLM- ja SLM-mallit perustuvat molemmat koneoppimisen perusperiaatteisiin, ne eroavat toisistaan merkittävästi mallin koon, resurssivaatimusten, kontekstuaalisen ymmärryksen, vinouma-alttiuden ja päättelynopeuden osalta. Nämä erot vaikuttavat siihen, mihin käyttötarkoituksiin ne sopivat: LLM-mallit ovat monipuolisempia mutta vaativat paljon resursseja, kun taas SLM-mallit tarjoavat tehokkuutta tietyillä aloilla ja vaativat vähemmän laskentaresursseja.
 
-***Huomautus: Tässä oppitunnissa esittelemme SLM:n käyttäen esimerkkinä Microsoft Phi-3 / 3.5 -mallisarjaa.***
+***Huomautus: Tällä oppitunnilla esittelemme SLM-mallit Microsoft Phi-3 / 3.5 -malliperheen avulla.***
 
-## Phi-3 / Phi-3.5 -perheen esittely
+## Esittelyssä Phi-3 / Phi-3.5 -malliperhe
 
-Phi-3 / 3.5 -perhe keskittyy pääasiassa tekstin, näön ja Agentin (MoE) sovelluskohtaisiin skenaarioihin:
+Phi-3 / 3.5 -malliperhe on suunnattu pääasiassa teksti-, näkökyky- ja agenttisovelluksiin (MoE):
 
-### Phi-3 / 3.5 Ohjattu malli (Instruct)
+### Phi-3 / 3.5 Instruct
 
-Pääasiassa tekstin generointiin, keskustelun täydentämiseen ja sisällön tiedon purkuun jne.
+Tarkoitettu pääasiassa tekstin tuottamiseen, keskustelujen täydentämiseen ja sisältötietojen poimimiseen jne.
 
 **Phi-3-mini**
 
-3,8 miljardin parametrin kielimalli on saatavilla Microsoft Foundryssa, Hugging Facessa ja Ollamassa. Phi-3-mallit ylittävät merkittävästi vastaavan ja suuremmat kielimallit keskeisillä vertailutaulukoilla (ks. alla benchmark-luvut, suurempi luku on parempi). Phi-3-mini päihittää kaksinkertaisia kokoja suuremmat mallit, kun taas Phi-3-small ja Phi-3-medium päihittävät suurempia malleja, mukaan lukien GPT-3.5.
+3,8 miljardin parametrin kielimalli on saatavilla Microsoft Foundryssa, Hugging Facessa ja Ollamassa. Phi-3-mallit päihittävät samankokoiset ja suuremmat kielimallit merkittävästi keskeisissä vertailutesteissä (katso alla olevat vertailutulokset; suuremmat luvut ovat parempia). Phi-3-mini päihittää kooltaan kaksinkertaiset mallit, kun taas Phi-3-small ja Phi-3-medium päihittävät suurempia malleja, mukaan lukien GPT-3.5:n.
 
 **Phi-3-small & medium**
 
-Vain 7 miljardilla parametrillaan Phi-3-small päihittää GPT-3.5T monissa kielen, päättelyn, koodauksen ja matematiikan vertailuissa.
+Vain 7 miljardin parametrin Phi-3-small päihittää GPT-3.5T:n useissa kielen, päättelyn, koodauksen ja matematiikan vertailutesteissä.
 
-Phi-3-medium 14 miljardilla parametrillaan jatkaa tätä trendiä ja päihittää Gemini 1.0 Pron.
+14 miljardin parametrin Phi-3-medium jatkaa tätä kehitystä ja päihittää Gemini 1.0 Pron.
 
 **Phi-3.5-mini**
 
-Voimme ajatella sitä Phi-3-mini -mallin päivityksenä. Parametrit säilyvät ennallaan, mutta se parantaa monikielisyystukea (tukee yli 20 kieltä: arabia, kiina, tšekki, tanska, hollanti, englanti, suomi, ranska, saksa, heprea, unkari, italia, japani, korea, norja, puolassa, portugali, venäjä, espanja, ruotsi, thaimaa, turkki, ukraina) ja lisää vahvemman tuen pitkille konteksteille.
+Sitä voi ajatella Phi-3-minin päivityksenä. Parametrimäärä pysyy samana, mutta malli tukee entistä paremmin useita kieliä (yli 20 kieltä: arabia, kiina, tšekki, tanska, hollanti, englanti, suomi, ranska, saksa, heprea, unkari, italia, japani, korea, norja, puola, portugali, venäjä, espanja, ruotsi, thai, turkki ja ukraina) ​​ja tarjoaa vahvemman tuen pitkälle kontekstille.
 
-Phi-3.5-mini 3,8 miljardilla parametrilla päihittää saman kokoiset kielimallit ja on tasoltaan kaksinkertaisten mallien kanssa.
+3,8 miljardin parametrin Phi-3.5-mini päihittää samankokoiset kielimallit ja yltää kooltaan kaksinkertaisten mallien tasolle.
 
-### Phi-3 / 3.5 Näkö
+### Phi-3 / 3.5 Vision
 
-Voimme ajatella Phi-3/3.5 ohjatun mallin olevan Phi:n kyky ymmärtää, ja Näkö antaa Phille silmät maailman ymmärtämiseksi.
-
-
-**Phi-3-Näkö**
-
-Phi-3-näkö, vain 4,2 miljardilla parametrilla, jatkaa tätä trendiä ja päihittää suurempia malleja, kuten Claude-3 Haiku ja Gemini 1.0 Pro V yleisissä visuaalisen päättelyn tehtävissä, OCR:ssa sekä taulukko- ja diagrammin ymmärtämistehtävissä.
+Phi-3/3.5:n Instruct-mallin voi ajatella antavan Phille ymmärryskyvyn, ja Vision puolestaan antaa sille silmät maailman ymmärtämiseen.
 
 
-**Phi-3.5-Näkö**
+**Phi-3-Vision**
 
-Phi-3.5-Näkö on myös Phi-3-Näön päivitys, joka lisää tuen useille kuville. Voit ajatella sitä näön parantamisena: se ei pelkästään näe kuvia, vaan myös videoita.
+Vain 4,2 miljardin parametrin Phi-3-vision jatkaa tätä kehitystä ja päihittää suurempia malleja, kuten Claude-3 Haikun ja Gemini 1.0 Pro V:n, yleisissä visuaalisen päättelyn, OCR:n sekä taulukoiden ja kaavioiden ymmärtämisen tehtävissä.
 
-Phi-3.5-näkö päihittää suurempia malleja, kuten Claude-3.5 Sonnet ja Gemini 1.5 Flash, OCR:ssa, taulukkojen ja kaavioiden ymmärtämisessä, ja on samalla tasolla yleisessä visuaalisen tiedon päättelyssä. Tukee monikehysin syötteitä, eli suorittaa päättelyn useilla syötekuvilla.
+
+**Phi-3.5-Vision**
+
+Phi-3.5-Vision on myös Phi-3-Visionin päivitys, johon on lisätty useiden kuvien tuki. Sitä voi ajatella näkökyvyn parannuksena: se ei ainoastaan näe kuvia, vaan myös videoita.
+
+Phi-3.5-vision päihittää suuremmat mallit, kuten Claude-3.5 Sonnetin ja Gemini 1.5 Flashin, OCR:n sekä taulukoiden ja kaavioiden ymmärtämisen tehtävissä ja yltää niiden tasolle yleisissä visuaalisen tiedon päättelytehtävissä. Se tukee useiden ruutujen syötettä eli päättelyä useista syötekuvista
 
 
 ### Phi-3.5-MoE
 
-***Mixture of Experts (MoE)*** mahdollistaa mallien esikoulutuksen paljon pienemmillä laskentaresursseilla, mikä tarkoittaa, että voit dramaattisesti kasvattaa mallin tai aineiston kokoa samalla laskentabudjetilla kuin tiheämmässä mallissa. Erityisesti MoE-malli saavuttaa saman laadun kuin tiheä vastine paljon nopeammin esikoulutuksessa.
+***Asiantuntijaseos (MoE)*** mahdollistaa mallien esikoulutuksen huomattavasti pienemmällä laskentateholla, mikä tarkoittaa, että mallin tai aineiston kokoa voidaan kasvattaa merkittävästi samalla laskentabudjetilla kuin tiheässä mallissa. Erityisesti MoE-mallin pitäisi saavuttaa sama laatutaso kuin tiheän vastineensa huomattavasti nopeammin esikoulutuksen aikana.
 
-Phi-3.5-MoE koostuu 16x3,8 miljardin asiantuntijamoduulista. Phi-3.5-MoE saavuttaa vain 6,6 miljardilla aktiivisella parametrilla saman tason päättelyssä, kielten ymmärtämisessä ja matematiikassa kuin huomattavasti suuremmat mallit.
+Phi-3.5-MoE koostuu 16:sta 3,8 miljardin parametrin asiantuntijamoduulista. Vain 6,6 miljardin aktiivisen parametrin Phi-3.5-MoE saavuttaa päättelyssä, kielen ymmärtämisessä ja matematiikassa samankaltaisen tason kuin paljon suuremmat mallit
 
-Voimme käyttää Phi-3/3.5 -perheen malleja eri skenaarioissa. Toisin kuin LLM, voit ottaa käyttöön Phi-3/3.5-mini tai Phi-3/3.5-Näkö reunalaitteissa.
+Phi-3/3.5-malliperheestä voi valita käyttötapaukseen sopivan mallin. Toisin kuin LLM-mallit, Phi-3/3.5-mini- tai Phi-3/3.5-Vision-mallit voidaan ottaa käyttöön reunalaitteissa.
 
 
-## Kuinka käyttää Phi-3/3.5 -perheen malleja
+## Phi-3/3.5-malliperheen mallien käyttö
 
-Toivomme käyttävämme Phi-3/3.5 eri skenaarioissa. Seuraavaksi käytämme Phi-3/3.5 eri sovelluksissa.
+Haluamme käyttää Phi-3/3.5-malleja erilaisissa käyttötapauksissa. Seuraavaksi käytämme Phi-3/3.5-malleja eri tilanteisiin.
 
-![phi3](../../../translated_images/fi/phi3.655208c3186ae381.webp)
+![phi3](../../../translated_images/fi/phi3.655208c3186ae381.webp?WT.mc_id=academic-105485-koreyst)
 
-### Inferenssi pilvipalveluiden API:en kautta
+### Päättely pilvipalveluiden rajapintojen kautta
 
 **Microsoft Foundry -mallit**
 
-> **Huom:** GitHub-mallit poistuvat käytöstä heinäkuun 2026 lopussa. [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) on suora korvaaja.
+> **Huomautus:** GitHub Models poistettiin käytöstä heinäkuun 2026 lopussa. [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) on sen suora korvaaja.
 
-Microsoft Foundry -mallit ovat suorin tapa. Voit nopeasti käyttää Phi-3/3.5-Instruct-mallia Foundryn malliluettelon kautta. Yhdistettynä Azure AI Inference SDK:hon / OpenAI SDK:hon voit käyttää API:a koodin kautta suorittaaksesi Phi-3/3.5-Instruct-kutsun. Voit myös testata eri tuloksia PlayGroundissa.
+> **Huomautus:** Koko Phi-3/3.5-malliperhe (Instruct-, Vision- ja MoE-versiot) poistettiin Microsoft Foundry Models -luettelosta 2025-08-30. Käytä sen sijaan siellä malleja `Phi-4` (Instruct) tai `Phi-4-mini-instruct` — alla olevat Phi-3/3.5-esimerkit toimivat edelleen Hugging Facen, Ollaman, ONNX Runtimen ja NVIDIA NIM:n kautta.
 
-- Demo: Vertailu Phi-3-mini ja Phi-3.5-mini vaikutuksista kiinankielisissä skenaarioissa
+Microsoft Foundry Models tarjoaa nyt Phi-4-seuraajamallit. Käytä poistettujen Phi-3/3.5-mallien sijaan malleja `Phi-4` tai `Phi-4-mini-instruct`, kun seuraat pilvipalveluiden rajapintaesimerkkejä.
 
-![phi3](../../../translated_images/fi/gh1.126c6139713b622b.webp)
+- Esittely: Phi-3-minin ja Phi-3.5-minin vaikutusten vertailu kiinankielisissä käyttötapauksissa
 
-![phi35](../../../translated_images/fi/gh2.07d7985af66f178d.webp)
+![phi3](../../../translated_images/fi/gh1.126c6139713b622b.webp?WT.mc_id=academic-105485-koreyst)
+
+![phi35](../../../translated_images/fi/gh2.07d7985af66f178d.webp?WT.mc_id=academic-105485-koreyst)
 
 
 **Microsoft Foundry**
 
-Tai jos haluat käyttää näkö- ja MoE-malleja, voit käyttää Microsoft Foundry -palvelua suorittaaksesi kutsut. Jos olet kiinnostunut, voit lukea Phi-3 CookBookin oppiaksesi kuinka kutsua Phi-3/3.5 Instruct, Vision ja MoE Microsoft Foundryn kautta [Klikkaa tästä linkistä](https://github.com/microsoft/Phi-3CookBook/blob/main/md/02.QuickStart/AzureAIStudio_QuickStart.md?WT.mc_id=academic-105485-koreyst)
+Jos haluat käyttää pilvessä näkökykymalleja (monimodaalisia malleja), käytä tällä hetkellä saatavilla olevaa mallia `Phi-4-multimodal-instruct` Microsoft Foundryn kautta poistettujen Phi-3/3.5 Vision -mallien sijaan. Tekstitehtäviin voit käyttää mallia `Phi-4` tai `Phi-4-mini-instruct`. Phi-3.5 MoE -malli on poistettu Microsoft Foundrysta, joten käytä muita tällä oppitunnilla kuvattuja vaihtoehtoja (esimerkiksi Hugging Facea), jos haluat kokeilla sitä. Jos olet kiinnostunut, voit lukea Phi Cookbookista, miten Phi-malleja kutsutaan Microsoft Foundryn kautta [Napsauta tätä linkkiä](https://github.com/microsoft/PhiCookBook/blob/main/md/02.QuickStart/AzureAIFoundry_QuickStart.md?WT.mc_id=academic-105485-koreyst)
 
 
 **NVIDIA NIM**
 
-Pilvipohjaisen Microsoft Foundry Models -luettelon lisäksi voit käyttää myös [NVIDIA NIM](https://developer.nvidia.com/nim?WT.mc_id=academic-105485-koreyst) suorittaaksesi aiheeseen liittyviä kutsuja. Voit vierailla NVIDIA NIM:ssä suorittaaksesi Phi-3/3.5-perheen API-kutsut. NVIDIA NIM (NVIDIA Inference Microservices) on joukko kiihdytettyjä inferenssimikropalveluita, joiden tarkoituksena on auttaa kehittäjiä ottamaan tekoälymallit käyttöön tehokkaasti eri ympäristöissä, mukaan lukien pilvet, datakeskukset ja työasemat.
+Pilvipohjaisen Microsoft Foundry Models -luettelon lisäksi voit käyttää myös [NVIDIA NIM:iä](https://developer.nvidia.com/nim?WT.mc_id=academic-105485-koreyst) vastaavien kutsujen tekemiseen. NVIDIA NIM:n avulla voit tehdä Phi-3/3.5-malliperheen rajapintakutsuja. NVIDIA NIM (NVIDIA Inference Microservices) on joukko nopeutettuja päättelymikropalveluita, jotka auttavat kehittäjiä ottamaan tekoälymalleja tehokkaasti käyttöön erilaisissa ympäristöissä, kuten pilvissä, datakeskuksissa ja työasemissa.
 
-Tässä muutamia NVIDIA NIM:n keskeisiä ominaisuuksia:
+Tässä on joitakin NVIDIA NIM:n keskeisiä ominaisuuksia:
 
-- **Helppo käyttöönotto:** NIM mahdollistaa tekoälymallien käyttöönoton yhdellä komennolla, mikä tekee sen integroinnista olemassa oleviin työnkulkuihin suoraviivaista.
+- **Käyttöönoton helppous:** NIM mahdollistaa tekoälymallien käyttöönoton yhdellä komennolla, joten niiden integrointi olemassa oleviin työnkulkuihin on yksinkertaista.
+- **Optimoitu suorituskyky:** Se hyödyntää NVIDIAn valmiiksi optimoituja päättelymoottoreita, kuten TensorRT:tä ja TensorRT-LLM:ää, varmistaen pienen viiveen ja suuren läpimenon.
+- **Skaalautuvuus:** NIM tukee automaattista skaalausta Kubernetesissa, minkä ansiosta se pystyy käsittelemään tehokkaasti vaihtelevia työkuormia.
+- **Tietoturva ja hallinta:** Organisaatiot voivat säilyttää tietojensa ja sovellustensa hallinnan isännöimällä NIM-mikropalveluita itse omassa hallinnoimassaan infrastruktuurissa.
+- **Standardoidut API:t:** NIM tarjoaa alan standardien mukaisia API-rajapintoja, joiden ansiosta tekoälysovelluksia, kuten chatbotteja ja tekoälyavustajia, on helppo rakentaa ja integroida.
 
-- **Optimoitu suorituskyky:** Se hyödyntää NVIDIA:n esivalmistettuja inferenssimoottoreita, kuten TensorRT:tä ja TensorRT-LLM:ää, varmistaen matalan viiveen ja korkean läpimenon.
-- **Skaalautuvuus:** NIM tukee automaattista skaalausta Kubernetesissa, mikä mahdollistaa erilaisten työkuormien tehokkaan käsittelyn.
-- **Tietoturva ja hallinta:** Organisaatiot voivat pitää hallinnan omista tiedoistaan ja sovelluksistaan itse-isännöimällä NIM-mikropalveluita omalla hallinnoimallaan infrastruktuurilla.
-- **Standardoidut rajapinnat:** NIM tarjoaa alan standardin mukaiset rajapinnat, jotka tekevät AI-sovellusten, kuten chatbotien, AI-avustajien ym. rakentamisesta ja integroinnista helppoa.
+NIM on osa NVIDIA AI Enterprisea, jonka tavoitteena on yksinkertaistaa tekoälymallien käyttöönottoa ja operatiivista hallintaa sekä varmistaa, että ne toimivat tehokkaasti NVIDIA-grafiikkasuorittimilla.
 
-NIM on osa NVIDIA AI Enterprise -ohjelmistoa, jonka tavoitteena on yksinkertaistaa AI-mallien käyttöönottoa ja operointia, varmistaen niiden tehokkaan toiminnan NVIDIA:n GPU:illa.
-
-- Demo: NVIDIA NIM:n käyttäminen Phi-3.5-Vision-API:n kutsumiseen [[Klikkaa tästä](./python/Phi-3-Vision-Nividia-NIM.ipynb?WT.mc_id=academic-105485-koreyst)]
+- Demo: Phi-3.5-Vision-API:n kutsuminen NVIDIA NIMillä  [[Napsauta tätä linkkiä](./python/Phi-3-Vision-Nividia-NIM.ipynb?WT.mc_id=academic-105485-koreyst)]
 
 
-### Phi-3/3.5 ajaminen paikallisesti
-Inferenssi Phi-3:n tai minkä tahansa kielimallin, kuten GPT-3:n, yhteydessä tarkoittaa vasteiden tai ennusteiden luomista annetun syötteen perusteella. Kun annat kehotteen tai kysymyksen Phi-3:lle, se käyttää koulutettua neuroverkkoaan arvioidakseen todennäköisimmän ja asiaankuuluvimman vastauksen analysoimalla koulutusdatassaan havaittuja malleja ja yhteyksiä.
+### Phi-3/3.5:n suorittaminen paikallisesti
+Päättely Phi-3:n tai minkä tahansa GPT-3:n kaltaisen kielimallin yhteydessä tarkoittaa vastausten tai ennusteiden tuottamista sille annetun syötteen perusteella. Kun annat Phi-3:lle kehotteen tai kysymyksen, se käyttää koulutettua neuroverkkoaan päätelläkseen todennäköisimmän ja olennaisimman vastauksen analysoimalla koulutusdatansa kaavoja ja suhteita.
 
 **Hugging Face Transformer**
-Hugging Face Transformers on tehokas kirjasto, joka on suunniteltu luonnollisen kielen käsittelyyn (NLP) ja muihin koneoppimistehtäviin. Tässä joitain keskeisiä kohtia siitä:
+Hugging Face Transformers on tehokas kirjasto, joka on suunniteltu luonnollisen kielen käsittelyyn (NLP) ja muihin koneoppimistehtäviin. Tässä on muutamia keskeisiä tietoja siitä:
 
-1. **Esikoulutetut mallit**: Se tarjoaa tuhansia valmiiksi koulutettuja malleja, joita voi käyttää erilaisissa tehtävissä, kuten tekstiluokittelussa, nimettyjen entiteettien tunnistuksessa, kysymyksiin vastaamisessa, tiivistämisessä, kääntämisessä ja tekstin generoinnissa.
+1. **Esikoulutetut mallit**: Se tarjoaa tuhansia esikoulutettuja malleja, joita voidaan käyttää erilaisiin tehtäviin, kuten tekstin luokitteluun, nimettyjen entiteettien tunnistukseen, kysymyksiin vastaamiseen, tiivistämiseen, kääntämiseen ja tekstin tuottamiseen.
 
-2. **Kehysten yhteentoimivuus**: Kirjasto tukee useita syväoppimiskehyksiä, kuten PyTorchia, TensorFlow'ta ja JAX:ia. Tämä mahdollistaa mallin kouluttamisen yhdessä kehyksessä ja käytön toisessa.
+2. **Kehysten yhteentoimivuus**: Kirjasto tukee useita syväoppimiskehyksiä, kuten PyTorchia, TensorFlow'ta ja JAXia. Näin voit kouluttaa mallin yhdessä kehyksessä ja käyttää sitä toisessa.
 
-3. **Monimuotoiset ominaisuudet**: NLP:n lisäksi Hugging Face Transformers tukee myös tietokonenäön tehtäviä (esim. kuvien luokittelu, kohteiden tunnistus) ja äänenkäsittelyä (esim. puheentunnistus, äänen luokittelu).
+3. **Multimodaaliset ominaisuudet**: NLP:n lisäksi Hugging Face Transformers tukee myös tietokonenäkötehtäviä (esim. kuvien luokittelua ja kohteiden tunnistusta) sekä äänen käsittelyä (esim. puheentunnistusta ja äänen luokittelua).
 
-4. **Helppokäyttöisyys**: Kirjasto tarjoaa sovellusrajapintoja ja työkaluja mallien helppoon lataamiseen ja hienosäätöön, mikä tekee siitä saavutettavan sekä aloittelijoille että asiantuntijoille.
+4. **Helppokäyttöisyys**: Kirjasto tarjoaa API-rajapintoja ja työkaluja mallien helppoon lataamiseen ja hienosäätämiseen, joten se sopii sekä aloittelijoille että asiantuntijoille.
 
-5. **Yhteisö ja resurssit**: Hugging Facella on elinvoimainen yhteisö sekä laaja dokumentaatio, opetusohjelmat ja oppaat, jotka auttavat käyttäjiä pääsemään alkuun ja hyödyntämään kirjastoa parhaalla mahdollisella tavalla.
-[virallinen dokumentaatio](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) tai heidän [GitHub-repositorio](https://github.com/huggingface/transformers?WT.mc_id=academic-105485-koreyst).
+5. **Yhteisö ja resurssit**: Hugging Facella on aktiivinen yhteisö sekä kattava dokumentaatio, opetusohjelmia ja oppaita, joiden avulla käyttäjät pääsevät alkuun ja saavat kirjastosta kaiken hyödyn irti.
+[virallinen dokumentaatio](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) tai sen [GitHub-tietovarasto](https://github.com/huggingface/transformers?WT.mc_id=academic-105485-koreyst).
 
-Tämä on yleisimmin käytetty menetelmä, mutta se tarvitsee myös GPU-kiihdytyksen. Lopulta skenaariot kuten Vision ja MoE vaativat paljon laskentaa, mikä olisi hyvin hidasta CPU:lla, jos ne eivät ole kvantisoituja.
+Tämä on yleisimmin käytetty menetelmä, mutta se edellyttää myös GPU-kiihdytystä. Esimerkiksi Visionin ja MoE:n kaltaiset skenaariot vaativat paljon laskentaa, joka on suorittimella hyvin hidasta, jos malleja ei kvantisoida.
 
 
-- Demo: Transformerilla Phi-3.5-Instruct -kutsun tekeminen [Klikkaa tästä](./python/phi35-instruct-demo.ipynb?WT.mc_id=academic-105485-koreyst)
+- Demo: Phi-3.5-Instructin kutsuminen Transformerilla [Napsauta tätä linkkiä](./python/phi35-instruct-demo.ipynb?WT.mc_id=academic-105485-koreyst)
 
-- Demo: Transformerilla Phi-3.5-Vision -kutsun tekeminen [Klikkaa tästä](./python/phi35-vision-demo.ipynb?WT.mc_id=academic-105485-koreyst)
+- Demo: Phi-3.5-Visionin kutsuminen Transformerilla [Napsauta tätä linkkiä](./python/phi35-vision-demo.ipynb?WT.mc_id=academic-105485-koreyst)
 
-- Demo: Transformerilla Phi-3.5-MoE -kutsun tekeminen [Klikkaa tästä](./python/phi35_moe_demo.ipynb?WT.mc_id=academic-105485-koreyst)
+- Demo: Phi-3.5-MoE:n kutsuminen Transformerilla [Napsauta tätä linkkiä](./python/phi35_moe_demo.ipynb?WT.mc_id=academic-105485-koreyst)
 
 **Ollama**
-[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) on alusta, joka on suunniteltu helpottamaan suurten kielimallien (LLM) ajoa paikallisesti omalla koneellasi. Se tukee erilaisia malleja, kuten Llama 3.1, Phi 3, Mistral ja Gemma 2. Alusta yksinkertaistaa prosessia niputtamalla mallipainot, konfiguraation ja datan yhteen pakettiin, tehden käyttäjille helpommaksi mukauttaa ja luoda omia mallejaan. Ollama on saatavilla macOS:lle, Linuxille ja Windowsille. Se on erinomainen työkalu, jos haluat kokeilla tai ottaa käyttöön LLM-malleja ilman pilvipalveluihin tukeutumista. Ollama on suorin tapa, sinun tarvitsee vain suorittaa seuraava komento.
+[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) on alusta, jonka tarkoituksena on helpottaa suurten kielimallien (LLM) suorittamista paikallisesti omalla tietokoneellasi. Se tukee muun muassa useita malleja, kuten Llama 3.1:tä, Phi 3:a, Mistralia ja Gemma 2:ta. Alusta yksinkertaistaa prosessia kokoamalla mallien painot, kokoonpanon ja datan yhteen pakettiin, mikä helpottaa käyttäjien omien mallien mukauttamista ja luomista. Ollama on saatavilla macOS:lle, Linuxille ja Windowsille. Se on erinomainen työkalu, jos haluat kokeilla LLM-malleja tai ottaa niitä käyttöön ilman pilvipalveluita. Ollama on suoraviivaisin tapa: sinun tarvitsee vain suorittaa seuraava komento.
 
 
 ```bash
@@ -208,7 +209,7 @@ ollama run phi3.5
 
 **Foundry Local**
 
-[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) on Microsoftin offline- ja laitteistolla ajettava ympäristö, jolla voi ajaa malleja kuten Phi täysin omalla laitteistollasi – ei tarvitse Azure-tilausta, API-avainta tai verkkoyhteyttä. Se valitsee automaattisesti parhaan suorituskykyyn soveltuvan ajon tarjoajan (NPU, GPU tai CPU) ja tarjoaa OpenAI-yhteensopivan päätepisteen, joten olemassa oleva `openai`/Azure AI Inferenssi SDK -koodi voi käyttää sitä vähäisin muutoksin. Katso [Foundry Localin dokumentaatio](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) aloittaaksesi.
+[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) on Microsoftin offline-tilassa toimiva laitteessa käytettävä suoritusympäristö, jolla voit suorittaa esimerkiksi Phi-malleja kokonaan omalla laitteistollasi – et tarvitse Azure-tilausta, API-avainta tai verkkoyhteyttä. Se valitsee automaattisesti parhaan saatavilla olevan suorituspalvelun (NPU, GPU tai CPU) ja tarjoaa OpenAI-yhteensopivan päätepisteen, joten olemassa oleva `openai`/Azure AI Inference SDK -koodi voidaan ottaa käyttöön sen kanssa vähäisin muutoksin. Aloita tutustumalla [Foundry Localin dokumentaatioon](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst).
 
 ```bash
 
@@ -234,39 +235,39 @@ print(manager.endpoint, manager.api_key)
 
 ```
 
-**ONNX Runtime generatiiviselle AI:lle**
+**ONNX Runtime for GenAI**
 
-[ONNX Runtime](https://github.com/microsoft/onnxruntime-genai?WT.mc_id=academic-105485-koreyst) on monialustainen inferenssi- ja koneoppimismallien koulutuksen kiihdytin. ONNX Runtime generatiiviselle AI:lle (GENAI) on tehokas työkalu, joka auttaa sinua ajamaan generatiivisia AI-malleja tehokkaasti eri alustoilla.
+[ONNX Runtime](https://github.com/microsoft/onnxruntime-genai?WT.mc_id=academic-105485-koreyst) on eri alustoilla toimiva päättely- ja koulutuskiihdytin koneoppimiseen. ONNX Runtime for Generative AI (GENAI) on tehokas työkalu, jonka avulla generatiivisen tekoälyn malleja voidaan suorittaa tehokkaasti eri alustoilla.
 
-## Mikä on ONNX Runtime?
-ONNX Runtime on avoimen lähdekoodin projekti, joka mahdollistaa koneoppimismallien suorittamisen suurella suorituskyvyllä. Se tukee Open Neural Network Exchange (ONNX) -muodossa olevia malleja, joka on standardi koneoppimismallien esittämiseen. ONNX Runtime -inferenssi voi mahdollistaa nopeammat asiakaskokemukset ja pienemmät kustannukset, tukiessaan malleja syväoppimiskehyksistä kuten PyTorch ja TensorFlow/Keras sekä klassisia koneoppimiskirjastoja kuten scikit-learn, LightGBM, XGBoost ym. ONNX Runtime on yhteensopiva eri laitteistojen, ajurien ja käyttöjärjestelmien kanssa, tarjoten optimaalisen suorituskyvyn hyödyntämällä laitteistokiihdyttimiä soveltuvin osin yhdessä graafin optimointien ja muunnosten kanssa.
+## Mikä ONNX Runtime on?
+ONNX Runtime on avoimen lähdekoodin projekti, joka mahdollistaa koneoppimismallien tehokkaan päättelyn. Se tukee Open Neural Network Exchange (ONNX) -muodossa olevia malleja. ONNX on koneoppimismallien esittämisen standardi. ONNX Runtimen päättelyn avulla voidaan nopeuttaa asiakaskokemusta ja alentaa kustannuksia. Se tukee syväoppimiskehysten, kuten PyTorchin ja TensorFlow'n/Kerasin, malleja sekä perinteisten koneoppimiskirjastojen, kuten scikit-learnin, LightGBM:n ja XGBoostin, malleja. ONNX Runtime on yhteensopiva erilaisten laitteistojen, ajureiden ja käyttöjärjestelmien kanssa, ja se tarjoaa optimaalisen suorituskyvyn hyödyntämällä laitteistokiihdyttimiä soveltuvissa tilanteissa sekä graafien optimointeja ja muunnoksia.
 
-## Mikä on generatiivinen AI?
-Generatiivinen AI tarkoittaa AI-järjestelmiä, jotka voivat tuottaa uutta sisältöä, kuten tekstiä, kuvia tai musiikkia, koulutusdatansa perusteella. Esimerkkejä ovat kielimallit kuten GPT-3 ja kuvageneraatiomallit kuten Stable Diffusion. ONNX Runtime for GenAI -kirjasto tarjoaa generatiivisen AI:n silmukan ONNX-malleille, mukaan lukien inferenssin ONNX Runtime -ympäristössä, logitien käsittelyn, haun ja näytteenoton sekä KV-välimuistin hallinnan.
+## Mitä generatiivinen tekoäly on?
+Generatiivisella tekoälyllä tarkoitetaan tekoälyjärjestelmiä, jotka pystyvät tuottamaan uutta sisältöä, kuten tekstiä, kuvia tai musiikkia, niillä koulutetun datan perusteella. Esimerkkejä ovat GPT-3:n kaltaiset kielimallit ja Stable Diffusionin kaltaiset kuvien generointimallit. ONNX Runtime for GenAI -kirjasto tarjoaa generatiivisen tekoälyn silmukan ONNX-malleille. Se sisältää päättelyn ONNX Runtimella, logittien käsittelyn, haun ja näytteenoton sekä KV-välimuistin hallinnan.
 
 ## ONNX Runtime for GENAI
-ONNX Runtime for GENAI laajentaa ONNX Runtimen kykyjä tukemaan generatiivisia AI-malleja. Tässä on joitakin keskeisiä ominaisuuksia:
+ONNX Runtime for GENAI laajentaa ONNX Runtimen ominaisuuksia siten, että se tukee generatiivisen tekoälyn malleja. Tässä on joitakin sen keskeisiä ominaisuuksia:
 
-- **Laaja alustan tuki:** Se toimii useilla alustoilla, mukaan lukien Windows, Linux, macOS, Android ja iOS.
-- **Mallien tuki:** Se tukee monia suosittuja generatiivisia AI-malleja, kuten LLaMA, GPT-Neo, BLOOM ja muita.
-- **Suorituskyvyn optimointi:** Se sisältää optimointeja eri laitteistokiihdyttimille kuten NVIDIA:n GPU:t, AMD:n GPU:t ja muita2.
-- **Helppokäyttöisyys:** Se tarjoaa API-rajapintoja helppoa integrointia varten sovelluksiin, jolloin voit generoida tekstiä, kuvia ja muuta sisältöä vähäisellä koodilla.
-- Käyttäjät voivat kutsua korkean tason generate()-metodia tai suorittaa mallin jokaisen iteraation silmukassa generoiden aina yhden tokenin kerrallaan ja tarvittaessa päivittämällä generointiparametreja silmukan sisällä.
-- ONNX Runtimella on myös tuki ahneelle/sädehaulle ja TopP, TopK -näytteistämiselle tokeneiden jonoja generoiden sekä sisäänrakennettu logitien käsittely kuten toistokieltoja. Voit myös helposti lisätä omia pisteytysmalleja.
+- **Laaja alustatuki:** Se toimii useilla alustoilla, kuten Windowsissa, Linuxissa, macOS:ssä, Androidissa ja iOS:ssä.
+- **Mallien tuki:** Se tukee monia suosittuja generatiivisen tekoälyn malleja, kuten LLaMAa, GPT-Neoa ja BLOOMia.
+- **Suorituskyvyn optimointi:** Se sisältää optimointeja eri laitteistokiihdyttimille, kuten NVIDIAn ja AMD:n grafiikkasuorittimille ja muille2.
+- **Helppokäyttöisyys:** Se tarjoaa API-rajapintoja, joiden avulla sovelluksiin integrointi on helppoa ja tekstin, kuvien sekä muun sisällön tuottaminen onnistuu vähäisellä koodimäärällä
+- Käyttäjät voivat kutsua korkean tason generate()-metodia tai suorittaa mallin jokaisen iteraation silmukassa, jolloin malli tuottaa yhden tokenin kerrallaan. Halutessaan käyttäjät voivat myös päivittää generoinnin parametreja silmukan sisällä.
+- ONNX Runtime tukee myös ahnetta hakua, keilihakua sekä TopP- ja TopK-näytteenottoa tokenjaksojen tuottamiseen. Siinä on myös sisäänrakennettu logittien käsittely, kuten toistojen rangaistukset. Mukautetun pisteytyksen lisääminen on myös helppoa.
 
 ## Aloittaminen
-Aloittaaksesi ONNX Runtime for GENAI:n kanssa voit noudattaa seuraavia vaiheita:
+Voit aloittaa ONNX Runtime for GENAI:n käytön seuraavasti:
 
 ### Asenna ONNX Runtime:
 ```Python
 pip install onnxruntime
 ```
-### Asenna Generative AI Extensions:
+### Asenna Generative AI -laajennukset:
 ```Python
 pip install onnxruntime-genai
 ```
 
-### Aja malli: Tässä yksinkertainen esimerkki Pythonissa:
+### Suorita malli: Tässä on yksinkertainen esimerkki Pythonilla:
 ```Python
 import onnxruntime_genai as og
 
@@ -284,7 +285,7 @@ output_text = tokenizer.decode(output_tokens)
 
 print(output_text) 
 ```
-### Demo: ONNX Runtime GenAI:n käyttäminen Phi-3.5-Vision kutsuun
+### Demo: Phi-3.5-Visionin kutsuminen ONNX Runtime GenAI:lla
 
 
 ```python
@@ -340,12 +341,12 @@ while not generator.is_done():
 
 **Muut**
 
-ONNX Runtime, Ollama ja Foundry Local -viittausmenetelmien lisäksi voimme myös täydentää kvantitatiivisten mallien referenssejä eri valmistajien tarjoamien mallimenetelmien perusteella. Esimerkiksi Apple MLX -kehys Applen Metallilla, Qualcomm QNN NPU:lla, Intel OpenVINO CPU/GPU:lla jne. Saat lisää sisältöä myös [Phi-3 Cookbookista](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst).
+ONNX Runtimen, Ollaman ja Foundry Localin viitemenetelmien lisäksi voimme myös toteuttaa kvantisoitujen mallien viitteistämisen eri valmistajien tarjoamilla mallien viitemenetelmillä. Esimerkkejä ovat Applen Metalilla toimiva Apple MLX -kehys, NPU:ta hyödyntävä Qualcomm QNN sekä suorittimella tai grafiikkasuorittimella toimiva Intel OpenVINO. Lisää sisältöä löydät myös [Phi-3 Cookbookista](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst)
 
 
 ## Lisää
 
-Olemme oppineet Phi-3/3.5-perheen perusteet, mutta oppiaksemme enemmän SLM:stä tarvitsemme lisätietoa. Vastausten löytämiseen voi hyödyntää Phi-3 Cookbookia. Jos haluat oppia lisää, käy [Phi-3 Cookbookissa](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst).
+Olemme tutustuneet Phi-3/3.5-perheen perusteisiin, mutta SLM-malleista oppiminen edellyttää lisää tietoa. Löydät vastauksia Phi-3 Cookbookista. Jos haluat oppia lisää, käy [Phi-3 Cookbookissa](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst).
 
 ---
 
