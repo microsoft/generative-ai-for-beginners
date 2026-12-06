@@ -1,126 +1,146 @@
 # Prispevanje
 
-Ta projekt sprejema prispevke in predloge. Večina prispevkov zahteva, da se strinjate s Contributor License Agreement (CLA), s katerim izjavite, da imate pravico in dejansko omogočate uporabo vašega prispevka. Za podrobnosti obiščite <https://cla.microsoft.com>.
+Ta projekt pozdravlja prispevke in predloge. Za večino prispevkov morate
+sprejeti pogodbo o licenciranju prispevkov (CLA), s katero izjavite, da imate pravico
+podeliti in da nam dejansko podeljujete pravice za uporabo svojega prispevka. Več informacij najdete na
+<https://cla.microsoft.com>.
 
-> Pomembno: pri prevajanju besedil v tem repozitoriju prosimo, da ne uporabljate strojnega prevajanja. Prevode bomo preverjali s pomočjo skupnosti, zato se prijavite za prevode le v jezikih, ki jih dobro obvladate.
+> Pomembno: pri prevajanju besedila v tem skladišču ne uporabljajte strojnega prevajanja. Prevode bomo preverili s pomočjo skupnosti, zato se javite za prevajanje samo v jezike, ki jih dobro obvladate.
 
-Ko oddate pull request, bo CLA-bot samodejno preveril, ali morate predložiti CLA, in ustrezno označil PR (npr. z oznako ali komentarjem). Preprosto sledite navodilom bota. To boste morali storiti le enkrat za vse repozitorije, ki uporabljajo naš CLA.
+Ko pošljete zahtevo za združitev (pull request), bo CLA-bot samodejno ugotovil, ali morate
+predložiti CLA, in ustrezno označil zahtevo za združitev (npr. z oznako ali komentarjem). Preprosto upoštevajte
+navodila, ki jih poda bot. To boste morali narediti samo enkrat za vsa skladišča, ki uporabljajo naš CLA.
 
 ## Kodeks ravnanja
 
-Ta projekt je sprejel [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
-Za več informacij preberite [Pogosta vprašanja o kodeksu ravnanja](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) ali pa se obrnite na [opencode@microsoft.com](mailto:opencode@microsoft.com) za dodatna vprašanja ali komentarje.
+Ta projekt je sprejel [Microsoftov kodeks ravnanja za odprtokodne projekte](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
+Za več informacij preberite [pogosta vprašanja o kodeksu ravnanja](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) ali se za dodatna vprašanja oziroma pripombe obrnite na [opencode@microsoft.com](mailto:opencode@microsoft.com).
 
 ## Vprašanje ali težava?
 
-Prosimo, ne odpirajte GitHub issue-jev za splošna vprašanja o podpori, saj je seznam na GitHubu namenjen zahtevam za funkcionalnosti in poročilom o napakah. Tako bomo lažje sledili dejanskim težavam ali napakam v kodi in ločili splošno razpravo od same kode.
+Za splošna vprašanja o podpori ne odpirajte prijav na GitHubu, saj je seznam GitHub namenjen predlogom funkcij in poročanju o napakah. Tako bomo lažje spremljali dejanske težave ali napake v kodi ter splošno razpravo ločili od razprave o sami kodi.
 
 ## Tipkarske napake, težave, hrošči in prispevki
 
-Ko pošiljate spremembe v repozitorij Generative AI for Beginners, upoštevajte naslednja priporočila.
+Pri pošiljanju kakršnih koli sprememb v skladišče Generative AI for Beginners upoštevajte ta priporočila.
 
-* Vedno najprej forkajte repozitorij na svoj račun, preden naredite spremembe
-* Ne združujte več sprememb v en pull request. Na primer, popravke napak in posodobitve dokumentacije pošljite v ločenih PR-jih
-* Če vaš pull request kaže konflikte pri združevanju, poskrbite, da bo vaša lokalna veja main posodobljena in usklajena z glavno vejo repozitorija, preden naredite spremembe
-* Če pošiljate prevod, ustvarite en PR za vse prevedene datoteke, saj ne sprejemamo delnih prevodov vsebine
-* Če pošiljate popravke tipkarskih napak ali dokumentacije, lahko združite spremembe v en PR, kjer je to primerno
+* Preden začnete spreminjati skladišče, ga vedno razvejite v svoj račun
+* V eni zahtevi za združitev ne združujte več sprememb. Napake in posodobitve dokumentacije na primer pošljite v ločenih zahtevah PR
+* Če se pri vaši zahtevi za združitev pojavijo spori pri združevanju, pred spreminjanjem poskrbite, da bo vaša lokalna glavna veja posodobljena in enaka glavni veji v osrednjem skladišču
+* Če pošiljate prevod, ustvarite eno zahtevo PR za vse prevedene datoteke, saj ne sprejemamo delnih prevodov vsebine
+* Če pošiljate popravek tipkarske napake ali dokumentacije, lahko po potrebi združite spremembe v eno zahtevo PR
+
+## Uredniški obseg in izdelki tretjih oseb
+
+Ta učni načrt se osredotoča na Microsoftove tehnologije in odprte standarde, ki niso vezani na določenega ponudnika. Prispevki morajo imeti jasen izobraževalni namen in ne smejo biti namenjeni predvsem uvajanju ali promociji komercialnega izdelka tretje osebe, gostovane storitve, usmerjevalnika modelov, kompleta za razvoj programske opreme (SDK), strežnika MCP ali druge ponudnikove specifične ponudbe.
+
+Odprtokodno programsko opremo in odvisnosti tretjih oseb lahko omenite, kadar so potrebne za razlago odprtega standarda ali scenarija interoperabilnosti, so predstavljene nepristransko in se ne osredotočajo na izdelek ali gostovano končno točko določenega ponudnika. Če vaš predlagani prispevek vključuje izdelek ali storitev določenega ponudnika, odprite prijavo in pridobite odobritev vzdrževalcev, preden pošljete zahtevo za združitev.
+
+Prispevajoči morajo razkriti vsako relevantno zaposlitev, lastništvo, sponzorstvo ali drugo povezavo z izdelkom ali storitvijo, omenjeno v njihovem prispevku. Ne vključujte neutemeljenih trditev o cenah, zmogljivosti, varnosti, zasebnosti ali primerjavah. Primeri, ki jih je mogoče zagnati, ne smejo privzeto pošiljati podatkov udeležencev ali izvajati javnih dejanj prek zunanje storitve tretje osebe.
 
 ## Splošna navodila za pisanje
 
-- Poskrbite, da so vsi vaši URL-ji oviti v oglate oklepaje, ki jim sledijo okrogli oklepaji brez dodatnih presledkov `[](../..)`.
-- Poskrbite, da se vsak relativni povezavi (tj. povezave do drugih datotek in map v repozitoriju) začne z `./` za datoteko ali mapo v trenutni delovni mapi ali z `../` za datoteko ali mapo v nadrejeni mapi.
-- Poskrbite, da ima vsaka relativna povezava na koncu sledilni ID (tj. `?` ali `&` in nato `wt.mc_id=` ali `WT.mc_id=`).
-- Poskrbite, da imajo vsi URL-ji s domen _github.com, microsoft.com, visualstudio.com, aka.ms in azure.com_ na koncu sledilni ID (tj. `?` ali `&` in nato `wt.mc_id=` ali `WT.mc_id=`).
-- Poskrbite, da vaši URL-ji ne vsebujejo lokalizacije za državo (npr. `/en-us/` ali `/en/`).
+- Poskrbite, da so vsi vaši URL-ji zapisani v oglatih oklepajih, ki jim sledijo okrogli oklepaji, brez dodatnih presledkov okoli njih ali znotraj njih `[]()`.
+- Poskrbite, da se vsaka relativna povezava (tj. povezava do drugih datotek in map v skladišču) začne z `./`, ki se nanaša na datoteko ali mapo v trenutnem delovnem imeniku, ali z `../`, ki se nanaša na datoteko ali mapo v nadrejenem delovnem imeniku.
+- Poskrbite, da ima vsaka relativna povezava (tj. povezava do drugih datotek in map v skladišču) na koncu ID za sledenje (tj. `?` ali `&`, ki mu sledi `wt.mc_id=` ali `WT.mc_id=`).
+- Poskrbite, da ima vsak URL iz naslednjih domen _github.com, microsoft.com, visualstudio.com, aka.ms in azure.com_ na koncu ID za sledenje (tj. `?` ali `&`, ki mu sledi `wt.mc_id=` ali `WT.mc_id=`).
+- Poskrbite, da povezave ne vsebujejo lokalizacije za določeno državo (tj. `/en-us/` ali `/en/`).
 - Poskrbite, da so vse slike shranjene v mapi `./images`.
-- Poskrbite, da imajo slike opisna imena, ki vsebujejo angleške znake, številke in vezaje.
+- Poskrbite, da imajo slike opisna imena, sestavljena iz angleških znakov, številk in vezajev.
 
-## GitHub delovni tokovi
+## Delovni postopki GitHub
 
-Ko oddate pull request, se sprožijo štirje različni delovni tokovi, ki preverjajo zgoraj navedena pravila.
-Preprosto sledite navodilom tukaj, da opravite preverjanja delovnih tokov.
+Za nastavitev izvoza v PDF in vzdrževanje odvisnosti TypeScript glejte
+[Orodja skladišča](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-- [Preveri prekinjene relativne poti](../..)
-- [Preveri, da poti vsebujejo sledilni ID](../..)
-- [Preveri, da URL-ji vsebujejo sledilni ID](../..)
-- [Preveri, da URL-ji ne vsebujejo lokalizacije](../..)
+Ko pošljete zahtevo za združitev, se bodo zagnali štirje različni delovni postopki, ki preverijo upoštevanje zgornjih pravil.
+Upoštevajte tukaj navedena navodila, da uspešno opravite preverjanja delovnih postopkov.
 
-### Preveri prekinjene relativne poti
+- [Preverjanje neveljavnih relativnih poti](#check-broken-relative-paths)
+- [Preverjanje, ali imajo poti ID za sledenje](#check-paths-have-tracking)
+- [Preverjanje, ali imajo URL-ji ID za sledenje](#check-urls-have-tracking)
+- [Preverjanje, ali URL-ji vsebujejo lokalizacijo](#check-urls-dont-have-locale)
 
-Ta delovni tok zagotavlja, da so vse relativne poti v vaših datotekah pravilne.
-Ta repozitorij je nameščen na GitHub Pages, zato morate biti zelo previdni pri vnašanju povezav, da nikogar ne usmerite na napačno mesto.
+### Preverjanje neveljavnih relativnih poti
 
-Da preverite, ali vaše povezave delujejo pravilno, preprosto uporabite VS Code.
+Ta delovni postopek preveri, ali delujejo vse relativne poti v vaših datotekah.
+To skladišče je objavljeno na straneh GitHub, zato morate biti pri vnašanju povezav, ki povezujejo vse elemente, zelo previdni, da koga ne usmerite na napačno mesto.
 
-Na primer, ko se z miško postavite nad katerokoli povezavo v datotekah, boste lahko sledili povezavi s pritiskom na **ctrl + klik**
+Če želite preveriti, ali vaše povezave pravilno delujejo, to storite z VS Code.
 
-![VS code follow links screenshot](../../translated_images/sl/vscode-follow-link.85520ab6a1237adc.webp)
+Če se na primer s kazalcem pomaknete nad katero koli povezavo v datotekah, boste pozvani, da jo odprete s pritiskom na **ctrl + klik**
 
-Če kliknete povezavo in ta lokalno ne deluje, bo delovni tok sprožen in povezava ne bo delovala niti na GitHubu.
+![Posnetek zaslona odpiranja povezav v VS Code](../../translated_images/sl/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Posnetek zaslona poziva v VS Code za odpiranje povezave, ko se s kazalcem pomaknete nanjo.")
 
-Za odpravo te težave poskusite povezavo vnesti s pomočjo VS Code.
+Če kliknete povezavo in ta lokalno ne deluje, bo zagotovo sprožila delovni postopek in ne bo delovala na GitHubu.
 
-Ko vnesete `./` ali `../`, vam bo VS Code ponudil izbiro iz razpoložljivih možnosti glede na to, kar ste vnesli.
+Če želite odpraviti to težavo, poskusite povezavo vnesti s pomočjo VS Code.
 
-![VS code select relative path screenshot](../../translated_images/sl/vscode-select-relative-path.3804eb73c3a9e5f2.webp)
+Ko vnesete `./` ali `../`, vas bo VS Code pozval, da izberete eno od možnosti, ki so na voljo glede na vneseno besedilo.
 
-Sledite poti s klikom na želeno datoteko ali mapo in tako boste prepričani, da vaša pot ni prekinjena.
+![Posnetek zaslona izbire relativne poti v VS Code](../../translated_images/sl/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Posnetek zaslona poziva v VS Code za izbiro relativne poti s pojavnega seznama.")
 
-Ko dodate pravilno relativno pot, shranite in potisnite spremembe, bo delovni tok ponovno sprožen za preverjanje.
-Če opravite preverjanje, ste pripravljeni za nadaljevanje.
+Sledite poti tako, da kliknete želeno datoteko ali mapo, in prepričani boste, da vaša pot ni neveljavna.
 
-### Preveri, da poti vsebujejo sledilni ID
+Ko dodate pravilno relativno pot, shranite in potisnete spremembe, se bo delovni postopek znova zagnal ter preveril vaše spremembe.
+Če preverjanje uspe, ste pripravljeni.
 
-Ta delovni tok zagotavlja, da ima vsaka relativna pot v sebi sledilni ID.
-Ta repozitorij je nameščen na GitHub Pages, zato moramo slediti premikom med različnimi datotekami in mapami.
+### Preverjanje, ali imajo poti ID za sledenje
 
-Da zagotovite, da imajo vaše relativne poti sledilni ID, preprosto preverite, ali se na koncu poti nahaja besedilo `?wt.mc_id=`.
-Če je dodano na vaše relativne poti, boste opravili preverjanje.
+Ta delovni postopek preveri, ali vse relativne poti vsebujejo ID za sledenje.
+To skladišče je objavljeno na straneh GitHub, zato moramo spremljati prehode med različnimi datotekami in mapami.
 
-Če ni, boste morda prejeli naslednjo napako.
+Če želite preveriti, ali vaše relativne poti vsebujejo ID za sledenje, na koncu poti poiščite naslednje besedilo `?wt.mc_id=`.
+Če je dodano na koncu relativnih poti, bo preverjanje uspešno.
 
-![GitHub check paths missing tracking comment screenshot](../../translated_images/sl/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp)
+V nasprotnem primeru se lahko pojavi naslednja napaka.
 
-Za odpravo te težave odprite datoteko, ki jo je delovni tok označil, in dodajte sledilni ID na konec relativnih poti.
+![Posnetek zaslona komentarja preverjanja poti GitHub z manjkajočim ID-jem za sledenje](../../translated_images/sl/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Posnetek zaslona komentarja GitHub, ki prikazuje manjkajoči ID za sledenje v relativnih poteh")
 
-Ko dodate sledilni ID, shranite in potisnite spremembe, bo delovni tok ponovno sprožen za preverjanje.
-Če opravite preverjanje, ste pripravljeni za nadaljevanje.
+Če želite odpraviti to težavo, odprite pot do datoteke, ki jo je izpostavil delovni postopek, in na konec relativnih poti dodajte ID za sledenje.
 
-### Preveri, da URL-ji vsebujejo sledilni ID
+Ko dodate ID za sledenje, shranite in potisnete spremembe, se bo delovni postopek znova zagnal ter preveril vaše spremembe.
+Če preverjanje uspe, ste pripravljeni.
 
-Ta delovni tok zagotavlja, da ima vsak spletni URL v sebi sledilni ID.
-Ta repozitorij je dostopen vsem, zato morate zagotoviti sledenje dostopa, da vemo, od kod prihaja promet.
+### Preverjanje, ali imajo URL-ji ID za sledenje
 
-Da zagotovite, da imajo vaši URL-ji sledilni ID, preprosto preverite, ali se na koncu URL-ja nahaja besedilo `?wt.mc_id=`.
-Če je dodano na vaše URL-je, boste opravili preverjanje.
+Ta delovni postopek preveri, ali vsi spletni URL-ji vsebujejo ID za sledenje.
+To skladišče je na voljo vsem, zato morate poskrbeti za sledenje dostopom, da boste vedeli, od kod prihaja promet.
 
-Če ni, boste morda prejeli naslednjo napako.
+Če želite preveriti, ali vaši URL-ji vsebujejo ID za sledenje, na koncu URL-ja poiščite naslednje besedilo `?wt.mc_id=`.
+Če je dodano na koncu URL-jev, bo preverjanje uspešno.
 
-![GitHub check urls missing tracking comment screenshot](../../translated_images/sl/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp)
+V nasprotnem primeru se lahko pojavi naslednja napaka.
 
-Za odpravo te težave odprite datoteko, ki jo je delovni tok označil, in dodajte sledilni ID na konec URL-jev.
+![Posnetek zaslona komentarja preverjanja URL-jev GitHub z manjkajočim ID-jem za sledenje](../../translated_images/sl/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Posnetek zaslona komentarja GitHub, ki prikazuje manjkajoči ID za sledenje v URL-jih")
 
-Ko dodate sledilni ID, shranite in potisnite spremembe, bo delovni tok ponovno sprožen za preverjanje.
-Če opravite preverjanje, ste pripravljeni za nadaljevanje.
+Če želite odpraviti to težavo, odprite pot do datoteke, ki jo je izpostavil delovni postopek, in na konec URL-jev dodajte ID za sledenje.
 
-### Preveri, da URL-ji ne vsebujejo lokalizacije
+Ko dodate ID za sledenje, shranite in potisnete spremembe, se bo delovni postopek znova zagnal ter preveril vaše spremembe.
+Če preverjanje uspe, ste pripravljeni.
 
-Ta delovni tok zagotavlja, da noben spletni URL ne vsebuje lokalizacije za določeno državo.
-Ta repozitorij je dostopen vsem po svetu, zato morate paziti, da v URL-jih ne vključite lokalizacije svoje države.
+### Preverjanje, ali URL-ji vsebujejo lokalizacijo
 
-Da zagotovite, da vaši URL-ji ne vsebujejo lokalizacije države, preprosto preverite, ali se v URL-jih nahaja besedilo `/en-us/`, `/en/` ali katerakoli druga jezikovna lokalizacija.
-Če tega ni v vaših URL-jih, boste opravili preverjanje.
+Ta delovni postopek preveri, ali kateri koli spletni URL vsebuje lokalizacijo za določeno državo.
+To skladišče je na voljo ljudem po vsem svetu, zato v URL-je ne vključujte lokalizacije za svojo državo.
 
-Če je, boste morda prejeli naslednjo napako.
+Če želite preveriti, ali vaši URL-ji vsebujejo lokalizacijo za določeno državo, kjer koli v URL-ju poiščite naslednje besedilo: `/en-us/`, `/en/` ali katero koli drugo jezikovno lokalizacijo.
+Če je v vaših URL-jih ni, bo preverjanje uspešno.
 
-![GitHub check country locale comment screenshot](../../translated_images/sl/github-check-country-locale-comment.2f4fe93228161dee.webp)
+V nasprotnem primeru se lahko pojavi naslednja napaka.
 
-Za odpravo te težave odprite datoteko, ki jo je delovni tok označil, in odstranite lokalizacijo države iz URL-jev.
+![Posnetek zaslona komentarja preverjanja lokalizacije države GitHub](../../translated_images/sl/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Posnetek zaslona komentarja GitHub, ki prikazuje dodano lokalizacijo države v URL-jih")
 
-Ko odstranite lokalizacijo države, shranite in potisnite spremembe, bo delovni tok ponovno sprožen za preverjanje.
-Če opravite preverjanje, ste pripravljeni za nadaljevanje.
+Če želite odpraviti to težavo, odprite pot do datoteke, ki jo je izpostavil delovni postopek, in iz URL-jev odstranite lokalizacijo države.
 
-Čestitamo! Oglasili se bomo čim prej z odzivom na vaš prispevek.
+Ko odstranite lokalizacijo države, shranite in potisnete spremembe, se bo delovni postopek znova zagnal ter preveril vaše spremembe.
+Če preverjanje uspe, ste pripravljeni.
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas opozarjamo, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku velja za avtoritativni vir. Za ključne informacije priporočamo strokovni človeški prevod. Za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda, ne odgovarjamo.
+Čestitamo! Čim prej vam bomo poslali povratne informacije o vašem prispevku.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,76 +1,84 @@
-# Рад са моделима Meta породице 
+# Израда помоћу модела из породице Meta 
 
 ## Увод 
 
-Ова лекција ће обухватити: 
+У овој лекцији обрадићемо: 
 
-- Истраживање два главна Meta модела породице - Llama 3.1 и Llama 3.2 
-- Разумевање случајева употребе и сценарија за сваки модел 
-- Пример кода који приказује јединствене карактеристике сваког модела 
+- Упознавање са два главна модела из породице Meta — Llama 3.1 и Llama 3.2, као и тренутно доступним алтернативама које се користе у примерима кода (Llama 3.3 и Llama 4) 
+- Разумевање намена и сценарија за сваки модел 
+- Пример кода који приказује јединствене функције сваког модела 
 
 
-## Meta породица модела 
+## Породица модела Meta 
 
-У овој лекцији ћемо истражити 2 модела из Meta породице или "Llama Herd" - Llama 3.1 и Llama 3.2.
+У овој лекцији истражићемо 2 модела из породице Meta, односно „стада Llama“ — Llama 3.1 и Llama 3.2. Примери кода који се могу покренути користе Llama 3.3 и Llama 4, тренутно доступне алтернативе у каталогу модела Microsoft Foundry Models.
 
-Ови модели долазе у различитим варијантама и доступни су у [Microsoft Foundry Models каталогу](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+Ови модели су доступни у различитим варијантама у [каталогу модела Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
-> **Напомена:** GitHub Models престаје са радом крајем јула 2026. Више детаља о коришћењу [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) за прављење прототипова са AI моделима.
+> **Напомена:** GitHub Models је повучен из употребе крајем јула 2026. Овде можете пронаћи више детаља о коришћењу модела [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) за израду прототипова са моделима вештачке интелигенције.
 
-Варијанте модела: 
-- Llama 3.1 - 70B Instruct 
-- Llama 3.1 - 405B Instruct 
-- Llama 3.2 - 11B Vision Instruct 
-- Llama 3.2 - 90B Vision Instruct 
+> **Напомена:** Одређене верзије модела на основу којих је ова лекција првобитно написана (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct) у међувремену су повучене из каталога модела Microsoft Foundry Models. Примери кода у наставку користе `Llama-3.3-70B-Instruct` и `Llama-4-Scout-17B-16E-Instruct` као тренутно доступне алтернативе у каталогу модела Microsoft Foundry Models, па се и даље могу покретати.
 
-*Напомена: Llama 3 је такође доступан у Microsoft Foundry Models али неће бити обрађен у овој лекцији*
+Варијанте модела (како су првобитно обрађене у овој лекцији): 
+- Llama 3.1 - 70B Instruct (повучен из употребе) 
+- Llama 3.1 - 405B Instruct (повучен из употребе) 
+- Llama 3.2 - 11B Vision Instruct (повучен из употребе) 
+- Llama 3.2 - 90B Vision Instruct (повучен из употребе) 
+
+Тренутно доступне алтернативе које се користе у примерима кода: 
+- Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
+- Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
+
+*Напомена: Варијанте модела Llama 3 о којима је било речи изнад задржане су ради историјског контекста и више нису доступне у Microsoft Foundry Models.*
 
 ## Llama 3.1 
 
-Са 405 милијарди параметара, Llama 3.1 спада у категорију отворених LLM модела. 
+Са 405 милијарди параметара, Llama 3.1 спада у категорију модела великих језичких модела отвореног кода (LLM). 
 
-Модел је надоградња претходног издања Llama 3 нудећи: 
+Овај модел је унапређење претходног издања Llama 3, које доноси: 
 
-- Већи контекстуални прозор - 128к токена уместо 8к токена 
-- Већи максимални број токена за излаз - 4096 уместо 2048 
-- Боља подршка за више језика - услед повећања броја токена за тренирање 
+- Већи контекстуални прозор — 128 хиљада токена уместо 8 хиљада токена 
+- Већи максимални број излазних токена — 4096 уместо 2048 
+- Бољу вишејезичну подршку — захваљујући повећаном броју токена за обучавање 
 
-Ово омогућава Llama 3.1 да обрађује сложеније случајеве употребе приликом изградње GenAI апликација укључујући: 
-- Нативно позивање функција - могућност позива спољних алата и функција ван LLM радног тока
-- Боље RAG перформансе - због већег контекстуалног прозора 
-- Синтетичка генерација података - могућност креирања ефикасних података за задатке као што је фино подешавање 
+Ова побољшања омогућавају моделу Llama 3.1 да обрађује сложеније случајеве употребе приликом израде апликација генеративне вештачке интелигенције, укључујући: 
+- Изворно позивање функција — могућност позивања спољних алатки и функција изван тока рада LLM-а
+- Боље RAG перформансе — захваљујући већем контекстуалном прозору 
+- Генерисање синтетичких података — могућност креирања ефикасних података за задатке као што је фино подешавање 
 
-### Нативно позивање функција 
+### Изворно позивање функција 
 
-Llama 3.1 је фино подешен да буде ефикаснији у позивању функција или алата. Такође има два уграђена алата које модел може препознати да треба да користи на основу упита корисника. Та два алата су: 
+Llama 3.1 је фино подешен тако да ефикасније позива функције или алатке. Такође има две уграђене алатке које модел може да препозна као неопходне за употребу на основу корисничког упита. То су: 
 
-- **Brave Search** - Може се користити за добијање најновијих информација као што је време вршењем претраге на вебу 
-- **Wolfram Alpha** - Може се користити за сложеније математичке прорачуне тако да није потребно писати сопствене функције. 
+- **Brave Search** — Може да се користи за добијање ажурних информација, као што су временски услови, претраживањем веба 
+- **Wolfram Alpha** — Може да се користи за сложеније математичке прорачуне, тако да није потребно писати сопствене функције. 
 
-Такође можете креирати своје прилагођене алате које LLM може позивати. 
+Можете и да креирате сопствене алатке које LLM може да позива. 
 
-У примеру кода испод: 
+У примеру кода у наставку: 
 
-- Дефинишемо доступне алате (brave_search, wolfram_alpha) у системском упиту. 
-- Слан је кориснички упит који пита за време у одређеном граду. 
-- LLM ће одговорити позивом алату Brave Search који ће изгледати овако `<|python_tag|>brave_search.call(query="Stockholm weather")` 
+- Дефинишемо доступне алатке (brave_search, wolfram_alpha) у системском упиту. 
+- Шаљемо кориснички упит о времену у одређеном граду. 
+- LLM ће одговорити позивом алатке Brave Search, који ће изгледати овако: `<|python_tag|>brave_search.call(query="Stockholm weather")` 
 
-*Напомена: Овај пример само прави позив алату, ако желите да добијете резултате, мораћете да направите бесплатан налог на Brave API страници и дефинишете саму функцију.
+*Напомена: Овај пример само позива алатку. Ако желите да добијете резултате, мораћете да направите бесплатан налог на страници Brave API и дефинишете саму функцију.
 
 ```python 
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# Узмите ове информације са странице "Преглед" вашег Microsoft Foundry пројекта
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Meta-Llama-3.1-405B-Instruct"
+# Meta-Llama-3.1-405B-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-3.3-70B-Instruct, a currently available alternative, instead
+model_name = "Llama-3.3-70B-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
 
@@ -86,68 +94,71 @@ You are a helpful assistant<|eot_id|>
 """
 
 messages = [
-    SystemMessage(content=tool_prompt),
-    UserMessage(content="What is the weather in Stockholm?"),
+    {"role": "system", "content": tool_prompt},
+    {"role": "user", "content": "What is the weather in Stockholm?"},
 
 ]
 
-response = client.complete(messages=messages, model=model_name)
+response = client.chat.completions.create(messages=messages, model=model_name)
 
 print(response.choices[0].message.content)
 ```
 
 ## Llama 3.2 
 
-Иако је LLM, једно од ограничења Llama 3.1 је његов недостатак мултимодалности. То јест, немогућност коришћења различитих типова уноса као што су слике као упити и пружање одговора. Ова могућност је једна од главних карактеристика Llama 3.2. Ове карактеристике укључују и: 
+Иако је LLM, једно од ограничења модела Llama 3.1 јесте недостатак мултимодалности. Другим речима, не може да користи различите типове улаза, као што су слике, као упите и да пружа одговоре. Ова могућност је једна од главних функција модела Llama 3.2. Ове функције обухватају и: 
 
-- Мултимодалност - способност да се процењују и текстуални и сликовни упити 
-- Варијације мале до средње величине (11B и 90B) - то пружа флексибилне опције за развој, 
-- Само текстуалне варијације (1B и 3B) - омогућавају да модел буде развијен на уређајима са ивице / мобилним уређајима и пружају ниску латенцију 
+- Мултимодалност — могућност обраде текстуалних упита и упита са сликама 
+- Варијанте мале до средње величине (11B и 90B) — омогућавају флексибилне опције примене, 
+- Варијанте које обрађују само текст (1B и 3B) — омогућавају примену модела на рубним/мобилним уређајима и пружају малу латенцију 
 
-Подршка мултимодалности представља велики корак у свету модела отвореног кода. Пример кода испод користи и слику и текстуални упит за добијање анализе слике од Llama 3.2 90B. 
+Подршка за мултимодалност представља велики корак у свету модела отвореног кода. Пример кода у наставку користи и слику и текстуални упит да би добио анализу слике. Пошто је Llama 3.2 90B Vision Instruct повучен из употребе, пример користи `Llama-4-Scout-17B-16E-Instruct`, тренутно доступну изворно мултимодалну алтернативу. 
 
 
-### Подршка мултимодалности са Llama 3.2
+### Мултимодална подршка (концепт модела Llama 3.2; пример користи `Llama-4-Scout-17B-16E-Instruct`)
 
 ```python 
+import base64
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import (
-    SystemMessage,
-    UserMessage,
-    TextContentItem,
-    ImageContentItem,
-    ImageUrl,
-    ImageDetailLevel,
-)
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# Узмите ове податке са странице „Преглед“ вашег Microsoft Foundry пројекта
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Llama-3.2-90B-Vision-Instruct"
+# Llama-3.2-90B-Vision-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-4-Scout-17B-16E-Instruct, a currently available natively multimodal alternative, instead
+model_name = "Llama-4-Scout-17B-16E-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
-response = client.complete(
+# Images are sent as a base64-encoded data URL inside the user message
+with open("sample.jpg", "rb") as image_file:
+    image_data = base64.b64encode(image_file.read()).decode("utf-8")
+
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(
-            content="You are a helpful assistant that describes images in details."
-        ),
-        UserMessage(
-            content=[
-                TextContentItem(text="What's in this image?"),
-                ImageContentItem(
-                    image_url=ImageUrl.load(
-                        image_file="sample.jpg",
-                        image_format="jpg",
-                        detail=ImageDetailLevel.LOW)
-                ),
+        {
+            "role": "system",
+            "content": "You are a helpful assistant that describes images in detail.",
+        },
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "What's in this image?"},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{image_data}",
+                        "detail": "low",
+                    },
+                },
             ],
-        ),
+        },
     ],
     model=model_name,
 )
@@ -155,9 +166,9 @@ response = client.complete(
 print(response.choices[0].message.content)
 ```
 
-## Учење овде не престаје, наставите путовање
+## Учење се овде не завршава — наставите путовање
 
-Након завршетка ове лекције, погледајте нашу [Generative AI Learning колекцију](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) да наставите да унапређујете своје знање о генеративној вештачкој интелигенцији!
+Када завршите ову лекцију, погледајте нашу [колекцију за учење о генеративној вештачкој интелигенцији](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) да бисте наставили да унапређујете своје знање о генеративној вештачкој интелигенцији!
 
 ---
 
