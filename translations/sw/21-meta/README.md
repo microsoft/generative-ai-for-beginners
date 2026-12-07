@@ -1,76 +1,84 @@
-# Kujenga Kwa Matoleo ya Familia ya Meta 
+# Kujenga kwa kutumia Modeli za Familia ya Meta 
 
 ## Utangulizi 
 
-Somo hili litahusu: 
+Somo hili litashughulikia: 
 
-- Kuchunguza matoleo mawili makuu ya familia ya Meta - Llama 3.1 na Llama 3.2 
-- Kuelewa matumizi na matukio ya kila mfano 
-- Mfano wa msimbo kuonyesha sifa za kipekee za kila mfano 
+- Kuchunguza modeli kuu mbili za familia ya Meta - Llama 3.1 na Llama 3.2, pamoja na mbadala zinazopatikana sasa zinazotumika katika mifano ya msimbo (Llama 3.3 na Llama 4) 
+- Kuelewa matumizi na hali za kila modeli 
+- Mfano wa msimbo unaoonyesha vipengele vya kipekee vya kila modeli 
 
 
-## Familia ya Meta ya Modeli 
+## Familia ya Modeli za Meta 
 
-Katika somo hili, tutachunguza modeli 2 kutoka familia ya Meta au "Kundi la Llama" - Llama 3.1 na Llama 3.2.
+Katika somo hili, tutachunguza modeli 2 kutoka familia ya Meta au "Kundi la Llama" - Llama 3.1 na Llama 3.2. Mifano ya msimbo inayoweza kutekelezwa hutumia Llama 3.3 na Llama 4, ambazo ni mbadala zinazopatikana kwa sasa katika katalogi ya Microsoft Foundry Models.
 
-Modeli hizi zinapatikana katika matoleo tofauti na zinapatikana katika [Katalogi ya Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+Modeli hizi zina matoleo tofauti na zinapatikana katika [katalogi ya Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
-> **Kumbuka:** GitHub Models itatupwa mwisho wa Julai 2026. Hapa kuna maelezo zaidi juu ya kutumia [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) kujaribu modeli za AI.
+> **Kumbuka:** GitHub Models ilistaafishwa mwishoni mwa Julai 2026. Haya hapa maelezo zaidi kuhusu kutumia [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) kutengeneza mifano kwa kutumia modeli za AI.
 
-Matoleo ya Modeli: 
-- Llama 3.1 - 70B Instruct 
-- Llama 3.1 - 405B Instruct 
-- Llama 3.2 - 11B Vision Instruct 
-- Llama 3.2 - 90B Vision Instruct 
+> **Kumbuka:** Matoleo mahususi ya modeli ambazo somo hili liliandikwa awali zikizingatiwa (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct) yameondolewa tangu wakati huo kwenye katalogi ya Microsoft Foundry Models. Mifano ya msimbo iliyo hapa chini hutumia `Llama-3.3-70B-Instruct` na `Llama-4-Scout-17B-16E-Instruct` kama mbadala zinazopatikana sasa katika katalogi ya Microsoft Foundry Models, kwa hiyo bado zinafanya kazi leo.
 
-*Kumbuka: Llama 3 pia inapatikana katika Microsoft Foundry Models lakini haitashughulikiwa katika somo hili*
+Matoleo ya Modeli (kama yalivyoshughulikiwa awali katika somo hili): 
+- Llama 3.1 - 70B Instruct (imeondolewa) 
+- Llama 3.1 - 405B Instruct (imeondolewa) 
+- Llama 3.2 - 11B Vision Instruct (imeondolewa) 
+- Llama 3.2 - 90B Vision Instruct (imeondolewa) 
+
+Mbadala zinazopatikana sasa zinazotumika katika mifano ya msimbo: 
+- Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
+- Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
+
+*Kumbuka: Matoleo ya Llama 3 yaliyojadiliwa hapo juu yamehifadhiwa kwa ajili ya muktadha wa kihistoria na hayapatikani tena katika Microsoft Foundry Models.*
 
 ## Llama 3.1 
 
-Kwa Parameters Bilioni 405, Llama 3.1 inaingia katika kundi la LLM la chanzo wazi. 
+Ikiwa na vigezo Bilioni 405, Llama 3.1 iko katika kundi la modeli kubwa za lugha (LLM) za chanzo huria. 
 
-Mfano huu ni sasisho la toleo la awali la Llama 3 kwa kutoa: 
+Modeli hii ni toleo lililoboreshwa la Llama 3 ya awali kwa kutoa: 
 
-- Dirisha kubwa la muktadha - tokeni 128k dhidi ya tokeni 8k 
-- Idadi kubwa zaidi ya Tokeni za Matokeo - 4096 dhidi ya 2048 
-- Usaidizi bora wa Lugha Nyingi - kutokana na kuongezeka kwa tokeni za mafunzo 
+- Dirisha kubwa zaidi la muktadha - tokeni 128k dhidi ya tokeni 8k 
+- Tokeni za juu zaidi za matokeo - 4096 dhidi ya 2048 
+- Usaidizi bora zaidi wa lugha nyingi - kutokana na ongezeko la tokeni za mafunzo 
 
-Hii inamwezesha Llama 3.1 kushughulikia matumizi tata zaidi wakati wa kujenga programu za GenAI ikiwa ni pamoja na: 
-- Kufanya Simu za Vitendo vya Asili - uwezo wa kuita zana na vitendo nje ya mtiririko wa LLM
-- Utendaji Bora wa RAG - kutokana na dirisha kubwa la muktadha 
-- Uundaji wa Data za Synthetiki - uwezo wa kuunda data madhubuti kwa kazi kama vile kurekebisha mafunzo 
+Haya huwezesha Llama 3.1 kushughulikia hali changamano zaidi za matumizi wakati wa kuunda programu za GenAI, zikiwemo: 
+- Utekelezaji wa Vitendaji Asilia - uwezo wa kuita zana na vitendaji vya nje ya mtiririko wa kazi wa LLM
+- Utendaji Bora wa RAG - kutokana na dirisha kubwa zaidi la muktadha 
+- Uzalishaji wa Data Sanisi - uwezo wa kuunda data bora kwa kazi kama vile urekebishaji mzuri 
 
-### Kufanya Simu za Vitendo vya Asili 
+### Utekelezaji wa Vitendaji Asilia 
 
-Llama 3.1 imeboreshwa kuwa na ufanisi zaidi katika kuita vitendo au zana. Pia ina zana mbili zilizojengewa ndani ambazo mfano unaweza kubaini zinahitajika kutumiwa kulingana na ombi kutoka kwa mtumiaji. Zana hizi ni: 
+Llama 3.1 imerekebishwa vizuri ili iwe na ufanisi zaidi katika kutekeleza miito ya vitendaji au zana. Pia ina zana mbili zilizojengewa ndani ambazo modeli inaweza kutambua kuwa zinahitajika kutumiwa kulingana na kidokezo cha mtumiaji. Zana hizi ni: 
 
-- **Brave Search** - Inaweza kutumika kupata taarifa za hivi punde kama hali ya hewa kwa kufanya utafutaji mtandaoni 
-- **Wolfram Alpha** - Inaweza kutumika kwa hesabu tata za kihisabati kwa hivyo sio lazima uandike vitendo vyako mwenyewe. 
+- **Brave Search** - Inaweza kutumiwa kupata maelezo ya kisasa kama vile hali ya hewa kwa kutafuta kwenye wavuti 
+- **Wolfram Alpha** - Inaweza kutumiwa kufanya hesabu changamano zaidi za kihisabati ili usihitaji kuandika vitendaji vyako mwenyewe. 
 
-Unaweza pia kuunda zana zako binafsi ambazo LLM inaweza kuita. 
+Unaweza pia kuunda zana zako maalum ambazo LLM inaweza kuita. 
 
-Katika mfano wa msimbo ufuatao: 
+Katika mfano wa msimbo ulio hapa chini: 
 
-- Tunataja zana zinazopatikana (brave_search, wolfram_alpha) katika ombi la mfumo. 
-- Tuma ombi la mtumiaji linalouliza kuhusu hali ya hewa katika mji fulani. 
-- LLM itajibu kwa simu ya zana kwa zana ya Brave Search ambayo itaonekana kama hii `<|python_tag|>brave_search.call(query="Stockholm weather")` 
+- Tunafafanua zana zinazopatikana (brave_search, wolfram_alpha) katika kidokezo cha mfumo. 
+- Tuma kidokezo cha mtumiaji kinachouliza kuhusu hali ya hewa katika jiji fulani. 
+- LLM itajibu kwa kuita zana ya Brave Search, na jibu litaonekana hivi `<|python_tag|>brave_search.call(query="Stockholm weather")` 
 
-*Kumbuka: Mfano huu hufanya simu ya zana tu, ikiwa ungependa kupata matokeo, utahitaji kuunda akaunti bure kwenye ukurasa wa API wa Brave na ueleze vitendo yenyewe.
+*Kumbuka: Mfano huu unaita zana pekee; ikiwa ungependa kupata matokeo, utahitaji kuunda akaunti ya bila malipo kwenye ukurasa wa Brave API na kufafanua kitendaji chenyewe.
 
 ```python 
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# Pata haya kutoka kwenye ukurasa wa "Muhtasari" wa mradi wako wa Microsoft Foundry
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Meta-Llama-3.1-405B-Instruct"
+# Meta-Llama-3.1-405B-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-3.3-70B-Instruct, a currently available alternative, instead
+model_name = "Llama-3.3-70B-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
 
@@ -86,68 +94,71 @@ You are a helpful assistant<|eot_id|>
 """
 
 messages = [
-    SystemMessage(content=tool_prompt),
-    UserMessage(content="What is the weather in Stockholm?"),
+    {"role": "system", "content": tool_prompt},
+    {"role": "user", "content": "What is the weather in Stockholm?"},
 
 ]
 
-response = client.complete(messages=messages, model=model_name)
+response = client.chat.completions.create(messages=messages, model=model_name)
 
 print(response.choices[0].message.content)
 ```
 
 ## Llama 3.2 
 
-Licha ya kuwa LLM, ukosefu mmoja wa Llama 3.1 ni kutokuwa na multimodality. Yaani, kushindwa kutumia aina mbalimbali za pembejeo kama picha kama mabango na kutoa majibu. Uwezo huu ni moja ya sifa kuu za Llama 3.2. Sifa hizi pia ni pamoja na: 
+Licha ya kuwa LLM, kizuizi kimoja cha Llama 3.1 ni kutokuwa na uwezo wa kutumia aina nyingi za data. Yaani, kutoweza kutumia aina tofauti za ingizo kama vile picha kama vidokezo na kutoa majibu. Uwezo huu ni mojawapo ya vipengele vikuu vya Llama 3.2. Vipengele hivi pia vinajumuisha: 
 
-- Multimodality - ina uwezo wa kutathmini mabango ya maandishi na picha 
-- Tofauti za ukubwa mdogo hadi wa wastani (11B na 90B) - hii inatoa chaguo zinazobadilika za usambazaji, 
-- Tofauti za maandishi pekee (1B na 3B) - hii inaruhusu mfano kuwekwa katika vifaa vya edge / simu na huleta ucheleweshaji mdogo 
+- Uwezo wa kutumia aina nyingi za data - inaweza kutathmini vidokezo vya maandishi na picha 
+- Tofauti za ukubwa mdogo hadi wa kati (11B na 90B) - hii hutoa chaguo za unyonyaji zinazoweza kubadilika, 
+- Tofauti za maandishi pekee (1B na 3B) - hii huruhusu modeli kupelekwa kwenye vifaa vya pembeni / vya mkononi na hutoa ucheleweshaji mdogo 
 
-Usaidizi wa multimodal ni hatua kubwa katika dunia ya modeli za chanzo wazi. Mfano wa msimbo ufuatao unachukua picha na ombi la maandishi ili kupata uchambuzi wa picha kutoka Llama 3.2 90B. 
+Usaidizi wa kutumia aina nyingi za data ni hatua kubwa katika ulimwengu wa modeli za chanzo huria. Mfano wa msimbo ulio hapa chini hutumia picha na kidokezo cha maandishi ili kupata uchanganuzi wa picha. Kwa kuwa Llama 3.2 90B Vision Instruct imeondolewa, mfano huu unatumia `Llama-4-Scout-17B-16E-Instruct`, mbadala inayopatikana kwa sasa yenye uwezo asilia wa kutumia aina nyingi za data. 
 
 
-### Usaidizi wa Multimodal na Llama 3.2
+### Usaidizi wa kutumia aina nyingi za data (dhana ya Llama 3.2; mfano huu unatumia `Llama-4-Scout-17B-16E-Instruct`)
 
 ```python 
+import base64
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import (
-    SystemMessage,
-    UserMessage,
-    TextContentItem,
-    ImageContentItem,
-    ImageUrl,
-    ImageDetailLevel,
-)
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# Pata haya kutoka kwenye ukurasa wa "Muhtasari" wa mradi wako wa Microsoft Foundry
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Llama-3.2-90B-Vision-Instruct"
+# Llama-3.2-90B-Vision-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-4-Scout-17B-16E-Instruct, a currently available natively multimodal alternative, instead
+model_name = "Llama-4-Scout-17B-16E-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
-response = client.complete(
+# Images are sent as a base64-encoded data URL inside the user message
+with open("sample.jpg", "rb") as image_file:
+    image_data = base64.b64encode(image_file.read()).decode("utf-8")
+
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(
-            content="You are a helpful assistant that describes images in details."
-        ),
-        UserMessage(
-            content=[
-                TextContentItem(text="What's in this image?"),
-                ImageContentItem(
-                    image_url=ImageUrl.load(
-                        image_file="sample.jpg",
-                        image_format="jpg",
-                        detail=ImageDetailLevel.LOW)
-                ),
+        {
+            "role": "system",
+            "content": "You are a helpful assistant that describes images in detail.",
+        },
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "What's in this image?"},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{image_data}",
+                        "detail": "low",
+                    },
+                },
             ],
-        ),
+        },
     ],
     model=model_name,
 )
@@ -155,9 +166,9 @@ response = client.complete(
 print(response.choices[0].message.content)
 ```
 
-## Kujifunza haikuishii hapa, endelea safari
+Kujifunza hakuishii hapa, endelea na safari yako
 
-Baada ya kumaliza somo hili, angalia [Mkusanyiko wa Kujifunza AI ya Kizazi](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili kuendelea kuongeza maarifa yako ya AI ya Kizazi!
+Baada ya kukamilisha somo hili, tembelea [mkusanyiko wetu wa Mafunzo ya AI zalishi](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili kuendelea kuimarisha maarifa yako kuhusu AI zalishi!
 
 ---
 

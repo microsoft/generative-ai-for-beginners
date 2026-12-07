@@ -1,90 +1,90 @@
-# Uundaji Ulioboreshwa kwa Kupata Taarifa (RAG) na Hifadhidata za Vector
+# Uzalishaji Ulioimarishwa kwa Urejeshaji (RAG) na Hifadhidata za Vekta
 
-[![Uundaji Ulioboreshwa kwa Kupata Taarifa (RAG) na Hifadhidata za Vector](../../../translated_images/sw/15-lesson-banner.ac49e59506175d4f.webp)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
+[![Uzalishaji Ulioimarishwa kwa Urejeshaji (RAG) na Hifadhidata za Vekta](../../../translated_images/sw/15-lesson-banner.ac49e59506175d4f.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
 
-Katika somo la programu za utafutaji, tulijifunza kwa kifupi jinsi ya kuunganisha data yako mwenyewe ndani ya Mifumo ya Lugha Kubwa (LLMs). Katika somo hili, tutaelekea zaidi katika dhana za kuweka data yako kwenye programu yako ya LLM, mbinu za mchakato na njia za kuhifadhi data, ikijumuisha embeddings na maandishi.
+Katika somo la programu za utafutaji, tulijifunza kwa ufupi jinsi ya kuunganisha data yako mwenyewe kwenye Miundo Mikubwa ya Lugha (LLMs). Katika somo hili, tutachunguza kwa undani zaidi dhana ya kuweka data yako kama msingi katika programu yako ya LLM, jinsi mchakato huo unavyofanya kazi na mbinu za kuhifadhi data, ikiwemo embeddings na maandishi.
 
-> **Video Inakuja Karibu**
+> **Video Inakuja Hivi Karibuni**
 
 ## Utangulizi
 
 Katika somo hili tutashughulikia yafuatayo:
 
-- Utangulizi wa RAG, ni nini na kwa nini inatumika katika AI (akili bandia).
+- Utangulizi wa RAG, maana yake na kwa nini inatumika katika AI (akili bandia).
 
-- Kuelewa ni nini hifadhidata za vector na kuunda moja kwa ajili ya programu yetu.
+- Kuelewa hifadhidata za vekta ni nini na kuunda moja kwa ajili ya programu yetu.
 
-- Mfano wa vitendo jinsi ya kuingiza RAG katika programu.
+- Mfano wa vitendo wa jinsi ya kuunganisha RAG kwenye programu.
 
 ## Malengo ya Kujifunza
 
-Baada ya kumaliza somo hili, utaweza:
+Baada ya kukamilisha somo hili, utaweza:
 
-- Eleza umuhimu wa RAG katika kupata na kuchakata data.
+- Kueleza umuhimu wa RAG katika urejeshaji na uchakataji wa data.
 
-- Sanidi programu ya RAG na uweke data zako kwenye LLM
+- Kusanidi programu ya RAG na kuweka LLM kwenye msingi wa data yako
 
-- Uingiliano mzuri wa RAG na Hifadhidata za Vector katika Programu za LLM.
+- Kuunganisha RAG na hifadhidata za vekta kwa ufanisi katika programu za LLM.
 
-## Muktadha Wetu: kuboresha LLM zetu na data zetu wenyewe
+## Hali Yetu: kuboresha LLM zetu kwa kutumia data yetu wenyewe
 
-Kwa somo hili, tunataka kuongeza maelezo yetu binafsi kwenye kuanzishwa kwa elimu, ambayo huruhusu chatbot kupata taarifa zaidi juu ya masomo tofauti. Kwa kutumia maelezo tuliyonayo, wanafunzi wataweza kusoma kwa ufanisi zaidi na kuelewa mada tofauti, na kurahisisha mapitio ya mitihani yao. Kuunda muktadha wetu, tutatumia:
+Kwa somo hili, tunataka kuongeza madokezo yetu wenyewe kwenye kampuni changa ya elimu, ili chatbot iweze kupata maelezo zaidi kuhusu masomo mbalimbali. Kwa kutumia madokezo tuliyo nayo, wanafunzi wataweza kusoma vizuri zaidi na kuelewa mada mbalimbali, jambo litakalorahisisha marudio ya mitihani yao. Ili kuunda hali yetu, tutatumia:
 
 - `Azure OpenAI:` LLM tutakayotumia kuunda chatbot yetu
 
-- `Somo la AI kwa Waanzilishi kuhusu Mitandao ya Neva`: hii itakuwa data tunayoweka kwenye LLM yetu
+- `AI for beginners' lesson on Neural Networks`: hizi zitakuwa data tutakazotumia kuweka LLM yetu kwenye msingi
 
-- `Azure AI Search` na `Azure Cosmos DB:` hifadhidata za vector kuhifadhi data yetu na kuunda kiashiria cha utafutaji
+- `Azure AI Search` na `Azure Cosmos DB:` hifadhidata ya vekta ya kuhifadhi data yetu na kuunda faharasa ya utafutaji
 
-Watumiaji wataweza kuunda mazoezi ya maswali kutoka kwa maelezo yao, kadi za mapitio na kufupisha maelezo kuwa muhtasari mfupi. Ili kuanza, tuchunguze ni nini RAG na jinsi inavyofanya kazi:
+Watumiaji wataweza kuunda maswali ya mazoezi na kadi za kujikumbusha za marudio kutokana na madokezo yao na kuyafupisha madokezo hayo kuwa muhtasari mfupi. Ili kuanza, hebu tuangalie RAG ni nini na jinsi inavyofanya kazi:
 
-## Uundaji Ulioboreshwa kwa Kupata Taarifa (RAG)
+## Uzalishaji Ulioimarishwa kwa Urejeshaji (RAG)
 
-Chatbot inayotumia LLM inashughulikia maagizo ya watumiaji kutengeneza majibu. Imesanifiwa kuwa na mwingiliano na kuwahudumia watumiaji kwa mada nyingi. Hata hivyo, majibu yake yanategemea muktadha uliotolewa na data ya msingi ya mafunzo. Kwa mfano, GPT-4 inajua hadi Septemba 2021, maana yake haina taarifa za matukio baada ya muda huo. Zaidi ya hayo, data inayotumiwa kufundisha LLM haijumuishi taarifa za siri kama maelezo binafsi au mwongozo wa bidhaa za kampuni.
+Chatbot inayotumia LLM huchakata vidokezo vya watumiaji ili kutoa majibu. Imeundwa ili iweze kuingiliana na watumiaji na kushughulikia mada mbalimbali. Hata hivyo, majibu yake yana mipaka ya muktadha uliotolewa na data iliyotumika kuifundisha awali. Kwa mfano, maarifa ya GPT-4 yanaishia Septemba 2021, yaani haina maarifa kuhusu matukio yaliyotokea baada ya kipindi hicho. Zaidi ya hayo, data iliyotumika kufundisha LLM haijumuishi taarifa za siri kama vile madokezo ya kibinafsi au mwongozo wa bidhaa wa kampuni.
 
-### Jinsi RAG (Uundaji Ulioboreshwa kwa Kupata Taarifa) inavyofanya kazi
+### Jinsi RAG (Uzalishaji Ulioimarishwa kwa Urejeshaji) inavyofanya kazi
 
-![mchoro unaoonyesha jinsi RAG inavyofanya kazi](../../../translated_images/sw/how-rag-works.f5d0ff63942bd3a6.webp)
+![mchoro unaoonyesha jinsi RAG inavyofanya kazi](../../../translated_images/sw/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
 
-Fikiria unataka kuanzisha chatbot inayounda maswali kutoka kwa maelezo yako, utahitaji muunganisho na hifadhidata ya maarifa. Hapa ndipo RAG inapoingia. RAG inafanya kazi kama ifuatavyo:
+Tuseme unataka kupeleka chatbot inayounda maswali kutoka kwenye madokezo yako; utahitaji kuiunganisha kwenye hifadhidata ya maarifa. Hapa ndipo RAG inapoingia kusaidia. RAG hufanya kazi kama ifuatavyo:
 
-- **Hifadhidata ya Maarifa:** Kabla ya kupata, nyaraka hizi zinapaswa kuingizwa na kuandaliwa, kawaida kwa kugawanya nyaraka kubwa sehemu ndogo, kubadilisha kuwa embeddings za maandishi na kuhifadhi katika hifadhidata.
+- **Hifadhidata ya maarifa:** Kabla ya urejeshaji, hati hizi zinahitaji kuingizwa na kuchakatwa mapema, kwa kawaida kwa kugawa hati kubwa katika vipande vidogo, kuvibadilisha kuwa embeddings za maandishi na kuvihifadhi kwenye hifadhidata.
 
-- **Swali la Mtumiaji:** mtumiaji anauliza swali
+- **Swali la mtumiaji:** mtumiaji anauliza swali
 
-- **Upatikanaji:** Mtandao wa embeddings unapata taarifa muhimu kutoka hifadhidata yetu ili kutoa muktadha zaidi unaoingizwa kwenye ombi.
+- **Urejeshaji:** Mtumiaji anapouliza swali, modeli ya embedding hurejesha taarifa husika kutoka kwenye hifadhidata yetu ya maarifa ili kutoa muktadha zaidi utakaowekwa kwenye kidokezo.
 
-- **Uundaji Ulioboreshwa:** LLM huboresha jibu lake kulingana na data yenyewe iliyopatikana. Inaruhusu jibu si tu juu ya data ya mafunzo bali pia taarifa muhimu kutoka muktadha ulioongezwa. Data iliyopatikana hutumika kuongeza majibu ya LLM. Kisha LLM hurudisha jibu kwa swali la mtumiaji.
+- **Uzalishaji Ulioimarishwa:** LLM huboresha jibu lake kwa kutumia data iliyorejeshwa. Hii huwezesha jibu linalotolewa kutegemea si tu data ya mafunzo ya awali, bali pia taarifa husika kutoka kwenye muktadha ulioongezwa. Data iliyorejeshwa hutumika kuimarisha majibu ya LLM. Kisha LLM hutoa jibu kwa swali la mtumiaji.
 
-![mchoro unaoonyesha usanifu wa RAG](../../../translated_images/sw/encoder-decode.f2658c25d0eadee2.webp)
+![Mchoro unaoonyesha usanifu wa RAG](../../../translated_images/sw/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-Usanifu wa RAG unatekelezwa kwa kutumia transformers zinazojumuisha sehemu mbili: encoder na decoder. Kwa mfano, mtumiaji anapoomba swali, maandishi yake hugeuzwa kuwa vectors zinazoonyesha maana ya maneno na vectors hizi hurejelewa kwenye kiashiria chetu cha nyaraka na kutengeneza maandishi mapya kulingana na swali la mtumiaji. LLM hutumia modeli za encoder-decoder kutoa matokeo.
+RAG huunganisha mfumo wa urejeshaji na mfumo wa uzalishaji: swali hubadilishwa kuwa vekta, hulinganishwa na faharasa ya hati ili kupata vipande husika vya maandishi, na vipande hivyo hutolewa kama muktadha kwa LLM, ambayo huzalisha jibu. Mfumo wa urejeshaji na mfumo wa uzalishaji unaweza kutumia modeli tofauti; RAG haihitaji transfoma ya encoder-decoder.
 
-Mbinu mbili wakati wa kutekeleza RAG kulingana na karatasi iliyopendekezwa: [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) ni:
+Mbinu mbili za kutekeleza RAG kulingana na karatasi iliyopendekezwa: [Retrieval-Augmented Generation for Knowledge intensive NLP (programu ya uchakataji wa lugha asilia) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) ni:
 
-- **_RAG-Sequence_** kutumia nyaraka zilizopatikana kutabiri jibu bora kwa swali la mtumiaji
+- **_RAG-Sequence_** kutumia hati zilizorejeshwa kutabiri jibu bora zaidi kwa swali la mtumiaji
 
-- **RAG-Token** kutumia nyaraka kutengeneza token inayofuata, kisha kuzipata tena kutoa jibu la swali la mtumiaji
+- **RAG-Token** kutumia hati kuzalisha tokeni inayofuata, kisha kuzirejesha ili kujibu swali la mtumiaji
 
-### Kwa nini utumie RAG? 
+### Kwa nini utumie RAG?
 
-- **Utoaji wa taarifa za kina:** huhakikisha majibu ya maandishi ni ya sasa na ya hivi punde. Hii huboresha utendaji katika kazi za maeneo maalum kwa kupata hifadhidata ya ndani.
+- **Utajiri wa taarifa:** huhakikisha majibu ya maandishi ni ya kisasa na yana taarifa za sasa. Kwa hiyo, huboresha utendaji katika kazi mahususi za kikoa kwa kupata maarifa kutoka kwenye hifadhidata ya ndani.
 
-- Hupunguza habari za uongo kwa kutumia **data inayethibitishwa** katika hifadhidata kutoa muktadha kwa maswali ya watumiaji.
+- Hupunguza uzushi kwa kutumia **data inayoweza kuthibitishwa** katika hifadhidata ya maarifa ili kutoa muktadha kwa maswali ya watumiaji.
 
-- Ni **gharama nafuu** kwani ni ya kiuchumi zaidi ikilinganishwa na kurekebisha LLM
+- Ni **nafuu** kwa sababu gharama yake ni ndogo ikilinganishwa na kufanya urekebishaji maalum wa LLM
 
-## Kuunda Hifadhidata ya Maarifa
+## Kuunda hifadhidata ya maarifa
 
-Programu yetu inategemea data yetu binafsi ya somo la Mitandao ya Neva katika mafunzo ya AI Kwa Waanzilishi.
+Programu yetu inategemea data yetu ya kibinafsi, yaani somo la Neural Network kutoka kwenye mtaala wa AI for Beginners.
 
-### Hifadhidata za Vector
+### Hifadhidata za Vekta
 
-Hifadhidata ya vector, tofauti na hifadhidata za kawaida, ni hifadhidata maalum iliyoundwa kuhifadhi, kusimamia na kutafuta vectors zilizoingizwa. Hifadhi mawakilisho ya nambari ya nyaraka. Kugawanya data kuwa embeddings za nambari hufanya mfumo wetu wa AI kuelewa na kuchakata data kirahisi.
+Hifadhidata ya vekta, tofauti na hifadhidata za kawaida, ni hifadhidata maalum iliyoundwa kuhifadhi, kudhibiti na kutafuta vekta zilizowekwa kama embeddings. Huhifadhi uwakilishi wa nambari wa hati. Kugawa data kuwa embeddings za nambari hurahisisha mfumo wetu wa AI kuelewa na kuchakata data hiyo.
 
-Tunaweka embeddings zetu katika hifadhidata za vector kwani LLM zina kikomo cha idadi ya tokens zinazokubali kama ingizo. Kwa kuwa huwezi kuingiza embeddings zote kwa LLM, tunapaswa kuzigawanya sehemu na mtumiaji anapoomba swali, embeddings zinazofanana zaidi na swali zitarejeshwa pamoja na ombi. Kugawanya husaidia pia kupunguza gharama kwa tokens zinazopita kwenye LLM.
+Kwa kuwa LLM zina kikomo cha idadi ya tokeni za ingizo, tunagawanya hati katika vipande kabla ya kuzibadilisha kuwa embeddings. Mtumiaji anapouliza swali, embeddings zinazofanana zaidi na swali hutambua vipande husika vya maandishi, ambavyo hurudishwa pamoja na kidokezo. Kugawa katika vipande pia hupunguza idadi ya tokeni zinazotumwa kwa LLM, hivyo kunaweza kupunguza gharama.
 
-Baadhi ya hifadhidata maarufu za vector ni Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant na DeepLake. Unaweza kuunda mfano wa Azure Cosmos DB kwa kutumia Azure CLI kwa amri ifuatayo:
+Baadhi ya hifadhidata maarufu za vekta ni Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant na DeepLake. Unaweza kuunda modeli ya Azure Cosmos DB ukitumia Azure CLI kwa amri ifuatayo:
 
 ```bash
 az login
@@ -95,7 +95,7 @@ az cosmosdb list-keys -n <cosmos-db-name> -g <resource-group-name>
 
 ### Kutoka maandishi hadi embeddings
 
-Kabla ya kuhifadhi data yetu, tunahitaji kuibadilisha kuwa vector embeddings kabla ya kuhifadhiwa kwenye hifadhidata. Ikiwa unafanya kazi na nyaraka kubwa au maandishi marefu, unaweza kuzitenganisha kulingana na maswali unayotarajia. Ugawanyo unaweza kufanywa kwa sentensi, au aya. Ugawanyo huchukua maana kutoka kwa maneno yanayozunguka, unaweza kuongeza muktadha mwingine kwenye kifungu, kwa mfano, kwa kuongeza kichwa cha hati au kuingiza maandishi kabla au baada ya kifungu. Unaweza kugawanya data kama ifuatavyo:
+Kabla ya kuhifadhi data yetu, tutahitaji kuibadilisha kuwa embeddings za vekta. Ikiwa unashughulikia hati kubwa au maandishi marefu, unaweza kuyagawa katika vipande kulingana na maswali unayotarajia. Kugawa kunaweza kufanywa katika kiwango cha sentensi au aya. Kwa kuwa kugawa katika vipande hupata maana kutokana na maneno yaliyo karibu navyo, unaweza kuongeza muktadha mwingine kwenye kipande, kwa mfano, kwa kuongeza kichwa cha hati au kujumuisha maandishi kabla au baada ya kipande. Unaweza kugawa data kama ifuatavyo:
 
 ```python
 def split_text(text, max_length, min_length):
@@ -109,107 +109,102 @@ def split_text(text, max_length, min_length):
             chunks.append(' '.join(current_chunk))
             current_chunk = []
 
-    # Ikiwa kipande cha mwisho hakifikii urefu wa chini kabisa, ongeza hata hivyo
+    # If the last chunk didn't reach the minimum length, add it anyway
     if current_chunk:
         chunks.append(' '.join(current_chunk))
 
     return chunks
 ```
 
-Mara baada ya kugawanywa, tunaweza kisha kuwekeza maandishi yetu kwa kutumia modeli tofauti za embedding. Baadhi ya modeli unazoweza kutumia ni: word2vec, ada-002 ya OpenAI, Azure Computer Vision na nyingine nyingi. Kuchagua modeli kutegemea lugha unazotumia, aina ya maudhui yaliyofichwa (maandishi/picha/sauti), ukubwa wa input inayoweza kufichwa na urefu wa output wa embedding.
+Baada ya kugawa katika vipande, tunaweza kubadilisha maandishi yetu kuwa embeddings kwa kutumia modeli mbalimbali za embedding. Baadhi ya modeli unazoweza kutumia ni: word2vec, ada-002 ya OpenAI, Azure Computer Vision na nyingine nyingi. Kuchagua modeli ya kutumia kutategemea lugha unazotumia, aina ya maudhui yanayowekwa kwenye embeddings (maandishi/picha/sauti), ukubwa wa ingizo inayoweza kuwekwa kwenye embedding na urefu wa matokeo ya embedding.
 
-Mfano wa maandishi yaliyoingizwa kwa kutumia mfano wa OpenAI `text-embedding-ada-002` ni:
-![embedding ya neno paka](../../../translated_images/sw/cat.74cbd7946bc9ca38.webp)
+Mfano wa maandishi yaliyowekwa kwenye embedding kwa kutumia modeli ya `text-embedding-ada-002` ya OpenAI ni:
+![embedding ya neno cat](../../../translated_images/sw/cat.74cbd7946bc9ca38.webp?WT.mc_id=academic-105485-koreyst)
 
-## Upatikanaji na Utafutaji wa Vector
+## Urejeshaji na Utafutaji wa Vekta
 
-Mtumiaji anapoomba swali, retriever hubadilisha kuwa vector kwa kutumia query encoder, kisha inatafuta katika kiashiria chetu cha nyaraka vectors zinazohusiana na ingizo. Baada ya hapo, hubadilisha vector za ingizo na nyaraka kuwa maandishi na kuzipitisha kwa LLM.
+Mtumiaji anapouliza swali, mfumo wa urejeshaji hulibadilisha kuwa vekta kwa kutumia kisimbaji cha swali, kisha hutafuta vekta husika kwenye faharasa ya utafutaji wa hati zetu. Baada ya hapo, hubadilisha vekta ya ingizo na vekta za hati kuwa maandishi na kuyapitisha kwenye LLM.
 
-### Upatikanaji
+### Urejeshaji
 
-Upatikanaji hutokea wakati mfumo unapojaribu haraka kupata nyaraka kutoka kiashiria kinachokidhi vigezo vya utafutaji. Lengo la retriever ni kupata nyaraka zitakazotumika kutoa muktadha na kuweka msingi wa LLM kwenye data zako.
+Urejeshaji hufanyika mfumo unapojaribu kupata haraka hati kutoka kwenye faharasa zinazokidhi vigezo vya utafutaji. Lengo la mfumo wa urejeshaji ni kupata hati zitakazotumiwa kutoa muktadha na kuweka LLM kwenye msingi wa data yako.
 
-Kuna njia tofauti za kufanya utafutaji ndani ya hifadhidata yetu kama:
+Kuna njia kadhaa za kutafuta ndani ya hifadhidata yetu, kama vile:
 
-- **Utafutaji kwa Maneno Muhimu** - hutumiwa kwa utafutaji wa maandishi
+- **Utafutaji wa maneno muhimu** - hutumika kutafuta maandishi
 
-- **Utafutaji wa Vector** - hubadilisha nyaraka kutoka maandishi hadi mawakilisho ya vector kwa kutumia modeli za embedding, kuruhusu **utafutaji wa maana** kwa kutumia maana ya maneno. Upatikanaji unafanywa kwa kuuliza nyaraka zilizo na vectors karibu zaidi na swali la mtumiaji.
+- **Utafutaji wa vekta** - hubadilisha hati kutoka maandishi hadi uwakilishi wa vekta kwa kutumia modeli za embedding, hivyo kuruhusu **utafutaji wa kisemantiki** unaotumia maana ya maneno. Urejeshaji hufanywa kwa kutafuta hati ambazo uwakilishi wake wa vekta uko karibu zaidi na swali la mtumiaji.
 
-- **Mchanganyiko** - mchanganyiko wa utafutaji wa Maneno Muhimu na Vector.
+- **Mseto** - mchanganyiko wa utafutaji wa maneno muhimu na utafutaji wa vekta.
 
-Changamoto ya upatikanaji hutokea pale hakuna jibu linalofanana na swali katika hifadhidata, basi mfumo utarejesha taarifa bora anazoweza kupata, hata hivyo, unaweza kutumia mbinu kama kuweka umbali mkubwa zaidi kwa umuhimu au kutumia utafutaji mchanganyiko unaochanganya maneno muhimu na vector. Katika somo hili tutatumia utafutaji mchanganyiko, mchanganyiko wa utafutaji wa vector na maneno muhimu. Tutahifadhi data yetu katika dataframe yenye safu zenye sehemu zilizogawanyika pamoja na embeddings.
+Changamoto ya urejeshaji hutokea wakati hakuna jibu linalofanana na swali kwenye hifadhidata; mfumo basi hurejesha taarifa bora zaidi unazoweza kupata. Hata hivyo, unaweza kutumia mbinu kama kuweka umbali wa juu kabisa wa umuhimu au kutumia utafutaji mseto unaochanganya utafutaji wa maneno muhimu na wa vekta. Katika somo hili tutatumia utafutaji mseto, ambao unachanganya utafutaji wa vekta na wa maneno muhimu. Tutahifadhi data yetu kwenye dataframe yenye safu wima zilizo na vipande pamoja na embeddings.
 
-### Ufanano wa Vector
+### Ufanano wa Vekta
 
-Retriever atatafuta ndani ya hifadhidata maarifa kwa ajili ya embeddings zilizo karibu, jirani wa karibu zaidi, kwani ni maandishi yanayofanana. Katika muktadha mtumiaji anapoomba swali, kwanza huwekewa embedding kisha kulinganishwa na embeddings zinazofanana. Kipimo kinachotumika mara nyingi kuamua jinsi vectors tofauti zinavyofanana ni cosine similarity inayotegemea pembe kati ya vectors mbili.
+Mfumo wa urejeshaji utatafuta embeddings zilizo karibu kwenye hifadhidata ya maarifa—majirani wa karibu—kwa sababu zinawakilisha maandishi yanayofanana. Katika hali hii, mtumiaji anapotuma swali, kwanza hubadilishwa kuwa embedding kisha hulinganishwa na embeddings zinazofanana. Kipimo kinachotumika sana kulinganisha ufanano wa vekta ni ufanano wa kosaini, unaotegemea pembe kati ya vekta mbili.
 
-Tunaweza kupima ufanano kwa kutumia mbadala nyingine kama Euclidean distance ambayo ni mstari wa moja kwa moja kati ya ncha za vector na dot product inayopima jumla ya bidhaa za vipengele vinavyolingana vya vectors mbili.
+Vipimo vingine tunavyoweza kutumia kupima ufanano ni pamoja na umbali wa Euclidean, ambao ni mstari ulionyooka kati ya ncha za vekta, na bidhaa ya nukta, inayopima jumla ya bidhaa za vipengele vinavyolingana katika vekta mbili.
 
-### Kiashiria cha utafutaji
+### Faharasa ya utafutaji
 
-Tunapofanya upatikanaji, tunahitaji kuunda kiashiria cha utafutaji kwa hifadhidata yetu kabla ya kufanya utafutaji. Kiashiria kitahifadhi embeddings zetu na kwa haraka kurudisha sehemu zinazofanana zaidi hata kwenye hifadhidata kubwa. Tunaweza kuunda kiashiria chetu kwa ndani kwa kutumia:
+Tunapofanya urejeshaji, tutahitaji kuunda faharasa ya utafutaji kwa ajili ya hifadhidata yetu ya maarifa kabla ya kuanza kutafuta. Faharasa itahifadhi embeddings zetu na inaweza kurejesha kwa haraka vipande vinavyofanana zaidi, hata katika hifadhidata kubwa. Tunaweza kuunda faharasa yetu ndani ya kompyuta kwa kutumia:
 
 ```python
 from sklearn.neighbors import NearestNeighbors
 
 embeddings = flattened_df['embeddings'].to_list()
 
-# Unda faharasa ya utafutaji
+# Create the search index
 nbrs = NearestNeighbors(n_neighbors=5, algorithm='ball_tree').fit(embeddings)
 
-# Kuuliza faharasa, unaweza kutumia njia ya kneighbors
+# To query the index, you can use the kneighbors method
 distances, indices = nbrs.kneighbors(embeddings)
 ```
 
-### Kuandaa upya matokeo
+### Kupanga upya
 
-Mara unauliza hifadhidata, unaweza kuhitaji kupanga matokeo kutoka yale yenye umuhimu mkubwa zaidi. Reranking LLM hutumia Machine Learning kuboresha umuhimu wa matokeo ya utafutaji kwa kuwapanga kutoka wenye umuhimu zaidi. Kwa kutumia Azure AI Search, kuandaa upya matokeo hufanyika kiotomatiki kwa kutumia semantic reranker. Mfano wa jinsi reranking inavyofanya kazi kwa kutumia majirani wa karibu:
+Baada ya kutafuta kwenye hifadhidata, huenda ukahitaji kupanga matokeo kuanzia yale yanayohusika zaidi. LLM ya kupanga upya hutumia Mafunzo ya Mashine kuboresha umuhimu wa matokeo ya utafutaji kwa kuyapanga kuanzia yale yanayohusika zaidi. Kwa kutumia Azure AI Search, kupanga upya hufanywa kiotomatiki kwa kutumia kipanga upya cha kisemantiki. Mfano wa jinsi kupanga upya kunavyofanya kazi kwa kutumia majirani wa karibu:
 
 ```python
-# Pata nyaraka zinazofanana zaidi
+# Find the most similar documents
 distances, indices = nbrs.kneighbors([query_vector])
 
-index = []
-# Chapisha nyaraka zinazofanana zaidi
-for i in range(3):
-    index = indices[0][i]
-    for index in indices[0]:
-        print(flattened_df['chunks'].iloc[index])
-        print(flattened_df['path'].iloc[index])
-        print(flattened_df['distances'].iloc[index])
-    else:
-        print(f"Index {index} not found in DataFrame")
+# Print the three most similar documents with their distance to the question
+for distance, index in zip(distances[0][:3], indices[0][:3]):
+    print(flattened_df['chunks'].iloc[index])
+    print(flattened_df['path'].iloc[index])
+    print(distance)
 ```
 
-## Kuweka yote pamoja
+## Kuunganisha yote pamoja
 
-Hatua ya mwisho ni kuongeza LLM yetu kwenye mchanganyiko ili kupata majibu yaliyosimama kwenye data yetu. Tunaweza kutekeleza kama ifuatavyo:
+Hatua ya mwisho ni kuongeza LLM yetu ili tuweze kupata majibu yanayotegemea data yetu. Tunaweza kutekeleza hili kama ifuatavyo:
 
 ```python
 user_input = "what is a perceptron?"
 
 def chatbot(user_input):
-    # Badilisha swali kuwa vector ya uchunguzi
+    # Convert the question to a query vector
     query_vector = create_embeddings(user_input)
 
-    # Tafuta nyaraka zinazofanana zaidi
+    # Find the most similar documents
     distances, indices = nbrs.kneighbors([query_vector])
 
-    # ongeza nyaraka kwa uchunguzi ili kutoa muktadha
+    # add documents to query  to provide context
     history = []
     for index in indices[0]:
         history.append(flattened_df['chunks'].iloc[index])
 
-    # changanya historia na ingizo la mtumiaji
+    # combine the history and the user input
     history.append(user_input)
 
-    # tengeneza kitu cha ujumbe
+    # create a message object
     messages=[
         {"role": "system", "content": "You are an AI assistant that helps with AI questions."},
         {"role": "user", "content": "\n\n".join(history) }
     ]
 
-    # tumia API ya Majibu kuunda jibu
+    # use the Responses API to generate a response
     response = client.responses.create(
         model="gpt-5-mini",
         max_output_tokens=800,
@@ -224,45 +219,45 @@ chatbot(user_input)
 
 ## Kutathmini programu yetu
 
-### Vigezo vya Tathmini
+### Vipimo vya Tathmini
 
-- Ubora wa majibu yaliyotolewa kuhakikisha yanasikika kwa asili, kwa ufasaha na kama ya mwanadamu
+- Ubora wa majibu yaliyotolewa, kuhakikisha yanasikika ya kawaida, fasaha na kama ya binadamu
 
-- Kuweka msingi wa data: kutathmini iwapo jibu lililotolewa linatokana na nyaraka zilizotolewa
+- Utegemezi wa data kwenye msingi: kutathmini ikiwa jibu lilitokana na hati zilizotolewa
 
-- Umuhimu: kutathmini kama jibu linaendana na swali liloulizwa
+- Umuhimu: kutathmini ikiwa jibu linalingana na linahusiana na swali lililoulizwa
 
-- Ufasaha - kama jibu lina mantiki kisarufi
+- Ufasaha - ikiwa jibu linaeleweka kisarufi
 
-## Matumizi ya RAG (Uundaji Ulioboreshwa kwa Kupata Taarifa) na hifadhidata za vector
+## Matumizi ya RAG (Uzalishaji Ulioimarishwa kwa Urejeshaji) na hifadhidata za vekta
 
-Kuna matumizi mengi ambapo simu za kazi zinaweza kuboresha programu yako kama:
+Kuna matumizi mengi tofauti ambapo RAG inaweza kuboresha programu yako, kama vile:
 
-- Maswali na Majibu: kuweka data ya kampuni yako kwenye mazungumzo yanayotumiwa na wafanyakazi kuuliza maswali.
+- Maswali na Majibu: kuweka data ya kampuni yako kama msingi wa gumzo ambalo wafanyakazi wanaweza kutumia kuuliza maswali.
 
-- Mifumo ya Mapendekezo: ambapo unaweza kuunda mfumo unaolinganya thamani zinazofanana zaidi mfano filamu, migahawa na mengine mengi.
+- Mifumo ya Mapendekezo: ambapo unaweza kuunda mfumo unaolingana na thamani zinazofanana zaidi, k.m. filamu, migahawa na mengine mengi.
 
-- Huduma za Chatbot: unaweza kuhifadhi kumbukumbu za mazungumzo na kubinafsisha mazungumzo kulingana na data ya mtumiaji.
+- Huduma za Chatbot: unaweza kuhifadhi historia ya gumzo na kubinafsisha mazungumzo kulingana na data ya mtumiaji.
 
-- Utafutaji wa picha kulingana na embeddings za vector, muhimu kwa utambuzi wa picha na kugundua kasoro.
+- Utafutaji wa picha unaotegemea embeddings za vekta, muhimu kwa utambuzi wa picha na ugunduzi wa hitilafu.
 
 ## Muhtasari
 
-Tumekuzungumzia maeneo msingi ya RAG kutoka kuongeza data kwenye programu, swali la mtumiaji na matokeo. Ili kurahisisha uundaji wa RAG, unaweza kutumia mifumo kama Semanti Kernel, Langchain au Autogen.
+Somo hili lilishughulikia misingi ya RAG, kuanzia kuongeza data kwenye programu yako hadi kuchakata swali na kuzalisha jibu. Miundo kama Semantic Kernel na LangChain inaweza kusaidia kupanga mifumo ya urejeshaji. Ikiwa programu yako inahitaji wakala wa kuchagua wakati wa kurejesha taarifa au kutumia zana nyingine, endelea na [Somo la 17: Kuunda mawakala wa AI](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), linalotumia Microsoft Agent Framework na Microsoft Foundry.
 
 ## Kazi
 
-Kuendelea na kujifunza kwako kuhusu Uundaji Ulioboreshwa kwa Kupata Taarifa (RAG) unaweza kuunda:
+Ili kuendelea kujifunza kuhusu Uzalishaji Ulioimarishwa kwa Urejeshaji (RAG), unaweza kuunda:
 
-- Jenga sehemu ya mbele ya programu kwa kutumia mfumo wa uchaguzi wako
+- Kiolesura cha mbele cha programu kwa kutumia mfumo unaoupenda
 
-- Tumia mfumo, LangChain au Semantic Kernel, na ubadilishe tena programu yako.
+- Tumia mfumo, ama LangChain au Semantic Kernel, na uunde upya programu yako.
 
-Hongera kwa kumaliza somo 👏.
+Hongera kwa kukamilisha somo 👏.
 
-## Kujifunza hakumalizwi hapa, endelea Safari
+## Kujifunza hakuishii hapa, endelea na safari
 
-Baada ya kumaliza somo hili, angalia [Mkusanyiko wetu wa Kujifunza AI Inayounda](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili kuendelea kuongeza maarifa yako ya AI Inayounda!
+Baada ya kukamilisha somo hili, tembelea [mkusanyiko wetu wa Mafunzo ya AI Zalishi](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili kuendelea kuongeza maarifa yako kuhusu AI Zalishi!
 
 ---
 

@@ -1,147 +1,147 @@
-# Továbbfejlesztett funkciók és fejlesztési ütemterv
+# Továbbfejlesztési és fejlesztési ütemterv
 
-Ez a dokumentum a Generative AI for Beginners tananyagra vonatkozó javasolt fejlesztéseket és fejlesztéseket vázolja fel, egy átfogó kódáttekintés és az iparági legjobb gyakorlatok elemzése alapján.
+Ez a dokumentum a Generative AI for Beginners tananyaghoz ajánlott továbbfejlesztéseket és javításokat ismerteti, átfogó kódátvizsgálás és az iparági legjobb gyakorlatok elemzése alapján.
 
 ## Vezetői összefoglaló
 
-A kódbázist biztonság, kódminőség és oktatási hatékonyság szempontjából elemeztük. Ez a dokumentum ajánlásokat nyújt az azonnali javításokra, rövid távú fejlesztésekre és jövőbeni fejlesztésekre.
+A kódbázist biztonsági, kódminőségi és oktatási hatékonysági szempontból elemeztük. A dokumentum azonnali javításokra, rövid távú fejlesztésekre és jövőbeli bővítésekre tesz ajánlásokat.
 
 ---
 
-## 1. Biztonsági fejlesztések (Prioritás: Kritikus)
+## 1. Biztonsági fejlesztések (Prioritás: kritikus)
 
 ### 1.1 Azonnali javítások (Elkészült)
 
 | Probléma | Érintett fájlok | Állapot |
 |-------|----------------|--------|
-| Keménykódolt SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Javítva |
-| Hiányzó környezeti változó ellenőrzés | Több JS/TS fájl | Javítva |
+| Kódba égetett SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Javítva |
+| Hiányzó környezeti változó ellenőrzése | Több JS/TS-fájl | Javítva |
 | Nem biztonságos függvényhívások | `11-integrating-with-function-calling/js-githubmodels/app.js` | Javítva |
-| Fájlkezelő szivárgások | `08-building-search-applications/scripts/` | Javítva |
-| Hiányzó kérési timeoutok | `09-building-image-applications/python/` | Javítva |
+| Le nem zárt fájlkezelők | `08-building-search-applications/scripts/` | Javítva |
+| Hiányzó kérési időkorlátok | `09-building-image-applications/python/` | Javítva |
 
-### 1.2 Ajánlott további biztonsági funkciók
+### 1.2 További ajánlott biztonsági funkciók
 
-1. **Ratelimiting példák**
-   - Példakód hozzáadása az API hívásokratelimitelésének megvalósítására
-   - Exponenciális visszalépési minták bemutatása
+1. **Példák a hívások gyakoriságának korlátozására**
+   - Példakód hozzáadása az API-hívások gyakoriságának korlátozására
+   - Exponenciális várakozási minták bemutatása
 
-2. **API kulcs forgatás**
-   - Dokumentáció az API kulcsok forgatásának legjobb gyakorlatairól
-   - Példák Azure Key Vault vagy hasonló szolgáltatások használatára
+2. **API-kulcsok rotációja**
+   - Dokumentáció hozzáadása az API-kulcsok rotációjának legjobb gyakorlatairól
+   - Példák az Azure Key Vault vagy hasonló szolgáltatások használatára
 
-3. **Tartalom-biztonság integráció**
-   - Példák Azure Content Safety API használatára
-   - Bemenet/kimenet moderációs minták bemutatása
+3. **Tartalombiztonsági integráció**
+   - Példák hozzáadása az Azure Content Safety API használatára
+   - Bemeneti/kimeneti moderálási minták bemutatása
 
 ---
 
-## 2. Kódminőség fejlesztések
+## 2. Kódminőségi fejlesztések
 
-### 2.1 Konfigurációs fájlok hozzáadva
+### 2.1 Hozzáadott konfigurációs fájlok
 
 | Fájl | Cél |
 |------|---------|
-| `.eslintrc.json` | JavaScript/TypeScript lint szabályok |
+| `.eslintrc.json` | JavaScript/TypeScript lintelési szabályok |
 | `.prettierrc` | Kódformázási szabványok |
-| `pyproject.toml` | Python eszközkonfiguráció (Black, Ruff, mypy) |
+| `pyproject.toml` | Python-eszközök konfigurációja (Black, Ruff, mypy) |
 
-### 2.2 Megosztott segédprogramok létrehozva
+### 2.2 Létrehozott megosztott segédeszközök
 
-Új `shared/python/` modul:
-- `env_utils.py` - Környezeti változó kezelése
-- `input_validation.py` - Bemenet érvényesítés és tisztítás
-- `api_utils.py` - Biztonságos API kérés wrapper-ek
+Új `shared/python/` modul az alábbiakkal:
+- `env_utils.py` - Környezeti változók kezelése
+- `input_validation.py` - Bemenet ellenőrzése és tisztítása
+- `api_utils.py` - Biztonságos API-kérésburkolók
 
 ### 2.3 Ajánlott kódfejlesztések
 
-1. **Típusjelzések lefedettsége**
-   - Típusjelzések hozzáadása minden Python fájlhoz
-   - Szigorú TypeScript mód engedélyezése minden TS projektben
+1. **Típustippek lefedettsége**
+   - Típustippek hozzáadása minden Python-fájlhoz
+   - Szigorú TypeScript mód engedélyezése minden TS-projektben
 
 2. **Dokumentációs szabványok**
-   - Docstringek hozzáadása minden Python függvényhez
-   - JSDoc kommentek hozzáadása minden JavaScript/TypeScript függvényhez
+   - Docstringek hozzáadása minden Python-függvényhez
+   - JSDoc-kommentek hozzáadása minden JavaScript/TypeScript függvényhez
 
 3. **Tesztelési keretrendszer**
-   - pytest konfiguráció és példa tesztek hozzáadása _(elvégezve: pytest konfiguráció a `pyproject.toml`-ban; példa tesztek a megosztott segédprogramokhoz a [`tests/`](../../../tests) mappában, CI-ben futtatva)_
-   - Jest konfiguráció hozzáadása JavaScript/TypeScript-hez
+   - pytest-konfiguráció és példatesztek hozzáadása _(elkészült: pytest-konfiguráció itt: `pyproject.toml`; a megosztott segédeszközök példatesztjei itt: [`tests/`](../../../tests) a CI-ben futnak)_
+   - Jest-konfiguráció hozzáadása JavaScript/TypeScript célra
 
 ---
 
 ## 3. Oktatási fejlesztések
 
-### 3.1 Új lecketémák
+### 3.1 Új leckék témái
 
-1. **Biztonság az AI alkalmazásokban** (Javasolt 22. lecke)
-   - Prompt befecskendezési támadások és védekezések
-   - API kulcs kezelés
-   - Tartalom moderáció
-   - Ratelimit a visszaélések megelőzésére
+1. **Biztonság a mesterséges intelligenciát használó alkalmazásokban** (Javasolt 22. lecke)
+   - Promptinjekciós támadások és védekezési módok
+   - API-kulcsok kezelése
+   - Tartalommoderálás
+   - Hívásgyakoriság-korlátozás és visszaélések megelőzése
 
-2. **Produktív környezetbe telepítés** (Javasolt 23. lecke)
-   - Docker konténerizáció
-   - CI/CD folyamatok
-   - Monitoring és naplózás
-   - Költségmenedzsment
+2. **Éles környezetbe telepítés** (Javasolt 23. lecke)
+   - Konténerizálás Dockerrel
+   - CI/CD-folyamatok
+   - Monitorozás és naplózás
+   - Költségkezelés
 
-3. **Haladó RAG technikák** (Javasolt 24. lecke)
-   - Hibrid keresés (kulcsszó + szemantikus)
+3. **Haladó RAG-technikák** (Javasolt 24. lecke)
+   - Hibrid keresés (kulcsszavas + szemantikus)
    - Újrarangsorolási stratégiák
-   - Többmodalitású RAG
-   - Értékelési metrikák
+   - Multimodális RAG
+   - Értékelési mérőszámok
 
-### 3.2 Meglévő lecke fejlesztések
+### 3.2 Meglévő leckék fejlesztése
 
 | Lecke | Ajánlott fejlesztés |
 |--------|------------------------|
-| 06 - Szöveg generálás | Streaming válasz példák hozzáadása |
-| 07 - Csevegőalkalmazások | Beszélgetés memória minták hozzáadása |
-| 08 - Keresőalkalmazások | Vektor adatbázis összehasonlítás hozzáadása |
-| 09 - Kép generálás | Kép szerkesztési/változtatási példák hozzáadása |
+| 06 - Szöveggenerálás | Streamelt válaszokra vonatkozó példák hozzáadása |
+| 07 - Csevegőalkalmazások | Beszélgetési memória mintáinak hozzáadása |
+| 08 - Keresőalkalmazások | Vektoradatbázisok összehasonlításának hozzáadása |
+| 09 - Képgenerálás | Képszerkesztési/képvariációs példák hozzáadása |
 | 11 - Függvényhívás | Párhuzamos függvényhívás hozzáadása |
-| 15 - RAG | Bontási stratégia összehasonlítás hozzáadása |
-| 17 - AI ügynökök | Többügynökös koordináció hozzáadása |
+| 15 - RAG | Darabolási stratégiák összehasonlításának hozzáadása |
+| 17 - MI-ügynökök | Több ügynök összehangolásának hozzáadása |
 
 ---
 
-## 4. API modernizáció
+## 4. API-k modernizálása
 
-### 4.1 Elavult API minták (Migráció elkészült)
+### 4.1 Elavult API-minták (Migráció befejezve)
 
-Minden Python és TypeScript **chat** példa át lett migrálva a Chat Completions API-ról a **Responses API**-ra (`client.responses.create(...)` → `response.output_text`).
+Minden Python és TypeScript **csevegési** példa át lett állítva a Chat Completions API-ról a következőre: **Responses API** (`client.responses.create(...)` → `response.output_text`).
 
 | Régi minta | Új minta | Állapot |
 |-------------|-------------|--------|
-| `openai.api_type = "azure"` / `AzureOpenAI()` (chat) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Elkészült |
+| `openai.api_type = "azure"` / `AzureOpenAI()` (csevegés) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Elkészült |
 | `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Elkészült |
 | `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` csomag `client.responses.create()` → `response.output_text` | Elkészült |
 | `df.append()` (pandas) | `pd.concat()` | Elkészült |
 
-> **Megjegyzés:** A Microsoft Foundry Modellek, amelyek az `azure-ai-inference` / `@azure-rest/ai-inference` SDK-t (`client.complete()`) használják, megmaradnak a Model Inference API-n, amely nem támogatja a Responses API-t. Az `AzureOpenAI()` szándékosan megtartva ott, ahol még érvényes (beágyazások és képalkotás).
+> **Megjegyzés:** A béta `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) 2026-08-26-án megszűnt. A Microsoft Foundry Models példái most a következő SDK-t használják: `openai` a Foundry következő végpontjával: `/openai/v1/` végpont: `client.responses.create()` az olyan OpenAI-modellekhez, mint `gpt-5-mini`, valamint `client.chat.completions.create()` a nem OpenAI-modellekhez (például Llama) és a következő `temperature` demókhoz. `AzureOpenAI()` szándékosan megmarad ott, ahol továbbra is használható (beágyazások és képgenerálás).
 
-### 4.2 Bemutatandó új API funkciók
+### 4.2 Bemutatandó új API-funkciók
 
 1. **Strukturált kimenetek** (OpenAI)
    - JSON mód
-   - Szigorú séma szerinti függvényhívás
+   - Függvényhívás szigorú sémákkal
 
-2. **Látási képességek**
-   - Kép elemzés GPT-4o (látás) használatával
-   - Többmodalitású promptok
+2. **Képfeldolgozási képességek**
+   - Képelemzés GPT-4o-val (vision)
+   - Multimodális promptok
 
-3. **Responses API beépített eszközei** (felváltja a régi Assistants API-t)
-   - Kód interpreter
+3. **A Responses API beépített eszközei** (felváltja a régi Assistants API-t)
+   - Kódértelmező
    - Fájlkeresés
-   - Webkeresés és egyéni eszközök
+   - Webes keresés és egyéni eszközök
 
 ---
 
-## 5. Infrastruktúra fejlesztések
+## 5. Infrastrukturális fejlesztések
 
-### 5.1 CI/CD fejlesztések
+### 5.1 CI/CD-fejlesztések
 
-Megvalósítva a [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml) fájlban: Python lintelés/formázás (Ruff + Black) **kötelező** a karbantartott `shared/` segédprogram modulon, és **ajánlott** a tananyag többi részén, plusz egy ajánlott ESLint áttekintés JavaScript/TypeScript-re. Az illusztratív alapvonal:
+Megvalósítva itt: [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): a Python lintelése/formázása (Ruff + Black) esetében **kötelező** a karbantartott `shared/` segédmodulon, és **tájékoztató jelleggel fut** a tananyag többi részén, továbbá egy tájékoztató jellegű ESLint-ellenőrzés is fut a JavaScript/TypeScript kódon. A szemléltető kiindulási alap a következő volt:
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -174,7 +174,7 @@ jobs:
 
 ### 5.2 Biztonsági vizsgálat
 
-Megvalósítva a [`.github/workflows/security.yml`](../../../.github/workflows/security.yml) fájlban: CodeQL elemzés Python és JavaScript/TypeScript nyelvekre (push, pull kérés, és heti ütemezés szerint), valamint függőségellenőrzés pull kéréskor. Az illusztratív alapvonal:
+Megvalósítva itt: [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): CodeQL-elemzés Python és JavaScript/TypeScript kódhoz (push, pull request és heti ütemezés esetén) valamint függőségellenőrzés pull requesteknél. A szemléltető kiindulási alap a következő volt:
 
 ```yaml
 # .github/workflows/security.yml
@@ -201,11 +201,11 @@ jobs:
 
 ---
 
-## 6. Fejlesztői élmény fejlesztések
+## 6. A fejlesztői élmény javítása
 
-### 6.1 DevContainer fejlesztések
+### 6.1 DevContainer-fejlesztések
 
-Megvalósítva a [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) és [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh) fájlokban: a konténer most már tartalmazza a Pylance-t, a Black formázót, Ruffot, ESLint-et, Prettier-t és Copilot kiterjesztéseket, engedélyezi a mentéskor formázást, amely össze van kötve a repo Black/Prettier konfigurációjával, és telepíti a fejlesztői eszközöket (`ruff`, `black`, `mypy`, `pytest`), így a [code-quality workflow](../../../.github/workflows/code-quality.yml) helyileg reprodukálható. Az `mcr.microsoft.com/devcontainers/universal` alap kép már tartalmazza a Pythont és Node-ot, így további funkciók nem szükségesek. Az illusztratív alapvonal:
+Megvalósítva itt: [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) és itt: [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): a konténer tartalmazza a Pylance, Black formázó, Ruff, ESLint, Prettier és Copilot bővítményeket, engedélyezi a mentéskori formázást a tároló Black/Prettier konfigurációjával, és telepíti a fejlesztői eszközöket (`ruff`, `black`, `mypy`, `pytest`) így a [kódminőségi munkafolyamat](../../../.github/workflows/code-quality.yml) helyben is reprodukálható. A `mcr.microsoft.com/devcontainers/universal` alapkép már tartalmazza a Pythont és a Node-ot, így nincs szükség további funkciókra. A szemléltető kiindulási alap a következő volt:
 
 ```json
 {
@@ -239,16 +239,16 @@ Megvalósítva a [`.devcontainer/devcontainer.json`](../../../.devcontainer/devc
 }
 ```
 
-### 6.2 Interaktív játéktér
+### 6.2 Interaktív gyakorlókörnyezet
 
-Érdemes fontolóra venni a következőket:
-- Jupyter notebookok előre kitöltött API kulcsokkal (környezeti változókon keresztül)
-- Gradio/Streamlit demók vizuális tanulók számára
+Megfontolandó elemek:
+- Jupyter-jegyzetfüzetek előre kitöltött API-kulcsokkal (környezeti változókon keresztül)
+- Gradio/Streamlit demók a vizuálisan tanulóknak
 - Interaktív kvízek a tudás felmérésére
 
 ---
 
-## 7. Többnyelvű támogatás
+## 7. Több programozási nyelv támogatása
 
 ### 7.1 Jelenlegi nyelvi lefedettség
 
@@ -261,91 +261,91 @@ Megvalósítva a [`.devcontainer/devcontainer.json`](../../../.devcontainer/devc
 
 ### 7.2 Ajánlott kiegészítések
 
-1. **Go** - Növekvő AI/ML eszközökkel
+1. **Go** - Egyre nagyobb szerep az MI/ML eszközeiben
 2. **Rust** - Teljesítménykritikus alkalmazások
 3. **Java/Kotlin** - Vállalati alkalmazások
 
 ---
 
-## 8. Teljesítményoptimalizálások
+## 8. Teljesítményoptimalizálás
 
-### 8.1 Kód szintű optimalizálások
+### 8.1 Kódszintű optimalizálás
 
 1. **Async/Await minták**
-   - Async példák hozzáadása kötegelt feldolgozásra
-   - Párhuzamos API hívások bemutatása
+   - Aszinkron példák hozzáadása kötegelt feldolgozáshoz
+   - Egyidejű API-hívások bemutatása
 
 2. **Gyorsítótárazási stratégiák**
-   - Beágyazás gyorsítótárazási példák hozzáadása
-   - Válasz gyorsítótárazási minták bemutatása
+   - Példák hozzáadása beágyazások gyorsítótárazására
+   - Válaszok gyorsítótárazási mintáinak bemutatása
 
-3. **Token optimalizálás**
-   - tiktoken használati példák hozzáadása
-   - Prompt tömörítési technikák bemutatása
+3. **Tokenhasználat optimalizálása**
+   - Példák hozzáadása a tiktoken használatához
+   - Prompttömörítési technikák bemutatása
 
 ### 8.2 Költségoptimalizálási példák
 
-Példák hozzáadása, amelyek bemutatják:
-- Modell kiválasztása a feladat komplexitása alapján
-- Prompt mérnökség a token hatékonyság érdekében
-- Kötegelt feldolgozás nagy mennyiségű művelethez
+Az alábbiakat bemutató példák hozzáadása:
+- Modellválasztás a feladat összetettsége alapján
+- Prompttervezés a hatékony tokenhasználatért
+- Kötegelt feldolgozás tömeges műveletekhez
 
 ---
 
-## 9. Akadálymentesítés és nemzetköziesítés
+## 9. Akadálymentesség és nemzetköziesítés
 
-### 9.1 Jelenlegi fordítási állapot
+### 9.1 A fordítások jelenlegi állapota
 
-Minden fordítás **készen áll** és automatikusan készül az [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) segítségével, amely több mint 50 nyelvű verzióban tartja szinkronban a tananyagot az angol forrással. A fordított tartalom a `translations/` alatt található, a lokalizált képek pedig a `translated_images/` mappában; az elérhető nyelvek teljes listája a repository README-jének tetején található.
+Minden fordítás **elkészült** és automatikusan készül a következő eszközzel: [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), amely a tananyag több mint 50 nyelvi változatát hozza létre és tartja szinkronban az angol forrással. A lefordított tartalom helye: `translations/` a honosított képek helye pedig: `translated_images/`; az elérhető nyelvek teljes listája a tároló README fájljának elején található.
 
 | Szempont | Állapot |
 |--------|--------|
-| Fordítás lefedettség | Teljes — 50+ nyelv, minden lecke |
-| Fordítási módszer | Automatikus, az [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) által |
-| Szinkron az angol forrással | Igen — automatikusan újragenerálva |
+| Fordítási lefedettség | Teljes — több mint 50 nyelv, minden lecke |
+| Fordítási módszer | Automatizált, az alábbi eszközzel: [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
+| Szinkronban tartva az angol forrással | Igen — automatikusan újragenerálva |
 
-### 9.2 Akadálymentesítési fejlesztések
+### 9.2 Akadálymentességi fejlesztések
 
-1. Alt szöveg hozzáadása minden képhez
-2. Biztosítani, hogy a kódpéldák megfelelő szintaxiskiemeléssel rendelkezzenek
-3. Videó átiratok hozzáadása minden videós tartalomhoz
-4. A színkontraszt megfeleltetése a WCAG irányelveknek
+1. Alternatív szöveg hozzáadása minden képhez
+2. A kódpéldák megfelelő szintaxiskiemelésének biztosítása
+3. Átiratok hozzáadása minden videótartalomhoz
+4. A WCAG-irányelveknek megfelelő színkontraszt biztosítása
 
 ---
 
-## 10. Megvalósítási prioritás
+## 10. Megvalósítási prioritások
 
-### 1. fázis: Azonnali (1-2. hét)
+### 1. szakasz: azonnali (1–2. hét)
 - [x] Kritikus biztonsági problémák javítása
-- [x] Kódminőség konfiguráció hozzáadása
-- [x] Megosztott segédprogramok létrehozása
+- [x] Kódminőségi konfiguráció hozzáadása
+- [x] Megosztott segédeszközök létrehozása
 - [x] Biztonsági irányelvek dokumentálása
 
-### 2. fázis: Rövid táv (3-4. hét)
-- [x] Elavult API minták frissítése (Chat Completions → Responses API, Python + TypeScript)
-- [ ] Minden Python fájlhoz típusjelzések hozzáadása (elvégezve a karbantartott `shared/` modulon; a leckeminták egyszerűek maradtak)
-- [x] CI/CD munkafolyamatok hozzáadása a kódminőségért
+### 2. szakasz: rövid táv (3–4. hét)
+- [x] Elavult API-minták frissítése (Chat Completions → Responses API, Python + TypeScript)
+- [ ] Típustippek hozzáadása minden Python-fájlhoz (elkészült a karbantartott `shared/` modulban; a leckék példái egyszerűek maradtak)
+- [x] CI/CD-munkafolyamatok hozzáadása a kódminőséghez
 - [x] Biztonsági vizsgálati munkafolyamat létrehozása
 
-### 3. fázis: Középtáv (2-3. hónap)
+### 3. szakasz: középtáv (2–3. hónap)
 - [ ] Új biztonsági lecke hozzáadása
-- [ ] Termelési környezetbe telepítés leckéje
-- [x] DevContainer beállítás javítása
+- [ ] Éles környezetbe telepítésről szóló lecke hozzáadása
+- [x] A DevContainer beállításának javítása
 - [ ] Interaktív demók hozzáadása
 
-### 4. fázis: Hosszú táv (4. hónap+)
-- [ ] Haladó RAG lecke hozzáadása
+### 4. szakasz: hosszú táv (4. hónaptól)
+- [ ] Haladó RAG-lecke hozzáadása
 - [ ] Nyelvi lefedettség bővítése
-- [ ] Átfogó tesztcsomag hozzáadása
+- [ ] Átfogó tesztkészlet hozzáadása
 - [ ] Tanúsítási program létrehozása
 
 ---
 
 ## Összegzés
 
-Ez az ütemterv strukturált megközelítést kínál a Generative AI for Beginners tananyag fejlesztésére. A biztonsági kérdések kezelése, az API-k modernizálása és az oktatási tartalom bővítése révén a kurzus jobban fel fogja készíteni a diákokat a valós AI alkalmazásfejlesztésre.
+Ez az ütemterv strukturált megközelítést kínál a Generative AI for Beginners tananyag fejlesztéséhez. A biztonsági kérdések kezelésével, az API-k modernizálásával és oktatási tartalmak hozzáadásával a kurzus jobban felkészíti a tanulókat a valós MI-alkalmazások fejlesztésére.
 
-Kérdések vagy hozzájárulások esetén kérjük, nyisson egy issue-t a GitHub tárolóban.
+Kérdések vagy hozzájárulások esetén kérjük, nyisson egy issue-t a GitHub-tárolóban.
 
 ---
 

@@ -1,57 +1,57 @@
 # Integráció függvényhívással
 
-[![Integráció függvényhívással](../../../translated_images/hu/11-lesson-banner.d78860d3e1f041e2.webp)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
+[![Integráció függvényhívással](../../../translated_images/hu/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-Eddig meglehetősen sokat tanultál a korábbi leckékben. Azonban tovább tudunk fejlődni. Néhány dolgot érinthetünk, mint például hogy hogyan érhetünk el következetesebb válaszformátumot, hogy könnyebbé tegyük a válasz feldolgozását később. Emellett szeretnénk adatokat hozzáadni más forrásokból, hogy még gazdagabbá tegyük az alkalmazásunkat.
+Az előző leckékben már sok mindent megtanultál, de még van hová fejlődnünk&#46; Többek között egységesebb válaszformátumra törekedhetünk, hogy később könnyebb legyen feldolgozni a válaszokat&#46; Más forrásokból származó adatokkal is gazdagíthatjuk az alkalmazásunkat&#46;
 
-A fent említett problémákat ez a fejezet kívánja megoldani.
+Ez a fejezet a fenti problémák megoldásával foglalkozik&#46;
 
 ## Bevezetés
 
-Ez a lecke a következőket tárgyalja:
+Ebben a leckében a következőkről lesz szó&#58;
 
-- Megmagyarázza, mi az a függvényhívás és milyen esetekben használjuk.
-- Függvényhívás létrehozása Azure OpenAI használatával.
-- Hogyan integráljunk egy függvényhívást egy alkalmazásba.
+- Mi a függvényhívás, és mire használható?
+- Függvényhívás létrehozása az Azure OpenAI használatával&#46;
+- Függvényhívás integrálása egy alkalmazásba&#46;
 
 ## Tanulási célok
 
-A lecke végére képes leszel:
+A lecke végére képes leszel&#58;
 
-- Megmagyarázni a függvényhívás használatának célját.
-- Beállítani a Függvényhívást az Azure OpenAI Szolgáltatás használatával.
-- Hatékony függvényhívásokat tervezni az alkalmazás felhasználási esetére.
+- Elmagyarázni a függvényhívás célját&#46;
+- Függvényhívást beállítani az Azure OpenAI Service használatával&#46;
+- Az alkalmazásod felhasználási esetéhez hatékony függvényhívásokat tervezni&#46;
 
-## Forgatókönyv: Chatbotunk fejlesztése funkciókkal
+## Forgatókönyv&#58; chatbotunk továbbfejlesztése függvényekkel
 
-Ebben a leckében egy olyan funkciót szeretnénk építeni oktatási startupunk számára, amely lehetővé teszi a felhasználóknak, hogy chatbot segítségével technikai kurzusokat találjanak. Olyan kurzusokat ajánlunk, amelyek megfelelnek a készségszintjüknek, aktuális szerepüknek és érdeklődési technológiájuknak.
+Ebben a leckében egy olyan funkciót szeretnénk létrehozni az oktatási startupunk számára, amely lehetővé teszi a felhasználóknak, hogy chatbot segítségével technikai kurzusokat keressenek&#46; A készségszintjüknek, jelenlegi munkakörüknek és az őket érdeklő technológiának megfelelő kurzusokat fogunk ajánlani&#46;
 
-Ehhez a forgatókönyvhöz a következő kombinációt fogjuk használni:
+A forgatókönyv megvalósításához a következőket használjuk együtt&#58;
 
-- `Azure OpenAI` a chat élmény létrehozásához a felhasználó számára.
-- `Microsoft Learn Catalog API`, hogy segítsen a felhasználóknak megtalálni a kéréseiknek megfelelő kurzusokat.
-- `Függvényhívás` a felhasználói lekérdezés átvételéhez és egy függvényhez küldéséhez az API kéréshez.
+- `Azure OpenAI` a felhasználói csevegési élmény létrehozásához&#46;
+- `Microsoft Learn Catalog API` hogy a felhasználók kérésük alapján kurzusokat találjanak&#46;
+- `Function Calling` a felhasználó kérésének fogadásához és egy függvényhez továbbításához, amely elküldi az API&#45;kérést&#46;
 
-Kezdjük azzal, hogy megnézzük, miért is érdemes először használni a függvényhívást:
+Kezdésként nézzük meg, miért is érdemes függvényhívást használni&#58;
 
-## Miért Függvényhívás
+## Miért használjunk függvényhívást?
 
-A függvényhívás előtt az LLM-ek válaszai strukturálatlanok és következetlenek voltak. A fejlesztőknek bonyolult validációs kódokat kellett írniuk, hogy minden válaszvariációt kezelni tudjanak. A felhasználók nem kaphattak válaszokat például arra, hogy "Mi a jelenlegi időjárás Stockholmban?". Ennek oka, hogy a modellek csak a tanított adatok időpontjáig voltak korlátozva.
+A függvényhívás megjelenése előtt az LLM&#45;ek válaszai strukturálatlanok és következetlenek voltak&#46; A fejlesztőknek összetett ellenőrző kódot kellett írniuk, hogy a válaszok minden változatát kezelni tudják&#46; A felhasználók nem kaphattak választ például arra, hogy „Milyen most az idő Stockholmban?”&#46; Ennek oka, hogy a modellek ismeretei a tanítóadatok időbeli határáig terjedtek&#46;
 
-A függvényhívás az Azure OpenAI Szolgáltatás egy funkciója, amellyel a következő korlátokat hidalhatjuk át:
+A függvényhívás az Azure OpenAI Service egyik funkciója, amely a következő korlátok leküzdésére szolgál&#58;
 
-- **Következetes válaszformátum**. Ha jobban tudjuk kontrollálni a válasz formátumát, könnyebben integrálhatjuk azt más rendszerekbe.
-- **Külső adatok**. Képesség arra, hogy az alkalmazás más forrásaiból származó adatokat használjunk chat kontextusban.
+- **Egységes válaszformátum**. Ha jobban szabályozhatjuk a válasz formátumát, könnyebben továbbíthatjuk azt más rendszereknek feldolgozásra&#46;
+- **Külső adatok**. Lehetővé teszi, hogy egy alkalmazás más forrásokból származó adatokat használjon fel a csevegésben&#46;
 
-## A probléma szemléltetése egy példán keresztül
+## A probléma szemléltetése egy forgatókönyvvel
 
-> Javasoljuk, hogy használd a [mellékelt notebookot](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst), ha szeretnéd lefuttatni az alábbi forgatókönyvet. De egyszerűen olvashatod is, miközben megpróbálunk egy problémát bemutatni, amelyen a függvények segíthetnek.
+> Javasoljuk, hogy használd a [mellékelt notebookot](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) , ha futtatni szeretnéd az alábbi forgatókönyvet&#46; Akár csak követheted is a leírást, hiszen egy olyan problémát szemléltetünk, amelynek megoldásában a függvények segíthetnek&#46;
 
-Nézzük meg egy példát, amely illusztrálja a válasz formátum problémáját:
+Nézzünk egy példát, amely szemlélteti a válaszformátummal kapcsolatos problémát&#58;
 
-Tegyük fel, hogy szeretnénk létrehozni egy diákadatbázist, hogy megfelelő kurzust javasoljunk nekik. Lent két diák leírása található, amelyek nagyon hasonló adatokat tartalmaznak.
+Tegyük fel, hogy adatbázist szeretnénk létrehozni a tanulók adataiból, hogy megfelelő kurzusokat ajánlhassunk nekik&#46; Az alábbiakban két tanuló leírása látható, amelyek nagyon hasonló adatokat tartalmaznak&#46;
 
-1. Hozz létre kapcsolatot az Azure OpenAI erőforrásunkhoz:
+1. Hozzunk létre kapcsolatot az Azure OpenAI&#45;erőforrásunkkal&#58;
 
    ```python
    import os
@@ -60,8 +60,8 @@ Tegyük fel, hogy szeretnénk létrehozni egy diákadatbázist, hogy megfelelő 
    from dotenv import load_dotenv
    load_dotenv()
 
-   # A Responses API az Azure OpenAI (Microsoft Foundry) v1 végpontjáról szolgál ki,
-   # ezért az OpenAI klienst a <your-endpoint>/openai/v1/ címre irányítjuk.
+   # The Responses API is served from the Azure OpenAI (Microsoft Foundry) v1
+   # endpoint, so we point the OpenAI client at <your-endpoint>/openai/v1/.
    endpoint = os.environ['AZURE_OPENAI_ENDPOINT']
    client = OpenAI(
    api_key=os.environ['AZURE_OPENAI_API_KEY'],
@@ -71,9 +71,9 @@ Tegyük fel, hogy szeretnénk létrehozni egy diákadatbázist, hogy megfelelő 
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   Az alábbi Python kód az Azure OpenAI-hoz való kapcsolat konfigurálására szolgál. Mivel az v1 végpontot használjuk, csak az `api_key` és a `base_url` beállítása szükséges (nem kell `api_version`).
+   Az alábbi Python&#45;kód konfigurálja az Azure OpenAI&#45;kapcsolatunkat&#46; Mivel a v1 végpontot használjuk, csak a következőket kell beállítanunk&#58; `api_key` és `base_url` (a `api_version` megadása nem szükséges).
 
-1. Két diák leírásának létrehozása a `student_1_description` és `student_2_description` változókban.
+1. Hozzunk létre két tanulói leírást a következő változók használatával&#58; `student_1_description` és `student_2_description`.
 
    ```python
    student_1_description="Emily Johnson is a sophomore majoring in computer science at Duke University. She has a 3.7 GPA. Emily is an active member of the university's Chess Club and Debate Team. She hopes to pursue a career in software engineering after graduating."
@@ -81,9 +81,9 @@ Tegyük fel, hogy szeretnénk létrehozni egy diákadatbázist, hogy megfelelő 
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   A fent említett diákleírásokat az LLM-nek küldjük feldolgozásra. Ezek az adatok később használhatók az alkalmazásban, API-nak küldhetők vagy adatbázisban tárolhatók.
+   A fenti tanulói leírásokat elküldjük egy LLM&#45;nek az adatok feldolgozására&#46; Ezeket az adatokat később felhasználhatjuk az alkalmazásunkban, elküldhetjük egy API&#45;nak vagy tárolhatjuk egy adatbázisban&#46;
 
-1. Készítsünk két azonos promptot, melyekben utasítjuk az LLM-et, hogy milyen információkra vagyunk kíváncsiak:
+1. Hozzunk létre két azonos promptot, amelyekben megadjuk az LLM&#45;nek, milyen információk érdekelnek minket&#58;
 
    ```python
    prompt1 = f'''
@@ -113,12 +113,12 @@ Tegyük fel, hogy szeretnénk létrehozni egy diákadatbázist, hogy megfelelő 
    '''
    ```
 
-   A fenti promptok utasítják az LLM-et, hogy az információkat dolgozza fel, és JSON formátumban adja vissza a választ.
+   A fenti promptok arra utasítják az LLM&#45;et, hogy nyerje ki az információkat, és JSON formátumban adja vissza a választ&#46;
 
-1. A promptok és a kapcsolat beállítása után a `client.responses.create` metódussal elküldjük a promptokat az LLM-nek. A promptot az `input` változóba tesszük, szerepként `user`-t adva, hogy utánozzuk egy felhasználói üzenetet a chatbotban.
+1. A promptok és az Azure OpenAI&#45;kapcsolat beállítása után a promptokat a következő segítségével küldjük el az LLM&#45;nek&#58; `client.responses.create`&#46; A promptot a következő változóban tároljuk&#58; `input` és a következő szerepkört rendeljük hozzá&#58; `user`&#46; Ezzel azt utánozzuk, ahogyan egy felhasználó üzenetet ír egy chatbotnak&#46;
 
    ```python
-   # válasz az első promptból
+   # response from prompt one
    openai_response1 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt1}],
@@ -126,7 +126,7 @@ Tegyük fel, hogy szeretnénk létrehozni egy diákadatbázist, hogy megfelelő 
    )
    openai_response1.output_text
 
-   # válasz a második promptból
+   # response from prompt two
    openai_response2 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt2}],
@@ -135,17 +135,17 @@ Tegyük fel, hogy szeretnénk létrehozni egy diákadatbázist, hogy megfelelő 
    openai_response2.output_text
    ```
 
-Most elküldhetjük mindkét kérést az LLM-nek és megvizsgálhatjuk a választ, például így: `openai_response1.output_text`.
+Most mindkét kérést elküldhetjük az LLM&#45;nek, és megvizsgálhatjuk a kapott válaszokat a következő segítségével&#58; `openai_response1.output_text`.
 
-1. Végül alakítsuk át a választ JSON formátummá a `json.loads` hívásával:
+1. Végül a következő meghívásával JSON formátumra alakíthatjuk a választ&#58; `json.loads`:
 
    ```python
-   # A válasz betöltése JSON objektumként
+   # Loading the response as a JSON object
    json_response1 = json.loads(openai_response1.output_text)
    json_response1
    ```
 
-   1. válasz:
+   1&#46; válasz&#58;
 
    ```json
    {
@@ -157,7 +157,7 @@ Most elküldhetjük mindkét kérést az LLM-nek és megvizsgálhatjuk a válasz
    }
    ```
 
-   2. válasz:
+   2&#46; válasz&#58;
 
    ```json
    {
@@ -169,55 +169,55 @@ Most elküldhetjük mindkét kérést az LLM-nek és megvizsgálhatjuk a válasz
    }
    ```
 
-   Bár a promptok ugyanazok és a leírások is hasonlóak, a `Grades` tulajdonság értékei eltérően vannak formázva, néha például `3.7`, máskor `3.7 GPA`.
+   Bár a promptok azonosak, és a leírások hasonlóak, láthatjuk, hogy a következő tulajdonság értékei eltérő formátumúak&#58; `Grades` &#46; Előfordulhat például, hogy a következő formátumot kapjuk&#58; `3.7` vagy `3.7 GPA` &#46;
 
-   Ez azért van, mert az LLM a strukturálatlan adatokról (a megírt prompt formájában) strukturálatlan adatokat ad vissza. Szükségünk van egy strukturált formátumra, hogy tudjuk, mire számítsunk az adat tárolásakor vagy használatakor.
+   Ez azért történik, mert az LLM a leírt prompt formájában strukturálatlan adatokat kap, és szintén strukturálatlan adatokat ad vissza&#46; Strukturált formátumra van szükségünk, hogy tudjuk, mire számíthatunk az adatok tárolásakor vagy felhasználásakor&#46;
 
-Hogyan oldjuk meg tehát a formázási problémákat? A függvényhívás használatával biztosak lehetünk benne, hogy visszakapjuk a strukturált adatot. A függvényhívásnál az LLM valójában nem hív meg vagy futtat függvényeket. Ehelyett létrehozunk egy struktúrát, amelyet az LLM követni fog a válaszai során. Ezekből a strukturált válaszokból tudjuk, hogy melyik függvényt hajtsuk végre az alkalmazásban.
+Hogyan oldhatjuk meg tehát a formázási problémát? Függvényhívással biztosíthatjuk, hogy strukturált adatokat kapjunk vissza&#46; Függvényhívás használatakor az LLM valójában nem hív meg és nem futtat függvényeket&#46; Ehelyett létrehozunk egy struktúrát, amelyet az LLM a válaszaiban követ&#46; A strukturált válaszok alapján tudjuk eldönteni, melyik függvényt futtassuk az alkalmazásunkban&#46;
 
-![function flow](../../../translated_images/hu/Function-Flow.083875364af4f4bb.webp)
+![Függvényhívás folyamata](../../../translated_images/hu/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-Ezt követően a függvénytől kapott eredményt visszaküldjük az LLM-nek, amely természetes nyelven válaszol a felhasználói kérdésre.
+Ezután a függvény által visszaadott eredményt elküldhetjük az LLM&#45;nek&#46; Az LLM természetes nyelven válaszolja meg a felhasználó kérdését&#46;
 
-## Függvényhívási esetek
+## A függvényhívások felhasználási esetei
 
-Számos esetben javíthatják az alkalmazásodat a függvényhívások, például:
+A függvényhívások számos módon javíthatják az alkalmazást, például&#58;
 
-- **Külső eszközök hívása**. A chatbotok kiválóak a felhasználók kérdéseinek megválaszolásában. A függvényhívás használatával a chatbotok képesek bizonyos feladatokat elvégezni a felhasználói üzenetek alapján. Például egy diák megkérheti a chatbotot, hogy "Küldj egy emailt az oktatómnak, hogy segítségre van szükségem ebben a témában". Ez egy olyan függvényhíváshoz vezethet, mint `send_email(to: string, body: string)`.
+- **Külső eszközök meghívása**. A chatbotok kiválóan alkalmasak a felhasználók kérdéseinek megválaszolására&#46; Függvényhívással a chatbotok bizonyos feladatokat is elvégezhetnek a felhasználói üzenetek alapján&#46; Egy tanuló például megkérheti a chatbotot&#58; „Küldj e&#45;mailt az oktatómnak arról, hogy további segítségre van szükségem ebben a témában&#46;” Ez meghívhatja a következő függvényt&#58; `send_email(to: string, body: string)`
 
-- **API vagy adatbázis lekérdezések készítése**. A felhasználók természetes nyelven kereshetnek információt, amelyet a rendszer formázott lekérdezéssé vagy API kérésé alakít. Például egy tanár megkérdezheti, "Kik azok a diákok, akik teljesítették az utolsó feladatot", és ez egy `get_completed(student_name: string, assignment: int, current_status: string)` nevű függvényt hívhat meg.
+- **API&#45; vagy adatbázis&#45;lekérdezések létrehozása**. A felhasználók természetes nyelven kereshetnek információt, amelyet a rendszer formázott lekérdezéssé vagy API&#45;kéréssé alakít&#46; Például egy tanár megkérdezheti&#58; „Mely tanulók teljesítették az utolsó feladatot?”, ami meghívhatja a következő nevű függvényt&#58; `get_completed(student_name: string, assignment: int, current_status: string)`
 
-- **Strukturált adat létrehozása**. A felhasználók szövegrészeket vagy CSV adatokat adhatnak meg, amelyből az LLM fontos információkat von ki. Például egy diák átalakíthat egy Wikipedia cikket a békemegállapodásokról AI-alapú tanulókártyák létrehozásához. Ez egy olyan függvényhívással történhet, mint `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`.
+- **Strukturált adatok létrehozása**. A felhasználók egy szövegblokkból vagy CSV&#45;adatokból az LLM segítségével kinyerhetik a fontos információkat&#46; Egy tanuló például egy békeszerződésekről szóló Wikipédia&#45;cikkből AI&#45;alapú tanulókártyákat készíthet&#46; Ehhez a következő nevű függvény használható&#58; `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
 
-## Első függvényhívás létrehozása
+## Az első függvényhívás létrehozása
 
-A függvényhívás létrehozásának folyamata három fő lépésből áll:
+A függvényhívás létrehozása három fő lépésből áll&#58;
 
-1. **Hívás** a Responses API-nak egy függvények listájával (eszközökkel) és egy felhasználói üzenettel.
-2. **A modell válaszának elolvasása**, hogy egy művelet végrehajtásához – például egy függvény vagy API hívás indításához – döntést hozzunk.
-3. **Egy másik hívás végrehajtása** a Responses API-nak a függvény válaszával, hogy az alapján választ adjunk a felhasználónak.
+1. **Hívás küldése** a Responses API&#45;nak a függvények listájával (tools) és egy felhasználói üzenettel&#46;
+2. **A modell válaszának kiolvasása** egy művelet, például egy függvény vagy API&#45;hívás végrehajtásához&#46;
+3. **Újabb hívás küldése** a Responses API&#45;nak a függvény válaszával, hogy az információk alapján választ készítsen a felhasználónak&#46;
 
-![LLM Flow](../../../translated_images/hu/LLM-Flow.3285ed8caf4796d7.webp)
+![Az LLM folyamata](../../../translated_images/hu/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
-### 1. lépés – üzenetek létrehozása
+### 1&#46; lépés – üzenetek létrehozása
 
-Az első lépés egy felhasználói üzenet létrehozása. Ezt dinamikusan is hozzárendelhetjük egy szövegbeviteli érték alapján, vagy itt is megadhatjuk. Ha először használjuk a Responses API-t, meg kell adnunk az `role` és a `content` értékeket.
+Az első lépés egy felhasználói üzenet létrehozása&#46; Ezt dinamikusan is megadhatjuk egy szövegbeviteli mező értékéből, de itt is hozzárendelhetünk egy értéket&#46; Ha most használjuk először a Responses API&#45;t, meg kell határoznunk az üzenet következő mezőit&#58; `role` és `content` &#46;
 
-A `role` lehet `system` (szabályokat hoz létre), `assistant` (a modell) vagy `user` (a végfelhasználó). Függvényhívás esetén `user` szerepkört adunk, egy kérdéssel példaként.
+A `role` értéke lehet `system` (szabályok létrehozása), `assistant` (a modell) vagy `user` (a végfelhasználó)&#46; Függvényhívásnál a következőt állítjuk be&#58; `user` , és megadunk egy példakérdést&#46;
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-A különböző szerepkörök hozzárendelésével tisztázzuk az LLM számára, hogy a rendszer vagy a felhasználó mond-e valamit, ami segít a párbeszéd előzmények építésében.
+A különböző szerepkörök hozzárendelésével egyértelművé válik az LLM számára, hogy a rendszer vagy a felhasználó mond&#45;e valamit&#46; Ez segít olyan beszélgetési előzményt kialakítani, amelyre az LLM építhet&#46;
 
-### 2. lépés – függvények létrehozása
+### 2&#46; lépés – függvények létrehozása
 
-Ezután definiálunk egy függvényt és a paramétereit. Itt csak egy függvényt használunk, `search_courses` néven, de több függvényt is létrehozhatsz.
+Ezután meghatározunk egy függvényt és annak paramétereit&#46; Itt csak egy függvényt használunk, amelynek neve `search_courses` , de több függvényt is létrehozhatunk&#46;
 
-> **Fontos** : A függvények benne vannak a rendszerüzenetben az LLM-nek, és beleszámítanak az elérhető tokenek mennyiségébe.
+> **Fontos** &#58; A függvények az LLM&#45;nek küldött rendszerüzenet részét képezik, és beleszámítanak a rendelkezésre álló tokenkeretbe&#46;
 
-Lent egy tömböt hozunk létre, amelyben minden elem egy eszköz a flat Responses API formátumában, a következő tulajdonságokkal: `type`, `name`, `description` és `parameters`:
+Az alábbiakban a függvényeket elemek tömbjeként hozzuk létre&#46; Minden elem egy eszköz a Responses API lapos formátumában, a következő tulajdonságokkal&#58; `type`, `name`, `description` és `parameters`:
 
 ```python
 functions = [
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-Íme az egyes függvények részletesebb leírása:
+Az alábbiakban részletesebben ismertetjük az egyes függvénypéldányokat&#58;
 
-- `name` - A függvény neve, amelyet hívni akarunk.
-- `description` - A függvény működésének leírása. Itt fontos, hogy pontos és világos legyen.
-- `parameters` - Egy lista azoknak az értékeknek és formátumoknak, amelyeket a modell válaszként előállít. A `parameters` lista elemei a következő tulajdonságokkal rendelkeznek:
-  1. `type` - Az adattípus, amelybe az értékek kerülnek.
-  1. `properties` - A pontos értékek listája, amelyeket a modell a válaszában használ.
-      1. `name` - Az adott tulajdonság neve, amelyet a modell a formázott válaszban használ, pl. `product`.
-      1. `type` - A tulajdonság adattípusa, például `string`.
-      1. `description` - A konkrét tulajdonság leírása.
+- `name` – A meghívni kívánt függvény neve&#46;
+- `description` – A függvény működésének leírása&#46; Fontos, hogy pontos és egyértelmű legyen&#46;
+- `parameters` – Az értékek listája és a formátum, amelyet a modelltől a válaszában várunk&#46; A paraméterek tömbjének elemei a következő tulajdonságokkal rendelkeznek&#58;
+  1.  `type` – A tulajdonságok tárolásához használt adattípus&#46;
+  1.  `properties` – Azon konkrét értékek listája, amelyeket a modell a válaszához használ&#46;
+      1. `name` – A kulcs annak a tulajdonságnak a neve, amelyet a modell a formázott válaszában használ, például `product`.
+      1. `type` – A tulajdonság adattípusa, például `string`.
+      1. `description` – Az adott tulajdonság leírása&#46;
 
-Opcionálisan szerepelhet egy `required` tulajdonság is – ez megadja, mely mezők kötelezőek a függvényhívás sikeréhez.
+Van egy opcionális tulajdonság is&#58; `required` – a függvényhívás teljesítéséhez szükséges tulajdonság&#46;
 
-### 3. lépés – a függvényhívás megvalósítása
+### 3&#46; lépés – a függvényhívás végrehajtása
 
-A függvény definiálása után be kell építenünk a hívásba a Responses API felé az `tools` beállítást, amelyre `tools=functions` értéket adunk.
+A függvény meghatározása után be kell foglalnunk azt a Responses API&#45;nak küldött hívásba&#46; Ehhez hozzáadjuk a következőt&#58; `tools` a kéréshez&#46; Ebben az esetben&#58; `tools=functions`.
 
-Opcióként beállíthatjuk a `tool_choice` értékét `auto`-ra, így az LLM döntheti el, mikor hívja meg a függvényeket a felhasználói üzenet alapján, nem nekünk kell kijelölni.
+Arra is van lehetőség, hogy a következő értékét&#58; `tool_choice` erre állítsuk&#58; `auto`&#46; Ez azt jelenti, hogy a felhasználói üzenet alapján az LLM&#45;re bízzuk annak eldöntését, melyik függvényt hívja meg, ahelyett hogy mi választanánk ki&#46;
 
-Lent egy példa kód, amelyben a `client.responses.create` metódust hívjuk meg, `tools=functions` és `tool_choice="auto"` beállítással, így az LLM maga dönt, mikor hívja meg a megadott függvényeket:
+Az alábbi kódban meghívjuk a következőt&#58; `client.responses.create`&#46; Figyeld meg, hogyan állítjuk be a következőket&#58; `tools=functions` és `tool_choice="auto"` , így az LLM döntheti el, mikor hívja meg az általunk megadott függvényeket&#58;
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-A válaszban most megjelenik a `function_call` elem a `response.output` részen, így néz ki:
+A visszaérkező válasz most már tartalmaz egy `function_call` elemet a következőben&#58; `response.output` , amely így néz ki&#58;
 
 ```json
 {
@@ -291,34 +291,34 @@ A válaszban most megjelenik a `function_call` elem a `response.output` részen,
 }
 ```
 
-Itt látható, hogy a `search_courses` függvény lett meghívva, és milyen argumentumokkal, amelyek a JSON válasz `arguments` tulajdonságában találhatók.
+Itt láthatjuk, hogyan hívtuk meg a következő függvényt&#58; `search_courses` , és milyen argumentumokkal, amelyeket a JSON&#45;válasz következő tulajdonsága sorol fel&#58; `arguments` &#46;
 
-Az következtetés, hogy az LLM megtalálta az adatokat az argumentumokhoz, mivel azokat az `input` paraméter értékéből vonta ki a Responses API hívásában. Lent láthatod a `messages` változó értékét:
+A következtetés az, hogy az LLM megtalálta a függvény argumentumainak megfelelő adatokat, mivel kinyerte azokat a Responses API&#45;hívás következő paraméterének megadott értékből&#58; `input` &#46; Emlékeztetőül itt látható a következő értéke&#58; `messages` &#58;
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Ahogy látod, a `student`, `Azure` és `beginner` értékeket kivonta a `messages`-ból és bemeneti paraméterként átadta a függvénynek. A függvények ilyen használata nagyszerű módja annak, hogy információt nyerjünk ki egy promptból, valamint hogy az LLM számára struktúrát biztosítsunk és újrafelhasználható funkciókat hozzunk létre.
+Amint látható, a `student`, `Azure` és `beginner` értékét kinyerte a következőből&#58; `messages` , és a függvény bemeneteként állította be&#46; A függvények ilyen használatával hatékonyan nyerhetünk ki információkat egy promptból, miközben struktúrát biztosítunk az LLM számára, és újrafelhasználható funkciókat hozunk létre&#46;
 
-Most nézzük meg, hogyan használhatjuk ezt az alkalmazásunkban.
+Ezután nézzük meg, hogyan használhatjuk ezt az alkalmazásunkban&#46;
 
 ## Függvényhívások integrálása egy alkalmazásba
 
-Miután teszteltük az LLM által formázott választ, integrálhatjuk az alkalmazásba.
+Miután teszteltük az LLM formázott válaszát, integrálhatjuk ezt egy alkalmazásba&#46;
 
 ### A folyamat kezelése
 
-Az alkalmazásba integrálás lépései:
+Az alkalmazásunkba történő integráláshoz hajtsuk végre a következő lépéseket&#58;
 
-1. Először hívjuk meg az OpenAI szolgáltatásokat, és vonjuk ki a függvényhívásokat tartalmazó elemeket a válasz `output` részéből.
+1. Először indítsuk el a hívást az OpenAI&#45;szolgáltatások felé, és nyerjük ki a függvényhívási elemeket a válaszból a következővel&#58; `output`.
 
    ```python
    response_items = response.output
    tool_calls = [item for item in response_items if item.type == "function_call"]
    ```
 
-1. Most definiáljuk azt a függvényt, amely a Microsoft Learn API-t hívja meg a kurzusok listájának lekéréséhez:
+1. Most meghatározzuk azt a függvényt, amely meghívja a Microsoft Learn API&#45;t a kurzusok listájának lekéréséhez&#58;
 
    ```python
    import requests
@@ -340,21 +340,21 @@ Az alkalmazásba integrálás lépései:
      return str(results)
    ```
 
-   Figyeld meg, hogy egy valódi Python függvényt hozunk létre, amely megfelel a `functions` változóban definiált függvényeknek. Továbbá valós külső API hívásokat hajtunk végre az adatok lekéréséhez. Ebben az esetben a Microsoft Learn API-t használjuk az oktatási modulok keresésére.
+   Figyeld meg, hogy most egy tényleges Python&#45;függvényt hozunk létre, amely a következő változóban megadott függvénynevekhez van hozzárendelve&#58; `functions` &#46; Valódi külső API&#45;hívásokat is indítunk a szükséges adatok lekéréséhez&#46; Ebben az esetben a Microsoft Learn API segítségével keresünk képzési modulokat&#46;
 
-Oké, létrehoztuk a `functions` változókat és a megfelelő Python függvényt, hogyan mondjuk meg az LLM-nek, hogy ezeket hogyan kösse össze, hogy a Python függvényünket hívja meg?
+Rendben, létrehoztuk a `functions` változókat és egy megfelelő Python&#45;függvényt&#46; Hogyan jelezzük az LLM&#45;nek, hogyan kapcsolja össze őket, hogy meghívja a Python&#45;függvényünket?
 
-1. Ahhoz, hogy lássuk, meg kell-e hívnunk egy Python függvényt, meg kell néznünk az LLM válaszát, hogy van-e benne `function_call` rész, és ha igen, akkor meghívjuk a megjelölt függvényt. Íme, hogyan végezheted el ezt az ellenőrzést:
+1. Annak megállapításához, hogy meg kell&#45;e hívnunk egy Python&#45;függvényt, meg kell vizsgálnunk az LLM válaszát, és ellenőriznünk kell, hogy szerepel&#45;e benne egy `function_call` elem, majd meg kell hívnunk a megjelölt függvényt&#46; Az alábbiakban látható, hogyan végezhető el az említett ellenőrzés&#58;
 
    ```python
-   # Ellenőrizze, hogy a modell szeretne-e függvényt hívni
+   # Check if the model wants to call a function
    if tool_calls:
     for tool_call in tool_calls:
      print("Recommended Function call:")
      print(tool_call.name)
      print()
 
-     # Hívja meg a függvényt.
+     # Call the function.
      function_name = tool_call.name
 
      available_functions = {
@@ -369,10 +369,10 @@ Oké, létrehoztuk a `functions` változókat és a megfelelő Python függvény
      print(function_response)
      print(type(function_response))
 
-     # Adja hozzá a függvényhívást és annak eredményét a beszélgetéshez.
-     # A modell function_call elemét a kimenet előtt kell hozzáfűzni.
-     messages.append(tool_call)  # a segéd function_call eleme
-     messages.append( # a függvény eredménye
+     # Add the function call and its result back to the conversation.
+     # The model's function_call item must be appended before its output.
+     messages.append(tool_call)  # the assistant's function_call item
+     messages.append( # the function result
          {
              "type": "function_call_output",
              "call_id": tool_call.call_id,
@@ -381,7 +381,7 @@ Oké, létrehoztuk a `functions` változókat és a megfelelő Python függvény
      )
    ```
 
-   Ez a három sor biztosítja, hogy kivonjuk a függvény nevét, az argumentumokat és végrehajtjuk a hívást:
+   Ez a három sor biztosítja, hogy kinyerjük a függvény nevét és argumentumait, majd végrehajtsuk a hívást&#58;
 
    ```python
    function_to_call = available_functions[function_name]
@@ -390,9 +390,9 @@ Oké, létrehoztuk a `functions` változókat és a megfelelő Python függvény
    function_response = function_to_call(**function_args)
    ```
 
-   Lent a kód futtatásának eredménye látható:
+   Az alábbiakban a kód futtatásának kimenete látható&#58;
 
-**Kimenet**
+   **Kimenet**
 
    ```Recommended Function call:
    {
@@ -411,7 +411,7 @@ Oké, létrehoztuk a `functions` változókat és a megfelelő Python függvény
    <class 'str'>
    ```
 
-1. Most elküldjük a frissített `messages` üzenetet az LLM-nek, hogy természetes nyelvű választ kapjunk egy API JSON formátumú helyett.
+1. Most elküldjük a frissített üzenetet, `messages` az LLM&#45;nek, hogy API&#45;ból származó JSON formátumú válasz helyett természetes nyelvű választ kapjunk&#46;
 
    ```python
    print("Messages in next request:")
@@ -423,15 +423,14 @@ Oké, létrehoztuk a `functions` változókat és a megfelelő Python függvény
       model=deployment,
       tool_choice="auto",
       tools=functions,
-      temperature=0,
       store=False,
-         )  # szerezzen egy új választ a modelltől, ahol láthatja a függvény választ
+         )  # get a new response from the model where it can see the function response
 
 
    print(second_response.output_text)
    ```
 
-**Kimenet**
+   **Kimenet**
 
    ```text
    I found some good courses for beginner students to learn Azure:
@@ -447,20 +446,19 @@ Oké, létrehoztuk a `functions` változókat és a megfelelő Python függvény
 
 ## Feladat
 
-Az Azure OpenAI Function Calling tanulás folytatásához építhetsz:
+Az Azure OpenAI függvényhívásokról szerzett ismereteid bővítéséhez készíthetsz:
 
-- Több paramétert a függvényhez, amely segíthet a tanulóknak még több kurzus megtalálásában.
+- További függvényparamétereket, amelyek segíthetnek a tanulóknak több kurzust találni.
+- Hozz létre egy másik függvényhívást, amely további információkat kér a tanulóról, például az anyanyelvét
+- Hozz létre hibakezelést arra az esetre, ha a függvényhívás és/vagy az API-hívás nem ad vissza megfelelő kurzusokat
 
-- Hozz létre egy másik függvényhívást, amely több információt vesz fel a tanulótól, például az anyanyelvét
-- Hozz létre hibakezelést arra az esetre, ha a függvényhívás és/vagy az API hívás nem ad vissza megfelelő tanfolyamokat
+Tipp: A [Learn API-referenciadokumentáció](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) oldalán megtudhatod, hogy ezek az adatok hol és hogyan érhetők el.
 
-Tipp: Kövesd a [Learn API referencia dokumentációját](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst), hogy lásd, hogyan és hol érhető el ez az adat.
+## Szép munka! Folytasd az utat
 
-## Nagyszerű munka! Folytasd az utat
+A lecke elvégzése után tekintsd meg a [Generatív MI-tanulási gyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), hogy tovább mélyítsd a generatív MI-vel kapcsolatos tudásodat!
 
-A lecke befejezése után nézd meg a [Generative AI Learning gyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), hogy tovább fejleszd a Generatív AI tudásodat!
-
-Lépj tovább a 12. leckéhez, ahol megnézzük, hogyan lehet [UX-et tervezni AI alkalmazásokhoz](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Lépj tovább a 12. leckére, ahol megnézzük, hogyan [tervezzünk felhasználói élményt MI-alkalmazásokhoz](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

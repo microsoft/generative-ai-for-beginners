@@ -1,34 +1,34 @@
-# Átirat-adatelőkészítés
+# Átiratadatok előkészítése
 
-Az átirat-adatelőkészítő szkriptek letöltik a YouTube videó átiratokat, és előkészítik azokat a Semantic Search with OpenAI Embeddings and Functions minta használatához.
+Az átiratadatok előkészítésére szolgáló szkriptek letöltik a YouTube-videók átiratait, és előkészítik őket a Semantic Search with OpenAI Embeddings and Functions-minta használatához.
 
-Az átirat-adatelőkészítő szkripteket teszteltük a legújabb Windows 11, macOS Ventura és Ubuntu 22.04 (és újabb) kiadásokon.
+Az átiratadatok előkészítésére szolgáló szkripteket a Windows 11, a macOS Ventura és az Ubuntu 22.04 legújabb kiadásain tesztelték (és újabb verziókon).
 
-## Szükséges Azure OpenAI szolgáltatás erőforrások létrehozása
+## A szükséges Azure OpenAI Service-erőforrások létrehozása
 
 > [!IMPORTANT]
-> Javasoljuk, hogy frissítse az Azure CLI-t a legújabb verzióra az OpenAI kompatibilitás biztosítása érdekében
-> Lásd a [Dokumentáció](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst) oldalt
+> A kompatibilitás biztosítása érdekében javasoljuk, hogy frissítse az Azure CLI-t a legújabb verzióra.
+> Lásd a [dokumentációt](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Hozzon létre egy erőforráscsoportot
+1. Erőforráscsoport létrehozása
 
 > [!NOTE]
-> Az útmutatásban a "semantic-video-search" nevű erőforráscsoportot használjuk, amely az East US régióban található.
-> Megváltoztathatja az erőforráscsoport nevét, de ha módosítja az erőforrások helyét,
-> ellenőrizze a [modell elérhetőségi táblázatot](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> Ezekben az útmutatásokban az „semantic-video-search” nevű, USA keleti régiójában található erőforráscsoportot használjuk.
+> Megváltoztathatja az erőforráscsoport nevét, de ha módosítja az erőforrások helyét, 
+> ellenőrizze a [modell-elérhetőségi táblázatot](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Hozzon létre egy Azure OpenAI szolgáltatás erőforrást.
+1. Hozzon létre egy Azure OpenAI Service-erőforrást.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Szerezze meg a végpontot és kulcsokat az alkalmazás használatához
+1. Kérje le az alkalmazásban való használathoz szükséges végpontot és kulcsokat
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,16 +38,16 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Telepítse a következő modelleket:
-   - `text-embedding-ada-002` verzió `2` vagy magasabb, neve `text-embedding-ada-002`
-   - `gpt-5-mini` neve `gpt-5-mini`
+   - `text-embedding-3-small` verziójú `1`néven `text-embedding-3-small`
+   - `gpt-5-mini` néven `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -60,18 +60,18 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## Szükséges szoftver
+## Szükséges szoftverek
 
 - [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) vagy újabb
 
 ## Környezeti változók
 
-A YouTube átirat-adatelőkészítő szkriptek futtatásához az alábbi környezeti változók szükségesek.
+A YouTube-átiratok adatainak előkészítésére szolgáló szkriptek futtatásához a következő környezeti változók szükségesek.
 
 ### Windows rendszeren
 
-Ajánlott hozzáadni a változókat a `user` környezeti változókhoz.
-`Windows Start` > `A rendszer környezeti változóinak szerkesztése` > `Környezeti változók` > `[FELHASZNÁLÓ]` felhasználói változók > `Új`.
+Javasoljuk, hogy adja hozzá a változókat a `user` környezeti változókhoz.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` számára [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
@@ -80,18 +80,18 @@ AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment 
 GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
 ```
 
-<!-- A környezeti változókat hozzáadhatja a PowerShell profiljához.
+<!-- You can add the environment variables to your PowerShell profile.
 
 ```powershell
-$env:AZURE_OPENAI_API_KEY = "<az Azure OpenAI Service API kulcsa>"
-$env:AZURE_OPENAI_ENDPOINT = "<az Azure OpenAI Service végpontja>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<az Azure OpenAI Service modell telepítésének neve>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<az Ön Google fejlesztői API kulcsa>"
+$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
+$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
+$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
+$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
 ``` -->
 
-### Linux és macOS rendszeren
+### Linuxon és macOS-en
 
-Javasolt az alábbi exportokat hozzáadni a `~/.bashrc` vagy `~/.zshrc` fájlhoz.
+Javasoljuk, hogy adja hozzá a következő exportálási utasításokat a `~/.bashrc` vagy `~/.zshrc` fájlhoz.
 
 ```bash
 export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
@@ -100,16 +100,16 @@ export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deplo
 export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-## Szükséges Python könyvtárak telepítése
+## A szükséges Python-könyvtárak telepítése
 
-1. Telepítse a [git klienst](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst), ha még nincs telepítve.
-1. A `Terminál` ablakból klónozza a mintát a kívánt repó mappába.
+1. Telepítse a [git-klienst](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) ha még nincs telepítve.
+1. Egy `Terminal` terminálablakban klónozza a mintát az Ön által választott adattármappába.
 
     ```bash
     git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
     ```
 
-1. Navigáljon a `data_prep` mappába.
+1. Lépjen a `data_prep` mappába.
 
    ```bash
    cd semanic-search-openai-embeddings-functions/src/data_prep
@@ -123,7 +123,7 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
     python -m venv .venv
     ```
 
-    macOS és Linux rendszeren:
+    macOS-en és Linuxon:
 
     ```bash
     python3 -m venv .venv
@@ -137,7 +137,7 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
    .venv\Scripts\activate
    ```
 
-   macOS és Linux rendszeren:
+   macOS-en és Linuxon:
 
    ```bash
    source .venv/bin/activate
@@ -151,13 +151,13 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
    pip install -r requirements.txt
    ```
 
-   macOS és Linux rendszeren:
+   macOS-en és Linuxon:
 
    ```bash
    pip3 install -r requirements.txt
    ```
 
-## Futtassa a YouTube átirat-adatelőkészítő szkripteket
+## A YouTube-átiratok adatainak előkészítésére szolgáló szkriptek futtatása
 
 ### Windows rendszeren
 
@@ -165,7 +165,7 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 .\transcripts_prepare.ps1
 ```
 
-### macOS és Linux rendszeren
+### macOS-en és Linuxon
 
 ```bash
 ./transcripts_prepare.sh

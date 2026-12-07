@@ -1,193 +1,194 @@
-# Utangulizi kwa Modeli Ndogo za Lugha kwa AI ya Kizazi kwa Waanzilishi
-AI ya Kizazi ni uwanja wa kupendeza wa akili bandia unaolenga kuunda mifumo inayoweza kuzalisha maudhui mapya. Maudhui haya yanaweza kuwa maneno na picha hadi muziki na hata mazingira ya kidijitali kamili. Moja ya matumizi ya kusisimua ya AI ya kizazi ni katika eneo la modeli za lugha.
+# Utangulizi wa Miundo Midogo ya Lugha kwa AI Zalishi kwa Wanaoanza
+AI zalishi ni fani ya kuvutia ya akili bandia inayolenga kuunda mifumo inayoweza kuzalisha maudhui mapya. Maudhui haya yanaweza kuwa maandishi na picha, muziki au hata mazingira pepe kamili. Mojawapo ya matumizi ya kusisimua zaidi ya AI zalishi ni katika uwanja wa miundo ya lugha.
 
-## Modeli Ndogo za Lugha ni Nini?
+## Miundo Midogo ya Lugha ni Nini?
 
-Modeli Ndogo ya Lugha (SLM) ni toleo lililopunguzwa la modeli kubwa ya lugha (LLM), likitumia kanuni nyingi za usanifu na mbinu za LLM, wakati likionyesha shinikizo la hesabu lililopunguzwa sana.
+Muundo Mdogo wa Lugha (SLM) ni toleo lililopunguzwa ukubwa la muundo mkubwa wa lugha (LLM), linalotumia kanuni na mbinu nyingi za usanifu wa LLM, huku likiwa na mahitaji madogo zaidi ya ukokotoaji.
 
-SLM ni sehemu ndogo ya modeli za lugha iliyoundwa kuzalisha maandishi yanayofanana na ya binadamu. Tofauti na ndugu wao wakubwa, kama GPT-4, SLM ni ndogo na yenye ufanisi zaidi, na kufanya ziwe bora kwa matumizi ambapo rasilimali za kompyuta ni chache. Licha ya ukubwa wao mdogo, bado wanaweza kutekeleza majukumu mbalimbali. Kawaida, SLM hutengenezwa kwa kukandamiza au kudistilli LLM, sehemu ya lengo ni kuhifadhi sehemu kubwa ya utendaji na uwezo wa kielezi wa modeli ya awali. Kupunguzwa kwa ukubwa wa modeli kunaweka chini ugumu wa jumla, kufanya SLM ziwe na ufanisi zaidi kwa matumizi ya kumbukumbu na mahitaji ya hesabu. Licha ya uboreshaji huu, SLM bado zinaweza kutekeleza aina mbalimbali za kazi za usindikaji wa lugha asilia (NLP):
+SLM ni sehemu ya miundo ya lugha iliyoundwa kuzalisha maandishi yanayofanana na ya binadamu. Tofauti na miundo mikubwa zaidi inayofanana nayo, kama vile GPT-4, SLM ni midogo na bora zaidi, hivyo kuifanya ifae kwa programu ambazo rasilimali za ukokotoaji ni chache. Licha ya ukubwa wake mdogo, bado inaweza kufanya kazi mbalimbali. Kwa kawaida, SLM huundwa kwa kubana au kudistili LLM, kwa lengo la kuhifadhi sehemu kubwa ya utendaji na uwezo wa lugha wa muundo asilia. Kupunguza ukubwa wa muundo huu hupunguza ugumu wake kwa jumla, na kufanya SLM kuwa bora zaidi katika matumizi ya kumbukumbu na mahitaji ya ukokotoaji. Licha ya maboresho haya, SLM bado inaweza kutekeleza kazi mbalimbali za uchakataji wa lugha asilia (NLP):
 
-- Uundaji wa Maneno: Kuunda sentensi au aya zenye muktadha mzuri na zinazohusiana.
-- Kukamilisha Maneno: Kubashiri na kukamilisha sentensi kulingana na mwongozo uliotolewa.
-- Tafsiri: Kubadilisha maandishi kutoka lugha moja kwenda nyingine.
-- Muhtasari: Kufupisha vipande virefu vya maandishi kuwa muhtasari mfupi na rahisi kueleweka.
+- Uzalishaji wa Maandishi: Kuunda sentensi au aya zenye mtiririko mzuri na zinazofaa kimuktadha.
+- Ukamilishaji wa Maandishi: Kutabiri na kukamilisha sentensi kulingana na kidokezo kilichotolewa.
+- Tafsiri: Kubadilisha maandishi kutoka lugha moja hadi nyingine.
+- Ufupishaji: Kufupisha maandishi marefu na kuyafanya muhtasari mfupi unaosomeka kwa urahisi zaidi.
 
-Ingawa kuna mashindano fulani kwa utendaji au kina cha uelewa ikilinganishwa na ndugu zao wakubwa.
+Ingawa kuna baadhi ya masharti ya kuafikiana kuhusu utendaji au kina cha uelewa ikilinganishwa na miundo mikubwa zaidi inayofanana nayo.
 
-## Modeli Ndogo za Lugha Hufanya Kazi Vipi?
-SLM hujazwa kwa data nyingi za maandishi. Wakati wa mafunzo, hujifunza mifumo na miundo ya lugha, na kufanya ziweze kuzalisha maandishi yaliyo sahihi kitaalamu na yanayofaa kwa muktadha. Mchakato wa mafunzo unahusisha:
+## Miundo Midogo ya Lugha Hufanyaje Kazi?
+SLM hufunzwa kwa kutumia kiasi kikubwa cha data za maandishi. Wakati wa mafunzo, hujifunza mifumo na miundo ya lugha, na hivyo kuziwezesha kuzalisha maandishi yaliyo sahihi kisarufi na yanayofaa kimuktadha. Mchakato wa mafunzo unahusisha:
 
-- Kukusanya Data: Kukusanya seti kubwa za data za maandishi kutoka vyanzo mbalimbali.
-- Kuandaa Data: Kusafisha na kupanga data ili iwe sawa kwa mafunzo.
-- Mafunzo: Kutumia algorithms za mashine kujifunza jinsi ya kuelewa na kuzalisha maandishi.
-- Urekebishaji wa Ziada: Kurekebisha modeli kuboresha utendaji wake kwenye kazi maalum.
+- Ukusanyaji wa Data: Kukusanya seti kubwa za data za maandishi kutoka vyanzo mbalimbali.
+- Uchakataji wa Awali: Kusafisha na kupanga data ili kuifanya ifae kwa mafunzo.
+- Mafunzo: Kutumia algoriti za ujifunzaji wa mashine kufundisha muundo jinsi ya kuelewa na kuzalisha maandishi.
+- Urekebishaji Mahususi: Kurekebisha muundo ili kuboresha utendaji wake kwenye kazi mahususi.
 
-Maendeleo ya SLM yanaendana na hitaji linaloongezeka la modeli zinazoweza kupelekwa katika mazingira yenye rasilimali finyu, kama vile vifaa vya mkononi au majukwaa ya edge computing, ambapo LLM kamili huenda zikawa si za vitendo kwa sababu ya mahitaji makubwa ya rasilimali. Kwa kuzingatia ufanisi, SLM hutoa usawa kati ya utendaji na upatikanaji, kuruhusu matumizi mapana katika maeneo mbalimbali.
+Uendelezaji wa SLM unalingana na ongezeko la uhitaji wa miundo inayoweza kutumika katika mazingira yenye rasilimali chache, kama vile vifaa vya mkononi au majukwaa ya ukokotoaji wa ukingoni, ambako huenda LLM kamili zisiweze kutumika kwa vitendo kutokana na mahitaji yake makubwa ya rasilimali. Kwa kuzingatia ufanisi, SLM husawazisha utendaji na upatikanaji, na hivyo kuwezesha matumizi mapana zaidi katika nyanja mbalimbali.
 
-![slm](../../../translated_images/sw/slm.4058842744d0444a.webp)
+![slm](../../../translated_images/sw/slm.4058842744d0444a.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Malengo ya Kujifunza
 
-Katika somo hili, tunatumai kuanzisha maarifa ya SLM na kuichanganya na Microsoft Phi-3 kujifunza matukio mbalimbali katika maudhui ya maandishi, kuona na MoE.
+Katika somo hili, tunatumaini kutanguliza maarifa kuhusu SLM na kuyaunganisha na Microsoft Phi-3 ili kujifunza hali mbalimbali za matumizi katika maudhui ya maandishi, maono na MoE.
 
-Mwishoni mwa somo hili, unapaswa kuwa na uwezo wa kujibu maswali yafuatayo:
+Kufikia mwisho wa somo hili, unapaswa kuweza kujibu maswali yafuatayo:
 
 - SLM ni nini?
-- Tofauti kati ya SLM na LLM ni gani?
+- Kuna tofauti gani kati ya SLM na LLM?
 - Familia ya Microsoft Phi-3/3.5 ni nini?
-- Jinsi ya kufanya utambuzi kwa familia ya Microsoft Phi-3/3.5?
+- Jinsi ya kutekeleza inference kwa kutumia Familia ya Microsoft Phi-3/3.5?
 
-Tuko tayari? Twende tukaanze.
+Uko tayari? Tuanze.
 
-## Tofauti Kati ya Modeli Kubwa za Lugha (LLMs) na Modeli Ndogo za Lugha (SLMs)
+## Tofauti kati ya Miundo Mikubwa ya Lugha (LLM) na Miundo Midogo ya Lugha (SLM)
 
-LLM na SLM zote zinatokana na kanuni msingi za mashine za kujifunza za uwiano, zikifuata mbinu zinazofanana katika usanifu wao, mbinu za mafunzo, michakato ya kuzalisha data, na mbinu za tathmini ya modeli. Hata hivyo, vipengele muhimu kadhaa vinatofautisha aina hizi mbili za modeli.
+LLM na SLM zote zimejengwa juu ya kanuni za msingi za ujifunzaji wa mashine wa uwezekano, na kufuata mbinu zinazofanana katika usanifu wake, mbinu za mafunzo, michakato ya uzalishaji wa data na mbinu za tathmini ya miundo. Hata hivyo, kuna mambo kadhaa muhimu yanayotofautisha aina hizi mbili za miundo.
 
-## Matumizi ya Modeli Ndogo za Lugha
+## Matumizi ya Miundo Midogo ya Lugha
 
-SLM zina matumizi mengi, yakiwemo:
+SLM zina matumizi mbalimbali, yakiwemo:
 
-- Chatbots: Kutoa msaada kwa wateja na kuwasiliana na watumiaji kwa njia ya mazungumzo.
-- Uundaji wa Maudhui: Kusaidia waandishi kwa kuzalisha mawazo au hata kutayarisha makala kamili.
-- Elimu: Kusaidia wanafunzi katika kazi za uandishi au kujifunza lugha mpya.
-- Upatikanaji: Kuunda zana kwa watu wenye ulemavu, kama mifumo ya kutoka maandishi kwenda sauti.
+- Chatbot: Kutoa usaidizi kwa wateja na kuwasiliana na watumiaji kwa njia ya mazungumzo.
+- Uundaji wa Maudhui: Kuwasaidia waandishi kwa kuzalisha mawazo au hata kuandika rasimu za makala nzima.
+- Elimu: Kuwasaidia wanafunzi katika kazi za uandishi au kujifunza lugha mpya.
+- Ufikivu: Kuunda zana kwa ajili ya watu wenye ulemavu, kama vile mifumo ya kubadilisha maandishi kuwa sauti.
 
 **Ukubwa**
   
-Tofauti kuu kati ya LLM na SLM iko katika kiwango cha modeli. LLM, kama ChatGPT (GPT-4), zina makadirio ya vigezo 1.76 trillion, wakati SLM za chanzo huria kama Mistral 7B zimeundwa na vigezo vidogo zaidi—takriban bilioni 7. Tofauti hii ni kutokana na tofauti za usanifu wa modeli na michakato ya mafunzo. Kwa mfano, ChatGPT hutumia utaratibu wa usikivu wa mwenyewe ndani ya mfumo wa encoder-decoder, wakati Mistral 7B hutumia usikivu wa dirisha inayosogea, ambao hutoa mafunzo yenye ufanisi zaidi ndani ya modeli ya decoder peke yake. Tofauti hii ya usanifu ina athari kubwa kwa ugumu na utendaji wa modeli hizi.
+Tofauti kuu kati ya LLM na SLM ni ukubwa wa miundo hiyo. LLM, kama vile ChatGPT (GPT-4), zinaweza kuwa na takriban vigezo trilioni 1.76, ilhali SLM za chanzo huria kama Mistral 7B zimeundwa zikiwa na vigezo vichache zaidi—takriban bilioni 7. Tofauti hii inatokana hasa na tofauti za usanifu wa miundo na michakato ya mafunzo. Kwa mfano, ChatGPT hutumia utaratibu wa umakini binafsi ndani ya mfumo wa kisimbaji-kisimbuaji, ilhali Mistral 7B hutumia umakini wa dirisha linaloteleza, unaowezesha mafunzo bora zaidi ndani ya muundo wa kisimbuaji pekee. Tofauti hii ya usanifu ina athari kubwa kwenye ugumu na utendaji wa miundo hii.
 
-**Uelewa**
+**Ufahamu**
 
-SLM kawaida hujengwa kwa ajili ya utendaji katika maeneo maalum, na kuzikifanya kuwa maalum sana lakini huenda zikakuwa na uwezo mdogo wa kutoa uelewa mpana wa muktadha katika nyanja mbalimbali za maarifa. Kwa upande mwingine, LLM hulenga kuigiza akili kama ya binadamu kwa kiwango pana zaidi. Zilizofunzwa kwa data nyingi na tofauti, LLM zina uwezo mzuri katika maeneo mbalimbali, zikitoa ufanisi na uwezo wa kutegemea zaidi. Hivyo basi, LLM zinafaa zaidi kwa aina mbalimbali za kazi za chini, kama usindikaji wa lugha asilia na uandikishaji.
+Kwa kawaida SLM huboreshwa ili kufanya kazi vizuri katika nyanja mahususi, jambo linalozifanya ziwe maalumu sana lakini huenda likapunguza uwezo wake wa kutoa uelewa mpana wa kimuktadha katika nyanja nyingi za maarifa. Kinyume chake, LLM hulenga kuiga akili inayofanana na ya binadamu kwa kiwango cha kina zaidi. LLM zilizofunzwa kwa seti kubwa na anuwai za data zimeundwa kufanya kazi vizuri katika nyanja mbalimbali, na hivyo kutoa unyumbufu na uwezo mkubwa zaidi wa kuzoea. Kwa hiyo, LLM zinafaa zaidi kwa kazi nyingi zaidi za hatua zinazofuata, kama vile uchakataji wa lugha asilia na upangaji programu.
 
-**Hesabu**
+**Ukokotoaji**
 
-Mafunzo na uendeshaji wa LLM ni mchakato unaotumia rasilimali nyingi, mara nyingi ukihitaji miundombinu mikubwa ya kompyuta, ikiwa ni pamoja na makundi makubwa ya GPU. Kwa mfano, kufunza modeli kama ChatGPT kutoka mwanzo kunaweza kuhitaji maelfu ya GPU kwa vipindi virefu. Kinyume chake, SLM, kwa kuwa na idadi ndogo ya vigezo, ni rahisi zaidi kufikiwa kwa upande wa rasilimali za kompyuta. Modeli kama Mistral 7B zinaweza kufunzwa na kuendeshwa kwenye mashine za ndani zilizo na uwezo wa GPU wa wastani, ingawa mafunzo bado yanahitaji saa kadhaa kwenye GPUs nyingi.
+Mafunzo na utumiaji wa LLM huhitaji rasilimali nyingi, na mara nyingi huhitaji miundombinu mikubwa ya ukokotoaji, ikiwemo makundi makubwa ya GPU. Kwa mfano, kufunza muundo kama ChatGPT kuanzia mwanzo kunaweza kuhitaji maelfu ya GPU kwa muda mrefu. Kinyume chake, SLM, zikiwa na idadi ndogo ya vigezo, zinapatikana kwa urahisi zaidi kulingana na rasilimali za ukokotoaji. Miundo kama Mistral 7B inaweza kufunzwa na kuendeshwa kwenye mashine za ndani zilizo na uwezo wa wastani wa GPU, ingawa mafunzo bado huhitaji saa kadhaa kwa kutumia GPU nyingi.
 
-**Uchochezi**
+**Upendeleo**
 
-Uchochezi ni tatizo linalojulikana katika LLM, hasa kutokana na asili ya data za mafunzo. Modeli hizi mara nyingi hutegemea data ghafi zinazo patikana mtandaoni, ambazo zinaweza kutoonyesha kikamilifu au kwa usahihi makundi fulani, kuingiza lebo zisizo sahihi, au kuonyesha upendeleo wa lugha unaoathiriwa na lahaja, tofauti za kijiografia, na sheria za kisarufi. Zaidi ya hayo, ugumu wa usanifu wa LLM unaweza kuzidisha upendeleo huu bila kutambuliwa kwa makini. Kwa upande mwingine, SLM, zilizofunzwa kwa data ndogo na maalum, hazina uelekezaji mkubwa wa upendeleo huo, ingawa si salama kabisa.
+Upendeleo ni tatizo linalojulikana katika LLM, hasa kutokana na asili ya data ya mafunzo. Miundo hii mara nyingi hutegemea data ghafi inayopatikana waziwazi kwenye intaneti, ambayo huenda isiwaakilishe vya kutosha baadhi ya makundi au ikawawakilisha vibaya, ikaingiza uwekaji lebo usio sahihi, au ikaakisi upendeleo wa lugha unaotokana na lahaja, tofauti za kijiografia na kanuni za sarufi. Zaidi ya hayo, ugumu wa usanifu wa LLM unaweza kuongeza upendeleo bila kukusudia, na huenda hili lisitambuliwe bila urekebishaji makini. Kwa upande mwingine, SLM, kwa kuwa hufunzwa kwa seti za data zenye mipaka zaidi na zinazolenga nyanja mahususi, kwa asili haziathiriwi sana na upendeleo kama huo, ingawa hazijakingwa kabisa dhidi yake.
 
-**Utambuzi**
+**Inference**
 
-Ukubwa mdogo wa SLM unawapa faida kubwa kwa kasi ya utambuzi, kufanya ziweze kutoa matokeo kwa ufanisi kwenye vifaa vya ndani bila hitaji la uwekezaji mkubwa wa usindikaji kwa njia sambamba. Kinyume chake, LLM, kutokana na ukubwa na ugumu wake, mara nyingi hutegemea rasilimali kubwa za usindikaji sambamba kupata muda unaofaa wa utambuzi. Uwepo wa watumiaji wengi sambamba pia unaongeza ucheleweshaji wa majibu ya LLM, hasa zinapopelekwa kwa wingi.
+Ukubwa mdogo wa SLM huzipa faida kubwa katika kasi ya inference, na kuziwezesha kuzalisha matokeo kwa ufanisi kwenye vifaa vya ndani bila kuhitaji uchakataji sambamba wa kiwango kikubwa. Kinyume chake, LLM, kutokana na ukubwa na ugumu wake, mara nyingi huhitaji rasilimali nyingi za ukokotoaji sambamba ili kufikia muda unaokubalika wa inference. Watumiaji wengi wanaotumia mfumo kwa wakati mmoja hupunguza zaidi kasi ya majibu ya LLM, hasa zinapotumika kwa kiwango kikubwa.
 
-Kwa muhtasari, ingawa LLM na SLM zote zina msingi wa mashine za kujifunza, zinatofautiana sana kwa ukubwa wa modeli, mahitaji ya rasilimali, uelewa wa muktadha, uwezekano wa upendeleo, na kasi ya utambuzi. Tofauti hizi zinaonyesha ufanisi wao kwa matumizi tofauti, huku LLM zikionekana kuwa za matumizi mengi lakini zenye mahitaji makubwa, na SLM zikitoa ufanisi maalum kwa eneo fulani na mahitaji ya chini ya hesabu.
+Kwa muhtasari, ingawa LLM na SLM zote zina msingi wa pamoja katika ujifunzaji wa mashine, zinatofautiana sana kwa ukubwa wa muundo, mahitaji ya rasilimali, uelewa wa kimuktadha, uwezekano wa kuathiriwa na upendeleo, na kasi ya inference. Tofauti hizi zinaonyesha jinsi zinavyofaa kwa matumizi mbalimbali: LLM zina unyumbufu zaidi lakini hutumia rasilimali nyingi, ilhali SLM hutoa ufanisi zaidi katika nyanja mahususi kwa mahitaji madogo ya ukokotoaji.
 
-***Kumbuka: Katika somo hili, tutaanzisha SLM tukitumia Microsoft Phi-3 / 3.5 kama mfano.***
+***Dokezo: Katika somo hili, tutatambulisha SLM kwa kutumia Microsoft Phi-3 / 3.5 kama mfano.***
 
 ## Utangulizi wa Familia ya Phi-3 / Phi-3.5
 
-Familia ya Phi-3 / 3.5 inalenga hasa matukio ya matumizi ya maandishi, kuona, na Wakala (MoE):
+Familia ya Phi-3 / 3.5 inalenga hasa matumizi ya maandishi, maono na Agent (MoE):
 
-### Phi-3 / 3.5 Maelekezo
+### Phi-3 / 3.5 Instruct
 
-Kwa ajili ya uundaji wa maandishi, ukamilishaji wa mazungumzo, na uchimbaji wa taarifa za maudhui, nk.
+Hasa kwa ajili ya uzalishaji wa maandishi, ukamilishaji wa mazungumzo na uchimbaji wa taarifa kutoka maudhui, n.k.
 
 **Phi-3-mini**
 
-Modeli ya lugha yenye vigezo 3.8B inapatikana kwenye Microsoft Foundry, Hugging Face, na Ollama. Modeli za Phi-3 zinaonyesha utendaji bora zaidi ikilinganishwa na modeli za lugha za ukubwa sawa au kubwa kwenye vipimo muhimu (tazama nambari za kipimo chini, nambari kubwa ni bora). Phi-3-mini hupita kwa utendaji mara mbili ya ukubwa wake, wakati Phi-3-small na Phi-3-medium hupita modeli kubwa zaidi, pamoja na GPT-3.5.
+Muundo wa lugha wa 3.8B unapatikana kwenye Microsoft Foundry, Hugging Face na Ollama. Miundo ya Phi-3 hufanya vizuri zaidi kwa kiasi kikubwa kuliko miundo ya lugha yenye ukubwa sawa au mkubwa zaidi katika vipimo muhimu (tazama namba za vipimo hapa chini; namba kubwa ni bora zaidi). Phi-3-mini hufanya vizuri zaidi kuliko miundo yenye ukubwa wake mara mbili, huku Phi-3-small na Phi-3-medium zikifanya vizuri zaidi kuliko miundo mikubwa zaidi, ikiwemo GPT-3.5.
 
 **Phi-3-small & medium**
 
-Kwa vigezo 7B tu, Phi-3-small huipita GPT-3.5T kwenye vipimo mbalimbali vya lugha, hoja, uandishi wa msimbo, na hisabati.
+Ikiwa na vigezo 7B pekee, Phi-3-small huifanya vizuri zaidi GPT-3.5T katika vipimo mbalimbali vya lugha, ufasiri, usimbaji programu na hisabati.
 
-Phi-3-medium yenye vigezo 14B inaendelea na mwenendo huu na huipita Gemini 1.0 Pro.
+Phi-3-medium yenye vigezo 14B inaendeleza mwelekeo huu na kuifanya vizuri zaidi Gemini 1.0 Pro.
 
 **Phi-3.5-mini**
 
-Tunaweza kuiangalia kama uboreshaji wa Phi-3-mini. Ingawa vigezo havibadiliki, inaongeza uwezo wa kusaidia lugha nyingi (inasaidia zaidi ya lugha 20: Kiarabu, Kichina, Cheki, Denmark, Kiholanzi, Kiingereza, Kifinnishi, Kifaransa, Kijerumani, Kiebrania, Kihungari, Kiitaliano, Kijapani, Kikorea, Kinorwe, Kipolandi, Kireno, Kirusi, Kihispania, Kiswidi, Kithai, Kituruki, Kiukraine) na kuongezea msaada mkubwa kwa muktadha mrefu.
+Tunaweza kuichukulia kama toleo lililoboreshwa la Phi-3-mini. Ingawa idadi ya vigezo haijabadilika, uwezo wake wa kutumia lugha nyingi umeimarika (inasaidia lugha 20+: Kiarabu, Kichina, Kicheki, Kidenmaki, Kiholanzi, Kiingereza, Kifini, Kifaransa, Kijerumani, Kiebrania, Kihungaria, Kiitaliano, Kijapani, Kikorea, Kinorwe, Kipolandi, Kireno, Kirusi, Kihispania, Kiswidi, Kithai, Kituruki, Kiukreni), ​​na imeongezewa usaidizi bora zaidi kwa muktadha mrefu.
 
-Phi-3.5-mini yenye vigezo 3.8B hupita modeli za lugha za ukubwa sawa na ni sawa na modeli zenye ukubwa mara mbili.
+Phi-3.5-mini yenye vigezo 3.8B hufanya vizuri zaidi kuliko miundo ya lugha yenye ukubwa sawa na hulingana na utendaji wa miundo yenye ukubwa wake mara mbili.
 
-### Phi-3 / 3.5 Maono
+### Phi-3 / 3.5 Vision
 
-Tunaweza kuangalia modeli ya Maelekezo ya Phi-3/3.5 kama uwezo wa Phi kuelewa, na Maono ni kile kinachoipa Phi macho kuelewa dunia.
+Tunaweza kuuchukulia muundo wa Instruct wa Phi-3/3.5 kama uwezo wa Phi wa kuelewa, na Vision ndiyo inayompa Phi macho ya kuuelewa ulimwengu.
 
 
 **Phi-3-Vision**
 
-Phi-3-vision, yenye vigezo 4.2B tu, inaendelea na mwenendo huu na hupita modeli kubwa kama Claude-3 Haiku na Gemini 1.0 Pro V kwenye kazi za hoja za kuona kwa ujumla, OCR, na ufahamu wa jedwali na michoro.
+Phi-3-vision, ikiwa na vigezo 4.2B pekee, inaendeleza mwelekeo huu na kufanya vizuri zaidi kuliko miundo mikubwa zaidi kama Claude-3 Haiku na Gemini 1.0 Pro V katika kazi za jumla za ufasiri wa picha, OCR na uelewa wa jedwali na michoro.
 
 
 **Phi-3.5-Vision**
 
-Phi-3.5-Vision pia ni uboreshaji wa Phi-3-Vision, unaongeza msaada wa picha nyingi. Unaweza kuzingatia kama uboreshaji wa uwezo wa kuona, sio tu kuona picha, bali pia video.
+Phi-3.5-Vision pia ni toleo lililoboreshwa la Phi-3-Vision, lililoongezewa usaidizi wa picha nyingi. Unaweza kuichukulia kama uboreshaji wa uwezo wa kuona: si kwamba unaweza kuona picha tu, bali pia video.
 
-Phi-3.5-vision hupita modeli kubwa kama Claude-3.5 Sonnet na Gemini 1.5 Flash katika kazi za OCR, uelewa wa meza na chati na ni sawa katika kazi za hoja ya maarifa ya kuona kwa ujumla. Inasaidia pembejeo za fremu nyingi, yaani, kufanya hoja kwa picha nyingi za pembejeo
+Phi-3.5-vision hufanya vizuri zaidi kuliko miundo mikubwa zaidi kama Claude-3.5 Sonnet na Gemini 1.5 Flash katika kazi za OCR, uelewa wa jedwali na chati, na hulingana nayo katika kazi za jumla za ufasiri wa maarifa ya picha. Inasaidia ingizo la fremu nyingi, yaani, kufanya ufasiri kwa kutumia picha nyingi za ingizo
 
 
 ### Phi-3.5-MoE
 
-***Mchanganyiko wa Wataalamu (MoE)*** unaruhusu modeli kufunzwa awali kwa hesabu ndogo sana, ambayo inamaanisha unaweza kuongeza ukubwa wa modeli au seti ya data kwa kiasi kikubwa kwa bajeti sawa ya hesabu kama modeli yenye msongamano mkubwa. Hasa, modeli ya MoE inapaswa kufikia ubora sawa na mfano wake mzito haraka zaidi wakati wa mafunzo ya awali.
+***Mixture of Experts(MoE)*** huwezesha miundo kufunzwa awali kwa kutumia ukokotoaji mdogo zaidi, kumaanisha kuwa unaweza kuongeza sana ukubwa wa muundo au seti ya data kwa bajeti ileile ya ukokotoaji inayotumiwa na muundo mnene. Hasa, muundo wa MoE unapaswa kufikia ubora sawa na muundo mnene unaofanana nao kwa haraka zaidi wakati wa mafunzo ya awali.
 
-Phi-3.5-MoE ina moduli 16 za wataalamu wa 3.8B kila moja. Phi-3.5-MoE yenye vigezo 6.6B tu vinavyotumika hupata kiwango sawa cha hoja, uelewa wa lugha, na hisabati kama modeli kubwa zaidi.
+Phi-3.5-MoE ina moduli 16x3.8B za wataalamu. Phi-3.5-MoE, ikiwa na vigezo amilifu 6.6B pekee, hufikia kiwango sawa cha ufasiri, uelewa wa lugha na hisabati kama miundo mikubwa zaidi
 
-Tunaweza kutumia modeli ya familia ya Phi-3/3.5 kulingana na matukio mbalimbali. Tofauti na LLM, unaweza kupeleka Phi-3/3.5-mini au Phi-3/3.5-Vision kwenye vifaa vya edge.
+Tunaweza kutumia muundo wa Familia ya Phi-3/3.5 kulingana na hali mbalimbali za matumizi. Tofauti na LLM, unaweza kusambaza Phi-3/3.5-mini au Phi-3/3.5-Vision kwenye vifaa vya ukingoni.
 
 
-## Jinsi ya kutumia modeli za Familia ya Phi-3/3.5
+## Jinsi ya kutumia miundo ya Familia ya Phi-3/3.5
 
-Tunatumai kutumia Phi-3/3.5 katika matukio mbalimbali. Ifuatayo, tutatumia Phi-3/3.5 kulingana na matukio tofauti.
+Tunatumaini kutumia Phi-3/3.5 katika hali mbalimbali za matumizi. Kisha, tutatumia Phi-3/3.5 kulingana na hali mbalimbali za matumizi.
 
-![phi3](../../../translated_images/sw/phi3.655208c3186ae381.webp)
+![phi3](../../../translated_images/sw/phi3.655208c3186ae381.webp?WT.mc_id=academic-105485-koreyst)
 
-### Utambuzi kupitia Cloud APIs
+### Inference kupitia API za Wingu
 
-**Modeli za Microsoft Foundry**
+**Miundo ya Microsoft Foundry**
 
-> **Kumbuka:** Modeli za GitHub zitakatizwa mwishoni mwa Julai 2026. [Modeli za Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ni nafasi ya moja kwa moja.
+> **Dokezo:** GitHub Models ilistaafishwa mwishoni mwa Julai 2026. [Miundo ya Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ndiyo mbadala wake wa moja kwa moja.
 
-Microsoft Foundry Models ni njia rahisi zaidi. Unaweza kufikia haraka modeli ya Phi-3/3.5-Instruct kupitia orodha ya modeli ya Foundry. Ikiwa imeunganishwa na Azure AI Inference SDK / OpenAI SDK, unaweza kupata API kupitia msimbo ili kukamilisha wito wa Phi-3/3.5-Instruct. Pia unaweza kujaribu athari tofauti kupitia Playground.
+> **Dokezo:** Familia nzima ya Phi-3/3.5 (aina za Instruct, Vision na MoE) ilistaafishwa kutoka kwenye katalogi ya Microsoft Foundry Models tarehe 2025-08-30. Tumia `Phi-4` (Instruct) au `Phi-4-mini-instruct` badala yake huko — mifano ya Phi-3/3.5 hapa chini bado inafanya kazi kupitia Hugging Face, Ollama, ONNX Runtime na NVIDIA NIM.
 
-- Onyesho: Mlinganisho wa athari za Phi-3-mini na Phi-3.5-mini katika matukio ya Kichina
+Microsoft Foundry Models sasa hutoa miundo inayofuata ya Phi-4. Tumia `Phi-4` au `Phi-4-mini-instruct` badala ya miundo ya Phi-3/3.5 iliyoondolewa unapofuata mifano ya API ya wingu.
 
-![phi3](../../../translated_images/sw/gh1.126c6139713b622b.webp)
+- Onyesho: Ulinganisho wa matokeo ya Phi-3-mini na Phi-3.5-mini katika hali za matumizi ya Kichina
 
-![phi35](../../../translated_images/sw/gh2.07d7985af66f178d.webp)
+![phi3](../../../translated_images/sw/gh1.126c6139713b622b.webp?WT.mc_id=academic-105485-koreyst)
+
+![phi35](../../../translated_images/sw/gh2.07d7985af66f178d.webp?WT.mc_id=academic-105485-koreyst)
 
 
 **Microsoft Foundry**
 
-Au ikiwa tunataka kutumia modeli za maono na MoE, unaweza kutumia Microsoft Foundry kukamilisha wito. Ikiwa una nia, unaweza kusoma Kitabu cha Mapishi cha Phi-3 kujifunza jinsi ya kuita Phi-3/3.5 Instruct, Vision, MoE kupitia Microsoft Foundry [Bofya kiungo hiki](https://github.com/microsoft/Phi-3CookBook/blob/main/md/02.QuickStart/AzureAIStudio_QuickStart.md?WT.mc_id=academic-105485-koreyst)
+Ikiwa unataka kutumia miundo ya maono (ya aina nyingi) kwenye wingu, tumia `Phi-4-multimodal-instruct` inayopatikana kwa sasa kupitia Microsoft Foundry badala ya miundo ya Phi-3/3.5 Vision iliyoondolewa; kwa kazi za maandishi tumia `Phi-4` au `Phi-4-mini-instruct`. Muundo wa Phi-3.5 MoE umeondolewa kutoka Microsoft Foundry, kwa hiyo tumia chaguo zingine zilizoelezwa katika somo hili (kwa mfano Hugging Face) ikiwa unataka kuufanyia majaribio. Ikiwa una nia, unaweza kusoma Phi Cookbook ili kujifunza jinsi ya kuita miundo ya Phi kupitia Microsoft Foundry [Bofya kiungo hiki](https://github.com/microsoft/PhiCookBook/blob/main/md/02.QuickStart/AzureAIFoundry_QuickStart.md?WT.mc_id=academic-105485-koreyst)
 
 
 **NVIDIA NIM**
 
-Mbali na orodha ya modeli za Microsoft Foundry zinazotegemea wingu, pia unaweza kutumia [NVIDIA NIM](https://developer.nvidia.com/nim?WT.mc_id=academic-105485-koreyst) kukamilisha miito inayohusiana. Unaweza kutembelea NVIDIA NIM kukamilisha miito ya API ya Familia ya Phi-3/3.5. NVIDIA NIM (Huduma Ndogo za Utambuzi za NVIDIA) ni seti ya huduma ndogo za utambuzi zilizoongezwa kasi zilizoundwa kusaidia watengenezaji kupeleka modeli za AI kwa ufanisi katika mazingira mbalimbali, ikiwa ni pamoja na mawingu, vituo vya data, na vituo vya kazi.
+Mbali na katalogi ya Miundo ya Microsoft Foundry inayotegemea wingu, unaweza pia kutumia [NVIDIA NIM](https://developer.nvidia.com/nim?WT.mc_id=academic-105485-koreyst) kutekeleza miito inayohusiana. Unaweza kutembelea NVIDIA NIM ili kutekeleza miito ya API ya Familia ya Phi-3/3.5. NVIDIA NIM (NVIDIA Inference Microservices) ni seti ya huduma ndogo za inference zilizoharakishwa, zilizoundwa kuwasaidia wasanidi programu kusambaza miundo ya AI kwa ufanisi katika mazingira mbalimbali, yakiwemo mawingu, vituo vya data na vituo vya kazi.
 
-Hapa kuna vipengele muhimu vya NVIDIA NIM:
+Hizi hapa ni baadhi ya sifa muhimu za NVIDIA NIM:
 
-- **Urahisi wa Utoaji:** NIM inaruhusu utoaji wa modeli za AI kwa amri moja, na kufanya iwe rahisi kuunganisha kwenye mchakato ulipo.
+- **Urahisi wa Usambazaji:** NIM huruhusu kusambaza modeli za AI kwa amri moja, na kufanya iwe rahisi kuziunganisha katika mtiririko wa kazi uliopo.
+- **Utendaji Ulioboreshwa:** Hutumia injini za uelekezaji zilizoboreshwa awali na NVIDIA, kama vile TensorRT na TensorRT-LLM, ili kuhakikisha ucheleweshaji mdogo na upitishaji wa juu.
+- **Uwezo wa Kupanuka:** NIM inasaidia kuongeza au kupunguza ukubwa kiotomatiki kwenye Kubernetes, na kuiwezesha kushughulikia kwa ufanisi mizigo ya kazi inayotofautiana.
+- **Usalama na Udhibiti:** Mashirika yanaweza kudumisha udhibiti wa data na programu zao kwa kujipangia huduma ndogo za NIM kwenye miundombinu yao wenyewe inayosimamiwa.
+- **API za Kawaida:** NIM hutoa API za kiwango cha sekta, na kurahisisha uundaji na uunganishaji wa programu za AI kama vile roboti za mazungumzo, wasaidizi wa AI na nyinginezo.
 
-- **Utendaji Uboreshwaji:** Inatumia injini za utabiri zilizotanguliwa na NVIDIA, kama TensorRT na TensorRT-LLM, kuhakikisha ucheleweshaji mdogo na mtiririko mkubwa.
-- **Uwezo wa Kupanuka:** NIM inaunga mkono uendeshaji wa kiotomatiki kwenye Kubernetes, ikiruhusu kushughulikia mizigo tofauti kwa ufanisi.
-- **Usalama na Udhibiti:** Mashirika yanaweza kudhibiti data na programu zao kwa mwenyeji wa huduma ndogo za NIM kwenye miundombinu yao inayodhibitiwa wenyewe.
-- **API za Kiwango:** NIM hutoa API za kiwango cha viwanda, na kufanya iwe rahisi kujenga na kuunganisha programu za AI kama roboti za maongezi, wasaidizi wa AI, na zaidi.
+NIM ni sehemu ya NVIDIA AI Enterprise, ambayo inalenga kurahisisha usambazaji na uendeshaji wa modeli za AI, na kuhakikisha zinafanya kazi kwa ufanisi kwenye GPU za NVIDIA.
 
-NIM ni sehemu ya NVIDIA AI Enterprise, inayolenga kurahisisha usambazaji na uendeshaji wa mifano ya AI, kuhakikisha inaendesha kwa ufanisi kwenye GPUs za NVIDIA.
-
-- Onyesho: Kutumia NVIDIA NIM kupiga simu kwa Phi-3.5-Vision-API [[Bofya kiungo hiki](./python/Phi-3-Vision-Nividia-NIM.ipynb?WT.mc_id=academic-105485-koreyst)]
+- Onyesho: Kutumia NVIDIA NIM kupiga simu kwa Phi-3.5-Vision-API  [[Bofya kiungo hiki](./python/Phi-3-Vision-Nividia-NIM.ipynb?WT.mc_id=academic-105485-koreyst)]
 
 
-### Kuendesha Phi-3/3.5 Kwenye Kifaa Chako
-Utabiri katika uhusiano na Phi-3, au mfano wowote wa lugha kama GPT-3, unamaanisha mchakato wa kuunda majibu au makisio kulingana na data inayopokelewa. Unapompa Phi-3 ombi au swali, hutumia mtandao wake wa neva uliobobea kutambua jibu linalowezekana na linalofaa kwa kuchambua mifumo na uhusiano katika data aliyofunzwa.
+### Kuendesha Phi-3/3.5 Kwenye Kompyuta Yako
+Uelekezaji katika muktadha wa Phi-3, au modeli yoyote ya lugha kama GPT-3, hurejelea mchakato wa kuzalisha majibu au utabiri kulingana na ingizo linalopokea. Unapoipa Phi-3 kidokezo au swali, hutumia mtandao wake wa neva uliofunzwa kukisia jibu linalowezekana zaidi na linalofaa kwa kuchanganua mifumo na uhusiano katika data ambayo ilifunzwa kwayo.
 
 **Hugging Face Transformer**
-Hugging Face Transformers ni maktaba yenye nguvu iliyoundwa kwa usindikaji wa lugha asilia (NLP) na kazi nyingine za mashine za kujifunza. Hapa kuna vidokezo muhimu kuhusu hiyo:
+Hugging Face Transformers ni maktaba yenye nguvu iliyoundwa kwa ajili ya uchakataji wa lugha asilia (NLP) na kazi nyingine za kujifunza kwa mashine. Haya hapa ni baadhi ya mambo muhimu kuihusu:
 
-1. **Mifano Iliyoandaliwa Awali**: Inatoa maelfu ya mifano iliyopangwa awali inayotumika kwa kazi mbalimbali kama upangaji wa maandishi, utambuzi wa vitu, majibu ya maswali, muhtasari, tafsiri, na uzalishaji wa maandishi.
+1. **Modeli Zilizofunzwa Awali**: Hutoa maelfu ya modeli zilizofunzwa awali ambazo zinaweza kutumika kwa kazi mbalimbali kama vile uainishaji wa maandishi, utambuzi wa huluki zenye majina, kujibu maswali, ufupishaji, tafsiri na uzalishaji wa maandishi.
 
-2. **Ushirikiano wa Mifumo**: Maktaba inaunga mkono mifumo mingi ya ujifunzaji wa mashine kama PyTorch, TensorFlow, na JAX. Hii inakuwezesha kufundisha mfano katika mfumo mmoja na kuitumia katika mwingine.
+2. **Ushirikiano wa Mifumo**: Maktaba hii inasaidia mifumo mingi ya ujifunzaji wa kina, ikiwemo PyTorch, TensorFlow na JAX. Hii hukuwezesha kufunza modeli katika mfumo mmoja na kuitumia katika mwingine.
 
-3. **Uwezo wa Milimanisho Mbalimbali**: Mbali na NLP, Hugging Face Transformers pia inaunga mkono kazi katika kuona kwa kompyuta (mfano, upangaji wa picha, utambuzi wa vitu) na usindikaji wa sauti (mfano, utambuzi wa hotuba, upangaji wa sauti).
+3. **Uwezo wa Aina Nyingi za Data**: Mbali na NLP, Hugging Face Transformers pia inasaidia kazi za kuona kwa kompyuta (kwa mfano, uainishaji wa picha na utambuzi wa vitu) na uchakataji wa sauti (kwa mfano, utambuzi wa matamshi na uainishaji wa sauti).
 
-4. **Rahisi Kutumia**: Maktaba inatoa API na zana za kupakua na kurekebisha mifano kwa urahisi, na kuifanya ipatikane kwa wanaoanza na wataalamu.
+4. **Urahisi wa Matumizi**: Maktaba hii hutoa API na zana za kupakua na kuboresha modeli kwa urahisi, na kuifanya ipatikane kwa wanaoanza na wataalamu.
 
-5. **Jumuiya na Rasilimali**: Hugging Face ina jumuiya yenye nguvu na nyaraka za kina, mafunzo, na mwongozo kusaidia watumiaji kuanza na kufaidika zaidi na maktaba.
-[nyaraka rasmi](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) au [hifadhi yao ya GitHub](https://github.com/huggingface/transformers?WT.mc_id=academic-105485-koreyst).
+5. **Jumuiya na Rasilimali**: Hugging Face ina jumuiya hai na nyaraka, mafunzo ya hatua kwa hatua na miongozo ya kina ya kuwasaidia watumiaji kuanza na kunufaika zaidi na maktaba hii.
+[nyaraka rasmi](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) au [hazina yao ya GitHub](https://github.com/huggingface/transformers?WT.mc_id=academic-105485-koreyst).
 
-Hii ndiyo njia inayotumika sana, lakini pia inahitaji kasi ya GPU. Baada ya yote, hali kama Vision na MoE zinahitaji hesabu nyingi, ambayo itachelewa sana kwenye CPU ikiwa hazitajumuishwa.
+Hii ndiyo njia inayotumika zaidi, lakini pia inahitaji uharakishaji wa GPU. Baada ya yote, hali kama vile Vision na MoE zinahitaji hesabu nyingi, ambazo zitakuwa polepole sana kwenye CPU zisipowekwa katika mfumo wa quantization.
 
 
 - Onyesho: Kutumia Transformer kupiga simu kwa Phi-3.5-Instruct [Bofya kiungo hiki](./python/phi35-instruct-demo.ipynb?WT.mc_id=academic-105485-koreyst)
@@ -197,7 +198,7 @@ Hii ndiyo njia inayotumika sana, lakini pia inahitaji kasi ya GPU. Baada ya yote
 - Onyesho: Kutumia Transformer kupiga simu kwa Phi-3.5-MoE [Bofya kiungo hiki](./python/phi35_moe_demo.ipynb?WT.mc_id=academic-105485-koreyst)
 
 **Ollama**
-[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) ni jukwaa lililoundwa kurahisisha kuendesha mifano mikubwa ya lugha (LLMs) kwa ndani kwenye mashine yako. Inasaidia mifano mbalimbali kama Llama 3.1, Phi 3, Mistral, na Gemma 2, miongoni mwa mingine. Jukwaa linarahisisha mchakato kwa kuunganisha uzito wa mfano, usanidi, na data katika kifurushi kimoja, na kuifanya iwe rahisi kwa watumiaji kubinafsisha na kuunda mifano yao wenyewe. Ollama inapatikana kwa macOS, Linux, na Windows. Ni chombo kizuri ikiwa unatafuta kujaribu au kuendesha LLMs bila kutegemea huduma za wingu. Ollama ndio njia ya moja kwa moja, unahitaji tu kutekeleza amri ifuatayo.
+[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) ni jukwaa lililoundwa kurahisisha kuendesha modeli kubwa za lugha (LLM) ndani ya kompyuta yako. Inasaidia modeli mbalimbali kama vile Llama 3.1, Phi 3, Mistral na Gemma 2, miongoni mwa nyingine. Jukwaa hili hurahisisha mchakato kwa kuweka pamoja uzani wa modeli, usanidi na data katika kifurushi kimoja, na kurahisisha watumiaji kubinafsisha na kuunda modeli zao wenyewe. Ollama inapatikana kwa macOS, Linux na Windows. Ni zana nzuri ikiwa unataka kufanya majaribio au kusambaza LLM bila kutegemea huduma za wingu. Ollama ndiyo njia ya moja kwa moja zaidi; unahitaji tu kutekeleza amri ifuatayo.
 
 
 ```bash
@@ -208,7 +209,7 @@ ollama run phi3.5
 
 **Foundry Local**
 
-[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) ni runtime ya Microsoft ya nje ya mtandao, kwenye kifaa, kwa kuendesha mifano kama Phi kabisa kwenye vifaa vyako mwenyewe - hakuna usajili wa Azure, ufunguo wa API, au muunganisho wa mtandao unaohitajika. Huchagua kiotomatiki mtoaji bora zaidi wa utekelezaji (NPU, GPU, au CPU) na hutoa sehemu inayolingana na OpenAI, hivyo nambari ya SDK ya `openai`/Azure AI Inference iliyopo inaweza kuichagua kwa mabadiliko kidogo. Tazama [nyaraka za Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) kuanza.
+[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) ni mazingira ya Microsoft ya uendeshaji nje ya mtandao na kwenye kifaa, ya kuendesha modeli kama Phi moja kwa moja kwenye maunzi yako mwenyewe—hakuna usajili wa Azure, ufunguo wa API au muunganisho wa mtandao unaohitajika. Huchagua kiotomatiki mtoa huduma bora zaidi wa utekelezaji anayepatikana (NPU, GPU au CPU) na hutoa sehemu ya mwisho inayooana na OpenAI, kwa hivyo msimbo uliopo wa `openai`/Azure AI Inference SDK unaweza kuelekezwa huko kwa mabadiliko machache. Tazama [nyaraka za Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) ili kuanza.
 
 ```bash
 
@@ -234,39 +235,39 @@ print(manager.endpoint, manager.api_key)
 
 ```
 
-**ONNX Runtime kwa GenAI**
+**ONNX Runtime for GenAI**
 
-[ONNX Runtime](https://github.com/microsoft/onnxruntime-genai?WT.mc_id=academic-105485-koreyst) ni kionyesho cha mashine za kujifunza za kuvutia na kufundisha kinachofanya kazi kwenye majukwaa mbalimbali. ONNX Runtime kwa Generative AI (GENAI) ni chombo chenye nguvu kinachokusaidia kuendesha mifano ya AI ya uzalishaji kwa ufanisi kwenye majukwaa mbalimbali.
+[ONNX Runtime](https://github.com/microsoft/onnxruntime-genai?WT.mc_id=academic-105485-koreyst) ni kichapuzi cha ujifunzaji kwa mashine cha uelekezaji na mafunzo kinachofanya kazi kwenye mifumo mbalimbali. ONNX Runtime for Generative AI (GENAI) ni zana yenye nguvu inayokusaidia kuendesha modeli za AI zalishi kwa ufanisi kwenye mifumo mbalimbali. 
 
-## ONNX Runtime ni nini?
-ONNX Runtime ni mradi wa chanzo wazi unaoruhusu utabiri wa juu wa mifano ya mashine za kujifunza. Inaunga mkono mifano katika umbizo la Open Neural Network Exchange (ONNX), ambalo ni kiwango cha kuwakilisha mifano ya mashine za kujifunza. ONNX Runtime utabiri unaweza kuwezesha uzoefu wa mteja kwa kasi zaidi na gharama za chini, ukisaidia mifano kutoka kwa mifumo ya ujifunzaji wa kina kama PyTorch na TensorFlow/Keras pamoja na maktaba za zamani za mashine za kujifunza kama scikit-learn, LightGBM, XGBoost, nk. ONNX Runtime inalingana na vifaa, madereva, na mifumo ya uendeshaji tofauti, na hutoa utendaji bora kwa kutumia visaidizi vya vifaa inapowezekana pamoja na uboreshaji na mabadiliko ya grafu.
+## ONNX Runtime ni Nini?
+ONNX Runtime ni mradi wa chanzo huria unaowezesha uelekezaji wa utendaji wa juu wa modeli za ujifunzaji kwa mashine. Inasaidia modeli katika umbizo la Open Neural Network Exchange (ONNX), ambalo ni kiwango cha kuwakilisha modeli za ujifunzaji kwa mashine. Uelekezaji wa ONNX Runtime unaweza kuboresha matumizi ya wateja na kupunguza gharama, huku ukiunga mkono modeli kutoka mifumo ya ujifunzaji wa kina kama vile PyTorch na TensorFlow/Keras pamoja na maktaba za kawaida za ujifunzaji kwa mashine kama vile scikit-learn, LightGBM, XGBoost, n.k. ONNX Runtime inaoana na maunzi, viendeshi na mifumo endeshi mbalimbali, na hutoa utendaji bora kwa kutumia vichapuzi vya maunzi inapofaa, pamoja na uboreshaji na mabadiliko ya grafu.
 
-## Generative AI ni nini?
-Generative AI inahusu mifumo ya AI inayoweza kuzalisha maudhui mapya, kama maandishi, picha, au muziki, kutokana na data waliyoifunziwa. Mifano ni pamoja na mifano ya lugha kama GPT-3 na mifano ya uzalishaji picha kama Stable Diffusion. Maktaba ya ONNX Runtime kwa GenAI hutoa mzunguko wa AI wa uzalishaji kwa mifano ya ONNX, ikijumuisha utabiri kwa ONNX Runtime, usindikaji wa logits, utafutaji na sampuli, na usimamizi wa KV cache.
+## AI Zalishi ni Nini?
+AI zalishi hurejelea mifumo ya AI inayoweza kuzalisha maudhui mapya, kama vile maandishi, picha au muziki, kulingana na data ambayo imefunzwa kwayo. Mifano ni pamoja na modeli za lugha kama GPT-3 na modeli za kuzalisha picha kama Stable Diffusion. Maktaba ya ONNX Runtime for GenAI hutoa mzunguko wa AI zalishi kwa modeli za ONNX, ikijumuisha uelekezaji kwa ONNX Runtime, uchakataji wa logits, utafutaji na uchukuaji sampuli, pamoja na usimamizi wa akiba ya KV.
 
-## ONNX Runtime kwa GENAI
-ONNX Runtime kwa GENAI inaongeza uwezo wa ONNX Runtime kuunga mkono mifano ya AI ya uzalishaji. Hapa kuna vipengele muhimu:
+## ONNX Runtime for GENAI
+ONNX Runtime for GENAI hupanua uwezo wa ONNX Runtime ili kusaidia modeli za AI zalishi. Hizi hapa ni baadhi ya sifa muhimu:
 
-- **Uungaji Mkono Mpana wa Majukwaa:** Inafanya kazi kwenye majukwaa mbalimbali, ikiwa ni pamoja na Windows, Linux, macOS, Android, na iOS.
-- **Uungaji Mkono wa Mifano:** Inaunga mkono mifano mingi maarufu ya AI ya uzalishaji, kama LLaMA, GPT-Neo, BLOOM, na zaidi.
-- **Uboreshaji wa Utendaji:** Inajumuisha uboreshaji kwa visaidizi mbalimbali vya vifaa kama GPUs za NVIDIA, GPUs za AMD, na zaidi2.
-- **Rahisi Kutumia:** Inatoa API kwa ushirikishaji rahisi katika programu, ikiruhusu kuunda maandishi, picha, na maudhui mengine kwa nambari kidogo
-- Watumiaji wanaweza kupiga njia ya juu ya generate(), au kuendesha kila mzunguko wa mfano katika mduara, wakizalisha tokeni moja kwa wakati, na kwa hiari kubadilisha vigezo vya uzalishaji ndani ya mduara.
-- ONNX runtime pia inaunga mkono utafutaji wa mguu mbaya/beam na sampuli ya TopP, TopK kuunda mfululizo wa tokeni pamoja na usindikaji wa logits uliojengwa kama adhabu za kurudia. Pia unaweza kuongeza alama maalum kwa urahisi.
+- **Usaidizi Mpana wa Mifumo:** Hufanya kazi kwenye mifumo mbalimbali, ikiwemo Windows, Linux, macOS, Android na iOS.
+- **Usaidizi wa Modeli:** Inasaidia modeli nyingi maarufu za AI zalishi, kama vile LLaMA, GPT-Neo, BLOOM na nyinginezo.
+- **Uboreshaji wa Utendaji:** Inajumuisha uboreshaji kwa vichapuzi mbalimbali vya maunzi kama vile GPU za NVIDIA, GPU za AMD na vingine2.
+- **Urahisi wa Matumizi:** Hutoa API za kurahisisha uunganishaji katika programu, na kukuwezesha kuzalisha maandishi, picha na maudhui mengine kwa msimbo mchache
+- Watumiaji wanaweza kuita mbinu ya kiwango cha juu ya generate(), au kuendesha kila marudio ya modeli katika kitanzi, wakizalisha tokeni moja kwa wakati na, kwa hiari, kusasisha vigezo vya uzalishaji ndani ya kitanzi.
+- ONNX Runtime pia inasaidia utafutaji wa greedy/beam na uchukuaji sampuli wa TopP na TopK ili kuzalisha mifuatano ya tokeni, pamoja na uchakataji wa logits uliojengewa ndani kama vile adhabu za urudiaji. Unaweza pia kuongeza kwa urahisi ukadiriaji maalum.
 
-## Kuanzia
-Ili kuanza na ONNX Runtime kwa GENAI, unaweza kufuata hatua hizi:
+## Kuanza
+Ili kuanza kutumia ONNX Runtime for GENAI, unaweza kufuata hatua hizi:
 
 ### Sakinisha ONNX Runtime:
 ```Python
 pip install onnxruntime
 ```
-### Sakinisha Ongeza za AI ya Uzalishaji:
+### Sakinisha Viendelezi vya AI Zalishi:
 ```Python
 pip install onnxruntime-genai
 ```
 
-### Endesha Mfano: Hapa kuna mfano rahisi katika Python:
+### Endesha Modeli: Huu hapa ni mfano rahisi katika Python:
 ```Python
 import onnxruntime_genai as og
 
@@ -284,7 +285,7 @@ output_text = tokenizer.decode(output_tokens)
 
 print(output_text) 
 ```
-### Onyesho:Kutumia ONNX Runtime GenAI kupiga simu kwa Phi-3.5-Vision
+### Onyesho: Kutumia ONNX Runtime GenAI kupiga simu kwa Phi-3.5-Vision
 
 
 ```python
@@ -338,14 +339,14 @@ while not generator.is_done():
 ```
 
 
-**Nyingineyo**
+**Nyingine**
 
-Mbali na ONNX Runtime, Ollama, na njia za Foundry Local za rejea, pia tunaweza kukamilisha rejea za mifano ya kiasi kulingana na njia za rejea za muundo zinazotolewa na wazalishaji tofauti. Kama mfumo wa Apple MLX na Apple Metal, Qualcomm QNN na NPU, Intel OpenVINO na CPU/GPU, n.k. Pia unaweza kupata maudhui zaidi kutoka [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst)
+Mbali na mbinu za marejeleo za ONNX Runtime, Ollama na Foundry Local, tunaweza pia kukamilisha marejeleo ya modeli za quantization kwa kutumia mbinu za marejeleo ya modeli zinazotolewa na watengenezaji mbalimbali. Kwa mfano, mfumo wa Apple MLX pamoja na Apple Metal, Qualcomm QNN pamoja na NPU, Intel OpenVINO pamoja na CPU/GPU, n.k. Unaweza pia kupata maudhui zaidi katika [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst)
 
 
 ## Zaidi
 
-Tumekuwa tukijifunza misingi ya Familia ya Phi-3/3.5, lakini kujifunza zaidi kuhusu SLM tunahitaji maarifa zaidi. Unaweza kupata majibu katika Phi-3 Cookbook. Ikiwa unataka kujifunza zaidi, tafadhali tembelea [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst).
+Tumejifunza misingi ya Familia ya Phi-3/3.5, lakini ili kujifunza zaidi kuhusu SLM tunahitaji maarifa zaidi. Unaweza kupata majibu katika Phi-3 Cookbook. Ikiwa ungependa kujifunza zaidi, tafadhali tembelea [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst).
 
 ---
 

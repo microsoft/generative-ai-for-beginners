@@ -1,76 +1,84 @@
-# Práce s modely rodiny Meta 
+# Tvorba s modely rodiny Meta 
 
 ## Úvod 
 
-Tato lekce pokryje: 
+V této lekci se budeme věnovat: 
 
-- Prozkoumání dvou hlavních modelů rodiny Meta - Llama 3.1 a Llama 3.2 
-- Pochopení použití a scénářů pro každý model 
-- Ukázka kódu předvádějící jedinečné vlastnosti každého modelu 
+- Prozkoumáme dva hlavní modely rodiny Meta – Llama 3.1 a Llama 3.2 – a také aktuálně dostupné alternativy použité v ukázkách kódu (Llama 3.3 a Llama 4) 
+- Porozumíme případům použití a scénářům pro jednotlivé modely 
+- Ukážeme jedinečné funkce jednotlivých modelů na příkladech kódu 
 
 
 ## Rodina modelů Meta 
 
-V této lekci prozkoumáme 2 modely z rodiny Meta nebo „Llama stáda“ - Llama 3.1 a Llama 3.2.
+V této lekci prozkoumáme 2 modely z rodiny Meta, neboli „Llama Herd“ – Llama 3.1 a Llama 3.2. Spustitelné příklady kódu používají Llama 3.3 a Llama 4, které jsou aktuálně dostupnými alternativami v katalogu Microsoft Foundry Models.
 
-Tyto modely jsou dostupné v různých variantách a naleznete je v [Microsoft Foundry Models katalogu](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+Tyto modely jsou dostupné v různých variantách v [katalogu Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
-> **Poznámka:** GitHub Models končí ke konci července 2026. Více informací o použití [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) pro prototypování AI modelů najdete zde.
+> **Poznámka:** GitHub Models byl na konci července 2026 vyřazen. Další informace o používání [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) k vytváření prototypů s modely AI najdete zde.
 
-Varianty modelů: 
-- Llama 3.1 - 70B Instruct 
-- Llama 3.1 - 405B Instruct 
-- Llama 3.2 - 11B Vision Instruct 
-- Llama 3.2 - 90B Vision Instruct 
+> **Poznámka:** Konkrétní verze modelů, pro které byla tato lekce původně napsána (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct), byly od té doby z katalogu Microsoft Foundry Models vyřazeny. Níže uvedené příklady kódu používají `Llama-3.3-70B-Instruct` a `Llama-4-Scout-17B-16E-Instruct` jako aktuálně dostupné alternativy v katalogu Microsoft Foundry Models, takže je lze používat i dnes.
 
-*Poznámka: Llama 3 je také dostupná v Microsoft Foundry Models, ale nebude pokryta v této lekci*
+Varianty modelů (původně probírané v této lekci): 
+- Llama 3.1 - 70B Instruct (vyřazeno) 
+- Llama 3.1 - 405B Instruct (vyřazeno) 
+- Llama 3.2 - 11B Vision Instruct (vyřazeno) 
+- Llama 3.2 - 90B Vision Instruct (vyřazeno) 
+
+Aktuálně dostupné alternativy použité v příkladech kódu: 
+- Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
+- Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
+
+*Poznámka: Varianty Llama 3 uvedené výše jsou zde zachovány z historického kontextu a v Microsoft Foundry Models již nejsou dostupné.*
 
 ## Llama 3.1 
 
-S 405 miliardami parametrů se Llama 3.1 řadí mezi otevřené zdrojové LLM. 
+S 405 miliardami parametrů spadá Llama 3.1 do kategorie open source LLM. 
 
-Model je vylepšením oproti předchozímu vydání Llama 3 tím, že nabízí: 
+Tento model představuje vylepšení předchozí verze Llama 3, protože nabízí: 
 
-- Větší kontextové okno - 128k tokenů oproti 8k tokenům 
-- Větší maximální počet výstupních tokenů - 4096 oproti 2048 
-- Lepší vícejazyčnou podporu - díky zvýšení počtu tréninkových tokenů 
+- Větší kontextové okno – 128 tisíc tokenů oproti 8 tisícům 
+- Vyšší maximální počet výstupních tokenů – 4096 oproti 2048 
+- Lepší vícejazyčnou podporu – díky navýšení počtu trénovacích tokenů 
 
-To umožňuje Llama 3.1 zvládat složitější případy použití při budování GenAI aplikací, včetně: 
-- Nativní volání funkcí - možnost volat externí nástroje a funkce mimo LLM pracovní tok
-- Lepší výkon RAG - díky většímu kontextovému oknu 
-- Generování syntetických dat - schopnost vytvářet efektivní data pro úlohy jako jemné doladění 
+Díky těmto vlastnostem dokáže Llama 3.1 zpracovávat složitější případy použití při tvorbě aplikací GenAI, například: 
+- Nativní volání funkcí – možnost volat externí nástroje a funkce mimo pracovní postup LLM
+- Lepší výkon RAG – díky většímu kontextovému oknu 
+- Generování syntetických dat – možnost vytvářet kvalitní data pro úlohy, jako je dolaďování 
 
 ### Nativní volání funkcí 
 
-Llama 3.1 byla doladěna, aby byla efektivnější při volání funkcí nebo nástrojů. Má také dva vestavěné nástroje, které model může na základě uživatelského promptu identifikovat jako potřebné k použití. Tyto nástroje jsou: 
+Model Llama 3.1 byl dolaďován tak, aby efektivněji volal funkce nebo nástroje. Má také dva vestavěné nástroje, které model dokáže na základě uživatelského zadání rozpoznat jako potřebné. Jsou to: 
 
-- **Brave Search** - Lze použít k získání aktuálních informací, jako je počasí, provedením webového vyhledávání 
-- **Wolfram Alpha** - Lze použít pro složitější matematické výpočty, takže není nutné psát vlastní funkce. 
+- **Brave Search** – Lze jej použít k získání aktuálních informací, například o počasí, prostřednictvím vyhledávání na webu 
+- **Wolfram Alpha** – Lze jej použít ke složitějším matematickým výpočtům, takže není nutné psát vlastní funkce. 
 
-Můžete také vytvářet vlastní nástroje, které může LLM volat. 
+Můžete také vytvořit vlastní nástroje, které LLM může volat. 
 
-V ukázce kódu níže: 
+V následujícím příkladu kódu: 
 
-- Definujeme dostupné nástroje (brave_search, wolfram_alpha) v systémovém promptu. 
-- Odesíláme uživatelský prompt ptající se na počasí v určitém městě. 
+- V systémové výzvě definujeme dostupné nástroje (brave_search, wolfram_alpha). 
+- Odešleme uživatelskou výzvu s dotazem na počasí v určitém městě. 
 - LLM odpoví voláním nástroje Brave Search, které bude vypadat takto `<|python_tag|>brave_search.call(query="Stockholm weather")` 
 
-*Poznámka: Tento příklad pouze provede volání nástroje, pokud chcete získat výsledky, budete si muset vytvořit bezplatný účet na stránce Brave API a definovat samotnou funkci.
+*Poznámka: Tento příklad pouze volá nástroj. Pokud chcete získat výsledky, musíte si vytvořit bezplatný účet na stránce Brave API a definovat samotnou funkci.
 
 ```python 
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# Získejte je ze stránky „Přehled“ vašeho projektu Microsoft Foundry
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Meta-Llama-3.1-405B-Instruct"
+# Meta-Llama-3.1-405B-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-3.3-70B-Instruct, a currently available alternative, instead
+model_name = "Llama-3.3-70B-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
 
@@ -86,68 +94,71 @@ You are a helpful assistant<|eot_id|>
 """
 
 messages = [
-    SystemMessage(content=tool_prompt),
-    UserMessage(content="What is the weather in Stockholm?"),
+    {"role": "system", "content": tool_prompt},
+    {"role": "user", "content": "What is the weather in Stockholm?"},
 
 ]
 
-response = client.complete(messages=messages, model=model_name)
+response = client.chat.completions.create(messages=messages, model=model_name)
 
 print(response.choices[0].message.content)
 ```
 
 ## Llama 3.2 
 
-Přestože je Llama 3.1 LLM, její omezení je nedostatek multimodality. To znamená neschopnost používat různé typy vstupů, jako jsou obrázky jako prompty a poskytovat odpovědi. Tuto schopnost má jedna z hlavních funkcí Llama 3.2. Tyto funkce také zahrnují: 
+Jedním z omezení modelu Llama 3.1, přestože jde o LLM, je absence multimodality. To znamená, že nedokáže používat různé typy vstupů, například obrázky v zadání, ani na ně reagovat. Tato schopnost je jednou z hlavních vlastností modelu Llama 3.2. Mezi jeho další vlastnosti patří: 
 
-- Multimodalita - schopnost vyhodnocovat jak textové, tak obrazové prompty 
-- Varianty od malé po střední velikost (11B a 90B) - poskytuje flexibilní možnosti nasazení, 
-- Pouze textové varianty (1B a 3B) - umožňuje nasazení na edge / mobilních zařízeních a poskytuje nízkou latenci 
+- Multimodalita – dokáže zpracovávat zadání obsahující text i obrázky 
+- Varianty malé až střední velikosti (11B a 90B) – poskytují flexibilní možnosti nasazení, 
+- Varianty pouze pro text (1B a 3B) – umožňují nasazení modelu na okrajových / mobilních zařízeních a zajišťují nízkou latenci 
 
-Podpora multimodality představuje velký krok ve světě open source modelů. Ukázka kódu níže přijímá jak obraz, tak textový prompt pro analýzu obrázku modelem Llama 3.2 90B. 
+Podpora multimodality představuje velký krok ve světě modelů s otevřeným zdrojovým kódem. Níže uvedený příklad kódu používá obrázek i textové zadání k analýze obrázku. Protože model Llama 3.2 90B Vision Instruct byl vyřazen, příklad používá `Llama-4-Scout-17B-16E-Instruct`, aktuálně dostupnou nativně multimodální alternativu. 
 
 
-### Podpora multimodality s Llama 3.2
+### Multimodální podpora (koncept Llama 3.2; příklad používá `Llama-4-Scout-17B-16E-Instruct`)
 
 ```python 
+import base64
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import (
-    SystemMessage,
-    UserMessage,
-    TextContentItem,
-    ImageContentItem,
-    ImageUrl,
-    ImageDetailLevel,
-)
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# Získejte je ze stránky „Přehled“ vašeho projektu Microsoft Foundry
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Llama-3.2-90B-Vision-Instruct"
+# Llama-3.2-90B-Vision-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-4-Scout-17B-16E-Instruct, a currently available natively multimodal alternative, instead
+model_name = "Llama-4-Scout-17B-16E-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
-response = client.complete(
+# Images are sent as a base64-encoded data URL inside the user message
+with open("sample.jpg", "rb") as image_file:
+    image_data = base64.b64encode(image_file.read()).decode("utf-8")
+
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(
-            content="You are a helpful assistant that describes images in details."
-        ),
-        UserMessage(
-            content=[
-                TextContentItem(text="What's in this image?"),
-                ImageContentItem(
-                    image_url=ImageUrl.load(
-                        image_file="sample.jpg",
-                        image_format="jpg",
-                        detail=ImageDetailLevel.LOW)
-                ),
+        {
+            "role": "system",
+            "content": "You are a helpful assistant that describes images in detail.",
+        },
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "What's in this image?"},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{image_data}",
+                        "detail": "low",
+                    },
+                },
             ],
-        ),
+        },
     ],
     model=model_name,
 )
@@ -155,9 +166,9 @@ response = client.complete(
 print(response.choices[0].message.content)
 ```
 
-## Učení zde nekončí, pokračujte v cestě
+## Učení zde nekončí, pokračujte dál
 
-Po dokončení této lekce si prohlédněte naši [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a pokračujte ve zvyšování svých znalostí o Generativní AI!
+Po dokončení této lekce navštivte naši [kolekci výukových materiálů o generativní AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a dále rozvíjejte své znalosti generativní AI!
 
 ---
 
