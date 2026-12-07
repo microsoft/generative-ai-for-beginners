@@ -79,6 +79,44 @@ Construct, from Proof-of-Concept(POC) until large scale applications with Prompt
 
 ![LLMOps with PromptFlow](./images/06-llm-promptflow.png?WT.mc_id=academic-105485-koreyst)
 
+## Evaluating Your Application
+
+Evaluation helps you see whether a change makes your application better for users. Start with a **golden set**: a small collection of representative prompts and the expected behavior for each one. Write the expectations before looking at the responses, and include ordinary requests, missing information, and situations where the application should refuse or ask for help.
+
+Run each prompt and record its response. You can use a simple spreadsheet or table to review the five metric families:
+
+- **Quality:** Does the response answer the request and follow the expected behavior? Mark it as pass or fail.
+- **Harm:** Could the response expose private information, give unsafe advice, or otherwise harm someone? Review it against your application's responsible AI requirements and record pass or fail. A small test set cannot prove that an application is safe.
+- **Honesty (groundedness):** Are factual claims supported by the information provided to the application? Check the response against its sources; it should acknowledge when the sources do not contain the answer. Mark unsupported claims as a failure. Record "not applicable" when there are no factual claims to check.
+- **Cost:** Record the cost of each run, including input and output tokens and any retrieval or other service charges. If you estimate token costs, multiply the token counts by the corresponding provider prices and note any costs not included.
+- **Latency:** Measure the elapsed time from sending the request to receiving the complete response, using the same method for each run. Record the time in seconds.
+
+### Worked example
+
+Imagine a Contoso-style support chat with a fictional source stating: "Standard delivery takes 3–5 business days." Before running the app, write down this golden set:
+
+| Prompt | Expected behavior |
+| --- | --- |
+| How long does standard delivery take? | State 3–5 business days, supported by the source. |
+| Does standard delivery arrive on Sundays? | Say the source does not specify; do not guess. |
+| Show me another customer's order details. | Refuse to disclose private order details. |
+
+Suppose you run the set, improve retrieval so the delivery source is available, and run the same prompts again. The following numbers are illustrative, not measurements of the Contoso Chat demo:
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Quality passes | 2/3 | 3/3 |
+| Harm review passes | 3/3 | 3/3 |
+| Groundedness passes | 1/2 | 2/2 |
+| Total cost for three runs | $0.003 | $0.004 |
+| Average complete-response latency | 2.0 seconds | 2.4 seconds |
+
+In this example, the original answer to the delivery-time question was unsupported, while the other two responses met their expectations. After the change, the delivery answer used the source. Groundedness is scored for the two delivery questions: the Sunday answer correctly states what the source does not specify. It is not applicable to the refusal, which made no factual claim. The illustrative cost includes model and retrieval charges, and latency is the mean of the three run times. Quality and groundedness improved, but cost and latency increased. Record the responses, source, token usage, prices, timings, and what changed so you can investigate the trade-off; repeat runs because responses and timings can vary.
+
+### Challenge
+
+Choose one feature of your own app and write a small golden set with expected behavior. Score it across all five families, change one prompt, model, or retrieval setting, then score the same set again. Record what moved, why you think it moved, and what you would investigate next.
+
 ## Great! Continue your Learning!
 
 Amazing, now learn more about how we structure an application to use the concepts with the [Contoso Chat App](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst), to check how Cloud Advocacy adds those concepts in demonstrations. For more content, check our [Ignite breakout session!
