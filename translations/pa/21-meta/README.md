@@ -4,26 +4,32 @@
 
 ਇਹ ਪਾਠ ਕਵਰ ਕਰੇਗਾ:
 
-- ਦੋ ਮੁੱਖ ਮੈਟਾ ਪਰਿਵਾਰ ਕੁੱਲ ਮਾਡਲਾਂ ਦੀ ਖੋਜ - ਲੰਮਾ 3.1 ਅਤੇ ਲੰਮਾ 3.2
-- ਹਰ ਮਾਡਲ ਦੇ ਵਰਤੋਂ ਦੇ ਕੇਸ ਅਤੇ ਸੰਦਰਭਾਂ ਨੂੰ ਸਮਝਣਾ
-- ਹਰ ਮਾਡਲ ਦੀਆਂ ਵਿਲੱਖਣ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਦਿਖਾਉਂਦਾ ਕੋਡ ਉਦਾਹਰਨ
+- ਮੈਟਾ ਪਰਿਵਾਰ ਦੇ ਦੋ ਮੁੱਖ ਮਾਡਲਾਂ—Llama 3.1 ਅਤੇ Llama 3.2—ਦੀ ਪੜਚੋਲ, ਨਾਲ ਹੀ ਕੋਡ ਨਮੂਨਿਆਂ ਵਿੱਚ ਵਰਤੇ ਗਏ ਮੌਜੂਦਾ ਉਪਲਬਧ ਵਿਕਲਪ (Llama 3.3 ਅਤੇ Llama 4)
+- ਹਰੇਕ ਮਾਡਲ ਦੇ ਵਰਤੋਂ ਦੇ ਮਾਮਲਿਆਂ ਅਤੇ ਦ੍ਰਿਸ਼ਾਂ ਨੂੰ ਸਮਝਣਾ
+- ਹਰੇਕ ਮਾਡਲ ਦੀਆਂ ਵਿਲੱਖਣ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਦਿਖਾਉਣ ਲਈ ਕੋਡ ਨਮੂਨਾ 
 
 
 ## ਮੈਟਾ ਪਰਿਵਾਰ ਦੇ ਮਾਡਲ
 
-ਇਸ ਪਾਠ ਵਿੱਚ, ਅਸੀਂ ਮੈਟਾ ਪਰਿਵਾਰ ਜਾਂ "ਲੰਮਾ ਹਰਡ" ਦੇ 2 ਮਾਡਲਾਂ ਦੀ ਪੜਚੋਲ ਕਰਾਂਗੇ - ਲੰਮਾ 3.1 ਅਤੇ ਲੰਮਾ 3.2।
+ਇਸ ਪਾਠ ਵਿੱਚ, ਅਸੀਂ Meta ਪਰਿਵਾਰ ਜਾਂ “Llama Herd” ਦੇ 2 ਮਾਡਲਾਂ ਦੀ ਪੜਚੋਲ ਕਰਾਂਗੇ - Llama 3.1 ਅਤੇ Llama 3.2। ਚਲਾਏ ਜਾ ਸਕਣ ਵਾਲੇ ਕੋਡ ਉਦਾਹਰਨਾਂ ਵਿੱਚ Llama 3.3 ਅਤੇ Llama 4 ਵਰਤੇ ਗਏ ਹਨ, ਜੋ ਇਸ ਸਮੇਂ Microsoft Foundry Models ਕੈਟਾਲਾਗ ਵਿੱਚ ਉਪਲਬਧ ਵਿਕਲਪ ਹਨ।
 
 ਇਹ ਮਾਡਲ ਵੱਖ-ਵੱਖ ਰੂਪਾਂ ਵਿੱਚ ਹੁੰਦੇ ਹਨ ਅਤੇ [Microsoft Foundry Models catalog](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ਵਿੱਚ ਉਪਲਬਧ ਹਨ।
 
-> **ਨੋਟ:** GitHub Models ਜੁਲਾਈ 2026 ਦੇ ਅੰਤ ਵਿੱਚ ਰਿਟਾਇਰ ਹੋ ਰਿਹਾ ਹੈ। ਇੱਥੇ ਹੋਰ ਵੇਰਵਿਆਂ ਲਈ ਦੇਖੋ ਕਿ [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) ਨਾਲ ਕਿਵੇਂ AI ਮਾਡਲਾਂ ਦੇ ਨਾਲ ਪ੍ਰੋਟੋਟਾਈਪ ਬਣਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।
+> **ਨੋਟ:** GitHub ਮਾਡਲ ਜੁਲਾਈ 2026 ਦੇ ਅੰਤ ਵਿੱਚ ਬੰਦ ਕਰ ਦਿੱਤੇ ਗਏ ਸਨ। AI ਮਾਡਲਾਂ ਨਾਲ ਪ੍ਰੋਟੋਟਾਈਪ ਬਣਾਉਣ ਲਈ [Microsoft Foundry ਮਾਡਲਾਂ](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) ਦੀ ਵਰਤੋਂ ਕਰਨ ਬਾਰੇ ਹੋਰ ਜਾਣਕਾਰੀ ਇੱਥੇ ਹੈ।
 
-ਮਾਡਲ ਦੇ ਰੂਪ:
-- ਲੰਮਾ 3.1 - 70B ਇੰਸਟ੍ਰਕਟ
-- ਲੰਮਾ 3.1 - 405B ਇੰਸਟ੍ਰਕਟ
-- ਲੰਮਾ 3.2 - 11B ਵਿਜ਼ਨ ਇੰਸਟ੍ਰਕਟ
-- ਲੰਮਾ 3.2 - 90B ਵਿਜ਼ਨ ਇੰਸਟ੍ਰਕਟ
+> **ਨੋਟ:** ਇਸ ਪਾਠ ਲਈ ਮੂਲ ਰੂਪ ਵਿੱਚ ਵਰਤੇ ਗਏ ਖਾਸ ਮਾਡਲ ਸੰਸਕਰਣ (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct) ਨੂੰ ਹੁਣ Microsoft Foundry Models ਕੈਟਾਲਾਗ ਤੋਂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਕੋਡ ਉਦਾਹਰਨਾਂ Microsoft Foundry Models ਕੈਟਾਲਾਗ ਵਿੱਚ ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਵਿਕਲਪਾਂ ਵਜੋਂ `Llama-3.3-70B-Instruct` ਅਤੇ `Llama-4-Scout-17B-16E-Instruct` ਦੀ ਵਰਤੋਂ ਕਰਦੀਆਂ ਹਨ, ਇਸ ਲਈ ਇਹ ਅੱਜ ਵੀ ਚੱਲਦੀਆਂ ਹਨ।
 
-*ਨੋਟ: ਲੰਮਾ 3 ਮਾਈਕਰੋਸਾਫਟ ਫਾਊਂਡਰੀ ਮਾਡਲਾਂ ਵਿੱਚ ਵੀ ਉਪਲਬਧ ਹੈ ਪਰ ਇਸ ਪਾਠ ਵਿੱਚ ਕਵਰ ਨਹੀਂ ਕੀਤਾ ਜਾਵੇਗਾ*
+ਮਾਡਲਾਂ ਦੇ ਵੱਖ-ਵੱਖ ਰੂਪ (ਜਿਵੇਂ ਕਿ ਇਸ ਪਾਠ ਵਿੱਚ ਮੂਲ ਤੌਰ 'ਤੇ ਸ਼ਾਮਲ ਕੀਤੇ ਗਏ ਸਨ): 
+- Llama 3.1 - 70B Instruct (ਸੇਵਾਮੁਕਤ) 
+- Llama 3.1 - 405B Instruct (ਸੇਵਾਮੁਕਤ) 
+- Llama 3.2 - 11B Vision Instruct (ਸੇਵਾਮੁਕਤ) 
+- Llama 3.2 - 90B Vision Instruct (ਸੇਵਾਮੁਕਤ) 
+
+ਕੋਡ ਉਦਾਹਰਨਾਂ ਵਿੱਚ ਇਸ ਵੇਲੇ ਵਰਤੇ ਜਾਂਦੇ ਉਪਲਬਧ ਵਿਕਲਪ: 
+- Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
+- Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
+
+*ਨੋਟ: ਉੱਪਰ ਚਰਚਿਤ Llama 3 ਰੂਪ ਇਤਿਹਾਸਕ ਸੰਦਰਭ ਲਈ ਰੱਖੇ ਗਏ ਹਨ ਅਤੇ ਹੁਣ Microsoft Foundry Models ਵਿੱਚ ਉਪਲਬਧ ਨਹੀਂ ਹਨ।*
 
 ## ਲੰਮਾ 3.1
 
@@ -59,18 +65,20 @@
 
 ```python 
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# ਆਪਣੀ Microsoft Foundry ਪ੍ਰੋਜੈਕਟ ਦੀ "ਓਵਰਵਿਊ" ਪੇਜ਼ ਤੋਂ ਇਹ ਪ੍ਰਾਪਤ ਕਰੋ
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Meta-Llama-3.1-405B-Instruct"
+# Meta-Llama-3.1-405B-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-3.3-70B-Instruct, a currently available alternative, instead
+model_name = "Llama-3.3-70B-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
 
@@ -86,12 +94,12 @@ You are a helpful assistant<|eot_id|>
 """
 
 messages = [
-    SystemMessage(content=tool_prompt),
-    UserMessage(content="What is the weather in Stockholm?"),
+    {"role": "system", "content": tool_prompt},
+    {"role": "user", "content": "What is the weather in Stockholm?"},
 
 ]
 
-response = client.complete(messages=messages, model=model_name)
+response = client.chat.completions.create(messages=messages, model=model_name)
 
 print(response.choices[0].message.content)
 ```
@@ -104,50 +112,53 @@ print(response.choices[0].message.content)
 - ਛੋਟੇ ਤੋ ਮੱਧਮਾਕਾਰ (11B ਅਤੇ 90B) ਵਿਰੀਅਸ਼ਨ - ਇਹ ਲਚਕੀਲੇ ਤਰੀਕੇ ਨਾਲ ਤਾਇਨਾਤ ਕਰਨ ਦੇ ਵਿਕਲਪ ਦਿੰਦਾ ਹੈ,
 - ਸਿਰਫ ਟੈਕਸਟ (1B ਅਤੇ 3B) ਵਿਰੀਅਸ਼ਨ - ਇਹ ਮਾਡਲ ਨੂੰ ਐਜ ਜਾਂ ਮੋਬਾਈਲ ਡਿਵਾਈਸਾਂ 'ਤੇ ਤਾਇਨਾਤ ਕਰਨ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ ਅਤੇ ਘੱਟ ਲੇਟੈਂਸੀ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ
 
-ਬਹੁ-ਮੋਡਾਲ ਸਪੋਰਟ ਖੁੱਲ੍ਹੇ ਸਰੋਤ ਮਾਡਲਾਂ ਦੀ ਦੁਨੀਆ ਵਿੱਚ ਇੱਕ ਵੱਡਾ ਕਦਮ ਹੈ। ਹੇਠਾਂ ਦਿੱਤਾ ਕੋਡ ਉਦਾਹਰਨ ਇੱਕ ਚਿੱਤਰ ਅਤੇ ਟੈਕਸਟ ਪ੍ਰੰਪਟ ਦੋਹਾਂ ਮੰਗਦਾ ਹੈ ਤਾਂ ਜੋ ਲੰਮਾ 3.2 90B ਤੋਂ ਚਿੱਤਰ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਲਿਆ ਜਾ ਸਕੇ।
+ਬਹੁ-ਮਾਧਿਅਮੀ ਸਹਾਇਤਾ ਖੁੱਲ੍ਹੇ ਸਰੋਤ ਮਾਡਲਾਂ ਦੀ ਦੁਨੀਆ ਵਿੱਚ ਇੱਕ ਵੱਡਾ ਕਦਮ ਹੈ। ਹੇਠਾਂ ਦਿੱਤੀ ਕੋਡ ਉਦਾਹਰਨ ਚਿੱਤਰ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਇੱਕ ਚਿੱਤਰ ਅਤੇ ਟੈਕਸਟ ਪ੍ਰੌਂਪਟ ਦੋਵਾਂ ਦੀ ਵਰਤੋਂ ਕਰਦੀ ਹੈ। ਕਿਉਂਕਿ Llama 3.2 90B Vision Instruct ਨੂੰ ਰਿਟਾਇਰ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ, ਇਸ ਲਈ ਉਦਾਹਰਨ `Llama-4-Scout-17B-16E-Instruct` ਦੀ ਵਰਤੋਂ ਕਰਦੀ ਹੈ, ਜੋ ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਇੱਕ ਮੂਲ ਰੂਪ ਵਿੱਚ ਬਹੁ-ਮਾਧਿਅਮੀ ਵਿਕਲਪ ਹੈ। 
 
 
-### ਲੰਮਾ 3.2 ਨਾਲ ਬਹੁ-ਮੋਡਾਲ ਸਹਾਇਤਾ
+### ਬਹੁ-ਮਾਧਿਅਮ ਸਹਾਇਤਾ (Llama 3.2 ਸੰਕਲਪ; ਉਦਾਹਰਨ `Llama-4-Scout-17B-16E-Instruct` ਦੀ ਵਰਤੋਂ ਕਰਦੀ ਹੈ)
 
 ```python 
+import base64
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import (
-    SystemMessage,
-    UserMessage,
-    TextContentItem,
-    ImageContentItem,
-    ImageUrl,
-    ImageDetailLevel,
-)
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# ਇਹਨਾਂ ਨੂੰ ਆਪਣੀ Microsoft Foundry ਪ੍ਰੋਜੈਕਟ ਦੇ "ਸਾਰਾਂਸ਼" ਪੰਨੇ ਤੋਂ ਲਿਆਓ
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Llama-3.2-90B-Vision-Instruct"
+# Llama-3.2-90B-Vision-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-4-Scout-17B-16E-Instruct, a currently available natively multimodal alternative, instead
+model_name = "Llama-4-Scout-17B-16E-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
-response = client.complete(
+# Images are sent as a base64-encoded data URL inside the user message
+with open("sample.jpg", "rb") as image_file:
+    image_data = base64.b64encode(image_file.read()).decode("utf-8")
+
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(
-            content="You are a helpful assistant that describes images in details."
-        ),
-        UserMessage(
-            content=[
-                TextContentItem(text="What's in this image?"),
-                ImageContentItem(
-                    image_url=ImageUrl.load(
-                        image_file="sample.jpg",
-                        image_format="jpg",
-                        detail=ImageDetailLevel.LOW)
-                ),
+        {
+            "role": "system",
+            "content": "You are a helpful assistant that describes images in detail.",
+        },
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "What's in this image?"},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{image_data}",
+                        "detail": "low",
+                    },
+                },
             ],
-        ),
+        },
     ],
     model=model_name,
 )

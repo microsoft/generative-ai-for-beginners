@@ -1,34 +1,34 @@
-# Roteiro de Recursos e Melhorias Aprimorados
+# Roteiro de Recursos Aprimorados e Melhorias
 
-Este documento descreve as melhorias recomendadas para o currículo Generative AI for Beginners, com base numa revisão abrangente do código e na análise das melhores práticas da indústria.
+Este documento descreve aprimoramentos e melhorias recomendados para o currículo de IA Generativa para Iniciantes, com base em uma análise abrangente do código e das melhores práticas do setor.
 
 ## Resumo Executivo
 
-A base de código foi analisada para segurança, qualidade do código e efetividade educacional. Este documento fornece recomendações para correções imediatas, melhorias de curto prazo e aprimoramentos futuros.
+A base de código foi analisada quanto à segurança, à qualidade do código e à eficácia educacional. Este documento apresenta recomendações para correções imediatas, melhorias de curto prazo e aprimoramentos futuros.
 
 ---
 
-## 1. Melhorias de Segurança (Prioridade: Crítica)
+## 1. Aprimoramentos de Segurança (Prioridade: Crítica)
 
 ### 1.1 Correções Imediatas (Concluídas)
 
 | Problema | Arquivos Afetados | Status |
 |-------|----------------|--------|
-| SECRET_KEY codificada | `05-advanced-prompts/python/aoai-solution.py` | Corrigido |
-| Validação de ambiente ausente | Múltiplos arquivos JS/TS | Corrigido |
-| Chamadas de funções inseguras | `11-integrating-with-function-calling/js-githubmodels/app.js` | Corrigido |
-| Vazamento de handles de arquivo | `08-building-search-applications/scripts/` | Corrigido |
-| Tempo limite de requisição ausente | `09-building-image-applications/python/` | Corrigido |
+| SECRET_KEY codificada diretamente | `05-advanced-prompts/python/aoai-solution.py` | Corrigido |
+| Validação de ambiente ausente | Vários arquivos JS/TS | Corrigido |
+| Chamadas de função inseguras | `11-integrating-with-function-calling/js-githubmodels/app.js` | Corrigido |
+| Vazamentos de identificadores de arquivo | `08-building-search-applications/scripts/` | Corrigido |
+| Tempos limite de solicitação ausentes | `09-building-image-applications/python/` | Corrigido |
 
-### 1.2 Recursos Adicionais Recomendados para Segurança
+### 1.2 Recursos de Segurança Adicionais Recomendados
 
-1. **Exemplos de Rate Limiting**
-   - Adicionar código exemplo mostrando como implementar rate limiting para chamadas de API
-   - Demonstrar padrões de recuo exponencial
+1. **Exemplos de Limitação de Taxa**
+   - Adicionar código de exemplo que mostre como implementar a limitação de taxa para chamadas de API
+   - Demonstrar padrões de espera exponencial
 
 2. **Rotação de Chaves de API**
-   - Adicionar documentação sobre melhores práticas para rotação de chaves de API
-   - Incluir exemplos de uso do Azure Key Vault ou serviços similares
+   - Adicionar documentação sobre as práticas recomendadas para a rotação de chaves de API
+   - Incluir exemplos de uso do Azure Key Vault ou de serviços semelhantes
 
 3. **Integração de Segurança de Conteúdo**
    - Adicionar exemplos usando a API Azure Content Safety
@@ -40,7 +40,7 @@ A base de código foi analisada para segurança, qualidade do código e efetivid
 
 ### 2.1 Arquivos de Configuração Adicionados
 
-| Arquivo | Propósito |
+| Arquivo | Finalidade |
 |------|---------|
 | `.eslintrc.json` | Regras de lint para JavaScript/TypeScript |
 | `.prettierrc` | Padrões de formatação de código |
@@ -49,23 +49,23 @@ A base de código foi analisada para segurança, qualidade do código e efetivid
 ### 2.2 Utilitários Compartilhados Criados
 
 Novo módulo `shared/python/` com:
-- `env_utils.py` - Manipulação de variáveis de ambiente
+- `env_utils.py` - Gerenciamento de variáveis de ambiente
 - `input_validation.py` - Validação e sanitização de entrada
-- `api_utils.py` - Wrappers seguros para requisições API
+- `api_utils.py` - Wrappers seguros para solicitações de API
 
-### 2.3 Melhorias Recomendadas no Código
+### 2.3 Melhorias de Código Recomendadas
 
-1. **Cobertura de Anotação de Tipos**
-   - Adicionar anotações de tipo em todos os arquivos Python
-   - Habilitar modo estrito de TypeScript em todos os projetos TS
+1. **Cobertura de Anotações de Tipo**
+   - Adicionar anotações de tipo a todos os arquivos Python
+   - Habilitar o modo estrito do TypeScript em todos os projetos TS
 
 2. **Padrões de Documentação**
-   - Adicionar docstrings em todas as funções Python
-   - Adicionar comentários JSDoc em todas as funções JavaScript/TypeScript
+   - Adicionar docstrings a todas as funções Python
+   - Adicionar comentários JSDoc a todas as funções JavaScript/TypeScript
 
-3. **Framework de Testes**
-   - Adicionar configuração de pytest e testes de exemplo _(feito: configuração pytest em `pyproject.toml`; testes exemplo para utilitários compartilhados em [`tests/`](../../../tests) rodando em CI)_
-   - Adicionar configuração Jest para JavaScript/TypeScript
+3. **Estrutura de Testes**
+   - Adicionar configuração do pytest e testes de exemplo _(feito: configuração do pytest em `pyproject.toml`; os testes de exemplo para os utilitários compartilhados em [`tests/`](../../../tests) são executados no CI)_
+   - Adicionar configuração do Jest para JavaScript/TypeScript
 
 ---
 
@@ -73,75 +73,75 @@ Novo módulo `shared/python/` com:
 
 ### 3.1 Novos Tópicos de Aula
 
-1. **Segurança em Aplicações de IA** (Proposta Aula 22)
-   - Ataques e defesas contra prompt injection
+1. **Segurança em Aplicações de IA** (Aula 22 proposta)
+   - Ataques de injeção de prompt e defesas
    - Gerenciamento de chaves de API
    - Moderação de conteúdo
-   - Rate limiting e prevenção de abuso
+   - Limitação de taxa e prevenção de abuso
 
-2. **Implantação em Produção** (Proposta Aula 23)
-   - Containerização com Docker
+2. **Implantação em Produção** (Aula 23 proposta)
+   - Conteinerização com Docker
    - Pipelines de CI/CD
-   - Monitoramento e logging
+   - Monitoramento e registro em log
    - Gerenciamento de custos
 
-3. **Técnicas Avançadas de RAG** (Proposta Aula 24)
-   - Busca híbrida (palavra-chave + semântica)
-   - Estratégias de reranking
+3. **Técnicas Avançadas de RAG** (Aula 24 proposta)
+   - Busca híbrida (por palavra-chave + semântica)
+   - Estratégias de reclassificação
    - RAG multimodal
    - Métricas de avaliação
 
-### 3.2 Melhorias em Aulas Existentes
+### 3.2 Melhorias nas Aulas Existentes
 
 | Aula | Melhoria Recomendada |
 |--------|------------------------|
 | 06 - Geração de Texto | Adicionar exemplos de respostas em streaming |
-| 07 - Aplicações de Chat | Adicionar padrões de memória de conversação |
-| 08 - Aplicações de Busca | Adicionar comparação de bancos de dados vetoriais |
-| 09 - Geração de Imagem | Adicionar exemplos de edição/variação de imagens |
-| 11 - Chamada de Funções | Adicionar chamada de funções paralelas |
-| 15 - RAG | Adicionar comparação de estratégias de chunking |
+| 07 - Aplicações de Chat | Adicionar padrões de memória de conversa |
+| 08 - Aplicações de Busca | Adicionar comparação entre bancos de dados vetoriais |
+| 09 - Geração de Imagens | Adicionar exemplos de edição/variação de imagens |
+| 11 - Chamadas de Função | Adicionar chamadas paralelas de função |
+| 15 - RAG | Adicionar comparação entre estratégias de fragmentação |
 | 17 - Agentes de IA | Adicionar orquestração multiagente |
 
 ---
 
-## 4. Modernização da API
+## 4. Modernização de API
 
 ### 4.1 Padrões de API Obsoletos (Migração Concluída)
 
-Todos os exemplos de **chat** em Python e TypeScript foram migrados da API Chat Completions para a **Responses API** (`client.responses.create(...)` → `response.output_text`).
+Todas as amostras de **chat** em Python e TypeScript foram migradas da API Chat Completions para a **Responses API** (`client.responses.create(...)` → `response.output_text`).
 
-| Padrão Antigo | Padrão Novo | Status |
+| Padrão Antigo | Novo Padrão | Status |
 |-------------|-------------|--------|
 | `openai.api_type = "azure"` / `AzureOpenAI()` (chat) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Concluído |
 | `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Concluído |
 | `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | pacote `openai` `client.responses.create()` → `response.output_text` | Concluído |
 | `df.append()` (pandas) | `pd.concat()` | Concluído |
 
-> **Nota:** Exemplos Microsoft Foundry Models que usam o SDK `azure-ai-inference` / `@azure-rest/ai-inference` (`client.complete()`) permanecem na Model Inference API, que não suporta a Responses API. O `AzureOpenAI()` é mantido intencionalmente onde ainda é válido (embeddings e geração de imagens).
+> **Nota:** O SDK beta `azure-ai-inference` / `@azure-rest/ai-inference` (`client.complete()`) foi descontinuado em 2026-08-26. As amostras do Microsoft Foundry Models agora usam o SDK `openai` com o endpoint Foundry `/openai/v1/`: `client.responses.create()` para modelos OpenAI como `gpt-5-mini`, e `client.chat.completions.create()` para modelos que não são da OpenAI (por exemplo, Llama) e as demonstrações `temperature`. `AzureOpenAI()` é mantido intencionalmente onde continua válido (incorporações e geração de imagens).
 
-### 4.2 Novos Recursos de API para Demonstrar
+### 4.2 Novos Recursos de API a Demonstrar
 
 1. **Saídas Estruturadas** (OpenAI)
    - Modo JSON
-   - Chamada de função com esquemas rígidos
+   - Chamada de função com esquemas estritos
 
-2. **Capacidades de Visão**
-   - Análise de imagem com GPT-4o (visão)
+2. **Recursos de Visão**
+   - Análise de imagens com GPT-4o (visão)
    - Prompts multimodais
 
-3. **Ferramentas Integradas na Responses API** (substitui a Assistants API legada)
+3. **Ferramentas Integradas da Responses API** (substitui a API Assistants legada)
    - Interpretador de código
    - Busca de arquivos
-   - Busca web e ferramentas personalizadas
+   - Busca na Web e ferramentas personalizadas
 
 ---
 
 ## 5. Melhorias de Infraestrutura
 
-### 5.1 Aprimoramentos CI/CD
+### 5.1 Aprimoramentos de CI/CD
 
-Implementado em [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): lint e formatação Python (Ruff + Black) são **impostos** no módulo de utilitários mantido `shared/` e rodados **aconselhados** no restante do currículo, além de uma execução aconselhada do ESLint para JavaScript/TypeScript. A linha base ilustrativa foi:
+Implementado em [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): lint/formatação de Python (Ruff + Black) é **obrigatório** no módulo de utilitários `shared/` mantido e executado de forma **consultiva** no restante do currículo, além de uma verificação ESLint consultiva para JavaScript/TypeScript. A configuração ilustrativa era:
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -172,9 +172,9 @@ jobs:
       - run: npx eslint .
 ```
 
-### 5.2 Análise de Segurança
+### 5.2 Verificação de Segurança
 
-Implementado em [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): análise CodeQL para Python e JavaScript/TypeScript (no push, pull request e programação semanal) além de revisão de dependências em pull requests. A linha base ilustrativa foi:
+Implementado em [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): análise CodeQL para Python e JavaScript/TypeScript (em envios, solicitações de pull e com uma programação semanal), além de uma revisão de dependências em solicitações de pull. A configuração ilustrativa era:
 
 ```yaml
 # .github/workflows/security.yml
@@ -203,9 +203,9 @@ jobs:
 
 ## 6. Melhorias na Experiência do Desenvolvedor
 
-### 6.1 Aprimoramentos no DevContainer
+### 6.1 Aprimoramentos do DevContainer
 
-Implementado em [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) e [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): o container agora traz as extensões Pylance, Black formatter, Ruff, ESLint, Prettier e Copilot, habilita format-on-save conectado à configuração Black/Prettier do repositório e instala as ferramentas de desenvolvimento (`ruff`, `black`, `mypy`, `pytest`) para que o [workflow de qualidade de código](../../../.github/workflows/code-quality.yml) possa ser reproduzido localmente. A imagem base `mcr.microsoft.com/devcontainers/universal` já inclui Python e Node, portanto nenhuma funcionalidade extra é necessária. A linha base ilustrativa foi:
+Implementado em [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) e [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): o contêiner agora inclui as extensões Pylance, formatador Black, Ruff, ESLint, Prettier e Copilot, habilita a formatação ao salvar configurada com as definições de Black/Prettier do repositório e instala as ferramentas de desenvolvimento (`ruff`, `black`, `mypy`, `pytest`) para que o [fluxo de trabalho de qualidade do código](../../../.github/workflows/code-quality.yml) possa ser reproduzido localmente. A imagem base `mcr.microsoft.com/devcontainers/universal` já inclui Python e Node, portanto não são necessários recursos adicionais. A configuração ilustrativa era:
 
 ```json
 {
@@ -239,56 +239,56 @@ Implementado em [`.devcontainer/devcontainer.json`](../../../.devcontainer/devco
 }
 ```
 
-### 6.2 Playground Interativo
+### 6.2 Ambiente Interativo
 
 Considere adicionar:
-- Notebooks Jupyter com chaves API pré-preenchidas (via ambiente)
-- Demos Gradio/Streamlit para aprendizes visuais
-- Quizzes interativos para avaliação de conhecimento
+- Notebooks Jupyter com chaves de API pré-preenchidas (via ambiente)
+- Demonstrações Gradio/Streamlit para aprendizes visuais
+- Questionários interativos para avaliar conhecimentos
 
 ---
 
-## 7. Suporte Multilíngue
+## 7. Suporte a Várias Linguagens
 
-### 7.1 Cobertura Atual de Idiomas
+### 7.1 Cobertura Atual de Linguagens
 
-| Tecnologia | Aulas Cobertas | Status |
+| Tecnologia | Aulas Abrangidas | Status |
 |------------|-----------------|--------|
-| Python | Todas | Completo |
+| Python | Todas | Completa |
 | TypeScript | 06-09, 11 | Parcial |
 | JavaScript | 06-08, 11 | Parcial |
 | .NET/C# | Algumas | Parcial |
 
-### 7.2 Recomendações de Inclusão
+### 7.2 Adições Recomendadas
 
-1. **Go** - Crescente em ferramentas de IA/ML
-2. **Rust** - Aplicações de alta performance crítica
+1. **Go** - Em crescimento nas ferramentas de IA/ML
+2. **Rust** - Aplicações críticas em termos de desempenho
 3. **Java/Kotlin** - Aplicações empresariais
 
 ---
 
-## 8. Otimizações de Performance
+## 8. Otimizações de Desempenho
 
-### 8.1 Otimizações a Nível de Código
+### 8.1 Otimizações no Nível do Código
 
 1. **Padrões Async/Await**
-   - Adicionar exemplos async para processamento em lotes
-   - Demonstrar chamadas de API concorrentes
+   - Adicionar exemplos assíncronos para processamento em lote
+   - Demonstrar chamadas de API simultâneas
 
 2. **Estratégias de Cache**
-   - Adicionar exemplos de cache de embeddings
+   - Adicionar exemplos de cache de incorporações
    - Demonstrar padrões de cache de respostas
 
 3. **Otimização de Tokens**
    - Adicionar exemplos de uso do tiktoken
-   - Demonstrar técnicas de compressão de prompt
+   - Demonstrar técnicas de compressão de prompts
 
 ### 8.2 Exemplos de Otimização de Custos
 
-Adicionar exemplos demonstrando:
-- Seleção de modelo baseada na complexidade da tarefa
+Adicione exemplos que demonstrem:
+- Seleção de modelo com base na complexidade da tarefa
 - Engenharia de prompt para eficiência de tokens
-- Processamento em lotes para operações em massa
+- Processamento em lote para operações em massa
 
 ---
 
@@ -296,20 +296,20 @@ Adicionar exemplos demonstrando:
 
 ### 9.1 Status Atual das Traduções
 
-Todas as traduções estão **completas** e são geradas automaticamente pelo [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), que produz e mantém mais de 50 versões do currículo sincronizadas com a fonte em inglês. O conteúdo traduzido fica em `translations/` e as imagens localizadas em `translated_images/`; a lista completa de idiomas disponíveis é publicada no topo do README do repositório.
+Todas as traduções estão **concluídas** e são geradas automaticamente pelo [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), que produz e mantém sincronizadas com a fonte em inglês mais de 50 versões do currículo. O conteúdo traduzido fica em `translations/` e as imagens localizadas em `translated_images/`; a lista completa dos idiomas disponíveis é publicada no início do README do repositório.
 
 | Aspecto | Status |
 |--------|--------|
-| Cobertura da tradução | Completa — 50+ idiomas, todas as aulas |
-| Método de tradução | Automatizado via [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
-| Mantido sincronizado com a fonte em inglês | Sim — regenerado automaticamente |
+| Cobertura da tradução | Completa — mais de 50 idiomas, todas as aulas |
+| Método de tradução | Automatizado pelo [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
+| Sincronização com a fonte em inglês | Sim — regenerada automaticamente |
 
 ### 9.2 Melhorias de Acessibilidade
 
-1. Adicionar textos alternativos em todas as imagens
-2. Garantir que exemplos de código tenham realce de sintaxe apropriado
-3. Adicionar transcrições para todos os vídeos
-4. Garantir contraste de cores conforme as diretrizes WCAG
+1. Adicionar texto alternativo a todas as imagens
+2. Garantir que as amostras de código tenham realce de sintaxe adequado
+3. Adicionar transcrições para todo o conteúdo em vídeo
+4. Garantir que o contraste de cores atenda às diretrizes WCAG
 
 ---
 
@@ -317,35 +317,35 @@ Todas as traduções estão **completas** e são geradas automaticamente pelo [A
 
 ### Fase 1: Imediata (Semana 1-2)
 - [x] Corrigir problemas críticos de segurança
-- [x] Adicionar configuração de qualidade de código
+- [x] Adicionar configuração de qualidade do código
 - [x] Criar utilitários compartilhados
 - [x] Documentar diretrizes de segurança
 
-### Fase 2: Curto prazo (Semana 3-4)
-- [x] Atualizar padrões obsoletos da API (Chat Completions → Responses API, Python + TypeScript)
-- [ ] Adicionar anotações de tipo em todos os arquivos Python (feito para o módulo mantido `shared/`; amostras de aula mantidas simples)
-- [x] Adicionar workflows CI/CD para qualidade de código
-- [x] Criar workflow de análise de segurança
+### Fase 2: Curto Prazo (Semana 3-4)
+- [x] Atualizar padrões de API obsoletos (Chat Completions → Responses API, Python + TypeScript)
+- [ ] Adicionar anotações de tipo a todos os arquivos Python (feito no módulo `shared/` mantido; exemplos das aulas mantidos simples)
+- [x] Adicionar fluxos de trabalho de CI/CD para qualidade do código
+- [x] Criar fluxo de trabalho de verificação de segurança
 
-### Fase 3: Médio prazo (Mês 2-3)
-- [ ] Adicionar nova aula de segurança
-- [ ] Adicionar aula de implantação em produção
-- [x] Melhorar setup do DevContainer
-- [ ] Adicionar demos interativas
+### Fase 3: Médio Prazo (Mês 2-3)
+- [ ] Adicionar nova aula sobre segurança
+- [ ] Adicionar aula sobre implantação em produção
+- [x] Melhorar a configuração do DevContainer
+- [ ] Adicionar demonstrações interativas
 
-### Fase 4: Longo prazo (Mês 4+)
-- [ ] Adicionar aula avançada de RAG
-- [ ] Ampliar cobertura de idiomas
-- [ ] Adicionar suíte completa de testes
+### Fase 4: Longo Prazo (Mês 4+)
+- [ ] Adicionar aula avançada sobre RAG
+- [ ] Ampliar a cobertura de linguagens
+- [ ] Adicionar conjunto abrangente de testes
 - [ ] Criar programa de certificação
 
 ---
 
 ## Conclusão
 
-Este roteiro oferece uma abordagem estruturada para aprimorar o currículo Generative AI for Beginners. Ao abordar questões de segurança, modernizar APIs e adicionar conteúdo educacional, o curso preparará melhor os alunos para o desenvolvimento real de aplicações de IA.
+Este roteiro oferece uma abordagem estruturada para melhorar o currículo de IA Generativa para Iniciantes. Ao abordar questões de segurança, modernizar APIs e adicionar conteúdo educacional, o curso preparará melhor os alunos para o desenvolvimento de aplicações de IA no mundo real.
 
-Para dúvidas ou contribuições, por favor abra uma issue no repositório GitHub.
+Para dúvidas ou contribuições, abra uma issue no repositório do GitHub.
 
 ---
 

@@ -5,11 +5,12 @@
 Este repositório contém um currículo abrangente de 21 aulas ensinando fundamentos de IA Generativa e desenvolvimento de aplicações. O curso é projetado para iniciantes e cobre desde conceitos básicos até a construção de aplicações prontas para produção.
 
 **Principais Tecnologias:**
-- Python 3.9+ com bibliotecas: `openai`, `python-dotenv`, `tiktoken`, `azure-ai-inference`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript com Node.js e bibliotecas: `openai` (Azure OpenAI via o endpoint v1 + API Responses), `@azure-rest/ai-inference` (Modelos Microsoft Foundry)
-- Azure OpenAI Service, OpenAI API e Microsoft Foundry Models (GitHub Models encerrando em julho de 2026)
+- Python 3.9+ com bibliotecas: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript com Node.js e bibliotecas: `openai` (Azure OpenAI e Microsoft Foundry Models, ambos pelo endpoint `/openai/v1/`)
+- O SDK beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) foi descontinuado em 2026-08-26; não o use - use o SDK `openai` no endpoint Foundry `/openai/v1/`
+- Azure OpenAI Service, OpenAI API e Microsoft Foundry Models (GitHub Models foi descontinuado no final de julho de 2026)
 - Jupyter Notebooks para aprendizado interativo
-- Dev Containers para ambiente de desenvolvimento consistente
+- Dev Containers para um ambiente de desenvolvimento consistente
 
 **Estrutura do Repositório:**
 - 21 diretórios numerados de aulas (00-21) contendo READMEs, exemplos de código e tarefas
@@ -74,16 +75,16 @@ O repositório inclui uma configuração `.devcontainer` para GitHub Codespaces 
 
 Todas as aulas que requerem acesso à API usam variáveis de ambiente definidas no `.env`:
 
-- `OPENAI_API_KEY` - Para OpenAI API
-- `AZURE_OPENAI_API_KEY` - Para Azure OpenAI no Microsoft Foundry (Azure OpenAI Service agora faz parte do Microsoft Foundry: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - URL do endpoint Azure OpenAI (endpoint do recurso Foundry)
-- `AZURE_OPENAI_DEPLOYMENT` - Nome do deployment do modelo de chat completion (padrão do curso: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Nome do deployment do modelo de embeddings (padrão do curso: `text-embedding-3-small`)
+- `OPENAI_API_KEY` - Para a API OpenAI
+- `AZURE_OPENAI_API_KEY` - Para Azure OpenAI no Microsoft Foundry (o Azure OpenAI Service agora faz parte do Microsoft Foundry: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - URL do endpoint do Azure OpenAI (endpoint do recurso do Foundry)
+- `AZURE_OPENAI_DEPLOYMENT` - Nome da implantação do modelo de conclusão de chat (padrão do curso: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Nome da implantação do modelo de embeddings (padrão do curso: `text-embedding-3-small`)
 - `AZURE_OPENAI_API_VERSION` - Versão da API (padrão: `2024-10-21`)
-- `HUGGING_FACE_API_KEY` - Para modelos Hugging Face
-- `AZURE_INFERENCE_ENDPOINT` - Endpoint dos Microsoft Foundry Models (catálogo de modelos multi-provedor)
-- `AZURE_INFERENCE_CREDENTIAL` - Chave API Microsoft Foundry Models (substitui o `GITHUB_TOKEN` que será descontinuado)
-- `AZURE_INFERENCE_CHAT_MODEL` - Modelo sem capacidades de raciocínio (ex: `Llama-3.3-70B-Instruct`) usado nos exemplos de `temperature`, pois modelos de raciocínio não suportam controle de amostragem
+- `HUGGING_FACE_API_KEY` - Para modelos do Hugging Face
+- `AZURE_INFERENCE_ENDPOINT` - URL base do recurso do Microsoft Foundry (por exemplo, `https://<resource-name>.services.ai.azure.com`, sem o sufixo `/models`) para o catálogo de modelos de vários provedores; os exemplos acrescentam `/openai/v1/` e usam o SDK `openai`
+- `AZURE_INFERENCE_CREDENTIAL` - Chave da API do Microsoft Foundry Models (substitui a `GITHUB_TOKEN` descontinuada)
+- `AZURE_INFERENCE_CHAT_MODEL` - Um modelo sem raciocínio (por exemplo, `Llama-3.3-70B-Instruct`) usado pelos exemplos de `temperature`, pois os modelos de raciocínio não oferecem suporte a controles de amostragem
 
 ### Convenções de Modelos (importante)
 
@@ -144,10 +145,10 @@ jupyter notebook
 ### TypeScript
 
 - Use o pacote `dotenv` para variáveis de ambiente
-- Configuração TypeScript em `tsconfig.json` para cada app
-- Use o pacote `openai` para Azure OpenAI (apontar cliente para endpoint `/openai/v1/` e chamar `client.responses.create`); use `@azure-rest/ai-inference` para Microsoft Foundry Models
+- Configuração do TypeScript em `tsconfig.json` para cada app
+- Use o pacote `openai` tanto para Azure OpenAI quanto para Microsoft Foundry Models (aponte o cliente para o endpoint `/openai/v1/`). Chame `client.responses.create` para modelos OpenAI, como `gpt-5-mini`; use `client.chat.completions.create` para modelos que não são da OpenAI (por exemplo, Llama, Mistral) e para as demonstrações `temperature`
 - Use `nodemon` para desenvolvimento com recarregamento automático
-- Compile antes de rodar: `npm run build` e logo após `npm start`
+- Compile antes de executar: `npm run build` e então `npm start`
 
 ### Convenções Gerais
 

@@ -1,126 +1,146 @@
 # Contribuir
 
-Este projeto aceita contribuições e sugestões. A maioria das contribuições exige que concorde com um Acordo de Licença de Contribuidor (CLA) declarando que tem o direito, e efetivamente concede, os direitos para usarmos a sua contribuição. Para mais detalhes, visite <https://cla.microsoft.com>.
+Este projeto acolhe contribuições e sugestões. A maioria das contribuições exige que
+concorde com um Acordo de Licença de Contribuidor (CLA), declarando que tem o direito de
+nos conceder, e que efetivamente nos concede, os direitos de utilização da sua contribuição. Para mais informações, visite
+<https://cla.microsoft.com>.
 
-> Importante: ao traduzir texto neste repositório, por favor, assegure-se de não usar tradução automática. Iremos verificar as traduções através da comunidade, por isso só se voluntarie para traduções em línguas que domine.
+> Importante: ao traduzir texto neste repositório, certifique-se de que não utiliza tradução automática. Verificaremos as traduções através da comunidade, por isso, voluntarie-se apenas para traduções em idiomas que domine.
 
-Quando submeter um pull request, um bot CLA irá automaticamente determinar se precisa de fornecer um CLA e irá decorar o PR adequadamente (por exemplo, etiqueta, comentário). Basta seguir as instruções fornecidas pelo bot. Só precisará de fazer isto uma vez em todos os repositórios que usam o nosso CLA.
+Quando submeter um pedido de pull, um CLA-bot determinará automaticamente se precisa
+de fornecer um CLA e identificará o PR em conformidade (por exemplo, com uma etiqueta ou um comentário). Basta seguir as
+instruções fornecidas pelo bot. Só terá de o fazer uma vez em todos os repositórios que utilizem o nosso CLA.
 
 ## Código de Conduta
 
-Este projeto adotou o [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).  
-Para mais informações, leia as [Perguntas Frequentes sobre o Código de Conduta](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) ou contacte [opencode@microsoft.com](mailto:opencode@microsoft.com) para quaisquer questões ou comentários adicionais.
+Este projeto adotou o [Código de Conduta de Código Aberto da Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
+Para mais informações, leia as [Perguntas frequentes sobre o Código de Conduta](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) ou contacte [opencode@microsoft.com](mailto:opencode@microsoft.com) se tiver outras dúvidas ou comentários.
 
-## Pergunta ou Problema?
+## Dúvidas ou problemas?
 
-Por favor, não abra issues no GitHub para questões gerais de suporte, pois a lista do GitHub deve ser usada para pedidos de funcionalidades e relatórios de bugs. Desta forma, podemos acompanhar mais facilmente problemas ou erros reais no código e manter a discussão geral separada do código propriamente dito.
+Não abra problemas no GitHub para questões gerais de suporte, uma vez que a lista do GitHub deve ser utilizada para pedidos de funcionalidades e relatórios de erros. Assim, podemos acompanhar mais facilmente os problemas ou erros efetivos no código e manter a discussão geral separada do código propriamente dito.
 
-## Erros, Problemas, Bugs e contribuições
+## Erros tipográficos, problemas, erros e contribuições
 
-Sempre que submeter alterações ao repositório Generative AI for Beginners, por favor siga estas recomendações.
+Sempre que submeter alterações ao repositório Generative AI for Beginners, siga estas recomendações.
 
-* Faça sempre um fork do repositório para a sua própria conta antes de fazer as suas modificações  
-* Não combine várias alterações num único pull request. Por exemplo, submeta correções de bugs e atualizações de documentação em PRs separados  
-* Se o seu pull request apresentar conflitos de merge, certifique-se de atualizar o seu main local para ser um espelho do que está no repositório principal antes de fazer as suas modificações  
-* Se estiver a submeter uma tradução, por favor crie um único PR para todos os ficheiros traduzidos, pois não aceitamos traduções parciais do conteúdo  
-* Se estiver a submeter uma correção de erro tipográfico ou documentação, pode combinar modificações num único PR quando apropriado
+* Faça sempre uma bifurcação do repositório para a sua própria conta antes de fazer alterações
+* Não combine várias alterações num único pedido de pull. Por exemplo, submeta separadamente qualquer correção de erros e atualização da documentação através de PRs distintos
+* Se o seu pedido de pull apresentar conflitos de intercalação, certifique-se de que atualiza a sua cópia local de main para corresponder à do repositório principal antes de fazer alterações
+* Se estiver a submeter uma tradução, crie um PR para todos os ficheiros traduzidos, uma vez que não aceitamos traduções parciais do conteúdo
+* Se estiver a submeter uma correção de erros tipográficos ou da documentação, pode combinar as alterações num único PR, quando adequado
 
-## Orientações Gerais para escrita
+## Âmbito editorial e produtos de terceiros
 
-- Certifique-se de que todos os seus URLs estão entre colchetes seguidos de parênteses, sem espaços extra à volta ou dentro deles `[](../..)`.  
-- Certifique-se de que qualquer link relativo (ou seja, links para outros ficheiros e pastas no repositório) começa com `./` referindo-se a um ficheiro ou pasta na diretoria atual, ou `../` referindo-se a um ficheiro ou pasta numa diretoria superior.  
-- Certifique-se de que qualquer link relativo (ou seja, links para outros ficheiros e pastas no repositório) tem um ID de tracking (ou seja, `?` ou `&` seguido de `wt.mc_id=` ou `WT.mc_id=`) no final.  
-- Certifique-se de que qualquer URL dos seguintes domínios _github.com, microsoft.com, visualstudio.com, aka.ms, e azure.com_ tem um ID de tracking (ou seja, `?` ou `&` seguido de `wt.mc_id=` ou `WT.mc_id=`) no final.  
-- Certifique-se de que os seus links não contêm localizações específicas de país (ou seja, `/en-us/` ou `/en/`).  
-- Certifique-se de que todas as imagens estão guardadas na pasta `./images`.  
-- Certifique-se de que as imagens têm nomes descritivos usando caracteres em inglês, números e hífens no nome da imagem.
+Este currículo centra-se nas tecnologias da Microsoft e em normas abertas independentes de fornecedores. As contribuições devem ter um objetivo educativo claro e não devem ter como principal finalidade introduzir ou promover um produto comercial de terceiros, um serviço alojado, um encaminhador de modelos, um SDK, um servidor MCP ou outra oferta específica de um fornecedor.
 
-## Workflows do GitHub
+O software de código aberto e as dependências de terceiros podem ser mencionados quando forem necessários para explicar uma norma aberta ou um cenário de interoperabilidade, forem apresentados de forma neutra e não se centrarem num produto ou ponto de acesso alojado de um fornecedor. Se a contribuição que propõe incluir um produto ou serviço específico de um fornecedor, abra um problema e obtenha a aprovação dos responsáveis pela manutenção antes de submeter um pedido de pull.
 
-Quando submeter um pull request, quatro workflows diferentes serão acionados para validar as regras anteriores.  
-Basta seguir as instruções listadas aqui para passar as verificações dos workflows.
+Os contribuidores devem declarar qualquer emprego, propriedade, patrocínio ou outra afiliação relevante com um produto ou serviço mencionado na sua contribuição. Não inclua alegações não fundamentadas sobre preços, desempenho, segurança, privacidade ou comparações. Por predefinição, os exemplos executáveis não devem transmitir dados dos alunos nem realizar ações públicas através de um serviço externo de terceiros.
 
-- [Verificar Caminhos Relativos Quebrados](../..)  
-- [Verificar Se os Caminhos Têm Tracking](../..)  
-- [Verificar Se as URLs Têm Tracking](../..)  
-- [Verificar Se as URLs Não Têm Localização](../..)
+## Orientações gerais de redação
 
-### Verificar Caminhos Relativos Quebrados
+- Certifique-se de que todos os URLs estão entre parênteses retos, seguidos de parênteses, sem espaços adicionais à volta nem dentro deles `[]()`.
+- Certifique-se de que qualquer ligação relativa (ou seja, ligações para outros ficheiros e pastas do repositório) começa com um `./` que se refira a um ficheiro ou pasta localizado no diretório de trabalho atual, ou com um `../` que se refira a um ficheiro ou pasta localizado num diretório de trabalho superior.
+- Certifique-se de que qualquer ligação relativa (ou seja, ligações para outros ficheiros e pastas do repositório) tem um ID de acompanhamento (ou seja, `?` ou `&`, seguido de `wt.mc_id=` ou `WT.mc_id=`) no final.
+- Certifique-se de que qualquer URL dos seguintes domínios _github.com, microsoft.com, visualstudio.com, aka.ms e azure.com_ tem um ID de acompanhamento (ou seja, `?` ou `&`, seguido de `wt.mc_id=` ou `WT.mc_id=`) no final.
+- Certifique-se de que as suas ligações não incluem uma região específica de um país (ou seja, `/en-us/` ou `/en/`).
+- Certifique-se de que todas as imagens estão guardadas na pasta `./images`.
+- Certifique-se de que as imagens têm nomes descritivos, usando caracteres ingleses, números e hífenes no nome do ficheiro.
 
-Este workflow garante que qualquer caminho relativo nos seus ficheiros está a funcionar.  
-Este repositório é publicado no GitHub pages, por isso precisa de ter muito cuidado ao escrever os links que ligam tudo para não direcionar ninguém para o local errado.
+## Fluxos de trabalho do GitHub
 
-Para garantir que os seus links funcionam corretamente, use o VS Code para verificar isso.
+Para obter informações sobre a configuração da exportação para PDF e a manutenção das dependências TypeScript, consulte
+[Ferramentas do repositório](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-Por exemplo, quando passar o cursor sobre qualquer link nos seus ficheiros, será sugerido que siga o link pressionando **ctrl + clique**
+Quando submeter um pedido de pull, serão acionados quatro fluxos de trabalho diferentes para validar as regras anteriores.
+Basta seguir as instruções indicadas aqui para passar nas verificações dos fluxos de trabalho.
 
-![VS code follow links screenshot](../../translated_images/pt-PT/vscode-follow-link.85520ab6a1237adc.webp)
+- [Verificar caminhos relativos inválidos](#check-broken-relative-paths)
+- [Verificar se os caminhos têm acompanhamento](#check-paths-have-tracking)
+- [Verificar se os URLs têm acompanhamento](#check-urls-have-tracking)
+- [Verificar se os URLs não têm uma região](#check-urls-dont-have-locale)
 
-Se clicar num link e ele não funcionar localmente, certamente irá disparar o workflow e não funcionará no GitHub.
+### Verificar caminhos relativos inválidos
 
-Para corrigir este problema, tente escrever o link com a ajuda do VS Code.
+Este fluxo de trabalho garante que todos os caminhos relativos dos seus ficheiros funcionam.
+Este repositório está implementado no GitHub Pages, por isso tem de ter muito cuidado ao escrever as ligações que juntam tudo, para não direcionar ninguém para o local errado.
 
-Quando escrever `./` ou `../`, o VS Code irá sugerir opções disponíveis de acordo com o que escreveu.
+Para se certificar de que as suas ligações funcionam corretamente, basta verificá-las no VS Code.
 
-![VS code select relative path screenshot](../../translated_images/pt-PT/vscode-select-relative-path.3804eb73c3a9e5f2.webp)
+Por exemplo, ao passar o cursor sobre qualquer ligação nos seus ficheiros, será convidado a segui-la premindo **ctrl + clique**
 
-Siga o caminho clicando no ficheiro ou pasta desejada e terá a certeza de que o seu caminho não está quebrado.
+![Captura de ecrã do VS Code a seguir ligações](../../translated_images/pt-PT/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Captura de ecrã do aviso do VS Code para seguir uma ligação ao passar o cursor sobre ela.")
 
-Depois de adicionar o caminho relativo correto, guarde e envie as suas alterações; o workflow será acionado novamente para verificar as suas alterações.  
-Se passar a verificação, está pronto para continuar.
+Se clicar numa ligação e esta não funcionar localmente, o fluxo de trabalho será certamente acionado e a ligação também não funcionará no GitHub.
 
-### Verificar Se os Caminhos Têm Tracking
+Para resolver este problema, tente escrever a ligação com a ajuda do VS Code.
 
-Este workflow garante que qualquer caminho relativo tem tracking.  
-Este repositório é publicado no GitHub pages, por isso precisamos de rastrear o movimento entre os diferentes ficheiros e pastas.
+Quando escreve `./` ou `../`, o VS Code apresenta opções disponíveis para escolher, de acordo com o que escreveu.
 
-Para garantir que os seus caminhos relativos têm tracking, verifique se o texto `?wt.mc_id=` está no final do caminho.  
-Se estiver adicionado aos seus caminhos relativos, passará esta verificação.
+![Captura de ecrã do VS Code a selecionar um caminho relativo](../../translated_images/pt-PT/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Captura de ecrã do aviso do VS Code para selecionar um caminho relativo numa lista pop-up.")
 
-Caso contrário, poderá receber o seguinte erro.
+Siga o caminho clicando no ficheiro ou na pasta pretendidos para ter a certeza de que o caminho não está inválido.
 
-![GitHub check paths missing tracking comment screenshot](../../translated_images/pt-PT/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp)
+Depois de adicionar o caminho relativo correto, guardar e enviar as alterações, o fluxo de trabalho será novamente acionado para as verificar.
+Se passar na verificação, está tudo pronto.
 
-Para corrigir este problema, abra o caminho do ficheiro que o workflow indicou e adicione o ID de tracking no final dos caminhos relativos.
+### Verificar se os caminhos têm acompanhamento
 
-Depois de adicionar o ID de tracking, guarde e envie as suas alterações; o workflow será acionado novamente para verificar as suas alterações.  
-Se passar a verificação, está pronto para continuar.
+Este fluxo de trabalho garante que todos os caminhos relativos incluem acompanhamento.
+Este repositório está implementado no GitHub Pages, por isso precisamos de acompanhar a navegação entre os diferentes ficheiros e pastas.
 
-### Verificar Se as URLs Têm Tracking
-
-Este workflow garante que qualquer URL web tem tracking.  
-Este repositório está disponível para todos, por isso precisa de garantir o tracking para saber de onde vem o tráfego.
-
-Para garantir que as suas URLs têm tracking, verifique se o texto `?wt.mc_id=` está no final da URL.  
-Se estiver adicionado às suas URLs, passará esta verificação.
+Para se certificar de que os seus caminhos relativos incluem acompanhamento, basta verificar se o seguinte texto `?wt.mc_id=` está no final do caminho.
+Se for acrescentado aos seus caminhos relativos, passará nesta verificação.
 
 Caso contrário, poderá receber o seguinte erro.
 
-![GitHub check urls missing tracking comment screenshot](../../translated_images/pt-PT/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp)
+![Captura de ecrã de comentário do GitHub sobre acompanhamento em falta nos caminhos](../../translated_images/pt-PT/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Captura de ecrã de um comentário do GitHub que indica a falta de acompanhamento nos caminhos relativos")
 
-Para corrigir este problema, abra o caminho do ficheiro que o workflow indicou e adicione o ID de tracking no final das URLs.
+Para resolver este problema, tente abrir o caminho do ficheiro assinalado pelo fluxo de trabalho e adicionar o ID de acompanhamento ao final dos caminhos relativos.
 
-Depois de adicionar o ID de tracking, guarde e envie as suas alterações; o workflow será acionado novamente para verificar as suas alterações.  
-Se passar a verificação, está pronto para continuar.
+Depois de adicionar o ID de acompanhamento, guardar e enviar as alterações, o fluxo de trabalho será novamente acionado para as verificar.
+Se passar na verificação, está tudo pronto.
 
-### Verificar Se as URLs Não Têm Localização
+### Verificar se os URLs têm acompanhamento
 
-Este workflow garante que qualquer URL web não tem localização específica de país.  
-Este repositório está disponível para todos no mundo, por isso precisa de garantir que não inclui a localização do seu país nas URLs.
+Este fluxo de trabalho garante que todos os URLs da Web incluem acompanhamento.
+Este repositório está disponível para todos, por isso tem de se certificar de que acompanha os acessos para saber de onde vem o tráfego.
 
-Para garantir que as suas URLs não têm localização de país, verifique se o texto `/en-us/` ou `/en/` ou qualquer outra localização de idioma não está presente em qualquer parte da URL.  
-Se não estiver presente nas suas URLs, passará esta verificação.
+Para se certificar de que os seus URLs incluem acompanhamento, basta verificar se o seguinte texto `?wt.mc_id=` está no final do URL.
+Se for acrescentado aos seus URLs, passará nesta verificação.
 
 Caso contrário, poderá receber o seguinte erro.
 
-![GitHub check country locale comment screenshot](../../translated_images/pt-PT/github-check-country-locale-comment.2f4fe93228161dee.webp)
+![Captura de ecrã de comentário do GitHub sobre acompanhamento em falta nos URLs](../../translated_images/pt-PT/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Captura de ecrã de um comentário do GitHub que indica a falta de acompanhamento nos URLs")
 
-Para corrigir este problema, abra o caminho do ficheiro que o workflow indicou e remova a localização do país das URLs.
+Para resolver este problema, tente abrir o caminho do ficheiro assinalado pelo fluxo de trabalho e adicionar o ID de acompanhamento ao final dos URLs.
 
-Depois de remover a localização do país, guarde e envie as suas alterações; o workflow será acionado novamente para verificar as suas alterações.  
-Se passar a verificação, está pronto para continuar.
+Depois de adicionar o ID de acompanhamento, guardar e enviar as alterações, o fluxo de trabalho será novamente acionado para as verificar.
+Se passar na verificação, está tudo pronto.
 
-Parabéns! Entraremos em contacto consigo o mais breve possível com feedback sobre a sua contribuição.
+### Verificar se os URLs não têm uma região
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, por favor tenha em conta que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se a tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+Este fluxo de trabalho garante que nenhum URL da Web inclui uma região específica de um país.
+Este repositório está disponível para todos, em todo o mundo, por isso tem de se certificar de que não inclui a região do seu país nos URLs.
+
+Para se certificar de que os seus URLs não incluem uma região de um país, basta verificar se o seguinte texto `/en-us/` ou `/en/`, ou qualquer outra região linguística, aparece em qualquer parte do URL.
+Se não estiver presente nos seus URLs, passará nesta verificação.
+
+Caso contrário, poderá receber o seguinte erro.
+
+![Captura de ecrã de comentário do GitHub sobre uma região de país](../../translated_images/pt-PT/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Captura de ecrã de um comentário do GitHub que indica a inclusão de uma região de país nos URLs")
+
+Para resolver este problema, tente abrir o caminho do ficheiro assinalado pelo fluxo de trabalho e remover a região do país dos URLs.
+
+Depois de remover a região do país, guardar e enviar as alterações, o fluxo de trabalho será novamente acionado para as verificar.
+Se passar na verificação, está tudo pronto.
+
+Parabéns! Entraremos em contacto consigo assim que possível com comentários sobre a sua contribuição.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

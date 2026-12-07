@@ -1,203 +1,204 @@
-# Introdução aos Pequenos Modelos de Linguagem para IA Generativa para Iniciantes
-A IA generativa é um campo fascinante da inteligência artificial que se concentra na criação de sistemas capazes de gerar novo conteúdo. Este conteúdo pode variar desde texto e imagens até música e até ambientes virtuais completos. Uma das aplicações mais empolgantes da IA generativa está no domínio dos modelos de linguagem.
+# Introdução aos Pequenos Modelos de Linguagem para IA Generativa para Principiantes
+A IA generativa é um campo fascinante da inteligência artificial que se centra na criação de sistemas capazes de gerar conteúdo novo. Esse conteúdo pode ir desde texto e imagens a música e até ambientes virtuais completos. Uma das aplicações mais entusiasmantes da IA generativa é no domínio dos modelos de linguagem.
 
-## O que São Pequenos Modelos de Linguagem?
+## O que são pequenos modelos de linguagem?
 
-Um Pequeno Modelo de Linguagem (SLM) representa uma variante reduzida de um grande modelo de linguagem (LLM), aproveitando muitos dos princípios arquitetónicos e técnicas dos LLMs, ao mesmo tempo que apresenta uma pegada computacional significativamente reduzida. 
+Um pequeno modelo de linguagem (SLM) representa uma variante reduzida de um grande modelo de linguagem (LLM), aproveitando muitos dos princípios arquitetónicos e técnicas dos LLM, embora apresente uma pegada computacional significativamente menor. 
 
-Os SLMs são um subconjunto de modelos de linguagem projetados para gerar texto semelhante ao humano. Ao contrário dos seus equivalentes maiores, como o GPT-4, os SLMs são mais compactos e eficientes, tornando-os ideais para aplicações onde os recursos computacionais são limitados. Apesar do seu tamanho menor, podem ainda realizar uma variedade de tarefas. Tipicamente, os SLMs são construídos através da compressão ou destilação de LLMs, com o objetivo de reter uma parte substancial da funcionalidade original e das capacidades linguísticas do modelo. Esta redução no tamanho do modelo diminui a complexidade geral, tornando os SLMs mais eficientes tanto em termos de uso da memória como dos requisitos computacionais. Apesar destas otimizações, os SLMs podem ainda desempenhar uma ampla gama de tarefas de processamento de linguagem natural (NLP):
+Os SLM são um subconjunto de modelos de linguagem concebidos para gerar texto semelhante ao humano. Ao contrário dos seus congéneres de maior dimensão, como o GPT-4, os SLM são mais compactos e eficientes, o que os torna ideais para aplicações em que os recursos computacionais são limitados. Apesar do seu tamanho mais reduzido, conseguem realizar diversas tarefas. Normalmente, os SLM são criados através da compressão ou destilação de LLM, com o objetivo de conservar uma parte substancial da funcionalidade e das capacidades linguísticas do modelo original. Esta redução do tamanho do modelo diminui a complexidade global, tornando os SLM mais eficientes tanto em termos de utilização de memória como de requisitos computacionais. Apesar destas otimizações, os SLM continuam a conseguir realizar uma vasta gama de tarefas de processamento de linguagem natural (PLN):
 
-- Geração de Texto: Criar frases ou parágrafos coerentes e contextualmente relevantes.
-- Completação de Texto: Prever e completar frases com base num prompt dado.
-- Tradução: Converter texto de uma língua para outra.
-- Resumo: Condensar textos longos em resumos mais curtos e digestivos.
+- Geração de texto: Criar frases ou parágrafos coerentes e contextualmente relevantes.
+- Conclusão de texto: Prever e completar frases com base num prompt fornecido.
+- Tradução: Converter texto de um idioma para outro.
+- Resumo: Condensar textos longos em resumos mais curtos e fáceis de assimilar.
 
-Embora com alguns compromissos em desempenho ou profundidade de entendimento em comparação com os seus equivalentes maiores.
+Ainda que com algumas cedências ao nível do desempenho ou da profundidade de compreensão, em comparação com os seus congéneres de maior dimensão. 
 
-## Como Funcionam os Pequenos Modelos de Linguagem?
-Os SLMs são treinados numa vasta quantidade de dados textuais. Durante o treino, aprendem os padrões e estruturas da linguagem, permitindo-lhes gerar texto que seja gramaticalmente correto e contextualmente apropriado. O processo de treino envolve:
+## Como funcionam os pequenos modelos de linguagem?
+Os SLM são treinados com enormes quantidades de dados de texto. Durante o treino, aprendem os padrões e as estruturas da linguagem, o que lhes permite gerar texto gramaticalmente correto e contextualmente adequado. O processo de treino envolve:
 
-- Coleta de Dados: Recolher grandes conjuntos de dados textuais de várias fontes.
-- Pré-processamento: Limpar e organizar os dados para torná-los adequados ao treino.
-- Treino: Usar algoritmos de aprendizagem automática para ensinar o modelo a compreender e gerar texto.
-- Ajuste Fino: Ajustar o modelo para melhorar o desempenho em tarefas específicas.
+- Recolha de dados: Reunir grandes conjuntos de dados de texto provenientes de várias fontes.
+- Pré-processamento: Limpar e organizar os dados para os tornar adequados ao treino.
+- Treino: Utilizar algoritmos de aprendizagem automática para ensinar o modelo a compreender e gerar texto.
+- Ajuste fino: Ajustar o modelo para melhorar o seu desempenho em tarefas específicas.
 
-O desenvolvimento dos SLMs alinha-se com a crescente necessidade de modelos que possam ser implementados em ambientes com recursos limitados, como dispositivos móveis ou plataformas de computação na borda, onde os LLMs de grande escala podem ser impraticáveis devido à sua elevada exigência de recursos. Ao focar-se na eficiência, os SLMs equilibram desempenho com acessibilidade, permitindo uma aplicação mais ampla em diversos domínios.
+O desenvolvimento dos SLM está alinhado com a crescente necessidade de modelos que possam ser implementados em ambientes com recursos limitados, como dispositivos móveis ou plataformas de computação periférica, onde os LLM de escala completa podem ser impraticáveis devido às suas elevadas exigências de recursos. Ao dar prioridade à eficiência, os SLM equilibram o desempenho com a acessibilidade, permitindo uma aplicação mais ampla em vários domínios.
 
-![slm](../../../translated_images/pt-PT/slm.4058842744d0444a.webp)
+![slm](../../../translated_images/pt-PT/slm.4058842744d0444a.webp?WT.mc_id=academic-105485-koreyst)
 
-## Objetivos de Aprendizagem
+## Objetivos de aprendizagem
 
-Nesta lição, esperamos introduzir o conhecimento sobre SLM e combiná-lo com o Microsoft Phi-3 para aprender diferentes cenários em conteúdo textual, visão e MoE.
+Nesta lição, esperamos apresentar os conhecimentos sobre SLM e combiná-los com o Microsoft Phi-3 para explorar diferentes cenários relacionados com conteúdo textual, visão e MoE.
 
-No final desta lição, deverá ser capaz de responder às seguintes perguntas:
+No final desta lição, deverá conseguir responder às seguintes perguntas:
 
 - O que é um SLM?
-- Qual a diferença entre SLM e LLM?
+- Qual é a diferença entre SLM e LLM?
 - O que é a família Microsoft Phi-3/3.5?
-- Como executar inferência com a família Microsoft Phi-3/3.5?
+- Como executar inferências com a família Microsoft Phi-3/3.5?
 
-Pronto? Vamos começar.
+Preparado? Vamos começar.
 
-## As Diferenças entre Grandes Modelos de Linguagem (LLMs) e Pequenos Modelos de Linguagem (SLMs)
+## As diferenças entre grandes modelos de linguagem (LLM) e pequenos modelos de linguagem (SLM)
 
-Tanto os LLMs como os SLMs são construídos sobre princípios fundamentais da aprendizagem automática probabilística, seguindo abordagens semelhantes no seu design arquitetónico, metodologias de treino, processos de geração de dados e técnicas de avaliação de modelos. No entanto, vários fatores chave diferenciam estes dois tipos de modelos.
+Tanto os LLM como os SLM assentam em princípios fundamentais da aprendizagem automática probabilística, seguindo abordagens semelhantes na conceção arquitetónica, nas metodologias de treino, nos processos de geração de dados e nas técnicas de avaliação de modelos. No entanto, vários fatores essenciais distinguem estes dois tipos de modelos.
 
-## Aplicações dos Pequenos Modelos de Linguagem
+## Aplicações dos pequenos modelos de linguagem
 
-Os SLMs têm uma vasta gama de aplicações, incluindo:
+Os SLM têm uma vasta gama de aplicações, incluindo:
 
-- Chatbots: Fornecimento de suporte ao cliente e interação com utilizadores de forma conversacional.
-- Criação de Conteúdo: Ajudar escritores a gerar ideias ou mesmo redigir artigos completos.
-- Educação: Ajudar estudantes em trabalhos escritos ou na aprendizagem de novas línguas.
-- Acessibilidade: Criar ferramentas para pessoas com deficiência, como sistemas de texto para voz.
+- Chatbots: Prestar apoio ao cliente e interagir com os utilizadores de forma conversacional.
+- Criação de conteúdo: Ajudar os escritores a gerar ideias ou até a redigir artigos completos.
+- Educação: Ajudar os alunos em trabalhos de escrita ou na aprendizagem de novos idiomas.
+- Acessibilidade: Criar ferramentas para pessoas com deficiência, como sistemas de conversão de texto em voz.
 
 **Tamanho**
   
-Uma distinção principal entre LLMs e SLMs reside na escala dos modelos. Os LLMs, como o ChatGPT (GPT-4), podem conter aproximadamente 1.76 triliões de parâmetros, enquanto os SLMs open-source como o Mistral 7B são projetados com significativamente menos parâmetros — aproximadamente 7 mil milhões. Esta disparidade deve-se principalmente às diferenças na arquitetura do modelo e nos processos de treino. Por exemplo, o ChatGPT emprega um mecanismo de autoatenção dentro de um framework encoder-decoder, enquanto o Mistral 7B usa atenção em janela deslizante, o que permite um treino mais eficiente num modelo apenas decoder. Esta variação arquitetónica tem implicações profundas na complexidade e desempenho destes modelos.
+Uma diferença fundamental entre os LLM e os SLM reside na escala dos modelos. Os LLM, como o ChatGPT (GPT-4), podem incluir cerca de 1,76 biliões de parâmetros, enquanto os SLM de código aberto, como o Mistral 7B, são concebidos com significativamente menos parâmetros — cerca de 7 mil milhões. Esta disparidade deve-se sobretudo às diferenças na arquitetura dos modelos e nos processos de treino. Por exemplo, o ChatGPT utiliza um mecanismo de autoatenção numa estrutura codificador-descodificador, enquanto o Mistral 7B usa atenção de janela deslizante, o que permite um treino mais eficiente num modelo apenas com descodificador. Esta diferença arquitetónica tem implicações profundas na complexidade e no desempenho destes modelos.
 
 **Compreensão**
 
-Os SLMs são tipicamente otimizados para desempenho em domínios específicos, tornando-os altamente especializados mas potencialmente limitados na sua capacidade de proporcionar uma compreensão contextual ampla em múltiplos campos de conhecimento. Em contraste, os LLMs procuram simular uma inteligência semelhante à humana de forma mais abrangente. Treinados em conjuntos de dados vastos e diversificados, os LLMs são concebidos para ter bom desempenho em vários domínios, oferecendo maior versatilidade e adaptabilidade. Consequentemente, os LLMs são mais adequados para uma ampla gama de tarefas downstream, como processamento de linguagem natural e programação.
+Os SLM são normalmente otimizados para obterem um bom desempenho em domínios específicos, o que os torna altamente especializados, mas potencialmente limitados na sua capacidade de proporcionar uma compreensão contextual abrangente em vários campos do conhecimento. Em contrapartida, os LLM procuram simular a inteligência humana de forma mais abrangente. Treinados com conjuntos de dados vastos e diversificados, os LLM são concebidos para terem um bom desempenho em vários domínios, oferecendo maior versatilidade e adaptabilidade. Consequentemente, os LLM são mais adequados a uma gama mais vasta de tarefas subsequentes, como o processamento de linguagem natural e a programação.
 
 **Computação**
 
-O treino e a implementação dos LLMs são processos intensivos em recursos, frequentemente a exigir infraestruturas computacionais significativas, incluindo clusters de GPUs de grande escala. Por exemplo, treinar um modelo como o ChatGPT do zero pode necessitar de milhares de GPUs ao longo de períodos prolongados. Em contraste, os SLMs, com os seus números menores de parâmetros, são mais acessíveis em termos de recursos computacionais. Modelos como o Mistral 7B podem ser treinados e executados em máquinas locais equipadas com GPUs moderadas, embora o treino ainda demande várias horas em múltiplas GPUs.
+O treino e a implementação de LLM são processos que consomem muitos recursos e exigem frequentemente uma infraestrutura computacional significativa, incluindo grandes clusters de GPU. Por exemplo, treinar um modelo como o ChatGPT de raiz pode exigir milhares de GPU durante longos períodos. Em contrapartida, os SLM, devido ao menor número de parâmetros, são mais acessíveis em termos de recursos computacionais. Modelos como o Mistral 7B podem ser treinados e executados em computadores locais com capacidades de GPU moderadas, embora o treino continue a exigir várias horas e múltiplas GPU.
 
-**Viés**
+**Enviesamento**
 
-O viés é uma questão conhecida nos LLMs, principalmente devido à natureza dos dados de treino. Estes modelos frequentemente dependem de dados brutos e disponíveis abertamente na internet, que podem sub-representar ou deturpar certos grupos, introduzir rotulagem errada ou refletir vieses linguísticos influenciados por dialetos, variações geográficas e regras gramaticais. Adicionalmente, a complexidade das arquiteturas dos LLMs pode inadvertidamente exacerbar o viés, o qual pode passar despercebido sem um ajuste fino cuidadoso. Por outro lado, os SLMs, sendo treinados em conjuntos de dados mais restritos e específicos a domínios, são inerentemente menos suscetíveis a esses vieses, embora não sejam imunes aos mesmos.
+O enviesamento é um problema conhecido nos LLM, sobretudo devido à natureza dos dados de treino. Estes modelos recorrem frequentemente a dados brutos e disponíveis publicamente na Internet, que podem representar insuficientemente ou deturpar determinados grupos, introduzir rotulagem incorreta ou refletir enviesamentos linguísticos influenciados por dialetos, variações geográficas e regras gramaticais. Além disso, a complexidade das arquiteturas dos LLM pode, inadvertidamente, agravar o enviesamento, que poderá passar despercebido sem um ajuste fino cuidadoso. Por outro lado, como são treinados com conjuntos de dados mais restritos e específicos de cada domínio, os SLM são inerentemente menos suscetíveis a estes enviesamentos, embora não sejam imunes a eles.
 
 **Inferência**
 
-O tamanho reduzido dos SLMs oferece uma vantagem significativa em termos de velocidade de inferência, permitindo-lhes gerar resultados eficientemente em hardware local sem necessidade de processamento paralelo extenso. Em contraste, os LLMs, devido ao seu tamanho e complexidade, frequentemente requerem recursos computacionais paralelos substanciais para atingir tempos de inferência aceitáveis. A presença de múltiplos utilizadores concorrentes também retarda os tempos de resposta dos LLMs, especialmente quando implementados em larga escala.
+O tamanho reduzido dos SLM confere-lhes uma vantagem significativa em termos de velocidade de inferência, permitindo-lhes gerar resultados de forma eficiente em hardware local, sem necessidade de processamento paralelo extensivo. Em contrapartida, devido ao seu tamanho e complexidade, os LLM exigem frequentemente recursos computacionais paralelos substanciais para alcançar tempos de inferência aceitáveis. A presença de vários utilizadores em simultâneo abranda ainda mais os tempos de resposta dos LLM, especialmente quando são implementados em grande escala.
 
-Em resumo, embora tanto os LLMs como os SLMs partilhem uma base fundamental em aprendizagem automática, diferem significativamente em termos de tamanho do modelo, requisitos de recursos, compreensão contextual, suscetibilidade ao viés e velocidade de inferência. Estas distinções refletem a sua adequação respeitante para diferentes casos de uso, sendo os LLMs mais versáteis mas exigentes em recursos, e os SLMs oferecendo maior eficiência específica a domínios com menores exigências computacionais.
+Em suma, embora tanto os LLM como os SLM partilhem uma base comum na aprendizagem automática, diferem significativamente no tamanho do modelo, nos requisitos de recursos, na compreensão contextual, na suscetibilidade ao enviesamento e na velocidade de inferência. Estas diferenças refletem a adequação de cada tipo de modelo a diferentes casos de utilização: os LLM são mais versáteis, mas exigem muitos recursos, enquanto os SLM oferecem maior eficiência em domínios específicos e menores exigências computacionais.
 
-***Nota: Nesta lição, iremos introduzir o SLM usando o Microsoft Phi-3 / 3.5 como exemplo.***
+***Nota: Nesta lição, apresentaremos os SLM utilizando o Microsoft Phi-3 / 3.5 como exemplo.***
 
-## Introdução à Família Phi-3 / Phi-3.5
+## Apresentação da família Phi-3 / Phi-3.5
 
-A família Phi-3 / 3.5 foca-se principalmente em cenários de aplicação de texto, visão e agente (MoE):
+A família Phi-3 / 3.5 destina-se principalmente a cenários de aplicação de texto, visão e agentes (MoE):
 
 ### Phi-3 / 3.5 Instruct
 
-Principalmente para geração de texto, completamento de chat e extração de informação de conteúdo, entre outros.
+Principalmente para geração de texto, conclusão de conversas e extração de informações de conteúdo, entre outras tarefas.
 
 **Phi-3-mini**
 
-O modelo de linguagem de 3.8B está disponível no Microsoft Foundry, Hugging Face e Ollama. Os modelos Phi-3 superam significativamente os modelos de linguagem de igual e maior tamanho em benchmarks chave (ver números dos benchmarks abaixo, números maiores são melhores). O Phi-3-mini supera modelos com o dobro do seu tamanho, enquanto o Phi-3-small e Phi-3-medium superam modelos maiores, incluindo o GPT-3.5.
+O modelo de linguagem de 3.8B está disponível no Microsoft Foundry, no Hugging Face e no Ollama. Os modelos Phi-3 superam significativamente modelos de linguagem de igual dimensão e de maior dimensão em benchmarks importantes (consulte os valores dos benchmarks abaixo; valores mais elevados são melhores). O Phi-3-mini supera modelos com o dobro do seu tamanho, enquanto o Phi-3-small e o Phi-3-medium superam modelos de maior dimensão, incluindo o GPT-3.5.
 
 **Phi-3-small e medium**
 
-Com apenas 7B parâmetros, o Phi-3-small supera o GPT-3.5T numa variedade de benchmarks de linguagem, raciocínio, codificação e matemática.
+Com apenas 7B parâmetros, o Phi-3-small supera o GPT-3.5T em vários benchmarks de linguagem, raciocínio, programação e matemática.
 
-O Phi-3-medium com 14B parâmetros continua esta tendência e supera o Gemini 1.0 Pro.
+O Phi-3-medium, com 14B parâmetros, mantém esta tendência e supera o Gemini 1.0 Pro.
 
 **Phi-3.5-mini**
 
-Podemos considerá-lo uma atualização do Phi-3-mini. Embora os parâmetros permaneçam inalterados, melhora a capacidade de suportar múltiplas línguas (suporta mais de 20 línguas: Árabe, Chinês, Checo, Dinamarquês, Holandês, Inglês, Finlandês, Francês, Alemão, Hebraico, Húngaro, Italiano, Japonês, Coreano, Norueguês, Polaco, Português, Russo, Espanhol, Sueco, Tailandês, Turco, Ucraniano) e adiciona suporte mais forte para contextos longos.
+Podemos considerá-lo uma versão melhorada do Phi-3-mini. Embora o número de parâmetros se mantenha inalterado, melhora o suporte a vários idiomas (suporta mais de 20 idiomas: árabe, chinês, checo, dinamarquês, neerlandês, inglês, finlandês, francês, alemão, hebraico, húngaro, italiano, japonês, coreano, norueguês, polaco, português, russo, espanhol, sueco, tailandês, turco e ucraniano) ​​e acrescenta um suporte mais robusto a contextos longos.
 
-O Phi-3.5-mini com 3.8B parâmetros supera modelos de linguagem do mesmo tamanho e está ao nível de modelos com o dobro do seu tamanho.
+O Phi-3.5-mini, com 3.8B parâmetros, supera modelos de linguagem do mesmo tamanho e tem um desempenho comparável ao de modelos com o dobro do seu tamanho.
 
 ### Phi-3 / 3.5 Vision
 
-Podemos pensar no modelo Instruct do Phi-3/3.5 como a capacidade do Phi para compreender, e a Visão é o que dá ao Phi olhos para entender o mundo.
+Podemos considerar o modelo Instruct do Phi-3/3.5 como a capacidade de compreensão do Phi, e o Vision como aquilo que dá olhos ao Phi para compreender o mundo.
 
 
 **Phi-3-Vision**
 
-O Phi-3-vision, com apenas 4.2B parâmetros, continua esta tendência e supera modelos maiores como Claude-3 Haiku e Gemini 1.0 Pro V em tarefas gerais de raciocínio visual, OCR e compreensão de tabelas e diagramas.
+O Phi-3-vision, com apenas 4.2B parâmetros, mantém esta tendência e supera modelos de maior dimensão, como o Claude-3 Haiku e o Gemini 1.0 Pro V, em tarefas gerais de raciocínio visual, OCR e compreensão de tabelas e diagramas.
 
 
 **Phi-3.5-Vision**
 
-O Phi-3.5-Vision é também uma atualização do Phi-3-Vision, adicionando suporte para múltiplas imagens. Pode ser visto como uma melhoria em visão, onde não só pode ver imagens, mas também vídeos.
+O Phi-3.5-Vision também é uma versão melhorada do Phi-3-Vision, acrescentando suporte para várias imagens. Pode considerá-lo uma melhoria da visão: não só consegue ver imagens, como também vídeos.
 
-O Phi-3.5-vision supera modelos maiores como Claude-3.5 Sonnet e Gemini 1.5 Flash em tarefas de OCR, compreensão de tabelas e gráficos, estando igualado em tarefas gerais de raciocínio visual. Suporta entrada multi-frame, ou seja, raciocina sobre múltiplas imagens de entrada.
+O Phi-3.5-vision supera modelos de maior dimensão, como o Claude-3.5 Sonnet e o Gemini 1.5 Flash, em tarefas de OCR e de compreensão de tabelas e gráficos, e tem um desempenho comparável em tarefas gerais de raciocínio sobre conhecimento visual. Suporta entradas de vários fotogramas, isto é, permite realizar raciocínios com várias imagens de entrada
 
 
 ### Phi-3.5-MoE
 
-***Mistura de Peritos (MoE)*** permite que os modelos sejam pré-treinados com muito menos cálculo, o que significa que pode escalar dramaticamente o tamanho do modelo ou do conjunto de dados com o mesmo orçamento computacional que um modelo denso. Em particular, um modelo MoE deve atingir a mesma qualidade que o seu equivalente denso muito mais rapidamente durante o pré-treinamento.
+***A mistura de especialistas (MoE)*** permite pré-treinar modelos com muito menos recursos computacionais, o que significa que pode aumentar significativamente a escala do modelo ou do conjunto de dados com o mesmo orçamento computacional de um modelo denso. Em particular, um modelo MoE deverá alcançar a mesma qualidade que o seu equivalente denso muito mais rapidamente durante o pré-treino.
 
-O Phi-3.5-MoE compreende 16 módulos especialistas de 3.8B. O Phi-3.5-MoE com apenas 6.6B parâmetros ativos alcança um nível semelhante de raciocínio, compreensão de linguagem e matemática como modelos muito maiores.
+O Phi-3.5-MoE é composto por 16 módulos especialistas de 3.8B. Com apenas 6.6B parâmetros ativos, o Phi-3.5-MoE alcança um nível semelhante de raciocínio, compreensão da linguagem e matemática ao de modelos muito maiores
 
-Podemos usar o modelo da família Phi-3/3.5 em diferentes cenários. Ao contrário dos LLM, pode implementar o Phi-3/3.5-mini ou Phi-3/3.5-Vision em dispositivos edge.
+Podemos utilizar modelos da família Phi-3/3.5 em diferentes cenários. Ao contrário dos LLM, é possível implementar o Phi-3/3.5-mini ou o Phi-3/3.5-Vision em dispositivos periféricos.
 
 
-## Como usar os modelos da família Phi-3/3.5
+## Como utilizar os modelos da família Phi-3/3.5
 
-Esperamos usar o Phi-3/3.5 em diferentes cenários. Seguidamente, iremos usar o Phi-3/3.5 dependendo do cenário.
+Esperamos utilizar o Phi-3/3.5 em diferentes cenários. A seguir, utilizaremos o Phi-3/3.5 com base em diferentes cenários.
 
-![phi3](../../../translated_images/pt-PT/phi3.655208c3186ae381.webp)
+![phi3](../../../translated_images/pt-PT/phi3.655208c3186ae381.webp?WT.mc_id=academic-105485-koreyst)
 
-### Inferência via APIs Cloud
+### Inferência através de APIs na nuvem
 
-**Modelos Microsoft Foundry**
+**Modelos do Microsoft Foundry**
 
-> **Nota:** O GitHub Models será descontinuado no final de julho de 2026. [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) é o substituto direto.
+> **Nota:** O GitHub Models foi descontinuado no final de julho de 2026. [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) é a substituição direta.
 
-O Microsoft Foundry Models é a forma mais direta. Pode aceder rapidamente ao modelo Phi-3/3.5-Instruct através do catálogo de modelos Foundry. Combinado com o SDK Azure AI Inference / OpenAI SDK, pode aceder à API por código para realizar chamadas ao Phi-3/3.5-Instruct. Também pode testar diferentes efeitos através do Playground.
+> **Nota:** Toda a família Phi-3/3.5 (variantes Instruct, Vision e MoE) foi retirada do catálogo do Microsoft Foundry Models em 2025-08-30. Utilize `Phi-4` (Instruct) ou `Phi-4-mini-instruct` em alternativa — os exemplos Phi-3/3.5 abaixo continuam a funcionar através do Hugging Face, Ollama, ONNX Runtime e NVIDIA NIM.
 
-- Demonstração: Comparação dos efeitos do Phi-3-mini e Phi-3.5-mini em cenários em chinês
+O Microsoft Foundry Models disponibiliza agora os sucessores Phi-4. Utilize `Phi-4` ou `Phi-4-mini-instruct` em vez dos modelos Phi-3/3.5 descontinuados ao seguir os exemplos de API na nuvem.
 
-![phi3](../../../translated_images/pt-PT/gh1.126c6139713b622b.webp)
+- Demonstração: Comparação dos resultados do Phi-3-mini e do Phi-3.5-mini em cenários em chinês
 
-![phi35](../../../translated_images/pt-PT/gh2.07d7985af66f178d.webp)
+![phi3](../../../translated_images/pt-PT/gh1.126c6139713b622b.webp?WT.mc_id=academic-105485-koreyst)
+
+![phi35](../../../translated_images/pt-PT/gh2.07d7985af66f178d.webp?WT.mc_id=academic-105485-koreyst)
 
 
 **Microsoft Foundry**
 
-Ou se quiser usar os modelos de visão e MoE, pode utilizar o Microsoft Foundry para completar a chamada. Se estiver interessado, pode ler o Phi-3 Cookbook para aprender a chamar Phi-3/3.5 Instruct, Vision, MoE através do Microsoft Foundry [Clique neste link](https://github.com/microsoft/Phi-3CookBook/blob/main/md/02.QuickStart/AzureAIStudio_QuickStart.md?WT.mc_id=academic-105485-koreyst)
+Se pretender utilizar modelos de visão (multimodais) na nuvem, utilize o `Phi-4-multimodal-instruct` atualmente disponível através do Microsoft Foundry, em vez dos modelos Phi-3/3.5 Vision descontinuados; para tarefas de texto, utilize `Phi-4` ou `Phi-4-mini-instruct`. O modelo Phi-3.5 MoE foi descontinuado no Microsoft Foundry, por isso utilize as outras opções descritas nesta lição (por exemplo, Hugging Face) se quiser experimentá-lo. Se estiver interessado, pode ler o Phi Cookbook para saber como chamar modelos Phi através do Microsoft Foundry [Clique nesta ligação](https://github.com/microsoft/PhiCookBook/blob/main/md/02.QuickStart/AzureAIFoundry_QuickStart.md?WT.mc_id=academic-105485-koreyst)
 
 
 **NVIDIA NIM**
 
-Para além do catálogo de modelos Microsoft Foundry baseado na cloud, pode também usar o [NVIDIA NIM](https://developer.nvidia.com/nim?WT.mc_id=academic-105485-koreyst) para realizar chamadas relacionadas. Pode visitar o NVIDIA NIM para completar as chamadas API da família Phi-3/3.5. O NVIDIA NIM (NVIDIA Inference Microservices) é um conjunto de microserviços de inferência acelerada projetados para ajudar os desenvolvedores a implementar modelos de IA eficientemente em vários ambientes, incluindo clouds, data centers e estações de trabalho.
+Além do catálogo de modelos do Microsoft Foundry Models baseado na nuvem, também pode utilizar [NVIDIA NIM](https://developer.nvidia.com/nim?WT.mc_id=academic-105485-koreyst) para efetuar chamadas relacionadas. Pode visitar o NVIDIA NIM para efetuar chamadas à API da família Phi-3/3.5. O NVIDIA NIM (NVIDIA Inference Microservices) é um conjunto de microsserviços de inferência acelerada concebido para ajudar os programadores a implementar modelos de IA de forma eficiente em vários ambientes, incluindo nuvens, centros de dados e estações de trabalho.
 
-Aqui estão algumas características-chave do NVIDIA NIM:
+Eis algumas das principais funcionalidades do NVIDIA NIM:
 
-- **Facilidade de Implementação:** O NIM permite a implementação de modelos de IA com um único comando, facilitando a integração em fluxos de trabalho existentes.
+- **Facilidade de implementação:** O NIM permite implementar modelos de IA com um único comando, tornando simples a sua integração nos fluxos de trabalho existentes.
+- **Desempenho otimizado:** Aproveita motores de inferência pré-otimizados da NVIDIA, como o TensorRT e o TensorRT-LLM, para garantir baixa latência e elevado débito.
+- **Escalabilidade:** O NIM suporta escalabilidade automática no Kubernetes, permitindo-lhe gerir eficazmente cargas de trabalho variáveis.
+- **Segurança e controlo:** As organizações podem manter o controlo sobre os seus dados e aplicações alojando os microsserviços NIM na sua própria infraestrutura gerida.
+- **APIs padrão:** O NIM disponibiliza APIs padrão da indústria, facilitando a criação e integração de aplicações de IA, como chatbots, assistentes de IA e muito mais.
 
-- **Desempenho Otimizado:** Aproveita os motores de inferência pré-otimizados da NVIDIA, como TensorRT e TensorRT-LLM, para garantir baixa latência e alto rendimento.
-- **Escalabilidade:** O NIM suporta auto-escalamento no Kubernetes, permitindo lidar eficazmente com cargas de trabalho variadas.
-- **Segurança e Controlo:** As organizações podem manter o controlo sobre os seus dados e aplicações ao alojar elas próprias os microserviços NIM na sua infraestrutura gerida.
-- **APIs padrão:** O NIM fornece APIs padrão da indústria, facilitando a criação e integração de aplicações de IA como chatbots, assistentes de IA, e mais.
+O NIM faz parte do NVIDIA AI Enterprise, que visa simplificar a implementação e operacionalização de modelos de IA, garantindo que são executados de forma eficiente em GPUs NVIDIA.
 
-O NIM faz parte do NVIDIA AI Enterprise, que visa simplificar a implementação e operacionalização de modelos de IA, garantindo que funcionem eficientemente em GPUs NVIDIA.
-
-- Demonstração: Utilizando o NVIDIA NIM para chamar a Phi-3.5-Vision-API  [[Clique neste link](./python/Phi-3-Vision-Nividia-NIM.ipynb?WT.mc_id=academic-105485-koreyst)]
+- Demonstração: Utilizar o NVIDIA NIM para chamar a Phi-3.5-Vision-API  [[Clique nesta ligação](./python/Phi-3-Vision-Nividia-NIM.ipynb?WT.mc_id=academic-105485-koreyst)]
 
 
-### Executar Phi-3/3.5 Localmente
-Inferência em relação à Phi-3, ou qualquer modelo de linguagem como o GPT-3, refere-se ao processo de geração de respostas ou previsões com base no input que recebe. Quando fornece um prompt ou pergunta à Phi-3, esta usa a sua rede neuronal treinada para inferir a resposta mais provável e relevante ao analisar padrões e relações nos dados em que foi treinada.
+### Executar Phi-3/3.5 localmente
+A inferência no contexto do Phi-3, ou de qualquer modelo de linguagem como o GPT-3, refere-se ao processo de gerar respostas ou previsões com base na entrada que recebe. Quando fornece uma instrução ou pergunta ao Phi-3, este utiliza a sua rede neuronal treinada para inferir a resposta mais provável e relevante, analisando padrões e relações nos dados com que foi treinado.
 
 **Hugging Face Transformer**
-Hugging Face Transformers é uma biblioteca poderosa concebida para processamento de linguagem natural (PLN) e outras tarefas de aprendizagem automática. Aqui estão alguns pontos-chave sobre ela:
+O Hugging Face Transformers é uma poderosa biblioteca concebida para o processamento de linguagem natural (PLN) e outras tarefas de aprendizagem automática. Eis alguns pontos essenciais sobre esta biblioteca:
 
-1. **Modelos Pré-treinados**: Disponibiliza milhares de modelos pré-treinados que podem ser usados para várias tarefas, como classificação de texto, reconhecimento de entidade nomeada, resposta a perguntas, sumarização, tradução e geração de texto.
+1. **Modelos pré-treinados**: Disponibiliza milhares de modelos pré-treinados que podem ser utilizados em várias tarefas, como classificação de texto, reconhecimento de entidades nomeadas, resposta a perguntas, sumarização, tradução e geração de texto.
 
-2. **Interoperabilidade de Frameworks**: A biblioteca suporta múltiplos frameworks de deep learning, incluindo PyTorch, TensorFlow e JAX. Isso permite que treine um modelo num framework e o use noutro.
+2. **Interoperabilidade de frameworks**: A biblioteca suporta várias frameworks de aprendizagem profunda, incluindo PyTorch, TensorFlow e JAX. Isto permite-lhe treinar um modelo numa framework e utilizá-lo noutra.
 
-3. **Capacidades Multimodais**: Além do PLN, o Hugging Face Transformers suporta também tarefas em visão computacional (por exemplo, classificação de imagens, deteção de objetos) e processamento de áudio (por exemplo, reconhecimento de voz, classificação de áudio).
+3. **Capacidades multimodais**: Além do PLN, o Hugging Face Transformers também suporta tarefas de visão por computador (por exemplo, classificação de imagens e deteção de objetos) e processamento de áudio (por exemplo, reconhecimento de voz e classificação de áudio).
 
-4. **Facilidade de Uso**: A biblioteca oferece APIs e ferramentas para descarregar e afinar modelos facilmente, tornando-a acessível tanto para iniciantes quanto para especialistas.
+4. **Facilidade de utilização**: A biblioteca disponibiliza APIs e ferramentas para transferir e ajustar modelos com facilidade, tornando-a acessível tanto a principiantes como a especialistas.
 
-5. **Comunidade e Recursos**: Hugging Face tem uma comunidade vibrante e documentação extensa, tutoriais e guias para ajudar os utilizadores a começar e tirar o máximo partido da biblioteca.
-[documentação oficial](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) ou o seu [repositório GitHub](https://github.com/huggingface/transformers?WT.mc_id=academic-105485-koreyst).
+5. **Comunidade e recursos**: O Hugging Face tem uma comunidade ativa e documentação, tutoriais e guias abrangentes para ajudar os utilizadores a começar e a tirar o máximo partido da biblioteca.
+[documentação oficial](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) ou o respetivo [repositório GitHub](https://github.com/huggingface/transformers?WT.mc_id=academic-105485-koreyst).
 
-Este é o método mais utilizado, mas também requer aceleração por GPU. Afinal, cenários como Vision e MoE requerem muitos cálculos, o que será muito lento em CPU se não forem quantificados.
+Este é o método mais utilizado, mas também requer aceleração por GPU. Afinal, cenários como Vision e MoE exigem muitos cálculos, que serão muito lentos numa CPU se os modelos não forem quantizados.
 
 
-- Demonstração: Utilizando Transformer para chamar Phi-3.5-Instruct [Clique neste link](./python/phi35-instruct-demo.ipynb?WT.mc_id=academic-105485-koreyst)
+- Demonstração: Utilizar o Transformer para chamar o Phi-3.5-Instruct [Clique nesta ligação](./python/phi35-instruct-demo.ipynb?WT.mc_id=academic-105485-koreyst)
 
-- Demonstração: Utilizando Transformer para chamar Phi-3.5-Vision [Clique neste link](./python/phi35-vision-demo.ipynb?WT.mc_id=academic-105485-koreyst)
+- Demonstração: Utilizar o Transformer para chamar o Phi-3.5-Vision [Clique nesta ligação](./python/phi35-vision-demo.ipynb?WT.mc_id=academic-105485-koreyst)
 
-- Demonstração: Utilizando Transformer para chamar Phi-3.5-MoE [Clique neste link](./python/phi35_moe_demo.ipynb?WT.mc_id=academic-105485-koreyst)
+- Demonstração: Utilizar o Transformer para chamar o Phi-3.5-MoE [Clique nesta ligação](./python/phi35_moe_demo.ipynb?WT.mc_id=academic-105485-koreyst)
 
 **Ollama**
-[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) é uma plataforma desenhada para facilitar a execução de modelos de linguagem grandes (LLMs) localmente na sua máquina. Suporta vários modelos como Llama 3.1, Phi 3, Mistral e Gemma 2, entre outros. A plataforma simplifica o processo ao empacotar pesos do modelo, configuração e dados num único pacote, tornando mais acessível para os utilizadores personalizar e criar os seus próprios modelos. Ollama está disponível para macOS, Linux e Windows. É uma ótima ferramenta se pretende experimentar ou implantar LLMs sem depender de serviços cloud. Ollama é o modo mais direto, só precisa de executar o seguinte comando.
+[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) é uma plataforma concebida para facilitar a execução local de modelos de linguagem de grande dimensão (LLMs) no seu computador. Suporta vários modelos, como Llama 3.1, Phi 3, Mistral e Gemma 2, entre outros. A plataforma simplifica o processo ao agrupar os pesos dos modelos, a configuração e os dados num único pacote, tornando mais fácil para os utilizadores personalizarem e criarem os seus próprios modelos. O Ollama está disponível para macOS, Linux e Windows. É uma excelente ferramenta se pretende experimentar ou implementar LLMs sem depender de serviços na nuvem. O Ollama é a forma mais direta: basta executar o seguinte comando.
 
 
 ```bash
@@ -208,7 +209,7 @@ ollama run phi3.5
 
 **Foundry Local**
 
-[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) é o runtime offline e local da Microsoft para executar modelos como Phi inteiramente no seu próprio hardware - não requer subscrição Azure, chave API, ou ligação à rede. Seleciona automaticamente o melhor fornecedor de execução disponível (NPU, GPU ou CPU) e expõe um endpoint compatível com OpenAI, para que o código existente com `openai`/Azure AI Inference SDK possa usá-lo com alterações mínimas. Veja a [documentação do Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) para começar.
+[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) é o runtime offline e no dispositivo da Microsoft para executar modelos como o Phi inteiramente no seu próprio hardware — sem subscrição do Azure, chave de API ou ligação à rede. Seleciona automaticamente o melhor fornecedor de execução disponível (NPU, GPU ou CPU) e expõe um ponto final compatível com OpenAI, pelo que o código existente do `openai`/Azure AI Inference SDK pode apontar para ele com alterações mínimas. Consulte a [documentação do Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) para começar.
 
 ```bash
 
@@ -217,7 +218,7 @@ foundry model run phi-3.5-mini
 
 ```
 
-Ou use o SDK diretamente em Python:
+Ou utilize diretamente o SDK em Python:
 
 ```bash
 
@@ -234,39 +235,39 @@ print(manager.endpoint, manager.api_key)
 
 ```
 
-**ONNX Runtime para GenAI**
+**ONNX Runtime for GenAI**
 
-[ONNX Runtime](https://github.com/microsoft/onnxruntime-genai?WT.mc_id=academic-105485-koreyst) é um acelerador multiplataforma para inferência e treino de machine learning. ONNX Runtime para Inteligência Artificial Generativa (GENAI) é uma ferramenta poderosa que ajuda a executar modelos generativos de IA de forma eficiente em várias plataformas.
+[ONNX Runtime](https://github.com/microsoft/onnxruntime-genai?WT.mc_id=academic-105485-koreyst) é um acelerador multiplataforma de inferência e treino de aprendizagem automática. O ONNX Runtime for Generative AI (GENAI) é uma ferramenta poderosa que ajuda a executar modelos de IA generativa de forma eficiente em várias plataformas.
 
-## O que é ONNX Runtime?
-ONNX Runtime é um projeto open-source que permite inferência de alta performance de modelos de machine learning. Suporta modelos no formato Open Neural Network Exchange (ONNX), que é um padrão para representar modelos de machine learning. A inferência ONNX Runtime pode permitir experiências mais rápidas para os clientes e custos mais baixos, suportando modelos de frameworks de deep learning como PyTorch e TensorFlow/Keras, bem como bibliotecas clássicas de machine learning como scikit-learn, LightGBM, XGBoost, etc. ONNX Runtime é compatível com diferentes hardwares, drivers e sistemas operativos, e fornece desempenho ótimo tirando partido de aceleradores de hardware quando aplicável, juntamente com otimizações e transformações de grafos.
+## O que é o ONNX Runtime?
+O ONNX Runtime é um projeto de código aberto que permite a inferência de modelos de aprendizagem automática com elevado desempenho. Suporta modelos no formato Open Neural Network Exchange (ONNX), que é um padrão para representar modelos de aprendizagem automática. A inferência com o ONNX Runtime pode proporcionar experiências mais rápidas aos clientes e custos mais baixos, suportando modelos de frameworks de aprendizagem profunda como PyTorch e TensorFlow/Keras, bem como de bibliotecas clássicas de aprendizagem automática como scikit-learn, LightGBM, XGBoost, etc. O ONNX Runtime é compatível com diferentes tipos de hardware, controladores e sistemas operativos, e proporciona um desempenho ideal ao tirar partido dos aceleradores de hardware, quando aplicável, bem como de otimizações e transformações de grafos.
 
-## O que é Inteligência Artificial Generativa?
-A Inteligência Artificial Generativa refere-se a sistemas de IA que podem gerar novo conteúdo, como texto, imagens ou música, com base nos dados em que foram treinados. Exemplos incluem modelos de linguagem como GPT-3 e modelos de geração de imagem como Stable Diffusion. A biblioteca ONNX Runtime para GenAI disponibiliza o ciclo generativo para modelos ONNX, incluindo inferência com ONNX Runtime, processamento de logits, busca e amostragem, e gestão do cache KV.
+## O que é a IA generativa?
+A IA generativa refere-se a sistemas de IA capazes de gerar novos conteúdos, como texto, imagens ou música, com base nos dados com que foram treinados. Alguns exemplos são modelos de linguagem como o GPT-3 e modelos de geração de imagens como o Stable Diffusion. A biblioteca ONNX Runtime for GenAI disponibiliza o ciclo de IA generativa para modelos ONNX, incluindo inferência com o ONNX Runtime, processamento de logits, pesquisa e amostragem, e gestão da cache KV.
 
-## ONNX Runtime para GENAI
-ONNX Runtime para GENAI estende as capacidades do ONNX Runtime para suportar modelos de IA generativa. Aqui estão algumas funcionalidades principais:
+## ONNX Runtime for GENAI
+O ONNX Runtime for GENAI expande as capacidades do ONNX Runtime para suportar modelos de IA generativa. Eis algumas das suas principais funcionalidades:
 
-- **Suporte Amplo de Plataformas:** Funciona em várias plataformas, incluindo Windows, Linux, macOS, Android e iOS.
-- **Suporte a Modelos:** Suporta muitos modelos populares de IA generativa, como LLaMA, GPT-Neo, BLOOM, e mais.
-- **Otimização de Performance:** Inclui otimizações para diferentes aceleradores de hardware como GPUs NVIDIA, GPUs AMD, e mais2.
-- **Facilidade de Uso:** Fornece APIs para integração fácil em aplicações, permitindo gerar texto, imagens, e outros conteúdos com código mínimo.
-- Os utilizadores podem chamar um método de topo generate(), ou executar cada iteração do modelo num ciclo, gerando um token de cada vez, atualizando opcionalmente os parâmetros de geração dentro do ciclo.
-- O ONNX Runtime também suporta busca gulosa/beam e amostragem TopP, TopK para gerar sequências de tokens e processamento embutido de logits como penalizações de repetição. Também pode adicionar pontuações personalizadas facilmente.
+- **Amplo suporte de plataformas:** Funciona em várias plataformas, incluindo Windows, Linux, macOS, Android e iOS.
+- **Suporte de modelos:** Suporta muitos modelos populares de IA generativa, como LLaMA, GPT-Neo, BLOOM e outros.
+- **Otimização do desempenho:** Inclui otimizações para diferentes aceleradores de hardware, como GPUs NVIDIA, GPUs AMD e mais2.
+- **Facilidade de utilização:** Disponibiliza APIs para facilitar a integração em aplicações, permitindo gerar texto, imagens e outros conteúdos com o mínimo de código
+- Os utilizadores podem chamar um método generate() de alto nível ou executar cada iteração do modelo num ciclo, gerando um token de cada vez e, opcionalmente, atualizando os parâmetros de geração durante o ciclo.
+- O ONNX Runtime também suporta pesquisa gulosa e por feixe, bem como amostragem TopP e TopK para gerar sequências de tokens, e processamento de logits integrado, como penalizações por repetição. Também é possível adicionar facilmente pontuações personalizadas.
 
 ## Começar
-Para começar a usar ONNX Runtime para GENAI, pode seguir estes passos:
+Para começar a utilizar o ONNX Runtime for GENAI, pode seguir estes passos:
 
-### Instalar ONNX Runtime:
+### Instalar o ONNX Runtime:
 ```Python
 pip install onnxruntime
 ```
-### Instalar as Extensões de IA Generativa:
+### Instalar as extensões de IA generativa:
 ```Python
 pip install onnxruntime-genai
 ```
 
-### Executar um Modelo: Aqui está um exemplo simples em Python:
+### Executar um modelo: Eis um exemplo simples em Python:
 ```Python
 import onnxruntime_genai as og
 
@@ -284,7 +285,7 @@ output_text = tokenizer.decode(output_tokens)
 
 print(output_text) 
 ```
-### Demonstração: Usando ONNX Runtime GenAI para chamar Phi-3.5-Vision
+### Demonstração: Utilizar o ONNX Runtime GenAI para chamar o Phi-3.5-Vision
 
 
 ```python
@@ -340,12 +341,12 @@ while not generator.is_done():
 
 **Outros**
 
-Para além dos métodos de referência ONNX Runtime, Ollama, e Foundry Local, podemos também completar a referência de modelos quantificados baseados nos métodos de referência fornecidos por diferentes fabricantes. Como o framework Apple MLX com Apple Metal, Qualcomm QNN com NPU, Intel OpenVINO com CPU/GPU, etc. Pode também obter mais conteúdo a partir do [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst)
+Para além dos métodos de referência do ONNX Runtime, Ollama e Foundry Local, também podemos concluir a referência de modelos quantizados com base nos métodos de referência de modelos disponibilizados por diferentes fabricantes. Por exemplo, a framework Apple MLX com Apple Metal, o Qualcomm QNN com NPU, o Intel OpenVINO com CPU/GPU, etc. Também pode encontrar mais conteúdos no [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst)
 
 
 ## Mais
 
-Aprendemos o básico da Família Phi-3/3.5, mas para aprender mais sobre SLM precisamos de mais conhecimento. Pode encontrar as respostas no Phi-3 Cookbook. Se quiser saber mais, visite o [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst).
+Aprendemos os conceitos básicos da família Phi-3/3.5, mas, para aprender mais sobre SLMs, precisamos de mais conhecimentos. Pode encontrar as respostas no Phi-3 Cookbook. Se quiser saber mais, visite o [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst).
 
 ---
 

@@ -38,16 +38,16 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Implante os seguintes modelos:
-   - `text-embedding-ada-002` versão `2` ou superior, nomeado `text-embedding-ada-002`
-   - `gpt-5-mini` nomeado `gpt-5-mini`
+   - `text-embedding-3-small` versão `1`, denominado `text-embedding-3-small`
+   - `gpt-5-mini` denominado `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \

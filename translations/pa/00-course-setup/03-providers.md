@@ -2,29 +2,29 @@
 
 ਨਿਯੁਕਤੀ **ਸ਼ਾਇਦ** ਇੱਕ ਜਾਂ ਵੱਧ ਲਾਰਜ ਲੈੰਗਵੇਜ਼ ਮਾਡਲ (LLM) ਤੈਅਾਰੀਆਂ ਵਿਰੁੱਧ ਕੰਮ ਕਰਨ ਲਈ ਸੈੱਟਅਪ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹਨ ਇੱਕ ਸਮਰਥਿਤ ਸੇਵਾ ਪ੍ਰਦਾਤਾ ਜਿਵੇਂ ਕਿ OpenAI, Azure ਜਾਂ Hugging Face ਰਾਹੀਂ। ਇਹ ਇਕ _ਹੋਸਟ ਕੀਤਾ ਹੋਇਆ ਐਂਡਪੌਇੰਟ_ (API) ਪ੍ਰਦਾਨ ਕਰਦੇ ਹਨ ਜਿਸ ਨੂੰ ਅਸੀਂ ਸਹੀ ਪ੍ਰਮਾਣ ਪੱਤਰਾਂ (API ਕੀ ਜਾਂ ਟੋਕਨ) ਨਾਲ ਪਰੋਗਰਾਮੈਟਿਕ ਤਰੀਕੇ ਨਾਲ ਦਿੱਤਲ੍ਹ ਕਰ ਸਕਦੇ ਹਾਂ। ਇਸ ਕੋਰਸ ਵਿੱਚ, ਅਸੀਂ ਇਹਨਾਂ ਪ੍ਰਦਾਤਾਵਾਂ ਬਾਰੇ ਚਰਚਾ ਕਰਦੇ ਹਾਂ:
 
- - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) ਵਿੱਚ ਵੱਖ-ਵੱਖ ਮਾਡਲਾਂ ਸਮੇਤ ਕੋਰ GPT ਸੀਰੀਜ਼ ਸ਼ਾਮਲ ਹੈ।
- - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) OpenAI ਮਾਡਲਾਂ ਲਈ ਜਿੱਥੇ ਉਦਯੋਗਿਕ ਤਿਆਰੀ ਉੱਤੇ ਧਿਆਨ ਹੈ।
- - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ਇੱਕ ਏਂਡਪੌਇੰਟ ਅਤੇ API ਕੀ ਨਾਲ਼ ਸੈਂਕੜੇ ਮਾਡਲਾਂ ਨੂੰ ਪਰਾਪਤ ਕਰਨ ਲਈ OpenAI, Meta, Mistral, Cohere, Microsoft ਅਤੇ ਹੋਰ ਤੋਂ (GitHub Models ਦੀ ਥਾਂ ਜਿਹੜਾ ਜੁਲਾਈ 2026 ਦੇ ਅੰਤ ਵਿੱਚ ਰਿਟਾਇਰ ਹੋ ਰਿਹਾ ਹੈ)।
- - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) ਖੁੱਲ੍ਹੇ ਸਰੋਤ ਮਾਡਲਾਂ ਅਤੇ ਇਨਫਰੈਂਸ ਸਰਵਰ ਲਈ
- - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) ਜਾਂ [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) ਜੇ ਤੁਸੀਂ ਆਪਣੇ ਜੰਤਰ 'ਤੇ ਪੂਰੀ ਤਰ੍ਹਾਂ ਅਫਲਾਈਨ ਮਾਡਲ ਚਲਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਬਿਨਾਂ ਕਿਸੇ ਕਲਾਉਡ ਸਰਵਿਸ ਵਾਲੇ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਦੀ ਲੋੜ ਦੇ
+ - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) ਵੱਖ-ਵੱਖ ਮਾਡਲਾਂ ਨਾਲ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਮੁੱਖ GPT ਸੀਰੀਜ਼ ਵੀ ਸ਼ਾਮਲ ਹੈ।
+ - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) OpenAI ਮਾਡਲਾਂ ਲਈ, ਜਿੱਥੇ ਐਂਟਰਪ੍ਰਾਈਜ਼-ਤਿਆਰੀ 'ਤੇ ਧਿਆਨ ਕੇਂਦਰਿਤ ਹੈ
+ - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) OpenAI, Meta, Mistral, Cohere, Microsoft ਅਤੇ ਹੋਰਾਂ ਦੇ ਮਾਡਲਾਂ ਲਈ, ਐਂਡਪੌਇੰਟ ਵੱਲੋਂ ਸਮਰਥਿਤ Microsoft Entra ID ਜਾਂ ਰਿਸੋਰਸ API ਕੀਅ ਪ੍ਰਮਾਣੀਕਰਨ ਨਾਲ
+ - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) ਓਪਨ-ਸੋਰਸ ਮਾਡਲਾਂ ਅਤੇ ਇਨਫਰੈਂਸ ਸਰਵਰ ਲਈ
+ - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) ਜਾਂ [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst), ਜੇਕਰ ਤੁਸੀਂ ਕਲਾਉਡ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਤੋਂ ਬਿਨਾਂ, ਮਾਡਲਾਂ ਨੂੰ ਆਪਣੇ ਡਿਵਾਈਸ 'ਤੇ ਪੂਰੀ ਤਰ੍ਹਾਂ ਔਫਲਾਈਨ ਚਲਾਉਣਾ ਪਸੰਦ ਕਰੋ
 
 **ਤੁਹਾਨੂੰ ਇਨ੍ਹਾਂ ਅਭਿਆਸਾਂ ਲਈ ਆਪਣੀਆਂ ਖਾਤਿਆਂ ਦੀ ਵਰਤੋਂ ਕਰਨ ਦੀ ਲੋੜ ਪਵੇਗੀ**। ਨਿਯੁਕਤੀਆਂ ਵਿਕਲਪੀ ਹਨ ਇਸ ਲਈ ਤੁਸੀਂ ਆਪਣੀ ਰੁਚੀ ਦੇ ਅਨੁਸਾਰ ਇੱਕ, ਸਾਰੇ ਜਾਂ ਕੋਈ ਨਹੀਂ ਪ੍ਰਦਾਤਾ ਸੈੱਟਅਪ ਕਰ ਸਕਦੇ ਹੋ। ਸਾਈਨਅਪ ਲਈ ਕੁਝ ਮਦਦ:
 
-| ਸਾਈਨਅਪ | ਲਾਗਤ | API ਕੀ | ਪਲੇਗ੍ਰਾਊਂਡ | ਟਿੱਪਣੀਆਂ |
+| ਸਾਈਨ ਅੱਪ | ਲਾਗਤ | API ਕੁੰਜੀ | ਪਲੇਗ੍ਰਾਊਂਡ | ਟਿੱਪਣੀਆਂ |
 |:---|:---|:---|:---|:---|
-| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [ਕੀਮਤਾਂ](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [ਪ੍ਰੋਜੈਕਟ-ਅਧਾਰਿਤ](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [No-Code, ਵੈੱਬ](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | ਕਈ ਮਾਡਲ ਉਪਲਬਧ |
-| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [ਕੀਮਤ](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [SDK ਕੁਵਿਕਸਟਾਰਟ](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [ਸਟੂਡੀਓ ਕੁਵਿਕਸਟਾਰਟ](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [ਪਹੁੰਚ ਲਈ ਪਹਿਲਾਂ ਅਰਜ਼ੀ ਦੇਣੀ ਲਾਜ਼ਮੀ](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
-| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [ਕੀਮਤ](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [ਪ੍ਰੋਜੈਕਟ ਓਵਰਵਿਉ ਪੰਨਾ](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) | [Foundry ਪਲੇਗ੍ਰਾਊਂਡ](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | ਮੁਫ਼ਤ ਤਹਿਰੀ ਉਪਲਬਧ; ਇਕ ਏਂਡਪੌਇੰਟ + ਕੀ ਕਈ ਮਾਡਲ ਪ੍ਰਦਾਤਾਵਾਂ ਲਈ |
-| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [ਕੀਮਤ](https://huggingface.co/pricing) | [ਐਕਸੈਸ ਟੋਕਨ](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging ਚੈਟ](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging ਚੈਟ ਵਿੱਚ ਸੀਮਿਤ ਮਾਡਲ ਹਨ](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
-| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | ਮੁਫਤ (ਤੁਹਾਡੇ ਜੰਤਰ 'ਤੇ ਚੱਲਦਾ ਹੈ) | ਲੋੜ ਨਹੀਂ | [ਲੋਕਲ CLI/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | ਪੂਰੀ ਤਰ੍ਹਾਂ ਅਫਲਾਈਨ, OpenAI-ਅਨੁਕੂਲ ਏਂਡਪੌਇੰਟ |
+| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [ਕੀਮਤ](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [ਪ੍ਰੋਜੈਕਟ-ਅਧਾਰਿਤ](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [ਨੋ-ਕੋਡ, ਵੈੱਬ](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | ਕਈ ਮਾਡਲ ਉਪਲਬਧ ਹਨ |
+| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [ਕੀਮਤ](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [SDK ਦੀ ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [Studio ਦੀ ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [ਪਹੁੰਚ ਲਈ ਪਹਿਲਾਂ ਅਰਜ਼ੀ ਦੇਣੀ ਲਾਜ਼ਮੀ ਹੈ](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
+| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [ਕੀਮਤ](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [ਪ੍ਰੋਜੈਕਟ ਸੈੱਟਅੱਪ](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [Foundry ਪਲੇਗ੍ਰਾਊਂਡ](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | Azure ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਲੋੜੀਂਦੀ ਹੈ; ਮਾਡਲ/ਟੂਲ ਦੇ ਖਰਚਿਆਂ, ਟ੍ਰਾਇਲ ਲਈ ਯੋਗਤਾ ਅਤੇ ਕੋਟਿਆਂ ਦੀ ਜਾਂਚ ਕਰੋ |
+| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [ਕੀਮਤ](https://huggingface.co/pricing) | [ਪਹੁੰਚ ਟੋਕਨ](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chat ਵਿੱਚ ਸੀਮਤ ਮਾਡਲ ਹਨ](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
+| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | ਮੁਫ਼ਤ (ਤੁਹਾਡੀ ਡਿਵਾਈਸ 'ਤੇ ਚੱਲਦਾ ਹੈ) | ਲੋੜੀਂਦਾ ਨਹੀਂ | [ਲੋਕਲ CLI/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | ਪੂਰੀ ਤਰ੍ਹਾਂ ਔਫ਼ਲਾਈਨ, OpenAI-ਅਨੁਕੂਲ ਐਂਡਪੌਇੰਟ |
 | | | | | |
 
 ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਹਦਾਇਤਾਂ ਦੀ ਪਾਲਣਾ ਕਰਕੇ ਇਸ ਰਿਪਾਜ਼ਟਰੀ ਨੂੰ ਵੱਖ-ਵੱਖ ਪ੍ਰਦਾਤਿਆਂ ਨਾਲ ਵਰਤੋਂ ਲਈ _ਕੰਫਿਗਰ_ ਕਰੋ। ਨਿਯੁਕਤੀਆਂ ਜੋ ਕਿਸੇ ਖਾਸ ਪ੍ਰਦਾਤਾ ਦੀ ਲੋੜ ਰੱਖਦੀਆਂ ਹਨ ਉਹਨਾਂ ਦੇ ਫਾਈਲਾਂ ਦੇ ਨਾਮ ਵਿੱਚ ਇਹਨਾਂ ਟੈਗਾਂ ਵਿੱਚੋਂ ਕੋਈ ਇੱਕ ਹੋਵੇਗਾ:
 
-- `aoai` - ਇਹ Azure OpenAI ਐਂਡਪੌਇੰਟ ਅਤੇ ਕੀ ਦੀ ਲੋੜ ਹੈ
-- `oai` - ਇਹ OpenAI ਐਂਡਪੌਇੰਟ ਅਤੇ ਕੀ ਦੀ ਲੋੜ ਹੈ
-- `hf` - ਇਹ Hugging Face ਟੋਕਨ ਦੀ ਲੋੜ ਹੈ
-- `githubmodels` - ਇਹ Microsoft Foundry ਮਾਡਲਾਂ ਦੇ ਐਂਡਪੌਇੰਟ ਅਤੇ ਕੀ ਦੀ ਲੋੜ ਹੈ (GitHub Models ਜੁਲਾਈ 2026 ਦੇ ਅੰਤ ਵਿੱਚ ਰਿਟਾਇਰ ਹੋ ਰਹੀ ਹੈ)
+- `aoai` - Azure OpenAI ਐਂਡਪੌਇੰਟ ਅਤੇ ਕੁੰਜੀ ਲੋੜੀਂਦੀ ਹੈ
+- `oai` - OpenAI ਐਂਡਪੌਇੰਟ ਅਤੇ ਕੁੰਜੀ ਲੋੜੀਂਦੀ ਹੈ
+- `hf` - Hugging Face ਟੋਕਨ ਲੋੜੀਂਦਾ ਹੈ
+- `githubmodels` - ਪੁਰਾਣਾ ਫ਼ਾਈਲ-ਨਾਂ ਪ੍ਰੀਫਿਕਸ; ਇਹ ਮਾਈਗ੍ਰੇਟ ਕੀਤੇ ਸੈਂਪਲ Microsoft Foundry Models ਐਂਡਪੌਇੰਟ ਅਤੇ ਕੁੰਜੀ ਦੀ ਮੰਗ ਕਰਦੇ ਹਨ
 
 ਤੁਸੀਂ ਇੱਕ, ਕੋਈ ਨਹੀਂ, ਜਾਂ ਸਾਰੇ ਪ੍ਰਦਾਤਾ ਸੰਰਚਿਤ ਕਰ ਸਕਦੇ ਹੋ। ਸੰਬੰਧਿਤ ਨਿਯੁਕਤੀਆਂ ਅਣਉਪਲੱਬਧ ਪ੍ਰਮਾਣਪੱਤਰਾਂ 'ਤੇ ਸਿਰਫ਼ ਗਲਤੀ ਕਰ ਕੇ ਰੁਕ ਜਾਣਗੀਆਂ।
 
@@ -34,51 +34,51 @@
 
 ਅਗਲਾ ਕਦਮ ਇਹ ਹੈ ਕਿ ਤੁਸੀਂ ਆਪਣੇ **ਲੋਕਲ ਵਾਤਾਵਰਣ ਚਲਨਯੋਗਾਂ** ਨੂੰ ਹੇਠਾਂ ਦਿੱਤੇ ਤਰੀਕੇ ਨਾਲ ਸੰਰਚਿਤ ਕਰੋ:
 
-1. ਰੂਟ ਫੋਲਡਰ ਵਿੱਚ `.env.copy` ਫਾਇਲ ਲੱਭੋ ਜਿਸ ਵਿੱਚ ਇਸ ਤਰ੍ਹਾਂ ਸਮੱਗਰੀ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ:
+1. ਰੂਟ ਫੋਲਡਰ ਵਿੱਚ `.env.copy` ਫ਼ਾਈਲ ਲੱਭੋ, ਜਿਸ ਵਿੱਚ ਇਸ ਤਰ੍ਹਾਂ ਦੀ ਸਮੱਗਰੀ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ:
 
    ```bash
-   # OpenAI ਪ੍ਰਦਾਤਾ
+   # OpenAI Provider
    OPENAI_API_KEY='<add your OpenAI API key here>'
 
-   ## ਮਾਇਕ੍ਰੋਸੋਫਟ ਫੌਂਡਰੀ ਵਿੱਚ Azure OpenAI
-   ## (Azure OpenAI ਸੇਵਾ ਹੁਣ ਮਾਇਕ੍ਰੋਸੋਫਟ ਫੌਂਡਰੀ ਦਾ ਹਿੱਸਾ ਹੈ: https://ai.azure.com)
-   AZURE_OPENAI_API_VERSION='2024-10-21' # ਡਿਫੌਲਟ ਸੈਟ ਕੀਤਾ ਗਿਆ ਹੈ! (ਮੌਜੂਦਾ ਸਥਿਰ GA API ਵਰਜ਼ਨ)
+   ## Azure OpenAI in Microsoft Foundry
+   ## (Azure OpenAI Service is now part of Microsoft Foundry: https://ai.azure.com)
+   AZURE_OPENAI_API_VERSION='2024-10-21' # Default is set! (current stable GA API version)
    AZURE_OPENAI_API_KEY='<add your Foundry resource key here>'
    AZURE_OPENAI_ENDPOINT='<add your Foundry resource endpoint here, e.g. https://<resource-name>.openai.azure.com>'
    AZURE_OPENAI_DEPLOYMENT='<add your chat completion model deployment name here, e.g. gpt-5-mini>'
    AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='<add your embeddings model deployment name here, e.g. text-embedding-3-small>'
 
-   ## ਮਾਇਕ੍ਰੋਸੋਫਟ ਫੌਂਡਰੀ ਮਾਡਲ (ਮਲਟੀ-ਪ੍ਰਦਾਤਾ ਮਾਡਲ ਕੈਟਾਲਾਗ, GitHub ਮਾਡਲਾਂ ਨੂੰ ਬਦਲਦਾ ਹੈ, ਜੋ 2026 ਦੇ ਜੁਲਾਈ ਅੰਤ ਵਿੱਚ ਰਿਟਾਇਰ ਹੋ ਜਾਂਦੇ ਹਨ)
-   AZURE_INFERENCE_ENDPOINT='<add your Microsoft Foundry project endpoint here>'
+   ## Microsoft Foundry Models (multi-provider model catalogue)
+   AZURE_INFERENCE_ENDPOINT='<add your Microsoft Foundry resource endpoint here, e.g. https://<resource-name>.services.ai.azure.com>'
    AZURE_INFERENCE_CREDENTIAL='<add your Microsoft Foundry Models API key here>'
 
-   ## ਹੱਗਿੰਗ ਫੇਸ
+   ## Hugging Face
    HUGGING_FACE_API_KEY='<add your HuggingFace API or token here>'
    ```
 
-2. ਹੇਠਾਂ ਦਿੱਤੇ ਆਦੇਸ਼ ਨਾਲ ਉਸ ਫਾਇਲ ਨੂੰ `.env` ਵਿੱਚ ਕਾਪੀ ਕਰੋ। ਇਹ ਫਾਇਲ _gitignore ਕੀਤੀ ਗਈ_ ਹੈ, ਜੋ ਸੁਰੱਖਿਅਤ ਰੱਖਦੀ ਹੈ ਸੀਕ੍ਰੇਟਾਂ ਨੂੰ।
+2. ਹੇਠਾਂ ਦਿੱਤੀ ਕਮਾਂਡ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਉਸ ਫ਼ਾਈਲ ਨੂੰ `.env` ਵਿੱਚ ਕਾਪੀ ਕਰੋ। ਇਹ ਫ਼ਾਈਲ _gitignore-d_ ਹੈ, ਜੋ ਸੀਕ੍ਰੇਟਾਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਰੱਖਦੀ ਹੈ।
 
    ```bash
    cp .env.copy .env
    ```
 
-3. ਮੁੱਲ ਭਰੋ (ਸਮਾਨ ਦੇ ਖੱਬੇ ਪਾਸੇ ਦਿੱਤੇ ਪਲੇਸਹੋਲਡਰਾਂ ਨੂੰ ਬਦਲੋ) ਜਿਵੇਂ ਅਗਲੇ ਭਾਗ ਵਿੱਚ ਦਿੱਤਾ ਹੈ।
+3. ਅਗਲੇ ਭਾਗ ਵਿੱਚ ਦੱਸੇ ਅਨੁਸਾਰ ਮੁੱਲ ਭਰੋ (`=` ਦੇ ਸੱਜੇ ਪਾਸੇ ਵਾਲੇ ਪਲੇਸਹੋਲਡਰ ਬਦਲੋ)।
 
-4. (ਵਿਕਲਪ) ਜੇ ਤੁਸੀਂ GitHub Codespaces ਵਰਤਦੇ ਹੋ, ਤਦ ਤੁਹਾਡੇ ਕੋਲ ਵਿਕਲਪ ਹੈ ਕਿ ਵਾਤਾਵਰਣ ਚਲਨਯੋਗਾਂ ਨੂੰ ਇਸ ਰਿਪਾਜ਼ਟਰੀ ਨਾਲ ਜੁੜੇ _Codespaces secrets_ ਵਜੋਂ ਸੁਰੱਖਿਅਤ ਕਰੋ। ਇਸ ਸਥਿਤੀ ਵਿੱਚ, ਤੁਹਾਨੂੰ ਲੋਕਲ `.env` ਫਾਇਲ ਸੈੱਟਅਪ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ ਪਵੇਗੀ। **ਪਰ, ਇਹ ਵਿਕਲਪ ਸਿਰਫ਼ ਤਦ ਹੀ ਕੰਮ ਕਰਦਾ ਹੈ ਜੇ ਤੁਸੀਂ GitHub Codespaces ਵਰਤ ਰਹੇ ਹੋ।** ਜੇ ਤੁਸੀਂ Docker Desktop ਵਰਤਦੇ ਹੋ ਤਾਂ ਤੁਹਾਨੂੰ ਫਿਰ ਵੀ `.env` ਫਾਇਲ ਸੈੱਟਅਪ ਕਰਨੀ ਪਏਗੀ।
+4. (ਵਿਕਲਪਿਕ) ਜੇਕਰ ਤੁਸੀਂ GitHub Codespaces ਵਰਤਦੇ ਹੋ, ਤਾਂ ਤੁਹਾਡੇ ਕੋਲ ਇਸ ਰਿਪੋਜ਼ਟਰੀ ਨਾਲ ਜੁੜੇ _Codespaces secrets_ ਵਜੋਂ ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ ਸੇਵ ਕਰਨ ਦਾ ਵਿਕਲਪ ਹੈ। ਇਸ ਸਥਿਤੀ ਵਿੱਚ, ਤੁਹਾਨੂੰ ਸਥਾਨਕ .env ਫ਼ਾਈਲ ਸੈੱਟਅੱਪ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ ਪਵੇਗੀ। **ਹਾਲਾਂਕਿ, ਧਿਆਨ ਦਿਓ ਕਿ ਇਹ ਵਿਕਲਪ ਸਿਰਫ਼ ਉਦੋਂ ਹੀ ਕੰਮ ਕਰਦਾ ਹੈ ਜੇਕਰ ਤੁਸੀਂ GitHub Codespaces ਵਰਤਦੇ ਹੋ।** ਜੇਕਰ ਤੁਸੀਂ ਇਸ ਦੀ ਬਜਾਏ Docker Desktop ਵਰਤਦੇ ਹੋ, ਤਾਂ ਤੁਹਾਨੂੰ .env ਫ਼ਾਈਲ ਸੈੱਟਅੱਪ ਕਰਨ ਦੀ ਲੋੜ ਪਵੇਗੀ।
 
 ## `.env` ਫਾਇਲ ਭਰੋ
 
 ਆਓ ਚੀਜ਼ਾਂ ਨੂੰ ਸਮਝਣ ਲਈ ਵੈਰੀਏਬਲ ਨਾਮਾਂ ਤੇ ਇੱਕ ਨਜ਼ਰ ਮਾਰੀਏ:
 
-| ਵੈਰੀਏਬਲ  | ਵੇਰਵਾ  |
+| Variable  | ਵੇਰਵਾ  |
 | :--- | :--- |
-| HUGGING_FACE_API_KEY | ਇਹ ਉਹ ਯੂਜ਼ਰ ਐਕਸੈਸ ਟੋਕਨ ਹੈ ਜੋ ਤੁਸੀਂ ਆਪਣੇ ਪ੍ਰੋਫਾਈਲ ਵਿੱਚ ਸੈੱਟ ਕੀਤਾ ਹੈ |
-| OPENAI_API_KEY | ਇਹ ਉਹ ਪ੍ਰਮਾਣਿਕਤਾ ਕੁੰਜੀ ਹੈ ਜੋ ਗੈਰ-Azure OpenAI ਐਂਡਪੌਇੰਟਾਂ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ |
-| AZURE_OPENAI_API_KEY | ਇਹ ਉਸ ਸੇਵਾ ਲਈ ਪ੍ਰਮਾਣਿਕਤਾ ਕੁੰਜੀ ਹੈ |
-| AZURE_OPENAI_ENDPOINT | ਇਹ ਇੱਕ Azure OpenAI ਸਰੋਤ (resource) ਲਈ ਤੈਅਾਰ ਕੀਤਾ ਹੋਇਆ ਐਂਡਪੌਇੰਟ ਹੈ |
-| AZURE_OPENAI_DEPLOYMENT | ਇਹ _ਟੈਕਸਟ ਜੈਨਰੇਸ਼ਨ_ ਮਾਡਲ ਦੇ ਤੈਅਾਰੀ ਦਾ ਐਂਡਪੌਇੰਟ ਹੈ |
-| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | ਇਹ _ਟੈਕਸਟ ਐਮਬੈੱਡਿੰਗ_ ਮਾਡਲ ਦੇ ਤੈਅਾਰੀ ਦਾ ਐਂਡਪੌਇੰਟ ਹੈ |
-| AZURE_INFERENCE_ENDPOINT | ਇਹ ਤੁਹਾਡੇ Microsoft Foundry ਪ੍ਰੋਜੈਕਟ ਲਈ ਐਂਡਪੌਇੰਟ ਹੈ, ਜੋ Microsoft Foundry ਮਾਡਲਾਂ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ |
+| HUGGING_FACE_API_KEY | ਇਹ ਉਹ ਯੂਜ਼ਰ ਐਕਸੈੱਸ ਟੋਕਨ ਹੈ ਜੋ ਤੁਸੀਂ ਆਪਣੀ ਪ੍ਰੋਫ਼ਾਈਲ ਵਿੱਚ ਸੈੱਟ ਅੱਪ ਕੀਤਾ ਹੈ |
+| OPENAI_API_KEY | ਇਹ ਗੈਰ-Azure OpenAI ਐਂਡਪੌਇੰਟਾਂ ਲਈ ਸੇਵਾ ਦੀ ਵਰਤੋਂ ਕਰਨ ਵਾਸਤੇ ਅਧਿਕਾਰ ਕੁੰਜੀ ਹੈ |
+| AZURE_OPENAI_API_KEY | ਇਹ ਉਸ ਸੇਵਾ ਦੀ ਵਰਤੋਂ ਕਰਨ ਵਾਸਤੇ ਅਧਿਕਾਰ ਕੁੰਜੀ ਹੈ |
+| AZURE_OPENAI_ENDPOINT | ਇਹ Azure OpenAI ਸਰੋਤ ਲਈ ਤੈਨਾਤ ਕੀਤਾ ਗਿਆ ਐਂਡਪੌਇੰਟ ਹੈ |
+| AZURE_OPENAI_DEPLOYMENT | ਇਹ _ਟੈਕਸਟ ਜਨਰੇਸ਼ਨ_ ਮਾਡਲ ਦਾ ਤੈਨਾਤੀ ਐਂਡਪੌਇੰਟ ਹੈ |
+| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | ਇਹ _ਟੈਕਸਟ ਐਮਬੈਡਿੰਗਜ਼_ ਮਾਡਲ ਦਾ ਤੈਨਾਤੀ ਐਂਡਪੌਇੰਟ ਹੈ |
+| AZURE_INFERENCE_ENDPOINT | ਇਹ ਤੁਹਾਡੇ Microsoft Foundry ਸਰੋਤ ਦਾ ਬੇਸ ਐਂਡਪੌਇੰਟ ਹੈ (ਜਿਵੇਂ `https://<resource-name>.services.ai.azure.com`), ਜੋ Microsoft Foundry Models ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ। ਨਮੂਨਿਆਂ ਵਿੱਚ ਇਸ ਨਾਲ `/openai/v1/` ਜੋੜਿਆ ਜਾਂਦਾ ਹੈ |
 | AZURE_INFERENCE_CREDENTIAL | ਇਹ ਤੁਹਾਡੇ Microsoft Foundry ਪ੍ਰੋਜੈਕਟ ਲਈ API ਕੁੰਜੀ ਹੈ |
 | | |
 
@@ -130,12 +130,34 @@ AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='text-embedding-3-small'
 
 ## Microsoft Foundry Models ਸੰਰਚਨਾ: ਪੋਰਟਲ ਤੋਂ
 
-> **ਟਿੱਪਣੀ:** GitHub Models ਜੁਲਾਈ 2026 ਦੇ ਅੰਤ ਵਿੱਚ ਰਿਟਾਇਰ ਹੋ ਰਹੇ ਹਨ। Microsoft Foundry Models ਇਸਦਾ ਸਿੱਧਾ ਬਦਲ ਹਨ, ਜੋ ਉਹੀ ਮੁਫ਼ਤ-ਟ੍ਰਾਈ ਮਾਡਲ ਕੈਟਾਲੌਗ ਅਤੇ Azure AI ਇਨਫਰੈਂਸ SDK / OpenAI SDK ਅਨੁਭਵ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।
+> **ਨੋਟ:** Microsoft Foundry Models ਕਈ ਪ੍ਰਦਾਤਾਵਾਂ ਵਾਲੀ ਮਾਡਲ ਕੈਟਾਲਾਗ ਦੀ ਪੇਸ਼ਕਸ਼ ਕਰਦਾ ਹੈ। ਵਰਤੋਂ ਲਾਜ਼ਮੀ ਤੌਰ 'ਤੇ ਮੁਫ਼ਤ ਨਹੀਂ ਹੁੰਦੀ: ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਦੀ ਬਿਲਿੰਗ, ਮਾਡਲ ਦੀਆਂ ਕੀਮਤਾਂ ਅਤੇ ਕੋਟੇ ਜਾਂਚੋ। ਮੌਜੂਦਾ ਕੋਰਸ ਦੇ ਨਮੂਨੇ ਕਿਸੇ ਰਿਸੋਰਸ ਦੇ `/openai/v1/` ਐਂਡਪੁਆਇੰਟ ਰਾਹੀਂ ਮਿਆਰੀ OpenAI SDK ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹਨ।
 
-1. [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) 'ਤੇ ਜਾਓ ਅਤੇ ਇੱਕ Foundry ਪ੍ਰੋਜੈਕਟ ਬਣਾਓ ਜਾਂ ਖੋਲ੍ਹੋ।
-1. [ਮਾਡਲ ਕੈਟਾਲੌਗ](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ਵਿੱਚੋਂ ਇੱਕ ਮਾਡਲ ਤੈਅਾਰ ਕਰੋ, ਉਦਾਹਰਨ ਵਜੋਂ `gpt-5-mini`।
-1. ਪ੍ਰੋਜੈਕਟ ਦੇ **ਓਵਰਵਿਊ** ਪੰਨੇ 'ਤੇ, **ਐਂਡਪੌਇੰਟ** ਅਤੇ **API ਕੁੰਜੀ** ਦੀ ਕਾਪੀ ਲੋ।
-1. ਤੁਹਾਡੇ `.env` ਫਾਇਲ ਵਿੱਚ `AZURE_INFERENCE_ENDPOINT` ਲਈ ਐਂਡਪੌਇੰਟ ਦੀ ਕੀਮਤ ਅਤੇ `AZURE_INFERENCE_CREDENTIAL` ਲਈ ਕੁੰਜੀ ਦੀ ਕੀਮਤ ਭਰੋ।
+1. [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) 'ਤੇ ਜਾਓ ਅਤੇ ਇੱਕ Foundry ਪ੍ਰੋਜੈਕਟ ਬਣਾਓ (ਜਾਂ ਖੋਲ੍ਹੋ)।
+1. [ਮਾਡਲ ਕੈਟਾਲਾਗ](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ਵੇਖੋ ਅਤੇ ਇੱਕ ਮਾਡਲ ਡਿਪਲੌਇ ਕਰੋ, ਉਦਾਹਰਨ ਲਈ `gpt-5-mini`।
+1. ਪ੍ਰੋਜੈਕਟ ਦੇ **ਸੰਖੇਪ ਜਾਣਕਾਰੀ** ਪੰਨੇ 'ਤੇ, **ਐਂਡਪੌਇੰਟ** ਅਤੇ **API ਕੁੰਜੀ** ਕਾਪੀ ਕਰੋ।
+1. `AZURE_INFERENCE_CREDENTIAL` ਲਈ ਕੁੰਜੀ ਦਾ ਮੁੱਲ ਅਤੇ `AZURE_INFERENCE_ENDPOINT` ਲਈ ਸਰੋਤ ਦਾ ਬੇਸ URL ਆਪਣੀ `.env` ਫ਼ਾਈਲ ਵਿੱਚ ਵਰਤੋ - ਸਿਰਫ਼ `https://<resource-name>.services.ai.azure.com`, ਇਸਦੇ ਨਾਲ ਕੋਈ ਵੀ `/models` ਜਾਂ `/api/projects/...` ਪਿਛੇਤਰ ਨਹੀਂ। ਨਮੂਨੇ ਇਸ ਵਿੱਚ `/openai/v1/` ਜੋੜਦੇ ਹਨ ਅਤੇ `openai` SDK ਵਰਤਦੇ ਹਨ, ਇਸ ਲਈ ਇਹੋ ਐਂਡਪੌਇੰਟ OpenAI ਮਾਡਲਾਂ (ਜਿਵੇਂ ਕਿ `gpt-5-mini`) ਅਤੇ ਕੈਟਾਲਾਗ ਦੇ ਹੋਰ ਮਾਡਲਾਂ (ਜਿਵੇਂ ਕਿ `Llama-3.3-70B-Instruct`) ਲਈ ਕੰਮ ਕਰਦਾ ਹੈ।
+
+### ਪਾਠ 17: ਬਿਨਾਂ-ਕੁੰਜੀ ਵਾਲੇ ਏਜੰਟ ਦਾ ਸੈੱਟਅੱਪ
+
+[ਪਾਠ 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) ਉੱਪਰ ਦਿੱਤੇ ਸਰੋਤ ਬੇਸ URL ਦੀ ਬਜਾਏ **ਪ੍ਰੋਜੈਕਟ
+ਐਂਡਪੌਇੰਟ** ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ। ਇਸ ਲਈ Python 3.11+ (ਜਾਂ .NET 8
+SDK), ਇੱਕ ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਅਤੇ **Foundry User** ਭੂਮਿਕਾ ਵਾਲੀ ਇੱਕ Entra ਪਛਾਣ
+(ਪਹਿਲਾਂ **Azure AI User**) ਦੀ
+ਢੁਕਵੇਂ ਸਕੋਪ 'ਤੇ ਲੋੜ ਹੁੰਦੀ ਹੈ। ਸਰੋਤ/ਡਿਪਲੌਇਮੈਂਟ ਬਣਾਉਣ ਲਈ ਵਾਧੂ ਇਜਾਜ਼ਤਾਂ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ।
+[Foundry ਸਰੋਤ ਦੀ ਤੁਰੰਤ ਸ਼ੁਰੂਆਤੀ ਗਾਈਡ](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) ਦੀ ਪਾਲਣਾ ਕਰੋ।
+
+ਚਲਾਓ `az login`, ਆਪਣੀ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਚੁਣੋ, ਫਿਰ ਪਾਠ 17 ਦੀ
+[`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) ਨੂੰ ਉਸ ਪਾਠ ਦੀ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ `.env` ਵਿੱਚ ਕਾਪੀ ਕਰੋ:
+
+```env
+FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
+FOUNDRY_MODEL=<your-gpt-5-mini-deployment-name>
+```
+
+ਕੋਰਸ-ਵਿਆਪੀ ਵਾਤਾਵਰਣ ਵਿੱਚ Agent Framework ਸ਼ਾਮਲ ਕਰਨ ਦੀ ਬਜਾਏ ਪਾਠ ਦੀਆਂ ਪਿੰਨ ਕੀਤੀਆਂ ਨਿਰਭਰਤਾਵਾਂ
+ਇੰਸਟਾਲ ਕਰੋ। ਉਦਾਹਰਨਾਂ Python ਵਿੱਚ `AzureCliCredential` ਅਤੇ
+.NET ਵਿੱਚ `DefaultAzureCredential` ਵਰਤਦੀਆਂ ਹਨ। ਤੈਨਾਤ ਕੀਤੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ ਲਈ, ਇੱਕ ਪ੍ਰਬੰਧਿਤ
+ਪਛਾਣ ਨੂੰ ਸਪਸ਼ਟ ਤੌਰ 'ਤੇ ਕੌਂਫਿਗਰ ਕਰੋ। ਕਿਸੇ ਮਾਡਲ API ਕੁੰਜੀ ਜਾਂ GitHub ਪ੍ਰਮਾਣ ਪੱਤਰ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।
 
 ## ਅਫਲਾਈਨ / ਲੋਕਲ ਪ੍ਰਦਾਤਾ
 

@@ -5,11 +5,12 @@
 ਇਹ ਭੰਡਾਰ ਇੱਕ ਵਿਸ਼ਤ੍ਰਿਤ 21-ਬੋੜ੍ਹਾ ਕੋਰਸ ਸ਼ਾਮਲ ਕਰਦਾ ਹੈ ਜੋ ਜਨੇਰੇਟਿਵ ਏਆਈ ਦੀਆਂ ਬੁਨਿਆਦੀ ਸਿੱਧਾਂਤਾਂ ਅਤੇ ਐਪਲੀਕੇਸ਼ਨ ਵਿਕਾਸ ਸਿਖਾਉਂਦਾ ਹੈ। ਇਹ ਕੋਰਸ ਸ਼ੁਰੂਆਤੀ ਲਈ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਹੈ ਅਤੇ ਬੁਨਿਆਦੀ ਧਾਰਨਾਵਾਂ ਤੋਂ ਲੈ ਕੇ ਉਤਪਾਦਨ-ਤਿਆਰ ਐਪਲੀਕੇਸ਼ਨਾਂ ਦੇ ਨਿਰਮਾਣ ਤਕ ਸਭ ਕੁਝ ਢਕਦਾ ਹੈ।
 
 **ਮੁੱਖ ਤਕਨੀਕਾਂ:**
-- ਪਾਇਥਨ 3.9+ ਲਾਇਬ੍ਰੇਰੀਜ਼ ਨਾਲ: `openai`, `python-dotenv`, `tiktoken`, `azure-ai-inference`, `pandas`, `numpy`, `matplotlib`
-- ਟਾਈਪਸਕ੍ਰਿਪਟ/ਜਾਵਾਸਕ੍ਰਿਪਟ ਨਾਲ Node.js ਅਤੇ ਲਾਇਬ੍ਰੇਰੀਜ਼: `openai` (v1 ਏਂਡਪੋਇੰਟ + Responses API ਰਾਹੀਂ ਏਜ਼ਯੂਰ OpenAI), `@azure-rest/ai-inference` (Microsoft Foundry ਮਾਡਲ)
-- ਏਜ਼ਯੂਰ OpenAI ਸੇਵਾ, OpenAI API, ਅਤੇ Microsoft Foundry ਮਾਡਲ (GitHub ਮਾਡਲ ਜੁਲਾਈ 2026 ਦੇ ਅੰਤ ਵਿਚ ਰਿਟਾਇਰ ਹੋ ਰਹੇ ਹਨ)
-- ਇੰਟਰਐਕਟਿਵ ਸਿੱਖਣ ਲਈ ਜੂਪਿਟਰ ਨੋਟਬੁੱਕਸ
-- ਸਥਿਰ ਵਿਕਾਸ ਲਈ ਡੈਵ ਕੰਟੇਨਰ
+- ਲਾਇਬ੍ਰੇਰੀਆਂ ਸਮੇਤ Python 3.9+: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/Node.js ਅਤੇ ਲਾਇਬ੍ਰੇਰੀਆਂ ਵਾਲਾ JavaScript: `openai` (Azure OpenAI ਅਤੇ Microsoft Foundry Models, ਦੋਵੇਂ ਰਾਹੀਂ `/openai/v1/` ਐਂਡਪੌਇੰਟ)
+- ਬੀਟਾ `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK ਨੂੰ 2026-08-26 ਨੂੰ ਰਿਟਾਇਰ ਕਰ ਦਿੱਤਾ ਗਿਆ ਸੀ; ਇਸਦੀ ਵਰਤੋਂ ਨਾ ਕਰੋ—ਇਸ ਦੀ ਬਜਾਏ `openai` Foundry ਦੇ `/openai/v1/` ਐਂਡਪੌਇੰਟ ਨਾਲ ਵਰਤੋ
+- Azure OpenAI Service, OpenAI API, ਅਤੇ Microsoft Foundry Models (GitHub Models ਨੂੰ ਜੁਲਾਈ 2026 ਦੇ ਅੰਤ ਵਿੱਚ ਰਿਟਾਇਰ ਕਰ ਦਿੱਤਾ ਗਿਆ ਸੀ)
+- ਇੰਟਰਐਕਟਿਵ ਸਿੱਖਣ ਲਈ Jupyter Notebooks
+- ਇਕਸਾਰ ਵਿਕਾਸ ਵਾਤਾਵਰਣ ਲਈ Dev Containers
 
 **ਭੰਡਾਰ ਸਾਂਚਾ:**
 - 21 ਗਿਣਤੀਵਾਲੇ ਪਾਠ ਡਾਇਰੈਕਟਰੀ (00-21) ਜਿਸ ਵਿੱਚ README, ਕੋਡ ਉਦਾਹਰਣਾਂ ਅਤੇ ਕਾਰਜਸ਼ੀਲਤਾਵਾਂ ਹਨ
@@ -75,15 +76,15 @@ npm install
 ਸਾਰੇ ਪਾਠਾਂ ਨੂੰ API ਪਹੁੰਚ ਲਈ `.env` ਵਿੱਚ_DEFINED ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ:
 
 - `OPENAI_API_KEY` - OpenAI API ਲਈ
-- `AZURE_OPENAI_API_KEY` - Microsoft Foundry ਵਿੱਚ ਏਜ਼ਯੂਰ OpenAI ਲਈ (ਏਜ਼ਯੂਰ OpenAI ਸੇਵਾ ਹੁਣ Microsoft Foundry ਦਾ ਹਿੱਸਾ ਹੈ: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - ਏਜ਼ਯੂਰ OpenAI ਏਂਡਪੋਇੰਟ URL (Foundry ਸਰੋਤ ਏਂਡਪੋਇੰਟ)
-- `AZURE_OPENAI_DEPLOYMENT` - ਚੈਟ ਸਮਾਪਤੀ ਮਾਡਲ ਡਿਪਲੋਇਮੈਂਟ ਨਾਮ (ਕੋਰਸ ਮੂਲ: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - ਐਮਬੈਡਿੰਗਸ ਮਾਡਲ ਡਿਪਲੋਇਮੈਂਟ ਨਾਮ (ਕੋਰਸ ਮੂਲ: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - API ਸੰਸਕਰਨ (ਮੂਲ: `2024-10-21`)
+- `AZURE_OPENAI_API_KEY` - Microsoft Foundry ਵਿੱਚ Azure OpenAI ਲਈ (Azure OpenAI Service ਹੁਣ Microsoft Foundry ਦਾ ਹਿੱਸਾ ਹੈ: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI ਐਂਡਪੌਇੰਟ URL (Foundry ਸਰੋਤ ਐਂਡਪੌਇੰਟ)
+- `AZURE_OPENAI_DEPLOYMENT` - ਚੈਟ ਕੰਪਲੀਸ਼ਨ ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਨਾਮ (ਕੋਰਸ ਦਾ ਡਿਫੌਲਟ: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - ਐਮਬੈਡਿੰਗਜ਼ ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਨਾਮ (ਕੋਰਸ ਦਾ ਡਿਫੌਲਟ: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - API ਵਰਜ਼ਨ (ਡਿਫੌਲਟ: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Hugging Face ਮਾਡਲਾਂ ਲਈ
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry ਮਾਡਲਸ ਏਂਡਪੋਇੰਟ (ਬਹੁ-ਪ੍ਰਦਾਤਾ ਮਾਡਲ ਕੈਟਾਲੌਗ)
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry ਮਾਡਲਸ API ਕੀ (ਰਿਟਾਇਰ ਹੋ ਰਹੇ `GITHUB_TOKEN` ਦੀ ਥਾਂ)
-- `AZURE_INFERENCE_CHAT_MODEL` - ਇਕ ਗੈਰ-ਵਿਚਾਰ ਮਾਡਲ (ਜਿਵੇਂ `Llama-3.3-70B-Instruct`) ਜੋ `temperature` ਉਦਾਹਰਣਾਂ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ, ਕਿਉਂਕਿ ਵਿਚਾਰਸ਼ੀਲ ਮਾਡਲ ਸੈਂਪਲਿੰਗ ਨਿਯੰਤਰਣਾਂ ਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦੇ
+- `AZURE_INFERENCE_ENDPOINT` - ਬਹੁ-ਪ੍ਰਦਾਤਾ ਮਾਡਲ ਕੈਟਾਲੌਗ ਲਈ Microsoft Foundry ਸਰੋਤ ਦਾ ਬੇਸ URL (ਜਿਵੇਂ ਕਿ `https://<resource-name>.services.ai.azure.com`, ਕੋਈ `/models` ਸਫ਼ਿਕਸ ਨਹੀਂ); ਨਮੂਨੇ `/openai/v1/` ਜੋੜਦੇ ਹਨ ਅਤੇ `openai` SDK ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹਨ
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API ਕੁੰਜੀ (ਹੁਣ ਰਿਟਾਇਰ ਹੋ ਚੁੱਕੇ `GITHUB_TOKEN` ਦੀ ਥਾਂ ਲੈਂਦੀ ਹੈ)
+- `AZURE_INFERENCE_CHAT_MODEL` - ਇੱਕ ਗੈਰ-ਰੀਜ਼ਨਿੰਗ ਮਾਡਲ (ਜਿਵੇਂ ਕਿ `Llama-3.3-70B-Instruct`), ਜੋ `temperature` ਉਦਾਹਰਨਾਂ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ, ਕਿਉਂਕਿ ਰੀਜ਼ਨਿੰਗ ਮਾਡਲ ਸੈਂਪਲਿੰਗ ਕੰਟਰੋਲਾਂ ਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦੇ
 
 ### ਮਾਡਲ ਧਾਰਣਾਵਾਂ (ਮਹੱਤਵਪੂਰਨ)
 
@@ -143,10 +144,10 @@ jupyter notebook
 
 ### ਟਾਈਪਸਕ੍ਰਿਪਟ
 
-- ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ ਲਈ `dotenv` ਪੈਕੇਜ ਦੀ ਵਰਤੋਂ ਕਰੋ
-- ਹਰ ਐਪ ਲਈ `tsconfig.json` ਵਿੱਚ ਟਾਈਪਸਕ੍ਰਿਪਟ ਸੰਰਚਨਾ
-- ਏਜ਼ਯੂਰ OpenAI ਲਈ `openai` ਪੈਕੇਜ ਦੀ ਵਰਤੋਂ ਕਰੋ (ਕਲਾਇੰਟ ਨੂੰ `/openai/v1/` ਏਂਡਪੋਇੰਟ ਸੈੱਟ ਕਰੋ ਅਤੇ `client.responses.create` ਕਾਲ ਕਰੋ); Microsoft Foundry ਮਾਡਲ ਲਈ `@azure-rest/ai-inference` ਦੀ ਵਰਤੋਂ ਕਰੋ
-- ਆਟੋ-ਰੀਲੋਡ ਲਈ `nodemon` ਦੀ ਵਰਤੋਂ ਕਰੋ
+- ਵਰਤੋ `dotenv` ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲਾਂ ਲਈ
+- ਹਰੇਕ ਐਪ ਲਈ TypeScript ਸੰਰਚਨਾ `tsconfig.json` ਵਿੱਚ
+- ਇਹ ਵਰਤੋ `openai` Azure OpenAI ਅਤੇ Microsoft Foundry Models ਦੋਵਾਂ ਲਈ (ਕਲਾਇੰਟ ਨੂੰ `/openai/v1/` ਐਂਡਪੌਇੰਟ ਵੱਲ ਨਿਰਦੇਸ਼ਿਤ ਕਰੋ). ਕਾਲ ਕਰੋ `client.responses.create` OpenAI ਮਾਡਲਾਂ ਲਈ, ਜਿਵੇਂ ਕਿ `gpt-5-mini`; ਵਰਤੋ `client.chat.completions.create` ਗੈਰ-OpenAI ਮਾਡਲਾਂ ਲਈ (ਜਿਵੇਂ ਕਿ Llama, Mistral) ਅਤੇ `temperature` ਡੈਮੋਜ਼ ਲਈ
+- ਵਰਤੋ `nodemon` ਆਟੋ-ਰੀਲੋਡ ਨਾਲ ਵਿਕਾਸ ਲਈ
 - ਚਲਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਬਿਲਡ ਕਰੋ: `npm run build` ਫਿਰ `npm start`
 
 ### ਆਮ ਧਾਰਣਾਵਾਂ

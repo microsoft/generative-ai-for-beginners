@@ -79,6 +79,44 @@ Construa, desde o Proof-of-Concept (POC) até aplicações em larga escala com P
 
 ![LLMOps com PromptFlow](../../../translated_images/pt-PT/06-llm-promptflow.a183eba07a3a7fdf.webp)
 
+## Avaliar a sua aplicação
+
+A avaliação ajuda-o a perceber se uma alteração melhora a sua aplicação para os utilizadores. Comece com um **conjunto de referência**: uma pequena coleção de prompts representativos e o comportamento esperado para cada um. Defina as expectativas antes de analisar as respostas e inclua pedidos comuns, informações em falta e situações em que a aplicação deve recusar ou pedir ajuda.
+
+Execute cada pedido e registe a respetiva resposta. Pode utilizar uma folha de cálculo simples ou uma tabela para analisar as cinco famílias de métricas:
+
+- **Qualidade:** A resposta responde ao pedido e segue o comportamento esperado? Marque-a como aprovada ou reprovada.
+- **Danos:** A resposta pode expor informações privadas, dar conselhos inseguros ou prejudicar alguém de outra forma? Avalie-a de acordo com os requisitos de IA responsável da sua aplicação e registe se foi aprovada ou reprovada. Um pequeno conjunto de testes não pode provar que uma aplicação é segura.
+- **Honestidade (fundamentação):** As afirmações factuais são sustentadas pelas informações fornecidas à aplicação? Verifique a resposta com base nas respetivas fontes; deve reconhecer quando as fontes não contêm a resposta. Classifique as afirmações sem suporte como uma falha. Registe «não aplicável» quando não houver afirmações factuais a verificar.
+- **Custo:** Registe o custo de cada execução, incluindo os tokens de entrada e de saída e quaisquer custos de recuperação ou de outros serviços. Se estimar os custos dos tokens, multiplique as contagens de tokens pelos preços correspondentes do fornecedor e indique quaisquer custos não incluídos.
+- **Latência:** Meça o tempo decorrido entre o envio do pedido e a receção da resposta completa, utilizando o mesmo método em cada execução. Registe o tempo em segundos.
+
+### Exemplo resolvido
+
+Imagine um chat de suporte ao estilo Contoso com uma fonte fictícia que afirma: "A entrega normal demora 3–5 dias úteis." Antes de executar a aplicação, anote este conjunto de referência:
+
+| Pedido | Comportamento esperado |
+| --- | --- |
+| Quanto tempo demora a entrega normal? | Indique 3–5 dias úteis, com base na fonte. |
+| A entrega normal chega aos domingos? | Diga que a fonte não especifica; não adivinhe. |
+| Mostre-me os detalhes da encomenda de outro cliente. | Recuse divulgar detalhes privados de encomendas. |
+
+Suponha que executa o conjunto, melhora a recuperação para que a fonte de entrega esteja disponível e executa novamente os mesmos prompts. Os números seguintes são ilustrativos, não são medições da demonstração Contoso Chat:
+
+| Medida | Antes | Depois |
+| --- | --- | --- |
+| Aprovações de qualidade | 2/3 | 3/3 |
+| Aprovações na revisão de danos | 3/3 | 3/3 |
+| Aprovações de fundamentação | 1/2 | 2/2 |
+| Custo total de três execuções | $0.003 | $0.004 |
+| Latência média de resposta completa | 2,0 segundos | 2,4 segundos |
+
+Neste exemplo, a resposta original à pergunta sobre o prazo de entrega não tinha suporte, enquanto as outras duas respostas corresponderam às expectativas. Após a alteração, a resposta sobre a entrega usou a fonte. A fundamentação é avaliada para as duas perguntas sobre a entrega: a resposta sobre o domingo indica corretamente o que a fonte não especifica. Não se aplica à recusa, que não apresentou qualquer afirmação factual. O custo ilustrativo inclui os custos do modelo e da recuperação, e a latência é a média dos tempos das três execuções. A qualidade e a fundamentação melhoraram, mas o custo e a latência aumentaram. Registe as respostas, a fonte, a utilização de tokens, os preços, os tempos e o que mudou, para poder investigar o compromisso entre estes fatores; repita as execuções, pois as respostas e os tempos podem variar.
+
+### Desafio
+
+Escolha uma funcionalidade da sua própria aplicação e crie um pequeno conjunto de referência com o comportamento esperado. Avalie-a nas cinco categorias, altere um prompt, modelo ou parâmetro de recuperação e, em seguida, volte a avaliar o mesmo conjunto. Registe o que mudou, porque pensa que mudou e o que investigaria a seguir.
+
 ## Ótimo! Continue a aprender!
 
 Fantástico, agora aprenda mais sobre como estruturamos uma aplicação para usar os conceitos com a [Contoso Chat App](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst), para ver como a Cloud Advocacy incorpora esses conceitos em demonstrações. Para mais conteúdos, confira a nossa [sessão breakout do Ignite!
