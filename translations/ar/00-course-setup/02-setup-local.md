@@ -6,15 +6,18 @@
 
 ## 1. المتطلبات المسبقة
 
-| الأداة               | الإصدار / الملاحظات                                                                  |
+| الأداة               | النسخة / ملاحظات                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
-| **بايثون**         | 3.10 + (احصل عليه من <https://python.org>)                                            |
-| **جيّت**            | أحدث إصدار (يأتي مع Xcode / Git لنظام ويندوز / مدير الحزم على لينوكس)                   |
-| **VS Code**        | اختياري لكنه موصى به <https://code.visualstudio.com>                             |
-| **Docker Desktop** | *فقط* للخيار ب. تثبيت مجاني: <https://docs.docker.com/desktop/>                |
+| **Python**         | 3.10 + (احصل عليه من <https://python.org>)                                            |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) لأمثلة TypeScript في الدروس 6-9 و11 |
+| **Git**            | الأحدث (يأتي مع Xcode / Git for Windows / مدير حزم Linux)                   |
+| **VS Code**        | اختياري لكن يُوصى به <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *فقط* للخيار B. تثبيت مجاني: <https://docs.docker.com/desktop/>                |
 
 > 💡 **نصيحة** – تحقق من الأدوات في الطرفية:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
+
+بالنسبة إلى نماذج TypeScript، تحقّق من `node --version` قبل تثبيت التبعيات. في كل دليل نموذج، شغّل `npm ci` و`npm run build` و`npm start`. احتفظ بمصرّف TypeScript 5 المضمّن: تستخدم النماذج `ts-node`، الذي يحتاج إلى واجهة برمجة تطبيقات للمصرّف لا يوفرها TypeScript 7.
 
 ## 2. الخيار أ – بايثون مدمج (الأسرع)
 
@@ -141,53 +144,53 @@ jupyterhub
 من المهم الحفاظ على سرية وأمان مفاتيح API عند بناء أي نوع من التطبيقات. نوصي بعدم تخزين أي مفاتيح API مباشرة في شفرتك. إذا تم رفع هذه التفاصيل إلى مستودع عام، قد يؤدي ذلك إلى مشكلات أمنية وتكاليف غير مرغوب فيها في حال استخدامها من قبل جهة خبيثة.
 إليك دليل خطوة بخطوة لإنشاء ملف `.env` لبايثون وإضافة بيانات اعتماد Microsoft Foundry Models الخاصة بك:
 
-> **ملاحظة:** نماذج GitHub (ومتغير `GITHUB_TOKEN`) ستتوقف عن العمل في نهاية يوليو 2026. يستخدم هذا الدليل [نماذج Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) بدلاً من ذلك. تفضل العمل بالكامل دون اتصال؟ انظر [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **ملاحظة:** يستخدم هذا الدليل [نماذج Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). يتطلب [الدرس 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) الإصدار Python 3.11 أو أحدث، ويستخدم المصادقة عبر Microsoft Entra ID بدلًا من مفاتيح API الخاصة بالنموذج؛ اتبع إعدادات الدرس نفسه. هل تفضّل العمل دون اتصال بالإنترنت بالكامل؟ راجع [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **انتقل إلى مجلد مشروعك**: افتح الطرفية أو موجه الأوامر وانتقل إلى المجلد الجذري لمشروعك حيث تريد إنشاء ملف `.env`.
+1. **انتقل إلى مجلد مشروعك**: افتح الطرفية أو موجه الأوامر وانتقل إلى المجلد الجذر لمشروعك حيث تريد إنشاء الملف `.env`.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **إنشاء ملف `.env`**: استخدم محرر النصوص المفضل لديك لإنشاء ملف جديد باسم `.env`. إذا كنت تستخدم سطر الأوامر، يمكنك استخدام `touch` (في أنظمة يونكس) أو `echo` (في ويندوز):
+2. **أنشئ الملف `.env`**: استخدم محرر النصوص الذي تفضله لإنشاء ملف جديد باسم `.env`. إذا كنت تستخدم سطر الأوامر، فيمكنك استخدام `touch` (على الأنظمة المستندة إلى Unix) أو `echo` (على Windows):
 
-   أنظمة يونكس:
+   الأنظمة المستندة إلى Unix:
 
    ```bash
    touch .env
    ```
 
-   ويندوز:
+   Windows:
 
    ```cmd
    echo . > .env
    ```
 
-3. **تحرير ملف `.env`**: افتح ملف `.env` في محرر نصوص (مثل VS Code، Notepad++، أو أي محرر آخر). أضف الأسطر التالية إلى الملف، واستبدل عناصر النائب بنقطة نهاية مشروع Microsoft Foundry ورمز API الفعلي الخاص بك:
+3. **حرّر الملف `.env`**: افتح الملف `.env` في محرر نصوص (مثل VS Code أو Notepad++ أو أي محرر آخر). أضف الأسطر التالية إلى الملف، واستبدل العناصر النائبة بعنوان نقطة النهاية ومفتاح API الفعليين لمشروع Microsoft Foundry:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **حفظ الملف**: احفظ التغييرات وأغلق محرر النصوص.
+4. **احفظ الملف**: احفظ التغييرات وأغلق محرر النصوص.
 
-5. **تثبيت `python-dotenv`**: إذا لم تكن قد فعلت ذلك، ستحتاج لتثبيت حزمة `python-dotenv` لتحميل متغيرات البيئة من ملف `.env` إلى تطبيق بايثون الخاص بك. يمكنك تثبيتها باستخدام `pip`:
+5. **ثبّت `python-dotenv`**: إذا لم تكن قد فعلت ذلك بعد، فستحتاج إلى تثبيت حزمة `python-dotenv` لتحميل متغيرات البيئة من الملف `.env` إلى تطبيق Python. يمكنك تثبيتها باستخدام `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **تحميل متغيرات البيئة في سكريبت بايثون الخاص بك**: في سكريبت بايثون، استخدم حزمة `python-dotenv` لتحميل متغيرات البيئة من ملف `.env`:
+6. **حمّل متغيرات البيئة في برنامج Python النصي**: في برنامج Python النصي، استخدم حزمة `python-dotenv` لتحميل متغيرات البيئة من الملف `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # تحميل متغيرات البيئة من ملف .env
+   # Load environment variables from .env file
    load_dotenv()
 
-   # الوصول إلى متغيرات نماذج Microsoft Foundry
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
@@ -196,16 +199,16 @@ jupyterhub
 
 هذا كل شيء! لقد أنشأت بنجاح ملف `.env`، أضفت بيانات اعتماد Microsoft Foundry Models، وحملتها في تطبيق بايثون الخاص بك.
 
-🔐 لا تُدرج ملف .env في الالتزامات — هو مُدرج بالفعل في .gitignore.
-تعليمات المزود كاملة موجودة في [`providers.md`](03-providers.md).
+🔐 لا ترفع ملف .env أبدًا إلى المستودع — فهو مُدرج بالفعل في .gitignore.
+تجد التعليمات الكاملة لمزوّد الخدمة في [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. ماذا بعد؟
 
 | أريد أن…          | انتقل إلى…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| بدء الدرس 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| إعداد مزود LLM | [`providers.md`](03-providers.md)                                       |
-| لقاء المتعلمين الآخرين | [انضم إلى ديسكورد](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| ابدأ الدرس 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| إعداد مزوّد LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| قابل متعلمين آخرين | [انضم إلى ديسكورد الخاص بنا](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## 5. استكشاف الأخطاء وإصلاحها
 

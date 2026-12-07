@@ -5,11 +5,12 @@
 يحتوي هذا الريبو على منهج شامل مكون من 21 درسًا يشمل تعليم أساسيات الذكاء الاصطناعي التوليدي وتطوير التطبيقات. الدورة مُصممة للمبتدئين وتغطي كل شيء من المفاهيم الأساسية إلى بناء تطبيقات جاهزة للإنتاج.
 
 **التقنيات الرئيسية:**
-- بايثون 3.9+ مع المكتبات: `openai`، `python-dotenv`، `tiktoken`، `azure-ai-inference`، `pandas`، `numpy`، `matplotlib`
-- تايبسكريبت/جافا سكريبت مع Node.js والمكتبات: `openai` (Azure OpenAI عبر نقطة النهاية v1 وResponses API)، `@azure-rest/ai-inference` (نماذج Microsoft Foundry)
-- خدمة Azure OpenAI، OpenAI API، ونماذج Microsoft Foundry (نماذج GitHub ستتوقف نهاية يوليو 2026)
-- دفاتر Jupyter للتعلم التفاعلي
-- حاويات التطوير لبيئة تطوير موحدة
+- Python 3.9+ مع المكتبات: `openai`، `python-dotenv`، `tiktoken`، `pandas`، `numpy`، `matplotlib`
+- TypeScript/JavaScript مع Node.js والمكتبات: `openai` (Azure OpenAI وMicrosoft Foundry Models، وكلاهما عبر نقطة النهاية `/openai/v1/`)
+- أُوقف SDK التجريبي `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) في 2026-08-26؛ لا تستخدمه - استخدم SDK `openai` مع نقطة النهاية Foundry `/openai/v1/` بدلاً منه
+- Azure OpenAI Service وOpenAI API وMicrosoft Foundry Models (أُوقف GitHub Models في نهاية يوليو 2026)
+- دفاتر Jupyter للتعلّم التفاعلي
+- حاويات التطوير لتوفير بيئة تطوير متسقة
 
 **هيكل المستودع:**
 - 21 مجلد دروس مرقمة (00-21) تحتوي على README، أمثلة كود، وواجبات
@@ -74,16 +75,16 @@ npm install
 
 تستخدم جميع الدروس التي تحتاج وصول API متغيرات البيئة المعرفة في `.env`:
 
-- `OPENAI_API_KEY` - لمفتاح API الخاص بـ OpenAI
-- `AZURE_OPENAI_API_KEY` - لمفتاح Azure OpenAI في Microsoft Foundry (خدمة Azure OpenAI أصبحت جزءًا من Microsoft Foundry: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - عنوان نقطة نهاية Azure OpenAI (نقطة موارد Foundry)
-- `AZURE_OPENAI_DEPLOYMENT` - اسم نشر نموذج إكمال الدردشة (الافتراضي للدورة: `gpt-5-mini`)
+- `OPENAI_API_KEY` - لواجهة برمجة تطبيقات OpenAI
+- `AZURE_OPENAI_API_KEY` - لـ Azure OpenAI في Microsoft Foundry (أصبحت Azure OpenAI Service الآن جزءًا من Microsoft Foundry: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - عنوان URL لنقطة نهاية Azure OpenAI (نقطة نهاية مورد Foundry)
+- `AZURE_OPENAI_DEPLOYMENT` - اسم نشر نموذج إكمال المحادثة (الافتراضي للدورة: `gpt-5-mini`)
 - `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - اسم نشر نموذج التضمينات (الافتراضي للدورة: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - إصدار الـ API (الافتراضي: `2024-10-21`)
-- `HUGGING_FACE_API_KEY` - لمفتاح نماذج Hugging Face
-- `AZURE_INFERENCE_ENDPOINT` - نقطة نهاية نماذج Microsoft Foundry (كتالوج نماذج متعدد المزودين)
-- `AZURE_INFERENCE_CREDENTIAL` - مفتاح API لنماذج Microsoft Foundry (يحل محل `GITHUB_TOKEN` الذي سيتم إيقافه)
-- `AZURE_INFERENCE_CHAT_MODEL` - نموذج غير استدلالي (مثل `Llama-3.3-70B-Instruct`) يستخدمه أمثلة `temperature`، حيث أن نماذج الاستدلال لا تدعم ضوابط العينة
+- `AZURE_OPENAI_API_VERSION` - إصدار واجهة برمجة التطبيقات (الافتراضي: `2024-10-21`)
+- `HUGGING_FACE_API_KEY` - لنماذج Hugging Face
+- `AZURE_INFERENCE_ENDPOINT` - عنوان URL الأساسي لمورد Microsoft Foundry (مثل `https://<resource-name>.services.ai.azure.com`، دون اللاحقة `/models`) لفهرس النماذج متعدد المزوّدين؛ تضيف العينات `/openai/v1/` وتستخدم SDK ‏`openai`
+- `AZURE_INFERENCE_CREDENTIAL` - مفتاح واجهة برمجة تطبيقات Microsoft Foundry Models (يحل محل `GITHUB_TOKEN` المتوقف)
+- `AZURE_INFERENCE_CHAT_MODEL` - نموذج لا يستخدم الاستدلال (مثل `Llama-3.3-70B-Instruct`) تستخدمه أمثلة `temperature`، لأن نماذج الاستدلال لا تدعم عناصر التحكم في أخذ العينات
 
 ### اتفاقيات النماذج (هام)
 
@@ -143,11 +144,11 @@ jupyter notebook
 
 ### تايبسكريبت
 
-- استخدم حزمة `dotenv` لمتغيرات البيئة
-- تكوين تايبسكريبت في `tsconfig.json` لكل تطبيق
-- استخدم حزمة `openai` لـ Azure OpenAI (وجّه العميل إلى نقطة نهاية `/openai/v1/` واستدعي `client.responses.create`); استخدم `@azure-rest/ai-inference` لنماذج Microsoft Foundry
-- استخدم `nodemon` للتطوير مع إعادة تحميل تلقائية
-- بناء قبل التشغيل: `npm run build` ثم `npm start`
+- استخدم الحزمة `dotenv` لمتغيرات البيئة
+- إعداد TypeScript في `tsconfig.json` لكل تطبيق
+- استخدم الحزمة `openai` لكل من Azure OpenAI وMicrosoft Foundry Models (وجّه العميل إلى نقطة النهاية `/openai/v1/`). استدعِ `client.responses.create` لنماذج OpenAI مثل `gpt-5-mini`؛ واستخدم `client.chat.completions.create` للنماذج غير التابعة لـ OpenAI (مثل Llama وMistral) وللعروض التوضيحية `temperature`
+- استخدم `nodemon` للتطوير مع إعادة التحميل التلقائي
+- أنشئ البناء قبل التشغيل: `npm run build` ثم `npm start`
 
 ### الاتفاقيات العامة
 

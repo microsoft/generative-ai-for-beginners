@@ -1,126 +1,146 @@
 # Mitwirken
 
-Dieses Projekt freut sich über Beiträge und Vorschläge. Für die meisten Beiträge müssen Sie einer Contributor License Agreement (CLA) zustimmen, die bestätigt, dass Sie das Recht haben und tatsächlich die Rechte einräumen, Ihre Beiträge zu verwenden. Weitere Informationen finden Sie unter <https://cla.microsoft.com>.
+Dieses Projekt begrüßt Beiträge und Vorschläge. Für die meisten Beiträge musst du
+einer Contributor License Agreement (CLA) zustimmen, in der du erklärst, dass du das Recht hast,
+uns die Rechte zur Nutzung deines Beitrags einzuräumen, und dies auch tatsächlich tust. Weitere Informationen findest du unter
+<https://cla.microsoft.com>.
 
-> Wichtig: Bitte verwenden Sie bei der Übersetzung von Texten in diesem Repository keine maschinelle Übersetzung. Wir überprüfen Übersetzungen über die Community, daher sollten Sie nur Übersetzungen in Sprachen anbieten, in denen Sie sicher sind.
+> Wichtig: Bitte verwende beim Übersetzen von Texten in diesem Repository keine maschinelle Übersetzung. Wir überprüfen Übersetzungen gemeinsam mit der Community. Bitte hilf daher nur bei Übersetzungen in Sprachen mit, die du gut beherrschst.
 
-Wenn Sie eine Pull-Anfrage einreichen, prüft ein CLA-Bot automatisch, ob Sie eine CLA bereitstellen müssen, und versieht die PR entsprechend (z. B. mit Label oder Kommentar). Folgen Sie einfach den Anweisungen des Bots. Dies müssen Sie nur einmal für alle Repositories tun, die unsere CLA verwenden.
+Wenn du einen Pull Request einreichst, ermittelt ein CLA-Bot automatisch, ob du
+eine CLA bereitstellen musst, und versieht den PR entsprechend (z. B. mit einem Label oder Kommentar). Folge einfach den
+Anweisungen des Bots. Dies musst du nur einmal für alle Repositories tun, die unsere CLA verwenden.
 
 ## Verhaltenskodex
 
-Dieses Projekt hat den [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst) übernommen.  
-Weitere Informationen finden Sie in den [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) oder wenden Sie sich bei weiteren Fragen oder Anmerkungen an [opencode@microsoft.com](mailto:opencode@microsoft.com).
+Dieses Projekt hat den [Microsoft Open Source-Verhaltenskodex](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst) übernommen.
+Weitere Informationen findest du in den [FAQ zum Verhaltenskodex](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst). Bei weiteren Fragen oder Anmerkungen kannst du dich an [opencode@microsoft.com](mailto:opencode@microsoft.com) wenden.
 
-## Frage oder Problem?
+## Fragen oder Probleme?
 
-Bitte eröffnen Sie keine GitHub-Issues für allgemeine Supportfragen, da die GitHub-Liste für Feature-Anfragen und Fehlerberichte gedacht ist. So können wir tatsächliche Probleme oder Bugs im Code besser verfolgen und die allgemeine Diskussion vom eigentlichen Code trennen.
+Bitte erstelle keine GitHub-Issues für allgemeine Supportfragen, da die GitHub-Issue-Liste für Funktionsanfragen und Fehlermeldungen vorgesehen ist. So können wir tatsächliche Probleme oder Fehler im Code einfacher nachverfolgen und die allgemeine Diskussion von der Diskussion über den Code getrennt halten.
 
-## Tippfehler, Probleme, Bugs und Beiträge
+## Tippfehler, Probleme, Fehler und Beiträge
 
-Wenn Sie Änderungen am Generative AI for Beginners Repository einreichen, beachten Sie bitte folgende Empfehlungen:
+Wenn du Änderungen am Repository Generative AI for Beginners einreichst, halte dich bitte an die folgenden Empfehlungen.
 
-* Forken Sie das Repository immer in Ihr eigenes Konto, bevor Sie Änderungen vornehmen  
-* Fassen Sie nicht mehrere Änderungen in einer Pull-Anfrage zusammen. Reichen Sie z. B. Fehlerbehebungen und Dokumentationsupdates in separaten PRs ein  
-* Wenn Ihre Pull-Anfrage Merge-Konflikte anzeigt, aktualisieren Sie bitte zuerst Ihren lokalen main-Branch, sodass er dem Hauptrepository entspricht, bevor Sie Änderungen vornehmen  
-* Wenn Sie eine Übersetzung einreichen, erstellen Sie bitte eine PR für alle übersetzten Dateien, da wir keine Teilübersetzungen akzeptieren  
-* Wenn Sie einen Tippfehler oder eine Dokumentationskorrektur einreichen, können Sie Änderungen bei Bedarf in einer einzigen PR zusammenfassen
+* Forke das Repository immer in dein eigenes Konto, bevor du Änderungen daran vornimmst
+* Fasse nicht mehrere Änderungen in einem Pull Request zusammen. Reiche beispielsweise Fehlerbehebungen und Dokumentationsaktualisierungen in separaten PRs ein
+* Wenn dein Pull Request Merge-Konflikte aufweist, aktualisiere dein lokales main vor deinen Änderungen so, dass es dem main im Hauptrepository entspricht
+* Wenn du eine Übersetzung einreichst, erstelle bitte einen PR für alle übersetzten Dateien, da wir keine unvollständigen Übersetzungen der Inhalte akzeptieren
+* Wenn du einen Tippfehler oder ein Dokumentationsproblem behebst, kannst du geeignete Änderungen in einem einzigen PR zusammenfassen
+
+## Redaktioneller Umfang und Produkte von Drittanbietern
+
+Dieser Lehrplan konzentriert sich auf Microsoft-Technologien und herstellerneutrale offene Standards. Beiträge sollten einem klaren Bildungszweck dienen und dürfen nicht in erster Linie dazu gedacht sein, ein kommerzielles Produkt eines Drittanbieters, einen gehosteten Dienst, einen Modell-Router, ein SDK, einen MCP-Server oder ein anderes herstellerspezifisches Angebot einzuführen oder zu bewerben.
+
+Open-Source-Software und Abhängigkeiten von Drittanbietern können erwähnt werden, wenn sie notwendig sind, um einen offenen Standard oder ein Interoperabilitätsszenario zu erklären, neutral dargestellt werden und sich nicht auf das Produkt oder den gehosteten Endpunkt eines Anbieters konzentrieren. Wenn dein vorgeschlagener Beitrag ein herstellerspezifisches Produkt oder einen herstellerspezifischen Dienst enthält, erstelle ein Issue und hole die Genehmigung der Maintainer ein, bevor du einen Pull Request einreichst.
+
+Beitragende müssen alle relevanten Beschäftigungsverhältnisse, Eigentumsverhältnisse, Sponsorings oder sonstigen Verbindungen zu einem Produkt oder Dienst offenlegen, auf das bzw. den in ihrem Beitrag verwiesen wird. Füge keine unbelegten Aussagen zu Preisen, Leistung, Sicherheit, Datenschutz oder Vergleichen hinzu. Ausführbare Beispiele dürfen standardmäßig keine Lernerdaten übermitteln und keine öffentlichen Aktionen über einen externen Dienst eines Drittanbieters ausführen.
 
 ## Allgemeine Hinweise zum Schreiben
 
-- Stellen Sie sicher, dass alle Ihre URLs in eckigen Klammern stehen, gefolgt von runden Klammern ohne zusätzliche Leerzeichen dazwischen `[](../..)`.  
-- Stellen Sie sicher, dass relative Links (also Links zu anderen Dateien und Ordnern im Repository) mit `./` beginnen, wenn sie sich im aktuellen Arbeitsverzeichnis befinden, oder mit `../`, wenn sie sich im übergeordneten Verzeichnis befinden.  
-- Stellen Sie sicher, dass relative Links eine Tracking-ID enthalten (also `?` oder `&` gefolgt von `wt.mc_id=` oder `WT.mc_id=`) am Ende.  
-- Stellen Sie sicher, dass URLs von den Domains _github.com, microsoft.com, visualstudio.com, aka.ms und azure.com_ eine Tracking-ID am Ende haben.  
-- Stellen Sie sicher, dass Ihre Links keine länderspezifischen Sprachcodes enthalten (z. B. `/en-us/` oder `/en/`).  
-- Stellen Sie sicher, dass alle Bilder im Ordner `./images` gespeichert sind.  
-- Stellen Sie sicher, dass die Bildnamen beschreibend sind und nur englische Buchstaben, Zahlen und Bindestriche enthalten.
+- Stelle sicher, dass alle URLs in eckigen Klammern stehen, gefolgt von runden Klammern ohne zusätzliche Leerzeichen darum oder darin `[]()`.
+- Stelle sicher, dass jeder relative Link (d. h. Links zu anderen Dateien und Ordnern im Repository) mit einem `./` beginnt, das auf eine Datei oder einen Ordner im aktuellen Arbeitsverzeichnis verweist, oder mit einem `../`, das auf eine Datei oder einen Ordner in einem übergeordneten Arbeitsverzeichnis verweist.
+- Stelle sicher, dass jeder relative Link (d. h. Links zu anderen Dateien und Ordnern im Repository) am Ende eine Tracking-ID enthält (d. h. `?` oder `&`, gefolgt von `wt.mc_id=` oder `WT.mc_id=`).
+- Stelle sicher, dass jede URL aus den folgenden Domains _github.com, microsoft.com, visualstudio.com, aka.ms und azure.com_ am Ende eine Tracking-ID enthält (d. h. `?` oder `&`, gefolgt von `wt.mc_id=` oder `WT.mc_id=`).
+- Stelle sicher, dass deine Links keine länderspezifische Sprachvariante enthalten (d. h. `/en-us/` oder `/en/`).
+- Stelle sicher, dass alle Bilder im Ordner `./images` gespeichert sind.
+- Stelle sicher, dass die Bilder aussagekräftige Namen haben, die englische Buchstaben, Zahlen und Bindestriche enthalten.
 
-## GitHub Workflows
+## GitHub-Workflows
 
-Wenn Sie eine Pull-Anfrage einreichen, werden vier verschiedene Workflows ausgelöst, um die oben genannten Regeln zu überprüfen.  
-Folgen Sie einfach den hier aufgeführten Anweisungen, um die Workflow-Prüfungen zu bestehen.
+Informationen zur Einrichtung des PDF-Exports und zur Wartung der TypeScript-Abhängigkeiten findest du unter
+[Repository-Tools](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-- [Check Broken Relative Paths](../..)  
-- [Check Paths Have Tracking](../..)  
-- [Check URLs Have Tracking](../..)  
-- [Check URLs Don't Have Locale](../..)
+Wenn du einen Pull Request einreichst, werden vier verschiedene Workflows ausgelöst, um die Einhaltung der vorherigen Regeln zu überprüfen.
+Folge einfach den hier aufgeführten Anweisungen, um die Workflow-Prüfungen zu bestehen.
 
-### Check Broken Relative Paths
+- [Auf fehlerhafte relative Pfade prüfen](#check-broken-relative-paths)
+- [Prüfen, ob Pfade Tracking enthalten](#check-paths-have-tracking)
+- [Prüfen, ob URLs Tracking enthalten](#check-urls-have-tracking)
+- [Prüfen, ob URLs keine Sprachvariante enthalten](#check-urls-dont-have-locale)
 
-Dieser Workflow stellt sicher, dass alle relativen Pfade in Ihren Dateien funktionieren.  
-Dieses Repository wird auf GitHub Pages bereitgestellt, daher müssen Sie sehr sorgfältig sein, wenn Sie Links eingeben, damit niemand an die falsche Stelle geleitet wird.
+### Auf fehlerhafte relative Pfade prüfen
 
-Um sicherzustellen, dass Ihre Links richtig funktionieren, verwenden Sie einfach VS Code zur Überprüfung.
+Dieser Workflow stellt sicher, dass alle relativen Pfade in deinen Dateien funktionieren.
+Dieses Repository wird auf GitHub Pages bereitgestellt. Achte daher besonders darauf, beim Eingeben der Links, die alles miteinander verbinden, niemanden an die falsche Stelle zu leiten.
 
-Wenn Sie z. B. mit der Maus über einen Link in Ihren Dateien fahren, können Sie den Link mit **Strg + Klick** öffnen.
+Um sicherzustellen, dass deine Links richtig funktionieren, kannst du sie einfach mit VS Code überprüfen.
 
-![VS code follow links screenshot](../../translated_images/de/vscode-follow-link.85520ab6a1237adc.webp)
+Wenn du beispielsweise auf einen Link in deinen Dateien zeigst, wirst du aufgefordert, ihm mit **Strg + Klick** zu folgen
 
-Wenn Sie auf einen Link klicken und dieser lokal nicht funktioniert, wird der Workflow ebenfalls fehlschlagen und der Link funktioniert auch auf GitHub nicht.
+![Screenshot: Links in VS Code folgen](../../translated_images/de/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot der Aufforderung in VS Code, einem Link zu folgen, wenn du darauf zeigst.")
 
-Um das Problem zu beheben, geben Sie den Link am besten mit Hilfe von VS Code ein.
+Wenn du auf einen Link klickst und er lokal nicht funktioniert, wird der Workflow mit Sicherheit ausgelöst und der Link wird auch auf GitHub nicht funktionieren.
 
-Wenn Sie `./` oder `../` eingeben, schlägt VS Code Ihnen passende Optionen vor.
+Um dieses Problem zu beheben, gib den Link mithilfe von VS Code ein.
 
-![VS code select relative path screenshot](../../translated_images/de/vscode-select-relative-path.3804eb73c3a9e5f2.webp)
+Wenn du `./` oder `../` eingibst, zeigt VS Code je nach deiner Eingabe eine Auswahl der verfügbaren Optionen an.
 
-Wählen Sie den Pfad, indem Sie auf die gewünschte Datei oder den Ordner klicken, so stellen Sie sicher, dass Ihr Pfad nicht fehlerhaft ist.
+![Screenshot: Relativen Pfad in VS Code auswählen](../../translated_images/de/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Screenshot der Aufforderung in VS Code, einen relativen Pfad aus einer Popup-Liste auszuwählen.")
 
-Sobald Sie den korrekten relativen Pfad hinzugefügt, gespeichert und Ihre Änderungen gepusht haben, wird der Workflow erneut ausgelöst, um Ihre Änderungen zu überprüfen.  
-Wenn Sie die Prüfung bestehen, können Sie loslegen.
+Folge dem Pfad, indem du auf die gewünschte Datei oder den gewünschten Ordner klickst. So kannst du sicher sein, dass dein Pfad nicht fehlerhaft ist.
 
-### Check Paths Have Tracking
+Sobald du den richtigen relativen Pfad hinzugefügt, gespeichert und deine Änderungen übertragen hast, wird der Workflow erneut ausgelöst, um deine Änderungen zu überprüfen.
+Wenn du die Prüfung bestehst, bist du startklar.
 
-Dieser Workflow stellt sicher, dass alle relativen Pfade eine Tracking-ID enthalten.  
-Da dieses Repository auf GitHub Pages bereitgestellt wird, müssen wir die Navigation zwischen den Dateien und Ordnern nachverfolgen.
+### Prüfen, ob Pfade Tracking enthalten
 
-Um sicherzustellen, dass Ihre relativen Pfade eine Tracking-ID enthalten, prüfen Sie, ob am Ende des Pfads `?wt.mc_id=` steht.  
-Wenn dies der Fall ist, besteht Ihr Pfad die Prüfung.
+Dieser Workflow stellt sicher, dass jeder relative Pfad Tracking enthält.
+Dieses Repository wird auf GitHub Pages bereitgestellt. Daher müssen wir die Navigation zwischen den verschiedenen Dateien und Ordnern nachverfolgen.
 
-Falls nicht, erhalten Sie möglicherweise folgenden Fehler.
+Um sicherzustellen, dass deine relativen Pfade Tracking enthalten, prüfe einfach, ob am Ende des Pfads der folgende Text steht: `?wt.mc_id=`.
+Wenn er an deine relativen Pfade angehängt ist, bestehst du diese Prüfung.
 
-![GitHub check paths missing tracking comment screenshot](../../translated_images/de/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp)
+Andernfalls wird möglicherweise der folgende Fehler angezeigt.
 
-Um das Problem zu beheben, öffnen Sie die vom Workflow markierte Datei und fügen Sie die Tracking-ID am Ende der relativen Pfade hinzu.
+![Screenshot eines GitHub-Kommentars zur Prüfung fehlenden Trackings in Pfaden](../../translated_images/de/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot eines GitHub-Kommentars, der fehlendes Tracking in relativen Pfaden anzeigt")
 
-Sobald Sie die Tracking-ID hinzugefügt, gespeichert und Ihre Änderungen gepusht haben, wird der Workflow erneut ausgelöst, um Ihre Änderungen zu überprüfen.  
-Wenn Sie die Prüfung bestehen, können Sie loslegen.
+Um dieses Problem zu beheben, öffne den Dateipfad, auf den der Workflow hingewiesen hat, und füge die Tracking-ID am Ende der relativen Pfade hinzu.
 
-### Check URLs Have Tracking
+Sobald du die Tracking-ID hinzugefügt, gespeichert und deine Änderungen übertragen hast, wird der Workflow erneut ausgelöst, um deine Änderungen zu überprüfen.
+Wenn du die Prüfung bestehst, bist du startklar.
 
-Dieser Workflow stellt sicher, dass alle Web-URLs eine Tracking-ID enthalten.  
-Da dieses Repository für alle zugänglich ist, müssen wir den Zugriff nachverfolgen, um zu wissen, woher der Traffic kommt.
+### Prüfen, ob URLs Tracking enthalten
 
-Um sicherzustellen, dass Ihre URLs eine Tracking-ID enthalten, prüfen Sie, ob am Ende der URL `?wt.mc_id=` steht.  
-Wenn dies der Fall ist, besteht Ihre URL die Prüfung.
+Dieser Workflow stellt sicher, dass jede Web-URL Tracking enthält.
+Dieses Repository ist für alle verfügbar. Daher musst du den Zugriff nachverfolgen, um zu wissen, woher der Datenverkehr kommt.
 
-Falls nicht, erhalten Sie möglicherweise folgenden Fehler.
+Um sicherzustellen, dass deine URLs Tracking enthalten, prüfe einfach, ob am Ende der URL der folgende Text steht: `?wt.mc_id=`.
+Wenn er an deine URLs angehängt ist, bestehst du diese Prüfung.
 
-![GitHub check urls missing tracking comment screenshot](../../translated_images/de/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp)
+Andernfalls wird möglicherweise der folgende Fehler angezeigt.
 
-Um das Problem zu beheben, öffnen Sie die vom Workflow markierte Datei und fügen Sie die Tracking-ID am Ende der URLs hinzu.
+![Screenshot eines GitHub-Kommentars zur Prüfung fehlenden Trackings in URLs](../../translated_images/de/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot eines GitHub-Kommentars, der fehlendes Tracking in URLs anzeigt")
 
-Sobald Sie die Tracking-ID hinzugefügt, gespeichert und Ihre Änderungen gepusht haben, wird der Workflow erneut ausgelöst, um Ihre Änderungen zu überprüfen.  
-Wenn Sie die Prüfung bestehen, können Sie loslegen.
+Um dieses Problem zu beheben, öffne den Dateipfad, auf den der Workflow hingewiesen hat, und füge die Tracking-ID am Ende der URLs hinzu.
 
-### Check URLs Don't Have Locale
+Sobald du die Tracking-ID hinzugefügt, gespeichert und deine Änderungen übertragen hast, wird der Workflow erneut ausgelöst, um deine Änderungen zu überprüfen.
+Wenn du die Prüfung bestehst, bist du startklar.
 
-Dieser Workflow stellt sicher, dass keine Web-URL einen länderspezifischen Sprachcode enthält.  
-Da dieses Repository weltweit zugänglich ist, dürfen keine länderspezifischen Sprachcodes in URLs enthalten sein.
+### Prüfen, ob URLs keine Sprachvariante enthalten
 
-Um sicherzustellen, dass Ihre URLs keine länderspezifischen Sprachcodes enthalten, prüfen Sie, ob `/en-us/`, `/en/` oder andere Sprachcodes in der URL vorkommen.  
-Wenn dies nicht der Fall ist, besteht Ihre URL die Prüfung.
+Dieser Workflow stellt sicher, dass Web-URLs keine länderspezifische Sprachvariante enthalten.
+Dieses Repository ist weltweit für alle verfügbar. Achte daher darauf, in URLs keine Sprachvariante deines Landes einzufügen.
 
-Falls doch, erhalten Sie möglicherweise folgenden Fehler.
+Um sicherzustellen, dass deine URLs keine länderspezifische Sprachvariante enthalten, prüfe einfach, ob der folgende Text `/en-us/` oder `/en/` oder eine andere Sprachvariante irgendwo in der URL vorkommt.
+Wenn sie in deinen URLs nicht vorkommt, bestehst du diese Prüfung.
 
-![GitHub check country locale comment screenshot](../../translated_images/de/github-check-country-locale-comment.2f4fe93228161dee.webp)
+Andernfalls wird möglicherweise der folgende Fehler angezeigt.
 
-Um das Problem zu beheben, öffnen Sie die vom Workflow markierte Datei und entfernen Sie den länderspezifischen Sprachcode aus den URLs.
+![Screenshot eines GitHub-Kommentars zur Prüfung der länderspezifischen Sprachvariante](../../translated_images/de/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot eines GitHub-Kommentars, der eine in URLs eingefügte länderspezifische Sprachvariante anzeigt")
 
-Sobald Sie den Sprachcode entfernt, gespeichert und Ihre Änderungen gepusht haben, wird der Workflow erneut ausgelöst, um Ihre Änderungen zu überprüfen.  
-Wenn Sie die Prüfung bestehen, können Sie loslegen.
+Um dieses Problem zu beheben, öffne den Dateipfad, auf den der Workflow hingewiesen hat, und entferne die länderspezifische Sprachvariante aus den URLs.
 
-Herzlichen Glückwunsch! Wir melden uns so schnell wie möglich mit Feedback zu Ihrem Beitrag zurück.
+Sobald du die länderspezifische Sprachvariante entfernt, gespeichert und deine Änderungen übertragen hast, wird der Workflow erneut ausgelöst, um deine Änderungen zu überprüfen.
+Wenn du die Prüfung bestehst, bist du startklar.
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache ist als maßgebliche Quelle zu betrachten. Für wichtige Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Nutzung dieser Übersetzung entstehen.
+Vielen Dank! Wir melden uns so bald wie möglich mit Rückmeldungen zu deinem Beitrag.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
