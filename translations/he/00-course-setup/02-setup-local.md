@@ -1,91 +1,94 @@
-# הגדרה מקומית 🖥️
+# התקנה מקומית 🖥️
 
-**השתמש במדריך זה אם אתה מעדיף להפעיל הכל במחשב הנייד שלך.**   
-יש לך שני מסלולים: **(A) פייתון מקורי + virtual-env** או **(B) VS Code Dev Container עם Docker**.  
-בחר מה שנוח לך יותר—שניהם מובילים לאותם השיעורים.
+**השתמשו במדריך הזה אם אתם מעדיפים להריץ הכול במחשב הנייד שלכם.**   
+יש לכם שתי אפשרויות: **(A) Python מקומי + סביבה וירטואלית** או **(B) מכל פיתוח של VS Code עם Docker**.  
+בחרו באפשרות שנראית לכם פשוטה יותר—שתיהן מובילות לאותם שיעורים.
 
-## 1. דרישות מוקדמות
+## 1.  דרישות מקדימות
 
-| כלי                | גרסה / הערות                                                                       |
-|--------------------|------------------------------------------------------------------------------------|
-| **Python**          | 3.10 + (קבל אותו מ- <https://python.org>)                                         |
-| **Git**             | העדכנית ביותר (כולל Xcode / Git for Windows / מנהל החבילות בלינוקס)               |
-| **VS Code**         | אופציונלי אך מומלץ <https://code.visualstudio.com>                                 |
-| **Docker Desktop**  | *רק* לאפשרות B. התקנה חינמית: <https://docs.docker.com/desktop/>                  |
+| כלי               | גרסה / הערות                                                                      |
+|--------------------|--------------------------------------------------------------------------------------|
+| **Python**         | 3.10 + (הורידו אותו מ־<https://python.org>)                                            |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) לדוגמאות TypeScript בשיעורים 6-9 ו־11 |
+| **Git**            | העדכנית ביותר (כלולה ב־Xcode / Git for Windows / מנהל החבילות של Linux)                   |
+| **VS Code**        | אופציונלי אך מומלץ <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *רק* עבור אפשרות B. התקנה בחינם: <https://docs.docker.com/desktop/>                |
 
-> 💡 **טיפ** – אמת את הכלים בטרמינל:  
+> 💡 **טיפ** – ודאו שהכלים מותקנים בטרמינל:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-## 2. אפשרות A – פייתון מקורי (המהיר ביותר)
+עבור דוגמאות TypeScript, בדקו את `node --version` לפני התקנת התלויות. בכל תיקיית דוגמה, הריצו `npm ci`, `npm run build` ו־`npm start`. השאירו את מהדר TypeScript 5 הכלול: הדוגמאות משתמשות ב־`ts-node`, שדורש API של מהדר ש־TypeScript 7 אינו מספק.
 
-### שלב 1  שלח את המאגר
+## 2.  אפשרות A – Python מקומי (המהיר ביותר)
+
+### שלב 1  שכפלו את המאגר הזה
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-### שלב 2 צור והפעל סביבה וירטואלית
+### שלב 2 צרו והפעילו סביבה וירטואלית
 
 ```bash
-python -m venv .venv          # ליצור אחד
-source .venv/bin/activate     # macOS / לינוקס
+python -m venv .venv          # make one
+source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ השורת הפקודה צריכה להתחיל כעת עם (.venv)—זה אומר שאתה בתוך הסביבה.
+✅ כעת שורת הפקודה אמורה להתחיל ב־(.venv)—המשמעות היא שאתם בתוך הסביבה.
 
-### שלב 3 התקן את התלויות
+### שלב 3 התקינו את התלויות
 
 ```bash
 pip install -r requirements.txt
 ```
 
-קפוץ לסעיף 3 לגבי [מפתחות API](#3-הוסף-את-מפתחות-ה-api-שלך)
+דלגו לסעיף 3 בנושא [מפתחות API](#3-add-your-api-keys)
 
-## 2. אפשרות B – VS Code Dev Container (Docker)
+## 2. אפשרות B – מכל פיתוח של VS Code (Docker)
 
-הקמנו את המאגר והקורס הזה עם [מיכל פיתוח](https://containers.dev?WT.mc_id=academic-105485-koreyst) שיש בו סביבה אוניברסלית שתומכת בפיתוח ב-Python3, .NET, Node.js ו-Java. ההגדרה הרלוונטית מוגדרת בקובץ `devcontainer.json` שנמצא בתיקיית `.devcontainer/` בשורש המאגר.
+הגדרנו את המאגר ואת הקורס הזה עם [מכל פיתוח](https://containers.dev?WT.mc_id=academic-105485-koreyst) הכולל סביבת ריצה אוניברסלית שתומכת בפיתוח ב־Python3, ב־.NET, ב־Node.js וב־Java. התצורה הקשורה לכך מוגדרת בקובץ `devcontainer.json` שנמצא בתיקיית `.devcontainer/` שבשורש המאגר הזה.
 
->**למה לבחור בזה?**
->סביבה זהה ל-Codespaces; ללא סטיות תלות.
+>**למה לבחור באפשרות הזאת?**
+>סביבה זהה ל־Codespaces; אין סטייה בין התלויות.
 
-### שלב 0 התקן תוספים
+### שלב 0 התקינו את התוספות
 
-Docker Desktop – אמת עם ```docker --version```.
-תוסף VS Code Remote – Containers (מזהה: ms-vscode-remote.remote-containers).
+Docker Desktop – ודאו ש־```docker --version``` פועל.
+ההרחבה VS Code Remote – Containers (מזהה: ms-vscode-remote.remote-containers).
 
-### שלב 1 פתח את המאגר ב-VS Code
+### שלב 1 פתחו את המאגר ב־VS Code
 
-קובץ ▸ פתח תיקיה…  → generative-ai-for-beginners
+קובץ ▸ פתיחת תיקייה…  → generative-ai-for-beginners
 
-VS Code מזהה את .devcontainer/ ומציג התראה.
+VS Code מזהה את .devcontainer/ ומציג בקשה.
 
-### שלב 2 פתח מחדש בתוך המיכל
+### שלב 2 פתחו מחדש בתוך מכל
 
-לחץ על "פתח מחדש במיכל". Docker בונה את התמונה (≈ 3 דקות בפעם הראשונה).
-כאשר מופיעה שורת הפקודה בטרמינל, אתה בתוך המיכל.
+לחצו על “פתיחה מחדש בתוך מכל”. Docker יבנה את התמונה (≈ 3 דקות בפעם הראשונה).
+כששורת הפקודה של הטרמינל מופיעה, אתם בתוך המכל.
 
-## 2. אפשרות C – Miniconda
+## 2.  אפשרות C – Miniconda
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) היא מתקן התקנה קל משקל להתקנת [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), פייתון, וכמה חבילות נוספות.
-Conda היא מנהל חבילות, שמקל על הקמת והחלפה בין סביבות [פייתון וירטואליות](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) וחבילות שונות. היא גם שימושית להתקנת חבילות שלא זמינות דרך `pip`.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) הוא מתקין קל משקל להתקנת [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python וכמה חבילות.
+Conda עצמו הוא מנהל חבילות שמקל על הגדרה ומעבר בין [**סביבות וירטואליות**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) וחבילות שונות של Python. הוא גם שימושי להתקנת חבילות שאינן זמינות דרך `pip`.
 
-### שלב 0 התקן Miniconda
+### שלב 0  התקינו את Miniconda
 
-פעל לפי [מדריך ההתקנה של MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) כדי להתקין.
+עקבו אחר [מדריך ההתקנה של MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) כדי להגדיר אותו.
 
 ```bash
 conda --version
 ```
 
-### שלב 1 צור סביבה וירטואלית
+### שלב 1 צרו סביבה וירטואלית
 
-צור קובץ סביבה חדש (*environment.yml*). אם אתה עובד עם Codespaces, צור אותו בתוך תיקיית `.devcontainer` כלומר `.devcontainer/environment.yml`.
+צרו קובץ סביבה חדש (*environment.yml*). אם אתם עובדים עם Codespaces, צרו אותו בתיקיית `.devcontainer`, כלומר `.devcontainer/environment.yml`.
 
-### שלב 2 מלא את קובץ הסביבה
+### שלב 2  מלאו את קובץ הסביבה
 
-הוסף את הקטע הבא ל-`environment.yml` שלך
+הוסיפו את הקטע הבא ל־`environment.yml`
 
 ```yml
 name: <environment-name>
@@ -102,25 +105,25 @@ dependencies:
 
 ```
 
-### שלב 3 צור את סביבת Conda שלך
+### שלב 3 צרו את סביבת Conda
 
-הפעל את הפקודות למטה בשורת הפקודה/טרמינל שלך
+הריצו את הפקודות הבאות בשורת הפקודה/בטרמינל
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer התיקייה המשנית חלה רק על הגדרות Codespace בלבד
+conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
 conda activate ai4beg
 ```
 
-עיין ב-[מדריך הסביבות של Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) אם נתקלת בבעיות.
+עיינו ב[מדריך סביבות Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) אם נתקלתם בבעיות.
 
-## 2  אפשרות D – Jupyter קלאסי / Jupyter Lab (בדפדפן שלך)
+## 2  אפשרות D – Jupyter הקלאסי / Jupyter Lab (בדפדפן)
 
-> **למי זה מיועד?**  
-> למי שאוהב את הממשק הקלאסי של Jupyter או רוצה להפעיל פנקסים ללא VS Code.  
+> **למי זה מתאים?**  
+> לכל מי שאוהב את ממשק Jupyter הקלאסי או רוצה להריץ מחברות בלי VS Code.  
 
-### שלב 1 ודא ש-Jupyter מותקן
+### שלב 1  ודאו ש־Jupyter מותקן
 
-כדי להפעיל את Jupyter מקומית, עבור לטרמינל/שורת הפקודה, נווט לתיקיית הקורס והפעל:
+כדי להפעיל את Jupyter באופן מקומי, עברו לטרמינל/לשורת הפקודה, נווטו לתיקיית הקורס והריצו:
 
 ```bash
 jupyter notebook
@@ -132,92 +135,92 @@ jupyter notebook
 jupyterhub
 ```
 
-זה יפעיל מופע Jupyter וכתובת ה-URL לגישה אליו תוצג בחלון שורת הפקודה.
+הפעולה תפעיל מופע של Jupyter, וכתובת ה־URL לגישה אליו תוצג בחלון שורת הפקודה.
 
-ברגע שתיגש לכתובת ה-URL, תראה את מתווה הקורס ותוכל לנווט לכל קובץ `*.ipynb`. לדוגמה, `08-building-search-applications/python/oai-solution.ipynb`.
+לאחר שתיכנסו לכתובת ה־URL, תראו את מתווה הקורס ותוכלו לנווט לכל קובץ `*.ipynb`. לדוגמה, `08-building-search-applications/python/oai-solution.ipynb`.
 
-## 3. הוסף את מפתחות ה-API שלך
+## 3. הוסיפו את מפתחות ה־API שלכם
 
-שמירת מפתחות ה-API שלך בטוחים ומאובטחים חשובה כשבונים כל סוג של יישום. אנו ממליצים לא לאחסן מפתחות API ישירות בקוד שלך. התחייבות לפרטים אלו במאגר ציבורי עלולה לגרום לבעיות אבטחה ואפילו עלויות לא רצויות אם הם ינוצלו על ידי גורם זדוני.
-הנה מדריך שלב אחר שלב כיצד ליצור קובץ `.env` עבור פייתון ולהוסיף את אישורי Microsoft Foundry Models שלך:
+חשוב לשמור על בטיחות מפתחות ה־API שלכם כשבונים כל סוג של יישום. מומלץ לא לאחסן מפתחות API ישירות בקוד. העלאת הפרטים האלה למאגר ציבורי עלולה ליצור בעיות אבטחה ואף לגרור עלויות לא רצויות אם גורם זדוני ישתמש בהם.
+לפניכם מדריך שלב אחר שלב ליצירת קובץ `.env` עבור Python ולהוספת פרטי הכניסה שלכם ל־Microsoft Foundry Models:
 
-> **הערה:** GitHub Models (והמשתנה `GITHUB_TOKEN`) יפורש בסוף יולי 2026. מדריך זה משתמש ב-[Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) במקום. מעדיף לעבוד במצב לא מקוון? ראה [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **הערה:** מדריך זה משתמש ב־[Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [שיעור 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) דורש Python 3.11+ ומשתמש באימות Microsoft Entra ID במקום במפתחות API של מודל; פעלו לפי הוראות ההגדרה שבשיעור עצמו. מעדיפים לעבוד באופן מלא במצב לא מקוון? ראו את [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **נווט לתיקיית הפרויקט שלך**: פתח את הטרמינל או שורת הפקודה ונווט לשורש תיקיית הפרויקט שבו ברצונך ליצור את קובץ `.env`.
+1. **נווטו לתיקיית הפרויקט שלכם**: פתחו את הטרמינל או את שורת הפקודה ונווטו לתיקיית השורש של הפרויקט, שבה תרצו ליצור את קובץ `.env`.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **צור את הקובץ `.env`**: השתמש בעורך הטקסט המועדף עליך כדי ליצור קובץ חדש בשם `.env`. אם אתה עובד בשורת הפקודה, תוכל להשתמש ב-`touch` (במערכות מבוססות יוניקס) או ב-`echo` (בווינדוס):
+2. **צרו את קובץ `.env`**: השתמשו בעורך הטקסט המועדף עליכם כדי ליצור קובץ חדש בשם `.env`. אם אתם משתמשים בשורת הפקודה, אפשר להשתמש ב־`touch` (במערכות מבוססות Unix) או ב־`echo` (ב־Windows):
 
-   מערכות מבוססות יוניקס:
+   מערכות מבוססות Unix:
 
    ```bash
    touch .env
    ```
 
-   ווינדוס:
+   Windows:
 
    ```cmd
    echo . > .env
    ```
 
-3. **ערוך את הקובץ `.env`**: פתח את הקובץ `.env` בעורך טקסט (למשל VS Code, Notepad++ או כל עורך אחר). הוסף את השורות הבאות, כשה-placeholder מוחלף בסיום הפרויקט ו-key של Microsoft Foundry שלך:
+3. **ערכו את קובץ `.env`**: פתחו את קובץ `.env` בעורך טקסט (למשל VS Code, Notepad++ או כל עורך אחר). הוסיפו לקובץ את השורות הבאות והחליפו את מצייני המיקום בנקודת הקצה של פרויקט Microsoft Foundry ובמפתח ה־API שלכם:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **שמור את הקובץ**: שמור את השינויים וסגור את עורך הטקסט.
+4. **שמרו את הקובץ**: שמרו את השינויים וסגרו את עורך הטקסט.
 
-5. **התקן את `python-dotenv`**: אם עדיין לא התקנת, תצטרך להתקין את חבילת `python-dotenv` כדי לטעון משתני סביבה מקובץ `.env` ליישום הפייתון שלך. תוכל להתקין אותה עם `pip`:
+5. **התקינו את `python-dotenv`**: אם עדיין לא עשיתם זאת, תצטרכו להתקין את החבילה `python-dotenv` כדי לטעון משתני סביבה מקובץ `.env` ליישום Python שלכם. אפשר להתקין אותה באמצעות `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **טען משתני סביבה בסקריפט הפייתון שלך**: בסקריפט הפייתון שלך השתמש בחבילת `python-dotenv` כדי לטעון את משתני הסביבה מקובץ `.env`:
+6. **טענו משתני סביבה בסקריפט Python שלכם**: בסקריפט Python שלכם, השתמשו בחבילה `python-dotenv` כדי לטעון את משתני הסביבה מקובץ `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # טען משתני סביבה מקובץ .env
+   # Load environment variables from .env file
    load_dotenv()
 
-   # גש למשתני דגמי Microsoft Foundry
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-זהו זה! יצרת בהצלחה קובץ `.env`, הוספת את אישורי Microsoft Foundry Models, וטעינתם לתוך יישום הפייתון שלך.
+זה הכול! יצרתם בהצלחה קובץ `.env`, הוספתם אליו את פרטי הכניסה שלכם ל־Microsoft Foundry Models וטענתם אותם ליישום Python שלכם.
 
-🔐 לעולם אל תתחייב ל-.env—הוא כבר נמצא בקובץ .gitignore.
-הוראות ספק מלאות נמצאות ב-[`providers.md`](03-providers.md).
+🔐 לעולם אל תעלו את .env למאגר—הוא כבר מופיע ב־.gitignore.
+ההוראות המלאות לכל ספק מופיעות ב־[`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. מה הלאה?
 
-| אני רוצה…               | עבור אל…                                                               |
-|-------------------------|-----------------------------------------------------------------------|
-| להתחיל בשיעור 1         | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)   |
-| להגדיר ספק LLM         | [`providers.md`](03-providers.md)                                     |
-| לפגוש תלמידים אחרים     | [הצטרף לדיסקורד שלנו](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) |
+| אני רוצה…          | עברו אל…                                                                  |
+|---------------------|-------------------------------------------------------------------------|
+| להתחיל את שיעור 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| להגדיר ספק LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| לפגוש לומדים אחרים | [הצטרפו ל־Discord שלנו](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
-## 5. פתרון תקלות
+## 5. פתרון בעיות
 
-| תסמין                                    | תיקון                                                        |
-|-------------------------------------------|------------------------------------------------------------|
-| `python not found`                       | הוסף את Python ל-PATH או פתח מחדש את הטרמינל לאחר ההתקנה |
-| `pip` לא מצליח לבנות גלגלים (Windows)    | הפעל `pip install --upgrade pip setuptools wheel` ואז נסה שוב.   |
-| `ModuleNotFoundError: dotenv`            | הפעל `pip install -r requirements.txt` (הסביבה לא הותקנה).   |
-| בניית Docker נכשלת *No space left*      | Docker Desktop ▸ *הגדרות* ▸ *משאבים* → הגדל את גודל הדיסק.  |
-| VS Code ממשיך להציע לפתוח מחדש          | ייתכן שכל שתי האפשרויות פעילות; בחר אחת (venv **או** מיכל)     |
-| שגיאות OpenAI 401 / 429                  | בדוק את ערך `OPENAI_API_KEY` / הגבלות קצב הבקשות.            |
-| שגיאות בעת שימוש ב-Conda                  | התקן ספריות AI של מיקרוסופט באמצעות `conda install -c microsoft azure-ai-ml`|
+| תסמין                                   | פתרון                                                             |
+|-------------------------------------------|-----------------------------------------------------------------|
+| `python not found`                        | הוסיפו את Python ל־PATH או פתחו מחדש את הטרמינל לאחר ההתקנה            |
+| `pip` לא מצליח לבנות wheels (Windows)       | `pip install --upgrade pip setuptools wheel` ואז נסו שוב.        |
+| `ModuleNotFoundError: dotenv`             | הריצו `pip install -r requirements.txt` (הסביבה לא הותקנה).   |
+| בניית Docker נכשלת עם *No space left*        | Docker Desktop ▸ *הגדרות* ▸ *משאבים* → הגדילו את שטח הדיסק. |
+| VS Code ממשיך לבקש פתיחה מחדש         | ייתכן ששתי האפשרויות פעילות; בחרו אחת (venv **או** מכל)|
+| שגיאות OpenAI 401 / 429                   | בדקו את הערך של `OPENAI_API_KEY` / מגבלות קצב הבקשות.             |
+| שגיאות בשימוש ב־Conda                        | התקינו את ספריות Microsoft AI באמצעות `conda install -c microsoft azure-ai-ml`|
 
 ---
 

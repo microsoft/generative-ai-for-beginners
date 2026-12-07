@@ -1,90 +1,90 @@
-# Retrieval Augmented Generation (RAG) en Vector Databases
+# Retrieval Augmented Generation (RAG) en vectordatabases
 
-[![Retrieval Augmented Generation (RAG) en Vector Databases](../../../translated_images/nl/15-lesson-banner.ac49e59506175d4f.webp)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
+[![Retrieval Augmented Generation (RAG) en vectordatabases](../../../translated_images/nl/15-lesson-banner.ac49e59506175d4f.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
 
-In de les over zoekapplicaties hebben we kort geleerd hoe je je eigen gegevens kunt integreren in Large Language Models (LLM's). In deze les gaan we dieper in op de concepten van het funderen van je gegevens in je LLM-toepassing, de werking van het proces en de methoden voor het opslaan van gegevens, inclusief zowel embeddings als tekst.
+In de les over zoektoepassingen hebben we kort geleerd hoe je je eigen gegevens kunt integreren in grote taalmodellen (LLM's). In deze les gaan we dieper in op de concepten rond het onderbouwen van je gegevens in je LLM-toepassing, de werking van het proces en de methoden voor het opslaan van gegevens, waaronder zowel embeddings als tekst.
 
 > **Video binnenkort beschikbaar**
 
-## Introductie
+## Inleiding
 
 In deze les behandelen we het volgende:
 
-- Een introductie tot RAG, wat het is en waarom het wordt gebruikt in AI (kunstmatige intelligentie).
+- Een inleiding tot RAG: wat het is en waarom het wordt gebruikt in AI (kunstmatige intelligentie).
 
-- Inzicht in wat vectordatabases zijn en het creëren van een database voor onze toepassing.
+- Begrijpen wat vectordatabases zijn en er een maken voor onze toepassing.
 
-- Een praktisch voorbeeld hoe je RAG in een applicatie integreert.
+- Een praktisch voorbeeld van hoe je RAG in een toepassing integreert.
 
 ## Leerdoelen
 
 Na het voltooien van deze les kun je:
 
-- De betekenis van RAG uitleggen bij het ophalen en verwerken van gegevens.
+- Het belang van RAG bij het ophalen en verwerken van gegevens uitleggen.
 
-- Een RAG-toepassing opzetten en je gegevens funderen aan een LLM.
+- Een RAG-toepassing instellen en een LLM onderbouwen met je gegevens
 
-- Effectieve integratie van RAG en Vector Databases in LLM-toepassingen.
+- RAG en vectordatabases effectief integreren in LLM-toepassingen.
 
-## Ons scenario: het verbeteren van onze LLM's met onze eigen gegevens
+## Ons scenario: onze LLM's verbeteren met onze eigen gegevens
 
-Voor deze les willen we onze eigen notities toevoegen aan de educatieve startup, zodat de chatbot meer informatie krijgt over de verschillende onderwerpen. Met behulp van de notities kunnen leerlingen beter studeren en de verschillende onderwerpen begrijpen, waardoor het eenvoudiger wordt om voor hun examens te leren. Voor ons scenario gebruiken we:
+Voor deze les willen we onze eigen aantekeningen toevoegen aan de onderwijsstartup, zodat de chatbot meer informatie krijgt over de verschillende vakken. Met de aantekeningen die we hebben, kunnen leerlingen beter studeren en de verschillende onderwerpen begrijpen, waardoor ze zich gemakkelijker op hun examens kunnen voorbereiden. Voor ons scenario gebruiken we:
 
-- `Azure OpenAI:` de LLM die we gebruiken om onze chatbot te creëren
+- `Azure OpenAI:` de LLM die we gebruiken om onze chatbot te maken
 
-- `AI for beginners' les over Neurale Netwerken`: dit wordt de data waarop we onze LLM funderen
+- `AI for beginners' lesson on Neural Networks`: dit zijn de gegevens waarop we onze LLM baseren
 
-- `Azure AI Search` en `Azure Cosmos DB:` vectordatabase om onze data op te slaan en een zoekindex te creëren
+- `Azure AI Search` en `Azure Cosmos DB:` vectordatabase om onze gegevens op te slaan en een zoekindex te maken
 
-Gebruikers kunnen oefenquizzen maken van hun notities, revisiefiches en die samenvatten tot beknopte overzichten. Om te beginnen bekijken we wat RAG is en hoe het werkt:
+Gebruikers kunnen oefentoetsen en herhalingskaartjes maken op basis van hun aantekeningen en die aantekeningen samenvatten in beknopte overzichten. Laten we eerst bekijken wat RAG is en hoe het werkt:
 
 ## Retrieval Augmented Generation (RAG)
 
-Een door een LLM aangedreven chatbot verwerkt gebruikersprompts om antwoorden te genereren. Het is ontworpen om interactief te zijn en communiceert met gebruikers over diverse onderwerpen. De antwoorden zijn echter beperkt tot de context die gegeven is en de fundamentele trainingsdata. Bijvoorbeeld, de kennis van GPT-4 stopt bij september 2021, wat betekent dat het geen kennis heeft van gebeurtenissen die daarna hebben plaatsgevonden. Daarnaast omvatten de gegevens die gebruikt worden om LLM's te trainen geen vertrouwelijke informatie zoals persoonlijke notities of een producthandleiding van een bedrijf.
+Een chatbot op basis van een LLM verwerkt gebruikersprompts om antwoorden te genereren. De chatbot is ontworpen om interactief te zijn en gaat met gebruikers in gesprek over een breed scala aan onderwerpen. De antwoorden zijn echter beperkt tot de verstrekte context en de gegevens waarop het model oorspronkelijk is getraind. De kennis van GPT-4 heeft bijvoorbeeld als peildatum september 2021. Dat betekent dat het geen kennis heeft van gebeurtenissen die daarna hebben plaatsgevonden. Bovendien bevatten de gegevens die zijn gebruikt om LLM's te trainen geen vertrouwelijke informatie, zoals persoonlijke aantekeningen of de producthandleiding van een bedrijf.
 
-### Hoe RAG's (Retrieval Augmented Generation) werken
+### Hoe RAG-systemen (Retrieval Augmented Generation) werken
 
-![tekening die laat zien hoe RAG's werken](../../../translated_images/nl/how-rag-works.f5d0ff63942bd3a6.webp)
+![tekening die laat zien hoe RAG-systemen werken](../../../translated_images/nl/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
 
-Stel dat je een chatbot wilt inzetten die quizzen maakt van je notities, dan heb je een verbinding nodig met de kennisbank. Dit is waar RAG te hulp komt. RAG's werken als volgt:
+Stel dat je een chatbot wilt implementeren die toetsen maakt op basis van je aantekeningen. Dan heb je een verbinding met de kennisbank nodig. Daar komt RAG te hulp. RAG-systemen werken als volgt:
 
-- **Kennisbank:** Voordat er gezocht kan worden, moeten deze documenten worden ingelezen en voorbewerkt, meestal door grote documenten op te splitsen in kleinere stukken, die omgezet worden in tekstembeddings en opgeslagen in een database.
+- **Kennisbank:** Voordat documenten kunnen worden opgehaald, moeten ze worden ingelezen en voorbewerkt. Meestal worden grote documenten opgedeeld in kleinere stukken, omgezet in tekstembeddings en opgeslagen in een database.
 
 - **Gebruikersvraag:** de gebruiker stelt een vraag
 
-- **Ophalen:** Wanneer een gebruiker een vraag stelt, haalt het embeddingmodel relevante informatie uit onze kennisbank om meer context te bieden die in de prompt wordt verwerkt.
+- **Ophalen:** Wanneer een gebruiker een vraag stelt, haalt het embeddingmodel relevante informatie uit onze kennisbank op om meer context te bieden die in de prompt wordt opgenomen.
 
-- **Aangevulde generatie:** de LLM verbetert zijn antwoord op basis van de opgehaalde data. Dit maakt het mogelijk dat het antwoord niet alleen gebaseerd is op voorgetrainde data, maar ook op relevante informatie uit de toegevoegde context. De opgehaalde data wordt gebruikt om de antwoorden van de LLM aan te vullen. Daarna geeft de LLM een antwoord op de vraag van de gebruiker.
+- **Generatie met extra context:** de LLM verbetert zijn antwoord op basis van de opgehaalde gegevens. Het antwoord wordt zo niet alleen gebaseerd op vooraf getrainde gegevens, maar ook op relevante informatie uit de toegevoegde context. De opgehaalde gegevens vullen de antwoorden van de LLM aan. De LLM geeft vervolgens antwoord op de vraag van de gebruiker.
 
-![diagram die de architectuur van RAG's toont](../../../translated_images/nl/encoder-decode.f2658c25d0eadee2.webp)
+![Diagram met de RAG-architectuur](../../../translated_images/nl/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-De architectuur voor RAG's wordt geïmplementeerd met transformers die bestaan uit twee delen: een encoder en een decoder. Wanneer een gebruiker een vraag stelt, wordt de invoertekst 'geëncodeerd' in vectoren die de betekenis van woorden vastleggen, en worden die vectoren 'gedecodeerd' in onze documentindex en wordt er nieuwe tekst gegenereerd op basis van de gebruikersvraag. De LLM gebruikt een encoder-decoder model om de output te genereren.
+RAG combineert een retriever met een generator: de vraag wordt omgezet in een vector, vergeleken met de documentindex om relevante tekstfragmenten te vinden, en die fragmenten worden als context aan een LLM gegeven, die het antwoord genereert. De retriever en generator kunnen verschillende modellen gebruiken; voor RAG is geen encoder-decoder-transformer nodig.
 
-Twee benaderingen bij het implementeren van RAG volgens het voorgestelde artikel: [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) zijn:
+Twee benaderingen voor de implementatie van RAG volgens het voorgestelde artikel [Retrieval-Augmented Generation for Knowledge intensive NLP (software voor natuurlijke taalverwerking) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) zijn:
 
-- **_RAG-Sequence_** waarbij opgehaalde documenten worden gebruikt om het best mogelijke antwoord op een gebruikersvraag te voorspellen
+- **_RAG-Sequence_** gebruikt opgehaalde documenten om het best mogelijke antwoord op een gebruikersvraag te voorspellen
 
-- **RAG-Token** waarbij documenten worden gebruikt om het volgende token te genereren, en dan worden opgehaald om de gebruikersvraag te beantwoorden
+- **RAG-Token** gebruikt documenten om het volgende token te genereren en haalt ze vervolgens op om de vraag van de gebruiker te beantwoorden
 
-### Waarom zou je RAG gebruiken? 
+### Waarom zou je RAG-systemen gebruiken? 
 
-- **Informatierijkdom:** zorgt ervoor dat tekstuele antwoorden actueel en up-to-date zijn. Het verbetert dus de prestaties op domeinspecifieke taken door toegang tot de interne kennisbank te bieden.
+- **Informatierijkdom:** zorgt ervoor dat tekstantwoorden actueel zijn. Hierdoor worden de prestaties op domeinspecifieke taken verbeterd doordat toegang wordt geboden tot de interne kennisbank.
 
-- Vermindert verzinsels door gebruik te maken van **verifieerbare data** in de kennisbank om context te bieden voor de gebruikersvragen.
+- Vermindert verzinsels door **verifieerbare gegevens** uit de kennisbank te gebruiken als context voor gebruikersvragen.
 
-- Het is **kosteneffectief** omdat het goedkoper is in vergelijking met het bijschaven van een LLM.
+- Het is **kosteneffectief**, omdat het goedkoper is dan een LLM finetunen
 
-## Een kennisbank creëren
+## Een kennisbank maken
 
-Onze toepassing is gebaseerd op onze persoonlijke data, bijvoorbeeld de les Neurale Netwerken uit het AI For Beginners-curriculum.
+Onze toepassing is gebaseerd op onze persoonlijke gegevens, namelijk de les over neurale netwerken uit het AI for Beginners-curriculum.
 
-### Vector Databases
+### Vectordatabases
 
-Een vectordatabase is, in tegenstelling tot traditionele databases, een gespecialiseerde database ontworpen om embedded vectoren op te slaan, beheren en doorzoeken. Het slaat numerieke representaties van documenten op. Door data om te zetten naar numerieke embeddings kan ons AI-systeem de data beter begrijpen en verwerken.
+Een vectordatabase is, in tegenstelling tot traditionele databases, een gespecialiseerde database die is ontworpen om vector-embeddings op te slaan, te beheren en te doorzoeken. De database slaat numerieke representaties van documenten op. Door gegevens om te zetten in numerieke embeddings, kan ons AI-systeem ze gemakkelijker begrijpen en verwerken.
 
-We slaan onze embeddings op in vectordatabases omdat LLM's een limiet hebben van het aantal tokens dat ze als invoer accepteren. Omdat je niet de gehele embedding aan een LLM kunt doorgeven, zullen we ze moeten opsplitsen in stukken en wanneer een gebruiker een vraag stelt, worden de embeddings die het meest op de vraag lijken teruggegeven samen met de prompt. Deze opsplitsing verlaagt ook de kosten voor het aantal tokens dat door een LLM wordt verwerkt.
+Omdat LLM's een limiet hebben voor het aantal invoertokens, delen we documenten op in fragmenten voordat we er embeddings van maken. Als je met grote documenten of lange teksten werkt, kun je ze opdelen op basis van de vragen die je verwacht. Je kunt teksten opdelen op zinsniveau of op alineaniveau. Omdat de betekenis van fragmenten mede wordt bepaald door de woorden eromheen, kun je extra context aan een fragment toevoegen, bijvoorbeeld door de documenttitel toe te voegen of tekst voor of na het fragment op te nemen. Je kunt de gegevens als volgt opdelen:
 
-Enkele populaire vectordatabases zijn Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant en DeepLake. Je kunt een Azure Cosmos DB-model maken met Azure CLI met de volgende opdracht:
+Enkele populaire vectordatabases zijn Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant en DeepLake. Je kunt met Azure CLI een Azure Cosmos DB-model maken met de volgende opdracht:
 
 ```bash
 az login
@@ -95,7 +95,7 @@ az cosmosdb list-keys -n <cosmos-db-name> -g <resource-group-name>
 
 ### Van tekst naar embeddings
 
-Voordat we onze data opslaan, moeten we deze omzetten naar vector embeddings. Als je met grote documenten of lange teksten werkt, kun je ze opdelen in stukken op basis van verwachte vragen. Opsplitsen kan op zinsniveau of op alinea niveau. Omdat een stuk de betekenis afleidt uit de woorden rondom, kun je wat extra context aan een stuk toevoegen, bijvoorbeeld door de titel van het document toe te voegen of wat tekst vóór of na het stuk mee te nemen. Je kunt de data als volgt opsplitsen:
+Voordat we onze gegevens opslaan, moeten we ze omzetten in vector-embeddings. Als je met grote documenten of lange teksten werkt, kun je ze opdelen op basis van de vragen die je verwacht. Opdelen kan op zinsniveau of op alineaniveau. Omdat de betekenis van fragmenten mede wordt bepaald door de woorden eromheen, kun je extra context aan een fragment toevoegen, bijvoorbeeld door de documenttitel toe te voegen of tekst voor of na het fragment op te nemen. Je kunt de gegevens als volgt opdelen:
 
 ```python
 def split_text(text, max_length, min_length):
@@ -109,107 +109,102 @@ def split_text(text, max_length, min_length):
             chunks.append(' '.join(current_chunk))
             current_chunk = []
 
-    # Als het laatste stuk de minimale lengte niet bereikte, voeg het dan toch toe
+    # If the last chunk didn't reach the minimum length, add it anyway
     if current_chunk:
         chunks.append(' '.join(current_chunk))
 
     return chunks
 ```
 
-Als we de stukken hebben, kunnen we onze tekst embedden met verschillende embeddingmodellen. Enkele modellen die je kunt gebruiken zijn: word2vec, ada-002 van OpenAI, Azure Computer Vision en nog veel meer. Het kiezen van een model hangt af van de talen die je gebruikt, het type inhoud dat wordt gecodeerd (tekst/afbeeldingen/audio), de grootte van de invoer die het kan coderen en de lengte van de embedding-output.
+Nadat we de tekst hebben opgedeeld, kunnen we er embeddings van maken met verschillende embeddingmodellen. Enkele modellen die je kunt gebruiken zijn word2vec, ada-002 van OpenAI, Azure Computer Vision en nog veel meer. Welk model je kiest, hangt af van de talen die je gebruikt, het type inhoud dat wordt gecodeerd (tekst/afbeeldingen/audio), de grootte van de invoer die het kan coderen en de lengte van de embeddinguitvoer.
 
-Een voorbeeld van embedded tekst met behulp van het `text-embedding-ada-002` model van OpenAI is:
-![een embedding van het woord kat](../../../translated_images/nl/cat.74cbd7946bc9ca38.webp)
+Een voorbeeld van tekst die is omgezet in een embedding met het `text-embedding-ada-002`-model van OpenAI:
+![een embedding van het woord kat](../../../translated_images/nl/cat.74cbd7946bc9ca38.webp?WT.mc_id=academic-105485-koreyst)
 
-## Ophalen en Vectorzoektocht
+## Ophalen en zoeken in vectoren
 
-Wanneer een gebruiker een vraag stelt, zet de retriever deze om in een vector met de query-encoder, daarna zoekt het voor relevante vectoren in onze documentzoekindex die gerelateerd zijn aan de invoer. Als dat gebeurd is, zet het zowel de invoervector als de documentvectoren om naar tekst en stuurt dit door naar de LLM.
+Wanneer een gebruiker een vraag stelt, zet de retriever deze met de query-encoder om in een vector. Vervolgens doorzoekt de retriever onze documentzoekindex op relevante vectoren in documenten die verband houden met de invoer. Daarna zet de retriever zowel de invoervector als de documentvectoren om in tekst en geeft deze door aan de LLM.
 
 ### Ophalen
 
-Ophalen gebeurt wanneer het systeem snel de documenten zoekt in de index die voldoen aan de zoekcriteria. Het doel van de retriever is documenten te vinden die context bieden en de LLM funderen op jouw data.
+Ophalen gebeurt wanneer het systeem snel probeert de documenten uit de index te vinden die aan de zoekcriteria voldoen. Het doel van de retriever is documenten op te halen die context bieden en de LLM op je gegevens baseren.
 
-Er zijn verschillende manieren om te zoeken in onze database, zoals:
+Er zijn verschillende manieren om in onze database te zoeken, zoals:
 
-- **Zoeken op trefwoord** - gebruikt voor tekstzoekopdrachten
+- **Zoeken op trefwoorden** - gebruikt voor tekstzoekopdrachten
 
-- **Vectorzoektocht** - zet documenten om van tekst naar vectorrepresentaties met embeddingmodellen, wat een **semantische zoekopdracht** mogelijk maakt op basis van de betekenis van woorden. Ophalen gebeurt door te zoeken naar documenten waarvan de vectorrepresentaties het dichtst bij de gebruikersvraag liggen.
+- **Vectorzoeken** - zet documenten met embeddingmodellen om van tekst naar vectorrepresentaties, waardoor **semantisch zoeken** op basis van de betekenis van woorden mogelijk is. Bij het ophalen worden de documenten opgevraagd waarvan de vectorrepresentaties het dichtst bij de gebruikersvraag liggen.
 
-- **Hybride** - een combinatie van trefwoord- en vectorzoektocht.
+- **Hybride** - een combinatie van zoeken op trefwoorden en vectorzoeken.
 
-Een uitdaging bij ophalen ontstaat wanneer er geen vergelijkbaar antwoord op de vraag in de database is. Het systeem zal dan de best mogelijke informatie teruggeven, maar je kunt tactieken inzetten zoals het instellen van een maximale afstand voor relevantie of het gebruik van hybride zoekopdrachten die zowel trefwoorden als vectoren combineren. In deze les gebruiken we hybride zoekopdrachten, een combinatie van vector- en trefwoordzoekopdrachten. We slaan onze data op in een dataframe met kolommen die de stukken en embeddings bevatten.
+Bij het ophalen ontstaat een probleem wanneer er in de database geen antwoord staat dat lijkt op de vraag. Het systeem geeft dan de beste informatie terug die het kan vinden. Je kunt echter technieken gebruiken, zoals een maximale afstand voor relevantie instellen of hybride zoeken toepassen, waarbij zoeken op trefwoorden en vectorzoeken worden gecombineerd. In deze les gebruiken we hybride zoeken, een combinatie van vectorzoeken en zoeken op trefwoorden. We slaan onze gegevens op in een dataframe met kolommen voor de fragmenten en de embeddings.
 
-### Vectorvergelijking
+### Vectorovereenkomst
 
-De retriever zoekt in de kennisdatabase naar embeddings die dicht bij elkaar liggen, de dichtstbijzijnde buren, omdat dit teksten zijn die vergelijkbaar zijn. In het scenario waarin een gebruiker een vraag stelt, wordt deze eerst omgezet in een embedding en dan gematcht met vergelijkbare embeddings. De gebruikelijke maatstaf om te bepalen hoe vergelijkbaar verschillende vectoren zijn, is cosine similarity die gebaseerd is op de hoek tussen twee vectoren.
+De retriever doorzoekt de kennisdatabase op embeddings die dicht bij elkaar liggen — de naaste buren — omdat deze overeenkomen met vergelijkbare teksten. In dit scenario wordt de vraag van een gebruiker eerst omgezet in een embedding en vervolgens vergeleken met vergelijkbare embeddings. De meestgebruikte maatstaf om vectorovereenkomst te vergelijken is cosinusovereenkomst, die is gebaseerd op de hoek tussen twee vectoren.
 
-We kunnen gelijkenis ook meten met andere methoden zoals Euclidische afstand, wat de rechte lijn is tussen vector-eindpunten, en dotproduct, dat de som van de producten van overeenkomende elementen van twee vectoren meet.
+Andere maatstaven voor overeenkomst zijn de Euclidische afstand, de rechte lijn tussen de eindpunten van vectoren, en het inwendig product, dat de som meet van de producten van overeenkomstige elementen in twee vectoren.
 
 ### Zoekindex
 
-Bij ophalen moeten we een zoekindex voor onze kennisbank bouwen vóór we de zoekopdracht uitvoeren. Een index slaat onze embeddings op en kan snel de meest vergelijkbare stukken terughalen, ook in een grote database. We kunnen onze index lokaal creëren met:
+Voor het ophalen moeten we een zoekindex voor onze kennisbank maken. Een index slaat onze embeddings op en kan zelfs in een grote database snel de meest vergelijkbare fragmenten ophalen. We kunnen onze index lokaal maken met:
 
 ```python
 from sklearn.neighbors import NearestNeighbors
 
 embeddings = flattened_df['embeddings'].to_list()
 
-# Maak de zoekindex aan
+# Create the search index
 nbrs = NearestNeighbors(n_neighbors=5, algorithm='ball_tree').fit(embeddings)
 
-# Om de index te doorzoeken, kunt u de kneighbors-methode gebruiken
+# To query the index, you can use the kneighbors method
 distances, indices = nbrs.kneighbors(embeddings)
 ```
 
-### Herordenen
+### Resultaten opnieuw rangschikken
 
-Nadat je de database hebt gequeryd, wil je mogelijk de resultaten sorteren op relevantie. Een herordende LLM gebruikt Machine Learning om de relevantie van zoekresultaten te verbeteren door ze te rangschikken van meest relevant. Met Azure AI Search wordt het herordenen automatisch voor je gedaan met een semantische herorderaar. Een voorbeeld van hoe herordenen werkt met de dichtstbijzijnde buren:
+Nadat je de database hebt doorzocht, moet je de resultaten mogelijk sorteren op relevantie. Een LLM voor het opnieuw rangschikken gebruikt machine learning om de relevantie van zoekresultaten te verbeteren door ze van meest naar minst relevant te ordenen. Azure AI Search rangschikt resultaten automatisch opnieuw met een semantische herordener. Een voorbeeld van hoe het opnieuw rangschikken werkt met naaste buren:
 
 ```python
-# Zoek de meest vergelijkbare documenten
+# Find the most similar documents
 distances, indices = nbrs.kneighbors([query_vector])
 
-index = []
-# Druk de meest vergelijkbare documenten af
-for i in range(3):
-    index = indices[0][i]
-    for index in indices[0]:
-        print(flattened_df['chunks'].iloc[index])
-        print(flattened_df['path'].iloc[index])
-        print(flattened_df['distances'].iloc[index])
-    else:
-        print(f"Index {index} not found in DataFrame")
+# Print the three most similar documents with their distance to the question
+for distance, index in zip(distances[0][:3], indices[0][:3]):
+    print(flattened_df['chunks'].iloc[index])
+    print(flattened_df['path'].iloc[index])
+    print(distance)
 ```
 
 ## Alles samenbrengen
 
-De laatste stap is onze LLM toevoegen aan het geheel om antwoorden te krijgen die gefundeerd zijn op onze data. Dit kunnen we als volgt implementeren:
+De laatste stap is onze LLM toevoegen, zodat we antwoorden krijgen die op onze gegevens zijn gebaseerd. We kunnen dit als volgt implementeren:
 
 ```python
 user_input = "what is a perceptron?"
 
 def chatbot(user_input):
-    # Zet de vraag om in een queryvector
+    # Convert the question to a query vector
     query_vector = create_embeddings(user_input)
 
-    # Vind de meest vergelijkbare documenten
+    # Find the most similar documents
     distances, indices = nbrs.kneighbors([query_vector])
 
-    # voeg documenten toe aan de query om context te bieden
+    # add documents to query  to provide context
     history = []
     for index in indices[0]:
         history.append(flattened_df['chunks'].iloc[index])
 
-    # combineer de geschiedenis en de gebruikersinvoer
+    # combine the history and the user input
     history.append(user_input)
 
-    # maak een berichtobject aan
+    # create a message object
     messages=[
         {"role": "system", "content": "You are an AI assistant that helps with AI questions."},
         {"role": "user", "content": "\n\n".join(history) }
     ]
 
-    # gebruik de Responses API om een reactie te genereren
+    # use the Responses API to generate a response
     response = client.responses.create(
         model="gpt-5-mini",
         max_output_tokens=800,
@@ -226,43 +221,43 @@ chatbot(user_input)
 
 ### Evaluatiecriteria
 
-- Kwaliteit van gegeven antwoorden, waarbij wordt verzekerd dat het natuurlijk, vloeiend en menselijk klinkt
+- Kwaliteit van de gegeven antwoorden: controleer of ze natuurlijk, vloeiend en menselijk klinken
 
-- Fundering van de data: evalueren of het antwoord afkomstig is van de geleverde documenten
+- Onderbouwing door de gegevens: beoordeel of het antwoord afkomstig is uit de aangeleverde documenten
 
-- Relevantie: beoordelen of het antwoord overeenkomt met en gerelateerd is aan de gestelde vraag
+- Relevantie: beoordeel of het antwoord overeenkomt met de gestelde vraag en daarop betrekking heeft
 
-- Vloeiendheid - of het antwoord grammaticaal logisch is
+- Vloeiendheid - of het antwoord grammaticaal correct is
 
 ## Toepassingen van RAG (Retrieval Augmented Generation) en vectordatabases
 
-Er zijn vele gebruikssituaties waarin functieaanroepen je app kunnen verbeteren, zoals:
+Er zijn veel verschillende toepassingen waarbij RAG je app kan verbeteren, zoals:
 
-- Vraag en Antwoord: je bedrijfsdata funderen aan een chat die door medewerkers kan worden gebruikt om vragen te stellen.
+- Vraag en antwoord: bedrijfsgegevens gebruiken als basis voor een chat waarmee medewerkers vragen kunnen stellen.
 
-- Aanbevelingssystemen: waarmee je een systeem kunt creëren dat de meest vergelijkbare waarden matcht, bijvoorbeeld films, restaurants en meer.
+- Aanbevelingssystemen: hiermee kun je een systeem maken dat de waarden vindt die het meest op elkaar lijken, bijvoorbeeld voor films, restaurants en nog veel meer.
 
-- Chatbotdiensten: je kunt chatgeschiedenis opslaan en het gesprek personaliseren op basis van gebruikersdata.
+- Chatbotdiensten: je kunt de chatgeschiedenis opslaan en het gesprek personaliseren op basis van gebruikersgegevens.
 
-- Beeldzoeken op basis van vectorembeddings, nuttig bij beeldherkenning en detectie van afwijkingen.
+- Afbeeldingen zoeken op basis van vector-embeddings, handig voor beeldherkenning en anomaliedetectie.
 
 ## Samenvatting
 
-We hebben de fundamentele gebieden van RAG behandeld, van het toevoegen van onze data aan de applicatie, de gebruikersvraag tot de output. Om het creëren van RAG te vereenvoudigen, kun je frameworks gebruiken zoals Semanti Kernel, Langchain of Autogen.
+In deze les zijn de basisbeginselen van RAG behandeld, van het toevoegen van gegevens aan je toepassing tot het verwerken van een vraag en het genereren van een antwoord. Frameworks zoals Semantic Kernel en LangChain kunnen helpen bij het organiseren van ophaalpijplijnen. Als je toepassing een agent nodig heeft die bepaalt wanneer informatie wordt opgehaald of andere tools worden aangeroepen, ga dan verder met [Les 17: AI-agents bouwen](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), waarin Microsoft Agent Framework en Microsoft Foundry worden gebruikt.
 
 ## Opdracht
 
-Om je kennis over Retrieval Augmented Generation (RAG) voort te zetten, kun je bouwen aan:
+Om verder te leren over Retrieval Augmented Generation (RAG), kun je het volgende bouwen:
 
-- Een front-end voor de applicatie met het framework van jouw keuze
+- Bouw een front-end voor de toepassing met het framework van je keuze
 
-- Gebruik maken van een framework, zoals LangChain of Semantic Kernel, en je applicatie recreëren.
+- Gebruik een framework, LangChain of Semantic Kernel, en bouw je toepassing opnieuw.
 
-Gefeliciteerd met het afronden van de les 👏.
+Gefeliciteerd met het voltooien van de les 👏.
 
-## Het leren stopt hier niet, zet je reis voort
+## Je leertraject gaat verder
 
-Na het voltooien van deze les, bekijk onze [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) om je kennis over Generative AI verder te verdiepen!
+Bekijk na het voltooien van deze les onze [leercollectie over generatieve AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) om je kennis van generatieve AI verder uit te breiden!
 
 ---
 

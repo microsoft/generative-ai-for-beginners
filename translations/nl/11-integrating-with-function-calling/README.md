@@ -1,57 +1,57 @@
-# Integratie met functie-aanroepen
+# Integreren met functieaanroepen
 
-[![Integratie met functie-aanroepen](../../../translated_images/nl/11-lesson-banner.d78860d3e1f041e2.webp)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
+[![Integreren met functieaanroepen](../../../translated_images/nl/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-Je hebt tot nu toe al heel wat geleerd in de vorige lessen. Toch kunnen we het verder verbeteren. Sommige zaken die we kunnen aanpakken zijn hoe we een meer consistente antwoordindeling kunnen krijgen, zodat het eenvoudiger wordt om met het antwoord verder te werken. Ook willen we misschien gegevens uit andere bronnen toevoegen om onze applicatie verder te verrijken.
+Je hebt in de vorige lessen al heel wat geleerd. We kunnen het echter nog verder verbeteren. Een aantal zaken die we kunnen aanpakken, zijn hoe we een consistenter antwoordformaat kunnen krijgen, zodat het makkelijker is om het antwoord verderop te verwerken. Ook willen we misschien gegevens uit andere bronnen toevoegen om onze toepassing verder te verrijken.
 
-De hierboven genoemde problemen zijn wat dit hoofdstuk probeert aan te pakken.
+Dit hoofdstuk behandelt de hierboven genoemde problemen.
 
-## Introductie
+## Inleiding
 
 Deze les behandelt:
 
-- Uitleg wat functie-aanroepen zijn en hun gebruikssituaties.
-- Het maken van een functie-aanroep met Azure OpenAI.
-- Hoe een functie-aanroep te integreren in een applicatie.
+- Uitleggen wat functieaanroepen zijn en waarvoor ze gebruikt worden.
+- Een functieaanroep maken met Azure OpenAI.
+- Een functieaanroep integreren in een toepassing.
 
 ## Leerdoelen
 
 Aan het einde van deze les kun je:
 
-- Het doel van functie-aanroepen uitleggen.
-- Een functie-aanroep opzetten met de Azure OpenAI Service.
-- Effectieve functie-aanroepen ontwerpen voor je applicatie.
+- Het doel van functieaanroepen uitleggen.
+- Een functieaanroep instellen met de Azure OpenAI-service.
+- Effectieve functieaanroepen ontwerpen voor het gebruiksscenario van je toepassing.
 
-## Scenario: Onze chatbot verbeteren met functies
+## Scenario: onze chatbot verbeteren met functies
 
-Voor deze les willen we een functie bouwen voor onze educatieve startup waarmee gebruikers een chatbot kunnen gebruiken om technische cursussen te vinden. We zullen cursussen aanbevelen die passen bij hun vaardigheidsniveau, huidige rol en interesse in technologie.
+In deze les willen we een functie bouwen voor onze onderwijsstartup waarmee gebruikers een chatbot kunnen gebruiken om technische cursussen te vinden. We bevelen cursussen aan die passen bij hun vaardigheidsniveau, huidige functie en interesse in technologie.
 
-Om dit scenario te voltooien, gebruiken we een combinatie van:
+Om dit scenario uit te werken, gebruiken we een combinatie van:
 
 - `Azure OpenAI` om een chatervaring voor de gebruiker te creëren.
 - `Microsoft Learn Catalog API` om gebruikers te helpen cursussen te vinden op basis van hun verzoek.
-- `Functie-aanroepen` om de query van de gebruiker naar een functie te sturen die de API-aanroep maakt.
+- `Function Calling` om de vraag van de gebruiker op te halen en naar een functie te sturen om het API-verzoek uit te voeren.
 
-Laten we eerst bekijken waarom we functie-aanroepen willen gebruiken:
+Laten we om te beginnen bekijken waarom we überhaupt functieaanroepen zouden willen gebruiken:
 
-## Waarom Functie-aanroepen
+## Waarom functieaanroepen
 
-Voor functie-aanroepen waren antwoorden van een LLM ongestructureerd en inconsistent. Ontwikkelaars moesten complexe validatiecode schrijven om alle variaties van een antwoord te kunnen afhandelen. Gebruikers konden geen antwoorden krijgen op vragen als "Wat is het huidige weer in Stockholm?". Dit komt omdat modellen beperkt waren tot de tijd waarop de data getraind was.
+Vóór functieaanroepen waren antwoorden van een LLM ongestructureerd en inconsistent. Ontwikkelaars moesten complexe validatiecode schrijven om ervoor te zorgen dat ze met elke variant van een antwoord konden omgaan. Gebruikers konden geen antwoorden krijgen op vragen als "Wat is het huidige weer in Stockholm?". Dat komt doordat modellen beperkt waren tot de periode waarop de gegevens waren getraind.
 
-Functie-aanroepen zijn een functie van de Azure OpenAI Service om de volgende beperkingen te overwinnen:
+Functieaanroepen zijn een functie van de Azure OpenAI-service waarmee de volgende beperkingen worden opgelost:
 
-- **Consistente antwoordindeling**. Als we de antwoordindeling beter kunnen beheersen, kunnen we het antwoord makkelijker integreren in andere systemen.
-- **Externe data**. Mogelijkheid om data uit andere bronnen van een applicatie te gebruiken in een chatcontext.
+- **Consistent antwoordformaat**. Als we het antwoordformaat beter kunnen beheersen, kunnen we het antwoord makkelijker verderop integreren met andere systemen.
+- **Externe gegevens**. De mogelijkheid om in een chatcontext gegevens uit andere bronnen van een toepassing te gebruiken.
 
 ## Het probleem illustreren aan de hand van een scenario
 
-> We raden aan de [meegeleverde notebook](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) te gebruiken als je het onderstaande scenario wilt uitvoeren. Je kunt ook alleen meelezen terwijl we een probleem illustreren waarbij functies kunnen helpen.
+> We raden je aan het [meegeleverde notebook](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) te gebruiken als je het onderstaande scenario wilt uitvoeren. Je kunt ook gewoon verder lezen; we proberen een probleem te illustreren dat met functies kan worden opgelost.
 
-Laten we kijken naar het voorbeeld dat het probleem van de antwoordindeling illustreert:
+Laten we kijken naar het voorbeeld dat het probleem met het antwoordformaat illustreert:
 
-Stel je voor dat we een database van studentgegevens willen maken zodat we de juiste cursus kunnen aanbevelen. Hieronder staan twee omschrijvingen van studenten die erg lijken wat betreft de gegevens die ze bevatten.
+Stel dat we een database met studentgegevens willen maken, zodat we de juiste cursus aan hen kunnen voorstellen. Hieronder staan twee beschrijvingen van studenten die zeer vergelijkbare gegevens bevatten.
 
-1. Maak een verbinding met onze Azure OpenAI resource:
+1. Maak verbinding met onze Azure OpenAI-resource:
 
    ```python
    import os
@@ -60,8 +60,8 @@ Stel je voor dat we een database van studentgegevens willen maken zodat we de ju
    from dotenv import load_dotenv
    load_dotenv()
 
-   # De Responses API wordt bediend vanaf de Azure OpenAI (Microsoft Foundry) v1
-   # endpoint, dus we richten de OpenAI-client op <your-endpoint>/openai/v1/.
+   # The Responses API is served from the Azure OpenAI (Microsoft Foundry) v1
+   # endpoint, so we point the OpenAI client at <your-endpoint>/openai/v1/.
    endpoint = os.environ['AZURE_OPENAI_ENDPOINT']
    client = OpenAI(
    api_key=os.environ['AZURE_OPENAI_API_KEY'],
@@ -71,9 +71,9 @@ Stel je voor dat we een database van studentgegevens willen maken zodat we de ju
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   Hieronder staat Python-code om onze verbinding met Azure OpenAI te configureren. Omdat we de v1 endpoint gebruiken, hoeven we alleen de `api_key` en `base_url` in te stellen (geen `api_version` nodig).
+   Hieronder staat wat Python-code om onze verbinding met Azure OpenAI te configureren. Omdat we het v1-eindpunt gebruiken, hoeven we alleen `api_key` en `base_url` in te stellen (`api_version` is niet vereist).
 
-1. Maak twee studentbeschrijvingen met de variabelen `student_1_description` en `student_2_description`.
+1. Maak twee studentbeschrijvingen met behulp van de variabelen `student_1_description` en `student_2_description`.
 
    ```python
    student_1_description="Emily Johnson is a sophomore majoring in computer science at Duke University. She has a 3.7 GPA. Emily is an active member of the university's Chess Club and Debate Team. She hopes to pursue a career in software engineering after graduating."
@@ -81,9 +81,9 @@ Stel je voor dat we een database van studentgegevens willen maken zodat we de ju
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   We willen bovenstaande studentbeschrijvingen naar een LLM sturen om de data te ontleden. Deze data kan later in onze applicatie worden gebruikt, of naar een API worden gestuurd of opgeslagen in een database.
+   We willen de bovenstaande studentbeschrijvingen naar een LLM sturen om de gegevens te parseren. Deze gegevens kunnen later in onze toepassing worden gebruikt en naar een API worden gestuurd of in een database worden opgeslagen.
 
-1. Laten we twee identieke prompts maken waarin we de LLM instrueren welke informatie we willen:
+1. Laten we twee identieke prompts maken waarin we de LLM vertellen in welke informatie we geïnteresseerd zijn:
 
    ```python
    prompt1 = f'''
@@ -113,12 +113,12 @@ Stel je voor dat we een database van studentgegevens willen maken zodat we de ju
    '''
    ```
 
-   De bovenstaande prompts instrueren de LLM om informatie te extraheren en het antwoord in JSON-formaat te geven.
+   De bovenstaande prompts geven de LLM de opdracht om informatie te extraheren en het antwoord in JSON-indeling terug te sturen.
 
-1. Na het opzetten van de prompts en de verbinding met Azure OpenAI, sturen we de prompts naar de LLM met `client.responses.create`. We slaan de prompt op in de variabele `input` en de rol wordt `user`. Dit bootst een bericht van een gebruiker naar een chatbot na.
+1. Nadat we de prompts en de verbinding met Azure OpenAI hebben ingesteld, sturen we de prompts nu naar de LLM met behulp van `client.responses.create`. We slaan de prompt op in de variabele `input` en wijzen de rol `user` toe. Hiermee bootsen we een bericht na dat door een gebruiker naar een chatbot wordt gestuurd.
 
    ```python
-   # reactie van prompt een
+   # response from prompt one
    openai_response1 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt1}],
@@ -126,7 +126,7 @@ Stel je voor dat we een database van studentgegevens willen maken zodat we de ju
    )
    openai_response1.output_text
 
-   # reactie van prompt twee
+   # response from prompt two
    openai_response2 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt2}],
@@ -135,12 +135,12 @@ Stel je voor dat we een database van studentgegevens willen maken zodat we de ju
    openai_response2.output_text
    ```
 
-Nu kunnen we beide verzoeken naar de LLM sturen en het antwoord bekijken met `openai_response1.output_text`.
+Nu kunnen we beide verzoeken naar de LLM sturen en het antwoord dat we ontvangen bekijken door het als volgt op te halen: `openai_response1.output_text`.
 
-1. Tot slot kunnen we het antwoord converteren naar JSON met `json.loads`:
+1. Tot slot kunnen we het antwoord naar JSON-indeling converteren door `json.loads` aan te roepen:
 
    ```python
-   # De respons laden als een JSON-object
+   # Loading the response as a JSON object
    json_response1 = json.loads(openai_response1.output_text)
    json_response1
    ```
@@ -169,55 +169,55 @@ Nu kunnen we beide verzoeken naar de LLM sturen en het antwoord bekijken met `op
    }
    ```
 
-   Hoewel de prompts hetzelfde zijn en de beschrijvingen vergelijkbaar, zien we dat de waarden van de eigenschap `Grades` anders zijn geformatteerd, bijvoorbeeld soms als `3.7` of `3.7 GPA`.
+   Hoewel de prompts hetzelfde zijn en de beschrijvingen vergelijkbaar zijn, zien we dat waarden van de eigenschap `Grades` verschillend zijn opgemaakt. Zo kunnen we bijvoorbeeld de indeling `3.7` of `3.7 GPA` krijgen.
 
-   Dit resultaat komt doordat de LLM ongestructureerde data in de vorm van de geschreven prompt ontvangt en ook ongestructureerde data terugstuurt. We hebben een gestructureerd formaat nodig, zodat we weten wat we kunnen verwachten bij het opslaan of gebruiken van deze data.
+   Dit resultaat ontstaat doordat de LLM ongestructureerde gegevens in de vorm van de geschreven prompt ontvangt en ook ongestructureerde gegevens terugstuurt. We hebben een gestructureerd formaat nodig, zodat we weten wat we kunnen verwachten wanneer we deze gegevens opslaan of gebruiken
 
-Dus hoe lossen we het op met het formatprobleem? Door functie-aanroepen kunnen we ervoor zorgen dat we gestructureerde data terugkrijgen. Bij functie-aanroepen roept de LLM geen functies aan of voert ze uit. In plaats daarvan creëren we een structuur waar de LLM zich aan moet houden voor zijn antwoorden. We gebruiken deze gestructureerde antwoorden vervolgens om te bepalen welke functies we in onze applicaties moeten aanroepen.
+Hoe lossen we het probleem met de opmaak dan op? Door functieaanroepen te gebruiken, kunnen we ervoor zorgen dat we gestructureerde gegevens terugkrijgen. Bij functieaanroepen roept de LLM zelf geen functies aan en voert die ook niet uit. In plaats daarvan maken we een structuur die de LLM moet volgen voor zijn antwoorden. Vervolgens gebruiken we die gestructureerde antwoorden om te bepalen welke functie we in onze toepassingen moeten uitvoeren.
 
-![functie-stroom](../../../translated_images/nl/Function-Flow.083875364af4f4bb.webp)
+![functieaanroepstroom](../../../translated_images/nl/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-We kunnen dan nemen wat er uit de functie komt en dit terugsturen naar de LLM. De LLM zal vervolgens in natuurlijke taal reageren op de vraag van de gebruiker.
+We kunnen vervolgens de uitvoer van de functie nemen en die terugsturen naar de LLM. De LLM antwoordt dan in natuurlijke taal op de vraag van de gebruiker.
 
-## Gebruikssituaties voor functie-aanroepen
+## Toepassingen van functieaanroepen
 
-Er zijn veel verschillende situaties waarin functie-aanroepen je app kunnen verbeteren, zoals:
+Er zijn veel verschillende toepassingen waarin functieaanroepen je app kunnen verbeteren, zoals:
 
-- **Externe tools aanroepen**. Chatbots zijn prima in het geven van antwoorden op vragen van gebruikers. Door functie-aanroepen te gebruiken kunnen chatbots berichten van gebruikers gebruiken om bepaalde taken uit te voeren. Bijvoorbeeld kan een student de chatbot vragen "Stuur een email naar mijn docent dat ik meer hulp nodig heb bij dit vak". Dit kan een functie-aanroep maken naar `send_email(to: string, body: string)`
+- **Externe hulpprogramma's aanroepen**. Chatbots zijn erg goed in het beantwoorden van vragen van gebruikers. Met functieaanroepen kunnen chatbots berichten van gebruikers gebruiken om bepaalde taken uit te voeren. Een student kan de chatbot bijvoorbeeld vragen: "Stuur mijn docent een e-mail waarin staat dat ik meer hulp nodig heb bij dit onderwerp." Dit kan een functieaanroep naar `send_email(to: string, body: string)` uitvoeren.
 
-- **API of database queries maken**. Gebruikers kunnen informatie vinden met natuurlijke taal die wordt omgezet in een geformatteerde query of API-aanroep. Bijvoorbeeld een docent die vraagt "Wie zijn de studenten die de laatste opdracht hebben afgerond" wat een functie-aanroep kan zijn `get_completed(student_name: string, assignment: int, current_status: string)`
+- **API- of databasequery's maken**. Gebruikers kunnen informatie vinden met behulp van natuurlijke taal, die wordt omgezet in een opgemaakte query of API-aanvraag. Een voorbeeld hiervan is een docent die vraagt: "Wie zijn de studenten die de laatste opdracht hebben afgerond?" Dit kan een functie aanroepen met de naam `get_completed(student_name: string, assignment: int, current_status: string)`.
 
-- **Gestructureerde data creëren**. Gebruikers kunnen een tekstblok of CSV gebruiken en de LLM gebruiken om belangrijke informatie eruit te halen. Bijvoorbeeld een student kan een Wikipedia-artikel over vredesakkoorden converteren om AI-flashcards te maken. Dit kan door een functie te gebruiken `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
+- **Gestructureerde gegevens maken**. Gebruikers kunnen een tekstblok of CSV-bestand nemen en de LLM gebruiken om er belangrijke informatie uit te halen. Een student kan bijvoorbeeld een Wikipedia-artikel over vredesakkoorden omzetten in AI-flashcards. Dit kan met een functie met de naam `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`.
 
-## Je eerste functie-aanroep maken
+## Je eerste functieaanroep maken
 
-Het proces van het maken van een functie-aanroep bestaat uit 3 stappen:
+Het maken van een functieaanroep bestaat uit 3 hoofdstappen:
 
-1. **Aanroepen** van de Responses API met een lijst van je functies (tools) en een gebruikersbericht.
-2. **Lezen** van het modelantwoord om een actie uit te voeren, bijvoorbeeld het aanroepen van een functie of API.
-3. **Een nieuwe oproep doen** naar de Responses API met het antwoord van je functie om een antwoord aan de gebruiker te maken.
+1. **De Responses API aanroepen** met een lijst van je functies (hulpprogramma's) en een gebruikersbericht.
+2. **Het antwoord van het model lezen** om een actie uit te voeren, zoals het uitvoeren van een functie of API-aanroep.
+3. **Nogmaals de Responses API aanroepen** met het antwoord van je functie, zodat die informatie kan worden gebruikt om een antwoord voor de gebruiker te maken.
 
-![LLM stroom](../../../translated_images/nl/LLM-Flow.3285ed8caf4796d7.webp)
+![LLM-stroom](../../../translated_images/nl/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Stap 1 - berichten maken
 
-De eerste stap is een gebruikersbericht maken. Dit kan dynamisch worden toegewezen door een tekstinput te gebruiken of je kunt hier een waarde toewijzen. Als dit je eerste keer is met de Responses API, moeten we de `rol` en `inhoud` van het bericht definiëren.
+De eerste stap is het maken van een gebruikersbericht. Je kunt dit dynamisch toewijzen door de waarde van een tekstinvoer te gebruiken, of hier een waarde toewijzen. Als je voor het eerst met de Responses API werkt, moeten we de `role` en de `content` van het bericht definiëren.
 
-De `rol` kan `system` (regels maken), `assistant` (het model) of `user` (de eindgebruiker) zijn. Voor functie-aanroepen wijzen we dit toe als `user` met een voorbeeldvraag.
+De `role` kan `system` (regels maken), `assistant` (het model) of `user` (de eindgebruiker) zijn. Voor functieaanroepen wijzen we dit toe als `user` en voegen we een voorbeeldvraag toe.
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Door verschillende rollen toe te wijzen wordt het voor de LLM duidelijk of het een bericht van het systeem of de gebruiker is, wat helpt om een gesprekshistorie op te bouwen waarop de LLM kan voortbouwen.
+Door verschillende rollen toe te wijzen, is het voor de LLM duidelijk of het systeem of de gebruiker iets zegt. Dit helpt bij het opbouwen van een gespreksgeschiedenis waarop de LLM kan voortbouwen.
 
 ### Stap 2 - functies maken
 
-Vervolgens definiëren we een functie en de parameters daarvan. We gebruiken hier slechts één functie genaamd `search_courses`, maar je kunt meerdere functies maken.
+Vervolgens definiëren we een functie en de parameters van die functie. We gebruiken hier slechts één functie met de naam `search_courses`, maar je kunt meerdere functies maken.
 
-> **Belangrijk** : Functies worden opgenomen in het systeembericht naar de LLM en tellen mee voor het aantal beschikbare tokens.
+> **Belangrijk** : Functies worden opgenomen in het systeembericht aan de LLM en tellen mee voor het aantal beschikbare tokens.
 
-Hieronder maken we de functies als array van items. Elk item is een tool in de platte Responses API-formaat, met eigenschappen `type`, `name`, `description` en `parameters`:
+Hieronder maken we de functies als een array met items. Elk item is een hulpprogramma in de platte Responses API-indeling, met de eigenschappen `type`, `name`, `description` en `parameters`:
 
 ```python
 functions = [
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-Laten we elke functie-instantie hieronder meer in detail beschrijven:
+Laten we hieronder elke functie-instantie wat gedetailleerder beschrijven:
 
-- `name` - De naam van de functie die we willen aanroepen.
-- `description` - De beschrijving van hoe de functie werkt. Dit moet specifiek en duidelijk zijn.
-- `parameters` - Een lijst van waarden en het formaat dat je wilt dat het model produceert in het antwoord. De parameters-array bestaat uit items met de volgende eigenschappen:
-  1.  `type` - Het datatypes waarin de eigenschappen opgeslagen worden.
-  1.  `properties` - Lijst van specifieke waarden die het model gebruikt voor het antwoord
-      1. `name` - De sleutel is de naam van de eigenschap die het model gebruikt in het geformatteerde antwoord, bijvoorbeeld `product`.
-      1. `type` - Het datatype van deze eigenschap, bijvoorbeeld `string`.
+- `name` - De naam van de functie die we willen laten aanroepen.
+- `description` - Dit is de beschrijving van hoe de functie werkt. Het is hierbij belangrijk om specifiek en duidelijk te zijn.
+- `parameters` - Een lijst met waarden en indelingen die je wilt dat het model in zijn antwoord produceert. De parametersarray bestaat uit items met de volgende eigenschappen:
+  1.  `type` - Het gegevenstype waarin de eigenschappen worden opgeslagen.
+  1.  `properties` - Een lijst met de specifieke waarden die het model voor zijn antwoord zal gebruiken.
+      1. `name` - De sleutel is de naam van de eigenschap die het model in zijn opgemaakte antwoord zal gebruiken, bijvoorbeeld `product`.
+      1. `type` - Het gegevenstype van deze eigenschap, bijvoorbeeld `string`.
       1. `description` - Beschrijving van de specifieke eigenschap.
 
-Er is ook een optionele eigenschap `required` - verplichte eigenschap om de functie-aanroep te voltooien.
+Er is ook een optionele eigenschap `required` - een vereiste eigenschap om de functieaanroep te voltooien.
 
-### Stap 3 - Een functie-aanroep maken
+### Stap 3 - de functieaanroep uitvoeren
 
-Nadat we een functie hebben gedefinieerd moeten we die opnemen in de oproep aan de Responses API. Dit doen we door `tools` toe te voegen aan het verzoek. In dit geval `tools=functions`.
+Nadat we een functie hebben gedefinieerd, moeten we deze opnemen in de aanroep van de Responses API. Dat doen we door `tools` aan het verzoek toe te voegen. In dit geval is dat `tools=functions`.
 
-Er is ook een optie om `tool_choice` in te stellen op `auto`. Dat betekent dat we de LLM laten beslissen welke functie aangeroepen moet worden aan de hand van het gebruikersbericht in plaats van dat wij dat zelf doen.
+Je kunt ook `tool_choice` instellen op `auto`. Dit betekent dat we de LLM laten bepalen welke functie moet worden aangeroepen op basis van het gebruikersbericht, in plaats van zelf een functie toe te wijzen.
 
-Hieronder staat code waarin we `client.responses.create` aanroepen, let op hoe we `tools=functions` en `tool_choice="auto"` instellen en de LLM daarmee de keuze geven wanneer functies aangeroepen worden:
+Hieronder staat code waarin we `client.responses.create` aanroepen. Merk op hoe we `tools=functions` en `tool_choice="auto"` instellen, zodat de LLM kan kiezen wanneer de functies die we beschikbaar stellen worden aangeroepen:
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-Het antwoord dat terugkomt bevat nu een `function_call` item in `response.output` dat er zo uitziet:
+Het antwoord bevat nu een item `function_call` in `response.output`, dat er als volgt uitziet:
 
 ```json
 {
@@ -291,34 +291,34 @@ Het antwoord dat terugkomt bevat nu een `function_call` item in `response.output
 }
 ```
 
-Hier zien we hoe de functie `search_courses` werd aangeroepen en met welke argumenten, zoals vermeld in de `arguments` eigenschap van het JSON antwoord.
+Hier zien we dat de functie `search_courses` is aangeroepen en met welke argumenten, zoals vermeld in de eigenschap `arguments` van het JSON-antwoord.
 
-De conclusie is dat de LLM de data kon vinden die bij de argumenten van de functie past omdat hij deze extracteerde uit de waarde die aan de `input` parameter in de Responses API-oproep was meegegeven. Hieronder staat nogmaals de waarde van `messages`:
+De LLM kon concluderen welke gegevens bij de argumenten van de functie passen, doordat deze werden geëxtraheerd uit de waarde die was opgegeven voor de parameter `input` in de aanroep van de Responses API. Hieronder volgt ter herinnering de waarde van `messages`:
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Zoals je ziet, werden `student`, `Azure` en `beginner` uit `messages` gehaald en als input aan de functie doorgegeven. Functies op deze manier gebruiken is een geweldige methode om informatie uit een prompt te halen en tegelijkertijd structuur te geven aan de LLM en herbruikbare functionaliteit te creëren.
+Zoals je ziet, zijn `student`, `Azure` en `beginner` geëxtraheerd uit `messages` en als invoer voor de functie ingesteld. Op deze manier functies gebruiken is een uitstekende manier om informatie uit een prompt te halen, maar ook om de LLM structuur te bieden en herbruikbare functionaliteit te hebben.
 
-Nu moeten we bekijken hoe we dit in onze app kunnen gebruiken.
+Vervolgens bekijken we hoe we dit in onze app kunnen gebruiken.
 
-## Functie-aanroepen integreren in een applicatie
+## Functieaanroepen integreren in een toepassing
 
-Nadat we het geformatteerde antwoord van de LLM hebben getest kunnen we dit nu integreren in een applicatie.
+Nadat we het opgemaakte antwoord van de LLM hebben getest, kunnen we dit nu in een toepassing integreren.
 
-### De flow beheren
+### De stroom beheren
 
-Om dit in onze applicatie te integreren nemen we de volgende stappen:
+Laten we de volgende stappen nemen om dit in onze toepassing te integreren:
 
-1. Maak eerst de oproep aan de OpenAI services en haal de functie-aanroepitems uit het antwoord `output`.
+1. Eerst roepen we de OpenAI-services aan en halen we de functieaanroepitems uit het antwoord op `output`.
 
    ```python
    response_items = response.output
    tool_calls = [item for item in response_items if item.type == "function_call"]
    ```
 
-1. Definieer nu de functie die de Microsoft Learn API zal aanroepen om een lijst met cursussen te krijgen:
+1. Vervolgens definiëren we de functie die de Microsoft Learn API aanroept om een lijst met cursussen op te halen:
 
    ```python
    import requests
@@ -340,21 +340,21 @@ Om dit in onze applicatie te integreren nemen we de volgende stappen:
      return str(results)
    ```
 
-   Let op dat we nu een daadwerkelijke Python-functie maken die overeenkomt met de functienamen in de `functions` variabele. We maken ook echte externe API-aanroepen om de benodigde data op te halen. In dit geval doen we een zoekopdracht tegen de Microsoft Learn API.
+   Merk op dat we nu een echte Python-functie maken die overeenkomt met de functienamen die zijn geïntroduceerd in de variabele `functions`. We doen ook echte externe API-aanroepen om de benodigde gegevens op te halen. In dit geval gebruiken we de Microsoft Learn API om trainingsmodules te zoeken.
 
-Oké, we maakten de variabele `functions` en een bijbehorende Python-functie, hoe vertellen we de LLM hoe deze twee gekoppeld worden zodat onze Python-functie wordt aangeroepen?
+We hebben dus de variabelen `functions` en een bijbehorende Python-functie gemaakt. Hoe vertellen we de LLM hoe deze twee aan elkaar gekoppeld moeten worden, zodat onze Python-functie wordt aangeroepen?
 
-1. Om te zien of we een Python-functie moeten aanroepen, moeten we in het LLM-antwoord kijken of een `function_call` item deel is van het antwoord en dan de aangegeven functie aanroepen. Hieronder zie je hoe je deze check kunt uitvoeren:
+1. Om te bepalen of we een Python-functie moeten aanroepen, moeten we het LLM-antwoord bekijken en controleren of het een item `function_call` bevat. Vervolgens roepen we de aangewezen functie aan. Hieronder zie je hoe je deze controle uitvoert:
 
    ```python
-   # Controleer of het model een functie wil aanroepen
+   # Check if the model wants to call a function
    if tool_calls:
     for tool_call in tool_calls:
      print("Recommended Function call:")
      print(tool_call.name)
      print()
 
-     # Roep de functie aan.
+     # Call the function.
      function_name = tool_call.name
 
      available_functions = {
@@ -369,10 +369,10 @@ Oké, we maakten de variabele `functions` en een bijbehorende Python-functie, ho
      print(function_response)
      print(type(function_response))
 
-     # Voeg de functieaanroep en het resultaat terug toe aan het gesprek.
-     # Het function_call-item van het model moet vóór de uitvoer worden toegevoegd.
-     messages.append(tool_call)  # het function_call-item van de assistent
-     messages.append( # het functieresultaat
+     # Add the function call and its result back to the conversation.
+     # The model's function_call item must be appended before its output.
+     messages.append(tool_call)  # the assistant's function_call item
+     messages.append( # the function result
          {
              "type": "function_call_output",
              "call_id": tool_call.call_id,
@@ -381,7 +381,7 @@ Oké, we maakten de variabele `functions` en een bijbehorende Python-functie, ho
      )
    ```
 
-   Deze drie regels zorgen ervoor dat we de functienaam, de argumenten extraheren en de oproep doen:
+   Met deze drie regels halen we de functienaam en de argumenten op en voeren we de aanroep uit:
 
    ```python
    function_to_call = available_functions[function_name]
@@ -390,7 +390,7 @@ Oké, we maakten de variabele `functions` en een bijbehorende Python-functie, ho
    function_response = function_to_call(**function_args)
    ```
 
-   Hieronder de output van het uitvoeren van onze code:
+   Hieronder staat de uitvoer van onze code:
 
    **Uitvoer**
 
@@ -411,7 +411,7 @@ Oké, we maakten de variabele `functions` en een bijbehorende Python-functie, ho
    <class 'str'>
    ```
 
-1. We sturen nu het geüpdatete bericht `messages` naar de LLM zodat we een antwoord in natuurlijke taal kunnen krijgen in plaats van een API JSON-formaat.
+1. Vervolgens sturen we het bijgewerkte bericht, `messages`, naar de LLM, zodat we een antwoord in natuurlijke taal ontvangen in plaats van een antwoord in JSON-indeling van een API.
 
    ```python
    print("Messages in next request:")
@@ -423,9 +423,8 @@ Oké, we maakten de variabele `functions` en een bijbehorende Python-functie, ho
       model=deployment,
       tool_choice="auto",
       tools=functions,
-      temperature=0,
       store=False,
-         )  # krijg een nieuw antwoord van het model waar het de functierespons kan zien
+         )  # get a new response from the model where it can see the function response
 
 
    print(second_response.output_text)
@@ -447,20 +446,19 @@ Oké, we maakten de variabele `functions` en een bijbehorende Python-functie, ho
 
 ## Opdracht
 
-Om je leren over Azure OpenAI Functie-aanroepen voort te zetten, kun je bouwen aan:
+Om verder te leren over Azure OpenAI Function Calling kun je het volgende bouwen:
 
-- Meer parameters van de functie die mogelijk helpen om meer cursussen te vinden.
+- Meer parameters voor de functie die cursisten kunnen helpen meer cursussen te vinden.
+- Maak een andere functieaanroep die meer informatie van de cursist opvraagt, zoals diens moedertaal
+- Voeg foutafhandeling toe voor wanneer de functieaanroep en/of API-aanroep geen geschikte cursussen oplevert
 
-- Maak een andere functieaanroep die meer informatie van de leerling vraagt, zoals hun moedertaal
-- Maak foutafhandeling wanneer de functieaanroep en/of API-aanroep geen geschikte cursussen retourneert
+Tip: Volg de pagina met de [referentiedocumentatie van de Learn API](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) om te zien hoe en waar deze gegevens beschikbaar zijn.
 
-Hint: Volg de [Learn API referentiedocumentatie](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) pagina om te zien hoe en waar deze data beschikbaar is.
+## Goed gedaan! Vervolg je reis
 
-## Geweldig werk! Ga door met de reis
+Bekijk na het voltooien van deze les onze [collectie over leren met generatieve AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) om je kennis van generatieve AI verder uit te breiden!
 
-Na het voltooien van deze les, kun je onze [Generative AI Learning-collectie](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) bekijken om je kennis van Generatieve AI verder te verdiepen!
-
-Ga naar Les 12, waar we zullen bekijken hoe je [UX ontwerpt voor AI-applicaties](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Ga naar les 12, waar we bekijken hoe je [UX ontwerpt voor AI-toepassingen](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

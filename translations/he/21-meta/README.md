@@ -1,76 +1,84 @@
-# בנייה עם דגמי משפחת Meta
+# בנייה עם מודלי משפחת Meta 
 
-## מבוא
+## מבוא 
 
-שיעור זה יכסה:
+השיעור הזה יעסוק בנושאים הבאים: 
 
-- חקירת שני הדגמים המרכזיים ממשפחת Meta - Llama 3.1 ו-Llama 3.2
-- הבנת השימושים והתסריטים לכל דגם
-- דוגמת קוד להדגמת התכונות הייחודיות של כל דגם
+- היכרות עם שני המודלים העיקריים ממשפחת Meta — Llama 3.1 ו-Llama 3.2 — וכן עם החלופות הזמינות כעת ומשמשות בדוגמאות הקוד (Llama 3.3 ו-Llama 4) 
+- הבנת מקרי השימוש והתרחישים המתאימים לכל מודל 
+- דוגמת קוד המציגה את התכונות הייחודיות של כל מודל 
 
 
-## משפחת דגמי Meta
+## משפחת המודלים של Meta 
 
-בשיעור זה, נחקור שני דגמים ממשפחת Meta או "עדר Llama" - Llama 3.1 ו-Llama 3.2.
+בשיעור הזה נסקור שני מודלים ממשפחת Meta, או "עדר הלאמות" — Llama 3.1 ו-Llama 3.2. דוגמאות הקוד הניתנות להרצה משתמשות ב-Llama 3.3 וב-Llama 4, שזמינים כעת כחלופות בקטלוג Microsoft Foundry Models.
 
-דגמים אלו מגיעים בגרסאות שונות וזמינים ב[קטלוג דגמי Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+המודלים האלה זמינים בגרסאות שונות ונמצאים ב[קטלוג Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
-> **הערה:** GitHub Models מפסיקה פעילות בסוף יולי 2026. להלן פרטים נוספים על שימוש ב-[Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) לבניית אב טיפוס עם דגמי AI.
+> **הערה:** התמיכה ב-GitHub Models הסתיימה בסוף יולי 2026. פרטים נוספים על שימוש ב-[Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) לצורך יצירת אב־טיפוס עם מודלי AI.
 
-גרסאות הדגם:
-- Llama 3.1 - 70 מיליארד הוראות
-- Llama 3.1 - 405 מיליארד הוראות
-- Llama 3.2 - 11 מיליארד הוראות חזון
-- Llama 3.2 - 90 מיליארד הוראות חזון
+> **הערה:** גרסאות המודלים המסוימות שעליהן נכתב השיעור במקור (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct) הוסרו מאז מקטלוג Microsoft Foundry Models. דוגמאות הקוד שלהלן משתמשות ב-`Llama-3.3-70B-Instruct` וב-`Llama-4-Scout-17B-16E-Instruct` כחלופות הזמינות כעת בקטלוג Microsoft Foundry Models, ולכן הן עדיין פועלות כיום.
 
-*הערה: Llama 3 זמינה גם ב-Microsoft Foundry Models אך לא תיכלל בשיעור זה*
+גרסאות המודלים (כפי שהוצגו במקור בשיעור הזה): 
+- Llama 3.1 - 70B Instruct (הוסר) 
+- Llama 3.1 - 405B Instruct (הוסר) 
+- Llama 3.2 - 11B Vision Instruct (הוסר) 
+- Llama 3.2 - 90B Vision Instruct (הוסר) 
 
-## Llama 3.1
+חלופות הזמינות כעת ומשמשות בדוגמאות הקוד: 
+- Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
+- Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
 
-עם 405 מיליארד פרמטרים, Llama 3.1 משתייכת לקטגוריית ה-LLM קוד פתוח.
+*הערה: גרסאות Llama 3 שנדונו לעיל נשמרות לצורך הקשר היסטורי, ואינן זמינות עוד ב-Microsoft Foundry Models.*
 
-הדגם הוא שדרוג לשחרור הקודם Llama 3 ומציע:
+## Llama 3.1 
 
-- חלון הקשר גדול יותר - 128k טוקנים לעומת 8k טוקנים
-- כמות מקסימלית גדולה יותר של טוקני פלט - 4096 לעומת 2048
-- תמיכה רב-לשונית טובה יותר - בשל גידול בכמות הטוקנים לאימון
+עם 405 מיליארד פרמטרים, Llama 3.1 משתייך לקטגוריית מודלי השפה הגדולים בקוד פתוח. 
 
-זה מאפשר ל-Llama 3.1 לטפל במקרים מורכבים יותר בעת בניית יישומי GenAI כולל:
-- קריאת פונקציות מקורית - היכולת לקרוא לכלים ופונקציות חיצוניות מחוץ לזרימת עבודה של ה-LLM
-- ביצועי RAG טובים יותר - בזכות חלון ההקשר הגבוה יותר
-- יצירת נתונים סינתטיים - היכולת ליצור נתונים יעילים למשימות כמו כיוונון מדויק
+המודל משדרג את הגרסה הקודמת, Llama 3, באמצעות: 
 
-### קריאת פונקציות מקורית
+- חלון הקשר גדול יותר — 128k טוקנים לעומת 8k טוקנים 
+- מספר מרבי גדול יותר של טוקני פלט — 4096 לעומת 2048 
+- תמיכה משופרת בריבוי שפות — הודות לגידול במספר הטוקנים ששימשו לאימון 
 
-ל-Llama 3.1 בוצע כיוונון מדויק כדי להיות יעילה יותר בביצוע קריאות לפונקציות או כלים. יש לו גם שני כלים מובנים שהדגם מזהה כשיש צורך להשתמש בהם בהתאם לפקודה מהמשתמש. כלים אלו הם:
+יכולות אלה מאפשרות ל-Llama 3.1 להתמודד עם מקרי שימוש מורכבים יותר בפיתוח יישומי GenAI, ובהם: 
+- קריאה מובנית לפונקציות — היכולת לקרוא לכלים ולפונקציות חיצוניים מחוץ לתהליך העבודה של ה-LLM
+- ביצועי RAG טובים יותר — הודות לחלון ההקשר הגדול יותר 
+- יצירת נתונים סינתטיים — היכולת ליצור נתונים איכותיים למשימות כגון כוונון עדין 
 
-- **Brave Search** - ניתן להשתמש לקבלת מידע מעודכן כמו מזג האוויר באמצעות חיפוש אינטרנטי
-- **Wolfram Alpha** - ניתן להשתמש לחישובים מתמטיים מורכבים כך שאין צורך לכתוב פונקציות בעצמך.
+### קריאה מובנית לפונקציות 
 
-ניתן גם ליצור כלים מותאמים אישית שה-LLM יכול לקרוא להם.
+Llama 3.1 עבר כוונון עדין כדי לשפר את יכולתו לקרוא לפונקציות או לכלים. יש לו גם שני כלים מובנים שהמודל יכול לזהות כנחוצים לשימוש על סמך ההנחיה מהמשתמש. הכלים האלה הם: 
 
-בדוגמת הקוד למטה:
+- **Brave Search** — ניתן להשתמש בו כדי לקבל מידע עדכני, כגון מזג האוויר, באמצעות חיפוש באינטרנט 
+- **Wolfram Alpha** — ניתן להשתמש בו לביצוע חישובים מתמטיים מורכבים יותר, וכך אין צורך לכתוב פונקציות משלכם. 
 
-- אנו מגדירים את הכלים הזמינים (brave_search, wolfram_alpha) במערכת הפקודה.
-- שולחים פקודה משתמש שמבקשת מידע על מזג האוויר בעיר מסוימת.
-- ה-LLM יגיב עם קריאת כלי לכלי Brave Search, שתיראה כך `<|python_tag|>brave_search.call(query="Stockholm weather")`
+אפשר גם ליצור כלים מותאמים אישית משלכם שה-LLM יכול לקרוא להם. 
 
-*הערה: הדוגמה עושה רק את קריאת הכלי, אם תרצו לקבל את התוצאות, תצטרכו ליצור חשבון בחינם בדף ה-API של Brave ולהגדיר את הפונקציה עצמה.
+בדוגמת הקוד שלהלן: 
+
+- נגדיר את הכלים הזמינים (brave_search, wolfram_alpha) בהנחיית המערכת. 
+- נשלח הנחיה מהמשתמש ששואלת על מזג האוויר בעיר מסוימת. 
+- ה-LLM ישיב בקריאה לכלי Brave Search, שתיראה כך: `<|python_tag|>brave_search.call(query="Stockholm weather")` 
+
+*הערה: הדוגמה הזאת רק מבצעת את הקריאה לכלי. אם ברצונכם לקבל את התוצאות, תצטרכו ליצור חשבון חינמי בדף ה-API של Brave ולהגדיר את הפונקציה עצמה.
 
 ```python 
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# קבל את אלה מדף "סקירה כללית" של פרויקט Foundry של Microsoft שלך
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Meta-Llama-3.1-405B-Instruct"
+# Meta-Llama-3.1-405B-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-3.3-70B-Instruct, a currently available alternative, instead
+model_name = "Llama-3.3-70B-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
 
@@ -86,68 +94,71 @@ You are a helpful assistant<|eot_id|>
 """
 
 messages = [
-    SystemMessage(content=tool_prompt),
-    UserMessage(content="What is the weather in Stockholm?"),
+    {"role": "system", "content": tool_prompt},
+    {"role": "user", "content": "What is the weather in Stockholm?"},
 
 ]
 
-response = client.complete(messages=messages, model=model_name)
+response = client.chat.completions.create(messages=messages, model=model_name)
 
 print(response.choices[0].message.content)
 ```
 
-## Llama 3.2
+## Llama 3.2 
 
-למרות שזוהי LLM, מגבלה של Llama 3.1 היא חוסר הרב-מודליות. כלומר, חוסר היכולת להשתמש בסוגי קלט שונים כמו תמונות כפירומטים ולהגיב בהתאם. יכולת זו היא אחת התכונות המרכזיות של Llama 3.2. תכונות נוספות כוללות:
+אף שהוא LLM, אחת המגבלות של Llama 3.1 היא היעדר יכולות מולטימודליות. כלומר, אין לו יכולת להשתמש בסוגי קלט שונים, כגון תמונות, כהנחיות ולספק תגובות בהתאם. היכולת הזאת היא אחת התכונות העיקריות של Llama 3.2. תכונות נוספות כוללות: 
 
-- רב-מודליות - היכולת להעריך גם טקסט וגם תמונות כפירומטים
-- גרסאות בגדלים קטנים עד בינוניים (11B ו-90B) - מספקות אפשרויות פריסה גמישות,
-- גרסאות טקסט בלבד (1B ו-3B) - מאפשרות פריסה במכשירים קצה / מובייל ומספקות השהייה נמוכה
+- מולטימודליות — יכולת לנתח הנחיות המבוססות הן על טקסט והן על תמונות 
+- גרסאות קטנות עד בינוניות (11B ו-90B) — מספקות אפשרויות פריסה גמישות, 
+- גרסאות המבוססות על טקסט בלבד (1B ו-3B) — מאפשרות לפרוס את המודל במכשירי קצה ובמכשירים ניידים, ומספקות זמן השהיה נמוך 
 
-התמיכה הרב-מודלית מייצגת צעד משמעותי בעולם הדגמים בקוד פתוח. דוגמת הקוד למטה מקבלת גם תמונה וגם פקודת טקסט לקבלת ניתוח של התמונה מ-Llama 3.2 90B.
+התמיכה בקלט מולטימודלי היא צעד משמעותי בעולם המודלים בקוד פתוח. דוגמת הקוד שלהלן מקבלת תמונה והנחיית טקסט כדי לנתח את התמונה. מכיוון ש-Llama 3.2 90B Vision Instruct הוסר, הדוגמה משתמשת ב-`Llama-4-Scout-17B-16E-Instruct`, חלופה מולטימודלית מובנית שזמינה כיום. 
 
 
-### תמיכה רב-מודלית עם Llama 3.2
+### תמיכה מולטימודלית (הרעיון של Llama 3.2; הדוגמה משתמשת ב-`Llama-4-Scout-17B-16E-Instruct`)
 
 ```python 
+import base64
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import (
-    SystemMessage,
-    UserMessage,
-    TextContentItem,
-    ImageContentItem,
-    ImageUrl,
-    ImageDetailLevel,
-)
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# קבל אותם מדף "סקירה כללית" של פרויקט Microsoft Foundry שלך
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Llama-3.2-90B-Vision-Instruct"
+# Llama-3.2-90B-Vision-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-4-Scout-17B-16E-Instruct, a currently available natively multimodal alternative, instead
+model_name = "Llama-4-Scout-17B-16E-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
-response = client.complete(
+# Images are sent as a base64-encoded data URL inside the user message
+with open("sample.jpg", "rb") as image_file:
+    image_data = base64.b64encode(image_file.read()).decode("utf-8")
+
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(
-            content="You are a helpful assistant that describes images in details."
-        ),
-        UserMessage(
-            content=[
-                TextContentItem(text="What's in this image?"),
-                ImageContentItem(
-                    image_url=ImageUrl.load(
-                        image_file="sample.jpg",
-                        image_format="jpg",
-                        detail=ImageDetailLevel.LOW)
-                ),
+        {
+            "role": "system",
+            "content": "You are a helpful assistant that describes images in detail.",
+        },
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "What's in this image?"},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{image_data}",
+                        "detail": "low",
+                    },
+                },
             ],
-        ),
+        },
     ],
     model=model_name,
 )
@@ -155,9 +166,9 @@ response = client.complete(
 print(response.choices[0].message.content)
 ```
 
-## הלמידה לא תיפסק כאן, המשך את המסע
+## הלמידה לא נעצרת כאן — המשיכו במסע
 
-לאחר סיום שיעור זה, בדוק את [אוסף הלמידה של AI גנרטיבי שלנו](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) כדי להמשיך ולהרחיב את הידע שלך ב-AI גנרטיבי!
+לאחר שתשלימו את השיעור הזה, בקרו ב[אוסף הלמידה בנושא בינה מלאכותית יוצרת](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) כדי להמשיך להרחיב את הידע שלכם בתחום הבינה המלאכותית היוצרת!
 
 ---
 

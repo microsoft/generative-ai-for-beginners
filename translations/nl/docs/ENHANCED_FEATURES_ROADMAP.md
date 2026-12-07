@@ -1,147 +1,147 @@
-# Verbeterde functies en verbeteringen roadmap
+# Routekaart voor uitgebreide functies en verbeteringen
 
-Dit document beschrijft aanbevolen verbeteringen en uitbreidingen voor het Generative AI for Beginners-curriculum, gebaseerd op een uitgebreide code-review en analyse van best practices in de industrie.
+Dit document beschrijft aanbevolen uitbreidingen en verbeteringen voor het curriculum Generatieve AI voor beginners, gebaseerd op een uitgebreide codebeoordeling en analyse van best practices in de sector.
 
-## Samenvatting voor leidinggevenden
+## Samenvatting
 
-De codebase is geanalyseerd op beveiliging, codekwaliteit en educatieve effectiviteit. Dit document biedt aanbevelingen voor directe reparaties, kortetermijnverbeteringen en toekomstige uitbreidingen.
-
----
-
-## 1. Beveiligingsverbeteringen (Prioriteit: Kritiek)
-
-### 1.1 Directe Reparaties (Voltooid)
-
-| Probleem | Betrokken Bestanden | Status |
-|---------|--------------------|--------|
-| Hardcoded SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Gerepareerd |
-| Ontbrekende omgeving-validatie | Meerdere JS/TS-bestanden | Gerepareerd |
-| Onveilige functieaanroepen | `11-integrating-with-function-calling/js-githubmodels/app.js` | Gerepareerd |
-| File handle leaks | `08-building-search-applications/scripts/` | Gerepareerd |
-| Ontbrekende request-timeouts | `09-building-image-applications/python/` | Gerepareerd |
-
-### 1.2 Aanbevolen Extra Beveiligingsfuncties
-
-1. **Voorbeelden van Rate Limiting**
-   - Voeg voorbeeldcode toe om rate limiting voor API-aanroepen te implementeren
-   - Demonstreer exponentiële backoff-patronen
-
-2. **API Sleutel Rotatie**
-   - Voeg documentatie toe over best practices voor rotatie van API-sleutels
-   - Inclusief voorbeelden voor het gebruik van Azure Key Vault of vergelijkbare services
-
-3. **Content Safety Integratie**
-   - Voeg voorbeelden toe van het gebruik van Azure Content Safety API
-   - Demonstreer input/output moderatiepatronen
+De codebase is geanalyseerd op beveiliging, codekwaliteit en educatieve effectiviteit. Dit document bevat aanbevelingen voor onmiddellijke oplossingen, verbeteringen op korte termijn en toekomstige uitbreidingen.
 
 ---
 
-## 2. Verbeteringen codekwaliteit
+## 1. Beveiligingsverbeteringen (prioriteit: kritiek)
 
-### 2.1 Toegevoegde configuratiebestanden
+### 1.1 Onmiddellijke oplossingen (voltooid)
+
+| Probleem | Getroffen bestanden | Status |
+|-------|----------------|--------|
+| Hardgecodeerde SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Opgelost |
+| Validatie van omgevingsvariabelen ontbreekt | Meerdere JS/TS-bestanden | Opgelost |
+| Onveilige functieaanroepen | `11-integrating-with-function-calling/js-githubmodels/app.js` | Opgelost |
+| Lekken van bestandsingangen | `08-building-search-applications/scripts/` | Opgelost |
+| Time-outs voor aanvragen ontbreken | `09-building-image-applications/python/` | Opgelost |
+
+### 1.2 Aanbevolen aanvullende beveiligingsfuncties
+
+1. **Voorbeelden van snelheidsbeperking**
+   - Voeg voorbeeldcode toe die laat zien hoe snelheidsbeperking voor API-aanroepen kan worden geïmplementeerd
+   - Demonstreer exponentiële back-offpatronen
+
+2. **API-sleutelrotatie**
+   - Voeg documentatie toe over best practices voor het roteren van API-sleutels
+   - Neem voorbeelden op van het gebruik van Azure Key Vault of vergelijkbare services
+
+3. **Integratie van inhoudsveiligheid**
+   - Voeg voorbeelden toe met de Azure Content Safety API
+   - Demonstreer patronen voor moderatie van invoer en uitvoer
+
+---
+
+## 2. Verbeteringen van codekwaliteit
+
+### 2.1 Configuratiebestanden toegevoegd
 
 | Bestand | Doel |
-|--------|------|
-| `.eslintrc.json` | JavaScript/TypeScript lintregels |
-| `.prettierrc` | Code formatteringsstandaarden |
-| `pyproject.toml` | Python tooling configuratie (Black, Ruff, mypy) |
+|------|---------|
+| `.eslintrc.json` | Lintregels voor JavaScript/TypeScript |
+| `.prettierrc` | Standaarden voor codeopmaak |
+| `pyproject.toml` | Configuratie van Python-tools (Black, Ruff, mypy) |
 
-### 2.2 Gedeelde hulpprogramma's aangemaakt
+### 2.2 Gedeelde hulpprogramma's gemaakt
 
-Nieuw `shared/python/`-module met:
+Nieuwe module `shared/python/` met:
 - `env_utils.py` - Afhandeling van omgevingsvariabelen
-- `input_validation.py` - Validatie en sanering van invoer
-- `api_utils.py` - Veilige API-aanvraag wrappers
+- `input_validation.py` - Validatie en opschoning van invoer
+- `api_utils.py` - Veilige wrappers voor API-aanvragen
 
 ### 2.3 Aanbevolen codeverbeteringen
 
-1. **Type Hints Dekking**
-   - Voeg type hints toe aan alle Python-bestanden
-   - Zet strikte TypeScript-modus aan in alle TS-projecten
+1. **Dekking van typehints**
+   - Voeg typehints toe aan alle Python-bestanden
+   - Schakel de strikte TypeScript-modus in voor alle TS-projecten
 
 2. **Documentatiestandaarden**
    - Voeg docstrings toe aan alle Python-functies
-   - Voeg JSDoc-comments toe aan alle JavaScript/TypeScript functies
+   - Voeg JSDoc-opmerkingen toe aan alle JavaScript/TypeScript-functies
 
-3. **Test Framework**
-   - Voeg pytest-configuratie en voorbeeldtests toe _(gedaan: pytest config in `pyproject.toml`; voorbeeldtests voor de gedeelde hulpprogramma's in [`tests/`](../../../tests) worden uitgevoerd in CI)_
-   - Voeg Jest-configuratie toe voor JavaScript/TypeScript
+3. **Testframework**
+   - Voeg een pytest-configuratie en voorbeeldtests toe _(gereed: pytest-configuratie in `pyproject.toml`; voorbeeldtests voor de gedeelde hulpprogramma's in [`tests/`](../../../tests) worden uitgevoerd in CI)_
+   - Voeg een Jest-configuratie toe voor JavaScript/TypeScript
 
 ---
 
-## 3. Educatieve uitbreidingen
+## 3. Educatieve verbeteringen
 
-### 3.1 Nieuwe lesonderwerpen
+### 3.1 Nieuwe lesthema's
 
-1. **Beveiliging in AI-toepassingen** (Voorgestelde les 22)
-   - Prompt injection aanvallen en verdedigingsmethoden
-   - API sleutelbeheer
-   - Contentmoderatie
-   - Rate limiting en misbruikpreventie
+1. **Beveiliging in AI-toepassingen** (voorgestelde les 22)
+   - Promptinjectieaanvallen en verdediging hiertegen
+   - Beheer van API-sleutels
+   - Inhoudsmoderatie
+   - Snelheidsbeperking en misbruikpreventie
 
-2. **Productie-implementatie** (Voorgestelde les 23)
+2. **Implementatie in productie** (voorgestelde les 23)
    - Containerisatie met Docker
-   - CI/CD-pijplijnen
-   - Monitoring en logging
+   - CI/CD-pipelines
+   - Monitoring en logboekregistratie
    - Kostenbeheer
 
-3. **Geavanceerde RAG-technieken** (Voorgestelde les 24)
-   - Hybride zoeken (zoekwoord + semantisch)
-   - Herordening strategieën
-   - Multi-modale RAG
+3. **Geavanceerde RAG-technieken** (voorgestelde les 24)
+   - Hybride zoeken (op trefwoorden + semantisch)
+   - Strategieën voor opnieuw rangschikken
+   - Multimodale RAG
    - Evaluatiemaatstaven
 
-### 3.2 Verbeteringen bestaande lessen
+### 3.2 Verbeteringen van bestaande lessen
 
-| Les | Aanbevolen Verbetering |
-|-----|----------------------|
-| 06 - Tekstgeneratie | Voeg streaming response voorbeelden toe |
-| 07 - Chatapplicaties | Voeg gespreksgeheugenpatronen toe |
-| 08 - Zoekapplicaties | Voeg vergelijking van vector databases toe |
+| Les | Aanbevolen verbetering |
+|--------|------------------------|
+| 06 - Tekstgeneratie | Voeg voorbeelden van streamingreacties toe |
+| 07 - Chattoepassingen | Voeg patronen voor gespreksgeheugen toe |
+| 08 - Zoektoepassingen | Voeg een vergelijking van vectordatabases toe |
 | 09 - Beeldgeneratie | Voeg voorbeelden voor beeldbewerking/variaties toe |
 | 11 - Functieaanroepen | Voeg parallelle functieaanroepen toe |
-| 15 - RAG | Voeg vergelijking van chunkingstrategieën toe |
-| 17 - AI Agents | Voeg multi-agent orkestratie toe |
+| 15 - RAG | Voeg een vergelijking van chunkingstrategieën toe |
+| 17 - AI-agenten | Voeg orkestratie van meerdere agents toe |
 
 ---
 
-## 4. API Modernisering
+## 4. API-modernisering
 
-### 4.1 Verouderde API-patronen (Migratie voltooid)
+### 4.1 Verouderde API-patronen (migratie voltooid)
 
 Alle Python- en TypeScript-**chat**-voorbeelden zijn gemigreerd van de Chat Completions API naar de **Responses API** (`client.responses.create(...)` → `response.output_text`).
 
-| Oud Patroon | Nieuw Patroon | Status |
-|------------|--------------|--------|
+| Oud patroon | Nieuw patroon | Status |
+|-------------|-------------|--------|
 | `openai.api_type = "azure"` / `AzureOpenAI()` (chat) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Voltooid |
 | `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Voltooid |
-| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` package `client.responses.create()` → `response.output_text` | Voltooid |
+| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | pakket `openai` `client.responses.create()` → `response.output_text` | Voltooid |
 | `df.append()` (pandas) | `pd.concat()` | Voltooid |
 
-> **Opmerking:** Microsoft Foundry Models-voorbeelden die de `azure-ai-inference` / `@azure-rest/ai-inference` SDK gebruiken (`client.complete()`) blijven op de Model Inference API, die de Responses API niet ondersteunt. `AzureOpenAI()` wordt bewust behouden waar nog geldig (embeddings en beeldgeneratie).
+> **Opmerking:** De bètaversie van de `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) is op 2026-08-26 buiten gebruik gesteld. De voorbeelden voor Microsoft Foundry Models gebruiken nu de `openai` SDK met het Foundry-eindpunt `/openai/v1/`: `client.responses.create()` voor OpenAI-modellen zoals `gpt-5-mini`, en `client.chat.completions.create()` voor niet-OpenAI-modellen (bijv. Llama) en de `temperature`-demo's. `AzureOpenAI()` blijft bewust behouden waar deze nog geldig is (embeddings en beeldgeneratie).
 
 ### 4.2 Nieuwe API-functies om te demonstreren
 
-1. **Gestructureerde Uitvoer** (OpenAI)
+1. **Gestructureerde uitvoer** (OpenAI)
    - JSON-modus
    - Functieaanroepen met strikte schema's
 
-2. **Visie-mogelijkheden**
-   - Beeldanalyse met GPT-4o (vision)
-   - Multi-modale prompts
+2. **Visiemogelijkheden**
+   - Beeldanalyse met GPT-4o (visie)
+   - Multimodale prompts
 
-3. **Responses API ingebouwde hulpmiddelen** (vervangt de legacy Assistants API)
-   - Code interpreter
-   - Bestand zoeken
-   - Web zoeken en aangepaste tools
+3. **Ingebouwde tools van de Responses API** (vervangt de verouderde Assistants API)
+   - Code-interpreter
+   - Bestanden zoeken
+   - Zoeken op het web en aangepaste tools
 
 ---
 
 ## 5. Infrastructuurverbeteringen
 
-### 5.1 CI/CD verbeteringen
+### 5.1 CI/CD-verbeteringen
 
-Geïmplementeerd in [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): Python linting/formatting (Ruff + Black) is **afgedwongen** op de onderhouden `shared/` hulpprogrammamodule en draait **adviseur**-modus over de rest van het curriculum, plus een adviserende ESLint-run voor JavaScript/TypeScript. De illustratieve basislijn was:
+Geïmplementeerd in [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): linting/opmaak van Python (Ruff + Black) wordt **afgedwongen** voor de onderhouden module `shared/` met hulpprogramma's en wordt **adviserend** uitgevoerd voor de rest van het curriculum, naast een adviserende ESLint-controle voor JavaScript/TypeScript. De illustratieve basisconfiguratie was:
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -172,9 +172,9 @@ jobs:
       - run: npx eslint .
 ```
 
-### 5.2 Beveiligingsscanning
+### 5.2 Beveiligingsscans
 
-Geïmplementeerd in [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): CodeQL-analyse voor Python en JavaScript/TypeScript (bij push, pull request en wekelijks schema) plus een afhankelijkheidcontrole bij pull requests. De illustratieve basislijn was:
+Geïmplementeerd in [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): CodeQL-analyse voor Python en JavaScript/TypeScript (bij push, pull request en volgens een wekelijks schema), plus een afhankelijkheidsbeoordeling bij pull requests. De illustratieve basisconfiguratie was:
 
 ```yaml
 # .github/workflows/security.yml
@@ -201,11 +201,11 @@ jobs:
 
 ---
 
-## 6. Verbeteringen aan ontwikkelaarservaring
+## 6. Verbeteringen van de ontwikkelaarservaring
 
-### 6.1 DevContainer verbeteringen
+### 6.1 Verbeteringen aan DevContainer
 
-Geïmplementeerd in [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) en [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): de container levert nu Pylance, de Black formatter, Ruff, ESLint, Prettier en Copilot extensies, schakelt format-on-save in gekoppeld aan de Black/Prettier-config van de repo, en installeert de ontwikkeltools (`ruff`, `black`, `mypy`, `pytest`) zodat de [code-quality workflow](../../../.github/workflows/code-quality.yml) lokaal reproduceerbaar is. Het `mcr.microsoft.com/devcontainers/universal` basisimage bevat al Python en Node, dus extra functies zijn niet vereist. De illustratieve basislijn was:
+Geïmplementeerd in [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) en [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): de container bevat nu de extensies Pylance, de Black-opmaaktool, Ruff, ESLint, Prettier en Copilot, schakelt formatteren bij opslaan in met de Black/Prettier-configuratie van de repository, en installeert de ontwikkelaarstools (`ruff`, `black`, `mypy`, `pytest`), zodat de [workflow voor codekwaliteit](../../../.github/workflows/code-quality.yml) lokaal kan worden gereproduceerd. De basisimage `mcr.microsoft.com/devcontainers/universal` bevat Python en Node al, dus er zijn geen extra functies nodig. De illustratieve basisconfiguratie was:
 
 ```json
 {
@@ -239,113 +239,113 @@ Geïmplementeerd in [`.devcontainer/devcontainer.json`](../../../.devcontainer/d
 }
 ```
 
-### 6.2 Interactieve speelplaats
+### 6.2 Interactieve speelomgeving
 
-Overweeg toe te voegen:
-- Jupyter notebooks met vooraf ingevulde API-sleutels (via omgeving)
-- Gradio/Streamlit-demo's voor visuele leerlingen
-- Interactieve quizzen voor kennisbeoordeling
+Overweeg het volgende toe te voegen:
+- Jupyter-notebooks met vooraf ingevulde API-sleutels (via de omgeving)
+- Gradio/Streamlit-demo's voor visueel ingestelde cursisten
+- Interactieve quizzen om kennis te toetsen
 
 ---
 
 ## 7. Meertalige ondersteuning
 
-### 7.1 Huidige taalondersteuning
+### 7.1 Huidige dekking van programmeertalen
 
-| Technologie | Gedekte lessen | Status |
+| Technologie | Behandelde lessen | Status |
 |------------|-----------------|--------|
 | Python | Alle | Volledig |
 | TypeScript | 06-09, 11 | Gedeeltelijk |
 | JavaScript | 06-08, 11 | Gedeeltelijk |
-| .NET/C# | Sommige | Gedeeltelijk |
+| .NET/C# | Enkele | Gedeeltelijk |
 
 ### 7.2 Aanbevolen toevoegingen
 
-1. **Go** - Groeiend in AI/ML-tooling
+1. **Go** - Groeit in AI/ML-tools
 2. **Rust** - Prestatiekritieke toepassingen
-3. **Java/Kotlin** - Enterprise-toepassingen
+3. **Java/Kotlin** - Bedrijfstoepassingen
 
 ---
 
 ## 8. Prestatieoptimalisaties
 
-### 8.1 Optimalisaties op code niveau
+### 8.1 Optimalisaties op codeniveau
 
-1. **Async/Await-patronen**
-   - Voeg async-voorbeelden toe voor batchverwerking
+1. **Async/await-patronen**
+   - Voeg asynchrone voorbeelden toe voor batchverwerking
    - Demonstreer gelijktijdige API-aanroepen
 
-2. **Caching-strategieën**
-   - Voeg voorbeelden toe van embedding caching
-   - Demonstreer response caching patronen
+2. **Cachestrategieën**
+   - Voeg voorbeelden toe van caching van embeddings
+   - Demonstreer patronen voor het cachen van reacties
 
 3. **Tokenoptimalisatie**
-   - Voeg voorbeelden toe van tiktoken-gebruik
-   - Demonstreer promptcompressietechnieken
+   - Voeg voorbeelden toe van het gebruik van tiktoken
+   - Demonstreer technieken voor promptcompressie
 
-### 8.2 Kostenoptimalisatievoorbeelden
+### 8.2 Voorbeelden van kostenoptimalisatie
 
-Voeg voorbeelden toe die laten zien:
+Voeg voorbeelden toe die het volgende demonstreren:
 - Modelselectie op basis van taakcomplexiteit
-- Prompt engineering voor token-efficiëntie
+- Promptengineering voor efficiënt tokengebruik
 - Batchverwerking voor bulkbewerkingen
 
 ---
 
-## 9. Toegankelijkheid en internationalisatie
+## 9. Toegankelijkheid en internationalisering
 
 ### 9.1 Huidige vertaalstatus
 
-Alle vertalingen zijn **voltooid** en worden automatisch gegenereerd door de [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), die meer dan 50 taalversies van het curriculum produceert en synchroniseert met de Engelse bron. Vertaalde inhoud bevindt zich onder `translations/` en gelokaliseerde afbeeldingen onder `translated_images/`; de volledige lijst beschikbare talen staat bovenaan de repository README.
+Alle vertalingen zijn **voltooid** en worden automatisch gegenereerd door de [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), die meer dan 50 taalversies van het curriculum maakt en synchroon houdt met de Engelse bron. Vertaalde inhoud staat onder `translations/` en gelokaliseerde afbeeldingen onder `translated_images/`; de volledige lijst met beschikbare talen staat bovenaan de README van de repository.
 
 | Aspect | Status |
 |--------|--------|
-| Vertaaldekkingsgraad | Volledig — 50+ talen, alle lessen |
-| Vertaalmethode | Geautomatiseerd via [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
+| Vertaaldekking | Volledig — meer dan 50 talen, alle lessen |
+| Vertaalmethode | Automatisch via [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
 | Gesynchroniseerd met Engelse bron | Ja — automatisch opnieuw gegenereerd |
 
-### 9.2 Verbeteringen voor toegankelijkheid
+### 9.2 Verbeteringen van de toegankelijkheid
 
 1. Voeg alt-tekst toe aan alle afbeeldingen
-2. Zorg dat codevoorbeelden correcte syntaxhighlighting hebben
+2. Zorg voor correcte syntaxisaccentuering in codevoorbeelden
 3. Voeg videotranscripties toe voor alle videocontent
-4. Zorg dat kleurcontrasten voldoen aan WCAG-richtlijnen
+4. Zorg dat het kleurcontrast voldoet aan de WCAG-richtlijnen
 
 ---
 
-## 10. Implementatieprioriteit
+## 10. Prioriteiten voor implementatie
 
-### Fase 1: Direct (Week 1-2)
-- [x] Los kritieke beveiligingsproblemen op
-- [x] Voeg codekwaliteitsconfiguratie toe
-- [x] Maak gedeelde hulpprogramma's aan
-- [x] Documenteer beveiligingsrichtlijnen
+### Fase 1: Direct (week 1-2)
+- [x] Kritieke beveiligingsproblemen oplossen
+- [x] Configuratie voor codekwaliteit toevoegen
+- [x] Gedeelde hulpprogramma's maken
+- [x] Beveiligingsrichtlijnen documenteren
 
-### Fase 2: Kortetermijn (Week 3-4)
-- [x] Update verouderde API-patronen (Chat Completions → Responses API, Python + TypeScript)
-- [ ] Voeg type hints toe aan alle Python-bestanden (gedaan voor het onderhouden `shared/`-module; lesvoorbeelden blijven eenvoudig)
-- [x] Voeg CI/CD workflows toe voor codekwaliteit
-- [x] Maak beveiligingsscanning workflow aan
+### Fase 2: Korte termijn (week 3-4)
+- [x] Verouderde API-patronen bijwerken (Chat Completions → Responses API, Python + TypeScript)
+- [ ] Typehints toevoegen aan alle Python-bestanden (gereed voor de onderhouden module `shared/`; lesvoorbeelden zijn eenvoudig gehouden)
+- [x] CI/CD-workflows voor codekwaliteit toevoegen
+- [x] Workflow voor beveiligingsscans maken
 
-### Fase 3: Middellange termijn (Maand 2-3)
-- [ ] Voeg nieuwe beveiligingsles toe
-- [ ] Voeg les toe over productie-implementatie
-- [x] Verbeter DevContainer-setup
-- [ ] Voeg interactieve demo's toe
+### Fase 3: Middellange termijn (maand 2-3)
+- [ ] Nieuwe beveiligingsles toevoegen
+- [ ] Les over implementatie in productie toevoegen
+- [x] DevContainer-configuratie verbeteren
+- [ ] Interactieve demo's toevoegen
 
-### Fase 4: Lange termijn (Maand 4+)
-- [ ] Voeg geavanceerde RAG-les toe
-- [ ] Breid taaldekking uit
-- [ ] Voeg uitgebreide testset toe
-- [ ] Creëer certificeringsprogramma
+### Fase 4: Lange termijn (maand 4+)
+- [ ] Geavanceerde RAG-les toevoegen
+- [ ] Dekking van programmeertalen uitbreiden
+- [ ] Uitgebreide testsuite toevoegen
+- [ ] Certificeringsprogramma opzetten
 
 ---
 
 ## Conclusie
 
-Deze roadmap biedt een gestructureerde aanpak om het Generative AI for Beginners-curriculum te verbeteren. Door beveiligingsproblemen aan te pakken, API's te moderniseren en educatieve inhoud toe te voegen, zal de cursus studenten beter voorbereiden op de ontwikkeling van AI-toepassingen in de praktijk.
+Deze routekaart biedt een gestructureerde aanpak om het curriculum Generatieve AI voor beginners te verbeteren. Door beveiligingsproblemen aan te pakken, API's te moderniseren en educatieve inhoud toe te voegen, bereidt de cursus studenten beter voor op de ontwikkeling van AI-toepassingen in de praktijk.
 
-Voor vragen of bijdragen kunt u een issue openen in de GitHub-repository.
+Open een issue in de GitHub-repository als je vragen hebt of wilt bijdragen.
 
 ---
 

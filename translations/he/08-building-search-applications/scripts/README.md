@@ -1,34 +1,34 @@
 # הכנת נתוני תמלול
 
-סקריפטים להכנת נתוני תמלול מורידים תמלולים של סרטוני YouTube ומכינים אותם לשימוש עם הדוגמה של חיפוש סמנטי עם OpenAI Embeddings ופונקציות.
+סקריפטים להכנת נתוני התמלול מורידים תמלילים של סרטוני YouTube ומכינים אותם לשימוש בדוגמה של חיפוש סמנטי באמצעות הטמעות ופונקציות של OpenAI.
 
-סקריפטים להכנת נתוני תמלול נבדקו על הגרסאות האחרונות של Windows 11, macOS Ventura ו-Ubuntu 22.04 (ומעלה).
+סקריפטים להכנת נתוני התמלול נבדקו בגרסאות האחרונות של Windows 11, macOS Ventura ו-Ubuntu 22.04 (ומעלה).
 
-## יצירת משאבי Azure OpenAI Service הנדרשים
+## יצירת משאבי Azure OpenAI Service הדרושים
 
 > [!IMPORTANT]
-> אנו ממליצים לעדכן את Azure CLI לגרסה האחרונה כדי להבטיח תאימות עם OpenAI
-> ראה [Documentation](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> מומלץ לעדכן את Azure CLI לגרסה העדכנית ביותר כדי להבטיח תאימות ל-OpenAI
+> ראו [תיעוד](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. צור קבוצת משאבים
+1. צרו קבוצת משאבים
 
 > [!NOTE]
-> להוראות אלו אנו משתמשים בקבוצת המשאבים בשם "semantic-video-search" באזור East US.
-> ניתן לשנות את שם קבוצת המשאבים, אך כאשר משנים את המיקום של המשאבים,
-> בדוק את [טבלת זמינות הדגמים](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> בהוראות האלה אנחנו משתמשים בקבוצת המשאבים בשם "semantic-video-search" באזור East US.
+> אפשר לשנות את שם קבוצת המשאבים, אך בעת שינוי המיקום של המשאבים,
+> בדקו את [טבלת זמינות המודלים](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. צור משאב Azure OpenAI Service.
+1. צרו משאב Azure OpenAI Service.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. קבל את נקודת הקצה והמפתחות לשימוש ביישום זה
+1. אחזרו את נקודת הקצה והמפתחות לשימוש ביישום הזה
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -37,17 +37,17 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. פרוס את הדגמים הבאים:
-   - `text-embedding-ada-002` גרסה `2` ומעלה, בשם `text-embedding-ada-002`
+1. פרסו את המודלים הבאים:
+   - `text-embedding-3-small` גרסה `1`, בשם `text-embedding-3-small`
    - `gpt-5-mini` בשם `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -60,13 +60,13 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## תוכנה נדרשת
+## תוכנות דרושות
 
 - [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ומעלה
 
 ## משתני סביבה
 
-משתני הסביבה הבאים נדרשים להרצת הסקריפטים להכנת נתוני התמלול של YouTube.
+משתני הסביבה הבאים דרושים להפעלת סקריפטים להכנת נתוני תמלול של YouTube.
 
 ### ב-Windows
 
@@ -80,7 +80,7 @@ AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment 
 GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
 ```
 
-<!-- ניתן להוסיף את משתני הסביבה לפרופיל PowerShell שלך.
+<!-- You can add the environment variables to your PowerShell profile.
 
 ```powershell
 $env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
@@ -89,9 +89,9 @@ $env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model depl
 $env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
 ``` -->
 
-### בלינוקס וב-macOS
+### ב-Linux וב-macOS
 
-מומלץ להוסיף את הייצוא הבא לקובץ `~/.bashrc` או `~/.zshrc`.
+מומלץ להוסיף את הפקודות הבאות לקובץ `~/.bashrc` או `~/.zshrc`.
 
 ```bash
 export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
@@ -100,22 +100,22 @@ export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deplo
 export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-## התקנת הספריות הנדרשות בפייתון
+## התקנת ספריות Python הדרושות
 
-1. התקן את [git client](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) אם הוא לא מותקן כבר.
-1. מחלון `Terminal`, שכפל את הדוגמה לתיקיית הריפו המועדפת עליך.
+1. התקינו את [לקוח git](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) אם הוא עדיין לא מותקן.
+1. בחלון `Terminal`, שכפלו את הדוגמה לתיקיית המאגר המועדפת עליכם.
 
     ```bash
     git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
     ```
 
-1. עבור לתיקיית `data_prep`.
+1. נווטו לתיקייה `data_prep`.
 
    ```bash
    cd semanic-search-openai-embeddings-functions/src/data_prep
    ```
 
-1. צור סביבה וירטואלית לפייתון.
+1. צרו סביבה וירטואלית של Python.
 
     ב-Windows:
 
@@ -123,13 +123,13 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
     python -m venv .venv
     ```
 
-    ב-macOS ולינוקס:
+    ב-macOS וב-Linux:
 
     ```bash
     python3 -m venv .venv
     ```
 
-1. הפעל את הסביבה הוירטואלית של פייתון.
+1. הפעילו את הסביבה הווירטואלית של Python.
 
    ב-Windows:
 
@@ -137,13 +137,13 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
    .venv\Scripts\activate
    ```
 
-   ב-macOS ולינוקס:
+   ב-macOS וב-Linux:
 
    ```bash
    source .venv/bin/activate
    ```
 
-1. התקן את הספריות הנדרשות.
+1. התקינו את הספריות הדרושות.
 
    ב-Windows:
 
@@ -151,13 +151,13 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
    pip install -r requirements.txt
    ```
 
-   ב-macOS ולינוקס:
+   ב-macOS וב-Linux:
 
    ```bash
    pip3 install -r requirements.txt
    ```
 
-## הרצת סקריפטי הכנת נתוני התמלול של YouTube
+## הפעלת סקריפטים להכנת נתוני תמלול של YouTube
 
 ### ב-Windows
 
@@ -165,7 +165,7 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 .\transcripts_prepare.ps1
 ```
 
-### ב-macOS ולינוקס
+### ב-macOS וב-Linux
 
 ```bash
 ./transcripts_prepare.sh
