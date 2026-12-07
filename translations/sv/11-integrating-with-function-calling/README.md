@@ -1,55 +1,55 @@
-# Integrering med funktionsanrop
+# Integrera med funktionsanrop
 
-[![Integrering med funktionsanrop](../../../translated_images/sv/11-lesson-banner.d78860d3e1f041e2.webp)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
+[![Integrera med funktionsanrop](../../../translated_images/sv/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-Du har lärt dig ganska mycket hittills i de tidigare lektionerna. Dock kan vi förbättra oss ytterligare. Några saker vi kan ta itu med är hur vi kan få ett mer konsekvent svarformat för att göra det enklare att arbeta med svaret längre fram. Dessutom kanske vi vill lägga till data från andra källor för att ytterligare berika vår applikation.
+Du har lärt dig en hel del i de föregående lektionerna. Men vi kan förbättra det ytterligare. Några saker vi kan ta itu med är hur vi kan få ett mer konsekvent svarsformat som gör det enklare att arbeta med svaret nedströms. Vi kanske också vill lägga till data från andra källor för att berika vår applikation ytterligare.
 
-De ovan nämnda problemen är vad detta kapitel försöker adressera.
+Problemen som nämnts ovan är det här kapitlet avser att ta itu med.
 
 ## Introduktion
 
-Den här lektionen kommer att täcka:
+Den här lektionen behandlar:
 
-- Förklara vad funktionsanrop är och dess användningsområden.
+- Förklara vad funktionsanrop är och vilka användningsområden det har.
 - Skapa ett funktionsanrop med Azure OpenAI.
-- Hur man integrerar ett funktionsanrop i en applikation.
+- Integrera ett funktionsanrop i en applikation.
 
 ## Lärandemål
 
-I slutet av denna lektion kommer du att kunna:
+När den här lektionen är slut kommer du att kunna:
 
 - Förklara syftet med att använda funktionsanrop.
-- Konfigurera Funktionsanrop med Azure OpenAI-tjänsten.
-- Designa effektiva funktionsanrop för din applikations användningsfall.
+- Konfigurera funktionsanrop med Azure OpenAI-tjänsten.
+- Utforma effektiva funktionsanrop för din applikations användningsområde.
 
 ## Scenario: Förbättra vår chatbot med funktioner
 
-För denna lektion vill vi bygga en funktion för vår utbildningsstartup som tillåter användare att använda en chatbot för att hitta tekniska kurser. Vi kommer att rekommendera kurser som passar deras kompetensnivå, nuvarande roll och teknikintresse.
+I den här lektionen vill vi bygga en funktion för vårt utbildningsstartupföretag som gör det möjligt för användarna att använda en chatbot för att hitta tekniska kurser. Vi rekommenderar kurser som passar deras kunskapsnivå, nuvarande roll och teknikintresse.
 
-För att slutföra detta scenario kommer vi använda en kombination av:
+För att genomföra det här scenariot använder vi en kombination av:
 
-- `Azure OpenAI` för att skapa en chatupplevelse för användaren.
-- `Microsoft Learn Catalog API` för att hjälpa användare att hitta kurser baserat på användarens förfrågan.
-- `Funktionsanrop` för att ta användarens fråga och skicka den till en funktion för att göra API-förfrågan.
+- `Azure OpenAI` för att skapa en chattupplevelse för användaren.
+- `Microsoft Learn Catalog API` för att hjälpa användarna att hitta kurser baserat på användarens förfrågan.
+- `Function Calling` för att ta användarens fråga och skicka den till en funktion som gör API-anropet.
 
-För att komma igång, låt oss titta på varför vi skulle vilja använda funktionsanrop från början:
+Till att börja med ska vi titta på varför vi över huvud taget vill använda funktionsanrop:
 
-## Varför Funktionsanrop
+## Varför funktionsanrop
 
-Innan funktionsanrop var svaren från en LLM ostrukturerade och inkonsekventa. Utvecklare var tvungna att skriva komplex valideringskod för att kunna hantera varje variation av ett svar. Användare kunde inte få svar som "Vad är det aktuella vädret i Stockholm?". Detta berodde på att modellerna var begränsade till tiden då datan tränades.
+Innan funktionsanrop var svar från en LLM ostrukturerade och inkonsekventa. Utvecklare behövde skriva komplex valideringskod för att säkerställa att de kunde hantera varje variant av ett svar. Användare kunde inte få svar på frågor som ”Vad är det aktuella vädret i Stockholm?”. Det beror på att modellerna var begränsade till den tidpunkt då data hade tränats in.
 
-Funktionsanrop är en funktion i Azure OpenAI-tjänsten för att övervinna följande begränsningar:
+Funktionsanrop är en funktion i Azure OpenAI-tjänsten som åtgärdar följande begränsningar:
 
-- **Konsekvent svarformat**. Om vi kan kontrollera svarformatet bättre kan vi lättare integrera svaret vidare till andra system.
-- **Extern data**. Möjligheten att använda data från andra delar av en applikation i ett chatt-sammanhang.
+- **Konsekvent svarsformat**. Om vi kan styra svarsformatet bättre kan vi enklare integrera svaret nedströms med andra system.
+- **Externa data**. Möjlighet att använda data från andra källor i en applikation i ett chattsammanhang.
 
 ## Illustrera problemet genom ett scenario
 
-> Vi rekommenderar att du använder [inkluderade notebooken](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) om du vill köra nedanstående scenario. Du kan även bara läsa med eftersom vi försöker illustrera ett problem där funktioner kan hjälpa till att lösa problemet.
+> Vi rekommenderar att du använder [den medföljande anteckningsboken](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) om du vill köra scenariot nedan. Du kan också bara följa med och läsa, eftersom vi försöker illustrera ett problem som funktioner kan hjälpa till att lösa.
 
-Låt oss titta på exemplet som illustrerar problemet med svarformat:
+Vi ska titta på exemplet som illustrerar problemet med svarsformatet:
 
-Anta att vi vill skapa en databas med studentdata så att vi kan föreslå rätt kurs för dem. Nedan har vi två beskrivningar av studenter som är mycket lika varandra i den data de innehåller.
+Låt oss säga att vi vill skapa en databas med studentdata så att vi kan föreslå rätt kurs för dem. Nedan har vi två beskrivningar av studenter som är mycket lika när det gäller vilken data de innehåller.
 
 1. Skapa en anslutning till vår Azure OpenAI-resurs:
 
@@ -60,8 +60,8 @@ Anta att vi vill skapa en databas med studentdata så att vi kan föreslå rätt
    from dotenv import load_dotenv
    load_dotenv()
 
-   # Responses API:t tillhandahålls från Azure OpenAI (Microsoft Foundry) v1
-   # slutpunkten, så vi pekar OpenAI-klienten på <your-endpoint>/openai/v1/.
+   # The Responses API is served from the Azure OpenAI (Microsoft Foundry) v1
+   # endpoint, so we point the OpenAI client at <your-endpoint>/openai/v1/.
    endpoint = os.environ['AZURE_OPENAI_ENDPOINT']
    client = OpenAI(
    api_key=os.environ['AZURE_OPENAI_API_KEY'],
@@ -71,7 +71,7 @@ Anta att vi vill skapa en databas med studentdata så att vi kan föreslå rätt
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   Nedan är lite Python-kod för att konfigurera vår anslutning till Azure OpenAI. Eftersom vi använder v1-endpoint behöver vi bara sätta `api_key` och `base_url` (ingen `api_version` krävs).
+   Nedan finns Python-kod för att konfigurera vår anslutning till Azure OpenAI. Eftersom vi använder v1-slutpunkten behöver vi bara ange `api_key` och `base_url` (ingen `api_version` behövs).
 
 1. Skapa två studentbeskrivningar med variablerna `student_1_description` och `student_2_description`.
 
@@ -81,9 +81,9 @@ Anta att vi vill skapa en databas med studentdata så att vi kan föreslå rätt
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   Vi vill skicka ovanstående studentbeskrivningar till en LLM för att tolka datan. Denna data kan senare användas i vår applikation och skickas till ett API eller lagras i en databas.
+   Vi vill skicka studentbeskrivningarna ovan till en LLM för att tolka data. Dessa data kan senare användas i vår applikation och skickas till ett API eller lagras i en databas.
 
-1. Låt oss skapa två identiska promptar där vi instruerar LLM vad för information vi är intresserade av:
+1. Nu skapar vi två identiska frågor där vi instruerar LLM:en om vilken information vi är intresserade av:
 
    ```python
    prompt1 = f'''
@@ -113,12 +113,12 @@ Anta att vi vill skapa en databas med studentdata så att vi kan föreslå rätt
    '''
    ```
 
-   Ovanstående promptar instruerar LLM att extrahera information och returnera svaret i JSON-format.
+   Frågorna ovan instruerar LLM:en att extrahera information och returnera svaret i JSON-format.
 
-1. Efter att ha satt upp promptarna och anslutningen till Azure OpenAI, kommer vi nu att skicka promptarna till LLM med `client.responses.create`. Vi lagrar prompten i variabeln `input` och sätter rollen till `user`. Detta för att efterlikna ett meddelande från en användare i en chatbot.
+1. När frågorna och anslutningen till Azure OpenAI har konfigurerats skickar vi nu frågorna till LLM:en med `client.responses.create`. Vi lagrar frågan i variabeln `input` och tilldelar rollen `user`. Det här efterliknar ett meddelande som en användare skriver till en chatbot.
 
    ```python
-   # svar från prompt ett
+   # response from prompt one
    openai_response1 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt1}],
@@ -126,7 +126,7 @@ Anta att vi vill skapa en databas med studentdata så att vi kan föreslå rätt
    )
    openai_response1.output_text
 
-   # svar från prompt två
+   # response from prompt two
    openai_response2 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt2}],
@@ -135,12 +135,12 @@ Anta att vi vill skapa en databas med studentdata så att vi kan föreslå rätt
    openai_response2.output_text
    ```
 
-Nu kan vi skicka båda förfrågningarna till LLM och granska svaret vi får genom att hitta det som `openai_response1.output_text`.
+Nu kan vi skicka båda förfrågningarna till LLM:en och granska svaret vi får genom att hitta det så här `openai_response1.output_text`.
 
 1. Slutligen kan vi konvertera svaret till JSON-format genom att anropa `json.loads`:
 
    ```python
-   # Laddar svaret som ett JSON-objekt
+   # Loading the response as a JSON object
    json_response1 = json.loads(openai_response1.output_text)
    json_response1
    ```
@@ -169,55 +169,55 @@ Nu kan vi skicka båda förfrågningarna till LLM och granska svaret vi får gen
    }
    ```
 
-   Fastän promptarna är samma och beskrivningarna är lika, ser vi värden av egenskapen `Grades` formaterade olika, ibland får vi formatet `3.7` eller exempelvis `3.7 GPA`.
+   Även om frågorna är desamma och beskrivningarna liknar varandra ser vi att värdena för egenskapen `Grades` är formaterade på olika sätt, eftersom vi ibland kan få formatet `3.7` eller `3.7 GPA` till exempel.
 
-   Detta resultat beror på att LLM tar ostrukturerad data i form av den skrivna prompten och returnerar också ostrukturerad data. Vi behöver ha ett strukturerat format så att vi vet vad vi kan förvänta oss när vi lagrar eller använder denna data.
+   Resultatet beror på att LLM:en tar emot ostrukturerade data i form av den skrivna frågan och också returnerar ostrukturerade data. Vi behöver ett strukturerat format så att vi vet vad vi kan förvänta oss när vi lagrar eller använder dessa data
 
-Så hur löser vi då formateringsproblemet? Genom att använda funktionsanrop kan vi säkerställa att vi får tillbaka strukturerad data. När du använder funktionsanrop anropar eller kör LLM inte några funktioner egentligen. Istället skapar vi en struktur för LLM att följa i sina svar. Vi använder sedan dessa strukturerade svar för att veta vilken funktion vi ska köra i våra applikationer.
+Så hur löser vi då formateringsproblemet? Genom att använda funktionsanrop kan vi se till att vi får tillbaka strukturerade data. När vi använder funktionsanrop anropar eller kör LLM:en inte några funktioner. I stället skapar vi en struktur som LLM:en ska följa i sina svar. Därefter använder vi de strukturerade svaren för att avgöra vilken funktion som ska köras i våra applikationer.
 
-![funktionflöde](../../../translated_images/sv/Function-Flow.083875364af4f4bb.webp)
+![funktionsflöde](../../../translated_images/sv/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-Vi kan sedan ta vad som returnerats från funktionen och skicka tillbaka detta till LLM. LLM kommer då att svara med naturligt språk för att besvara användarens fråga.
+Vi kan sedan ta det som returneras från funktionen och skicka tillbaka det till LLM:en. LLM:en svarar då på naturligt språk för att besvara användarens fråga.
 
-## Användningsfall för funktionsanrop
+## Användningsområden för funktionsanrop
 
-Det finns många olika användningsfall där funktionsanrop kan förbättra din app som till exempel:
+Det finns många olika användningsområden där funktionsanrop kan förbättra din app, till exempel:
 
-- **Anropa externa verktyg**. Chatbots är bra på att ge svar på frågor från användare. Genom att använda funktionsanrop kan chatbotar använda meddelanden från användare för att utföra vissa uppgifter. Till exempel kan en student be chatboten att "Skicka ett mejl till min lärare och säg att jag behöver mer hjälp med detta ämne". Detta kan göra ett funktionsanrop till `send_email(to: string, body: string)`
+- **Anropa externa verktyg**. Chatbotar är bra på att svara på användarnas frågor. Med funktionsanrop kan chatbotar använda meddelanden från användare för att utföra vissa uppgifter. En student kan till exempel be chatboten: ”Skicka ett e-postmeddelande till min lärare och säg att jag behöver mer hjälp med det här ämnet”. Det kan göra ett funktionsanrop till `send_email(to: string, body: string)`
 
-- **Skapa API- eller databasanrop**. Användare kan hitta information med naturligt språk som konverteras till en formaterad fråga eller API-förfrågan. Ett exempel kan vara en lärare som frågar "Vilka elever har slutfört den senaste uppgiften" vilket kan anropa en funktion som heter `get_completed(student_name: string, assignment: int, current_status: string)`
+- **Skapa API- eller databasfrågor**. Användare kan hitta information med naturligt språk som omvandlas till en formaterad fråga eller API-begäran. Ett exempel kan vara en lärare som frågar ”Vilka studenter har slutfört den senaste uppgiften?”, vilket skulle kunna anropa en funktion med namnet `get_completed(student_name: string, assignment: int, current_status: string)`
 
-- **Skapa strukturerad data**. Användare kan ta ett textblock eller CSV och använda LLM för att extrahera viktig information från det. Till exempel kan en student konvertera en Wikipedia-artikel om fredsavtal för att skapa AI-flashkort. Detta kan göras med en funktion som heter `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
+- **Skapa strukturerade data**. Användare kan ta ett textblock eller en CSV-fil och använda LLM:en för att extrahera viktig information från den. En student kan till exempel omvandla en Wikipedia-artikel om fredsavtal till AI-studiekort. Det kan göras med en funktion som heter `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
 
 ## Skapa ditt första funktionsanrop
 
-Processen för att skapa ett funktionsanrop inkluderar 3 huvudsteg:
+Processen för att skapa ett funktionsanrop består av tre huvudsteg:
 
 1. **Anropa** Responses API med en lista över dina funktioner (verktyg) och ett användarmeddelande.
-2. **Läsa** modellens svar för att utföra en åtgärd, dvs. köra en funktion eller API-anrop.
-3. **Göra** ytterligare ett anrop till Responses API med svaret från din funktion för att använda den informationen för att skapa ett svar till användaren.
+2. **Läsa** modellens svar för att utföra en åtgärd, det vill säga köra en funktion eller ett API-anrop.
+3. **Göra** ett nytt anrop till Responses API med svaret från funktionen för att använda informationen och skapa ett svar till användaren.
 
-![LLM-flöde](../../../translated_images/sv/LLM-Flow.3285ed8caf4796d7.webp)
+![LLM-flöde](../../../translated_images/sv/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Steg 1 - skapa meddelanden
 
-Det första steget är att skapa ett användarmeddelande. Detta kan tilldelas dynamiskt genom att ta värdet från en textinmatning eller så kan du tilldela ett värde här. Om detta är första gången du arbetar med Responses API, behöver vi definiera `role` och `content` i meddelandet.
+Det första steget är att skapa ett användarmeddelande. Det kan tilldelas dynamiskt genom att hämta värdet från ett textinmatningsfält, eller så kan du ange ett värde här. Om det här är första gången du arbetar med Responses API behöver vi definiera `role` och `content` för meddelandet.
 
-`role` kan vara antingen `system` (skapa regler), `assistant` (modellen) eller `user` (slutanvändaren). För funktionsanrop tilldelar vi detta som `user` med en exempel fråga.
+`role` kan vara antingen `system` (skapa regler), `assistant` (modellen) eller `user` (slutanvändaren). För funktionsanrop tilldelar vi den värdet `user` och en exempelfråga.
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Genom att tilldela olika roller görs det tydligt för LLM om det är systemet som säger något eller användaren, vilket hjälper till att bygga upp en konversationshistorik som LLM kan bygga vidare på.
+Genom att tilldela olika roller blir det tydligt för LLM:en om det är systemet eller användaren som säger något, vilket hjälper till att skapa en konversationshistorik som LLM:en kan bygga vidare på.
 
 ### Steg 2 - skapa funktioner
 
-Nästa steg är att definiera en funktion och parametrarna för den funktionen. Vi använder bara en funktion här kallad `search_courses` men du kan skapa flera funktioner.
+Därefter definierar vi en funktion och dess parametrar. Här använder vi bara en funktion som heter `search_courses`, men du kan skapa flera funktioner.
 
-> **Viktigt**: Funktioner inkluderas i systemmeddelandet till LLM och räknas med i de tillgängliga token du har.
+> **Viktigt** : Funktioner inkluderas i systemmeddelandet till LLM:en och räknas in i antalet tillgängliga token.
 
-Nedan skapar vi funktionerna som en lista med objekt. Varje objekt är ett verktyg i det platta Responses API-formatet, med egenskaperna `type`, `name`, `description` och `parameters`:
+Nedan skapar vi funktionerna som en matris med objekt. Varje objekt är ett verktyg i det platta Responses API-formatet, med egenskaperna `type`, `name`, `description` och `parameters`:
 
 ```python
 functions = [
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-Låt oss beskriva varje funktionsinstans mer detaljerat nedan:
+Vi beskriver varje funktionsinstans mer ingående nedan:
 
 - `name` - Namnet på funktionen som vi vill ska anropas.
-- `description` - Detta är beskrivningen av hur funktionen fungerar. Här är det viktigt att vara specifik och tydlig.
-- `parameters` - En lista över värden och format som du vill att modellen ska producera i sitt svar. Parametrarna består av objekt med följande egenskaper:
-  1. `type` - Datatypen för egenskaperna som ska lagras i.
-  1. `properties` - Lista över specifika värden som modellen kommer att använda i sitt svar
-      1. `name` - Nyckeln är namnet på egenskapen som modellen kommer använda i sitt formaterade svar, till exempel `product`.
-      1. `type` - Datatypen för denna egenskap, till exempel `string`.
+- `description` - Beskrivning av hur funktionen fungerar. Här är det viktigt att vara specifik och tydlig.
+- `parameters` - En lista med värden och format som du vill att modellen ska skapa i sitt svar. Parametermatrisen består av objekt med följande egenskaper:
+  1.  `type` - Datatypen som egenskaperna ska lagras som.
+  1.  `properties` - En lista över de specifika värden som modellen ska använda i sitt svar
+      1. `name` - Nyckeln är namnet på egenskapen som modellen ska använda i sitt formaterade svar, till exempel `product`.
+      1. `type` - Datatypen för den här egenskapen, till exempel `string`.
       1. `description` - Beskrivning av den specifika egenskapen.
 
-Det finns också en valfri egenskap `required` - en obligatorisk egenskap för att funktionsanropet ska genomföras.
+Det finns också en valfri egenskap `required` - en egenskap som krävs för att funktionsanropet ska kunna slutföras.
 
-### Steg 3 - Utföra funktionsanropet
+### Steg 3 - göra funktionsanropet
 
-Efter att ha definierat en funktion måste vi nu inkludera den i anropet till Responses API. Detta gör vi genom att lägga till `tools` i begäran. I det här fallet `tools=functions`.
+När vi har definierat en funktion behöver vi inkludera den i anropet till Responses API. Det gör vi genom att lägga till `tools` i begäran. I det här fallet `tools=functions`.
 
-Det finns också ett alternativ att sätta `tool_choice` till `auto`. Det betyder att vi låter LLM avgöra vilken funktion som ska anropas baserat på användarens meddelande istället för att tilldela den själva.
+Det finns också ett alternativ där du kan ange `tool_choice` till `auto`. Det innebär att vi låter LLM:en avgöra vilken funktion som ska anropas utifrån användarmeddelandet, i stället för att själva tilldela den.
 
-Nedan är lite kod där vi anropar `client.responses.create`, notera hur vi sätter `tools=functions` och `tool_choice="auto"` och därmed ger LLM valet när det ska anropa de funktioner vi tillhandahåller:
+Nedan finns kod som anropar `client.responses.create`. Lägg märke till hur vi anger `tools=functions` och `tool_choice="auto"` och därmed låter LLM:en välja när den ska anropa funktionerna vi tillhandahåller:
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-Svaret som kommer tillbaka inkluderar nu ett `function_call` element i `response.output` som ser ut så här:
+Svaret som kommer tillbaka innehåller nu ett objekt av typen `function_call` i `response.output` som ser ut så här:
 
 ```json
 {
@@ -291,34 +291,34 @@ Svaret som kommer tillbaka inkluderar nu ett `function_call` element i `response
 }
 ```
 
-Här kan vi se hur funktionen `search_courses` anropades och med vilka argument, som listas i egenskapen `arguments` i JSON-svaret.
+Här ser vi att funktionen `search_courses` anropades och vilka argument som användes, enligt egenskapen `arguments` i JSON-svaret.
 
-Slutsatsen är att LLM kunde hitta data som passade in i funktionens argument eftersom det extraherade det från värdet som gavs till parametern `input` i anropet till Responses API. Nedan är en påminnelse om värdet i `messages`:
+Slutsatsen är att LLM:en kunde hitta data som passar funktionens argument genom att extrahera dem från värdet som angavs i parametern `input` i anropet till Responses API. Nedan påminner vi om värdet för `messages`:
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Som du kan se extraherades `student`, `Azure` och `beginner` från `messages` och sattes som input till funktionen. Att använda funktioner på detta sätt är ett bra sätt att extrahera information från en prompt men också att ge LLM struktur och ha återanvändbar funktionalitet.
+Som du ser extraherades `student`, `Azure` och `beginner` från `messages` och angavs som indata till funktionen. Att använda funktioner på det här sättet är ett utmärkt sätt att extrahera information från en fråga, men också att ge LLM:en struktur och återanvändbar funktionalitet.
 
-Nästa steg är att se hur vi kan använda detta i vår app.
+Därefter ska vi se hur vi kan använda det här i vår app.
 
 ## Integrera funktionsanrop i en applikation
 
-Efter att vi har testat det formaterade svaret från LLM kan vi nu integrera detta i en applikation.
+När vi har testat det formaterade svaret från LLM:en kan vi nu integrera det i en applikation.
 
 ### Hantera flödet
 
-För att integrera detta i vår applikation, låt oss ta följande steg:
+Följ de här stegen för att integrera detta i vår applikation:
 
-1. Först, låt oss göra anropet till OpenAI-tjänsterna och extrahera funktionsanrop-objekten från svaret `output`.
+1. Först anropar vi OpenAI-tjänsterna och extraherar funktionsanropsobjekten från svaret `output`.
 
    ```python
    response_items = response.output
    tool_calls = [item for item in response_items if item.type == "function_call"]
    ```
 
-1. Nu definierar vi funktionen som ska anropa Microsoft Learn API för att hämta en lista över kurser:
+1. Nu definierar vi funktionen som anropar Microsoft Learn API för att hämta en lista över kurser:
 
    ```python
    import requests
@@ -340,21 +340,21 @@ För att integrera detta i vår applikation, låt oss ta följande steg:
      return str(results)
    ```
 
-   Notera hur vi nu skapar en faktisk Python-funktion som mappas till funktionsnamnen som introducerats i variabeln `functions`. Vi gör också riktiga externa API-anrop för att hämta datan vi behöver. I detta fall går vi mot Microsoft Learn API för att söka efter utbildningsmoduler.
+   Lägg märke till hur vi nu skapar en faktisk Python-funktion som motsvarar funktionsnamnen som introducerades i variabeln `functions`. Vi gör också riktiga externa API-anrop för att hämta de data vi behöver. I det här fallet använder vi Microsoft Learn API för att söka efter utbildningsmoduler.
 
-Okej, vi har skapat variabeln `functions` och en motsvarande Python-funktion, hur talar vi om för LLM hur dessa två ska kopplas ihop så att vår Python-funktion anropas?
+Okej, vi har skapat variablerna `functions` och en motsvarande Python-funktion. Hur talar vi om för LLM:en hur dessa två ska kopplas ihop så att vår Python-funktion anropas?
 
-1. För att se om vi behöver anropa en Python-funktion, måste vi titta i LLM-svaret och se om ett `function_call` element är en del av det och anropa den angivna funktionen. Så här kan du göra kontrollen nedan:
+1. För att se om vi behöver anropa en Python-funktion måste vi granska LLM-svaret och kontrollera om det innehåller ett objekt av typen `function_call`. I så fall anropar vi den angivna funktionen. Så här gör du den kontrollen:
 
    ```python
-   # Kontrollera om modellen vill anropa en funktion
+   # Check if the model wants to call a function
    if tool_calls:
     for tool_call in tool_calls:
      print("Recommended Function call:")
      print(tool_call.name)
      print()
 
-     # Anropa funktionen.
+     # Call the function.
      function_name = tool_call.name
 
      available_functions = {
@@ -369,10 +369,10 @@ Okej, vi har skapat variabeln `functions` och en motsvarande Python-funktion, hu
      print(function_response)
      print(type(function_response))
 
-     # Lägg till funktionsanropet och dess resultat tillbaka till konversationen.
-     # Modellens function_call-objekt måste läggas till före dess utdata.
-     messages.append(tool_call)  # assistentens function_call-objekt
-     messages.append( # funktionsresultatet
+     # Add the function call and its result back to the conversation.
+     # The model's function_call item must be appended before its output.
+     messages.append(tool_call)  # the assistant's function_call item
+     messages.append( # the function result
          {
              "type": "function_call_output",
              "call_id": tool_call.call_id,
@@ -381,7 +381,7 @@ Okej, vi har skapat variabeln `functions` och en motsvarande Python-funktion, hu
      )
    ```
 
-   Dessa tre rader säkerställer att vi extraherar funktionsnamnet, argumenten och gör anropet:
+   Med de här tre raderna säkerställer vi att vi extraherar funktionsnamnet och argumenten och gör anropet:
 
    ```python
    function_to_call = available_functions[function_name]
@@ -390,9 +390,9 @@ Okej, vi har skapat variabeln `functions` och en motsvarande Python-funktion, hu
    function_response = function_to_call(**function_args)
    ```
 
-   Nedan är outputten från att köra vår kod:
+   Nedan visas resultatet när vi kör koden:
 
-   **Output**
+   **Utdata**
 
    ```Recommended Function call:
    {
@@ -411,7 +411,7 @@ Okej, vi har skapat variabeln `functions` och en motsvarande Python-funktion, hu
    <class 'str'>
    ```
 
-1. Nu skickar vi det uppdaterade meddelandet, `messages` till LLM så att vi kan få ett svar i naturligt språk istället för ett API JSON-formaterat svar.
+1. Nu skickar vi det uppdaterade meddelandet, `messages`, till LLM:en så att vi kan få ett svar på naturligt språk i stället för ett API-svar formaterat som JSON.
 
    ```python
    print("Messages in next request:")
@@ -423,15 +423,14 @@ Okej, vi har skapat variabeln `functions` och en motsvarande Python-funktion, hu
       model=deployment,
       tool_choice="auto",
       tools=functions,
-      temperature=0,
       store=False,
-         )  # hämta ett nytt svar från modellen där den kan se funktionssvaret
+         )  # get a new response from the model where it can see the function response
 
 
    print(second_response.output_text)
    ```
 
-   **Output**
+   **Utdata**
 
    ```text
    I found some good courses for beginner students to learn Azure:
@@ -447,20 +446,19 @@ Okej, vi har skapat variabeln `functions` och en motsvarande Python-funktion, hu
 
 ## Uppgift
 
-För att fortsätta din lärande om Azure OpenAI Funktionsanrop kan du bygga:
+För att fortsätta lära dig om funktionsanrop i Azure OpenAI kan du bygga:
 
-- Fler parametrar för funktionen som kan hjälpa elever att hitta fler kurser.
+- Fler funktionsparametrar som kan hjälpa deltagare att hitta fler kurser.
+- Skapa ett annat funktionsanrop som hämtar mer information från deltagaren, till exempel deras modersmål
+- Skapa felhantering för när funktionsanropet och/eller API-anropet inte returnerar några lämpliga kurser
 
-- Skapa ett nytt funktionsanrop som tar mer information från eleven, som deras modersmål
-- Skapa felhantering när funktionsanropet och/eller API-anropet inte returnerar några lämpliga kurser
-
-Tips: Följ sidan [Learn API reference documentation](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) för att se hur och var denna data är tillgänglig.
+Tips: Följ sidan med [referensdokumentation för Learn API](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) för att se hur och var dessa data är tillgängliga.
 
 ## Bra jobbat! Fortsätt resan
 
-Efter att ha slutfört denna lektion, kolla in vår [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) för att fortsätta utveckla din kunskap inom generativ AI!
+När du har slutfört den här lektionen kan du ta en titt på vår [samling om generativ AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) för att fortsätta utveckla dina kunskaper om generativ AI!
 
-Gå vidare till Lektion 12, där vi kommer att titta på hur man [designar UX för AI-applikationer](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Gå vidare till lektion 12, där vi tittar på hur man [utformar UX för AI-applikationer](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

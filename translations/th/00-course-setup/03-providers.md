@@ -2,29 +2,29 @@
 
 แบบฝึกหัด **อาจจะ** ถูกตั้งค่าให้ทำงานกับการปรับใช้ Large Language Model (LLM) หนึ่งตัวขึ้นไปผ่านโปรไวเดอร์บริการที่รองรับเช่น OpenAI, Azure หรือ Hugging Face ซึ่งโปรไวเดอร์เหล่านี้จัดเตรียม _endpoint โฮสต์_ (API) ที่เราสามารถเข้าถึงได้โดยโปรแกรมด้วยข้อมูลรับรองที่ถูกต้อง (API key หรือ token) ในคอร์สนี้ เราจะพูดถึงโปรไวเดอร์เหล่านี้:
 
- - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) พร้อมโมเดลหลากหลายรวมถึงซีรีส์หลัก GPT
- - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) สำหรับโมเดล OpenAI ที่เน้นความพร้อมใช้งานในองค์กร
- - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) สำหรับ endpoint เดียวและ API key เพื่อเข้าถึงโมเดลนับร้อยจาก OpenAI, Meta, Mistral, Cohere, Microsoft และอื่น ๆ (แทนที่ GitHub Models ซึ่งจะยุติให้บริการในปลายเดือนกรกฎาคม 2026)
- - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) สำหรับโมเดลโอเพนซอร์สและเซิร์ฟเวอร์สืบค้น
- - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) หรือ [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) หากคุณต้องการรันโมเดลแบบออฟไลน์เต็มรูปแบบบนอุปกรณ์ของคุณเองโดยไม่ต้องสมัครสมาชิกคลาวด์
+ - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) พร้อมโมเดลที่หลากหลาย รวมถึงซีรีส์ GPT รุ่นหลัก
+ - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) สำหรับโมเดล OpenAI โดยเน้นความพร้อมใช้งานระดับองค์กร
+ - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) สำหรับโมเดลจาก OpenAI, Meta, Mistral, Cohere, Microsoft และอื่นๆ โดยรองรับการยืนยันตัวตนด้วย Microsoft Entra ID หรือคีย์ API ของทรัพยากรตามที่ปลายทางรองรับ
+ - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) สำหรับโมเดลโอเพนซอร์สและเซิร์ฟเวอร์การอนุมาน
+ - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) หรือ [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) หากคุณต้องการเรียกใช้โมเดลแบบออฟไลน์ทั้งหมดบนอุปกรณ์ของคุณเอง โดยไม่จำเป็นต้องสมัครใช้บริการคลาวด์
 
 **คุณจะต้องใช้บัญชีของคุณเองสำหรับแบบฝึกหัดเหล่านี้** แบบฝึกหัดเป็นทางเลือก ดังนั้นคุณสามารถเลือกตั้งค่าโปรไวเดอร์หนึ่งตัว ทั้งหมด หรือไม่มีเลย ตามความสนใจของคุณ แนะแนวสำหรับการสมัครใช้งาน:
 
-| สมัครใช้ | ค่าใช้จ่าย | API Key | Playground | หมายเหตุ |
+| สมัครใช้งาน | ค่าใช้จ่าย | คีย์ API | สนามทดลอง | ความคิดเห็น |
 |:---|:---|:---|:---|:---|
-| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst) | [ราคาค่าบริการ](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst) | [โครงการเฉพาะ](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [แบบไม่ต้องเขียนโค้ด, เว็บ](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | มีโมเดลหลายตัวให้เลือก |
-| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst) | [ราคาค่าบริการ](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst) | [เริ่มต้น SDK](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) | [เริ่มต้น Studio](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) | [ต้องสมัครล่วงหน้าสำหรับการเข้าถึง](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) |
-| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [ราคาค่าบริการ](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [หน้าภาพรวมโครงการ](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) | [Foundry Playground](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | มีระดับฟรี; endpoint + key เดียวสำหรับโปรไวเดอร์โมเดลหลายตัว |
-| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [ราคาค่าบริการ](https://huggingface.co/pricing) | [Access Tokens](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst) | [Hugging Chat มีโมเดลจำกัด](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
-| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | ฟรี (รันบนอุปกรณ์คุณ) | ไม่ต้องใช้ | [CLI/SDK ท้องถิ่น](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | ออฟไลน์เต็มรูปแบบ, endpoint เข้ากันได้กับ OpenAI |
+| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [ราคา](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [คิดค่าบริการตามโปรเจกต์](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [ไม่ต้องเขียนโค้ด, เว็บ](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | มีหลายโมเดลให้เลือก |
+| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [ราคา](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [เริ่มต้นใช้งาน SDK อย่างรวดเร็ว](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [เริ่มต้นใช้งาน Studio อย่างรวดเร็ว](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [ต้องยื่นขอสิทธิ์เข้าถึงล่วงหน้า](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
+| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [ราคา](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [ตั้งค่าโปรเจกต์](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [สนามทดลอง Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | ต้องมีการสมัครใช้งาน Azure; ตรวจสอบค่าใช้จ่ายของโมเดล/เครื่องมือ สิทธิ์ในการทดลองใช้ และโควตา |
+| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [ราคา](https://huggingface.co/pricing) | [โทเค็นการเข้าถึง](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chat มีโมเดลให้เลือกจำกัด](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
+| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | ฟรี (ทำงานบนอุปกรณ์ของคุณ) | ไม่จำเป็น | [CLI/SDK ในเครื่อง](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | ทำงานแบบออฟไลน์ได้เต็มรูปแบบ, ปลายทางที่เข้ากันได้กับ OpenAI |
 | | | | | |
 
 ทำตามคำแนะนำด้านล่างเพื่อ _กำหนดค่า_ ที่เก็บนี้สำหรับใช้งานกับโปรไวเดอร์ต่าง ๆ แบบฝึกหัดที่ต้องการโปรไวเดอร์เฉพาะจะมีหนึ่งในแท็กเหล่านี้ในชื่อไฟล์:
 
-- `aoai` - ต้องใช้ Azure OpenAI endpoint, key
-- `oai` - ต้องใช้ OpenAI endpoint, key
-- `hf` - ต้องใช้ Hugging Face token
-- `githubmodels` - ต้องใช้ Microsoft Foundry Models endpoint, key (GitHub Models จะยุติในปลายเดือนกรกฎาคม 2026)
+- `aoai` - ต้องใช้ endpoint และ key ของ Azure OpenAI
+- `oai` - ต้องใช้ endpoint และ key ของ OpenAI
+- `hf` - ต้องใช้โทเค็น Hugging Face
+- `githubmodels` - คำนำหน้าชื่อไฟล์แบบเดิม; ตัวอย่างที่ย้ายข้อมูลเหล่านี้ต้องใช้ endpoint และ key ของ Microsoft Foundry Models
 
 คุณสามารถกำหนดค่าโปรไวเดอร์หนึ่งตัว ไม่มีเลย หรือทั้งหมด แบบฝึกหัดที่เกี่ยวข้องจะแจ้งข้อผิดพลาดหากไม่มีข้อมูลรับรอง
 
@@ -34,52 +34,52 @@
 
 ขั้นตอนถัดไปคือการกำหนดค่า **ตัวแปรสภาพแวดล้อมท้องถิ่นของคุณ** ดังนี้:
 
-1. มองหาไฟล์ `.env.copy` ในโฟลเดอร์หลักที่ควรมีเนื้อหาเช่นนี้:
+1. ดูในโฟลเดอร์รากเพื่อหาไฟล์ `.env.copy` ซึ่งควรมีเนื้อหาดังนี้:
 
    ```bash
-   # ผู้ให้บริการ OpenAI
+   # OpenAI Provider
    OPENAI_API_KEY='<add your OpenAI API key here>'
 
-   ## Azure OpenAI ใน Microsoft Foundry
-   ## (บริการ Azure OpenAI ตอนนี้เป็นส่วนหนึ่งของ Microsoft Foundry: https://ai.azure.com)
-   AZURE_OPENAI_API_VERSION='2024-10-21' # ตั้งค่าเริ่มต้นแล้ว! (เวอร์ชัน API สเถียร GA ปัจจุบัน)
+   ## Azure OpenAI in Microsoft Foundry
+   ## (Azure OpenAI Service is now part of Microsoft Foundry: https://ai.azure.com)
+   AZURE_OPENAI_API_VERSION='2024-10-21' # Default is set! (current stable GA API version)
    AZURE_OPENAI_API_KEY='<add your Foundry resource key here>'
    AZURE_OPENAI_ENDPOINT='<add your Foundry resource endpoint here, e.g. https://<resource-name>.openai.azure.com>'
    AZURE_OPENAI_DEPLOYMENT='<add your chat completion model deployment name here, e.g. gpt-5-mini>'
    AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='<add your embeddings model deployment name here, e.g. text-embedding-3-small>'
 
-   ## โมเดล Microsoft Foundry (แค็ตตาล็อกโมเดลผู้ให้บริการหลายราย แทนที่ GitHub Models ซึ่งจะยุติให้บริการสิ้นเดือนกรกฎาคม 2026)
-   AZURE_INFERENCE_ENDPOINT='<add your Microsoft Foundry project endpoint here>'
+   ## Microsoft Foundry Models (multi-provider model catalogue)
+   AZURE_INFERENCE_ENDPOINT='<add your Microsoft Foundry resource endpoint here, e.g. https://<resource-name>.services.ai.azure.com>'
    AZURE_INFERENCE_CREDENTIAL='<add your Microsoft Foundry Models API key here>'
 
    ## Hugging Face
    HUGGING_FACE_API_KEY='<add your HuggingFace API or token here>'
    ```
 
-2. คัดลอกไฟล์นั้นเป็น `.env` โดยใช้คำสั่งด้านล่าง ไฟล์นี้ถูก _gitignore_ เพื่อเก็บความลับอย่างปลอดภัย
+2. คัดลอกไฟล์นั้นไปยัง `.env` โดยใช้คำสั่งด้านล่าง ไฟล์นี้ถูก _gitignore_ ไว้ เพื่อเก็บรักษาข้อมูลลับให้ปลอดภัย
 
    ```bash
    cp .env.copy .env
    ```
 
-3. กรอกค่าลงไป (แทนที่ช่องว่างทางขวาของ `=`) ตามที่อธิบายในส่วนถัดไป
+3. กรอกค่า (แทนที่ตัวแทนค่าทางด้านขวาของ `=`) ตามที่อธิบายไว้ในส่วนถัดไป
 
-4. (ทางเลือก) หากคุณใช้ GitHub Codespaces คุณสามารถบันทึกตัวแปรสภาพแวดล้อมเป็น _ความลับของ Codespaces_ ที่เกี่ยวข้องกับที่เก็บนี้ได้ ในกรณีนั้น คุณจะไม่ต้องตั้งค่าไฟล์ .env ท้องถิ่น แต่ควรทราบว่า ตัวเลือกนี้ใช้ได้เฉพาะถ้าคุณใช้ GitHub Codespaces เท่านั้น คุณยังต้องตั้งค่าไฟล์ .env หากคุณใช้ Docker Desktop แทน
+4. (ไม่บังคับ) หากคุณใช้ GitHub Codespaces คุณสามารถบันทึกตัวแปรสภาพแวดล้อมเป็น _Codespaces secrets_ ที่เชื่อมโยงกับ repository นี้ได้ ในกรณีนั้น คุณไม่จำเป็นต้องตั้งค่าไฟล์ .env ในเครื่อง **อย่างไรก็ตาม โปรดทราบว่าตัวเลือกนี้ใช้ได้เฉพาะเมื่อคุณใช้ GitHub Codespaces เท่านั้น** คุณยังคงต้องตั้งค่าไฟล์ .env หากใช้ Docker Desktop แทน
 
 ## เติมไฟล์ `.env`
 
 มาดูตัวแปรต่าง ๆ เพื่อเข้าใจว่าแต่ละตัวแทนอะไร:
 
-| ตัวแปร | คำอธิบาย |
+| ตัวแปร  | คำอธิบาย  |
 | :--- | :--- |
-| HUGGING_FACE_API_KEY | นี่คือตัว token การเข้าถึงผู้ใช้ที่คุณตั้งค่าในโปรไฟล์ของคุณ |
-| OPENAI_API_KEY | นี่คือคีย์อนุญาตสำหรับใช้บริการสำหรับ endpoint OpenAI ที่ไม่ใช่ Azure |
-| AZURE_OPENAI_API_KEY | นี่คือคีย์อนุญาตสำหรับใช้บริการนั้น |
-| AZURE_OPENAI_ENDPOINT | นี่คือ endpoint ที่ปรับใช้สำหรับทรัพยากร Azure OpenAI |
-| AZURE_OPENAI_DEPLOYMENT | นี่คือ endpoint การปรับใช้โมเดล _text generation_ |
-| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | นี่คือ endpoint การปรับใช้โมเดล _text embeddings_ |
-| AZURE_INFERENCE_ENDPOINT | นี่คือ endpoint สำหรับโครงการ Microsoft Foundry ของคุณ ใช้สำหรับ Microsoft Foundry Models |
-| AZURE_INFERENCE_CREDENTIAL | นี่คือ API key สำหรับโครงการ Microsoft Foundry ของคุณ |
+| HUGGING_FACE_API_KEY | นี่คือโทเค็นการเข้าถึงของผู้ใช้ที่คุณตั้งค่าไว้ในโปรไฟล์ |
+| OPENAI_API_KEY | นี่คือคีย์การอนุญาตสำหรับใช้บริการกับปลายทาง OpenAI ที่ไม่ใช่ Azure |
+| AZURE_OPENAI_API_KEY | นี่คือคีย์การอนุญาตสำหรับใช้บริการดังกล่าว |
+| AZURE_OPENAI_ENDPOINT | นี่คือปลายทางที่ปรับใช้สำหรับทรัพยากร Azure OpenAI |
+| AZURE_OPENAI_DEPLOYMENT | นี่คือปลายทางการปรับใช้โมเดล _การสร้างข้อความ_ |
+| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | นี่คือปลายทางการปรับใช้โมเดล _การฝังข้อความ_ |
+| AZURE_INFERENCE_ENDPOINT | นี่คือปลายทางพื้นฐานของทรัพยากร Microsoft Foundry ของคุณ (เช่น `https://<resource-name>.services.ai.azure.com`) ซึ่งใช้สำหรับ Microsoft Foundry Models ตัวอย่างจะต่อท้าย `/openai/v1/` เข้ากับปลายทางนี้ |
+| AZURE_INFERENCE_CREDENTIAL | นี่คือคีย์ API สำหรับโปรเจ็กต์ Microsoft Foundry ของคุณ |
 | | |
 
 หมายเหตุ: ตัวแปร Azure OpenAI สองตัวสุดท้ายเป็นตัวแทนโมเดลเริ่มต้นสำหรับการสร้างการสนทนา (text generation) และการค้นหาวกเตอร์ (embeddings) ตามลำดับ คำแนะนำในการตั้งค่าจะถูกกำหนดในแบบฝึกหัดที่เกี่ยวข้อง
@@ -130,12 +130,34 @@ AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='text-embedding-3-small'
 
 ## กำหนดค่า Microsoft Foundry Models: จาก Portal
 
-> **หมายเหตุ:** GitHub Models จะยุติในปลายเดือนกรกฎาคม 2026 Microsoft Foundry Models เป็นการทดแทนโดยตรง โดยให้ประสบการณ์การใช้งานชุดโมเดลทดลองใช้ฟรีและ Azure AI Inference SDK / OpenAI SDK เหมือนเดิม
+> **หมายเหตุ:** Microsoft Foundry Models มีแค็ตตาล็อกโมเดลจากผู้ให้บริการหลายราย การใช้งานอาจไม่ฟรีเสมอไป โปรดตรวจสอบการเรียกเก็บเงินของการสมัครใช้งาน ราคาโมเดล และโควตา ตัวอย่างหลักสูตรที่มีอยู่ใช้ OpenAI SDK มาตรฐานผ่าน endpoint `/openai/v1/` ของทรัพยากร
 
-1. ไปที่ [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) และสร้าง (หรือเปิด) โครงการ Foundry
-1. เรียกดู [model catalog](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) และปรับใช้โมเดล เช่น `gpt-5-mini`
-1. ในหน้าภาพรวมโครงการ คัดลอก **endpoint** และ **API key**
-1. ใช้ค่า endpoint สำหรับ `AZURE_INFERENCE_ENDPOINT` และค่า key สำหรับ `AZURE_INFERENCE_CREDENTIAL` ในไฟล์ `.env` ของคุณ
+1. ไปที่ [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) และสร้าง (หรือเปิด) โปรเจกต์ Foundry
+1. เรียกดู [แค็ตตาล็อกโมเดล](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) และปรับใช้โมเดล เช่น `gpt-5-mini`.
+1. ในหน้า **ภาพรวม** ของโปรเจกต์ ให้คัดลอก **endpoint** และ **คีย์ API**.
+1. ใช้ค่าคีย์สำหรับ `AZURE_INFERENCE_CREDENTIAL` และ URL พื้นฐานของทรัพยากรสำหรับ `AZURE_INFERENCE_ENDPOINT` ในไฟล์ของคุณ `.env` — เพียง `https://<resource-name>.services.ai.azure.com`โดยไม่มี `/models` หรือ `/api/projects/...` ต่อท้าย ตัวอย่างจะเติม `/openai/v1/` ต่อท้าย URL นั้นและใช้ `openai` SDK ดังนั้น endpoint เดียวกันจึงใช้ได้กับโมเดล OpenAI (เช่น `gpt-5-mini`) และโมเดลอื่นๆ ในแค็ตตาล็อก (เช่น `Llama-3.3-70B-Instruct`).
+
+### บทเรียนที่ 17: การตั้งค่าเอเจนต์แบบไม่ใช้คีย์
+
+[บทเรียน 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) ใช้ **project
+endpoint** ไม่ใช่ URL ฐานของทรัพยากรด้านบน โดยต้องใช้ Python 3.11+ (หรือ .NET 8
+SDK), การปรับใช้โมเดล และข้อมูลระบุตัวตน Entra ที่มีบทบาท **Foundry User**
+(ก่อนหน้านี้คือ **Azure AI User**) ใน
+ขอบเขตที่เหมาะสม การสร้างทรัพยากร/การปรับใช้ต้องใช้สิทธิ์เพิ่มเติม
+ทำตาม [คู่มือเริ่มต้นใช้งานทรัพยากร Foundry](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst)
+
+เรียกใช้ `az login` เลือกการสมัครใช้งานของคุณ จากนั้นคัดลอก
+[`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) ไปยัง `.env` ในไดเรกทอรีของบทเรียนนั้น:
+
+```env
+FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
+FOUNDRY_MODEL=<your-gpt-5-mini-deployment-name>
+```
+
+ติดตั้งข้อกำหนดเวอร์ชันที่กำหนดไว้ของบทเรียน แทนการเพิ่ม Agent Framework ลงใน
+สภาพแวดล้อมที่ใช้ทั่วทั้งหลักสูตร ตัวอย่างใช้ `AzureCliCredential` ใน Python และ
+`DefaultAzureCredential` ใน .NET สำหรับแอปพลิเคชันที่นำไปใช้งานจริง ให้กำหนดค่า
+ข้อมูลประจำตัวที่มีการจัดการอย่างชัดเจน ไม่จำเป็นต้องใช้คีย์ API ของโมเดลหรือข้อมูลรับรอง GitHub
 
 ## โปรไวเดอร์ออฟไลน์ / ท้องถิ่น
 

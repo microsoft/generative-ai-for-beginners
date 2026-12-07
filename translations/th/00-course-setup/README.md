@@ -20,19 +20,21 @@
 
 ![Dialog showing buttons to create a codespace](../../../translated_images/th/who-will-pay.4c0609b1c7780f44.webp)
 
-#### 2.1 เพิ่มความลับ (secret)
+#### 2.1 เพิ่มข้อมูลลับสำหรับตัวอย่าง OpenAI
 
 1. ⚙️ ไอคอนเฟือง -> Command Palette-> Codespaces : Manage user secret -> Add a new secret
 2. ตั้งชื่อ OPENAI_API_KEY, วางคีย์ของคุณ, บันทึก
 
+สำหรับ [บทเรียน 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) ให้ข้ามขั้นตอนการใช้คีย์ API นี้ ตัวอย่าง Python และ .NET ใช้การลงชื่อเข้าใช้ด้วย Microsoft Entra ID กับโปรเจกต์ Foundry ให้ทำตามการตั้งค่าการพึ่งพาและสภาพแวดล้อมของบทเรียน รวมถึง Python 3.11+ หรือ .NET 8 SDK ขึ้นไป
+
 ### 3. ขั้นตอนถัดไปคืออะไร?
 
-| ฉันต้องการ…           | ไปที่…                                                                |
+| ฉันต้องการ…          | ไปที่…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| เริ่มบทเรียนที่ 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| ทำงานออฟไลน์          | [`setup-local.md`](02-setup-local.md)                                   |
-| ตั้งค่าผู้ให้บริการ LLM| [`providers.md`](03-providers.md)                                       |
-| พบปะผู้เรียนคนอื่น     | [เข้าร่วม Discord ของเรา](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| เริ่มบทเรียนที่ 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| ทำงานแบบออฟไลน์        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| ตั้งค่าผู้ให้บริการ LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| พบปะผู้เรียนคนอื่นๆ | [เข้าร่วม Discord ของเรา](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## การแก้ไขปัญหา
 
@@ -57,33 +59,33 @@
    echo . > .env
    ```
 
-3. **แก้ไขไฟล์ `.env`**: เปิดไฟล์ `.env` ในโปรแกรมแก้ไขข้อความ (เช่น VS Code, Notepad++ หรือโปรแกรมอื่นใด) เพิ่มบรรทัดต่อไปนี้ในไฟล์โดยแทนที่ค่าตัวแปรด้วย endpoint และคีย์ของ Microsoft Foundry Models ของคุณ (ดูรายละเอียดได้ที่ [`providers.md`](03-providers.md)):
+3. **แก้ไขไฟล์ `.env`**: เปิดไฟล์ `.env` ในโปรแกรมแก้ไขข้อความ (เช่น VS Code, Notepad++ หรือโปรแกรมแก้ไขอื่น ๆ) เพิ่มบรรทัดต่อไปนี้ลงในไฟล์ โดยแทนที่ข้อความตัวแทนด้วย endpoint และ key ของ Microsoft Foundry Models ของคุณ (ดู [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) สำหรับวิธีรับข้อมูลเหล่านี้):
 
-   > **หมายเหตุ:** GitHub Models (และตัวแปร `GITHUB_TOKEN`) จะถูกเลิกใช้ในปลายเดือนกรกฎาคม 2026 กรุณาใช้ [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) แทน
+   > **หมายเหตุ:** ใช้ [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) สำหรับโมเดลที่โฮสต์ไว้ [บทเรียน 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) ใช้ Microsoft Entra ID แทนคีย์ API ของโมเดล โปรดทำตามขั้นตอนการตั้งค่าเฉพาะของบทเรียนนั้น
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
 4. **บันทึกไฟล์**: บันทึกการเปลี่ยนแปลงและปิดโปรแกรมแก้ไขข้อความ
 
-5. **ติดตั้ง `python-dotenv`**: หากยังไม่ได้ติดตั้งคุณจะต้องติดตั้งแพ็กเกจ `python-dotenv` เพื่อโหลดตัวแปรแวดล้อมจากไฟล์ `.env` เข้าสู่แอปพลิเคชัน Python ของคุณโดยใช้คำสั่ง `pip`:
+5. **ติดตั้ง `python-dotenv`**: หากยังไม่ได้ติดตั้ง คุณจะต้องติดตั้งแพ็กเกจ `python-dotenv` เพื่อโหลดตัวแปรสภาพแวดล้อมจากไฟล์ `.env` ลงในแอปพลิเคชัน Python ของคุณ คุณสามารถติดตั้งได้โดยใช้ `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **โหลดตัวแปรแวดล้อมในสคริปต์ Python ของคุณ**: ในสคริปต์ Python ให้ใช้แพ็กเกจ `python-dotenv` เพื่อโหลดตัวแปรแวดล้อมจากไฟล์ `.env`:
+6. **โหลดตัวแปรสภาพแวดล้อมในสคริปต์ Python ของคุณ**: ในสคริปต์ Python ของคุณ ให้ใช้แพ็กเกจ `python-dotenv` เพื่อโหลดตัวแปรสภาพแวดล้อมจากไฟล์ `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # โหลดตัวแปรสภาพแวดล้อมจากไฟล์ .env
+   # Load environment variables from .env file
    load_dotenv()
 
-   # เข้าถึงตัวแปร Microsoft Foundry Models
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
@@ -94,7 +96,7 @@
 
 ## วิธีรันโค้ดในเครื่องของคุณเอง
 
-ในการรันโค้ดในเครื่องของคุณ คุณจะต้องมี [ติดตั้ง Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) บางเวอร์ชัน
+หากต้องการเรียกใช้ตัวอย่าง Python ในเครื่อง [ติดตั้ง Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) และตรวจสอบข้อกำหนดของบทเรียนของคุณ บทเรียนที่ 17 ต้องใช้ Python 3.11+ และ dependencies ของบทเรียนเอง ส่วนทางเลือก .NET ต้องใช้ .NET 8 SDK หรือใหม่กว่า
 
 จากนั้นหากต้องการใช้รีโพนี้ คุณต้องโคลนมัน:
 
@@ -140,7 +142,7 @@ dependencies:
 conda install -c microsoft azure-ai-ml
 ```
 
-ไฟล์ environment ระบุ dependencies ที่จำเป็น `<environment-name>` คือชื่อสำหรับ Conda environment และ `<python-version>` คือเวอร์ชันของ Python ที่ต้องการใช้ เช่น `3` คือเวอร์ชันหลักล่าสุดของ Python
+ไฟล์สภาพแวดล้อมระบุ dependencies ที่เราต้องใช้ `<environment-name>` หมายถึงชื่อที่คุณต้องการใช้สำหรับสภาพแวดล้อม Conda ของคุณ และ `<python-version>` คือเวอร์ชันของ Python ที่คุณต้องการใช้ สำหรับบทเรียนที่ 17 ให้เลือก `3.11` หรือเวอร์ชันที่ใหม่กว่า และติดตั้งข้อกำหนดเฉพาะของบทเรียน แทนที่จะพึ่งพาสภาพแวดล้อมทั่วไปนี้เพียงอย่างเดียว
 
 เมื่อเสร็จแล้ว ให้คุณสร้าง Conda environment โดยรันคำสั่งต่อไปนี้ใน command line/terminal
 
@@ -225,7 +227,7 @@ jupyterhub
 
 เมื่อคุณส่งคำขอดึงเข้ารหัส (pull request) ระบบ CLA-bot จะตรวจสอบโดยอัตโนมัติว่าคุณต้องให้ CLA หรือไม่ และตกแต่งคำขอดึงเข้ารหัสนั้นให้เหมาะสม (เช่น แปะป้ายชื่อ แสดงความคิดเห็น) เพียงทำตามคำแนะนำที่บอทให้ คุณจะต้องทำเช่นนี้เพียงครั้งเดียวเท่านั้นสำหรับทุกที่เก็บรหัสที่ใช้ CLA ของเรา
 
-โครงการนี้ได้นำ [ข้อบังคับการปฏิบัติตนสำหรับซอฟต์แวร์โอเพนซอร์สของ Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst) มาใช้ สำหรับข้อมูลเพิ่มเติม โปรดอ่านคำถามที่พบบ่อยเกี่ยวกับข้อบังคับการปฏิบัติตน หรือ ติดต่อ [Email opencode](opencode@microsoft.com) หากมีคำถามหรือข้อคิดเห็นเพิ่มเติม
+โครงการนี้ได้นำ [หลักปฏิบัติสำหรับโอเพนซอร์สของ Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst) มาใช้ หากต้องการข้อมูลเพิ่มเติม โปรดอ่านคำถามที่พบบ่อยเกี่ยวกับหลักปฏิบัติ หรือ [ส่งอีเมลถึง opencode](mailto:opencode@microsoft.com) หากมีคำถามหรือความคิดเห็นเพิ่มเติม
 
 ## มาเริ่มกันเลย
 

@@ -6,15 +6,18 @@
 
 ## 1. ข้อกำหนดเบื้องต้น
 
-| เครื่องมือ            | เวอร์ชัน / หมายเหตุ                                                               |
+| เครื่องมือ          | เวอร์ชัน / หมายเหตุ                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
-| **Python**         | 3.10 ขึ้นไป (ดาวน์โหลดได้ที่ <https://python.org>)                                  |
-| **Git**            | เวอร์ชันล่าสุด (มากับ Xcode / Git สำหรับ Windows / ตัวจัดการแพ็กเกจใน Linux)        |
-| **VS Code**        | ทางเลือกแต่แนะนำ <https://code.visualstudio.com>                                   |
-| **Docker Desktop** | *สำหรับตัวเลือก B เท่านั้น* ติดตั้งฟรี: <https://docs.docker.com/desktop/>         |
+| **Python**         | 3.10 + (ดาวน์โหลดได้จาก <https://python.org>)                                            |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) สำหรับตัวอย่าง TypeScript ในบทเรียน 6-9 และ 11 |
+| **Git**            | เวอร์ชันล่าสุด (มาพร้อมกับ Xcode / Git for Windows / ตัวจัดการแพ็กเกจ Linux)                   |
+| **VS Code**        | ไม่บังคับแต่แนะนำ <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *เฉพาะ* สำหรับตัวเลือก B ติดตั้งฟรี: <https://docs.docker.com/desktop/>                |
 
 > 💡 **เคล็ดลับ** – ตรวจสอบเครื่องมือในเทอร์มินัล:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
+
+สำหรับตัวอย่าง TypeScript ให้ตรวจสอบ `node --version` ก่อนติดตั้ง dependencies ในไดเรกทอรีของแต่ละตัวอย่าง ให้เรียกใช้ `npm ci`, `npm run build` และ `npm start` ใช้คอมไพเลอร์ TypeScript 5 ที่มีมาให้ต่อไป: ตัวอย่างเหล่านี้ใช้ `ts-node` ซึ่งต้องใช้ Compiler API ที่ TypeScript 7 ไม่มีให้
 
 ## 2. ตัวเลือก A – Python เนทีฟ (เร็วที่สุด)
 
@@ -141,17 +144,17 @@ jupyterhub
 การรักษา API keys ให้ปลอดภัยเป็นสิ่งสำคัญเมื่อพัฒนาแอปพลิเคชันใดๆ เราแนะนำไม่ให้เก็บ API keys ไว้ในโค้ดโดยตรง การคอมมิตข้อมูลเหล่านั้นในรีโปสาธารณะอาจทำให้เกิดปัญหาด้านความปลอดภัยและค่าใช้จ่ายที่ไม่พึงประสงค์หากถูกใช้โดยผู้ไม่หวังดี
 นี่คือคำแนะนำทีละขั้นตอนเกี่ยวกับการสร้างไฟล์ `.env` สำหรับ Python และเพิ่มข้อมูลรับรอง Microsoft Foundry Models ของคุณ:
 
-> **หมายเหตุ:** GitHub Models (และตัวแปร `GITHUB_TOKEN`) จะเลิกใช้สิ้นเดือนกรกฎาคม 2026 คู่มือนี้ใช้ [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) แทน หากต้องการทำงานแบบออฟไลน์เต็มตัว ให้ดูที่ [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)
+> **Note:** คู่มือนี้ใช้ [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) [บทเรียน 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) ต้องใช้ Python 3.11+ และใช้การรับรองความถูกต้องด้วย Microsoft Entra ID แทนคีย์ API ของโมเดล โปรดทำตามขั้นตอนการตั้งค่าเฉพาะของบทเรียน หากต้องการทำงานแบบออฟไลน์ทั้งหมด โปรดดู [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)
 
-1. **ไปที่ไดเรกทอรีโปรเจกต์ของคุณ**: เปิดเทอร์มินัลหรือพรอมต์คำสั่ง แล้วไปที่โฟลเดอร์หลักของโปรเจกต์ที่คุณต้องการสร้างไฟล์ `.env`
+1. **ไปยังไดเรกทอรีโปรเจกต์ของคุณ**: เปิดเทอร์มินัลหรือพรอมต์คำสั่ง แล้วไปยังไดเรกทอรีรากของโปรเจกต์ที่คุณต้องการสร้างไฟล์ `.env`
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **สร้างไฟล์ `.env`**: ใช้แก้ไขข้อความที่คุณชื่นชอบเพื่อสร้างไฟล์ใหม่ชื่อ `.env` หากใช้คอมมานด์ไลน์ สามารถใช้ `touch` (บนระบบ Unix) หรือ `echo` (บน Windows):
+2. **สร้างไฟล์ `.env`**: ใช้โปรแกรมแก้ไขข้อความที่คุณต้องการเพื่อสร้างไฟล์ใหม่ชื่อ `.env` หากคุณใช้บรรทัดคำสั่ง คุณสามารถใช้ `touch` (บนระบบที่ใช้ Unix) หรือ `echo` (บน Windows):
 
-   ระบบ Unix:
+   ระบบที่ใช้ Unix:
 
    ```bash
    touch .env
@@ -163,31 +166,31 @@ jupyterhub
    echo . > .env
    ```
 
-3. **แก้ไขไฟล์ `.env`**: เปิดไฟล์ `.env` ในตัวแก้ไขข้อความ (เช่น VS Code, Notepad++ หรือโปรแกรมอื่น ๆ) เพิ่มบรรทัดต่อไปนี้โดยแทนที่ค่าตัวแปรด้วย endpoint โปรเจกต์ Microsoft Foundry และ API key ของคุณจริง ๆ:
+3. **แก้ไขไฟล์ `.env`**: เปิดไฟล์ `.env` ในโปรแกรมแก้ไขข้อความ (เช่น VS Code, Notepad++ หรือโปรแกรมแก้ไขอื่น ๆ) เพิ่มบรรทัดต่อไปนี้ลงในไฟล์ โดยแทนที่ข้อความตัวแทนด้วย URL ปลายทางของโปรเจกต์ Microsoft Foundry และคีย์ API ของคุณ:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **บันทึกไฟล์**: บันทึกการเปลี่ยนแปลงแล้วปิดตัวแก้ไขข้อความ
+4. **บันทึกไฟล์**: บันทึกการเปลี่ยนแปลงแล้วปิดโปรแกรมแก้ไขข้อความ
 
-5. **ติดตั้ง `python-dotenv`**: ถ้ายังไม่ได้ติดตั้ง จำเป็นต้องติดตั้งแพ็กเกจ `python-dotenv` เพื่อโหลดตัวแปรสภาพแวดล้อมจากไฟล์ `.env` เข้าในแอป Python ของคุณ โดยติดตั้งผ่าน `pip`:
+5. **ติดตั้ง `python-dotenv`**: หากยังไม่ได้ติดตั้ง คุณจะต้องติดตั้งแพ็กเกจ `python-dotenv` เพื่อโหลดตัวแปรสภาพแวดล้อมจากไฟล์ `.env` ไปยังแอปพลิเคชัน Python ของคุณ คุณสามารถติดตั้งได้โดยใช้ `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **โหลดตัวแปรสภาพแวดล้อมในสคริปต์ Python ของคุณ**: ในสคริปต์ Python ใช้แพ็กเกจ `python-dotenv` เพื่อโหลดตัวแปรจากไฟล์ `.env`:
+6. **โหลดตัวแปรสภาพแวดล้อมในสคริปต์ Python ของคุณ**: ในสคริปต์ Python ให้ใช้แพ็กเกจ `python-dotenv` เพื่อโหลดตัวแปรสภาพแวดล้อมจากไฟล์ `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # โหลดตัวแปรสภาพแวดล้อมจากไฟล์ .env
+   # Load environment variables from .env file
    load_dotenv()
 
-   # เข้าถึงตัวแปร Microsoft Foundry Models
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
@@ -196,16 +199,16 @@ jupyterhub
 
 เสร็จเรียบร้อย! คุณได้สร้างไฟล์ `.env` เพิ่มข้อมูลรับรอง Microsoft Foundry Models และโหลดเข้าสู่แอป Python ของคุณแล้ว
 
-🔐 อย่าคอมมิตไฟล์ .env—มันถูกเพิ่มไว้ใน .gitignore แล้ว
-คำแนะนำอย่างเต็มรูปแบบของผู้ให้บริการดูได้ที่ [`providers.md`](03-providers.md)
+🔐 อย่าคอมมิต .env—ไฟล์นี้อยู่ใน .gitignore อยู่แล้ว
+คำแนะนำฉบับเต็มสำหรับผู้ให้บริการอยู่ใน [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)
 
 ## 4. ต่อไปทำอะไรดี?
 
-| ฉันต้องการ…          | ไปที่…                                                                 |
+| ฉันต้องการ…          | ไปที่…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| เริ่มบทเรียนที่ 1    | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)      |
-| ตั้งค่าผู้ให้บริการ LLM | [`providers.md`](03-providers.md)                                      |
-| พบปะผู้เรียนคนอื่น  | [เข้าร่วม Discord ของเรา](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) |
+| เริ่มบทเรียน 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| ตั้งค่าผู้ให้บริการ LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| พบปะผู้เรียนคนอื่น | [เข้าร่วม Discord ของเรา](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## 5. การแก้ไขปัญหาเบื้องต้น
 

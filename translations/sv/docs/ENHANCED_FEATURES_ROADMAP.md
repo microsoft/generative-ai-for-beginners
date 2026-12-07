@@ -1,147 +1,147 @@
-# Förbättrade Funktioner och Förbättringsplan
+# Färdplan för utökade funktioner och förbättringar
 
-Detta dokument beskriver rekommenderade förbättringar och uppgraderingar för Generative AI for Beginners-kursplanen, baserat på en omfattande kodgranskning och analys av branschens bästa praxis.
+Det här dokumentet beskriver rekommenderade utökningar och förbättringar av läroplanen Generative AI for Beginners, baserat på en omfattande kodgranskning och analys av branschens bästa praxis.
 
 ## Sammanfattning
 
-Kodbasen har analyserats för säkerhet, kodkvalitet och pedagogisk effektivitet. Detta dokument ger rekommendationer för omedelbara lösningar, kortsiktiga förbättringar och framtida uppgraderingar.
+Kodbasen har analyserats med avseende på säkerhet, kodkvalitet och pedagogisk effektivitet. Det här dokumentet innehåller rekommendationer för omedelbara korrigeringar, förbättringar på kort sikt och framtida utökningar.
 
 ---
 
-## 1. Säkerhetsförbättringar (Prioritet: Kritisk)
+## 1. Säkerhetsförbättringar (prioritet: kritisk)
 
-### 1.1 Omedelbara Fixar (Slutförda)
+### 1.1 Omedelbara korrigeringar (slutförda)
 
-| Problem | Påverkade filer | Status |
+| Problem | Berörda filer | Status |
 |-------|----------------|--------|
-| Hårdkodad SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Fixad |
-| Saknad validering av miljövariabler | Flera JS/TS-filer | Fixad |
-| Osäkra funktionsanrop | `11-integrating-with-function-calling/js-githubmodels/app.js` | Fixad |
-| Filhandtagsläckor | `08-building-search-applications/scripts/` | Fixad |
-| Saknade timeout för förfrågningar | `09-building-image-applications/python/` | Fixad |
+| Hårdkodad SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Åtgärdat |
+| Validering av miljövariabler saknas | Flera JS/TS-filer | Åtgärdat |
+| Osäkra funktionsanrop | `11-integrating-with-function-calling/js-githubmodels/app.js` | Åtgärdat |
+| Filhandtag läcker | `08-building-search-applications/scripts/` | Åtgärdat |
+| Tidsgränser för begäranden saknas | `09-building-image-applications/python/` | Åtgärdat |
 
-### 1.2 Rekommenderade Ytterligare Säkerhetsfunktioner
+### 1.2 Rekommenderade ytterligare säkerhetsfunktioner
 
-1. **Exempel på Avgränsning av API-anrop**
-   - Lägg till exempel på hur man implementerar rate limiting för API-anrop
-   - Visa exponentiella backoff-mönster
+1. **Exempel på hastighetsbegränsning**
+   - Lägg till exempelkod som visar hur man implementerar hastighetsbegränsning för API-anrop
+   - Visa mönster för exponentiell backoff
 
 2. **Rotation av API-nycklar**
    - Lägg till dokumentation om bästa praxis för rotation av API-nycklar
-   - Inkludera exempel på användning av Azure Key Vault eller liknande tjänster
+   - Ta med exempel på användning av Azure Key Vault eller liknande tjänster
 
-3. **Integrering av Content Safety**
-   - Lägg till exempel med Azure Content Safety API
-   - Visa mönster för in-/utdata-moderering
+3. **Integrering av innehållssäkerhet**
+   - Lägg till exempel som använder Azure Content Safety API
+   - Visa mönster för moderering av indata och utdata
 
 ---
 
-## 2. Kodkvalitetsförbättringar
+## 2. Förbättringar av kodkvaliteten
 
 ### 2.1 Konfigurationsfiler tillagda
 
 | Fil | Syfte |
 |------|---------|
-| `.eslintrc.json` | JavaScript/TypeScript lintningsregler |
-| `.prettierrc` | Kodformateringsstandarder |
-| `pyproject.toml` | Python verktygskonfiguration (Black, Ruff, mypy) |
+| `.eslintrc.json` | Lintningsregler för JavaScript/TypeScript |
+| `.prettierrc` | Standarder för kodformatering |
+| `pyproject.toml` | Konfiguration av Python-verktyg (Black, Ruff, mypy) |
 
-### 2.2 Delade Verktyg Skapade
+### 2.2 Delade verktyg skapade
 
-Ny `shared/python/` modul med:
+Ny `shared/python/`-modul med:
 - `env_utils.py` - Hantering av miljövariabler
-- `input_validation.py` - Inmatningsvalidering och sanering
-- `api_utils.py` - Säkra API-förfrågningar
+- `input_validation.py` - Indatavalidering och sanering
+- `api_utils.py` - Säkra omslag för API-begäranden
 
-### 2.3 Rekommenderade Kodingrepp
+### 2.3 Rekommenderade kodförbättringar
 
-1. **Typanvisningar Täckning**
-   - Lägg till typanvisningar i alla Python-filer
+1. **Täckning av typannoteringar**
+   - Lägg till typannoteringar i alla Python-filer
    - Aktivera strikt TypeScript-läge i alla TS-projekt
 
 2. **Dokumentationsstandarder**
-   - Lägg till docstrings till alla Python-funktioner
-   - Lägg till JSDoc-kommentarer till alla JavaScript/TypeScript-funktioner
+   - Lägg till docstrings i alla Python-funktioner
+   - Lägg till JSDoc-kommentarer i alla JavaScript-/TypeScript-funktioner
 
 3. **Testningsramverk**
-   - Lägg till pytest-konfiguration och exempeltester _(gjort: pytest-konfiguration i `pyproject.toml`; exempeltester för delade verktyg i [`tests/`](../../../tests) körs i CI)_
+   - Lägg till pytest-konfiguration och exempeltester _(klart: pytest-konfiguration i `pyproject.toml`; exempeltester för de delade verktygen i [`tests/`](../../../tests) körs i CI)_
    - Lägg till Jest-konfiguration för JavaScript/TypeScript
 
 ---
 
-## 3. Pedagogiska Förbättringar
+## 3. Pedagogiska förbättringar
 
-### 3.1 Nya Lektionsteman
+### 3.1 Nya lektionsämnen
 
-1. **Säkerhet i AI-applikationer** (Föreslagen Lektion 22)
-   - Prompt injection-attacker och försvar
+1. **Säkerhet i AI-applikationer** (föreslagen lektion 22)
+   - Promptinjektionsattacker och försvar
    - Hantering av API-nycklar
    - Innehållsmoderering
-   - Rate limiting och missbruksprevention
+   - Hastighetsbegränsning och förebyggande av missbruk
 
-2. **Produktiondistribution** (Föreslagen Lektion 23)
+2. **Produktionsdistribution** (föreslagen lektion 23)
    - Containerisering med Docker
    - CI/CD-pipelines
    - Övervakning och loggning
    - Kostnadshantering
 
-3. **Avancerade RAG-tekniker** (Föreslagen Lektion 24)
-   - Hybrid sökning (nyckelord + semantisk)
-   - Omrankningsstrategier
+3. **Avancerade RAG-tekniker** (föreslagen lektion 24)
+   - Hybridsökning (nyckelord + semantik)
+   - Strategier för omrankning
    - Multimodal RAG
-   - Utvärderingsmetoder
+   - Utvärderingsmått
 
-### 3.2 Förbättringar av Befintliga Lektioner
+### 3.2 Förbättringar av befintliga lektioner
 
 | Lektion | Rekommenderad förbättring |
-|--------|--------------------------|
+|--------|------------------------|
 | 06 - Textgenerering | Lägg till exempel på strömmade svar |
 | 07 - Chattapplikationer | Lägg till mönster för konversationsminne |
 | 08 - Sökapplikationer | Lägg till jämförelse av vektordatabaser |
 | 09 - Bildgenerering | Lägg till exempel på bildredigering/variation |
 | 11 - Funktionsanrop | Lägg till parallella funktionsanrop |
-| 15 - RAG | Lägg till jämförelse av chunking-strategier |
-| 17 - AI-agenter | Lägg till multi-agent orkestrering |
+| 15 - RAG | Lägg till jämförelse av strategier för chunkning |
+| 17 - AI-agenter | Lägg till orkestrering av flera agenter |
 
 ---
 
-## 4. API-modernisering
+## 4. Modernisering av API:er
 
-### 4.1 Utfasade API-mönster (Migration slutförd)
+### 4.1 Föråldrade API-mönster (migreringen slutförd)
 
 Alla Python- och TypeScript-exempel för **chatt** har migrerats från Chat Completions API till **Responses API** (`client.responses.create(...)` → `response.output_text`).
 
-| Gamla Mönstret | Nya Mönstret | Status |
+| Gammalt mönster | Nytt mönster | Status |
 |-------------|-------------|--------|
-| `openai.api_type = "azure"` / `AzureOpenAI()` (chatt) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Slutförd |
-| `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Slutförd |
-| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai`-paket `client.responses.create()` → `response.output_text` | Slutförd |
-| `df.append()` (pandas) | `pd.concat()` | Slutförd |
+| `openai.api_type = "azure"` / `AzureOpenAI()` (chatt) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Slutfört |
+| `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Slutfört |
+| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai`-paketet `client.responses.create()` → `response.output_text` | Slutfört |
+| `df.append()` (pandas) | `pd.concat()` | Slutfört |
 
-> **Notera:** Microsoft Foundry Models-exempel som använder `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) kvarstår på Model Inference API, som inte stödjer Responses API. `AzureOpenAI()` behålls medvetet där det fortfarande är giltigt (inbäddningar och bildgenerering).
+> **Obs!** Betaversionen av SDK:t `azure-ai-inference` / `@azure-rest/ai-inference` (`client.complete()`) avvecklades 2026-08-26. Exempel för Microsoft Foundry Models använder nu SDK:t `openai` mot Foundry-slutpunkten `/openai/v1/`: `client.responses.create()` för OpenAI-modeller som `gpt-5-mini`, och `client.chat.completions.create()` för modeller som inte kommer från OpenAI (t.ex. Llama) samt demonstrationerna `temperature`. `AzureOpenAI()` behålls avsiktligt där det fortfarande är giltigt (embeddings och bildgenerering).
 
 ### 4.2 Nya API-funktioner att demonstrera
 
-1. **Strukturerade svar** (OpenAI)
+1. **Strukturerade utdata** (OpenAI)
    - JSON-läge
-   - Funktionsanrop med strikta schemas
+   - Funktionsanrop med strikta scheman
 
-2. **Visionfunktioner**
+2. **Visuella funktioner**
    - Bildanalys med GPT-4o (vision)
    - Multimodala promptar
 
-3. **Responses API Inbyggda Verktyg** (ersätter det äldre Assistants API)
+3. **Inbyggda verktyg i Responses API** (ersätter det äldre Assistants API)
    - Kodtolk
    - Filsökning
-   - Webb-sökning och anpassade verktyg
+   - Webbsökning och anpassade verktyg
 
 ---
 
 ## 5. Infrastrukturförbättringar
 
-### 5.1 CI/CD-förbättringar
+### 5.1 Förbättringar av CI/CD
 
-Implementerat i [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): Python linting/formatering (Ruff + Black) är **påbjuden** för den underhållna `shared/`-modulen och körs **rådgivande** för resten av kursmaterialet, plus en rådgivande ESLint-pass för JavaScript/TypeScript. Baslinjen var:
+Implementerat i [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): lintning/formatering av Python (Ruff + Black) **upprätthålls** för den underhållna verktygsmodulen `shared/` och körs **vägledande** för resten av läroplanen, plus en vägledande ESLint-genomgång för JavaScript/TypeScript. Den illustrativa grundkonfigurationen var:
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -174,7 +174,7 @@ jobs:
 
 ### 5.2 Säkerhetsskanning
 
-Implementerat i [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): CodeQL-analys för Python och JavaScript/TypeScript (vid push, pull request och veckoschema) plus beroenderevision på pull requests. Baslinjen var:
+Implementerat i [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): CodeQL-analys för Python och JavaScript/TypeScript (vid push, pull-begäran och enligt ett veckoschema) samt granskning av beroenden vid pull-begäranden. Den illustrativa grundkonfigurationen var:
 
 ```yaml
 # .github/workflows/security.yml
@@ -201,11 +201,11 @@ jobs:
 
 ---
 
-## 6. Utvecklarupplevelse-förbättringar
+## 6. Förbättringar av utvecklarupplevelsen
 
-### 6.1 DevContainer-förbättringar
+### 6.1 Förbättringar av DevContainer
 
-Implementerat i [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) och [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): containern levereras nu med Pylance, Black formatter, Ruff, ESLint, Prettier och Copilot-tillägg, aktiverar format-on-save kopplat till repo:ts Black/Prettier-konfiguration och installerar utvecklarverktyg (`ruff`, `black`, `mypy`, `pytest`) så att [code-quality workflow](../../../.github/workflows/code-quality.yml) kan reproducera lokalt. Basbilden `mcr.microsoft.com/devcontainers/universal` innehåller redan Python och Node, så inga extra funktioner krävs. Baslinjen var:
+Implementerat i [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) och [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): containern levereras nu med tilläggen Pylance, Black-formateraren, Ruff, ESLint, Prettier och Copilot, aktiverar formatering vid sparning enligt repo-konfigurationen för Black/Prettier och installerar utvecklarverktygen (`ruff`, `black`, `mypy`, `pytest`) så att [arbetsflödet för kodkvalitet](../../../.github/workflows/code-quality.yml) kan återskapas lokalt. Grundavbildningen `mcr.microsoft.com/devcontainers/universal` innehåller redan Python och Node, så inga ytterligare funktioner krävs. Den illustrativa grundkonfigurationen var:
 
 ```json
 {
@@ -239,29 +239,29 @@ Implementerat i [`.devcontainer/devcontainer.json`](../../../.devcontainer/devco
 }
 ```
 
-### 6.2 Interaktiv Lekplats
+### 6.2 Interaktiv lekplats
 
 Överväg att lägga till:
-- Jupyter-notebooks med förifyllda API-nycklar (via miljövariabler)
-- Gradio/Streamlit-demonstrationer för visuella elever
-- Interaktiva quiz för kunskapsbedömning
+- Jupyter-anteckningsböcker med förifyllda API-nycklar (via miljön)
+- Gradio-/Streamlit-demonstrationer för visuella inlärare
+- Interaktiva kunskapstest
 
 ---
 
-## 7. Flerspråkigt Stöd
+## 7. Stöd för flera språk
 
-### 7.1 Nuvarande Språktäckning
+### 7.1 Nuvarande språkstöd
 
-| Teknologi | Täckt i Lektioner | Status |
+| Teknik | Lektioner som omfattas | Status |
 |------------|-----------------|--------|
 | Python | Alla | Komplett |
 | TypeScript | 06-09, 11 | Delvis |
 | JavaScript | 06-08, 11 | Delvis |
 | .NET/C# | Vissa | Delvis |
 
-### 7.2 Rekommenderade Tillägg
+### 7.2 Rekommenderade tillägg
 
-1. **Go** - Växer inom AI/ML-verktyg
+1. **Go** - Växande inom AI/ML-verktyg
 2. **Rust** - Prestandakritiska applikationer
 3. **Java/Kotlin** - Företagsapplikationer
 
@@ -269,83 +269,83 @@ Implementerat i [`.devcontainer/devcontainer.json`](../../../.devcontainer/devco
 
 ## 8. Prestandaoptimeringar
 
-### 8.1 Optimeringar på Kodnivå
+### 8.1 Optimeringar på kodnivå
 
-1. **Async/Await-mönster**
+1. **Async/await-mönster**
    - Lägg till asynkrona exempel för batchbearbetning
-   - Visa parallella API-anrop
+   - Visa samtidiga API-anrop
 
-2. **Cachingstrategier**
-   - Lägg till exempel på cachning av embeddingar
-   - Visa mönster för responscachning
+2. **Strategier för cachning**
+   - Lägg till exempel på cachning av embeddings
+   - Visa mönster för cachning av svar
 
 3. **Tokenoptimering**
-   - Lägg till exempel på tiktoken-användning
+   - Lägg till exempel på användning av tiktoken
    - Visa tekniker för promptkomprimering
 
-### 8.2 Exempel på Kostnadsoptimering
+### 8.2 Exempel på kostnadsoptimering
 
 Lägg till exempel som visar:
-- Modellval baserat på uppgiftskomplexitet
-- Promptteknik för token-effektivitet
-- Batchbearbetning för massoperationer
+- Modellval baserat på uppgiftens komplexitet
+- Promptteknik för effektiv tokenanvändning
+- Batchbearbetning för massåtgärder
 
 ---
 
-## 9. Tillgänglighet och Internationell Användning
+## 9. Tillgänglighet och internationalisering
 
-### 9.1 Nuvarande Översättningsstatus
+### 9.1 Aktuell översättningsstatus
 
-Alla översättningar är **kompletta** och genereras automatiskt av [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), som producerar och håller 50+ språkversioner av kursplanen i synk med den engelska källan. Översatt innehåll finns under `translations/` och lokaliserade bilder under `translated_images/`; fullständig lista över tillgängliga språk publiceras i toppen av repo:ts README.
+Alla översättningar är **kompletta** och genereras automatiskt av [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), som skapar och håller över 50 språkversioner av läroplanen synkroniserade med den engelska källan. Översatt innehåll finns under `translations/` och lokaliserade bilder under `translated_images/`; den fullständiga listan över tillgängliga språk publiceras högst upp i lagringsplatsens README.
 
 | Aspekt | Status |
 |--------|--------|
-| Översättningstäckning | Komplett — 50+ språk, alla lektioner |
-| Översättningsmetod | Automatisk via [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
-| Hålls synkad med engelsk källa | Ja — regenereras automatiskt |
+| Översättningstäckning | Komplett — över 50 språk, alla lektioner |
+| Översättningsmetod | Automatiserad via [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
+| Hålls synkroniserad med den engelska källan | Ja — genereras automatiskt på nytt |
 
 ### 9.2 Tillgänglighetsförbättringar
 
-1. Lägg till alt-text till alla bilder
-2. Säkerställ att kodexempel har korrekt syntaxmarkering
+1. Lägg till alternativtext till alla bilder
+2. Se till att kodexempel har korrekt syntaxmarkering
 3. Lägg till videotranskriptioner för allt videoinnehåll
-4. Säkerställ att färgkontrast möter WCAG-riktlinjer
+4. Se till att färgkontrasten uppfyller WCAG-riktlinjerna
 
 ---
 
-## 10. Implementeringsprioritering
+## 10. Implementeringsprioritet
 
-### Fas 1: Omedelbar (Vecka 1-2)
-- [x] Fixa kritiska säkerhetsproblem
+### Fas 1: Omedelbart (vecka 1–2)
+- [x] Åtgärda kritiska säkerhetsproblem
 - [x] Lägg till konfiguration för kodkvalitet
 - [x] Skapa delade verktyg
 - [x] Dokumentera säkerhetsriktlinjer
 
-### Fas 2: Kort sikt (Vecka 3-4)
+### Fas 2: Kort sikt (vecka 3–4)
 - [x] Uppdatera föråldrade API-mönster (Chat Completions → Responses API, Python + TypeScript)
-- [ ] Lägg till typanvisningar till alla Python-filer (gjort för den underhållna `shared/`-modulen; lektionsprover hålls enkla)
-- [x] Lägg till CI/CD-workflows för kodkvalitet
-- [x] Skapa säkerhetsskannings-workflow
+- [ ] Lägg till typannoteringar i alla Python-filer (klart för den underhållna modulen `shared/`; lektionsexemplen har hållits enkla)
+- [x] Lägg till CI/CD-arbetsflöden för kodkvalitet
+- [x] Skapa arbetsflöde för säkerhetsskanning
 
-### Fas 3: Medellång sikt (Månad 2-3)
-- [ ] Lägg till ny säkerhetslektion
-- [ ] Lägg till lektion om produktiondistribution
-- [x] Förbättra DevContainer-setup
+### Fas 3: Medellång sikt (månad 2–3)
+- [ ] Lägg till en ny säkerhetslektion
+- [ ] Lägg till en lektion om produktionsdistribution
+- [x] Förbättra DevContainer-konfigurationen
 - [ ] Lägg till interaktiva demonstrationer
 
-### Fas 4: Lång sikt (Månad 4+)
-- [ ] Lägg till avancerad RAG-lektion
-- [ ] Utöka språktäckningen
-- [ ] Lägg till omfattande testsuite
-- [ ] Skapa certifieringsprogram
+### Fas 4: Lång sikt (månad 4+)
+- [ ] Lägg till en avancerad RAG-lektion
+- [ ] Utöka språkstödet
+- [ ] Lägg till en omfattande testsvit
+- [ ] Skapa ett certifieringsprogram
 
 ---
 
 ## Slutsats
 
-Denna plan ger en strukturerad metod för att förbättra Generative AI for Beginners-kursplanen. Genom att adressera säkerhetsfrågor, modernisera API:er och lägga till pedagogiskt innehåll kommer kursen bättre förbereda studenter för verklig AI-applikationsutveckling.
+Den här färdplanen ger en strukturerad metod för att förbättra läroplanen Generative AI for Beginners. Genom att hantera säkerhetsproblem, modernisera API:er och lägga till pedagogiskt innehåll förbereder kursen studenterna bättre för utveckling av AI-applikationer i verkliga miljöer.
 
-För frågor eller bidrag, vänligen öppna ett ärende i GitHub-repot.
+Om du har frågor eller vill bidra kan du öppna ett ärende i GitHub-lagringsplatsen.
 
 ---
 

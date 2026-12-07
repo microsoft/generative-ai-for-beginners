@@ -5,11 +5,12 @@
 Αυτό το αποθετήριο περιέχει ένα ολοκληρωμένο πρόγραμμα σπουδών 21 μαθημάτων που διδάσκει τα βασικά του Γεννητικού AI και την ανάπτυξη εφαρμογών. Το μάθημα έχει σχεδιαστεί για αρχάριους και καλύπτει από βασικές έννοιες μέχρι την κατασκευή εφαρμογών έτοιμων για παραγωγή.
 
 **Κύριες Τεχνολογίες:**
-- Python 3.9+ με βιβλιοθήκες: `openai`, `python-dotenv`, `tiktoken`, `azure-ai-inference`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript με Node.js και βιβλιοθήκες: `openai` (Azure OpenAI μέσω του v1 endpoint + Responses API), `@azure-rest/ai-inference` (Microsoft Foundry Models)
-- Azure OpenAI Service, OpenAI API και Microsoft Foundry Models (Το GitHub Models αποσύρεται στο τέλος Ιουλίου 2026)
+- Python 3.9+ με βιβλιοθήκες: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript με Node.js και βιβλιοθήκες: `openai` (Azure OpenAI και Microsoft Foundry Models, και τα δύο μέσω του τελικού σημείου `/openai/v1/`)
+- Το beta SDK `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) αποσύρθηκε στις 2026-08-26· μην το χρησιμοποιείτε - χρησιμοποιήστε αντί αυτού το SDK `openai` με το τελικό σημείο `/openai/v1/` του Foundry
+- Azure OpenAI Service, OpenAI API και Microsoft Foundry Models (το GitHub Models αποσύρθηκε στα τέλη Ιουλίου 2026)
 - Jupyter Notebooks για διαδραστική μάθηση
-- Dev Containers για συνεπή περιβάλλον ανάπτυξης
+- Dev Containers για συνεπές περιβάλλον ανάπτυξης
 
 **Δομή Αποθετηρίου:**
 - 21 αριθμημένοι φάκελοι μαθημάτων (00-21) που περιέχουν README, παραδείγματα κώδικα και ασκήσεις
@@ -74,16 +75,16 @@ npm install
 
 Όλα τα μαθήματα που απαιτούν πρόσβαση API χρησιμοποιούν μεταβλητές περιβάλλοντος ορισμένες στο `.env`:
 
-- `OPENAI_API_KEY` - Για το OpenAI API
-- `AZURE_OPENAI_API_KEY` - Για Azure OpenAI στο Microsoft Foundry (Το Azure OpenAI Service είναι πλέον μέρος του Microsoft Foundry: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - URL endpoint Azure OpenAI (endpoint πόρου Foundry)
-- `AZURE_OPENAI_DEPLOYMENT` - Όνομα ανάπτυξης μοντέλου συνομιλίας (προεπιλογή μαθήματος: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Όνομα ανάπτυξης μοντέλου embeddings (προεπιλογή μαθήματος: `text-embedding-3-small`)
+- `OPENAI_API_KEY` - Για το API της OpenAI
+- `AZURE_OPENAI_API_KEY` - Για το Azure OpenAI στο Microsoft Foundry (το Azure OpenAI Service αποτελεί πλέον μέρος του Microsoft Foundry: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - URL τελικού σημείου Azure OpenAI (τελικό σημείο πόρου Foundry)
+- `AZURE_OPENAI_DEPLOYMENT` - Όνομα ανάπτυξης μοντέλου ολοκλήρωσης συνομιλίας (προεπιλογή μαθήματος: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Όνομα ανάπτυξης μοντέλου ενσωματώσεων (προεπιλογή μαθήματος: `text-embedding-3-small`)
 - `AZURE_OPENAI_API_VERSION` - Έκδοση API (προεπιλογή: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Για μοντέλα Hugging Face
-- `AZURE_INFERENCE_ENDPOINT` - Endpoint Microsoft Foundry Models (κατάλογος μοντέλων πολλαπλών παρόχων)
-- `AZURE_INFERENCE_CREDENTIAL` - Κλειδί API Microsoft Foundry Models (αντικαθιστά το αποσυρόμενο `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - Μη-συλλογιστικό μοντέλο (π.χ. `Llama-3.3-70B-Instruct`) που χρησιμοποιείται στα παραδείγματα `temperature`, καθώς τα συλλογιστικά μοντέλα δεν υποστηρίζουν ελέγχους δειγματοληψίας
+- `AZURE_INFERENCE_ENDPOINT` - Βασικό URL πόρου Microsoft Foundry (π.χ. `https://<resource-name>.services.ai.azure.com`, χωρίς κατάληξη `/models`) για τον κατάλογο μοντέλων πολλαπλών παρόχων· τα δείγματα προσθέτουν το `/openai/v1/` και χρησιμοποιούν το SDK `openai`
+- `AZURE_INFERENCE_CREDENTIAL` - Κλειδί API Microsoft Foundry Models (αντικαθιστά το αποσυρμένο `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - Ένα μοντέλο χωρίς συλλογισμό (π.χ. `Llama-3.3-70B-Instruct`) που χρησιμοποιείται στα παραδείγματα `temperature`, καθώς τα μοντέλα συλλογισμού δεν υποστηρίζουν στοιχεία ελέγχου δειγματοληψίας
 
 ### Συμβάσεις Μοντέλων (σημαντικό)
 
@@ -143,11 +144,11 @@ jupyter notebook
 
 ### TypeScript
 
-- Χρήση του πακέτου `dotenv` για μεταβλητές περιβάλλοντος
-- Ρύθμιση TypeScript στο `tsconfig.json` για κάθε εφαρμογή
-- Χρήση του πακέτου `openai` για Azure OpenAI (στοχεύστε τον client στο endpoint `/openai/v1/` και καλέστε `client.responses.create`); χρήση του `@azure-rest/ai-inference` για Microsoft Foundry Models
-- Χρήση `nodemon` για ανάπτυξη με αυτόματη φόρτωση
-- Build πριν την εκτέλεση: `npm run build` και μετά `npm start`
+- Χρησιμοποιήστε το πακέτο `dotenv` για μεταβλητές περιβάλλοντος
+- Ρύθμιση παραμέτρων TypeScript στο `tsconfig.json` για κάθε εφαρμογή
+- Χρησιμοποιήστε το πακέτο `openai` τόσο για τα Azure OpenAI όσο και για τα Microsoft Foundry Models (ορίστε το endpoint του client σε `/openai/v1/`). Καλέστε το `client.responses.create` για μοντέλα OpenAI όπως το `gpt-5-mini`· χρησιμοποιήστε το `client.chat.completions.create` για μοντέλα που δεν είναι OpenAI (π.χ. Llama, Mistral) και για τα demo του `temperature`
+- Χρησιμοποιήστε το `nodemon` για ανάπτυξη με αυτόματη επαναφόρτωση
+- Κάντε build πριν από την εκτέλεση: `npm run build` και έπειτα `npm start`
 
 ### Γενικές Συμβάσεις
 
