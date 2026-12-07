@@ -1,151 +1,172 @@
-# 选择和配置大型语言模型提供商 🔑
+# 选择和配置 LLM 提供商 🔑
 
-作业 <strong>也可以</strong> 设置为通过支持的服务提供商（如 OpenAI、Azure 或 Hugging Face）访问一个或多个大型语言模型（LLM）部署。这些提供了一个我们可以通过正确凭证（API 密钥或令牌）以编程方式访问的 _托管端点_（API）。本课程讨论以下提供商：
+作业 <strong>也可以</strong> 配置为通过受支持的服务提供商（如 OpenAI、Azure 或 Hugging Face）使用一个或多个大型语言模型 (LLM) 部署。这些服务会提供一个 _托管端点_ (API) 只要有正确的凭据，我们就可以通过程序访问它 (API 密钥或令牌)。本课程将介绍以下提供商：
 
- - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) ，包含多样的模型，包括核心 GPT 系列。
- - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) ，注重企业级准备的 OpenAI 模型
- - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ，一个单一端点和 API 密钥访问来自 OpenAI、Meta、Mistral、Cohere、微软等数百种模型（替代将于 2026 年 7 月底退休的 GitHub Models）
- - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) ，用于开源模型和推理服务器
- - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) 或 [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) ，如果您更愿意完全离线在自己的设备上运行模型，无需云订阅
+ - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) 提供多种模型，包括 GPT 核心系列。
+ - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) 专注于为 OpenAI 模型提供企业级支持
+ - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) 提供来自 OpenAI、Meta、Mistral、Cohere、Microsoft 等厂商的模型，并根据端点支持情况使用 Microsoft Entra ID 或资源 API 密钥进行身份验证
+ - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) 提供开源模型和推理服务器
+ - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) 或 [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) 如果你更愿意完全离线地在自己的设备上运行模型，则无需云订阅
 
-<strong>您需要使用自己的账户进行这些练习</strong>。作业是可选的，您可以根据兴趣选择设置一个、全部或不设置任何提供商。注册的部分指导如下：
+<strong>你需要使用自己的账户完成这些练习</strong>. 作业是可选的，因此你可以根据自己的兴趣选择配置一个、全部或不配置任何提供商。以下是一些注册指南：
 
-| 注册 | 费用 | API 密钥 | 玩乐场 | 备注 |
+| 注册 | 费用 | API 密钥 | Playground | 备注 |
 |:---|:---|:---|:---|:---|
-| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [定价](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [基于项目](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [无代码，网页](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | 多模型可用 |
-| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [定价](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [SDK 快速入门](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [Studio 快速入门](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [需预先申请访问](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
-| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [定价](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [项目概览页](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) | [Foundry 玩乐场](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | 有免费层；一个端点和密钥可访问多家模型提供商 |
-| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [定价](https://huggingface.co/pricing) | [访问令牌](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chat 支持的模型有限](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
-| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | 免费（在您的设备上运行） | 不需要 | [本地 CLI/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | 完全离线，兼容 OpenAI 端点 |
+| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [定价](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [基于项目](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [无代码，网页](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | 提供多种模型 |
+| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [定价](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [SDK 快速入门](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [Studio 快速入门](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [必须提前申请访问权限](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
+| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [定价](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [项目设置](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [Foundry Playground](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | 需要 Azure 订阅；请确认模型/工具费用、试用资格和配额 |
+| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [定价](https://huggingface.co/pricing) | [访问令牌](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chat 可用模型有限](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
+| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | 免费 (在你的设备上运行) | 无需 | [本地 CLI/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | 完全离线，兼容 OpenAI 的端点 |
 | | | | | |
 
-按照以下说明配置本仓库以用于不同的提供商。需要特定提供商的作业文件名中会包含以下标签之一：
+按照以下说明 _配置_ 此代码库，以便与不同的提供商配合使用。需要特定提供商的作业会在文件名中包含以下标签之一：
 
 - `aoai` - 需要 Azure OpenAI 端点和密钥
 - `oai` - 需要 OpenAI 端点和密钥
 - `hf` - 需要 Hugging Face 令牌
-- `githubmodels` - 需要 Microsoft Foundry Models 端点和密钥（GitHub Models 将于 2026 年 7 月底退休）
+- `githubmodels` - 旧版文件名前缀；这些迁移后的示例需要 Microsoft Foundry Models 端点和密钥
 
-您可以配置一个、没有或全部提供商。未填写凭证的相关作业将在运行时出错。
+你可以配置一个、全部或不配置任何提供商。缺少凭据时，相关作业只会报错。
 
 ## 创建 `.env` 文件
 
-我们假设您已经阅读上述指导，并在相关提供商注册，获得了所需的认证凭据（API_KEY 或令牌）。对于 Azure OpenAI，我们假设您也有一个有效的 Azure OpenAI 服务（端点）部署，并已经部署了至少一个用于聊天完成的 GPT 模型。
+我们假设你已阅读上述指南、注册了相关提供商，并取得所需的身份验证凭据 (API_KEY 或令牌)。对于 Azure OpenAI，我们还假设你已部署有效的 Azure OpenAI Service (端点) 且至少部署了一个用于聊天补全的 GPT 模型。
 
-下一步是按如下方式配置您的 <strong>本地环境变量</strong>：
+下一步是配置你的 <strong>本地环境变量</strong> 如下所示：
 
-1. 在根文件夹找到一个 `.env.copy` 文件，应该包含如下内容：
+1. 在根目录中找到一个 `.env.copy` 文件，其内容应类似于以下内容：
 
    ```bash
-   # OpenAI 提供者
+   # OpenAI Provider
    OPENAI_API_KEY='<add your OpenAI API key here>'
 
-   ## Microsoft Foundry 中的 Azure OpenAI
-   ## （Azure OpenAI 服务现为 Microsoft Foundry 的一部分：https://ai.azure.com）
-   AZURE_OPENAI_API_VERSION='2024-10-21' # 默认已设置！（当前稳定 GA API 版本）
+   ## Azure OpenAI in Microsoft Foundry
+   ## (Azure OpenAI Service is now part of Microsoft Foundry: https://ai.azure.com)
+   AZURE_OPENAI_API_VERSION='2024-10-21' # Default is set! (current stable GA API version)
    AZURE_OPENAI_API_KEY='<add your Foundry resource key here>'
    AZURE_OPENAI_ENDPOINT='<add your Foundry resource endpoint here, e.g. https://<resource-name>.openai.azure.com>'
    AZURE_OPENAI_DEPLOYMENT='<add your chat completion model deployment name here, e.g. gpt-5-mini>'
    AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='<add your embeddings model deployment name here, e.g. text-embedding-3-small>'
 
-   ## Microsoft Foundry 模型（多提供者模型目录，取代 GitHub 模型，后者将于2026年7月底退役）
-   AZURE_INFERENCE_ENDPOINT='<add your Microsoft Foundry project endpoint here>'
+   ## Microsoft Foundry Models (multi-provider model catalogue)
+   AZURE_INFERENCE_ENDPOINT='<add your Microsoft Foundry resource endpoint here, e.g. https://<resource-name>.services.ai.azure.com>'
    AZURE_INFERENCE_CREDENTIAL='<add your Microsoft Foundry Models API key here>'
 
    ## Hugging Face
    HUGGING_FACE_API_KEY='<add your HuggingFace API or token here>'
    ```
 
-2. 使用下面命令复制该文件为 `.env`。此文件列入 `.gitignore`，以保证密钥安全。
+2. 使用下面的命令将该文件复制到 `.env` 。此文件已加入 _gitignore_, 以保护机密信息。
 
    ```bash
    cp .env.copy .env
    ```
 
-3. 按下一节说明，填写等号右侧的值（替换占位符）。
+3. 填写各项值 (替换右侧的占位符 `=`) 具体说明见下一节。
 
-4. （可选）如果您使用 GitHub Codespaces，可以选择将环境变量保存为与此仓库相关联的 _Codespaces 秘钥_。这样您就无需设置本地 `.env` 文件。**但是请注意，此选项仅在使用 GitHub Codespaces 情境下有效。** 如果您使用 Docker Desktop，仍需设置 `.env` 文件。
+4. (选项) 如果使用 GitHub Codespaces，可以选择将环境变量保存为与此代码库关联的 _Codespaces 机密_ 。这样就无需设置本地 .env 文件。 **不过请注意，此选项仅适用于 GitHub Codespaces.** 如果改用 Docker Desktop，仍然需要设置 .env 文件。
 
 ## 填写 `.env` 文件
 
-我们简要查看一下变量名，以了解它们分别代表什么：
+下面快速了解一下这些变量名代表什么：
 
-| 变量名  | 描述  |
+| 变量  | 说明  |
 | :--- | :--- |
-| HUGGING_FACE_API_KEY | 这是您在个人资料中设置的用户访问令牌 |
-| OPENAI_API_KEY | 用于非 Azure OpenAI 端点的授权密钥 |
-| AZURE_OPENAI_API_KEY | 用于该服务的授权密钥 |
-| AZURE_OPENAI_ENDPOINT | Azure OpenAI 资源的已部署端点 |
-| AZURE_OPENAI_DEPLOYMENT | _文本生成_ 模型的部署端点 |
-| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | _文本嵌入_ 模型的部署端点 |
-| AZURE_INFERENCE_ENDPOINT | 您的 Microsoft Foundry 项目的端点，用于 Microsoft Foundry Models |
-| AZURE_INFERENCE_CREDENTIAL | 您的 Microsoft Foundry 项目的 API 密钥 |
+| HUGGING_FACE_API_KEY | 这是你在个人资料中设置的用户访问令牌 |
+| OPENAI_API_KEY | 这是用于非 Azure OpenAI 端点的服务授权密钥 |
+| AZURE_OPENAI_API_KEY | 这是使用该服务的授权密钥 |
+| AZURE_OPENAI_ENDPOINT | 这是 Azure OpenAI 资源的已部署端点 |
+| AZURE_OPENAI_DEPLOYMENT | 这是 _文本生成_ 模型部署端点 |
+| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | 这是 _文本嵌入_ 模型部署端点 |
+| AZURE_INFERENCE_ENDPOINT | 这是 Microsoft Foundry 资源的基本端点 (例如 `https://<resource-name>.services.ai.azure.com`)，用于 Microsoft Foundry Models。示例会在其后附加 `/openai/v1/` 到此端点 |
+| AZURE_INFERENCE_CREDENTIAL | 这是 Microsoft Foundry 项目的 API 密钥 |
 | | |
 
-注意：最后两个 Azure OpenAI 变量分别对应默认的聊天完成（文本生成）模型和向量搜索（嵌入）模型。设置方法将在相关作业中说明。
+注意：最后两个 Azure OpenAI 变量分别对应聊天补全的默认模型 (文本生成) 以及向量搜索的 (嵌入) 。相关作业中会介绍如何设置它们。
 
 ## 配置 Azure OpenAI：通过门户
 
-> **注意：** Azure OpenAI 服务现在已整合到 [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)。资源和部署仍在 Azure 门户显示，但日常模型管理（部署、玩乐场、监控）现改在 Foundry 门户，而不再使用旧的独立“Azure OpenAI Studio”。
+> **注意:** Azure OpenAI Service 现已成为 [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)的一部分。资源和部署仍会显示在 Azure Portal 中，但日常模型管理 (部署、Playground 和监控) 现在是在 Foundry 门户中进行，而不是在旧版独立的“Azure OpenAI Studio”中。
 
-Azure OpenAI 的端点和密钥值可以在 [Azure 门户](https://portal.azure.com?WT.mc_id=academic-105485-koreyst) 找到，因此我们从那里开始。
+Azure OpenAI 端点和密钥值可在 [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst) 中找到，我们从这里开始。
 
-1. 访问 [Azure 门户](https://portal.azure.com?WT.mc_id=academic-105485-koreyst)
-1. 点击侧边栏（左侧菜单）中的 <strong>密钥和端点</strong> 选项。
-1. 点击 <strong>显示密钥</strong> — 您应能看到以下内容：密钥 1、密钥 2 和端点。
-1. 使用密钥 1 的内容作为 AZURE_OPENAI_API_KEY
-1. 使用端点内容作为 AZURE_OPENAI_ENDPOINT
+1. 前往 [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst)
+1. 点击侧边栏中的 **Keys and Endpoint** 选项 (（左侧菜单）).
+1. 点击 **Show Keys** ——你应该会看到以下内容：KEY 1、KEY 2 和 Endpoint。
+1. 将 KEY 1 的值用于 AZURE_OPENAI_API_KEY
+1. 将 Endpoint 的值用于 AZURE_OPENAI_ENDPOINT
 
-接下来，我们需要针对已部署的具体模型获取端点。
+接下来，我们需要已部署的特定模型的端点。
 
-1. 点击 Azure OpenAI 资源侧边栏（左菜单）中的 <strong>模型部署</strong> 选项。
-1. 在目标页面中，点击 **前往 Microsoft Foundry 门户**（或 <strong>管理部署</strong>，视资源类型而定）
+1. 点击 Azure OpenAI 资源左侧菜单中的 **Model deployments** 选项 (（侧边栏菜单）) 。
+1. 在目标页面中，点击 **Go to Microsoft Foundry portal** (或 **Manage Deployments**, ，具体取决于你的资源类型)
 
-此操作将带您进入 Microsoft Foundry 门户，下面会描述如何找到其它值。
+这会带你进入 Microsoft Foundry 门户，下面将介绍如何在那里找到其他值。
 
 ## 配置 Azure OpenAI：通过 Microsoft Foundry 门户
 
-1. 按上述说明从您的资源进入 [Microsoft Foundry 门户](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)。
-1. 点击 <strong>部署</strong> 选项卡（侧栏，左侧）查看当前已部署模型。
-1. 如果还未部署所需模型，可通过 <strong>部署模型</strong> 从 [模型目录](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) 中部署它。
-1. 您需要一个 _文本生成_ 模型 — 推荐：**gpt-5-mini**
-1. 您需要一个 _文本嵌入_ 模型 — 推荐：**text-embedding-3-small**
+1. 按照上述说明，从你的资源页面前往 [Microsoft Foundry 门户](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) **，** 。
+1. 点击侧边栏左侧的 **Deployments** 选项卡 (，) 查看当前已部署的模型。
+1. 如果尚未部署所需模型，请使用 **Deploy model** 从 [模型目录](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+1. 中部署。 _文本生成_ 模型——我们推荐： **gpt-5-mini**
+1. 你还需要一个 _文本嵌入_ 模型——我们推荐 **text-embedding-3-small**
 
-现在更新环境变量以反映所用的 _部署名称_。通常该名称与模型名称相同，除非您显式修改过。举例如下：
+现在更新环境变量，使其反映所用的 _部署名称_ 。通常部署名称与模型名称相同，除非你主动修改过。因此，举例来说，你可能会看到：
 
 ```bash
 AZURE_OPENAI_DEPLOYMENT='gpt-5-mini'
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='text-embedding-3-small'
 ```
 
-**编辑完毕后别忘了保存 .env 文件**。现在您可以关闭文件，返回执行笔记本的说明。
+**完成后别忘了保存 .env 文件**. 现在可以退出该文件，返回运行笔记本的说明。
 
 ## 配置 OpenAI：通过个人资料
 
-您的 OpenAI API 密钥可以在您的 [OpenAI 账号](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) 中找到。如果没有账号，可以注册后创建 API 密钥。获取密钥后，将其填入 `.env` 文件中的 `OPENAI_API_KEY` 变量。
+你可以在自己的 [OpenAI 账户](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst)中找到 OpenAI API 密钥。如果还没有账户，可以注册并创建 API 密钥。获取密钥后，你可以用它填写 `OPENAI_API_KEY` 变量（位于 `.env` 文件中）。
 
 ## 配置 Hugging Face：通过个人资料
 
-您的 Hugging Face 令牌可在个人资料中的 [访问令牌](https://huggingface.co/settings/tokens?WT.mc_id=academic-105485-koreyst) 处找到。请勿公开分享或发布。建议为此项目创建新的令牌，并将其复制到 `.env` 文件的 `HUGGING_FACE_API_KEY` 变量中。_注：_ 这实际上不是 API 密钥，但用于身份验证，因此我们保持该命名方便统一。
+你可以在个人资料中的 [Access Tokens](https://huggingface.co/settings/tokens?WT.mc_id=academic-105485-koreyst)下找到 Hugging Face 令牌。不要公开发布或分享此令牌。请为本项目创建一个新令牌，并将其复制到 `.env` 文件中的 `HUGGING_FACE_API_KEY` 变量。 _注意:_ 严格来说，这并不是 API 密钥，而是用于身份验证；为保持一致，我们沿用这一命名约定。
 
 ## 配置 Microsoft Foundry Models：通过门户
 
-> **注意：** GitHub Models 将于 2026 年 7 月底退休。Microsoft Foundry Models 是其直接替代方案，提供相同的免费试用模型目录和 Azure AI 推理 SDK / OpenAI SDK 体验。
+> **注意:** Microsoft Foundry Models 提供多提供商模型目录。使用服务不一定免费：请查看订阅计费、模型定价和配额。课程中现有的示例通过资源的 `/openai/v1/` 端点使用标准 OpenAI SDK。
 
-1. 访问 [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) 并创建（或打开）一个 Foundry 项目。
-1. 浏览 [模型目录](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) 并部署一个模型，例如 `gpt-5-mini`。
-1. 在项目的 <strong>概览</strong> 页面，复制 <strong>端点</strong> 和 **API 密钥**。
-1. 在 `.env` 文件中，分别将端点填入 `AZURE_INFERENCE_ENDPOINT`，将密钥填入 `AZURE_INFERENCE_CREDENTIAL`。
+1. 前往 [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) 并创建 (或打开) 一个 Foundry 项目。
+1. 浏览 [模型目录](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) 并部署一个模型，例如 `gpt-5-mini`.
+1. 在项目的 **Overview** 页面中，复制 <strong>端点</strong> 和 **API 密钥**.
+1. 将密钥值用于 `AZURE_INFERENCE_CREDENTIAL` 将资源的基本 URL 用于 `AZURE_INFERENCE_ENDPOINT` （在你的 `.env` 文件中）——只需使用 `https://<resource-name>.services.ai.azure.com`，不要添加任何 `/models` 或 `/api/projects/...` 后缀。示例会在其后附加 `/openai/v1/` ，并使用 `openai` SDK，因此同一端点既适用于 OpenAI 模型 (（例如 `gpt-5-mini`) ），也适用于目录中的其他模型 (（例如 `Llama-3.3-70B-Instruct`).
+
+### 第 17 课：无密钥代理设置
+
+[第 17 课](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) 使用的是 **项目
+端点**, ，而不是上文提到的资源基本 URL。它需要 Python 3.11+ (或 .NET 8
+SDK)、模型部署，以及具有 **Foundry User** 角色的 Entra 身份
+(（以前称为 **Azure AI User**) ），且范围需设置在
+相应位置。创建资源/和部署还需要额外权限。
+请按照 [Foundry 资源快速入门](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst).
+
+操作 `az login`，选择你的订阅，然后复制第 17 课的
+[`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) 到 `.env` 该课程目录中的对应位置：
+
+```env
+FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
+FOUNDRY_MODEL=<your-gpt-5-mini-deployment-name>
+```
+
+请安装本课程固定版本的依赖项，而不要将 Agent Framework 添加到
+整个课程共用的环境中。示例使用 Python 中的 `AzureCliCredential` 和 .NET 中的
+`DefaultAzureCredential` 。部署应用程序时，请显式配置托管
+身份。无需模型 API 密钥或 GitHub 凭据。
 
 ## 离线 / 本地提供商
 
-如果您完全不想使用云订阅，可以直接在自己的设备上运行兼容的开源模型：
+如果你完全不想使用云订阅，也可以直接在自己的设备上运行兼容的开放模型：
 
-- **[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)** - 微软的设备端运行时。它自动选择最佳执行提供商（NPU、GPU 或 CPU），并暴露一个兼容 OpenAI 的端点，因此您可以用本课程的大部分示例代码，并做最小改动即可。详情请参见 [Foundry Local 文档](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst)，或使用命令 `winget install Microsoft.FoundryLocal`（Windows） / `brew install microsoft/foundrylocal/foundrylocal`（macOS）安装。
-- **[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst)** - 一款流行的本地运行开源模型的替代方案，支持 Llama、Phi、Mistral 和 Gemma 等模型。
+- **[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)** ——Microsoft 的设备端运行时。它会自动选择最佳执行提供程序 (（NPU、GPU 或 CPU）) 并提供兼容 OpenAI 的端点，因此只需稍作修改，就能在本课程的大多数示例代码中重复使用。请参阅 [Foundry Local 文档](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) 开始使用，或通过以下方式安装 `winget install Microsoft.FoundryLocal` (Windows) / `brew install microsoft/foundrylocal/foundrylocal` (macOS).
+- **[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst)** ——一种广受欢迎的替代方案，可在本地运行 Llama、Phi、Mistral 和 Gemma 等开放模型。
 
-
-有关使用这两种选项的实操示例，请参见[第19课：使用SLM构建](../19-slm/README.md?WT.mc_id=academic-105485-koreyst)。
+请参阅 [第 19 课：使用 SLM 构建](../19-slm/README.md?WT.mc_id=academic-105485-koreyst) 了解使用这两种方案的实践示例。
 
 ---
 

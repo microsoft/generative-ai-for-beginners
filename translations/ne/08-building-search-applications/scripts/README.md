@@ -38,16 +38,16 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. तलका मोडेलहरू तैनाथ गर्नुहोस्:
-   - `text-embedding-ada-002` संस्करण `2` वा माथि, नाम गरिएको `text-embedding-ada-002`
-   - `gpt-5-mini` नाम गरिएको `gpt-5-mini`
+   - `text-embedding-3-small` संस्करण `1`, जसलाई नाम दिइएको छ `text-embedding-3-small`
+   - `gpt-5-mini` जसलाई नाम दिइएको छ `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \

@@ -4,26 +4,32 @@
 
 このレッスンでは以下を取り上げます： 
 
-- 主なMetaファミリーモデル2種の探求 - Llama 3.1とLlama 3.2 
-- 各モデルのユースケースとシナリオの理解 
-- 各モデルのユニークな特徴を示すコードサンプル 
+- Metaファミリーの2つの主要モデル、Llama 3.1とLlama 3.2、およびコードサンプルで使用されている現在利用可能な代替モデル（Llama 3.3とLlama 4）について探る
+- 各モデルのユースケースとシナリオを理解する
+- 各モデルの独自の機能を示すコードサンプル 
 
 
 ## Metaファミリーモデルについて 
 
-このレッスンでは、Metaファミリーまたは「Llama Herd」から2つのモデル、Llama 3.1とLlama 3.2を探ります。
+このレッスンでは、Metaファミリー、つまり「Llama Herd」の2つのモデル、Llama 3.1とLlama 3.2を見ていきます。実行可能なコード例では、現在 Microsoft Foundry Models カタログで代替モデルとして利用できる Llama 3.3 と Llama 4 を使用します。
 
 これらのモデルは様々なバリエーションがあり、[Microsoft Foundry Modelsカタログ](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst)で入手可能です。
 
-> **注意:** GitHub Modelsは2026年7月末にサービス終了予定です。[Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst)を使ったAIモデルのプロトタイプ作成についての詳細はこちらをご覧ください。
+> **注:** GitHub Models は 2026 年 7 月末に提供を終了しました。AI モデルを使ってプロトタイプを作成するために [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) を使用する方法について、詳しくはこちらをご覧ください。
 
-モデルのバリエーション: 
-- Llama 3.1 - 70B Instruct 
-- Llama 3.1 - 405B Instruct 
-- Llama 3.2 - 11B Vision Instruct 
-- Llama 3.2 - 90B Vision Instruct 
+> **注:** このレッスンが当初対象として書かれた特定のモデル バージョン（Llama 3.1 70B/405B Instruct、Llama 3.2 11B/90B Vision Instruct）は、Microsoft Foundry Models カタログからすでに廃止されています。以下のコード例では、Microsoft Foundry Models カタログで現在利用可能な代替モデルとして `Llama-3.3-70B-Instruct` と `Llama-4-Scout-17B-16E-Instruct` を使用しているため、現在も実行できます。
 
-*注意: Llama 3もMicrosoft Foundry Modelsで利用可能ですが、このレッスンでは扱いません*
+モデルのバリアント（このレッスンで当初取り上げられていたもの）: 
+- Llama 3.1 - 70B Instruct（提供終了） 
+- Llama 3.1 - 405B Instruct（提供終了） 
+- Llama 3.2 - 11B Vision Instruct（提供終了） 
+- Llama 3.2 - 90B Vision Instruct（提供終了） 
+
+コード例で現在使用できる代替手段: 
+- Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
+- Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
+
+*注: 上記で説明した Llama 3 のバリアントは、歴史的な背景を示すために掲載しており、Microsoft Foundry Models ではご利用いただけなくなっています。*
 
 ## Llama 3.1 
 
@@ -59,18 +65,20 @@ Llama 3.1は関数やツール呼び出しをより効果的に行うように�
 
 ```python 
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# これらはMicrosoft Foundryプロジェクトの「概要」ページから取得します
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Meta-Llama-3.1-405B-Instruct"
+# Meta-Llama-3.1-405B-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-3.3-70B-Instruct, a currently available alternative, instead
+model_name = "Llama-3.3-70B-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
 
@@ -86,12 +94,12 @@ You are a helpful assistant<|eot_id|>
 """
 
 messages = [
-    SystemMessage(content=tool_prompt),
-    UserMessage(content="What is the weather in Stockholm?"),
+    {"role": "system", "content": tool_prompt},
+    {"role": "user", "content": "What is the weather in Stockholm?"},
 
 ]
 
-response = client.complete(messages=messages, model=model_name)
+response = client.chat.completions.create(messages=messages, model=model_name)
 
 print(response.choices[0].message.content)
 ```
@@ -104,50 +112,53 @@ Llama 3.1はLLMながらマルチモーダリティの欠如という制限が�
 - 小から中サイズのバリエーション (11Bと90B) - 柔軟な展開オプションを提供 
 - テキストのみバリエーション (1Bと3B) - エッジ/モバイルデバイスでの展開が可能で低遅延提供 
 
-マルチモーダル対応はオープンソースモデルの世界で大きな進歩を示しています。以下のコード例は画像とテキストの両方のプロンプトを取り、Llama 3.2 90Bから画像の分析結果を得るものです。 
+マルチモーダルのサポートは、オープンソースモデルの世界における大きな一歩です。以下のコード例では、画像とテキストプロンプトの両方を使用して画像を分析します。Llama 3.2 90B Vision Instruct は廃止されたため、この例では現在利用可能なネイティブマルチモーダルの代替モデルである `Llama-4-Scout-17B-16E-Instruct` を使用しています。 
 
 
-### Llama 3.2によるマルチモーダルサポート
+### マルチモーダル対応（Llama 3.2 の概念；例では `Llama-4-Scout-17B-16E-Instruct` を使用）
 
 ```python 
+import base64
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import (
-    SystemMessage,
-    UserMessage,
-    TextContentItem,
-    ImageContentItem,
-    ImageUrl,
-    ImageDetailLevel,
-)
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# これらはあなたのMicrosoft Foundryプロジェクトの「概要」ページから取得してください
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Llama-3.2-90B-Vision-Instruct"
+# Llama-3.2-90B-Vision-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-4-Scout-17B-16E-Instruct, a currently available natively multimodal alternative, instead
+model_name = "Llama-4-Scout-17B-16E-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
-response = client.complete(
+# Images are sent as a base64-encoded data URL inside the user message
+with open("sample.jpg", "rb") as image_file:
+    image_data = base64.b64encode(image_file.read()).decode("utf-8")
+
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(
-            content="You are a helpful assistant that describes images in details."
-        ),
-        UserMessage(
-            content=[
-                TextContentItem(text="What's in this image?"),
-                ImageContentItem(
-                    image_url=ImageUrl.load(
-                        image_file="sample.jpg",
-                        image_format="jpg",
-                        detail=ImageDetailLevel.LOW)
-                ),
+        {
+            "role": "system",
+            "content": "You are a helpful assistant that describes images in detail.",
+        },
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "What's in this image?"},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{image_data}",
+                        "detail": "low",
+                    },
+                },
             ],
-        ),
+        },
     ],
     model=model_name,
 )
