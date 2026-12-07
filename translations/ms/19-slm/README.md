@@ -1,193 +1,194 @@
 # Pengenalan kepada Model Bahasa Kecil untuk AI Generatif bagi Pemula
-AI generatif adalah bidang kecerdasan buatan yang menarik yang menumpukan pada penciptaan sistem yang mampu menghasilkan kandungan baru. Kandungan ini boleh merangkumi teks dan imej hingga muzik dan bahkan persekitaran maya sepenuhnya. Salah satu aplikasi AI generatif yang paling menarik adalah dalam domain model bahasa.
+AI generatif ialah bidang kecerdasan buatan yang menarik dan berfokus pada penciptaan sistem yang mampu menjana kandungan baharu. Kandungan ini boleh merangkumi teks dan imej hinggalah muzik malah seluruh persekitaran maya. Salah satu aplikasi AI generatif yang paling mengujakan ialah dalam bidang model bahasa.
 
 ## Apakah Model Bahasa Kecil?
 
-Model Bahasa Kecil (SLM) mewakili varian yang diperkecil dari model bahasa besar (LLM), memanfaatkan banyak prinsip seni bina dan teknik LLM, sementara menunjukkan jejak pengkomputeran yang jauh lebih rendah. 
+Model Bahasa Kecil (SLM) ialah varian berskala kecil bagi model bahasa besar (LLM), yang memanfaatkan banyak prinsip seni bina dan teknik LLM, tetapi menggunakan sumber pengkomputeran yang jauh lebih sedikit. 
 
-SLM adalah subset model bahasa yang direka untuk menghasilkan teks seperti manusia. Berbeza dengan rakan besar mereka, seperti GPT-4, SLM lebih padat dan cekap, menjadikannya sesuai untuk aplikasi di mana sumber pengkomputeran adalah terhad. Walaupun saiznya lebih kecil, mereka masih boleh menjalankan pelbagai tugas. Biasanya, SLM dibina dengan memampatkan atau mengekstrak LLM, bertujuan untuk mengekalkan sebahagian besar fungsi dan kebolehan linguistik model asal. Pengurangan saiz model ini mengurangkan kerumitan keseluruhan, menjadikan SLM lebih cekap dari segi penggunaan memori dan keperluan pengkomputeran. Walaupun dengan pengoptimuman ini, SLM masih boleh melaksanakan pelbagai tugas pemprosesan bahasa semulajadi (NLP):
+SLM ialah subset model bahasa yang direka untuk menjana teks yang menyerupai tulisan manusia. Tidak seperti model yang lebih besar, seperti GPT-4, SLM lebih padat dan cekap, menjadikannya sesuai untuk aplikasi yang sumber pengkomputerannya terhad. Walaupun saiznya lebih kecil, model ini masih boleh melaksanakan pelbagai tugas. Biasanya, SLM dibina dengan memampatkan atau menyuling LLM, dengan tujuan mengekalkan sebahagian besar fungsi dan keupayaan linguistik model asal. Pengurangan saiz model ini menurunkan kerumitan keseluruhan, menjadikan SLM lebih cekap dari segi penggunaan memori dan keperluan pengkomputeran. Walaupun telah dioptimumkan sedemikian, SLM masih boleh melaksanakan pelbagai tugas pemprosesan bahasa semula jadi (NLP):
 
-- Penjanaan Teks: Mencipta ayat atau perenggan yang koheren dan berkaitan konteks.
-- Lengkap Teks: Meramalkan dan melengkapkan ayat berdasarkan arahan yang diberikan.
-- Terjemahan: Menukar teks dari satu bahasa ke bahasa lain.
-- Ringkasan: Memadatkan teks panjang menjadi ringkasan yang lebih pendek dan mudah dikaji.
+- Penjanaan Teks: Mencipta ayat atau perenggan yang koheren dan relevan dari segi konteks.
+- Pelengkapan Teks: Meramalkan dan melengkapkan ayat berdasarkan gesaan yang diberikan.
+- Penterjemahan: Menukar teks daripada satu bahasa kepada bahasa yang lain.
+- Peringkasan: Memadatkan teks yang panjang menjadi ringkasan yang lebih pendek dan mudah difahami.
 
-Walaupun dengan beberapa pertukaran dalam prestasi atau kedalaman pemahaman berbanding dengan rakan besar mereka. 
+Walaupun begitu, terdapat beberapa kompromi dari segi prestasi atau kedalaman pemahaman berbanding model yang lebih besar. 
 
-## Bagaimana Model Bahasa Kecil Berfungsi?
-SLM dilatih menggunakan sejumlah besar data teks. Semasa latihan, mereka mempelajari corak dan struktur bahasa, membolehkan mereka menghasilkan teks yang betul dari segi tatabahasa dan sesuai konteks. Proses latihan melibatkan:
+## Bagaimanakah Model Bahasa Kecil Berfungsi?
+SLM dilatih menggunakan sejumlah besar data teks. Semasa latihan, model ini mempelajari corak dan struktur bahasa, lalu membolehkannya menjana teks yang betul dari segi tatabahasa dan sesuai dari segi konteks. Proses latihan merangkumi:
 
-- Pengumpulan Data: Mengumpul dataset besar teks dari pelbagai sumber.
-- Pra-pemprosesan: Membersih dan menyusun data agar sesuai untuk latihan.
-- Latihan: Menggunakan algoritma pembelajaran mesin untuk mengajar model bagaimana memahami dan menghasilkan teks.
-- Penalaan Halus: Melaraskan model untuk meningkatkan prestasi dalam tugas-tugas khusus.
+- Pengumpulan Data: Mengumpulkan set data teks yang besar daripada pelbagai sumber.
+- Prapemprosesan: Membersihkan dan menyusun data supaya sesuai untuk latihan.
+- Latihan: Menggunakan algoritma pembelajaran mesin untuk mengajar model memahami dan menjana teks.
+- Penalaan Halus: Melaraskan model untuk meningkatkan prestasinya bagi tugas tertentu.
 
-Pembangunan SLM sejajar dengan keperluan yang semakin meningkat untuk model yang boleh digunakan dalam persekitaran yang menghadkan sumber, seperti peranti mudah alih atau platform pengkomputeran edge, di mana LLM skala penuh mungkin tidak praktikal kerana permintaan sumber yang tinggi. Dengan menumpukan pada kecekapan, SLM mengimbangi prestasi dengan aksesibiliti, membolehkan aplikasi lebih luas di pelbagai domain.
+Pembangunan SLM sejajar dengan keperluan yang semakin meningkat terhadap model yang boleh digunakan dalam persekitaran dengan sumber terhad, seperti peranti mudah alih atau platform pengkomputeran pinggir, yang mungkin tidak praktikal untuk menggunakan LLM berskala penuh kerana keperluan sumbernya yang tinggi. Dengan mengutamakan kecekapan, SLM mengimbangi prestasi dengan kebolehcapaian, sekali gus membolehkan penggunaan yang lebih meluas merentas pelbagai domain.
 
-![slm](../../../translated_images/ms/slm.4058842744d0444a.webp)
+![slm](../../../translated_images/ms/slm.4058842744d0444a.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Objektif Pembelajaran
 
-Dalam pelajaran ini, kami berharap memperkenalkan pengetahuan tentang SLM dan menggabungkannya dengan Microsoft Phi-3 untuk mempelajari pelbagai senario dalam kandungan teks, visi dan MoE.
+Dalam pelajaran ini, kami berharap dapat memperkenalkan pengetahuan tentang SLM dan menggabungkannya dengan Microsoft Phi-3 untuk mempelajari pelbagai senario dalam kandungan teks, visi dan MoE.
 
-Pada akhir pelajaran ini, anda sepatutnya boleh menjawab soalan berikut:
+Pada akhir pelajaran ini, anda seharusnya dapat menjawab soalan-soalan berikut:
 
-- Apakah SLM?
-- Apakah perbezaan antara SLM dan LLM?
+- Apakah itu SLM?
+- Apakah perbezaan antara SLM dengan LLM?
 - Apakah Keluarga Microsoft Phi-3/3.5?
-- Bagaimana menjalankan inferens dengan Keluarga Microsoft Phi-3/3.5?
+- Bagaimanakah cara menjalankan inferens dengan Keluarga Microsoft Phi-3/3.5?
 
-Sedia? Mari kita mulakan.
+Bersedia? Mari kita mulakan.
 
-## Perbezaan antara Model Bahasa Besar (LLM) dan Model Bahasa Kecil (SLM)
+## Perbezaan antara Model Bahasa Besar (LLM) dengan Model Bahasa Kecil (SLM)
 
-Kedua-dua LLM dan SLM dibina berdasarkan prinsip asas pembelajaran mesin probabilistik, mengikuti pendekatan yang serupa dalam reka bentuk seni bina, metodologi latihan, proses penjanaan data, dan teknik penilaian model. Namun, beberapa faktor utama membezakan kedua jenis model ini.
+Kedua-dua LLM dan SLM dibina berasaskan prinsip asas pembelajaran mesin kebarangkalian, dengan pendekatan yang serupa dalam reka bentuk seni bina, metodologi latihan, proses penjanaan data dan teknik penilaian model. Walau bagaimanapun, terdapat beberapa faktor utama yang membezakan kedua-dua jenis model ini.
 
 ## Aplikasi Model Bahasa Kecil
 
 SLM mempunyai pelbagai aplikasi, termasuk:
 
 - Chatbot: Menyediakan sokongan pelanggan dan berinteraksi dengan pengguna secara perbualan.
-- Penciptaan Kandungan: Membantu penulis dengan menjana idea atau malah menulis artikel sepenuhnya.
-- Pendidikan: Membantu pelajar dengan tugasan menulis atau mempelajari bahasa baru.
-- Aksesibiliti: Mewujudkan alat untuk individu dengan kecacatan, seperti sistem teks-ke-ucapan.
+- Penciptaan Kandungan: Membantu penulis dengan menjana idea atau malah merangka keseluruhan artikel.
+- Pendidikan: Membantu pelajar menyiapkan tugasan penulisan atau mempelajari bahasa baharu.
+- Kebolehcapaian: Mencipta alat untuk individu kurang upaya, seperti sistem teks kepada pertuturan.
 
 **Saiz**
   
-Perbezaan utama antara LLM dan SLM terletak pada skala model. LLM, seperti ChatGPT (GPT-4), boleh terdiri daripada anggaran 1.76 trilion parameter, manakala SLM sumber terbuka seperti Mistral 7B direka dengan parameter yang jauh lebih sedikit—sekitar 7 bilion. Jurang ini kebanyakannya disebabkan oleh perbezaan dalam seni bina model dan proses latihan. Contohnya, ChatGPT menggunakan mekanisme perhatian diri dalam rangka kerja pengekod-penyahkod, manakala Mistral 7B menggunakan perhatian tetingkap gelongsor, yang membolehkan latihan lebih efisien dalam model penyahkod sahaja. Variasi seni bina ini mempunyai impak mendalam terhadap kerumitan dan prestasi model-model ini.
+Perbezaan utama antara LLM dengan SLM terletak pada skala model. LLM, seperti ChatGPT (GPT-4), boleh mengandungi anggaran 1.76 trilion parameter, manakala SLM sumber terbuka seperti Mistral 7B direka dengan jauh lebih sedikit parameter—kira-kira 7 bilion. Perbezaan ini terutamanya disebabkan oleh perbezaan dalam seni bina model dan proses latihan. Contohnya, ChatGPT menggunakan mekanisme swa-perhatian dalam rangka kerja pengekod-penyahkod, manakala Mistral 7B menggunakan perhatian tetingkap gelongsor, yang membolehkan latihan yang lebih cekap dalam model penyahkod sahaja. Perbezaan seni bina ini memberikan kesan besar terhadap kerumitan dan prestasi model-model ini.
 
 **Pemahaman**
 
-SLM biasanya dioptimumkan untuk prestasi dalam domain tertentu, menjadikannya sangat khusus tetapi mungkin terhad dalam kebolehan untuk menyediakan pemahaman konteks yang luas merentas pelbagai bidang ilmu. Sebaliknya, LLM bertujuan untuk mensimulasikan kecerdasan seperti manusia pada tahap yang lebih komprehensif. Dilatih pada dataset yang sangat besar dan pelbagai, LLM direka untuk berprestasi baik dalam pelbagai domain, menawarkan lebih banyak kepelbagaian dan kebolehsuaian. Oleh itu, LLM lebih sesuai untuk pelbagai tugasan hiliran, seperti pemprosesan bahasa semula jadi dan pengaturcaraan.
+SLM biasanya dioptimumkan untuk prestasi dalam domain tertentu, menjadikannya sangat khusus tetapi berpotensi terhad dalam keupayaannya memberikan pemahaman konteks yang luas merentas pelbagai bidang pengetahuan. Sebaliknya, LLM bertujuan meniru kecerdasan seperti manusia pada tahap yang lebih menyeluruh. Dilatih menggunakan set data yang luas dan pelbagai, LLM direka untuk berprestasi baik merentas pelbagai domain, sekali gus menawarkan kepelbagaian dan kebolehsuaian yang lebih tinggi. Oleh itu, LLM lebih sesuai untuk pelbagai tugas hiliran, seperti pemprosesan bahasa semula jadi dan pengaturcaraan.
 
 **Pengkomputeran**
 
-Latihan dan penyebaran LLM memerlukan proses yang intensif sumber, sering memerlukan infrastruktur pengkomputeran yang besar termasuk kluster GPU berskala besar. Sebagai contoh, melatih model seperti ChatGPT dari awal mungkin memerlukan ribuan GPU sepanjang tempoh yang panjang. Berbeza dengan itu, SLM, dengan jumlah parameter yang lebih kecil, lebih mudah diakses dari segi sumber pengkomputeran. Model seperti Mistral 7B boleh dilatih dan dijalankan pada mesin tempatan yang dilengkapi dengan kemampuan GPU sederhana, walaupun latihan masih memerlukan beberapa jam merentas pelbagai GPU.
+Latihan dan penggunaan LLM memerlukan banyak sumber, dan selalunya memerlukan infrastruktur pengkomputeran yang besar, termasuk gugusan GPU berskala besar. Contohnya, latihan model seperti ChatGPT dari awal mungkin memerlukan ribuan GPU dalam tempoh yang panjang. Sebaliknya, SLM dengan bilangan parameter yang lebih kecil lebih mudah diakses dari segi sumber pengkomputeran. Model seperti Mistral 7B boleh dilatih dan dijalankan pada mesin tempatan yang dilengkapi keupayaan GPU sederhana, walaupun latihan masih memerlukan beberapa jam menggunakan berbilang GPU.
 
 **Bias**
 
-Bias adalah isu yang diketahui dalam LLM, terutama disebabkan oleh sifat data latihan. Model ini sering bergantung pada data mentah yang tersedia secara terbuka dari internet, yang mungkin kurang atau salah mewakili kumpulan tertentu, memasukkan pelabelan yang salah, atau mencerminkan bias linguistik yang dipengaruhi oleh dialek, variasi geografi, dan peraturan tatabahasa. Selain itu, kerumitan seni bina LLM boleh secara tidak sengaja memburukkan bias ini, yang mungkin terlepas tanpa penalaan yang teliti. Sebaliknya, SLM, yang dilatih pada dataset yang lebih terhad dan khusus domain, secara semula jadi kurang terdedah kepada bias sebegini, walaupun mereka tidak kebal daripadanya.
+Bias ialah isu yang diketahui dalam LLM, terutamanya disebabkan oleh sifat data latihan. Model-model ini selalunya bergantung pada data mentah yang tersedia secara terbuka di internet, yang mungkin kurang mewakili atau salah mewakili kumpulan tertentu, memperkenalkan pelabelan yang salah, atau mencerminkan bias linguistik yang dipengaruhi oleh dialek, variasi geografi dan peraturan tatabahasa. Selain itu, kerumitan seni bina LLM secara tidak sengaja boleh memburukkan bias, yang mungkin tidak disedari tanpa penalaan halus yang teliti. Sebaliknya, SLM yang dilatih menggunakan set data yang lebih terhad dan khusus domain sememangnya kurang terdedah kepada bias sedemikian, walaupun tidak terkecuali daripadanya.
 
 **Inferens**
 
-Saiz SLM yang dikurangkan memberikan kelebihan ketara dari segi kelajuan inferens, membolehkan mereka menjana output dengan cekap pada perkakasan tempatan tanpa keperluan pemprosesan selari yang meluas. Sebaliknya, LLM, kerana saiz dan kerumitannya, sering memerlukan sumber pengiraan selari yang besar untuk mencapai masa inferens yang boleh diterima. Kehadiran pelbagai pengguna serentak juga memperlahankan masa respons LLM, terutamanya apabila disebarkan pada skala besar.
+Saiz SLM yang lebih kecil memberikan kelebihan ketara dari segi kelajuan inferens, membolehkan model ini menjana output dengan cekap pada perkakasan tempatan tanpa memerlukan pemprosesan selari yang meluas. Sebaliknya, LLM, disebabkan oleh saiz dan kerumitannya, selalunya memerlukan sumber pengkomputeran selari yang besar untuk mencapai masa inferens yang boleh diterima. Kehadiran ramai pengguna serentak memperlahankan lagi masa respons LLM, khususnya apabila digunakan secara berskala besar.
 
-Ringkasnya, walaupun LLM dan SLM berkongsi asas pembelajaran mesin, mereka berbeza secara signifikan dari segi saiz model, keperluan sumber, pemahaman konteks, kerentanan terhadap bias, dan kelajuan inferens. Perbezaan ini mencerminkan kesesuaian masing-masing untuk kegunaan yang berbeza, dengan LLM lebih serba boleh tetapi memerlukan sumber yang banyak, manakala SLM menawarkan kecekapan khusus domain dengan keperluan pengkomputeran yang dikurangkan.
+Ringkasnya, walaupun LLM dan SLM berkongsi asas pembelajaran mesin yang sama, kedua-duanya berbeza dengan ketara dari segi saiz model, keperluan sumber, pemahaman konteks, kerentanan terhadap bias dan kelajuan inferens. Perbezaan ini mencerminkan kesesuaian masing-masing untuk kes penggunaan yang berbeza, dengan LLM lebih serba boleh tetapi memerlukan banyak sumber, manakala SLM menawarkan kecekapan yang lebih khusus kepada domain dengan keperluan pengkomputeran yang lebih rendah.
 
-***Nota: Dalam pelajaran ini, kami akan memperkenalkan SLM menggunakan Microsoft Phi-3 / 3.5 sebagai contoh.***
+***Nota: Dalam pelajaran ini, kami akan memperkenalkan SLM dengan menggunakan Microsoft Phi-3 / 3.5 sebagai contoh.***
 
-## Memperkenalkan Keluarga Phi-3 / Phi-3.5
+## Pengenalan kepada Keluarga Phi-3 / Phi-3.5
 
-Keluarga Phi-3 / 3.5 terutama menumpukan pada senario aplikasi teks, visi, dan Agen (MoE):
+Keluarga Phi-3 / 3.5 terutamanya menyasarkan senario aplikasi teks, visi dan Ejen (MoE):
 
 ### Phi-3 / 3.5 Instruct
 
-Terutamanya untuk penjanaan teks, pelengkap perbualan, dan pengektrakan maklumat kandungan, dll.
+Terutamanya untuk penjanaan teks, pelengkapan sembang dan pengekstrakan maklumat daripada kandungan, dan sebagainya.
 
 **Phi-3-mini**
 
-Model bahasa 3.8B tersedia di Microsoft Foundry, Hugging Face, dan Ollama. Model Phi-3 mengatasi model bahasa setara dan lebih besar dengan ketara pada penanda aras utama (lihat nombor penanda aras di bawah, nombor yang lebih tinggi adalah lebih baik). Phi-3-mini mengatasi model yang dua kali saiznya, manakala Phi-3-small dan Phi-3-medium mengatasi model yang lebih besar, termasuk GPT-3.5.
+Model bahasa 3.8B ini tersedia di Microsoft Foundry, Hugging Face dan Ollama. Model Phi-3 mengatasi prestasi model bahasa yang bersaiz sama dan lebih besar dengan ketara dalam penanda aras utama (lihat angka penanda aras di bawah; angka yang lebih tinggi adalah lebih baik). Phi-3-mini mengatasi model yang saiznya dua kali ganda, manakala Phi-3-small dan Phi-3-medium mengatasi model yang lebih besar, termasuk GPT-3.5.
 
 **Phi-3-small & medium**
 
-Dengan hanya 7B parameter, Phi-3-small mengalahkan GPT-3.5T dalam pelbagai penanda aras bahasa, penalaran, pengaturcaraan, dan matematik.
+Dengan hanya 7B parameter, Phi-3-small mengatasi GPT-3.5T dalam pelbagai penanda aras bahasa, penaakulan, pengekodan dan matematik.
 
 Phi-3-medium dengan 14B parameter meneruskan trend ini dan mengatasi Gemini 1.0 Pro.
 
 **Phi-3.5-mini**
 
-Kita boleh menganggapnya sebagai peningkatan dari Phi-3-mini. Walaupun parameter kekal sama, ia meningkatkan keupayaan untuk menyokong pelbagai bahasa (menyokong 20+ bahasa: Arab, Cina, Czech, Denmark, Belanda, Inggeris, Finland, Perancis, Jerman, Ibrani, Hungary, Itali, Jepun, Korea, Norway, Poland, Portugis, Rusia, Sepanyol, Sweden, Thai, Turki, Ukraine) ​​dan menambah sokongan lebih kuat untuk konteks panjang.
+Kita boleh menganggapnya sebagai peningkatan kepada Phi-3-mini. Walaupun parameternya kekal sama, model ini meningkatkan keupayaan untuk menyokong berbilang bahasa (menyokong lebih daripada 20 bahasa: Arab, Cina, Czech, Denmark, Belanda, Inggeris, Finland, Perancis, Jerman, Ibrani, Hungary, Itali, Jepun, Korea, Norway, Poland, Portugis, Rusia, Sepanyol, Sweden, Thai, Turki, Ukraine) ​​dan menambah sokongan yang lebih mantap untuk konteks panjang.
 
-Phi-3.5-mini dengan 3.8B parameter mengatasi model bahasa saiz sama dan setaraf dengan model dua kali ganda saiznya.
+Phi-3.5-mini dengan 3.8B parameter mengatasi model bahasa yang bersaiz sama dan setanding dengan model yang saiznya dua kali ganda.
 
 ### Phi-3 / 3.5 Vision
 
-Kita boleh menganggap model Instruct Phi-3/3.5 sebagai keupayaan Phi untuk memahami, dan Vision adalah apa yang memberi ‘mata’ kepada Phi untuk memahami dunia.
+Kita boleh menganggap model Instruct Phi-3/3.5 sebagai keupayaan Phi untuk memahami, manakala Vision memberikan Phi mata untuk memahami dunia.
 
 
 **Phi-3-Vision**
 
-Phi-3-vision, dengan hanya 4.2B parameter, meneruskan trend ini dan mengatasi model yang lebih besar seperti Claude-3 Haiku dan Gemini 1.0 Pro V dalam tugas penalaran visual umum, OCR, dan pemahaman jadual dan rajah.
+Phi-3-vision, yang hanya mempunyai 4.2B parameter, meneruskan trend ini dan mengatasi model yang lebih besar seperti Claude-3 Haiku dan Gemini 1.0 Pro V dalam tugas penaakulan visual umum, OCR serta tugas pemahaman jadual dan rajah.
 
 
 **Phi-3.5-Vision**
 
-Phi-3.5-Vision juga merupakan peningkatan dari Phi-3-Vision, menambah sokongan untuk pelbagai imej. Anda boleh menganggapnya sebagai peningkatan dalam visi, bukan sahaja boleh melihat gambar, tetapi juga video.
+Phi-3.5-Vision juga merupakan peningkatan kepada Phi-3-Vision dengan penambahan sokongan untuk berbilang imej. Anda boleh menganggapnya sebagai peningkatan dalam keupayaan visi; model ini bukan sahaja boleh melihat gambar, malah juga video.
 
-Phi-3.5-vision mengatasi model lebih besar seperti Claude-3.5 Sonnet dan Gemini 1.5 Flash dalam tugas OCR, pemahaman jadual dan carta, serta setaraf dalam tugas penalaran pengetahuan visual umum. Menyokong input pelbagai bingkai, iaitu, melaksanakan penalaran pada banyak imej input
+Phi-3.5-vision mengatasi model yang lebih besar seperti Claude-3.5 Sonnet dan Gemini 1.5 Flash dalam tugas OCR, pemahaman jadual dan carta, serta setanding dalam tugas penaakulan pengetahuan visual umum. Menyokong input berbilang bingkai, iaitu penaakulan berdasarkan berbilang imej input
 
 
 ### Phi-3.5-MoE
 
-***Mixture of Experts (MoE)*** membolehkan model dipra-latih dengan pengiraan yang jauh lebih sedikit, yang bermakna anda boleh mengembangkan saiz model atau dataset secara dramatik dengan bajet pengiraan yang sama seperti model padat. Secara khusus, model MoE harus mencapai kualiti yang sama dengan rakan padatnya dengan lebih cepat semasa pra-latihan.
+***Campuran Pakar(MoE)*** membolehkan model dilatih terlebih dahulu dengan pengiraan yang jauh lebih sedikit, bermakna anda boleh meningkatkan skala model atau saiz set data dengan ketara menggunakan belanjawan pengiraan yang sama seperti model padat. Khususnya, model MoE sepatutnya mencapai kualiti yang sama seperti model padat yang sepadan dengan lebih pantas semasa latihan awal.
 
-Phi-3.5-MoE terdiri daripada 16 modul pakar 3.8B. Phi-3.5-MoE dengan hanya 6.6B parameter aktif mencapai tahap penalaran, pemahaman bahasa, dan matematik setara dengan model yang jauh lebih besar.
+Phi-3.5-MoE terdiri daripada modul pakar 16x3.8B. Dengan hanya 6.6B parameter aktif, Phi-3.5-MoE mencapai tahap penaakulan, pemahaman bahasa dan matematik yang serupa dengan model yang jauh lebih besar
 
-Kita boleh menggunakan model Keluarga Phi-3/3.5 berdasarkan senario berbeza. Tidak seperti LLM, anda boleh menyebarkan Phi-3/3.5-mini atau Phi-3/3.5-Vision pada peranti edge.
+Kita boleh menggunakan model Keluarga Phi-3/3.5 berdasarkan senario yang berbeza. Tidak seperti LLM, anda boleh menggunakan Phi-3/3.5-mini atau Phi-3/3.5-Vision pada peranti pinggir.
 
 
 ## Cara menggunakan model Keluarga Phi-3/3.5
 
-Kami berharap menggunakan Phi-3/3.5 dalam pelbagai senario. Seterusnya, kami akan menggunakan Phi-3/3.5 berdasarkan senario yang berbeza.
+Kami berharap dapat menggunakan Phi-3/3.5 dalam pelbagai senario. Seterusnya, kita akan menggunakan Phi-3/3.5 berdasarkan senario yang berbeza.
 
-![phi3](../../../translated_images/ms/phi3.655208c3186ae381.webp)
+![phi3](../../../translated_images/ms/phi3.655208c3186ae381.webp?WT.mc_id=academic-105485-koreyst)
 
-### Inferens melalui Cloud APIs
+### Inferens melalui API Awan
 
-**Model Microsoft Foundry**
+**Microsoft Foundry Models**
 
-> **Nota:** Model GitHub akan dihentikan pada akhir Julai 2026. [Model Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) adalah pengganti terusannya.
+> **Nota:** GitHub Models telah ditamatkan pada penghujung Julai 2026. [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ialah penggantinya secara langsung.
 
-Model Microsoft Foundry adalah cara paling langsung. Anda boleh dengan cepat mengakses model Phi-3/3.5-Instruct melalui katalog model Foundry. Digabungkan dengan Azure AI Inference SDK / OpenAI SDK, anda boleh mengakses API melalui kod untuk melengkapkan panggilan Phi-3/3.5-Instruct. Anda juga boleh menguji pelbagai kesan melalui Playground.
+> **Nota:** Seluruh keluarga Phi-3/3.5 (varian Instruct, Vision dan MoE) telah ditamatkan daripada katalog Microsoft Foundry Models pada 2025-08-30. Gunakan `Phi-4` (Instruct) atau `Phi-4-mini-instruct` di sana — contoh Phi-3/3.5 di bawah masih berfungsi melalui Hugging Face, Ollama, ONNX Runtime dan NVIDIA NIM.
+
+Microsoft Foundry Models kini menyediakan model pengganti Phi-4. Gunakan `Phi-4` atau `Phi-4-mini-instruct` menggantikan model Phi-3/3.5 yang telah ditamatkan apabila mengikuti contoh API awan.
 
 - Demo: Perbandingan kesan Phi-3-mini dan Phi-3.5-mini dalam senario bahasa Cina
 
-![phi3](../../../translated_images/ms/gh1.126c6139713b622b.webp)
+![phi3](../../../translated_images/ms/gh1.126c6139713b622b.webp?WT.mc_id=academic-105485-koreyst)
 
-![phi35](../../../translated_images/ms/gh2.07d7985af66f178d.webp)
+![phi35](../../../translated_images/ms/gh2.07d7985af66f178d.webp?WT.mc_id=academic-105485-koreyst)
 
 
 **Microsoft Foundry**
 
-Atau jika kita ingin menggunakan model visi dan MoE, anda boleh menggunakan Microsoft Foundry untuk melengkapkan panggilan. Jika berminat, anda boleh membaca Buku Resipi Phi-3 untuk belajar bagaimana memanggil Phi-3/3.5 Instruct, Vision, MoE melalui Microsoft Foundry [Klik pautan ini](https://github.com/microsoft/Phi-3CookBook/blob/main/md/02.QuickStart/AzureAIStudio_QuickStart.md?WT.mc_id=academic-105485-koreyst)
+Jika anda ingin menggunakan model visi (multimodal) dalam awan, gunakan `Phi-4-multimodal-instruct` yang tersedia pada masa ini melalui Microsoft Foundry, bukannya model Phi-3/3.5 Vision yang telah ditamatkan; untuk tugas teks, gunakan `Phi-4` atau `Phi-4-mini-instruct`. Model Phi-3.5 MoE telah ditamatkan daripada Microsoft Foundry, jadi gunakan pilihan lain yang diterangkan dalam pelajaran ini (contohnya Hugging Face) jika anda ingin mencubanya. Jika berminat, anda boleh membaca Phi Cookbook untuk mengetahui cara memanggil model Phi melalui Microsoft Foundry [Klik pautan ini](https://github.com/microsoft/PhiCookBook/blob/main/md/02.QuickStart/AzureAIFoundry_QuickStart.md?WT.mc_id=academic-105485-koreyst)
 
 
 **NVIDIA NIM**
 
-Selain katalog Model Microsoft Foundry berasaskan awan, anda juga boleh menggunakan [NVIDIA NIM](https://developer.nvidia.com/nim?WT.mc_id=academic-105485-koreyst) untuk melengkapkan panggilan berkaitan. Anda boleh melawat NVIDIA NIM untuk melengkapkan panggilan API Keluarga Phi-3/3.5. NVIDIA NIM (NVIDIA Inference Microservices) adalah satu set mikroskhidmat inferens dipercepat yang direka untuk membantu pemaju menyebarkan model AI dengan cekap merentas pelbagai persekitaran, termasuk awan, pusat data, dan stesen kerja.
+Selain katalog Microsoft Foundry Models berasaskan awan, anda juga boleh menggunakan [NVIDIA NIM](https://developer.nvidia.com/nim?WT.mc_id=academic-105485-koreyst) untuk membuat panggilan berkaitan. Anda boleh melawati NVIDIA NIM untuk melengkapkan panggilan API bagi Keluarga Phi-3/3.5. NVIDIA NIM (Perkhidmatan Mikro Inferens NVIDIA) ialah sekumpulan perkhidmatan mikro inferens dipercepat yang direka untuk membantu pembangun menggunakan model AI dengan cekap merentas pelbagai persekitaran, termasuk awan, pusat data dan stesen kerja.
 
-Berikut adalah beberapa ciri utama NVIDIA NIM:
+Berikut ialah beberapa ciri utama NVIDIA NIM:
 
-- **Kemudahan Penyebaran:** NIM membolehkan penyebaran model AI dengan satu perintah, menjadikannya mudah untuk disepadukan ke dalam aliran kerja sedia ada.
+- **Kemudahan Penggunaan:** NIM membolehkan model AI digunakan dengan satu arahan, sekali gus memudahkan penyepaduannya ke dalam aliran kerja sedia ada.
+- **Prestasi Dioptimumkan:** NIM memanfaatkan enjin inferens NVIDIA yang telah dioptimumkan, seperti TensorRT dan TensorRT-LLM, untuk memastikan kependaman rendah dan daya pemprosesan tinggi.
+- **Kebolehskalaan:** NIM menyokong penskalaan automatik pada Kubernetes, yang membolehkannya mengendalikan beban kerja yang berbeza-beza dengan berkesan.
+- **Keselamatan dan Kawalan:** Organisasi boleh mengekalkan kawalan terhadap data dan aplikasi mereka dengan mengehos sendiri perkhidmatan mikro NIM pada infrastruktur terurus mereka sendiri.
+- **API Standard:** NIM menyediakan API standard industri, yang memudahkan pembinaan dan penyepaduan aplikasi AI seperti chatbot, pembantu AI dan banyak lagi.
 
-- **Prestasi Dioptimumkan:** Ia memanfaatkan enjin inferens yang telah dioptimumkan pra oleh NVIDIA, seperti TensorRT dan TensorRT-LLM, untuk memastikan latensi rendah dan throughput tinggi.
-- **Skalabiliti:** NIM menyokong autoscaling pada Kubernetes, membolehkannya mengendalikan beban kerja yang berbeza dengan berkesan.
-- **Keselamatan dan Kawalan:** Organisasi boleh mengekalkan kawalan ke atas data dan aplikasi mereka dengan menghoskan sendiri perkhidmatan mikro NIM pada infrastruktur mereka yang diuruskan sendiri.
-- **API Standard:** NIM menyediakan API standard industri, memudahkan pembinaan dan integrasi aplikasi AI seperti chatbot, pembantu AI, dan lain-lain.
-
-NIM adalah sebahagian daripada NVIDIA AI Enterprise, yang bertujuan memudahkan penyebaran dan pengoperasian model AI, memastikan ia berjalan dengan cekap pada GPU NVIDIA.
+NIM ialah sebahagian daripada NVIDIA AI Enterprise, yang bertujuan untuk memudahkan penggunaan dan pengoperasian model AI serta memastikan model tersebut berjalan dengan cekap pada GPU NVIDIA.
 
 - Demo: Menggunakan NVIDIA NIM untuk memanggil Phi-3.5-Vision-API  [[Klik pautan ini](./python/Phi-3-Vision-Nividia-NIM.ipynb?WT.mc_id=academic-105485-koreyst)]
 
 
-### Menjalankan Phi-3/3.5 Secara Tempatan
-Inferens berkenaan dengan Phi-3, atau mana-mana model bahasa seperti GPT-3, merujuk kepada proses menghasilkan respons atau ramalan berdasarkan input yang diterimanya. Apabila anda memberikan petunjuk atau soalan kepada Phi-3, ia menggunakan rangkaian neural yang telah dilatih untuk membuat inferens respons yang paling mungkin dan relevan dengan menganalisis corak dan hubungan dalam data yang dilatih.
+### Menjalankan Phi-3/3.5 Secara Setempat
+Inferens berkaitan Phi-3, atau mana-mana model bahasa seperti GPT-3, merujuk kepada proses menjana respons atau ramalan berdasarkan input yang diterima. Apabila anda memberikan gesaan atau soalan kepada Phi-3, model ini menggunakan rangkaian neural terlatihnya untuk membuat inferens tentang respons yang paling berkemungkinan dan relevan dengan menganalisis corak dan hubungan dalam data yang digunakan untuk melatihnya.
 
 **Hugging Face Transformer**
-Hugging Face Transformers adalah perpustakaan yang kuat direka untuk pemprosesan bahasa semulajadi (NLP) dan tugas pembelajaran mesin lain. Berikut adalah beberapa perkara utama mengenainya:
+Hugging Face Transformers ialah pustaka berkuasa yang direka untuk pemprosesan bahasa semula jadi (NLP) dan tugasan pembelajaran mesin yang lain. Berikut ialah beberapa perkara utama mengenainya:
 
-1. **Model Pra-latih**: Ia menyediakan beribu-ribu model pra-latih yang boleh digunakan untuk pelbagai tugasan seperti klasifikasi teks, pengecaman entiti bernama, menjawab soalan, meringkaskan, menterjemah, dan penjanaan teks.
+1. **Model Pralatihan**: Pustaka ini menyediakan beribu-ribu model pralatihan yang boleh digunakan untuk pelbagai tugasan seperti pengelasan teks, pengecaman entiti bernama, menjawab soalan, peringkasan, terjemahan dan penjanaan teks.
 
-2. **Interoperabiliti Rangka Kerja:** Perpustakaan ini menyokong pelbagai rangka kerja pembelajaran mendalam, termasuk PyTorch, TensorFlow, dan JAX. Ini membolehkan anda melatih model dalam satu rangka kerja dan menggunakannya dalam rangka kerja lain.
+2. **Kesalingkendalian Rangka Kerja**: Pustaka ini menyokong berbilang rangka kerja pembelajaran mendalam, termasuk PyTorch, TensorFlow dan JAX. Ini membolehkan anda melatih model dalam satu rangka kerja dan menggunakannya dalam rangka kerja yang lain.
 
-3. **Keupayaan Multimodal:** Selain NLP, Hugging Face Transformers juga menyokong tugasan dalam penglihatan komputer (contohnya, klasifikasi imej, pengesanan objek) dan pemprosesan audio (contohnya, pengecaman ucapan, klasifikasi audio).
+3. **Keupayaan Multimodal**: Selain NLP, Hugging Face Transformers juga menyokong tugasan dalam penglihatan komputer (cth., pengelasan imej, pengesanan objek) dan pemprosesan audio (cth., pengecaman pertuturan, pengelasan audio).
 
-4. **Mudah Digunakan:** Perpustakaan ini menawarkan API dan alat untuk memuat turun dan menyesuaikan model dengan mudah, menjadikannya boleh diakses untuk pemula dan pakar.
+4. **Kemudahan Penggunaan**: Pustaka ini menyediakan API dan alatan untuk memuat turun serta memperhalus model dengan mudah, menjadikannya mudah diakses oleh pengguna baharu mahupun pakar.
 
-5. **Komuniti dan Sumber:** Hugging Face mempunyai komuniti yang aktif serta dokumentasi, tutorial, dan panduan yang meluas untuk membantu pengguna memulakan dan memanfaatkan perpustakaan ini sepenuhnya.
-[dokumentasi rasmi](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) atau repositori mereka di [GitHub](https://github.com/huggingface/transformers?WT.mc_id=academic-105485-koreyst).
+5. **Komuniti dan Sumber**: Hugging Face mempunyai komuniti yang aktif serta dokumentasi, tutorial dan panduan yang komprehensif untuk membantu pengguna bermula dan memanfaatkan sepenuhnya pustaka ini.
+[dokumentasi rasmi](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) atau [repositori GitHub](https://github.com/huggingface/transformers?WT.mc_id=academic-105485-koreyst) mereka.
 
-Ini adalah kaedah yang paling kerap digunakan, tetapi ia juga memerlukan pecutan GPU. Lagipun, senario seperti Vision dan MoE memerlukan banyak pengiraan, yang akan menjadi sangat perlahan pada CPU jika tidak dikualitikan.
+Ini ialah kaedah yang paling lazim digunakan, tetapi ia juga memerlukan pecutan GPU. Lagipun, senario seperti Vision dan MoE memerlukan banyak pengiraan, yang akan menjadi sangat perlahan pada CPU jika tidak dikuantumkan.
 
 
 - Demo: Menggunakan Transformer untuk memanggil Phi-3.5-Instruct [Klik pautan ini](./python/phi35-instruct-demo.ipynb?WT.mc_id=academic-105485-koreyst)
@@ -197,7 +198,7 @@ Ini adalah kaedah yang paling kerap digunakan, tetapi ia juga memerlukan pecutan
 - Demo: Menggunakan Transformer untuk memanggil Phi-3.5-MoE [Klik pautan ini](./python/phi35_moe_demo.ipynb?WT.mc_id=academic-105485-koreyst)
 
 **Ollama**
-[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) adalah platform yang direka untuk memudahkan menjalankan model bahasa besar (LLM) secara tempatan pada mesin anda. Ia menyokong pelbagai model seperti Llama 3.1, Phi 3, Mistral, dan Gemma 2, antara lain. Platform ini memudahkan proses dengan menggabungkan berat model, konfigurasi, dan data ke dalam satu pakej, menjadikannya lebih mudah untuk pengguna menyesuaikan dan membuat model mereka sendiri. Ollama tersedia untuk macOS, Linux, dan Windows. Ia adalah alat yang hebat jika anda ingin bereksperimen dengan atau menyebarkan LLM tanpa bergantung pada perkhidmatan awan. Ollama adalah cara paling langsung, anda hanya perlu melaksanakan arahan berikut.
+[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) ialah platform yang direka untuk memudahkan pelaksanaan model bahasa besar (LLM) secara setempat pada mesin anda. Platform ini menyokong pelbagai model seperti Llama 3.1, Phi 3, Mistral dan Gemma 2, serta model-model lain. Platform ini memudahkan proses dengan menghimpunkan pemberat model, konfigurasi dan data ke dalam satu pakej, sekali gus memudahkan pengguna menyesuaikan dan mencipta model mereka sendiri. Ollama tersedia untuk macOS, Linux dan Windows. Ia merupakan alat yang hebat jika anda ingin mencuba atau menggunakan LLM tanpa bergantung pada perkhidmatan awan. Ollama ialah cara yang paling langsung; anda hanya perlu melaksanakan arahan berikut.
 
 
 ```bash
@@ -208,7 +209,7 @@ ollama run phi3.5
 
 **Foundry Local**
 
-[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) adalah runtime tanpa sambungan internet Microsoft untuk menjalankan model seperti Phi sepenuhnya pada perkakasan anda sendiri - tiada langganan Azure, kunci API, atau sambungan rangkaian diperlukan. Ia secara automatik memilih penyedia pelaksanaan terbaik yang tersedia (NPU, GPU, atau CPU) dan memaparkan endpoint yang serasi dengan OpenAI, jadi kod SDK `openai`/Azure AI Inference sedia ada boleh diarahkan kepadanya dengan perubahan minimum. Lihat [dokumentasi Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) untuk memulakan.
+[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) ialah persekitaran masa jalan luar talian pada peranti Microsoft untuk menjalankan model seperti Phi sepenuhnya pada perkakasan anda sendiri - tanpa langganan Azure, kunci API atau sambungan rangkaian. Ia memilih penyedia pelaksanaan terbaik yang tersedia secara automatik (NPU, GPU atau CPU) dan menyediakan titik akhir yang serasi dengan OpenAI, jadi kod SDK Inferens AI `openai`/Azure sedia ada boleh menggunakannya dengan perubahan yang minimum. Rujuk [dokumentasi Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) untuk bermula.
 
 ```bash
 
@@ -217,7 +218,7 @@ foundry model run phi-3.5-mini
 
 ```
 
-Atau gunakan SDK terus dalam Python:
+Atau gunakan SDK secara terus dalam Python:
 
 ```bash
 
@@ -236,26 +237,26 @@ print(manager.endpoint, manager.api_key)
 
 **ONNX Runtime untuk GenAI**
 
-[ONNX Runtime](https://github.com/microsoft/onnxruntime-genai?WT.mc_id=academic-105485-koreyst) adalah pemecut mesin pembelajaran rentas platform untuk inferens dan latihan. ONNX Runtime untuk Generative AI (GENAI) adalah alat yang kuat yang membantu anda menjalankan model AI generatif dengan cekap merentas pelbagai platform.
+[ONNX Runtime](https://github.com/microsoft/onnxruntime-genai?WT.mc_id=academic-105485-koreyst) ialah pemecut pembelajaran mesin untuk inferens dan latihan merentas platform. ONNX Runtime untuk AI Generatif (GENAI) ialah alat berkuasa yang membantu anda menjalankan model AI generatif dengan cekap merentas pelbagai platform.
 
-## Apakah ONNX Runtime?
-ONNX Runtime adalah projek sumber terbuka yang membolehkan inferens berprestasi tinggi untuk model pembelajaran mesin. Ia menyokong model dalam format Open Neural Network Exchange (ONNX), yang merupakan standard untuk mewakili model pembelajaran mesin. Inferens ONNX Runtime boleh membolehkan pengalaman pelanggan yang lebih pantas dan kos yang lebih rendah, menyokong model daripada rangka kerja pembelajaran mendalam seperti PyTorch dan TensorFlow/Keras serta perpustakaan pembelajaran mesin klasik seperti scikit-learn, LightGBM, XGBoost, dan lain-lain. ONNX Runtime serasi dengan pelbagai perkakasan, pemandu, dan sistem operasi, dan menyediakan prestasi optimum dengan memanfaatkan pemecut perkakasan di mana yang berkenaan berserta pengoptimuman dan transformasi graf.
+## Apakah itu ONNX Runtime?
+ONNX Runtime ialah projek sumber terbuka yang membolehkan inferens model pembelajaran mesin berprestasi tinggi. Ia menyokong model dalam format Open Neural Network Exchange (ONNX), iaitu standard untuk mewakili model pembelajaran mesin. Inferens ONNX Runtime boleh memberikan pengalaman pelanggan yang lebih pantas dan kos yang lebih rendah, serta menyokong model daripada rangka kerja pembelajaran mendalam seperti PyTorch dan TensorFlow/Keras serta pustaka pembelajaran mesin klasik seperti scikit-learn, LightGBM, XGBoost dan sebagainya. ONNX Runtime serasi dengan perkakasan, pemacu dan sistem pengendalian yang berbeza, serta memberikan prestasi optimum dengan memanfaatkan pemecut perkakasan apabila sesuai, di samping pengoptimuman dan transformasi graf.
 
-## Apakah AI Generatif?
-AI generatif merujuk kepada sistem AI yang boleh menghasilkan kandungan baru, seperti teks, imej, atau muzik, berdasarkan data yang telah dilatih ke atasnya. Contohnya termasuk model bahasa seperti GPT-3 dan model penjanaan imej seperti Stable Diffusion. Perpustakaan ONNX Runtime untuk GenAI menyediakan kitaran AI generatif untuk model ONNX, termasuk inferens dengan ONNX Runtime, pemprosesan logits, pencarian dan pensampelan, serta pengurusan cache KV.
+## Apakah itu AI Generatif?
+AI generatif merujuk kepada sistem AI yang boleh menjana kandungan baharu, seperti teks, imej atau muzik, berdasarkan data yang digunakan untuk melatihnya. Contohnya termasuk model bahasa seperti GPT-3 dan model penjanaan imej seperti Stable Diffusion. Pustaka ONNX Runtime untuk GenAI menyediakan gelung AI generatif untuk model ONNX, termasuk inferens dengan ONNX Runtime, pemprosesan logits, carian dan pensampelan serta pengurusan cache KV.
 
 ## ONNX Runtime untuk GENAI
-ONNX Runtime untuk GENAI meluaskan keupayaan ONNX Runtime untuk menyokong model AI generatif. Berikut adalah beberapa ciri utama:
+ONNX Runtime untuk GENAI memperluas keupayaan ONNX Runtime untuk menyokong model AI generatif. Berikut ialah beberapa ciri utama:
 
-- **Sokongan Pelbagai Platform:** Ia berfungsi pada pelbagai platform, termasuk Windows, Linux, macOS, Android, dan iOS.
-- **Sokongan Model:** Ia menyokong banyak model AI generatif popular, seperti LLaMA, GPT-Neo, BLOOM, dan lain-lain.
-- **Pengoptimuman Prestasi:** Ia termasuk pengoptimuman untuk pelbagai pemecut perkakasan seperti GPU NVIDIA, GPU AMD, dan lain-lain.
-- **Mudah Digunakan:** Ia menyediakan API untuk integrasi mudah ke dalam aplikasi, membolehkan anda menjana teks, imej, dan kandungan lain dengan kod yang minimum.
-- Pengguna boleh memanggil kaedah generate() tahap tinggi, atau menjalankan setiap iterasi model dalam gelung, menjana satu token pada satu masa, dan secara pilihan mengemas kini parameter penjanaan dalam gelung tersebut.
-- Runtime ONNX juga menyokong carian tamak/beam dan pensampelan TopP, TopK untuk menjana urutan token serta pemprosesan logits terbina dalam seperti penalti pengulangan. Anda juga boleh dengan mudah menambah penilaian tersuai.
+- **Sokongan Platform Luas:** Ia berfungsi pada pelbagai platform, termasuk Windows, Linux, macOS, Android dan iOS.
+- **Sokongan Model:** Ia menyokong banyak model AI generatif yang popular, seperti LLaMA, GPT-Neo, BLOOM dan banyak lagi.
+- **Pengoptimuman Prestasi:** Ia merangkumi pengoptimuman untuk pelbagai pemecut perkakasan seperti GPU NVIDIA, GPU AMD dan banyak lagi2.
+- **Kemudahan Penggunaan:** Ia menyediakan API untuk penyepaduan yang mudah ke dalam aplikasi, membolehkan anda menjana teks, imej dan kandungan lain dengan kod yang minimum
+- Pengguna boleh memanggil kaedah generate() peringkat tinggi atau menjalankan setiap lelaran model dalam satu gelung, menjana satu token pada satu masa dan mengemas kini parameter penjanaan secara pilihan di dalam gelung tersebut.
+- ONNX Runtime juga menyokong carian greedy/beam dan pensampelan TopP, TopK untuk menjana jujukan token serta pemprosesan logits terbina dalam seperti penalti pengulangan. Anda juga boleh menambah pemarkahan tersuai dengan mudah.
 
-## Mula Menggunakan
-Untuk mula menggunakan ONNX Runtime untuk GENAI, anda boleh mengikuti langkah-langkah berikut:
+## Bermula
+Untuk bermula dengan ONNX Runtime untuk GENAI, anda boleh mengikuti langkah-langkah berikut:
 
 ### Pasang ONNX Runtime:
 ```Python
@@ -266,7 +267,7 @@ pip install onnxruntime
 pip install onnxruntime-genai
 ```
 
-### Jalankan Model: Berikut adalah contoh mudah dalam Python:
+### Jalankan Model: Berikut ialah contoh ringkas dalam Python:
 ```Python
 import onnxruntime_genai as og
 
@@ -340,12 +341,12 @@ while not generator.is_done():
 
 **Lain-lain**
 
-Selain daripada ONNX Runtime, Ollama, dan kaedah rujukan Foundry Local, kita juga boleh melengkapkan rujukan model kuantitatif berdasarkan kaedah rujukan model yang disediakan oleh pelbagai pengeluar. Seperti rangka kerja Apple MLX dengan Apple Metal, Qualcomm QNN dengan NPU, Intel OpenVINO dengan CPU/GPU, dan lain-lain. Anda juga boleh mendapatkan lebih banyak kandungan dari [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst)
+Selain kaedah rujukan ONNX Runtime, Ollama dan Foundry Local, kita juga boleh melengkapkan rujukan model terkuantum berdasarkan kaedah rujukan model yang disediakan oleh pengeluar yang berbeza. Contohnya, rangka kerja Apple MLX dengan Apple Metal, Qualcomm QNN dengan NPU, Intel OpenVINO dengan CPU/GPU dan sebagainya. Anda juga boleh mendapatkan lebih banyak kandungan daripada [Buku Masakan Phi-3](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst)
 
 
-## Lebih Lagi
+## Lagi
 
-Kita telah mempelajari asas-asas Keluarga Phi-3/3.5, tetapi untuk mengetahui lebih lanjut tentang SLM kita memerlukan lebih banyak pengetahuan. Anda boleh mendapatkan jawapan dalam Phi-3 Cookbook. Jika anda ingin belajar lebih lanjut, sila lawati [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst).
+Kita telah mempelajari asas-asas Keluarga Phi-3/3.5, tetapi untuk mengetahui lebih lanjut tentang SLM, kita memerlukan lebih banyak pengetahuan. Anda boleh menemukan jawapannya dalam Buku Masakan Phi-3. Jika anda ingin mengetahui lebih lanjut, sila lawati [Buku Masakan Phi-3](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst).
 
 ---
 

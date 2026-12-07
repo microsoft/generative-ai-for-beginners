@@ -1,82 +1,82 @@
 # Membangun Aplikasi Generasi Teks
 
-[![Membangun Aplikasi Generasi Teks](../../../translated_images/id/06-lesson-banner.a5c629f990a636c8.webp)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
+[![Membangun Aplikasi Generasi Teks](../../../translated_images/id/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
 
-> _(Klik gambar di atas untuk melihat video pelajaran ini)_
+> _(Klik gambar di atas untuk menonton video pelajaran ini)_
 
-Anda sudah melihat sejauh ini melalui kurikulum ini bahwa ada konsep inti seperti prompt dan bahkan disiplin tersendiri yang disebut "rekayasa prompt". Banyak alat yang dapat Anda interaksikan seperti ChatGPT, Office 365, Microsoft Power Platform dan lainnya, mendukung Anda menggunakan prompt untuk menyelesaikan sesuatu.
+Sejauh ini, melalui kurikulum ini, Anda telah melihat bahwa ada konsep inti seperti prompt dan bahkan disiplin ilmu tersendiri yang disebut "rekayasa prompt". Banyak alat yang dapat Anda gunakan, seperti ChatGPT, Office 365, Microsoft Power Platform, dan lainnya, mendukung penggunaan prompt untuk membantu Anda menyelesaikan sesuatu.
 
-Agar Anda dapat menambahkan pengalaman seperti itu ke sebuah aplikasi, Anda perlu memahami konsep seperti prompt, penyelesaian (completion) dan memilih perpustakaan untuk digunakan. Itulah tepatnya yang akan Anda pelajari di bab ini.
+Agar Anda dapat menambahkan pengalaman seperti ini ke sebuah aplikasi, Anda perlu memahami konsep seperti prompt dan completion, serta memilih pustaka untuk digunakan. Itulah yang akan Anda pelajari dalam bab ini.
 
 ## Pendahuluan
 
 Dalam bab ini, Anda akan:
 
-- Mempelajari tentang perpustakaan openai dan konsep intinya.
+- Mempelajari pustaka openai dan konsep-konsep intinya.
 - Membangun aplikasi generasi teks menggunakan openai.
 - Memahami cara menggunakan konsep seperti prompt, temperature, dan token untuk membangun aplikasi generasi teks.
 
 ## Tujuan pembelajaran
 
-Di akhir pelajaran ini, Anda akan bisa:
+Di akhir pelajaran ini, Anda akan mampu:
 
 - Menjelaskan apa itu aplikasi generasi teks.
 - Membangun aplikasi generasi teks menggunakan openai.
-- Mengonfigurasi aplikasi Anda untuk menggunakan lebih banyak atau lebih sedikit token dan juga mengubah temperature, untuk keluaran yang bervariasi.
+- Mengonfigurasi aplikasi Anda agar menggunakan lebih banyak atau lebih sedikit token, serta mengubah temperature untuk menghasilkan keluaran yang bervariasi.
 
 ## Apa itu aplikasi generasi teks?
 
-Biasanya ketika Anda membangun sebuah aplikasi, aplikasi tersebut memiliki beberapa jenis antarmuka seperti berikut:
+Biasanya, saat Anda membangun aplikasi, aplikasi tersebut memiliki semacam antarmuka seperti berikut:
 
-- Berbasis perintah. Aplikasi konsol adalah aplikasi tipikal dimana Anda mengetik sebuah perintah dan aplikasi melakukan tugas. Misalnya, `git` adalah aplikasi berbasis perintah.
-- Antarmuka pengguna (UI). Beberapa aplikasi memiliki antarmuka pengguna grafis (GUI) dimana Anda mengklik tombol, memasukkan teks, memilih opsi dan banyak lagi.
+- Berbasis perintah. Aplikasi konsol adalah aplikasi umum tempat Anda mengetikkan perintah dan aplikasi menjalankan tugas. Misalnya, `git` adalah aplikasi berbasis perintah.
+- Antarmuka pengguna (UI). Beberapa aplikasi memiliki antarmuka pengguna grafis (GUI), tempat Anda mengeklik tombol, memasukkan teks, memilih opsi, dan lainnya.
 
-### Aplikasi konsol dan UI terbatas
+### Aplikasi konsol dan UI memiliki keterbatasan
 
-Bandingkan dengan aplikasi berbasis perintah dimana Anda mengetik perintah:
+Bandingkan dengan aplikasi berbasis perintah yang meminta Anda mengetikkan perintah:
 
-- **Ini terbatas**. Anda tidak bisa sembarang mengetik perintah, hanya perintah yang didukung aplikasi.
-- **Spesifik bahasa**. Beberapa aplikasi mendukung banyak bahasa, tapi secara default aplikasi dibuat untuk bahasa tertentu, meskipun Anda bisa menambahkan dukungan bahasa lain.
+- **Terbatas**. Anda tidak bisa mengetikkan sembarang perintah, hanya perintah yang didukung aplikasi.
+- **Spesifik bahasa**. Beberapa aplikasi mendukung banyak bahasa, tetapi secara default aplikasi dibuat untuk bahasa tertentu, meskipun Anda dapat menambahkan dukungan bahasa lainnya.
 
 ### Manfaat aplikasi generasi teks
 
-Jadi bagaimana aplikasi generasi teks berbeda?
+Jadi, apa perbedaan aplikasi generasi teks?
 
-Dalam aplikasi generasi teks, Anda memiliki lebih banyak fleksibilitas, Anda tidak dibatasi oleh sekumpulan perintah atau bahasa input tertentu. Sebagai gantinya, Anda dapat menggunakan bahasa alami untuk berinteraksi dengan aplikasi. Manfaat lainnya adalah Anda sudah berinteraksi dengan sumber data yang telah dilatih pada korpus informasi yang luas, sedangkan aplikasi tradisional mungkin terbatas pada apa yang ada di database.
+Dalam aplikasi generasi teks, Anda memiliki lebih banyak fleksibilitas dan tidak dibatasi pada serangkaian perintah atau bahasa masukan tertentu. Sebagai gantinya, Anda dapat menggunakan bahasa alami untuk berinteraksi dengan aplikasi. Manfaat lainnya adalah Anda berinteraksi dengan sumber data yang telah dilatih menggunakan korpus informasi yang sangat besar, sedangkan aplikasi tradisional mungkin terbatas pada informasi yang ada di dalam basis data.
 
 ### Apa yang bisa saya bangun dengan aplikasi generasi teks?
 
-Ada banyak hal yang bisa Anda bangun. Contohnya:
+Ada banyak hal yang bisa Anda bangun. Misalnya:
 
-- **Chatbot**. Sebuah chatbot yang menjawab pertanyaan tentang topik, seperti perusahaan Anda dan produknya bisa menjadi pilihan tepat.
-- **Asisten**. LLM sangat hebat pada hal-hal seperti merangkum teks, mendapatkan wawasan dari teks, menghasilkan teks seperti resume dan banyak lagi.
-- **Asisten kode**. Bergantung pada model bahasa yang Anda gunakan, Anda bisa membangun asisten kode yang membantu menulis kode. Misalnya, Anda bisa menggunakan produk seperti GitHub Copilot serta ChatGPT untuk membantu menulis kode.
+- **Chatbot**. Chatbot yang menjawab pertanyaan tentang topik seperti perusahaan Anda dan produknya bisa menjadi pilihan yang cocok.
+- **Asisten**. LLM sangat baik dalam hal seperti meringkas teks, mendapatkan wawasan dari teks, menghasilkan teks seperti resume, dan lainnya.
+- **Asisten kode**. Bergantung pada model bahasa yang Anda gunakan, Anda dapat membangun asisten kode yang membantu Anda menulis kode. Misalnya, Anda dapat menggunakan produk seperti GitHub Copilot maupun ChatGPT untuk membantu menulis kode.
 
-## Bagaimana saya bisa memulai?
+## Bagaimana cara memulai?
 
-Nah, Anda perlu mencari cara untuk mengintegrasikan dengan LLM yang biasanya melibatkan dua pendekatan berikut:
+Anda perlu menemukan cara untuk berintegrasi dengan LLM, yang biasanya mencakup dua pendekatan berikut:
 
-- Menggunakan API. Di sini Anda membentuk permintaan web dengan prompt Anda dan mendapatkan teks yang dihasilkan sebagai respons.
-- Menggunakan perpustakaan. Perpustakaan membantu membungkus panggilan API dan membuatnya lebih mudah digunakan.
+- Menggunakan API. Di sini Anda membuat permintaan web dengan prompt dan menerima teks yang dihasilkan.
+- Menggunakan pustaka. Pustaka membantu mengenkapsulasi pemanggilan API dan membuatnya lebih mudah digunakan.
 
-## Perpustakaan/SDK
+## Pustaka/SDK
 
-Ada beberapa perpustakaan terkenal untuk bekerja dengan LLM seperti:
+Ada beberapa pustaka terkenal untuk bekerja dengan LLM, seperti:
 
-- **openai**, perpustakaan ini memudahkan untuk terhubung ke model Anda dan mengirim prompt.
+- **openai**, pustaka ini memudahkan Anda terhubung ke model dan mengirimkan prompt.
 
-Kemudian ada perpustakaan yang beroperasi pada tingkat lebih tinggi seperti:
+Kemudian ada pustaka yang bekerja pada tingkat lebih tinggi, seperti:
 
-- **Langchain**. Langchain terkenal dan mendukung Python.
-- **Semantic Kernel**. Semantic Kernel adalah perpustakaan dari Microsoft yang mendukung bahasa C#, Python, dan Java.
+- **Langchain**. Langchain dikenal luas dan mendukung Python.
+- **Semantic Kernel**. Semantic Kernel adalah pustaka dari Microsoft yang mendukung bahasa C#, Python, dan Java.
 
 ## Aplikasi pertama menggunakan openai
 
-Mari kita lihat bagaimana kita dapat membangun aplikasi pertama kita, perpustakaan apa yang dibutuhkan, berapa banyak yang dibutuhkan, dan sebagainya.
+Mari kita lihat cara membangun aplikasi pertama kita, pustaka apa yang dibutuhkan, seberapa banyak yang diperlukan, dan seterusnya.
 
-### Pasang openai
+### Instal openai
 
-Ada banyak perpustakaan untuk berinteraksi dengan OpenAI atau Azure OpenAI. Bisa menggunakan berbagai bahasa pemrograman seperti C#, Python, JavaScript, Java dan lainnya. Kami memilih menggunakan perpustakaan `openai` Python, jadi kami akan menggunakan `pip` untuk memasangnya.
+Ada banyak pustaka untuk berinteraksi dengan OpenAI atau Azure OpenAI. Berbagai bahasa pemrograman juga dapat digunakan, seperti C#, Python, JavaScript, Java, dan lainnya. Kami memilih menggunakan pustaka Python `openai`, jadi kita akan menggunakan `pip` untuk menginstalnya.
 
 ```bash
 pip install openai
@@ -87,31 +87,31 @@ pip install openai
 Anda perlu melakukan langkah-langkah berikut:
 
 - Buat akun di Azure [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-- Mendapatkan akses ke Azure OpenAI. Pergi ke [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) dan ajukan permintaan akses.
+- Dapatkan akses ke Azure OpenAI. Buka [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) dan minta akses.
 
   > [!NOTE]
-  > Pada saat tulisan ini dibuat, Anda perlu mengajukan akses ke Azure OpenAI.
+  > Saat artikel ini ditulis, Anda perlu mengajukan permohonan akses ke Azure OpenAI.
 
-- Pasang Python <https://www.python.org/>
-- Sudah membuat sumber daya Layanan Azure OpenAI. Lihat panduan ini tentang cara [membuat sumber daya](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
+- Instal Python <https://www.python.org/>
+- Buat sumber daya Azure OpenAI Service. Lihat panduan ini untuk mengetahui cara [membuat sumber daya](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
 
 ### Temukan kunci API dan endpoint
 
-Pada titik ini, Anda perlu memberitahu perpustakaan `openai` kunci API mana yang akan digunakan. Untuk menemukan kunci API Anda, pergi ke bagian "Keys and Endpoint" dari sumber daya Azure OpenAI Anda dan salin nilai "Key 1".
+Pada tahap ini, Anda perlu memberi tahu pustaka `openai` kunci API mana yang akan digunakan. Untuk menemukan kunci API, buka bagian "Keys and Endpoint" pada sumber daya Azure OpenAI Anda, lalu salin nilai "Key 1".
 
-![Keys and Endpoint resource blade di Azure Portal](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
+![Panel sumber daya Keys and Endpoint di Azure Portal](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
 
-Sekarang setelah Anda menyalin informasi ini, mari instruksikan perpustakaan untuk menggunakannya.
+Setelah informasi ini disalin, mari beri tahu pustaka untuk menggunakannya.
 
 > [!NOTE]
-> Ada baiknya memisahkan kunci API dari kode Anda. Anda dapat melakukannya dengan menggunakan variabel lingkungan.
+> Sebaiknya pisahkan kunci API dari kode Anda. Anda dapat melakukannya dengan menggunakan variabel lingkungan.
 >
 > - Atur variabel lingkungan `OPENAI_API_KEY` ke kunci API Anda.
 >   `export OPENAI_API_KEY='sk-...'`
 
-### Pengaturan konfigurasi Azure
+### Siapkan konfigurasi Azure
 
-Jika Anda menggunakan Azure OpenAI (sekarang bagian dari Microsoft Foundry), berikut cara mengatur konfigurasi. Kami menggunakan klien standar `OpenAI` yang diarahkan ke endpoint Azure OpenAI `/openai/v1/`, yang berfungsi dengan Responses API dan tidak memerlukan `api_version`:
+Jika Anda menggunakan Azure OpenAI (kini bagian dari Microsoft Foundry), berikut cara menyiapkan konfigurasinya. Kita menggunakan klien standar `OpenAI` yang diarahkan ke endpoint Azure OpenAI `/openai/v1/`, yang berfungsi dengan Responses API dan tidak memerlukan `api_version`:
 
 ```python
 import os
@@ -123,33 +123,33 @@ client = OpenAI(
 )
 ```
 
-Di atas kami mengatur hal berikut:
+Di atas, kita menetapkan hal-hal berikut:
 
 - `api_key`, ini adalah kunci API Anda yang ditemukan di Azure Portal atau portal Microsoft Foundry.
-- `base_url`, ini adalah endpoint sumber daya Foundry Anda dengan `/openai/v1/` yang ditambahkan. Endpoint v1 stabil ini berfungsi di OpenAI dan Azure OpenAI tanpa pengelolaan `api_version`.
+- `base_url`, ini adalah endpoint sumber daya Foundry Anda dengan tambahan `/openai/v1/`. Endpoint v1 yang stabil berfungsi di OpenAI dan Azure OpenAI tanpa pengelolaan `api_version`.
 
-> [!NOTE] > `os.environ` membaca variabel lingkungan. Anda dapat menggunakannya untuk membaca variabel lingkungan seperti `AZURE_OPENAI_API_KEY` dan `AZURE_OPENAI_ENDPOINT`. Atur variabel lingkungan ini di terminal Anda atau menggunakan perpustakaan seperti `dotenv`.
+> [!NOTE] > `os.environ` membaca variabel lingkungan. Anda dapat menggunakannya untuk membaca variabel lingkungan seperti `AZURE_OPENAI_API_KEY` dan `AZURE_OPENAI_ENDPOINT`. Atur variabel lingkungan ini di terminal atau dengan menggunakan pustaka seperti `dotenv`.
 
-## Menghasilkan teks
+## Hasilkan teks
 
-Cara menghasilkan teks adalah dengan menggunakan Responses API melalui metode `responses.create`. Berikut contohnya:
+Cara untuk menghasilkan teks adalah dengan menggunakan Responses API melalui metode `responses.create`. Berikut contohnya:
 
 ```python
 prompt = "Complete the following: Once upon a time there was a"
 
 response = client.responses.create(
-    model="gpt-5-mini",  # ini adalah nama deployment model Anda
+    model="gpt-5-mini",  # this is your model deployment name
     input=prompt,
     store=False,
 )
 print(response.output_text)
 ```
 
-Dalam kode di atas, kami membuat respons dan memasukkan model yang ingin digunakan serta prompt-nya. Kemudian kami mencetak teks yang dihasilkan melalui `response.output_text`.
+Pada kode di atas, kita membuat respons dan memberikan model yang ingin digunakan serta prompt. Kemudian kita mencetak teks yang dihasilkan melalui `response.output_text`.
 
-### Percakapan multi-giliran (multi-turn)
+### Percakapan multi-giliran
 
-Responses API sangat cocok untuk kedua kasus generasi teks satu giliran dan chatbot multi-giliran - Anda memberikan daftar pesan di `input` untuk membangun percakapan:
+Responses API cocok untuk generasi teks satu giliran maupun chatbot multi-giliran — Anda memberikan daftar pesan dalam `input` untuk membangun percakapan:
 
 ```python
 from openai import OpenAI
@@ -160,13 +160,13 @@ response = client.responses.create(model="gpt-5-mini", input="Hello world", stor
 print(response.output_text)
 ```
 
-Lebih lanjut tentang fungsionalitas ini di bab yang akan datang.
+Kita akan membahas lebih lanjut fungsi ini di bab mendatang.
 
 ## Latihan - aplikasi generasi teks pertama Anda
 
-Sekarang kita telah belajar cara mengatur dan mengonfigurasi openai, saatnya membangun aplikasi generasi teks pertama Anda. Untuk membangun aplikasi Anda, ikuti langkah-langkah ini:
+Setelah mempelajari cara menyiapkan dan mengonfigurasi openai, kini saatnya membangun aplikasi generasi teks pertama Anda. Untuk membangun aplikasi, ikuti langkah-langkah berikut:
 
-1. Buat lingkungan virtual dan pasang openai:
+1. Buat lingkungan virtual dan instal openai:
 
    ```bash
    python -m venv venv
@@ -175,10 +175,10 @@ Sekarang kita telah belajar cara mengatur dan mengonfigurasi openai, saatnya mem
    ```
 
    > [!NOTE]
-   > Jika Anda menggunakan Windows ketik `venv\Scripts\activate` sebagai gantinya `source venv/bin/activate`.
+   > Jika Anda menggunakan Windows, ketik `venv\Scripts\activate` sebagai pengganti `source venv/bin/activate`.
 
    > [!NOTE]
-   > Temukan kunci Azure OpenAI Anda dengan pergi ke [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) dan cari `Open AI` lalu pilih `Open AI resource` dan kemudian pilih `Keys and Endpoint` dan salin nilai `Key 1`.
+   > Temukan kunci Azure OpenAI Anda dengan membuka [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst), lalu cari `Open AI`, pilih `Open AI resource`, kemudian pilih `Keys and Endpoint` dan salin nilai `Key 1`.
 
 1. Buat file _app.py_ dan masukkan kode berikut:
 
@@ -192,18 +192,18 @@ Sekarang kita telah belajar cara mengatur dan mengonfigurasi openai, saatnya mem
    )
    deployment_name = "<deployment name>"
 
-   # tambahkan kode penyelesaian Anda
+   # add your completion code
    prompt = "Complete the following: Once upon a time there was a"
 
-   # buat permintaan menggunakan API Respons
+   # make a request using the Responses API
    response = client.responses.create(model=deployment_name, input=prompt, store=False)
 
-   # cetak respons
+   # print response
    print(response.output_text)
    ```
 
    > [!NOTE]
-   > Jika Anda menggunakan OpenAI biasa (bukan Azure), gunakan `client = OpenAI(api_key="<ganti nilai ini dengan kunci OpenAI Anda>")` (tanpa `base_url`) dan berikan nama model seperti `gpt-5-mini` alih-alih nama implementasi.
+   > Jika Anda menggunakan OpenAI biasa (bukan Azure), gunakan `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (tanpa `base_url`) dan berikan nama model seperti `gpt-5-mini`, bukan nama deployment.
 
    Anda akan melihat keluaran seperti berikut:
 
@@ -213,25 +213,25 @@ Sekarang kita telah belajar cara mengatur dan mengonfigurasi openai, saatnya mem
    Once upon a time there was a very unhappy mermaid.
    ```
 
-## Jenis prompt yang berbeda, untuk hal yang berbeda
+## Berbagai jenis prompt untuk berbagai kebutuhan
 
-Sekarang Anda sudah melihat bagaimana menghasilkan teks menggunakan prompt. Anda bahkan sudah memiliki program berjalan yang bisa Anda modifikasi dan ubah untuk menghasilkan berbagai jenis teks.
+Kini Anda telah melihat cara menghasilkan teks menggunakan prompt. Anda bahkan sudah memiliki program yang berjalan dan dapat dimodifikasi untuk menghasilkan berbagai jenis teks.
 
-Prompt dapat digunakan untuk berbagai tugas. Misalnya:
+Prompt dapat digunakan untuk berbagai macam tugas. Misalnya:
 
-- **Menghasilkan jenis teks**. Misalnya, Anda bisa menghasilkan puisi, pertanyaan untuk kuis dll.
-- **Mencari informasi**. Anda dapat menggunakan prompt untuk mencari informasi seperti contoh berikut 'Apa arti CORS dalam pengembangan web?'.
-- **Menghasilkan kode**. Anda bisa menggunakan prompt untuk menghasilkan kode, misalnya membuat ekspresi reguler untuk memvalidasi email atau mengapa tidak menghasilkan program lengkap, seperti aplikasi web?
+- **Menghasilkan jenis teks tertentu**. Misalnya, Anda dapat menghasilkan puisi, pertanyaan untuk kuis, dan sebagainya.
+- **Mencari informasi**. Anda dapat menggunakan prompt untuk mencari informasi seperti pada contoh berikut: 'Apa arti CORS dalam pengembangan web?'.
+- **Menghasilkan kode**. Anda dapat menggunakan prompt untuk menghasilkan kode, misalnya membuat ekspresi reguler untuk memvalidasi alamat email, atau bahkan menghasilkan program lengkap seperti aplikasi web.
 
 ## Kasus penggunaan yang lebih praktis: generator resep
 
-Bayangkan Anda memiliki bahan di rumah dan ingin memasak sesuatu. Untuk itu, Anda membutuhkan resep. Cara menemukan resep adalah menggunakan mesin pencari atau Anda bisa menggunakan LLM untuk melakukannya.
+Bayangkan Anda memiliki bahan-bahan di rumah dan ingin memasak sesuatu. Untuk itu, Anda membutuhkan resep. Salah satu cara mencari resep adalah menggunakan mesin pencari, atau Anda dapat menggunakan LLM.
 
-Anda bisa menulis prompt seperti ini:
+Anda dapat menulis prompt seperti berikut:
 
-> "Tunjukkan 5 resep untuk hidangan dengan bahan berikut: ayam, kentang, dan wortel. Per resep, sebutkan semua bahan yang digunakan"
+> "Tampilkan 5 resep hidangan dengan bahan-bahan berikut: ayam, kentang, dan wortel. Untuk setiap resep, sebutkan semua bahan yang digunakan."
 
-Mengingat prompt di atas, Anda mungkin mendapatkan jawaban yang mirip dengan:
+Berdasarkan prompt di atas, Anda mungkin mendapatkan respons seperti:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -295,16 +295,16 @@ Ingredients:
 - 1 teaspoon dried oregano
 ```
 
-Hasil ini bagus, saya tahu apa yang akan dimasak. Saat ini, apa yang bisa menjadi perbaikan berguna adalah:
+Hasil ini bagus, saya tahu harus memasak apa. Pada tahap ini, beberapa peningkatan yang mungkin berguna adalah:
 
-- Memfilter bahan yang tidak saya suka atau yang saya alergi.
-- Membuat daftar belanja, jika saya tidak memiliki semua bahan di rumah.
+- Menyaring bahan-bahan yang tidak saya sukai atau yang membuat saya alergi.
+- Membuat daftar belanja jika saya tidak memiliki semua bahan di rumah.
 
-Untuk kasus di atas, mari tambahkan prompt tambahan:
+Untuk kasus-kasus di atas, mari tambahkan prompt tambahan:
 
-> "Tolong hilangkan resep dengan bawang putih karena saya alergi dan ganti dengan bahan lain. Juga, tolong buat daftar belanja untuk resep-resep tersebut, mengingat saya sudah punya ayam, kentang, dan wortel di rumah."
+> "Tolong hapus resep yang menggunakan bawang putih karena saya alergi, lalu ganti dengan bahan lain. Selain itu, buat daftar belanja untuk resep-resep tersebut, dengan mempertimbangkan bahwa saya sudah memiliki ayam, kentang, dan wortel di rumah."
 
-Kini Anda memiliki hasil baru, yaitu:
+Kini Anda mendapatkan hasil baru, yaitu:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -371,13 +371,13 @@ Shopping List:
 - Pepper
 ```
 
-Itu adalah lima resep Anda, tanpa bawang putih dan Anda juga mendapatkan daftar belanja dengan memperhitungkan apa yang sudah ada di rumah.
+Itulah lima resep Anda, tanpa bawang putih, dan Anda juga mendapatkan daftar belanja yang mempertimbangkan bahan-bahan yang sudah tersedia di rumah.
 
 ## Latihan - buat generator resep
 
-Sekarang kita telah memainkan sebuah skenario, mari kita tulis kode untuk menyesuaikan skenario yang ditunjukkan. Untuk itu, ikuti langkah-langkah berikut:
+Setelah mencoba sebuah skenario, mari kita tulis kode untuk meniru skenario yang ditunjukkan. Untuk melakukannya, ikuti langkah-langkah berikut:
 
-1. Gunakan file _app.py_ yang ada sebagai titik awal
+1. Gunakan file _app.py_ yang sudah ada sebagai titik awal
 1. Temukan variabel `prompt` dan ubah kodenya menjadi seperti berikut:
 
    ```python
@@ -396,22 +396,22 @@ Sekarang kita telah memainkan sebuah skenario, mari kita tulis kode untuk menyes
    -Chicken, Potato, and Carrot Curry: 1 tablespoon vegetable oil, 1 large onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 teaspoon ground coriander, 1 teaspoon ground cumin, 1/2 teaspoon ground turmeric, 1/2 teaspoon ground ginger, 1/4 teaspoon cayenne pepper, 2 cups chicken broth, 1/2 cup dry white wine, 1 (15-ounce) can chickpeas, drained and rinsed, 1/2 cup raisins, 1/2 cup chopped fresh cilantro
    ```
 
-   > CATATAN, LLM Anda nondeterministik, jadi Anda mungkin mendapatkan hasil berbeda setiap kali menjalankan program.
+   > CATATAN, LLM Anda bersifat nondeterministik, jadi hasilnya mungkin berbeda setiap kali Anda menjalankan program.
 
-   Bagus, mari kita lihat bagaimana kita bisa memperbaiki hal ini. Untuk memperbaiki, kita ingin memastikan kode fleksibel, sehingga bahan dan jumlah resep bisa ditingkatkan dan diubah.
+   Bagus, mari kita lihat cara meningkatkan hasilnya. Untuk itu, kita ingin memastikan kode bersifat fleksibel, sehingga bahan-bahan dan jumlah resep dapat disesuaikan dan diubah.
 
-1. Mari kita ubah kodenya seperti berikut:
+1. Mari ubah kode dengan cara berikut:
 
    ```python
    no_recipes = input("No of recipes (for example, 5): ")
 
    ingredients = input("List of ingredients (for example, chicken, potatoes, and carrots): ")
 
-   # interpolasi jumlah resep ke dalam prompt dan bahan-bahan
+   # interpolate the number of recipes into the prompt an ingredients
    prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used"
    ```
 
-   Mengambil kode untuk uji coba, bisa terlihat seperti ini:
+   Saat kode ini dicoba, hasilnya bisa terlihat seperti berikut:
 
    ```output
    No of recipes (for example, 5): 3
@@ -422,13 +422,13 @@ Sekarang kita telah memainkan sebuah skenario, mari kita tulis kode untuk menyes
    -Strawberry milk: milk, strawberries, sugar, vanilla extract
    ```
 
-### Tingkatkan dengan menambah filter dan daftar belanja
+### Tingkatkan dengan menambahkan filter dan daftar belanja
 
-Kita sekarang memiliki aplikasi yang bekerja mampu menghasilkan resep dan cukup fleksibel karena bergantung pada input pengguna, baik pada jumlah resep maupun bahan yang digunakan.
+Kini kita memiliki aplikasi yang berfungsi untuk membuat resep dan bersifat fleksibel karena mengandalkan masukan dari pengguna, baik untuk jumlah resep maupun bahan-bahan yang digunakan.
 
-Untuk memperbaikinya lebih lanjut, kita ingin menambahkan hal berikut:
+Untuk meningkatkannya lebih lanjut, kita ingin menambahkan hal-hal berikut:
 
-- **Memfilter bahan**. Kita ingin dapat memfilter bahan yang tidak kita suka atau yang kita alergi. Untuk perubahan ini, kita bisa mengedit prompt yang ada dan menambahkan kondisi filter di akhir prompt seperti ini:
+- **Saring bahan-bahan**. Kita ingin dapat menyaring bahan-bahan yang tidak disukai atau yang menyebabkan alergi. Untuk melakukan perubahan ini, kita dapat mengedit prompt yang sudah ada dan menambahkan kondisi filter di akhir seperti berikut:
 
   ```python
   filter = input("Filter (for example, vegetarian, vegan, or gluten-free): ")
@@ -436,9 +436,9 @@ Untuk memperbaikinya lebih lanjut, kita ingin menambahkan hal berikut:
   prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used, no {filter}"
   ```
 
-  Di atas, kita menambahkan `{filter}` di akhir prompt dan juga menangkap nilai filter dari pengguna.
+  Di atas, kita menambahkan `{filter}` di akhir prompt dan juga mengambil nilai filter dari pengguna.
 
-  Contoh masukan saat menjalankan program sekarang bisa seperti ini:
+  Contoh masukan saat menjalankan program sekarang dapat terlihat seperti ini:
 
   ```output
   No of recipes (for example, 5): 3
@@ -505,14 +505,13 @@ Untuk memperbaikinya lebih lanjut, kita ingin menambahkan hal berikut:
   5. Add to soup and simmer for an additional 5 minutes, or until soup has thickened.
   ```
 
-  Seperti yang Anda lihat, resep dengan susu sudah disaring keluar. Namun, jika Anda intoleran laktosa, Anda mungkin ingin juga menyaring resep dengan keju, jadi perlu kejelasan.
+  Seperti yang Anda lihat, semua resep yang mengandung susu telah disaring. Namun, jika Anda intoleran terhadap laktosa, Anda mungkin juga ingin menyaring resep yang mengandung keju, jadi Anda perlu menyatakannya dengan jelas.
 
+- **Buat daftar belanja**. Kita ingin membuat daftar belanja dengan mempertimbangkan bahan-bahan yang sudah tersedia di rumah.
 
-- **Buat daftar belanja**. Kita ingin membuat daftar belanja, dengan mempertimbangkan apa yang sudah kita miliki di rumah.
+  Untuk fungsi ini, kita dapat mencoba menyelesaikan semuanya dalam satu prompt atau membaginya menjadi dua prompt. Mari kita coba pendekatan kedua. Di sini, kita menyarankan untuk menambahkan prompt tambahan, tetapi agar cara ini berfungsi, kita perlu menambahkan hasil dari prompt pertama sebagai konteks ke prompt berikutnya.
 
-  Untuk fungsi ini, kita bisa mencoba menyelesaikan semuanya dalam satu prompt atau kita bisa membaginya menjadi dua prompt. Mari coba pendekatan yang kedua. Di sini kami menyarankan menambahkan prompt tambahan, tapi untuk itu berhasil, kita perlu menambahkan hasil dari prompt sebelumnya sebagai konteks pada prompt berikutnya.
-
-  Temukan bagian dalam kode yang mencetak hasil dari prompt pertama dan tambahkan kode berikut di bawahnya:
+  Temukan bagian kode yang mencetak hasil dari prompt pertama, lalu tambahkan kode berikut di bawahnya:
 
   ```python
   old_prompt_result = response.output_text
@@ -521,26 +520,26 @@ Untuk memperbaikinya lebih lanjut, kita ingin menambahkan hal berikut:
   new_prompt = f"{old_prompt_result} {prompt}"
   response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
 
-  # cetak respons
+  # print response
   print("Shopping list:")
   print(response.output_text)
   ```
 
-  Perhatikan hal berikut:
+  Perhatikan hal-hal berikut:
 
-  1. Kami membangun prompt baru dengan menambahkan hasil dari prompt pertama ke prompt baru:
+  1. Kita membuat prompt baru dengan menambahkan hasil dari prompt pertama ke prompt baru:
 
      ```python
      new_prompt = f"{old_prompt_result} {prompt}"
      ```
 
-  1. Kami membuat permintaan baru, tapi juga mempertimbangkan jumlah token yang diminta pada prompt pertama, jadi kali ini kami mengatakan `max_output_tokens` adalah 1200.
+  1. Kita membuat permintaan baru, sekaligus mempertimbangkan jumlah token yang diminta pada prompt pertama, sehingga kali ini kita menetapkan `max_output_tokens` menjadi 1200.
 
      ```python
      response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
      ```
 
-     Dengan mencoba kode ini, kita sekarang mendapatkan output sebagai berikut:
+     Setelah mencoba kode ini, kita mendapatkan keluaran berikut:
 
      ```output
      No of recipes (for example, 5): 2
@@ -554,19 +553,19 @@ Untuk memperbaikinya lebih lanjut, kita ingin menambahkan hal berikut:
      -Flour, baking powder, baking soda, salt, sugar, egg, buttermilk, butter, apple, nutmeg, cinnamon, allspice
      ```
 
-## Tingkatkan pengaturan Anda
+## Tingkatkan penyiapan Anda
 
-Apa yang kita miliki sejauh ini adalah kode yang berfungsi, tetapi ada beberapa penyesuaian yang harus kita lakukan untuk meningkatkan semuanya lebih lanjut. Beberapa hal yang harus kita lakukan adalah:
+Sejauh ini, kita memiliki kode yang berfungsi, tetapi ada beberapa penyesuaian yang sebaiknya kita lakukan untuk menyempurnakannya. Beberapa hal yang sebaiknya kita lakukan:
 
-- **Pisahkan rahasia dari kode**, seperti kunci API. Rahasia tidak boleh ada di dalam kode dan harus disimpan di tempat yang aman. Untuk memisahkan rahasia dari kode, kita bisa menggunakan variabel lingkungan dan pustaka seperti `python-dotenv` untuk memuatnya dari file. Berikut adalah bagaimana itu terlihat dalam kode:
+- **Pisahkan rahasia dari kode**, seperti kunci API. Rahasia tidak seharusnya berada di dalam kode dan harus disimpan di lokasi yang aman. Untuk memisahkan rahasia dari kode, kita dapat menggunakan variabel lingkungan dan pustaka seperti `python-dotenv` untuk memuatnya dari sebuah file. Berikut contohnya dalam kode:
 
-  1. Buat file `.env` dengan isi berikut:
+  1. Buat file `.env` dengan konten berikut:
 
      ```bash
      OPENAI_API_KEY=sk-...
      ```
 
-     > Catatan, untuk Azure OpenAI di Microsoft Foundry, Anda perlu mengatur variabel lingkungan berikut sebagai gantinya:
+     > Catatan, untuk Azure OpenAI di Microsoft Foundry, Anda perlu menetapkan variabel lingkungan berikut:
 
      ```bash
      AZURE_OPENAI_API_KEY=<replace>
@@ -574,7 +573,7 @@ Apa yang kita miliki sejauh ini adalah kode yang berfungsi, tetapi ada beberapa 
      AZURE_OPENAI_API_VERSION=2024-10-21
      ```
 
-     Dalam kode, Anda akan memuat variabel lingkungan seperti ini:
+     Dalam kode, Anda dapat memuat variabel lingkungan seperti ini:
 
      ```python
      import os
@@ -586,29 +585,29 @@ Apa yang kita miliki sejauh ini adalah kode yang berfungsi, tetapi ada beberapa 
      client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
      ```
 
-- **Sedikit kata tentang panjang token**. Kita harus mempertimbangkan berapa banyak token yang kita butuhkan untuk menghasilkan teks yang kita inginkan. Token berbiaya uang, jadi bila memungkinkan, kita harus mencoba hemat dengan jumlah token yang digunakan. Misalnya, bisakah kita mengubah prompt sehingga kita bisa menggunakan token lebih sedikit?
+- **Sedikit tentang panjang token**. Kita sebaiknya mempertimbangkan jumlah token yang diperlukan untuk menghasilkan teks yang kita inginkan. Token membutuhkan biaya, jadi sebisa mungkin kita perlu berhemat dalam menggunakan token. Misalnya, bisakah kita merumuskan prompt agar menggunakan lebih sedikit token?
 
-  Untuk mengubah jumlah token yang digunakan, Anda dapat menggunakan parameter `max_output_tokens`. Misalnya, jika Anda ingin menggunakan 100 token, Anda akan melakukan:
+  Untuk mengubah jumlah token yang digunakan, Anda dapat menggunakan parameter `max_output_tokens`. Misalnya, jika Anda ingin menggunakan 100 token, lakukan seperti ini:
 
   ```python
   response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, store=False)
   ```
 
-- **Bereksperimen dengan temperature**. Temperature adalah sesuatu yang belum kami sebutkan sejauh ini tetapi merupakan konteks penting bagi bagaimana program kami bekerja. Semakin tinggi nilai temperature semakin acak outputnya. Sebaliknya semakin rendah nilai temperature semakin dapat diprediksi outputnya. Pertimbangkan apakah Anda menginginkan variasi dalam output atau tidak.
+- **Bereksperimen dengan temperature**. Temperature adalah hal yang belum kita bahas sejauh ini, tetapi merupakan faktor penting yang memengaruhi kinerja program kita. Semakin tinggi nilai temperature, semakin acak hasilnya. Sebaliknya, semakin rendah nilai temperature, semakin mudah diprediksi hasilnya. Pertimbangkan apakah Anda menginginkan variasi dalam hasil atau tidak.
 
-  Untuk mengubah temperature, Anda dapat menggunakan parameter `temperature`. Misalnya, jika Anda ingin menggunakan temperature 0.5, Anda lakukan:
+  Untuk mengubah temperature, Anda dapat menggunakan parameter `temperature`. Misalnya, jika Anda ingin menggunakan temperature 0.5, lakukan seperti ini:
 
   ```python
   response = client.responses.create(model=deployment, input=prompt, temperature=0.5, store=False)
   ```
 
-  > Catatan, semakin mendekati 1.0, semakin bervariasi outputnya.
+  > Catatan, semakin mendekati 1.0, semakin beragam hasilnya.
 
-- **Model reasoning tidak menggunakan `temperature`**. Ini adalah perubahan penting tahun 2026. Model saat ini yang tidak usang di Microsoft Foundry adalah **model reasoning** (keluarga GPT-5, seri o) - dan mereka **tidak mendukung `temperature` atau `top_p`** (juga tidak `max_tokens`; gunakan `max_output_tokens`). Jika Anda mengirim `temperature` ke `gpt-5-mini` Anda akan mendapatkan error "parameter tidak didukung". Jadi untuk mencoba contoh temperature di atas, arahkan ke model yang masih mendukung kontrol sampling - misalnya model **Llama** terbuka seperti `Llama-3.3-70B-Instruct` dari [katalog model Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), dipanggil melalui endpoint Foundry Models / Azure AI Inference (cara yang sama seperti contoh `githubmodels-*`). Untuk model reasoning seperti GPT-5, Anda mengarahkan output secara berbeda:
-  - **Rekayasa prompt** - instruksi yang jelas, contoh, dan output terstruktur (lihat pelajaran [04 - Prompt Engineering](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) melakukan pekerjaan yang dulu dilakukan opsi sampling.
-  - **Kontrol reasoning** - parameter seperti usaha reasoning/verbosity menukar kedalaman reasoning terhadap latensi dan biaya.
+- **Model penalaran tidak menggunakan `temperature`**. Ini merupakan perubahan penting pada tahun 2026. Model-model terkini yang tidak didepresiasi di Microsoft Foundry adalah **model penalaran** (keluarga GPT-5, seri o) - dan model-model tersebut **tidak mendukung `temperature` atau `top_p`** (juga tidak mendukung `max_tokens`; gunakan `max_output_tokens`). Jika Anda mengirim `temperature` ke `gpt-5-mini`, Anda akan mendapatkan kesalahan "parameter not supported". Jadi, untuk mencoba contoh temperature di atas, arahkan ke model yang masih mendukung kontrol sampling - misalnya model **Llama** terbuka seperti `Llama-3.3-70B-Instruct` dari [katalog model Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), yang dipanggil melalui endpoint Foundry Models / Azure AI Inference (dengan cara yang sama seperti sampel `githubmodels-*`). Untuk model penalaran seperti GPT-5, Anda mengarahkan hasilnya dengan cara lain:
+  - **Rekayasa prompt** - instruksi, contoh, dan keluaran terstruktur yang jelas (lihat pelajaran [04 - Rekayasa Prompt](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) menggantikan fungsi yang sebelumnya dilakukan oleh pengaturan sampling.
+  - **Kontrol penalaran** - parameter seperti upaya penalaran/tingkat perincian menyeimbangkan kedalaman penalaran dengan latensi dan biaya.
 
-  Singkatnya: `temperature`/`top_p` masih berlaku di banyak model (Llama, Mistral, Phi, dan keluarga GPT-4.x - meski GPT-4.x sedang dihentikan), tapi arah perkembangan adalah rekayasa prompt + kontrol reasoning pada model reasoning seperti GPT-5.
+  Singkatnya: `temperature`/`top_p` masih valid pada banyak model (Llama, Mistral, Phi, dan keluarga GPT-4.x - meskipun GPT-4.x sedang dihentikan), tetapi arah pengembangannya adalah rekayasa prompt + kontrol penalaran pada model penalaran seperti GPT-5.
 
 ## Tugas
 
@@ -616,15 +615,15 @@ Untuk tugas ini, Anda dapat memilih apa yang ingin dibuat.
 
 Berikut beberapa saran:
 
-- Ubah aplikasi pembuat resep untuk meningkatkannya lebih lanjut. Bermain-main dengan nilai temperature, dan prompt untuk melihat apa yang bisa Anda hasilkan.
-- Buat "teman belajar". Aplikasi ini harus bisa menjawab pertanyaan tentang suatu topik misalnya Python, Anda dapat membuat prompt seperti "Apa itu topik tertentu dalam Python?", atau Anda bisa membuat prompt yang mengatakan, tunjukkan kode untuk topik tertentu dll.
-- Bot sejarah, membuat sejarah hidup kembali, perintahkan bot untuk berperan sebagai karakter sejarah tertentu dan tanyakan pertanyaan tentang kehidupan dan zamannya.
+- Sempurnakan aplikasi pembuat resep agar lebih baik. Coba berbagai nilai temperature dan prompt untuk melihat apa yang dapat Anda hasilkan.
+- Buat "teman belajar". Aplikasi ini harus dapat menjawab pertanyaan tentang suatu topik, misalnya Python. Anda dapat menggunakan prompt seperti "Apa itu topik tertentu di Python?", atau menggunakan prompt yang meminta aplikasi menampilkan kode untuk topik tertentu, dan sebagainya.
+- Bot sejarah, hidupkan sejarah dengan menginstruksikan bot untuk memerankan tokoh sejarah tertentu dan ajukan pertanyaan tentang kehidupan serta zamannya.
 
 ## Solusi
 
 ### Teman belajar
 
-Berikut adalah prompt pemula, lihat bagaimana Anda dapat menggunakannya dan mengubahnya sesuai keinginan Anda.
+Berikut adalah prompt awal. Lihat bagaimana Anda dapat menggunakannya dan menyesuaikannya sesuai keinginan.
 
 ```text
 - "You're an expert on the Python language
@@ -639,7 +638,7 @@ Berikut adalah prompt pemula, lihat bagaimana Anda dapat menggunakannya dan meng
 
 ### Bot sejarah
 
-Berikut beberapa prompt yang bisa Anda gunakan:
+Berikut beberapa prompt yang dapat Anda gunakan:
 
 ```text
 - "You are Abe Lincoln, tell me about yourself in 3 sentences, and respond using grammar and words like Abe would have used"
@@ -648,23 +647,23 @@ Berikut beberapa prompt yang bisa Anda gunakan:
    Tell me about your greatest accomplishments, in 300 words"
 ```
 
-## Pemeriksaan pengetahuan
+## Uji pemahaman
 
 Apa fungsi konsep temperature?
 
-1. Mengendalikan seberapa acak outputnya.
-1. Mengendalikan seberapa besar responsnya.
-1. Mengendalikan berapa banyak token yang digunakan.
+1. Mengontrol seberapa acak hasilnya.
+1. Mengontrol seberapa panjang responsnya.
+1. Mengontrol jumlah token yang digunakan.
 
 ## 🚀 Tantangan
 
-Saat mengerjakan tugas, coba variasikan temperature, coba set ke 0, 0.5, dan 1. Ingat bahwa 0 adalah yang paling tidak bervariasi dan 1 adalah yang paling banyak variasinya. Nilai mana yang paling cocok untuk aplikasi Anda?
+Saat mengerjakan tugas, cobalah variasikan temperature, misalnya atur ke 0, 0.5, dan 1. Ingat bahwa 0 menghasilkan variasi paling sedikit, sedangkan 1 menghasilkan variasi paling banyak. Nilai mana yang paling cocok untuk aplikasi Anda?
 
-## Kerja bagus! Lanjutkan Pembelajaran Anda
+## Kerja Bagus! Lanjutkan Pembelajaran Anda
 
-Setelah menyelesaikan pelajaran ini, lihat koleksi [Generative AI Learning](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) untuk terus meningkatkan pengetahuan Generative AI Anda!
+Setelah menyelesaikan pelajaran ini, kunjungi [koleksi Pembelajaran AI Generatif](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kami untuk terus meningkatkan pengetahuan AI Generatif Anda!
 
-Lanjut ke Pelajaran 7 di mana kita akan melihat cara [membangun aplikasi chat](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Lanjutkan ke Pelajaran 7, tempat kita akan membahas cara [membangun aplikasi obrolan](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

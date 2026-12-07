@@ -1,207 +1,206 @@
-# Pagsusuri at paghahambing ng iba't ibang LLMs
+# Pagsusuri at paghahambing ng iba't ibang LLM
 
-[![Pagsusuri at paghahambing ng iba't ibang LLMs](../../../translated_images/tl/02-lesson-banner.ef94c84979f97f60.webp)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
+[![Pagsusuri at paghahambing ng iba't ibang LLM](../../../translated_images/tl/02-lesson-banner.ef94c84979f97f60.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
 
-> _I-click ang larawan sa itaas upang panoorin ang video ng leksyon na ito_
+> _I-click ang larawan sa itaas upang mapanood ang video ng araling ito_
 
-Sa nakaraang leksyon, nakita natin kung paano binabago ng Generative AI ang tanawin ng teknolohiya, kung paano gumagana ang Malalaking Modelo ng Wika (LLMs) at kung paano maaaring gamitin ng isang negosyo - tulad ng aming startup - ang mga ito sa kanilang mga kaso ng paggamit at magpalago! Sa kabanatang ito, titingnan natin ang paghahambing at pagbibigay-kaibahan sa iba't ibang uri ng malalaking modelo ng wika (LLMs) upang maunawaan ang kanilang mga kalamangan at kahinaan.
+Sa nakaraang aralin, nakita natin kung paano binabago ng Generative AI ang larangan ng teknolohiya, kung paano gumagana ang Large Language Models (LLM), at kung paano magagamit ng isang negosyo—gaya ng aming startup—ang mga ito sa mga gamit nito at lumago! Sa kabanatang ito, ihahambing natin ang iba't ibang uri ng malalaking language model (LLM) upang maunawaan ang mga kalakasan at kahinaan ng mga ito.
 
-Ang susunod na hakbang sa paglalakbay ng aming startup ay ang pagsiyasat sa kasalukuyang tanawin ng LLMs at pag-unawa kung alin ang angkop para sa aming kaso ng paggamit.
+Ang susunod na hakbang sa paglalakbay ng aming startup ay ang pagsusuri sa kasalukuyang kalagayan ng mga LLM at pag-unawa kung alin sa mga ito ang angkop sa aming gamit.
 
 ## Panimula
 
-Saklaw ng leksyong ito:
+Tatalakayin sa araling ito ang:
 
-- Iba't ibang uri ng LLMs sa kasalukuyang tanawin.
-- Pagsubok, pag-uulit, at paghahambing ng iba't ibang modelo para sa iyong kaso ng paggamit sa Azure.
-- Paano mag-deploy ng isang LLM.
+- Iba't ibang uri ng LLM sa kasalukuyang kalagayan.
+- Pagsubok, pag-ulit, at paghahambing ng iba't ibang modelo para sa iyong gamit sa Azure.
+- Paano mag-deploy ng LLM.
 
 ## Mga Layunin sa Pagkatuto
 
-Pagkatapos makumpleto ang leksyong ito, magagawa mong:
+Pagkatapos makumpleto ang araling ito, magagawa mong:
 
-- Piliin ang tamang modelo para sa iyong kaso ng paggamit.
-- Maunawaan kung paano subukan, ulitin, at pabutihin ang performance ng iyong modelo.
+- Piliin ang tamang modelo para sa iyong gamit.
+- Maunawaan kung paano subukan, ulitin, at pahusayin ang performance ng iyong modelo.
 - Malaman kung paano nagde-deploy ng mga modelo ang mga negosyo.
 
-## Unawain ang iba't ibang uri ng LLMs
+## Unawain ang iba't ibang uri ng LLM
 
-Maaaring magkaroon ng maraming kategorya ang LLMs batay sa kanilang arkitektura, training data, at kaso ng paggamit. Ang pag-unawa sa mga pagkakaibang ito ay makakatulong sa aming startup na pumili ng tamang modelo para sa sitwasyon, at maunawaan kung paano subukan, ulitin, at pahusayin ang performance.
+Maaaring uriin ang mga LLM sa iba't ibang paraan batay sa arkitektura, datos sa pagsasanay, at gamit ng mga ito. Makakatulong sa aming startup ang pag-unawa sa mga pagkakaibang ito upang mapili ang tamang modelo para sa sitwasyon, at maunawaan kung paano subukan, ulitin, at pahusayin ang performance.
 
-Maraming iba't ibang uri ng mga modelo ng LLM, ang pagpili mo ng modelo ay depende sa layunin mong gamitin ito, sa iyong data, kung gaano ka handang magbayad, at iba pa.
+Maraming iba't ibang uri ng LLM model. Nakadepende ang pagpili mo ng modelo sa layunin mo sa paggamit nito, sa iyong datos, sa halagang handa mong bayaran, at sa iba pa.
 
-Depende kung gagamitin mo ang mga modelo para sa teksto, audio, video, pagbuo ng larawan, at iba pa, maaari kang pumili ng ibang uri ng modelo.
+Depende kung gagamitin mo ang mga modelo para sa text, audio, video, pagbuo ng larawan, at iba pa, maaari kang pumili ng ibang uri ng modelo.
 
-- **Pagrekognisa ng audio at pagsasalita**. Ang mga Whisper-style na modelo ay kapaki-pakinabang pa rin bilang mga pangkalahatang modelo ng pagsasalita, ngunit maliban dito, mayroon ding mas bagong mga speech-to-text models tulad ng `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, at mga variant ng diarization. Suriin ang saklaw ng wika, diarization, suporta sa real-time, latency, at gastos para sa iyong sitwasyon. Matuto pa sa [OpenAI speech-to-text documentation](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst).
+- **Pagkilala sa audio at pagsasalita**. Kapaki-pakinabang pa rin ang mga modelong tulad ng Whisper bilang mga pangkalahatang modelong kumikilala sa pagsasalita, ngunit kabilang na rin sa mga pagpipilian sa produksyon ang mas bagong mga speech-to-text model gaya ng `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, at mga baryanteng may diarization. Suriin ang saklaw ng mga wika, diarization, suporta sa real time, latency, at gastos para sa iyong sitwasyon. Matuto pa sa [dokumentasyon ng OpenAI tungkol sa speech-to-text](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst).
 
-- **Pagbuo ng larawan**. Kilala ang DALL-E at Midjourney bilang mga pagpipilian sa pagbuo ng larawan, ngunit ang kasalukuyang OpenAI image APIs ay nakatuon sa GPT Image models tulad ng `gpt-image-2`, habang ang Stable Diffusion, Imagen, Flux, at iba pang pamilya ng mga modelo ay karaniwan ding pinipili. Ihambing ang pagsunod sa mga prompt, suporta sa pag-edit, kontrol ng estilo, pangangailangan sa kaligtasan, at lisensya. Matuto pa sa [OpenAI image generation guide](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) at Kabanata 9 ng kurikulum na ito.
+- **Pagbuo ng larawan**. Kilalang mga opsyon sa pagbuo ng larawan ang DALL-E at Midjourney, ngunit nakasentro na ngayon ang mga API ng larawan ng OpenAI sa mga GPT Image model gaya ng `gpt-image-2`, habang karaniwan ding pinipili ang Stable Diffusion, Imagen, Flux, at iba pang pamilya ng modelo. Ihambing ang pagsunod sa prompt, suporta sa pag-edit, pagkontrol sa estilo, mga kinakailangan sa kaligtasan, at paglilisensya. Matuto pa sa [gabay ng OpenAI sa pagbuo ng larawan](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) at Kabanata 9 ng kurikulum na ito.
 
-- **Pagbuo ng teksto**. Sumasaklaw ngayon ang mga modelo ng teksto ng mga frontier models, reasoning models, mas maliliit na low-latency models, at open-weight models. Mga kasalukuyang halimbawa ay ang OpenAI GPT-5.x models, Anthropic Claude 4.x models, Google Gemini 3.x models, Meta Llama 4 models, at Mistral models. Huwag pumili lamang batay sa petsa ng paglabas o presyo; ihambing ang kalidad ng gawain, latency, context window, paggamit ng tool, asal sa kaligtasan, availability sa rehiyon, at kabuuang halaga. Ang [Microsoft Foundry model catalog](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) ay isang magandang lugar upang ihambing ang mga modelo na available sa Azure.
+- **Pagbuo ng text**. Saklaw na ngayon ng mga text model ang mga nangungunang modelo, mga modelong may kakayahan sa pangangatwiran, mas maliliit na modelong mababa ang latency, at mga modelong may bukas na timbang. Kabilang sa mga kasalukuyang halimbawa ang mga OpenAI GPT-5.x model, Anthropic Claude 4.x model, Google Gemini 3.x model, Meta Llama 4 model, at Mistral model. Huwag pumili batay lang sa petsa ng paglabas o presyo; ihambing ang kalidad sa gawain, latency, laki ng context window, paggamit ng mga tool, gawi sa kaligtasan, kakayahang magamit sa rehiyon, at kabuuang gastos. Magandang lugar ang [katalogo ng modelo ng Microsoft Foundry](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) para paghambingin ang mga modelong available sa Azure.
 
-- **Multi-modality**. Maraming kasalukuyang modelo ang kayang magproseso ng higit pa sa teksto. Ang ilan ay tumatanggap ng input na larawan, audio, o video; ang ilan ay kayang tumawag ng mga tool; at may mga espesyal na modelo na kayang gumawa ng mga larawan, audio, o video. Halimbawa, sinusuportahan ng mga kasalukuyang OpenAI models ang teksto at input na larawan, kayang suportahan ng Gemini models ang teksto, code, larawan, audio, at video depende sa variant, at ang Llama 4 Scout at Maverick ay open-weight native multimodal models. Palaging suriin ang bawat card ng modelo para sa suporta sa input at output modalities bago bumuo ng workflow sa paligid nito.
+- **Multimodalidad**. Marami sa mga kasalukuyang modelo ang nakakaproseso ng higit pa sa text. Tumatanggap ang ilan ng mga input na larawan, audio, o video; nakakatawag ng mga tool ang ilan; at nakabubuo ng mga larawan, audio, o video ang mga espesyalisadong modelo. Halimbawa, sinusuportahan ng mga kasalukuyang modelo ng OpenAI ang text at larawan bilang input; kayang suportahan ng mga Gemini model ang text, code, larawan, audio, at video bilang input depende sa baryante; at mga multimodal na modelong likas na ganoon ang Llama 4 Scout at Maverick na may bukas na timbang. Palaging tingnan ang model card ng bawat modelo para sa mga sinusuportahang modalidad ng input at output bago bumuo ng workflow na nakabatay rito.
 
-Ang pagpili ng modelo ay nangangahulugan ng pagkuha mo ng ilang mga pangunahing kakayahan, na maaaring hindi sapat. Madalas ay may data na partikular sa kompanya na kailangan mong ipabatid sa LLM. May ilang iba't ibang mga opsyon kung paano ito lapitan, na tatalakayin pa sa mga susunod na seksyon.
+Kapag pumili ka ng modelo, nakakakuha ka ng ilang batayang kakayahan, ngunit maaaring hindi sapat ang mga ito. Kadalasan, may datos na partikular sa kumpanya na kailangan mong maipaalam sa LLM sa kung anong paraan. May ilang iba't ibang pagpipilian kung paano ito gagawin; tatalakayin pa natin ito sa mga susunod na seksyon.
 
-### Foundation Models kumpara sa LLMs
+### Mga Foundation Model kumpara sa mga LLM
 
-Ang terminong Foundation Model ay [nalikha ng mga mananaliksik sa Stanford](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) at tinukoy bilang isang modelo ng AI na sumusunod sa ilang kriteriya, tulad ng:
+Ang katawagang Foundation Model ay [likha ng mga mananaliksik sa Stanford](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) at binigyang-kahulugan bilang isang AI model na nakakatugon sa ilang pamantayan, gaya ng:
 
-- **Sila ay sinasanay gamit ang unsupervised learning o self-supervised learning**, ibig sabihin sinasanay sila sa hindi naka-label na multi-modal data, at hindi kailangan ng human annotation o labeling ng data para sa proseso ng pagsasanay.
-- **Sila ay napakalalaking modelo**, batay sa napakalalim na neural networks na sinanay sa bilyon-bilyong parameter.
-- **Karaniwan silang nilalayong magsilbing ‘foundation’ para sa ibang mga modelo**, ibig sabihin maaari silang gamitin bilang panimulang punto para sa iba pang mga modelo na itatayo sa ibabaw nito, na maaaring gawin sa pamamagitan ng fine-tuning.
+- **Sinasanay ang mga ito gamit ang unsupervised learning o self-supervised learning**, ibig sabihin, sinasanay ang mga ito gamit ang mga multimodal na datos na walang label, at hindi nangangailangan ng anotasyon o paglalagay ng label ng tao sa datos para sa proseso ng pagsasanay.
+- **Napakalalaki ng mga ito**, batay sa napakalalalim na neural network na sinanay sa bilyun-bilyong parameter.
+- **Karaniwang nilalayong magsilbi ang mga ito bilang ‘pundasyon’ para sa iba pang modelo**, ibig sabihin, magagamit ang mga ito bilang panimulang punto para sa pagbuo ng iba pang modelong nakabatay rito, sa pamamagitan ng fine-tuning.
 
-![Foundation Models versus LLMs](../../../translated_images/tl/FoundationModel.e4859dbb7a825c94.webp)
+![Mga Foundation Model kumpara sa mga LLM](../../../translated_images/tl/FoundationModel.e4859dbb7a825c94.webp?WT.mc_id=academic-105485-koreyst)
 
-Pinagmulan ng larawan: [Essential Guide to Foundation Models and Large Language Models | by Babar M Bhatti | Medium
+Pinagmulan ng larawan: [Mahalagang Gabay sa mga Foundation Model at Large Language Model | ni Babar M Bhatti | Medium
 ](https://thebabar.medium.com/essential-guide-to-foundation-models-and-large-language-models-27dab58f7404)
 
-Upang higit pang linawin ang pagkakaibang ito, gamitin natin ang ChatGPT bilang isang makasaysayang halimbawa. Ang mga unang bersyon ng ChatGPT ay gumamit ng GPT-3.5 bilang foundation model. Pagkatapos, ginamit ng OpenAI ang chat-specific na data at alignment techniques upang lumikha ng na-tune na bersyon na mas mahusay sa mga conversational na senaryo, tulad ng mga chatbot. Madalas na nagriroute ang mga modernong AI services sa pagitan ng iba't ibang variant ng modelo, kaya't ang pangalan ng serbisyo at pangalan ng underlying na modelo ay hindi palaging pareho.
+Upang higit pang linawin ang pagkakaibang ito, gamitin nating halimbawa ang ChatGPT mula sa nakaraan. Gumamit ang mga naunang bersyon ng ChatGPT ng GPT-3.5 bilang foundation model. Pagkatapos, gumamit ang OpenAI ng datos na partikular sa chat at mga teknik sa alignment upang lumikha ng naka-fine-tune na bersyon na mas mahusay sa mga sitwasyong pakikipag-usap, gaya ng mga chatbot. Madalas na nagpapalipat-lipat ang mga modernong serbisyo ng AI sa ilang baryante ng modelo, kaya hindi laging iisa ang pangalan ng serbisyo at ang pangalan ng modelong pinagbabatayan nito.
 
-![Foundation Model](../../../translated_images/tl/Multimodal.2c389c6439e0fc51.webp)
+![Foundation Model](../../../translated_images/tl/Multimodal.2c389c6439e0fc51.webp?WT.mc_id=academic-105485-koreyst)
 
 Pinagmulan ng larawan: [2108.07258.pdf (arxiv.org)](https://arxiv.org/pdf/2108.07258.pdf?WT.mc_id=academic-105485-koreyst)
 
-### Open-Weight/Open-Source kumpara sa Proprietary Models
+### Mga modelong may bukas na timbang/bukas na source kumpara sa mga pagmamay-aring modelo
 
-Isa pang paraan upang ikategorya ang LLMs ay kung sila ay open-weight, open-source, o proprietary.
+Isa pang paraan ng pag-uuri sa mga LLM ay batay sa kung bukas ang timbang, bukas ang source, o pagmamay-ari ang mga ito.
 
-Ang mga open-source at open-weight models ay nagpapahintulot na makita, ma-download, o mabago ang mga artifacts ng modelo, ngunit nagkakaiba ang mga lisensya nila. Ang ilan ay ganap na open source, habang ang iba ay open-weight models na may mga limitasyon sa paggamit. Maaari silang maging kapaki-pakinabang kapag kailangan ng negosyo ng mas kontrol sa pag-deploy, lokalisasyon ng data, gastos, o customisasyon. Gayunpaman, kailangang suriin ng mga team ang mga termino ng lisensya, gastos sa serbisyo, maintenance, update sa seguridad, at kalidad ng ebalwasyon bago gamitin sa produksyon. Kabilang dito ang [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), ilan sa mga [Mistral models](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst), at maraming mga modelo sa [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst).
+Nagbibigay-daan ang mga open-source at open-weight model na siyasatin, i-download, o i-customize ang mga artifact ng modelo, ngunit magkakaiba ang mga lisensya ng mga ito. Ganap na open source ang ilan, samantalang mga open-weight model naman ang iba na may mga limitasyon sa paggamit. Kapaki-pakinabang ang mga ito kapag nangangailangan ang isang negosyo ng higit na kontrol sa deployment, lokasyon ng datos, gastos, o pagpapasadya. Gayunpaman, kailangan pa ring suriin ng mga team ang mga tuntunin ng lisensya, gastos sa paghahatid, pagpapanatili, mga update sa seguridad, at kalidad ng pagsusuri bago gamitin ang mga ito sa produksyon. Kabilang sa mga halimbawa ang [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), ilang [Mistral model](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst), at maraming modelong naka-host sa [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst).
 
-Ang mga proprietary models ay pag-aari at hinahost ng isang provider. Karaniwan silang optimized para sa managed production use at maaaring mag-alok ng matibay na suporta, kaligtasan, integrasyon ng tool, at scale. Gayunpaman, karaniwang hindi maaaring suriin o baguhin ng mga customer ang timbang ng modelo, at kailangang suriin ang mga tuntunin ng provider para sa privacy, pag-retain, pagsunod, at katanggap-tanggap na paggamit. Kabilang dito ang [OpenAI models](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst), at [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst).
+Pag-aari at naka-host ng isang provider ang mga proprietary model. Madalas na ino-optimize ang mga modelong ito para sa pinamamahalaang paggamit sa produksyon at maaaring mag-alok ng mahusay na suporta, mga sistema sa kaligtasan, integrasyon ng tool, at kakayahang palakihin. Gayunpaman, karaniwang hindi nasisiyasat o nababago ng mga customer ang mga timbang ng modelo, at kailangan nilang suriin ang mga tuntunin ng provider tungkol sa privacy, pagpapanatili ng datos, pagsunod sa mga regulasyon, at katanggap-tanggap na paggamit. Kabilang sa mga halimbawa ang [mga modelo ng OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst), at [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst).
 
-### Embedding kumpara sa Pagbuo ng Larawan kumpara sa Pagbuo ng Teksto at Code
+### Mga embedding kumpara sa pagbuo ng larawan kumpara sa pagbuo ng text at code
 
-Maaari ring ikategorya ang LLMs ayon sa output na kanilang nililikha.
+Maaari ring uriin ang mga LLM batay sa output na binubuo ng mga ito.
 
-Ang mga embedding ay isang set ng mga modelo na kayang gawing numerikal na anyo ang teksto, na tinatawag na embedding, isang numerikal na representasyon ng input na teksto. Pinapadali ng embeddings para sa mga makina na maintindihan ang mga relasyon ng mga salita o pangungusap at maaaring gamitin bilang inputs ng ibang mga modelo, tulad ng classification models, o clustering models na mas mahusay sa numerikal na data. Ginagamit ang mga embedding models para sa transfer learning, kung saan ang isang modelo ay ginawa para sa surrogate na gawain na may maraming datos, at pagkatapos ay ginagamit muli ang timbang ng modelo (embeddings) para sa ibang downstream na mga gawain. Halimbawa ay ang [OpenAI embeddings](https://platform.openai.com/docs/models/embeddings?WT.mc_id=academic-105485-koreyst).
+Ang mga embedding ay pangkat ng mga modelong kayang mag-convert ng text sa anyong numerikal na tinatawag na embedding, na isang numerikal na representasyon ng input na text. Pinapadali ng mga embedding para sa mga makina na maunawaan ang mga ugnayan sa pagitan ng mga salita o pangungusap at magagamit ang mga ito bilang input ng iba pang modelo, gaya ng mga classification model o clustering model na mas mahusay ang performance sa numerikal na datos. Madalas gamitin ang mga embedding model para sa transfer learning, kung saan bumubuo ng modelo para sa isang kahaliling gawain na maraming magagamit na datos, at pagkatapos ay muling ginagamit ang mga timbang ng modelo (mga embedding) para sa iba pang kasunod na gawain. Isang halimbawa sa kategoryang ito ang [mga embedding ng OpenAI](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
 
-![Embedding](../../../translated_images/tl/Embedding.c3708fe988ccf760.webp)
+![Embedding](../../../translated_images/tl/Embedding.c3708fe988ccf760.webp?WT.mc_id=academic-105485-koreyst)
 
-Ang mga modelo para sa pagbuo ng larawan ay mga modelo na lumilikha ng mga larawan. Madalas silang ginagamit para sa pag-eedit ng larawan, synthesis ng larawan, at pagsasalin ng larawan. Kadalasang sinasanay ang mga image generation models sa malalaking dataset ng mga larawan tulad ng [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), at maaaring gamitin upang gumawa ng mga bagong larawan o mag-edit ng mga umiiral na larawan gamit ang inpainting, super-resolution, at techniques sa colorization. Mga halimbawa ay ang [GPT Image models](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusion models](https://github.com/Stability-AI/StableDiffusion?WT.mc_id=academic-105485-koreyst), at Imagen models.
+Mga modelong bumubuo ng larawan ang mga modelong lumilikha ng mga larawan. Madalas gamitin ang mga modelong ito sa pag-edit, pagbubuo, at pagsasalin ng larawan. Madalas sanayin ang mga modelong bumubuo ng larawan gamit ang malalaking dataset ng mga larawan, gaya ng [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), at magagamit ang mga ito upang bumuo ng mga bagong larawan o mag-edit ng mga kasalukuyang larawan gamit ang mga teknik na inpainting, super-resolution, at colorization. Kabilang sa mga halimbawa ang [mga GPT Image model](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [mga Stable Diffusion model](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst), at mga Imagen model.
 
-![Image generation](../../../translated_images/tl/Image.349c080266a763fd.webp)
+![Pagbuo ng larawan](../../../translated_images/tl/Image.349c080266a763fd.webp?WT.mc_id=academic-105485-koreyst)
 
-Ang mga modelo ng pagbuo ng teksto at code ay mga modelo na lumilikha ng teksto o code. Madalas silang ginagamit para sa pagbubuod ng teksto, pagsasalin, at pagsagot ng tanong. Sinasanay ang mga text generation models sa malalaking dataset ng teksto tulad ng [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst), at maaaring gamitin upang makabuo ng bagong teksto o sumagot ng mga tanong. Ang mga code generation models, tulad ng [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst), ay karaniwang sinasanay sa malalaking dataset ng code mula sa GitHub, at maaaring gamitin upang makabuo ng bagong code o ayusin ang mga bug sa umiiral na code.
+Mga modelong bumubuo ng text at code ang mga modelong lumilikha ng text o code. Madalas gamitin ang mga modelong ito sa pagbubuod ng text, pagsasalin, at pagsagot sa mga tanong. Madalas sanayin ang mga modelong bumubuo ng text gamit ang malalaking dataset ng text, gaya ng [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst), at magagamit ang mga ito upang bumuo ng bagong text o sumagot sa mga tanong. Madalas sanayin ang mga modelong bumubuo ng code, gaya ng [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst), gamit ang malalaking dataset ng code, gaya ng GitHub, at magagamit ang mga ito upang bumuo ng bagong code o mag-ayos ng mga bug sa kasalukuyang code.
 
-![Text and code generation](../../../translated_images/tl/Text.a8c0cf139e5cc2a0.webp)
+![Pagbuo ng text at code](../../../translated_images/tl/Text.a8c0cf139e5cc2a0.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Encoder-Decoder kumpara sa Decoder-only
 
-Upang pag-usapan ang iba't ibang uri ng arkitektura ng LLMs, gamitin natin ang isang talinghaga.
+Upang pag-usapan ang iba't ibang uri ng arkitektura ng mga LLM, gumamit tayo ng paghahambing.
 
-Isipin na binigyan ka ng iyong manager ng gawain na gumawa ng quiz para sa mga estudyante. Mayroon kang dalawang kasamahan; ang isa ay namamahala sa paggawa ng nilalaman at ang isa ay namamahala sa pagrerebyu.
+Isipin mong binigyan ka ng manager mo ng gawaing sumulat ng pagsusulit para sa mga estudyante. Mayroon kang dalawang kasamahan; ang isa ang nangangasiwa sa paggawa ng nilalaman at ang isa naman ang nangangasiwa sa pagrerepaso nito.
 
-Ang tagagawa ng nilalaman ay parang decoder-only model: kaya nilang tingnan ang paksa, makita kung ano ang sinusulat mo na, at magpatuloy sa paggawa ng nilalaman batay sa kontekstong iyon. Magaling sila sa pagsulat ng nakaka-engganyo at impormatibong nilalaman, ngunit hindi palaging sila ang pinakamahusay na pagpipilian kapag ang gawain ay classify lamang, retrieve, o encode ng impormasyon. Halimbawa ng decoder-only model families ay ang GPT at Llama models.
+Katulad ng decoder-only model ang tagalikha ng nilalaman: maaari niyang tingnan ang paksa, makita ang naisulat mo na, at pagkatapos ay ipagpatuloy ang pagbuo ng nilalaman batay sa kontekstong iyon. Napakahusay nilang sumulat ng kawili-wili at nagbibigay-kaalamang nilalaman, ngunit hindi sila palaging pinakamainam na pagpipilian kapag ang gawain ay pag-uuri, pagkuha, o pag-encode lamang ng impormasyon. Kabilang sa mga halimbawa ng mga pamilya ng decoder-only model ang mga GPT at Llama model.
 
-Ang tagarebyu ay parang encoder-only model, tinitingnan nila ang isinusulat na kurso at ang mga sagot, napapansin ang relasyon sa pagitan nila at nauunawaan ang konteksto, ngunit hindi sila magaling sa paggawa ng nilalaman. Halimbawa ng encoder-only model ay ang BERT.
+Katulad naman ng encoder-only model ang tagasuri: tinitingnan niya ang kursong isinulat at ang mga sagot, napapansin ang mga ugnayan ng mga ito at nauunawaan ang konteksto, ngunit hindi siya mahusay sa pagbuo ng nilalaman. Isang halimbawa ng encoder-only model ang BERT.
 
-Isipin mo na mayroon ding isang tao na kayang gumawa at magrebyu ng quiz, ito ay isang Encoder-Decoder model. Ilan sa mga halimbawa nito ay ang BART at T5.
+Isipin namang may taong kayang gumawa at magsuri ng pagsusulit; ito ang Encoder-Decoder model. Kabilang sa mga halimbawa nito ang BART at T5.
 
 ### Serbisyo kumpara sa Modelo
 
-Ngayon, pag-usapan natin ang kaibahan ng serbisyo at modelo. Ang serbisyo ay isang produkto na inaalok ng isang Cloud Service Provider, at karaniwang kumbinasyon ng mga modelo, data, at iba pang bahagi. Ang modelo ay ang pangunahing bahagi ng serbisyo, at karaniwang isang foundation model, tulad ng isang LLM.
+Ngayon, talakayin natin ang pagkakaiba ng serbisyo at modelo. Ang serbisyo ay isang produktong iniaalok ng isang Cloud Service Provider, at madalas itong kombinasyon ng mga modelo, datos, at iba pang bahagi. Ang modelo ang pangunahing bahagi ng isang serbisyo, at madalas itong isang foundation model, gaya ng LLM.
 
-Karaniwan ang mga serbisyo ay optimized para sa paggamit sa produksyon at mas madali silang gamitin kaysa sa mga modelo, sa pamamagitan ng graphical user interface. Ngunit hindi palaging libre ang mga serbisyo at maaaring kailanganin ng subscription o bayad para gamitin, bilang kapalit ng paggamit ng kagamitan at resources ng may-ari ng serbisyo, upang mapamahalaan ang gastos at madaling pag-scale. Isang halimbawa ng serbisyo ay ang [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst), na nag-aalok ng pay-as-you-go rate plan, ibig sabihin sinisingil ang mga user batay sa totoong gamit nila ng serbisyo. Nagbibigay din ang Azure OpenAI Service ng enterprise-grade security at responsable na AI framework sa ibabaw ng kakayahan ng mga modelo.
+Madalas na ino-optimize ang mga serbisyo para sa paggamit sa produksyon at mas madaling gamitin ang mga ito kaysa sa mga modelo sa pamamagitan ng graphical user interface. Gayunpaman, hindi palaging libre ang mga serbisyo, at maaaring mangailangan ng subscription o bayad upang magamit, kapalit ng paggamit sa kagamitan at mga mapagkukunan ng may-ari ng serbisyo, upang mapamahalaan ang mga gastos at madaling mapalaki ang kapasidad. Isang halimbawa ng serbisyo ang [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst), na nag-aalok ng bayad batay sa aktuwal na paggamit, ibig sabihin, proporsyonal sa dami ng paggamit ng serbisyo ang sinisingil sa mga user. Nag-aalok din ang Azure OpenAI Service ng seguridad na pang-enterprise at balangkas para sa responsableng AI bukod pa sa mga kakayahan ng mga modelo.
 
-Ang mga modelo ay neural network artifacts: parameters, weights, arkitektura, tokenizer, at mga sumusuportang configuration. Ang pagpapatakbo ng isang modelo nang lokal o sa pribadong kapaligiran ay nangangailangan ng angkop na hardware, serving infrastructure, monitoring, at alinman sa compatible na open-source/open-weight license o commercial license. Ang mga open-weight models tulad ng Llama 4 o Mistral models ay maaaring i-host sariling sarili, ngunit kailangan pa rin ng computational power at operational expertise.
+Ang mga modelo ay mga artifact ng neural network: mga parameter, timbang, arkitektura, tokenizer, at mga sumusuportang configuration. Para magpatakbo ng modelo nang lokal o sa pribadong kapaligiran, kailangan ang angkop na hardware, imprastraktura para sa paghahatid, pagsubaybay, at alinman sa katugmang open-source/open-weight na lisensya o komersiyal na lisensya. Maaaring i-host ng sarili ang mga open-weight model gaya ng Llama 4 o mga Mistral model, ngunit nangangailangan pa rin ang mga ito ng computational power at kasanayan sa pagpapatakbo.
 
-## Paano subukan at ulitin gamit ang iba't ibang mga modelo upang maunawaan ang performance sa Azure
+## Paano subukan at ulitin ang paggamit ng iba't ibang modelo upang maunawaan ang performance sa Azure
 
+Kapag nasuri na ng aming team ang kasalukuyang kalagayan ng mga LLM at natukoy ang ilang angkop na kandidato para sa mga sitwasyon nila, ang susunod na hakbang ay subukan ang mga ito gamit ang kanilang datos at mga workload. Paulit-ulit na isinasagawa ang prosesong ito sa pamamagitan ng mga eksperimento at pagsukat.
+Karamihan sa mga modelong binanggit natin sa mga naunang talata (mga modelo ng OpenAI, mga open-weight model gaya ng Llama 4 at Mistral, at mga modelo ng Hugging Face) ay available sa [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).
 
-Kapag nasuri na ng aming koponan ang kasalukuyang tanawin ng LLMs at nakapili ng ilang magagandang kandidato para sa kanilang mga senaryo, ang susunod na hakbang ay subukan ang mga ito gamit ang kanilang datos at kanilang trabaho. Ito ay isang paulit-ulit na proseso, ginagawa sa pamamagitan ng mga eksperimento at pagsukat.
-Karamihan sa mga modelong nabanggit namin sa mga naunang talata (OpenAI models, open-weight models tulad ng Llama 4 at Mistral, at Hugging Face models) ay makukuha sa [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).
+Ang [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), na dating Azure AI Studio/Azure AI Foundry, ay isang pinag-isang Azure platform para sa pagbuo ng mga AI app at agent. Tinutulungan nito ang mga developer na pamahalaan ang buong siklo ng buhay, mula sa pag-eeksperimento at pagsusuri hanggang sa deployment, pagsubaybay, at pamamahala. Nagbibigay-daan ang katalogo ng modelo sa Microsoft Foundry sa user na:
 
-[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), na dating Azure AI Studio/Azure AI Foundry, ay isang pinagsama-samang platform ng Azure para sa paggawa ng mga AI na app at ahente. Tinutulungan nito ang mga developer na pamahalaan ang lifecycle mula sa eksperimento at pagsusuri hanggang sa deployment, pagmamanman, at pamamahala. Pinapayagan ng katalogo ng modelo sa Microsoft Foundry ang gumagamit na:
+- Hanapin sa katalogo ang foundation model na interesado sila, kabilang ang mga modelong ibinebenta ng Azure at mga modelong mula sa mga partner at provider sa komunidad. Maaaring mag-filter ang mga user ayon sa gawain, provider, lisensya, opsyon sa deployment, o pangalan.
 
-- Hanapin ang pangunahing modelo na interesado sa katalogo, kabilang ang mga modelong ibinebenta ng Azure at mga modelo mula sa mga partner at mga tagapagbigay ng komunidad. Maaaring salain ng mga gumagamit ayon sa gawain, tagapagbigay, lisensya, opsyon sa deployment, o pangalan.
+![Katalogo ng modelo](../../../translated_images/tl/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model catalog](../../../translated_images/tl/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp)
+- Suriin ang model card, kabilang ang detalyadong paglalarawan ng nilalayong paggamit at datos sa pagsasanay, mga sample ng code, at mga resulta ng pagsusuri sa panloob na library ng pagsusuri.
 
-- Suriin ang modelo card, kabilang ang detalyadong paglalarawan ng inaasahang gamit at mga datos ng pagsasanay, mga halimbawa ng code at mga resulta ng pagsusuri sa internal evaluations library.
+![Model card](../../../translated_images/tl/ModelCard.598051692c6e400d.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model card](../../../translated_images/tl/ModelCard.598051692c6e400d.webp)
+- Ihambing ang mga benchmark ng iba't ibang modelo at dataset na available sa industriya upang matukoy kung alin ang tumutugon sa sitwasyon ng negosyo, sa pamamagitan ng pane na [Mga Benchmark ng Modelo](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst).
 
-- Ihambing ang mga benchmark sa pagitan ng mga modelo at dataset na available sa industriya upang matantiya kung alin ang akma sa senaryo ng negosyo, sa pamamagitan ng [Model Benchmarks](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst) pane.
+![Mga benchmark ng modelo](../../../translated_images/tl/ModelBenchmarks.254cb20fbd06c03a.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model benchmarks](../../../translated_images/tl/ModelBenchmarks.254cb20fbd06c03a.webp)
+- I-fine-tune ang mga sinusuportahang modelo gamit ang pasadyang datos sa pagsasanay upang pahusayin ang performance ng modelo sa isang partikular na workload, gamit ang mga kakayahan ng Microsoft Foundry sa pag-eeksperimento at pagsubaybay.
 
-- I-fine-tune ang mga suportadong modelo gamit ang custom training data upang mapabuti ang performance ng modelo sa isang tiyak na trabaho, gamit ang mga kakayahan sa eksperimento at pagsubaybay ng Microsoft Foundry.
+![Fine-tuning ng modelo](../../../translated_images/tl/FineTuning.aac48f07142e36fd.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model fine-tuning](../../../translated_images/tl/FineTuning.aac48f07142e36fd.webp)
+- I-deploy ang orihinal na paunang sinanay na modelo o ang bersyong na-fine-tune sa isang malayuang endpoint para sa inference nang real time, gamit ang mga pinamamahalaang opsyon sa compute o serverless deployment, upang magamit ito ng mga application.
 
-- I-deploy ang orihinal na pre-trained na modelo o ang fine-tuned na bersyon sa isang remote real-time inference endpoint, gamit ang managed compute o serverless deployment options, upang magamit ito ng mga aplikasyon.
-
-![Model deployment](../../../translated_images/tl/ModelDeploy.890da48cbd0bccdb.webp)
+![Deployment ng modelo](../../../translated_images/tl/ModelDeploy.890da48cbd0bccdb.webp?WT.mc_id=academic-105485-koreyst)
 
 > [!NOTE]
-> Hindi lahat ng modelo sa katalogo ay kasalukuyang available para sa fine-tuning at/o pay-as-you-go na deployment. Suriin ang modelo card para sa mga detalye ng kakayahan at limitasyon ng modelo.
+> Hindi lahat ng modelo sa katalogo ay kasalukuyang available para sa fine-tuning at/o deployment na pay-as-you-go. Tingnan ang model card para sa mga detalye tungkol sa mga kakayahan at limitasyon ng modelo.
 
-## Pagpapahusay ng mga Resulta ng LLM
+## Pagpapahusay sa mga resulta ng LLM
 
-Nasuri na namin kasama ang aming startup team ang iba't ibang klase ng LLMs at isang cloud platform (Microsoft Foundry) na nagpapahintulot sa amin na ihambing ang iba't ibang modelo, suriin ang mga ito gamit ang test data, pagbutihin ang performance, at i-deploy ang mga ito sa inference endpoints.
+Ginalugad namin kasama ng aming startup team ang iba’t ibang uri ng LLM at isang cloud platform (Microsoft Foundry) na nagbibigay-daan sa aming maghambing ng iba’t ibang modelo, magsuri ng mga ito gamit ang test data, magpahusay ng performance, at mag-deploy ng mga ito sa mga inference endpoint.
 
-Ngunit kailan nila dapat isaalang-alang ang pag-fine-tune ng isang modelo sa halip na gumamit ng pre-trained na isa? Mayroon bang ibang paraan upang mapabuti ang performance ng modelo sa mga partikular na gawain?
+Pero kailan nila dapat isaalang-alang ang pag-fine-tune ng isang modelo sa halip na gumamit ng paunang sinanay na modelo? May iba pa bang paraan para mapahusay ang performance ng modelo sa mga partikular na workload?
 
-Mayroong ilang mga paraan na puwedeng gamitin ng isang negosyo upang makuha ang mga resulta na kailangan nila mula sa isang LLM. Maaari kang pumili ng iba't ibang uri ng mga modelo na may iba't ibang antas ng pagsasanay kapag nagde-deploy ng LLM sa produksyon, na may iba't ibang antas ng pagiging kumplikado, gastos, at kalidad. Narito ang ilang mga iba't ibang paraan:
+Maraming paraang magagamit ang isang negosyo upang makuha ang mga resultang kailangan nito mula sa isang LLM. Maaari kang pumili ng iba’t ibang uri ng mga modelo na may iba’t ibang antas ng pagsasanay kapag nagde-deploy ng LLM sa production, na may iba’t ibang antas ng pagiging kumplikado, gastos, at kalidad. Narito ang ilang paraan:
 
-- **Prompt engineering na may konteksto**. Ang ideya ay magbigay ng sapat na konteksto kapag ikaw ay nag-prompt upang matiyak na makukuha mo ang mga sagot na kailangan mo.
+- **Prompt engineering gamit ang konteksto**. Layunin nitong magbigay ng sapat na konteksto kapag gumagawa ka ng prompt upang matiyak na makukuha mo ang mga sagot na kailangan mo.
 
-- **Retrieval Augmented Generation, RAG**. Maaring ang iyong data ay nasa database o web endpoint halimbawa, upang matiyak na ang data na ito, o isang bahagi nito, ay maisama sa oras ng prompting, maaari mong kunin ang kaugnay na datos at gawing bahagi iyon ng prompt ng gumagamit.
+- **Retrieval Augmented Generation, RAG**. Halimbawa, maaaring nasa database o web endpoint ang iyong data. Upang matiyak na maisasama ang data na ito, o isang bahagi nito, sa oras ng paggawa ng prompt, maaari mong kunin ang kaugnay na data at idagdag ito sa prompt ng user.
 
-- **Fine-tuned na modelo**. Dito, inyong pinalalim ang pagsasanay ng modelo gamit ang sariling datos na nagresulta sa pagiging mas tumpak at tumutugon sa iyong mga pangangailangan ngunit maaaring maging magastos.
+- **Fine-tuned na modelo**. Dito, higit mo pang sinanay ang modelo gamit ang sarili mong data kaya naging mas tumpak at mas tumutugon ito sa mga pangangailangan mo, ngunit maaaring magastos ito.
 
-![LLMs deployment](../../../translated_images/tl/Deploy.18b2d27412ec8c02.webp)
+![Deployment ng mga LLM](../../../translated_images/tl/Deploy.18b2d27412ec8c02.webp?WT.mc_id=academic-105485-koreyst)
 
-Pinagmulan ng Imahe: [Four Ways that Enterprises Deploy LLMs | Fiddler AI Blog](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
+Pinagmulan ng larawan: [Apat na Paraan ng Pag-deploy ng mga LLM ng mga Enterprise | Fiddler AI Blog](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
 
-### Prompt Engineering na may Konteksto
+### Prompt Engineering gamit ang Konteksto
 
-Ang mga pre-trained na LLM ay mahusay sa mga pangkalahatang gawain gamit ang natural na wika, kahit na kapag tinawag lamang gamit ang isang maikling prompt, tulad ng isang pangungusap na kailangang tapusin o isang tanong – ang tinatawag na “zero-shot” na pagkatuto.
+Mahusay na gumagana ang mga paunang sinanay na LLM sa mga pangkalahatang gawain sa natural na wika, kahit na tawagin ang mga ito gamit ang maikling prompt, gaya ng pangungusap na kukumpletuhin o tanong — ang tinatawag na pagkatutong “zero-shot”.
 
-Gayunpaman, mas naipapakita ng gumagamit ang kanilang query, gamit ang detalyadong kahilingan at mga halimbawa – ang Konteksto – mas tumpak at malapit sa inaasahan ng gumagamit ang magiging sagot. Sa ganitong kaso, pinag-uusapan natin ang “one-shot” na pagkatuto kung ang prompt ay may lamang isang halimbawa lamang at “few shot learning” kung ito ay may maramihang mga halimbawa.
-Ang prompt engineering na may konteksto ang pinakamatipid na paraan upang magsimula.
+Gayunpaman, kapag mas malinaw na nailalahad ng user ang kanyang tanong gamit ang detalyadong kahilingan at mga halimbawa — ang Konteksto — mas tumpak ang sagot at mas naaayon ito sa inaasahan ng user. Sa kasong ito, tinatawag itong pagkatutong “one-shot” kung iisang halimbawa lang ang kasama sa prompt, at “few-shot learning” naman kung maraming halimbawa ang kasama.
+Ang prompt engineering gamit ang konteksto ang pinakamurang paraan para makapagsimula.
 
 ### Retrieval Augmented Generation (RAG)
 
-May limitasyon ang mga LLM na maaari lamang nilang gamitin ang datos na ginamit sa kanilang pagsasanay upang makabuo ng sagot. Ibig sabihin nito ay wala silang kaalaman tungkol sa mga pangyayaring naganap pagkatapos ng kanilang proseso ng pagsasanay, at hindi nila ma-access ang mga impormasyong hindi publiko (tulad ng datos ng kumpanya).
-Ito ay maaaring malampasan sa pamamagitan ng RAG, isang teknika na pinalalawak ang prompt gamit ang panlabas na datos sa anyo ng mga piraso ng mga dokumento, isinasaalang-alang ang mga limitasyon sa haba ng prompt. Ito ay sinusuportahan ng mga tool ng Vector database (tulad ng [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)) na kumukuha ng mga kapaki-pakinabang na piraso mula sa iba't ibang pre-defined na mga pinagkukunan ng datos at idinadagdag ang mga ito sa Konteksto ng prompt.
+Limitado ang mga LLM dahil ang data lamang na ginamit sa pagsasanay sa mga ito ang magagamit nila upang bumuo ng sagot. Nangangahulugan ito na wala silang alam tungkol sa mga katotohanang naganap pagkatapos ng proseso ng pagsasanay sa mga ito, at hindi nila maa-access ang hindi pampublikong impormasyon (gaya ng data ng kumpanya).
+Malalampasan ito sa pamamagitan ng RAG, isang teknik na nagdaragdag ng panlabas na data sa prompt bilang mga bahagi ng dokumento, habang isinasaalang-alang ang mga limitasyon sa haba ng prompt. Sinusuportahan ito ng mga tool ng Vector database (gaya ng [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)) na kumukuha ng mga kapaki-pakinabang na bahagi mula sa iba’t ibang paunang itinakdang pinagmumulan ng data at idinaragdag ang mga ito sa Konteksto ng prompt.
 
-Napaka-kapaki-pakinabang ng teknikang ito kapag ang negosyo ay walang sapat na datos, sapat na oras, o mga resources upang mag-fine-tune ng LLM, ngunit nais pa ring pagbutihin ang performance sa isang tiyak na trabaho at bawasan ang mga panganib ng mga hallucinated, lipas na, o hindi suportadong mga sagot.
+Lubhang kapaki-pakinabang ang teknik na ito kapag walang sapat na data, oras, o mapagkukunan ang isang negosyo para mag-fine-tune ng LLM, ngunit nais pa rin nitong pahusayin ang performance sa isang partikular na workload at bawasan ang panganib ng mga sagot na inimbento, lipas na, o walang sapat na batayan.
 
 ### Fine-tuned na modelo
 
-Ang fine-tuning ay isang proseso na gumagamit ng transfer learning upang ‘iaakma’ ang modelo sa isang downstream na gawain o upang malutas ang isang tiyak na problema. Naiiba mula sa few-shot learning at RAG, nagreresulta ito sa isang bagong modelong nabubuo, na may mga na-update na timbang at bias. Nangangailangan ito ng isang set ng mga halimbawa ng pagsasanay na binubuo ng isang input lamang (ang prompt) at ang katumbas nitong output (ang completion).
-Ito ang magiging gustong-gusto na paraan kung:
+Proseso ang fine-tuning na gumagamit ng transfer learning upang ‘iangkop’ ang modelo sa isang kasunod na gawain o lutasin ang isang partikular na problema. Hindi tulad ng few-shot learning at RAG, nagreresulta ito sa pagbuo ng bagong modelo na may mga na-update na weight at bias. Nangangailangan ito ng hanay ng mga halimbawa sa pagsasanay na binubuo ng iisang input (ang prompt) at ang kaugnay nitong output (ang completion).
+Mas mainam ang paraang ito kung:
 
-- **Paggamit ng mas maliit na task-specific na mga modelo**. Nais ng negosyo na i-fine-tune ang mas maliit na modelo para sa isang makitid na gawain kaysa paulit-ulit na mag-prompt sa isang mas malaking frontier na modelo, na nagreresulta sa mas matipid at mas mabilis na solusyon.
+- **Paggamit ng mas maliliit na modelong para sa partikular na gawain**. Maaaring gustong mag-fine-tune ng isang negosyo ng mas maliit na modelo para sa isang makitid na gawain sa halip na paulit-ulit na gumamit ng mas malaking frontier model, na magreresulta sa mas matipid at mas mabilis na solusyon.
 
-- **Pagsasaalang-alang sa latency**. Mahalaga ang latency para sa isang partikular na use-case, kaya hindi puwedeng gumamit ng sobrang mahahabang prompt o ang bilang ng mga halimbawa na kailangang matutunan mula sa modelo ay hindi kasya sa limitasyon ng haba ng prompt.
+- **Pagsasaalang-alang sa latency**. Mahalaga ang latency para sa isang partikular na use case, kaya hindi posibleng gumamit ng napakahahabang prompt, o hindi kasya sa limitasyon sa haba ng prompt ang bilang ng mga halimbawang dapat matutuhan ng modelo.
 
-- **Pag-aakma ng matatag na pag-uugali**. Mayroon ang negosyo ng maraming mataas na kalidad na mga halimbawa at nais na ang modelo ay sunud-sunurin nang tuloy-tuloy ang isang pattern ng gawain, format ng output, tono, o istilong nakatuon sa isang partikular na domain. Kung ang pangunahing problema ay mga bagong katotohanan o pribadong kaalaman na madalas nagbabago, gamitin ang RAG sa halip na umasa lamang sa fine-tuning.
+- **Pag-angkop ng matatag na gawi**. Maraming de-kalidad na halimbawa ang isang negosyo at nais nitong palagiang sundin ng modelo ang isang pattern ng gawain, format ng output, tono, o estilong partikular sa domain. Kung ang pangunahing problema ay mga bagong katotohanan o pribadong kaalamang madalas magbago, gamitin ang RAG sa halip na umasa lamang sa fine-tuning.
 
 ### Sinanay na modelo
 
-Ang pagsasanay ng isang LLM mula sa simula ay walang duda ang pinaka-mahirap at pinakakomplikadong paraan na pwedeng gawin, nangangailangan ng napakalaking dami ng datos, mahuhusay na resources, at angkop na kapangyarihang pangkompyut. Dapat lamang isaalang-alang ang opsyong ito sa isang senaryong may domain-specific na use case at malaking dami ng domain-centric na datos.
+Walang alinlangang pinakamahirap at pinakamasalimuot na paraang gamitin ang pagsasanay ng LLM mula sa simula. Nangangailangan ito ng napakaraming data, mga bihasang tauhan, at angkop na kapangyarihan sa pag-compute. Dapat lamang isaalang-alang ang opsyong ito kapag may partikular sa domain na use case ang isang negosyo at marami itong data na nakatuon sa domain na iyon.
 
-## Pag-susulit ng Kaalaman
+## Pagsubok sa kaalaman
 
-Ano ang maaaring maging magandang paraan upang mapabuti ang mga resulta ng LLM completion?
+Ano ang maaaring maging mahusay na paraan para mapahusay ang mga resulta ng completion ng LLM?
 
-1. Prompt engineering na may konteksto
+1. Prompt engineering gamit ang konteksto
 1. RAG
 1. Fine-tuned na modelo
 
-A: Lahat ng tatlo ay makakatulong. Magsimula sa prompt engineering at konteksto para sa mabilisang pagpapabuti, at gamitin ang RAG kapag kailangan ng modelo ng kasalukuyang mga katotohanan o pribadong datos ng negosyo. Piliin ang fine-tuning kapag mayroon kang sapat na mataas na kalidad na mga halimbawa at kailangan ang modelo na consistent na sundin ang isang gawain, format, tono, o pattern ng domain.
+A: Makakatulong ang tatlo. Magsimula sa prompt engineering at konteksto para sa mabilis na mga pagpapahusay, at gamitin ang RAG kapag nangangailangan ang modelo ng napapanahong mga katotohanan o pribadong data ng negosyo. Piliin ang fine-tuning kapag mayroon kang sapat na de-kalidad na mga halimbawa at kailangan mong palagiang sundin ng modelo ang isang gawain, format, tono, o pattern ng domain.
 
 ## 🚀 Hamon
 
-Magbasa pa tungkol sa kung paano mo maaaring [gamitin ang RAG](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst) para sa iyong negosyo.
+Magbasa pa tungkol sa kung paano mo magagamit ang [RAG](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst) para sa iyong negosyo.
 
-## Mahusay na Trabaho, Ipagpatuloy ang Iyong Pag-aaral
+## Mahusay na Gawain, Ipagpatuloy ang Pagkatuto
 
-Pagkatapos tapusin ang leksyon na ito, tingnan ang aming [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) upang ipagpatuloy ang pag-level up ng iyong kaalaman sa Generative AI!
+Pagkatapos makumpleto ang araling ito, tingnan ang aming [koleksiyon ng Pagkatuto tungkol sa Generative AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) upang higit pang palawakin ang iyong kaalaman tungkol sa Generative AI!
 
-Pumunta sa Lesson 3 kung saan titingnan natin kung paano [bumuo gamit ang Generative AI nang Responsable](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)!
+Pumunta sa Aralin 3 kung saan titingnan natin kung paano [bumuo gamit ang Generative AI nang responsable](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

@@ -1,147 +1,147 @@
-# Pinahusay na Mga Tampok at Roadmap ng Mga Pagpapabuti
+# Roadmap ng mga Pinahusay na Feature at Pagpapabuti
 
-Ang dokumentong ito ay naglalahad ng mga inirerekomendang pag-enhance at pagpapabuti para sa kurikulum na Generative AI para sa Mga Baguhan, batay sa komprehensibong pagsusuri ng code at analisis ng mga pinakamahuhusay na gawain sa industriya.
+Binabalangkas ng dokumentong ito ang mga inirerekomendang pagpapahusay at pagpapabuti para sa kurikulum na Generative AI for Beginners, batay sa masusing pagsusuri ng code at mga pinakamahusay na kasanayan sa industriya.
 
-## Buod ng Tagapamahala
+## Buod para sa mga Ehekutibo
 
-Nasuri ang codebase para sa seguridad, kalidad ng code, at bisa sa edukasyon. Nagbibigay ang dokumentong ito ng mga rekomendasyon para sa agarang pag-aayos, mga pagpapabuti sa malapit na panahon, at mga hinaharap na enhancement.
+Sinuri ang codebase para sa seguridad, kalidad ng code, at pagiging epektibo sa pagtuturo. Nagbibigay ang dokumentong ito ng mga rekomendasyon para sa agarang pag-aayos, mga pagpapabuti sa malapit na panahon, at mga pagpapahusay sa hinaharap.
 
 ---
 
-## 1. Mga Pagpapahusay sa Seguridad (Prayoridad: Kritikal)
+## 1. Mga Pagpapahusay sa Seguridad (Priyoridad: Kritikal)
 
-### 1.1 Agarang Pag-aayos (Natapos Na)
+### 1.1 Mga Agarang Pag-aayos (Nakumpleto)
 
 | Isyu | Mga Apektadong File | Katayuan |
 |-------|----------------|--------|
-| Hardcoded SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Naayos |
-| Nawawalang validasyon ng env | Maraming JS/TS files | Naayos |
-| Hindi ligtas na tawag sa function | `11-integrating-with-function-calling/js-githubmodels/app.js` | Naayos |
-| Tagas ng file handle | `08-building-search-applications/scripts/` | Naayos |
-| Nawawalang request timeouts | `09-building-image-applications/python/` | Naayos |
+| Naka-hardcode na SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Naayos |
+| Kulang na env validation | Maraming JS/TS file | Naayos |
+| Hindi ligtas na mga function call | `11-integrating-with-function-calling/js-githubmodels/app.js` | Naayos |
+| Mga leak sa file handle | `08-building-search-applications/scripts/` | Naayos |
+| Kulang na mga request timeout | `09-building-image-applications/python/` | Naayos |
 
-### 1.2 Inirerekomendang Karagdagang Mga Tampok sa Seguridad
+### 1.2 Mga Inirerekomendang Karagdagang Feature sa Seguridad
 
 1. **Mga Halimbawa ng Rate Limiting**
-   - Magdagdag ng sample code na nagpapakita kung paano mag-implement ng rate limiting para sa mga API call
+   - Magdagdag ng halimbawang code na nagpapakita kung paano magpatupad ng rate limiting para sa mga API call
    - Ipakita ang mga pattern ng exponential backoff
 
-2. **Pag-ikot ng API Key**
-   - Magdagdag ng dokumentasyon tungkol sa mga pinakamahusay na kasanayan sa pag-ikot ng mga API key
-   - Isama ang mga halimbawa ng paggamit ng Azure Key Vault o katulad na serbisyo
+2. **Pagpapalit ng API Key**
+   - Magdagdag ng dokumentasyon tungkol sa mga pinakamahusay na kasanayan sa pagpapalit ng mga API key
+   - Magsama ng mga halimbawa ng paggamit ng Azure Key Vault o mga katulad na serbisyo
 
 3. **Integrasyon ng Content Safety**
-   - Magdagdag ng mga halimbawa gamit ang Azure Content Safety API
-   - Ipakita ang mga pattern ng input/output moderation
+   - Magdagdag ng mga halimbawang gumagamit ng Azure Content Safety API
+   - Ipakita ang mga pattern ng moderation para sa input/output
 
 ---
 
 ## 2. Mga Pagpapabuti sa Kalidad ng Code
 
-### 2.1 Mga Idinagdag na Configuration Files
+### 2.1 Mga Idinagdag na Configuration File
 
 | File | Layunin |
 |------|---------|
-| `.eslintrc.json` | Mga patakaran sa linting ng JavaScript/TypeScript |
+| `.eslintrc.json` | Mga tuntunin sa linting ng JavaScript/TypeScript |
 | `.prettierrc` | Mga pamantayan sa pag-format ng code |
-| `pyproject.toml` | Konfigurasyon ng tooling para sa Python (Black, Ruff, mypy) |
+| `pyproject.toml` | Configuration ng mga tool sa Python (Black, Ruff, mypy) |
 
-### 2.2 Mga Nai-set Up na Shared Utilities
+### 2.2 Mga Nilikha na Shared Utility
 
 Bagong `shared/python/` module na may:
-- `env_utils.py` - Paghawak ng mga environment variable
+- `env_utils.py` - Pangangasiwa ng environment variable
 - `input_validation.py` - Validation at sanitization ng input
-- `api_utils.py` - Safe wrappers para sa mga API request
+- `api_utils.py` - Mga ligtas na wrapper para sa API request
 
-### 2.3 Inirerekomendang Mga Pagpapabuti sa Code
+### 2.3 Mga Inirerekomendang Pagpapabuti sa Code
 
 1. **Saklaw ng Type Hints**
-   - Magdagdag ng type hints sa lahat ng Python files
-   - I-enable ang mahigpit na TypeScript mode sa lahat ng proyekto ng TS
+   - Magdagdag ng type hints sa lahat ng Python file
+   - Paganahin ang strict TypeScript mode sa lahat ng TS project
 
 2. **Mga Pamantayan sa Dokumentasyon**
-   - Magdagdag ng docstrings sa lahat ng Python functions
-   - Magdagdag ng JSDoc comments sa lahat ng JavaScript/TypeScript functions
+   - Magdagdag ng docstring sa lahat ng Python function
+   - Magdagdag ng JSDoc comment sa lahat ng JavaScript/TypeScript function
 
 3. **Testing Framework**
-   - Magdagdag ng pytest configuration at mga halimbawa ng tests _(natapos: pytest config sa `pyproject.toml`; halimbawa ng tests para sa shared utilities sa [`tests/`](../../../tests) na tumatakbo sa CI)_
+   - Magdagdag ng pytest configuration at mga halimbawang test _(tapos na: pytest config sa `pyproject.toml`; mga halimbawang test para sa mga shared utility sa [`tests/`](../../../tests) na pinapatakbo sa CI)_
    - Magdagdag ng Jest configuration para sa JavaScript/TypeScript
 
 ---
 
 ## 3. Mga Pagpapahusay sa Edukasyon
 
-### 3.1 Mga Bagong Paksa sa Aralin
+### 3.1 Mga Bagong Paksa ng Aralin
 
-1. **Seguridad sa AI Applications** (Inirerekomendang Aralin 22)
-   - Mga pag-atake sa prompt injection at mga depensa
+1. **Seguridad sa mga AI Application** (Iminungkahing Aralin 22)
+   - Mga pag-atake at panlaban sa prompt injection
    - Pamamahala ng API key
-   - Moderasyon ng nilalaman
+   - Content moderation
    - Rate limiting at pag-iwas sa pang-aabuso
 
-2. **Production Deployment** (Inirerekomendang Aralin 23)
+2. **Production Deployment** (Iminungkahing Aralin 23)
    - Containerization gamit ang Docker
-   - CI/CD pipelines
+   - Mga pipeline ng CI/CD
    - Monitoring at logging
    - Pamamahala ng gastos
 
-3. **Advanced RAG Techniques** (Inirerekomendang Aralin 24)
+3. **Mga Advanced na Teknik sa RAG** (Iminungkahing Aralin 24)
    - Hybrid search (keyword + semantic)
    - Mga estratehiya sa re-ranking
    - Multi-modal RAG
-   - Mga sukatan sa ebalwasyon
+   - Mga sukatan sa pagsusuri
 
-### 3.2 Mga Pinagandang Umiiral na Aralin
+### 3.2 Mga Pagpapabuti sa mga Kasalukuyang Aralin
 
 | Aralin | Inirerekomendang Pagpapabuti |
 |--------|------------------------|
-| 06 - Text Generation | Magdagdag ng mga halimbawa ng streaming response |
-| 07 - Chat Applications | Magdagdag ng mga pattern sa memorya ng pag-uusap |
-| 08 - Search Applications | Magdagdag ng paghahambing ng vector database |
-| 09 - Image Generation | Magdagdag ng mga halimbawa ng pag-edit/pag-iba ng imahe |
+| 06 - Pagbuo ng Text | Magdagdag ng mga halimbawa ng streaming response |
+| 07 - Mga Chat Application | Magdagdag ng mga pattern ng conversation memory |
+| 08 - Mga Search Application | Magdagdag ng paghahambing ng mga vector database |
+| 09 - Pagbuo ng Larawan | Magdagdag ng mga halimbawa ng pag-edit/pagkakaiba-iba ng larawan |
 | 11 - Function Calling | Magdagdag ng parallel function calling |
-| 15 - RAG | Magdagdag ng paghahambing ng chunking strategy |
-| 17 - AI Agents | Magdagdag ng multi-agent orchestration |
+| 15 - RAG | Magdagdag ng paghahambing ng mga estratehiya sa chunking |
+| 17 - Mga AI Agent | Magdagdag ng multi-agent orchestration |
 
 ---
 
 ## 4. Modernisasyon ng API
 
-### 4.1 Mga Deprecated na Pattern ng API (Natapos na ang Migrasyon)
+### 4.1 Mga Hindi na Inirerekomendang API Pattern (Nakumpleto ang Migration)
 
-Lahat ng Python at TypeScript **chat** samples ay na-migrate mula sa Chat Completions API patungo sa **Responses API** (`client.responses.create(...)` → `response.output_text`).
+Ang lahat ng Python at TypeScript **chat** sample ay inilipat na mula sa Chat Completions API patungo sa **Responses API** (`client.responses.create(...)` → `response.output_text`).
 
 | Lumang Pattern | Bagong Pattern | Katayuan |
 |-------------|-------------|--------|
-| `openai.api_type = "azure"` / `AzureOpenAI()` (chat) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Natapos |
-| `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Natapos |
-| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` package `client.responses.create()` → `response.output_text` | Natapos |
-| `df.append()` (pandas) | `pd.concat()` | Natapos |
+| `openai.api_type = "azure"` / `AzureOpenAI()` (chat) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Nakumpleto |
+| `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Nakumpleto |
+| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` package `client.responses.create()` → `response.output_text` | Nakumpleto |
+| `df.append()` (pandas) | `pd.concat()` | Nakumpleto |
 
-> **Tandaan:** Ang mga Microsoft Foundry Models samples na gumagamit ng `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) ay nananatili sa Model Inference API, na hindi sumusuporta sa Responses API. Ang `AzureOpenAI()` ay sinadyang pinanatili kung saan ito pa rin valid (embeddings at pagbuo ng imahe).
+> **Tandaan:** Ang beta `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) ay itinigil noong 2026-08-26. Ginagamit na ngayon ng mga sample ng Microsoft Foundry Models ang `openai` SDK para sa Foundry `/openai/v1/` endpoint: `client.responses.create()` para sa mga OpenAI model gaya ng `gpt-5-mini`, at `client.chat.completions.create()` para sa mga hindi OpenAI na model (hal. Llama) at sa mga `temperature` demo. `AzureOpenAI()` ay sadyang pinanatili kung saan balido pa (embeddings at pagbuo ng larawan).
 
-### 4.2 Mga Bagong Tampok ng API na Ipapakita
+### 4.2 Mga Bagong API Feature na Ipapakita
 
 1. **Structured Outputs** (OpenAI)
    - JSON mode
-   - Function calling na may mahigpit na mga schema
+   - Function calling na may mahihigpit na schema
 
-2. **Kakayahan sa Vision**
-   - Pagsusuri ng imahe gamit ang GPT-4o (vision)
-   - Multi-modal prompts
+2. **Mga Kakayahan sa Vision**
+   - Pagsusuri ng larawan gamit ang GPT-4o (vision)
+   - Mga multi-modal na prompt
 
-3. **Built-in Tools ng Responses API** (pumapalit sa legacy Assistants API)
+3. **Mga Built-in na Tool ng Responses API** (pumapalit sa lumang Assistants API)
    - Code interpreter
-   - Paghahanap ng file
-   - Web search at custom na mga tool
+   - File search
+   - Web search at mga custom na tool
 
 ---
 
-## 5. Mga Pagpapahusay sa Imprastruktura
+## 5. Mga Pagpapabuti sa Imprastraktura
 
 ### 5.1 Mga Pagpapahusay sa CI/CD
 
-Ipinasok sa [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): Ang Python linting/formatting (Ruff + Black) ay **pinilit** sa pinapanatili na `shared/` utilities module at tumatakbo bilang **advisory** sa buong kurikulum, kasama ang advisory ESLint pass para sa JavaScript/TypeScript. Ang ilustratibong baseline ay:
+Ipinatupad sa [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): ang Python linting/formatting (Ruff + Black) ay **ipinapatupad** sa pinananatiling `shared/` utilities module at tumatakbo bilang **payo** sa natitirang bahagi ng kurikulum, kasama ang isang advisory ESLint pass para sa JavaScript/TypeScript. Ang halimbawang baseline ay:
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -172,9 +172,9 @@ jobs:
       - run: npx eslint .
 ```
 
-### 5.2 Security Scanning
+### 5.2 Pag-scan ng Seguridad
 
-Ipinasok sa [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): CodeQL analysis para sa Python at JavaScript/TypeScript (sa push, pull request, at lingguhang iskedyul) pati na rin ang dependency review sa mga pull request. Ang ilustratibong baseline ay:
+Ipinatupad sa [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): pagsusuri ng CodeQL para sa Python at JavaScript/TypeScript (sa push, pull request, at lingguhang iskedyul) kasama ang pagsusuri ng dependency sa mga pull request. Ang halimbawang baseline ay:
 
 ```yaml
 # .github/workflows/security.yml
@@ -201,11 +201,11 @@ jobs:
 
 ---
 
-## 6. Mga Pagpapahusay sa Karanasan ng Developer
+## 6. Mga Pagpapabuti sa Karanasan ng Developer
 
 ### 6.1 Mga Pagpapahusay sa DevContainer
 
-Ipinasok sa [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) at [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): Ang container ay naglalaman na ng Pylance, Black formatter, Ruff, ESLint, Prettier, at Copilot extensions, nag-enable ng format-on-save na nakakabit sa Black/Prettier config ng repo, at nag-iinstala ng mga developer tooling (`ruff`, `black`, `mypy`, `pytest`) upang maparami ang [code-quality workflow](../../../.github/workflows/code-quality.yml) nang lokal. Ang `mcr.microsoft.com/devcontainers/universal` base image ay bundling na ng Python at Node, kaya walang kailangang dagdag na features. Ang ilustratibong baseline ay:
+Ipinatupad sa [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) at [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): kasama na ngayon sa container ang mga extension na Pylance, Black formatter, Ruff, ESLint, Prettier, at Copilot, pinapagana ang format-on-save na nakakonekta sa Black/Prettier config ng repo, at ini-install ang mga developer tool (`ruff`, `black`, `mypy`, `pytest`) upang ang [workflow para sa kalidad ng code](../../../.github/workflows/code-quality.yml) ay maaaring ulitin nang lokal. Ang `mcr.microsoft.com/devcontainers/universal` base image ay may kasama nang Python at Node, kaya walang karagdagang feature na kailangan. Ang halimbawang baseline ay:
 
 ```json
 {
@@ -242,38 +242,38 @@ Ipinasok sa [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontai
 ### 6.2 Interactive Playground
 
 Isaalang-alang ang pagdaragdag ng:
-- Jupyter notebooks na may pre-filled na API keys (sa pamamagitan ng environment)
-- Gradio/Streamlit demos para sa visual learners
-- Interactive quizzes para sa pagsusuri ng kaalaman
+- Mga Jupyter notebook na may nakalagay nang API key (sa pamamagitan ng environment)
+- Mga Gradio/Streamlit demo para sa mga visual learner
+- Mga interactive na pagsusulit para sa pagtatasa ng kaalaman
 
 ---
 
-## 7. Suporta para sa Maramihang Wika
+## 7. Suporta sa Maraming Wika
 
-### 7.1 Kasalukuyang Saklaw ng Wika
+### 7.1 Kasalukuyang Saklaw ng mga Wika
 
-| Teknolohiya | Mga Natutunang Saklaw | Katayuan |
+| Teknolohiya | Mga Saklaw na Aralin | Katayuan |
 |------------|-----------------|--------|
 | Python | Lahat | Kumpleto |
 | TypeScript | 06-09, 11 | Bahagya |
 | JavaScript | 06-08, 11 | Bahagya |
 | .NET/C# | Ilan | Bahagya |
 
-### 7.2 Inirerekomendang Mga Karagdagan
+### 7.2 Mga Inirerekomendang Idagdag
 
-1. **Go** - Lumalawak sa AI/ML tooling
-2. **Rust** - Para sa mga aplikasyong kritikal sa performance
-3. **Java/Kotlin** - Para sa mga enterprise applications
+1. **Go** - Lumalago sa mga tool para sa AI/ML
+2. **Rust** - Mga application na kritikal ang performance
+3. **Java/Kotlin** - Mga enterprise application
 
 ---
 
-## 8. Mga Pag-optimize sa Performance
+## 8. Mga Optimization sa Performance
 
-### 8.1 Mga Pag-optimize sa Antas ng Code
+### 8.1 Mga Optimization sa Antas ng Code
 
 1. **Mga Pattern ng Async/Await**
-   - Magdagdag ng async na mga halimbawa para sa batch processing
-   - Ipakita ang concurrent na mga tawag sa API
+   - Magdagdag ng mga async na halimbawa para sa batch processing
+   - Ipakita ang mga sabayang API call
 
 2. **Mga Estratehiya sa Caching**
    - Magdagdag ng mga halimbawa ng embedding caching
@@ -283,69 +283,69 @@ Isaalang-alang ang pagdaragdag ng:
    - Magdagdag ng mga halimbawa ng paggamit ng tiktoken
    - Ipakita ang mga teknik sa prompt compression
 
-### 8.2 Mga Halimbawa ng Pag-optimize sa Gastos
+### 8.2 Mga Halimbawa ng Pag-optimize ng Gastos
 
-Magdagdag ng mga halimbawa na nagpapakita ng:
-- Pagpili ng modelo batay sa komplikasyon ng gawain
-- Prompt engineering para sa token efficiency
+Magdagdag ng mga halimbawang nagpapakita ng:
+- Pagpili ng model batay sa pagiging kumplikado ng gawain
+- Prompt engineering para sa episyenteng paggamit ng token
 - Batch processing para sa maramihang operasyon
 
 ---
 
 ## 9. Accessibility at Internationalization
 
-### 9.1 Kasalukuyang Kalagayan ng Pagsasalin
+### 9.1 Kasalukuyang Katayuan ng Pagsasalin
 
-Lahat ng mga pagsasalin ay **kumpleto** at awtomatikong nilikha ng [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), na gumagawa at nagpapanatili ng higit sa 50 na mga bersyon ng wika ng kurikulum na naka-sync sa orihinal na Ingles. Ang mga isinaling nilalaman ay matatagpuan sa ilalim ng `translations/` at ang mga nilokalisa na larawan sa `translated_images/`; ang buong listahan ng mga magagamit na wika ay inilathala sa itaas ng README ng repository.
+Ang lahat ng pagsasalin ay **kumpleto** at awtomatikong binubuo ng [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), na gumagawa at nagpapanatiling naka-sync sa English na source ng mahigit 50 bersyon ng kurikulum sa iba't ibang wika. Ang isinaling nilalaman ay nasa `translations/` at ang mga localized na larawan ay nasa `translated_images/`; ang buong listahan ng mga available na wika ay nakalathala sa itaas ng README ng repository.
 
 | Aspeto | Katayuan |
 |--------|--------|
-| Saklaw ng pagsasalin | Kumpleto — 50+ na wika, lahat ng aralin |
-| Paraan ng pagsasalin | Awtomatikong gamit ang [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
-| Pinananatiling naka-sync sa English source | Oo — awtomatikong nire-regenerate |
+| Saklaw ng pagsasalin | Kumpleto — mahigit 50 wika, lahat ng aralin |
+| Paraan ng pagsasalin | Awtomatiko sa pamamagitan ng [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
+| Pinananatiling naka-sync sa English na source | Oo — awtomatikong binubuo muli |
 
-### 9.2 Mga Pagpapahusay sa Accessibility
+### 9.2 Mga Pagpapabuti sa Accessibility
 
-1. Magdagdag ng alt text sa lahat ng mga larawan
-2. Siguraduhing may tamang syntax highlighting ang mga halimbawa ng code
-3. Magdagdag ng transcripts ng video para sa lahat ng nilalaman ng video
-4. Siguraduhing ang color contrast ay sumusunod sa mga patnubay ng WCAG
+1. Magdagdag ng alt text sa lahat ng larawan
+2. Tiyaking may wastong syntax highlighting ang mga code sample
+3. Magdagdag ng mga transcript para sa lahat ng video
+4. Tiyaking sumusunod sa mga alituntunin ng WCAG ang contrast ng kulay
 
 ---
 
-## 10. Prayoridad ng Pagpapatupad
+## 10. Priyoridad sa Pagpapatupad
 
-### Phase 1: Agarang Gawain (Linggo 1-2)
+### Phase 1: Agaran (Linggo 1-2)
 - [x] Ayusin ang mga kritikal na isyu sa seguridad
-- [x] Magdagdag ng configuration sa kalidad ng code
-- [x] Gumawa ng shared utilities
-- [x] I-dokumento ang mga patnubay sa seguridad
+- [x] Magdagdag ng configuration para sa kalidad ng code
+- [x] Gumawa ng mga shared utility
+- [x] Idokumento ang mga alituntunin sa seguridad
 
-### Phase 2: Pang-maikling Panahon (Linggo 3-4)
-- [x] I-update ang mga deprecated na pattern sa API (Chat Completions → Responses API, Python + TypeScript)
-- [ ] Magdagdag ng type hints sa lahat ng Python files (natapos para sa pinapanatiling `shared/` module; ang mga lesson samples ay pinanatiling simple)
-- [x] Magdagdag ng CI/CD workflows para sa kalidad ng code
-- [x] Gumawa ng security scanning workflow
+### Phase 2: Panandalian (Linggo 3-4)
+- [x] I-update ang mga hindi na inirerekomendang API pattern (Chat Completions → Responses API, Python + TypeScript)
+- [ ] Magdagdag ng type hints sa lahat ng Python file (tapos na para sa pinananatiling `shared/` module; pinanatiling simple ang mga sample sa aralin)
+- [x] Magdagdag ng mga CI/CD workflow para sa kalidad ng code
+- [x] Gumawa ng workflow para sa pag-scan ng seguridad
 
-### Phase 3: Pang-medium Panahon (Buwan 2-3)
-- [ ] Magdagdag ng bagong security na aralin
+### Phase 3: Katamtamang Panahon (Buwan 2-3)
+- [ ] Magdagdag ng bagong aralin sa seguridad
 - [ ] Magdagdag ng aralin sa production deployment
-- [x] Pagandahin ang DevContainer setup
-- [ ] Magdagdag ng interactive na demos
+- [x] Pahusayin ang setup ng DevContainer
+- [ ] Magdagdag ng mga interactive na demo
 
-### Phase 4: Pang-matagalang Panahon (Buwan 4+)
-- [ ] Magdagdag ng advanced RAG na aralin
-- [ ] Palawakin ang saklaw ng wika
+### Phase 4: Pangmatagalan (Buwan 4 pataas)
+- [ ] Magdagdag ng advanced na aralin sa RAG
+- [ ] Palawakin ang saklaw ng mga wika
 - [ ] Magdagdag ng komprehensibong test suite
-- [ ] Gumawa ng programang sertipikasyon
+- [ ] Gumawa ng programa sa sertipikasyon
 
 ---
 
 ## Konklusyon
 
-Nagbibigay ang roadmap na ito ng istrakturadong pamamaraan upang mapabuti ang kurikulum ng Generative AI para sa Mga Baguhan. Sa pamamagitan ng pagtugon sa mga isyu sa seguridad, modernisasyon ng mga API, at pagdaragdag ng nilalaman na pang-edukasyon, mas mahusay na mapaghahandaan ng kurso ang mga estudyante para sa pagbuo ng mga totoong aplikasyon ng AI.
+Nagbibigay ang roadmap na ito ng isang nakabalangkas na paraan upang mapabuti ang kurikulum na Generative AI for Beginners. Sa pagtugon sa mga alalahanin sa seguridad, pagmodernisa ng mga API, at pagdaragdag ng nilalamang pang-edukasyon, mas maihahanda ng kurso ang mga mag-aaral para sa pagbuo ng mga AI application sa aktuwal na mundo.
 
-Para sa mga katanungan o kontribusyon, mangyaring magbukas ng isyu sa GitHub repository.
+Para sa mga tanong o kontribusyon, mangyaring magbukas ng issue sa GitHub repository.
 
 ---
 

@@ -1,126 +1,146 @@
-# Contributing
+# Pag-aambag
 
-Malugod na tinatanggap ng proyektong ito ang mga kontribusyon at suhestiyon. Karamihan sa mga kontribusyon ay nangangailangan na sumang-ayon ka sa isang Contributor License Agreement (CLA) na nagsasaad na may karapatan ka, at talagang binibigyan mo kami ng karapatan na gamitin ang iyong kontribusyon. Para sa mga detalye, bisitahin ang <https://cla.microsoft.com>.
+Tinatanggap ng proyektong ito ang mga ambag at mungkahi. Karamihan sa mga ambag ay nangangailangan na
+sumang-ayon ka sa isang Contributor License Agreement (CLA) na nagsasaad na may karapatan kang
+ibigay, at talagang ibinibigay mo sa amin, ang mga karapatang gamitin ang iyong ambag. Para sa mga detalye, bisitahin ang
+<https://cla.microsoft.com>.
 
-> Important: kapag nagsasalin ng teksto sa repo na ito, siguraduhing hindi ka gagamit ng machine translation. Susuriin namin ang mga salin sa pamamagitan ng komunidad, kaya mangyaring mag-volunteer lamang para sa mga pagsasalin sa mga wikang bihasa ka.
+> Mahalaga: kapag nagsasalin ng teksto sa repo na ito, tiyaking hindi ka gumagamit ng machine translation. Ive-verify namin ang mga pagsasalin sa pamamagitan ng komunidad, kaya mangyaring magboluntaryo lamang sa pagsasalin sa mga wikang bihasa ka.
 
-Kapag nagsumite ka ng pull request, awtomatikong malalaman ng CLA-bot kung kailangan mong magbigay ng CLA at lalagyan ng angkop na dekorasyon ang PR (hal., label, komento). Sundin lamang ang mga tagubiling ibibigay ng bot. Isang beses mo lang ito kailangang gawin sa lahat ng repository na gumagamit ng aming CLA.
+Kapag nagsumite ka ng pull request, awtomatikong tutukuyin ng isang CLA-bot kung kailangan mong
+magbigay ng CLA at lalagyan nito ang PR ng naaangkop na marka (hal., label, komento). Sundin lamang ang
+mga tagubiling ibinigay ng bot. Isang beses mo lamang itong kailangang gawin para sa lahat ng repository na gumagamit ng aming CLA.
 
 ## Code of Conduct
 
-Inampon ng proyektong ito ang [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
-Para sa karagdagang impormasyon, basahin ang [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) o makipag-ugnayan sa [opencode@microsoft.com](mailto:opencode@microsoft.com) para sa anumang karagdagang tanong o komento.
+Pinagtibay ng proyektong ito ang [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
+Para sa karagdagang impormasyon, basahin ang [FAQ ng Code of Conduct](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) o makipag-ugnayan sa [opencode@microsoft.com](mailto:opencode@microsoft.com) para sa anumang karagdagang tanong o komento.
 
-## Tanong o Problema?
+## May Tanong o Problema?
 
-Mangyaring huwag magbukas ng GitHub issues para sa mga pangkalahatang tanong sa suporta dahil ang listahan sa GitHub ay dapat gamitin para sa mga kahilingan sa tampok at ulat ng bug. Sa ganitong paraan, mas madali naming matutunton ang mga aktwal na isyu o bug mula sa code at mapanatiling hiwalay ang pangkalahatang talakayan mula sa aktwal na code.
+Huwag magbukas ng GitHub issue para sa mga pangkalahatang tanong tungkol sa suporta dahil ang listahan sa GitHub ay para sa mga kahilingan sa feature at ulat ng bug. Sa ganitong paraan, mas madali naming masusubaybayan ang mga aktuwal na issue o bug sa code at maihihiwalay ang pangkalahatang talakayan sa aktuwal na code.
 
-## Mga Typo, Isyu, Bug at kontribusyon
+## Mga Typo, Issue, Bug at Ambag
 
-Kapag nagsusumite ka ng anumang pagbabago sa Generative AI for Beginners repository, sundin ang mga rekomendasyong ito.
+Sa tuwing magsusumite ka ng anumang pagbabago sa Generative AI for Beginners repository, sundin ang mga rekomendasyong ito.
 
-* Palaging i-fork ang repository sa iyong sariling account bago gawin ang mga pagbabago
-* Huwag pagsamahin ang maraming pagbabago sa isang pull request. Halimbawa, isumite ang anumang pag-aayos ng bug at mga update sa dokumentasyon gamit ang magkahiwalay na PR
-* Kung nagpapakita ang iyong pull request ng merge conflicts, siguraduhing i-update ang iyong lokal na main upang maging kopya ng nasa main repository bago gawin ang mga pagbabago
-* Kung nagsusumite ka ng pagsasalin, gumawa ng isang PR para sa lahat ng mga isinaling file dahil hindi kami tumatanggap ng bahagyang pagsasalin ng nilalaman
-* Kung nagsusumite ka ng typo o pag-aayos sa dokumentasyon, maaari mong pagsamahin ang mga pagbabago sa isang PR kung naaangkop
+* Palaging i-fork ang repository sa sarili mong account bago gawin ang iyong mga pagbabago.
+* Huwag pagsamahin ang maraming pagbabago sa isang pull request. Halimbawa, magsumite ng mga pag-aayos ng bug at update sa dokumentasyon sa magkahiwalay na PR.
+* Kung may merge conflict ang iyong pull request, tiyaking i-update ang iyong lokal na main upang tumugma sa nasa pangunahing repository bago gawin ang iyong mga pagbabago.
+* Kung magsusumite ka ng pagsasalin, gumawa ng isang PR para sa lahat ng isinaling file dahil hindi kami tumatanggap ng bahagyang pagsasalin ng nilalaman.
+* Kung magsusumite ka ng pag-aayos ng typo o dokumentasyon, maaari mong pagsamahin ang mga pagbabago sa isang PR kung naaangkop.
 
-## Pangkalahatang Patnubay sa pagsusulat
+## Saklaw ng editoryal at mga produkto ng third party
 
-- Siguraduhing lahat ng iyong URL ay nakapaloob sa mga square brackets na sinusundan ng panaklong nang walang dagdag na espasyo sa paligid o loob nito `[](../..)`.
-- Siguraduhing anumang relative link (ibig sabihin, mga link sa ibang mga file at folder sa repository) ay nagsisimula sa `./` na tumutukoy sa isang file o folder na nasa kasalukuyang working directory o `../` na tumutukoy sa isang file o folder na nasa parent working directory.
-- Siguraduhing anumang relative link (ibig sabihin, mga link sa ibang mga file at folder sa repository) ay may tracking ID (ibig sabihin, `?` o `&` tapos `wt.mc_id=` o `WT.mc_id=`) sa dulo nito.
-- Siguraduhing anumang URL mula sa mga sumusunod na domain _github.com, microsoft.com, visualstudio.com, aka.ms, at azure.com_ ay may tracking ID (ibig sabihin, `?` o `&` tapos `wt.mc_id=` o `WT.mc_id=`) sa dulo nito.
-- Siguraduhing ang iyong mga link ay walang country specific locale sa loob (hal., `/en-us/` o `/en/`).
-- Siguraduhing lahat ng mga larawan ay nakaimbak sa `./images` na folder.
-- Siguraduhing ang mga larawan ay may mga deskriptibong pangalan gamit ang mga English na karakter, numero, at gitling sa pangalan ng iyong larawan.
+Nakatuon ang kurikulum na ito sa mga teknolohiya ng Microsoft at mga bukas na pamantayang hindi nakatali sa isang vendor. Dapat may malinaw na layuning pang-edukasyon ang mga ambag at hindi pangunahing nilalayong magpakilala o mag-promote ng isang komersyal na produkto ng third party, hosted service, model router, SDK, MCP server, o iba pang alok na partikular sa isang vendor.
 
-## GitHub Workflows
+Maaaring banggitin ang open-source na software at mga dependency ng third party kapag kailangan ang mga ito upang ipaliwanag ang isang bukas na pamantayan o sitwasyon ng interoperability, inilalahad ang mga ito nang walang kinikilingan, at hindi nakasentro sa produkto o hosted endpoint ng isang vendor. Kung may produkto o serbisyo na partikular sa isang vendor sa iyong iminungkahing ambag, magbukas ng issue at kumuha ng pag-apruba ng maintainer bago magsumite ng pull request.
 
-Kapag nagsumite ka ng pull request, apat na magkakaibang workflows ang tatakbo upang suriin ang mga naunang patakaran.
-Sundin lamang ang mga tagubiling nakalista dito upang makapasa sa mga workflow checks.
+Dapat ibunyag ng mga nag-aambag ang anumang kaugnay na trabaho, pagmamay-ari, sponsorship, o iba pang kaugnayan sa isang produkto o serbisyong binanggit sa kanilang ambag. Huwag magsama ng mga pahayag tungkol sa presyo, performance, seguridad, privacy, o paghahambing na walang batayan. Bilang default, hindi dapat magpadala ng data ng mag-aaral o magsagawa ng mga pampublikong pagkilos sa pamamagitan ng panlabas na serbisyo ng third party ang mga halimbawang maaaring patakbuhin.
 
-- [Check Broken Relative Paths](../..)
-- [Check Paths Have Tracking](../..)
-- [Check URLs Have Tracking](../..)
-- [Check URLs Don't Have Locale](../..)
+## Pangkalahatang Gabay sa Pagsulat
 
-### Check Broken Relative Paths
+- Tiyaking ang lahat ng iyong URL ay nakapaloob sa mga square bracket na sinusundan ng panaklong, na walang sobrang espasyo sa paligid o loob ng mga ito `[]()`.
+- Tiyaking ang anumang relative link (ibig sabihin, mga link sa iba pang file at folder sa repository) ay nagsisimula sa `./` na tumutukoy sa isang file o folder sa kasalukuyang working directory o sa `../` na tumutukoy sa isang file o folder sa isang parent working directory.
+- Tiyaking ang anumang relative link (ibig sabihin, mga link sa iba pang file at folder sa repository) ay may tracking ID (ibig sabihin, `?` o `&` pagkatapos ay `wt.mc_id=` o `WT.mc_id=`) sa dulo nito.
+- Tiyaking ang anumang URL mula sa mga sumusunod na domain _github.com, microsoft.com, visualstudio.com, aka.ms, at azure.com_ ay may tracking ID (ibig sabihin, `?` o `&` pagkatapos ay `wt.mc_id=` o `WT.mc_id=`) sa dulo nito.
+- Tiyaking walang locale na partikular sa bansa ang iyong mga link (ibig sabihin, `/en-us/` o `/en/`).
+- Tiyaking nakaimbak ang lahat ng larawan sa `./images` na folder.
+- Tiyaking may mapaglarawang pangalan ang mga larawan gamit ang mga English na character, numero, at gitling sa pangalan ng iyong larawan.
 
-Tinitiyak ng workflow na ito na anumang relative path sa iyong mga file ay gumagana.
-Ang repository na ito ay naka-deploy sa GitHub pages kaya kailangan mong maging maingat kapag nagta-type ng mga link na nag-uugnay sa lahat upang hindi madala ang sinuman sa maling lugar.
+## Mga GitHub Workflow
 
-Para matiyak na gumagana nang maayos ang iyong mga link, gamitin lamang ang VS code para suriin iyon.
+Para sa pag-set up ng PDF export at pagpapanatili ng mga TypeScript dependency, tingnan ang
+[Mga tool ng repository](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-Halimbawa, kapag in-hover mo ang anumang link sa iyong mga file, ipapakita sa iyo ang opsyon na sundan ang link sa pamamagitan ng pagpindot ng **ctrl + click**
+Kapag nagsumite ka ng pull request, apat na magkakaibang workflow ang tatakbo upang i-validate ang mga naunang tuntunin.
+Sundin lamang ang mga tagubiling nakalista rito upang makapasa sa mga pagsusuri ng workflow.
 
-![VS code follow links screenshot](../../translated_images/tl/vscode-follow-link.85520ab6a1237adc.webp)
+- [Suriin ang mga Sirang Relative Path](#check-broken-relative-paths)
+- [Suriin kung May Tracking ang mga Path](#check-paths-have-tracking)
+- [Suriin kung May Tracking ang mga URL](#check-urls-have-tracking)
+- [Suriin kung Walang Locale ang mga URL](#check-urls-dont-have-locale)
 
-Kung i-click mo ang isang link at hindi ito gumagana sa lokal, tiyak na magti-trigger ito ng workflow at hindi gagana sa GitHub.
+### Suriin ang mga Sirang Relative Path
 
-Para ayusin ang isyung ito, subukang i-type ang link gamit ang tulong ng VS code.
+Tinitiyak ng workflow na ito na gumagana ang bawat relative path sa iyong mga file.
+Naka-deploy ang repository na ito sa GitHub Pages kaya kailangan mong maging maingat sa pag-type ng mga link na nagdurugtong sa lahat upang hindi madala ang sinuman sa maling lugar.
 
-Kapag nag-type ka ng `./` o `../` magpapakita ang VS code ng mga opsyon na maaari mong piliin base sa iyong tinype.
+Upang matiyak na gumagana nang maayos ang iyong mga link, gamitin lamang ang VS Code upang suriin ang mga ito.
 
-![VS code select relative path screenshot](../../translated_images/tl/vscode-select-relative-path.3804eb73c3a9e5f2.webp)
+Halimbawa, kapag itinapat mo ang cursor sa anumang link sa iyong mga file, sasabihan kang sundan ang link sa pamamagitan ng pagpindot sa **ctrl + click**
 
-Sundin ang path sa pamamagitan ng pag-click sa nais na file o folder at makakasiguro kang hindi sira ang iyong path.
+![Screenshot ng pagsunod sa mga link sa VS Code](../../translated_images/tl/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to follow a link when you hover over a link.")
 
-Kapag naidagdag mo na ang tamang relative path, i-save at i-push ang iyong mga pagbabago, muling tatakbo ang workflow upang suriin ang mga ito.
-Kung makapasa ka sa check, handa ka nang magpatuloy.
+Kung mag-click ka ng link at hindi ito gumagana nang lokal, tiyak na magti-trigger ito ng workflow at hindi rin gagana sa GitHub.
 
-### Check Paths Have Tracking
+Upang ayusin ang problemang ito, subukang i-type ang link sa tulong ng VS Code.
 
-Tinitiyak ng workflow na ito na anumang relative path ay may tracking.
-Ang repository na ito ay naka-deploy sa GitHub pages kaya kailangan nating subaybayan ang galaw sa pagitan ng iba't ibang mga file at folder.
+Kapag nag-type ka ng `./` o `../` sasabihan ka ng VS Code na pumili mula sa mga available na opsyon batay sa iyong na-type.
 
-Para matiyak na may tracking ang iyong mga relative path, tingnan lamang kung may text na `?wt.mc_id=` sa dulo ng path.
-Kung nakadugtong ito sa iyong mga relative path, makakapasa ka sa check na ito.
+![Screenshot ng pagpili ng relative path sa VS Code](../../translated_images/tl/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to select relative path from a pop up list.")
 
-Kung wala, maaaring lumabas ang sumusunod na error.
+Sundan ang path sa pamamagitan ng pag-click sa nais na file o folder at matitiyak mong hindi sira ang iyong path.
 
-![GitHub check paths missing tracking comment screenshot](../../translated_images/tl/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp)
+Kapag naidagdag mo na ang tamang relative path, i-save at i-push ang iyong mga pagbabago upang muling tumakbo ang workflow at i-verify ang mga ito.
+Kung pumasa ka sa pagsusuri, maaari ka nang magpatuloy.
 
-Para ayusin ito, buksan ang file path na tinukoy ng workflow at idagdag ang tracking ID sa dulo ng mga relative path.
+### Suriin kung May Tracking ang mga Path
 
-Kapag naidagdag mo na ang tracking ID, i-save at i-push ang iyong mga pagbabago, muling tatakbo ang workflow upang suriin ang mga ito.
-Kung makapasa ka sa check, handa ka nang magpatuloy.
+Tinitiyak ng workflow na ito na may tracking ang bawat relative path.
+Naka-deploy ang repository na ito sa GitHub Pages kaya kailangan naming subaybayan ang paglipat sa pagitan ng iba't ibang file at folder.
 
-### Check URLs Have Tracking
+Upang matiyak na may tracking ang iyong mga relative path, suriin lamang kung may sumusunod na teksto `?wt.mc_id=` sa dulo ng path.
+Kung idinagdag ito sa dulo ng iyong mga relative path, papasa ka sa pagsusuring ito.
 
-Tinitiyak ng workflow na ito na anumang web URL ay may tracking.
-Ang repository na ito ay bukas sa lahat kaya kailangan mong tiyakin na masusubaybayan ang access upang malaman kung saan nanggagaling ang traffic.
+Kung wala ito, maaari mong makita ang sumusunod na error.
 
-Para matiyak na may tracking ang iyong mga URL, tingnan lamang kung may text na `?wt.mc_id=` sa dulo ng URL.
-Kung nakadugtong ito sa iyong mga URL, makakapasa ka sa check na ito.
+![Screenshot ng komento sa GitHub tungkol sa mga path na walang tracking](../../translated_images/tl/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from relative paths")
 
-Kung wala, maaaring lumabas ang sumusunod na error.
+Upang ayusin ang problemang ito, subukang buksan ang file path na itinampok ng workflow at idagdag ang tracking ID sa dulo ng mga relative path.
 
-![GitHub check urls missing tracking comment screenshot](../../translated_images/tl/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp)
+Kapag naidagdag mo na ang tracking ID, i-save at i-push ang iyong mga pagbabago upang muling tumakbo ang workflow at i-verify ang mga ito.
+Kung pumasa ka sa pagsusuri, maaari ka nang magpatuloy.
 
-Para ayusin ito, buksan ang file path na tinukoy ng workflow at idagdag ang tracking ID sa dulo ng mga URL.
+### Suriin kung May Tracking ang mga URL
 
-Kapag naidagdag mo na ang tracking ID, i-save at i-push ang iyong mga pagbabago, muling tatakbo ang workflow upang suriin ang mga ito.
-Kung makapasa ka sa check, handa ka nang magpatuloy.
+Tinitiyak ng workflow na ito na may tracking ang bawat web URL.
+Available ang repository na ito sa lahat kaya kailangan mong tiyaking nasusubaybayan ang pag-access upang malaman kung saan nanggagaling ang traffic.
 
-### Check URLs Don't Have Locale
+Upang matiyak na may tracking ang iyong mga URL, suriin lamang kung may sumusunod na teksto `?wt.mc_id=` sa dulo ng URL.
+Kung idinagdag ito sa dulo ng iyong mga URL, papasa ka sa pagsusuring ito.
 
-Tinitiyak ng workflow na ito na walang country specific locale ang anumang web URL.
-Ang repository na ito ay bukas sa lahat sa buong mundo kaya kailangan mong tiyakin na hindi isasama ang locale ng iyong bansa sa mga URL.
+Kung wala ito, maaari mong makita ang sumusunod na error.
 
-Para matiyak na walang country locale ang iyong mga URL, tingnan lamang kung may text na `/en-us/` o `/en/` o anumang iba pang language locale kahit saan sa URL.
-Kung wala ito sa iyong mga URL, makakapasa ka sa check na ito.
+![Screenshot ng komento sa GitHub tungkol sa mga URL na walang tracking](../../translated_images/tl/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from urls")
 
-Kung mayroon, maaaring lumabas ang sumusunod na error.
+Upang ayusin ang problemang ito, subukang buksan ang file path na itinampok ng workflow at idagdag ang tracking ID sa dulo ng mga URL.
 
-![GitHub check country locale comment screenshot](../../translated_images/tl/github-check-country-locale-comment.2f4fe93228161dee.webp)
+Kapag naidagdag mo na ang tracking ID, i-save at i-push ang iyong mga pagbabago upang muling tumakbo ang workflow at i-verify ang mga ito.
+Kung pumasa ka sa pagsusuri, maaari ka nang magpatuloy.
 
-Para ayusin ito, buksan ang file path na tinukoy ng workflow at alisin ang country locale mula sa mga URL.
+### Suriin kung Walang Locale ang mga URL
 
-Kapag naalis mo na ang country locale, i-save at i-push ang iyong mga pagbabago, muling tatakbo ang workflow upang suriin ang mga ito.
-Kung makapasa ka sa check, handa ka nang magpatuloy.
+Tinitiyak ng workflow na ito na walang locale na partikular sa bansa ang bawat web URL.
+Available ang repository na ito sa lahat ng tao sa buong mundo kaya kailangan mong tiyaking hindi isasama ang locale ng iyong bansa sa mga URL.
 
-Binabati kita! Makikipag-ugnayan kami sa iyo sa lalong madaling panahon tungkol sa feedback sa iyong kontribusyon.
+Upang matiyak na walang locale ng bansa ang iyong mga URL, suriin lamang kung may sumusunod na teksto `/en-us/` o `/en/` o anumang iba pang locale ng wika saanman sa URL.
+Kung wala ito sa iyong mga URL, papasa ka sa pagsusuring ito.
 
-**Paalala**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagamat nagsusumikap kami para sa katumpakan, pakatandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o di-tumpak na impormasyon. Ang orihinal na dokumento sa kanyang sariling wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+Kung mayroon nito, maaari mong makita ang sumusunod na error.
+
+![Screenshot ng komento sa GitHub tungkol sa locale ng bansa](../../translated_images/tl/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows added country locale to urls")
+
+Upang ayusin ang problemang ito, subukang buksan ang file path na itinampok ng workflow at alisin ang locale ng bansa sa mga URL.
+
+Kapag naalis mo na ang locale ng bansa, i-save at i-push ang iyong mga pagbabago upang muling tumakbo ang workflow at i-verify ang mga ito.
+Kung pumasa ka sa pagsusuri, maaari ka nang magpatuloy.
+
+Binabati kita! Makikipag-ugnayan kami sa iyo sa lalong madaling panahon upang magbigay ng feedback tungkol sa iyong ambag.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
