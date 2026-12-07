@@ -73,7 +73,7 @@
 
    तलको पायथन कोडले Azure OpenAI मा जडान कन्फिगर गर्दछ। किनभने हामी v1 एन्डपोइन्ट प्रयोग गर्छौं, हामीले मात्र `api_key` र `base_url` सेट गर्नु आवश्यक छ (कुनै `api_version` आवश्यक छैन)।
 
-1. दुई विद्यार्थीको विवरणहरू створ गर्दै, `student_1_description` र `student_2_description` नामक भेरिएबल प्रयोग गरेर।
+1. दुई विद्यार्थीको विवरणहरू तयार गर्दै, `student_1_description` र `student_2_description` नामक भेरिएबल प्रयोग गरेर।
 
    ```python
    student_1_description="Emily Johnson is a sophomore majoring in computer science at Duke University. She has a 3.7 GPA. Emily is an active member of the university's Chess Club and Debate Team. She hopes to pursue a career in software engineering after graduating."
