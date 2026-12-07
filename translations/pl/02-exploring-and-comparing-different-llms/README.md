@@ -1,207 +1,206 @@
-# Eksploracja i porównywanie różnych LLM
+# Poznawanie i porównywanie różnych LLM-ów
 
-[![Eksploracja i porównywanie różnych LLM](../../../translated_images/pl/02-lesson-banner.ef94c84979f97f60.webp)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
+[![Poznawanie i porównywanie różnych LLM-ów](../../../translated_images/pl/02-lesson-banner.ef94c84979f97f60.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
 
-> _Kliknij powyższy obraz, aby obejrzeć wideo z tej lekcji_
+> _Kliknij powyższy obraz, aby obejrzeć nagranie z tej lekcji_
 
-W poprzedniej lekcji zobaczyliśmy, jak Generatywna AI zmienia krajobraz technologiczny, jak działają duże modele językowe (LLM) i jak firma – taka jak nasz startup – może je zastosować w swoich przypadkach użycia i rozwijać się! W tym rozdziale chcemy porównać i skontrastować różne typy dużych modeli językowych (LLM), aby zrozumieć ich zalety i wady.
+W poprzedniej lekcji zobaczyliśmy, jak generatywna sztuczna inteligencja zmienia krajobraz technologiczny, jak działają duże modele językowe (LLM-y) i jak firma — taka jak nasz startup — może wykorzystywać je w swoich przypadkach użycia i rozwijać się! W tym rozdziale chcemy porównać i zestawić różne rodzaje dużych modeli językowych (LLM-ów) aby poznać ich zalety i wady.
 
-Następnym krokiem na ścieżce startupu jest eksploracja aktualnego krajobrazu LLM i zrozumienie, które z nich nadają się do naszego przypadku użycia.
+Kolejnym krokiem w rozwoju naszego startupu jest poznanie obecnego krajobrazu LLM-ów i ustalenie, które z nich sprawdzą się w naszym przypadku.
 
 ## Wprowadzenie
 
-Ta lekcja obejmie:
+W tej lekcji omówimy:
 
-- Różne typy LLM w obecnym krajobrazie.
-- Testowanie, iterację i porównywanie różnych modeli dla twojego przypadku użycia w Azure.
-- Jak wdrożyć LLM.
+- Różne rodzaje LLM-ów dostępne obecnie.
+- Testowanie, iterowanie i porównywanie różnych modeli pod kątem własnego przypadku użycia w Azure.
+- Sposoby wdrażania LLM-a.
 
 ## Cele nauki
 
-Po ukończeniu tej lekcji będziesz w stanie:
+Po ukończeniu tej lekcji będziesz umieć:
 
-- Wybrać odpowiedni model dla swojego przypadku użycia.
-- Zrozumieć, jak testować, iterować i poprawiać wydajność swojego modelu.
+- Wybrać odpowiedni model do danego przypadku użycia.
+- Zrozumieć, jak testować model, iterować nad nim i poprawiać jego wydajność.
 - Wiedzieć, jak firmy wdrażają modele.
 
-## Zrozumienie różnych typów LLM
+## Poznaj różne rodzaje LLM-ów
 
-LLM mogą mieć wiele kategorii w zależności od ich architektury, danych treningowych i przypadku użycia. Zrozumienie tych różnic pomoże naszemu startupowi wybrać odpowiedni model na daną sytuację oraz zrozumieć, jak testować, iterować i poprawiać wydajność.
+LLM-y można podzielić na kategorie na podstawie ich architektury, danych treningowych i zastosowania. Zrozumienie tych różnic pomoże naszemu startupowi wybrać odpowiedni model do danego scenariusza oraz zrozumieć, jak testować model, iterować nad nim i poprawiać jego wydajność.
 
-Istnieje wiele różnych typów modeli LLM, a wybór modelu zależy od tego, do czego planujesz ich używać, twoich danych, ile jesteś gotów zapłacić i innych czynników.
+Istnieje wiele różnych modeli LLM. Wybór zależy od tego, do czego chcesz ich używać, jakimi danymi dysponujesz, ile chcesz wydać i od innych czynników.
 
-W zależności od tego, czy chcesz używać modeli do tekstu, dźwięku, wideo, generowania obrazów i innych, możesz wybrać inny typ modelu.
+Jeśli chcesz używać modeli do generowania tekstu, dźwięku, wideo, obrazów i innych treści, możesz wybrać różne rodzaje modeli.
 
-- **Rozpoznawanie dźwięku i mowy**. Modele w stylu Whisper wciąż są użytecznymi, ogólnego przeznaczenia modelami rozpoznawania mowy, ale obecnie w produkcji wybór obejmuje również nowsze modele zamiany mowy na tekst, takie jak `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` oraz warianty diarizacji. Oceń pokrycie językowe, diarizację, wsparcie w czasie rzeczywistym, opóźnienia i koszt dla twojego scenariusza. Dowiedz się więcej z [dokumentacji OpenAI do zamiany mowy na tekst](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst).
+- **Rozpoznawanie dźwięku i mowy**. Modele typu Whisper nadal dobrze sprawdzają się jako uniwersalne modele rozpoznawania mowy, ale w zastosowaniach produkcyjnych można też dziś wybierać spośród nowszych modeli zamieniających mowę na tekst, takich jak `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, a także wariantów z diarizacją. Wybierając model do danego scenariusza, oceń obsługę języków, diarizację, działanie w czasie rzeczywistym, opóźnienia i koszt. Więcej informacji znajdziesz w [dokumentacji OpenAI dotyczącej zamiany mowy na tekst](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst).
 
-- **Generowanie obrazów**. DALL-E i Midjourney to znane opcje generowania obrazów, ale obecne API OpenAI koncentrują się na modelach GPT Image takich jak `gpt-image-2`, podczas gdy Stable Diffusion, Imagen, Flux i inne rodziny modeli są również powszechnymi wyborami. Porównaj zgodność promptu, wsparcie edycji, kontrolę stylu, wymagania bezpieczeństwa i licencjonowanie. Dowiedz się więcej z [przewodnika po generowaniu obrazów OpenAI](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) oraz rozdziału 9 tego programu nauczania.
+- **Generowanie obrazów**. DALL-E i Midjourney to dobrze znane narzędzia do generowania obrazów, ale obecnie interfejsy API OpenAI do generowania obrazów bazują na modelach GPT Image, takich jak `gpt-image-2`, a także na powszechnie używanych rodzinach modeli, takich jak Stable Diffusion, Imagen, Flux i inne. Porównaj zgodność z poleceniami, możliwości edycji, kontrolę stylu, wymogi bezpieczeństwa i warunki licencyjne. Więcej informacji znajdziesz w [przewodniku OpenAI dotyczącym generowania obrazów](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) oraz w rozdziale 9 tego programu nauczania.
 
-- **Generowanie tekstu**. Modele tekstowe obecnie obejmują modele czołowe, modele rozumowania, mniejsze modele o niskiej latencji oraz modele otwarto-wagowe. Obecne przykłady to modele OpenAI GPT-5.x, modele Anthropic Claude 4.x, modele Google Gemini 3.x, modele Meta Llama 4 oraz modele Mistral. Nie wybieraj tylko według daty wydania lub ceny; porównaj jakość wykonywanych zadań, opóźnienie, długość kontekstu, użycie narzędzi, zachowanie bezpieczeństwa, dostępność regionalną oraz całkowity koszt. [Katalog modeli Microsoft Foundry](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) to dobre miejsce do porównania modeli dostępnych na Azure.
+- **Generowanie tekstu**. Modele tekstowe obejmują obecnie modele najnowocześniejsze, modele rozumujące, mniejsze modele o niskich opóźnieniach oraz modele z otwartymi wagami. Przykłady to modele OpenAI GPT-5.x, modele Anthropic Claude 4.x, modele Google Gemini 3.x, modele Meta Llama 4 i modele Mistral. Nie wybieraj modelu wyłącznie na podstawie daty premiery lub ceny; porównaj jakość wykonywania zadań, opóźnienia, długość okna kontekstowego, obsługę narzędzi, zachowanie w zakresie bezpieczeństwa, dostępność regionalną i całkowity koszt. Dobrym miejscem do porównania modeli dostępnych na platformie Azure jest [katalog modeli Microsoft Foundry](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) .
 
-- **Multi-modalność**. Wiele obecnych modeli może przetwarzać więcej niż tekst. Niektóre akceptują obrazy, dźwięk lub wejścia wideo; niektóre mogą wywoływać narzędzia; a modele specjalistyczne mogą generować obrazy, dźwięk lub wideo. Na przykład obecne modele OpenAI obsługują wejście tekstowe i obrazowe, modele Gemini mogą obsługiwać tekst, kod, obraz, dźwięk i wideo w zależności od wariantu, a Llama 4 Scout i Maverick to nativnie multimodalne modele o otwartych wagach. Zawsze sprawdzaj kartę modelu pod kątem obsługiwanych modalności wejścia i wyjścia przed budowaniem na niej przepływu pracy.
+- **Multimodalność**. Wiele współczesnych modeli potrafi przetwarzać nie tylko tekst. Niektóre przyjmują obrazy, dźwięk lub wideo, niektóre mogą wywoływać narzędzia, a wyspecjalizowane modele potrafią generować obrazy, dźwięk lub wideo. Na przykład obecne modele OpenAI obsługują wejściowy tekst i obrazy, modele Gemini — zależnie od wariantu — mogą obsługiwać tekst, kod, obrazy, dźwięk i wideo, a Llama 4 Scout i Maverick to multimodalne modele z otwartymi wagami, zaprojektowane jako multimodalne od podstaw. Zanim oprzesz na danym modelu swój proces pracy, sprawdź na jego karcie obsługiwane modalności wejściowe i wyjściowe.
 
-Wybór modelu oznacza, że masz podstawowe możliwości, które jednak mogą nie być wystarczające. Często masz dane specyficzne dla firmy, o których w jakiś sposób musisz poinformować LLM. Istnieje kilka różnych sposobów, aby to zrobić, więcej na ten temat w nadchodzących sekcjach.
+Wybór modelu zapewnia pewne podstawowe możliwości, które jednak mogą nie wystarczyć. Często firma ma własne dane, które trzeba w jakiś sposób udostępnić LLM-owi. Istnieje kilka różnych sposobów, by to zrobić — omówimy je w kolejnych sekcjach.
 
-### Modele bazowe versus LLM
+### Modele bazowe a LLM-y
 
-Termin Model Bazowy został [ukuty przez badaczy ze Stanford](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) i zdefiniowany jako model AI, który spełnia pewne kryteria, takie jak:
+Termin „model bazowy” został [stworzony przez naukowców ze Stanfordu](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) i zdefiniowany jako model sztucznej inteligencji spełniający określone kryteria, takie jak:
 
-- **Trenują się przy użyciu uczenia niesuperwizowanego lub samonadzorowanego**, co oznacza, że są trenowane na nieoznaczonych danych multimodalnych i nie wymagają ludzkiej anotacji ani etykietowania danych do procesu treningu.
-- **Są bardzo dużymi modelami**, opartymi na bardzo głębokich sieciach neuronowych trenowanych na miliardach parametrów.
-- **Zwykle przeznaczone są do służenia jako ‘podstawa’ dla innych modeli**, co oznacza, że mogą być wykorzystane jako punkt startowy dla budowy innych modeli, co można osiągnąć poprzez dostrajanie (fine-tuning).
+- **Są trenowane z wykorzystaniem uczenia nienadzorowanego lub samonadzorowanego**, czyli na nieoznaczonych danych multimodalnych, bez konieczności ręcznego opisywania ani etykietowania danych na potrzeby treningu.
+- **Są bardzo dużymi modelami**, opartymi na bardzo głębokich sieciach neuronowych, trenowanymi na miliardach parametrów.
+- **Zazwyczaj mają stanowić „fundament” dla innych modeli**, co oznacza, że mogą służyć jako punkt wyjścia do tworzenia kolejnych modeli, na przykład przez dostrajanie.
 
-![Modele bazowe versus LLM](../../../translated_images/pl/FoundationModel.e4859dbb7a825c94.webp)
+![Modele bazowe a LLM-y](../../../translated_images/pl/FoundationModel.e4859dbb7a825c94.webp?WT.mc_id=academic-105485-koreyst)
 
-Źródło obrazu: [Essential Guide to Foundation Models and Large Language Models | by Babar M Bhatti | Medium
+Źródło obrazu: [Niezbędny przewodnik po modelach bazowych i dużych modelach językowych | autorstwa Babar M Bhatti | Medium
 ](https://thebabar.medium.com/essential-guide-to-foundation-models-and-large-language-models-27dab58f7404)
 
-Aby jeszcze bardziej wyjaśnić to rozróżnienie, weźmy ChatGPT jako historyczny przykład. Wczesne wersje ChatGPT wykorzystywały GPT-3.5 jako model bazowy. OpenAI następnie użyło danych specyficznych dla czatu i technik dostrajania, aby stworzyć wersję dopasowaną, która działała lepiej w scenariuszach konwersacyjnych, takich jak chatboty. Nowoczesne usługi AI często korzystają z kilku wariantów modeli, więc nazwa usługi i nazwa podstawowego modelu nie zawsze są tym samym.
+Aby lepiej wyjaśnić tę różnicę, przyjrzyjmy się ChatGPT jako przykładowi historycznemu. Wczesne wersje ChatGPT wykorzystywały GPT-3.5 jako model bazowy. Następnie OpenAI użyło danych dotyczących rozmów i technik dostrajania, aby stworzyć dostrojoną wersję, która lepiej sprawdzała się w scenariuszach konwersacyjnych, takich jak chatboty. Współczesne usługi AI często przełączają się między kilkoma wariantami modeli, dlatego nazwa usługi i nazwa wykorzystywanego modelu nie zawsze są tym samym.
 
-![Model bazowy](../../../translated_images/pl/Multimodal.2c389c6439e0fc51.webp)
+![Model bazowy](../../../translated_images/pl/Multimodal.2c389c6439e0fc51.webp?WT.mc_id=academic-105485-koreyst)
 
 Źródło obrazu: [2108.07258.pdf (arxiv.org)](https://arxiv.org/pdf/2108.07258.pdf?WT.mc_id=academic-105485-koreyst)
 
-### Modele otwarte (open-weight/open-source) versus modele własnościowe
+### Modele z otwartymi wagami/a modele open source i modele własnościowe
 
-Innym sposobem kategoryzacji LLM jest podział na modele otwarto-wagowe, otwarto-źródłowe lub własnościowe.
+Innym sposobem podziału LLM-ów jest rozróżnienie modeli z otwartymi wagami, modeli open source i modeli własnościowych.
 
-Modele open-source i open-weight udostępniają artefakty modeli do inspekcji, pobrania lub dostosowania, ale ich licencje się różnią. Niektóre są w pełni open source, podczas gdy inne to modele open-weight z ograniczeniami użycia. Mogą być użyteczne, gdy firma potrzebuje większej kontroli nad wdrożeniem, lokalizacją danych, kosztami lub dostosowaniem. Jednak zespoły muszą jeszcze przejrzeć warunki licencji, koszty obsługi, utrzymanie, aktualizacje bezpieczeństwa i jakość ewaluacji przed użyciem ich w produkcji. Przykłady to [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), niektóre [modele Mistral](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst) oraz wiele modeli hostowanych na [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst).
+Modele open source i modele z otwartymi wagami udostępniają artefakty modelu do wglądu, pobrania lub dostosowania, ale różnią się warunkami licencji. Niektóre są w pełni otwartoźródłowe, a inne to modele z otwartymi wagami objęte ograniczeniami dotyczącymi użytkowania. Mogą być przydatne, gdy firma potrzebuje większej kontroli nad wdrożeniem, lokalizacją danych, kosztami lub możliwością dostosowania. Przed wdrożeniem produkcyjnym zespoły muszą jednak sprawdzić warunki licencji, koszty udostępniania, utrzymanie, aktualizacje zabezpieczeń i jakość ewaluacji. Przykłady obejmują [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), niektóre modele [Mistral](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst), a także wiele modeli hostowanych w serwisie [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst).
 
-Modele własnościowe są własnością dostawcy i są hostowane przez niego. Modele te często są zoptymalizowane do zarządzania w środowisku produkcyjnym i mogą oferować silne wsparcie, systemy bezpieczeństwa, integrację z narzędziami oraz skalowalność. Jednak klienci zwykle nie mogą przeglądać ani modyfikować wag modelu i muszą sprawdzać warunki dostawcy dotyczące prywatności, retencji, zgodności i akceptowalnego użycia. Przykłady to [modele OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst) i [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst).
+Modele własnościowe należą do dostawcy i są przez niego hostowane. Często są zoptymalizowane pod kątem zarządzania nimi w środowisku produkcyjnym i mogą oferować dobre wsparcie, systemy bezpieczeństwa, integrację z narzędziami i skalowalność. Klienci zazwyczaj nie mogą jednak sprawdzić ani zmodyfikować wag modelu, a przed użyciem muszą zapoznać się z warunkami dostawcy dotyczącymi prywatności, przechowywania danych, zgodności z przepisami i dozwolonego użytkowania. Przykłady obejmują [modele OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst)oraz [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst).
 
-### Embedding versus generowanie obrazów versus generowanie tekstu i kodu
+### Osadzanie a generowanie obrazów, tekstu i kodu
 
-LLM można również sklasyfikować według rodzaju generowanego wyjścia.
+LLM-y można też klasyfikować według rodzaju generowanych przez nie wyników.
 
-Embeddingi to zestaw modeli, które mogą konwertować tekst na formę numeryczną, zwaną embeddingiem, czyli numeryczną reprezentację tekstu wejściowego. Embeddingi ułatwiają maszynom rozumienie relacji między słowami lub zdaniami i mogą być wykorzystywane jako dane wejściowe dla innych modeli, takich jak modele klasyfikacyjne lub modele klastrowania, które osiągają lepsze wyniki na danych numerycznych. Modele embeddingowe są często używane w transfer learning, gdzie buduje się model dla zadania zastępczego, dla którego jest dużo danych, a następnie wagi modelu (embeddingi) są ponownie używane do innych zadań downstream. Przykładem tej kategorii są [embeddingi OpenAI](https://platform.openai.com/docs/models/embeddings?WT.mc_id=academic-105485-koreyst).
+Osadzanie to proces, w którym modele przekształcają tekst w postać liczbową, nazywaną osadzeniem, czyli liczbową reprezentację tekstu wejściowego. Osadzenia ułatwiają maszynom rozumienie relacji między słowami lub zdaniami i mogą być wykorzystywane jako dane wejściowe przez inne modele, na przykład modele klasyfikacyjne lub grupujące, które lepiej działają na danych liczbowych. Modele osadzające są często wykorzystywane w uczeniu transferowym: model jest trenowany do zadania zastępczego, dla którego dostępnych jest dużo danych, a następnie jego wagi (odpowiadające osadzeniom) są ponownie wykorzystywane w innych zadaniach. Przykładem z tej kategorii są [osadzenia OpenAI](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
 
-![Embedding](../../../translated_images/pl/Embedding.c3708fe988ccf760.webp)
+![Osadzanie](../../../translated_images/pl/Embedding.c3708fe988ccf760.webp?WT.mc_id=academic-105485-koreyst)
 
-Modele generowania obrazów to modele, które generują obrazy. Często są używane do edycji obrazów, syntezy obrazów oraz translacji obrazów. Modele generowania obrazów są zazwyczaj trenowane na dużych zbiorach danych obrazów, takich jak [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), i mogą generować nowe obrazy lub edytować istniejące za pomocą technik takich jak inpainting, super-rozdzielczość i kolorowanie. Przykłady to [modele GPT Image](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [modele Stable Diffusion](https://github.com/Stability-AI/StableDiffusion?WT.mc_id=academic-105485-koreyst) oraz modele Imagen.
+Modele do generowania obrazów tworzą obrazy. Często wykorzystuje się je do edycji, syntezy i przekształcania obrazów. Modele te są zwykle trenowane na dużych zbiorach danych obrazowych, takich jak [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), a następnie mogą służyć do generowania nowych obrazów lub edycji istniejących przy użyciu technik takich jak wypełnianie, zwiększanie rozdzielczości i koloryzacja. Przykłady obejmują [modele GPT Image](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [modele Stable Diffusion](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst)oraz modele Imagen.
 
-![Generowanie obrazów](../../../translated_images/pl/Image.349c080266a763fd.webp)
+![Generowanie obrazów](../../../translated_images/pl/Image.349c080266a763fd.webp?WT.mc_id=academic-105485-koreyst)
 
-Modele generowania tekstu i kodu to modele, które generują tekst lub kod. Często są używane do podsumowywania tekstów, tłumaczeń i udzielania odpowiedzi na pytania. Modele generowania tekstu są zwykle trenowane na dużych zbiorach tekstów, takich jak [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst) i mogą generować nowy tekst lub odpowiadać na pytania. Modele generowania kodu, jak [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst), są często trenowane na dużych zbiorach kodu, takich jak GitHub, i potrafią generować nowy kod lub naprawiać błędy w istniejącym kodzie.
+Modele do generowania tekstu i kodu tworzą tekst lub kod. Często wykorzystuje się je do streszczania, tłumaczenia i odpowiadania na pytania. Modele generujące tekst są zwykle trenowane na dużych zbiorach danych tekstowych, takich jak [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst), i mogą służyć do generowania tekstu lub odpowiadania na pytania. Modele generujące kod, takie jak [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst), są często trenowane na dużych zbiorach kodu, na przykład z GitHub, i mogą służyć do generowania nowego kodu lub naprawiania błędów w istniejącym kodzie.
 
-![Generowanie tekstu i kodu](../../../translated_images/pl/Text.a8c0cf139e5cc2a0.webp)
+![Generowanie tekstu i kodu](../../../translated_images/pl/Text.a8c0cf139e5cc2a0.webp?WT.mc_id=academic-105485-koreyst)
 
-### Encoder-Decoder versus Tylko Decoder
+### Architektura enkoder-dekoder a architektura wyłącznie dekoderowa
 
-Aby omówić różne architektury LLM, użyjmy analogii.
+Aby omówić różne typy architektur LLM-ów, posłużmy się analogią.
 
-Wyobraź sobie, że twój menedżer zadał ci napisanie quizu dla uczniów. Masz dwóch współpracowników; jeden zajmuje się tworzeniem treści, a drugi ich przeglądem.
+Wyobraź sobie, że kierownik zlecił ci przygotowanie quizu dla uczniów. Masz dwoje współpracowników: jedna osoba odpowiada za tworzenie treści, a druga za ich sprawdzanie.
 
-Twórca treści jest jak model tylko decoder: może spojrzeć na temat, zobaczyć, co już napisałeś, a następnie dalej generować treść na podstawie tego kontekstu. Są bardzo dobrzy w pisaniu angażujących i informacyjnych treści, ale nie zawsze są najlepszym wyborem, gdy zadanie wymaga tylko klasyfikacji, wyszukiwania lub kodowania informacji. Przykładami modeli tylko decoder są rodziny modeli GPT i Llama.
+Twórca treści przypomina model wyłącznie dekoderowy: może przyjrzeć się tematowi, zobaczyć, co już napisano, a następnie kontynuować tworzenie treści w oparciu o ten kontekst. Modele te świetnie tworzą angażujące i pouczające treści, ale nie zawsze są najlepszym wyborem, gdy zadanie polega wyłącznie na klasyfikowaniu, wyszukiwaniu lub kodowaniu informacji. Przykładami rodzin modeli wyłącznie dekoderowych są GPT i Llama.
 
-Recenzent jest jak model tylko encoder, przygląda się napisanemu kursowi i odpowiedziom, dostrzega relacje między nimi i rozumie kontekst, ale nie jest dobry w generowaniu treści. Przykładem modelu tylko encoder byłby BERT.
+Osoba sprawdzająca przypomina model wyłącznie enkoderowy: analizuje treść kursu i odpowiedzi, dostrzega relacje między nimi i rozumie kontekst, ale nie radzi sobie z generowaniem treści. Przykładem modelu wyłącznie enkoderowego jest BERT.
 
-Wyobraź sobie, że możemy mieć kogoś, kto może zarówno tworzyć, jak i przeglądać quiz – to jest model Encoder-Decoder. Przykłady to BART i T5.
+Wyobraź sobie, że mamy też osobę, która potrafi zarówno tworzyć, jak i sprawdzać quiz — to model enkoder-dekoder. Przykładami takich modeli są BART i T5.
 
-### Usługa versus Model
+### Usługa a model
 
-Teraz porozmawiajmy o różnicy między usługą a modelem. Usługa to produkt oferowany przez Dostawcę Usług Chmurowych i często jest kombinacją modeli, danych i innych komponentów. Model jest kluczowym komponentem usługi i często jest modelem bazowym, takim jak LLM.
+Omówmy teraz różnicę między usługą a modelem. Usługa to produkt oferowany przez dostawcę usług chmurowych, często stanowiący połączenie modeli, danych i innych komponentów. Model jest podstawowym składnikiem usługi i często ma postać modelu bazowego, takiego jak LLM.
 
-Usługi często są zoptymalizowane do produkcyjnego użytku i często łatwiejsze w użyciu niż modele, za pomocą interfejsu graficznego. Jednak usługi nie zawsze są dostępne za darmo i mogą wymagać subskrypcji lub płatności w zamian za korzystanie ze sprzętu i zasobów właściciela usługi, optymalizację kosztów i łatwe skalowanie. Przykładem usługi jest [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst), która oferuje model płatności pay-as-you-go, co oznacza, że użytkownicy są obciążani proporcjonalnie do korzystania z usługi. Azure OpenAI Service oferuje również zabezpieczenia klasy korporacyjnej i ramy odpowiedzialnej AI na bazie możliwości modeli.
+Usługi są często zoptymalizowane pod kątem zastosowań produkcyjnych i łatwiejsze w obsłudze niż modele, na przykład dzięki graficznemu interfejsowi użytkownika. Nie zawsze są jednak bezpłatne i mogą wymagać subskrypcji lub opłaty. W zamian użytkownik korzysta ze sprzętu i zasobów właściciela usługi, co pomaga optymalizować wydatki i łatwo skalować rozwiązanie. Przykładem usługi jest [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst), która oferuje taryfę pay-as-you-go, co oznacza, że użytkownicy płacą proporcjonalnie do stopnia wykorzystania usługi. Azure OpenAI Service zapewnia też zabezpieczenia klasy korporacyjnej i ramy odpowiedzialnej AI, uzupełniające możliwości modeli.
 
-Modele to artefakty sieci neuronowych: parametry, wagi, architektura, tokenizer oraz konfiguracja wspierająca. Uruchomienie modelu lokalnie lub w środowisku prywatnym wymaga odpowiedniego sprzętu, infrastruktury serwującej, monitoringu oraz kompatybilnej licencji open-source/open-weight lub licencji komercyjnej. Modele open-weight, takie jak Llama 4 lub modele Mistral, można hostować samodzielnie, ale nadal potrzebują mocy obliczeniowej i wiedzy operacyjnej.
+Modele to artefakty sieci neuronowej: parametry, wagi, architektura, tokenizator i konfiguracja pomocnicza. Uruchomienie modelu lokalnie lub w środowisku prywatnym wymaga odpowiedniego sprzętu, infrastruktury do jego udostępniania, monitorowania oraz zgodnej licencji typu open source/licencji open-weight lub licencji komercyjnej. Modele z otwartymi wagami, takie jak Llama 4 czy modele Mistral, można hostować samodzielnie, ale nadal wymagają mocy obliczeniowej i wiedzy operacyjnej.
 
-## Jak testować i iterować z różnymi modelami, aby zrozumieć wydajność na Azure
+## Jak testować różne modele i iterować nad nimi, aby poznać ich wydajność na platformie Azure
 
+Gdy nasz zespół pozna już dostępne LLM-y i wybierze kilka dobrych kandydatów do swoich zastosowań, kolejnym krokiem będzie przetestowanie ich na własnych danych i w ramach własnych obciążeń. To iteracyjny proces oparty na eksperymentach i pomiarach.
+Większość modeli wymienionych w poprzednich akapitach (modeli OpenAI, modeli z otwartymi wagami, takich jak Llama 4 i Mistral, oraz modeli z Hugging Face) jest dostępna w usłudze [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).
 
-Gdy nasz zespół przeanalizuje aktualny krajobraz LLM i zidentyfikuje kilka dobrych kandydatów do swoich scenariuszy, kolejnym krokiem jest testowanie ich na własnych danych i obciążeniu. To proces iteracyjny, realizowany przez eksperymenty i pomiary.
-Większość modeli, o których wspomnieliśmy we wcześniejszych akapitach (modele OpenAI, modele o otwartych wagach, takie jak Llama 4 i Mistral, oraz modele Hugging Face) jest dostępna w [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).
+[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), dawniej Azure AI Studio/Azure AI Foundry to ujednolicona platforma Azure do tworzenia aplikacji i agentów AI. Pomaga programistom zarządzać całym cyklem życia — od eksperymentowania i ewaluacji po wdrażanie, monitorowanie i zarządzanie. Katalog modeli w Microsoft Foundry umożliwia użytkownikom:
 
-[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), dawniej Azure AI Studio/Azure AI Foundry, to zintegrowana platforma Azure do tworzenia aplikacji i agentów AI. Pomaga deweloperom zarządzać cyklem życia od eksperymentowania i ewaluacji po wdrażanie, monitorowanie i zarządzanie. Katalog modeli w Microsoft Foundry umożliwia użytkownikowi:
+- Wyszukiwanie interesujących modeli bazowych w katalogu, w tym modeli sprzedawanych przez Azure oraz modeli od partnerów i dostawców społecznościowych. Użytkownicy mogą filtrować modele według zadania, dostawcy, licencji, opcji wdrożenia lub nazwy.
 
-- Znalezienie interesującego modelu podstawowego w katalogu, w tym modeli sprzedawanych przez Azure oraz modeli od partnerów i dostawców społeczności. Użytkownicy mogą filtrować według zadania, dostawcy, licencji, opcji wdrożenia lub nazwy.
+![Katalog modeli](../../../translated_images/pl/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model catalog](../../../translated_images/pl/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp)
+- Przeglądanie karty modelu, zawierającej szczegółowy opis przeznaczenia i danych treningowych, przykładowy kod oraz wyniki ewaluacji w bibliotece ewaluacji wewnętrznych.
 
-- Przejrzenie karty modelu, która zawiera szczegółowy opis zamierzonego zastosowania i danych treningowych, przykłady kodu oraz wyniki oceny z wewnętrznej biblioteki ewaluacyjnej.
+![Karta modelu](../../../translated_images/pl/ModelCard.598051692c6e400d.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model card](../../../translated_images/pl/ModelCard.598051692c6e400d.webp)
+- Porównywanie wyników testów porównawczych dla modeli i zbiorów danych dostępnych w branży, aby ocenić, który model najlepiej odpowiada danemu zastosowaniu biznesowemu. Służy do tego panel [Testy porównawcze modeli](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst) .
 
-- Porównanie benchmarków pomiędzy modelami i dostępnymi w branży zestawami danych, aby ocenić, który spełnia wymagania biznesowe, za pomocą panelu [Model Benchmarks](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst).
+![Testy porównawcze modeli](../../../translated_images/pl/ModelBenchmarks.254cb20fbd06c03a.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model benchmarks](../../../translated_images/pl/ModelBenchmarks.254cb20fbd06c03a.webp)
+- Dostrajanie obsługiwanych modeli na własnych danych treningowych, aby poprawić ich wydajność w określonym obciążeniu, z wykorzystaniem możliwości eksperymentowania i śledzenia w Microsoft Foundry.
 
-- Dostosowanie wspieranych modeli do danych treningowych niestandardowych celem poprawy wydajności modelu na konkretnym obciążeniu, wykorzystując możliwości eksperymentowania i śledzenia w Microsoft Foundry.
+![Dostrajanie modeli](../../../translated_images/pl/FineTuning.aac48f07142e36fd.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model fine-tuning](../../../translated_images/pl/FineTuning.aac48f07142e36fd.webp)
+- Wdrażanie oryginalnego modelu wstępnie wytrenowanego lub jego dostrojonej wersji w zdalnym punkcie końcowym wnioskowania działającym w czasie rzeczywistym, z użyciem zarządzanych zasobów obliczeniowych lub opcji wdrożenia bezserwerowego, tak aby aplikacje mogły z niego korzystać.
 
-- Wdrożenie oryginalnego modelu uprzednio wytrenowanego lub wersji dostrojonej do zdalnego punktu końcowego inferencji w czasie rzeczywistym, przy użyciu zarządzanych opcji obliczeniowych lub bezserwerowych, aby umożliwić aplikacjom jego wykorzystanie.
-
-![Model deployment](../../../translated_images/pl/ModelDeploy.890da48cbd0bccdb.webp)
+![Wdrażanie modeli](../../../translated_images/pl/ModelDeploy.890da48cbd0bccdb.webp?WT.mc_id=academic-105485-koreyst)
 
 > [!NOTE]
-> Nie wszystkie modele w katalogu są obecnie dostępne do dostrajania i/lub wdrażania na zasadzie pay-as-you-go. Sprawdź kartę modelu, aby poznać szczegóły dotyczące możliwości i ograniczeń modelu.
+> Nie wszystkie modele z katalogu są obecnie dostępne do dostrajania i/lub wdrażania w modelu płatności za użycie. Szczegółowe informacje o możliwościach i ograniczeniach modelu znajdziesz na jego karcie.
 
-## Poprawa wyników LLM
+## Poprawianie wyników LLM
 
-Razem z naszym zespołem startupowym zbadaliśmy różne rodzaje LLM oraz platformę chmurową (Microsoft Foundry), która umożliwia porównanie różnych modeli, ocenę ich na danych testowych, poprawę wydajności i wdrożenie ich na punktach końcowych inferencji.
+Wraz z naszym zespołem startupowym przyjrzeliśmy się różnym rodzajom LLM-ów oraz platformie chmurowej (Microsoft Foundry), która pozwala nam porównywać różne modele, oceniać je na danych testowych, poprawiać ich wydajność i wdrażać je w punktach końcowych wnioskowania.
 
-Ale kiedy powinni rozważyć dostrajanie modelu zamiast używania modelu uprzednio wytrenowanego? Czy istnieją inne podejścia do poprawy wydajności modelu na specyficznych obciążeniach?
+Kiedy jednak warto rozważyć dostrojenie modelu zamiast używania modelu wstępnie wytrenowanego? Czy istnieją inne sposoby poprawy wydajności modelu w przypadku określonych obciążeń?
 
-Biznes może wykorzystać kilka podejść, aby uzyskać potrzebne wyniki z LLM. Można wybrać różne typy modeli o różnych stopniach treningu przy wdrażaniu LLM w produkcji, o różnym poziomie złożoności, kosztów i jakości. Oto niektóre z podejść:
+Firma może zastosować kilka metod, aby uzyskać potrzebne wyniki z LLM-a. Podczas wdrażania LLM-a w środowisku produkcyjnym można wybrać różne typy modeli o różnym stopniu wytrenowania, różniące się poziomem złożoności, kosztami i jakością. Oto kilka metod:
 
-- **Inżynieria promptów z kontekstem**. Idea polega na dostarczeniu wystarczającej ilości kontekstu podczas promptowania, aby otrzymać potrzebne odpowiedzi.
+- **Inżynieria promptów z kontekstem**. Chodzi o to, by dostarczyć wystarczająco dużo kontekstu w prompcie, aby uzyskać potrzebne odpowiedzi.
 
-- **Retrieval Augmented Generation, RAG**. Twoje dane mogą istnieć na przykład w bazie danych lub punkcie końcowym sieciowym; aby zapewnić, że te dane lub ich podzbiór są uwzględnione w czasie promptowania, możesz pobrać odpowiednie dane i dołączyć je do promptu użytkownika.
+- **Generowanie wspomagane wyszukiwaniem, RAG**. Twoje dane mogą na przykład znajdować się w bazie danych lub punkcie końcowym w sieci. Aby mieć pewność, że te dane lub ich podzbiór zostaną uwzględnione w prompcie, możesz pobrać istotne dane i dodać je do promptu użytkownika.
 
-- **Model dostrojony**. Tutaj model został dodatkowo wytrenowany na twoich własnych danych, co spowodowało, że model jest bardziej precyzyjny i lepiej odpowiada na Twoje potrzeby, ale może to być kosztowne.
+- **Dostrojony model**. W tym przypadku model jest dalej trenowany na własnych danych, dzięki czemu staje się dokładniejszy i lepiej odpowiada na Twoje potrzeby, ale może to być kosztowne.
 
-![LLMs deployment](../../../translated_images/pl/Deploy.18b2d27412ec8c02.webp)
+![Wdrażanie LLM-ów](../../../translated_images/pl/Deploy.18b2d27412ec8c02.webp?WT.mc_id=academic-105485-koreyst)
 
 Źródło obrazu: [Four Ways that Enterprises Deploy LLMs | Fiddler AI Blog](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
 
 ### Inżynieria promptów z kontekstem
 
-LLM wytrenowane uprzednio działają bardzo dobrze w uogólnionych zadaniach z językiem naturalnym, nawet wywoływane krótkim promptem, jak zdanie do dokończenia lub pytanie – tak zwane uczenie „zero-shot”.
+Wstępnie wytrenowane LLM-y bardzo dobrze radzą sobie z ogólnymi zadaniami przetwarzania języka naturalnego, nawet gdy wywołuje się je krótkim promptem, na przykład zdaniem do dokończenia lub pytaniem – jest to tak zwane uczenie „zero-shot”.
 
-Jednak im bardziej użytkownik potrafi sformułować swoje zapytanie, z dokładnym żądaniem i przykładami – czyli z Kontekstem – tym odpowiedź będzie dokładniejsza i bliższa oczekiwaniom użytkownika. W tym przypadku mówimy o „one-shot” learning, jeśli prompt zawiera tylko jeden przykład, oraz o „few-shot learning”, jeśli zawiera wiele przykładów.
-Inżynieria promptów z kontekstem to najbardziej opłacalne podejście na start.
+Jednak im lepiej użytkownik sformułuje zapytanie, podając szczegółowe polecenie i przykłady – czyli kontekst – tym dokładniejsza będzie odpowiedź i tym lepiej będzie odpowiadać oczekiwaniom użytkownika. W takim przypadku mówimy o uczeniu „one-shot”, jeśli prompt zawiera tylko jeden przykład, oraz o uczeniu „few-shot”, jeśli zawiera wiele przykładów.
+Inżynieria promptów z kontekstem to najbardziej opłacalny sposób na rozpoczęcie pracy.
 
-### Retrieval Augmented Generation (RAG)
+### Generowanie wspomagane wyszukiwaniem (RAG)
 
-LLM mają ograniczenie, że mogą używać tylko danych, które zostały wykorzystane podczas ich treningu do generowania odpowiedzi. Oznacza to, że nie znają faktów, które zdarzyły się po procesie treningu, i nie mogą uzyskać dostępu do informacji niepublicznych (jak dane firmy).
-To można obejść za pomocą RAG, techniki, która wzbogaca prompt o zewnętrzne dane w formie fragmentów dokumentów, z uwzględnieniem limitu długości promptu. Technikę tę wspierają narzędzia baz danych wektorowych (takie jak [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)), które pobierają użyteczne fragmenty z różnych zdefiniowanych źródeł danych i dodają je do Kontekstu promptu.
+LLM-y mają takie ograniczenie, że do generowania odpowiedzi mogą wykorzystywać tylko dane użyte podczas ich trenowania. Oznacza to, że nie znają faktów, które miały miejsce po zakończeniu procesu trenowania, i nie mają dostępu do informacji niepublicznych (takich jak dane firmy).
+Można temu zaradzić za pomocą RAG – techniki, która wzbogaca prompt o zewnętrzne dane w postaci fragmentów dokumentów, z uwzględnieniem limitów długości promptu. Obsługują ją narzędzia do pracy z bazami danych wektorowych (takie jak [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)), które pobierają przydatne fragmenty z różnych, wcześniej zdefiniowanych źródeł danych i dodają je do kontekstu promptu.
 
-Ta technika jest bardzo pomocna, gdy biznes nie ma wystarczająco dużo danych, czasu lub zasobów na dostrajanie LLM, ale nadal chce poprawić wydajność na konkretnym obciążeniu i zmniejszyć ryzyko udzielania wymyślonych, przestarzałych lub niepopartych odpowiedzi.
+Ta technika jest bardzo przydatna, gdy firma nie ma wystarczającej ilości danych, czasu ani zasobów, by dostroić LLM-a, ale nadal chce poprawić jego wydajność w przypadku określonego obciążenia i ograniczyć ryzyko występowania halucynacji, nieaktualnych lub nieuzasadnionych odpowiedzi.
 
-### Model dostrojony
+### Dostrojony model
 
-Dostrajanie to proces wykorzystujący transfer learning do „dostosowania” modelu do zadania końcowego lub rozwiązania konkretnego problemu. W przeciwieństwie do uczenia few-shot i RAG, skutkuje to wygenerowaniem nowego modelu, z zaktualizowanymi wagami i biasami. Wymaga zestawu przykładów treningowych składającego się z wejścia (promptu) oraz związanego z nim wyjścia (dokończenia).
-To byłoby preferowane podejście, jeśli:
+Dostrajanie to proces wykorzystujący uczenie transferowe do „przystosowania” modelu do zadania podrzędnego lub rozwiązania konkretnego problemu. W przeciwieństwie do uczenia few-shot i RAG, w jego wyniku powstaje nowy model ze zaktualizowanymi wagami i obciążeniami. Wymaga zestawu przykładów treningowych składających się z pojedynczego wejścia (promptu) i powiązanego z nim wyjścia (uzupełnienia).
+Takie podejście jest preferowane, gdy:
 
-- **Używasz mniejszych modeli specyficznych dla zadania**. Biznes chce dostroić mniejszy model do wąskiego zadania zamiast wielokrotnie wywoływać większy model frontiera, co skutkuje bardziej opłacalnym i szybszym rozwiązaniem.
+- **Używasz mniejszych modeli przeznaczonych do konkretnych zadań**. Firma chce dostroić mniejszy model do wąskiego zakresu zadań, zamiast wielokrotnie wysyłać prompty do większego, zaawansowanego modelu, co pozwala uzyskać bardziej opłacalne i szybsze rozwiązanie.
 
-- **Bierze pod uwagę opóźnienia**. Opóźnienia są ważne dla określonego przypadku użycia, więc nie można użyć bardzo długich promptów lub liczba przykładów, które model ma się nauczyć, nie mieści się w limicie długości promptu.
+- **Bierzesz pod uwagę opóźnienia**. Opóźnienie ma znaczenie w danym zastosowaniu, więc nie można używać bardzo długich promptów albo liczba przykładów, na których model powinien się uczyć, przekracza limit długości promptu.
 
-- **Adaptuje stabilne zachowanie**. Biznes ma wiele wysokiej jakości przykładów i chce, aby model konsekwentnie stosował wzór zadania, format wyjścia, ton lub styl specyficzny dla domeny. Jeśli głównym problemem są świeże fakty lub prywatna wiedza, która często się zmienia, użyj RAG zamiast polegać wyłącznie na dostrajaniu.
+- **Dostosowujesz stabilne zachowanie**. Firma ma wiele przykładów wysokiej jakości i chce, aby model konsekwentnie stosował się do wzorca zadania, formatu wyjściowego, tonu lub stylu właściwego dla danej dziedziny. Jeśli głównym problemem są aktualne fakty lub prywatna wiedza, która często się zmienia, użyj RAG zamiast polegać wyłącznie na dostrajaniu.
 
-### Model wytrenowany
+### Wytrenowany model
 
-Trenowanie LLM od podstaw jest bez wątpienia najtrudniejszym i najbardziej złożonym podejściem do przyjęcia, wymagającym ogromnej ilości danych, wykwalifikowanych zasobów oraz odpowiedniej mocy obliczeniowej. Opcję tę należy rozważyć tylko w scenariuszu, w którym biznes ma domenowy przypadek użycia i dużą ilość danych skoncentrowanych na domenie.
+Trenowanie LLM-a od podstaw jest bez wątpienia najtrudniejszym i najbardziej złożonym podejściem, wymagającym ogromnej ilości danych, wykwalifikowanych zasobów i odpowiedniej mocy obliczeniowej. To rozwiązanie warto rozważyć tylko wtedy, gdy firma ma zastosowanie specyficzne dla danej dziedziny i dużą ilość danych związanych z tą dziedziną.
 
-## Sprawdzenie wiedzy
+## Sprawdź swoją wiedzę
 
-Jakie podejście może być dobre do poprawy wyników dokończeń LLM?
+Jakie podejście może być skuteczne w poprawianiu wyników generowanych przez LLM?
 
 1. Inżynieria promptów z kontekstem
 1. RAG
-1. Model dostrojony
+1. Dostrojony model
 
-O: Wszystkie trzy mogą pomóc. Zacznij od inżynierii promptów i kontekstu dla szybkich usprawnień oraz użyj RAG, gdy model potrzebuje aktualnych faktów lub prywatnych danych biznesowych. Wybierz dostrajanie, gdy masz wystarczająco dużo wysokiej jakości przykładów i potrzebujesz, aby model konsekwentnie stosował wzorzec zadania, format, ton lub domenę.
+O: Wszystkie trzy metody mogą pomóc. Zacznij od inżynierii promptów i kontekstu, aby szybko uzyskać poprawę, a RAG zastosuj, gdy model potrzebuje aktualnych faktów lub prywatnych danych firmy. Wybierz dostrajanie, jeśli masz wystarczającą liczbę przykładów wysokiej jakości i potrzebujesz, aby model konsekwentnie stosował się do wzorca zadania, formatu, tonu lub wzorca charakterystycznego dla danej dziedziny.
 
 ## 🚀 Wyzwanie
 
-Dowiedz się więcej o tym, jak możesz [używać RAG](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst) w swoim biznesie.
+Dowiedz się więcej o tym, jak możesz [wykorzystać RAG](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst) w swojej firmie.
 
 ## Świetna robota, kontynuuj naukę
 
-Po ukończeniu tej lekcji zobacz naszą [kolekcję nauki Generative AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), aby dalej rozwijać swoją wiedzę o Generative AI!
+Po ukończeniu tej lekcji zapoznaj się z naszą [kolekcją materiałów edukacyjnych o generatywnej AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), aby dalej rozwijać swoją wiedzę na temat generatywnej AI!
 
-Przejdź do Lekcji 3, gdzie omówimy, jak [budować z Generative AI odpowiedzialnie](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)!
+Przejdź do lekcji 3, w której przyjrzymy się temu, jak [odpowiedzialnie tworzyć rozwiązania z generatywną AI](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

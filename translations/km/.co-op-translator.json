@@ -7,21 +7,21 @@
   },
   "00-course-setup/02-setup-local.md": {
     "language_code": "km",
-    "original_hash": "bd49854b5e453d17188b50f456e143c0",
+    "original_hash": "58b966ae289552bed60053ea11ca14a1",
     "source_file": "00-course-setup/02-setup-local.md",
-    "translation_date": "2026-07-14T16:44:43+00:00"
+    "translation_date": "2026-12-07T02:28:45+00:00"
   },
   "00-course-setup/03-providers.md": {
     "language_code": "km",
-    "original_hash": "fab863173e487cb258f7c6597986b7f8",
+    "original_hash": "affa0fe14b84ca0be9343b932c34e999",
     "source_file": "00-course-setup/03-providers.md",
-    "translation_date": "2026-07-17T11:26:38+00:00"
+    "translation_date": "2026-12-07T02:31:01+00:00"
   },
   "00-course-setup/README.md": {
     "language_code": "km",
-    "original_hash": "05b52bd2a88c87dd834973ed87db21d7",
+    "original_hash": "18be6af43912a55f5aedb27dab517d13",
     "source_file": "00-course-setup/README.md",
-    "translation_date": "2026-07-17T11:25:36+00:00"
+    "translation_date": "2026-12-07T02:29:29+00:00"
   },
   "01-introduction-to-genai/README.md": {
     "language_code": "km",
@@ -73,9 +73,9 @@
   },
   "06-text-generation-apps/README.md": {
     "language_code": "km",
-    "original_hash": "bc1399ef83bb3226723a6f2bc7e30cc4",
+    "original_hash": "3e3f0ba2e6aadac88b9b626ca410e0b7",
     "source_file": "06-text-generation-apps/README.md",
-    "translation_date": "2026-07-17T11:08:33+00:00"
+    "translation_date": "2026-12-07T02:30:42+00:00"
   },
   "06-text-generation-apps/python/aoai-assignment.ipynb": {
     "language_code": "km",
@@ -139,9 +139,9 @@
   },
   "08-building-search-applications/README.md": {
     "language_code": "km",
-    "original_hash": "e959debdd9bef3c0dd16818c0f23ea57",
+    "original_hash": "74ac65015aa35aefff455c2228fbc81e",
     "source_file": "08-building-search-applications/README.md",
-    "translation_date": "2026-07-17T11:14:52+00:00"
+    "translation_date": "2026-12-07T02:31:24+00:00"
   },
   "08-building-search-applications/python/aoai-assignment.ipynb": {
     "language_code": "km",

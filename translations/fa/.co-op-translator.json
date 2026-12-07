@@ -19,9 +19,9 @@
   },
   "00-course-setup/README.md": {
     "language_code": "fa",
-    "original_hash": "05b52bd2a88c87dd834973ed87db21d7",
+    "original_hash": "18be6af43912a55f5aedb27dab517d13",
     "source_file": "00-course-setup/README.md",
-    "translation_date": "2026-07-17T03:09:14+00:00"
+    "translation_date": "2026-12-07T02:41:14+00:00"
   },
   "01-introduction-to-genai/README.md": {
     "language_code": "fa",
@@ -31,9 +31,9 @@
   },
   "02-exploring-and-comparing-different-llms/README.md": {
     "language_code": "fa",
-    "original_hash": "9c0c27569753ea3d503d5f26f8f21cb8",
+    "original_hash": "c0a5914facf4a2e34acc9b53a9b90749",
     "source_file": "02-exploring-and-comparing-different-llms/README.md",
-    "translation_date": "2026-07-17T03:00:13+00:00"
+    "translation_date": "2026-12-07T02:52:20+00:00"
   },
   "03-using-generative-ai-responsibly/README.md": {
     "language_code": "fa",
@@ -73,9 +73,9 @@
   },
   "06-text-generation-apps/README.md": {
     "language_code": "fa",
-    "original_hash": "bc1399ef83bb3226723a6f2bc7e30cc4",
+    "original_hash": "3e3f0ba2e6aadac88b9b626ca410e0b7",
     "source_file": "06-text-generation-apps/README.md",
-    "translation_date": "2026-07-17T02:58:58+00:00"
+    "translation_date": "2026-12-07T02:29:33+00:00"
   },
   "06-text-generation-apps/python/aoai-assignment.ipynb": {
     "language_code": "fa",
@@ -139,9 +139,9 @@
   },
   "08-building-search-applications/README.md": {
     "language_code": "fa",
-    "original_hash": "e959debdd9bef3c0dd16818c0f23ea57",
+    "original_hash": "74ac65015aa35aefff455c2228fbc81e",
     "source_file": "08-building-search-applications/README.md",
-    "translation_date": "2026-07-17T03:02:06+00:00"
+    "translation_date": "2026-12-07T02:41:46+00:00"
   },
   "08-building-search-applications/python/aoai-assignment.ipynb": {
     "language_code": "fa",
@@ -157,9 +157,9 @@
   },
   "08-building-search-applications/scripts/README.md": {
     "language_code": "fa",
-    "original_hash": "d4946101ee3024782ed4fd24f7ad89fb",
+    "original_hash": "8c6ef9f766fc2a70ab5abd1c352faa5e",
     "source_file": "08-building-search-applications/scripts/README.md",
-    "translation_date": "2026-07-17T03:11:18+00:00"
+    "translation_date": "2026-12-07T02:41:58+00:00"
   },
   "09-building-image-applications/README.md": {
     "language_code": "fa",
@@ -265,9 +265,9 @@
   },
   "17-ai-agents/README.md": {
     "language_code": "fa",
-    "original_hash": "ff394097f6ea0f6b234ed129254b5548",
+    "original_hash": "91558e7ec96553d691fad7f8b187dfc3",
     "source_file": "17-ai-agents/README.md",
-    "translation_date": "2026-07-17T02:57:38+00:00"
+    "translation_date": "2026-12-07T02:15:03+00:00"
   },
   "18-fine-tuning/README.md": {
     "language_code": "fa",
@@ -343,9 +343,9 @@
   },
   "README.md": {
     "language_code": "fa",
-    "original_hash": "bc44817dcd8facb678cee32946cfd5fa",
+    "original_hash": "87899fa13f5be10c01bbe32606845ede",
     "source_file": "README.md",
-    "translation_date": "2026-07-17T02:54:07+00:00"
+    "translation_date": "2026-12-07T02:11:38+00:00"
   },
   "SECURITY.md": {
     "language_code": "fa",

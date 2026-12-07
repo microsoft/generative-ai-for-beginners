@@ -1,24 +1,27 @@
 # স্থানীয় সেটআপ 🖥️
 
-**এই গাইডটি ব্যবহার করুন যদি আপনি সবকিছু আপনার নিজস্ব ল্যাপটপে চালাতে চান।**  
-আপনার দুইটি পথ আছে: **(A) নেটিভ পাইথন + ভার্চুয়াল-এনভ** অথবা **(B) VS কোড ডেভ কন্টেইনার উইথ ডকার**।  
-যে কোনটি সহজ মনে হয় তা নির্বাচন করুন— দুটোই একই পাঠে নিয়ে যায়।
+**আপনি যদি নিজের ল্যাপটপে সবকিছু চালাতে চান, তাহলে এই নির্দেশিকা অনুসরণ করুন.**   
+আপনার সামনে দুটি পথ আছে: **(ক) নেটিভ Python + ভার্চুয়াল এনভায়রনমেন্ট** অথবা **(খ) Docker-সহ VS Code Dev Container**.  
+যেটি আপনার কাছে সহজ মনে হয়, সেটিই বেছে নিন—দুটিই একই পাঠে নিয়ে যাবে।
 
-## ১. পূর্বপ্রয়োজনীয়তা
+## ১. পূর্বশর্ত
 
-| টুল               | সংস্করণ / নোটস                                                                       |
+| টুল               | সংস্করণ / নোট                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
-| **পাইথন**         | ৩.১০+ (পেতে <https://python.org> থেকে ডাউনলোড করুন)                               |
-| **গিট**            | সর্বশেষ (Xcode / Git for Windows / Linux প্যাকেজ ম্যানেজারের সাথে আসে)             |
-| **VS কোড**         | ঐচ্ছিক কিন্তু সুপারিশকৃত <https://code.visualstudio.com>                          |
-| **ডকার ডেস্কটপ**   | *শুধুমাত্র* অপশন বি জন্য। ফ্রি ইন্সটল: <https://docs.docker.com/desktop/>          |
+| **Python**         | 3.10 + (এখান থেকে নিন <https://python.org>)                                            |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) পাঠ ৬–৯ ও ১১-এর TypeScript নমুনাগুলোর জন্য |
+| **Git**            | সর্বশেষ (Xcode-এর সঙ্গে থাকে / Windows-এর জন্য Git / Linux প্যাকেজ ম্যানেজার)                   |
+| **VS Code**        | ঐচ্ছিক, তবে সুপারিশকৃত <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *শুধু* খ বিকল্পের জন্য। বিনামূল্যে ইনস্টল করুন: <https://docs.docker.com/desktop/>                |
 
-> 💡 **টিপ** – টার্মিনালে টুলগুলি যাচাই করুন:  
+> 💡 **পরামর্শ** – টার্মিনালে টুলগুলো যাচাই করুন:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-## ২. অপশন এ – নেটিভ পাইথন (সর্বকনিষ্ঠ)
+TypeScript নমুনাগুলোর জন্য, নির্ভরতাগুলো ইনস্টল করার আগে `node --version` যাচাই করুন। প্রতিটি নমুনা ডিরেক্টরিতে চালান `npm ci`, `npm run build`এবং `npm start`। সঙ্গে থাকা TypeScript 5 কম্পাইলারটি রাখুন: নমুনাগুলোতে `ts-node`ব্যবহার করা হয়েছে, যার জন্য এমন একটি কম্পাইলার API দরকার, যা TypeScript 7-এ নেই।
 
-### ধাপ ১ এই রিপো ক্লোন করুন
+## ২. ক বিকল্প – নেটিভ Python (সবচেয়ে দ্রুত)
+
+### ধাপ ১ এই রেপো ক্লোন করুন
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
@@ -28,64 +31,64 @@ cd generative-ai-for-beginners
 ### ধাপ ২ ভার্চুয়াল এনভায়রনমেন্ট তৈরি ও সক্রিয় করুন
 
 ```bash
-python -m venv .venv          # একটি তৈরি করুন
-source .venv/bin/activate     # ম্যাকওএস / লিনাক্স
-.\.venv\Scripts\activate      # উইন্ডোজ পাওয়ারশেল
+python -m venv .venv          # make one
+source .venv/bin/activate     # macOS / Linux
+.\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ প্রম্পট এখন (.venv) দিয়ে শুরু হওয়া উচিত—এর মানে আপনি পরিবেশের ভিতরে আছেন।
+✅ প্রম্পটের শুরুতে এখন (.venv)দেখানোর কথা—এর অর্থ আপনি এনভায়রনমেন্টের ভেতরে আছেন।
 
-### ধাপ ৩ নির্ভরতাগুলো ইন্সটল করুন
+### ধাপ ৩ নির্ভরতাগুলো ইনস্টল করুন
 
 ```bash
 pip install -r requirements.txt
 ```
 
-[API কী](#৩-আপনার-api-কী-যুক্ত-করুন) এর বিভাগ ৩ তে সরাসরি চলে যান
+৩ নম্বর অংশে যান, যেখানে আছে [API কী](#3-add-your-api-keys)
 
-## ২. অপশন বি – VS কোড ডেভ কন্টেইনার (ডকার)
+## ২. খ বিকল্প – VS Code Dev Container (Docker)
 
-আমরা এই রিপোজিটরি এবং কোর্সটি একটি [ডেভেলপমেন্ট কন্টেইনার](https://containers.dev?WT.mc_id=academic-105485-koreyst) সহ সেটআপ করেছি, যা ইউনিভার্সাল রানটাইম সরবরাহ করে যেটি Python3, .NET, Node.js এবং Java ডেভেলপমেন্ট সাপোর্ট করে। সংশ্লিষ্ট কনফিগারেশন `devcontainer.json` ফাইলে সংজ্ঞায়িত, যা এই রিপোজিটরির মূল `.devcontainer/` ফোল্ডারে অবস্থিত।
+আমরা এই রিপোজিটরি ও কোর্সটি সেটআপ করেছি একটি [ডেভেলপমেন্ট কনটেইনার](https://containers.dev?WT.mc_id=academic-105485-koreyst) দিয়ে, যাতে Python3, .NET, Node.js এবং Java ডেভেলপমেন্টের জন্য উপযোগী একটি ইউনিভার্সাল রানটাইম আছে। সংশ্লিষ্ট কনফিগারেশনটি সংজ্ঞায়িত করা হয়েছে `devcontainer.json` ফাইলে, যা এই রিপোজিটরির রুটের `.devcontainer/` ফোল্ডারে রয়েছে।
 
->**কেন এটা বেছে নিবেন?**
->Codespaces এর সাথে একই পরিবেশ; কোন ডিপেনডেন্সি ড্রিফট নেই।
+>**এটি বেছে নেবেন কেন?**
+>Codespaces-এর মতোই অভিন্ন এনভায়রনমেন্ট; নির্ভরতার সংস্করণে কোনো অমিল নেই।
 
-### ধাপ ০ অতিরিক্ত সফটওয়্যার ইন্সটল করুন
+### ধাপ ০ অতিরিক্ত জিনিসগুলো ইনস্টল করুন
 
-Docker Desktop – নিশ্চিত করুন ```docker --version``` কাজ করে।
-VS কোড রিমোট – কন্টেইনার্স এক্সটেনশন (ID: ms-vscode-remote.remote-containers)।
+Docker Desktop—নিশ্চিত করুন যে ```docker --version``` কাজ করছে।
+VS Code Remote – Containers এক্সটেনশন (আইডি: ms-vscode-remote.remote-containers).
 
-### ধাপ ১ VS কোডে রিপো ওপেন করুন
+### ধাপ ১ VS Code-এ রেপো খুলুন
 
-File ▸ Open Folder…  → generative-ai-for-beginners
+File ▸ Open Folder… → generative-ai-for-beginners
 
-VS কোড `.devcontainer/` সনাক্ত করে এবং একটি প্রম্পট দেখায়।
+VS Code .devcontainer শনাক্ত করে/ একটি প্রম্পট দেখায়।
 
-### ধাপ ২ কন্টেইনারে পুনরায় খুলুন
+### ধাপ ২ কনটেইনারে আবার খুলুন
 
-“Reopen in Container” ক্লিক করুন। ডকার ইমেজ বিল্ড করে (প্রথমবার ≈ ৩ মিনিট)।
-টার্মিনাল প্রম্পট আসলে আপনি কন্টেইনারের ভিতরে।
+“Reopen in Container” ক্লিক করুন। Docker ইমেজ তৈরি করবে (প্রথমবার প্রায় ৩ মিনিট).
+টার্মিনাল প্রম্পট দেখা গেলে, আপনি কনটেইনারের ভেতরে আছেন।
 
-## ২. অপশন সি – মিনিকন্ডা
+## ২. গ বিকল্প – Miniconda
 
-[মিনিকন্ডা](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) হল একটি লাইটওয়েট ইনস্টলার যা [কন্ডা](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), পাইথন এবং কয়েকটি প্যাকেজ ইন্সটল করার জন্য।
-কন্ডা নিজেই একটি প্যাকেজ ম্যানেজার, যা বিভিন্ন পাইথন [**ভার্চুয়াল এনভায়রনমেন্ট**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) এবং প্যাকেজ সেটআপ ও সুইচ করা সহজ করে তোলে। এর মাধ্যমে `pip`-এ না থাকা প্যাকেজও ইন্সটল করা যায়।
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) ইনস্টল করার জন্য একটি হালকা ইনস্টলার [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst)—Python এবং আরও কয়েকটি প্যাকেজসহ—ইনস্টল করে।
+Conda নিজেই একটি প্যাকেজ ম্যানেজার, যা বিভিন্ন Python [**ভার্চুয়াল এনভায়রনমেন্ট**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) ও প্যাকেজ সেটআপ এবং সেগুলোর মধ্যে পরিবর্তন করা সহজ করে। এর মাধ্যমে এমন প্যাকেজ ইনস্টল করাও সুবিধাজনক, যেগুলো `pip`.
 
-### ধাপ ০ মিনিকন্ডা ইন্সটল করুন
+### ধাপ ০ Miniconda ইনস্টল করুন
 
-সেটআপ করতে [MiniConda ইন্সটল গাইড](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) অনুসরণ করুন।
+অনুসরণ করুন [MiniConda ইনস্টলেশন নির্দেশিকা](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) সেটআপ করার জন্য।
 
 ```bash
 conda --version
 ```
 
-### ধাপ ১ ভার্চুয়াল এনভায়রনমেন্ট তৈরি করুন
+### ধাপ ১ একটি ভার্চুয়াল এনভায়রনমেন্ট তৈরি করুন
 
-একটি নতুন এনভায়রনমেন্ট ফাইল তৈরি করুন (*environment.yml*)। আপনি যদি Codespaces ব্যবহার করে থাকেন, তাহলে `.devcontainer` ডিরেক্টরির মধ্যে এটি তৈরি করুন, অর্থাৎ `.devcontainer/environment.yml`।
+একটি নতুন এনভায়রনমেন্ট ফাইল তৈরি করুন (*environment.yml*). Codespaces ব্যবহার করে অনুসরণ করলে, এটি তৈরি করুন `.devcontainer` ডিরেক্টরির ভেতরে, এভাবে `.devcontainer/environment.yml`.
 
 ### ধাপ ২ আপনার এনভায়রনমেন্ট ফাইল পূরণ করুন
 
-আপনার `environment.yml` ফাইলে নিম্নলিখিত অংশটি যুক্ত করুন
+নিচের কোডের অংশটি আপনার  `environment.yml`
 
 ```yml
 name: <environment-name>
@@ -102,25 +105,25 @@ dependencies:
 
 ```
 
-### ধাপ ৩ কন্ডা এনভায়রনমেন্ট তৈরি করুন
+### ধাপ ৩ আপনার Conda এনভায়রনমেন্ট তৈরি করুন
 
-আপনার কমান্ড লাইন/টার্মিনালে নিচের কমান্ডগুলি চালান
+নিচের কমান্ডগুলো আপনার কমান্ড-লাইন/টার্মিনালে
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer সাব পাথ শুধুমাত্র Codespace সেটআপে প্রযোজ্য।
+conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
 conda activate ai4beg
 ```
 
-সমস্যা হলে [কন্ডা এনভায়রনমেন্ট গাইড](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) দেখুন।
+দেখুন [Conda এনভায়রনমেন্ট নির্দেশিকা](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) কোনো সমস্যায় পড়লে।
 
-## ২. অপশন ডি – ক্লাসিক জুপিটার / জুপিটার ল্যাব (আপনার ব্রাউজারে)
+## ২. ঘ বিকল্প – প্রচলিত Jupyter / Jupyter Lab (আপনার ব্রাউজারে)
 
-> **কার জন্য?**  
-> যে কেউ যিনি ক্লাসিক জুপিটার ইন্টারফেস পছন্দ করেন অথবা VS কোড ছাড়া নোটবুক চালাতে চান।  
+> **এটি কাদের জন্য?**  
+> যারা প্রচলিত Jupyter ইন্টারফেস পছন্দ করেন অথবা VS Code ছাড়া নোটবুক চালাতে চান।  
 
-### ধাপ ১ নিশ্চিত করুন জুপিটার ইন্সটল আছে
+### ধাপ ১ Jupyter ইনস্টল করা আছে কি না নিশ্চিত করুন
 
-স্থানীয়ভাবে জুপিটার চালু করতে, টার্মিনাল/কমান্ড লাইনে যান, কোর্সের ডিরেক্টরিতে নেভিগেট করুন, এবং চালান:
+স্থানীয়ভাবে Jupyter চালু করতে, টার্মিনালে/কমান্ড-লাইন খুলে কোর্স ডিরেক্টরিতে যান এবং চালান:
 
 ```bash
 jupyter notebook
@@ -132,92 +135,92 @@ jupyter notebook
 jupyterhub
 ```
 
-এটি একটি জুপিটার ইনস্ট্যান্স শুরু করবে এবং তার URL কমান্ড লাইনে দেখাবে।
+এতে একটি Jupyter ইনস্ট্যান্স চালু হবে এবং সেটি ব্যবহারের URL কমান্ড-লাইন উইন্ডোতে দেখানো হবে।
 
-URL-এ প্রবেশ করলে, আপনি কোর্সের আউটলাইন দেখতে পাবেন এবং যেকোনো `*.ipynb` ফাইলে যেতে পারবেন। উদাহরণস্বরূপ, `08-building-search-applications/python/oai-solution.ipynb`।
+URL-এ গেলে, আপনার কোর্সের সূচিপত্র দেখা উচিত এবং যেকোনো `*.ipynb` ফাইলে যেতে পারবেন। উদাহরণস্বরূপ, `08-building-search-applications/python/oai-solution.ipynb`.
 
-## ৩. আপনার API কী যুক্ত করুন
+## ৩. আপনার API কী যোগ করুন
 
-যেকোনো ধরনের অ্যাপ তৈরি করতে API কী নিরাপদে রাখা জরুরি। আমরা সুপারিশ করি কোডে সরাসরি কোনো API কী সংরক্ষণ করবেন না। পাবলিক রিপোজিটরিতে এটি কমিট করলে নিরাপত্তা ঝুঁকি এবং অনাকাঙ্ক্ষিত খরচের সম্ভাবনা থাকে যদি খারাপ কেউ এটি ব্যবহার করে।
-এখানে ধাপে ধাপে গাইড দেয়া হলো কীভাবে Python-এর জন্য `.env` ফাইল তৈরি করবেন এবং আপনার Microsoft Foundry Models ক্রেডেনশিয়ালস যুক্ত করবেন:
+যেকোনো ধরনের অ্যাপ্লিকেশন তৈরি করার সময় API কী নিরাপদে রাখা গুরুত্বপূর্ণ। কোনো API কী সরাসরি আপনার কোডে না রাখার পরামর্শ দিই। এই তথ্যগুলো পাবলিক রিপোজিটরিতে কমিট করলে নিরাপত্তাজনিত সমস্যা হতে পারে, এমনকি কোনো অসৎ ব্যক্তি ব্যবহার করলে অনাকাঙ্ক্ষিত খরচও হতে পারে।
+এখানে তৈরি করার ধাপে ধাপে নির্দেশিকা দেওয়া হলো `.env` Python-এর জন্য ফাইল এবং আপনার Microsoft Foundry Models ক্রেডেনশিয়াল যোগ করার:
 
-> **বিঃদ্রঃ:** GitHub Models (এবং এর `GITHUB_TOKEN` ভেরিয়েবল) জুলাই ২০২৬-এর শেষে অবসর নিচ্ছে। এই গাইডে [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ব্যবহার করা হয়েছে। পুরোপুরি অফলাইন কাজ করতে চান? দেখুন [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)।
+> **নোট:** এই নির্দেশিকায় ব্যবহার করা হয়েছে [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [পাঠ ১৭](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) এতে Python 3.11+ দরকার এবং মডেল API কী-এর বদলে Microsoft Entra ID প্রমাণীকরণ ব্যবহার করা হয়; পাঠটির নিজস্ব সেটআপ অনুসরণ করুন। সম্পূর্ণ অফলাইনে কাজ করতে চান? দেখুন [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-১. **আপনার প্রকল্প ডিরেক্টরিতে নেভিগেট করুন**: টার্মিনাল বা কমান্ড প্রম্পট খুলে আপনার প্রকল্পের মূল ডিরেক্টরিতে যান যেখানে `.env` ফাইল তৈরি করতে চান।
+1. **আপনার প্রজেক্ট ডিরেক্টরিতে যান**: টার্মিনাল বা কমান্ড প্রম্পট খুলে আপনার প্রজেক্টের সেই রুট ডিরেক্টরিতে যান, যেখানে আপনি `.env` ফাইলটি তৈরি করতে চান।
 
    ```bash
    cd path/to/your/project
    ```
 
-২. **`.env` ফাইল তৈরি করুন**: পছন্দসই টেক্সট এডিটর দিয়ে `.env` নামে একটি নতুন ফাইল তৈরি করুন। আপনি যদি কমান্ড লাইন ব্যবহার করেন, তাহলে `touch` (ইউনিক্স-ভিত্তিক সিস্টেমে) অথবা `echo` (উইন্ডোজে) ব্যবহার করতে পারেন:
+2. **তৈরি করুন `.env` ফাইল**: আপনার পছন্দের টেক্সট এডিটর ব্যবহার করে এই নামের একটি নতুন ফাইল তৈরি করুন `.env`. কমান্ড লাইন ব্যবহার করলে, আপনি ব্যবহার করতে পারেন `touch` (Unix-ভিত্তিক সিস্টেমে) অথবা `echo` (Windows-এ):
 
-   ইউনিক্স-ভিত্তিক সিস্টেম:
+   Unix-ভিত্তিক সিস্টেম:
 
    ```bash
    touch .env
    ```
 
-   উইন্ডোজ:
+   Windows:
 
    ```cmd
    echo . > .env
    ```
 
-৩. **`.env` ফাইল সম্পাদনা করুন**: `.env` ফাইলটি একটি টেক্সট এডিটরে খুলুন (যেমন VS কোড, Notepad++ অথবা অন্য যেকোন এডিটর)। নিচের লাইনগুলো যুক্ত করুন, প্লেসহোল্ডারগুলো আপনার প্রকৃত Microsoft Foundry প্রজেক্ট এন্ডপয়েন্ট এবং API কী দিয়ে প্রতিস্থাপন করে:
+3. **সম্পাদনা করুন `.env` ফাইল**: খুলুন `.env` ফাইলটি টেক্সট এডিটরে (যেমন VS Code, Notepad++ বা অন্য যেকোনো এডিটরে)। ফাইলটিতে নিচের লাইনগুলো যোগ করুন এবং প্লেসহোল্ডারগুলোর জায়গায় আপনার আসল Microsoft Foundry প্রজেক্ট এন্ডপয়েন্ট ও API কী বসান:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-৪. **ফাইলটি সংরক্ষণ করুন**: পরিবর্তনগুলি সেভ করুন এবং টেক্সট এডিটর বন্ধ করুন।
+4. **ফাইলটি সংরক্ষণ করুন**: পরিবর্তনগুলো সংরক্ষণ করে টেক্সট এডিটর বন্ধ করুন।
 
-৫. **`python-dotenv` ইন্সটল করুন**: যদি আগে না করে থাকেন, তাহলে `.env` ফাইল থেকে পরিবেশ ভেরিয়েবলগুলো আপনার পাইথন অ্যাপ্লিকেশনে লোড করার জন্য `python-dotenv` প্যাকেজ ইন্সটল করতে হবে। আপনি এটি `pip` দিয়ে ইন্সটল করতে পারেন:
+5. **ইনস্টল করুন `python-dotenv`**: আগে থেকে ইনস্টল না করা থাকলে, আপনাকে ইনস্টল করতে হবে `python-dotenv` প্যাকেজটি, যাতে `.env` ফাইল থেকে এনভায়রনমেন্ট ভেরিয়েবল আপনার Python অ্যাপ্লিকেশনে লোড করা যায়। এটি ইনস্টল করতে পারেন `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-৬. **পাইথন স্ক্রিপ্টে পরিবেশ ভেরিয়েবল লোড করুন**: আপনার পাইথন স্ক্রিপ্টে, `python-dotenv` প্যাকেজ ব্যবহার করে `.env` ফাইল থেকে পরিবেশ ভেরিয়েবলগুলো লোড করুন:
+6. **আপনার Python স্ক্রিপ্টে এনভায়রনমেন্ট ভেরিয়েবল লোড করুন**: আপনার Python স্ক্রিপ্টে ব্যবহার করুন `python-dotenv` প্যাকেজটি, যাতে `.env` ফাইল থেকে এনভায়রনমেন্ট ভেরিয়েবল লোড করা যায়:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # .env ফাইল থেকে এনভায়রনমেন্ট ভেরিয়েবল লোড করুন
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Microsoft Foundry Models ভেরিয়েবল অ্যাকসেস করুন
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-এতেই শেষ! আপনি সফলভাবে `.env` ফাইল তৈরি করেছেন, Microsoft Foundry Models এর ক্রেডেনশিয়ালস যুক্ত করেছেন এবং সেগুলোকে আপনার পাইথন অ্যাপ্লিকেশনে লোড করেছেন।
+ব্যস, হয়ে গেছে! আপনি সফলভাবে একটি `.env` ফাইল তৈরি করেছেন, Microsoft Foundry Models-এর ক্রেডেনশিয়াল যোগ করেছেন এবং সেগুলো আপনার Python অ্যাপ্লিকেশনে লোড করেছেন।
 
-🔐 কখনো .env ফাইল কমিট করবেন না—এটি ইতিমধ্যে .gitignore-এ আছে।
-পুরো প্রোভাইডার নির্দেশনাগুলো [`providers.md`](03-providers.md) এ আছে।
+🔐 .env কখনো কমিট করবেন না—এটি ইতিমধ্যেই .gitignore-এ আছে।
+সম্পূর্ণ প্রোভাইডার নির্দেশিকা আছে [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
-## ৪. এখন কি?
+## ৪. এরপর কী?
 
-| আমি চাই…          | যান…                                                                   |
+| আমি চাই…          | যান…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| লেসন ১ শুরু করুন    | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| একটি LLM প্রোভাইডার সেটআপ করুন | [`providers.md`](03-providers.md)                                       |
-| অন্য শিক্ষার্থীদের সাথে পরিচিত হন | [আমাদের Discord এ যোগ দিন](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| পাঠ ১ শুরু করুন      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| একটি LLM প্রোভাইডার সেটআপ করুন | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| অন্য শিক্ষার্থীদের সঙ্গে পরিচিত হন | [আমাদের Discord-এ যোগ দিন](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## ৫. সমস্যা সমাধান
 
-| লক্ষণ                                   | সমাধান                                                             |
-|----------------------------------------|--------------------------------------------------------------------|
-| `python not found`                    | ইনস্টলের পর পাইথন PATH-এ যোগ করুন অথবা টার্মিনাল পুনরায় খুলুন      |
-| `pip` চাকা (wheels) তৈরি করতে পারে না (উইন্ডোজ)  | `pip install --upgrade pip setuptools wheel` চালান তারপর পুনরায় চেষ্টা করুন।  |
-| `ModuleNotFoundError: dotenv`         | `pip install -r requirements.txt` চালান (এনভায়রনমেন্ট তৈরি হয়নি)।          |
-| Docker build ব্যর্থ *No space left*    | Docker Desktop ▸ *Settings* ▸ *Resources* → ডিস্ক সাইজ বাড়ান।               |
-| VS কোড বার বার পুনরায় খোলার প্রম্পট দেয় | হতে পারে উভয় অপশন একযোগে চালু আছে; একটি নির্বাচন করুন (venv **অথবা** container)  |
-| OpenAI 401 / 429 ত্রুটি                  | `OPENAI_API_KEY` মান পরীক্ষা করুন / রিকোয়েস্ট রেট লিমিট দেখুন।               |
-| কন্ডা ব্যবহারে সমস্যা                     | Microsoft AI লাইব্রেরি ইন্সটল করুন `conda install -c microsoft azure-ai-ml` কমান্ড দিয়ে |
+| সমস্যার লক্ষণ                                   | সমাধান                                                             |
+|-------------------------------------------|-----------------------------------------------------------------|
+| `python not found`                        | Python-কে PATH-এ যোগ করুন অথবা ইনস্টল করার পর টার্মিনাল আবার খুলুন            |
+| `pip` wheel তৈরি করা যাচ্ছে না (Windows)       | `pip install --upgrade pip setuptools wheel` তারপর আবার চেষ্টা করুন।        |
+| `ModuleNotFoundError: dotenv`             | চালান `pip install -r requirements.txt` (env ইনস্টল করা হয়নি).   |
+| Docker বিল্ড ব্যর্থ হয় *জায়গা শেষ*        | Docker Desktop ▸ *সেটিংস* ▸ *রিসোর্স* → ডিস্কের আকার বাড়ান। |
+| VS Code বারবার আবার খুলতে বলছে         | আপনার একাধিক বিকল্প সক্রিয় থাকতে পারে; একটি বেছে নিন (venv **অথবা** কনটেইনার)|
+| OpenAI 401 / 429 ত্রুটি                   | যাচাই করুন `OPENAI_API_KEY` মান / অনুরোধের হারের সীমা।             |
+| Conda ব্যবহারে ত্রুটি                        | Microsoft AI লাইব্রেরিগুলো ইনস্টল করুন `conda install -c microsoft azure-ai-ml`|
 
 ---
 

@@ -13,9 +13,9 @@
   },
   "00-course-setup/03-providers.md": {
     "language_code": "ja",
-    "original_hash": "fab863173e487cb258f7c6597986b7f8",
+    "original_hash": "affa0fe14b84ca0be9343b932c34e999",
     "source_file": "00-course-setup/03-providers.md",
-    "translation_date": "2026-07-16T13:16:38+00:00"
+    "translation_date": "2026-12-07T02:06:47+00:00"
   },
   "00-course-setup/README.md": {
     "language_code": "ja",
@@ -31,9 +31,9 @@
   },
   "02-exploring-and-comparing-different-llms/README.md": {
     "language_code": "ja",
-    "original_hash": "9c0c27569753ea3d503d5f26f8f21cb8",
+    "original_hash": "c0a5914facf4a2e34acc9b53a9b90749",
     "source_file": "02-exploring-and-comparing-different-llms/README.md",
-    "translation_date": "2026-07-16T12:58:24+00:00"
+    "translation_date": "2026-12-07T02:15:36+00:00"
   },
   "03-using-generative-ai-responsibly/README.md": {
     "language_code": "ja",
@@ -139,9 +139,9 @@
   },
   "08-building-search-applications/README.md": {
     "language_code": "ja",
-    "original_hash": "e959debdd9bef3c0dd16818c0f23ea57",
+    "original_hash": "74ac65015aa35aefff455c2228fbc81e",
     "source_file": "08-building-search-applications/README.md",
-    "translation_date": "2026-07-16T13:01:06+00:00"
+    "translation_date": "2026-12-07T02:08:07+00:00"
   },
   "08-building-search-applications/python/aoai-assignment.ipynb": {
     "language_code": "ja",
@@ -157,9 +157,9 @@
   },
   "08-building-search-applications/scripts/README.md": {
     "language_code": "ja",
-    "original_hash": "d4946101ee3024782ed4fd24f7ad89fb",
+    "original_hash": "8c6ef9f766fc2a70ab5abd1c352faa5e",
     "source_file": "08-building-search-applications/scripts/README.md",
-    "translation_date": "2026-07-16T13:18:36+00:00"
+    "translation_date": "2026-12-07T02:08:38+00:00"
   },
   "09-building-image-applications/README.md": {
     "language_code": "ja",
@@ -193,9 +193,9 @@
   },
   "11-integrating-with-function-calling/README.md": {
     "language_code": "ja",
-    "original_hash": "4802c8e153bb9e5b13e074ad425d14b2",
+    "original_hash": "f84f7fe8b3f2705331191749a767cc23",
     "source_file": "11-integrating-with-function-calling/README.md",
-    "translation_date": "2026-07-13T19:04:41+00:00"
+    "translation_date": "2026-12-07T02:09:47+00:00"
   },
   "11-integrating-with-function-calling/python/aoai-assignment.ipynb": {
     "language_code": "ja",

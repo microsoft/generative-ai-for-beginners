@@ -7,21 +7,21 @@
   },
   "00-course-setup/02-setup-local.md": {
     "language_code": "it",
-    "original_hash": "bd49854b5e453d17188b50f456e143c0",
+    "original_hash": "58b966ae289552bed60053ea11ca14a1",
     "source_file": "00-course-setup/02-setup-local.md",
-    "translation_date": "2026-07-13T23:19:48+00:00"
+    "translation_date": "2026-12-07T02:37:28+00:00"
   },
   "00-course-setup/03-providers.md": {
     "language_code": "it",
-    "original_hash": "fab863173e487cb258f7c6597986b7f8",
+    "original_hash": "affa0fe14b84ca0be9343b932c34e999",
     "source_file": "00-course-setup/03-providers.md",
-    "translation_date": "2026-07-16T23:43:14+00:00"
+    "translation_date": "2026-12-07T02:43:56+00:00"
   },
   "00-course-setup/README.md": {
     "language_code": "it",
-    "original_hash": "05b52bd2a88c87dd834973ed87db21d7",
+    "original_hash": "18be6af43912a55f5aedb27dab517d13",
     "source_file": "00-course-setup/README.md",
-    "translation_date": "2026-07-16T23:42:30+00:00"
+    "translation_date": "2026-12-07T02:37:57+00:00"
   },
   "01-introduction-to-genai/README.md": {
     "language_code": "it",
@@ -31,9 +31,9 @@
   },
   "02-exploring-and-comparing-different-llms/README.md": {
     "language_code": "it",
-    "original_hash": "9c0c27569753ea3d503d5f26f8f21cb8",
+    "original_hash": "c0a5914facf4a2e34acc9b53a9b90749",
     "source_file": "02-exploring-and-comparing-different-llms/README.md",
-    "translation_date": "2026-07-16T23:33:15+00:00"
+    "translation_date": "2026-12-07T02:57:34+00:00"
   },
   "03-using-generative-ai-responsibly/README.md": {
     "language_code": "it",
@@ -139,9 +139,9 @@
   },
   "08-building-search-applications/README.md": {
     "language_code": "it",
-    "original_hash": "e959debdd9bef3c0dd16818c0f23ea57",
+    "original_hash": "74ac65015aa35aefff455c2228fbc81e",
     "source_file": "08-building-search-applications/README.md",
-    "translation_date": "2026-07-16T23:34:59+00:00"
+    "translation_date": "2026-12-07T02:38:24+00:00"
   },
   "08-building-search-applications/python/aoai-assignment.ipynb": {
     "language_code": "it",
@@ -157,9 +157,9 @@
   },
   "08-building-search-applications/scripts/README.md": {
     "language_code": "it",
-    "original_hash": "d4946101ee3024782ed4fd24f7ad89fb",
+    "original_hash": "8c6ef9f766fc2a70ab5abd1c352faa5e",
     "source_file": "08-building-search-applications/scripts/README.md",
-    "translation_date": "2026-07-16T23:44:22+00:00"
+    "translation_date": "2026-12-07T02:38:35+00:00"
   },
   "09-building-image-applications/README.md": {
     "language_code": "it",
@@ -319,9 +319,9 @@
   },
   "AGENTS.md": {
     "language_code": "it",
-    "original_hash": "9a83074ad906bc1ddbaeb98ab148c611",
+    "original_hash": "df7ec46bcf75a1f6b656af5c4b993902",
     "source_file": "AGENTS.md",
-    "translation_date": "2026-07-16T23:23:28+00:00"
+    "translation_date": "2026-12-07T03:00:20+00:00"
   },
   "CHANGELOG.md": {
     "language_code": "it",

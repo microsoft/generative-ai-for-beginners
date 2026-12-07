@@ -1,57 +1,57 @@
 # 関数呼び出しとの統合
 
-[![関数呼び出しとの統合](../../../translated_images/ja/11-lesson-banner.d78860d3e1f041e2.webp)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
+[![関数呼び出しとの統合](../../../translated_images/ja/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-これまでのレッスンでかなりのことを学んできました。しかし、さらに改善の余地があります。対処すべき点としては、応答の下流処理をしやすくするために、より一貫した応答フォーマットを得る方法が挙げられます。また、他のソースからデータを追加してアプリケーションをさらに充実させたい場合もあるでしょう。
+これまでのレッスンで、かなり多くのことを学んできました。しかし、さらに改善できます。たとえば、後続の処理で応答を扱いやすくするために、応答形式をより一貫させる方法があります。また、アプリケーションをさらに充実させるために、ほかのソースからデータを追加することもできます。
 
-上記の問題がこの章で解決しようとする課題です。
+この章では、前述の問題に取り組みます。
 
 ## はじめに
 
-このレッスンでは以下を扱います：
+このレッスンでは、次の内容を扱います。
 
-- 関数呼び出しとは何か、そのユースケースの説明。
-- Azure OpenAI を使った関数呼び出しの作成。
+- 関数呼び出しとは何か、そのユースケースを説明する。
+- Azure OpenAI を使用して関数呼び出しを作成する。
 - 関数呼び出しをアプリケーションに統合する方法。
 
 ## 学習目標
 
-このレッスンの終了時には以下ができるようになります：
+このレッスンを終えると、次のことができるようになります。
 
-- 関数呼び出しを使う目的を説明できる。
-- Azure OpenAI サービスで関数呼び出しを設定できる。
-- アプリケーションのユースケースに適した効果的な関数呼び出しを設計できる。
+- 関数呼び出しを使用する目的を説明する。
+- Azure OpenAI Service を使用して関数呼び出しを設定する。
+- アプリケーションのユースケースに合わせて、効果的な関数呼び出しを設計する。
 
-## シナリオ：関数でチャットボットを改善する
+## シナリオ：関数を使ってチャットボットを改善する
 
-このレッスンでは、技術コースを見つけられるチャットボット機能を教育系スタートアップ向けに構築します。ユーザーのスキルレベル、現在の役割、興味のある技術に合ったコースを推薦します。
+このレッスンでは、教育系スタートアップ向けに、ユーザーがチャットボットを使って技術講座を探せる機能を構築します。ユーザーのスキルレベル、現在の職種、関心のあるテクノロジーに合った講座をおすすめします。
 
-このシナリオを完成させるために、以下を組み合わせて使用します：
+このシナリオを実現するため、次のものを組み合わせて使用します。
 
-- ユーザー向けチャット体験のための `Azure OpenAI`。
-- ユーザーの要求に基づいてコースを見つけるための `Microsoft Learn Catalog API`。
-- ユーザーのクエリを関数に送信し、API要求を行うための `Function Calling`。
+- `Azure OpenAI` ユーザー向けのチャット体験を作成するため。
+- `Microsoft Learn Catalog API` ユーザーのリクエストに基づいて講座を探せるようにするため。
+- `Function Calling` ユーザーのクエリを受け取り、API リクエストを実行する関数に送信するため。
 
-まずは、なぜ関数呼び出しを使いたいのか見てみましょう：
+まず、そもそもなぜ関数呼び出しを使うのかを見てみましょう。
 
-## なぜ関数呼び出しを使うのか
+## 関数呼び出しを使う理由
 
-関数呼び出し以前は、LLMの応答は非構造化で一貫性がありませんでした。開発者は応答のバリエーションごとに複雑な検証コードを書く必要がありました。ユーザーは「ストックホルムの現在の天気は？」のような質問に答えてもらえませんでした。これはモデルがデータを訓練した時点での制限があったためです。
+関数呼び出しが登場する前は、LLM の応答は構造化されておらず、一貫性もありませんでした。開発者は、応答のあらゆるパターンを処理できるよう、複雑な検証コードを書く必要がありました。また、ユーザーは「ストックホルムの現在の天気は？」のような質問への回答を得られませんでした。これは、モデルが学習時点までのデータにしか対応できなかったためです。
 
-関数呼び出しは Azure OpenAI サービスの機能であり、以下の制限を克服します：
+Azure OpenAI Service の関数呼び出し機能は、次の制約を解消します。
 
-- <strong>一貫した応答フォーマット</strong>。応答フォーマットをより制御できれば、下流の他のシステムへの統合が容易になります。
-- <strong>外部データ</strong>。チャットコンテキストでアプリケーションの他のソースのデータを使う能力。
+- <strong>一貫した応答形式</strong>. 応答形式をより適切に制御できれば、その応答を後続のほかのシステムに簡単に統合できます。
+- <strong>外部データ</strong>. チャットの文脈で、アプリケーション内のほかのデータソースを利用できる機能です。
 
-## シナリオによる問題の説明
+## シナリオを通じて問題を説明する
 
-> 下記のシナリオを実行したい場合は、[付属のノートブック](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst)の使用をお勧めします。問題を示すために関数がどのように役立つかを解説しているので、読み進めるだけでも構いません。
+> 以下のシナリオを実行する場合は、 [付属のノートブック](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) を使うことをおすすめします。関数を使って解決できる問題を示すための例ですので、読むだけでもかまいません。
 
-応答フォーマットの問題を示す例を見てみましょう：
+応答形式の問題を示す例を見てみましょう。
 
-学生データのデータベースを作成し、適切なコースを提案するとします。以下に、似た内容の学生記述が2つあります。
+学生データベースを作成し、それぞれに適した講座を提案したいとします。以下に、含まれるデータがよく似た2人の学生の説明を示します。
 
-1. Azure OpenAI リソースへの接続を作成します：
+1. Azure OpenAI リソースへの接続を作成します。
 
    ```python
    import os
@@ -60,8 +60,8 @@
    from dotenv import load_dotenv
    load_dotenv()
 
-   # Responses API は Azure OpenAI (Microsoft Foundry) v1 エンドポイントから提供されます
-   # そのため、OpenAI クライアントは <your-endpoint>/openai/v1/ を指すように設定します。
+   # The Responses API is served from the Azure OpenAI (Microsoft Foundry) v1
+   # endpoint, so we point the OpenAI client at <your-endpoint>/openai/v1/.
    endpoint = os.environ['AZURE_OPENAI_ENDPOINT']
    client = OpenAI(
    api_key=os.environ['AZURE_OPENAI_API_KEY'],
@@ -71,9 +71,9 @@
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   以下は Azure OpenAI への接続設定用の Python コードです。v1 エンドポイントを使うため、`api_key` と `base_url` のみ設定すればよく、`api_version` は不要です。
+   以下は、Azure OpenAI への接続を設定する Python コードです。v1 エンドポイントを使用するため、設定が必要なのは `api_key` と `base_url` (ありません `api_version` 必要です).
 
-1. `student_1_description` と `student_2_description` 変数で2つの学生記述を作成します。
+1. 変数を使って2人の学生の説明を作成する `student_1_description` と `student_2_description`.
 
    ```python
    student_1_description="Emily Johnson is a sophomore majoring in computer science at Duke University. She has a 3.7 GPA. Emily is an active member of the university's Chess Club and Debate Team. She hopes to pursue a career in software engineering after graduating."
@@ -81,9 +81,9 @@
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   上記の学生記述を LLM に送ってデータを解析させます。このデータは後でアプリケーションで使ったり、APIへ送信したり、データベースに保存したりします。
+   上記の学生の説明を LLM に送信して、データを解析します。このデータは後でアプリケーションで使用したり、API に送信したり、データベースに保存したりできます。
 
-1. LLMに知りたい情報を指示するため、同じプロンプトを2つ作成します：
+1. LLM に関心のある情報を指示する、同一のプロンプトを2つ作成しましょう。
 
    ```python
    prompt1 = f'''
@@ -113,12 +113,12 @@
    '''
    ```
 
-   上記のプロンプトは LLM に情報を抽出し、JSON形式で応答するよう指示しています。
+   上記のプロンプトでは、情報を抽出して JSON 形式で返すよう LLM に指示しています。
 
-1. プロンプトと Azure OpenAI への接続設定をしたので、`client.responses.create` を使ってプロンプトを LLM に送信します。プロンプトは `input` 変数に格納し、ロールは `user` に割り当てます。これはユーザーがチャットボットに書き込むメッセージを模倣しています。
+1. プロンプトと Azure OpenAI への接続を設定したら、次に `client.responses.create`を使ってプロンプトを LLM に送信します。プロンプトは `input` 変数に保存し、ロールを `user`に設定します。これは、ユーザーがチャットボットにメッセージを送る状況を再現するためです。
 
    ```python
-   # プロンプト1からの応答
+   # response from prompt one
    openai_response1 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt1}],
@@ -126,7 +126,7 @@
    )
    openai_response1.output_text
 
-   # プロンプト2からの応答
+   # response from prompt two
    openai_response2 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt2}],
@@ -135,12 +135,12 @@
    openai_response2.output_text
    ```
 
-両方のリクエストを LLM に送信し、`openai_response1.output_text` のように返答を調べます。
+これで、両方のリクエストを LLM に送信し、次のようにして応答を確認できます `openai_response1.output_text`.
 
-1. 最後に、`json.loads` を呼んで応答を JSON 形式に変換します：
+1. 最後に、 `json.loads`:
 
    ```python
-   # レスポンスをJSONオブジェクトとして読み込んでいます
+   # Loading the response as a JSON object
    json_response1 = json.loads(openai_response1.output_text)
    json_response1
    ```
@@ -169,55 +169,55 @@
    }
    ```
 
-   プロンプトは同じで記述も似ているのに、`Grades` プロパティの値は時に `3.7`、時に `3.7 GPA` のように異なるフォーマットがあります。
+   プロンプトは同じで、説明も似ていますが、 `Grades` プロパティの値の形式が異なることがわかります。たとえば、形式が `3.7` または `3.7 GPA` になる場合があります。
 
-   これは、LLMが書かれたプロンプトを非構造化データとして受け取り、同じく非構造化の応答を返しているためです。データを保存または利用するときに、何を期待すべきか分かるよう、構造化形式が必要です。
+   この結果になるのは、LLM がプロンプトの文章という非構造化データを受け取り、非構造化データを返すためです。このデータを保存したり使用したりするときに何を想定すればよいか分かるよう、構造化された形式が必要です。
 
-それでは、フォーマット問題をどう解決するか？関数呼び出しを使うと、構造化データを確実に受け取れます。関数呼び出し時、LLMは実際に関数を呼んだり実行したりしません。代わりに、応答フォーマットに従う構造を作成します。その構造化された応答を使い、アプリケーションでどの関数を実行するか判断します。
+では、形式の問題をどう解決すればよいでしょうか。関数呼び出しを使えば、構造化データを受け取れます。関数呼び出しを使用しても、LLM が実際に関数を呼び出したり実行したりするわけではありません。代わりに、LLM が応答時に従うための構造を作成します。そして、その構造化された応答を使って、アプリケーションで実行する関数を判断します。
 
-![function flow](../../../translated_images/ja/Function-Flow.083875364af4f4bb.webp)
+![関数のフロー](../../../translated_images/ja/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-関数から返されたものを取り、そのまま LLM に返します。LLM は続いて自然言語でユーザーの問いに答えます。
+関数から返された内容を LLM に送り返すこともできます。すると LLM は、ユーザーのクエリに自然言語で回答します。
 
 ## 関数呼び出しのユースケース
 
-関数呼び出しがアプリを改善するユースケースは多岐にわたります：
+関数呼び出しを使うと、次のようにさまざまなユースケースでアプリケーションを改善できます。
 
-- <strong>外部ツールの呼び出し</strong>。チャットボットはユーザーの質問に答えるのが得意です。関数呼び出しを使うと、ユーザーのメッセージを基に特定のタスクを完了できます。例えば、学生が「この科目の助けがもっと必要なので先生にメールを送りたい」とチャットボットに頼むと、`send_email(to: string, body: string)` という関数呼び出しが実行されます。
+- <strong>外部ツールの呼び出し</strong>. チャットボットは、ユーザーの質問に答えるのが得意です。関数呼び出しを使うと、チャットボットはユーザーのメッセージをもとに特定のタスクを実行できます。たとえば、学生がチャットボットに「この科目についてもっとサポートが必要だと担当講師にメールしてください」と頼むことができます。これにより、次の関数を呼び出せます `send_email(to: string, body: string)`
 
-- **APIやデータベースクエリの作成**。ユーザーは自然言語で情報を探し、それがフォーマット済みのクエリやAPIリクエストに変換されます。例として教師が「前回の課題を完了した学生は誰か？」と質問し、`get_completed(student_name: string, assignment: int, current_status: string)` という関数を呼ぶ場合があります。
+- **API クエリまたはデータベースクエリの作成**. ユーザーは、自然言語を整形されたクエリや API リクエストに変換して情報を検索できます。たとえば、教師が「最後の課題を完了した学生は誰ですか」と尋ねると、次の名前の関数を呼び出せます `get_completed(student_name: string, assignment: int, current_status: string)`
 
-- <strong>構造化データの作成</strong>。テキストやCSVのブロックから重要情報を抽出するのに LLM を使えます。例えば学生が平和協定についての Wikipedia 記事を AI フラッシュカード用に変換する場合、`get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)` という関数を使います。
+- <strong>構造化データの作成</strong>. ユーザーは、テキストや CSV のブロックから LLM を使って重要な情報を抽出できます。たとえば、学生は平和協定に関する Wikipedia の記事から AI フラッシュカードを作成できます。これは、次の関数を使って実現できます `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
 
-## 最初の関数呼び出しの作成
+## 最初の関数呼び出しを作成する
 
-関数呼び出しを作成するプロセスは主に3ステップあります：
+関数呼び出しの作成は、主に次の3つの手順で行います。
 
-1. 関数（ツール）の一覧とユーザーメッセージを使い Responses API を呼び出す。
-2. モデルの応答を読み取り、関数やAPIコールを実行するなどのアクションを決定する。
-3. 関数の応答を使い、それを元にユーザーへの応答を作成するため再度 Responses API に呼び出す。
+1. <strong>呼び出し</strong> 関数のリストを指定して Responses API を呼び出す (ツール) とユーザーメッセージを渡します。
+2. <strong>読み取り</strong> モデルの応答を読み取り、関数や API の呼び出しなどのアクションを実行します。
+3. <strong>実行</strong> 関数からの応答を含めて Responses API をもう一度呼び出し、その情報を使ってユーザーへの応答を作成します。
 
-![LLM Flow](../../../translated_images/ja/LLM-Flow.3285ed8caf4796d7.webp)
+![LLM のフロー](../../../translated_images/ja/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
-### ステップ1 - メッセージ作成
+### ステップ1 - メッセージの作成
 
-最初のステップはユーザーメッセージを作成することです。これはテキスト入力の値を動的に割り当てるか、ここで初期値を設定できます。Responses API 初利用の場合、メッセージの `role` と `content` を定義する必要があります。
+最初の手順では、ユーザーメッセージを作成します。テキスト入力の値を使って動的に設定することも、ここで値を割り当てることもできます。Responses API を初めて使用する場合は、メッセージの `role` と `content` を定義する必要があります。
 
-`role` は `system`（ルール作成）、`assistant`（モデル）、`user`（エンドユーザー）のいずれかです。関数呼び出しでは、これを `user` とし例題質問を割り当てます。
+は `role` のいずれかです。 `system` (ルールを作成する), `assistant` (モデルに指示する) または `user` (エンドユーザー)です。関数呼び出しでは、これを `user` に設定し、質問の例を指定します。
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-役割を異なるものに割り当てることで、LLMは発言者がシステムなのかユーザーなのかを明確にし、会話履歴の構築に役立ちます。
+異なるロールを割り当てることで、LLM に対して、システムとユーザーのどちらが発言しているのかが明確になります。これにより、LLM が引き継いで会話を続けられる会話履歴を作成できます。
 
-### ステップ2 - 関数作成
+### ステップ2 - 関数の作成
 
-次に関数と関数のパラメーターを定義します。ここでは `search_courses` という関数を1つだけ使いますが、複数の関数を作っても構いません。
+次に、関数とそのパラメーターを定義します。ここでは `search_courses` という関数を1つだけ使いますが、複数の関数を作成することもできます。
 
-> <strong>重要</strong> : 関数は LLM へのシステムメッセージに含まれ、使用可能なトークン数を消費します。
+> <strong>重要</strong> ：関数は LLM へのシステムメッセージに含まれるため、利用可能なトークン数を消費します。
 
-下記のように、関数を平坦な Responses API 形式のツール配列として作成します。各項目は `type`, `name`, `description`, `parameters` プロパティを持ちます：
+以下では、関数を項目の配列として作成します。各項目は、フラットな Responses API 形式のツールで、プロパティとして `type`, `name`, `description` および `parameters`:
 
 ```python
 functions = [
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-各関数インスタンスの詳しい説明は以下です：
+以下で、各関数インスタンスについて詳しく説明します。
 
-- `name` - 呼び出したい関数の名前。
-- `description` - 関数の働きに関する説明。ここでは具体的かつ明確にすることが重要です。
-- `parameters` - モデルが応答に含める値とフォーマットのリスト。パラメーター配列は、以下のプロパティを持つ項目から構成されます：
-  1.  `type` - プロパティのデータ型。
-  1.  `properties` - モデルが応答で使う具体的な値のリスト。
-      1. `name` - モデルがフォーマットした応答で使うプロパティの名前（例：`product`）。
-      1. `type` - このプロパティのデータ型（例：`string`）。
-      1. `description` - そのプロパティの説明。
+- `name` - 呼び出す関数の名前。
+- `description` - 関数の動作の説明です。ここでは、具体的で明確に記述することが重要です。
+- `parameters` - モデルに応答として生成させたい値と形式のリストです。parameters 配列は項目で構成され、各項目には次のプロパティがあります。
+  1.  `type` - プロパティに格納されるデータ型。
+  1.  `properties` - モデルが応答に使用する具体的な値のリスト。
+      1. `name` - キーは、整形された応答でモデルが使用するプロパティ名です。たとえば、 `product`.
+      1. `type` - このプロパティのデータ型です。たとえば、 `string`.
+      1. `description` - 個々のプロパティの説明。
 
-さらにオプションで `required` - 関数呼び出し完了に必須なプロパティがあります。
+また、省略可能なプロパティ `required` もあります。関数呼び出しの完了に必要なプロパティです。
 
 ### ステップ3 - 関数呼び出しの実行
 
-関数を定義した後、それを Responses API の呼び出しに含める必要があります。これはリクエストに `tools` を追加し、ここでは `tools=functions` とします。
+関数を定義したら、Responses API の呼び出しに含める必要があります。これを行うには、リクエストに `tools` を追加します。この場合、 `tools=functions`.
 
-またオプションで `tool_choice` を `auto` にできます。これはユーザーメッセージに基づき、どの関数を呼ぶかを LLM に決めさせる設定です。
+を設定することもできます。 `tool_choice` を `auto`に設定します。これは、関数をこちらで指定するのではなく、ユーザーメッセージに基づいてどの関数を呼び出すかを LLM に判断させるという意味です。
 
-以下のコードでは `client.responses.create` を呼び出し、`tools=functions` と `tool_choice="auto"` を設定して関数呼び出しを LLM に任せる様子を示します：
+以下は、 `client.responses.create`を呼び出すコードです。 `tools=functions` と `tool_choice="auto"` を設定し、LLM が提供された関数を呼び出すタイミングを選べるようにしている点に注目してください。
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-戻ってきた応答には `response.output` 内に `function_call` 項目があります。例は以下の通りです：
+返される応答には、 `function_call` の項目が `response.output` 次のように含まれるようになります。
 
 ```json
 {
@@ -291,34 +291,34 @@ print(response.output)
 }
 ```
 
-ここでは `search_courses` 関数が呼ばれ、JSON応答の `arguments` プロパティに引数が記載されています。
+ここでは、関数 `search_courses` が呼び出されたことと、その引数が JSON 応答の `arguments` プロパティに記載されていることを確認できます。
 
-LLM は回答用に与えられた `input` パラメータの値から抽出したデータを関数の引数に合うよう見つけられた結論です。以下は `messages` の値の再確認です：
+LLM は、Responses API の呼び出しで `input` パラメーターに渡された値から情報を抽出し、関数の引数に合うデータを見つけられたということです。以下に `messages` の値を再掲します。
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-ご覧の通り、`student`、`Azure`、`beginner` が `messages` から抽出され関数の入力に設定されています。このように関数を使うのは、プロンプトから情報を抽出しながら、LLM に構造を与え再利用可能な機能を持たせる良い方法です。
+ご覧のように、 `student`, `Azure` と `beginner` が `messages` から抽出され、関数への入力として設定されました。このように関数を使うと、プロンプトから情報を抽出できるだけでなく、LLM に構造を与え、再利用可能な機能を実現できます。
 
-次に、これをアプリでどう使うか見ていきます。
+次に、これをアプリケーションでどう使うかを見ていきましょう。
 
-## アプリケーションへの関数呼び出しの統合
+## 関数呼び出しをアプリケーションに統合する
 
-形式化された応答を LLM から得た後、これをアプリに統合します。
+LLM からの整形された応答をテストしたら、これをアプリケーションに統合できます。
 
 ### フローの管理
 
-アプリに統合するため以下のステップを行います：
+これをアプリケーションに統合するため、次の手順を実行しましょう。
 
-1. まず、OpenAI サービスに呼び出しを行い、応答の `output` から関数呼び出し項目を抽出します。
+1. まず、OpenAI サービスを呼び出し、応答から関数呼び出しの項目を抽出します。 `output`.
 
    ```python
    response_items = response.output
    tool_calls = [item for item in response_items if item.type == "function_call"]
    ```
 
-1. 次に、Microsoft Learn API を呼び出してコース一覧を取得する関数を定義します：
+1. 次に、Microsoft Learn API を呼び出して講座のリストを取得する関数を定義します。
 
    ```python
    import requests
@@ -340,21 +340,21 @@ messages= [ {"role": "user", "content": "Find me a good course for a beginner st
      return str(results)
    ```
 
-   ここでは Python の関数を作成し、`functions` 変数で示した関数名にマッピングしています。また、必要な外部API呼び出しも実際に行っています。今回は Microsoft Learn API を使って研修モジュールを検索します。
+   ここでは、 `functions` 変数で定義した関数名に対応する、実際の Python 関数を作成していることに注目してください。また、必要なデータを取得するために、実際の外部 API を呼び出しています。この場合は、Microsoft Learn API を使ってトレーニング モジュールを検索します。
 
-さて、`functions` 変数と対応する Python 関数を作成しましたが、LLM にどのようにマッピングして Python 関数を呼ぶかを知らせるには？
+これで、 `functions` 変数と対応する Python 関数を作成できました。Python 関数が呼び出されるよう、LLM にこの2つの対応付けをどう伝えればよいでしょうか。
 
-1. Python 関数を呼ぶ必要があるかどうかは、LLM の応答に `function_call` 項目があるかを確認し、指定された関数を呼び出します。チェック例は以下です：
+1. Python 関数を呼び出す必要があるかどうかを判断するには、LLM の応答を確認し、 `function_call` 項目が含まれていれば、指定された関数を呼び出します。以下に、その確認方法を示します。
 
    ```python
-   # モデルが関数を呼び出したいかどうかを確認します
+   # Check if the model wants to call a function
    if tool_calls:
     for tool_call in tool_calls:
      print("Recommended Function call:")
      print(tool_call.name)
      print()
 
-     # 関数を呼び出します。
+     # Call the function.
      function_name = tool_call.name
 
      available_functions = {
@@ -369,10 +369,10 @@ messages= [ {"role": "user", "content": "Find me a good course for a beginner st
      print(function_response)
      print(type(function_response))
 
-     # 関数の呼び出しとその結果を会話に戻します。
-     # モデルのfunction_call項目は出力の前に追加する必要があります。
-     messages.append(tool_call)  # アシスタントのfunction_call項目
-     messages.append( # 関数の結果
+     # Add the function call and its result back to the conversation.
+     # The model's function_call item must be appended before its output.
+     messages.append(tool_call)  # the assistant's function_call item
+     messages.append( # the function result
          {
              "type": "function_call_output",
              "call_id": tool_call.call_id,
@@ -381,7 +381,7 @@ messages= [ {"role": "user", "content": "Find me a good course for a beginner st
      )
    ```
 
-   上記3行で関数名と引数を抽出し、関数を呼び出しています：
+   この3行で、関数名と引数を抽出して呼び出します。
 
    ```python
    function_to_call = available_functions[function_name]
@@ -390,7 +390,7 @@ messages= [ {"role": "user", "content": "Find me a good course for a beginner st
    function_response = function_to_call(**function_args)
    ```
 
-   実行結果の出力例は以下です：
+   以下は、コードを実行したときの出力です。
 
    <strong>出力</strong>
 
@@ -411,7 +411,7 @@ messages= [ {"role": "user", "content": "Find me a good course for a beginner st
    <class 'str'>
    ```
 
-1. 続いて更新したメッセージ `messages` を LLM に送信し、API JSON形式の応答ではなく自然言語の応答を受け取ります。
+1. 次に、更新したメッセージ `messages` を LLM に送信し、API の JSON 形式の応答ではなく、自然言語の応答を受け取ります。
 
    ```python
    print("Messages in next request:")
@@ -423,9 +423,8 @@ messages= [ {"role": "user", "content": "Find me a good course for a beginner st
       model=deployment,
       tool_choice="auto",
       tools=functions,
-      temperature=0,
       store=False,
-         )  # 関数の応答を見ることができるモデルから新しい応答を取得する
+         )  # get a new response from the model where it can see the function response
 
 
    print(second_response.output_text)
@@ -447,20 +446,19 @@ messages= [ {"role": "user", "content": "Find me a good course for a beginner st
 
 ## 課題
 
-Azure OpenAI の関数呼び出しの学習を続けるために以下を作成してください：
+Azure OpenAI Function Calling の学習を続けるには、次のことに取り組めます。
 
-- 学習者がより多くのコースを探索できるように追加の関数パラメーター。
+- 学習者がさらに多くのコースを見つけるのに役立つ、関数のパラメーターを追加する。
+- 学習者の母語など、さらに多くの情報を取得する別の関数呼び出しを作成する。
+- 関数呼び出しや API 呼び出しで適切なコースが返されない場合のエラー処理を作成する。
 
-- 学習者の母国語など、より多くの情報を受け取る別の関数呼び出しを作成する
-- 関数呼び出しおよび／またはAPI呼び出しが適切なコースを返さない場合のエラー処理を作成する
+ヒント: [Learn API リファレンス ドキュメント](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) ページで、このデータを利用できる場所と方法を確認してください。
 
-ヒント: このデータがどのようにどこで利用可能かを確認するには、[Learn API reference documentation](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) ページを参照してください。
+## よくできました！学習を続けましょう
 
-## 素晴らしい仕事です！次のステップへ進みましょう
+このレッスンを完了したら、[生成 AI 学習コレクション](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) を確認して、生成 AI の知識をさらに深めましょう！
 
-このレッスンを終えたら、[Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) をチェックして、生成AIの知識をさらに高めましょう！
-
-レッスン12に進み、[AIアプリケーションのUXデザイン](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)について見ていきましょう！
+レッスン 12 に進み、[AI アプリケーションの UX を設計する](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst) 方法を学びましょう！
 
 ---
 

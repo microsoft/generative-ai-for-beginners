@@ -1,207 +1,206 @@
-# Farklı LLM'leri Keşfetmek ve Karşılaştırmak
+# Farklı LLM’leri keşfetme ve karşılaştırma
 
-[![Farklı LLM'leri Keşfetmek ve Karşılaştırmak](../../../translated_images/tr/02-lesson-banner.ef94c84979f97f60.webp)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
+[![Farklı LLM’leri keşfetme ve karşılaştırma](../../../translated_images/tr/02-lesson-banner.ef94c84979f97f60.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
 
-> _Bu dersin videosunu izlemek için yukarıdaki resme tıklayın_
+> _Bu dersin videosunu izlemek için yukarıdaki görsele tıklayın_
 
-Önceki derste, Yaratıcı AI'nın teknoloji ortamını nasıl değiştirdiğini, Büyük Dil Modellerinin (LLM'ler) nasıl çalıştığını ve bir işletme - örneğin start-up'ımızın - bunları kullanım durumlarına nasıl uygulayabileceğini ve büyüyebileceğini gördük! Bu bölümde, farklı türde büyük dil modellerini karşılaştırıp kıyaslayarak avantajlarını ve dezavantajlarını anlamaya çalışacağız.
+Önceki derste, Üretken Yapay Zekânın teknoloji dünyasını nasıl değiştirdiğini, Büyük Dil Modellerinin (LLM’ler) nasıl çalıştığını ve girişimimiz gibi bir işletmenin bunları kendi kullanım senaryolarına nasıl uygulayıp büyüyebileceğini gördük! Bu bölümde, artılarını ve eksilerini anlamak için farklı büyük dil modeli (LLM) türlerini karşılaştırıp değerlendireceğiz.
 
-Start-up'ımızın yolculuğundaki sonraki adım, mevcut LLM ortamını keşfetmek ve hangilerinin kullanım durumumuz için uygun olduğunu anlamaktır.
+Girişimimizin yolculuğundaki bir sonraki adım, mevcut LLM dünyasını keşfetmek ve kullanım senaryomuz için hangilerinin uygun olduğunu anlamaktır.
 
 ## Giriş
 
-Bu ders şunları kapsayacaktır:
+Bu derste ele alınacak konular:
 
-- Mevcut ortamda farklı LLM türleri.
-- Azure'da kullanım durumunuz için farklı modelleri test etmek, yinelemek ve karşılaştırmak.
-- Bir LLM'in nasıl dağıtılacağı.
+- Mevcut LLM dünyasındaki farklı türler.
+- Azure’da kullanım senaryonuz için farklı modelleri test etme, yineleme ve karşılaştırma.
+- Bir LLM’nin nasıl dağıtılacağı.
 
 ## Öğrenme Hedefleri
 
 Bu dersi tamamladıktan sonra şunları yapabileceksiniz:
 
-- Kullanım durumunuz için doğru modeli seçmek.
-- Modelinizi nasıl test edeceğinizi, yineleyeceğinizi ve performansını nasıl artıracağınızı anlamak.
+- Kullanım senaryonuz için doğru modeli seçmek.
+- Modelinizin performansını nasıl test edeceğinizi, yineleyeceğinizi ve iyileştireceğinizi anlamak.
 - İşletmelerin modelleri nasıl dağıttığını bilmek.
 
-## Farklı LLM türlerini anlamak
+## Farklı LLM türlerini anlama
 
-LLM'ler, mimarileri, eğitim verileri ve kullanım durumlarına göre çoklu kategorilere ayrılabilir. Bu farklılıkları anlamak, start-up'ımızın senaryo için doğru modeli seçmesine ve performansı test edip, yineleyip geliştirmesine yardımcı olacaktır.
+LLM’ler mimarilerine, eğitim verilerine ve kullanım senaryolarına göre farklı şekillerde sınıflandırılabilir. Bu farklılıkları anlamak, girişimimizin senaryoya uygun modeli seçmesine ve performansı nasıl test edip yineleyeceğini ve iyileştireceğini anlamasına yardımcı olur.
 
-Çok sayıda farklı LLM modeli vardır; model seçiminiz, onları ne için kullanmayı amaçladığınıza, verilerinize, ödemeye ne kadar hazır olduğunuza ve diğer unsurlara bağlıdır.
+Pek çok farklı LLM modeli türü vardır; model seçiminiz onları ne amaçla kullanacağınıza, verilerinize, ne kadar ödemeye hazır olduğunuza ve daha fazlasına bağlıdır.
 
-Modelleri metin, ses, video, resim üretimi vb. amaçlar için kullanmayı planlıyorsanız, farklı tür modelleri tercih edebilirsiniz.
+Modelleri metin, ses, video, görüntü üretimi ve benzeri amaçlarla kullanmayı hedeflemenize bağlı olarak farklı bir model türü seçebilirsiniz.
 
-- **Ses ve konuşma tanıma**. Whisper tarzı modeller hala genel amaçlı konuşma tanıma modelleri olarak faydalıdır; ancak üretim seçenekleri artık `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` ve diarizasyon varyantları gibi daha yeni ses-ten metin modellerini de içerir. Senaryonuz için dil kapsamını, diarizasyonu, gerçek zamanlı desteği, gecikmeyi ve maliyeti değerlendirin. Daha fazla bilgi için [OpenAI ses-ten metin dokümantasyonu](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst) sayfasını inceleyin.
+- **Ses ve konuşma tanıma**. Whisper tarzı modeller, genel amaçlı konuşma tanıma modelleri olarak kullanışlılığını koruyor; ancak üretim ortamlarına yönelik seçenekler arasında artık `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` gibi daha yeni konuşmayı metne dönüştürme modelleri ve konuşmacı ayrıştırma çeşitleri de bulunuyor. Senaryonuz için dil kapsamını, konuşmacı ayrıştırmayı, gerçek zamanlı desteği, gecikmeyi ve maliyeti değerlendirin. Daha fazla bilgiyi [OpenAI konuşmayı metne dönüştürme belgelerinde](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst) bulabilirsiniz.
 
-- **Görüntü üretimi**. DALL-E ve Midjourney iyi bilinen görüntü üretim seçenekleridir, ancak mevcut OpenAI görüntü API'leri `gpt-image-2` gibi GPT Görüntü modellerine odaklanırken, Stable Diffusion, Imagen, Flux ve diğer model aileleri de yaygın olarak tercih edilir. İsteklere uygunluk, düzenleme desteği, stil kontrolü, güvenlik gereksinimleri ve lisanslama karşılaştırması yapın. Daha fazla bilgi için [OpenAI görüntü üretim kılavuzu](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) ve bu müfredatın 9. Bölümüne bakınız.
+- **Görüntü üretimi**. DALL-E ve Midjourney, bilinen görüntü üretimi seçenekleridir; ancak mevcut OpenAI görüntü API’leri, `gpt-image-2` gibi GPT Image modellerini temel alırken Stable Diffusion, Imagen, Flux ve diğer model aileleri de yaygın seçenekler arasındadır. İstemlere bağlılığı, düzenleme desteğini, stil denetimini, güvenlik gereksinimlerini ve lisans koşullarını karşılaştırın. Daha fazla bilgi için [OpenAI görüntü üretimi kılavuzuna](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) ve bu müfredatın 9. bölümüne bakın.
 
-- **Metin üretimi**. Metin modelleri artık sınır modelleri, mantık modelleri, daha küçük düşük gecikmeli modeller ve açık ağırlıklı modelleri kapsar. Güncel örnekler arasında OpenAI GPT-5.x modelleri, Anthropic Claude 4.x modelleri, Google Gemini 3.x modelleri, Meta Llama 4 modelleri ve Mistral modelleri bulunur. Sadece çıkış tarihi veya fiyat ile seçim yapmayın; görev kalitesi, gecikme, bağlam penceresi, araç kullanımı, güvenlik davranışı, bölgesel erişim ve toplam maliyet açısından karşılaştırın. Azure'daki modelleri karşılaştırmak için [Microsoft Foundry model kataloğu](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) iyi bir kaynaktır.
+- **Metin üretimi**. Metin modelleri artık en gelişmiş modelleri, akıl yürütme modellerini, daha düşük gecikmeli küçük modelleri ve açık ağırlıklı modelleri kapsıyor. Güncel örnekler arasında OpenAI GPT-5.x modelleri, Anthropic Claude 4.x modelleri, Google Gemini 3.x modelleri, Meta Llama 4 modelleri ve Mistral modelleri yer alıyor. Yalnızca yayın tarihine veya fiyata göre seçim yapmayın; görev kalitesini, gecikmeyi, bağlam penceresini, araç kullanımını, güvenlik davranışını, bölgesel kullanılabilirliği ve toplam maliyeti karşılaştırın. [Microsoft Foundry model kataloğu](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst), Azure’da kullanılabilen modelleri karşılaştırmak için iyi bir yerdir.
 
-- **Çoklu modalite**. Mevcut birçok model metin dışındaki girdileri işleyebilir. Bazıları resim, ses veya video girişi kabul eder; bazıları araç çağırabilir; ve özel modeller resim, ses veya video üretebilir. Örneğin, mevcut OpenAI modelleri metin ve resim girişini destekler, Gemini modelleri varyanta bağlı olarak metin, kod, resim, ses ve video girişini destekler; Llama 4 Scout ve Maverick ise kendi başına çok modlu açık ağırlıklı modellerdir. Bir iş akışı oluşturmadan önce her model kartındaki desteklenen giriş ve çıkış modalitelerini mutlaka kontrol edin.
+- **Çoklu kip**. Günümüzdeki pek çok model metnin ötesindeki verileri de işleyebilir. Bazıları görüntü, ses veya video girdilerini kabul eder; bazıları araçları çağırabilir; özel modeller ise görüntü, ses veya video üretebilir. Örneğin mevcut OpenAI modelleri metin ve görüntü girdilerini destekler; Gemini modelleri çeşidine bağlı olarak metin, kod, görüntü, ses ve video girdilerini destekleyebilir; Llama 4 Scout ve Maverick ise doğal olarak çok kipli, açık ağırlıklı modellerdir. Bir iş akışını belirli bir model etrafında oluşturmadan önce desteklenen girdi ve çıktı kipleri için her zaman model kartını kontrol edin.
 
-Bir model seçmek size bazı temel yetenekler sağlar, ancak bu her zaman yeterli olmayabilir. Çoğunlukla şirketinize özgü veriler vardır ve bu verileri LLM'e bir şekilde anlatmanız gerekir. Bu konuda farklı yaklaşımlar vardır; bununla ilgili detaylar sonraki bölümlerde.
+Bir model seçtiğinizde bazı temel özelliklere sahip olursunuz, ancak bunlar yeterli olmayabilir. Çoğu zaman, LLM’ye bir şekilde aktarmanız gereken şirkete özgü verileriniz vardır. Bunun için birkaç farklı yaklaşım bulunuyor; ayrıntılarına sonraki bölümlerde değineceğiz.
 
-### Temel Modeller (Foundation Models) ve LLM'ler Arasındaki Fark
+### Temel Modeller ve LLM’ler
 
-Temel Model terimi, [Stanford araştırmacıları tarafından ortaya atılmıştır](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) ve bazı kriterleri karşılayan bir AI modeli olarak tanımlanır:
+Temel Model terimi [Stanford araştırmacıları tarafından ortaya atılmış](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) ve aşağıdaki ölçütlerden bazılarını karşılayan bir yapay zekâ modeli olarak tanımlanmıştır:
 
-- **Gözetimsiz öğrenme veya kendi kendine gözetimli öğrenme kullanılarak eğitilirler**, yani etiketlenmemiş çok modlu verilerle eğitim alırlar ve eğitimleri için insan tarafından notlandırma veya etiketleme gerekmez.
-- **Çok büyük modellerdir**, çok derin sinir ağlarına dayanırlar ve milyarlarca parametre üzerinde eğitilirler.
-- **Normalde diğer modeller için ‘temel’ olarak hizmet etmesi amaçlanmıştır**, yani üzerine inşa edilecek diğer modellerin başlangıç noktası olarak kullanılabilirler, ince ayar (fine-tuning) ile yapılabilir.
+- **Gözetimsiz öğrenme veya öz denetimli öğrenme kullanılarak eğitilirler**; yani etiketsiz çok kipli veriler üzerinde eğitilirler ve eğitim sürecinde insan tarafından veri açıklaması veya etiketlemesi gerektirmezler.
+- **Çok büyük modellerdir**; milyarlarca parametreyle eğitilmiş çok derin sinir ağlarını temel alırlar.
+- **Genellikle diğer modeller için bir ‘temel’ görevi görmeleri amaçlanır**; yani ince ayar yapılarak üzerine başka modellerin kurulabileceği bir başlangıç noktası olarak kullanılabilirler.
 
-![Temel Modeller ve LLM'ler](../../../translated_images/tr/FoundationModel.e4859dbb7a825c94.webp)
+![Temel Modeller ve LLM’ler](../../../translated_images/tr/FoundationModel.e4859dbb7a825c94.webp?WT.mc_id=academic-105485-koreyst)
 
-Görsel kaynak: [Essential Guide to Foundation Models and Large Language Models | by Babar M Bhatti | Medium
+Görsel kaynağı: [Essential Guide to Foundation Models and Large Language Models | by Babar M Bhatti | Medium
 ](https://thebabar.medium.com/essential-guide-to-foundation-models-and-large-language-models-27dab58f7404)
 
-Bu farkı daha iyi açıklamak için tarihsel bir örnek olarak ChatGPT'yi ele alalım. ChatGPT'nin erken sürümleri, temel model olarak GPT-3.5'i kullandı. OpenAI, sohbete özel veriler ve hizalama teknikleri kullanarak sohbet robotları gibi senaryolarda daha iyi performans gösteren ayarlanmış bir sürüm oluşturdu. Günümüzün AI hizmetleri sıklıkla birkaç model varyantı arasında yönlendirme yapar, dolayısıyla servis adı ile altyapıdaki model adı her zaman aynı olmayabilir.
+Bu ayrımı daha da netleştirmek için ChatGPT’yi tarihsel bir örnek olarak ele alalım. ChatGPT’nin ilk sürümlerinde temel model olarak GPT-3.5 kullanılmıştır. OpenAI daha sonra sohbet robotları gibi konuşma senaryolarında daha iyi performans gösteren, ayarlanmış bir sürüm oluşturmak için sohbete özgü veriler ve hizalama teknikleri kullanmıştır. Modern yapay zekâ hizmetleri genellikle çeşitli model sürümleri arasında yönlendirme yapar; bu nedenle hizmetin adıyla altta yatan modelin adı her zaman aynı şey değildir.
 
-![Temel Model](../../../translated_images/tr/Multimodal.2c389c6439e0fc51.webp)
+![Temel Model](../../../translated_images/tr/Multimodal.2c389c6439e0fc51.webp?WT.mc_id=academic-105485-koreyst)
 
-Görsel kaynak: [2108.07258.pdf (arxiv.org)](https://arxiv.org/pdf/2108.07258.pdf?WT.mc_id=academic-105485-koreyst)
+Görsel kaynağı: [2108.07258.pdf (arxiv.org)](https://arxiv.org/pdf/2108.07258.pdf?WT.mc_id=academic-105485-koreyst)
 
-### Açık-Ağırlıklı / Açık Kaynak versus Tescilli Modeller
+### Açık Ağırlıklı/Açık Kaynaklı ve Tescilli Modeller
 
-LLM'leri sınıflandırmanın bir diğer yolu, açık ağırlıklı, açık kaynaklı veya tescilli olup olmadıklarıdır.
+LLM’leri sınıflandırmanın bir başka yolu, açık ağırlıklı, açık kaynaklı veya tescilli olup olmadıklarına bakmaktır.
 
-Açık kaynak ve açık ağırlıklı modeller, model varlıklarını inceleme, indirme veya özelleştirme için erişime açar, ancak lisansları farklıdır. Bazıları tamamen açık kaynaklıdır; bazıları ise kullanım kısıtlamaları olan açık ağırlıklı modellerdir. Bir işletmenin dağıtım, veri yerelliği, maliyet veya özelleştirme üzerinde daha fazla kontrol sahibi olması gerektiğinde yararlı olabilirler. Yine de ekipler, üretimde kullanmadan önce lisans koşullarını, sunucu maliyetlerini, bakım, güvenlik güncellemelerini ve değerlendirme kalitesini gözden geçirmelidir. Örnekler arasında [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), bazı [Mistral modelleri](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst), ve [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst) üzerinde barındırılan birçok model yer almaktadır.
+Açık kaynaklı ve açık ağırlıklı modeller, model dosyalarını inceleme, indirme veya özelleştirme amacıyla sunar; ancak lisansları farklılık gösterir. Bazıları tamamen açık kaynaklıyken bazıları kullanım kısıtlamaları olan açık ağırlıklı modellerdir. Bir işletmenin dağıtım, veri yerelliği, maliyet veya özelleştirme üzerinde daha fazla denetime ihtiyaç duyduğu durumlarda faydalı olabilirler. Bununla birlikte, ekiplerin bunları üretim ortamında kullanmadan önce lisans koşullarını, hizmet sunma maliyetlerini, bakımı, güvenlik güncellemelerini ve değerlendirme kalitesini gözden geçirmesi gerekir. Örnekler arasında [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), bazı [Mistral modelleri](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst) ve [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst) üzerinde barındırılan pek çok model bulunur.
 
-Tescilli modeller bir sağlayıcıya ait ve onun tarafından barındırılır. Bu modeller genellikle yönetilen üretim kullanımı için optimize edilir ve güçlü destek, güvenlik sistemleri, araç entegrasyonu ve ölçek sunabilir. Ancak müşteriler genellikle model ağırlıklarını inceleyemez veya değiştiremez ve gizlilik, saklama, uyumluluk ve kabul edilebilir kullanım için sağlayıcı şartlarını kontrol etmeleri gerekir. Örnekler arasında [OpenAI modelleri](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst) ve [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst) bulunmaktadır.
+Tescilli modeller bir sağlayıcıya aittir ve o sağlayıcı tarafından barındırılır. Bu modeller genellikle yönetilen üretim kullanımı için optimize edilmiştir; güçlü destek, güvenlik sistemleri, araç entegrasyonu ve ölçek sunabilirler. Ancak müşteriler genellikle model ağırlıklarını inceleyemez veya değiştiremez ve gizlilik, veri saklama, uyumluluk ve kabul edilebilir kullanım konularında sağlayıcının koşullarını incelemelidir. Örnekler arasında [OpenAI modelleri](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst) ve [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst) bulunur.
 
-### Embedding, Görüntü Üretimi ve Metin ile Kod Üretimi
+### Gömme ve Görüntü Üretimi ile Metin ve Kod Üretimi
 
-LLM'ler ayrıca ürettikleri çıktıya göre de sınıflandırılabilir.
+LLM’ler, ürettikleri çıktıya göre de sınıflandırılabilir.
 
-Embedding (gömme) modelleri, metni sayısal bir biçime dönüştürebilen modellerdir; bu, giriş metninin sayısal temsilidir. Embedding'ler, makinelerin kelimeler veya cümleler arasındaki ilişkileri anlamasını kolaylaştırır ve sınıflandırma modelleri veya sayısal verilerde daha yüksek performans sağlayan kümeleme modelleri gibi diğer modellerin girdisi olarak kullanılabilir. Embedding modelleri genellikle transfer öğrenme için kullanılır; bol veri bulunan bir vekil görev için model oluşturulur, ardından model ağırlıkları (embedding'ler) diğer alt görevlerde yeniden kullanılır. Bu kategoriye örnek olarak [OpenAI embedding'leri](https://platform.openai.com/docs/models/embeddings?WT.mc_id=academic-105485-koreyst) verilebilir.
+Gömme modelleri, metni gömme adı verilen sayısal bir biçime dönüştürebilen modeller bütünüdür; bu, girdi metninin sayısal bir gösterimidir. Gömme temsilleri, makinelerin kelimeler veya cümleler arasındaki ilişkileri anlamasını kolaylaştırır ve sınıflandırma modelleri ya da sayısal verilerde daha iyi performans gösteren kümeleme modelleri gibi diğer modeller tarafından girdi olarak kullanılabilir. Gömme modelleri genellikle, bol miktarda verinin bulunduğu bir yardımcı görev için model oluşturulan ve model ağırlıklarının (gömmelerin) daha sonra başka alt görevlerde yeniden kullanıldığı aktarım öğrenimi için kullanılır. Bu kategorinin bir örneği [OpenAI gömmeleridir](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
 
-![Embedding](../../../translated_images/tr/Embedding.c3708fe988ccf760.webp)
+![Gömme](../../../translated_images/tr/Embedding.c3708fe988ccf760.webp?WT.mc_id=academic-105485-koreyst)
 
-Görüntü üretim modelleri, resim üreten modellerdir. Bu modeller sıklıkla resim düzenleme, sentezleme ve dönüştürme için kullanılır. Görüntü üretim modelleri genellikle [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst) gibi büyük resim veri kümeleri üzerinde eğitilir ve yeni resimler oluşturmak veya var olanları inpainting, süper çözünürlük ve renklendirme teknikleriyle düzenlemek için kullanılabilir. Örnekler arasında [GPT Görüntü modelleri](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusion modelleri](https://github.com/Stability-AI/StableDiffusion?WT.mc_id=academic-105485-koreyst) ve Imagen modelleri vardır.
+Görüntü üretimi modelleri, görüntü üreten modellerdir. Bu modeller genellikle görüntü düzenleme, görüntü sentezi ve görüntü dönüştürme için kullanılır. Görüntü üretimi modelleri çoğunlukla [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst) gibi büyük görüntü veri kümeleri üzerinde eğitilir ve yeni görüntüler oluşturmak ya da mevcut görüntüleri iç boyama, süper çözünürlük ve renklendirme teknikleriyle düzenlemek için kullanılabilir. Örnekler arasında [GPT Image modelleri](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusion modelleri](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst) ve Imagen modelleri bulunur.
 
-![Görüntü üretimi](../../../translated_images/tr/Image.349c080266a763fd.webp)
+![Görüntü üretimi](../../../translated_images/tr/Image.349c080266a763fd.webp?WT.mc_id=academic-105485-koreyst)
 
-Metin ve kod üretim modelleri, metin veya kod üreten modellerdir. Bu modeller sıklıkla metin özetleme, çeviri ve soru yanıtlama için kullanılır. Metin üretim modelleri genellikle [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst) gibi büyük metin veri kümeleri üzerinde eğitilir ve yeni metin oluşturmak veya soruları yanıtlamak için kullanılabilir. Kod üretim modelleri, örneğin [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst), genellikle GitHub gibi büyük kod veri kümeleri üzerinde eğitilir ve yeni kod üretmek veya mevcut koddaki hataları düzeltmek için kullanılır.
+Metin ve kod üretimi modelleri, metin veya kod üreten modellerdir. Bu modeller genellikle metin özetleme, çeviri ve soru yanıtlama için kullanılır. Metin üretimi modelleri çoğunlukla [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst) gibi büyük metin veri kümeleri üzerinde eğitilir ve yeni metinler oluşturmak ya da soruları yanıtlamak için kullanılabilir. [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst) gibi kod üretimi modelleri ise genellikle GitHub gibi büyük kod veri kümeleri üzerinde eğitilir ve yeni kod oluşturmak veya mevcut koddaki hataları düzeltmek için kullanılabilir.
 
-![Metin ve kod üretimi](../../../translated_images/tr/Text.a8c0cf139e5cc2a0.webp)
+![Metin ve kod üretimi](../../../translated_images/tr/Text.a8c0cf139e5cc2a0.webp?WT.mc_id=academic-105485-koreyst)
 
-### Encoder-Decoder ve Sadece Decoder Modeller
+### Kodlayıcı-Kod Çözücü ve Yalnızca Kod Çözücü
 
-LLM mimarilerinin farklı türlerinden bahsetmek için bir benzetme kullanalım.
+LLM’lerin farklı mimari türlerinden bahsetmek için bir benzetme kullanalım.
 
-Yöneticiniz size öğrenciler için bir quiz hazırlama görevi verdiğini hayal edin. İki iş arkadaşınız var; biri içeriğin oluşturulmasından, diğeri ise incelemesinden sorumlu.
+Müdürünüzün öğrencilere yönelik bir sınav hazırlama görevi verdiğini düşünün. İki iş arkadaşınız var; biri içeriği oluştururken diğeri içeriği gözden geçirmekten sorumlu.
 
-İçerik oluşturucu, sadece decoder modeli gibidir: konuyu görür, zaten yazdıklarınıza bakar ve ardından bu bağlamı kullanarak içeriği üretmeye devam eder. İlgi çekici ve bilgilendirici içerik yazmakta çok iyidirler, ancak sadece sınıflandırma, alma veya bilgi kodlama gibi görevler için her zaman en iyi seçim olmayabilirler. Decoder-only model ailelerine örnek olarak GPT ve Llama modelleri verilebilir.
+İçerik oluşturucu, yalnızca kod çözücü kullanan bir model gibidir: konuya bakabilir, şimdiye kadar yazdıklarınızı görebilir ve ardından bu bağlamı temel alarak içerik üretmeye devam edebilir. İlgi çekici ve bilgilendirici içerik yazmakta çok iyidirler; ancak görev yalnızca bilgileri sınıflandırmak, almak veya kodlamak olduğunda her zaman en iyi seçenek olmayabilirler. Yalnızca kod çözücü kullanan model ailelerine GPT ve Llama modelleri örnek verilebilir.
 
-İnceleyen kişi ise yalnızca encoder modeli gibidir; yazılan dersi ve cevapları inceler, aralarındaki ilişkileri fark eder ve bağlamı anlar, ancak içerik üretmekte iyi değildir. Encoder-only model örneği olarak BERT verilebilir.
+Değerlendirici ise yalnızca kodlayıcı kullanan bir model gibidir; yazılan dersi ve yanıtları inceler, aralarındaki ilişkileri fark eder ve bağlamı anlar, ancak içerik üretmekte iyi değildir. Yalnızca kodlayıcı kullanan bir model örneği BERT’tir.
 
-Quiz'i hem oluşturup hem inceleyebilen birisi olduğunu hayal edin, bu Encoder-Decoder modeline benzer. Örnekler arasında BART ve T5 bulunur.
+Hem sınavı oluşturup hem de değerlendirebilecek birini de bulabildiğimizi düşünün; bu, Kodlayıcı-Kod Çözücü modelidir. BART ve T5 bu modellere örnektir.
 
-### Servis ve Model Arasındaki Fark
+### Hizmet ve Model
 
-Şimdi, servis ile model arasındaki farkı konuşalım. Servis, bir Bulut Servis Sağlayıcısı tarafından sunulan bir üründür ve genellikle modeller, veriler ve diğer bileşenlerin birleşimidir. Model ise bir servisin temel bileşenidir ve genellikle bir temel model, örneğin bir LLM'dir.
+Şimdi bir hizmet ile model arasındaki farktan bahsedelim. Hizmet, bir Bulut Hizmet Sağlayıcısı tarafından sunulan ve genellikle modellerin, verilerin ve diğer bileşenlerin birleşiminden oluşan bir üründür. Model, hizmetin temel bileşenidir ve çoğunlukla LLM gibi bir temel modeldir.
 
-Servisler genellikle üretim kullanımı için optimize edilmiştir ve modellerden daha kolay kullanılır, genellikle grafiksel kullanıcı arayüzü sunarlar. Ancak servisler her zaman ücretsiz olmayabilir, kullanmak için abonelik veya ödeme gerekebilir; bunun karşılığında servis sahibi ekipman ve kaynakları sağlar, giderleri optimize eder ve ölçeklemeyi kolaylaştırır. Örnek olarak, kullanıcının kullandığı kadar ücret ödediği pay-as-you-go fiyatlandırma planı sunan [Azure OpenAI Servisi](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst) verilebilir. Azure OpenAI Servisi ayrıca, kurumsal düzeyde güvenlik ve modellerin yeteneklerinin üzerine sorumlu AI çerçevesi sunar.
+Hizmetler genellikle üretim ortamında kullanım için optimize edilmiştir ve grafik kullanıcı arayüzü sayesinde modellerden daha kolay kullanılabilir. Ancak hizmetler her zaman ücretsiz değildir; hizmet sahibinin ekipman ve kaynaklarından yararlanmak, giderleri optimize etmek ve kolayca ölçeklendirmek karşılığında kullanmak için abonelik veya ödeme gerekebilir. Bir hizmet örneği, kullandıkça öde fiyatlandırma planı sunan [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst)’tir; bu, kullanıcıların hizmeti ne kadar kullandıklarına göre orantılı ücretlendirildiği anlamına gelir. Azure OpenAI Service ayrıca modellerin yeteneklerine ek olarak kurumsal düzeyde güvenlik ve sorumlu yapay zekâ çerçevesi sunar.
 
-Modeller, sinir ağı varlıklarıdır: parametreler, ağırlıklar, mimari, tokenizer ve destekleyici yapılandırma. Bir modeli yerel veya özel bir ortamda çalıştırmak uygun donanım, sunucu altyapısı, izleme ve uyumlu açık kaynak/açık ağırlık lisansı veya ticari lisans gerektirir. Llama 4 veya Mistral gibi açık ağırlıklı modeller kendi kendine barındırılabilir, ancak yine de hesaplama gücü ve operasyonel uzmanlık gerekir.
+Modeller; parametreler, ağırlıklar, mimari, belirteçleyici ve destekleyici yapılandırmalardan oluşan sinir ağı dosyalarıdır. Bir modeli yerel olarak veya özel bir ortamda çalıştırmak için uygun donanım, hizmet sunma altyapısı, izleme ve uyumlu bir açık kaynak/açık ağırlık lisansı ya da ticari lisans gerekir. Llama 4 veya Mistral modelleri gibi açık ağırlıklı modeller kendi sunucunuzda barındırılabilir; ancak yine de işlem gücü ve operasyonel uzmanlık gerektirir.
 
-## Performansı anlamak için Azure'da farklı modellerle nasıl test edilir ve yineleme yapılır
+## Azure’da performansı anlamak için farklı modeller nasıl test edilir ve yineleme yapılır?
 
+Ekibimiz mevcut LLM dünyasını keşfedip senaryoları için bazı iyi adayları belirledikten sonra sıradaki adım, bu modelleri kendi verileri ve iş yükleri üzerinde test etmektir. Bu, deneyler ve ölçümlerle yürütülen yinelemeli bir süreçtir.
+Önceki paragraflarda bahsettiğimiz modellerin çoğu (OpenAI modelleri, Llama 4 ve Mistral gibi açık ağırlıklı modeller ve Hugging Face modelleri) [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst) içinde kullanılabilir.
 
-Ekibimiz mevcut LLM manzarasını keşfedip senaryoları için bazı iyi adayları belirledikten sonra, bir sonraki adım onları kendi verileri ve iş yükleri üzerinde test etmektir. Bu, deneyler ve ölçümler yoluyla yapılan yinelemeli bir süreçtir.
-Önceki paragraflarda bahsettiğimiz modellerin çoğu (OpenAI modelleri, Llama 4 ve Mistral gibi açık ağırlıklı modeller ve Hugging Face modelleri) [Microsoft Foundry Modelleri](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst) içinde mevcuttur.
+Eskiden Azure AI Studio/Azure AI Foundry olarak bilinen [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), yapay zekâ uygulamaları ve aracıları oluşturmak için birleşik bir Azure platformudur. Geliştiricilerin deneme ve değerlendirmeden dağıtıma, izlemeye ve yönetişime kadar yaşam döngüsünü yönetmesine yardımcı olur. Microsoft Foundry’deki model kataloğu, kullanıcıların şunları yapmasına olanak tanır:
 
-[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), eski adıyla Azure AI Studio/Azure AI Foundry, yapay zeka uygulamaları ve ajanları oluşturmak için birleşik bir Azure platformudur. Geliştiricilerin deneyden değerlendirmeye, dağıtıma, izlemeye ve yönetime kadar yaşam döngüsünü yönetmelerine yardımcı olur. Microsoft Foundry'deki model kataloğu kullanıcıya:
+- Azure tarafından satılan modellerin yanı sıra iş ortaklarının ve topluluk sağlayıcılarının modellerini de içeren katalogdan ilgilendikleri temel modeli bulmak. Kullanıcılar göreve, sağlayıcıya, lisansa, dağıtım seçeneğine veya ada göre filtre uygulayabilir.
 
-- Azure tarafından satılan modellerin yanı sıra ortaklar ve topluluk sağlayıcılarından gelen modeller dahil, katalogda ilgilenilen temel modeli bulma imkanı sağlar. Kullanıcılar göreve, sağlayıcıya, lisansa, dağıtım seçeneğine veya adı göre filtreleyebilir.
+![Model kataloğu](../../../translated_images/tr/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model catalog](../../../translated_images/tr/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp)
+- Amaçlanan kullanımın ve eğitim verilerinin ayrıntılı açıklaması, kod örnekleri ve kurum içi değerlendirme kitaplığındaki değerlendirme sonuçları dahil olmak üzere model kartını incelemek.
 
-- Model kartını inceleyebilir; amaçlanan kullanım ve eğitim verileri hakkında detaylı açıklama, kod örnekleri ve dahili değerlendirme kütüphanesindeki sonuçlar dahil.
+![Model kartı](../../../translated_images/tr/ModelCard.598051692c6e400d.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model card](../../../translated_images/tr/ModelCard.598051692c6e400d.webp)
+- İş senaryosuna hangisinin uygun olduğunu değerlendirmek için [Model Benchmarks](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst) bölmesi aracılığıyla sektörde kullanılabilen modeller ve veri kümeleri arasındaki kıyaslama sonuçlarını karşılaştırmak.
 
-- [Model Benchmarks](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst) paneli aracılığıyla sektörde mevcut modeller ve veri setleri arasında karşılaştırma yaparak iş senaryosuna hangisinin en uygun olduğuna karar verebilir.
+![Model kıyaslamaları](../../../translated_images/tr/ModelBenchmarks.254cb20fbd06c03a.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model benchmarks](../../../translated_images/tr/ModelBenchmarks.254cb20fbd06c03a.webp)
+- Microsoft Foundry’nin deneme ve izleme özelliklerinden yararlanarak, belirli bir iş yükünde model performansını iyileştirmek için desteklenen modellerde özel eğitim verileriyle ince ayar yapmak.
 
-- Microsoft Foundry'nin deney ve takip yeteneklerini kullanarak belirli bir iş yükünde model performansını artırmak için desteklenen modelleri özel eğitim verileri ile ince ayar yapabilir.
+![Modelde ince ayar](../../../translated_images/tr/FineTuning.aac48f07142e36fd.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model fine-tuning](../../../translated_images/tr/FineTuning.aac48f07142e36fd.webp)
+- Uygulamaların modeli kullanabilmesi için yönetilen işlem kaynakları veya sunucusuz dağıtım seçenekleriyle özgün önceden eğitilmiş modeli ya da ince ayar yapılmış sürümünü uzak, gerçek zamanlı bir çıkarım uç noktasına dağıtmak.
 
-- Orijinal önceden eğitilmiş modeli veya ince ayarlı sürümü, yönetilen hesaplama veya sunucusuz dağıtım seçeneklerini kullanarak uygulamaların tüketebilmesi için uzak gerçek zamanlı çıkarım uç noktasına dağıtabilir.
-
-![Model deployment](../../../translated_images/tr/ModelDeploy.890da48cbd0bccdb.webp)
+![Model dağıtımı](../../../translated_images/tr/ModelDeploy.890da48cbd0bccdb.webp?WT.mc_id=academic-105485-koreyst)
 
 > [!NOTE]
-> Katalogdaki tüm modeller şu anda ince ayar ve/veya kullandıkça öde dağıtım için mevcut değildir. Model yetenekleri ve sınırlamaları hakkında ayrıntılar için model kartını kontrol edin.
+> Katalogdaki tüm modeller şu anda ince ayar ve/veya kullandıkça öde dağıtımı için kullanılamayabilir. Modelin yetenekleri ve sınırlamalarıyla ilgili ayrıntılar için model kartını kontrol edin.
 
 ## LLM sonuçlarını iyileştirme
 
-Startup ekibimizle farklı LLM türlerini ve farklı modelleri karşılaştırmamıza, test verileri üzerinde değerlendirme yapmamıza, performansı artırmamıza ve çıkarım uç noktalarına dağıtmamıza olanak tanıyan bulut platformu Microsoft Foundry'i keşfettik.
+Girişim ekibimizle farklı LLM türlerini ve farklı modelleri karşılaştırmamızı, bunları test verileriyle değerlendirmemizi, performansı iyileştirmemizi ve çıkarım uç noktalarında dağıtmamızı sağlayan bir bulut platformunu (Microsoft Foundry) inceledik.
 
-Ancak bir modeli önceden eğitilmiş bir modeli kullanmak yerine ne zaman ince ayar yapmayı düşünmeliler? Belirli iş yüklerinde model performansını artırmak için başka yaklaşımlar var mı?
+Peki önceden eğitilmiş bir model kullanmak yerine ne zaman bir modelde ince ayar yapmayı düşünmeliler? Belirli iş yüklerinde model performansını iyileştirmek için başka yaklaşımlar var mı?
 
-Bir işletmenin LLM'den ihtiyaç duyduğu sonuçları almak için kullanabileceği birkaç yaklaşım vardır. LLM'yi üretimde dağıtırken farklı eğitim seviyelerine sahip farklı tür modelleri seçebilirsiniz, bunlar farklı karmaşıklık, maliyet ve kalite düzeylerine sahiptir. İşte bazı farklı yaklaşımlar:
+Bir işletmenin LLM'den ihtiyaç duyduğu sonuçları elde etmek için kullanabileceği çeşitli yaklaşımlar vardır. Bir LLM'yi üretimde dağıtırken farklı eğitim düzeylerine sahip farklı model türlerini, karmaşıklık, maliyet ve kalite düzeyleri değişecek şekilde seçebilirsiniz. İşte bazı farklı yaklaşımlar:
 
-- **Bağlam ile istem mühendisliği**. Amaç, yanıtları alabilmek için istem sırasında yeterli bağlam sağlamaktır.
+- **Bağlamla istem mühendisliği**. Buradaki fikir, ihtiyacınız olan yanıtları aldığınızdan emin olmak için isteminize yeterli bağlam eklemektir.
 
-- **Retrieval Augmented Generation, RAG**. Verileriniz örneğin bir veritabanında veya web uç noktasında olabilir; istem sırasında ilgili verilerin veya bir alt kümesinin dahil edilmesini sağlamak için ilgili verileri alıp kullanıcının istemine ekleyebilirsiniz.
+- **Geri Getirimle Zenginleştirilmiş Üretim (RAG)**. Örneğin verileriniz bir veritabanında veya web uç noktasında bulunabilir. Bu verilerin ya da bir alt kümesinin istem sırasında kullanılmasını sağlamak için ilgili verileri alıp kullanıcının istemine ekleyebilirsiniz.
 
-- **İnce ayarlı model**. Burada modeli kendi verilerinizle daha fazla eğitirsiniz, bu da modelin ihtiyaçlarınıza daha kesin ve yanıt verebilir olmasını sağlar ancak maliyetli olabilir.
+- **İnce ayar yapılmış model**. Burada modeli kendi verilerinizle daha fazla eğitirsiniz. Bu, modelin ihtiyaçlarınıza daha uygun ve duyarlı olmasını sağlar ancak maliyetli olabilir.
 
-![LLMs deployment](../../../translated_images/tr/Deploy.18b2d27412ec8c02.webp)
+![LLM dağıtımı](../../../translated_images/tr/Deploy.18b2d27412ec8c02.webp?WT.mc_id=academic-105485-koreyst)
 
-Görsel kaynağı: [Four Ways that Enterprises Deploy LLMs | Fiddler AI Blog](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
+Görsel kaynağı: [İşletmelerin LLM'leri Dağıtmasının Dört Yolu | Fiddler AI Blogu](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
 
-### Bağlam ile İstem Mühendisliği
+### Bağlamla İstem Mühendisliği
 
-Önceden eğitilmiş LLM'ler, kısa bir istem ile bile (tamamlanacak bir cümle veya soru gibi) genelleştirilmiş doğal dil görevlerinde çok iyi çalışır - buna "sıfır atış" öğrenme denir.
+Önceden eğitilmiş LLM'ler, tamamlanması istenen bir cümle veya bir soru gibi kısa bir istemle çağrılsalar bile genelleştirilmiş doğal dil görevlerinde çok iyi sonuç verir; buna “sıfır örnekli” öğrenme denir.
 
-Ancak kullanıcı sorgusunu detaylı bir istek ve örneklerle - Bağlam ile - çerçevelendikçe, cevap daha doğru ve kullanıcının beklentilerine daha yakın olur. İstemde sadece bir örnek varsa buna "tek atış" öğrenme, birden fazla örnek varsa "birkaç atış öğrenme" denir.
-Bağlam ile istem mühendisliği, başlamanın en uygun ve maliyet etkin yaklaşımıdır.
+Ancak kullanıcı, ayrıntılı bir istek ve örneklerle (bağlamla) sorgusunu ne kadar iyi çerçevelerse yanıt da o kadar doğru ve kullanıcının beklentilerine yakın olur. Bu durumda, istem yalnızca bir örnek içeriyorsa “tek örnekli” öğrenmeden, birden fazla örnek içeriyorsa “az örnekli” öğrenmeden söz ederiz.
+Bağlamla istem mühendisliği, başlangıç için en uygun maliyetli yaklaşımdır.
 
-### Retrieval Augmented Generation (RAG)
+### Geri Getirimle Zenginleştirilmiş Üretim (RAG)
 
-LLM'lerin sınırlaması, yanıt üretmek için sadece eğitim sırasında kullanılan verileri kullanabilmeleridir. Bu, eğitim süreçlerinden sonra gerçekleşen olaylar hakkında bilgi sahibi olmadıkları ve özel olmayan bilgileri (örneğin şirket verileri) erişemedikleri anlamına gelir.
-Bu durum, doküman parçaları olarak dış verilerle istemi destekleyen ve istem uzunluğu sınırlarını dikkate alan RAG ile aşılabilir. Bu, çeşitli önceden tanımlanmış veri kaynaklarından faydalı parçaları alıp istem bağlamına ekleyen Vektör veritabanı araçları (örneğin [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)) ile desteklenir.
+LLM'lerin sınırlaması, yanıt oluşturmak için yalnızca eğitimleri sırasında kullanılan verileri kullanabilmeleridir. Bu, eğitim sürecinden sonra gerçekleşen olaylarla ilgili hiçbir şey bilmedikleri ve herkese açık olmayan bilgilere (şirket verileri gibi) erişemedikleri anlamına gelir.
+Bu durum, istem uzunluğu sınırlarını göz önünde bulundurarak istemi belge parçaları biçimindeki harici verilerle zenginleştiren bir teknik olan RAG ile aşılabilir. Bu yöntem, çeşitli önceden tanımlanmış veri kaynaklarından yararlı parçaları alıp istemin bağlamına ekleyen Vektör veritabanı araçları (örneğin [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)) tarafından desteklenir.
 
-Bu teknik, bir işletmenin yeterli verisi, zamanı veya kaynağı yoksa ancak belirli bir iş yükünde performansı artırmak ve halüsinasyonlu, güncel olmayan veya desteklenmeyen cevap risklerini azaltmak istediğinde çok faydalıdır.
+Bu teknik, bir işletmenin LLM'de ince ayar yapmak için yeterli verisi, zamanı veya kaynağı olmadığında; ancak belirli bir iş yükündeki performansı iyileştirmek ve halüsinasyon içeren, güncelliğini yitirmiş ya da desteklenmeyen yanıtların riskini azaltmak istediğinde çok yararlıdır.
 
-### İnce ayarlı model
+### İnce ayar yapılmış model
 
-İnce ayar, transfer öğrenimini kullanarak modeli bir altında görev için 'uyarlamak' veya belirli bir problemi çözmek için kullanılan bir süreçtir. Birkaç atış öğrenme ve RAG'den farklı olarak, güncellenmiş ağırlıklar ve sapmalarla yeni bir model ortaya çıkarır. Bu, istem ve ona karşılık gelen çıktıdan oluşan eğitim örnekleri gerektirir.
-Bu tercih edilen yaklaşım olur:
+İnce ayar, modeli sonraki bir göreve ‘uyarlamak’ veya belirli bir sorunu çözmek için aktarım öğrenmesinden yararlanan bir süreçtir. Az örnekli öğrenme ve RAG'den farklı olarak, güncellenmiş ağırlık ve yanlılıklarla yeni bir model oluşturulmasını sağlar. Tek bir girdi (istem) ve buna karşılık gelen çıktısından (tamamlama) oluşan bir eğitim örnekleri kümesi gerektirir.
+Bu yaklaşım şu durumlarda tercih edilir:
 
-- **Daha küçük görev-özel modeller kullanmak:** İşletme, büyük bir sınır modeli yerine dar bir görev için daha küçük bir modeli ince ayarlamak isteyebilir; bu, daha maliyet etkin ve hızlı bir çözümdür.
+- **Daha küçük, göreve özel modeller kullanma**. Bir işletme, daha büyük bir öncü modele tekrar tekrar istem göndermek yerine dar kapsamlı bir görev için daha küçük bir modelde ince ayar yapmak isteyebilir; böylece daha uygun maliyetli ve hızlı bir çözüm elde edilir.
 
-- **Gecikme süresini dikkate almak:** Gecikme süresi belirli bir kullanım durumu için önemlidir, dolayısıyla çok uzun istemler kullanılamaz veya öğrenilmesi gereken örnek sayısı istem uzunluğu sınırı ile uyumlu değildir.
+- **Gecikmeyi göz önünde bulundurma**. Belirli bir kullanım senaryosu için gecikme önemlidir; bu nedenle çok uzun istemler kullanmak mümkün değildir veya modelin öğrenmesi gereken örnek sayısı istem uzunluğu sınırına sığmaz.
 
-- **Kararlı davranışa uyum sağlamak:** İşletmenin çok sayıda yüksek kaliteli örneği vardır ve modelin tutarlı şekilde bir görev kalıbını, çıktı formatını, tonu veya alan-özel stilini takip etmesini ister. Eğer ana sorun taze gerçekler veya sık değişen özel bilgiler ise, sadece ince ayarlamaya güvenmek yerine RAG kullanın.
+- **Kararlı davranışı uyarlama**. Bir işletmenin çok sayıda yüksek kaliteli örneği vardır ve modelin bir görev düzenini, çıktı biçimini, tonu veya alana özgü üslubu tutarlı biçimde izlemesini ister. Temel sorun sık değişen yeni bilgiler veya özel bilgilerse, yalnızca ince ayara güvenmek yerine RAG kullanın.
 
-### Eğitimli model
+### Eğitilmiş model
 
-Baştan bir LLM eğitmek şüphesiz en zor ve en karmaşık yaklaşımdır; çok büyük veri, yetenekli kaynaklar ve uygun hesaplama gücü gerektirir. Bu seçenek ancak bir işletmenin alan-özel bir kullanım durumu ve çok miktarda alan-odaklı verisi varsa düşünülmelidir.
+Bir LLM'yi sıfırdan eğitmek, benimsenmesi en zor ve en karmaşık yaklaşımdır; muazzam miktarda veri, uzman kaynaklar ve uygun hesaplama gücü gerektirir. Bu seçenek yalnızca işletmenin alana özgü bir kullanım senaryosuna ve alanla ilgili büyük miktarda veriye sahip olduğu durumlarda değerlendirilmelidir.
 
 ## Bilgi kontrolü
 
-LLM tamamlanma sonuçlarını iyileştirmek için iyi bir yaklaşım ne olabilir?
+LLM tamamlama sonuçlarını iyileştirmek için hangi yaklaşım iyi olabilir?
 
-1. Bağlam ile istem mühendisliği
+1. Bağlamla istem mühendisliği
 1. RAG
-1. İnce ayarlı model
+1. İnce ayar yapılmış model
 
-Cevap: Üçü de yardımcı olabilir. Hızlı iyileştirmeler için bağlam ile istem mühendisliğiyle başlayın, modelin güncel gerçeklere veya özel iş verilerine ihtiyacı olduğunda RAG kullanın. Yeterli yüksek kaliteli örneğiniz varsa ve modelin tutarlı şekilde görev, format, ton veya alan kalıbını takip etmesi gerekiyorsa ince ayarı tercih edin.
+C: Üçü de yardımcı olabilir. Hızlı iyileştirmeler için istem mühendisliği ve bağlamla başlayın; modelin güncel bilgilere veya özel işletme verilerine ihtiyaç duyduğu durumlarda RAG kullanın. Modelin bir görevi, biçimi, tonu veya alan düzenini tutarlı biçimde izlemesi gerektiğinde ve yeterli sayıda yüksek kaliteli örneğiniz olduğunda ince ayarı tercih edin.
 
-## 🚀 Meydan Okuma
+## 🚀 Meydan okuma
 
-İşiniz için [RAG›ı nasıl kullanabileceğiniz](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst) hakkında daha fazla bilgi edinin.
+İşletmeniz için [RAG'yi nasıl kullanabileceğiniz](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst) hakkında daha fazla bilgi edinin.
 
-## Harika iş çıkardınız, Öğrenmeye Devam Edin
+## Harika İş, Öğrenmeye Devam Edin
 
-Bu dersi tamamladıktan sonra, Generative AI bilgi seviyenizi yükseltmeye devam etmek için [Yaratıcı AI Öğrenme koleksiyonumuza](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) göz atın!
+Bu dersi tamamladıktan sonra, Üretken Yapay Z zekâ bilginizi geliştirmeye devam etmek için [Üretken Yapay Zekâ Öğrenme koleksiyonumuza](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) göz atın!
 
-Sorumlu bir şekilde [Yaratıcı AI ile nasıl inşa edileceğine](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst) bakacağımız 3. Derse geçin!
+Üretken Yapay Zekâyı [Sorumlu Bir Şekilde Nasıl Geliştireceğimize](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst) bakacağımız 3. Derse geçin!
 
 ---
 

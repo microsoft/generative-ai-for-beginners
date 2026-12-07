@@ -7,21 +7,21 @@
   },
   "00-course-setup/02-setup-local.md": {
     "language_code": "ne",
-    "original_hash": "bd49854b5e453d17188b50f456e143c0",
+    "original_hash": "58b966ae289552bed60053ea11ca14a1",
     "source_file": "00-course-setup/02-setup-local.md",
-    "translation_date": "2026-07-14T06:36:28+00:00"
+    "translation_date": "2026-12-07T02:11:27+00:00"
   },
   "00-course-setup/03-providers.md": {
     "language_code": "ne",
-    "original_hash": "fab863173e487cb258f7c6597986b7f8",
+    "original_hash": "affa0fe14b84ca0be9343b932c34e999",
     "source_file": "00-course-setup/03-providers.md",
-    "translation_date": "2026-07-17T01:59:51+00:00"
+    "translation_date": "2026-12-07T02:13:09+00:00"
   },
   "00-course-setup/README.md": {
     "language_code": "ne",
-    "original_hash": "05b52bd2a88c87dd834973ed87db21d7",
+    "original_hash": "18be6af43912a55f5aedb27dab517d13",
     "source_file": "00-course-setup/README.md",
-    "translation_date": "2026-07-17T01:59:01+00:00"
+    "translation_date": "2026-12-07T02:12:28+00:00"
   },
   "01-introduction-to-genai/README.md": {
     "language_code": "ne",
@@ -31,9 +31,9 @@
   },
   "02-exploring-and-comparing-different-llms/README.md": {
     "language_code": "ne",
-    "original_hash": "9c0c27569753ea3d503d5f26f8f21cb8",
+    "original_hash": "c0a5914facf4a2e34acc9b53a9b90749",
     "source_file": "02-exploring-and-comparing-different-llms/README.md",
-    "translation_date": "2026-07-17T01:50:38+00:00"
+    "translation_date": "2026-12-07T02:41:57+00:00"
   },
   "03-using-generative-ai-responsibly/README.md": {
     "language_code": "ne",
@@ -73,9 +73,9 @@
   },
   "06-text-generation-apps/README.md": {
     "language_code": "ne",
-    "original_hash": "bc1399ef83bb3226723a6f2bc7e30cc4",
+    "original_hash": "3e3f0ba2e6aadac88b9b626ca410e0b7",
     "source_file": "06-text-generation-apps/README.md",
-    "translation_date": "2026-07-17T01:49:27+00:00"
+    "translation_date": "2026-12-07T02:51:22+00:00"
   },
   "06-text-generation-apps/python/aoai-assignment.ipynb": {
     "language_code": "ne",
@@ -139,9 +139,9 @@
   },
   "08-building-search-applications/README.md": {
     "language_code": "ne",
-    "original_hash": "e959debdd9bef3c0dd16818c0f23ea57",
+    "original_hash": "74ac65015aa35aefff455c2228fbc81e",
     "source_file": "08-building-search-applications/README.md",
-    "translation_date": "2026-07-17T01:52:12+00:00"
+    "translation_date": "2026-12-07T02:13:42+00:00"
   },
   "08-building-search-applications/python/aoai-assignment.ipynb": {
     "language_code": "ne",
@@ -265,9 +265,9 @@
   },
   "17-ai-agents/README.md": {
     "language_code": "ne",
-    "original_hash": "ff394097f6ea0f6b234ed129254b5548",
+    "original_hash": "91558e7ec96553d691fad7f8b187dfc3",
     "source_file": "17-ai-agents/README.md",
-    "translation_date": "2026-07-17T01:48:17+00:00"
+    "translation_date": "2026-12-07T02:28:20+00:00"
   },
   "18-fine-tuning/README.md": {
     "language_code": "ne",
@@ -289,9 +289,9 @@
   },
   "19-slm/README.md": {
     "language_code": "ne",
-    "original_hash": "26ec4b144d4756359f666a15e2e8c3b7",
+    "original_hash": "de7d1c113b7fdb2b3c49b077d3c2286e",
     "source_file": "19-slm/README.md",
-    "translation_date": "2026-07-17T01:55:34+00:00"
+    "translation_date": "2026-12-07T02:28:09+00:00"
   },
   "20-mistral/README.md": {
     "language_code": "ne",
@@ -319,9 +319,15 @@
   },
   "AGENTS.md": {
     "language_code": "ne",
-    "original_hash": "9a83074ad906bc1ddbaeb98ab148c611",
+    "original_hash": "df7ec46bcf75a1f6b656af5c4b993902",
     "source_file": "AGENTS.md",
-    "translation_date": "2026-07-17T01:44:00+00:00"
+    "translation_date": "2026-12-07T02:14:18+00:00"
+  },
+  "CHANGELOG.md": {
+    "language_code": "ne",
+    "original_hash": "48c759146d160fb4ce94167052b3d19b",
+    "source_file": "CHANGELOG.md",
+    "translation_date": "2026-12-07T02:43:27+00:00"
   },
   "CODE_OF_CONDUCT.md": {
     "language_code": "ne",
@@ -337,28 +343,15 @@
   },
   "README.md": {
     "language_code": "ne",
-    "original_hash": "bc44817dcd8facb678cee32946cfd5fa",
+    "original_hash": "87899fa13f5be10c01bbe32606845ede",
     "source_file": "README.md",
-    "translation_date": "2026-07-17T01:45:16+00:00"
+    "translation_date": "2026-12-07T02:26:07+00:00"
   },
   "SECURITY.md": {
     "language_code": "ne",
     "original_hash": "2d33a71bed73d6daee78e2d473ece975",
     "source_file": "SECURITY.md",
     "translation_date": "2025-07-09T06:52:37+00:00"
-  },
-  "__translation_failures__": {
-    "CHANGELOG.md": {
-      "error_message": "Markdown translation remained incomplete for chunk 1.1.1 of 'CHANGELOG.md', and the chunk could not be split further.",
-      "error_type": "TranslationIncompleteError",
-      "failure_date": "2026-09-15T19:28:59+00:00",
-      "failure_policy_version": 1,
-      "language_code": "ne",
-      "original_hash": "a48fc288183d6c459408f4cb608a53b1",
-      "source_file": "CHANGELOG.md",
-      "status": "failed",
-      "translator_version": "0.20.1"
-    }
   },
   "comment.md": {
     "language_code": "ne",
@@ -368,9 +361,9 @@
   },
   "docs/ENHANCED_FEATURES_ROADMAP.md": {
     "language_code": "ne",
-    "original_hash": "0bb72722f59786041b413e365a7c8eb7",
+    "original_hash": "5fc2fdb19799526dff78ead9553e2eb8",
     "source_file": "docs/ENHANCED_FEATURES_ROADMAP.md",
-    "translation_date": "2026-07-14T06:21:14+00:00"
+    "translation_date": "2026-12-07T02:14:47+00:00"
   },
   "docs/SECURITY_GUIDELINES.md": {
     "language_code": "ne",
