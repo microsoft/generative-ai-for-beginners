@@ -1,203 +1,204 @@
-# 生成式 AI 初學者小型語言模型介紹
-生成式 AI 是人工智慧的一個迷人領域，專注於創建能夠生成新內容的系統。這些內容可以涵蓋文字、圖像、音樂甚至整個虛擬環境。生成式 AI 最令人興奮的應用之一是語言模型領域。
+# 適合初學者的生成式 AI 小型語言模型簡介
+生成式 AI 是人工智慧中一個引人入勝的領域，專注於建立能夠產生新內容的系統。這些內容範圍廣泛，從文字和影像到音樂，甚至完整的虛擬環境。生成式 AI 最令人振奮的應用之一，就是語言模型。
 
 ## 什麼是小型語言模型？
 
-小型語言模型（SLM）是大型語言模型（LLM）的縮減版本，利用了許多 LLM 的架構原則和技術，但計算資源需求顯著降低。
+小型語言模型（SLM）是大型語言模型（LLM）的精簡版本，運用許多 LLM 的架構原則和技術，同時大幅降低運算資源需求。 
 
-SLM 是設計用來生成類似人類文本的語言模型子集。與像 GPT-4 這樣的大型模型不同，SLM 更加小巧且高效，非常適合計算資源有限的應用場景。儘管體積較小，SLM 仍能執行多種任務。通常，SLM 是透過壓縮或蒸餾 LLM 建構的，旨在保留原始模型的大部分功能和語言能力。模型大小的減少降低了整體複雜性，使 SLM 在記憶體使用和計算需求上更有效率。儘管進行了這些優化，SLM 仍能完成廣泛的自然語言處理（NLP）任務：
+SLM 是一種旨在產生近似人類文字的語言模型。與 GPT-4 等較大型的模型相比，SLM 更精簡、效率更高，因此非常適合運算資源有限的應用情境。儘管規模較小，它們仍能執行各種任務。SLM 通常透過壓縮或蒸餾 LLM 建構而成，目標是保留原始模型大部分的功能和語言能力。縮小模型規模能降低整體複雜度，讓 SLM 在記憶體使用量和運算需求方面都更有效率。即使經過這些最佳化，SLM 仍能執行各種自然語言處理（NLP）任務：
 
-- 文字生成：創建連貫且符合語境的句子或段落。
-- 文字補全：根據給定提示預測並完成句子。
+- 文字生成：建立連貫且符合上下文的句子或段落。
+- 文字補全：根據指定的提示預測並補完句子。
 - 翻譯：將文字從一種語言轉換成另一種語言。
-- 摘要：將冗長文本濃縮成較短、易於理解的摘要。
+- 摘要：將篇幅較長的文字濃縮成較短、較易理解的摘要。
 
-雖然在效能或理解深度上與大型模型相比可能有些權衡。
+不過，與較大型的模型相比，效能或理解深度可能會有所取捨。 
 
 ## 小型語言模型如何運作？
-SLM 在大量文本資料上進行訓練。訓練期間，它們學習語言的模式和結構，使其能夠生成既文法正確又符合語境的文本。訓練過程包含：
+SLM 使用大量文字資料進行訓練。在訓練過程中，它們會學習語言的模式和結構，進而產生文法正確且符合上下文的文字。訓練流程包括：
 
-- 資料收集：從各種來源收集大量文本數據。
-- 預處理：清理並組織數據，使其適合訓練。
-- 訓練：使用機器學習演算法教模型理解並生成文字。
-- 微調：調整模型以提升其在特定任務的表現。
+- 資料收集：從各種來源蒐集大型文字資料集。
+- 前處理：清理並整理資料，使其適合用於訓練。
+- 訓練：使用機器學習演算法教導模型如何理解和產生文字。
+- 微調：調整模型，以提升其在特定任務上的效能。
 
-SLM 的發展符合對能在資源受限環境（如行動裝置或邊緣運算平台）中部署的模型日益增長的需求，因為在這些環境中，完整的 LLM 可能因資源消耗過大而不切實際。SLM 著眼於效率，在性能與可及性之間取得平衡，使其能在各領域廣泛應用。
+SLM 的發展符合日益增加的需求：模型必須能部署在資源受限的環境中，例如行動裝置或邊緣運算平台。在這些環境中，由於完整規模的 LLM 資源需求龐大，可能不切實際。SLM 著重於效率，在效能與可及性之間取得平衡，讓它們能更廣泛地應用於各種領域。
 
-![slm](../../../translated_images/zh-TW/slm.4058842744d0444a.webp)
+![slm](../../../translated_images/zh-TW/slm.4058842744d0444a.webp?WT.mc_id=academic-105485-koreyst)
 
 ## 學習目標
 
-在本課程中，我們希望介紹 SLM 的知識，並結合 Microsoft Phi-3 學習文字內容、視覺和 MoE 的不同場景。
+在本課程中，我們希望介紹 SLM 的相關知識，並結合 Microsoft Phi-3，了解其在文字內容、視覺和 MoE 等不同情境中的應用。
 
-本課程結束時，您應能回答以下問題：
+完成本課程後，你應該能夠回答以下問題：
 
 - 什麼是 SLM？
-- SLM 與 LLM 有何不同？
+- SLM 和 LLM 有什麼差異？
 - 什麼是 Microsoft Phi-3/3.5 系列？
-- 如何使用 Microsoft Phi-3/3.5 系列進行推理？
+- 如何使用 Microsoft Phi-3/3.5 系列進行推論？
 
 準備好了嗎？讓我們開始吧。
 
-## 大型語言模型（LLM）與小型語言模型（SLM）的區別
+## 大型語言模型（LLM）與小型語言模型（SLM）的差異
 
-LLM 和 SLM 均基於機率機器學習的基礎原理，架構設計、訓練方法、數據生成過程和模型評估技術大致相似，然而有幾個關鍵因素將這兩類模型區隔開來。
+LLM 和 SLM 都以機率式機器學習的基本原理為基礎，在架構設計、訓練方法、資料生成流程和模型評估技術方面採用類似的方法。然而，有幾個關鍵因素使這兩類模型有所不同。
 
 ## 小型語言模型的應用
 
-SLM 有廣泛的應用，包括：
+SLM 的應用範圍相當廣泛，包括：
 
-- 聊天機器人：提供客戶支援，與用戶進行對話互動。
-- 內容創作：協助作家生成點子，甚至草擬整篇文章。
-- 教育：幫助學生完成寫作作業或學習新語言。
-- 無障礙：為有障礙人士創造工具，如文字轉語音系統。
+- 聊天機器人：提供客戶支援，並以對話方式與使用者互動。
+- 內容創作：協助作者產生想法，甚至撰寫完整文章草稿。
+- 教育：協助學生完成寫作作業或學習新語言。
+- 無障礙：為身心障礙者建立工具，例如文字轉語音系統。
 
 <strong>規模</strong>
   
-LLM 與 SLM 的主要區別在於模型規模。LLM，如 ChatGPT（GPT-4），參數估計約達 1.76 兆，而開源 SLM 如 Mistral 7B 約有 70 億參數。這種差異主要源於模型架構和訓練過程的不同。例如，ChatGPT 採用帶有自注意力機制的編碼器-解碼器框架，而 Mistral 7B 使用滑動窗口注意力，令解碼器模型的訓練更高效。此架構差異對模型的複雜度與性能有深遠影響。
+LLM 和 SLM 的主要差異在於模型規模。ChatGPT（GPT-4）等 LLM 據估計可包含 1.76 兆個參數，而 Mistral 7B 等開放原始碼 SLM 的設計參數則少得多，約為 70 億個。這種差異主要來自模型架構和訓練流程的不同。例如，ChatGPT 在編碼器－解碼器架構中採用自我注意力機制，而 Mistral 7B 使用滑動視窗注意力，讓僅含解碼器的模型能更有效率地訓練。這種架構差異對模型的複雜度和效能有深遠影響。
 
-<strong>理解力</strong>
+<strong>理解能力</strong>
 
-SLM 通常優化於特定領域的效能，使其高度專門化，但在提供跨領域廣泛語境理解方面可能受限。相比之下，LLM 旨在模擬更全面的人類智慧，經過大量多樣化資料集訓練，設計能在各種領域表現良好，具備更大多樣性與適應性。因此，LLM 更適合用於自然語言處理和程式編寫等各類下游任務。
+SLM 通常針對特定領域的效能進行最佳化，因此具有高度專業性，但跨多個知識領域提供廣泛脈絡理解的能力可能有限。相較之下，LLM 致力於更全面地模擬類似人類的智慧。LLM 使用大量且多元的資料集進行訓練，旨在各種領域中表現出色，具有更高的多功能性和適應性。因此，LLM 更適合應用於範圍更廣的下游任務，例如自然語言處理和程式設計。
 
-<strong>運算資源</strong>
+<strong>運算</strong>
 
-LLM 的訓練與部署需耗費大量資源，通常需要大型 GPU 叢集。例如，從零開始訓練 ChatGPT 可能需數千 GPU 並持續長時間。相比之下，SLM 由於參數量較少，對運算資源的要求較低。像 Mistral 7B 這種模型可以在配備中等 GPU 的本地機器上訓練和運行，但訓練仍需數小時且使用多張 GPU。
+LLM 的訓練和部署都需要大量資源，通常必須具備充足的運算基礎架構，包括大型 GPU 叢集。例如，從頭開始訓練 ChatGPT 之類的模型，可能需要數千個 GPU 長時間運作。相較之下，SLM 的參數數量較少，所需的運算資源也更容易取得。Mistral 7B 等模型可以在配備中等 GPU 運算能力的本機電腦上訓練和執行，不過訓練仍需使用多個 GPU，耗時數小時。
 
 <strong>偏見</strong>
 
-偏見是 LLM 的已知問題，主要由訓練資料性質引起。這些模型多依賴來自網路的原始公開數據，可能對某些群體代表性不足或誤導，導致標籤錯誤，或反映方言、地理變異及文法規則等語言偏見。此外，LLM 結構的複雜性可能無意中加劇偏見，若缺乏細心微調可能不易察覺。另一方面，SLM 通常在較有限且特定領域的數據集上訓練，因此較不易受到此類偏見影響，但仍非完全免疫。
+偏見是 LLM 已知的問題，主要源自訓練資料的性質。這些模型通常依賴網路上未經篩選且公開可用的資料，這些資料可能對某些群體的呈現不足或失真、導入錯誤標註，或反映受方言、地理差異和文法規則影響的語言偏見。此外，LLM 架構的複雜性可能在無意間加劇偏見，若未經仔細微調，便可能不易察覺。另一方面，SLM 使用範圍較受限且特定領域的資料集進行訓練，因此本質上較不容易受到這類偏見影響，但並非完全不受影響。
 
-<strong>推理速度</strong>
+<strong>推論</strong>
 
-SLM 體積較小，在推理速度上具顯著優勢，能在本地硬體上高效產出結果，無須大量平行計算。相較之下，LLM 由於規模與複雜度高，通常需大量並行運算資源才能達到可接受的推理時間。多用戶並行使用時，LLM 的反應速度尤其在大規模部署時會顯著放慢。
+SLM 的規模較小，因此在推論速度方面具有顯著優勢，無須大量平行處理，就能在本機硬體上有效率地產生輸出。相較之下，LLM 因為規模龐大且複雜，通常需要大量平行運算資源，才能達到可接受的推論時間。多位使用者同時使用時，LLM 的回應速度會進一步降低，尤其是在大規模部署時。
 
-總結而言，雖然 LLM 與 SLM 基於相同的機器學習基礎，但在模型大小、資源需求、語境理解能力、偏見敏感度及推理速度等方面存在重大差異。這些差異反映出兩者適用的場景不同，LLM 多功能但資源消耗大，SLM 則在特定領域內效率更高且計算需求較少。
+總而言之，LLM 和 SLM 雖然同樣以機器學習為基礎，但在模型規模、資源需求、脈絡理解能力、受偏見影響的程度和推論速度方面都存在顯著差異。這些差異反映出它們各自適用於不同情境：LLM 的多功能性較高，但需要大量資源；SLM 則能以較低的運算需求，提供更符合特定領域需求的效率。
 
-***注意：本課程將以 Microsoft Phi-3 / 3.5 為例介紹 SLM。***
+***注意：在本課程中，我們將以 Microsoft Phi-3 / 3.5 為例介紹 SLM。***
 
-## Phi-3 / Phi-3.5 系列介紹
+## Phi-3 / Phi-3.5 系列簡介
 
-Phi-3 / 3.5 系列主要針對文字、視覺及 Agent（MoE）應用場景：
+Phi-3 / 3.5 系列主要針對文字、視覺和 Agent（MoE）應用情境：
 
 ### Phi-3 / 3.5 Instruct
 
-主要用於文字生成、對話補全及內容資訊提取等。
+主要用於文字生成、聊天補全和內容資訊擷取等。
 
 **Phi-3-mini**
 
-3.8B 參數語言模型可在 Microsoft Foundry、Hugging Face 與 Ollama 上取得。Phi-3 模型在主要基准測試上大幅超越同尺寸及更大規模的語言模型（請參考下方基準分數，數值越高越好）。Phi-3-mini 表現優於體積為其兩倍的模型，Phi-3-small 和 Phi-3-medium 甚至超越包括 GPT-3.5 在內的更大模型。
+這款 3.8B 語言模型可於 Microsoft Foundry、Hugging Face 和 Ollama 取得。Phi-3 模型在重要基準測試上的表現，大幅優於規模相同或更大的語言模型（請參閱下方的基準測試數據，數值越高越好）。Phi-3-mini 的表現勝過規模為其兩倍的模型，而 Phi-3-small 和 Phi-3-medium 的表現則勝過包括 GPT-3.5 在內的更大型模型。
 
 **Phi-3-small 與 medium**
 
-Phi-3-small 只有 7B 參數，在語言、推理、編碼與數學基準上勝過 GPT-3.5T。
+Phi-3-small 僅有 7B 個參數，卻在各種語言、推理、程式設計和數學基準測試中勝過 GPT-3.5T。
 
-而 14B 參數的 Phi-3-medium 延續這一趨勢，表現優於 Gemini 1.0 Pro。
+擁有 14B 個參數的 Phi-3-medium 延續了這項趨勢，表現勝過 Gemini 1.0 Pro。
 
 **Phi-3.5-mini**
 
-可視為 Phi-3-mini 的升級版。參數不變，但提升了多語言支持能力（支援 20 多種語言：阿拉伯語、中文、捷克語、丹麥語、荷蘭語、英語、芬蘭語、法語、德語、希伯來語、匈牙利語、義大利語、日語、韓語、挪威語、波蘭語、葡萄牙語、俄語、西班牙語、瑞典語、泰語、土耳其語、烏克蘭語）並強化長上下文支持。
+我們可以將它視為 Phi-3-mini 的升級版。雖然參數數量維持不變，但它提升了多語言支援能力（支援 20 多種語言：阿拉伯文、中文、捷克文、丹麥文、荷蘭文、英文、芬蘭文、法文、德文、希伯來文、匈牙利文、義大利文、日文、韓文、挪威文、波蘭文、葡萄牙文、俄文、西班牙文、瑞典文、泰文、土耳其文、烏克蘭文），並進一步強化了長上下文支援。
 
-3.8B 參數的 Phi-3.5-mini 超越同規模語言模型，並達到體積為其兩倍模型的水準。
+Phi-3.5-mini 擁有 3.8B 個參數，表現優於同等規模的語言模型，並與規模為其兩倍的模型不相上下。
 
-### Phi-3 / 3.5 視覺
+### Phi-3 / 3.5 Vision
 
-可將 Phi-3/3.5 的 Instruct 模型視為 Phi 的理解能力，而 Vision 則是賦予 Phi「眼睛」以理解世界。
+我們可以將 Phi-3/3.5 的 Instruct 模型視為 Phi 的理解能力，而 Vision 則賦予 Phi 眼睛，讓它能理解這個世界。
 
 
 **Phi-3-Vision**
 
-Phi-3-Vision 僅 4.2B 參數，持續延續此趨勢，於通用視覺推理、OCR 及表格和圖表理解任務中表現超越更大模型如 Claude-3 Haiku 與 Gemini 1.0 Pro V。
+Phi-3-vision 僅有 4.2B 個參數，卻延續了這項趨勢，在一般視覺推理、OCR、表格理解和圖表理解任務上的表現，勝過 Claude-3 Haiku 和 Gemini 1.0 Pro V 等更大型模型。
 
 
 **Phi-3.5-Vision**
 
-Phi-3.5-Vision 是 Phi-3-Vision 的升級版，新增多圖像支持。可視為視覺能力的提升，除了看圖片，還能理解影片。
+Phi-3.5-Vision 同樣是 Phi-3-Vision 的升級版，新增了多張影像支援。你可以將它視為視覺能力的提升：不只能看圖片，也能看影片。
 
-Phi-3.5-Vision 在 OCR、表格及圖表理解任務中，表現超越更大模型如 Claude-3.5 Sonnet 與 Gemini 1.5 Flash，在通用視覺知識推理任務中表現相當。支持多畫面輸入，即可對多張圖像進行推理。
+Phi-3.5-vision 在 OCR、表格與圖表理解任務上的表現勝過 Claude-3.5 Sonnet 和 Gemini 1.5 Flash 等更大型模型，在一般視覺知識推理任務上的表現則不相上下。支援多影格輸入，也就是能對多張輸入影像進行推理
 
 
 ### Phi-3.5-MoE
 
-***MoE（專家混合模型）*** 讓模型在更低計算量下完成預訓練，意味著能使用與密集模型相同的計算資源大幅擴展模型或資料集規模。尤其是，MoE 模型在預訓練期間能更快達到與密集模型同等質量水平。
+***專家混合模型（MoE）*** 可讓模型以少得多的運算資源進行預先訓練，這表示在相同的運算預算下，你可以大幅擴展模型或資料集的規模。尤其是，MoE 模型在預先訓練期間，應能以快得多的速度達到與其密集模型對應版本相同的品質。
 
-Phi-3.5-MoE 包含 16 個 3.8B 參數的專家模組。Phi-3.5-MoE 活躍參數僅 6.6B，卻在推理、語言理解與數學能力上達到大幅更大模型的水平。
+Phi-3.5-MoE 由 16 個 3.8B 專家模組組成。Phi-3.5-MoE 僅有 6.6B 個啟用參數，卻能達到與大型得多的模型相近的推理、語言理解和數學能力
 
-我們可以根據不同場景使用 Phi-3/3.5 系列模型。與 LLM 不同，您可以在邊緣設備上部署 Phi-3/3.5-mini 或 Phi-3/3.5-Vision。
+我們可以根據不同情境使用 Phi-3/3.5 系列模型。與 LLM 不同，你可以將 Phi-3/3.5-mini 或 Phi-3/3.5-Vision 部署在邊緣裝置上。
 
 
 ## 如何使用 Phi-3/3.5 系列模型
 
-我們期望在不同場景中使用 Phi-3/3.5 系列。接下來將根據不同場景介紹如何使用 Phi-3/3.5。
+我們希望在不同情境中使用 Phi-3/3.5。接下來，我們將根據不同情境使用 Phi-3/3.5。
 
-![phi3](../../../translated_images/zh-TW/phi3.655208c3186ae381.webp)
+![phi3](../../../translated_images/zh-TW/phi3.655208c3186ae381.webp?WT.mc_id=academic-105485-koreyst)
 
-### 透過雲端 API 進行推理
+### 透過雲端 API 進行推論
 
-**Microsoft Foundry 模型**
+**Microsoft Foundry Models**
 
-> **注意：** GitHub Models 將於 2026 年 7 月底退役。[Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) 是直接替代方案。
+> **注意：** GitHub Models 已於 2026 年 7 月底停止服務。[Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) 是其直接替代方案。
 
-Microsoft Foundry 模型是最直接的方式。您可以透過 Foundry 模型目錄快速取得 Phi-3/3.5-Instruct 模型。結合 Azure AI 推理 SDK / OpenAI SDK，您可以透過程式碼調用 API 完成 Phi-3/3.5-Instruct 呼叫，也可透過 Playground 測試不同效果。
+> <strong>注意：</strong>整個 Phi-3/3.5 系列（Instruct、Vision 和 MoE 版本）已於 2025-08-30 從 Microsoft Foundry Models 目錄中下架。請改用該平台上的 `Phi-4`（Instruct）或 `Phi-4-mini-instruct`；下方的 Phi-3/3.5 範例仍可透過 Hugging Face、Ollama、ONNX Runtime 和 NVIDIA NIM 使用。
 
-- 示範：Phi-3-mini 與 Phi-3.5-mini 在中文場景下的效果比較
+Microsoft Foundry Models 現在提供後續的 Phi-4 模型。參考雲端 API 範例時，請改用 `Phi-4` 或 `Phi-4-mini-instruct`，而非已下架的 Phi-3/3.5 模型。
 
-![phi3](../../../translated_images/zh-TW/gh1.126c6139713b622b.webp)
+- 示範：比較 Phi-3-mini 與 Phi-3.5-mini 在中文情境中的效果
 
-![phi35](../../../translated_images/zh-TW/gh2.07d7985af66f178d.webp)
+![phi3](../../../translated_images/zh-TW/gh1.126c6139713b622b.webp?WT.mc_id=academic-105485-koreyst)
+
+![phi35](../../../translated_images/zh-TW/gh2.07d7985af66f178d.webp?WT.mc_id=academic-105485-koreyst)
 
 
 **Microsoft Foundry**
 
-若您想使用視覺與 MoE 模型，也可使用 Microsoft Foundry 完成呼叫。若有興趣，可閱讀 Phi-3 Cookbook，了解如何透過 Microsoft Foundry 呼叫 Phi-3/3.5 Instruct、Vision、MoE [點此連結](https://github.com/microsoft/Phi-3CookBook/blob/main/md/02.QuickStart/AzureAIStudio_QuickStart.md?WT.mc_id=academic-105485-koreyst)
+如果你想在雲端使用視覺（多模態）模型，請透過 Microsoft Foundry 使用目前可用的 `Phi-4-multimodal-instruct`，而非已下架的 Phi-3/3.5 Vision 模型；文字任務則請使用 `Phi-4` 或 `Phi-4-mini-instruct`。Phi-3.5 MoE 模型已從 Microsoft Foundry 下架，因此如果你想試用，請使用本課程介紹的其他選項（例如 Hugging Face）。如果你有興趣，可以閱讀 Phi Cookbook，了解如何透過 Microsoft Foundry 呼叫 Phi 模型。[點擊此連結](https://github.com/microsoft/PhiCookBook/blob/main/md/02.QuickStart/AzureAIFoundry_QuickStart.md?WT.mc_id=academic-105485-koreyst)
 
 
 **NVIDIA NIM**
 
-除了雲端 Microsoft Foundry 模型目錄外，您也可以使用 [NVIDIA NIM](https://developer.nvidia.com/nim?WT.mc_id=academic-105485-koreyst) 完成相關呼叫。您可以訪問 NVIDIA NIM 以完成 Phi-3/3.5 系列的 API 呼叫。NVIDIA NIM（NVIDIA 推理微服務）是一套加速推理微服務，幫助開發者高效部署 AI 模型至多種環境，包括雲端、資料中心和工作站。
+除了雲端 Microsoft Foundry Models 目錄之外，你也可以使用 [NVIDIA NIM](https://developer.nvidia.com/nim?WT.mc_id=academic-105485-koreyst) 執行相關呼叫。你可以前往 NVIDIA NIM，呼叫 Phi-3/3.5 系列的 API。NVIDIA NIM（NVIDIA 推論微服務）是一組加速推論微服務，旨在協助開發人員於雲端、資料中心和工作站等各種環境中有效率地部署 AI 模型。
 
-這裡是 NVIDIA NIM 的一些主要特點：
+以下是 NVIDIA NIM 的一些主要功能：
 
-- **部署簡易性：** NIM 允許以一條命令部署 AI 模型，方便整合至現有工作流程。
+- **易於部署：** NIM 只需一個命令即可部署 AI 模型，讓您輕鬆整合至現有工作流程。
+- **最佳化效能：** NIM 利用 NVIDIA 預先最佳化的推論引擎，例如 TensorRT 和 TensorRT-LLM，確保低延遲與高輸送量。
+- **可擴充性：** NIM 支援在 Kubernetes 上自動調整規模，讓它能有效處理不同的工作負載。
+- **安全性與控制：** 組織可以在自行管理的基礎架構上自行託管 NIM 微服務，以維持對資料和應用程式的控制。
+- **標準 API：** NIM 提供業界標準的 API，讓您輕鬆建置和整合聊天機器人、AI 助理等 AI 應用程式。
 
-- **優化效能：** 它利用 NVIDIA 預先優化的推理引擎，如 TensorRT 和 TensorRT-LLM，以確保低延遲和高吞吐量。
-- **可擴展性：** NIM 支援 Kubernetes 自動擴展，使其能有效處理不同負載。
-- **安全與控制：** 組織可以通過在自有管理的基礎設施上自行部署 NIM 微服務，來維持對其資料和應用的控制。
-- **標準 API：** NIM 提供產業標準的 API，使構建和整合聊天機器人、AI 助理等 AI 應用變得容易。
+NIM 是 NVIDIA AI Enterprise 的一部分，旨在簡化 AI 模型的部署與營運化，確保模型在 NVIDIA GPU 上高效執行。
 
-NIM 是 NVIDIA AI Enterprise 的一部分，旨在簡化 AI 模型的部署與運維，確保它們能在 NVIDIA GPU 上高效運行。
-
-- 範例演示：使用 NVIDIA NIM 呼叫 Phi-3.5-Vision-API [[點此連結](./python/Phi-3-Vision-Nividia-NIM.ipynb?WT.mc_id=academic-105485-koreyst)]
+- 示範：使用 NVIDIA NIM 呼叫 Phi-3.5-Vision-API  [[按一下此連結](./python/Phi-3-Vision-Nividia-NIM.ipynb?WT.mc_id=academic-105485-koreyst)]
 
 
-### 本地執行 Phi-3/3.5
-關於 Phi-3 或任何像 GPT-3 的語言模型的推理，是指根據模型接收到的輸入生成回應或預測的過程。當你向 Phi-3 提供提示或問題時，它會利用其訓練好的神經網路，通過分析其訓練數據中的模式和關聯，推斷出最可能且相關的回應。
+### 在本機執行 Phi-3/3.5
+對 Phi-3 或 GPT-3 等任何語言模型而言，推論是指根據模型收到的輸入產生回應或預測的過程。當您向 Phi-3 提供提示或問題時，它會使用經過訓練的神經網路，分析訓練資料中的模式與關係，推斷出最可能且相關的回應。
 
 **Hugging Face Transformer**
-Hugging Face Transformers 是一個強大的庫，專為自然語言處理（NLP）及其他機器學習任務設計。以下是一些重點：
+Hugging Face Transformers 是一個功能強大的程式庫，專為自然語言處理 (NLP) 和其他機器學習工作而設計。以下是一些重要特色：
 
-1. <strong>預訓練模型</strong>：它提供數千個可用於文本分類、命名實體識別、問答、摘要、翻譯和文本生成等多種任務的預訓練模型。
+1. <strong>預訓練模型</strong>：它提供數千個預訓練模型，可用於各種工作，例如文字分類、命名實體辨識、問答、摘要、翻譯和文字生成。
 
-2. <strong>框架互操作性</strong>：該庫支援多個深度學習框架，包括 PyTorch、TensorFlow 和 JAX，允許你在一種框架中訓練模型，並在另一種框架中使用它。
+2. <strong>架構互通性</strong>：此程式庫支援多種深度學習架構，包括 PyTorch、TensorFlow 和 JAX。這讓您能在一種架構中訓練模型，並在另一種架構中使用。
 
-3. <strong>多模態能力</strong>：除了 NLP，Hugging Face Transformers 還支援計算機視覺（如影像分類、目標檢測）和音訊處理（如語音識別、音訊分類）任務。
+3. <strong>多模態功能</strong>：除了 NLP，Hugging Face Transformers 也支援電腦視覺（例如影像分類、物件偵測）和音訊處理（例如語音辨識、音訊分類）工作。
 
-4. <strong>易用性</strong>：該庫提供 API 和工具，方便下載和微調模型，讓初學者和專家皆能輕鬆使用。
+4. <strong>易於使用</strong>：此程式庫提供 API 和工具，讓您輕鬆下載及微調模型，初學者和專家都能輕鬆上手。
 
-5. <strong>社群與資源</strong>：Hugging Face 擁有活躍的社群和豐富的文件、教學與指南，幫助使用者快速上手並充分利用庫的功能。
-[官方文件](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) 或其 [GitHub 儲存庫](https://github.com/huggingface/transformers?WT.mc_id=academic-105485-koreyst)。
+5. <strong>社群與資源</strong>：Hugging Face 擁有活躍的社群，以及詳盡的文件、教學課程和指南，協助使用者開始使用並充分運用此程式庫。
+[官方文件](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst)或其 [GitHub 存放庫](https://github.com/huggingface/transformers?WT.mc_id=academic-105485-koreyst)。
 
-這是最常用的方法，但同時也需要 GPU 加速。畢竟，像視覺和 Mixture of Experts（MoE）等場景需要大量計算，若未量化，在 CPU 上會非常緩慢。
+這是最常用的方法，但也需要 GPU 加速。畢竟，Vision 和 MoE 等情境需要大量運算，若未經量化，在 CPU 上執行會非常緩慢。
 
 
-- 範例演示：使用 Transformer 呼叫 Phi-3.5-Instruct [點此連結](./python/phi35-instruct-demo.ipynb?WT.mc_id=academic-105485-koreyst)
+- 示範：使用 Transformer 呼叫 Phi-3.5-Instruct [按一下此連結](./python/phi35-instruct-demo.ipynb?WT.mc_id=academic-105485-koreyst)
 
-- 範例演示：使用 Transformer 呼叫 Phi-3.5-Vision [點此連結](./python/phi35-vision-demo.ipynb?WT.mc_id=academic-105485-koreyst)
+- 示範：使用 Transformer 呼叫 Phi-3.5-Vision [按一下此連結](./python/phi35-vision-demo.ipynb?WT.mc_id=academic-105485-koreyst)
 
-- 範例演示：使用 Transformer 呼叫 Phi-3.5-MoE [點此連結](./python/phi35_moe_demo.ipynb?WT.mc_id=academic-105485-koreyst)
+- 示範：使用 Transformer 呼叫 Phi-3.5-MoE [按一下此連結](./python/phi35_moe_demo.ipynb?WT.mc_id=academic-105485-koreyst)
 
 **Ollama**
-[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) 是一個讓你能更方便在本機運行大型語言模型（LLM）的平台。它支援多種模型，如 Llama 3.1、Phi 3、Mistral 及 Gemma 2 等。該平台將模型權重、配置及資料打包成單一套件，簡化使用者定制和建立自己模型的流程。Ollama 支援 macOS、Linux 和 Windows。如果你想嘗試或部署 LLM 而不依賴雲端服務，這是個很棒的工具。Ollama 是最直接的方式，你只需要執行以下指令。
+[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) 是一個平台，旨在讓您更輕鬆地在自己的電腦上本機執行大型語言模型 (LLM)。它支援多種模型，例如 Llama 3.1、Phi 3、Mistral 和 Gemma 2 等。此平台會將模型權重、設定和資料整合成單一套件，簡化整個流程，讓使用者更容易自訂並建立自己的模型。Ollama 適用於 macOS、Linux 和 Windows。如果您想在不依賴雲端服務的情況下試用或部署 LLM，這是很棒的工具。Ollama 是最直接的方式，只需執行下列命令即可。
 
 
 ```bash
@@ -208,7 +209,7 @@ ollama run phi3.5
 
 **Foundry Local**
 
-[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) 是微軟的離線本地裝置執行環境，可在你自己的硬體上完全運行像 Phi 這樣的模型——無需 Azure 訂閱、API 金鑰或網路連線。它會自動選擇最佳的執行提供者（NPU、GPU 或 CPU），並提供相容 OpenAI 的端點，使現有的 `openai`/Azure AI Inference SDK 程式碼只需少量修改即可指向該端點。請參閱 [Foundry Local 文件](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) 開始使用。
+[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) 是 Microsoft 提供的離線裝置端執行階段，可完全在您自己的硬體上執行 Phi 等模型，不需要 Azure 訂閱、API 金鑰或網路連線。它會自動選擇可用的最佳執行提供者（NPU、GPU 或 CPU），並提供與 OpenAI 相容的端點，因此現有的 `openai`/Azure AI Inference SDK 程式碼只需進行極少的修改即可連接至該端點。請參閱 [Foundry Local 文件](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst)以開始使用。
 
 ```bash
 
@@ -236,37 +237,37 @@ print(manager.endpoint, manager.api_key)
 
 **ONNX Runtime for GenAI**
 
-[ONNX Runtime](https://github.com/microsoft/onnxruntime-genai?WT.mc_id=academic-105485-koreyst) 是一個跨平台的推理與訓練機器學習加速器。ONNX Runtime for Generative AI (GENAI) 是一個強大的工具，幫助你高效運行各種平台上的生成式 AI 模型。
+[ONNX Runtime](https://github.com/microsoft/onnxruntime-genai?WT.mc_id=academic-105485-koreyst) 是跨平台的推論與訓練機器學習加速器。ONNX Runtime for Generative AI (GENAI) 是一項功能強大的工具，可協助您在各種平台上高效執行生成式 AI 模型。
 
 ## 什麼是 ONNX Runtime？
-ONNX Runtime 是一個開源專案，用於高效推理機器學習模型。它支援 Open Neural Network Exchange (ONNX) 格式，這是表達機器學習模型的標準。ONNX Runtime 推理能提升用戶體驗並降低成本，支援包括 PyTorch、TensorFlow/Keras 等深度學習框架的模型，也支援像 scikit-learn、LightGBM、XGBoost 等經典機器學習庫。ONNX Runtime 相容於不同硬體、驅動和作業系統，並結合硬體加速器、圖優化與轉換提供最佳效能。
+ONNX Runtime 是一個開放原始碼專案，可讓機器學習模型進行高效能推論。它支援 Open Neural Network Exchange (ONNX) 格式的模型，此格式是表示機器學習模型的標準。ONNX Runtime 推論可帶來更快速的客戶體驗並降低成本，支援 PyTorch 和 TensorFlow/Keras 等深度學習架構的模型，以及 scikit-learn、LightGBM、XGBoost 等傳統機器學習程式庫的模型。ONNX Runtime 相容於不同的硬體、驅動程式和作業系統，並可在適用時利用硬體加速器，以及圖形最佳化和轉換，提供最佳效能。
 
 ## 什麼是生成式 AI？
-生成式 AI 指的是能基於訓練資料創造新內容的 AI 系統，如文字、影像或音樂。例子包括 GPT-3 這樣的語言模型，以及 Stable Diffusion 這樣的影像生成模型。ONNX Runtime for GenAI 提供了生成式 AI 的循環支援，包括使用 ONNX Runtime 推理、logits 處理、搜索與採樣，以及 KV 快取管理。
+生成式 AI 是指能根據受訓資料產生新內容（例如文字、影像或音樂）的 AI 系統。例如 GPT-3 這類語言模型，以及 Stable Diffusion 這類影像生成模型。ONNX Runtime for GenAI 程式庫為 ONNX 模型提供生成式 AI 迴圈，包括使用 ONNX Runtime 進行推論、logits 處理、搜尋與取樣，以及 KV 快取管理。
 
 ## ONNX Runtime for GENAI
-ONNX Runtime for GENAI 拓展了 ONNX Runtime 的功能，以支援生成式 AI 模型。以下是一些關鍵特性：
+ONNX Runtime for GENAI 擴充了 ONNX Runtime 的功能，以支援生成式 AI 模型。以下是幾項重要功能：
 
-- **廣泛平臺支援：** 支援 Windows、Linux、macOS、Android 和 iOS 等多種平臺。
-- **模型支援：** 支援多種熱門生成式 AI 模型，如 LLaMA、GPT-Neo、BLOOM 等等。
-- **效能優化：** 包括針對 NVIDIA GPU、AMD GPU 等各類硬體加速器的優化。
-- **易於使用：** 提供 API 方便應用整合，讓你以最少程式碼生成文字、圖片等內容。
-- 使用者可以呼叫高階的 generate() 方法，或在迴圈中逐步執行模型生成每個詞元，並可選擇在迴圈中更新生成參數。
-- ONNX Runtime 也支援貪婪搜尋、束搜索、TopP 和 TopK 採樣以生成詞元序列，並內建類似重複懲罰的 logits 處理。你也可以輕鬆新增自訂評分。
+- <strong>廣泛的平台支援：</strong>適用於各種平台，包括 Windows、Linux、macOS、Android 和 iOS。
+- <strong>模型支援：</strong>支援許多熱門的生成式 AI 模型，例如 LLaMA、GPT-Neo、BLOOM 等。
+- <strong>效能最佳化：</strong>包含針對各種硬體加速器的最佳化，例如 NVIDIA GPU、AMD GPU 等。
+- <strong>易於使用：</strong>提供 API，方便整合至應用程式，讓您只需編寫少量程式碼即可產生文字、影像和其他內容
+- 使用者可以呼叫高階 generate() 方法，或在迴圈中逐次執行模型，每次產生一個權杖，並可選擇在迴圈內更新生成參數。
+- ONNX Runtime 也支援貪婪搜尋／光束搜尋，以及 TopP、TopK 取樣來產生權杖序列，並內建重複懲罰等 logits 處理功能。您也可以輕鬆新增自訂評分。
 
-## 快速開始
-若要開始使用 ONNX Runtime for GENAI，可以依照以下步驟：
+## 開始使用
+若要開始使用 ONNX Runtime for GENAI，請依照下列步驟操作：
 
 ### 安裝 ONNX Runtime：
 ```Python
 pip install onnxruntime
 ```
-### 安裝生成式 AI 擴充套件：
+### 安裝生成式 AI 擴充功能：
 ```Python
 pip install onnxruntime-genai
 ```
 
-### 運行模型：以下是 Python 的簡單示例：
+### 執行模型：以下是簡單的 Python 範例：
 ```Python
 import onnxruntime_genai as og
 
@@ -284,7 +285,7 @@ output_text = tokenizer.decode(output_tokens)
 
 print(output_text) 
 ```
-### 範例演示：使用 ONNX Runtime GenAI 呼叫 Phi-3.5-Vision
+### 示範：使用 ONNX Runtime GenAI 呼叫 Phi-3.5-Vision
 
 
 ```python
@@ -338,14 +339,14 @@ while not generator.is_done():
 ```
 
 
-<strong>其他方法</strong>
+<strong>其他</strong>
 
-除了 ONNX Runtime、Ollama 和 Foundry Local 等參考方法外，我們也能根據不同廠商提供的模型參考方式完成量化模型的參考，如 Apple MLX 框架搭配 Apple Metal、Qualcomm QNN 搭配 NPU、Intel OpenVINO 搭配 CPU/GPU 等。你也能從 [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst) 獲得更多內容。
+除了 ONNX Runtime、Ollama 和 Foundry Local 等參考方法之外，我們也可以根據不同製造商提供的模型參考方法，完成量化模型的參考實作。例如搭配 Apple Metal 的 Apple MLX 架構、搭配 NPU 的 Qualcomm QNN、搭配 CPU/GPU 的 Intel OpenVINO 等。您也可以在 [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst) 中取得更多內容
 
 
 ## 更多資訊
 
-我們已經了解了 Phi-3/3.5 家族的基礎，但若要深入學習 SLM 需要更多知識。你可以在 Phi-3 Cookbook 找到答案。如想了解更多，請訪問 [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst)。
+我們已了解 Phi-3/3.5 系列的基礎知識，但若要深入了解 SLM，還需要更多知識。您可以在 Phi-3 Cookbook 中找到答案。若想進一步了解，請造訪 [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst)。
 
 ---
 

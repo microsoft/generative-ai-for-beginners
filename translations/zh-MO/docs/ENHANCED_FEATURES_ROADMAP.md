@@ -1,105 +1,105 @@
-# 強化功能與改進路線圖
+# 功能強化及改進路線圖
 
-本文件列出基於全面代碼審查及行業最佳實踐分析，對新手生成式 AI 課程推薦的增強和改進方案。
+本文件根據全面的程式碼審查及業界最佳實務分析，概述對「生成式 AI 初學者」課程的建議強化及改進措施。
 
-## 執行摘要
+## 摘要
 
-代碼庫已就安全性、代碼質量及教育效果進行分析。本文提供立即修復、近期改進及未來增強建議。
+我們已從安全性、程式碼品質及教學成效方面分析程式碼庫。本文件提供即時修正、短期改進及未來強化措施的建議。
 
 ---
 
-## 1. 安全性增強（優先級：關鍵）
+## 1. 安全性強化 (優先級：關鍵)
 
-### 1.1 立即修復（已完成）
+### 1.1 即時修正 (已完成)
 
-| 問題 | 影響檔案 | 狀態 |
+| 問題 | 受影響的檔案 | 狀態 |
 |-------|----------------|--------|
-| 硬編碼 SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | 已修正 |
-| 缺少環境變數驗證 | 多個 JS/TS 檔案 | 已修正 |
-| 不安全的函數調用 | `11-integrating-with-function-calling/js-githubmodels/app.js` | 已修正 |
-| 檔案句柄洩露 | `08-building-search-applications/scripts/` | 已修正 |
-| 缺少請求超時 | `09-building-image-applications/python/` | 已修正 |
+| 硬編碼的 SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | 已修正 |
+| 缺少環境變數驗證 | 多個 JavaScript/TypeScript 檔案 | 已修正 |
+| 不安全的函式呼叫 | `11-integrating-with-function-calling/js-githubmodels/app.js` | 已修正 |
+| 檔案控制代碼洩漏 | `08-building-search-applications/scripts/` | 已修正 |
+| 缺少請求逾時設定 | `09-building-image-applications/python/` | 已修正 |
 
-### 1.2 推薦額外安全功能
+### 1.2 建議新增的安全功能
 
 1. <strong>速率限制範例</strong>
-   - 新增示範如何對 API 調用實現速率限制的範例代碼
-   - 展示指數退避模式
+   - 新增示範如何為 API 呼叫實作速率限制的範例程式碼
+   - 示範指數退避模式
 
-2. **API 密鑰輪替**
-   - 新增有關 API 密鑰輪替最佳實踐的文件
-   - 包含使用 Azure Key Vault 或類似服務的範例
+2. **API 金鑰輪替**
+   - 新增有關輪替 API 金鑰最佳實務的文件
+   - 加入使用 Azure Key Vault 或類似服務的範例
 
 3. <strong>內容安全整合</strong>
    - 新增使用 Azure Content Safety API 的範例
-   - 示範輸入/輸出審查模式
+   - 示範輸入/及輸出審核模式
 
 ---
 
-## 2. 代碼質量提升
+## 2. 程式碼品質改進
 
-### 2.1 新增配置檔案
+### 2.1 新增的設定檔
 
-| 檔案 | 目的 |
+| 檔案 | 用途 |
 |------|---------|
-| `.eslintrc.json` | JavaScript/TypeScript 代碼檢查規則 |
-| `.prettierrc` | 代碼格式化標準 |
-| `pyproject.toml` | Python 工具設定（Black、Ruff、mypy） |
+| `.eslintrc.json` | JavaScript/TypeScript lint 規則 |
+| `.prettierrc` | 程式碼格式標準 |
+| `pyproject.toml` | Python 工具設定 (Black、Ruff、mypy) |
 
-### 2.2 新增共用工具
+### 2.2 建立共用工具
 
 新增 `shared/python/` 模組，包含：
 - `env_utils.py` - 環境變數處理
-- `input_validation.py` - 輸入驗證與消毒
-- `api_utils.py` - 安全 API 請求包裝器
+- `input_validation.py` - 輸入驗證及清理
+- `api_utils.py` - 安全的 API 請求包裝函式
 
-### 2.3 推薦代碼改進
+### 2.3 建議的程式碼改進
 
-1. <strong>型別提示覆蓋</strong>
-   - 補充所有 Python 檔案的型別提示
-   - 啟用所有 TS 項目中的嚴格型別模式
+1. <strong>型別提示覆蓋範圍</strong>
+   - 為所有 Python 檔案新增型別提示
+   - 在所有 TS 專案中啟用嚴格 TypeScript 模式
 
 2. <strong>文件標準</strong>
-   - 為所有 Python 函數添加文檔字符串
-   - 為所有 JavaScript/TypeScript 函數添加 JSDoc 注釋
+   - 為所有 Python 函式新增 docstring
+   - 為所有 JavaScript 函式新增 JSDoc 註解/TypeScript 函式
 
-3. <strong>測試框架</strong>
-   - 添加 pytest 配置及範例測試 _(已完成：`pyproject.toml` 中含 pytest 配置；CI 中執行 [`tests/`](../../../tests) 的共用工具範例測試)_
-   - 添加 JavaScript/TypeScript 的 Jest 配置
+3. <strong>測試架構</strong>
+   - 新增 pytest 設定及測試範例 _(已完成：pytest 設定位於 `pyproject.toml`；共用工具的測試範例位於 [`tests/`](../../../tests) 並在 CI 中執行)_
+   - 為 JavaScript 新增 Jest 設定/TypeScript
 
 ---
 
-## 3. 教育性增強
+## 3. 教學內容強化
 
-### 3.1 新課程主題
+### 3.1 新課堂主題
 
-1. **AI 應用中的安全性**（建議第 22 課）
-   - 提示注入攻擊與防禦
-   - API 密鑰管理
-   - 內容審查
-   - 速率限制與濫用防範
+1. **AI 應用程式中的安全性** (建議課堂 22)
+   - 提示注入攻擊及防禦
+   - API 金鑰管理
+   - 內容審核
+   - 速率限制及濫用防範
 
-2. <strong>生產部署</strong>（建議第 23 課）
+2. <strong>正式環境部署</strong> (建議課堂 23)
    - 使用 Docker 容器化
    - CI/CD 管道
-   - 監控與日誌
+   - 監控及記錄
    - 成本管理
 
-3. **進階 RAG 技術**（建議第 24 課）
-   - 混合搜索（關鍵字 + 語義）
-   - 重排策略
+3. **進階 RAG 技術** (建議課堂 24)
+   - 混合式搜尋 (關鍵字 + 語義)
+   - 重新排序策略
    - 多模態 RAG
    - 評估指標
 
-### 3.2 現有課程改進
+### 3.2 現有課堂改進
 
-| 課程 | 推薦改進 |
+| 課堂 | 建議改進 |
 |--------|------------------------|
-| 06 - 文字生成 | 新增串流式響應範例 |
-| 07 - 聊天應用 | 新增對話記憶模式 |
-| 08 - 搜索應用 | 新增向量資料庫比較 |
-| 09 - 影像生成 | 新增圖片編輯/變化範例 |
-| 11 - 函數呼叫 | 新增平行函數呼叫 |
+| 06 - 文字生成 | 新增串流回應範例 |
+| 07 - 聊天應用程式 | 新增對話記憶模式 |
+| 08 - 搜尋應用程式 | 新增向量資料庫比較 |
+| 09 - 圖像生成 | 新增圖像編輯/及變化範例 |
+| 11 - 函式呼叫 | 新增平行函式呼叫 |
 | 15 - RAG | 新增分塊策略比較 |
 | 17 - AI 代理 | 新增多代理協調 |
 
@@ -107,41 +107,41 @@
 
 ## 4. API 現代化
 
-### 4.1 棄用 API 模式（遷移完成）
+### 4.1 已棄用的 API 模式 (遷移已完成)
 
-所有 Python 與 TypeScript 的 <strong>聊天</strong> 範例已從 Chat Completions API 遷移到 **Responses API**（`client.responses.create(...)` → `response.output_text`）。
+所有 Python 及 TypeScript <strong>聊天</strong> 範例均已從 Chat Completions API 遷移至 **Responses API** (`client.responses.create(...)` → `response.output_text`).
 
 | 舊模式 | 新模式 | 狀態 |
 |-------------|-------------|--------|
-| `openai.api_type = "azure"` / `AzureOpenAI()`（聊天） | `OpenAI(base_url="<endpoint>/openai/v1/")`（Responses API） | 已完成 |
+| `openai.api_type = "azure"` / `AzureOpenAI()` (聊天) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | 已完成 |
 | `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | 已完成 |
-| `@azure/openai` `OpenAIClient.getChatCompletions()`（TypeScript） | `openai` 套件 `client.responses.create()` → `response.output_text` | 已完成 |
+| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` 套件 `client.responses.create()` → `response.output_text` | 已完成 |
 | `df.append()` (pandas) | `pd.concat()` | 已完成 |
 
-> **注意：** 使用 `azure-ai-inference` / `@azure-rest/ai-inference` SDK（`client.complete()`）的 Microsoft Foundry Models 範例仍使用模型推斷 API，該 API 不支持 Responses API。`AzureOpenAI()` 仍在可用的情況下保留（用於 embedding 及影像生成）。
+> **注意:** beta `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) 已於 2026-08-26 停用。Microsoft Foundry Models 範例現時使用 `openai` SDK 連接至 Foundry `/openai/v1/` 端點： `client.responses.create()` 適用於 OpenAI 模型，例如 `gpt-5-mini`；而 `client.chat.completions.create()` 則適用於非 OpenAI 模型 (例如 Llama) 以及 `temperature` 示範。 `AzureOpenAI()` 在仍然有效的情況下會刻意保留 (嵌入及圖像生成).
 
-### 4.2 新 API 功能示範
+### 4.2 示範的新 API 功能
 
-1. <strong>結構化輸出</strong>（OpenAI）
+1. <strong>結構化輸出</strong> (OpenAI)
    - JSON 模式
-   - 帶嚴格 schema 的函數調用
+   - 使用嚴格結構描述進行函式呼叫
 
 2. <strong>視覺功能</strong>
-   - 使用 GPT-4o（視覺）的圖片分析
+   - 使用 GPT-4o 分析圖像 (視覺)
    - 多模態提示
 
-3. **Responses API 內建工具**（取代舊 Assistants API）
-   - 代碼解釋器
-   - 文件搜索
-   - 網頁搜索與自訂工具
+3. **Responses API 內置工具** (取代舊版 Assistants API)
+   - 程式碼解譯器
+   - 檔案搜尋
+   - 網頁搜尋及自訂工具
 
 ---
 
-## 5. 基礎設施改進
+## 5. 基礎架構改進
 
-### 5.1 CI/CD 增強
+### 5.1 CI/CD 強化
 
-已實作於 [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml)：Python 代碼檢查/格式化（Ruff + Black）於維護中的 `shared/` 工具模組採強制執行，課程其餘部分則為建議性，且針對 JavaScript/TypeScript 執行 ESLint 建議性檢查。示範基準為：
+已在 [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml)中實作：Python lint/及格式化 (Ruff + Black) 已 <strong>在受維護的</strong> 上強制執行 `shared/` 工具模組，並以建議模式套用至課程其餘部分，此外亦對 JavaScript <strong>採用建議模式</strong> TypeScript 全課程，並對 JavaScript 執行建議模式的 ESLint 檢查。示範基準設定如下：/示範基準設定如下：
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -172,9 +172,9 @@ jobs:
       - run: npx eslint .
 ```
 
-### 5.2 安全掃描
+### 5.2 安全性掃描
 
-已實作於 [`.github/workflows/security.yml`](../../../.github/workflows/security.yml)：Python 及 JavaScript/TypeScript 的 CodeQL 分析（觸發於 push、pull request 與每週排程），此外於 pull request 執行相依性審查。示範基準為：
+已在 [`.github/workflows/security.yml`](../../../.github/workflows/security.yml)中實作：對 Python 及 JavaScript 執行 CodeQL 分析/TypeScript (於推送、提取要求及每週排程時執行) 並在提取要求中進行相依性審查。示範基準設定如下：
 
 ```yaml
 # .github/workflows/security.yml
@@ -201,11 +201,11 @@ jobs:
 
 ---
 
-## 6. 開發體驗改進
+## 6. 開發者體驗改進
 
-### 6.1 DevContainer 增強
+### 6.1 DevContainer 強化
 
-已實作於 [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) 與 [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh)：容器現在內置 Pylance、Black 格式化工具、Ruff、ESLint、Prettier 及 Copilot 擴充功能，啟用保存時格式化並連結到 repo 的 Black/Prettier 設定，且安裝開發工具（`ruff`、`black`、`mypy`、`pytest`），使 [code-quality workflow](../../../.github/workflows/code-quality.yml) 可於本地重現。基底映像使用 `mcr.microsoft.com/devcontainers/universal`，已內含 Python 和 Node，不需額外功能。示範基準為：
+已在 [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) 及 [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh)中實作：容器現已內置 Pylance、Black 格式化程式、Ruff、ESLint、Prettier 及 Copilot 擴充功能，並啟用儲存時格式化，連接至儲存庫的 Black/及 Prettier 設定，並安裝開發工具 (`ruff`, `black`, `mypy`, `pytest`) 以便 [程式碼品質工作流程](../../../.github/workflows/code-quality.yml) 可在本機重現。 `mcr.microsoft.com/devcontainers/universal` 基礎映像已包含 Python 及 Node，因此無需額外功能。示範基準設定如下：
 
 ```json
 {
@@ -239,113 +239,113 @@ jobs:
 }
 ```
 
-### 6.2 互動式遊樂場
+### 6.2 互動式 Playground
 
 考慮新增：
-- 帶預置 API 密鑰（透過環境變數）的 Jupyter 筆記本
-- 適合視覺學習者的 Gradio/Streamlit 示範
-- 用於知識評估的互動式測驗
+- 預先填入 API 金鑰的 Jupyter notebook (透過環境變數)
+- Gradio/供視覺型學習者使用的 Streamlit 示範
+- 用於知識評估的互動測驗
 
 ---
 
 ## 7. 多語言支援
 
-### 7.1 目前語言涵蓋
+### 7.1 目前的語言覆蓋範圍
 
-| 技術 | 涵蓋課程 | 狀態 |
+| 技術 | 涵蓋的課堂 | 狀態 |
 |------------|-----------------|--------|
-| Python | 全部 | 完整 |
+| Python | 全部 | 完成 |
 | TypeScript | 06-09, 11 | 部分 |
 | JavaScript | 06-08, 11 | 部分 |
 | .NET/C# | 部分 | 部分 |
 
-### 7.2 推薦新增語言
+### 7.2 建議新增
 
-1. **Go** - AI/ML 工具快速成長中
-2. **Rust** - 性能區域關鍵應用
-3. **Java/Kotlin** - 企業應用
+1. **Go** - AI/及 ML 工具日益普及
+2. **Rust** - 效能關鍵型應用程式
+3. **Java/Kotlin** - 企業應用程式
 
 ---
 
-## 8. 性能優化
+## 8. 效能最佳化
 
-### 8.1 代碼層級優化
+### 8.1 程式碼層級的最佳化
 
-1. **非同步/等待模式**
+1. **非同步/Await 模式**
    - 新增批次處理的非同步範例
-   - 展示併發 API 呼叫
+   - 示範並行 API 呼叫
 
 2. <strong>快取策略</strong>
-   - 新增 embedding 快取範例
-   - 展示回應快取模式
+   - 新增嵌入快取範例
+   - 示範回應快取模式
 
-3. **Token 優化**
-   - 添加 tiktoken 使用範例
-   - 展示提示壓縮技術
+3. **Token 最佳化**
+   - 新增 tiktoken 使用範例
+   - 示範提示壓縮技術
 
-### 8.2 成本優化範例
+### 8.2 成本最佳化範例
 
-新增示範：
-- 根據任務複雜度選擇模型
-- 提示工程以提升 token 效率
-- 批量處理實現批量操作
+新增以下示範範例：
+- 根據任務複雜程度選擇模型
+- 以提升 token 使用效率為目標的提示工程
+- 用於大量操作的批次處理
 
 ---
 
-## 9. 可及性與國際化
+## 9. 無障礙及國際化
 
-### 9.1 當前翻譯狀態
+### 9.1 目前的翻譯狀態
 
-所有翻譯均【完整】由 [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) 自動生成，該工具保持 50 多種語言版本的課程與英語版同步。翻譯內容放置於 `translations/`，本地化圖片位於 `translated_images/`；完整可用語言列表發佈於資料庫 README 頂部。
+所有翻譯均已 <strong>完成</strong> 並由 [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst)自動產生；此工具會產生並維持課程 50 多種語言版本與英文原文同步。已翻譯內容存放於 `translations/` 而本地化圖像則存放於 `translated_images/`；所有可用語言的完整清單已發布於儲存庫 README 頂部。
 
-| 方面 | 狀態 |
+| 項目 | 狀態 |
 |--------|--------|
-| 翻譯覆蓋率 | 完整 — 50 多種語言，所有課程 |
-| 翻譯方式 | 透過 [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) 自動化 |
-| 與英文原稿保持同步 | 是 — 自動重生成 |
+| 翻譯覆蓋範圍 | 已完成 — 50 多種語言，涵蓋所有課堂 |
+| 翻譯方式 | 透過 [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
+| 與英文原文保持同步 | 是 — 自動重新產生 |
 
-### 9.2 可及性改進
+### 9.2 無障礙改進
 
-1. 所有圖片添加替代文字
-2. 確保程式碼範例具有適當語法高亮
-3. 全部影片內容添加字幕稿
+1. 為所有圖像新增替代文字
+2. 確保程式碼範例具備適當的語法突顯
+3. 為所有影片內容新增影片逐字稿
 4. 確保色彩對比符合 WCAG 指引
 
 ---
 
 ## 10. 實施優先次序
 
-### 第一階段：立即（第 1-2 週）
-- [x] 修復關鍵安全問題
-- [x] 新增代碼質量配置
+### 第一階段：即時處理 (第 1–2 週)
+- [x] 修正關鍵安全問題
+- [x] 新增程式碼品質設定
 - [x] 建立共用工具
-- [x] 文件化安全指引
+- [x] 編寫安全指引文件
 
-### 第二階段：短期（第 3-4 週）
-- [x] 更新棄用 API 模式（聊天完成 → Responses API，Python + TypeScript）
-- [ ] 為所有 Python 檔案添加型別提示（維護中的 `shared/` 模組已完成；課程範例保持簡單）
-- [x] 新增 CI/CD 工作流程以保證代碼質量
-- [x] 創建安全掃描工作流程
+### 第二階段：短期 (第 3–4 週)
+- [x] 更新已棄用的 API 模式 (Chat Completions → Responses API，Python + TypeScript)
+- [ ] 為所有 Python 檔案新增型別提示 (已在受維護的 `shared/` 模組中完成；課堂範例則保持簡單)
+- [x] 新增 CI/CD 程式碼品質工作流程
+- [x] 建立安全性掃描工作流程
 
-### 第三階段：中期（第 2-3 個月）
-- [ ] 新增安全相關課程
-- [ ] 新增生產部署課程
-- [x] 優化 DevContainer 設置
-- [ ] 新增互動示範
+### 第三階段：中期 (第 2–3 個月)
+- [ ] 新增安全課堂
+- [ ] 新增正式環境部署課堂
+- [x] 改進 DevContainer 設定
+- [ ] 新增互動式示範
 
-### 第四階段：長期（第 4 個月以上）
-- [ ] 新增進階 RAG 課程
-- [ ] 擴充語言涵蓋範圍
-- [ ] 增建全面測試套件
+### 第四階段：長期 (第 4 個月起)
+- [ ] 新增進階 RAG 課堂
+- [ ] 擴展語言覆蓋範圍
+- [ ] 新增全面的測試套件
 - [ ] 建立認證計劃
 
 ---
 
 ## 結論
 
-本路線圖提供系統化方案以優化新手生成式 AI 課程。透過解決安全問題、更新 API 並增補教學內容，課程將更好裝備學員應對實務 AI 應用開發。
+本路線圖為改進「生成式 AI 初學者」課程提供有系統的方法。透過處理安全問題、將 API 現代化及新增教學內容，本課程將更有效地讓學生為開發真實世界的 AI 應用程式做好準備。
 
-如有問題或欲作出貢獻，請於 GitHub 資料庫開啟 Issue。
+如有疑問或希望作出貢獻，請在 GitHub 儲存庫中提交 issue。
 
 ---
 

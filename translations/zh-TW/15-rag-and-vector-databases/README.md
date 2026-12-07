@@ -20,11 +20,11 @@
 
 完成本課程後，你將能夠：
 
-- 解釋 RAG 在資料檢索和處理上的重要性。
+- 說明 RAG 在資料擷取與處理中的重要性。
 
-- 設置 RAG 應用並將你的資料紮根於 LLM。
+- 設定 RAG 應用程式，並以你的資料為 LLM 提供依據
 
-- 有效整合 RAG 與向量資料庫於 LLM 應用中。
+- 在 LLM 應用程式中有效整合 RAG 與向量資料庫。
 
 ## 我們的場景：用我們自己的資料強化 LLM
 
@@ -36,7 +36,7 @@
 
 - `Azure AI Search` 和 `Azure Cosmos DB:` 向量資料庫，用於存儲資料並建立搜尋索引
 
-使用者將能從自己的筆記建立練習小測驗、複習抽認卡，並將內容摘要成簡潔的概覽。讓我們先了解 RAG 是什麼以及它如何運作：
+使用者將能夠根據筆記建立練習測驗和複習用抽認卡，並將筆記整理成簡明概要。首先，讓我們看看 RAG 是什麼以及它如何運作：
 
 ## 檢索增強生成 (RAG)
 
@@ -56,9 +56,9 @@
 
 - **增強生成：** LLM 基於檢索到的資料增強回應，使生成的回答不僅基於預訓練資料，也基於附加的相關上下文。再由 LLM 回傳答案給使用者。
 
-![示意 RAG 架構](../../../translated_images/zh-TW/encoder-decode.f2658c25d0eadee2.webp)
+![顯示 RAG 架構的示意圖](../../../translated_images/zh-TW/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-RAG 的架構透過 transformer 實現，包含兩部分：編碼器和解碼器。例如使用者發問時，輸入文字被「編碼」成捕捉詞義的向量，這些向量再被「解碼」到我們的文件索引中，並根據使用者查詢生成新的文字。LLM 使用編碼器-解碼器模型來產生輸出。
+RAG 結合檢索器與生成器：查詢會轉換成向量，並與文件索引比對以找出相關文字區塊，接著將這些區塊作為上下文提供給 LLM，由 LLM 產生回應。檢索器與生成器可以使用不同的模型；RAG 不要求使用編碼器－解碼器 Transformer。
 
 根據論文：[Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst)，實作 RAG 有以下兩種方式：
 
@@ -76,13 +76,13 @@ RAG 的架構透過 transformer 實現，包含兩部分：編碼器和解碼器
 
 ## 建立知識庫
 
-我們的應用主要基於個人資料，也就是 AI 初學者課程中的神經網路單元。
+我們的應用程式以我們的個人資料為基礎，也就是 AI for Beginners 課程中的神經網路課程。
 
 ### 向量資料庫
 
 向量資料庫不同於傳統資料庫，是一種專門設計來存儲、管理和搜尋嵌入向量的資料庫。它存放文件的數值化表示。將資料拆分為數值嵌入讓 AI 系統更容易理解和處理這些資料。
 
-我們將嵌入存到向量資料庫，因為 LLM 對能接受的輸入字元數有限。你無法將整個嵌入直接傳給 LLM，因此需要將其拆分成多個片段，當使用者提問時，與問題最相符的嵌入片段會被回傳並與提示一同使用。拆分片段也能降低傳入 LLM 的字元數，節省成本。
+由於大型語言模型（LLM）的輸入 token 數量有限，我們會在嵌入文件前將文件切分成多個區塊。當使用者提出問題時，與查詢最相似的嵌入向量會找出相關的文字區塊，並將其與提示一同傳回。分塊也能減少傳入大型語言模型的 token 數量，因此可以降低成本。
 
 常見的向量資料庫包括 Azure Cosmos DB、Clarifyai、Pinecone、Chromadb、ScaNN、Qdrant 和 DeepLake。你可以透過 Azure CLI 使用以下指令建立 Azure Cosmos DB 模型：
 
@@ -141,9 +141,9 @@ def split_text(text, max_length, min_length):
 
 ### 向量相似度
 
-檢索器會從知識庫中尋找接近的嵌入，即最接近的鄰居，因為它們代表相似的文字。在情境中，使用者提問先被嵌入，接著與相似嵌入做匹配。常用的相似度衡量方法是餘弦相似度 (cosine similarity)，基於兩向量之間夾角。
+檢索器會搜尋知識資料庫，找出彼此接近的嵌入向量，也就是最近鄰，因為它們代表相似的文字。在此情境中，使用者提交查詢時，系統會先將查詢轉換為嵌入向量，再與相似的嵌入向量進行比對。最常用來比較向量相似度的度量方式是餘弦相似度，它是根據兩個向量之間的角度計算而得。
 
-其他測量相似度的方案還有歐氏距離 (Euclidean distance)，即向量端點間的直線距離和點積 (dot product)，用來計算兩向量對應元素乘積之和。
+我們可以用來衡量相似度的其他指標包括歐幾里得距離，也就是向量端點之間的直線距離，以及點積，也就是兩個向量中對應元素乘積的總和。
 
 ### 搜尋索引
 
@@ -166,20 +166,26 @@ distances, indices = nbrs.kneighbors(embeddings)
 查詢資料庫後，可能需要將結果依相關性排序。重新排序的 LLM 利用機器學習提升搜尋結果的相關性，從最相關開始排序。以 Azure AI Search 為例，重新排序由語意重新排序器自動完成。以下是基於最近鄰重新排序的範例：
 
 ```python
-# 找出最相似的文件
+# Find the most similar documents
 distances, indices = nbrs.kneighbors([query_vector])
 
-index = []
-# 列印最相似的文件
-for i in range(3):
-    index = indices[0][i]
-    for index in indices[0]:
-        print(flattened_df['chunks'].iloc[index])
-        print(flattened_df['path'].iloc[index])
-        print(flattened_df['distances'].iloc[index])
-    else:
-        print(f"Index {index} not found in DataFrame")
+# Print the three most similar documents with their distance to the question
+for distance, index in zip(distances[0][:3], indices[0][:3]):
+    print(flattened_df['chunks'].iloc[index])
+    print(flattened_df['path'].iloc[index])
+    print(distance)
 ```
+
+### 選擇性練習：拒絕沒有佐證段落的問題
+
+上述索引使用預設的歐幾里得距離：<strong>距離越小越好</strong>。`kneighbors` 即使沒有任何段落能回答問題，仍會傳回最近的段落。使用這些段落前，請嘗試設定最大距離：
+
+1. 建立一組有標註的校準資料集，其中包含幾個可由課程資料回答的問題，例如「感知器會執行哪種類型的分類？」和「課程中討論了哪些神經網路框架？」，以及幾個刻意設計為無法回答的問題，例如「日本的首都是哪裡？」和「如何烤酸種麵包？」。檢查來源段落以確認標註。
+2. 使用 `create_embeddings` 將每個問題嵌入，查詢 `nbrs.kneighbors([query_vector])`，並將最近距離（`distances[0][0]`）與標註一併記錄。比較這些距離，並從這些已標註的範例中選出一個最大值；兩者可能會重疊，因此請同時考慮被拒絕的可回答問題，以及被接受的無法回答問題。
+3. 使用未參與校準的其他可回答和無法回答問題，測試選定的最大值。檢視檢索到的段落，並將判定結果與標註比較。如果結果不理想，請重新檢視校準資料集，並使用新的保留問題再次評估。
+4. 作為下方聊天機器人的延伸，將每個傳回的距離與其索引配對，並且只包含距離<strong>小於或等於</strong>最大值的區塊。如果沒有區塊符合條件，請在呼叫模型前傳回類似「提供的文件中沒有足夠的證據可以回答這個問題。」的訊息。否則，只使用符合條件的區塊作為上下文。
+
+距離是一種啟發式指標，並非某段文字能回答問題的證明。若語料庫或嵌入表示有所變更，請重新校準最大值；不要沿用不同距離或相似度度量的閾值。
 
 ## 整合應用
 
@@ -236,7 +242,7 @@ chatbot(user_input)
 
 ## RAG（檢索增強生成）與向量資料庫的應用案例
 
-有許多不同用例中，函數調用可改善你的應用，例如：
+RAG 可以改善您應用程式的使用情境有很多種，例如：
 
 - 問答系統：將企業資料紮根到能被員工問答使用的聊天系統中。
 
@@ -248,7 +254,7 @@ chatbot(user_input)
 
 ## 總結
 
-我們已介紹 RAG 的基本範疇，包含將資料加入應用、使用者查詢與輸出。為了簡化 RAG 的構建，你可以使用像 Semanti Kernel、Langchain 或 Autogen 等框架。
+本課介紹了 RAG 的基礎知識，涵蓋從將資料新增至應用程式，到處理查詢並產生回應。Semantic Kernel 和 LangChain 等框架可協助整理檢索管線。如果您的應用程式需要代理程式來決定何時檢索資訊或呼叫其他工具，請繼續閱讀 [第 17 課：建置 AI 代理程式](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)，本課將使用 Microsoft Agent Framework 和 Microsoft Foundry。
 
 ## 作業
 

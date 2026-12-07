@@ -1,246 +1,438 @@
-[![開源模型](../../../translated_images/zh-HK/17-lesson-banner.a5b918fb0920e4e6.webp)](https://youtu.be/yAXVW-lUINc?si=bOtW9nL6jc3XJgOM)
+[![AI agents 課堂影片 (於 2026 年 12 月本次更新前錄製)](../../../translated_images/zh-HK/17-lesson-banner.a5b918fb0920e4e6.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/yAXVW-lUINc)
 
-## 介紹
+# 建構 AI agents
 
-AI 代理是生成式 AI 中一個令人興奮的發展，讓大型語言模型（LLM）從助手進化為能夠採取行動的代理。AI 代理框架讓開發者能夠創建應用程式，賦予 LLM 使用工具和狀態管理的能力。這些框架還增強了可視性，使用戶和開發者能夠監控 LLM 計劃的行動，從而提升體驗管理。
+## 簡介
 
-本課程將涵蓋以下領域：
+AI agents 結合語言模型、工具和對話狀態。它不只會
+建議下一步怎樣做，還可以選擇可用工具、檢視工具結果，並
+決定接下來怎樣做。你作為開發人員，決定它可以執行哪些動作。
 
-- 了解什麼是 AI 代理 - AI 代理到底是什麼？
-- 探索五種不同的 AI 代理框架 - 它們的獨特之處是什麼？
-- 將這些 AI 代理應用於不同的用例 - 何時應該使用 AI 代理？
+本課程介紹 Microsoft 平台上三個互相補足的構建模組：
+
+- **Microsoft Agent Framework**: 以 Python 或 .NET 編寫和協調 agents。
+- **Foundry Agent Service**: 使用受管理服務來管理 agent 定義、對話和工具。
+- **Microsoft Foundry Models**: 尋找並部署 agents 呼叫的模型。
+
+原始影片介紹的是較早期的框架。請按照以下範例，了解
+目前的實作方式。產品和套件資料已於 **2026 年 12 月 4 日**.
 
 ## 學習目標
 
-完成本課程後，您將能夠：
+完成本課程後，你將能夠：
 
-- 解釋什麼是 AI 代理以及它們如何被使用。
-- 了解一些流行的 AI 代理框架之間的差異，以及它們如何不同。
-- 理解 AI 代理的運作方式，從而建立相關應用程式。
+- 解釋 **LLM + 狀態 + 工具** 這個 agent 定義。
+- 使用具型別的函式工具和 Microsoft Entra ID 驗證，建構 Agent Framework agent。
+- 保留對話狀態並協調多個 agents。
+- 選擇自行執行 agent 應用程式，還是使用 Foundry Agent Service。
+- 評估 agent 的行為，並以權限和人工核准保護工具。
 
-## 什麼是 AI 代理？
+## 甚麼是 AI agents？
 
-AI 代理是生成式 AI 領域中非常令人興奮的一環。隨著興奮而來的，有時也會對術語及其應用產生混淆。為了簡化並涵蓋大部分稱為 AI 代理的工具，我們將採用以下定義：
+**AI agents 讓大型語言模型 (LLMs) 能夠執行任務，方法是讓它們存取
+狀態和工具.**
 
-AI 代理讓大型語言模型（LLM）能透過獲得<strong>狀態</strong>和<strong>工具</strong>來執行任務。
+![Agent 結合語言模型、對話狀態和工具，以執行使用者的要求。](../../../translated_images/zh-HK/what-agent.21f2893bdfd01e6a.webp?WT.mc_id=academic-105485-koreyst)
 
-![代理模型](../../../translated_images/zh-HK/what-agent.21f2893bdfd01e6a.webp)
+<strong>大型語言模型</strong> - 模型會理解要求，並提出下一步行動。
+Foundry 目錄中的範例包括 `gpt-5-mini` (版本 `2025-08-07`),
+`gpt-5.4-mini` (版本 `2026-03-17`) 和 `Llama-3.3-70B-Instruct`。這些模型已
+正式推出 (GA) ，詳見已核實的
+[模型生命週期表](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst).
+GA 不代表模型在所有區域均可用，或與所有工具相容。本課程
+使用課程預設模型， `gpt-5-mini`並以你選擇的名稱部署。
 
-我們來定義這些術語：
+<strong>狀態</strong> - 對話記錄、工具結果和應用程式資料會為
+下一輪提供背景資訊。狀態不等同模型訓練，而且不會
+在程序重新啟動後自動保留。
 
-<strong>大型語言模型</strong> - 指本課程中提及的模型，如 GPT-5、GPT-4o 及 Llama 3.3 等。
+<strong>工具</strong> - 函式、搜尋服務、API 或其他 agents 可執行特定任務。
+模型會要求呼叫工具；你的應用程式或服務會執行該工具。
+向模型提供工具，不代表授予它繞過應用程式存取控制的權限。
 
-<strong>狀態</strong> - 指 LLM 正在運作的上下文情境。LLM 利用過往行動和當前情境指導其後續決策。AI 代理框架讓開發者更容易維護這些上下文。
+## 何時使用 agents
 
-<strong>工具</strong> - 為完成用戶要求且 LLM 已計劃的任務，LLM 需要使用工具。一些工具範例如資料庫、API、外部應用程式甚至其他 LLM！
+如果任務的下一步取決於過程中發現的資訊，agents 就很有用。
+教育助理可以檢索課程指引、檢查課堂先修要求，並
+向學員提出澄清問題。支援 agent 可以診斷問題並草擬
+工單，交由人員核准。
 
-這些定義希望能為你奠定良好基礎，接下來我們將探討它們如何被實作。讓我們探索幾種不同的 AI 代理框架：
+固定計算或可預測的流程應使用一般程式碼。如果只需要根據文件提供答案，
+則可使用檢索和單次模型呼叫。多個 agents
+會增加延遲、成本和故障模式：先從一個開始，有明確理由才增加。
 
-## LangChain 代理
+| 你的需求 | 合適的起點 | 由你負責運作的項目 |
+| --- | --- | --- |
+| 自訂 Python//.NET 邏輯、明確工作流程和本機工具 | Microsoft Agent Framework | 你的應用程式、代管環境、狀態儲存和遙測 |
+| 受管理的 agent 定義、服務端工具和對話 | Foundry Agent Service | Agent 設定、存取權、評估和已連線資源；Foundry 負責運作 agent 服務 |
+| 現有的圖形式應用程式或其他生態系統 | 其他框架，例如 LangGraph | 你的應用程式和框架整合；Foundry 仍可提供模型 |
 
-[LangChain 代理](https://python.langchain.com/docs/how_to/#agents?WT.mc_id=academic-105485-koreyst) 是我們上述定義的實作。
+這些選項並非互斥。Agent Framework 可呼叫 Foundry Agent Service，
+而 Agent Framework 程式碼亦可封裝成 Foundry 代管 agent。
 
-為管理<strong>狀態</strong>，它使用一個內建函式稱為 `AgentExecutor`。此函式接受已定義的 `agent` 和可用的 `tools`。
+## Microsoft Foundry Models
 
-`AgentExecutor` 同時儲存聊天歷史以提供聊天上下文。
+[Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+提供 Microsoft、OpenAI 和其他供應商的模型目錄。請查看
+模型資訊卡，了解其授權、生命週期、支援的 API、工具呼叫、區域和價格。
+不要假設只要更改模型名稱，agent 的行為就會維持不變。
 
-![Langchain 代理](../../../translated_images/zh-HK/langchain-agents.edcc55b5d5c43716.webp)
+### 部署模型並進行驗證
 
-LangChain 提供一個可以匯入您的應用程式並供 LLM 使用的 [工具目錄](https://integrations.langchain.com/tools?WT.mc_id=academic-105485-koreyst)。這些工具由社群及 LangChain 團隊製作。
+1. 按照 [課程供應商設定指引](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+   和 [Foundry 資源快速入門指南](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst)
+   在你的 Azure 訂用帳戶中建立 Foundry 資源和專案。
+2. 在 [Foundry 目錄](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst),
+   中選擇 `gpt-5-mini` 並使用可用的 **Global Standard** 部署來部署模型。
+   記下 <strong>部署名稱</strong>, 而不只是目錄中的模型 ID。
+3. 從專案的歡迎 <strong>概覽頁面</strong> 複製/專案端點。其格式如下
+   `https://<resource>.services.ai.azure.com/api/projects/<project>`.
+4. 請向管理員索取 **Foundry User** 角色 (（前稱 **Azure AI User**) ），並在適當的 Foundry 範圍指派
+   該角色，才能呼叫模型和 agents。建立資源或部署需要額外
+   權限；請參閱 [快速入門的先決條件](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst).
+5. 安裝 [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-105485-koreyst),
+   後執行 `az login`，並選取預期使用的訂用帳戶 `az account set --subscription <subscription-id>`.
+   範例會在本機使用 `AzureCliCredential` 。在 Azure 中，請優先使用經審慎
+   設定的受控識別，而不是開發人員的 CLI 工作階段。
 
-您可以定義這些工具並傳入 `AgentExecutor`。
+> [!IMPORTANT]
+> Foundry 讓你可以輕鬆探索模型， <strong>但不保證推論免費</strong>.
+> 執行範例前，請檢查試用資格、訂用帳戶收費、模型和工具費用，以及配額。
+> 請設定預算，並移除不再需要的資源。
 
-可視化是討論 AI 代理時另一重要方面。應用開發者需了解 LLM 使用的是哪個工具及使用原因。為此，LangChain 團隊開發了 LangSmith。
+### 了解部署選項
 
-## AutoGen
+**無伺服器 API** 表示推論基礎結構由 Microsoft 運作。在這個
+選項中， **Standard** 部署按 token 收費，而 **Provisioned** 部署則
+預留輸送量容量。Global、Data Zone 和以地理區域為基礎的選項會影響
+推論的處理地點。本練習通常不需要 Provisioned 容量。
+受管理計算是另一個選項，適用於需要專用計算資源的模型。
+請參閱 [部署類型比較](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types?WT.mc_id=academic-105485-koreyst).
 
-下一個我們將討論的 AI 代理框架是 [AutoGen](https://microsoft.github.io/autogen/?WT.mc_id=academic-105485-koreyst)。AutoGen 主要聚焦於對話。代理既是 <strong>可對話的</strong>，又是 <strong>可自定義的</strong>。
+**Model router**, 版本 `2025-11-18`已正式推出，並會在支援的底層模型中作出選擇。
+它不能取代工具相容性檢查或結果評估。
+本課程請使用指定部署，令比較結果更容易理解。
 
-**可對話的 -** LLMs 能與另一個 LLM 開始並持續對話來完成任務。這是透過創建 `AssistantAgents` 並給予其特定的系統訊息來實現。
+> [!NOTE]
+> **之前用過 GitHub Models？以下說明如何轉換.** 該服務已於
+> **2026 年 7 月 30 日**, 終止，包括其推論 API。請建立 Foundry 專案、部署
+> 模型、更換端點，並以 Entra ID 驗證取代舊有的模型存取 token。
+> 請從環境中移除舊有的模型存取密碼。
+> 請參閱 [官方遷移指南](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/quickstart-github-models?WT.mc_id=academic-105485-koreyst).
 
-```python
+以下是遷移方式的比較， <strong>並非可執行的舊版範例</strong>:
 
-autogen.AssistantAgent( name="Coder", llm_config=llm_config, ) pm = autogen.AssistantAgent( name="Product_manager", system_message="Creative in software product ideas.", llm_config=llm_config, )
-
+```diff
+- client = OpenAI(base_url=legacy_endpoint, api_key=legacy_model_access_token)
++ credential = AzureCliCredential()
++ project = AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=credential)
++ client = project.get_openai_client()
 ```
 
-<strong>可自定義</strong> - 代理不僅可定義為 LLM，也可是使用者或工具。作為開發者，您可以定義一個 `UserProxyAgent`，負責與使用者互動，收集完成任務的回饋。此回饋可用於繼續執行或停止任務。
+完整的 [模型存取範例](../../../17-ai-agents/python/models.py?WT.mc_id=academic-105485-koreyst) 會載入 `.env`、進行驗證、
+呼叫已部署的模型，並關閉用戶端。專案端點和資源端點並不相同：
+不要自行猜測，將專案路徑附加到資源端點。
 
-```python
-user_proxy = UserProxyAgent(name="user_proxy")
-```
-
-### 狀態與工具
-
-要修改和管理狀態，助理代理會生成 Python 代碼來完成任務。
-
-以下是流程示例：
-
-![AutoGen](../../../translated_images/zh-HK/autogen.dee9a25a45fde584.webp)
-
-#### 用系統訊息定義 LLM
-
-```python
-system_message="For weather related tasks, only use the functions you have been provided with. Reply TERMINATE when the task is done."
-```
-
-此系統訊息指示該 LLM 哪些函數與其任務相關。請記住，在 AutoGen 中您可以定義多個擁有不同系統訊息的 AssistantAgents。
-
-#### 聊天由用戶發起
-
-```python
-user_proxy.initiate_chat( chatbot, message="I am planning a trip to NYC next week, can you help me pick out what to wear? ", )
-
-```
-
-這條來自 user_proxy（人類）的訊息將啟動代理探索應執行函數的過程。
-
-#### 執行函數
-
-```bash
-chatbot (to user_proxy):
-
-***** Suggested tool Call: get_weather ***** Arguments: {"location":"New York City, NY","time_periond:"7","temperature_unit":"Celsius"} ******************************************************** --------------------------------------------------------------------------------
-
->>>>>>>> EXECUTING FUNCTION get_weather... user_proxy (to chatbot): ***** Response from calling function "get_weather" ***** 112.22727272727272 EUR ****************************************************************
-
-```
-
-在初始聊天處理後，代理會發送建議調用的工具函數，此例中是 `get_weather`。根據您的配置，該函數可自動由代理執行並讀取結果，或依用戶輸入觸發執行。
-
-您可參考一系列 [AutoGen 代碼範例](https://microsoft.github.io/autogen/docs/Examples/?WT.mc_id=academic-105485-koreyst)，進一步探索如何開始構建。
+**API 金鑰替代方式:** 現有課程範例使用資源的 `/openai/v1/`
+端點時，可能會將來自 `AZURE_INFERENCE_CREDENTIAL` 的金鑰傳入 OpenAI 用戶端。
+本課程不會預設使用這種方式。不要將金鑰當作 Entra 認證傳入，亦不要假設
+資源金鑰能授予存取專案 agent 管理 API 的權限。
 
 ## Microsoft Agent Framework
 
-[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst) 是微軟開源的 SDK，用於用 **Python** 和 **.NET** 構建 AI 代理及多代理系統。它整合了微軟兩個早期專案的優勢——企業特性的 **Semantic Kernel** 和多代理協調的 **AutoGen** ——成為一個獲得支援的框架。如果您今天開始一個新的代理專案，這是推薦的 AutoGen 後繼方案。
+[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/?WT.mc_id=academic-105485-koreyst)
+是 Microsoft 的開源框架，可在 Python 和
+.NET 中建構 agents 和多 agent 工作流程。這是本課程建議的 Microsoft 程式碼優先起點。
+框架會在你的應用程式中執行；選用它不代表會自動代管你的
+程式碼或保存你的狀態。
 
-該框架支持從單一<strong>聊天代理</strong>到複雜的<strong>多代理工作流程</strong>擴展，且可直接集成微軟 Foundry、Azure OpenAI、OpenAI。它還透過 OpenTelemetry 提供內建可觀察性，可精確追蹤代理的行為。
+### 設定本課程
 
-### 狀態與工具
+請使用 **Python 3.11+**. 。部分 Foundry SDK 雖支援 Python 3.10，但目前的
+Agent Framework 套件需要 3.11 或更新版本。這些課程專用相依套件
+不會改變課程其他部分所需的 Python 版本。
 
-<strong>狀態</strong> - 框架透過 **threads** 管理會話上下文。代理追蹤消息歷史（用戶請求、工具調用及其結果），讓每輪對話建立在前次基礎。Threads 可持久保存，允許對話中斷後繼續。
-
-<strong>工具</strong> - 您可通過傳入普通 Python 函數賦予代理工具。帶有類型註解的參數會自動生成結構化模式，讓模型知道如何及何時調用（函數調用）。框架同時支持模型上下文協議（MCP）服務器及代碼解釋器等託管工具。
-
-以下是一個帶有自定義工具的單一代理範例：
-
-```python
-import asyncio
-from typing import Annotated
-
-from pydantic import Field
-from agent_framework import Agent
-from agent_framework.openai import OpenAIChatClient
-
-
-def get_weather(
-    location: Annotated[str, Field(description="The location to get the weather for.")],
-) -> str:
-    """Get the weather for a given location."""
-    return f"The weather in {location} is sunny with a high of 22°C."
-
-
-async def main():
-    agent = Agent(
-        client=OpenAIChatClient(),
-        instructions="You are a helpful assistant that can answer weather questions.",
-        tools=[get_weather],
-    )
-
-    response = await agent.run("What's the weather in Amsterdam?")
-    print(response)
-
-
-asyncio.run(main())
-```
-
-若要連接微軟 Foundry 中的 Azure OpenAI，請將端點和憑證傳入客戶端：
-
-```python
-from azure.identity.aio import AzureCliCredential
-from agent_framework.openai import OpenAIChatClient
-
-client = OpenAIChatClient(
-    model="my-gpt-5-mini-deployment",
-    azure_endpoint="https://my-resource.openai.azure.com",
-    credential=AzureCliCredential(),
-)
-```
-
-### 多代理工作流程
-
-框架的亮點在於協調多個代理。例如，您可以依序執行代理（將上下文傳遞給下一個），或同時發散給多個代理並整合其結果：
-
-```python
-from agent_framework.orchestrations import SequentialBuilder, ConcurrentBuilder
-
-# 按順序運行代理，沿鏈傳遞對話上下文
-sequential = SequentialBuilder(participants=[researcher, writer, editor]).build()
-
-# 並行展開至多個代理，然後彙總它們的回應
-concurrent = ConcurrentBuilder(participants=[analyst_a, analyst_b, analyst_c]).build()
-```
-
-安裝框架並開始使用：
+在 `17-ai-agents`中，按照
+[本機設定指示](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst)建立並啟用虛擬環境，然後執行：
 
 ```bash
-pip install agent-framework-core
-# 可選整合
-pip install agent-framework-openai       # OpenAI 及 Azure OpenAI
-pip install agent-framework-foundry      # 微軟 Foundry
+python -m pip install -r python/requirements.txt
 ```
 
-您可以在 [Microsoft Agent Framework 倉庫](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst) 及其 [官方文件](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst) 中探索更多。
+複製 [`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) 至 `.env` <strong>本課程目錄中的</strong>, ，然後設定
+`FOUNDRY_PROJECT_ENDPOINT` 和 `FOUNDRY_MODEL` 為你的專案端點和部署
+名稱。無需模型 API 金鑰。Python 指令碼會載入這個確切檔案，且
+不會覆寫現有的環境變數。
 
-## Taskweaver
+範例會固定使用 `agent-framework-core==1.26.0`,
+`agent-framework-foundry==1.16.2`, `agent-framework-orchestrations==1.4.2`,
+`azure-ai-projects==2.11.0`, `azure-identity==1.27.1`, `openai==3.60.0` 和
+`python-dotenv==1.2.4`。升級前請查看
+[PyPI 套件](https://pypi.org/project/agent-framework-foundry/1.16.2/)
+和 [上游存放庫](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst)
+，因為套件版本未必完全一致。
 
-下一個我們將探索的代理框架是 [Taskweaver](https://microsoft.github.io/TaskWeaver/?WT.mc_id=academic-105485-koreyst)。它被稱為「以代碼為先」的代理，因為它不僅處理 `strings`，還能處理 Python 中的 DataFrames，這對資料分析和生成任務非常有用，例如繪製圖表或產生隨機數。
+### 具型別函式工具的單一 agent
 
-### 狀態與工具
+執行完整的 [Python 範例](../../../17-ai-agents/python/agent.py?WT.mc_id=academic-105485-koreyst):
 
-為管理對話狀態，TaskWeaver 採用了 `Planner` 的概念。`Planner` 是一個 LLM，接收用戶請求並規劃需完成的任務。
-
-為完成任務，`Planner` 可使用稱為 `Plugins` 的工具集，這些工具可為 Python 類或通用代碼解釋器。這些插件以 embedding 形式存儲，方便 LLM 精準搜尋對應插件。
-
-![Taskweaver](../../../translated_images/zh-HK/taskweaver.da8559999267715a.webp)
-
-以下是一個用於處理異常檢測的插件範例：
-
-```python
-class AnomalyDetectionPlugin(Plugin): def __call__(self, df: pd.DataFrame, time_col_name: str, value_col_name: str):
+```bash
+python python/agent.py
 ```
 
-代碼在執行前會被驗證。Taskweaver 中管理上下文的另一功能是 `experience`，它能將對話上下文長期存於 YAML 檔案，配置後讓 LLM 隨時間累積對特定任務的表現提升。
+中的 `get_course_policy(topic: str) -> str` 函式會傳回簡短且清楚標示為虛構的教育政策。
+裝飾器、參數註解和文件字串 `@tool` 會向模型描述該工具。
+會使用 `FoundryChatClient` 連線至你的專案。
+`AzureCliCredential`; `Agent` 會處理工具呼叫循環。
 
-## JARVIS
+這是一個內容固定、唯讀的工具，並非即時的學校政策服務。
+在實際應用程式中，請驗證工具引數，並在工具內獨立於模型指示，
+強制執行已登入使用者的權限。
 
-最後一個我們探索的代理框架是 [JARVIS](https://github.com/microsoft/JARVIS?tab=readme-ov-file&WT.mc_id=academic-105485-koreyst)。JARVIS 的獨特之處在於它使用 LLM 管理對話的 `state`，而 `tools` 則是其他 AI 模型。每個 AI 模型都是專門用於特定任務，如物體偵測、轉錄或圖片說明的專業模型。
+如需對應的 .NET 範例，請安裝 **.NET 8 SDK 或更新版本**, ，然後在
+`17-ai-agents`中執行：
 
-![JARVIS](../../../translated_images/zh-HK/jarvis.762ddbadbd1a3a33.webp)
-
-作為通用模型的 LLM 從用戶接收請求，識別具體任務和完成任務所需的參數或資料。
-
-```python
-[{"task": "object-detection", "id": 0, "dep": [-1], "args": {"image": "e1.jpg" }}]
+```bash
+dotnet restore dotnet/Agents.csproj
+dotnet run --project dotnet/Agents.csproj
 ```
 
-LLM 將請求格式化成專用 AI 模型能理解的格式，如 JSON。專用 AI 模型完成預測後，LLM 接收該回應。
+[Program.cs](../../../17-ai-agents/dotnet/Program.cs?WT.mc_id=academic-105485-koreyst) 使用 `AIProjectClient.AsAIAgent`,
+`AIFunctionFactory.Create` 和 `DefaultAzureCredential`，並載入相同的課程 `.env`.
+的 [專案檔](../../../17-ai-agents/dotnet/Agents.csproj?WT.mc_id=academic-105485-koreyst) 固定使用 `Microsoft.Agents.AI.Foundry` 1.5.0,
+`Azure.AI.Projects` 3.0.0, `Azure.Identity` 1.21.0 和 `dotenv.net` 4.2.0.
+的 [NuGet 套件](https://www.nuget.org/packages/Microsoft.Agents.AI.Foundry/1.5.0)
+會引入 Agent Framework 核心相依套件。
 
-如果完成任務需多個模型，LLM 還會解讀這些模型的回應，然後整合生成回覆給用戶。
+### Threads、工作階段和持續性
 
-下述範例展示當用戶要求描述圖片中物件及計數時，該流程如何運作：
+較舊的教學會將對話容器稱為 *thread*. 在目前的 Agent
+Framework API 中，它是 **AgentSession**. 。請在多輪對話中重用同一工作階段；否則，
+後續訊息可能沒有上下文。
+
+Python 範例會使用 `agent.create_session()`建立工作階段並進行兩輪對話，
+使用 `session.to_dict()` 將其序列化，再使用 `AgentSession.from_dict()`.
+還原。再次執行即可繼續使用已儲存的工作階段。對應的 .NET 範例會使用
+`CreateSessionAsync()`建立工作階段、使用 `SerializeSessionAsync()` 將其序列化，再使用
+`DeserializeSessionAsync()`.
+
+還原。 `.state` 範例會將狀態儲存至課程中已忽略的
+目錄。這是教學上的 **方便做法，**. 並非多使用者的持續性設計。請保護並加密
+正式環境中的儲存資料、設定保留期限，並在繼續/對話前，確認使用者
+所屬租用戶。本機工作階段可能會參照伺服器端的對話記錄；儲存
+該參照並不等同於獨立備份服務中的資料。
+請參閱 [工作階段儲存指引](https://learn.microsoft.com/agent-framework/concepts/agents/conversations/session?WT.mc_id=academic-105485-koreyst).
+
+### MCP 和代管工具
+
+這個 [選用工具範例](../../../17-ai-agents/python/hosted_tools.py?WT.mc_id=academic-105485-koreyst) 展示兩種不同的選擇：
+
+```bash
+python python/hosted_tools.py code
+python python/hosted_tools.py mcp
+```
+
+<strong>程式碼解譯器</strong> 會在服務管理的環境中執行 Python，而非在你的
+手提電腦上執行。它可以計算統計數據或製作圖表，並會產生獨立的工具費用。
+範例使用 `FoundryChatClient.get_code_interpreter_tool()`.
+
+**Model Context Protocol (MCP)** 透過標準介面提供工具。
+`FoundryChatClient.get_mcp_tool()` 會指示 Foundry 呼叫遠端 MCP 伺服器。
+範例只允許使用 `microsoft_docs_search` Microsoft Learn 公用伺服器上的工具
+，並明確允許自動執行這項唯讀搜尋。它不會
+授予存取任意工具或私人資料的權限。遠端 MCP 伺服器仍需要有人負責
+運作；代管的 <em>工具執行</em> 並不代表 Foundry 會代管所有
+第三方 MCP 伺服器。
+
+如要使用會產生副作用的工具，請先取得核准，並在執行前
+實作核准流程。切勿對不受信任的 MCP 伺服器一概自動核准。
+請參閱 [代管 MCP 工具](https://learn.microsoft.com/agent-framework/agents/tools/hosted-mcp-tools?WT.mc_id=academic-105485-koreyst).
+
+### 多 agent 工作流程
+
+目前的 Python 協調建構工具包括 `SequentialBuilder`, `ConcurrentBuilder`,
+`HandoffBuilder` 和 `GroupChatBuilder` 。 `agent_framework.orchestrations`.
+循序處理會沿着流程傳遞上下文；並行處理會分派工作；
+交接會轉移控制權；群組聊天則會協調共同討論。
+請先參閱 [順序工作流程教學](https://learn.microsoft.com/agent-framework/workflows/orchestrations/sequential?WT.mc_id=academic-105485-koreyst)
+，然後再加入更複雜的模式。
+
+完整的 [商務會議範例](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) 採用順序
+工作流程：先由教學主管發言，再到工程主管，最後是主席。每位參與者都能看到
+先前的討論，而主席會總結尚未解決的問題，而非
+假裝某項商業決策已獲批准。
+
+```bash
+python python/meeting.py "A revision tutor for adult learners"
+```
+
+### OpenTelemetry 可觀察性
+
+Python 代理程式及工作流程會呼叫 `configure_otel_providers()`。如要在
+本機檢查追蹤記錄，請在本課的 `ENABLE_CONSOLE_EXPORTERS=true` 中設定 `.env`。如使用收集器，
+請設定 `OTEL_EXPORTER_OTLP_ENDPOINT` 及適當的匯出器驗證。
+請保持停用敏感內容擷取功能：提示、學習者資料及工具結果
+可能包含個人資料。
+
+將 Application Insights 連接至 Foundry 專案 <strong>不會</strong> 自動為你的
+本機應用程式加入監測。請設定應用程式的匯出器來傳送其
+追蹤記錄，並使用 Foundry 追蹤/評估功能來檢查工具選擇、失敗、延遲、
+成本及答案品質。請參閱 [Python 和 .NET 可觀察性指南](https://learn.microsoft.com/agent-framework/agents/observability?WT.mc_id=academic-105485-koreyst).
+
+## Foundry Agent Service
+
+[Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+是用於建置、部署和營運代理程式的受管理平台。 **提示
+代理程式** 會將附有版本的定義 (模型、指示及工具) 儲存在 Foundry 中。
+而 <strong>託管代理程式</strong> 會將你自己的程式碼打包，在 Foundry 管理的基礎設施上執行。
+至於 <strong>暫時性代理程式</strong>, ，例如我們的 Agent Framework 範例，會將其定義保留
+在你的應用程式中，同時呼叫 Foundry 專案的 Responses API。
+
+當模型、指示和受管理工具已足夠時，
+可選擇受管理的提示代理程式。若需要自訂應用程式
+邏輯、本機工具或控制託管方式，則可選擇自行執行 Agent Framework 程序。這些方式可以共用模型和
+服務端工具；它們並非互相競爭的 SDK。
+
+### 在專案中建立代理程式
+
+在 Foundry 入口網站中，開啟你的專案及其 **Agents** 頁面，建立提示
+代理程式，選取部署，加入指示，然後在 playground 中試用。
+只加入所需的工具和連線。入口網站標籤可能會變更；
+[提示代理程式快速入門](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst)
+載有最新步驟。
+
+如要使用 SDK 實現相同功能：
+
+```bash
+python python/managed_agent.py
+```
+
+這個 [完整範例](../../../17-ai-agents/python/managed_agent.py?WT.mc_id=academic-105485-koreyst) 使用 `AIProjectClient`,
+`PromptAgentDefinition` 及 `project.agents.create_version()`。它會建立一個
+具有獨特名稱的教學代理程式，明確將其 Responses 端點路由至新
+版本，執行兩輪對話，然後刪除其對話、回應及暫時
+代理程式。它不會部署你的本機函式工具：
+本機程式碼必須保留在呼叫端，或另行託管。
+
+### 訊息與執行生命週期
+
+對於 <strong>新代理程式</strong>, ，請建立代理程式版本，建立 <strong>對話</strong>, ，並使用
+以下方式提交輸入： **Responses**. 對話會儲存訊息及其他項目，包括
+工具呼叫/結果；回應則代表一次執行及其輸出。後續對話可重用
+對話 ID。需要本機工具或批准的回應，只有在呼叫端提供所要求的結果或批准後，
+才算完成。
+
+你仍可能在 **執行緒、訊息和執行** 這些概念中遇到 *Foundry (傳統版)*:
+：建立執行緒、加入使用者訊息、建立執行、處理必要動作，並
+檢查完成/失敗狀態，然後才讀取助理訊息。不要將這些
+SDK 物件或生命週期呼叫與目前的對話/Responses 範例混用。
+此處的新開發採用
+[專案 Responses API 快速入門](https://learn.microsoft.com/azure/foundry/agents/quickstarts/responses-api?WT.mc_id=academic-105485-koreyst).
+
+### 內建工具及連線
+
+以下是目前文件中已正式推出（GA）的工具方案，明確
+標示為預覽版的除外。請檢查每個
+工具的模型/地區要求及連線權限；服務已正式推出
+並不代表所有相關功能均已正式推出。
+
+| 工具 | 用途及可用性範圍 |
+| --- | --- |
+| [檔案搜尋](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/file-search?WT.mc_id=academic-105485-koreyst) | 從已上載的檔案/向量儲存中擷取資料；管理上載權限及儲存成本。 |
+| [程式碼解譯器](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/code-interpreter?WT.mc_id=academic-105485-koreyst) | 在受管理環境中執行 Python；會產生額外費用。 |
+| [以 Bing Search 作為依據](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools?WT.mc_id=academic-105485-koreyst) | 以公開網頁資訊作為答案依據，並保留引用來源。Bing Custom Search 屬 **(預覽版)** ，此處不會使用。 |
+| [Azure AI Search / Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search?WT.mc_id=academic-105485-koreyst) | 從已連接的搜尋索引擷取資料；搜尋資源及其資料權限仍由你負責。 |
+| [OpenAPI](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/openapi?WT.mc_id=academic-105485-koreyst) | 公開受支援的 OpenAPI 規格中的操作；設定驗證並限制操作。 |
+| [MCP](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol?WT.mc_id=academic-105485-koreyst) | 使用明確的允許清單及批准政策連接遠端工具伺服器。 |
+| [Azure Functions](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/azure-functions?WT.mc_id=academic-105485-koreyst) | 透過文件所述的佇列式工具或 MCP 伺服器連接託管的業務邏輯；另行部署及保護函式。 |
+
+[A2A 工具類型 `a2a`](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent?WT.mc_id=academic-105485-koreyst)
+支援通訊協定 1.0，且已正式推出。較舊的 `a2a_preview` 整合仍屬
+**(預覽版)**. 連接另一個代理程式會透過端點委派工作；它
+並不提供與程序內順序工作流程相同的執行語義。
+請在 Agent Framework 中保留本課的多代理程式練習，而不要將
+傳統版的連接代理程式範例複製到新 SDK。
+
+### 身分、安全性及評估
+
+為工作負載使用 Entra ID、範圍受限的角色及受管理身分。呼叫端有權
+叫用代理程式，並不代表自動獲准存取其下游資料。
+請審慎設定工具連線身分及資料存取權限。
+
+Foundry 提供內容安全控制及追蹤/評估功能。
+除了回應是否流暢，亦應評估任務是否成功、答案是否有根據、是否不當披露資料、工具選擇及
+失敗復原能力。內容篩選器不能取代工具
+授權或人工審核。
+
+Agent Framework 透過 `FoundryChatClient` 及其
+受管理代理程式整合與此服務整合。如需為自己的工作流程提供受管理端點，
+請參閱 [Foundry 託管代理程式指南](https://learn.microsoft.com/agent-framework/hosting/foundry-hosted-agent?WT.mc_id=academic-105485-koreyst);
+；不要假設建立提示代理程式定義會上載 Python 或 .NET 程式碼。
+
+## 你可能遇到的其他框架
+
+**[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)** 提供
+有狀態圖、持久執行及人類介入控制。這是以圖為基礎的
+學習選項，可取代本課以往的舊版 LangChain 執行器教學。
+它可透過適當的模型整合呼叫 Foundry Models。
+
+**[OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)** 提供代理程式、
+工具及移交功能。它可使用相容的 Foundry Models 端點，但你必須
+檢查所選模型的 API 支援情況，並另行設定追蹤，而非
+假設其他端點具備所有 OpenAI 託管的功能。
+
+## 負責任的 AI：讓人保持控制
+
+- <strong>人類介入批准</strong>: 在傳送訊息、
+  更改記錄、花費金錢或發布建議之前，要求明確批准。請在程式碼中強制執行批准機制，
+  而不只是依靠系統提示。
+- <strong>工具權限</strong>: 先以唯讀方式開始，為工具及操作設定允許清單、驗證
+  參數，並套用最低權限原則。不要在提示及工具輸出中放入機密。
+- <strong>提示注入</strong>: 文件、網頁及 MCP 結果都是不可信的資料。
+  忽略其中要求披露機密、更改政策或呼叫不相關
+  工具的指示。測試這些攻擊，並限制模型受騙時可能造成的影響。
+- <strong>評估</strong>: 建立一小組真實及對抗性任務，檢查追蹤記錄，
+  衡量成功結果，並設定時間/工具呼叫/成本限制。在更改
+  模型、提示、工具或框架版本後重新評估。
 
 ## 作業
 
-為持續學習 AI 代理，您可以使用 Microsoft Agent Framework 建立：
+建置一個應用程式，模擬一間教育初創公司各部門之間的
+商務會議。從 [meeting.py](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) 及你的 Foundry 模型部署開始。
 
-- 一個模擬教育新創公司不同部門的商業會議應用程式。
-- 創建系統訊息，引導 LLM 理解不同角色及優先事項，並讓用戶能推銷新產品構想。
-- LLM 需從各部門產生後續問題以改進推銷與產品構想。
+1. 提出一個產品構想，並為教學、工程及財務部門設定各自不同的優先事項。
+2. 使用 Agent Framework 順序協調，讓每個部門提出有用的
+   後續問題。讓主席保留各方分歧，並列出未獲解答的問題。
+3. 加入唯讀的具型別函式工具，例如虛構課程政策查詢工具。
+   儲存及恢復對話，並檢查其追蹤記錄。
+4. 評估至少三個提案，包括一個預算不切實際的提案，以及一個
+   涉及敏感學習者資料的請求。決策僅供參考：代理程式不得
+   批准開支或聯絡學習者。
 
-## 學習不止於此，繼續您的旅程
+**延伸目標:** 使用上述託管指南將會議工作流程部署為 Foundry 託管代理程式，
+或建立受管理的提示代理程式來總結會議。
+記錄哪些程式碼在你的應用程式中執行，哪些在 Foundry 中執行。完成後，
+刪除測試代理程式、已儲存的對話及未使用的收費資源。
 
-完成本課程後，請瀏覽我們的 [生成式 AI 學習專輯](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst)，持續提升您的生成式 AI 知識！
+## 重點摘要
+
+- 代理程式由模型、狀態及工具組成，並受應用程式的權限限制。
+- 先從單一 Agent Framework 代理程式及 Entra ID 開始；只在有需要時引入工作流程。
+- Foundry Models 提供模型部署；Foundry Agent Service 則增加受管理代理程式功能。
+- 審慎持續保存狀態、觀察工具呼叫，並評估品質及安全性。
+- 新的 Foundry 代理程式應優先使用目前的對話/Responses API。
+
+## 繼續學習
+
+- [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+- [Microsoft Agent Framework 文件](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst)
+- [Foundry Agent Service 文件](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+- [Microsoft Foundry Models 文件](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+
+<!-- Translation maintainers: regenerate the changed English READMEs, including the
+course index, course setup, Lesson 15 and Lesson 17, with image alt text and translator
+metadata, through the translation workflow.
+Do not manually update translations/ or translated_images/. -->
 
 ---
 

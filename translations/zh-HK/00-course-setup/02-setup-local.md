@@ -7,14 +7,17 @@
 ## 1.  前置條件
 
 | 工具               | 版本 / 備註                                                                      |
-|--------------------|----------------------------------------------------------------------------------|
-| **Python**         | 3.10 以上（可從 <https://python.org> 下載）                                      |
-| **Git**            | 最新版本（隨 Xcode / Windows Git / Linux 套件管理器一起提供）                   |
-| **VS Code**        | 非必需但建議使用 <https://code.visualstudio.com>                               |
-| **Docker Desktop** | 僅適用於方案 B。可免費安裝： <https://docs.docker.com/desktop/>                |
+|--------------------|--------------------------------------------------------------------------------------|
+| **Python**         | 3.10 + (從此處下載 <https://python.org>)                                            |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) 供第 6–9 及 11 課的 TypeScript 範例使用 |
+| **Git**            | 最新版本 (隨 Xcode 提供 / Git for Windows / Linux 套件管理員)                   |
+| **VS Code**        | 可選，但建議安裝 <https://code.visualstudio.com>                             |
+| **Docker Desktop** | <em>只適用於</em> Option B。免費安裝： <https://docs.docker.com/desktop/>                |
 
 > 💡 <strong>技巧</strong> – 在終端機驗證工具版本：  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
+
+對於 TypeScript 範例，請先檢查 `node --version`，再安裝相依項目。在每個範例目錄中，執行 `npm ci`、`npm run build` 和 `npm start`。請保留隨附的 TypeScript 5 編譯器：範例使用 `ts-node`，需要 TypeScript 7 未提供的編譯器 API。
 
 ## 2. 方案 A – 原生 Python（最快）
 
@@ -141,15 +144,15 @@ jupyterhub
 保護你的 API 金鑰安全非常重要。我們建議不要直接將金鑰寫在程式碼中。若未加以保護並推送至公開倉庫，可能會產生安全風險，甚至遭不肖人士濫用帶來意外花費。
 這裡有一步步教你如何為 Python 建立 `.env` 檔案並加入 Microsoft Foundry Models 認證：
 
-> **注意：** GitHub Models（及其 `GITHUB_TOKEN` 變數）將在 2026 年 7 月底退役。本指南改使用 <a href="https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst">Microsoft Foundry Models</a>。若想完全離線，可參考 <a href="https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst">Foundry Local</a>。
+> **注意：** 本指南使用 [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst)。[第 17 課](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) 需要 Python 3.11+，並使用 Microsoft Entra ID 驗證，而非模型 API 金鑰；請按照該課程專屬的設定操作。想完全離線使用？請參閱 [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)。
 
-1. <strong>定位到你的專案目錄</strong>：打開終端機或命令提示字元，切換到你想建立 `.env` 檔案的專案根目錄。
+1. <strong>前往你的專案目錄</strong>: 開啟終端機或命令提示字元，然後前往你想建立該 `.env` 檔案的專案根目錄。
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **建立 `.env` 檔案**：用你慣用的文字編輯器建立一個新檔案，命名為 `.env`。若使用命令列，可用 `touch`（Unix 系統）或 `echo`（Windows）：
+2. **建立 `.env` 檔案**: 使用你偏好的文字編輯器建立一個名為 `.env`。如果你使用命令列，可以使用 `touch` (在 Unix 系統上) 或 `echo` (在 Windows 上):
 
    Unix 系統：
 
@@ -163,31 +166,31 @@ jupyterhub
    echo . > .env
    ```
 
-3. **編輯 `.env` 檔案**：用文字編輯器打開 `.env`（如 VS Code、Notepad++ 或任何其他編輯器），將以下內容貼入，並以你的 Microsoft Foundry 專案端點和 API 金鑰替代占位符：
+3. **編輯 `.env` 檔案**: 在文字編輯器中開啟 `.env` 檔案 (例如 VS Code、Notepad++ 或任何其他編輯器)。在檔案中加入以下幾行，並將佔位符替換為你實際的 Microsoft Foundry 專案端點和 API 金鑰：
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. <strong>保存檔案</strong>：儲存變更並關閉文字編輯器。
+4. <strong>儲存檔案</strong>: 儲存變更並關閉文字編輯器。
 
-5. **安裝 `python-dotenv`**：如果尚未安裝，需安裝 `python-dotenv` 套件以讀取 `.env` 檔中的環境變數到 Python 程式中。可用 `pip` 安裝：
+5. **安裝 `python-dotenv`**: 如果你尚未安裝，便需要安裝 `python-dotenv` 套件，以便從 `.env` 檔案將環境變數載入 Python 應用程式。你可以使用以下指令安裝： `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **在你的 Python 腳本中加載環境變數**：在 Python 腳本中，使用 `python-dotenv` 套件讀取 `.env` 裡的環境變數：
+6. **在 Python 指令碼中載入環境變數**: 在 Python 指令碼中，使用 `python-dotenv` 套件從 `.env` 檔案載入環境變數：
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # 從 .env 檔案載入環境變數
+   # Load environment variables from .env file
    load_dotenv()
 
-   # 存取 Microsoft Foundry Models 變數
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
@@ -196,16 +199,16 @@ jupyterhub
 
 就這樣！你已成功建立 `.env` 檔案，加入了 Microsoft Foundry Models 的認證，並載入到 Python 應用程式中。
 
-🔐 切勿將 .env 提交至版本庫——它已被加入 .gitignore。
-詳細的服務商指引請參見 [`providers.md`](03-providers.md)。
+🔐 切勿提交 .env——它已列於 .gitignore。
+完整的供應商指示請參閱 [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)。
 
 ## 4. 接下來做什麼？
 
-| 我想要…             | 前往…                                                                 |
-|---------------------|------------------------------------------------------------------------|
-| 開始第 1 課            | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)   |
-| 設定大型語言模型供應商 | [`providers.md`](03-providers.md)                                     |
-| 認識其他學習者          | [加入我們的 Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| 我想要……          | 前往……                                                                  |
+|---------------------|-------------------------------------------------------------------------|
+| 開始第 1 課      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| 設定 LLM 供應商 | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| 認識其他學員 | [加入我們的 Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## 5. 疑難排解
 

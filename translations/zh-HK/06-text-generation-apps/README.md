@@ -1,82 +1,82 @@
 # 建立文字生成應用程式
 
-[![建立文字生成應用程式](../../../translated_images/zh-HK/06-lesson-banner.a5c629f990a636c8.webp)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
+[![建立文字生成應用程式](../../../translated_images/zh-HK/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
 
-> _(點擊上方圖片觀看本課程影片)_
+> _(按一下上方圖片以觀看本課程的影片)_
 
-到目前為止，你已經看到課程中有核心概念像是提示詞（prompts），甚至有整個領域稱為「提示工程」。許多你可以互動的工具，如 ChatGPT、Office 365、Microsoft Power Platform 等，都支持你用提示詞來完成任務。
+在這個課程中，你已了解一些核心概念，例如提示詞，甚至是一門名為「提示工程」的完整學科。許多你可以互動的工具，例如 ChatGPT、Office 365、Microsoft Power Platform 等，都支援你使用提示詞來完成工作。
 
-若你想在應用程式中加入這樣的體驗，你需要理解提示詞、完成結果等概念，並選擇一個合適的函式庫來使用。這正是你將在本章學到的內容。
+若要在應用程式中加入這類體驗，你需要了解提示詞、完成內容等概念，並選擇一個程式庫來使用。這正是你將在本章學到的內容。
 
-## 介紹
+## 簡介
 
-在本章節中，你將會：
+在本章中，你將：
 
-- 認識 openai 函式庫及其核心概念。
-- 使用 openai 建立一個文字生成應用程式。
-- 了解如何使用提示詞、溫度（temperature）和代幣（tokens）等概念來建立文字生成應用程式。
+- 了解 openai 程式庫及其核心概念。
+- 使用 openai 建立文字生成應用程式。
+- 了解如何使用提示詞、溫度和 token 等概念來建立文字生成應用程式。
 
 ## 學習目標
 
-本課結束時，你將能夠：
+完成本課後，你將能夠：
 
-- 解釋什麼是文字生成應用程式。
+- 解釋甚麼是文字生成應用程式。
 - 使用 openai 建立文字生成應用程式。
-- 設定你的應用程式以控制使用較多或較少代幣，並更改溫度以產生多樣化輸出。
+- 設定應用程式使用較多或較少的 token，並調整溫度，以產生不同的輸出。
 
-## 什麼是文字生成應用程式？
+## 甚麼是文字生成應用程式？
 
-通常當你建立一個應用程式時，它會有某種介面像以下這些：
+一般而言，當你建立應用程式時，它會有某種介面，例如以下幾種：
 
-- 指令式。命令列應用程式是典型的應用程式，你輸入一個命令，它便執行任務。例如，`git` 是一個指令式應用程式。
-- 使用者介面（UI）。有些應用程式有圖形使用者介面（GUI），你可以點擊按鈕、輸入文字、選擇選項等。
+- 命令式。主控台應用程式是常見的應用程式類型，你可以輸入命令，讓它執行工作。例如，`git` 是命令式應用程式。
+- 使用者介面 (UI)。某些應用程式有圖形使用者介面 (GUI)，你可以按一下按鈕、輸入文字、選取選項等。
 
-### 命令列和 UI 應用程式的限制
+### 主控台和 UI 應用程式的限制
 
-與指令式應用程式比擬，你輸入命令：
+試想一下命令式應用程式：你需要輸入命令：
 
-- <strong>受限的</strong>。你不能隨意輸入任意命令，只有應用程式支持的命令才能使用。
-- <strong>語言限制</strong>。某些應用程式支持多語言，但預設是針對特定語言建置，即使可以添加更多語言支援。
+- <strong>有其限制</strong>。你不能隨意輸入任何命令，只能輸入應用程式支援的命令。
+- <strong>特定語言</strong>。某些應用程式支援多種語言，但預設情況下，應用程式是為特定語言而建，即使你可以加入更多語言支援。
 
 ### 文字生成應用程式的優點
 
-那麼文字生成應用程式有何不同？
+那麼文字生成應用程式有甚麼不同？
 
-在文字生成應用程式中，你擁有更多彈性，不受限於既定指令集合或特定輸入語言。你可以用自然語言與應用互動。另一個好處是你已經在使用一個基於龐大語料庫訓練的資料來源，而傳統應用程式往往受限於數據庫中的內容。
+文字生成應用程式更具彈性，不會受限於一組命令或特定輸入語言。相反，你可以使用自然語言與應用程式互動。另一個優點是，你互動的資料來源已經透過大量資訊進行訓練，而傳統應用程式的資料可能只限於資料庫中的內容。
 
-### 我可以用文字生成應用程式做什麼？
+### 我可以使用文字生成應用程式建立甚麼？
 
-你可以建立很多東西，例如：
+你可以建立很多東西。例如：
 
-- <strong>聊天機器人</strong>。一個針對公司和產品主題回答問題的聊天機器人將會非常合適。
-- <strong>助手</strong>。大型語言模型（LLM）非常擅長總結文本、從文字中萃取見解、生成文字如履歷等。
-- <strong>程式輔助</strong>。根據使用的語言模型，你可以構建程式碼助手來幫你寫程式碼。例如，你可以使用 GitHub Copilot 或 ChatGPT 來協助編寫程式碼。
+- <strong>聊天機械人</strong>。能夠回答有關某些主題的問題，例如你的公司及其產品，便是很好的應用方式。
+- <strong>助手</strong>。大型語言模型很適合用來摘要文字、從文字中取得見解、撰寫履歷等。
+- <strong>程式碼助手</strong>。視乎你使用的語言模型，你可以建立協助你編寫程式碼的程式碼助手。例如，你可以使用 GitHub Copilot 等產品以及 ChatGPT 來協助編寫程式碼。
 
 ## 如何開始？
 
-你需要找到整合大型語言模型的方式，通常有以下兩種方法：
+你需要尋找與大型語言模型整合的方法，通常有以下兩種做法：
 
-- 使用 API。你構造帶有提示詞的網路請求並取得生成的文字。
-- 使用函式庫。函式庫封裝了 API 呼叫，使它們更容易使用。
+- 使用 API。你可以在這裏建構包含提示詞的網絡要求，並取得生成的文字。
+- 使用程式庫。程式庫有助封裝 API 呼叫，讓它們更易使用。
 
-## 函式庫/SDK
+## 程式庫/SDK
 
-有幾個知名函式庫用於操作大型語言模型，例如：
+有一些知名程式庫可用於處理大型語言模型，例如：
 
-- **openai**，這個函式庫讓你輕鬆連接模型並發送提示詞。
+- **openai**，這個程式庫讓你輕鬆連接模型並傳送提示詞。
 
-還有一些更高階的函式庫：
+此外，亦有較高階的程式庫，例如：
 
-- **Langchain**。Langchain 知名且支援 Python。
-- **Semantic Kernel**。Semantic Kernel 是微軟的函式庫，支援 C#、Python 與 Java。
+- **Langchain**。Langchain 廣為人知，並支援 Python。
+- **Semantic Kernel**。Semantic Kernel 是 Microsoft 的程式庫，支援 C#、Python 和 Java。
 
 ## 使用 openai 建立第一個應用程式
 
-讓我們看看如何建立第一個應用程式，需要什麼函式庫和配置需求。
+讓我們看看如何建立第一個應用程式、需要哪些程式庫、需要多少設定等。
 
 ### 安裝 openai
 
-市面上有許多函式庫可以用於互動 OpenAI 或 Azure OpenAI，也可用多種程式語言如 C#、Python、JavaScript、Java 等。我們選擇使用 Python 的 `openai` 函式庫，並用 `pip` 安裝它。
+有許多程式庫可用於與 OpenAI 或 Azure OpenAI 互動。你也可以使用多種程式語言，例如 C#、Python、JavaScript、Java 等。我們選擇使用 `openai` Python 程式庫，因此會使用 `pip` 來安裝。
 
 ```bash
 pip install openai
@@ -86,32 +86,32 @@ pip install openai
 
 你需要完成以下步驟：
 
-- 在 Azure 上建立一個帳號 [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst)。
-- 取得 Azure OpenAI 訪問權限。進入 [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) 申請訪問權限。
+- 在 Azure 上建立帳戶 [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst)。
+- 取得 Azure OpenAI 的存取權。前往 [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) 並申請存取權。
 
   > [!NOTE]
-  > 編寫時，使用者需申請 Azure OpenAI 訪問權限。
+  > 撰寫本文時，你需要申請 Azure OpenAI 的存取權。
 
 - 安裝 Python <https://www.python.org/>
-- 建立 Azure OpenAI 服務資源。請參考此指南了解如何[建立資源](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst)。
+- 建立 Azure OpenAI Service 資源。請參閱本指南，了解如何[建立資源](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst)。
 
-### 找到 API 金鑰和端點
+### 找出 API 金鑰和端點
 
-現在你需要讓 `openai` 函式庫知道使用哪個 API 金鑰。進入 Azure OpenAI 資源的「金鑰與端點」區，複製「金鑰 1」的值。
+此時，你需要告訴 `openai` 程式庫要使用哪個 API 金鑰。若要找出 API 金鑰，請前往 Azure OpenAI 資源的「金鑰和端點」區段，並複製「金鑰 1」的值。
 
-![Azure Portal 中的金鑰與端點資源視窗](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
+![Azure 入口網站中的金鑰和端點資源窗格](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
 
-現在你已複製這些資訊，讓我們教函式庫如何使用它們。
+現在你已複製這些資訊，讓我們指示程式庫使用它。
 
 > [!NOTE]
-> 將 API 金鑰與程式碼分離是值得的。可以透過環境變數來實現。
+> 建議將 API 金鑰與程式碼分開。你可以使用環境變數來做到這一點。
 >
-> - 設定環境變數 `OPENAI_API_KEY` 為你的 API 金鑰。
+> - 將環境變數 `OPENAI_API_KEY` 設定為你的 API 金鑰。
 >   `export OPENAI_API_KEY='sk-...'`
 
-### Azure 設定配置
+### 設定 Azure 設定
 
-如果你使用 Azure OpenAI（現為 Microsoft Foundry 的一部分），設定配置方法如下。我們使用標準 `OpenAI` 用戶端，指向 Azure OpenAI 的 `/openai/v1/` 端點，該端點使用回應 API 不需指定 `api_version`：
+如果你使用 Azure OpenAI（現為 Microsoft Foundry 的一部分），以下是設定方式。我們使用標準的 `OpenAI` 用戶端，並將其指向 Azure OpenAI `/openai/v1/` 端點。此設定適用於 Responses API，且不需要 `api_version`：
 
 ```python
 import os
@@ -123,33 +123,33 @@ client = OpenAI(
 )
 ```
 
-以上我們設定了：
+以上設定了以下項目：
 
-- `api_key`，你在 Azure 入口網站或 Microsoft Foundry 入口網站找到的 API 金鑰。
-- `base_url`，你的 Foundry 資源端點，後面加上 `/openai/v1/`。穩定的 v1 端點可同時用於 OpenAI 和 Azure OpenAI，不用管理 `api_version`。
+- `api_key`，這是你在 Azure 入口網站或 Microsoft Foundry 入口網站中找到的 API 金鑰。
+- `base_url`，這是你的 Foundry 資源端點，後面附加了 `/openai/v1/`。穩定的 v1 端點適用於 OpenAI 和 Azure OpenAI，無需管理 `api_version`。
 
-> [!NOTE] > `os.environ` 用來讀取環境變數。你可以用它讀取如 `AZURE_OPENAI_API_KEY` 及 `AZURE_OPENAI_ENDPOINT` 等環境變數，設定這些變數可在終端機或用 `dotenv` 之類的函式庫完成。
+> [!NOTE] > `os.environ` 會讀取環境變數。你可以使用它來讀取 `AZURE_OPENAI_API_KEY` 和 `AZURE_OPENAI_ENDPOINT` 等環境變數。請在終端機中設定這些環境變數，或使用 `dotenv` 等程式庫。
 
 ## 生成文字
 
-生成文字的方法是使用回應 API 的 `responses.create` 方法。範例如下：
+你可以透過 `responses.create` 方法使用 Responses API 來生成文字。以下是範例：
 
 ```python
 prompt = "Complete the following: Once upon a time there was a"
 
 response = client.responses.create(
-    model="gpt-5-mini",  # 這是你的模型部署名稱
+    model="gpt-5-mini",  # this is your model deployment name
     input=prompt,
     store=False,
 )
 print(response.output_text)
 ```
 
-以上程式中，我們建立了一個回應並指定要使用的模型及提示詞，然後通過 `response.output_text` 輸出生成文字。
+在以上程式碼中，我們建立一個回應，並傳入想要使用的模型和提示詞。然後透過 `response.output_text` 列印生成的文字。
 
 ### 多輪對話
 
-回應 API 適合單輪文字生成和多輪聊天機器人 — 你在 `input` 中提供訊息列表來建立對話：
+Responses API 適用於單輪文字生成和多輪聊天機械人——你可以在 `input` 中提供訊息清單來建立對話：
 
 ```python
 from openai import OpenAI
@@ -160,11 +160,11 @@ response = client.responses.create(model="gpt-5-mini", input="Hello world", stor
 print(response.output_text)
 ```
 
-更多此功能細節將於後續章節介紹。
+你將在之後的章節進一步了解這項功能。
 
-## 練習 - 你的第一個文字生成應用程式
+## 練習 - 建立你的第一個文字生成應用程式
 
-熟悉如何設定和配置 openai 後，現在是時候建立你的第一個文字生成應用程式。請執行以下步驟：
+現在我們已了解如何設定和配置 openai，是時候建立你的第一個文字生成應用程式了。請按照以下步驟建立應用程式：
 
 1. 建立虛擬環境並安裝 openai：
 
@@ -175,12 +175,12 @@ print(response.output_text)
    ```
 
    > [!NOTE]
-   > Windows 使用者請輸入 `venv\Scripts\activate`，而非 `source venv/bin/activate`。
+   > 如果你使用 Windows，請輸入 `venv\Scripts\activate`，而不是 `source venv/bin/activate`。
 
    > [!NOTE]
-   > 透過 [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) 找到你的 Azure OpenAI 金鑰，搜尋 `Open AI`，選擇 `Open AI 資源`，再點選 `金鑰及端點`，複製 `金鑰 1`。
+   > 前往 [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst)，搜尋 `Open AI`，選取 `Open AI resource`，然後選取 `Keys and Endpoint`，並複製 `Key 1` 的值，以找出 Azure OpenAI 金鑰。
 
-1. 新增一個 _app.py_ 檔案，並寫入以下程式碼：
+1. 建立 _app.py_ 檔案，並加入以下程式碼：
 
    ```python
    import os
@@ -192,20 +192,20 @@ print(response.output_text)
    )
    deployment_name = "<deployment name>"
 
-   # 新增你的完成代碼
+   # add your completion code
    prompt = "Complete the following: Once upon a time there was a"
 
-   # 使用 Responses API 發出請求
+   # make a request using the Responses API
    response = client.responses.create(model=deployment_name, input=prompt, store=False)
 
-   # 輸出回應
+   # print response
    print(response.output_text)
    ```
 
    > [!NOTE]
-   > 若使用純 OpenAI（非 Azure 版本），請用 `client = OpenAI(api_key="<替換為你的 OpenAI 金鑰>")`（無需 `base_url`），並傳入模型名稱如 `gpt-5-mini` 來取代部署名。
+   > 如果你使用一般 OpenAI（而非 Azure），請使用 `client = OpenAI(api_key="<replace this value with your OpenAI key>")`（不含 `base_url`），並傳入 `gpt-5-mini` 等模型名稱，而非部署名稱。
 
-   你應該會看到類似以下輸出：
+   你應該會看到類似以下的輸出：
 
    ```output
     very unhappy _____.
@@ -213,25 +213,25 @@ print(response.output_text)
    Once upon a time there was a very unhappy mermaid.
    ```
 
-## 不同類型提示詞，搭配不同任務
+## 使用不同類型的提示詞完成不同工作
 
-現在你已了解如何透過提示詞生成文字。你甚至有一個正在運行的程式，可修改以生成不同類型的文字。
+現在你已了解如何使用提示詞生成文字。你甚至已經有一個正在執行的程式，可以修改和調整它來生成不同類型的文字。
 
-提示詞可用於各種任務，例如：
+提示詞可用於各種工作。例如：
 
-- <strong>生成特定類型的文字</strong>。例如，可以生成詩歌、測驗問題等。
-- <strong>查詢資訊</strong>。你可以用提示詞查詢資訊，如例子「在網頁開發中 CORS 是什麼意思？」。
-- <strong>生成程式碼</strong>。你可以用提示詞生成程式碼，例如開發用於驗證電子郵件的正則表達式，或者生成一個完整程式如網頁應用程式。
+- <strong>生成某類文字</strong>。例如，你可以生成詩歌、問答遊戲的問題等。
+- <strong>查找資訊</strong>。你可以使用提示詞查找資訊，例如以下問題：「在網頁開發中，CORS 是甚麼意思？」
+- <strong>生成程式碼</strong>。你可以使用提示詞生成程式碼，例如編寫用來驗證電郵地址的正規表示式，甚至可以生成整個程式，例如網頁應用程式。
 
-## 更實用的用例：食譜生成器
+## 更實際的應用場景：食譜產生器
 
-想像你家裡有一些材料，想做料理。此時你需要食譜。你可以用搜尋引擎找，也可以用大型語言模型來做這件事。
+想像一下，你家中有一些食材，想煮點東西。你需要一份食譜。你可以使用搜尋引擎尋找食譜，也可以使用大型語言模型來幫忙。
 
-你可以寫以下提示詞：
+你可以寫出以下提示詞：
 
-> 「告訴我用以下食材做菜的 5 個食譜：雞肉、馬鈴薯和胡蘿蔔。並列出每個食譜所用的全部材料」
+> "請為我列出 5 款使用以下食材製作的菜式食譜：雞肉、薯仔和紅蘿蔔。請列出每款食譜使用的所有食材"
 
-根據以上提示詞，你可能會得到類似以下的回答：
+根據以上提示詞，你可能會收到類似以下的回覆：
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -295,16 +295,16 @@ Ingredients:
 - 1 teaspoon dried oregano
 ```
 
-這個結果很棒，我知道該煮什麼了。接下來有用的改進是：
+這個結果很棒，我知道要煮甚麼了。此時可以進一步改進的地方包括：
 
-- 過濾我不喜歡或過敏的食材。
-- 製作購物清單，以防家裡沒有的食材。
+- 篩除我不喜歡或會引起過敏的食材。
+- 列出購物清單，以便我知道家中缺少哪些食材。
 
-針對上述情況，我們加入額外的提示詞：
+對於以上情況，讓我們再加入一個提示詞：
 
-> 「請移除包含蒜頭的食譜，因為我會過敏，並替換成其他食材。還請根據這些食譜產生購物清單，並考慮我家已有的雞肉、馬鈴薯和胡蘿蔔。」
+> "請刪除含有蒜頭的食譜，因為我對蒜頭過敏，並以其他食材代替。另外，請根據我家中已有雞肉、薯仔和紅蘿蔔這一點，列出這些食譜的購物清單。"
 
-現在你會看到新的結果，像是：
+現在你會得到新的結果，即：
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -371,20 +371,20 @@ Shopping List:
 - Pepper
 ```
 
-這是你的五個食譜，沒有蒜頭，還有針對你現有食材的購物清單。
+這就是你的五款食譜，當中沒有提及蒜頭，還有根據你家中已有食材列出的購物清單。
 
-## 練習 - 建立食譜生成器
+## 練習 - 建立食譜產生器
 
-既然模擬了情境，我們動手寫程式碼實現剛才的示範。請依下列步驟操作：
+現在我們已演示一個情境，讓我們編寫程式碼來實現它。請按照以下步驟操作：
 
-1. 使用現有的 _app.py_ 檔做為起點
-1. 找到變數 `prompt`，將其程式碼變更為以下內容：
+1. 使用現有的 _app.py_ 檔案作為起點
+1. 找出 `prompt` 變數，並將其程式碼改為以下內容：
 
    ```python
    prompt = "Show me 5 recipes for a dish with the following ingredients: chicken, potatoes, and carrots. Per recipe, list all the ingredients used"
    ```
 
-   執行程式後，你應該可以看到類似以下的輸出：
+   現在如果你執行程式碼，應該會看到類似以下的輸出：
 
    ```output
    -Chicken Stew with Potatoes and Carrots: 3 tablespoons oil, 1 onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 bay leaf, 1 thyme sprig, 1/2 teaspoon salt, 1/4 teaspoon black pepper, 1 1/2 cups chicken broth, 1/2 cup dry white wine, 2 tablespoons chopped fresh parsley, 2 tablespoons unsalted butter, 1 1/2 pounds boneless, skinless chicken thighs, cut into 1-inch pieces
@@ -396,22 +396,22 @@ Shopping List:
    -Chicken, Potato, and Carrot Curry: 1 tablespoon vegetable oil, 1 large onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 teaspoon ground coriander, 1 teaspoon ground cumin, 1/2 teaspoon ground turmeric, 1/2 teaspoon ground ginger, 1/4 teaspoon cayenne pepper, 2 cups chicken broth, 1/2 cup dry white wine, 1 (15-ounce) can chickpeas, drained and rinsed, 1/2 cup raisins, 1/2 cup chopped fresh cilantro
    ```
 
-   > 注意，你的 LLM 非確定性，因此同一程式多次執行可能有不同結果。
+   > 注意，你的大型語言模型不是確定性的，因此每次執行程式時可能會得到不同結果。
 
-   很好，我們來看看如何改進。為了改進，希望讓程式更有彈性，可以更改食材和食譜數量。
+   很好，讓我們看看如何改善。為了改善程式，我們希望程式碼具備彈性，讓食材和食譜數量都可以調整和更改。
 
-1. 請如以下方式修改程式碼：
+1. 讓我們按以下方式修改程式碼：
 
    ```python
    no_recipes = input("No of recipes (for example, 5): ")
 
    ingredients = input("List of ingredients (for example, chicken, potatoes, and carrots): ")
 
-   # 將食譜數量和材料插入提示中
+   # interpolate the number of recipes into the prompt an ingredients
    prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used"
    ```
 
-   測試執行的程式碼範例如下：
+   試執行這段程式碼，結果可能如下：
 
    ```output
    No of recipes (for example, 5): 3
@@ -422,13 +422,13 @@ Shopping List:
    -Strawberry milk: milk, strawberries, sugar, vanilla extract
    ```
 
-### 加入過濾器和購物清單的改進
+### 加入篩選條件和購物清單以作改進
 
-現在我們有一個可用的應用程式，能根據使用者輸入的配料和食譜數量來生成食譜，具備彈性。
+現在我們已經有一個可運作的應用程式，能夠製作食譜，而且具有彈性，因為它會根據使用者輸入的食譜數量和食材來產生結果。
 
-再進一步改進，我們想要加入：
+若要進一步改進，我們希望加入以下功能：
 
-- <strong>過濾食材</strong>。我們希望能過濾掉不喜歡或過敏的食材。實現方法是修改提示詞，在結尾加入過濾條件，如下：
+- <strong>篩除食材</strong>。我們希望能篩除不喜歡或會引起過敏的食材。要進行這項修改，我們可以編輯現有提示詞，並在結尾加入篩選條件，如下所示：
 
   ```python
   filter = input("Filter (for example, vegetarian, vegan, or gluten-free): ")
@@ -436,9 +436,9 @@ Shopping List:
   prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used, no {filter}"
   ```
 
-  以上在提示詞末尾加了 `{filter}`，並且從使用者獲取過濾條件的值。
+  在以上程式碼中，我們在提示詞結尾加入 `{filter}`，並從使用者取得篩選條件。
 
-  執行程式時的輸入示例如下：
+  現在執行程式時，輸入範例可以如下所示：
 
   ```output
   No of recipes (for example, 5): 3
@@ -505,14 +505,13 @@ Shopping List:
   5. Add to soup and simmer for an additional 5 minutes, or until soup has thickened.
   ```
 
-  如你所見，含有牛奶的食譜被過濾掉了。不過若你是乳糖不耐症，可能還想把含乳酪的食譜也過濾掉，因此要明確表達過濾條件。
+  如你所見，所有含有牛奶的食譜都已被篩除。不過，如果你有乳糖不耐症，可能也想篩除含有芝士的食譜，因此必須清楚說明。
 
+- <strong>列出購物清單</strong>。我們希望根據家中已有的食材列出購物清單。
 
-- <strong>製作購物清單</strong>。我們想要製作一個購物清單，考慮我們家中已經擁有的物品。
+  對於這項功能，我們可以嘗試用一個提示詞解決所有問題，也可以拆分為兩個提示詞。讓我們試試後者。在這裏，我們建議加入另一個提示詞，但要讓它運作，我們需要將前一個提示詞的結果作為內容，加入後一個提示詞。
 
-  對於這個功能，我們可以嘗試在一個提示中解決所有問題，或者將其拆分成兩個提示。讓我們嘗試後者。在這裡，我們建議添加一個額外的提示，但要達成這個目的，我們需要將前一個提示的結果作為上下文加入到後一個提示中。
-
-  找到在代碼中打印第一個提示結果的部分，並在其下方添加以下代碼：
+  找出程式碼中列印第一個提示詞結果的部分，並在其下方加入以下程式碼：
 
   ```python
   old_prompt_result = response.output_text
@@ -521,26 +520,26 @@ Shopping List:
   new_prompt = f"{old_prompt_result} {prompt}"
   response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
 
-  # 列印回應
+  # print response
   print("Shopping list:")
   print(response.output_text)
   ```
 
-  請注意以下事項：
+  請留意以下事項：
 
-  1. 我們通過將第一個提示的結果加入到新提示中來構建新的提示：
+  1. 我們將第一個提示詞的結果加入新提示詞，從而建構新的提示詞：
 
      ```python
      new_prompt = f"{old_prompt_result} {prompt}"
      ```
 
-  1. 我們再次發出請求，但也考慮到我們在第一個提示中要求的令牌數，因此這次將 `max_output_tokens` 設置為1200。
+  1. 我們會發出新的要求，同時考慮第一個提示詞所要求的 token 數量，因此這次我們將 `max_output_tokens` 設為 1200。
 
      ```python
      response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
      ```
 
-     運行這段代碼，我們現在得到以下輸出：
+     執行這段程式碼後，我們現在會得到以下輸出：
 
      ```output
      No of recipes (for example, 5): 2
@@ -554,19 +553,19 @@ Shopping List:
      -Flour, baking powder, baking soda, salt, sugar, egg, buttermilk, butter, apple, nutmeg, cinnamon, allspice
      ```
 
-## 改善您的設置
+## 改善你的設定
 
-到目前為止，我們已有的代碼是可行的，但仍有一些調整可以進一步完善。下面是一些建議的改進項目：
+目前為止，我們寫出了可正常運作的程式碼，但還有一些地方可以調整，令成效更好。我們應該做的事情包括：
 
-- <strong>將機密與代碼分離</strong>，例如 API 密鑰。機密不應該出現在代碼中，應儲存在安全的位置。為了將機密與代碼分離，我們可以使用環境變量和類似 `python-dotenv` 的庫，從文件中載入它們。代碼如下所示：
+- <strong>將機密資料與程式碼分開</strong>, 例如 API 金鑰。機密資料不應放在程式碼中，而應儲存在安全的位置。要將機密資料與程式碼分開，我們可以使用環境變數，以及像 `python-dotenv` 這類程式庫，從檔案載入環境變數。以下示範程式碼的寫法：
 
-  1. 建立一個 `.env` 文件，內容如下：
+  1. 建立一個 `.env` 檔案，內容如下：
 
      ```bash
      OPENAI_API_KEY=sk-...
      ```
 
-     > 注意，對於 Microsoft Foundry 中的 Azure OpenAI，您需要設置以下環境變量：
+     > 請注意，若要在 Microsoft Foundry 中使用 Azure OpenAI，則需要改為設定以下環境變數：
 
      ```bash
      AZURE_OPENAI_API_KEY=<replace>
@@ -574,7 +573,7 @@ Shopping List:
      AZURE_OPENAI_API_VERSION=2024-10-21
      ```
 
-     在代碼中，您可以這樣載入環境變量：
+     在程式碼中，你可以像這樣載入環境變數：
 
      ```python
      import os
@@ -586,45 +585,45 @@ Shopping List:
      client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
      ```
 
-- <strong>關於令牌長度的一句話</strong>。我們應該考慮生成所需文字的令牌數。令牌會產生費用，因此盡可能地節省使用的令牌數。例如，我們是否可以重新表述提示，使令牌消耗更少？
+- **關於 Token 長度**. 我們應考慮需要多少個 Token 才能生成所需文字。Token 需要付費，因此在可行情況下，我們應盡量節省使用量。例如，我們能否調整提示詞的措辭，以減少使用 Token？
 
-  要更改使用的令牌數，可以使用 `max_output_tokens` 參數。例如，想用100個令牌時，您可以這樣做：
+  若要更改使用的 Token 數量，可以使用 `max_output_tokens` 參數。例如，若要使用 100 個 Token，可以這樣設定：
 
   ```python
   response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, store=False)
   ```
 
-- **試驗溫度 (temperature)**。溫度是目前還未提及但對程序表現很重要的參數。溫度值越高，輸出越隨機；溫度值越低，輸出越可預測。請考慮您想要輸出有多少變化量。
+- **試試調整 Temperature**. 我們之前未有提及 Temperature，但它是影響程式表現的重要因素。Temperature 值越高，輸出內容就越隨機；反之，Temperature 值越低，輸出內容就越可預測。請考慮你是否希望輸出內容有所變化。
 
-  要調整溫度，您可以使用 `temperature` 參數。例如，想用 0.5 的溫度值時，可以這樣做：
+  若要調整 Temperature，可以使用 `temperature` 參數。例如，若要將 Temperature 設為 0.5，可以這樣設定：
 
   ```python
   response = client.responses.create(model=deployment, input=prompt, temperature=0.5, store=False)
   ```
 
-  > 注意，越接近 1.0 輸出越多樣化。
+  > 請注意，數值越接近 1.0，輸出內容的變化就越大。
 
-- **推理模型不使用 `temperature`<strong>。這是2026年的一項重要變革。Microsoft Foundry 上目前的非棄用模型是 </strong>推理模型<strong>（GPT-5 家族、o 系列）——它們 </strong>不支援 `temperature` 或 `top_p`**（也不支援 `max_tokens`，請使用 `max_output_tokens`）。如果向 `gpt-5-mini` 傳送 `temperature`，您會收到「不支援此參數」的錯誤。要嘗試溫度範例，請選擇仍支持抽樣控制的模型——例如來自 [Microsoft Foundry 模型目錄](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) 的開源 **Llama** 模型，如 `Llama-3.3-70B-Instruct`，可通過 Foundry Models / Azure AI 推理端點調用（與 `githubmodels-*` 範例相同）。對於如 GPT-5 的推理模型，您需要用其他方式引導輸出：
-  - <strong>提示工程</strong> - 明確指示、範例及結構化輸出（參見課程[04 - 提示工程基礎](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)）可替代過去抽樣控制的工作。
-  - <strong>推理控制</strong> - 參數如推理努力/詳盡度在推理深度與延遲和成本間取捨。
+- **推理模型不使用 `temperature`**. 這是 2026 年一項重要的轉變。Microsoft Foundry 上目前仍受支援、未被棄用的模型包括 <strong>推理模型</strong> (GPT-5 系列、o 系列) ，而且它們 **不支援 `temperature` 或 `top_p`** (也不支援 `max_tokens`；請改用 `max_output_tokens`)。如果你將 `temperature` 傳送至 `gpt-5-mini` 就會收到「不支援此參數」的錯誤。因此，若要試用上面的 Temperature 範例，請改用仍支援抽樣控制的模型，例如開放式 **Llama** 模型，例如 `Llama-3.3-70B-Instruct` 來自 [Microsoft Foundry 模型目錄](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst)，並透過 Foundry Models / Azure AI Inference 端點 (以與 `githubmodels-*` 範例)相同的方式呼叫。至於 GPT-5 之類的推理模型，則要以不同方式控制輸出：
+  - <strong>提示工程</strong> — 清晰的指示、範例和結構化輸出 (請參閱課程 [04 - 提示工程](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) 可取代過去透過抽樣設定參數達成的效果。
+  - <strong>推理控制</strong> — 例如推理力度等參數/／詳盡程度，會在推理深度與延遲及成本之間作取捨。
 
-  簡言之：`temperature`/`top_p` 在許多模型（Llama、Mistral、Phi 和 GPT-4.x 家族，儘管 GPT-4.x 正在棄用）仍然有效，但未來趨勢是推理模型如 GPT-5 上以提示工程和推理控制為主導。
+  簡而言之： `temperature`/`top_p` 在許多模型上仍然適用 (Llama、Mistral、Phi 和 GPT-4.x 系列，不過 GPT-4.x 正逐步被棄用)；但未來的發展方向，是在 GPT-5 這類推理模型上結合提示工程與推理控制。
 
 ## 作業
 
-本次作業您可以選擇要構建的項目。
+這份作業由你選擇要製作甚麼。
 
 以下是一些建議：
 
-- 優化食譜生成器應用，嘗試調整溫度參數和提示，看看能創造什麼新效果。
-- 製作一個「學習夥伴」。該應用能回答特定主題的問題，例如 Python，您可以使用類似「Python的某個主題是什麼？」的提示，或請它顯示某個主題的範例代碼。
-- 歷史機器人，讓歷史活現眼前，指示機器人扮演某個歷史人物，並向它提問此人物的生平與時代。
+- 調整食譜生成器應用程式，進一步改善它。試試不同的 Temperature 值和提示詞，看看能做出甚麼效果。
+- 製作一個「學習夥伴」。這個應用程式應能回答某個主題的問題，例如 Python。你可以使用「Python 中的某個主題是甚麼？」之類的提示詞，或者要求它展示某個主題的程式碼。
+- 製作一個歷史聊天機械人，讓歷史人物活現眼前。指示聊天機械人扮演某位歷史人物，再問它有關其生平和所處時代的問題。
 
-## 解決方案
+## 解答
 
 ### 學習夥伴
 
-以下是一個起始提示，看看如何使用及調整它以符合您的喜好。
+以下是一段起始提示詞，看看你可以如何使用並按自己的喜好調整。
 
 ```text
 - "You're an expert on the Python language
@@ -637,9 +636,9 @@ Shopping List:
     - exercise in code with solutions"
 ```
 
-### 歷史機器人
+### 歷史聊天機械人
 
-以下是一些您可以使用的提示：
+你可以使用以下提示詞：
 
 ```text
 - "You are Abe Lincoln, tell me about yourself in 3 sentences, and respond using grammar and words like Abe would have used"
@@ -648,23 +647,23 @@ Shopping List:
    Tell me about your greatest accomplishments, in 300 words"
 ```
 
-## 知識檢測
+## 知識測驗
 
-溫度參數 (temperature) 有什麼作用？
+Temperature 這個概念有甚麼作用？
 
 1. 它控制輸出的隨機程度。
 1. 它控制回應的長度。
-1. 它控制使用的令牌數。
+1. 它控制使用的 Token 數量。
 
 ## 🚀 挑戰
 
-在完成作業時，嘗試變化溫度，設定為 0、0.5 和 1。記得 0 表示最不變化，1 表示變化最多。哪個值對您的應用最合適？
+完成作業時，試試改變 Temperature，將它設為 0、0.5 和 1。請記住，0 的變化最少，而 1 的變化最多。哪個數值最適合你的應用程式？
 
-## 做得好！繼續學習
+## 做得好! 繼續學習
 
-完成本課後，請查看我們的[生成式 AI 學習集錦](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst)，持續提升您的生成式 AI 知識！
+完成本課後，請瀏覽我們的 [生成式 AI 學習資源合集](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ，繼續提升你的生成式 AI 知識!
 
-前往第七課，我們將探討如何[構建聊天應用](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)！
+前往第 7 課，我們將探討如何 [製作聊天應用程式](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

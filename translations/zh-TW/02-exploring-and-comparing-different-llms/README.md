@@ -73,11 +73,11 @@ LLM 有許多不同種類，您選擇的模型取決於您想用它們做什麼�
 
 依輸出形式，LLM 還可分類。
 
-嵌入式模型是一組可以將文字轉成數值型態（稱為嵌入向量）的模型，這是輸入文字的數值表示。嵌入式讓機器更容易理解字詞或句子間的關係，可作為其他模型的輸入，如分類模型或在數值資料上效能更佳的聚類模型。嵌入式模型常用於遷移學習，先為資料豐富的代理任務訓練模型，然後重用模型權重（嵌入向量）於其他下游任務。此類範例為 [OpenAI 嵌入模型](https://platform.openai.com/docs/models/embeddings?WT.mc_id=academic-105485-koreyst)。
+嵌入向量是一類模型，可將文字轉換為稱為嵌入向量的數值形式，也就是輸入文字的數值表示法。嵌入向量能讓機器更輕鬆地理解字詞或句子之間的關係，並可作為其他模型的輸入，例如分類模型，或是在數值資料上表現更佳的分群模型。嵌入模型常用於遷移學習：先針對資料量充足的代理任務建立模型，再將模型權重 (嵌入向量) 重新用於其他下游任務。此類別的一個範例是 [OpenAI 嵌入向量](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
 
 ![嵌入式](../../../translated_images/zh-TW/Embedding.c3708fe988ccf760.webp)
 
-圖像生成模型能創造圖片，應用於圖片編輯、合成及翻譯。這些模型通常於大型圖片資料集訓練，如 [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst)，可用於生成新圖像或使用修補、超解析度、著色技術編輯現有圖像。範例包含 [GPT 影像模型](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst)、[Stable Diffusion 模型](https://github.com/Stability-AI/StableDiffusion?WT.mc_id=academic-105485-koreyst) 及 Imagen 模型。
+圖像生成模型是用來生成圖像的模型。這些模型常用於圖像編輯、圖像合成和圖像轉換。圖像生成模型通常使用大型圖像資料集進行訓練，例如 [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst)，並可用來生成新圖像，或透過修補、超解析度和著色技術編輯現有圖像。範例包括 [GPT 圖像模型](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst)、[Stable Diffusion 模型](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst) 和 Imagen 模型。
 
 ![圖像生成](../../../translated_images/zh-TW/Image.349c080266a763fd.webp)
 
