@@ -1,8 +1,8 @@
-# Generazione Aumentata dal Recupero (RAG) e Database Vettoriali
+# Generazione aumentata dal recupero (RAG) e database vettoriali
 
-[![Generazione Aumentata dal Recupero (RAG) e Database Vettoriali](../../../translated_images/it/15-lesson-banner.ac49e59506175d4f.webp)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
+[![Generazione aumentata dal recupero (RAG) e database vettoriali](../../../translated_images/it/15-lesson-banner.ac49e59506175d4f.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
 
-Nella lezione sulle applicazioni di ricerca, abbiamo brevemente imparato come integrare i propri dati nei Modelli Linguistici di Grandi Dimensioni (LLM). In questa lezione, approfondiremo ulteriormente i concetti di radicamento dei dati nella tua applicazione LLM, la meccanica del processo e i metodi per memorizzare dati, inclusi embedding e testo.
+Nella lezione sulle applicazioni di ricerca, abbiamo imparato brevemente come integrare i propri dati nei modelli linguistici di grandi dimensioni (LLM). In questa lezione approfondiremo i concetti di ancoraggio dei dati nell'applicazione LLM, le meccaniche del processo e i metodi per archiviare i dati, inclusi sia gli embedding che il testo.
 
 > **Video in arrivo**
 
@@ -10,81 +10,81 @@ Nella lezione sulle applicazioni di ricerca, abbiamo brevemente imparato come in
 
 In questa lezione tratteremo i seguenti argomenti:
 
-- Un’introduzione a RAG, cos’è e perché viene usato nell’IA (intelligenza artificiale).
+- Introduzione al RAG, cos'è e perché viene utilizzato nell'IA (intelligenza artificiale).
 
 - Comprendere cosa sono i database vettoriali e crearne uno per la nostra applicazione.
 
-- Un esempio pratico su come integrare RAG in un’applicazione.
+- Un esempio pratico di come integrare il RAG in un'applicazione.
 
 ## Obiettivi di apprendimento
 
-Dopo aver completato questa lezione, sarai in grado di:
+Al termine di questa lezione, sarai in grado di:
 
-- Spiegare l’importanza di RAG nel recupero e nella elaborazione dei dati.
+- Spiegare l'importanza del RAG nel recupero e nell'elaborazione dei dati.
 
-- Configurare un’applicazione RAG e radicare i tuoi dati in un LLM.
+- Configurare un'applicazione RAG e ancorare un LLM ai propri dati
 
-- Integrare efficacemente RAG e Database Vettoriali nelle applicazioni LLM.
+- Integrare efficacemente il RAG e i database vettoriali nelle applicazioni LLM.
 
-## Il nostro scenario: migliorare i nostri LLM con i nostri dati
+## Il nostro scenario: arricchire i nostri LLM con i nostri dati
 
-Per questa lezione, vogliamo aggiungere le nostre note alla startup educativa, che permette al chatbot di ottenere più informazioni sulle diverse materie. Usando le note che abbiamo, gli studenti potranno studiare meglio e comprendere i diversi argomenti, rendendo più facile ripassare per gli esami. Per creare il nostro scenario, useremo:
+In questa lezione vogliamo aggiungere i nostri appunti alla startup educativa, consentendo al chatbot di ottenere più informazioni sui diversi argomenti. Utilizzando gli appunti a disposizione, gli studenti potranno studiare meglio e comprendere i diversi temi, facilitando il ripasso in vista degli esami. Per creare il nostro scenario, useremo:
 
-- `Azure OpenAI:` l’LLM che useremo per creare il nostro chatbot
+- `Azure OpenAI:` l'LLM che useremo per creare il nostro chatbot
 
-- `Lezione AI per principianti sulle Reti Neurali`: questi saranno i dati su cui radicheremo il nostro LLM
+- `AI for beginners' lesson on Neural Networks`: saranno i dati a cui ancoreremo il nostro LLM
 
-- `Azure AI Search` e `Azure Cosmos DB:` database vettoriale per memorizzare i nostri dati e creare un indice di ricerca
+- `Azure AI Search` e `Azure Cosmos DB:` database vettoriale per archiviare i nostri dati e creare un indice di ricerca
 
-Gli utenti potranno creare quiz di pratica dalle loro note, flashcard di revisione e riassumerli in panoramiche concise. Per cominciare, vediamo cos’è RAG e come funziona:
+Gli utenti potranno creare quiz di esercitazione e flashcard di ripasso dai propri appunti e riassumerli in brevi panoramiche. Per iniziare, vediamo cos'è il RAG e come funziona:
 
-## Generazione Aumentata dal Recupero (RAG)
+## Generazione aumentata dal recupero (RAG)
 
-Un chatbot alimentato da un LLM elabora i prompt dell’utente per generare risposte. È progettato per essere interattivo e coinvolgere gli utenti su una vasta gamma di argomenti. Tuttavia, le sue risposte sono limitate al contesto fornito e ai dati di addestramento di base. Ad esempio, la conoscenza di GPT-4 si ferma a settembre 2021, il che significa che non conosce eventi avvenuti dopo questo periodo. Inoltre, i dati usati per addestrare gli LLM escludono informazioni riservate come note personali o manuali dei prodotti aziendali.
+Un chatbot basato su un LLM elabora i prompt degli utenti per generare risposte. È progettato per essere interattivo e coinvolgere gli utenti su un'ampia varietà di argomenti. Tuttavia, le sue risposte sono limitate dal contesto fornito e dai dati usati per il suo addestramento di base. Per esempio, la data limite delle conoscenze di GPT-4 è settembre 2021, il che significa che non conosce gli eventi avvenuti dopo tale periodo. Inoltre, i dati usati per addestrare gli LLM escludono informazioni riservate, come gli appunti personali o il manuale dei prodotti di un'azienda.
 
-### Come funzionano i RAG (Generazione Aumentata dal Recupero)
+### Come funzionano i RAG (Generazione aumentata dal recupero)
 
-![disegno che mostra come funzionano i RAG](../../../translated_images/it/how-rag-works.f5d0ff63942bd3a6.webp)
+![illustrazione che mostra come funzionano i RAG](../../../translated_images/it/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
 
-Supponiamo che tu voglia distribuire un chatbot che crea quiz dalle tue note, avrai bisogno di una connessione al knowledge base. È qui che interveniene RAG. I RAG operano come segue:
+Supponiamo di voler distribuire un chatbot che crei quiz dai propri appunti: sarà necessario connetterlo alla base di conoscenze. È qui che il RAG viene in soccorso. I RAG funzionano nel modo seguente:
 
-- **Base di conoscenza:** Prima del recupero, questi documenti devono essere ingeriti e preprocessati, tipicamente suddividendo grandi documenti in frammenti più piccoli, trasformandoli in embedding testuali e memorizzandoli in un database.
+- **Base di conoscenze:** prima del recupero, questi documenti devono essere acquisiti e preelaborati, di solito suddividendo i documenti di grandi dimensioni in blocchi più piccoli, trasformandoli in embedding testuali e archiviandoli in un database.
 
-- **Query utente:** l’utente formula una domanda
+- **Query dell'utente:** l'utente pone una domanda
 
-- **Recupero:** Quando un utente fa una domanda, il modello di embedding recupera informazioni rilevanti dalla base di conoscenza per fornire più contesto che verrà incorporato nel prompt.
+- **Recupero:** quando un utente pone una domanda, il modello di embedding recupera informazioni pertinenti dalla nostra base di conoscenze per fornire ulteriore contesto, che verrà incorporato nel prompt.
 
-- **Generazione aumentata:** l’LLM migliora la sua risposta basandosi sui dati recuperati. Ciò permette alla risposta generata di non basarsi solo sui dati pre-addestrati ma anche su informazioni rilevanti dal contesto aggiunto. I dati recuperati sono usati per aumentare le risposte dell’LLM. L’LLM quindi fornisce una risposta alla domanda dell’utente.
+- **Generazione aumentata:** l'LLM migliora la risposta basandosi sui dati recuperati. Questo consente di generare risposte basate non solo sui dati di preaddestramento, ma anche sulle informazioni pertinenti provenienti dal contesto aggiunto. I dati recuperati vengono utilizzati per arricchire le risposte dell'LLM. L'LLM restituisce quindi una risposta alla domanda dell'utente.
 
-![disegno che mostra l'architettura dei RAG](../../../translated_images/it/encoder-decode.f2658c25d0eadee2.webp)
+![Diagramma che mostra l'architettura RAG](../../../translated_images/it/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-L’architettura dei RAG è implementata usando transformer che consistono in due parti: un encoder e un decoder. Per esempio, quando un utente fa una domanda, il testo di input viene “codificato” in vettori che catturano il significato delle parole e i vettori sono “decodificati” nel nostro indice di documenti e generano nuovo testo basato sulla domanda dell’utente. L’LLM usa sia un modello encoder-decoder per generare l’output.
+Il RAG combina un retriever con un generatore: la query viene convertita in un vettore e confrontata con l'indice dei documenti per trovare blocchi di testo pertinenti; questi blocchi vengono quindi forniti come contesto a un LLM, che genera la risposta. Il retriever e il generatore possono usare modelli diversi; il RAG non richiede un transformer encoder-decoder.
 
-Due approcci per implementare RAG secondo la proposta nel paper: [Retrieval-Augmented Generation for Knowledge intensive NLP Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) sono:
+I due approcci per implementare il RAG, secondo l'articolo proposto: [Generazione aumentata dal recupero per attività di NLP (elaborazione del linguaggio naturale) ad alta intensità di conoscenza](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst), sono:
 
-- **_RAG-Sequence_** usando documenti recuperati per predire la migliore risposta possibile alla query utente
+- **_RAG-Sequence_** usa i documenti recuperati per prevedere la migliore risposta possibile a una query dell'utente
 
-- **RAG-Token** usando documenti per generare il token successivo, poi recuperarli per rispondere alla query dell’utente
+- **RAG-Token** usa i documenti per generare il token successivo, quindi li recupera per rispondere alla query dell'utente
 
-### Perché usare i RAG?
+### Perché usare i RAG? 
 
-- **Ricchezza di informazioni:** assicura che le risposte testuali siano aggiornate e attuali. Migliora quindi le prestazioni su compiti specifici di dominio accedendo alla base di conoscenza interna.
+- **Ricchezza delle informazioni:** garantisce che le risposte testuali siano aggiornate e attuali. Migliora quindi le prestazioni nelle attività specifiche di un dominio, accedendo alla base di conoscenze interna.
 
-- Riduce la generazione di risposte inventate utilizzando **dati verificabili** nella base di conoscenza per fornire il contesto alle query utente.
+- Riduce le allucinazioni utilizzando **dati verificabili** nella base di conoscenze per fornire contesto alle query degli utenti.
 
-- È **economico** in quanto più conveniente rispetto al fine-tuning di un LLM.
+- È **conveniente** perché è più economico rispetto alla messa a punto di un LLM
 
-## Creare una base di conoscenza
+## Creare una base di conoscenze
 
-La nostra applicazione si basa sui nostri dati personali, cioè la lezione sulle Reti Neurali del curriculum AI per principianti.
+La nostra applicazione si basa sui nostri dati personali, cioè la lezione sulle reti neurali del programma didattico AI for Beginners.
 
 ### Database vettoriali
 
-Un database vettoriale, a differenza dei database tradizionali, è un database specializzato progettato per memorizzare, gestire e cercare vettori incorporati. Memorizza rappresentazioni numeriche dei documenti. Suddividere i dati in embedding numerici facilita al sistema AI la comprensione e l’elaborazione dei dati.
+A differenza dei database tradizionali, un database vettoriale è un database specializzato, progettato per archiviare, gestire e cercare vettori incorporati. Archivia rappresentazioni numeriche dei documenti. Convertire i dati in embedding numerici semplifica la comprensione e l'elaborazione dei dati da parte del nostro sistema di IA.
 
-Memorizziamo i nostri embedding nei database vettoriali poiché gli LLM hanno un limite sul numero di token che accettano come input. Poiché non puoi passare l’intero embedding a un LLM, dovremo suddividerli in frammenti e quando un utente fa una domanda, verranno restituiti gli embedding più simili alla domanda insieme al prompt. Il chunking riduce anche i costi sul numero di token inviati attraverso un LLM.
+Poiché gli LLM hanno un limite al numero di token di input, suddividiamo i documenti in blocchi prima di crearne gli embedding. Quando un utente pone una domanda, gli embedding più simili alla query identificano i blocchi di testo pertinenti, che vengono restituiti insieme al prompt. La suddivisione in blocchi riduce anche il numero di token passati all'LLM e può quindi ridurre i costi.
 
-Alcuni database vettoriali popolari includono Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant e DeepLake. Puoi creare un modello Azure Cosmos DB usando Azure CLI con il seguente comando:
+Alcuni database vettoriali molto diffusi sono Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant e DeepLake. Puoi creare un modello Azure Cosmos DB usando Azure CLI con il comando seguente:
 
 ```bash
 az login
@@ -93,9 +93,9 @@ az cosmosdb create -n <cosmos-db-name> -r <resource-group-name>
 az cosmosdb list-keys -n <cosmos-db-name> -g <resource-group-name>
 ```
 
-### Da testo a embedding
+### Dal testo agli embedding
 
-Prima di memorizzare i nostri dati, dobbiamo convertirli in embedding vettoriali prima di conservarli nel database. Se lavori con documenti grandi o testi lunghi, puoi suddividerli in frammenti basati sulle query previste. Il chunking può avvenire a livello di frase o di paragrafo. Poiché il chunking deriva significati dalle parole intorno, puoi aggiungere altro contesto a un frammento, per esempio aggiungendo il titolo del documento o includendo testo prima o dopo il frammento. Puoi suddividere i dati come segue:
+Prima di archiviare i nostri dati, dovremo convertirli in embedding vettoriali. Se lavori con documenti di grandi dimensioni o testi lunghi, puoi suddividerli in blocchi in base alle query che prevedi. La suddivisione può essere eseguita a livello di frase o di paragrafo. Poiché la suddivisione ricava significati dalle parole circostanti, puoi aggiungere altro contesto a un blocco, per esempio inserendo il titolo del documento o includendo del testo prima o dopo il blocco. Puoi suddividere i dati come segue:
 
 ```python
 def split_text(text, max_length, min_length):
@@ -109,107 +109,113 @@ def split_text(text, max_length, min_length):
             chunks.append(' '.join(current_chunk))
             current_chunk = []
 
-    # Se l'ultimo blocco non ha raggiunto la lunghezza minima, aggiungilo comunque
+    # If the last chunk didn't reach the minimum length, add it anyway
     if current_chunk:
         chunks.append(' '.join(current_chunk))
 
     return chunks
 ```
 
-Una volta suddivisi in chunk, possiamo poi incorporare il nostro testo usando diversi modelli di embedding. Alcuni modelli che puoi usare includono: word2vec, ada-002 di OpenAI, Azure Computer Vision e molti altri. La scelta del modello dipenderà dalle lingue che usi, dal tipo di contenuto codificato (testo/immagini/audio), dalla dimensione dell’input che può codificare e dalla lunghezza dell’output embedding.
+Una volta suddiviso il testo, possiamo crearne gli embedding usando diversi modelli. Tra i modelli utilizzabili ci sono word2vec, ada-002 di OpenAI, Azure Computer Vision e molti altri. La scelta del modello dipende dalle lingue utilizzate, dal tipo di contenuto codificato (testo/immagini/audio), dalle dimensioni dell'input che può codificare e dalla lunghezza dell'output dell'embedding.
 
-Un esempio di testo incorporato usando il modello `text-embedding-ada-002` di OpenAI è:
-![un embedding della parola gatto](../../../translated_images/it/cat.74cbd7946bc9ca38.webp)
+Un esempio di testo convertito in embedding usando il modello `text-embedding-ada-002` di OpenAI è:
+![un embedding della parola gatto](../../../translated_images/it/cat.74cbd7946bc9ca38.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Recupero e ricerca vettoriale
 
-Quando un utente fa una domanda, il retriever la trasforma in un vettore usando l’encoder della query, quindi cerca attraverso il nostro indice di ricerca documenti vettoriali rilevanti legati all’input. Una volta fatto, converte sia il vettore di input che i vettori del documento in testo e li passa attraverso l’LLM.
+Quando un utente pone una domanda, il retriever la trasforma in un vettore usando il codificatore delle query, quindi cerca nell'indice di ricerca dei documenti i vettori pertinenti, correlati all'input. Una volta fatto, converte in testo sia il vettore di input che i vettori dei documenti e li passa all'LLM.
 
 ### Recupero
 
-Il recupero avviene quando il sistema si sforza di trovare rapidamente i documenti nell’indice che soddisfano i criteri di ricerca. Lo scopo del retriever è ottenere documenti che verranno usati per fornire contesto e radicare l’LLM sui tuoi dati.
+Il recupero avviene quando il sistema cerca rapidamente nell'indice i documenti che soddisfano i criteri di ricerca. L'obiettivo del retriever è ottenere i documenti che serviranno a fornire contesto e ad ancorare l'LLM ai tuoi dati.
 
-Ci sono diversi modi per eseguire la ricerca nel nostro database come:
+Esistono diversi modi per effettuare ricerche nel nostro database, tra cui:
 
-- **Ricerca per parole chiave** - usata per ricerche testuali
+- **Ricerca per parole chiave** - usata per le ricerche testuali
 
-- **Ricerca vettoriale** - converte documenti da testo a rappresentazioni vettoriali usando modelli di embedding, permettendo una **ricerca semantica** usando il significato delle parole. Il recupero sarà effettuato interrogando i documenti le cui rappresentazioni vettoriali sono più vicine alla domanda dell’utente.
+- **Ricerca vettoriale** - converte i documenti dal testo in rappresentazioni vettoriali usando modelli di embedding, consentendo una **ricerca semantica** basata sul significato delle parole. Il recupero avviene interrogando i documenti le cui rappresentazioni vettoriali sono più vicine alla domanda dell'utente.
 
-- **Ibrido** - una combinazione di ricerca per parole chiave e vettoriale.
+- **Ibrida** - una combinazione di ricerca per parole chiave e ricerca vettoriale.
 
-Una sfida del recupero si verifica quando non esiste una risposta simile alla query nel database; il sistema restituirà la miglior informazione possibile, tuttavia, puoi usare tattiche come impostare la distanza massima per la rilevanza o usare la ricerca ibrida che combina parole chiave e vettoriale. In questa lezione useremo la ricerca ibrida, combinazione di ricerca vettoriale e per parole chiave. Memorizzeremo i nostri dati in un dataframe con colonne contenenti sia i chunk che gli embedding.
+Una difficoltà del recupero si presenta quando nel database non ci sono risposte simili alla query: il sistema restituisce allora le migliori informazioni che riesce a trovare. Tuttavia, puoi adottare strategie come impostare una distanza massima di pertinenza o usare la ricerca ibrida, che combina la ricerca per parole chiave con quella vettoriale. In questa lezione useremo la ricerca ibrida, una combinazione di ricerca vettoriale e per parole chiave. Archivieremo i dati in un dataframe con colonne contenenti i blocchi e i relativi embedding.
 
 ### Similarità vettoriale
 
-Il retriever cercherà nella base di conoscenza embedding vicini tra loro, i più prossimi vicini, poiché rappresentano testi simili. Nel nostro scenario, un utente formula una query, questa viene prima incorporata e poi confrontata con embedding simili. La misura comune usata per trovare quanto sono simili vettori diversi è la similarità coseno, basata sull’angolo tra due vettori.
+Il retriever cercherà nel database di conoscenze gli embedding vicini tra loro, ovvero i vicini più prossimi, perché rappresentano testi simili. In questo scenario, quando un utente invia una query, questa viene prima convertita in embedding e poi confrontata con embedding simili. La misura più comune usata per confrontare la similarità vettoriale è la similarità coseno, basata sull'angolo tra due vettori.
 
-Possiamo misurare la similarità anche con alternative come la distanza euclidea, che è la linea retta tra gli endpoint dei vettori, e il prodotto scalare, che misura la somma dei prodotti degli elementi corrispondenti di due vettori.
+Altre metriche che possiamo usare per misurare la similarità includono la distanza euclidea, ovvero la linea retta tra gli estremi dei vettori, e il prodotto scalare, che misura la somma dei prodotti degli elementi corrispondenti in due vettori.
 
 ### Indice di ricerca
 
-Prima di eseguire il recupero, dobbiamo costruire un indice di ricerca per la nostra base di conoscenza. Un indice memorizzerà i nostri embedding e potrà rapidamente recuperare i chunk più simili anche in database di grandi dimensioni. Possiamo creare il nostro indice localmente usando:
+Per effettuare il recupero, dovremo creare un indice di ricerca per la nostra base di conoscenze prima di avviare la ricerca. Un indice archivia i nostri embedding e può recuperare rapidamente i blocchi più simili, anche da un database di grandi dimensioni. Possiamo creare il nostro indice in locale usando:
 
 ```python
 from sklearn.neighbors import NearestNeighbors
 
 embeddings = flattened_df['embeddings'].to_list()
 
-# Crea l'indice di ricerca
+# Create the search index
 nbrs = NearestNeighbors(n_neighbors=5, algorithm='ball_tree').fit(embeddings)
 
-# Per interrogare l'indice, puoi usare il metodo kneighbors
+# To query the index, you can use the kneighbors method
 distances, indices = nbrs.kneighbors(embeddings)
 ```
 
 ### Riordinamento
 
-Una volta interrogato il database, potresti dover ordinare i risultati dal più rilevante. Un LLM di riordinamento utilizza il Machine Learning per migliorare la rilevanza dei risultati di ricerca, ordinandoli dal più rilevante. Usando Azure AI Search, il riordinamento viene fatto automaticamente per te tramite un semantic reranker. Ecco un esempio di come funziona il riordinamento usando i vicini più prossimi:
+Dopo aver interrogato il database, potrebbe essere necessario ordinare i risultati dal più pertinente al meno pertinente. Un LLM di riordinamento utilizza l'apprendimento automatico per migliorare la pertinenza dei risultati della ricerca, ordinandoli dal più pertinente. Con Azure AI Search, il riordinamento viene eseguito automaticamente tramite un riordinatore semantico. Ecco un esempio di funzionamento del riordinamento usando i vicini più prossimi:
 
 ```python
-# Trova i documenti più simili
+# Find the most similar documents
 distances, indices = nbrs.kneighbors([query_vector])
 
-index = []
-# Stampa i documenti più simili
-for i in range(3):
-    index = indices[0][i]
-    for index in indices[0]:
-        print(flattened_df['chunks'].iloc[index])
-        print(flattened_df['path'].iloc[index])
-        print(flattened_df['distances'].iloc[index])
-    else:
-        print(f"Index {index} not found in DataFrame")
+# Print the three most similar documents with their distance to the question
+for distance, index in zip(distances[0][:3], indices[0][:3]):
+    print(flattened_df['chunks'].iloc[index])
+    print(flattened_df['path'].iloc[index])
+    print(distance)
 ```
+
+### Esercizio facoltativo: rifiutare le domande senza passaggi a supporto
+
+L'indice qui sopra usa la distanza euclidea predefinita: **le distanze minori sono migliori**. `kneighbors` restituisce comunque i passaggi più vicini anche quando nessuno risponde alla domanda. Prova a impostare una distanza massima prima di usare quei passaggi:
+
+1. Crea un insieme di calibrazione etichettato con diverse domande a cui i dati della lezione possono rispondere, come "Che tipo di classificazione esegue un percettrone?" e "Quali framework per reti neurali vengono trattati?", e diverse domande deliberatamente non supportate dai dati, come "Qual è la capitale del Giappone?" e "Come si prepara il pane a lievitazione naturale?" Controlla i passaggi di origine per confermare le etichette.
+2. Crea un embedding per ogni domanda con `create_embeddings`, interroga `nbrs.kneighbors([query_vector])` e registra la distanza minima (`distances[0][0]`) insieme alla relativa etichetta. Confronta le distanze e scegli un valore massimo tra questi esempi etichettati; potrebbe esserci una sovrapposizione, quindi considera sia le domande supportate rifiutate sia quelle non supportate accettate.
+3. Prova il valore massimo scelto su domande supportate e non supportate diverse da quelle usate per la calibrazione. Esamina i passaggi recuperati e confronta le decisioni con le etichette. Se i risultati sono scarsi, rivedi l'insieme di calibrazione e ripeti la valutazione su nuove domande messe da parte.
+4. Come estensione del chatbot qui sotto, abbina ogni distanza restituita al relativo indice e includi solo i blocchi la cui distanza è **minore o uguale a** quella massima. Se nessun blocco supera il criterio, restituisci un messaggio come "I documenti forniti non contengono prove sufficienti per rispondere a questa domanda." prima di chiamare il modello. Altrimenti, usa come contesto solo i blocchi che superano il criterio.
+
+La distanza è un'euristica, non una prova che un passaggio risponda a una domanda. Ricalibra la distanza massima se cambia il corpus o cambiano gli embedding; non riutilizzare una soglia calcolata con una metrica di distanza o similarità diversa.
 
 ## Mettere tutto insieme
 
-L’ultimo passo è aggiungere il nostro LLM nel circuito per poter ottenere risposte basate sui nostri dati. Possiamo implementarlo come segue:
+L'ultimo passaggio consiste nell'aggiungere il nostro LLM per ottenere risposte ancorate ai nostri dati. Possiamo implementarlo come segue:
 
 ```python
 user_input = "what is a perceptron?"
 
 def chatbot(user_input):
-    # Converti la domanda in un vettore di query
+    # Convert the question to a query vector
     query_vector = create_embeddings(user_input)
 
-    # Trova i documenti più simili
+    # Find the most similar documents
     distances, indices = nbrs.kneighbors([query_vector])
 
-    # aggiungi documenti alla query per fornire contesto
+    # add documents to query  to provide context
     history = []
     for index in indices[0]:
         history.append(flattened_df['chunks'].iloc[index])
 
-    # combina la cronologia con l'input dell'utente
+    # combine the history and the user input
     history.append(user_input)
 
-    # crea un oggetto messaggio
+    # create a message object
     messages=[
         {"role": "system", "content": "You are an AI assistant that helps with AI questions."},
         {"role": "user", "content": "\n\n".join(history) }
     ]
 
-    # usa l'API Risposte per generare una risposta
+    # use the Responses API to generate a response
     response = client.responses.create(
         model="gpt-5-mini",
         max_output_tokens=800,
@@ -222,47 +228,47 @@ def chatbot(user_input):
 chatbot(user_input)
 ```
 
-## Valutazione della nostra applicazione
+## Valutare la nostra applicazione
 
 ### Metriche di valutazione
 
-- Qualità delle risposte offerte assicurandosi che siano naturali, fluenti e simili a risposte umane
+- Qualità delle risposte fornite, assicurandosi che sembrino naturali, scorrevoli e simili a quelle umane
 
-- Radicamento dei dati: valutare se la risposta proviene da documenti forniti
+- Solidità dei dati: valutare se la risposta è stata ricavata dai documenti forniti
 
-- Rilevanza: valutare che la risposta corrisponda e sia collegata alla domanda posta
+- Pertinenza: valutare se la risposta corrisponde alla domanda posta ed è correlata ad essa
 
-- Fluidità: se la risposta ha senso grammaticalmente
+- Scorrevolezza - verificare se la risposta è grammaticalmente corretta
 
-## Casi d’uso per RAG e database vettoriali
+## Casi d'uso del RAG (Generazione aumentata dal recupero) e dei database vettoriali
 
-Ci sono molti casi d’uso diversi dove le chiamate di funzione possono migliorare la tua app, come:
+Esistono molti casi d'uso in cui il RAG può migliorare la tua app, per esempio:
 
-- Domande e Risposte: radicare i dati aziendali a una chat che può essere usata dai dipendenti per fare domande.
+- Domande e risposte: ancorare una chat ai dati aziendali affinché i dipendenti possano usarla per porre domande.
 
-- Sistemi di raccomandazione: dove puoi creare un sistema che abbina valori più simili, per esempio film, ristoranti e molto altro.
+- Sistemi di raccomandazione: creare un sistema che abbini gli elementi più simili, ad esempio film, ristoranti e molto altro.
 
-- Servizi chatbot: puoi memorizzare la cronologia chat e personalizzare la conversazione basata sui dati utente.
+- Servizi di chatbot: archiviare la cronologia delle chat e personalizzare la conversazione in base ai dati dell'utente.
 
-- Ricerca immagini basata su embedding vettoriali, utile nel riconoscimento immagini e rilevamento anomalie.
+- Ricerca di immagini basata su embedding vettoriali, utile per il riconoscimento delle immagini e il rilevamento delle anomalie.
 
-## Sommario
+## Riepilogo
 
-Abbiamo coperto gli aspetti fondamentali di RAG dall’aggiunta dei dati all’applicazione, la query utente e l’output. Per semplificare la creazione di RAG, puoi usare framework come Semantic Kernel, Langchain o Autogen.
+Questa lezione ha trattato i fondamenti del RAG, dall'aggiunta di dati all'applicazione all'elaborazione di una query e alla generazione di una risposta. Framework come Semantic Kernel e LangChain possono aiutare a organizzare le pipeline di recupero. Se la tua applicazione ha bisogno di un agente che scelga quando recuperare informazioni o richiamare altri strumenti, continua con [Lezione 17: Creare agenti di IA](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), che utilizza Microsoft Agent Framework e Microsoft Foundry.
 
 ## Compito
 
-Per continuare il tuo apprendimento sulla Generazione Aumentata dal Recupero (RAG) puoi costruire:
+Per continuare ad approfondire la generazione aumentata dal recupero (RAG), puoi:
 
-- Costruire un front-end per l’applicazione usando il framework che preferisci
+- Creare un'interfaccia front-end per l'applicazione usando il framework che preferisci
 
-- Utilizzare un framework, sia LangChain che Semantic Kernel, e ricreare la tua applicazione.
+- Usare un framework, LangChain o Semantic Kernel, e ricreare la tua applicazione.
 
 Congratulazioni per aver completato la lezione 👏.
 
-## L’apprendimento non finisce qui, continua il viaggio
+## L'apprendimento non si ferma qui, continua il percorso
 
-Dopo aver completato questa lezione, dai un’occhiata alla nostra [collezione di apprendimento sull’IA generativa](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) per continuare a migliorare la tua conoscenza dell’IA generativa!
+Dopo aver completato questa lezione, visita la nostra [raccolta di apprendimento sull'IA generativa](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) per continuare ad ampliare le tue conoscenze sull'IA generativa!
 
 ---
 
