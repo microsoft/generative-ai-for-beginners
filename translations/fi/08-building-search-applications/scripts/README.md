@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Ota käyttöön seuraavat mallit:
-   - `text-embedding-3-small` version `1`, named `text-embedding-3-small`
-   - `gpt-5-mini` named `gpt-5-mini`
+   - `text-embedding-3-small`, versio `1`, nimellä `text-embedding-3-small`
+   - `gpt-5-mini` nimellä `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \

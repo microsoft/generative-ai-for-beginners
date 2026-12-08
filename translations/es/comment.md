@@ -1,4 +1,4 @@
-# Comprobar URLs Rotos
+# Comprobar URLs rotas
 
 Hemos detectado automáticamente las siguientes URLs rotas en tus archivos. Revisa y corrige las rutas para resolver este problema.
 

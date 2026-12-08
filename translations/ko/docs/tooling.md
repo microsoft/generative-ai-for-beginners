@@ -11,10 +11,10 @@ npm run convert
 ```
 
 Linux에서는 Playwright에 브라우저 시스템 종속성이 필요할 수도 있습니다. 해당 종속성을 설치하려면
-다음 명령어를 `npx playwright install --with-deps chromium`.
+다음 명령어를 `npx playwright install --with-deps chromium` 실행하세요.
 
 변환기는 `docs/_sidebar.md`에 있는 Markdown 장 링크를 순서대로 읽고,
-그다음 `pdf/readme.pdf`. `docsifytopdf.js` 를 수정하여 내용 파일,
+그다음 `pdf/readme.pdf`를 생성합니다. `docsifytopdf.js`를 수정하여 내용 파일,
 출력 경로, 인쇄 여백 또는 미디어 모드를 변경하세요. 상대 경로로 지정된 장 이미지는 원래 디렉터리를 기준으로 찾습니다.
 임시 HTML은 실패한 경우에도 항상 삭제됩니다.
 
