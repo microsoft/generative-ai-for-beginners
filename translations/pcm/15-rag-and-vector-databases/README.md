@@ -2,89 +2,89 @@
 
 [![Retrieval Augmented Generation (RAG) and Vector Databases](../../../translated_images/pcm/15-lesson-banner.ac49e59506175d4f.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
 
-For di search applications lekshon, we learn small how to join your own data inside Large Language Models (LLMs). For dis lekshon, we go dive deeper inside di tins wey mean to ground your data for your LLM application, di way e dey work and di method dem to store data, including both embeddings and text.
+For the search applications lesson, we learn small-small how to put your own data inside Large Language Models (LLMs). For this lesson, we go deeper into how to ground your data inside your LLM application, how the process dey work and the ways to store data, including embeddings and text.
 
-> **Video Go Soon**
+> **Video go soon come**
 
 ## Introduction
 
-For dis lekshon, we go cover di following tins:
+For this lesson, we go cover these things:
 
-- Introduction to RAG, wetin e be and why dem dey use am for AI (artificial intelligence).
+- Introduction to RAG, wetin e be and why people dey use am for AI (artificial intelligence).
 
-- Understand wetin vector databases be and how to create one for our application.
+- Understanding wetin vector databases be and how to create one for our application.
 
-- One practical example on how to join RAG inside application.
+- Practical example of how to add RAG inside an application.
 
 ## Learning Goals
 
-After you don finish dis lekshon, you go fit:
+After you don finish this lesson, you go fit:
 
-- Explain why RAG important for data retrieval and processing.
+- Explain why RAG dey important for data retrieval and processing.
 
-- Set up one RAG application and ground LLM with your data
+- Set up RAG application and ground LLM with your data
 
-- Join RAG and vector databases well well for LLM applications.
+- Use RAG and vector databases well-well for LLM applications.
 
-## Our Scenario: improve our LLMs with our own data
+## Our Scenario: making our LLMs better with our own data
 
-For dis lekshon, we wan add our own notes inside education startup, wey go allow chatbot to get better information about different subjects. With di notes we get, learners go fit study better and understand di different topics, e go make am easy to revise for exams. To create our scenario, we go use:
+For this lesson, we wan add our own notes inside the education startup, so the chatbot go fit get more information about different subjects. With the notes we get, learners go fit study better and understand different topics, so e go easy for them to prepare for their examinations. To create our scenario, we go use:
 
-- `Azure OpenAI:` di LLM we go use to create our chatbot
+- `Azure OpenAI:` the LLM we go use to create our chatbot
 
-- `AI for beginners' lesson on Neural Networks`: dis na di data we go ground our LLM on
+- `AI for beginners' lesson on Neural Networks`: na this data we go use ground our LLM
 
 - `Azure AI Search` and `Azure Cosmos DB:` vector database to store our data and create search index
 
-Users go fit create practice quizzes and revision flashcards from their notes and summarize those notes into small, clear overviews. To start, make we look wetin RAG be and how e dey work:
+Users go fit create practice quizzes and revision flashcards from their notes, and summarize the notes into short overviews. To start, make we see wetin RAG be and how e dey work:
 
 ## Retrieval Augmented Generation (RAG)
 
-One LLM powered chatbot dey process user prompts to generate answers. E design make e interactive and e dey talk with people for many different subjects. But e responses limited to di context wey e get and the foundational training data. For example, GPT-4 knowledge cutoff na September 2021, meaning say, e no sabi about tins wey happen after dat time. Di data wey dem use train LLMs no include things wey confidential like personal notes or company product manuals.
+Chatbot wey LLM power dey process user prompts to generate responses. Dem design am to interact with people and engage with users on plenty topics. But e fit only respond based on the context wey dem give am and the data wey dem use train am originally. For example, GPT-4 knowledge cutoff na September 2021, wey mean say e no get knowledge about events wey happen after that time. Plus, the data wey dem use train LLMs no include confidential information like personal notes or product manual for company.
 
 ### How RAGs (Retrieval Augmented Generation) dey work
 
-![drawing showing how RAGs work](../../../translated_images/pcm/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
+![drawing wey show how RAGs dey work](../../../translated_images/pcm/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
 
-Suppose you wan run chatbot wey go create quizzes from your notes, you go need connection to knowledge base. Na there RAG come help. RAGs dey work like dis:
+Make we say you wan launch chatbot wey dey create quizzes from your notes, you go need connection to the knowledge base. Na here RAG dey come help. RAGs dey work like this:
 
-- **Knowledge base:** Before retrieval, dem need to put documents inside and preprocess am, normally e mean to break big documents into small parts, turn dem into text embedding and store am for database.
+- **Knowledge base:** Before dem retrieve these documents, dem need to put am inside the system and preprocess am, usually by breaking big documents into smaller chunks, changing them to text embeddings and storing them inside database.
 
 - **User Query:** user ask question
 
-- **Retrieval:** When user ask question, embedding model go find relevant info from knowledge base to add more context wey go go inside prompt.
+- **Retrieval:** When user ask question, the embedding model dey retrieve useful information from our knowledge base to give more context wey dem go add inside the prompt.
 
-- **Augmented Generation:** LLM go improve di answer based on di data wey e get. E make response no just depend on pre-trained data, but also on relevant info from di added context. Di data wey dem find go use to boost di LLM responses. Then LLM go return answer to user question.
+- **Augmented Generation:** the LLM dey improve the response based on the data wey dem retrieve. This one make the response no depend only on the data wey dem use train am, e also fit use useful information from the context wey dem add. Dem dey use the retrieved data to improve the LLM responses. The LLM go then answer the user's question.
 
-![Diagram showing RAG architecture](../../../translated_images/pcm/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
+![Diagram wey show RAG architecture](../../../translated_images/pcm/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-RAG na combination of retriever and generator: di query go turn to vector, e go match against document index to find right text chunks, and those chunks go serve as context to LLM, wey go generate di answer. Di retriever and generator fit use different models; RAG no need encoder-decoder transformer.
+RAG dey join retriever with generator: dem dey change the query to vector, compare am with the document index to find useful text chunks, then dem dey give those chunks to the LLM as context, and the LLM dey generate the response. The retriever and generator fit use different models; RAG no need encoder-decoder transformer.
 
-Two ways to do RAG based on di paper: [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) be:
+Two ways to implement RAG according to the paper wey dem propose: [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) na:
 
-- **_RAG-Sequence_** wey use retrieved documents to predict di best answer to user query
+- **_RAG-Sequence_** use retrieved documents to predict the best answer for user query
 
-- **RAG-Token** wey use documents to generate next token, then retrieve dem to answer di user question
+- **RAG-Token** use documents to generate the next token, then retrieve them to answer the user's query
 
 ### Why you go use RAGs?
 
-- **Information richness:** e make sure say text answers dey up to date and current. E improve performance for domain specific tasks by accessing internal knowledge base.
+- **Plenty information:** e make sure say text responses dey up to date and current. Because of this, e dey improve how the system dey do domain-specific work by checking the internal knowledge base.
 
-- E reduce fake info by using **verifiable data** inside knowledge base to answer user questions.
+- E dey reduce fabrication by using **data wey person fit verify** inside the knowledge base to give context for user queries.
 
-- E dey **cost effective** because e cheap pass to fine-tune LLM
+- E dey **save money** because e dey cheaper than fine-tuning LLM
 
-## How to create knowledge base
+## Creating a knowledge base
 
-Our app base on our personal data, like Neural Network lesson from AI for Beginners curriculum.
+Our application dey use our personal data, that is, the Neural Network lesson from the AI for Beginners curriculum.
 
 ### Vector Databases
 
-Vector database no be normal database, na special database wey dem design to store, manage and search embedded vectors. E dey store numerical way to represent documents. When we break data into numerical embeddings e easy for AI system to understand and process am.
+Vector database different from normal databases; na special database wey dem design to store, manage and search embedded vectors. E dey store numerical representations of documents. When we change data into numerical embeddings, e dey easier for our AI system to understand and process am.
 
-Because LLMs dey get limit for input tokens, we dey divide documents into chunks before we embed am. When user ask question, embeddings wey resemble question go identify relevant text chunks, then dem go return am with prompt. Chunking reduce tokens wey go pass LLM and e fit reduce cost.
+Because LLMs get limit for the number of input tokens, we dey split documents into chunks before we embed them. When user ask question, the embeddings wey resemble the query pass dey identify the useful text chunks, wey dem go return together with the prompt. Chunking dey also reduce the number of tokens wey dem send give LLM, so e fit reduce costs.
 
-Some popular vector databases be Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant and DeepLake. You fit create Azure Cosmos DB model with Azure CLI using this command:
+Some popular vector databases na Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant and DeepLake. You fit create Azure Cosmos DB model with Azure CLI using this command:
 
 ```bash
 az login
@@ -95,7 +95,7 @@ az cosmosdb list-keys -n <cosmos-db-name> -g <resource-group-name>
 
 ### From text to embeddings
 
-Before we store our data, we go need change am to vector embeddings before e store inside database. If you dey work with big documents or long texts, you fit divide dem into chunks based on di queries wey you expect. Chunking fit be for sentence level or paragraph level. Because chunking dey take meaning from words around am, you fit add some other context give chunk, like di document title or some text before or after chunk. You fit chunk di data like dis:
+Before we store our data, we go need change am to vector embeddings before e enter the database. If you dey work with big documents or long text, you fit divide them into chunks based on the queries wey you expect. You fit do chunking at sentence level or paragraph level. Because chunking dey get meaning from the words around am, you fit add extra context to a chunk, for example, add the document title or include some text before or after the chunk. You fit chunk the data like this:
 
 ```python
 def split_text(text, max_length, min_length):
@@ -116,38 +116,38 @@ def split_text(text, max_length, min_length):
     return chunks
 ```
 
-After chunk, we fit embed our text using different embedding models. Some models include word2vec, ada-002 by OpenAI, Azure Computer Vision and many more. Choosen model go depend on di languages wey you dey use, type of content (text/images/audio), size of input, and length of embedding output.
+After you don chunk am, you fit embed the text with different embedding models. Some models wey you fit use na: word2vec, ada-002 by OpenAI, Azure Computer Vision and plenty more. The model wey you go choose depend on the languages wey you dey use, the kind content wey e encode (text/images/audio), the size of input wey e fit encode and the length of the embedding output.
 
-Example of embedded text using OpenAI's `text-embedding-ada-002` model be:
-![an embedding of the word cat](../../../translated_images/pcm/cat.74cbd7946bc9ca38.webp?WT.mc_id=academic-105485-koreyst)
+Example of embedded text wey OpenAI's `text-embedding-ada-002` model use:
+![embedding of the word cat](../../../translated_images/pcm/cat.74cbd7946bc9ca38.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Retrieval and Vector Search
 
-When user ask question, retriever go convert am to vector using query encoder, e go then search inside our document search index for vectors wey relate to input. After dat, e go convert both input vector and document vectors to text and pass am go LLM.
+When user ask question, the retriever dey change am to vector with the query encoder, then e dey search our document search index for useful vectors inside the document wey connect to the input. After that, e dey change both the input vector and document vectors to text and pass them through the LLM.
 
 ### Retrieval
 
-Retrieval na when system dey try quickly find documents from index wey fit match search criteria. Retriever goal be to get documents wey go give context and ground LLM for your data.
+Retrieval dey happen when the system dey try find documents from the index wey match the search criteria quick-quick. The retriever goal na to get documents wey dem go use give context and ground the LLM with your data.
 
-We get different ways to search for inside our database like:
+We fit do search inside our database in different ways, like:
 
-- **Keyword search** - na wetin dem dey use for text searches
+- **Keyword search** - dem dey use am to search text
 
-- **Vector search** - e convert documents from text to vector using embedding models, make semantic search possible using meaning of words. Retrieval go happen by searching documents wey vector representations close to user question.
+- **Vector search** - e dey change documents from text to vector representations with embedding models, so we fit do **semantic search** based on the meaning of words. Dem go retrieve documents by searching for the ones wey their vector representations dey closest to the user's question.
 
-- **Hybrid** - combination of both keyword and vector search.
+- **Hybrid** - na combination of keyword and vector search.
 
-One wahala for retrieval na when no similar answer dey for database about your query, system go then return best info wey e fit, but you fit use control like setting maximum distance for relevance or use hybrid search wey combine both keyword and vector search. For dis lekshon, we go use hybrid search, combination of both vector and keyword search. We go store our data inside dataframe with columns wey get chunks plus embeddings.
+One challenge with retrieval na when no similar response dey inside the database for the query. The system go return the best information wey e fit get, but you fit use methods like setting the maximum distance for relevance or using hybrid search wey join keyword and vector search. For this lesson, we go use hybrid search, wey combine vector and keyword search. We go store our data inside dataframe with columns wey contain the chunks and embeddings.
 
 ### Vector Similarity
 
-Retriever go search knowledge database for embeddings wey close together—di nearest neighbors—because dem represent similar texts. For dis situation, when user submit query, e go first embed am then match am with similar embeddings. Most common way to check vector similarity na cosine similarity, wey dey based on angle between two vectors.
+The retriever go search the knowledge database for embeddings wey dey close to each other—the nearest neighbors—because dem represent texts wey resemble each other. For this example, when user send query, dem go first embed am, then match am with similar embeddings. The measurement wey people dey use pass to compare vector similarity na cosine similarity, wey dey use the angle between two vectors.
 
-Other metrics we fit use to measure similarity include Euclidean distance, wey be straight line between vector endpoints, and dot product, wey measure sum of products of matching elements for two vectors.
+Other measurements we fit use to measure similarity include Euclidean distance, wey be the straight line between vector endpoints, and dot product, wey dey measure the sum of the products of matching elements inside two vectors.
 
 ### Search index
 
-When we dey do retrieval, we need build search index for knowledge base before we begin search. Index go store our embeddings and quickly retrieve most similar chunks even when database big. We fit create our index on local machine using:
+When we dey do retrieval, we go need build search index for our knowledge base before we start search. Index go store our embeddings and fit retrieve the chunks wey resemble each other pass quick-quick, even inside big database. We fit create our index for local machine with:
 
 ```python
 from sklearn.neighbors import NearestNeighbors
@@ -163,7 +163,7 @@ distances, indices = nbrs.kneighbors(embeddings)
 
 ### Re-ranking
 
-After you query database, you fit need sort results from most relevant. Reranking LLM use Machine Learning to improve relevance of search results by ordering from most relevant first. With Azure AI Search, reranking dey done automatically using semantic reranker. Example of reranking with nearest neighbours:
+After you don search the database, you fit need arrange the results from the most relevant one. Reranking LLM dey use Machine Learning to make search results more relevant by arranging them from the most relevant one. If you dey use Azure AI Search, semantic reranker go do reranking automatically for you. Example of how reranking dey work with nearest neighbours:
 
 ```python
 # Find the most similar documents
@@ -176,9 +176,20 @@ for distance, index in zip(distances[0][:3], indices[0][:3]):
     print(distance)
 ```
 
+### Optional exercise: reject questions wey no get supporting passages
+
+The index above dey use the default Euclidean distance: **smaller distances better pass**. `kneighbors` still dey return the nearest passages even when none of them answer the question. Try set maximum distance before you use those passages:
+
+1. Create labelled calibration set with several questions wey the lesson data fit answer, like "Wetin kind classification perceptron dey do?" and "Which neural network frameworks dem discuss?", and some questions wey the lesson no support on purpose, like "Wetin be the capital of Japan?" and "How I go bake sourdough bread?" Check the source passages to make sure the labels correct.
+2. Embed each question with `create_embeddings`, query `nbrs.kneighbors([query_vector])`, and write down the nearest distance (`distances[0][0]`) together with its label. Compare the distances and choose a maximum from these labelled examples; some fit overlap, so consider both supported questions wey dem reject and unsupported questions wey dem accept.
+3. Test the maximum wey you choose with different supported and unsupported questions wey you no use for calibration. Check their retrieved passages and compare the decisions with the labels. If the results no good, check the calibration set again and test with new questions wey you hold out.
+4. To add more feature to the chatbot below, match each distance wey e return with its index and include only chunks wey their distance **less than or equal to** your maximum. If no chunk pass, return message like "The documents wey dem provide no get enough evidence to answer this question." before you call the model. If not, use only the chunks wey pass as context.
+
+Distance na just a guide, e no prove say passage answer question. Set the maximum again if the corpus or embeddings change; no use threshold from different distance or similarity metric again.
+
 ## Bringing it all together
 
-Final step na to add our LLM inside so that we fit get answers wey grounded on our data. We fit do am like dis:
+The last step na to add our LLM so we go fit get responses wey base on our data. We fit do am like this:
 
 ```python
 user_input = "what is a perceptron?"
@@ -221,43 +232,43 @@ chatbot(user_input)
 
 ### Evaluation Metrics
 
-- Quality of responses, make sure e sound natural, fluent and like human talk
+- Quality of responses: check say e sound natural, fluent and like human talk
 
-- Groundedness of data: check if answer follow from supplied documents
+- How well data ground the response: check whether the response come from the documents wey dem provide
 
-- Relevance: check if answer match and relate to question wey user ask
+- Relevance: check whether the response match and relate to the question wey dem ask
 
-- Fluency - if answer make grammatical sense
+- Fluency - check whether the response make sense grammatically
 
 ## Use Cases for using RAG (Retrieval Augmented Generation) and vector databases
 
-Plenty different use cases exist where RAG fit improve your app, like:
+Plenty different use cases dey where RAG fit make your app better, like:
 
-- Question and Answering: ground your company data inside chat wey employees fit use to ask questions.
+- Question and Answering: use your company data to ground a chat wey employees fit use ask questions.
 
-- Recommendation Systems: where you fit create system wey match most similar values like movies, restaurants and many more.
+- Recommendation Systems: you fit create system wey dey match the values wey resemble each other pass, for example, movies, restaurants and plenty more.
 
-- Chatbot services: you fit store chat history and personalize conversation based on user data.
+- Chatbot services: you fit store chat history and make conversation personal based on user data.
 
-- Image search based on vector embeddings, useful for image recognition and anomaly detection.
+- Image search wey use vector embeddings, useful for image recognition and anomaly detection.
 
 ## Summary
 
-Dis lekshon talk about basics of RAG, from adding data to your app, to processing query and generating answer. Frameworks like Semantic Kernel and LangChain fit help organize retrieval pipelines. If your app need agent to decide when to retrieve info or call other tools, continue with [Lesson 17: Building AI agents](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), wey use Microsoft Agent Framework and Microsoft Foundry.
+This lesson don cover the basic things about RAG, from adding data to your application to processing query and generating response. Frameworks like Semantic Kernel and LangChain fit help arrange retrieval pipelines. If your application need agent to choose when to retrieve information or call other tools, continue with [Lesson 17: Building AI agents](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), wey dey use Microsoft Agent Framework and Microsoft Foundry.
 
 ## Assignment
 
-To continue your learning of Retrieval Augmented Generation (RAG) you fit build:
+To continue learning about Retrieval Augmented Generation (RAG), you fit build:
 
-- Build front-end for application using any framework wey you like
+- Build front-end for the application with any framework wey you choose
 
-- Use framework, either LangChain or Semantic Kernel, and recreate your app.
+- Use framework, either LangChain or Semantic Kernel, and create your application again.
 
-Congrats for finishing dis lekshon 👏.
+Congratulations say you don finish the lesson 👏.
 
-## Learning no stop here, continue the Journey
+## Learning no dey end here, continue the Journey
 
-After you finish dis lekshon, check our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue to improve your Generative AI knowledge!
+After you don finish this lesson, check our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue to improve your Generative AI knowledge!
 
 ---
 
