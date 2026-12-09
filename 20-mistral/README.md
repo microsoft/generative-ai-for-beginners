@@ -162,6 +162,7 @@ You should see a difference in response times between 3-5 seconds. Also note the
 ```python 
 
 import os 
+from urllib.parse import urlsplit
 from openai import OpenAI
 
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
@@ -170,7 +171,8 @@ token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 
 # Point the openai SDK at the Foundry resource's /openai/v1/ route
 # e.g. https://<resource>.services.ai.azure.com/models -> https://<resource>.services.ai.azure.com/openai/v1/
-resource_url = endpoint.split("/api/projects")[0].split("/models")[0].split("/openai")[0].rstrip("/")
+parsed_endpoint = urlsplit(endpoint)
+resource_url = f"{parsed_endpoint.scheme}://{parsed_endpoint.netloc}"
 base_url = f"{resource_url}/openai/v1/"
 
 client = OpenAI(
@@ -196,6 +198,7 @@ print(response.choices[0].message.content)
 ```python 
 
 import os
+from urllib.parse import urlsplit
 from openai import OpenAI
 
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
@@ -204,7 +207,8 @@ token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 
 # Point the openai SDK at the Foundry resource's /openai/v1/ route
 # e.g. https://<resource>.services.ai.azure.com/models -> https://<resource>.services.ai.azure.com/openai/v1/
-resource_url = endpoint.split("/api/projects")[0].split("/models")[0].split("/openai")[0].rstrip("/")
+parsed_endpoint = urlsplit(endpoint)
+resource_url = f"{parsed_endpoint.scheme}://{parsed_endpoint.netloc}"
 base_url = f"{resource_url}/openai/v1/"
 
 client = OpenAI(
