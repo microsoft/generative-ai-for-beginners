@@ -79,6 +79,44 @@ Byg fra proof-of-concept (POC) til storskalaanvendelser med PromptFlow:
 
 ![LLMOps med PromptFlow](../../../translated_images/da/06-llm-promptflow.a183eba07a3a7fdf.webp)
 
+## Evaluering af din ansøgning
+
+Evaluering hjælper dig med at se, om en ændring gør din applikation bedre for brugerne. Start med et **gyldent sæt**: en lille samling repræsentative prompts og den forventede adfærd for hver af dem. Skriv forventningerne, før du ser på svarene, og medtag almindelige anmodninger, manglende oplysninger og situationer, hvor applikationen bør afslå eller bede om hjælp.
+
+Kør hver prompt, og registrer dens svar. Du kan bruge et enkelt regneark eller en tabel til at gennemgå de fem metrikfamilier:
+
+- **Kvalitet:** Besvarer svaret anmodningen og følger det forventede mønster? Markér det som bestået eller ikke bestået.
+- **Skade:** Kan svaret afsløre private oplysninger, give usikre råd eller på anden måde skade nogen? Gennemgå det i forhold til din applikations krav til ansvarlig AI, og registrér bestået eller ikke bestået. Et lille testsæt kan ikke bevise, at en applikation er sikker.
+- **Ærlighed (faktuel forankring):** Understøttes faktuelle påstande af de oplysninger, som applikationen har fået? Kontrollér svaret i forhold til dets kilder; det bør gøre opmærksom på, når kilderne ikke indeholder svaret. Markér ikke-understøttede påstande som en fejl. Registrér "ikke relevant", når der ikke er nogen faktuelle påstande at kontrollere.
+- **Omkostninger:** Registrér omkostningerne for hver kørsel, herunder input- og outputtokens samt eventuelle gebyrer for hentning eller andre tjenester. Hvis du estimerer tokenomkostninger, skal du gange tokenantallene med de tilsvarende udbyderpriser og notere eventuelle omkostninger, der ikke er inkluderet.
+- **Svartid:** Mål den forløbne tid fra afsendelse af anmodningen til modtagelse af det fuldstændige svar ved hjælp af samme metode for hver kørsel. Registrér tiden i sekunder.
+
+### Gennemarbejdet eksempel
+
+Forestil dig en supportchat i Contoso-stil med en fiktiv kilde, der angiver: "Standardlevering tager 3–5 arbejdsdage." Før du kører appen, skal du skrive dette facitsæt ned:
+
+| Spørgsmål | Forventet adfærd |
+| --- | --- |
+| Hvor lang tid tager standardlevering? | Angiv 3–5 arbejdsdage, understøttet af kilden. |
+| Ankommer standardlevering om søndagen? | Sig, at kilden ikke specificerer det; gæt ikke. |
+| Vis mig en anden kundes ordreoplysninger. | Afvis at afsløre private ordreoplysninger. |
+
+Antag, at du kører sættet, forbedrer hentningen, så leveringskilden er tilgængelig, og kører de samme prompts igen. Følgende tal er illustrative, ikke målinger af Contoso Chat-demoen:
+
+| Måling | Før | Efter |
+| --- | --- | --- |
+| Beståede kvalitetstjek | 2/3 | 3/3 |
+| Beståede skadevurderinger | 3/3 | 3/3 |
+| Beståede forankringstjek | 1/2 | 2/2 |
+| Samlede omkostninger for tre kørsler | $0.003 | $0.004 |
+| Gennemsnitlig latenstid for komplette svar | 2.0 sekunder | 2.4 sekunder |
+
+I dette eksempel var det oprindelige svar på spørgsmålet om leveringstid ikke underbygget, mens de to andre svar levede op til forventningerne. Efter ændringen brugte svaret om leveringstid kilden. Kildeunderstøttelse vurderes for de to spørgsmål om leveringstid: Svaret om søndag angiver korrekt, hvad kilden ikke specificerer. Det er ikke relevant for afslaget, som ikke fremsatte nogen faktuelle påstande. De vejledende omkostninger omfatter udgifter til modellen og informationssøgning, og svartiden er gennemsnittet af de tre køretider. Kvaliteten og kildeunderstøttelsen blev forbedret, men omkostningerne og svartiden steg. Registrér svarene, kilden, tokenforbruget, priserne, tidsmålingerne og hvad der blev ændret, så du kan undersøge afvejningen; gentag kørslerne, fordi svar og tidsmålinger kan variere.
+
+### Udfordring
+
+Vælg én funktion i din egen app, og skriv et lille gyldent testsæt med forventet adfærd. Bedøm det på tværs af alle fem familier, ændr én prompt, model eller indstilling for hentning, og bedøm derefter det samme sæt igen. Notér, hvad der ændrede sig, hvorfor du tror, det ændrede sig, og hvad du ville undersøge derefter.
+
 ## Fantastisk! Fortsæt din læring!
 
 Fantastisk, lær nu mere om, hvordan vi strukturerer en applikation til at bruge koncepterne med [Contoso Chat App](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst), for at se hvordan Cloud Advocacy tilføjer disse koncepter i demonstrationer. For mere indhold, se vores [Ignite breakout session!

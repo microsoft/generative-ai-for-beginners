@@ -1,185 +1,213 @@
 # Muutosloki
 
-Kaikki merkittävät muutokset Generative AI for Beginners -oppimateriaaliin on dokumentoitu tässä tiedostossa.
+Kaikki Generative AI for Beginners -oppimateriaalin merkittävät muutokset dokumentoidaan tähän tiedostoon.
 
-Muoto perustuu [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Koska kyseessä on
-oppimateriaali, ei versioitu ohjelmistopaketti, merkinnät on ryhmitelty päivämäärän mukaan.
+Muoto perustuu [Keep a Changelog -käytäntöön](https://keepachangelog.com/en/1.1.0/). Koska kyseessä on
+oppimateriaali eikä versioitu ohjelmistopaketti, merkinnät on ryhmitelty päivämäärän mukaan.
 
-## [2026-07-16] — Sisällön tarkistus + Oppitunti 09 Kuvavarasto
+## [2026-12-04] — Oppitunnin 17 agenttikehityksen päivitys
 
 ### Muutettu
 
-- **Oppitunti 10 (low-code AI sovellukset):** päivitettiin kaksi vanhentunutta `docs.microsoft.com/powerapps/...` Dataverse
-  linkkiä nykyiseen `learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro`
-  (varmistettu toimivaksi).
-- **Oppitunti 17 (AI agentit):** uudistettiin vanhentunut malliesimerkki (`GPT-3.5, GPT-4, Llama-2` →
-  `GPT-5, GPT-4o, and Llama 3.3`) ja paikanvarausnimi Agent Framework -näytteessä
+- Microsoft Agent Framework asetettiin oppitunnin 17 ensisijaiseksi kehykseksi. Vanhat
+  suoritin- ja tutkimusprojektioppaat korvattiin Foundry Models -malleilla, hallituilla agenttien
+  elinkaarilla, työkalujen käyttöoikeuksilla, havainnoitavuudella ja koulutusalan startup-työnkululla.
+- Lisättiin tiettyihin versioihin kiinnitetyt Python 3.11+ -esimerkit ja vastaava .NET-esimerkki, jotka käyttävät Entra ID:tä, tyypitettyjä työkaluja
+  ja pysyviä istuntoja; päivitettiin yhteiset asennusohjeet ja kuvien vaihtoehtoiset tekstit.
+- Merkittiin generoidut käännökset ja kuvien metatiedot työnkulussa uudelleen luotaviksi;
+  käännetyt tiedostot säilyvät ennallaan.
+
+## [2026-11-03] — Siirtyminen pois käytöstä poistetusta Azure AI Inference SDK:sta
+
+### Muutettu
+
+- Beta-vaiheessa ollut `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK
+  [poistettiin käytöstä 26.8.2026](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/endpoints?WT.mc_id=academic-105485-koreyst).
+  Oppituntien 04, 06, 07, 08, 11 ja 21 Microsoft Foundry Models -esimerkit (`githubmodels-*` ja
+  `js-githubmodels`) käyttävät nyt vakaata `openai` SDK:ta Foundryn `/openai/v1/` päätepisteen kanssa:
+  `client.responses.create()` käytössä `gpt-5-mini`, ja `client.chat.completions.create()` käytössä
+  Llama `temperature` -demoissa ja oppitunnin 21 Llama-malleissa. Oppitunnin 11 JS-työkalukutsuesimerkki käyttää nyt
+  Responses API `function_call` / `function_call_output` -elementtejä.
+- `AZURE_INFERENCE_ENDPOINT` on nyt Foundry-resurssin perus-URL
+  (`https://<resource-name>.services.ai.azure.com`, ilman `/models` -jälkiliitettä); esimerkit lisäävät loppuun `/openai/v1/`.
+- Poistettiin `azure-ai-inference` seuraavista: `requirements.txt`, `pyproject.toml`, ja kehityssäiliön
+  ympäristö sekä `@azure-rest/ai-inference` / `@azure/core-auth` juurihakemiston ja
+  `js-githubmodels` `package.json` tiedostoista. Pythonin `openai` vähimmäisversioksi nostettiin `>=1.66.0` (Responses API).
+
+## [2026-07-16] — Sisällön validointi ja oppitunnin 09 kuvatiedostot
+
+### Muutettu
+
+- **Oppitunti 10 (vähäkoodiset tekoälysovellukset):** päivitettiin kaksi käytöstä poistunutta `docs.microsoft.com/powerapps/...` Dataverse
+  -linkkiä nykyiseen osoitteeseen `learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro`
+  (toimivuus tarkistettu).
+- **Oppitunti 17 (tekoälyagentit):** ajantasaistettiin vanhentunut malliesimerkki (`GPT-3.5, GPT-4, Llama-2` →
+  `GPT-5, GPT-4o, and Llama 3.3`) ja paikkamerkkinä käytetty käyttöönoton nimi Agent Framework -esimerkissä
   (`my-gpt-4o-deployment` → `my-gpt-5-mini-deployment`).
-- **Juuri `README.md`:** lisättiin puuttuva `?WT.mc_id=academic-105485-koreyst` seurantatunnus
+- **Juurihakemiston `README.md`:** lisättiin puuttuva `?WT.mc_id=academic-105485-koreyst` -seurantatunnus
   *Microsoft for Startups* -linkkiin.
-- **Oppitunti 09 kuvavarastot** luotiin uudelleen `gpt-image` mallilla: `images/generated-image.png`,
+- **Oppitunnin 09 kuvatiedostot** luotiin uudelleen käyttäen `gpt-image` -mallia: `images/generated-image.png`,
   `images/sunlit_lounge.png`, `images/mask.png`, `images/sunlit_lounge_result.png`, ja
-  `images/startup.png` (muokkausesimerkin ennen/jälkeen pari tuotettiin oikealla
-  `client.images.edit` -kutsulla ja generoidulla maskilla).
+  `images/startup.png` (muokkausesimerkin ennen/jälkeen-kuvapari tuotettiin oikealla
+  `client.images.edit` -kutsulla käyttäen generoituä maskia).
 
-### Vahvistettu
+### Validoitu
 
-- Tarkistettiin oppituntien 01, 03, 05, 12, 14 ja 16 README-tiedostot — kaikki ajan tasalla (oikeat Microsoft Foundryn
-  nimet ja linkit); muutoksia ei tarvittu.
-- Suoritettiin täydellinen markdownin tarkistus kaikissa 41 repossa olevassa markdown-tiedostossa (käännökset pois lukien)
-  vanhentuneiden dokumenttipolkujen, `/en-us/` Microsoft paikallisten, vanhentuneiden tuote-/mallinimien,
-  puuttuvien seurantatunnusten ja rikkinäisten suhteellisten linkkien/kuvien varalta. Ainoastaan *Microsoft for Startups* seurantatunnuksen puutos oli
-  korjattava; muut havainnot olivat virheellisiä (automaattisesti luodut käännöslinkit,
-  kommentoidut paikanvaraukset ja kolmannen osapuolen `/en/` rakenteelliset URLit).
+- Tarkistettiin oppituntien 01, 03, 05, 12, 14 ja 16 README-tiedostot — kaikki ajan tasalla (oikeat Microsoft Foundry
+  -nimet ja linkit); muutoksia ei tarvittu.
+- Suoritettiin täydellinen Markdown-validointi kaikille 41 repositorion Markdown-tiedostolle (käännökset pois lukien) ja etsittiin
+  vanhentuneita dokumentaatiopolkuja, `/en-us/` Microsoftin maa-asetuksia, vanhentuneita tuote/mallinimiä, puuttuvia seuranta
+  tunnuksia ja rikkinäisiä suhteellisia linkkejä/kuvia. Vain yksittäinen *Microsoft for Startups* -seurantatunnuksen puute
+  vaati toimenpiteitä; kaikki muut merkinnät todettiin vääriksi hälytyksiksi (automaattisesti luodut käännöslinkit,
+  pois kommentoidut paikkamerkit ja kolmansien osapuolten `/en/` rakenteelliset URL-osoitteet).
 
-## [2026-07-15] — Oppitunti 09 (Kuvakäyttöliittymät) Uudelleen kirjoitus GPT Image -malleille
+## [2026-07-15] — Oppitunnin 09 (kuvasovellukset) uudelleenkirjoitus GPT Image -malleja varten
 
 ### Muutettu
 
-- **Kirjoitettiin oppitunti 09 "Kuvageneraattorisovellusten rakentaminen" uudelleen** nykyisen **`gpt-image`**
-  malliperheen ympärille (oletus **`gpt-image-2`**; `gpt-image-1.5` / `gpt-image-1-mini` myös yleisesti saatavilla), korvaten
-  vanhan DALL·E 2/3 sisällön. Keskeiset korjaukset:
-  - `gpt-image` mallit palauttavat kuvan **base64 (`b64_json`)** muodossa, eivät URL-osoitteena. Kaikki esimerkit päivitettiin
-    käyttämään `base64.b64decode(...)` lataamisen sijaan `url` kanssa `requests`-kirjastolla.
-  - Kuvan API versio nostettiin `2025-04-01-preview`.
-  - Poistettiin keksitty "lämpötila" osio (kuvamallit eivät käytä `temperature`) ja korvattiin vain DALL·E-2 kuvien **muunnelmat** osio
-    **kuvamuokkauksella** (maski/maalaus).
+- **Oppitunti 09 "Kuvien generointisovellusten rakentaminen"** kirjoitettiin uudelleen nykyisen **`gpt-image`**
+  -malliperheen ympärille (oletus **`gpt-image-2`**; `gpt-image-1.5` / `gpt-image-1-mini` myös yleisesti saatavilla), ja sillä korvattiin
+  vanha DALL·E 2/3 -sisältö. Keskeiset korjaukset:
+  - `gpt-image` -mallit palauttavat kuvan muodossa **base64 (`b64_json`)**, eivät URL-osoitteena. Kaikki esimerkit päivitettiin käyttämään
+    `base64.b64decode(...)` sen sijaan, että ladattaisiin `url` käyttäen `requests`.
+  - Kuva-API:n versioksi päivitettiin `2025-04-01-preview`.
+  - Korvattiin keksitty "temperature"-osio (kuvamallit eivät hyväksy parametria `temperature`) sekä
+    vain DALL·E 2:ta koskeva kuvien **variaatioita** käsittelevä sisältö **kuvanmuokkausta** (maski/inpainting) käsittelevällä osiolla.
   - Päivitettiin `README.md`, `python/aoai-app.py`, `python/oai-app.py`, `python/aoai-solution.py`, molemmat
-    tehtävämuistikirjat (`aoai-assignment.ipynb`, `oai-assignment.ipynb`),
-    `typescript/image-generation-app` (`main.ts`, `.env-sample`) ja .NET `.dib` muistikirja.
+    tehtävämuistiot (`aoai-assignment.ipynb`, `oai-assignment.ipynb`),
+    `typescript/image-generation-app` (`main.ts`, `.env-sample`)ja .NET `.dib` -muistio.
 
 ### Poistettu
 
-- Poistettu vanhentuneet `python/aoai-app-variation.py` ja `python/oai-app-variation.py` esimerkit
-  (`images.create_variation` toimii vain DALL·E-2:ssa ja ei ole `gpt-image` mallien tukema).
-- Poistettu 4 irtonaista kuvavaraistoa, jotka liittyivät poistettuun lämpötilan vertailuosioon
+- Poistettiin vanhentuneet `python/aoai-app-variation.py` ja `python/oai-app-variation.py` -esimerkit
+  (`images.create_variation` on vain DALL·E 2:lle eikä sitä tue `gpt-image`).
+- Poistettiin neljä käyttämätöntä kuvatiedostoa, jotka liittyivät poistettuun lämpötilavertailuosioon
   (`v1-generated-image.png`, `v2-generated-image.png`, `v1-temp-generated-image.png`,
   `v2-temp-generated-image.png`).
-- Poistettu tarpeeton `requests` riippuvuus Python-esimerkeistä ja vaatimuksista.
+- Poistettiin tarpeeton `requests` -riippuvuus oppitunnin Python-esimerkeistä ja riippuvuusluettelosta.
 
-### Vahvistettu
+### Validoitu
 
-- Ajettiin `aoai-app.py` päältä loppuun käyttämällä käyttöön otettua `gpt-image-1.5` mallia ja
-  varmennettiin base64 purku/talletus tuottaa PNG:n. Muistikirjat vahvistettiin kelvollisiksi JSON-tiedostoiksi.
+- Suoritettiin `aoai-app.py` kokonaisuudessaan käyttöönotettua `gpt-image-1.5` -mallia vastaan ja vahvistettiin, että base64
+  -purku/tallennustyönkulku tuottaa PNG-kuvan. Muistioiden vahvistettiin olevan kelvollista JSONia.
 
-## [2026-07-14] — Oletusmallin päivitys + Päättelymallin ohjeistus
+## [2026-07-14] — Oletusmallin päivitys ja päättelymallien ohjeistus
 
 ### Muutettu
 
-- **Oletuskeskustelumalli `gpt-4o-mini` → `gpt-5-mini`** kaikissa kurssin ajettavissa esimerkeissä,
-  dokumentaatiossa ja konfiguraatiossa. Muutos johtui mallin elinkaaren tilasta: Microsoft Foundryssa,
-  `gpt-4o-mini` (eläköityy 2026-10-01) ja koko `gpt-4.1` perhe (`gpt-4.1`, `gpt-4.1-mini`,
-  `gpt-4.1-nano`, eläköityy 2026-10-14) ovat **Eläkkeelle siirtymässä**, kun taas **GPT-5 perhe
-  (`gpt-5-mini`, `gpt-5`, `gpt-5-nano`) on Yleisesti saatavilla** (eläköityy 2027-02-06). Päivitettiin:
-  - `.env.copy`, `00-course-setup/03-providers.md` (suositellut käyttöönotot ja `az cognitiveservices`
-    deploy-komennot), sekä oppituntien 04, 06, 07 ja 15 README:t.
-  - Python-esimerkit oppitunnilla 06 (`oai-app.py`, `oai-app-recipe.py`, `oai-history-bot.py`,
+- **Oletuskeskustelumalli `gpt-4o-mini` → `gpt-5-mini`** koko oppimateriaalin suoritettavissa esimerkeissä,
+  dokumentaatiossa ja määrityksissä. Muutoksen syynä oli mallien elinkaaritilanne: Microsoft Foundryssa
+  `gpt-4o-mini` (poistuu käytöstä 1.10.2026) ja koko `gpt-4.1` -perhe (`gpt-4.1`, `gpt-4.1-mini`,
+  `gpt-4.1-nano`, poistuvat käytöstä 14.10.2026) ovat **poistumassa käytöstä**, kun taas **GPT-5-perhe
+  (`gpt-5-mini`, `gpt-5`, `gpt-5-nano`) on yleisesti saatavilla** (poistuu käytöstä 6.2.2027). Päivitettiin:
+  - `.env.copy`, `00-course-setup/03-providers.md` (suositeltu käyttöönotto ja `az cognitiveservices`
+    -käyttöönottokomennot)sekä oppituntien 04, 06, 07 ja 15 README-tiedostot.
+  - Oppitunnin 06 Python-esimerkit (`oai-app.py`, `oai-app-recipe.py`, `oai-history-bot.py`,
     `oai-study-buddy.py`, `githubmodels-app.py`) ja oppitunnin 08 skriptit.
-  - TypeScript / JavaScript-esimerkit oppitunneilla 06, 07 ja 11, sekä `.dib` .NET muistikirjat
+  - TypeScript / JavaScript-esimerkit oppitunneilla 06, 07 ja 11 sekä `.dib` .NET-muistiot
     oppitunneilla 06 ja 07.
-  - Tehtävämuistikirjat oppitunneilla 04, 06, 07 ja 11 (koodisolut), sekä `shared/python/api_utils.py`
-    dokumentaation esimerkit.
-- **Päättelymallin parametriohjeistus (uusi).** `gpt-5-mini` on *päättely*-malli: se EI tue
-  `temperature`/`top_p` ja käyttää `max_completion_tokens` (chat-kompletiot) /
-  `max_output_tokens` (Responses API) sijasta `max_tokens`. Tämän mukaisesti:
-  - Poistettiin `temperature`/`top_p`/`max_tokens` esimerkeistä, jotka nyt käyttävät `gpt-5-mini`
-    (`githubmodels-app.py`, `aoai-app-recipe.py`, `oai-app-recipe.py`, oppitunti 15 RAG README).
-  - Lisättiin **"Päättelymallit eivät käytä `temperature`-parametria"** huomautus oppitunnille 06, jossa
-    selitetään, että päättelymalleja ohjataan **kehotteen suunnittelulla + päättelyn ohjauksilla** eikä
-    otannankytkimillä, kun taas `temperature`/`top_p` ovat edelleen voimassa ei-päättelymalleilla
+  - Oppituntien 04, 06, 07 ja 11 tehtävämuistiot (koodisolut)sekä `shared/python/api_utils.py`
+    -dokumentaatiomerkkijonoesimerkit.
+- **Päättelymallien parametriohjeistus (uusi).** `gpt-5-mini` on *päättely* malli: se **ei**
+  tue parametreja `temperature`/`top_p`ja käyttää parametreja `max_completion_tokens` (keskustelutäydennykset) /
+  `max_output_tokens` (Responses API) parametrin sijaan `max_tokens`. Sen mukaisesti:
+  - Poistettiin `temperature`/`top_p`/`max_tokens` esimerkeistä, joiden oletusmalli on nyt `gpt-5-mini`
+    (`githubmodels-app.py`, `aoai-app-recipe.py`, `oai-app-recipe.py`, oppitunnin 15 RAG-README).
+  - Lisättiin **"Päättelymallit eivät käytä parametria `temperature`"** -huomautus oppitunnille 06. Siinä selitetään, että
+    päättelymalleja ohjataan **kehotesuunnittelulla ja päättelyn ohjaimilla** eikä
+    otantaparametreilla, mutta `temperature`/`top_p` ovat edelleen kelvollisia muissa kuin päättelymalleissa
     (GPT-4.x, Mistral, Llama, Phi, avoimet mallit).
-- **`gpt-5-mini` ei ole käytössä hienosäätöoppaassa (oppitunti 18).** GPT-5 tukee vain
-  vahvistettua hienosäätöä (RFT); oppitunnin 18 valvottu hienosäätö (SFT) käyttää edelleen
-  `gpt-4.1-mini`:ä, joka tukee SFT/DPO:ta.
-- **Lämpötilademot käyttävät Llama-mallia.** Opetuksen ylläpitämiseksi `temperature`-parametrin käyttö (jota päättelymallit
-  hylkäävät), käytetään `Llama-3.3-70B-Instruct` mallia Foundry Models -rajapinnan kautta. Lisättiin uusi
-  `AZURE_INFERENCE_CHAT_MODEL` muuttuja `.env.copy` tiedostoon; opetuksen 04/06 `githubmodels` muistikirjat ja
-  `06` `js-githubmodels` esimerkki lukevat sitä (palautuen `Llama-3.3-70B-Instruct`:iin) ja säilyttävät
-  `temperature`/`top_p`/`max_tokens` demonsa.
-- **JS / .NET esimerkit päivitettiin GPT-5:lle.** Poistettiin `temperature`/`top_p`/`max_tokens` GPT-5:
-  sta esimerkeistä (`06` `recipe-app` TypeScript, `06` `.dib` .NET - joka nostaa myös `MaxOutputTokenCount`
-  rajoittaakseen päättelyn katkeamisen). `06` `js-githubmodels` esimerkki käyttää nyt Llamaa säilyttääkseen
-  lämpötilademonsa. `.dib`-muistikirjassa todetaan, että `Azure.AI.Inference` + Llama-malli on tapa
-  demonstroida `Temperature` käytön .NET ympäristössä.
-- Jätettiin `gpt-4o-mini` / `gpt-5-mini` paikoilleen paikoissa, joissa ne ovat yhä ajantasaisia: `tiktoken` token-koodausta
-  koskevat viitteet, malliluettelon saatavuuslistat ja oppitunti 02 puhemallit (`gpt-4o-transcribe`).
-- Oppituntien 20 (Mistral) ja 21 (Meta) esimerkit säilyttävät `temperature`/`max_tokens`, koska ne kohdistuvat
-  Mistral/Llama malleihin, jotka tukevat näitä parametreja.
+- **`gpt-5-mini` ei käytetä hienosäätöoppaassa (oppitunti 18).** GPT-5 tukee vain
+  vahvistamiseen perustuvaa hienosäätöä (RFT); oppitunnin 18 ohjatun hienosäädön (SFT) oppaassa säilytetään
+  `gpt-4.1-mini`, joka tukee SFT/DPO-menetelmää.
+- **Lämpötilademot käyttävät Llama-mallia.** Jotta voidaan edelleen opettaa parametria `temperature` (jonka päättelymallit
+  hylkäävät), käytetään `Llama-3.3-70B-Instruct` -mallia Foundry Models -päätepisteen kautta. Lisättiin uusi
+  `AZURE_INFERENCE_CHAT_MODEL` -muuttuja tiedostoon `.env.copy`; oppitunnin 04/06 `githubmodels` -muistiot ja
+  seuraava `06` `js-githubmodels` -esimerkki lukevat sen (varautuvat käyttämään arvoa `Llama-3.3-70B-Instruct`) ja säilyttävät
+  `temperature`/`top_p`/`max_tokens` -demonsa.
+- **JS / .NET-esimerkit päivitetty GPT-5:tä varten.** Poistettiin `temperature`/`top_p`/`max_tokens` GPT-5
+  -esimerkeistä (`06` `recipe-app` TypeScript, `06` `.dib` .NET – jossa myös nostetaan `MaxOutputTokenCount`
+  jotta päättelytuloste ei katkea). `06` `js-githubmodels` -esimerkki käyttää nyt Llamaa säilyttääkseen
+  -lämpötilademonsa. `.dib` huomauttaa, että `Azure.AI.Inference` ja Llama-malli ovat tapa
+  havainnollistaa parametria `Temperature` .NETissä.
+- Säilytettiin `gpt-4o-mini` / `gpt-5-mini` kohdissa, joissa ne ovat edelleen oikein: `tiktoken` token-koodaus
+  -viitteet, malliluettelon saatavuuslistat ja oppitunnin 02 puhemallit (`gpt-4o-transcribe`).
+- Oppitunnin 20 (Mistral) ja 21 (Meta) esimerkeissä säilytetään `temperature`/`max_tokens` koska ne käyttävät
+  Mistral/Llama-malleja, jotka tukevat näitä parametreja.
 
-## [2026-07-06] — Sisällön modernisointipäivitys
+## [2026-07-06] — Sisällön ajantasaistaminen
 
-Laaja päivitys kurssin ajantasaisuuden ylläpitämiseksi vuodelle 2026: modernit rajapinnat, ajantasaiset tuote- ja
-mallinimet, päivitetyt tarjoajaohjeet ja uudet kehittäjäkokemuksen työkalut.
+Laaja päivitys oppimateriaalin pitämiseksi ajan tasalla vuonna 2026: nykyaikaiset API:t, nykyiset tuotenimet ja
+mallien nimet, päivitetyt palveluntarjoajaohjeet ja uudet kehittäjäkokemuksen työkalut.
 
 ### Lisätty
 
-- **Microsoft Agent Framework** osio oppitunnille `17-ai-agentit`, kattaa yksittäiset chat-agentit,
-  työkalujen/funktioiden kutsun, Azure OpenAI (Microsoft Foundry) konfiguraation ja moniagenttien
-  työnkulkujen orkestroinnin (`SequentialBuilder` / `ConcurrentBuilder`).
-- **Foundry Local** dokumentoitu offline / paikallisena tarjoajana (Ollaman rinnalla) tiedostossa
+- **Microsoft Agent Framework** -osio oppitunnille `17-ai-agents` käsittelee yksittäisiä keskusteluagentteja,
+  työkaluja/funktiokutsuja, Azure OpenAI (Microsoft Foundry) -määrityksiä ja usean agentin
+  työnkulkujen orkestrointia (`SequentialBuilder` / `ConcurrentBuilder`).
+- **Foundry Local** dokumentoitu offline / laitteessa toimivana palveluntarjoajana (Ollaman rinnalla) kohdassa
   `00-course-setup/03-providers.md` ja oppitunnilla `19-slm`.
-- **Jatkuvan integraation työnkulut**:
-  - `.github/workflows/code-quality.yml` — Ruff + Black (pakollinen ylläpidetylle `shared/`
-    moduulille, muille kurssin osille on neuvova ESLint-tarkistus sekä pytest-tehtävä).
-  - `.github/workflows/security.yml` — CodeQL analyysi (Python + JavaScript/TypeScript) ja
-    riippuvuuskatselmointi vedä-pyyntöihin.
-- **Testisalkku** hakemistossa `tests/` — 41 pytest-testiä, jotka kattavat jaetun apumoduulin.
-- **Azure OpenAI → Responses API siirtotaito** hakemistossa
-  `.github/skills/azure-openai-to-responses/`, joka ohjaa API-migraatiota.
+- **Jatkuvan integroinnin työnkulut**:
+  - `.github/workflows/code-quality.yml` — Ruff + Black (pakollinen ylläpidetyssä `shared/`
+    -moduulissa, ohjeellinen muualla oppimateriaalissa), ohjeellinen ESLint-tarkistus ja pytest-työ.
+  - `.github/workflows/security.yml` — CodeQL-analyysi (Python ja JavaScript/TypeScript) sekä
+    riippuvuuksien tarkistus pull requesteissa.
+- **Testikokonaisuus** sijainnissa `tests/` — 41 pytest-testiä, jotka kattavat yhteisen apuohjelmamoduulin.
+- **Azure OpenAI → Responses API -migraatiotaito** sijainnissa
+  `.github/skills/azure-openai-to-responses/` käytetään API-migraation ohjaamiseen.
 
 ### Muutettu
 
-- **Chat Completions API → Responses API** kaikissa Python- ja TypeScript-chat-esimerkeissä
+- **Chat Completions API → Responses API** kaikissa Python- ja TypeScript-keskusteluesimerkeissä
   (`client.responses.create(...)` → `response.output_text`), mukaan lukien oppitunnit 04, 06, 07, 11,
-  15 ja 18, sekä niiden README:t.
-- **GitHub Models → Microsoft Foundry Models** kaikessa tekstissä, linkeissä ja esimerkeissä. GitHub Models
-  eläköityy heinäkuun 2026 lopussa; esimerkit osoittavat nyt Microsoft Foundryn malliluetteloon ja käyttävät
-  ympäristömuuttujia `AZURE_INFERENCE_ENDPOINT` / `AZURE_INFERENCE_CREDENTIAL`.
-- **`.env.copy`, `AGENTS.md` ja tarjoajadokumentaatio** päivitettiin heijastamaan, että Azure OpenAI on nyt osa
-  Microsoft Foundrya, ja oletus API-versio nostettiin `2024-10-21`.
-- **TypeScript esimerkit** (oppitunnit 06, 07, 08, 11) siirrettiin pois vanhentuneesta `@azure/openai`
-  beta SDK:sta `openai` pakettiin (chat-sovellukset käyttävät Responses API:a; hakusovellus käyttää
-  embeddings-kirjastoa).
-- **.NET muistikirjat** (`dotnet/*.dib`) yhdenmukaistettiin käyttämään `Azure.AI.OpenAI` **2.1.0**: oppitunnit 06 ja 07
-  käyttävät `ChatClient` API:a, oppitunti 08 käyttää `EmbeddingClient`-luokkaa (`GenerateEmbedding` / `ToFloats`), ja
-  oppitunti 09 käyttää `ImageClient` -luokkaa (`GenerateImage`) mallilla `gpt-image-1`, korvaten vanhan
-  `OpenAIClient` / `GetEmbeddingsAsync` / `GetImageGenerationsAsync` version `1.0.0-beta.9`.
-- **Tuotenimien modernisointi:** "Azure AI Studio" / "Azure AI Foundry" → **Microsoft Foundry**
-  (oppitunnit 14, 16, 17) ja "Bing" → **Microsoft Copilot** (oppitunti 12), kun ne viittasivat
+  15 ja 18 sekä niiden README-tiedostot.
+- **GitHub Models → Microsoft Foundry Models** tekstissä, linkeissä ja esimerkeissä. GitHub Models
+  poistuu käytöstä heinäkuun 2026 lopussa; esimerkit osoittavat nyt Microsoft Foundryn malliluetteloon ja käyttävät
+  seuraavia `AZURE_INFERENCE_ENDPOINT` / `AZURE_INFERENCE_CREDENTIAL` ympäristömuuttujia.
+- **`.env.copy`, `AGENTS.md`sekä palveluntarjoajan dokumentaatio** päivitettiin vastaamaan sitä, että Azure OpenAI on nyt osa
+  Microsoft Foundrya ja oletusarvoinen API-versio nostettiin arvoon `2024-10-21`.
+- **TypeScript-esimerkit** (oppitunnit 06, 07, 08 ja 11) siirrettiin pois vanhentuneesta `@azure/openai`
+  beta-SDK:sta `openai` pakettiin (keskustelusovellukset käyttävät Responses API:a; hakusovellus käyttää
+  embedding-asiakasohjelmaa).
+- **..NET-muistikirjat** (`dotnet/*.dib`) yhtenäistettiin käyttämään `Azure.AI.OpenAI` **2.1.0**: oppitunneilla 06 ja 07
+  käyttävät `ChatClient` API:a, oppitunnilla 08 käytetään `EmbeddingClient` (`GenerateEmbedding` / `ToFloats`)ja
+  oppitunnilla 09 käytetään `ImageClient` (`GenerateImage`) seuraavia `gpt-image-1`korvaten vanhan
+  `OpenAIClient` / `GetEmbeddingsAsync` / `GetImageGenerationsAsync` SDK:n `1.0.0-beta.9`.
+- **Tuotenimien päivitys**: "Azure AI Studio / Azure AI Foundry **Microsoft Foundry**
+  (oppitunneilla 14, 16 ja 17) ja ”Bing” → **Microsoft Copilot** (oppitunnilla 12), joissa nimillä viitattiin
   nykyisiin tuotteisiin.
-- **DevContainer** (`.devcontainer/`) sisältää nyt Pylance, Black, Ruff, ESLint, Prettier ja Copilot
-  laajennukset, sallii tallennettaessa muotoilun ja asentaa `ruff`, `black`, `mypy` ja `pytest` jotta CI
-  tarkistukset voi toistaa paikallisesti.
-- **Kuvagenerointi** (oppitunti 09) suosittelee `gpt-image-1`:ä Azurelle (Azure luettelo poisti
+- **DevContainer** (`.devcontainer/`) sisältää nyt Pylancen, Blackin, Ruffin, ESLintin, Prettierin ja Copilotin
+  laajennukset, ottaa käyttöön muotoilun tallennuksen yhteydessä ja asentaa `ruff`, `black`, `mypy`, jotta `pytest` CI:n
+  tarkistukset voidaan toistaa paikallisesti.
+- **Kuvien generointi** (oppitunti 09) suosittelee `gpt-image-1` Azurea varten (Azuren luettelo ei enää sisällä
   `dall-e-3`).
+- **`docs/ENHANCED_FEATURES_ROADMAP.md`** päivitetty vastaamaan valmiiksi saatettua työtä (API-siirto, CI,
+  DevContainer, testit) ja ajantasaiset tiedot (kääntää automaattisesti
+  Azure Co-op Translator; Assistants API:n on korvannut Responses API).
 
-- **`docs/ENHANCED_FEATURES_ROADMAP.md`** päivitetty heijastamaan valmistuneita töitä (API-migraatio, CI,
-  DevContainer, testit) ja nykyisiä faktoja (käännökset tuotetaan automaattisesti Azure Co-op Translatorin
-  toimesta; Assistants API on korvattu Responses API:lla).
-
-### Korjattu
+### Korjaukset
 
 - **`shared/python/input_validation.py`** — `validate_text_input(allow_empty=True)` palauttaa nyt
-  tyhjän merkkijonon pelkkiä välilyöntejä sisältävälle syötteelle sen sijaan, että antaisi "liian lyhyt" -virheen
-  (yhteneväinen `None`-tapauksen kanssa). Löydetty ja katettu uudella testikattavuudella.
-- **Lesson 09 kuvanäytteet** — korjattiin oikeat virheet: `InvalidRequestError` → `BadRequestError`,
+  tyhjän merkkijonon pelkkiä välilyöntejä sisältävälle syötteelle sen sijaan, että antaisi ”liian lyhyt” -virheen (mikä vastaa
+  `None` tapausta). Uusi testikokonaisuus löysi tämän ja kattaa sen.
+- **Oppitunnin 09 kuvagenerointiesimerkit** — korjattiin todellisia virheitä: `InvalidRequestError` → `BadRequestError`,
   `images.create` → `images.generate`, `Image.create_variation` → `client.images.create_variation`,
-  ja muuttuja, joka varjosti `openai`-moduulia.
-- **Lesson 15 RAG -muistikirja** — korjattiin clientin asetukset, korvattiin poistettu `DataFrame.append`
-  `pd.concat`illa ja modernisoitiin vanhaa SDK:n käyttöä.
-- Vanhentuneet / luopuneet mallinimet (`gpt-3.5-turbo`, `gpt-35-turbo`) korvattiin `gpt-4o-mini`
-  aktiivisissa näytteissä; historian hienosäätötulokset opetus 18:lla säilytettiin ja niihin lisättiin
-  kommentteja uudelleenkirjoituksen sijaan.
+  ja muuttuja, joka peitti `openai` moduulin.
+- **Oppitunnin 15 RAG-muistikirja** — korjattiin asiakasohjelman asetukset, korvattiin käytöstä poistettu `DataFrame.append`
+  käyttämällä `pd.concat`ja modernisoitiin vanhan SDK:n käyttö.
+- Vanhentuneet / käytöstä poistetut mallien nimet (`gpt-3.5-turbo`, `gpt-35-turbo`) korvattiin nimillä `gpt-4o-mini`
+  aktiivisissa esimerkeissä; oppitunnin 18 historialliset hienosäätötulokset säilytettiin ja niihin lisättiin huomautukset
+  sen sijaan, että ne olisi kirjoitettu uudelleen.
 
-### Vanhentuneet / Huomautuksia
+### Vanhentuneet / Huomautukset
 
-- **Microsoft Foundry Models -näytteet**, jotka käyttävät `azure-ai-inference` / `@azure-rest/ai-inference`
-  SDK:ta (`client.complete()`) — `githubmodels-*` ja `js-githubmodels` näytteet sekä opetus 19, 20,
-  ja 21 — pysyvät Model Inference API:ssa, joka **ei** tue Responses API:ta. Nämä on
-  tarkoituksella jätetty tälle SDK:lle.
-- `AzureOpenAI()` on tarkoituksella säilytetty siellä, missä se on edelleen sopiva (upotukset ja kuvanluonti),
-  koska nämä työnkulut eivät kuulu Responses API -migraatioon.
-- `text-embedding-ada-002` viittaukset pidetään siellä, missä esilaskettu upotusindeksi riippuu niistä.
+- **Microsoft Foundry Models -esimerkit** jotka käyttävät `azure-ai-inference` / `@azure-rest/ai-inference`
+  SDK:ta (`client.complete()`) — `githubmodels-*` ja `js-githubmodels` esimerkit sekä oppitunnit 19 ja 20,
+  ja 21 — pysyvät Model Inference API:ssa, joka ei **ei** tue Responses API:a. Ne
+  on tarkoituksella jätetty käyttämään kyseistä SDK:ta.
+- `AzureOpenAI()` säilytetään tarkoituksella siellä, missä ne ovat yhä asianmukaisia (upotusten ja kuvien generoinnin),
+  koska nämä työnkulut eivät kuulu Responses API -siirtoon.
+- `text-embedding-ada-002` viittaukset säilytetään, jos valmiiksi lasketut upotusindeksit riippuvat niistä.
 
 ---
 
