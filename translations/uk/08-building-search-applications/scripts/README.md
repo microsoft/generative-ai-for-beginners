@@ -1,20 +1,20 @@
 # Підготовка даних транскрипції
 
-Скрипти підготовки даних транскрипції завантажують транскрипції відео з YouTube і готують їх для використання з прикладом Семантичного пошуку з OpenAI Embeddings і Functions.
+Скрипти підготовки даних транскрипції завантажують транскрипти відео з YouTube та готують їх для використання з прикладом Семантичного пошуку з OpenAI Embeddings та Functions.
 
-Скрипти підготовки даних транскрипції були протестовані на останніх випусках Windows 11, macOS Ventura та Ubuntu 22.04 (та вище).
+Скрипти підготовки даних транскрипції були протестовані на останніх версіях Windows 11, macOS Ventura та Ubuntu 22.04 (і вище).
 
 ## Створення необхідних ресурсів Azure OpenAI Service
 
 > [!IMPORTANT]
 > Рекомендуємо оновити Azure CLI до останньої версії для забезпечення сумісності з OpenAI
-> Див. [Документація](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Див. [Документацію](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Створіть групу ресурсів
 
 > [!NOTE]
-> Для цих інструкцій ми використовуємо групу ресурсів під назвою "semantic-video-search" в регіоні East US.
-> Ви можете змінити назву групи ресурсів, але при зміні місця розташування ресурсів,
+> Для цих інструкцій ми використовуємо групу ресурсів з назвою "semantic-video-search" у регіоні East US.
+> Ви можете змінити назву групи ресурсів, але при зміні розташування ресурсів,
 > перевірте [таблицю доступності моделей](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Отримайте кінцеву точку та ключі для використання в цьому додатку
+1. Отримайте кінцеву точку і ключі для використання в цьому додатку
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,16 +38,16 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Розгорніть наступні моделі:
-   - `text-embedding-ada-002` версії `2` або вище, назва `text-embedding-ada-002`
+   - `text-embedding-3-small` версія `1`, з назвою `text-embedding-3-small`
    - `gpt-5-mini` з назвою `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -62,15 +62,15 @@ az cognitiveservices account deployment create \
 
 ## Необхідне програмне забезпечення
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) або новіша версія
+- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) або новішої версії
 
 ## Змінні середовища
 
-Наступні змінні середовища потрібні для запуску скриптів підготовки даних транскрипції YouTube.
+Для запуску скриптів підготовки даних транскрипції з YouTube необхідні наступні змінні середовища.
 
-### На Windows
+### У Windows
 
-Рекомендується додати змінні до ваших змінних середовища користувача.
+Рекомендується додати змінні в змінні середовища `user`.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` для [USER] > `New`.
 
 ```text
@@ -80,7 +80,7 @@ AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment 
 GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
 ```
 
-<!-- Ви можете додати змінні середовища у профіль PowerShell.
+<!-- Ви можете додати змінні середовища до свого профілю PowerShell.
 
 ```powershell
 $env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
@@ -89,9 +89,9 @@ $env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model depl
 $env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
 ``` -->
 
-### На Linux та macOS
+### У Linux та macOS
 
-Рекомендується додати наступні експорти у ваш файл `~/.bashrc` або `~/.zshrc`.
+Рекомендується додати наступні експорти у файл `~/.bashrc` або `~/.zshrc`.
 
 ```bash
 export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
@@ -100,16 +100,16 @@ export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deplo
 export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-## Встановіть необхідні бібліотеки Python
+## Встановлення необхідних бібліотек Python
 
 1. Встановіть [git клієнт](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst), якщо він ще не встановлений.
-1. У вікні `Терміналу` склонуйте приклад у ваш улюблений каталог репозиторію.
+1. З вікна `Terminal` склонуйте приклад у потрібну папку репозиторію.
 
     ```bash
     git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
     ```
 
-1. Перейдіть до папки `data_prep`.
+1. Перейдіть у папку `data_prep`.
 
    ```bash
    cd semanic-search-openai-embeddings-functions/src/data_prep
@@ -117,13 +117,13 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 1. Створіть віртуальне середовище Python.
 
-    На Windows:
+    У Windows:
 
     ```powershell
     python -m venv .venv
     ```
 
-    На macOS та Linux:
+    У macOS та Linux:
 
     ```bash
     python3 -m venv .venv
@@ -131,41 +131,41 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 1. Активуйте віртуальне середовище Python.
 
-   На Windows:
+   У Windows:
 
    ```powershell
    .venv\Scripts\activate
    ```
 
-   На macOS та Linux:
+   У macOS та Linux:
 
    ```bash
    source .venv/bin/activate
    ```
 
-1. Встановіть необхідні бібліотеки.
+1. Встановіть потрібні бібліотеки.
 
-   На Windows:
+   У Windows:
 
    ```powershell
    pip install -r requirements.txt
    ```
 
-   На macOS та Linux:
+   У macOS та Linux:
 
    ```bash
    pip3 install -r requirements.txt
    ```
 
-## Запуск скриптів підготовки даних транскрипції YouTube
+## Запуск скриптів підготовки даних транскрипції з YouTube
 
-### На Windows
+### У Windows
 
 ```powershell
 .\transcripts_prepare.ps1
 ```
 
-### На macOS та Linux
+### У macOS та Linux
 
 ```bash
 ./transcripts_prepare.sh

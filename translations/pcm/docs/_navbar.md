@@ -1,15 +1,18 @@
+<!-- _navbar.md -->
+
 * Choose Language
 
-    * [English](../../../../../../../..)
-    * [Simplified Chinese](../../../../../../../../translations/zh)
-    * [Traditional Chinese](../../../../../../../../translations/tw)
-    * [Portuguese](../../../../../../../../translations/pt)
-    * [Japanese](../../../../../../../../translations/ja)
-    * [Korean](../../../../../../../../translations/ko)
+    * [English](../../..)
+    * [Simplified Chinese](../../zh-CN)
+    * [Traditional Chinese (Taiwan)](../../zh-TW)
+    * [Portuguese (Brazil)](../../pt-BR)
+    * [Portuguese (Portugal)](../../pt-PT)
+    * [Japanese](../../ja)
+    * [Korean](../../ko)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go trust. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

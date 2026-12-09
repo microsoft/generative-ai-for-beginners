@@ -1,126 +1,126 @@
 # Ustvarjanje naprednih pozivov
 
-[![Ustvarjanje naprednih pozivov](../../../translated_images/sl/05-lesson-banner.522610fd4a2cd82d.webp)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
+[![Ustvarjanje naprednih pozivov](../../../translated_images/sl/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Povzemimo nekaj naukov iz prejšnjega poglavja:
+Ponovimo nekaj spoznanj iz prejšnjega poglavja:
 
-> Pozivno _inženirstvo_ je proces, s katerim **usmerjamo model k bolj relevantnim odgovorom** z zagotavljanjem bolj uporabnih navodil ali konteksta.
+> _Inženiring_ pozivov je proces, s katerim **model usmerjamo k ustreznejšim odgovorom** tako, da mu podamo uporabnejša navodila ali kontekst.
 
-Obstajata tudi dva koraka pri pisanju pozivov: oblikovanje poziva z zagotavljanjem ustreznega konteksta in _optimizacija_, kako postopoma izboljšati poziv.
+Pisanje pozivov poteka v dveh korakih: sestavljanje poziva z zagotavljanjem ustreznega konteksta in _optimizacija_, torej postopno izboljševanje poziva.
 
-Na tej točki imamo osnovno razumevanje, kako pisati pozive, vendar moramo iti globlje. V tem poglavju boste prešli od preizkušanja različnih pozivov do razumevanja, zakaj je en poziv boljši od drugega. Naučili se boste, kako oblikovati pozive po nekaterih osnovnih tehnikah, ki jih je mogoče uporabiti pri katerem koli LLM.
+Zdaj že imamo nekaj osnovnega razumevanja pisanja pozivov, vendar moramo temo podrobneje raziskati. V tem poglavju boste prešli od preizkušanja različnih pozivov do razumevanja, zakaj je en poziv boljši od drugega. Naučili se boste sestavljati pozive z uporabo nekaterih osnovnih tehnik, ki jih je mogoče uporabiti pri vsakem LLM.
 
 ## Uvod
 
 V tem poglavju bomo obravnavali naslednje teme:
 
-- Razširite svoje znanje o pozivnem inženirstvu z uporabo različnih tehnik pri svojih pozivih.
-- Konfigurirajte svoje pozive za spreminjanje izhodnih rezultatov.
+- Razširite svoje znanje o inženiringu pozivov z uporabo različnih tehnik pri svojih pozivih.
+- Konfiguriranje pozivov za spreminjanje izhoda.
 
 ## Cilji učenja
 
-Po zaključku te lekcije boste lahko:
+Po zaključku te lekcije boste znali:
 
-- Uporabili tehnike pozivnega inženirstva, ki izboljšajo rezultate vaših pozivov.
-- Izvajali pozive, ki so bodisi raznoliki bodisi deterministični.
+- Uporabljati tehnike inženiringa pozivov, ki izboljšajo rezultate vaših pozivov.
+- Ustvarjati pozive, ki dajejo raznolike ali deterministične rezultate.
 
-## Pozivno inženirstvo
+## Inženiring pozivov
 
-Pozivno inženirstvo je proces ustvarjanja pozivov, ki bodo prinesli želeni rezultat. Pozivno inženirstvo ni inženirska disciplina, temveč bolj niz tehnik, ki jih lahko uporabite za dosego želenega rezultata.
+Inženiring pozivov je proces ustvarjanja pozivov, ki bodo ustvarili želeni rezultat. Inženiring pozivov vključuje več kot le pisanje besedilnega poziva. Ne gre za inženirsko disciplino, temveč bolj za nabor tehnik, ki jih lahko uporabite za doseganje želenega rezultata.
 
 ### Primer poziva
 
-Vzemimo osnovni poziv, kot je ta:
+Oglejmo si takšen osnovni poziv:
 
 > Ustvari 10 vprašanj o geografiji.
 
-Pri tem pozivu dejansko uporabljate niz različnih tehnik pozivanja.
+S tem pozivom dejansko uporabljate nabor različnih tehnik oblikovanja pozivov.
 
 Razčlenimo ga.
 
-- **Kontekst**, določite, da naj bo o "geografiji".
-- **Omejevanje izhoda**, želite največ 10 vprašanj.
+- **Kontekst**: določite, da naj bo tema »geografija«.
+- **Omejevanje izhoda**: ne želite več kot 10 vprašanj.
 
-### Omejitve preprostega pozivanja
+### Omejitve preprostih pozivov
 
-Morda ne boste dosegli želenega rezultata. Vaša vprašanja bodo ustvarjena, vendar je geografija široka tema in morda ne boste dobili tistega, kar želite, zaradi naslednjih razlogov:
+Morda boste dosegli želeni rezultat, morda pa tudi ne. Ustvarjena vprašanja boste dobili, toda geografija je obsežna tema in zaradi naslednjih razlogov morda ne boste dobili tistega, kar želite:
 
-- **Široka tema**, ne veste, ali bo šlo za države, prestolnice, reke itd.
-- **Oblika**, kaj pa, če želite, da so vprašanja oblikovana na določen način?
+- **Obsežna tema**: ne veste, ali bodo vprašanja o državah, glavnih mestih, rekah in podobnem.
+- **Oblika**: kaj, če želite, da so vprašanja oblikovana na določen način?
 
-Kot vidite, je treba pri ustvarjanju pozivov upoštevati veliko stvari.
+Kot lahko vidite, je pri ustvarjanju pozivov treba upoštevati veliko stvari.
 
-Do sedaj smo videli primer preprostega poziva, vendar je generativna umetna inteligenca sposobna veliko več, da pomaga ljudem v različnih vlogah in industrijah. Raziščimo nekaj osnovnih tehnik.
+Doslej smo si ogledali preprost primer poziva, vendar lahko generativna umetna inteligenca pomaga veliko več ljudem v različnih vlogah in panogah. V nadaljevanju si oglejmo nekaj osnovnih tehnik.
 
-### Tehnike pozivanja
+### Tehnike oblikovanja pozivov
 
-Najprej moramo razumeti, da je pozivanje _emergentna_ lastnost LLM, kar pomeni, da to ni funkcija, ki je vgrajena v model, temveč nekaj, kar odkrijemo med uporabo modela.
+Najprej moramo razumeti, da je oblikovanje pozivov _nastajajoča_ lastnost LLM, kar pomeni, da to ni funkcija, vgrajena v model, temveč nekaj, kar odkrijemo med njegovo uporabo.
 
-Obstajajo nekatere osnovne tehnike, ki jih lahko uporabimo za pozivanje LLM. Raziščimo jih.
+Za oblikovanje pozivov za LLM lahko uporabimo nekaj osnovnih tehnik. Oglejmo si jih.
 
-- **Pozivanje brez primerov (Zero-shot prompting)**, to je najbolj osnovna oblika pozivanja. Gre za en sam poziv, ki zahteva odgovor od LLM, ki temelji izključno na njegovih podatkih za usposabljanje.
-- **Pozivanje z nekaj primeri (Few-shot prompting)**, ta vrsta pozivanja vodi LLM z zagotavljanjem enega ali več primerov, na katere se lahko opira pri ustvarjanju odgovora.
-- **Veriga misli (Chain-of-thought)**, ta vrsta pozivanja pove LLM, kako razčleniti problem na korake.
-- **Generirano znanje**, za izboljšanje odgovora poziva lahko poleg poziva zagotovite tudi generirana dejstva ali znanje.
-- **Od najmanjšega do največjega (Least to most)**, podobno kot veriga misli, je ta tehnika namenjena razčlenitvi problema na vrsto korakov, ki jih nato izvedete po vrsti.
-- **Samopopravki (Self-refine)**, ta tehnika vključuje kritiko izhoda LLM in nato zahtevo za izboljšanje.
-- **Maievtika (Maieutic prompting)**. Tukaj želite zagotoviti, da je odgovor LLM pravilen, in ga prosite, da pojasni različne dele odgovora. To je oblika samopopravkov.
+- **Pozivanje brez primerov (zero-shot prompting)** je najosnovnejša oblika pozivanja. Gre za en sam poziv, ki od LLM zahteva odgovor, temelječ izključno na podatkih, s katerimi je bil naučen.
+- **Pozivanje z nekaj primeri (few-shot prompting)** usmerja LLM tako, da mu poda enega ali več primerov, na katere se lahko opre pri ustvarjanju odgovora.
+- **Veriga misli (chain-of-thought)** je tehnika pozivanja, pri kateri LLM povemo, kako naj problem razčleni na korake.
+- **Ustvarjeno znanje (generated knowledge)**: če želite izboljšati odgovor na poziv, lahko pozivu dodate ustvarjena dejstva ali znanje.
+- **Od najmanjšega k največjemu (least to most)** je podobno verigi misli; pri tej tehniki problem razčlenimo na niz korakov in nato zahtevamo, da se ti koraki izvedejo po vrsti.
+- **Samopopravljanje (self-refine)** je tehnika, pri kateri kritično ocenimo izhod LLM in ga nato prosimo, naj ga izboljša.
+- **Mai evtično pozivanje (maieutic prompting)**. Cilj je zagotoviti, da je odgovor LLM pravilen, zato ga prosimo, naj pojasni različne dele odgovora. To je oblika samopopravljanja.
 
 ### Pozivanje brez primerov
 
-Ta slog pozivanja je zelo preprost, sestavljen je iz enega samega poziva. Ta tehnika je verjetno tista, ki jo uporabljate, ko začnete spoznavati LLM. Tukaj je primer:
+Ta način pozivanja je zelo preprost in je sestavljen iz enega samega poziva. To tehniko verjetno uporabljate, ko se začnete učiti o LLM. Tukaj je primer:
 
-- Poziv: "Kaj je algebra?"
-- Odgovor: "Algebra je veja matematike, ki preučuje matematične simbole in pravila za njihovo manipulacijo."
+- Poziv: »Kaj je algebra?«
+- Odgovor: »Algebra je veja matematike, ki preučuje matematične simbole in pravila za njihovo uporabo.«
 
 ### Pozivanje z nekaj primeri
 
-Ta slog pozivanja pomaga modelu z zagotavljanjem nekaj primerov skupaj z zahtevo. Sestavljen je iz enega samega poziva z dodatnimi podatki, specifičnimi za nalogo. Tukaj je primer:
+Ta način pozivanja pomaga modelu tako, da mu skupaj z zahtevo poda nekaj primerov. Sestavljen je iz enega samega poziva z dodatnimi podatki, značilnimi za nalogo. Tukaj je primer:
 
-- Poziv: "Napiši pesem v slogu Shakespeara. Tukaj je nekaj primerov Shakespeareovih sonetov:
-  Sonet 18: 'Ali naj te primerjam s poletnim dnem? Ti si bolj ljubek in bolj zmeren...'
-  Sonet 116: 'Naj ne bo ovir pri združitvi pravih umov. Ljubezen ni ljubezen, ki se spreminja, ko najde spremembo...'
-  Sonet 132: 'Tvoje oči ljubim, in one, kot da me pomilujejo, vedoč, da tvoje srce me muči z zaničevanjem,...'
-  Zdaj napiši sonet o lepoti lune."
-- Odgovor: "Na nebu luna nežno sije, v srebrni svetlobi, ki nežno razliva svojo milino,..."
+- Poziv: »Napiši pesem v Shakespearovem slogu. Tukaj je nekaj primerov Shakespearovih sonetov.:
+  Sonet 18: 'Naj te primerjam s poletnim dnem? Ti si lepši in milejši...'
+  Sonet 116: 'Naj ne stojim na poti združitvi dveh zvestih src. Ljubezen ni ljubezen, če se spremeni, ko naleti na spremembo...'
+  Sonet 132: 'Ljubim tvoje oči, ki se me usmilijo, saj vem, da mi srce mučiš s prezirom,...'
+  Zdaj napiši sonet o lepoti lune.«
+- Odgovor: »Na nebu luna nežno zažari, v srebrni svetlobi, ki milino razprostre,...«
 
-Primeri modelu LLM zagotavljajo kontekst, obliko ali slog želenega izhoda. Pomagajo modelu razumeti specifično nalogo in ustvariti bolj natančne ter ustrezne odgovore.
+Primeri LLM zagotovijo kontekst, obliko ali slog želenega izhoda. Modelu pomagajo razumeti konkretno nalogo ter ustvariti natančnejše in ustreznejše odgovore.
 
 ### Veriga misli
 
-Veriga misli je zelo zanimiva tehnika, saj gre za to, da LLM vodimo skozi vrsto korakov. Ideja je, da LLM poučimo na način, da razume, kako nekaj narediti. Razmislimo o naslednjem primeru, z in brez verige misli:
+Veriga misli je zelo zanimiva tehnika, saj LLM vodi skozi zaporedje korakov. Ideja je, da LLM damo navodila tako, da razume, kako naj nekaj naredi. Oglejmo si naslednji primer z verigo misli in brez nje:
 
-    - Poziv: "Alice ima 5 jabolk, vrže 3 jabolka, da 2 Bobu in Bob ji eno vrne, koliko jabolk ima Alice?"
-    - Odgovor: 5
+    - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
+    - Answer: 5
 
-LLM odgovori s 5, kar ni pravilno. Pravilen odgovor je 1 jabolko, glede na izračun (5 -3 -2 + 1 = 1).
+LLM odgovori s 5, kar je napačno. Pravilen odgovor je 1 jabolko, glede na izračun (5 -3 -2 + 1 = 1).
 
-Kako lahko naučimo LLM, da to naredi pravilno?
+Kako lahko torej LLM naučimo, da to naredi pravilno?
 
 Poskusimo z verigo misli. Uporaba verige misli pomeni:
 
-1. Dajte LLM podoben primer.
-1. Pokažite izračun in kako ga pravilno izračunati.
-1. Zagotovite izvirni poziv.
+1. LLM podamo podoben primer.
+1. Pokažemo izračun in pojasnimo, kako ga pravilno izvesti.
+1. Podamo izvirni poziv.
 
-Tukaj je primer:
+Takole:
 
-- Poziv: "Lisa ima 7 jabolk, vrže 1 jabolko, da 4 jabolka Bartu in Bart ji eno vrne:
+- Poziv: »Lisa ima 7 jabolk, eno jabolko vrže stran, Bartu da 4 jabolka, Bart pa ji eno vrne:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alice ima 5 jabolk, vrže 3 jabolka, da 2 Bobu in Bob ji eno vrne, koliko jabolk ima Alice?"
+  Alice ima 5 jabolk, 3 jabolka vrže stran, Bobu da 2 jabolki, Bob pa ji eno vrne. Koliko jabolk ima Alice?«
   Odgovor: 1
 
-Opazite, kako napišemo bistveno daljši poziv z drugim primerom, izračunom in nato izvirnim pozivom ter pridemo do pravilnega odgovora 1.
+Upoštevajte, da napišemo precej daljše pozive z dodatnim primerom in izračunom, nato pa podamo izvirni poziv, s čimer pridemo do pravilnega odgovora 1.
 
-Kot vidite, je veriga misli zelo močna tehnika.
+Kot lahko vidite, je veriga misli zelo zmogljiva tehnika.
 
-### Generirano znanje
+### Ustvarjeno znanje
 
-Velikokrat, ko želite oblikovati poziv, želite to storiti z uporabo podatkov vašega podjetja. Del poziva želite pridobiti iz podjetja, drugi del pa naj bo dejanski poziv, ki vas zanima.
+Pogosto želite poziv sestaviti z uporabo podatkov svojega podjetja. Del poziva naj vsebuje podatke podjetja, drugi del pa dejanski poziv, ki vas zanima.
 
-Na primer, takšen je lahko vaš poziv, če ste v zavarovalniškem poslu:
+Če na primer delate v zavarovalništvu, bi lahko bil vaš poziv videti takole:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Zgoraj vidite, kako je poziv oblikovan z uporabo predloge. V predlogi je več spremenljivk, označenih z `{{variable}}`, ki bodo zamenjane z dejanskimi vrednostmi iz API-ja podjetja.
+Zgoraj vidite, kako je poziv sestavljen s predlogo. Predloga vsebuje več spremenljivk, označenih z `{{variable}}`, ki bodo nadomeščene z dejanskimi vrednostmi iz API-ja podjetja.
 
-Tukaj je primer, kako bi lahko izgledal poziv, ko so spremenljivke zamenjane z vsebino vašega podjetja:
+Takole bi lahko bil videti poziv, ko spremenljivke nadomestimo z vsebino iz vašega podjetja:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Če ta poziv zaženete skozi LLM, bo ustvaril odgovor, kot je ta:
+Če ta poziv pošljemo LLM, bo ustvaril takšen odgovor:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Kot vidite, predlaga tudi življenjsko zavarovanje, kar ne bi smel. Ta rezultat kaže, da moramo optimizirati poziv tako, da bo bolj jasen glede tega, kaj lahko dovolimo. Po nekaj _poskusih in napakah_ pridemo do naslednjega poziva:
+Kot lahko vidite, predlaga tudi življenjsko zavarovanje, česar ne bi smel. Ta rezultat kaže, da moramo poziv optimizirati in ga narediti jasnejšega glede tega, kaj sme predlagati. Po nekaj _poskusih in napakah_ pridemo do naslednjega poziva:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,7 +174,7 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Opazite, kako dodajanje _tipa_ in _stroškov_ ter uporaba ključne besede _omeji_ pomaga LLM razumeti, kaj želimo.
+Upoštevajte, da LLM lažje razume, kaj želimo, če dodamo besedi _vrsta_ in _cena_ ter uporabimo tudi ključno besedo _omeji_.
 
 Zdaj dobimo naslednji odgovor:
 
@@ -182,40 +182,40 @@ Zdaj dobimo naslednji odgovor:
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Namen tega primera je bil pokazati, da čeprav uporabljamo osnovno tehniko, kot je _generirano znanje_, moramo v večini primerov optimizirati poziv, da dosežemo želeni rezultat.
+Namen tega primera je bil pokazati, da moramo poziv v večini primerov še vedno optimizirati, da dosežemo želeni rezultat, čeprav uporabljamo osnovno tehniko, kot je _ustvarjeno znanje_.
 
-### Od najmanjšega do največjega
+### Od najmanjšega k največjemu
 
-Ideja pozivanja od najmanjšega do največjega je razčleniti večji problem na podprobleme. Na ta način pomagate voditi LLM, kako "premagati" večji problem. Dober primer bi lahko bil za podatkovno znanost, kjer lahko LLM vprašate, da razdeli problem, kot sledi:
+Ideja pozivanja od najmanjšega k največjemu je razčleniti večji problem na podprobleme. Tako LLM usmerjate, kako naj »osvoji« večji problem. Dober primer je podatkovna znanost, kjer lahko LLM prosite, naj problem razdeli takole:
 
 > Poziv: Kako izvajati podatkovno znanost v 5 korakih?
 
-Vaš AI asistent odgovori z:
+Vaš pomočnik z umetno inteligenco bi odgovoril:
 
-1. Zbiranje podatkov
-1. Čiščenje podatkov
-1. Analiza podatkov
-1. Vizualizacija podatkov
-1. Predstavitev podatkov
+1. Zberite podatke
+1. Očistite podatke
+1. Analizirajte podatke
+1. Prikažite podatke
+1. Predstavite podatke
 
-### Samopopravki, kritika rezultatov
+### Samopopravljanje: kritična ocena rezultatov
 
-Pri generativni umetni inteligenci in LLM ne morete zaupati izhodu. Morate ga preveriti. Navsezadnje LLM samo predstavlja, kaj je naslednja najbolj verjetna stvar za povedati, ne pa kaj je pravilno. Zato je dobra ideja, da LLM prosite, da se samokritizira, kar nas pripelje do tehnike samopopravkov.
+Izhodu generativne umetne inteligence in LLM ne morete zaupati. Preveriti ga morate. Navsezadnje vam LLM samo predstavi, kaj je najverjetneje naslednje, kar bi lahko povedal, ne pa nujno, kaj je pravilno. Zato je dobro, da LLM prosite, naj kritično oceni samega sebe, kar nas pripelje do tehnike samopopravljanja.
 
-Kako deluje, je naslednje:
+Deluje tako, da sledite naslednjim korakom:
 
-1. Začetni poziv, ki LLM prosi, da reši problem
-1. LLM odgovori
-1. Kritizirate odgovor in prosite AI, da ga izboljša
-1. LLM ponovno odgovori, tokrat upošteva kritiko in predlaga rešitve, ki jih je iznašel
+1. LLM z začetnim pozivom prosite, naj reši problem.
+1. LLM odgovori.
+1. Kritično ocenite odgovor in prosite umetno inteligenco, naj ga izboljša.
+1. LLM znova odgovori, tokrat upošteva kritiko in predlaga rešitve, do katerih je prišel.
 
-Ta proces lahko ponovite tolikokrat, kot želite.
+Ta postopek lahko ponovite, kolikorkrat želite.
 
 Tukaj je primer uporabe te tehnike:
 
-> Poziv: "Ustvari Python Web API z rutama products in customers"
+> Poziv: »Ustvari spletni API v Pythonu z usmeritvami za izdelke in stranke«
 
-AI Odgovor:
+Odgovor umetne inteligence:
 
 ```python
 import flask
@@ -232,7 +232,7 @@ def customers():
 
 > Poziv: predlagaj 3 izboljšave zgornje kode
 
-AI Odgovor:
+Odgovor umetne inteligence:
 
 ```text
 Sure, here are three suggestions to improve the code:
@@ -261,22 +261,22 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Kot vidite, zgornji AI odgovor izboljša prvo predlagano kodo zahvaljujoč kritiki prvega odgovora.
+Kot lahko vidite, je zgornji odgovor umetne inteligence izboljšava prve predlagane kode, ki je nastala na podlagi kritične ocene prvega odgovora.
 
-### Maievtika
+### Mai evtično pozivanje
 
-Maievtika je tehnika, ki je podobna samopopravkom, vendar gre bolj za to, da LLM prosite, da se pojasni. Cilj je zmanjšati nedoslednosti v izhodu LLM, da se zagotovi, da pride do pravilnega odgovora. Postopek, ki ga je treba upoštevati, je:
+Mai evtično pozivanje je tehnika, podobna samopopravljanju, vendar gre pri njej predvsem za to, da LLM prosimo, naj pojasni svoje odgovore. Cilj je zmanjšati nedoslednosti v izhodu LLM in tako zagotoviti, da pride do pravilnega odgovora. Potek dela je naslednji:
 
-1. Prosite LLM, da odgovori na vprašanje
-1. Za vsak del odgovora prosite LLM, da ga podrobneje pojasni.
-1. Če so prisotne nedoslednosti, zavrnite dele, ki so nedosledni.
+1. LLM prosite, naj odgovori na vprašanje.
+1. LLM prosite, naj vsak del odgovora podrobneje pojasni.
+1. Če so deli nedosledni, zavrzite nedosledne dele.
 
-Ponovite koraka 2 in 3, dokler ne pregledate vseh delov in ste zadovoljni z odgovorom.
+Ponavljajte 2. in 3. korak, dokler ne pregledate vseh delov in niste zadovoljni z odgovorom.
 
 Tukaj je primer poziva:
 
-> Poziv: Kako lahko ustvarim krizni načrt za obvladovanje pandemije v 5 korakih?
-> LLM odgovor:
+> poziv: Kako lahko v 5 korakih pripravim krizni načrt za ublažitev pandemije?
+> odgovor LLM:
 
 ```text
 1. Identify the risks
@@ -286,9 +286,9 @@ Tukaj je primer poziva:
 1. Identify the communication channels
 ```
 
-Identificiral je 5 korakov, vendar lahko ugotovimo, ali je to pravilno? Prosite LLM, da pojasni vsak korak:
+Določil je 5 korakov, toda ali lahko ugotovimo, ali so pravilni? Prosimo LLM, naj pojasni vsak korak:
 
-> Poziv: Pojasni prvi korak podrobneje, kakšna so tveganja v podrobnostih pri pandemiji?
+> poziv: Podrobneje pojasni prvi korak. Kakšna so podrobna tveganja pri pandemiji?
 
 ```text
 The risks are the following:
@@ -300,27 +300,27 @@ The risks are the following:
 - Loss of employees
 ```
 
-Na tej točki želimo zagotoviti, da je LLM pravilen, zato ga prosimo, da podrobneje pojasni prvo tveganje in upamo, da je dosleden z zgornjim odgovorom:
+Zdaj se želimo prepričati, da je LLM pravilen, zato ga prosimo, naj podrobneje pojasni prvo tveganje, in upamo, da bo odgovor skladen z zgornjim:
 
-> Poziv: V pandemiji, katero je največje tveganje in zakaj?
+> poziv: Pri pandemiji, katero je največje tveganje in zakaj?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
 ```
 
-> Kateri sta dve največji tveganji v pandemiji?
+> Kateri sta dve največji tveganji pri pandemiji?
 
 ```text
 The two biggest risks are loss of life and loss of business.
 ```
 
-Na tej točki je LLM dosleden in omenja "življenje" in "posel" kot dve največji tveganji. Zdaj lahko nadaljujemo na naslednji korak in se počutimo precej samozavestni. Vendar pa LLM ne smemo slepo zaupati, vedno moramo preveriti izhod.
+Zdaj je LLM dosleden in kot največji tveganji navaja »življenje« in »poslovanje«. Zdaj lahko nadaljujemo z naslednjim korakom in smo dokaj samozavestni. Vendar LLM ne smemo slepo zaupati; izhod moramo vedno preveriti.
 
 ## Spreminjanje izhoda
 
-LLM so po naravi nedeterministični, kar pomeni, da boste ob vsakem zagonu istega poziva dobili različne rezultate. Poskusite naslednji poziv:
+LLM so po naravi nedeterministični, kar pomeni, da boste ob vsakem zagonu istega poziva dobili različne rezultate. Poskusite na primer naslednji poziv:
 
-> "Ustvari kodo za Python Web API"
+> »Ustvari kodo za spletni API v Pythonu«
 
 ```python
 # Import necessary modules
@@ -356,7 +356,7 @@ if __name__ == '__main__':
 
 ```
 
-Ponovni zagon istega poziva ustvari nekoliko drugačen odgovor:
+Če isti poziv zaženemo znova, dobimo nekoliko drugačen odgovor:
 
 ```python
 #import necessary packages
@@ -424,17 +424,17 @@ def api_id():
 app.run()
 ```
 
-> Ali je raznolik izhod problem?
+> Je torej raznolik izhod težava?
 
-Odvisno od tega, kaj poskušate doseči. Če želite specifičen odgovor, potem je to problem. Če vam ustreza raznolik izhod, kot je "Ustvari katera koli 3 vprašanja o geografiji", potem to ni problem.
+Odvisno od tega, kaj želite doseči. Če želite določen odgovor, je to težava. Če vam ustreza raznolik izhod, na primer »Ustvari poljubna 3 vprašanja o geografiji«, pa to ni težava.
 
-### Uporaba temperature za spreminjanje izhoda
+### Spreminjanje izhoda s temperaturo
 
-Ok, odločili smo se, da želimo omejiti izhod, da bo bolj predvidljiv, torej bolj determinističen. Kako to storiti?
+Prav, odločili smo se, da želimo omejiti izhod, da bo bolj predvidljiv oziroma determinističen. Kako to naredimo?
 
-Temperatura je vrednost med 0 in 1, kjer je 0 najbolj deterministična in 1 najbolj raznolika. Privzeta vrednost je 0.7. Poglejmo, kaj se zgodi z dvema zagonom istega poziva, pri čemer je temperatura nastavljena na 0.1:
+Temperatura je vrednost med 0 in 1, pri čemer je 0 najbolj deterministična, 1 pa najbolj raznolika. Privzeta vrednost je 0.7. Oglejmo si, kaj se zgodi pri dveh zagonih istega poziva, če temperaturo nastavimo na 0.1:
 
-> "Ustvari kodo za Python Web API"
+> »Ustvari kodo za spletni API v Pythonu«
 
 ```python
 #import necessary libraries
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-Ponovni zagon poziva daje naslednji rezultat:
+Če poziv zaženemo znova, dobimo naslednji rezultat:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Razlika med tema dvema izhodoma je zelo majhna. Tokrat naredimo nasprotno, nastavimo temperaturo na 0.9:
+Med tema izhodoma je le majhna razlika. Tokrat naredimo nasprotno in temperaturo nastavimo na 0.9:
 
 ```python
 # Import necessary libraries
@@ -542,7 +542,7 @@ if __name__ == '__main__':
 
 ```
 
-in drugi poskus z vrednostjo temperature 0.9:
+drugi poskus pa izvedemo pri vrednosti temperature 0.9:
 
 ```python
 import flask
@@ -568,27 +568,39 @@ def home():
 
 ```
 
-Kot lahko vidite, so rezultati zelo raznoliki.
+Kot lahko vidite, bi si težko zamislili bolj raznolike rezultate.
 
-> Upoštevajte, da obstajajo še drugi parametri, ki jih lahko spremenite za raznolikost izhoda, kot so top-k, top-p, kazen za ponavljanje, kazen za dolžino in kazen za raznolikost, vendar ti parametri niso del tega učnega načrta.
+> Opomba: izhod lahko spreminjate tudi z drugimi parametri, kot so top-k, top-p, kazen za ponavljanje, kazen za dolžino in kazen za raznolikost, vendar ti presegajo obseg tega učnega načrta.
 
 ## Dobre prakse
 
-Obstaja veliko praks, ki jih lahko uporabite, da dosežete želeni rezultat. Sčasoma boste razvili svoj lasten slog, ko boste večkrat uporabljali pozivanje.
+Uporabite lahko številne prakse, da poskusite doseči, kar želite. Ko boste vse pogosteje uporabljali pozivanje, boste našli svoj slog.
 
-Poleg tehnik, ki smo jih obravnavali, je nekaj dobrih praks, ki jih je vredno upoštevati pri pozivanju LLM.
+Poleg tehnik, ki smo jih obravnavali, velja pri pozivanju LLM-a upoštevati še nekaj dobrih praks.
 
-Tukaj je nekaj dobrih praks, ki jih je vredno upoštevati:
+Tukaj je nekaj dobrih praks, ki jih velja upoštevati:
 
-- **Določite kontekst**. Kontekst je pomemben; bolj kot lahko določite področje, temo itd., boljši bo rezultat.
-- Omejite izhod. Če želite določeno število elementov ali določeno dolžino, to jasno navedite.
-- **Določite kaj in kako**. Ne pozabite omeniti, kaj želite in kako želite, na primer "Ustvari Python Web API z rutami za izdelke in stranke, razdeli ga v 3 datoteke".
-- **Uporabljajte predloge**. Pogosto boste želeli obogatiti svoje pozive s podatki iz vašega podjetja. Uporabljajte predloge za to. Predloge lahko vsebujejo spremenljivke, ki jih zamenjate z dejanskimi podatki.
-- **Pravilno črkujte**. LLM-ji vam lahko ponudijo pravilen odgovor, vendar če pravilno črkujete, boste dobili boljši odgovor.
+- **Navedite kontekst**. Kontekst je pomemben. Več podrobnosti lahko navedete, na primer področje, temo itd., bolje je.
+- Omejite izhod. Če želite določeno število elementov ali določeno dolžino, to navedite.
+- **Navedite tako kaj kot kako**. Ne pozabite navesti, kaj želite in kako želite, da se to izvede, na primer »Ustvari spletni API v Pythonu s potmi za izdelke in stranke ter ga razdeli v 3 datoteke«.
+- **Uporabite predloge**. Pogosto boste želeli pozive obogatiti s podatki iz svojega podjetja. Za to uporabite predloge. Predloge lahko vsebujejo spremenljivke, ki jih nadomestite z dejanskimi podatki.
+- **Pišite pravilno**. LLM-ji vam lahko pripravijo pravilen odgovor, vendar boste dobili boljši odgovor, če boste tudi sami pisali pravilno.
 
 ## Naloga
 
-Tukaj je koda v Pythonu, ki prikazuje, kako zgraditi preprost API z uporabo Flask:
+V korenski mapi repozitorija namestite odvisnosti za nalogo Flask in referenčno rešitev.
+
+```bash
+python -m pip install -r 05-advanced-prompts/python/requirements.txt
+```
+
+Zaženite začetno različico iz korenske mape repozitorija.
+
+```bash
+python 05-advanced-prompts/python/aoai-assignment.py
+```
+
+Tukaj je koda v Pythonu, ki prikazuje, kako z uporabo Flaska zgraditi preprost API:
 
 ```python
 from flask import Flask, request
@@ -604,38 +616,46 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Uporabite AI asistenta, kot sta GitHub Copilot ali ChatGPT, in uporabite tehniko "samopopravka", da izboljšate kodo.
+Uporabite pomočnika z umetno inteligenco, kot sta GitHub Copilot ali ChatGPT, in s tehniko »self-refine« izboljšajte kodo.
 
 ## Rešitev
 
-Poskusite rešiti nalogo tako, da dodate ustrezne pozive k kodi.
+Poskusite rešiti nalogo tako, da v kodo dodate ustrezne pozive.
 
 > [!TIP]
-> Oblikujte poziv, da zahteva izboljšave; dobro je omejiti število izboljšav. Prav tako lahko zahtevate izboljšave na določen način, na primer arhitektura, zmogljivost, varnost itd.
+> Oblikujte poziv, s katerim ga prosite za izboljšavo. Dobro je omejiti število izboljšav. Lahko ga tudi prosite, naj izboljša določen vidik, na primer arhitekturo, zmogljivost, varnost itd.
 
-[Rešitev](../../../05-advanced-prompts/python/aoai-solution.py)
+[Rešitev](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
+
+Ko zaustavite začetni strežnik, zaženite rešitev z istim okoljem Python.
+
+```bash
+python 05-advanced-prompts/python/aoai-solution.py
+```
 
 ## Preverjanje znanja
 
-Zakaj bi uporabil pozivanje z verigo misli? Pokaži mi 1 pravilen odgovor in 2 napačna odgovora.
+Zakaj bi uporabil pozivanje z verigo razmišljanja? Prikaži mi 1 pravilen in 2 nepravilna odgovora.
 
-1. Da naučim LLM, kako rešiti problem.
-1. B, Da naučim LLM, kako najti napake v kodi.
-1. C, Da LLM-u naročim, naj predlaga različne rešitve.
+1. Da LLM naučim, kako rešiti problem.
+1. B, Da LLM naučim iskati napake v kodi.
+1. C, Da LLM naročim, naj pripravi različne rešitve.
 
-A: 1, ker pozivanje z verigo misli pomeni, da LLM-u pokažemo, kako rešiti problem, tako da mu predstavimo serijo korakov, podobne probleme in kako so bili rešeni.
+A: 1, ker gre pri verigi razmišljanja za to, da LLM-u pokažemo, kako rešiti problem, tako da mu predstavimo zaporedje korakov ter podobne probleme in načine njihovega reševanja.
 
 ## 🚀 Izziv
 
-Pravkar ste uporabili tehniko samopopravka v nalogi. Vzemite kateri koli program, ki ste ga ustvarili, in razmislite, katere izboljšave bi želeli uvesti. Zdaj uporabite tehniko samopopravka, da uvedete predlagane spremembe. Kaj menite o rezultatu, boljši ali slabši?
+V nalogi ste pravkar uporabili tehniko »self-refine«. Izberite kateri koli program, ki ste ga ustvarili, in razmislite, katere izboljšave bi želeli uvesti. Zdaj s tehniko »self-refine« uveljavite predlagane spremembe. Kaj menite o rezultatu – je boljši ali slabši?
 
-## Odlično delo! Nadaljujte z učenjem
+## Odlično opravljeno! Nadaljujte z učenjem
 
-Po zaključku te lekcije si oglejte našo [zbirko učenja o generativni umetni inteligenci](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), da nadaljujete z nadgradnjo svojega znanja o generativni umetni inteligenci!
+Po končani lekciji si oglejte našo [zbirko učnih gradiv o generativni umetni inteligenci](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) in še poglobite svoje znanje o generativni umetni inteligenci!
 
-Pojdite na 6. lekcijo, kjer bomo uporabili naše znanje o oblikovanju pozivov za [izdelavo aplikacij za generiranje besedila](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst).
+Nadaljujte z lekcijo 6, kjer bomo uporabili znanje o inženiringu pozivov in [izdelali aplikacije za generiranje besedila](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -37,17 +37,17 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. ปล่อยใช้โมเดลต่อไปนี้:
-   - `text-embedding-ada-002` เวอร์ชัน `2` หรือสูงกว่า ชื่อ `text-embedding-ada-002`
+1. ปรับใช้โมเดลต่อไปนี้:
+   - `text-embedding-3-small` เวอร์ชัน `1` ชื่อ `text-embedding-3-small`
    - `gpt-5-mini` ชื่อ `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \

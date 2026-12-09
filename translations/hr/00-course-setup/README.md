@@ -1,49 +1,51 @@
-# Početak s ovim tečajem
+# Početak rada s ovim tečajem
 
-Vrlo smo uzbuđeni što započinjete ovaj tečaj i vidjeti što ćete biti inspirirani izgraditi s Generativnom AI!
+Jako nam je drago što započinjete ovaj tečaj i jedva čekamo vidjeti što ćete nadahnuti izgraditi uz generativnu umjetnu inteligenciju!
 
-Kako bismo osigurali vaš uspjeh, ova stranica daje pregled koraka za postavljanje, tehničkih zahtjeva i gdje potražiti pomoć ako je potrebna.
+Kako bismo vam osigurali uspjeh, na ovoj su stranici opisani koraci za postavljanje, tehnički preduvjeti i mjesta na kojima možete dobiti pomoć ako vam zatreba.
 
-## Koraci postavljanja
+## Koraci za postavljanje
 
-Da biste započeli s ovim tečajem, trebate dovršiti sljedeće korake.
+Da biste započeli ovaj tečaj, morate izvršiti sljedeće korake.
 
-### 1. Forkajte ovaj Repo
+### 1. Izradite fork ovog repozitorija
 
-[Forkajte cijeli ovaj repo](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) na svoj GitHub račun kako biste mogli mijenjati bilo koji kod i dovršiti izazove. Također možete [označiti ovaj repo zvjezdicom (🌟)](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) da biste ga lakše pronašli zajedno s povezanim repozitorijima.
+[Izradite fork cijelog ovog repozitorija](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) na vlastitom GitHub računu kako biste mogli mijenjati bilo koji kôd i riješiti izazove. Možete i [označiti zvjezdicom (🌟) ovaj repozitorij](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) kako biste ga i povezane repozitorije lakše pronašli.
 
-### 2. Kreirajte codespace
+### 2. Stvorite codespace
 
-Kako biste izbjegli probleme s ovisnostima prilikom pokretanja koda, preporučujemo izvođenje ovog tečaja u [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
+Da biste izbjegli probleme s ovisnostima pri pokretanju koda, preporučujemo da ovaj tečaj pohađate u okruženju [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
 
-U vašem fork-u: **Code -> Codespaces -> New on main**
+U svom forku: **Code -> Codespaces -> New on main**
 
-![Dialog showing buttons to create a codespace](../../../translated_images/hr/who-will-pay.4c0609b1c7780f44.webp)
+![Dijaloški okvir s gumbima za stvaranje codespacea](../../../translated_images/hr/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-#### 2.1 Dodajte tajnu
+#### 2.1 Dodajte tajnu za primjere za OpenAI
 
-1. ⚙️ Ikona postavki -> Command Pallete -> Codespaces : Manage user secret -> Add a new secret.
-2. Naziv OPENAI_API_KEY, zalijepite vaš ključ, Spremi.
+1. ⚙️ Ikona zupčanika -> Paleta naredbi-> Codespaces : Upravljanje korisničkom tajnom -> Dodaj novu tajnu.
+2. Unesite naziv OPENAI_API_KEY, zalijepite ključ i spremite.
 
-### 3. Što slijedi?
+Za [lekciju 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) preskočite ovaj korak s API ključem. U njezinim primjerima za Python i .NET koristi se prijava putem Microsoft Entra ID-a s projektom Foundry. Slijedite upute za ovisnosti i postavljanje okruženja navedene u samoj lekciji, uključujući Python 3.11+ ili .NET 8 SDK ili noviju verziju.
 
-| Želim...          | Idem na...                                                             |
+### 3.  Što slijedi?
+
+| Želim…             | Idi na…                                                                 |
 |---------------------|-------------------------------------------------------------------------|
-| Započeti Lekciju 1  | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| Raditi offline      | [`setup-local.md`](02-setup-local.md)                                   |
-| Postaviti LLM Providera | [`providers.md`](03-providers.md)                                    |
-| Upoznati druge polaznike | [Pridruži se našem Discordu](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Započeti lekciju 1  | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Raditi izvanmrežno | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| Postaviti LLM davatelja usluga | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| Upoznati druge polaznike | [Pridružite se našem Discordu](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
-## Rješavanje problema
+## Otklanjanje poteškoća
 
 
-| Simptom                                   | Rješenje                                                         |
+| Simptom                                   | Rješenje                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
-| Gradnja kontejnera stoji > 10 min         | **Codespaces ➜ “Rebuild Container”**                            |
-| `python: command not found`                | Terminal se nije priključio; kliknite **+** ➜ *bash*            |
-| `401 Unauthorized` s OpenAI                | Pogrešan / istekao `OPENAI_API_KEY`                              |
-| VS Code prikazuje “Dev container mounting…” | Osvježite karticu preglednika—Codespaces ponekad gubi vezu    |
-| Nedostaje kernel u bilježnici              | Izbornik bilježnice ➜ **Kernel ▸ Select Kernel ▸ Python 3**      |
+| Izrada spremnika traje dulje od 10 min    | **Codespaces ➜ „Rebuild Container”**                            |
+| `python: command not found`               | Terminal se nije povezao; kliknite **+** ➜ *bash*                    |
+| `401 Unauthorized` iz OpenAI                | Pogrešan / istekao `OPENAI_API_KEY`                                |
+| VS Code prikazuje „Dev container mounting…” | Osvježite karticu preglednika — Codespaces ponekad izgubi vezu   |
+| Nedostaje jezgra bilježnice                 | Izbornik bilježnice ➜ **Kernel ▸ Select Kernel ▸ Python 3**           |
 
    Sustavi temeljeni na Unixu:
 
@@ -57,68 +59,68 @@ U vašem fork-u: **Code -> Codespaces -> New on main**
    echo . > .env
    ```
 
-3. **Uredite `.env` datoteku**: Otvorite `.env` datoteku u uređivaču teksta (npr. VS Code, Notepad++ ili bilo koji drugi uređivač). Dodajte sljedeće redove u datoteku, zamjenjujući mjesta za unos sa stvarnim Microsoft Foundry Models endpointom i ključem (pogledajte [`providers.md`](03-providers.md) za upute kako ih dobiti):
+3. **Uredite datoteku `.env`**: Otvorite datoteku `.env` u uređivaču teksta (npr. VS Code, Notepad++ ili nekom drugom uređivaču). U datoteku dodajte sljedeće retke i zamijenite rezervirana mjesta stvarnom krajnjom točkom i ključem za Microsoft Foundry Models (upute za njihovo pronalaženje potražite u odjeljku [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)):
 
-   > **Napomena:** GitHub Models (i njegova varijabla `GITHUB_TOKEN`) se povlači krajem srpnja 2026. Koristite umjesto toga [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+   > **Napomena:** Za hostane modele upotrijebite [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). U [lekciji 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) koristi se Microsoft Entra ID umjesto API ključeva modela; slijedite upute za postavljanje navedene u toj lekciji.
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
 4. **Spremite datoteku**: Spremite promjene i zatvorite uređivač teksta.
 
-5. **Instalirajte `python-dotenv`**: Ako već niste, trebate instalirati paket `python-dotenv` za učitavanje varijabli okoline iz `.env` datoteke u vašu Python aplikaciju. Možete ga instalirati pomoću `pip`:
+5. **Instalirajte `python-dotenv`**: Ako to već niste učinili, trebate instalirati paket `python-dotenv` da biste učitali varijable okruženja iz datoteke `.env` u svoju Python aplikaciju. Možete ga instalirati pomoću `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Učitajte varijable okoline u vaš Python skript**: U vašem Python skriptu koristite paket `python-dotenv` za učitavanje varijabli okoline iz `.env` datoteke:
+6. **Učitajte varijable okruženja u Python skriptu**: U Python skripti upotrijebite paket `python-dotenv` za učitavanje varijabli okruženja iz datoteke `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Učitaj varijable okoline iz .env datoteke
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Pristupi varijablama Microsoft Foundry Models
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-To je to! Uspješno ste kreirali `.env` datoteku, dodali svoje vjerodajnice Microsoft Foundry Modelsa i učitali ih u vašu Python aplikaciju.
+To je to! Uspješno ste stvorili datoteku `.env`, dodali vjerodajnice za Microsoft Foundry Models i učitali ih u svoju Python aplikaciju.
 
-## Kako pokrenuti lokalno na vašem računalu
+## Kako lokalno pokrenuti tečaj na računalu
 
-Da biste pokrenuli kod lokalno na vašem računalu, trebate imati instaliranu neku verziju [Python-a](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Da biste primjere za Python pokretali lokalno, [instalirajte Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) i provjerite preduvjete za svoju lekciju. Za lekciju 17 potreban je Python 3.11+ i vlastite ovisnosti; za alternativnu verziju u .NET-u potreban je .NET 8 SDK ili novija verzija.
 
-Da biste potom koristili repozitorij, trebate ga klonirati:
+Zatim, da biste upotrebljavali ovaj repozitorij, morate ga klonirati:
 
 ```shell
 git clone https://github.com/microsoft/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-Kad sve imate spremno, možete započeti!
+Kad sve preuzmete, možete početi!
 
-## Opcionalni Koraci
+## Izborni koraci
 
-### Instaliranje Minicone
+### Instalacija Miniconde
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) je lagani instalacijski program za instalaciju [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Pythona, kao i nekoliko paketa.
-Sam Conda je upravitelj paketa koji olakšava postavljanje i prebacivanje između različitih Python [**virtualnih okruženja**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) i paketa. Također je koristan za instalaciju paketa koji nisu dostupni putem `pip`.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) je lagani instalacijski program za instaliranje sustava [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Pythona i nekoliko paketa.
+Conda je upravitelj paketa koji olakšava postavljanje i prebacivanje između različitih [**virtualnih okruženja**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) za Python te paketa. Korisna je i za instaliranje paketa koji nisu dostupni putem `pip`.
 
-Možete slijediti [MiniConda vodič za instalaciju](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) za njegovo postavljanje.
+Za njezino postavljanje slijedite [vodič za instalaciju Miniconde](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst).
 
-Nakon instalacije Minicone, trebate klonirati [repozitorij](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (ako to već niste učinili)
+Nakon instalacije Miniconde klonirajte [repozitorij](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (ako to već niste učinili).
 
-Zatim morate kreirati virtualno okruženje. Da biste to napravili s Condom, kreirajte novu environment datoteku (_environment.yml_). Ako pratite koristeći Codespaces, kreirajte ju unutar `.devcontainer` direktorija, tj. `.devcontainer/environment.yml`.
+Zatim morate stvoriti virtualno okruženje. Da biste to učinili pomoću Conde, stvorite novu datoteku okruženja (_environment.yml_). Ako pratite upute u Codespacesu, stvorite je u direktoriju `.devcontainer`, odnosno `.devcontainer/environment.yml`.
 
-Slobodno ispunite vašu environment datoteku sljedećim isječkom:
+Ispunite datoteku okruženja isječkom u nastavku:
 
 ```yml
 name: <environment-name>
@@ -134,38 +136,38 @@ dependencies:
       - azure-ai-ml
 ```
 
-Ako imate problema s korištenjem conde, možete ručno instalirati Microsoft AI biblioteke koristeći sljedeću naredbu u terminalu.
+Ako se pri upotrebi Conde pojave pogreške, biblioteke Microsoft AI možete ručno instalirati pomoću sljedeće naredbe u terminalu.
 
 ```
 conda install -c microsoft azure-ai-ml
 ```
 
-Environment datoteka određuje potrebne ovisnosti. `<environment-name>` označava naziv koji želite koristiti za svoje Conda okruženje, a `<python-version>` je verzija Pythona koju želite koristiti, primjerice, `3` je najnovija glavna verzija Pythona.
+Datoteka okruženja navodi ovisnosti koje su nam potrebne. `<environment-name>` označava naziv koji želite dodijeliti Conda okruženju, a `<python-version>` verziju Pythona koju želite upotrebljavati. Za lekciju 17 odaberite `3.11` ili noviju verziju i instalirajte ovisnosti navedene u toj lekciji umjesto da se oslanjate samo na ovo općenito okruženje.
 
-Kad ste to napravili, možete kreirati svoje Conda okruženje pokretanjem sljedećih naredbi u command line/terminalu
+Nakon toga možete stvoriti Conda okruženje pokretanjem naredbi u nastavku u naredbenom retku/terminalu.
 
 ```bash
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer podputanja primjenjuje se samo na Codespace postavke
+conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
 conda activate ai4beg
 ```
 
-Pogledajte [Vodič za Conda okruženja](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) ako naiđete na probleme.
+Ako naiđete na probleme, pogledajte [vodič za Conda okruženja](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst).
 
-### Korištenje Visual Studio Code-a s dodatkom za podršku Pythona
+### Upotreba Visual Studio Codea s proširenjem za podršku za Python
 
-Preporučujemo korištenje [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) uređivača s instaliranim [dodatkom za podršku Pythona](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) za ovaj tečaj. Ovo je preporuka, a ne obveza.
+Za ovaj tečaj preporučujemo uređivač [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) s instaliranim [proširenjem za podršku za Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst). To je, međutim, samo preporuka, a ne strogi preduvjet.
 
-> **Napomena**: Otvaranjem repozitorija tečaja u VS Code-u imate opciju postaviti projekt unutar kontejnera. To je zbog [posebne `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) mape unutar repozitorija tečaja. Više o tome kasnije.
+> **Napomena**: Ako otvorite repozitorij tečaja u VS Codeu, projekt možete postaviti unutar spremnika. To je moguće zahvaljujući [posebnom direktoriju `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) koji se nalazi u repozitoriju tečaja. Više o tome poslije.
 
-> **Napomena**: Kad klonirate i otvorite direktorij u VS Code-u, automatski će vam predložiti da instalirate dodatak za podršku Pythona.
+> **Napomena**: Kad klonirate i otvorite direktorij u VS Codeu, automatski će vam se predložiti instalacija proširenja za podršku za Python.
 
-> **Napomena**: Ako vam VS Code predloži da ponovno otvorite repozitorij unutar kontejnera, odbijte taj zahtjev kako biste koristili lokalno instaliranu verziju Pythona.
+> **Napomena**: Ako vam VS Code predloži ponovno otvaranje repozitorija u spremniku, odbijte zahtjev kako biste upotrebljavali lokalno instaliranu verziju Pythona.
 
-### Korištenje Jupytera u pregledniku
+### Upotreba Jupytera u pregledniku
 
-Također možete raditi na projektu koristeći [Jupyter okruženje](https://jupyter.org?WT.mc_id=academic-105485-koreyst) izravno u pregledniku. I klasični Jupyter i [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) pružaju ugodno razvojno okruženje s mogućnostima kao što su automatsko dovršavanje, isticanje koda itd.
+Na projektu možete raditi i pomoću [okruženja Jupyter](https://jupyter.org?WT.mc_id=academic-105485-koreyst) izravno u pregledniku. I klasični Jupyter i [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) pružaju vrlo ugodno razvojno okruženje sa značajkama kao što su automatsko dovršavanje, isticanje koda itd.
 
-Za pokretanje Jupytera lokalno, otvorite terminal/command line, dođite do direktorija tečaja, i izvršite:
+Da biste lokalno pokrenuli Jupyter, otvorite terminal/naredbeni redak, prijeđite u direktorij tečaja i pokrenite:
 
 ```bash
 jupyter notebook
@@ -177,59 +179,58 @@ ili
 jupyterhub
 ```
 
-Ovo će pokrenuti Jupyter primjerak, a URL za pristup bit će prikazan u prozoru naredbenog retka.
+Time će se pokrenuti instanca Jupytera, a URL za pristup prikazat će se u prozoru naredbenog retka.
 
-Kad pristupite URL-u, trebali biste vidjeti sadržaj tečaja i moći navigirati do bilo koje `*.ipynb` datoteke. Na primjer, `08-building-search-applications/python/oai-solution.ipynb`.
+Nakon što otvorite URL, trebali biste vidjeti pregled tečaja i moći prijeći na bilo koju datoteku `*.ipynb`. Na primjer, `08-building-search-applications/python/oai-solution.ipynb`.
 
-### Pokretanje u kontejneru
+### Pokretanje u spremniku
 
-Alternativa postavljanju svega na vašem računalu ili Codespace-u je korištenje [kontejnera](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Posebna `.devcontainer` mapa unutar repozitorija tečaja omogućuje VS Code-u postavljanje projekta unutar kontejnera. Izvan Codespacesa, to zahtijeva instalaciju Dockera, a iskreno, uključuje dosta posla, stoga to preporučujemo samo onima koji imaju iskustva s kontejnerima.
+Umjesto da sve postavljate na računalu ili u okruženju Codespace, možete upotrijebiti [spremnik](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Posebna mapa `.devcontainer` u repozitoriju tečaja omogućuje VS Codeu da postavi projekt unutar spremnika. Izvan okruženja Codespaces to zahtijeva instalaciju Dockera i, iskreno, podrazumijeva nešto više posla, pa ovu mogućnost preporučujemo samo onima s iskustvom u radu sa spremnicima.
 
-Jedan od najboljih načina za sigurno čuvanje vaših API ključeva kada koristite GitHub Codespaces je korištenje Codespace Secrets. Molimo pratite vodič [Codespaces upravljanje tajnama](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) za više informacija o tome.
+Jedan od najboljih načina za zaštitu API ključeva pri upotrebi usluge GitHub Codespaces jest korištenje tajni u Codespacesu. Više o tome saznajte u [vodiču za upravljanje tajnama u Codespacesu](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst).
 
 
-## Lekcije i tehnički zahtjevi
+## Lekcije i tehnički preduvjeti
 
-Tečaj sadrži "Nauči" lekcije koje objašnjavaju koncepte Generativne AI i "Izgradi" lekcije s praktičnim primjerima koda u **Pythonu** i **TypeScriptu** gdje je to moguće.
+Tečaj sadrži lekcije „Učenje” u kojima se objašnjavaju koncepti generativne umjetne inteligencije i lekcije „Izrada” s praktičnim primjerima koda u **Pythonu** i **TypeScriptu**, gdje je to moguće.
 
-Za lekcije kodiranja koristimo Azure OpenAI u Microsoft Foundry. Trebat će vam Azure pretplata i API ključ. Pristup je otvoren - nije potrebna prijava - tako da možete [kreirati Microsoft Foundry resurs i postaviti model](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) za dobivanje vašeg endpointa i ključa.
+Za lekcije s kodiranjem upotrebljavamo Azure OpenAI u Microsoft Foundryju. Trebat će vam pretplata na Azure i API ključ. Pristup je otvoren — prijava nije potrebna — pa možete [stvoriti resurs Microsoft Foundry i implementirati model](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) kako biste dobili krajnju točku i ključ.
 
-Svaka lekcija kodiranja također uključuje `README.md` datoteku u kojoj možete pregledati kod i izlaze bez pokretanja.
+Svaka lekcija s kodiranjem sadrži i datoteku `README.md` u kojoj možete pregledati kôd i rezultate bez pokretanja.
 
-## Prvi put korištenje Azure OpenAI usluge
+## Prva upotreba usluge Azure OpenAI
 
-Ako prvi put radite s Azure OpenAI uslugom, molimo pratite ovaj vodič kako [kreirati i postaviti Azure OpenAI servisni resurs.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
+Ako prvi put upotrebljavate uslugu Azure OpenAI, slijedite ovaj vodič za [stvaranje i implementaciju resursa usluge Azure OpenAI.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
 
-## Prvi put korištenje OpenAI API
+## Prva upotreba API-ja OpenAI
 
-Ako prvi put radite s OpenAI API-jem, pratite vodič kako [kreirati i koristiti sučelje.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
+Ako prvi put upotrebljavate API OpenAI, slijedite vodič za [stvaranje i upotrebu sučelja.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
 
 ## Upoznajte druge polaznike
 
-Kreirali smo kanale na našem službenom [AI Community Discord serveru](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) za upoznavanje drugih polaznika. Ovo je sjajan način za umrežavanje s drugim poduzetnicima, kreatorima, studentima i svima koji žele napredovati u Generativnoj AI.
+Na našem službenom [Discord poslužitelju zajednice AI](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) stvorili smo kanale na kojima možete upoznati druge polaznike. To je odličan način za povezivanje s drugim poduzetnicima, graditeljima, studentima i svima koji žele napredovati u području generativne umjetne inteligencije.
 
-[![Join discord channel](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+[![Pridružite se Discord kanalu](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 
-Projektni tim također će biti na ovom Discord serveru kako bi pomogao polaznicima.
+Tim projekta također će biti na ovom Discord poslužitelju kako bi pomagao polaznicima.
 
-## Doprinosejte
+## Doprinesite
 
-Ovaj tečaj je inicijativa otvorenog koda. Ako pronađete prostor za poboljšanja ili probleme, molimo kreirajte [Pull Request](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) ili prijavite [GitHub issue](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
+Ovaj je tečaj inicijativa otvorenog koda. Ako uočite mogućnosti za poboljšanje ili probleme, pošaljite [zahtjev za povlačenje](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) ili prijavite [problem na GitHubu](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
 
-Projektni tim prati sve doprinose. Doprinos u open source zajednici je izvrstan način za izgradnju vaše karijere u Generativnoj AI.
+Tim projekta pratit će sve doprinose. Doprinošenje projektima otvorenog koda sjajan je način za izgradnju karijere u području generativne umjetne inteligencije.
 
-Većina doprinosa zahtijeva da se složite s Ugovorom o licenciranju doprinositelja (CLA) kojim izjavljujete da imate pravo i zapravo dajete pravo na korištenje vašeg doprinosa. Za detalje posjetite [CLA, Contributor License Agreement web stranicu](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
+Za većinu doprinosa potrebno je pristati na Ugovor o licenci za doprinos (CLA), kojim izjavljujete da imate pravo dodijeliti nam prava za upotrebu svojeg doprinosa i da nam ih doista dodjeljujete. Pojedinosti potražite na [web-mjestu CLA-a, Ugovora o licenci za doprinos](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
 
-Važno: pri prevođenju teksta u ovom repozitoriju molimo osigurajte da NE koristite strojno prevođenje. Provjeravat ćemo prijevode putem zajednice, stoga molimo volontirajte za prijevode samo za jezike kojima ste vješti.
+Važno: pri prevođenju teksta u ovom repozitoriju nemojte upotrebljavati strojno prevođenje. Prijevode ćemo provjeravati uz pomoć zajednice, stoga se ponudite za prevođenje samo na jezike koje dobro poznajete.
 
+Kad pošaljete zahtjev za povlačenje, bot za CLA automatski će utvrditi trebate li dostaviti CLA i pravilno označiti zahtjev za povlačenje (npr. oznakom ili komentarom). Jednostavno slijedite upute bota. To ćete morati učiniti samo jednom za sve repozitorije koji upotrebljavaju naš CLA.
 
-Kada pošaljete zahtjev za povlačenje, CLA-bot će automatski odrediti trebate li pružiti CLA i odgovarajuće označiti PR (npr. oznaka, komentar). Jednostavno slijedite upute koje daje bot. Ovo ćete morati napraviti samo jednom za sve repozitorije koji koriste naš CLA.
+Ovaj je projekt prihvatio [Microsoftov kodeks ponašanja za otvoreni kod](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Za više informacija pročitajte često postavljana pitanja o kodeksu ponašanja ili se s dodatnim pitanjima ili komentarima obratite na adresu [Email opencode](mailto:opencode@microsoft.com).
 
-Ovaj projekt usvojio je [Microsoftov kodeks ponašanja za otvoreni izvor](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Za više informacija pročitajte FAQ o kodeksu ponašanja ili kontaktirajte [Email opencode](opencode@microsoft.com) za dodatna pitanja ili komentare.
+## Započnimo
 
-## Krenimo
-
-Sada kada ste dovršili potrebne korake za završetak ovog tečaja, krenimo s [uvodom u Generativnu AI i LLM-ove](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
+Sad kad ste dovršili potrebne korake za pohađanje ovog tečaja, započnimo [uvodom u generativnu umjetnu inteligenciju i LLM-ove](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
 
 ---
 

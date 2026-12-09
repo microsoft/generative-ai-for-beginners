@@ -38,16 +38,16 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. 部署以下模型：
-   - 版本為 `2` 或以上的 `text-embedding-ada-002`，並命名為 `text-embedding-ada-002`
-   - 命名為 `gpt-5-mini` 的 `gpt-5-mini`
+   - `text-embedding-3-small` 版本 `1`，名稱為 `text-embedding-3-small`
+   - `gpt-5-mini` 名稱為 `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \

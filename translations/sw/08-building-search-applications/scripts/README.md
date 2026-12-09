@@ -1,34 +1,34 @@
-# Maandalizi ya data ya uandishi wa maandishi
+# Maandalizi ya data ya unukuzi
 
-Skripti za maandalizi ya data ya uandishi wa maandishi hupakua maandishi ya video za YouTube na kuziandaa kwa matumizi na mfano wa Semantic Search with OpenAI Embeddings and Functions.
+Skripti za maandalizi ya data ya unukuzi hupakua nakala za video za YouTube na kuzitayarisha zitumike pamoja na sampuli ya Utafutaji wa Kisemantiki kwa kutumia OpenAI Embeddings na Functions.
 
-Skripti za maandalizi ya data ya uandishi wa maandishi zimejaribiwa kwenye matoleo ya hivi karibuni ya Windows 11, macOS Ventura na Ubuntu 22.04 (na juu zaidi).
+Skripti za maandalizi ya data ya unukuzi zimejaribiwa kwenye matoleo ya hivi karibuni ya Windows 11, macOS Ventura na Ubuntu 22.04 (na matoleo mapya zaidi).
 
-## Tengeneza rasilimali za huduma ya Azure OpenAI zinazohitajika
+## Unda rasilimali zinazohitajika za Azure OpenAI Service
 
 > [!IMPORTANT]
-> Tunapendekeza uusasishe Azure CLI hadi toleo la hivi karibuni ili kuhakikisha ulinganifu na OpenAI
-> Tazama [Documentation](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Tunapendekeza usasishe Azure CLI hadi toleo la hivi karibuni ili kuhakikisha inaoana na OpenAI
+> Tazama [Nyaraka](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Tengeneza kundi la rasilimali
+1. Unda kikundi cha rasilimali
 
 > [!NOTE]
-> Kwa maelekezo haya tunatumia kundi la rasilimali linaloitwa "semantic-video-search" kusini mwa Mashariki ya Marekani.
-> Unaweza kubadilisha jina la kundi la rasilimali, lakini unapotoboa eneo la rasilimali, 
+> Kwa maagizo haya tunatumia kikundi cha rasilimali kinachoitwa "semantic-video-search" katika East US.
+> Unaweza kubadilisha jina la kikundi cha rasilimali, lakini ukibadilisha eneo la rasilimali, 
 > angalia [jedwali la upatikanaji wa modeli](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Tengeneza rasimali ya huduma ya Azure OpenAI.
+1. Unda rasilimali ya Azure OpenAI Service.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Pata kiunganishi na funguo kwa matumizi katika programu hii
+1. Pata endpoint na funguo za kutumia katika programu hii
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,16 +38,16 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Sambaza modeli zifuatazo:
-   - toleo la `text-embedding-ada-002` `2` au zaidi, jina `text-embedding-ada-002`
-   - `gpt-5-mini` jina `gpt-5-mini`
+   - `text-embedding-3-small` toleo la `1`, linaloitwa `text-embedding-3-small`
+   - `gpt-5-mini` linaloitwa `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -62,15 +62,15 @@ az cognitiveservices account deployment create \
 
 ## Programu zinazohitajika
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) au zaidi
+- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) au toleo jipya zaidi
 
-## Mabadiliko ya mazingira
+## Vigeu vya mazingira
 
-Mabadiliko ya mazingira yafuatayo yanahitajika kuendesha skripti za maandalizi ya data ya uandishi wa maandishi wa YouTube.
+Vigeu vifuatavyo vya mazingira vinahitajika ili kuendesha skripti za maandalizi ya data ya unukuzi wa YouTube.
 
 ### Kwenye Windows
 
-Tunapendekeza kuongeza mabadiliko kwenye mabadiliko ya mazingira ya `user`.
+Tunapendekeza uongeze vigeu hivi kwenye vigeu vya mazingira vya `user`.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` kwa [USER] > `New`.
 
 ```text
@@ -80,18 +80,18 @@ AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment 
 GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
 ```
 
-<!-- Unaweza kuongeza mabadiliko ya mazingira kwenye wasifu wako wa PowerShell.
+<!-- You can add the environment variables to your PowerShell profile.
 
 ```powershell
-$env:AZURE_OPENAI_API_KEY = "<funguo yako ya API ya Huduma ya Azure OpenAI>"
-$env:AZURE_OPENAI_ENDPOINT = "<kiunganishi chako cha Huduma ya Azure OpenAI>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<jina la usambazaji wa modeli ya Huduma ya Azure OpenAI>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<funguo yako ya API ya mtengenezaji wa Google>"
+$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
+$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
+$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
+$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
 ``` -->
 
 ### Kwenye Linux na macOS
 
-Tunapendekeza kuongeza amri zifuatazo kwenye faili yako ya `~/.bashrc` au `~/.zshrc`.
+Tunapendekeza uongeze amri zifuatazo za export kwenye faili yako ya `~/.bashrc` au `~/.zshrc`.
 
 ```bash
 export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
@@ -102,8 +102,8 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ## Sakinisha maktaba za Python zinazohitajika
 
-1. Sakinisha [klenti ya git](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst ikiwa bado haijasakinishwa.
-1. Kutoka kwenye dirisha la `Terminal`, nakili mfano katika folda ya repo unayopendelea.
+1. Sakinisha [kiteja cha git](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) ikiwa bado hakijasakinishwa.
+1. Kutoka kwenye dirisha la `Terminal`, nakili sampuli kwenye folda ya repo unayopendelea.
 
     ```bash
     git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
@@ -115,7 +115,7 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
    cd semanic-search-openai-embeddings-functions/src/data_prep
    ```
 
-1. Tengeneza mazingira ya dhihirisho ya Python.
+1. Unda mazingira pepe ya Python.
 
     Kwenye Windows:
 
@@ -129,7 +129,7 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
     python3 -m venv .venv
     ```
 
-1. Washa mazingira ya dhihirisho ya Python.
+1. Washa mazingira pepe ya Python.
 
    Kwenye Windows:
 
@@ -145,7 +145,7 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 1. Sakinisha maktaba zinazohitajika.
 
-   Kwenye windows:
+   Kwenye Windows:
 
    ```powershell
    pip install -r requirements.txt
@@ -157,9 +157,9 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
    pip3 install -r requirements.txt
    ```
 
-## Endesha skripti za maandalizi ya data ya uandishi wa maandishi wa YouTube
+## Endesha skripti za maandalizi ya data ya unukuzi wa YouTube
 
-### Kwenye windows
+### Kwenye Windows
 
 ```powershell
 .\transcripts_prepare.ps1

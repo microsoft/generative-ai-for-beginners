@@ -38,16 +38,16 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. താഴെപ്പറയുന്ന മോഡലുകൾ വിന്യസിക്കുക:
-   - `text-embedding-ada-002` പതിപ്പ് `2` അല്ലെങ്കിൽ അതിനുശേഷം, പേര് `text-embedding-ada-002`
+   - `text-embedding-3-small` പതിപ്പ് `1`, പേര് `text-embedding-3-small`
    - `gpt-5-mini` പേര് `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \

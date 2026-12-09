@@ -2,29 +2,29 @@
 
 Tehtävät **voidaan** lisäksi määrittää toimimaan yhtä tai useampaa Suuren Kielimallin (LLM) käyttöönottoa vastaan tuetun palveluntarjoajan kautta, kuten OpenAI, Azure tai Hugging Face. Nämä tarjoavat _isännöidyn päätepisteen_ (API), johon voimme ohjelmallisesti päästä käsiksi oikeilla tunnuksilla (API-avain tai token). Tässä kurssissa käsittelemme näitä palveluntarjoajia:
 
- - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) monipuolisilla malleilla, mukaan lukien GPT-sarjan ydintä.
- - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) OpenAI-malleihin keskittyen yritystason valmiuteen
- - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) yhdellä päätepisteellä ja API-avaimella satoihin malleihin OpenAI:lta, Metalta, Mistralilta, Cohere:lta, Microsoftilta ja muilta (korvaa GitHub Models -palvelun, joka poistuu käytöstä heinäkuun 2026 lopussa)
- - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) avoimen lähdekoodin malleihin ja päättelypalvelimeen
- - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) tai [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst), jos haluat mieluummin ajaa malleja täysin offline-tilassa omalla laitteellasi ilman pilvitilausta
+ - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) tarjoaa monipuolisia malleja, mukaan lukien keskeisen GPT-sarjan mallit.
+ - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) tarjoaa OpenAI-malleja, joissa yrityskäyttövalmius on etusijalla
+ - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) tarjoaa malleja OpenAI:lta, Metalta, Mistralilta, Cohereilta, Microsoftilta ja muilta toimijoilta; käytettävissä on Microsoft Entra ID -todennus tai resurssin API-avaimella tehtävä todennus, jos päätepiste tukee sitä
+ - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) tarjoaa avoimen lähdekoodin malleja ja päättelypalvelimen
+ - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) tai [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst), jos haluat mieluummin suorittaa malleja täysin offline-tilassa omalla laitteellasi ilman pilvitilausta
 
 **Tarvitset omat tilit näitä harjoituksia varten**. Tehtävät ovat valinnaisia, joten voit päättää määrittää yhden, kaikki tai ei yhtään tarjoajaa mielenkiintosi mukaan. Tässä ohjeita rekisteröitymiseen:
 
-| Rekisteröityminen | Hinta | API-avain | Harjoitusalue | Kommentit |
+| Rekisteröityminen | Hinta | API-avain | Leikkikenttä | Kommentit |
 |:---|:---|:---|:---|:---|
-| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [Hinnoittelu](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [Projektipohjainen](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [Ei-koodia, Verkkopalvelu](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | Useita malleja käytettävissä |
-| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [Hinnoittelu](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [SDK:n pika-aloitus](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [Studio-pika-aloitus](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [Pääsyyn on haettava etukäteen](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
-| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [Hinnoittelu](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [Projektin yleiskatsaus](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) | [Foundry Harjoitusalue](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | Ilmainen kerros; yksi päätepiste + avain monille mallitarjoajille |
-| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [Hinnoittelu](https://huggingface.co/pricing) | [Käyttötunnukset](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chatissa on rajattu malli valikoima](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
-| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | Ilmainen (ajetaan omalla laitteella) | Ei vaadita | [Paikallinen CLI/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | Täysin offline, OpenAI-yhteensopiva päätepiste |
+| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [Hinnoittelu](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [Projektikohtainen](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [Kooditon, verkko](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | Useita malleja saatavilla |
+| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [Hinnoittelu](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [SDK:n pika-aloitus](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [Studion pika-aloitus](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [Käyttöoikeutta on haettava etukäteen](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
+| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [Hinnoittelu](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [Projektin määritys](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [Foundryn leikkikenttä](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | Azure-tilaus vaaditaan; tarkista mallien ja työkalujen veloitukset, kokeilukelpoisuus ja kiintiöt |
+| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [Hinnoittelu](https://huggingface.co/pricing) | [Käyttöoikeustunnukset](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chatissa on rajallinen määrä malleja](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
+| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | Maksuton (toimii laitteellasi) | Ei vaadita | [Paikallinen CLI/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | Täysin offline-tilassa toimiva, OpenAI-yhteensopiva päätepiste |
 | | | | | |
 
 Seuraa alla olevia ohjeita tämän repositorion _konfiguroimiseksi_ eri palveluntarjoajien käyttöä varten. Tehtävissä, jotka vaativat tietyn tarjoajan, tiedostonimessä on jokin näistä tunnisteista:
 
 - `aoai` - vaatii Azure OpenAI -päätepisteen ja avaimen
 - `oai` - vaatii OpenAI-päätepisteen ja avaimen
-- `hf` - vaatii Hugging Face -tokenin
-- `githubmodels` - vaatii Microsoft Foundry Models -päätepisteen ja avaimen (GitHub Models poistuu käytöstä heinäkuun 2026 lopussa)
+- `hf` - vaatii Hugging Face -tunnuksen
+- `githubmodels` - vanha tiedostonimen etuliite; nämä siirretyt esimerkit vaativat Microsoft Foundry Models -päätepisteen ja avaimen
 
 Voit määrittää yhden, ei yhtään tai kaikki palveluntarjoajat. Liittyvät tehtävät tuottavat virheen, jos tunnuksia puuttuu.
 
@@ -34,37 +34,37 @@ Oletamme, että olet jo lukenut yllä olevan ohjeistuksen ja rekisteröitynyt as
 
 Seuraava vaihe on konfiguroida **paikalliset ympäristömuuttujasi** seuraavasti:
 
-1. Etsi juurikansiosta `.env.copy`-tiedosto, jonka sisältö pitäisi olla suunnilleen tällainen:
+1. Etsi juurikansiosta `.env.copy`-tiedosto, jonka sisällön pitäisi näyttää tältä:
 
    ```bash
-   # OpenAI-palveluntarjoaja
+   # OpenAI Provider
    OPENAI_API_KEY='<add your OpenAI API key here>'
 
-   ## Azure OpenAI Microsoft Foundryssa
-   ## (Azure OpenAI -palvelu on nyt osa Microsoft Foundrya: https://ai.azure.com)
-   AZURE_OPENAI_API_VERSION='2024-10-21' # Oletus on asetettu! (nykyinen vakaa GA API -versio)
+   ## Azure OpenAI in Microsoft Foundry
+   ## (Azure OpenAI Service is now part of Microsoft Foundry: https://ai.azure.com)
+   AZURE_OPENAI_API_VERSION='2024-10-21' # Default is set! (current stable GA API version)
    AZURE_OPENAI_API_KEY='<add your Foundry resource key here>'
    AZURE_OPENAI_ENDPOINT='<add your Foundry resource endpoint here, e.g. https://<resource-name>.openai.azure.com>'
    AZURE_OPENAI_DEPLOYMENT='<add your chat completion model deployment name here, e.g. gpt-5-mini>'
    AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='<add your embeddings model deployment name here, e.g. text-embedding-3-small>'
 
-   ## Microsoft Foundryn mallit (monipalveluntarjoajan malliluettelo, korvaa GitHubin mallit, jotka poistuvat käytöstä heinäkuun 2026 lopussa)
-   AZURE_INFERENCE_ENDPOINT='<add your Microsoft Foundry project endpoint here>'
+   ## Microsoft Foundry Models (multi-provider model catalogue)
+   AZURE_INFERENCE_ENDPOINT='<add your Microsoft Foundry resource endpoint here, e.g. https://<resource-name>.services.ai.azure.com>'
    AZURE_INFERENCE_CREDENTIAL='<add your Microsoft Foundry Models API key here>'
 
    ## Hugging Face
    HUGGING_FACE_API_KEY='<add your HuggingFace API or token here>'
    ```
 
-2. Kopioi tämä tiedosto nimellä `.env` alla olevalla komennolla. Tämä tiedosto on _gitignore:n_ piirissä, joten salaisuudet pysyvät turvassa.
+2. Kopioi tiedosto nimellä `.env` alla olevalla komennolla. Tämä tiedosto on _gitignoressa_, joten salaisuudet pysyvät turvassa.
 
    ```bash
    cp .env.copy .env
    ```
 
-3. Täytä arvot (korvaa paikkamerkit merkkijonon oikealla puolella `=`) seuraavassa osiossa kuvatulla tavalla.
+3. Täytä arvot (korvaa `=`-merkin oikealla puolella olevat paikkamerkit) seuraavassa osiossa kuvatulla tavalla.
 
-4. (Valinnainen) Jos käytät GitHub Codespacesia, voit tallentaa ympäristömuuttujat _Codespacesin salaisuuksina_, jotka liitetään tähän repositorioon. Tällöin paikallista .env-tiedostoa ei tarvitse määrittää. **Huomioi kuitenkin, että tämä toiminto toimii vain GitHub Codespacesissa.** Docker Desktopin käyttäjien on silti määritettävä .env-tiedosto.
+4. (Valinnainen) Jos käytät GitHub Codespacesia, voit tallentaa ympäristömuuttujat tähän repositorioon liittyvinä _Codespaces-salaisuuksina_. Siinä tapauksessa sinun ei tarvitse määrittää paikallista .env-tiedostoa. **Huomaa kuitenkin, että tämä vaihtoehto toimii vain, jos käytät GitHub Codespacesia.** Sinun on silti määritettävä .env-tiedosto, jos käytät sen sijaan Docker Desktopia.
 
 ## Täytä `.env`-tiedosto
 
@@ -72,14 +72,14 @@ Katsotaanpa nopeasti ympäristömuuttujien nimiä, jotta ymmärrämme mitä ne t
 
 | Muuttuja  | Kuvaus  |
 | :--- | :--- |
-| HUGGING_FACE_API_KEY | Käyttäjän käyttöoikeustunnus, jonka asetat profiilissasi |
-| OPENAI_API_KEY | Autentikointiavain palvelun käyttämiseksi ei-Azure OpenAI -päätepisteissä |
-| AZURE_OPENAI_API_KEY | Autentikointiavain kyseisen palvelun käyttöön |
-| AZURE_OPENAI_ENDPOINT | Azure OpenAI -resurssin käyttöönotettu päätepiste |
-| AZURE_OPENAI_DEPLOYMENT | _Tekstin generointi_ mallin käyttöönoton päätepiste |
-| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | _Tekstin upotusten_ mallin käyttöönoton päätepiste |
-| AZURE_INFERENCE_ENDPOINT | Microsoft Foundry -projektisi päätepiste, jota käytetään Microsoft Foundry Malien kanssa |
-| AZURE_INFERENCE_CREDENTIAL | API-avain Microsoft Foundry -projektiisi |
+| HUGGING_FACE_API_KEY | Tämä on käyttäjän käyttöoikeustunnus, jonka määritit profiilissasi |
+| OPENAI_API_KEY | Tämä on valtuutusavain palvelun käyttöön muiden kuin Azuren OpenAI-päätepisteiden kanssa |
+| AZURE_OPENAI_API_KEY | Tämä on valtuutusavain kyseisen palvelun käyttöön |
+| AZURE_OPENAI_ENDPOINT | Tämä on Azure OpenAI -resurssille käyttöönotettu päätepiste |
+| AZURE_OPENAI_DEPLOYMENT | Tämä on _tekstin generointimallin_ käyttöönoton päätepiste |
+| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | Tämä on _tekstin upotusmallin_ käyttöönoton päätepiste |
+| AZURE_INFERENCE_ENDPOINT | Tämä on Microsoft Foundry -resurssisi peruspäätepiste (esim. `https://<resource-name>.services.ai.azure.com`), jota käytetään Microsoft Foundry -malleissa. Esimerkeissä siihen lisätään `/openai/v1/` |
+| AZURE_INFERENCE_CREDENTIAL | Tämä on Microsoft Foundry -projektisi API-avain |
 | | |
 
 Huom: Viimeiset kaksi Azure OpenAI -muuttujaa vastaavat oletusmallia chat-kompletioon (tekstin generointi) ja vektorihakuihin (upotukset). Niiden määrittäminen tapahtuu asiaankuuluvissa tehtävissä.
@@ -130,12 +130,34 @@ Hugging Face -tokenisi löytyy profiilistasi kohdasta [Access Tokens](https://hu
 
 ## Konfiguroi Microsoft Foundry Models: Portaalista
 
-> **Huom:** GitHub Models poistuu käytöstä heinäkuun 2026 lopussa. Microsoft Foundry Models on suora korvaaja, tarjoten saman ilmaisen kokeilukatalogin ja Azure AI Inference SDK / OpenAI SDK -kokemuksen.
+> **Huomautus:** Microsoft Foundry Models tarjoaa usean palveluntarjoajan malliluettelon. Käyttö ei välttämättä ole maksutonta: tarkista tilauksen laskutus, mallien hinnoittelu ja kiintiöt. Kurssin nykyisissä esimerkeissä käytetään OpenAI SDK:n vakioversiota resurssin `/openai/v1/`-päätepisteen kautta.
 
-1. Mene [Microsoft Foundryyn](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) ja luo (tai avaa) Foundry-projekti.
-1. Selaa [mallikatalogia](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ja ota malli käyttöön, esimerkiksi `gpt-5-mini`.
-1. Projektin **Overview**-sivulla kopioi **päätepiste** ja **API-avain**.
-1. Käytä päätepistettä `AZURE_INFERENCE_ENDPOINT` ja avainta `AZURE_INFERENCE_CREDENTIAL` muuttujissa omassa `.env`-tiedostossasi.
+1. Siirry osoitteeseen [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) ja luo (tai avaa) Foundry-projekti.
+1. Selaa [malliluetteloa](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ja ota malli käyttöön, esimerkiksi `gpt-5-mini`.
+1. Kopioi projektin **Yleiskatsaus**-sivulta **päätepiste** ja **API-avain**.
+1. Käytä avainarvoa kohteessa `AZURE_INFERENCE_CREDENTIAL` ja resurssin perus-URL-osoitetta kohteessa `AZURE_INFERENCE_ENDPOINT` tiedostossasi `.env` – eli vain `https://<resource-name>.services.ai.azure.com`, ilman mitään `/models`- tai `/api/projects/...`-päätettä. Esimerkit lisäävät siihen `/openai/v1/` ja käyttävät `openai`-SDK:ta, joten sama päätepiste toimii OpenAI-mallien (esim. `gpt-5-mini`) ja muiden luettelon mallien (esim. `Llama-3.3-70B-Instruct`) kanssa.
+
+### Oppitunti 17: agentin avaimeton määritys
+
+[Oppitunti 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) käyttää **projektin
+päätepistettä**, ei yllä olevaa resurssin perus-URL-osoitetta. Se edellyttää Python 3.11+:aa (tai .NET 8
+SDK:ta), mallin käyttöönottoa ja Entra-identiteettiä, jolla on **Foundry User** -rooli
+(aiemmin **Azure AI User**) soveltuvassa
+laajuudessa. Resurssin/käyttöönoton luominen edellyttää lisäoikeuksia.
+Noudata [Foundry-resurssin pika-aloitusopasta](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst).
+
+Suorita `az login`, valitse tilauksesi ja kopioi oppitunnin 17
+[`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) kohteeseen `.env` kyseisen oppitunnin hakemistossa:
+
+```env
+FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
+FOUNDRY_MODEL=<your-gpt-5-mini-deployment-name>
+```
+
+Asenna oppitunnin lukitut riippuvuudet sen sijaan, että lisäisit Agent Frameworkin
+koko kurssin ympäristöön. Esimerkeissä käytetään `AzureCliCredential` Pythonissa ja
+`DefaultAzureCredential` .NETissä. Ota hallittu identiteetti käyttöön eksplisiittisesti
+tuotantoon otetuissa sovelluksissa. Mallin API-avainta tai GitHub-tunnistetietoja ei tarvita.
 
 ## Offline- tai paikalliset tarjoajat
 

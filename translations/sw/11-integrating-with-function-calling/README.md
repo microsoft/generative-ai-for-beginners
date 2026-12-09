@@ -1,57 +1,57 @@
-# Kuingiza pamoja na kupiga simu za kazi
+# Kuunganisha na mwito wa vitendakazi
 
-[![Kuingiza pamoja na kupiga simu za kazi](../../../translated_images/sw/11-lesson-banner.d78860d3e1f041e2.webp)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
+[![Kuunganisha na mwito wa vitendakazi](../../../translated_images/sw/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-Umejifunza mambo mengi hadi sasa katika masomo ya awali. Hata hivyo, tunaweza kuboresha zaidi. Mambo fulani tunayoweza kushughulikia ni jinsi tunavyoweza kupata muundo wa jibu unaoendelea zaidi ili kurahisisha kufanya kazi na jibu hapo baadaye. Pia, tungependa kuongeza data kutoka vyanzo vingine ili kufanya maombi yetu kuwa ya kina zaidi.
+Kufikia sasa, umejifunza mengi katika masomo yaliyotangulia. Hata hivyo, tunaweza kuboresha zaidi. Mambo tunayoweza kushughulikia ni jinsi ya kupata fomati ya majibu iliyo thabiti zaidi ili kurahisisha kuyatumia majibu hayo katika hatua zinazofuata. Pia, tunaweza kutaka kuongeza data kutoka vyanzo vingine ili kuboresha zaidi programu yetu.
 
-Matatizo yaliyojadiliwa hapo juu ndiyo msingi wa sura hii kujaribu kuyatatua.
+Sura hii inalenga kushughulikia matatizo yaliyotajwa hapo juu.
 
 ## Utangulizi
 
-Somo hili litajumuisha:
+Somo hili litashughulikia:
 
-- Eleza ni nini kupiga simu za kazi na matumizi yake.
-- Kuunda simu ya kazi kwa kutumia Azure OpenAI.
-- Jinsi ya kuingiza simu ya kazi ndani ya programu.
+- Kueleza mwito wa vitendakazi ni nini na matumizi yake.
+- Kuunda mwito wa kitendakazi kwa kutumia Azure OpenAI.
+- Jinsi ya kuunganisha mwito wa kitendakazi katika programu.
 
 ## Malengo ya Kujifunza
 
-Mwishoni mwa somo hili, utaweza:
+Kufikia mwisho wa somo hili, utaweza:
 
-- Eleza madhumuni ya kutumia kupiga simu za kazi.
-- Sanidi Simu ya Kazi kwa kutumia Huduma ya Azure OpenAI.
-- Tengeneza simu za kazi madhubuti kwa ajili ya matumizi ya programu yako.
+- Kueleza madhumuni ya kutumia mwito wa vitendakazi.
+- Kusanidi Mwito wa Kitendakazi kwa kutumia Huduma ya Azure OpenAI.
+- Kubuni miito bora ya vitendakazi kwa matumizi ya programu yako.
 
-## Hali Halisi: Kuboresha chatbot yetu na kazi
+## Hali: Kuboresha chatbot yetu kwa kutumia vitendakazi
 
-Kwa somo hili, tunataka kujenga kipengele kwa ajili ya kampuni yetu ya elimu kinachomruhusu mtumiaji kutumia chatbot kupata kozi za kiufundi. Tutapendekeza kozi zinazofaa kiwango chao cha ujuzi, nafasi ya kazi walizonayo na teknolojia wanayovutiwa nayo.
+Katika somo hili, tunataka kuunda kipengele kwa ajili ya kampuni yetu changa ya elimu kinachowaruhusu watumiaji kutumia chatbot kutafuta kozi za teknolojia. Tutapendekeza kozi zinazolingana na kiwango cha ujuzi, jukumu la sasa na teknolojia wanayovutiwa nayo.
 
 Ili kukamilisha hali hii, tutatumia mchanganyiko wa:
 
-- `Azure OpenAI` kuunda uzoefu wa mazungumzo kwa mtumiaji.
-- `Microsoft Learn Catalog API` kusaidia watumiaji kupata kozi kulingana na ombi lao.
-- `Function Calling` kuichukua swali la mtumiaji na kuituma kwa function kufanya ombi la API.
+- `Azure OpenAI` ili kuunda uzoefu wa mazungumzo kwa mtumiaji.
+- `Microsoft Learn Catalog API` ili kuwasaidia watumiaji kupata kozi kulingana na ombi la mtumiaji.
+- `Function Calling` ili kuchukua swali la mtumiaji na kulituma kwa kitendakazi ili kufanya ombi la API.
 
-Ili kuanza, tuchunguze kwa nini tungependa kutumia kupiga simu za kazi kwanza:
+Ili kuanza, hebu tuangalie kwa nini tungependa kutumia mwito wa vitendakazi:
 
-## Kwa Nini Kupiga Simu za Kazi
+## Kwa nini Mwito wa Vitendakazi
 
-Kabla ya kupiga simu za kazi, majibu kutoka kwa LLM yalikuwa yasiyo na muundo na hayakuwa ya kuaminika. Waendelezaji walilazimika kuandika nambari ngumu za uthibitishaji kuhakikisha wanaweza kushughulikia kila tofauti ya jibu. Watumiaji hawawezi kupata majibu kama "Mna hali gani ya hewa sasa Stockholm?". Hii ni kwa sababu mifano ilikuwa na vikwazo kwa wakati ambayo data ilifundishwa.
+Kabla ya mwito wa vitendakazi, majibu kutoka kwa LLM hayakuwa na muundo na hayakuwa thabiti. Watengenezaji walilazimika kuandika msimbo changamano wa uthibitishaji ili kuhakikisha kwamba wangeweza kushughulikia kila tofauti ya jibu. Watumiaji hawakuweza kupata majibu ya maswali kama "Hali ya hewa ya sasa ikoje Stockholm?". Hii ni kwa sababu modeli zilikuwa na kikomo cha muda ambao data yake ilifunzwa.
 
-Kupiga Simu za Kazi ni kipengele cha Huduma ya Azure OpenAI kushinda vikwazo vifuatavyo:
+Mwito wa Vitendakazi ni kipengele cha Huduma ya Azure OpenAI kinachoshughulikia vizuizi vifuatavyo:
 
-- **Muundo wa jibu unaoendelea**. Ikiwa tunaweza kudhibiti vizuri muundo wa jibu tunaweza kuunganisha kwa urahisi majibu haya kwa mifumo mingine.
-- **Data ya Nje**. Uwezo wa kutumia data kutoka vyanzo vingine vya programu katika muktadha wa mazungumzo.
+- **Fomati thabiti ya majibu**. Tukidhibiti vyema zaidi fomati ya majibu, tunaweza kuyaunganisha kwa urahisi zaidi katika mifumo mingine katika hatua zinazofuata.
+- **Data ya nje**. Uwezo wa kutumia data kutoka vyanzo vingine vya programu katika muktadha wa mazungumzo.
 
-## Kuonyesha tatizo kupitia hali halisi
+## Kuonyesha tatizo kupitia hali
 
-> Tunapendekeza utumie [daftari lililoambatanishwa](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) ikiwa unataka kuendesha hali iliyo chini. Unaweza pia kusoma tu tunapojaribu kuonyesha tatizo ambapo kazi zinaweza kusaidia kutatua tatizo hilo.
+> Tunapendekeza utumie [notebook iliyojumuishwa](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) ikiwa ungependa kuendesha hali iliyo hapa chini. Unaweza pia kusoma tu tunapoonyesha tatizo ambalo vitendakazi vinaweza kusaidia kulitatua.
 
-Tuchunguze mfano unaoonyesha tatizo la muundo wa jibu:
+Hebu tuangalie mfano unaoonyesha tatizo la fomati ya majibu:
 
-Tuseme tunataka kuunda hifadhidata ya data za wanafunzi ili tuweze kupendekeza kozi sahihi kwao. Hapa chini tuna maelezo mawili ya wanafunzi ambayo ni sawa sana kwa data wanayo nayo.
+Tuseme tunataka kuunda hifadhidata ya data za wanafunzi ili tuweze kuwapendekezea kozi inayowafaa. Hapa chini tuna maelezo mawili ya wanafunzi yanayofanana sana kwa upande wa data iliyomo.
 
-1. Unda muunganisho kwa rasilimali yetu ya Azure OpenAI:
+1. Unda muunganisho kwenye rasilimali yetu ya Azure OpenAI:
 
    ```python
    import os
@@ -60,8 +60,8 @@ Tuseme tunataka kuunda hifadhidata ya data za wanafunzi ili tuweze kupendekeza k
    from dotenv import load_dotenv
    load_dotenv()
 
-   # API ya Majibu inatolewa kutoka kwenye Azure OpenAI (Microsoft Foundry) v1
-   # mwisho wa njia, hivyo tunamwelekeza mteja wa OpenAI kwa <your-endpoint>/openai/v1/.
+   # The Responses API is served from the Azure OpenAI (Microsoft Foundry) v1
+   # endpoint, so we point the OpenAI client at <your-endpoint>/openai/v1/.
    endpoint = os.environ['AZURE_OPENAI_ENDPOINT']
    client = OpenAI(
    api_key=os.environ['AZURE_OPENAI_API_KEY'],
@@ -71,7 +71,7 @@ Tuseme tunataka kuunda hifadhidata ya data za wanafunzi ili tuweze kupendekeza k
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   Hapa chini ni baadhi ya nambari za Python za kusanidi muunganisho wetu wa Azure OpenAI. Kwa kuwa tunatumia kiungo cha v1, tunahitaji tu kuweka `api_key` na `base_url` (hapana `api_version` inahitajika).
+   Hapa chini kuna msimbo wa Python wa kusanidi muunganisho wetu kwenye Azure OpenAI. Kwa kuwa tunatumia endpoint ya v1, tunahitaji tu kuweka `api_key` na `base_url` (hakuna `api_version` inayohitajika).
 
 1. Kuunda maelezo mawili ya wanafunzi kwa kutumia vigezo `student_1_description` na `student_2_description`.
 
@@ -81,9 +81,9 @@ Tuseme tunataka kuunda hifadhidata ya data za wanafunzi ili tuweze kupendekeza k
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   Tunataka kutuma maelezo ya wanafunzi hapo juu kwa LLM ili kuchambua data. Data hii inaweza kutumika baadaye katika programu yetu na kutumwa kwa API au kuhifadhiwa katika hifadhidata.
+   Tunataka kutuma maelezo ya wanafunzi yaliyo hapo juu kwa LLM ili ichanganue data. Baadaye data hii inaweza kutumiwa katika programu yetu na kutumwa kwa API au kuhifadhiwa kwenye hifadhidata.
 
-1. Tufanye viamsha sawa viwili ambapo tunaelekeza LLM habari ambazo tunavutiwa nazo:
+1. Hebu tuunde vidokezo viwili vinavyofanana ambavyo vinampa LLM maelekezo kuhusu taarifa tunazotaka:
 
    ```python
    prompt1 = f'''
@@ -113,12 +113,12 @@ Tuseme tunataka kuunda hifadhidata ya data za wanafunzi ili tuweze kupendekeza k
    '''
    ```
 
-   Viamsha hapo juu vinaelekeza LLM kutoa taarifa na kurudisha majibu kwa muundo wa JSON.
+   Vidokezo vilivyo hapo juu vinampa LLM maelekezo ya kutoa taarifa na kurudisha jibu katika fomati ya JSON.
 
-1. Baada ya kuandaa viamsha na muunganisho kwa Azure OpenAI, sasa tutatuma viamsha kwa LLM kwa kutumia `client.responses.create`. Tunahifadhi kiamsha kwa `input` na kuteua jukumu `user`. Hii ni kuiga ujumbe kutoka kwa mtumiaji unaoandikwa kwenye chatbot.
+1. Baada ya kusanidi vidokezo na muunganisho kwenye Azure OpenAI, sasa tutatuma vidokezo kwa LLM kwa kutumia `client.responses.create`. Tunahifadhi kidokezo kwenye kigezo cha `input` na kuweka jukumu kuwa `user`. Hii ni kuiga ujumbe unaoandikwa na mtumiaji kwenye chatbot.
 
    ```python
-   # jibu kutoka kwa amri ya kwanza
+   # response from prompt one
    openai_response1 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt1}],
@@ -126,7 +126,7 @@ Tuseme tunataka kuunda hifadhidata ya data za wanafunzi ili tuweze kupendekeza k
    )
    openai_response1.output_text
 
-   # jibu kutoka kwa amri ya pili
+   # response from prompt two
    openai_response2 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt2}],
@@ -135,17 +135,17 @@ Tuseme tunataka kuunda hifadhidata ya data za wanafunzi ili tuweze kupendekeza k
    openai_response2.output_text
    ```
 
-Sasa tunaweza kutuma maombi yote mawili kwa LLM na kuchunguza jibu tunalopokea kwa kuutafuta kwa njia hii `openai_response1.output_text`.
+Sasa tunaweza kutuma maombi yote mawili kwa LLM na kuchunguza jibu tunalopokea kwa kulipata hivi `openai_response1.output_text`.
 
-1. Mwishowe, tunaweza kubadilisha jibu kuwa muundo wa JSON kwa kutumia `json.loads`:
+1. Mwisho, tunaweza kubadilisha jibu kuwa fomati ya JSON kwa kupiga `json.loads`:
 
    ```python
-   # Kupakia majibu kama kitu cha JSON
+   # Loading the response as a JSON object
    json_response1 = json.loads(openai_response1.output_text)
    json_response1
    ```
 
-   Jibu 1:
+   Jibu la 1:
 
    ```json
    {
@@ -157,7 +157,7 @@ Sasa tunaweza kutuma maombi yote mawili kwa LLM na kuchunguza jibu tunalopokea k
    }
    ```
 
-   Jibu 2:
+   Jibu la 2:
 
    ```json
    {
@@ -169,55 +169,55 @@ Sasa tunaweza kutuma maombi yote mawili kwa LLM na kuchunguza jibu tunalopokea k
    }
    ```
 
-   Ingawa viamsha ni sawa na maelezo ni fanane, tunaona thamani za mali ya `Grades` zimetengenezwa katika mitindo tofauti, kama vile mara nyingine tunaweza kupata muundo `3.7` au `3.7 GPA` kwa mfano.
+   Ingawa vidokezo vinafanana na maelezo yanafanana, tunaona thamani za sifa ya `Grades` zimepangwa kwa namna tofauti, kwa kuwa wakati mwingine tunaweza kupata fomati ya `3.7` au `3.7 GPA` kwa mfano.
 
-   Matokeo haya ni kwa sababu LLM inachukua data isiyo na muundo katika muundo wa kiamsha kilichoandikwa na kurudisha pia data isiyo na muundo. Tunahitaji kuwa na muundo uliopangwa ili tujue nini cha kutarajia tunapohifadhi au kutumia data hii
+   Matokeo haya yanatokana na LLM kupokea data isiyo na muundo katika mfumo wa kidokezo kilichoandikwa na pia kurudisha data isiyo na muundo. Tunahitaji fomati yenye muundo ili tujue cha kutarajia tunapohifadhi au kutumia data hii
 
-Basi tunatatuaje tatizo la muundo? Kwa kutumia kupiga simu za kazi, tunaweza kuhakikisha tunarudisha data yenye muundo. Tunapotumia kupiga simu za kazi, LLM haipigi au kuendesha kazi yoyote. Badala yake, tunaunda muundo wa LLM kufuata kwa majibu yake. Kisha tunatumia majibu yaliyopangwa yale kujua ni kazi gani itakayotekelezwa katika programu zetu.
+Basi, tunatatua vipi tatizo la uumbizaji? Kwa kutumia mwito wa vitendakazi, tunaweza kuhakikisha kwamba tunapokea data yenye muundo. Tunapotumia mwito wa vitendakazi, LLM haiiti wala kuendesha vitendakazi vyovyote. Badala yake, tunaunda muundo ambao LLM itafuata katika majibu yake. Kisha tunatumia majibu hayo yenye muundo ili kujua kitendakazi cha kuendesha katika programu zetu.
 
-![mtiririko wa kazi](../../../translated_images/sw/Function-Flow.083875364af4f4bb.webp)
+![mtiririko wa kitendakazi](../../../translated_images/sw/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-Kisha tunaweza kuchukua kile kinachorudiwa kutoka kwa kazi na kurudisha hii kwenye LLM. LLM itajibu kwa kutumia lugha ya kawaida kujibu swali la mtumiaji.
+Kisha tunaweza kuchukua kilichorejeshwa na kitendakazi na kukituma tena kwa LLM. LLM itajibu kwa kutumia lugha ya kawaida ili kujibu swali la mtumiaji.
 
-## Matumizi ya Kupiga Simu za Kazi
+## Matumizi ya miito ya vitendakazi
 
-Kuna matumizi mengi tofauti ambapo kupiga simu za kazi kunaweza kuboresha programu yako kama vile:
+Kuna matumizi mengi tofauti ambapo miito ya vitendakazi inaweza kuboresha programu yako, kama vile:
 
-- **Kupigia Simu Vifaa vya Nje**. Chatbot ni nzuri kutoa majibu kwa maswali kutoka kwa watumiaji. Kwa kutumia kupiga simu za kazi, chatbot zinaweza kutumia ujumbe kutoka kwa watumiaji kumaliza kazi fulani. Kwa mfano, mwanafunzi anaweza kumuomba chatbot "Tuma barua pepe kwa mwalimu wangu nikisema ninahitaji msaada zaidi kwa somo hili". Hii inaweza kufanya simu kwa kazi `send_email(to: string, body: string)`
+- **Kuita Zana za Nje**. Chatbot ni nzuri katika kutoa majibu kwa maswali ya watumiaji. Kwa kutumia mwito wa vitendakazi, chatbot zinaweza kutumia ujumbe wa watumiaji kukamilisha kazi fulani. Kwa mfano, mwanafunzi anaweza kuiomba chatbot "Nitumie barua pepe kwa mwalimu wangu nikisema nahitaji usaidizi zaidi kuhusu somo hili". Hili linaweza kupiga mwito wa kitendakazi kwa `send_email(to: string, body: string)`
 
-- **Kuunda Maswali ya API au Hifadhidata**. Watumiaji wanaweza kupata taarifa kwa kutumia lugha ya kawaida ambayo hubadilishwa kuwa swali lililopangwa au ombi la API. Mfano wa hili ni mwalimu anayeuliza "Ni nani wanafunzi waliomaliza kazi ya mwisho" ambayo inaweza kupiga simu kwa kazi inayoitwa `get_completed(student_name: string, assignment: int, current_status: string)`
+- **Kuunda Maswali ya API au Hifadhidata**. Watumiaji wanaweza kupata taarifa kwa kutumia lugha ya kawaida inayobadilishwa kuwa swali lililopangwa au ombi la API. Mfano wa hili unaweza kuwa mwalimu anayeuliza "Ni wanafunzi gani waliokamilisha kazi ya mwisho" ambalo linaweza kuita kitendakazi kinachoitwa `get_completed(student_name: string, assignment: int, current_status: string)`
 
-- **Kuunda Data Yenye Muundo**. Watumiaji wanaweza kuchukua kipande cha maandishi au CSV na kutumia LLM kutoa taarifa muhimu kutoka kwake. Kwa mfano, mwanafunzi anaweza kubadilisha makala ya Wikipedia kuhusu makubaliano ya amani kuunda kadi za kumbukumbu za AI. Hii inaweza kufanyika kwa kutumia kazi inayoitwa `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
+- **Kuunda Data Yenye Muundo**. Watumiaji wanaweza kuchukua kipande cha maandishi au CSV na kutumia LLM kutoa taarifa muhimu kutoka humo. Kwa mfano, mwanafunzi anaweza kubadilisha makala ya Wikipedia kuhusu mikataba ya amani na kuunda kadi za kujifunzia za AI. Hili linaweza kufanywa kwa kutumia kitendakazi kinachoitwa `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
 
-## Kuunda Simu Yako ya Kwanza ya Kazi
+## Kuunda Mwito Wako wa Kwanza wa Kitendakazi
 
-Mchakato wa kuunda simu ya kazi unajumuisha hatua kuu 3:
+Mchakato wa kuunda mwito wa kitendakazi una hatua kuu 3:
 
-1. **Kupiga simu** kwa API ya Majibu na orodha ya kazi zako (zana) na ujumbe wa mtumiaji.
-2. **Kusoma** jibu la mfano kufanya kitendo mfano kuendesha kazi au simu ya API.
-3. **Kufanya** simu nyingine kwa API ya Majibu na jibu kutoka kwa kazi yako kutumia taarifa hiyo kuunda jibu kwa mtumiaji.
+1. **Kupiga** Responses API kwa orodha ya vitendakazi (zana) vyako na ujumbe wa mtumiaji.
+2. **Kusoma** jibu la modeli ili kutekeleza kitendo, yaani kuendesha kitendakazi au Kupiga API.
+3. **Kupiga** Responses API tena kwa jibu kutoka kwenye kitendakazi chako ili kutumia taarifa hiyo kuunda jibu kwa mtumiaji.
 
-![Mtiririko wa LLM](../../../translated_images/sw/LLM-Flow.3285ed8caf4796d7.webp)
+![Mtiririko wa LLM](../../../translated_images/sw/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Hatua ya 1 - kuunda ujumbe
 
-Hatua ya kwanza ni kuunda ujumbe wa mtumiaji. Huu unaweza kupewa thamani kwa njia ya mtiririko kwa kuchukua thamani ya kiingilio cha maandishi au unaweza kupatia thamani hapa. Ikiwa hii ni mara yako ya kwanza kutumia API ya Majibu, tunahitaji kufafanua `role` na `content` ya ujumbe.
+Hatua ya kwanza ni kuunda ujumbe wa mtumiaji. Huu unaweza kuwekwa kwa nguvu kwa kuchukua thamani ya ingizo la maandishi au unaweza kuweka thamani hapa. Ikiwa hii ni mara yako ya kwanza kufanya kazi na Responses API, tunahitaji kufafanua `role` na `content` ya ujumbe.
 
-`role` inaweza kuwa `system` (kuunda sheria), `assistant` (mfano) au `user` (mtumiaji wa mwisho). Kwa kupiga simu za kazi, tutateua hii kama `user` na swali la mfano.
+`role` inaweza kuwa `system` (kuunda kanuni), `assistant` (modeli) au `user` (mtumiaji wa mwisho). Kwa mwito wa vitendakazi, tutaiweka kuwa `user` na kutumia swali la mfano.
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Kwa kuteua majukumu tofauti, inafanya iwe wazi kwa LLM kama ni mfumo unasema kitu au mtumiaji, ambacho husaidia kujenga historia ya mazungumzo ambayo LLM inaweza kujenga juu yake.
+Kuweka majukumu tofauti hufafanua wazi kwa LLM ikiwa ni mfumo au mtumiaji anayesema jambo, jambo linalosaidia kujenga historia ya mazungumzo ambayo LLM inaweza kuendeleza.
 
-### Hatua ya 2 - kuunda kazi
+### Hatua ya 2 - kuunda vitendakazi
 
-Ifuatayo, tutaeleza kazi na vigezo vya kazi hiyo. Tutatumia kazi moja hapa inayoitwa `search_courses` lakini unaweza kuunda kazi nyingi.
+Kisha, tutafafanua kitendakazi na vigezo vya kitendakazi hicho. Hapa tutatumia kitendakazi kimoja tu kinachoitwa `search_courses` lakini unaweza kuunda vitendakazi vingi.
 
-> **Muhimu** : Kazi zinajumuishwa katika ujumbe wa mfumo kwa LLM na zitahesabiwa katika tokes zinazopatikana.
+> **Muhimu** : Vitendakazi hujumuishwa katika ujumbe wa mfumo unaotumwa kwa LLM na vitahesabiwa katika idadi ya tokeni zinazopatikana kwako.
 
-Hapa chini, tunaunda kazi kama safu ya vitu. Kila kipengee ni zana katika muundo wa API ya Majibu ulio wima, na mali `type`, `name`, `description` na `parameters`:
+Hapa chini, tunaunda vitendakazi kama safu ya vipengee. Kila kipengee ni zana katika fomati ya API ya Responses iliyo tambarare, yenye sifa za `type`, `name`, `description` na `parameters`:
 
 ```python
 functions = [
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-Tueleze kila mfano wa kazi kwa undani zaidi hapa chini:
+Hebu tueleze kila kisa cha kitendakazi kwa undani zaidi hapa chini:
 
-- `name` - Jina la kazi tunayotaka iitwe.
-- `description` - Huu ni maelezo ya jinsi kazi inavyofanya kazi. Hapa ni muhimu kuwa maalum na wazi.
-- `parameters` - Orodha ya thamani na muundo unaotaka mfano utengeneze katika jibu lake. Safu ya vigezo ina vitu ambapo vitu vina mali zifuatazo:
-  1.  `type` - Aina ya data ambapo mali zitahifadhiwa.
-  1.  `properties` - Orodha ya thamani maalum ambazo mfano atatumia kwa jibu lake
-      1. `name` - Funguo ni jina la mali ambayo mfano atatumia katika jibu lake lililotengenezwa, kwa mfano, `product`.
-      1. `type` - Aina ya data ya mali hii, kwa mfano, `string`.
-      1. `description` - Maelezo ya mali hiyo maalum.
+- `name` - Jina la kitendakazi tunachotaka kiitwe.
+- `description` - Haya ni maelezo ya jinsi kitendakazi kinavyofanya kazi. Ni muhimu kuwa mahususi na wazi hapa.
+- `parameters` - Orodha ya thamani na fomati unayotaka modeli itoe katika jibu lake. Safu ya vigezo ina vipengee vyenye sifa zifuatazo:
+  1.  `type` - Aina ya data ambayo sifa zitahifadhiwa kama.
+  1.  `properties` - Orodha ya thamani mahususi ambazo modeli itatumia katika jibu lake
+      1. `name` - Ufunguo ni jina la sifa ambayo modeli itatumia katika jibu lake lililopangwa, kwa mfano, `product`.
+      1. `type` - Aina ya data ya sifa hii, kwa mfano, `string`.
+      1. `description` - Maelezo ya sifa mahususi.
 
-Pia kuna mali chaguo `required` - mali inayohitajika kwa simu ya kazi kukamilika.
+Pia kuna sifa ya hiari `required` - sifa inayohitajika ili mwito wa kitendakazi ukamilike.
 
-### Hatua ya 3 - Kufanya simu ya kazi
+### Hatua ya 3 - Kupiga mwito wa kitendakazi
 
-Baada ya kufafanua kazi, sasa tunahitaji kuingiza kwa simu ya API ya Majibu. Tunafanya hivi kwa kuongeza `tools` kwenye ombi. Katika kesi hii `tools=functions`.
+Baada ya kufafanua kitendakazi, sasa tunahitaji kukijumuisha katika mwito wa Responses API. Tunafanya hivi kwa kuongeza `tools` kwenye ombi. Katika hali hii, `tools=functions`.
 
-Pia kuna chaguo la kuweka `tool_choice` kuwa `auto`. Hii ina maana tutamruhusu LLM kuchagua ni kazi gani iitwe kulingana na ujumbe wa mtumiaji badala ya kuitoa sisi wenyewe.
+Pia kuna chaguo la kuweka `tool_choice` kuwa `auto`. Hii inamaanisha tutaruhusu LLM iamue kitendakazi kipi kiitwe kulingana na ujumbe wa mtumiaji badala ya kukichagua sisi wenyewe.
 
-Hapa chini ni nambari ambapo tunaita `client.responses.create`, angalia jinsi tunavyoweka `tools=functions` na `tool_choice="auto"` na hivyo kuipa LLM haki ya kuchagua lini kupiga simu za kazi tunazompatia:
+Hapa chini kuna msimbo wa kupiga `client.responses.create`, angalia jinsi tunavyoweka `tools=functions` na `tool_choice="auto"` na hivyo kuipa LLM chaguo la lini itapiga miito ya vitendakazi tunayoipatia:
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-Jibu linarudi sasa linajumuisha kipengee cha `function_call` katika `response.output` kinavyoonekana hivi:
+Jibu linalorejeshwa sasa linajumuisha kipengee cha `function_call` katika `response.output` kinachoonekana hivi:
 
 ```json
 {
@@ -291,34 +291,34 @@ Jibu linarudi sasa linajumuisha kipengee cha `function_call` katika `response.ou
 }
 ```
 
-Hapa tunaweza kuona jinsi kazi `search_courses` ilivyopigiwa simu na kwa hoja gani, kama zilivyoorodheshwa katika mali `arguments` katika jibu la JSON.
+Hapa tunaweza kuona kitendakazi `search_courses` kiliitwa na hoja gani kilitumia, kama ilivyoorodheshwa katika sifa ya `arguments` ya jibu la JSON.
 
-Hitimisho ni kwamba LLM iliweza kupata data za kufaa kwa hoja za kazi hiyo kama ilivyotumia thamani iliyotolewa kwa parameta ya `input` katika simu ya API ya Majibu. Hapa chini ni ukumbusho wa thamani za `messages`:
+Hitimisho: LLM iliweza kupata data inayolingana na hoja za kitendakazi kwa kuitoa kutoka kwenye thamani iliyotolewa kwa kigezo cha `input` katika mwito wa Responses API. Hapa chini kuna ukumbusho wa thamani ya `messages`:
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Kama unavyoona, `student`, `Azure` na `beginner` zilichukuliwa kutoka `messages` na kuwekwa kama ingizo kwa kazi. Kutumia kazi kwa njia hii ni njia nzuri ya kutoa taarifa kutoka kwa kiamsha lakini pia kutoa muundo kwa LLM na kuwa na utendaji unaoweza kutumika tena.
+Kama unavyoona, `student`, `Azure` na `beginner` vilitolewa kutoka `messages` na kuwekwa kama ingizo la kitendakazi. Kutumia vitendakazi kwa njia hii ni njia nzuri ya kutoa taarifa kutoka kwenye kidokezo, na pia kuupa LLM muundo na utendakazi unaoweza kutumika tena.
 
-Ifuatayo, tunahitaji kuona jinsi tunavyoweza kutumia hii katika programu yetu.
+Kisha, tunahitaji kuona jinsi tunavyoweza kutumia hili katika programu yetu.
 
-## Kuingiza Piga Simu za Kazi ndani ya Programu
+## Kuunganisha Miito ya Vitendakazi katika Programu
 
-Baada ya kushiriki jibu lililopangwa kutoka kwa LLM, sasa tunaweza kuingiza hii ndani ya programu.
+Baada ya kujaribu jibu lililopangwa kutoka kwa LLM, sasa tunaweza kuliunganisha katika programu.
 
 ### Kusimamia mtiririko
 
-Ili kuingiza hii ndani ya programu yetu, chukua hatua zifuatazo:
+Ili kuunganisha hili katika programu yetu, hebu tufuate hatua zifuatazo:
 
-1. Kwanza, fanya simu kwa huduma za OpenAI na toa vipengee vya simu za kazi kutoka kwa jibu `output`.
+1. Kwanza, hebu tupige mwito kwa huduma za OpenAI na tutoe vipengee vya mwito wa kitendakazi kutoka kwenye jibu `output`.
 
    ```python
    response_items = response.output
    tool_calls = [item for item in response_items if item.type == "function_call"]
    ```
 
-1. Sasa tutaeleza kazi itakayopiga API ya Microsoft Learn kupata orodha ya kozi:
+1. Sasa tutafafanua kitendakazi kitakachopiga mwito kwa Microsoft Learn API ili kupata orodha ya kozi:
 
    ```python
    import requests
@@ -340,21 +340,21 @@ Ili kuingiza hii ndani ya programu yetu, chukua hatua zifuatazo:
      return str(results)
    ```
 
-   Angalia jinsi tunavyounda kazi halisi ya Python inayofanana na majina ya kazi yaliyoainishwa katika `functions`. Pia tunafanya simu halisi za API za nje kupata data tunayohitaji. Katika kesi hii, tunapiga API ya Microsoft Learn kutafuta moduli za mafunzo.
+   Ona jinsi sasa tunavyounda kitendakazi halisi cha Python kinacholingana na majina ya vitendakazi yaliyoletwa kwenye kigezo cha `functions`. Pia tunapiga miito halisi ya API za nje ili kupata data tunayohitaji. Katika hali hii, tunatumia Microsoft Learn API kutafuta moduli za mafunzo.
 
-Sawa, tumeunda vigezo `functions` na kazi inayolingana ya Python, tunasemaje kwa LLM jinsi ya kuunganisha hizi mbili ili kazi yetu ya Python ipigwe simu?
+Sawa, tumeunda vigezo vya `functions` na kitendakazi sambamba cha Python; tunamwambiaje LLM jinsi ya kuvilinganisha ili kitendakazi chetu cha Python kiitwe?
 
-1. Ili kuona ikiwa tunahitaji kupiga simu ya kazi ya Python, tunahitaji kuchunguza jibu la LLM kuona kama kuna kipengee cha `function_call` na kupiga kazi iliyotajwa. Hapa chini ni jinsi unavyoweza kufanya ukaguzi huo:
+1. Ili kuona kama tunahitaji kuita kitendakazi cha Python, tunahitaji kuchunguza jibu la LLM na kuona kama lina kipengee cha `function_call`, kisha kuita kitendakazi kilichoonyeshwa. Hivi ndivyo unavyoweza kufanya ukaguzi huo hapa chini:
 
    ```python
-   # Angalia ikiwa mfano unataka kuita kazi
+   # Check if the model wants to call a function
    if tool_calls:
     for tool_call in tool_calls:
      print("Recommended Function call:")
      print(tool_call.name)
      print()
 
-     # Ita kazi.
+     # Call the function.
      function_name = tool_call.name
 
      available_functions = {
@@ -369,10 +369,10 @@ Sawa, tumeunda vigezo `functions` na kazi inayolingana ya Python, tunasemaje kwa
      print(function_response)
      print(type(function_response))
 
-     # Ongeza wito wa kazi na matokeo yake tena kwenye mazungumzo.
-     # Kipengee cha function_call cha mfano kinapaswa kuongezwa kabla ya matokeo yake.
-     messages.append(tool_call)  # kipengee cha function_call cha msaidizi
-     messages.append( # matokeo ya kazi
+     # Add the function call and its result back to the conversation.
+     # The model's function_call item must be appended before its output.
+     messages.append(tool_call)  # the assistant's function_call item
+     messages.append( # the function result
          {
              "type": "function_call_output",
              "call_id": tool_call.call_id,
@@ -381,7 +381,7 @@ Sawa, tumeunda vigezo `functions` na kazi inayolingana ya Python, tunasemaje kwa
      )
    ```
 
-   Mistari hii mitatu, inahakikisha tunaondoa jina la kazi, hoja na kufanya simu:
+   Mistari hii mitatu inahakikisha tunatoa jina la kitendakazi na hoja zake, kisha tunakipiga:
 
    ```python
    function_to_call = available_functions[function_name]
@@ -390,7 +390,7 @@ Sawa, tumeunda vigezo `functions` na kazi inayolingana ya Python, tunasemaje kwa
    function_response = function_to_call(**function_args)
    ```
 
-   Hapa chini ni matokeo ya kuendesha nambari yetu:
+   Hapa chini kuna matokeo ya kuendesha msimbo wetu:
 
    **Matokeo**
 
@@ -411,7 +411,7 @@ Sawa, tumeunda vigezo `functions` na kazi inayolingana ya Python, tunasemaje kwa
    <class 'str'>
    ```
 
-1. Sasa tutatuma ujumbe ulio sasishwa, `messages` kwa LLM ili tupate jibu kwa lugha ya kawaida badala ya jibu la API lililopangwa JSON.
+1. Sasa tutatuma ujumbe uliosasishwa, `messages` kwa LLM ili tupokee jibu la lugha ya kawaida badala ya jibu lililopangwa katika fomati ya JSON ya API.
 
    ```python
    print("Messages in next request:")
@@ -423,9 +423,8 @@ Sawa, tumeunda vigezo `functions` na kazi inayolingana ya Python, tunasemaje kwa
       model=deployment,
       tool_choice="auto",
       tools=functions,
-      temperature=0,
       store=False,
-         )  # pata jibu jipya kutoka kwa mfano ambapo unaweza kuona jibu la kazi
+         )  # get a new response from the model where it can see the function response
 
 
    print(second_response.output_text)
@@ -445,20 +444,19 @@ Sawa, tumeunda vigezo `functions` na kazi inayolingana ya Python, tunasemaje kwa
    You can click on the links to access the courses.
    ```
 
-## Kufanya Zoezi
+## Kazi ya Kufanya
 
-Ili kuendelea na kujifunza kwa Kupiga Simu za Kazi za Azure OpenAI unaweza kujenga:
+Ili kuendelea kujifunza kuhusu Kuita Kazi za Azure OpenAI, unaweza kutengeneza:
 
-- Vigezo zaidi vya kazi ambavyo vinaweza kusaidia wanafunzi kupata kozi zaidi.
+- Vigezo zaidi vya kazi vinavyoweza kuwasaidia wanafunzi kupata kozi zaidi.
+- Tengeneza mwito mwingine wa kazi unaochukua maelezo zaidi kutoka kwa mwanafunzi, kama vile lugha yake ya asili
+- Unda ushughulikiaji wa hitilafu wakati mwito wa kazi na/au mwito wa API haurudishi kozi zozote zinazofaa
 
-- Tengeneza wito mwingine wa kazi unaochukua habari zaidi kutoka kwa mwanafunzi kama lugha yao ya asili
-- Tengeneza usimamizi wa makosa wakati wito wa kazi na/au wito wa API hauzurudishi kozi zinazofaa
+Kidokezo: Fuata ukurasa wa [nyaraka za marejeleo za Learn API](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) ili kuona jinsi na mahali ambapo data hii inapatikana.
 
-Vidokezo: Fuata ukurasa wa [Learn API reference documentation](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) kuona jinsi na wapi data hii inapatikana.
+## Kazi Nzuri! Endelea na Safari
 
-## Kazi Kuu! Endelea Safari
-
-Baada ya kumaliza somo hili, angalia [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) yetu kuendelea kuongeza ujuzi wako wa Generative AI!
+Baada ya kukamilisha somo hili, angalia [mkusanyiko wetu wa Mafunzo ya AI Zalishi](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili kuendelea kukuza maarifa yako kuhusu AI Zalishi!
 
 Nenda kwenye Somo la 12, ambapo tutaangalia jinsi ya [kubuni UX kwa programu za AI](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 

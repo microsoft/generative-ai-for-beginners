@@ -1,130 +1,130 @@
-# Otsingurakenduste loomine
+# Otsingu rakenduste loomine
 
-[![Sissejuhatus generatiivsesse tehisintellekti ja suurtesse keelemudelitesse](../../../translated_images/et/08-lesson-banner.8fff48c566dad08a.webp)](https://youtu.be/W0-nzXjOjr0?si=GcsqiTTvd7RKbo7V)
+[![Sissejuhatus generatiivsesse tehisintellekti ja suurtesse keelemudelitesse](../../../translated_images/et/08-lesson-banner.8fff48c566dad08a.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/W0-nzXjOjr0?si=GcsqiTTvd7RKbo7V)
 
-> > _Klõpsake ülaloleval pildil, et vaadata selle õppetunni videot_
+> > _Vajuta ülalolevale pildile, et vaadata selle õppetunni videot_
 
-Suuremates keelemudelites on rohkem kui lihtsalt vestlusrobotid ja teksti genereerimine. Samuti on võimalik luua otsingurakendusi, kasutades manustusi. Manustused on andmete numbrilised esitlused ehk vektorid, mida saab kasutada semantiliseks otsinguks andmetes.
+Suuremad keelemudelid (LLMid) ei ole pelgalt vestlusrobotid ja tekstigeneraatorid. On võimalik ehitada ka otsingu rakendusi, kasutades embedimisi. Embedimised on andmete numbrilised esindused ehk vektorid, mida saab kasutada andmete semantilises otsingus.
 
-Selles õppetükis ehitate otsingurakenduse meie haridusettevõttele. Meie ettevõte on mittetulundusühing, mis pakub tasuta haridust arengumaade õpilastele. Meie ettevõttel on suur hulk YouTube'i videoid, mida õpilased saavad kasutada AI õppimiseks. Meie ettevõte soovib luua otsingurakenduse, mis võimaldab õpilastel otsida YouTube'i videot, tippides küsimuse.
+Selles õppetunnis ehitad otsingu rakenduse meie haridusettevõttele. Meie ettevõte on mittetulundusühing, mis pakub tasuta haridust arengumaade õpilastele. Meil on suur hulk YouTube'i videoid, mida õpilased saavad kasutada tehisintellekti õppimiseks. Meie ettevõte soovib ehitada otsingu rakenduse, mis võimaldab õpilastel otsida YouTube'i videot, sisestades küsimuse.
 
-Näiteks võib õpilane sisestada „Mis on Jupyter Notebookid?“ või „Mis on Azure ML?“ ning otsingurakendus tagastab nimekirja YouTube'i videotest, mis küsimusega seotud on, ja mis veel parem – otsingurakendus annab lingi kohta videos, kus küsimusele vastus asub.
+Näiteks võib õpilane sisestada „Mis on Jupyter Notebookid?“ või „Mis on Azure ML“ ja otsingu rakendus tagastab nimekirja YouTube'i videotest, mis on küsimusega seotud, ning veelgi parem – otsingu rakendus tagastab lingi video kohta, kus küsimuse vastus asub.
 
 ## Sissejuhatus
 
-Selles õppetükis käsitleme:
+Selles õppetunnis käsitleme:
 
-- Semantilist vs märksõnapõhist otsingut.
-- Mis on teksti manustused.
-- Teksti manustuste indeksi loomist.
-- Teksti manustuste indeksi otsimist.
+- Semantilist ja märksõnapõhist otsingut.
+- Mis on tekstipõhised embedimised.
+- Tekstipõhise embedimiste indeksi loomist.
+- Tekstipõhise embedimiste indeksi otsimist.
 
 ## Õpieesmärgid
 
-Pärast selle õppetüki lõpetamist oskad:
+Pärast selle õppetunni läbimist saad:
 
-- Erinevust semantilise ja märksõnapõhise otsingu vahel selgitada.
-- Selgitada, mis on teksti manustused.
-- Luua rakenduse, mis kasutab manustusi andmete otsimiseks.
+- Erinevust semantilise ja märksõnapõhise otsingu vahel seletada.
+- Selgitada, mis on tekstipõhised embedimised.
+- Luua rakenduse embedimiste abil andmete otsimiseks.
 
-## Miks ehitada otsingurakendus?
+## Miks ehitada otsingu rakendus?
 
-Otsingurakenduse loomine aitab sul mõista, kuidas kasutada manustusi andmete otsimiseks. Samuti õpid, kuidas ehitada otsingurakendust, mida õpilased saavad kasutada info kiireks leidmiseks.
+Otsingu rakenduse loomine aitab sul mõista, kuidas kasutada embedimisi andmete otsimiseks. Samuti õpid, kuidas luua otsingu rakendust, mida õpilased saavad kasutada info kiireks leidmiseks.
 
-Õppetükk sisaldab manustuste indeksit YouTube'i tekstide kohta Microsofti [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) kanali jaoks. AI Show on YouTube'i kanal, mis õpetab AI-d ja masinõpetust. Manustuste indeksi koosseisus on manustused kõikide kuni oktoober 2023 kestvuste YouTube'i transkriptsioonide jaoks. Kasutad seda indeksit, et luua otsingurakendus meie ettevõttele. Otsingurakendus annab lingi kohta videos, kus küsimusele vastus asub. See on suurepärane viis, kuidas õpilased saavad kiiresti vajaliku info kätte.
+Õppetund sisaldab Microsofti [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) YouTube'i kanali videode transkriptsioonide embedimise indeksit. AI Show on YouTube'i kanal, mis õpetab tehisintellekti ja masinõppe kohta. Embedding Index sisaldab embedimisi kõigi YouTube'i transkriptsioonide jaoks kuni 2023. aasta oktoobrini. Kasutad seda indeksit meie ettevõttele otsingu rakenduse loomiseks. Otsingu rakendus tagastab lingi video juurde, kus küsimuse vastus asub. See on suurepärane viis õpilastele vajaliku info kiireks leidmiseks.
 
-Järgnev näide on semantilisest päringust küsimusele „kas saate kasutada rstudiot Azure ML-iga?“. Vaata YouTube'i URL-i, näed seal ajatemplit, mis viib kohale videos, kus vastus asub.
+Järgmine on näide semantilisest päringust küsimusele „kas saad rstudio-d kasutada Azure ML-iga?“. Vaata YouTube'i URL-i, seal on ajahaldus, mis viib sind kohta videos, kus küsimuse vastus asub.
 
-![Semantiline päring küsimusele "kas saate kasutada rstudiot Azure ML-ga"](../../../translated_images/et/query-results.bb0480ebf025fac6.webp)
+![Semantiline päring küsimusele “kas saad RStudio-d kasutada Azure ML-iga”](../../../translated_images/et/query-results.bb0480ebf025fac6.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Mis on semantiline otsing?
 
-Võid ju mõelda, mis see semantiline otsing siis on? Semantiline otsing on otsingutehnika, mis kasutab päringus sõnade tähendust ehk semantikat, et tagastada asjakohased tulemused.
+Võid mõelda, mis on semantiline otsing? Semantiline otsing on otsingu meetod, mis kasutab päringus olevate sõnade tähendust ehk semantikat, et tagastada asjakohased tulemused.
 
-Näiteks semantilises otsingus, kui otsid autot ja sisestad „minu unistuste auto“, mõistab semantiline otsing, et sa ei `unenägi` autot, vaid otsid oma `ideaalselt` autot. Semantiline otsing mõistab su kavatsust ja tagastab asjakohased tulemused. Alternatiiviks on „märksõnaotsing“, mis otsib sõnasõnaliselt unistusi autodest ja sageli tagastab ebaolulisi tulemusi.
+Siin on näide semantilisest otsingust. Oletame, et soovite autot osta, võiksite otsida "minu unistuste autot", semantiline otsing mõistab, et te ei `dreaming` autot, vaid otsite oma `ideal` autot. Semantiline otsing mõistab teie kavatsust ja tagastab asjakohased tulemused. Alternatiiviks on `keyword search`, mis otsiks sõna-sõnalt unenägusid autodest ja tagastaks sageli ebaolulisi tulemusi.
 
-## Mis on teksti manustused?
+## Mis on tekstipõhised manused?
 
-[Teksti manustused](https://en.wikipedia.org/wiki/Word_embedding?WT.mc_id=academic-105485-koreyst) on tekstide esindamise meetod, mida kasutatakse [loomuliku keele töötlemises](https://en.wikipedia.org/wiki/Natural_language_processing?WT.mc_id=academic-105485-koreyst). Tekstimanustused on teksti semantilised numbrilised esitlused. Manustusi kasutatakse andmete esitamiseks masinale arusaadaval moel. Tekstimanustuste loomisel on palju mudeleid, selles õppetükis keskendume manustuste genereerimisele OpenAI manustumudeli abil.
+[Tekstipõhised manused](https://en.wikipedia.org/wiki/Word_embedding?WT.mc_id=academic-105485-koreyst) on tekstiesituse tehnika, mida kasutatakse [loomuliku keele töötluses](https://en.wikipedia.org/wiki/Natural_language_processing?WT.mc_id=academic-105485-koreyst). Tekstipõhised manused on teksti semantilised numbrilised esitlused. Manuseid kasutatakse andmete esindamiseks viisil, mida masin saab hõlpsasti mõista. Tekstipõhiste manuste koostamiseks on palju mudeleid, selles õppetükis keskendume manuste genereerimisele OpenAI manustamismudeli abil.
 
-Näiteks kujuta ette, et järgmine tekst on ühes episoodis AI Show YouTube'i kanali transkriptsioonis:
+Siin on näide, kujutage ette, et järgmine tekst on transkriptsioon ühest AI Show YouTube'i kanali episoodist:
 
 ```text
 Today we are going to learn about Azure Machine Learning.
 ```
 
-Anname selle teksti OpenAI manustuste API-le ja see tagastab 1536 numbrist koosneva manustuse ehk vektori. Iga vektoriosa esindab teistsugust aspekti tekstist. Lühiduse mõttes on siin toodud vektori esimesed 10 numbrit.
+Edastaksime teksti OpenAI Embedding API-le ja see tagastaks järgmise manuse, mis koosneb 1536 numbrist ehk vektorist. Iga vektori number esindab teksti erinevat aspekti. Lühiduse huvides on siin vektori esimesed 10 numbrit.
 
 ```python
 [-0.006655829958617687, 0.0026128944009542465, 0.008792596869170666, -0.02446001023054123, -0.008540431968867779, 0.022071078419685364, -0.010703742504119873, 0.003311325330287218, -0.011632772162556648, -0.02187200076878071, ...]
 ```
 
-## Kuidas manustuste indeks luuakse?
+## Kuidas luuakse manuse indeks?
 
-Selle õppetüki manustuste indeks loodi Python-skriptide abil. Leia skriptid koos juhistega [README](./scripts/README.md?WT.mc_id=academic-105485-koreyst) dokumendist selles õppetüki kaustas. Sul ei ole vaja neid skripte käivitada, sest manustuste indeks on sulle ette valmistatud.
+Selle õppetüki manuse indeks loodi mitme Python skripti abil. Leiate skriptid koos juhistega selle õppetüki 'scripts' kaustast faili [README](./scripts/README.md?WT.mc_id=academic-105485-koreyst). Neid skripte ei ole vaja käivitada, et õppetüki lõpetada, kuna manuse indeks on teile juba ette valmistatud.
 
-Skriptid teostavad järgmisi toiminguid:
+Skriptid teostavad järgmisi tegevusi:
 
-1. Tõmbab alla iga YouTube'i video transkriptsiooni [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) esitusloendist.
-2. Kasutades [OpenAI funktsioone](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/function-calling?WT.mc_id=academic-105485-koreyst), püütakse YouTube'i videote transkriptsiooni esimesest 3 minutist välja lugeda esineja nimi. Iga video esineja nimi salvestatakse manustuste indeksisse nimega `embedding_index_3m.json`.
-3. Seejärel jagatakse transkriptsiooni tekst **3-minutilisteks tekstilõikudeks**. Lõik sisaldab umbes 20 sõna kattuvust järgmise lõiguga, et manustus ei lõigataks pooleli ja et paremini otsingu konteksti pakkuda.
-4. Iga lõik antakse OpenAI Chat API-le, mis kokkuvõtlikult teisendab teksti ~60 sõnaks. Kokkuvõte salvestatakse ka manustuste indeksisse `embedding_index_3m.json`.
-5. Lõpuks antakse lõigu tekst OpenAI manustuste API-le. Manustuste API tagastab vektori 1536 numbriga, mis esindavad lõigu semantilist tähendust. Lõik koos OpenAI manustusvektoriga salvestatakse manustuste indeksisse `embedding_index_3m.json`.
+1. Iga YouTube'i video transkriptsioon [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) esitusloendist laaditakse alla.
+2. Kasutades [OpenAI funktsioone](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/function-calling?WT.mc_id=academic-105485-koreyst), püüab skript esimese 3 minuti jooksul transkriptsioonist esineja nime eraldada. Iga video esineja nimi salvestatakse manuse indeksisse nimega `embedding_index_3m.json`.
+3. Seejärel jagatakse transkriptsiooni tekst **3-minutilisteks tekstilõikudeks**. Lõigu lõpus on umbes 20 sõna kattuv osa järgmise lõiguga, et tagada lõigu manuse terviklikkus ja pakkuda paremat otsingukonteksti.
+4. Iga tekstilõik saadetakse seejärel OpenAI Chat API-le, et kokku võtta tekst umbes 60 sõnaga. Kokkuvõte salvestatakse samuti manuse indeksisse `embedding_index_3m.json`.
+5. Lõpuks saadetakse lõigu tekst OpenAI Embedding API-le. Embedding API tagastab 1536 numbrist koosneva vektori, mis esindab lõigu semantilist tähendust. Lõik koos OpenAI manuse vektoriga salvestatakse manuse indeksisse `embedding_index_3m.json`.
 
-### Vektorandmebaasid
+### Vektori andmebaasid
 
-Lihtsuse mõttes hoitakse selles õppetükis manustuste indeksit JSON-failis nimega `embedding_index_3m.json` ning laaditakse Pandas DataFrame'i. Kuid tootmiskeskkonnas hoitakse indeksit vektorandmebaasis, näiteks [Azure Cognitive Search](https://learn.microsoft.com/training/modules/improve-search-results-vector-search?WT.mc_id=academic-105485-koreyst), [Redis](https://cookbook.openai.com/examples/vector_databases/redis/readme?WT.mc_id=academic-105485-koreyst), [Pinecone](https://cookbook.openai.com/examples/vector_databases/pinecone/readme?WT.mc_id=academic-105485-koreyst), [Weaviate](https://cookbook.openai.com/examples/vector_databases/weaviate/readme?WT.mc_id=academic-105485-koreyst) ja teised.
+Õppetunni lihtsustamiseks salvestatakse sissekastide indeks faili nimega `embedding_index_3m.json` ja laaditakse Pandas DataFrame'i. Kuid tootmiskeskkonnas salvestatakse sissekastide indeks vektorandmebaasi, näiteks [Azure Cognitive Search](https://learn.microsoft.com/training/modules/improve-search-results-vector-search?WT.mc_id=academic-105485-koreyst), [Redis](https://cookbook.openai.com/examples/vector_databases/redis/readme?WT.mc_id=academic-105485-koreyst), [Pinecone](https://cookbook.openai.com/examples/vector_databases/pinecone/readme?WT.mc_id=academic-105485-koreyst), [Weaviate](https://cookbook.openai.com/examples/vector_databases/weaviate/readme?WT.mc_id=academic-105485-koreyst), et nimetada vaid mõnda.
 
-## Kosinussarnasusest mõistmine
+## Kosinuse sarnasuse mõistmine
 
-Oleme õppinud teksti manustusi, järgmine samm on õppida, kuidas neid manustusi kasutada andmete otsimiseks ja konkreetsemalt leida päringule kõige sarnasemad manustused kosinussarnasuse abil.
+Oleme õppinud tekstisisendite kohta, järgmine samm on õppida, kuidas kasutada tekstisisendeid andmete otsimiseks ja eriti leida antud päringule kõige sarnasemad sisendid kosinuse sarnasuse abil.
 
-### Mis on kosinussarnasus?
+### Mis on kosinuse sarnasus?
 
-Kosinussarnasus on kahe vektori vahelise sarnasuse mõõt, seda nimetatakse ka `lähedase naabri otsinguks`. Kosinussarnasuse otsingu tegemiseks pead päringu teksti vektoriseerima OpenAI manustuste API abil. Seejärel arvutad kosinussarnasuse päringu vektori ja iga vektori vahel manustuste indeksis. Pea meeles, et indeks sisaldab vektoreid iga YouTube'i teksti lõigu kohta. Lõpuks sorteerid tulemused kosinussarnasuse järgi ning tekstilõigud, mille kosinussarnasus on kõrgeim, on päringule kõige sarnasemad.
+Kosinuse sarnasus on kahe vektori sarnasuse mõõt, seda nimetatakse ka `nearest neighbor search`. Kosinuse sarnasuse otsingu tegemiseks peate kasutama OpenAI Embedding API-d _päringu_ teksti _vektoriseerimiseks_. Seejärel arvutage päringu vektori ja iga vektori vahel Embedding Indeksis _kosinuse sarnasus_. Pidage meeles, et Embedding Indeksis on vektor iga YouTube'i transkriptsiooni tekstitüki jaoks. Lõpuks sorteerige tulemused kosinuse sarnasuse järgi ja tekstiosad, mille kosinuse sarnasus on kõrgeim, on päringuga kõige sarnasemad.
 
-Matemaatiliselt mõõdab kosinussarnasus kahe vektori vahelist nurka mitmemõõtmelises ruumis. See mõõde on kasulik, sest kui kaks dokumenti on euclidese kauguse poolest kaugel, näiteks erineva suuruse tõttu, võivad neil siiski olla väiksem nurk ja seetõttu suurem kosinussarnasus. Lisateavet kosinussarnasuse valemite kohta leiad [siit](https://en.wikipedia.org/wiki/Cosine_similarity?WT.mc_id=academic-105485-koreyst).
+Matemaatilisest vaatenurgast mõõdab kosinuse sarnasus kahe mitmemõõtmelisse ruumi projitseeritud vektori vahelist nurka. See mõõde on kasulik, sest kui kaks dokumenti on euclidese kauguse poolest suurte erinevuste tõttu kaugel, võivad neil siiski olla väiksem nurk ja seega suurem kosinuse sarnasus. Lisateavet kosinuse sarnasuse valemite kohta leiate [Cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity?WT.mc_id=academic-105485-koreyst).
 
-## Oma esimese otsingurakenduse loomine
+## Esimese otsingurakenduse loomine
 
-Järgnevalt õpime, kuidas luua otsingurakendus kasutades manustusi. Otsingurakendus võimaldab õpilastel otsida videot, tippides küsimuse. Rakendus tagastab nimekirja videotest, mis küsimusega seotud on. Rakendus annab ka lingi kohtale videos, kus vastus asub.
+Järgmise sammuna õpime, kuidas luua otsingurakendus, kasutades Embeddings-tehnoloogiat. Otsingurakendus võimaldab õpilastel otsida videot, sisestades küsimuse. Otsingurakendus tagastab nimekirja videotest, mis on küsimusega seotud. Otsingurakendus annab ka lingi video kohta, kus küsimuse vastus asub.
 
-See lahendus ehitati ja testiti Windows 11, macOS ja Ubuntu 22.04 platvormidel kasutades Python 3.10 või uuemat versiooni. Python’i saad alla laadida aadressilt [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+See lahendus ehitati ja testiti Windows 11, macOS ja Ubuntu 22.04 platvormidel, kasutades Python 3.10 või uuemat versiooni. Python’i saab alla laadida aadressilt [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
 
-## Ülesanne - otsingurakenduse ehitamine õpilastele
+## Ülesanne – otsingurakenduse loomine õpilastele
 
-Tutvustasime oma ettevõtet selle õppetunni alguses. Nüüd on aeg lubada õpilastel ehitada otsingurakendus oma ülesannete jaoks.
+Tutvustasime oma idufirmat selle õppetunni alguses. Nüüd on aeg lubada õpilastel ehitada otsingurakendus oma ülesannete jaoks.
 
-Selles ülesandes loote Azure OpenAI teenused, mida kasutatakse otsingurakenduse ehitamisel. Lood need Azure OpenAI teenused. Ülesande täitmiseks on vaja Azure tellimust.
+Selles ülesandes loote Azure OpenAI teenused, mida kasutatakse otsingu rakenduse loomiseks. Loote järgmised Azure OpenAI teenused. Selle ülesande täitmiseks on vaja Azure tellimust.
 
-### Käivita Azure Cloud Shell
+### Käivitage Azure Cloud Shell
 
-1. Logi sisse [Azure portaali](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst).
-2. Vali nurgas ülemises paremas nurgas Cloud Shell ikoon.
-3. Vali keskkonna tüübiks **Bash**.
+1. Logige sisse [Azure portaali](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst).
+2. Valige Azure portaali paremas ülanurgas ikoon Cloud Shell.
+3. Valige keskkonnatüübiks **Bash**.
 
-#### Loo ressursirühm
+#### Looge ressursirühm
 
-> Nendes juhistes kasutame ressursirühma nimega „semantic-video-search“ East USA piirkonnas.
-> Võid ressursirühma nime muuta, kuid kui muudad ressursside asukohta,
-> kontrolli [mudeli saadavuse tabelit](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> Nende juhiste jaoks kasutame ressursirühma nimega "semantic-video-search" piirkonnas East US.
+> Ressursirühma nime saate muuta, kuid kui muudate ressursside asukohta,
+> vaadake [mudelite kättesaadavuse tabelit](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```shell
 az group create --name semantic-video-search --location eastus
 ```
 
-#### Loo Azure OpenAI teenuse ressurss
+#### Looge Azure OpenAI Service ressurss
 
-Azure Cloud Shellis käivita järgmine käsk, et luua Azure OpenAI teenuse ressurss.
+Azure Cloud Shellist käivitage järgmine käsklus, et luua Azure OpenAI Servicei ressurss.
 
 ```shell
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-#### Saa teenuse aadress ja võtmed rakenduse kasutamiseks
+#### Hankige selle rakenduse kasutamiseks lõpp-punkt ja võtmed
 
-Azure Cloud Shellis käivita järgmised käsud, et saada Azure OpenAI teenuse ressursi aadress ja võtmed.
+Azure Cloud Shellist käivitage järgmised käsud, et saada Azure OpenAI Servicei ressursi lõpp-punkt ja võtmed.
 
 ```shell
 az cognitiveservices account show --name semantic-video-openai \
@@ -133,34 +133,34 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-#### Hoiusta OpenAI manustusmudelit
+#### Käivitage OpenAI Embedding mudel
 
-Azure Cloud Shellis käivita järgmine käsk, et juurutada OpenAI manustusmudel.
+Azure Cloud Shellist käivitage järgmine käsklus, et käivitada OpenAI Embedding mudel.
 
 ```shell
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --sku-capacity 100 --sku-name "Standard"
 ```
 
 ## Lahendus
 
-Ava [lahendusnotebook](./python/aoai-solution.ipynb?WT.mc_id=academic-105485-koreyst) GitHub Codespaces’is ja järgi juhiseid Jupyter Notebookis.
+Avage GitHub Codespacesis [lahenduse märkmik](./python/aoai-solution.ipynb?WT.mc_id=academic-105485-koreyst) ja järgige juhiseid Jupyter märkmikus.
 
-Kui käivitad notebooki, küsitakse päringut. Sisendkast näeb välja nii:
+Kui käivitate märkmiku, küsitakse teilt päringut. Sisestusväli näeb välja selline:
 
-![Sisendkast, kuhu kasutaja võib päringu sisestada](../../../translated_images/et/notebook-search.1e320b9c7fcbb0bc.webp)
+![Kasutaja päringu sisestamise väli](../../../translated_images/et/notebook-search.1e320b9c7fcbb0bc.webp?WT.mc_id=academic-105485-koreyst)
 
-## Suurepärane töö! Jätka õppimist
+## Suurepärane töö! Jätkake õppimist
 
-Pärast selle õppetüki lõpetamist vaata meie [Generative AI õppimiskogu](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et jätkata generatiivse AI teadmiste täiustamist!
+Pärast selle õppetüki lõpetamist vaadake meie [Generatiivse tehisintellekti õppimise kollektsiooni](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et oma generatiivse AI teadmisi edasi arendada!
 
-Suleb Lesson 9, kus vaatame, kuidas [ehitada pildigeneratsiooni rakendusi](../09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Minge 9. õppetükki, kus vaatleme, kuidas [ehitada pildigeneratsiooni rakendusi](../09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

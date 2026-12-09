@@ -1,42 +1,46 @@
-# Építés Mistral modellekkel 
+# Fejlesztés Mistral modellekkel 
 
 ## Bevezetés 
 
-Ez a lecke a következőket fogja lefedni: 
-- A különböző Mistral modellek felfedezése 
-- Minden modell használati esetének és szcenáriójának megértése 
-- Kódminták bemutatása, amelyek a modellek egyedi jellemzőit mutatják be. 
+Ebben a leckében a következőket vesszük át: 
+- A különböző Mistral modellek megismerése 
+- Az egyes modellek felhasználási eseteinek és forgatókönyveinek megértése 
+- Az egyes modellek egyedi jellemzőit bemutató kódminták megismerése. 
 
 ## A Mistral modellek 
 
-Ebben a leckében 3 különböző Mistral modellt fogunk megvizsgálni: 
+Ebben a leckében 3 különböző Mistral modellt mutatunk be: 
 **Mistral Large**, **Mistral Small** és **Mistral Nemo**. 
 
-Mindegyik modell ingyenesen elérhető a [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) oldalán. Ebben a jegyzetfüzetben ezen modelleket használjuk a kód futtatásához.
+A Mistral Large és a Mistral Small a [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) kínálatában érhető el, a használatukért pedig utólag, az Azure-előfizetésed terhére kell fizetni. A Mistral NeMo már nem érhető el a Foundryban, ezért ebben a leckében csak a tokenizálóját használjuk, amely helyben fut, API-hívás nélkül.
 
-> **Megjegyzés:** A GitHub Models 2026 júliusának végén megszűnik. További részletek a [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) használatáról AI modellek prototípus készítéséhez. 
+> **Note:** A GitHub Modelst 2026. július végén megszüntették, ezért ez a lecke a Microsoft Foundry Modelst használja. További részleteket a [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) használatáról és az AI-modellekkel való prototípus-készítésről itt találsz. 
 
 
-## Mistral Large 2 (2407)
-A Mistral Large 2 jelenleg a Mistral zászlóshajó modellje, vállalati használatra tervezve. 
+## Mistral Large 3
+A Mistral Large 3 jelenleg a Mistral zászlóshajómodellje, amelyet vállalati használatra terveztek. A Microsoft Foundryban a `Mistral-Large-3` modellazonosítóval érhető el.
 
-A modell az eredeti Mistral Large továbbfejlesztése a következőkkel: 
-- Nagyobb Kontextusablak - 128k vs 32k 
-- Jobb teljesítmény matematikai és kódolási feladatokban - átlagosan 76,9% pontosság vs 60,4% 
-- Fokozott többnyelvű teljesítmény - a támogatott nyelvek: angol, francia, német, spanyol, olasz, portugál, holland, orosz, kínai, japán, koreai, arab és hindi.
+> **Note:** A lecke korábbi verziói a Mistral Large 2-t (`Mistral-large-2407`) használták. Ezt a modellt és utódját, a `Mistral-large-2411` modellt is kivezették a Microsoft Foundryból, ezért a minták most a Mistral Large 3-at használják.
 
-Ezekkel a jellemzőkkel a Mistral Large kiváló a következőkre: 
-- *Retrieval Augmented Generation (RAG)* - a nagyobb kontextusablak miatt
-- *Funkcióhívás* - ez a modell natív funkcióhívási képességgel rendelkezik, amely lehetővé teszi külső eszközök és API-k integrálását. Ezek a hívások párhuzamosan vagy egymás után, szekvenciálisan is végrehajthatók. 
-- *Kódgenerálás* - a modell kiemelkedik Python, Java, TypeScript és C++ generálásban. 
+A korábbi Mistral Large verziókhoz képest a modell a következőket kínálja:
+-  Nagyobb kontextusablak – akár 256 ezer token
+-  Nyílt súlyok az Apache 2.0 licenc alatt, ritka szakértőkeverék- (MoE-) architektúrával
+-  Erős többnyelvű teljesítmény – a támogatott nyelvek közé tartozik az angol, a francia, a német, a spanyol, az olasz, a portugál, a holland, az orosz, a kínai, a japán, a koreai, az arab és a hindi.
 
-### RAG példa Mistral Large 2-vel 
+Ezekkel a funkciókkal a Mistral Large kiválóan alkalmas a következőkre: 
+- *Visszakereséssel kiegészített generálás (RAG)* – a nagyobb kontextusablaknak köszönhetően
+- *Függvényhívás* – ez a modell natív függvényhívási képességgel rendelkezik, amely lehetővé teszi a külső eszközökkel és API-kkal való integrációt. Ezek a hívások párhuzamosan vagy egymás után, sorrendben is végrehajthatók. 
+- *Kódgenerálás* – ez a modell kiválóan teljesít Python-, Java-, TypeScript- és C++-kód generálásában. 
 
-Ebben a példában Mistral Large 2-t használunk egy RAG mintázat futtatásához egy szöveges dokumentumon. A kérdés koreai nyelven van, és az író főiskola előtti tevékenységeiről érdeklődik. 
+### RAG-példa a Mistral Large 3 használatával 
 
-A Cohere Embeddings Modelt használja a szöveges dokumentum és a kérdés beágyazásainak létrehozására. Ehhez a mintához a faiss Python csomagot használja vektor tárolóként. 
+Ebben a példában a Mistral Large 3 segítségével alkalmazunk RAG-mintát egy szöveges dokumentumon. A kérdés koreaiul van megfogalmazva, és a szerző főiskola előtti tevékenységeiről kérdez. 
 
-A Mistral modellnek küldött üzenet tartalmazza a kérdéseket és a kérdéshez hasonló visszanyert darabokat. A modell természetes nyelvű választ ad. 
+A Cohere Embed v4 modellt (`embed-v-4-0`) használja a szöveges dokumentum és a kérdés beágyazásainak létrehozásához. Ez a minta a faiss Python-csomagot használja vektortárolóként. 
+
+A minták a Microsoft Foundry Models szolgáltatást a `openai` Python-csomaggal (`pip install openai`) hívják meg, a Foundry-erőforrás OpenAI-kompatibilis `/openai/v1/` végpontján keresztül. 
+
+A Mistral modellnek küldött prompt egyaránt tartalmazza a kérdéseket és a kérdéshez hasonló, visszakeresett szövegrészeket. A modell ezután természetes nyelvű választ ad. 
 
 ```python 
 pip install faiss-cpu
@@ -48,36 +52,38 @@ import numpy as np
 import faiss
 import os
 
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-from azure.ai.inference import EmbeddingsClient
+from openai import OpenAI
 
-# Szerezze be ezeket a Microsoft Foundry projektje "Áttekintés" oldaláról
+# Get these from your Microsoft Foundry project's "Overview" page
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Mistral-large"
+model_name = "Mistral-Large-3"
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The openai SDK uses the Foundry resource's OpenAI-compatible /openai/v1/ route.
+# This works whether your endpoint is the resource URL, ends in /models, or is a project endpoint.
+# e.g. https://<resource>.services.ai.azure.com/models -> https://<resource>.services.ai.azure.com/openai/v1/
+from urllib.parse import urlsplit
+
+parsed_endpoint = urlsplit(endpoint)
+resource_url = f"{parsed_endpoint.scheme}://{parsed_endpoint.netloc}"
+base_url = f"{resource_url}/openai/v1/"
+
+client = OpenAI(
+    base_url=base_url,
+    api_key=token,
 )
 
-response = requests.get('https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt')
+response = requests.get('https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt')
 text = response.text
 
 chunk_size = 2048
 chunks = [text[i:i + chunk_size] for i in range(0, len(text), chunk_size)]
 len(chunks)
 
-embed_model_name = "cohere-embed-v3-multilingual" 
+embed_model_name = "embed-v-4-0" # Cohere Embed v4
 
-embed_client = EmbeddingsClient(
-        endpoint=endpoint,
-        credential=AzureKeyCredential(token)
-)
-
-embed_response = embed_client.embed(
+# The same client is used to create embeddings
+embed_response = client.embeddings.create(
     input=chunks,
     model=embed_model_name
 )
@@ -97,7 +103,7 @@ index.add(text_embeddings)
 
 question = "저자가 대학에 오기 전에 주로 했던 두 가지 일은 무엇이었나요?"
 
-question_embedding = embed_client.embed(
+question_embedding = client.embeddings.create(
     input=[question],
     model=embed_model_name
 )
@@ -105,7 +111,7 @@ question_embedding = embed_client.embed(
 question_embeddings = np.array(question_embedding.data[0].embedding)
 
 
-D, I = index.search(question_embeddings.reshape(1, -1), k=2) # távolság, index
+D, I = index.search(question_embeddings.reshape(1, -1), k=2) # distance, index
 retrieved_chunks = [chunks[i] for i in I.tolist()[0]]
 
 prompt = f"""
@@ -119,10 +125,10 @@ Answer:
 """
 
 
-chat_response = client.complete(
+chat_response = client.chat.completions.create(
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content=prompt),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": prompt},
     ],
     temperature=1.0,
     top_p=1.0,
@@ -134,39 +140,50 @@ print(chat_response.choices[0].message.content)
 ```
 
 ## Mistral Small 
-A Mistral Small egy másik modell a Mistral családból, a prémium/vállalati kategóriában. Ahogy a neve is jelzi, ez egy kis méretű nyelvi modell (SLM). A Mistral Small használatának előnyei: 
-- Költségmegtakarítás a Mistral nagyobb LLM-jeihez, mint a Mistral Large és NeMo képest - 80%-os árcsökkenés
-- Alacsony késleltetés - gyorsabb válaszidő a Mistral LLM-jeihez képest
-- Rugalmasság - különböző környezetekben is telepíthető, kevesebb korlátozással a szükséges erőforrásokra vonatkozóan. 
+A Mistral Small a Mistral modellek családjának egy másik modellje, amely a prémium/vállalati kategóriába tartozik. Ahogy a neve is sugallja, ez a modell egy kis nyelvi modell (SLM). A Mistral Small használatának előnyei a következők: 
+- Költségmegtakarítás a Mistral Large-hoz és a NeMo-hoz hasonló Mistral LLM-ekhez képest – 80%-os árcsökkenés
+- Alacsony késleltetés – gyorsabb válaszadás a Mistral LLM-jeihez képest
+- Rugalmas – kevesebb erőforrás-korlátozás mellett, különböző környezetekben telepíthető. 
 
 
-A Mistral Small ideális: 
-- Szövegalapú feladatokra, például összefoglalásra, érzelem elemzésre és fordításra. 
-- Olyan alkalmazásokhoz, ahol gyakori lekérések vannak a költséghatékonyság miatt 
-- Alacsony késleltetésű kód feladatokra, mint kód átvizsgálás és javaslatok 
+A Mistral Small kiválóan alkalmas a következőkre: 
+- Szöveges feladatok, például összefoglalás, hangulatelemzés és fordítás. 
+- Olyan alkalmazások, amelyekben gyakran érkeznek kérések, köszönhetően a költséghatékonyságának 
+- Alacsony késleltetést igénylő kódolási feladatok, például kódellenőrzés és kódjavaslatok 
 
-## Mistral Small és Mistral Large összehasonlítása 
+> **Note:** Az eredeti `Mistral-small` modellt kivezették a Microsoft Foundryból. A minták a `mistral-small-2503` modellt (Mistral Small 3.1) használják. A modelleket idővel kivezetik, ezért ellenőrizd a [Foundry modellkivezetési ütemtervét](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst), és használd a Foundry-katalógusodban elérhető legújabb Mistral Small modellt, ha ezt már kivezették.
 
-A késleltetésbeli különbségek megmutatásához a Mistral Small és Large között, futtassa az alábbi cellákat. 
+## A Mistral Small és a Mistral Large összehasonlítása 
 
-3-5 másodperces különbséget kell tapasztalnia a válaszidők között. Figyelje meg a válaszok hosszát és stílusát ugyanazon prompt esetén is.  
+A Mistral Small és a Large késleltetése közötti különbségek bemutatásához futtasd az alábbi cellákat. 
+
+A válaszidők között 3–5 másodperces különbséget kell tapasztalnod. Figyeld meg a válaszok hosszát és stílusát is ugyanarra a promptra.  
 
 ```python 
 
 import os 
+from urllib.parse import urlsplit
+from openai import OpenAI
+
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Mistral-small"
+model_name = "mistral-small-2503"
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# Point the openai SDK at the Foundry resource's /openai/v1/ route
+# e.g. https://<resource>.services.ai.azure.com/models -> https://<resource>.services.ai.azure.com/openai/v1/
+parsed_endpoint = urlsplit(endpoint)
+resource_url = f"{parsed_endpoint.scheme}://{parsed_endpoint.netloc}"
+base_url = f"{resource_url}/openai/v1/"
+
+client = OpenAI(
+    base_url=base_url,
+    api_key=token,
 )
 
-response = client.complete(
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(content="You are a helpful coding assistant."),
-        UserMessage(content="Can you write a Python function to the fizz buzz test?"),
+        {"role": "system", "content": "You are a helpful coding assistant."},
+        {"role": "user", "content": "Can you write a Python function to the fizz buzz test?"},
     ],
     temperature=1.0,
     top_p=1.0,
@@ -181,23 +198,28 @@ print(response.choices[0].message.content)
 ```python 
 
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from urllib.parse import urlsplit
+from openai import OpenAI
 
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Mistral-large"
+model_name = "Mistral-Large-3"
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# Point the openai SDK at the Foundry resource's /openai/v1/ route
+# e.g. https://<resource>.services.ai.azure.com/models -> https://<resource>.services.ai.azure.com/openai/v1/
+parsed_endpoint = urlsplit(endpoint)
+resource_url = f"{parsed_endpoint.scheme}://{parsed_endpoint.netloc}"
+base_url = f"{resource_url}/openai/v1/"
+
+client = OpenAI(
+    base_url=base_url,
+    api_key=token,
 )
 
-response = client.complete(
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(content="You are a helpful coding assistant."),
-        UserMessage(content="Can you write a Python function to the fizz buzz test?"),
+        {"role": "system", "content": "You are a helpful coding assistant."},
+        {"role": "user", "content": "Can you write a Python function to the fizz buzz test?"},
     ],
     temperature=1.0,
     top_p=1.0,
@@ -211,31 +233,33 @@ print(response.choices[0].message.content)
 
 ## Mistral NeMo
 
-A másik két modellhez képest, melyeket ebben a leckében tárgyalunk, a Mistral NeMo az egyetlen ingyenes modell Apache2 licenccel. 
+A Mistral NeMo egy Apache 2.0 licenc alatt kiadott nyílt modell. 
 
-Ez az korábbi nyílt forráskódú Mistral 7B modell továbbfejlesztett változata. 
+A Mistral korábbi nyílt forráskódú LLM-jének, a Mistral 7B-nek a továbbfejlesztett változataként tartják számon. 
 
 A NeMo modell további jellemzői: 
 
-- *Hatékonyabb tokenizáció:* Ez a modell a Tekken tokenizert használja az általánosabban használt tiktoken helyett. Ez jobb teljesítményt biztosít több nyelven és kód esetén. 
+- *Hatékonyabb tokenizálás:* Ez a modell a gyakrabban használt tiktoken helyett a Tekken tokenizálót használja. Ez jobb teljesítményt tesz lehetővé több nyelv és kód esetében. 
 
-- *Finomhangolás:* Az alapmodell finomhangolásra elérhető. Ez nagyobb rugalmasságot biztosít azokhoz az esetekhez, amikor finomhangolás szükséges lehet. 
+- *Finomhangolás:* Az alapmodell finomhangolásra is elérhető. Ez nagyobb rugalmasságot biztosít azokhoz a felhasználási esetekhez, amelyekben finomhangolásra lehet szükség. 
 
-- *Natív funkcióhívás* - A Mistral Large-hoz hasonlóan ez a modell is funkcióhívásra lett kiképezve. Ez egyedülállóvá teszi, mint az egyik első nyílt forráskódú modellt, amely ezt tudja. 
+- *Natív függvényhívás* – a Mistral Large-hoz hasonlóan ezt a modellt is függvényhívásra tanították. Ez különlegessé teszi, hiszen az első nyílt forráskódú modellek egyike, amely erre képes. 
 
 
 ### Tokenizálók összehasonlítása 
 
-Ebben a példában megnézzük, hogyan kezeli a tokenizációt a Mistral NeMo a Mistral Large-hoz képest. 
+Ebben a példában azt vizsgáljuk meg, hogyan kezeli a Mistral NeMo a tokenizálást a Mistral Large-hoz képest. 
 
-Mindkét minta ugyanazt a promptot használja, de látható, hogy NeMo kevesebb tokent ad vissza, mint a Mistral Large. 
+Mindkét minta ugyanazt a promptot használja. A Mistral NeMo bevezette a Tekken tokenizálót, amely kevesebb tokent igényel, mint a korábbi Mistral Large verziókban használt régebbi SentencePiece tokenizáló. A Mistral Large 3 már szintén a Tekken tokenizálót használja, ezért mindkét mintának ugyanannyi tokent kell visszaadnia. 
+
+> **Note:** A Mistral NeMo már nem érhető el a Microsoft Foundry modellkatalógusában. Az alábbi tokenizálóminták helyben futnak a `mistral-common` csomaggal, amely letölti az egyes modellek tokenizálófájlját a Hugging Face-ről, így nincs szükség modelltelepítésre vagy API-kulcsra.
 
 ```bash
-pip install mistral-common
+pip install "mistral-common[hf-hub]"
 ```
 
 ```python 
-# Szükséges csomagok importálása:
+# Import needed packages:
 from mistral_common.protocol.instruct.messages import (
     UserMessage,
 )
@@ -246,13 +270,13 @@ from mistral_common.protocol.instruct.tool_calls import (
 )
 from mistral_common.tokens.tokenizers.mistral import MistralTokenizer
 
-# Mistral tokenizáló betöltése
+# Load the Mistral tokenizer from Hugging Face
 
-model_name = "open-mistral-nemo"
+model_name = "mistralai/Mistral-Nemo-Instruct-2407"
 
-tokenizer = MistralTokenizer.from_model(model_name)
+tokenizer = MistralTokenizer.from_hf_hub(model_name)
 
-# Üzenetek listájának tokenizálása
+# Tokenize a list of messages
 tokenized = tokenizer.encode_chat_completion(
     ChatCompletionRequest(
         tools=[
@@ -286,12 +310,12 @@ tokenized = tokenizer.encode_chat_completion(
 )
 tokens, text = tokenized.tokens, tokenized.text
 
-# A tokenek számolása
+# Count the number of tokens
 print(len(tokens))
 ```
 
 ```python
-# Szükséges csomagok importálása:
+# Import needed packages:
 from mistral_common.protocol.instruct.messages import (
     UserMessage,
 )
@@ -302,13 +326,13 @@ from mistral_common.protocol.instruct.tool_calls import (
 )
 from mistral_common.tokens.tokenizers.mistral import MistralTokenizer
 
-# Mistral tokenizáló betöltése
+# Load the Mistral tokenizer from Hugging Face
 
-model_name = "mistral-large-latest"
+model_name = "mistralai/Mistral-Large-3-675B-Instruct-2512"
 
-tokenizer = MistralTokenizer.from_model(model_name)
+tokenizer = MistralTokenizer.from_hf_hub(model_name)
 
-# Üzenetek listájának tokenizálása
+# Tokenize a list of messages
 tokenized = tokenizer.encode_chat_completion(
     ChatCompletionRequest(
         tools=[
@@ -342,13 +366,13 @@ tokenized = tokenizer.encode_chat_completion(
 )
 tokens, text = tokenized.tokens, tokenized.text
 
-# A tokenek számának megszámlálása
+# Count the number of tokens
 print(len(tokens))
 ```
 
 ## A tanulás itt nem ér véget, folytasd az utat
 
-A lecke befejezése után nézd meg a [Generatív AI tanulási gyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), hogy tovább bővítsd generatív AI tudásodat!
+A lecke befejezése után látogass el a [Generatív MI-tanulási gyűjteményünkhöz](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), hogy tovább gyarapítsd a generatív MI-vel kapcsolatos ismereteidet!
 
 ---
 

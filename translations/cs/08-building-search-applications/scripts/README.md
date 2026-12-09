@@ -1,34 +1,34 @@
 # Příprava dat přepisů
 
-Skripty pro přípravu dat přepisů stahují přepisy videí z YouTube a připravují je k použití se vzorkem Semantic Search s OpenAI Embeddings a Functions.
+Skripty pro přípravu dat přepisů stahují přepisy videí z YouTube a připravují je k použití ve vzorové aplikaci Sémantické vyhledávání s OpenAI Embeddings a Functions.
 
-Skripty pro přípravu dat přepisů byly testovány na nejnovějších verzích Windows 11, macOS Ventura a Ubuntu 22.04 (a novějších).
+Skripty pro přípravu dat přepisů byly testovány v nejnovějších vydáních Windows 11, macOS Ventura a Ubuntu 22.04 (a novějších).
 
-## Vytvoření požadovaných zdrojů služby Azure OpenAI
+## Vytvoření požadovaných prostředků Azure OpenAI Service
 
 > [!IMPORTANT]
-> Doporučujeme aktualizovat Azure CLI na nejnovější verzi pro zajištění kompatibility s OpenAI
-> Viz [Dokumentace](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Doporučujeme aktualizovat Azure CLI na nejnovější verzi, abyste zajistili kompatibilitu s OpenAI
+> Viz [dokumentace](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Vytvořte skupinu zdrojů
+1. Vytvořte skupinu prostředků
 
 > [!NOTE]
-> Pro tyto instrukce používáme skupinu zdrojů s názvem "semantic-video-search" ve východních USA.
-> Název skupiny zdrojů můžete změnit, ale pokud změníte umístění zdrojů,
+> V tomto návodu používáme skupinu prostředků s názvem „semantic-video-search“ ve východních USA.
+> Název skupiny prostředků můžete změnit, ale při změně umístění prostředků
 > zkontrolujte [tabulku dostupnosti modelů](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Vytvořte zdroj služby Azure OpenAI.
+1. Vytvořte prostředek Azure OpenAI Service.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Získejte koncový bod a klíče k použití v této aplikaci
+1. Získejte koncový bod a klíče pro použití v této aplikaci
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -37,17 +37,17 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. Nasazujte následující modely:
-   - `text-embedding-ada-002` verze `2` nebo vyšší, pojmenovaný `text-embedding-ada-002`
-   - `gpt-5-mini` pojmenovaný `gpt-5-mini`
+1. Nasaďte následující modely:
+   - `text-embedding-3-small` verze `1` s názvem `text-embedding-3-small`
+   - `gpt-5-mini` s názvem `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -62,16 +62,16 @@ az cognitiveservices account deployment create \
 
 ## Požadovaný software
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) nebo vyšší
+- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) nebo novější
 
 ## Proměnné prostředí
 
-Pro spuštění skriptů pro přípravu dat přepisů z YouTube jsou vyžadovány následující proměnné prostředí.
+Ke spuštění skriptů pro přípravu dat přepisů YouTube jsou potřeba následující proměnné prostředí.
 
-### Na Windows
+### V systému Windows
 
-Doporučujeme přidat proměnné do uživatelských proměnných prostředí.
-`Windows Start` > `Upravit systémové proměnné prostředí` > `Proměnné prostředí` > `Uživatelské proměnné` pro [USER] > `Nová`.
+Doporučujeme přidat proměnné do proměnných prostředí `user`.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` pro [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
@@ -80,18 +80,18 @@ AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment 
 GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
 ```
 
-<!-- Proměnné prostředí můžete přidat do svého PowerShell profilu.
+<!-- You can add the environment variables to your PowerShell profile.
 
 ```powershell
-$env:AZURE_OPENAI_API_KEY = "<váš API klíč služby Azure OpenAI>"
-$env:AZURE_OPENAI_ENDPOINT = "<váš koncový bod služby Azure OpenAI>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<název nasazení modelu služby Azure OpenAI>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<váš API klíč pro Google vývojáře>"
+$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
+$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
+$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
+$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
 ``` -->
 
-### Na Linuxu a macOS
+### V systému Linux a macOS
 
-Doporučujeme přidat následující exporty do svého souboru `~/.bashrc` nebo `~/.zshrc`.
+Doporučujeme přidat následující příkazy export do souboru `~/.bashrc` nebo `~/.zshrc`.
 
 ```bash
 export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
@@ -100,10 +100,10 @@ export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deplo
 export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-## Instalace požadovaných Python knihoven
+## Instalace požadovaných knihoven Pythonu
 
-1. Nainstalujte [git klienta](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst), pokud není již nainstalován.
-1. Z okna `Terminálu` klonujte příklad do požadované složky repozitáře.
+1. Nainstalujte [klienta git](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst), pokud ještě není nainstalován.
+1. V okně `Terminal` naklonujte vzorový projekt do požadované složky úložiště.
 
     ```bash
     git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
@@ -115,29 +115,29 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
    cd semanic-search-openai-embeddings-functions/src/data_prep
    ```
 
-1. Vytvořte virtuální prostředí Python.
+1. Vytvořte virtuální prostředí Pythonu.
 
-    Na Windows:
+    V systému Windows:
 
     ```powershell
     python -m venv .venv
     ```
 
-    Na macOS a Linuxu:
+    V systému macOS a Linux:
 
     ```bash
     python3 -m venv .venv
     ```
 
-1. Aktivujte virtuální prostředí Python.
+1. Aktivujte virtuální prostředí Pythonu.
 
-   Na Windows:
+   V systému Windows:
 
    ```powershell
    .venv\Scripts\activate
    ```
 
-   Na macOS a Linuxu:
+   V systému macOS a Linux:
 
    ```bash
    source .venv/bin/activate
@@ -145,27 +145,27 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 1. Nainstalujte požadované knihovny.
 
-   Na Windows:
+   V systému Windows:
 
    ```powershell
    pip install -r requirements.txt
    ```
 
-   Na macOS a Linuxu:
+   V systému macOS a Linux:
 
    ```bash
    pip3 install -r requirements.txt
    ```
 
-## Spuštění skriptů pro přípravu dat přepisů z YouTube
+## Spuštění skriptů pro přípravu dat přepisů YouTube
 
-### Na Windows
+### V systému Windows
 
 ```powershell
 .\transcripts_prepare.ps1
 ```
 
-### Na macOS a Linuxu
+### V systému macOS a Linux
 
 ```bash
 ./transcripts_prepare.sh

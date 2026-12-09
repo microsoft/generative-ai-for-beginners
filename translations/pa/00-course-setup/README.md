@@ -20,19 +20,21 @@
 
 ![Dialog showing buttons to create a codespace](../../../translated_images/pa/who-will-pay.4c0609b1c7780f44.webp)
 
-#### 2.1 ਇੱਕ ਸੀਕ੍ਰੇਟ ਜੋੜੋ
+#### 2.1 OpenAI ਦੀਆਂ ਉਦਾਹਰਨਾਂ ਲਈ ਇੱਕ ਸੀਕ੍ਰੇਟ ਜੋੜੋ
 
 1. ⚙️ ਗੀਅਰ ਆਈਕਨ -> Command Pallete-> Codespaces : Manage user secret -> ਨਵਾਂ ਸੀਕ੍ਰੇਟ ਜੋੜੋ।
 2. ਨਾਮ OPENAI_API_KEY ਰੱਖੋ, ਆਪਣੀ ਕੀ ਪੇਸਟ ਕਰੋ, ਸੇਵ ਕਰੋ।
 
+[ਪਾਠ 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) ਲਈ, ਇਹ API-ਕੁੰਜੀ ਵਾਲਾ ਪੜਾਅ ਛੱਡ ਦਿਓ। ਇਸਦੇ Python ਅਤੇ .NET ਨਮੂਨੇ Foundry ਪ੍ਰੋਜੈਕਟ ਨਾਲ Microsoft Entra ID ਸਾਈਨ-ਇਨ ਵਰਤਦੇ ਹਨ। ਪਾਠ ਵਿੱਚ ਦਿੱਤੇ ਆਪਣੇ ਨਿਰਭਰਤਾ ਅਤੇ ਵਾਤਾਵਰਣ ਸੈੱਟਅੱਪ ਦੀ ਪਾਲਣਾ ਕਰੋ, ਜਿਸ ਵਿੱਚ Python 3.11+ ਜਾਂ .NET 8 SDK ਜਾਂ ਇਸ ਤੋਂ ਬਾਅਦ ਦਾ ਸੰਸਕਰਣ ਸ਼ਾਮਲ ਹੈ।
+
 ### 3. ਅਗਲਾ ਕੀ ਹੈ?
 
-| ਮੈਂ ਚਾਹੁੰਦਾ ਹਾਂ…   | ਜਾਓ…                                                                   |
+| ਮੈਂ ... ਕਰਨਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ… | ਇੱਥੇ ਜਾਓ…                                                              |
 |---------------------|-------------------------------------------------------------------------|
-| ਪਾਠ 1 ਸ਼ੁਰੂ ਕਰੋ     | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| ਆਫਲਾਈਨ ਕੰਮ ਕਰੋ    | [`setup-local.md`](02-setup-local.md)                                   |
-| LLM ਪ੍ਰੋਵਾਇਡਰ ਸੈਟਅਪ ਕਰੋ | [`providers.md`](03-providers.md)                                        |
-| ਹੋਰ ਸਿੱਖਣ ਵਾਲਿਆਂ ਨਾਲ ਮਿਲੋ | [ਸਾਡੇDiscord ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| ਪਾਠ 1 ਸ਼ੁਰੂ ਕਰੋ      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| ਆਫ਼ਲਾਈਨ ਕੰਮ ਕਰੋ        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| ਇੱਕ LLM ਪ੍ਰਦਾਤਾ ਸੈੱਟ ਅੱਪ ਕਰੋ | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| ਹੋਰ ਸਿੱਖਣ ਵਾਲਿਆਂ ਨੂੰ ਮਿਲੋ | [ਸਾਡੇ Discord ਨਾਲ ਜੁੜੋ](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## ਸਮੱਸਿਆ ਹੱਲ ਕਰਨ ਲਈ
 
@@ -57,33 +59,33 @@
    echo . > .env
    ```
 
-3. **`.env` ਫਾਈਲ ਸੋਧੋ**: ਕਿਸੇ ਟੈਕਸਟ ਐਡੀਟਰ (ਜਿਵੇਂ VS Code, Notepad++ ਜਾਂ ਕੋਈ ਹੋਰ ਐਡੀਟਰ) ਵਿੱਚ `.env` ਫਾਈਲ ਖੋਲ੍ਹੋ। ਹੇਠਾਂ ਦਿੱਤੇ ਲਾਈਨਾਂ ਨੂੰ ਫਾਈਲ ਵਿੱਚ ਜੋੜੋ, ਆਪਣੇ Microsoft Foundry Models ਦੇ endpoint ਅਤੇ ਕੁੰਜੀ ਨਾਲ placeholder ਬਦਲਦੇ ਹੋਏ (ਵੇਖੋ [`providers.md`](03-providers.md) ਕਿ ਇਹ ਕਿਵੇਂ ਪ੍ਰਾਪਤ ਕਰਨਗੇ):
+3. **ਸੰਪਾਦਿਤ ਕਰੋ `.env` ਫ਼ਾਈਲ**: ਖੋਲ੍ਹੋ `.env` ਫ਼ਾਈਲ ਨੂੰ ਟੈਕਸਟ ਐਡੀਟਰ ਵਿੱਚ (ਜਿਵੇਂ ਕਿ VS Code, Notepad++ ਜਾਂ ਕੋਈ ਹੋਰ ਐਡੀਟਰ)। ਫ਼ਾਈਲ ਵਿੱਚ ਹੇਠ ਲਿਖੀਆਂ ਲਾਈਨਾਂ ਸ਼ਾਮਲ ਕਰੋ ਅਤੇ ਪਲੇਸਹੋਲਡਰਾਂ ਦੀ ਥਾਂ ਆਪਣਾ ਅਸਲ Microsoft Foundry Models ਐਂਡਪੁਆਇੰਟ ਅਤੇ ਕੁੰਜੀ ਦਰਜ ਕਰੋ (ਦੇਖੋ [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) ਇਹ ਕਿਵੇਂ ਪ੍ਰਾਪਤ ਕਰਨੇ ਹਨ):
 
-   > **ਨੋਟ:** GitHub Models (ਅਤੇ ਇਸ ਦਾ `GITHUB_TOKEN` ਵੈਰੀਏਬਲ) ਜੁਲਾਈ 2026 ਦੇ ਅਖੀਰ ਵਿੱਚ ਬੰਦ ਹੋ ਰਿਹਾ ਹੈ। ਇਸ ਦੀ ਬਜਾਏ [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ਵਰਤੋਂ।
+   > **ਨੋਟ:** ਵਰਤੋ [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ਹੋਸਟ ਕੀਤੇ ਮਾਡਲਾਂ ਲਈ। [ਪਾਠ 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) ਵਿੱਚ ਮਾਡਲ API ਕੁੰਜੀਆਂ ਦੀ ਬਜਾਏ Microsoft Entra ID ਵਰਤੀ ਜਾਂਦੀ ਹੈ; ਇਸ ਪਾਠ ਲਈ ਦਿੱਤੇ ਸੈੱਟਅੱਪ ਦੀ ਪਾਲਣਾ ਕਰੋ।
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **ਫਾਈਲ ਸੇਵ ਕਰੋ**: ਤਬਦੀਲੀਆਂ ਸੇਵ ਕਰੋ ਅਤੇ ਟੈਕਸਟ ਐਡੀਟਰ ਬੰਦ ਕਰੋ।
+4. **ਫ਼ਾਈਲ ਸੰਭਾਲੋ**: ਤਬਦੀਲੀਆਂ ਸੰਭਾਲੋ ਅਤੇ ਟੈਕਸਟ ਐਡੀਟਰ ਬੰਦ ਕਰੋ।
 
-5. **`python-dotenv` ਇੰਸਟਾਲ ਕਰੋ**: ਜੇ ਤੁਸੀਂ ਪਹਿਲਾਂ ਇੰਸਟਾਲ ਨਹੀਂ ਕੀਤਾ, ਤਾਂ `.env` ਫਾਈਲ ਤੋਂ ਵਾਤਵਰਣ ਭਰ ਦੇ ਵੇਰੀਏਬਲਾਂ ਨੂੰ ਆਪਣੇ Python ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਲੋਡ ਕਰਨ ਲਈ `python-dotenv` ਪੈਕੇਜ ਇੰਸਟਾਲ ਕਰੋ। ਤੁਸੀਂ ਇਸਨੂੰ `pip` ਨਾਲ ਇੰਸਟਾਲ ਕਰ ਸਕਦੇ ਹੋ:
+5. **ਇੰਸਟਾਲ ਕਰੋ `python-dotenv`**: ਜੇਕਰ ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਇਹ ਨਹੀਂ ਕੀਤਾ, ਤਾਂ ਤੁਹਾਨੂੰ `python-dotenv` ਪੈਕੇਜ ਨੂੰ ਇਨਵਾਇਰਨਮੈਂਟ ਵੇਰੀਏਬਲਾਂ ਨੂੰ `.env` ਫ਼ਾਈਲ ਤੋਂ ਆਪਣੀ Python ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਲੋਡ ਕਰਨ ਲਈ ਇੰਸਟਾਲ ਕਰਨਾ ਪਵੇਗਾ। ਤੁਸੀਂ ਇਸਨੂੰ ਇਸ ਕਮਾਂਡ ਨਾਲ ਇੰਸਟਾਲ ਕਰ ਸਕਦੇ ਹੋ `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **ਆਪਣੇ Python ਸਕ੍ਰਿਪਟ ਵਿੱਚ ਵਾਤਵਰਣ ਭਰ ਦੇ ਵੇਰੀਏਬਲ ਲੋਡ ਕਰੋ**: ਆਪਣੇ Python ਸਕ੍ਰਿਪਟ ਵਿੱਚ `.env` ਫਾਈਲ ਵੱਲੋਂ ਵਾਤਵਰਣ ਭਰ ਦੇ ਵੇਰੀਏਬਲ ਲੋਡ ਕਰਨ ਲਈ `python-dotenv` ਪੈਕੇਜ ਦੀ ਵਰਤੋਂ ਕਰੋ:
+6. **ਆਪਣੀ Python ਸਕ੍ਰਿਪਟ ਵਿੱਚ ਇਨਵਾਇਰਨਮੈਂਟ ਵੇਰੀਏਬਲ ਲੋਡ ਕਰੋ**: ਆਪਣੀ Python ਸਕ੍ਰਿਪਟ ਵਿੱਚ, `python-dotenv` ਪੈਕੇਜ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਇਨਵਾਇਰਨਮੈਂਟ ਵੇਰੀਏਬਲਾਂ ਨੂੰ `.env` ਫ਼ਾਈਲ
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # .env ਫ਼ਾਈਲ ਤੋਂ ਮਾਹੌਲ ਦੇ ਵੈਰੀਏਬਲ ਲੋਡ ਕਰੋ
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Microsoft Foundry Models ਦੇ ਵੈਰੀਏਬਲਾਂ ਤੱਕ ਪਹੁੰਚ ਪ੍ਰਾਪਤ ਕਰੋ
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
@@ -94,7 +96,7 @@
 
 ## ਤੁਹਾਡੇ ਕਮਪਿਊਟਰ 'ਤੇ ਸਥਾਨਕ ਤੌਰ ਤੇ ਚਲਾਉਣਾ
 
-ਆਪਣੇ ਕਮਪਿਊਟਰ 'ਤੇ ਕੋਡ ਚਲਾਉਣ ਲਈ, ਤੁਹਾਡੇ ਕੋਲ ਕੁਝ ਵਰਜ਼ਨ ਵਾਲਾ [Python ਇੰਸਟਾਲ ਹੋਣਾ](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ਲਾਜ਼ਮੀ ਹੈ।
+Python ਦੀਆਂ ਉਦਾਹਰਨਾਂ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਚਲਾਉਣ ਲਈ, [Python ਇੰਸਟਾਲ ਕਰੋ](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ਅਤੇ ਆਪਣੇ ਪਾਠ ਦੀਆਂ ਲੋੜਾਂ ਜਾਂਚੋ। ਪਾਠ 17 ਲਈ Python 3.11+ ਅਤੇ ਇਸ ਦੀਆਂ ਆਪਣੀਆਂ ਨਿਰਭਰਤਾਵਾਂ ਲੋੜੀਂਦੀਆਂ ਹਨ; ਇਸ ਦੇ .NET ਵਿਕਲਪ ਲਈ .NET 8 SDK ਜਾਂ ਇਸ ਤੋਂ ਬਾਅਦ ਦਾ ਵਰਜਨ ਲੋੜੀਂਦਾ ਹੈ।
 
 ਫਿਰ ਰੈਪੋਜ਼ ਨੂੰ ਵਰਤਣ ਲਈ, ਤੁਹਾਨੂੰ ਇਹ ਕਲੋਨ ਕਰਨਾ ਪਵੇਗਾ:
 
@@ -140,7 +142,7 @@ dependencies:
 conda install -c microsoft azure-ai-ml
 ```
 
-ਇਨਵਾਇਰਨਮੈਂਟ ਫਾਈਲ ਉਹ ਨਿਰਭਰਤਾਵਾਂ ਦਿਖਾਉਂਦੀ ਹੈ ਜੋ ਸਾਨੂੰ ਚਾਹੀਦੀਆਂ ਹਨ। `<environment-name>` ਉਹ ਨਾਮ ਹੈ ਜੋ ਤੁਸੀਂ ਆਪਣੇ Conda ਇਨਵਾਇਰਨਮੈਂਟ ਲਈ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਅਤੇ `<python-version>` ਉਹ Python ਦਾ ਵਰਜ਼ਨ ਹੈ ਜੋ ਤੁਸੀਂ ਵਰਤਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਉਦਾਹਰਣ ਲਈ, `3` Python ਦਾ ਨਵਾਂ ਵੱਡਾ ਵਰਜ਼ਨ ਹੈ।
+ਇਨਵਾਇਰਨਮੈਂਟ ਫ਼ਾਈਲ ਉਹ ਨਿਰਭਰਤਾਵਾਂ ਦਰਸਾਉਂਦੀ ਹੈ ਜਿਨ੍ਹਾਂ ਦੀ ਸਾਨੂੰ ਲੋੜ ਹੈ। `<environment-name>` ਉਸ ਨਾਮ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ ਜੋ ਤੁਸੀਂ ਆਪਣੇ Conda ਇਨਵਾਇਰਨਮੈਂਟ ਲਈ ਵਰਤਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਅਤੇ `<python-version>` Python ਦਾ ਉਹ ਵਰਜਨ ਹੈ ਜਿਸਨੂੰ ਤੁਸੀਂ ਵਰਤਣਾ ਚਾਹੁੰਦੇ ਹੋ। ਪਾਠ 17 ਲਈ, `3.11` ਜਾਂ ਇਸ ਤੋਂ ਬਾਅਦ ਦਾ ਵਰਜਨ ਚੁਣੋ ਅਤੇ ਸਿਰਫ਼ ਇਸ ਆਮ ਇਨਵਾਇਰਨਮੈਂਟ 'ਤੇ ਨਿਰਭਰ ਰਹਿਣ ਦੀ ਬਜਾਏ ਇਸ ਦੀਆਂ ਪਾਠ-ਵਿਸ਼ੇਸ਼ ਲੋੜਾਂ ਇੰਸਟਾਲ ਕਰੋ।
 
 ਇਹ ਹੋ ਜਾਣ ਤੋਂ ਬਾਅਦ, ਤੁਸੀਂ ਹੇਠਾਂ ਦਿੱਤੇ ਕਮਾਂਡਾਂ ਨੂੰ ਚਲਾਕੇ ਆਪਣਾ Conda ਇਨਵਾਇਰਨਮੈਂਟ ਬਣਾਉਂਦੇ ਹੋ:
 
@@ -225,7 +227,7 @@ jupyterhub
 
 ਜਦੋਂ ਤੁਸੀਂ ਇੱਕ ਪੁਲ ਰਿਕਵੇਸਟ ਸਬਮਿਟ ਕਰਦੇ ਹੋ, ਤਾਂ ਇੱਕ CLA-ਬੋਟ ਆਟੋਮੈਟਿਕ ਤੌਰ 'ਤੇ ਇਹ ਨਿਰਧਾਰਤ ਕਰੇਗਾ ਕਿ ਕੀ ਤੁਹਾਨੂੰ CLA ਪ੍ਰਦਾਨ ਕਰਨ ਦੀ ਲੋੜ ਹੈ ਅਤੇ PR ਨੂੰ ਢੰਗ ਨਾਲ ਸਜਾਏਗਾ (ਜਿਵੇਂ ਕਿ ਲੇਬਲ, ਟਿੱਪਣੀ)। ਸਿਰਫ ਬੋਟ ਵੱਲੋਂ ਦਿੱਤੀਆਂ ਹਦਾਇਤਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ। ਤੁਹਾਨੂੰ ਸਾਡੇ ਸਾਰੇ ਰਿਪੋਜ਼ਟਰੀਜ਼ ਲਈ ਇਹ ਕੇਵਲ ਇੱਕ ਵਾਰੀ ਹੀ ਕਰਨਾ ਪਵੇਗਾ।
 
-ਇਸ ਪ੍ਰਾਜੈਕਟ ਨੇ [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst) ਨੂੰ ਅਪਣਾਇਆ ਹੈ। ਵਧੇਰੇ ਜਾਣਕਾਰੀ ਲਈ ਕੋਡ ਆਫ ਕੰਡਕਟ FAQ ਪੜ੍ਹੋ ਜਾਂ ਕਿਸੇ ਵੀ ਵਾਧੂ ਸਵਾਲ ਜਾਂ ਟਿੱਪਣੀਆਂ ਲਈ [ਈਮੇਲ opencode](opencode@microsoft.com) ਨਾਲ ਸੰਪਰਕ ਕਰੋ।
+ਇਸ ਪ੍ਰੋਜੈਕਟ ਨੇ [ਮਾਈਕ੍ਰੋਸਾਫਟ ਦੀ ਓਪਨ ਸੋਰਸ ਆਚਾਰ ਸੰਹਿਤਾ](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst) ਅਪਣਾਈ ਹੈ। ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ ਆਚਾਰ ਸੰਹਿਤਾ ਬਾਰੇ ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ ਪੜ੍ਹੋ ਜਾਂ ਹੋਰ ਸਵਾਲਾਂ ਜਾਂ ਟਿੱਪਣੀਆਂ ਲਈ [ਓਪਨਕੋਡ ਨੂੰ ਈਮੇਲ ਕਰੋ](mailto:opencode@microsoft.com)।
 
 ## ਚਲੋ ਸ਼ੁਰੂ ਕਰੀਏ
 

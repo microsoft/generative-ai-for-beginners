@@ -20,11 +20,11 @@ In dieser Lektion behandeln wir Folgendes:
 
 Nach Abschluss dieser Lektion können Sie:
 
-- Die Bedeutung von RAG bei der Datenabfrage und -verarbeitung erklären.
+- Erläutern Sie die Bedeutung von RAG beim Abruf und der Verarbeitung von Daten.
 
-- Eine RAG-Anwendung einrichten und Ihre Daten in ein LLM einbinden.
+- Richten Sie eine RAG-Anwendung ein und fundieren Sie ein LLM mit Ihren Daten
 
-- RAG und Vektor-Datenbanken effektiv in LLM-Anwendungen integrieren.
+- Integrieren Sie RAG und Vektordatenbanken effektiv in LLM-Anwendungen.
 
 ## Unser Szenario: Unsere LLMs mit eigenen Daten verbessern
 
@@ -36,7 +36,7 @@ Für diese Lektion möchten wir eigene Notizen in das Bildungs-Startup einfügen
 
 - `Azure AI Search` und `Azure Cosmos DB:` Vektor-Datenbank zum Speichern unserer Daten und Erstellen eines Suchindexes
 
-Nutzer können Übungsquiz aus ihren Notizen erstellen, Lernkarten zum Wiederholen anfertigen und diese zu kurzen Übersichten zusammenfassen. Um zu beginnen, schauen wir uns an, was RAG ist und wie es funktioniert:
+Nutzer können aus ihren Notizen Übungsquizze und Wiederholungs-Karteikarten erstellen und die Notizen zu prägnanten Übersichten zusammenfassen. Sehen wir uns zunächst an, was RAG ist und wie es funktioniert:
 
 ## Retrieval Augmented Generation (RAG)
 
@@ -56,9 +56,9 @@ Angenommen, Sie möchten einen Chatbot bereitstellen, der Quiz aus Ihren Notizen
 
 - **Erweiterte Generierung:** Das LLM verbessert seine Antwort basierend auf den abgerufenen Daten. Dadurch basiert die Antwort nicht nur auf vortrainierten Daten, sondern auch auf relevanten Informationen aus dem hinzugefügten Kontext. Die abgerufenen Daten werden genutzt, um die Antworten des LLM zu ergänzen. Das LLM gibt dann eine Antwort auf die Nutzerfrage zurück.
 
-![Zeichnung zeigt Architektur von RAGs](../../../translated_images/de/encoder-decode.f2658c25d0eadee2.webp)
+![Diagramm mit RAG-Architektur](../../../translated_images/de/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-Die Architektur von RAGs wird mit Transformern umgesetzt, die aus zwei Teilen bestehen: einem Encoder und einem Decoder. Wenn zum Beispiel ein Nutzer eine Frage stellt, wird der Eingabetext in Vektoren 'kodiert', die die Bedeutungen der Wörter erfassen; diese Vektoren werden dann im Dokumentenindex 'dekodiert' und generieren neuen Text basierend auf der Nutzeranfrage. Das LLM verwendet ein Encoder-Decoder-Modell, um die Ausgabe zu erzeugen.
+RAG kombiniert einen Retriever mit einem Generator: Die Abfrage wird in einen Vektor umgewandelt, mit dem Dokumentenindex abgeglichen, um relevante Textabschnitte zu finden, und diese Abschnitte werden einem LLM als Kontext bereitgestellt, das die Antwort generiert. Retriever und Generator können unterschiedliche Modelle verwenden; RAG erfordert keinen Encoder-Decoder-Transformer.
 
 Zwei Ansätze zur Implementierung von RAG gemäß der vorgeschlagenen Studie: [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) sind:
 
@@ -76,13 +76,13 @@ Zwei Ansätze zur Implementierung von RAG gemäß der vorgeschlagenen Studie: [R
 
 ## Erstellen einer Wissensdatenbank
 
-Unsere Anwendung basiert auf unseren persönlichen Daten, d.h. der Lektion über Neuronale Netze aus dem Curriculum „KI für Einsteiger“.
+Unsere Anwendung basiert auf unseren persönlichen Daten, d. h. auf der Lektion „Neuronale Netze“ aus dem Lehrplan „KI für Anfänger“.
 
 ### Vektor-Datenbanken
 
 Eine Vektor-Datenbank ist im Gegensatz zu traditionellen Datenbanken eine spezialisierte Datenbank, die darauf ausgelegt ist, eingebettete Vektoren zu speichern, zu verwalten und zu durchsuchen. Sie speichert numerische Repräsentationen von Dokumenten. Die Zerlegung von Daten in numerische Embeddings erleichtert es unserem KI-System, die Daten zu verstehen und zu verarbeiten.
 
-Wir speichern unsere Embeddings in Vektor-Datenbanken, da LLMs eine Begrenzung der Anzahl der Tokens haben, die sie als Eingabe akzeptieren. Da man nicht alle Embeddings an ein LLM übergeben kann, müssen wir sie in Abschnitte unterteilen, und wenn ein Nutzer eine Frage stellt, werden die Embeddings, die der Frage am ähnlichsten sind, zusammen mit der Anfrage zurückgegeben. Die Chunkbildung reduziert außerdem die Kosten für die Anzahl der durch das LLM geleiteten Tokens.
+Da LLMs eine begrenzte Anzahl an Eingabetokens verarbeiten können, teilen wir Dokumente vor dem Erstellen ihrer Embeddings in Abschnitte auf. Wenn ein Nutzer eine Frage stellt, identifizieren die Embeddings, die der Anfrage am ähnlichsten sind, die relevanten Textabschnitte, die zusammen mit dem Prompt zurückgegeben werden. Durch die Aufteilung in Abschnitte wird außerdem die Anzahl der an das LLM übergebenen Tokens reduziert, wodurch die Kosten sinken können.
 
 Einige beliebte Vektor-Datenbanken sind Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant und DeepLake. Sie können ein Azure Cosmos DB-Modell mit Azure CLI mit folgendem Befehl erstellen:
 
@@ -141,9 +141,9 @@ Eine Herausforderung beim Abruf entsteht, wenn keine ähnliche Antwort in der Da
 
 ### Vektorähnlichkeit
 
-Der Retriever durchsucht die Wissensdatenbank nach Embeddings, die nah beieinander liegen, den nächsten Nachbar, da es sich um ähnliche Texte handelt. Im Szenario wird die Nutzeranfrage zuerst eingebettet und dann mit ähnlichen Embeddings abgeglichen. Die häufig verwendete Messgröße zur Ermittlung der Ähnlichkeit von Vektoren ist die Kosinusähnlichkeit, die auf dem Winkel zwischen zwei Vektoren basiert.
+Der Retriever durchsucht die Wissensdatenbank nach Embeddings, die nahe beieinanderliegen – den nächsten Nachbarn –, da sie ähnliche Texte repräsentieren. In diesem Szenario wird eine Anfrage eines Benutzers zunächst eingebettet und anschließend mit ähnlichen Embeddings abgeglichen. Das gebräuchlichste Maß zum Vergleichen der Vektorähnlichkeit ist die Kosinusähnlichkeit, die auf dem Winkel zwischen zwei Vektoren basiert.
 
-Alternativ können auch andere Maße verwendet werden, wie die euklidische Distanz, welche die Gerade zwischen den Vektorendpunkten misst, und das Skalarprodukt, das die Summe der Produkte entsprechender Elemente zweier Vektoren bewertet.
+Weitere Metriken, die wir zur Messung der Ähnlichkeit verwenden können, sind der euklidische Abstand, also die gerade Linie zwischen den Endpunkten der Vektoren, und das Skalarprodukt, das die Summe der Produkte entsprechender Elemente in zwei Vektoren misst.
 
 ### Suchindex
 
@@ -166,20 +166,26 @@ distances, indices = nbrs.kneighbors(embeddings)
 Nach der Abfrage der Datenbank müssen die Ergebnisse eventuell von der relevantesten abwärts sortiert werden. Ein Re-Ranking-LLM verwendet Machine Learning, um die Relevanz der Suchergebnisse zu verbessern, indem sie von der relevantesten geordnet werden. Mit Azure AI Search erfolgt das Re-Ranking automatisch mit einem semantischen Re-Ranker. Ein Beispiel, wie das Re-Ranking mit nächsten Nachbarn funktioniert:
 
 ```python
-# Finde die ähnlichsten Dokumente
+# Find the most similar documents
 distances, indices = nbrs.kneighbors([query_vector])
 
-index = []
-# Drucke die ähnlichsten Dokumente
-for i in range(3):
-    index = indices[0][i]
-    for index in indices[0]:
-        print(flattened_df['chunks'].iloc[index])
-        print(flattened_df['path'].iloc[index])
-        print(flattened_df['distances'].iloc[index])
-    else:
-        print(f"Index {index} not found in DataFrame")
+# Print the three most similar documents with their distance to the question
+for distance, index in zip(distances[0][:3], indices[0][:3]):
+    print(flattened_df['chunks'].iloc[index])
+    print(flattened_df['path'].iloc[index])
+    print(distance)
 ```
+
+### Optionale Übung: Fragen ohne unterstützende Textpassagen zurückweisen
+
+Der obige Index verwendet die standardmäßige euklidische Distanz: **kleinere Distanzen sind besser**. `kneighbors` gibt weiterhin die nächstgelegenen Passagen zurück, selbst wenn keine die Frage beantwortet. Legen Sie einen maximalen Abstand fest, bevor Sie diese Passagen verwenden:
+
+1. Erstellen Sie einen beschrifteten Kalibrierungssatz mit mehreren Fragen, die anhand der Daten der Lektion beantwortet werden können, etwa „Welche Art von Klassifizierung führt ein Perzeptron durch?“ und „Welche neuronalen Netzwerk-Frameworks werden besprochen?“, sowie mehreren Fragen, die absichtlich nicht durch die Daten abgedeckt sind, etwa „Was ist die Hauptstadt von Japan?“ und „Wie backe ich Sauerteigbrot?“ Prüfen Sie die Quellpassagen, um die Beschriftungen zu bestätigen.
+2. Betten Sie jede Frage mit `create_embeddings` ein, fragen Sie `nbrs.kneighbors([query_vector])` ab und erfassen Sie den nächstgelegenen Abstand (`distances[0][0]`) zusammen mit der zugehörigen Beschriftung. Vergleichen Sie die Abstände und wählen Sie einen Höchstwert aus diesen beschrifteten Beispielen; es kann Überschneidungen geben, berücksichtigen Sie daher sowohl unterstützte Fragen, die abgelehnt wurden, als auch nicht unterstützte Fragen, die akzeptiert wurden.
+3. Testen Sie den gewählten Höchstwert mit separaten unterstützten und nicht unterstützten Fragen, die nicht zur Kalibrierung verwendet wurden. Prüfen Sie die abgerufenen Passagen und vergleichen Sie die Entscheidungen mit den Beschriftungen. Sind die Ergebnisse schlecht, überarbeiten Sie den Kalibrierungssatz und bewerten Sie ihn erneut anhand neuer zurückgehaltener Fragen.
+4. Als Erweiterung des Chatbots unten können Sie jeden zurückgegebenen Abstand mit seinem Index paaren und nur Chunks einbeziehen, deren Abstand **kleiner oder gleich** Ihrem Höchstwert ist. Wenn kein Chunk die Bedingung erfüllt, geben Sie vor dem Aufruf des Modells eine Meldung wie „Die bereitgestellten Dokumente enthalten nicht genügend Belege, um diese Frage zu beantworten.“ zurück. Andernfalls verwenden Sie nur die passenden Chunks als Kontext.
+
+Distanz ist eine Heuristik, kein Beweis dafür, dass eine Passage eine Frage beantwortet. Kalibrieren Sie den Maximalwert neu, wenn sich der Korpus oder die Embeddings ändern; verwenden Sie keinen Schwellenwert wieder, der von einer anderen Distanz- oder Ähnlichkeitsmetrik stammt.
 
 ## Alles zusammenführen
 
@@ -236,7 +242,7 @@ chatbot(user_input)
 
 ## Anwendungsfälle für RAG (Retrieval Augmented Generation) und Vektor-Datenbanken
 
-Es gibt viele Anwendungsfälle, in denen Funktionsaufrufe Ihre App verbessern können, wie z.B.:
+Es gibt viele verschiedene Anwendungsfälle, in denen RAG Ihre App verbessern kann, z. B.:
 
 - Frage- und Antwortsysteme: Ihre Unternehmensdaten an einen Chat binden, der von Mitarbeitern zur Fragestellung genutzt werden kann.
 
@@ -248,7 +254,7 @@ Es gibt viele Anwendungsfälle, in denen Funktionsaufrufe Ihre App verbessern k�
 
 ## Zusammenfassung
 
-Wir haben die grundlegenden Bereiche von RAG behandelt, vom Hinzufügen unserer Daten zur Anwendung, der Nutzeranfrage bis zur Ausgabe. Zur Vereinfachung der Erstellung von RAG können Sie Frameworks wie Semantic Kernel, Langchain oder Autogen verwenden.
+In dieser Lektion wurden die Grundlagen von RAG behandelt – vom Hinzufügen von Daten zu Ihrer Anwendung bis hin zur Verarbeitung einer Anfrage und der Generierung einer Antwort. Frameworks wie Semantic Kernel und LangChain können dabei helfen, Retrieval-Pipelines zu organisieren. Wenn Ihre Anwendung einen Agenten benötigt, der entscheidet, wann Informationen abgerufen oder andere Tools aufgerufen werden sollen, fahren Sie mit [Lektion 17: KI-Agenten erstellen](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) fort, in der das Microsoft Agent Framework und Microsoft Foundry verwendet werden.
 
 ## Aufgabe
 

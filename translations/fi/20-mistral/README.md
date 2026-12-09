@@ -12,29 +12,33 @@ Tässä oppitunnissa käsitellään:
 Tässä oppitunnissa tutustumme kolmeen eri Mistral-malliin: 
 **Mistral Large**, **Mistral Small** ja **Mistral Nemo**. 
 
-Jokainen näistä malleista on saatavilla ilmaiseksi osoitteessa [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). Tämä muistikirja käyttää näitä malleja koodin suorittamiseen.
+Mistral Large ja Mistral Small ovat saatavilla [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) -palvelussa, ja niiden käytöstä laskutetaan käytön mukaan Azure-tililtäsi. Mistral NeMoa ei enää tarjota Foundryssa, joten tässä oppitunnissa käytetään vain sen tokenisaattoria, joka toimii paikallisesti ilman API-kutsua.
 
-> **Huom:** GitHub Models poistuu käytöstä heinäkuun 2026 lopussa. Lisätietoja [Microsoft Foundry Modelsin](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) käytöstä tekoälymallien prototyyppien kanssa löydät täältä. 
+> **Huomautus:** GitHub Models poistettiin käytöstä heinäkuun 2026 lopussa, joten tässä oppitunnissa käytetään Microsoft Foundry Modelsia. Tässä on lisätietoja siitä, miten [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst)-palvelua käytetään tekoälymallien prototyyppien luomiseen. 
 
 
-## Mistral Large 2 (2407)
-Mistral Large 2 on tällä hetkellä Mistralin lippulaivamalli ja se on suunniteltu yrityskäyttöön. 
+## Mistral Large 3
+Mistral Large 3 on tällä hetkellä Mistralin lippulaivamalli, ja se on suunniteltu yrityskäyttöön. Microsoft Foundryssa se on saatavilla mallin tunnuksella `Mistral-Large-3`.
 
-Malli on päivitys alkuperäiseen Mistral Large -malliin tarjoten 
-- Suuremman kontekstikehyksen – 128k vs 32k 
-- Paremmat tulokset matematiikan ja ohjelmointitehtävissä – 76,9 % keskimääräinen tarkkuus vs. 60,4 % 
-- Laajemman monikielisen suorituskyvyn – kielet sisältävät: englanti, ranska, saksa, espanja, italia, portugali, hollanti, venäjä, kiina, japani, korea, arabia ja hindi. 
+> **Huomautus:** Tämän oppitunnin aiemmissa versioissa käytettiin Mistral Large 2 (`Mistral-large-2407`). Tämä malli ja sen seuraaja `Mistral-large-2411` on poistettu Microsoft Foundrysta, joten esimerkeissä käytetään nyt Mistral Large 3:a.
+
+Aiempiin Mistral Large -versioihin verrattuna malli tarjoaa
+-  Suurempi konteksti-ikkuna – jopa 256 000 tokenia
+-  Avoimet painot Apache 2.0 -lisenssillä, käyttäen harvaa asiantuntijasekoitusarkkitehtuuria (MoE)
+-  Vahva monikielinen suorituskyky – tuettuja kieliä ovat englanti, ranska, saksa, espanja, italia, portugali, hollanti, venäjä, kiina, japani, korea, arabia ja hindi.
 
 Näiden ominaisuuksien ansiosta Mistral Large loistaa 
 - *Hakuun perustuvassa generoinnissa (RAG)* – suuren kontekstikehyksen vuoksi
 - *Funktiokutsussa* – tällä mallilla on natiivisti funktiokutsuominaisuus, joka mahdollistaa integraation ulkoisten työkalujen ja rajapintojen kanssa. Näitä kutsuja voidaan suorittaa sekä rinnakkain että peräkkäin. 
 - *Koodin generoinnissa* – malli toimii erityisen hyvin Python-, Java-, TypeScript- ja C++ -koodin generoinnissa. 
 
-### RAG-esimerkki käyttäen Mistral Large 2:ta 
+### RAG-esimerkki käyttäen Mistral Large 3:a 
 
-Tässä esimerkissä käytämme Mistral Large 2:ta suorittamaan RAG-mallia tekstidokumentille. Kysymys on kirjoitettu koreaksi ja kysyy kirjoittajan toiminnoista ennen yliopistoa. 
+Tässä esimerkissä käytämme Mistral Large 3:a RAG-mallin suorittamiseen tekstidokumentin pohjalta. Kysymys on kirjoitettu koreaksi, ja siinä kysytään kirjoittajan toiminnasta ennen yliopistoa. 
 
-Se käyttää Cohere Embeddings -mallia luomaan upotuksia tekstidokumentista sekä kysymyksestä. Tässä esimerkissä käytetään faiss Python -pakettia vektorivarastona. 
+Se käyttää Cohere Embed v4 -mallia (`embed-v-4-0`) luodakseen upotukset tekstidokumentista ja kysymyksestä. Tässä esimerkissä se käyttää faiss Python -pakettia vektorivarastona. 
+
+Esimerkit kutsuvat Microsoft Foundry Modelsia `openai`-Python-paketin (`pip install openai`) kautta Foundry-resurssin OpenAI-yhteensopivaan `/openai/v1/`-päätepisteeseen. 
 
 Mistral-mallille lähetetty kehotus sisältää sekä kysymykset että kysymystä vastaavat haetut osat. Malli tarjoaa sitten luonnollisen kielen vastauksen. 
 
@@ -48,36 +52,38 @@ import numpy as np
 import faiss
 import os
 
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-from azure.ai.inference import EmbeddingsClient
+from openai import OpenAI
 
-# Hanki nämä Microsoft Foundry -projektisi "Yleiskatsaus"-sivulta
+# Get these from your Microsoft Foundry project's "Overview" page
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Mistral-large"
+model_name = "Mistral-Large-3"
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The openai SDK uses the Foundry resource's OpenAI-compatible /openai/v1/ route.
+# This works whether your endpoint is the resource URL, ends in /models, or is a project endpoint.
+# e.g. https://<resource>.services.ai.azure.com/models -> https://<resource>.services.ai.azure.com/openai/v1/
+from urllib.parse import urlsplit
+
+parsed_endpoint = urlsplit(endpoint)
+resource_url = f"{parsed_endpoint.scheme}://{parsed_endpoint.netloc}"
+base_url = f"{resource_url}/openai/v1/"
+
+client = OpenAI(
+    base_url=base_url,
+    api_key=token,
 )
 
-response = requests.get('https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt')
+response = requests.get('https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt')
 text = response.text
 
 chunk_size = 2048
 chunks = [text[i:i + chunk_size] for i in range(0, len(text), chunk_size)]
 len(chunks)
 
-embed_model_name = "cohere-embed-v3-multilingual" 
+embed_model_name = "embed-v-4-0" # Cohere Embed v4
 
-embed_client = EmbeddingsClient(
-        endpoint=endpoint,
-        credential=AzureKeyCredential(token)
-)
-
-embed_response = embed_client.embed(
+# The same client is used to create embeddings
+embed_response = client.embeddings.create(
     input=chunks,
     model=embed_model_name
 )
@@ -97,7 +103,7 @@ index.add(text_embeddings)
 
 question = "저자가 대학에 오기 전에 주로 했던 두 가지 일은 무엇이었나요?"
 
-question_embedding = embed_client.embed(
+question_embedding = client.embeddings.create(
     input=[question],
     model=embed_model_name
 )
@@ -105,7 +111,7 @@ question_embedding = embed_client.embed(
 question_embeddings = np.array(question_embedding.data[0].embedding)
 
 
-D, I = index.search(question_embeddings.reshape(1, -1), k=2) # etäisyys, indeksi
+D, I = index.search(question_embeddings.reshape(1, -1), k=2) # distance, index
 retrieved_chunks = [chunks[i] for i in I.tolist()[0]]
 
 prompt = f"""
@@ -119,10 +125,10 @@ Answer:
 """
 
 
-chat_response = client.complete(
+chat_response = client.chat.completions.create(
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content=prompt),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": prompt},
     ],
     temperature=1.0,
     top_p=1.0,
@@ -145,6 +151,8 @@ Mistral Small sopii erinomaisesti:
 - Sovelluksiin, joissa tehdään usein pyyntöjä kustannustehokkuuden vuoksi 
 - Matalaan viiveeseen liittyviin kooditehtäviin, kuten katselmointiin ja koodiehdotuksiin 
 
+> **Huomautus:** Alkuperäinen `Mistral-small`-malli on poistettu käytöstä Microsoft Foundryssa. Esimerkeissä käytetään mallia `mistral-small-2503` (Mistral Small 3.1). Malleja poistetaan käytöstä ajan mittaan, joten tarkista [Foundry-mallien käytöstäpoistoaikataulu](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst) ja käytä Foundry-luettelossasi saatavilla olevaa uusinta Mistral Small -mallia, jos tämä malli on poistettu käytöstä.
+
 ## Mistral Smallin ja Mistral Largen vertailu 
 
 Erot viiveessä Mistral Smallin ja Largen välillä voi nähdä ajamalla alla olevat solut. 
@@ -154,19 +162,28 @@ Ero vastausajoissa on yleensä 3-5 sekuntia. Huomaa myös vastausten pituudet ja
 ```python 
 
 import os 
+from urllib.parse import urlsplit
+from openai import OpenAI
+
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Mistral-small"
+model_name = "mistral-small-2503"
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# Point the openai SDK at the Foundry resource's /openai/v1/ route
+# e.g. https://<resource>.services.ai.azure.com/models -> https://<resource>.services.ai.azure.com/openai/v1/
+parsed_endpoint = urlsplit(endpoint)
+resource_url = f"{parsed_endpoint.scheme}://{parsed_endpoint.netloc}"
+base_url = f"{resource_url}/openai/v1/"
+
+client = OpenAI(
+    base_url=base_url,
+    api_key=token,
 )
 
-response = client.complete(
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(content="You are a helpful coding assistant."),
-        UserMessage(content="Can you write a Python function to the fizz buzz test?"),
+        {"role": "system", "content": "You are a helpful coding assistant."},
+        {"role": "user", "content": "Can you write a Python function to the fizz buzz test?"},
     ],
     temperature=1.0,
     top_p=1.0,
@@ -181,23 +198,28 @@ print(response.choices[0].message.content)
 ```python 
 
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from urllib.parse import urlsplit
+from openai import OpenAI
 
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Mistral-large"
+model_name = "Mistral-Large-3"
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# Point the openai SDK at the Foundry resource's /openai/v1/ route
+# e.g. https://<resource>.services.ai.azure.com/models -> https://<resource>.services.ai.azure.com/openai/v1/
+parsed_endpoint = urlsplit(endpoint)
+resource_url = f"{parsed_endpoint.scheme}://{parsed_endpoint.netloc}"
+base_url = f"{resource_url}/openai/v1/"
+
+client = OpenAI(
+    base_url=base_url,
+    api_key=token,
 )
 
-response = client.complete(
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(content="You are a helpful coding assistant."),
-        UserMessage(content="Can you write a Python function to the fizz buzz test?"),
+        {"role": "system", "content": "You are a helpful coding assistant."},
+        {"role": "user", "content": "Can you write a Python function to the fizz buzz test?"},
     ],
     temperature=1.0,
     top_p=1.0,
@@ -211,7 +233,7 @@ print(response.choices[0].message.content)
 
 ## Mistral NeMo
 
-Verrattuna muihin tässä oppitunnissa käsiteltyihin malleihin, Mistral NeMo on ainoa ilmainen malli, jolla on Apache2-lisenssi. 
+Mistral NeMo on avoin malli, joka on julkaistu Apache 2.0 -lisenssillä. 
 
 Sitä pidetään päivityksenä Mistralin aiempaan avoimen lähdekoodin LLM-malliin, Mistral 7B:hen. 
 
@@ -228,14 +250,16 @@ Joitakin muita NeMo-mallin ominaisuuksia ovat:
 
 Tässä esimerkissä tarkastelemme, miten Mistral NeMo käsittelee tokenisointia verrattuna Mistral Largeen. 
 
-Molemmat esimerkit käyttävät samaa kehotetta, mutta NeMo palauttaa vähemmän tokeneita kuin Mistral Large. 
+Molemmat näytteet käyttävät samaa kehotetta. Mistral NeMo esitteli Tekken-tokenoijan, joka tarvitsee vähemmän tokeneita kuin aiempien Mistral Large -versioiden käyttämä vanhempi SentencePiece-tokenoija. Mistral Large 3 käyttää nyt myös Tekkeniä, joten molempien näytteiden pitäisi palauttaa sama määrä tokeneita. 
+
+> **Huomautus:** Mistral NeMo ei ole enää saatavilla Microsoft Foundry -malliluettelossa. Alla olevat tokenisaattoriesimerkit suoritetaan paikallisesti `mistral-common`-paketin avulla. Paketti lataa kunkin mallin tokenisaattoritiedoston Hugging Facesta, joten mallin käyttöönottoa tai API-avainta ei tarvita.
 
 ```bash
-pip install mistral-common
+pip install "mistral-common[hf-hub]"
 ```
 
 ```python 
-# Tuo tarvittavat paketit:
+# Import needed packages:
 from mistral_common.protocol.instruct.messages import (
     UserMessage,
 )
@@ -246,13 +270,13 @@ from mistral_common.protocol.instruct.tool_calls import (
 )
 from mistral_common.tokens.tokenizers.mistral import MistralTokenizer
 
-# Lataa Mistral-tokenisoija
+# Load the Mistral tokenizer from Hugging Face
 
-model_name = "open-mistral-nemo"
+model_name = "mistralai/Mistral-Nemo-Instruct-2407"
 
-tokenizer = MistralTokenizer.from_model(model_name)
+tokenizer = MistralTokenizer.from_hf_hub(model_name)
 
-# Tokenisoi viestilista
+# Tokenize a list of messages
 tokenized = tokenizer.encode_chat_completion(
     ChatCompletionRequest(
         tools=[
@@ -286,12 +310,12 @@ tokenized = tokenizer.encode_chat_completion(
 )
 tokens, text = tokenized.tokens, tokenized.text
 
-# Laske tokenien määrä
+# Count the number of tokens
 print(len(tokens))
 ```
 
 ```python
-# Tuo tarvittavat paketit:
+# Import needed packages:
 from mistral_common.protocol.instruct.messages import (
     UserMessage,
 )
@@ -302,13 +326,13 @@ from mistral_common.protocol.instruct.tool_calls import (
 )
 from mistral_common.tokens.tokenizers.mistral import MistralTokenizer
 
-# Lataa Mistral-tokenisaattori
+# Load the Mistral tokenizer from Hugging Face
 
-model_name = "mistral-large-latest"
+model_name = "mistralai/Mistral-Large-3-675B-Instruct-2512"
 
-tokenizer = MistralTokenizer.from_model(model_name)
+tokenizer = MistralTokenizer.from_hf_hub(model_name)
 
-# Tokenisoi viestilista
+# Tokenize a list of messages
 tokenized = tokenizer.encode_chat_completion(
     ChatCompletionRequest(
         tools=[
@@ -342,7 +366,7 @@ tokenized = tokenizer.encode_chat_completion(
 )
 tokens, text = tokenized.tokens, tokenized.text
 
-# Laske tokenien määrä
+# Count the number of tokens
 print(len(tokens))
 ```
 

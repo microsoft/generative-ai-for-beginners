@@ -1,42 +1,46 @@
-# Mistral மாடல்களுடன் கட்டுமானம்  
+# மிஸ்ரால் மாதிரிகள் மூலம் கட்டுமானம்
 
-## அறிமுகம்  
+## அறிமுகம்
 
-இந்த பாடத்தில் கையாளப்படும் விஷயங்கள்:  
-- வெவ்வேறு Mistral மாடல்களை ஆராய்தல்  
-- ஒவ்வொரு மாடலின் பயன்பாடுகள் மற்றும் சூழல்களை புரிந்து கொள்வது  
-- ஒவ்வொரு மாடலின் தனித்துவமான அம்சங்களை காட்டும் குறியீடு உதாரணங்களை ஆராய்தல்.  
+இந்த பாடத்தில் வலம் வரும் பகுதிகள்:
+- வெவ்வேறு மிஸ்ரால் மாதிரிகளை ஆராய்தல்
+- ஒவ்வொரு மாதிரிக்கும் பயன்பாடுகள் மற்றும் சூழல்நிலைகளை புரிந்துகொள்ளுதல்
+- ஒவ்வொரு மாதிரியின் தனிப்பட்ட அம்சங்களை காட்டும் குறியீடு உதாரணங்களை ஆராய்தல்.
 
-## Mistral மாடல்கள்  
+## மிஸ்ரால் மாதிரிகள்
 
-இந்த பாடத்தில், நாம் 3 வேறுபட்ட Mistral மாடல்களை ஆராய்வோம்:  
-**Mistral Large**, **Mistral Small** மற்றும் **Mistral Nemo**.  
+இந்த பாடத்தில், நாங்கள் 3 வித்தியாசமான மிஸ்ரால் மாதிரிகளைப் பார்ப்போம்:
+**மிஸ்ரால் லார்ஜ்**, **மிஸ்ரால் ஸ்மால்** மற்றும் **மிஸ்ரால் நேமோ**.
 
-இந்த மாடல்கள் அனைத்தும் [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) இலவசமாக கிடைக்கின்றன. இந்த நோட்புக் உள்ள குறியீடு இந்த மாடல்களை பயன்படுத்தி இயங்கும்.  
+மிஸ்ரால் லார்ஜ் மற்றும் மிஸ்ரால் ஸ்மால் [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) இல் கிடைக்கக்கூடியவை மற்றும் உங்கள் Azure சந்தாவுக்கு கட்டணம் செலுத்தும் முறையில் கிடைக்கின்றன. மிஸ்ரால் நேமோ இனி Foundry இல் கிடைக்கவில்லை, எனவே இந்த பாடத்தில் அதன் டோக்கனைசரை மட்டுமே உள்ளூர் முறையில் API அழைப்பு இல்லாமல் பயன்படுத்துகிறோம்.
 
-> **குறிப்பு:** GitHub Models 2026 ஜுலை மாத இறுதியில் புறக்கணிக்கப்பட உள்ளது. மேலும் விவரங்களுக்கு மற்றும் [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) பயன்படுத்தி AI மாடல்களை உருவாக்குவதற்கான வழிகாட்டலுக்கு இங்கே காணவும்.  
+> **குறிப்பு:** GitHub Models 2026 ஜூலைகால முடிவில் ஓய்வு பெற்றது, எனவே இந்த பாடத்தில் Microsoft Foundry Models பயன்படுத்தப்படுகிறது. AI மாதிரிகளுடன் ஓரமாக உருவாக்க [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) பயன்படுத்துவத 관한 மேலதிக விவரங்கள் இங்கே உள்ளன.
 
 
-## Mistral Large 2 (2407)  
-Mistral Large 2 தற்போது Mistral இன் தலைமை மாடலாகும் மற்றும் நிறுவனம் பயன்பாட்டிற்கு வடிவமைக்கப்பட்டுள்ளது.  
+## மிஸ்ரால் லார்ஜ் 3
+மிஸ்ரால் லார்ஜ் 3 தற்போது மிஸ்ரால் நிறுவனத்தின் தலைமை மாதிரியாக உள்ளது மற்றும் நிறுவன பயன்பாட்டுக்காக வடிவமைக்கப்பட்டுள்ளது. Microsoft Foundry இல் இது மாதிரி ஐடி `Mistral-Large-3` உடன் கிடைக்கிறது.
 
-இந்த மாடல் ஒரிஜினல் Mistral Large மதிப்பீட்டிற்கு மேம்படுத்தல் ஆகும்:  
--  அதிக பெரிய Context சாளரம் - 128k மற்றும் 32k  
--  கணித மற்றும் குறியீட்டு பணிகளுக்கு சிறந்த செயல்திறன் - 76.9% சராசரி துல்லியம் மற்றும் 60.4%  
--  பன்மொழி செயல்திறன் அதிகரிப்பு - மொழிகள்: ஆங்கிலம், பிரஞ்சு, ஜெர்மன், ஸ்பானிஷ், இத்தாலிய, போர்ச்சுகீஸ், டச்சு, ரஷ்யன், சீன, ஜப்பானீஸ், கொரியான, அரபிக் மற்றும் ஹிந்தி.  
+> **குறிப்பு:** இந்த பாடத்தின் முன்பைய பதிப்புகள் மிஸ்ரால் லார்ஜ் 2 (`Mistral-large-2407`) பயன்படுத்தியது. அந்த மாதிரி மற்றும் அதன் பின்வரிசை `Mistral-large-2411` Microsoft Foundry இல் ஓய்வு பெற்றன, எனவே இப்போது உதாரணங்கள் மிஸ்ரால் லார்ஜ் 3 பயன்படுத்துகின்றன.
 
-இந்த அம்சங்களுடன், Mistral Large சிறப்பாக செய்கிறது:  
-- *Retrieval Augmented Generation (RAG)* - பெரிய Context சாளரத்தால்  
-- *Function Calling* - இந்த மாடல் இயற்கையாகவே செயல்பாடுகள் அழைப்பை கொண்டுள்ளது, இது வெளி கருவிகள் மற்றும் API களுடன் ஒருங்கிணைக்க உதவுகிறது. இந்த அழைப்புகள் ஒரே நேரத்தில் அல்லது தொடர் முறையில் நடைமுறைப்படுத்தலாம்.  
-- *குறியீடு உருவாக்கம்* - Python, Java, TypeScript மற்றும் C++ உருவாக்கத்தில் சிறப்பாக செயல்படுகிறது.  
+முந்தைய மிஸ்ரால் லார்ஜ் பதிப்புகளுடன் ஒப்பிடும்போது, இந்த மாதிரி வழங்குகிறது
+-  பெரிய உள்ளடக்க ஜன்னல் - 256k டோக்கன்கள் வரை
+-  அப்பாச்சி 2.0 உரிமத்தில் திறந்த எடைகள், ஸ்பார்ஸ் மிக்சர்-ஆஃப்-எக்ஸ்பெர்ட்ஸ் (MoE) கட்டமைப்பு பயன்படுத்தப்படுகிறது
+-  வலுவான பன்மொழி செயல்திறன் - மொழிகள்: அங்கிலம், பிரஞ்சு, ஜெர்மன், ஸ்பானிஷ், இத்தாலிய, போர்ச்சுகீஸ், டச்சு, ரஷிய, சீனம், ஜப்பானிய, கொரியன், அரபு மற்றும் இந்தி.
 
-### Mistral Large 2 பயன்படுத்தி RAG உதாரணம்  
+இந்த அம்சங்களுடன், மிஸ்ரால் லார்ஜ் சிறந்து விளங்குகிறது
+- *Retrieval Augmented Generation (RAG)* - பெரிய உள்ளடக்க ஜன்னலுக்காக
+- *பணியாளர் அழைப்பு* - இந்த மாதிரிக்கு இயல்பான செயல்பாட்டுக் அழைப்பு உள்ளது, இது வெளிப்படையான கருவிகள் மற்றும் APIகளை ஒருங்கிணைக்க உதவுகிறது. இந்த அழைப்புகளை ஒரே நேரத்தில் அல்லது தொடர்ச்சியாக ஒன்றுக்கொரு முறையாக செய்யலாம்.
+- *குறியீடு உருவாக்கம்* - பைதான், ஜாவா, டைப் ஸ்கிரிப்ட் மற்றும் C++ உருவாக்கத்தில் சிறந்தது.
 
-இந்த உதாரணத்தில், நாம் Mistral Large 2 கொண்டு ஒரு உரை ஆவணத்தில் RAG மாதிரியை இயக்குகிறோம். கேள்வி கொரிய மொழியில் எழுதப்பட்டுள்ளது மற்றும் ஆசிரியர் கல்லூரிக்கு முன் செய்த செயல்கள் பற்றி கேட்கிறது.  
+### மிஸ்ரால் லார்ஜ் 3 பயன்படுத்தி RAG உதாரணம்
 
-இது Cohere Embeddings மாடலை பயன்படுத்தி உரை ஆவணமும் கேள்வியும் embedding செய்து உருவாக்குகிறது. இந்த எடுத்துக்காட்டிற்கு faiss Python தொகுப்பை வெக்டர் சேமிப்பாக பயன்படுத்துகிறது.  
+இந்த உதாரணத்தில், நாம் மிஸ்ரால் லார்ஜ் 3 ஐ ஒரு உரை ஆவணத்தில் RAG முறையை இயக்க பயன்படுத்துகிறோம். கேள்வி கொரிய மொழியில் எழுதப்பட்டு, எழுத்தாளர் கல்லூரிக்கு முன்பு செய்த செயல்கள் பற்றி கேட்கிறது.
 
-Mistral மாடலுக்கு அனுப்பப்படும் பிராம்ட், கேள்விகளையும் கேள்வியுடன் தொடர்புடைய துண்டுகளையும் உள்ளடக்கியது. மாடல் பின்னர் நான்கு மொழியில் பதில் அளிக்கிறது.  
+இது Cohere Embed v4 மாதிரி (`embed-v-4-0`) பயன்படுத்தி உரை ஆவணத்திற்கும் கேள்விக்கும் உறவுபடுத்தல் உருவாக்குகிறது. இந்த உதாரணத்தில் faiss பைதான் தொகுப்பு ஒரு வெக்டர் ஸ்டோர் ஆக பயன்படுத்தப்படுகிறது.
+
+உதாரணங்கள் Microsoft Foundry மாதிரிகளை `openai` பைதான் தொகுப்பு (`pip install openai`) மூலமாக Foundry வளத்தின் OpenAI-உரிய `/openai/v1/` முடிவோடு அழைக்கின்றன.
+
+மாடலுக்கு அனுப்பப்படும் முன்னோட்டு கேள்விகளோடு கேள்விக்கு ஒத்திருக்கும் பாகங்களும் சேர்க்கப்படுகின்றன. அதன் பிறகு மாதிரி இயற்கை மொழி பதிலை வழங்குகிறது.
 
 ```python 
 pip install faiss-cpu
@@ -48,36 +52,38 @@ import numpy as np
 import faiss
 import os
 
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-from azure.ai.inference import EmbeddingsClient
+from openai import OpenAI
 
-# உங்கள் Microsoft Foundry திட்டத்தின் "மேலோட்டம்" பக்கத்திலிருந்து இதை பெறவும்
+# Get these from your Microsoft Foundry project's "Overview" page
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Mistral-large"
+model_name = "Mistral-Large-3"
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The openai SDK uses the Foundry resource's OpenAI-compatible /openai/v1/ route.
+# This works whether your endpoint is the resource URL, ends in /models, or is a project endpoint.
+# e.g. https://<resource>.services.ai.azure.com/models -> https://<resource>.services.ai.azure.com/openai/v1/
+from urllib.parse import urlsplit
+
+parsed_endpoint = urlsplit(endpoint)
+resource_url = f"{parsed_endpoint.scheme}://{parsed_endpoint.netloc}"
+base_url = f"{resource_url}/openai/v1/"
+
+client = OpenAI(
+    base_url=base_url,
+    api_key=token,
 )
 
-response = requests.get('https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt')
+response = requests.get('https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt')
 text = response.text
 
 chunk_size = 2048
 chunks = [text[i:i + chunk_size] for i in range(0, len(text), chunk_size)]
 len(chunks)
 
-embed_model_name = "cohere-embed-v3-multilingual" 
+embed_model_name = "embed-v-4-0" # Cohere Embed v4
 
-embed_client = EmbeddingsClient(
-        endpoint=endpoint,
-        credential=AzureKeyCredential(token)
-)
-
-embed_response = embed_client.embed(
+# The same client is used to create embeddings
+embed_response = client.embeddings.create(
     input=chunks,
     model=embed_model_name
 )
@@ -97,7 +103,7 @@ index.add(text_embeddings)
 
 question = "저자가 대학에 오기 전에 주로 했던 두 가지 일은 무엇이었나요?"
 
-question_embedding = embed_client.embed(
+question_embedding = client.embeddings.create(
     input=[question],
     model=embed_model_name
 )
@@ -105,7 +111,7 @@ question_embedding = embed_client.embed(
 question_embeddings = np.array(question_embedding.data[0].embedding)
 
 
-D, I = index.search(question_embeddings.reshape(1, -1), k=2) # தூரம், குறியீடு
+D, I = index.search(question_embeddings.reshape(1, -1), k=2) # distance, index
 retrieved_chunks = [chunks[i] for i in I.tolist()[0]]
 
 prompt = f"""
@@ -119,10 +125,10 @@ Answer:
 """
 
 
-chat_response = client.complete(
+chat_response = client.chat.completions.create(
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content=prompt),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": prompt},
     ],
     temperature=1.0,
     top_p=1.0,
@@ -133,40 +139,51 @@ chat_response = client.complete(
 print(chat_response.choices[0].message.content)
 ```
 
-## Mistral Small  
-Mistral Small என்பது Mistral குடும்பத்தின் மற்றொரு மாடல், இது முன்னணி/நிறுவன வகை வடிவத்தில் உள்ளது. பெயர் தென்றல் படி, இது ஒரு சிறிய மொழி மாடல் (SLM). Mistral Small பயன்படுத்தும் நன்மைகள்:  
-- Mistral Large மற்றும் NeMo போன்ற Mistral LLM களைவிட குறைந்த செலவு - 80% விலை தள்ளுபடி  
-- குறைந்த தாமத தன்மை - Mistral LLM களைவிட வேகமான பதில்  
-- தழுவல் - குறைந்த வளங்களுக்கு குறைவான கட்டுப்பாடுகளுடன் பல சூழல்களில் பயன்படுத்தலாம்.  
+## மிஸ்ரால் ஸ்மால்
+மிஸ்ரால் ஸ்மால் என்பது மிஸ்ரால் குடும்பத்தில் உள்ள மற்றொரு மாதிரியாகும், இது முதன்மை / நிறுவன வகையைச் சேர்ந்தது. பெயரிலிருந்தே விளங்குபதைப் போல, இது ஒரு சிறிய மொழி மாதிரி (SLM). மிஸ்ரால் ஸ்மால் பயன்படுத்துவதன் நன்மைகள்:
+- மிஸ்ரால் LLMகளை விட செலவு குறைவு - 80% விலை தள்ளுபடி
+- குறைந்த மாறுதன்மை - மிஸ்ரால் LLMகளுடன் ஒப்பிட்டால் விரைவான பதில்
+- நெகிழ்வாய் - தேவையான வளங்களின் குறைந்த கட்டுப்பாடுகளுடன் பல்வேறு சூழல்களில் பயன்படுத்தக்கூடியது.
 
 
-Mistral Small சிறந்தது:  
-- சுருக்கம், உணர்வு பகுப்பு மற்றும் மொழிபெயர்ப்பு போன்ற உரை சார்ந்த பணிகளுக்கு  
-- அதிக அடிக்கடி கேள்விகள் வருவதால் செலவு செயல்திறன் தேவையான பயன்பாடுகள்  
-- குறைந்த தாமதம் உள்ள குறியீடு பணிகள் மற்றும் வழிகாட்டி உதவிகளுக்கு  
+மிஸ்ரால் ஸ்மால் சிறந்தது:
+- உரை சார்ந்த பணிகள் மாதிரி சுருக்கம், உணர்வு பகுப்பாய்வு மற்றும் மொழிபெயர்ப்பு.
+- செலவுக்கேற்ப அதிக அதிகரிப்பான கோரிக்கைகள் உள்ள பயன்பாடுகள்
+- குறைந்த மாறுதன்மை குறியீடு பணிகள் மாதிரி ஆய்வு மற்றும் குறியீடு பரிந்துரைகள்
 
-## Mistral Small மற்றும் Mistral Large ஒப்பீடு  
+> **குறிப்பு:** முதல் `Mistral-small` மாதிரி Microsoft Foundry இல் ஓய்வு பெற்றது. உதாரணங்கள் `mistral-small-2503` (மிஸ்ரால் ஸ்மால் 3.1) பயன்படுத்துகின்றன. மாதிரிகள் காலத்துடன் ஓய்வு பெறுகின்றன, எனவே [Foundry மாதிரி ஓய்வு அட்டவணை](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst) பரிசீலிக்கவும், கிடைக்கும் புதிய மிஸ்ரால் ஸ்மால் மாதிரியை உங்கள் Foundry பட்டியலில் இருந்து பயன்படுத்தவும்.
 
-Mistral Small மற்றும் Large இடையே latency வேறுபாடுகளை காண கீழ்கண்ட செல்ஸ்களை இயக்கவும்.  
+## மிஸ்ரால் ஸ்மால் மற்றும் மிஸ்ரால் லார்ஜ் ஒப்பீடு
 
-பதில் நேரங்களில் 3-5 விநாடிகள் வரையிலான வேறுபாடு காணலாம். அதே பிராம்டில் பதில் நீளம் மற்றும் பாணியையும் கவனிக்க வேண்டும்.  
+மிஸ்ரால் ஸ்மால் மற்றும் லார்ஜ் இடையேயான பதில் நேர வேறுபாட்டைக் காண கீழ்க்காணும் செல்களை இயக்கவும்.
+
+பதிலளிக்கும் நேரத்தில் 3-5 விநாடிகள் வேறுபாடு இருக்கும். அதே முன்நிலை மிகவும் பதில் நீளமும் பாணியையும் கவனிக்கவும்.
 
 ```python 
 
 import os 
+from urllib.parse import urlsplit
+from openai import OpenAI
+
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Mistral-small"
+model_name = "mistral-small-2503"
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# Point the openai SDK at the Foundry resource's /openai/v1/ route
+# e.g. https://<resource>.services.ai.azure.com/models -> https://<resource>.services.ai.azure.com/openai/v1/
+parsed_endpoint = urlsplit(endpoint)
+resource_url = f"{parsed_endpoint.scheme}://{parsed_endpoint.netloc}"
+base_url = f"{resource_url}/openai/v1/"
+
+client = OpenAI(
+    base_url=base_url,
+    api_key=token,
 )
 
-response = client.complete(
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(content="You are a helpful coding assistant."),
-        UserMessage(content="Can you write a Python function to the fizz buzz test?"),
+        {"role": "system", "content": "You are a helpful coding assistant."},
+        {"role": "user", "content": "Can you write a Python function to the fizz buzz test?"},
     ],
     temperature=1.0,
     top_p=1.0,
@@ -181,23 +198,28 @@ print(response.choices[0].message.content)
 ```python 
 
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from urllib.parse import urlsplit
+from openai import OpenAI
 
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Mistral-large"
+model_name = "Mistral-Large-3"
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# Point the openai SDK at the Foundry resource's /openai/v1/ route
+# e.g. https://<resource>.services.ai.azure.com/models -> https://<resource>.services.ai.azure.com/openai/v1/
+parsed_endpoint = urlsplit(endpoint)
+resource_url = f"{parsed_endpoint.scheme}://{parsed_endpoint.netloc}"
+base_url = f"{resource_url}/openai/v1/"
+
+client = OpenAI(
+    base_url=base_url,
+    api_key=token,
 )
 
-response = client.complete(
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(content="You are a helpful coding assistant."),
-        UserMessage(content="Can you write a Python function to the fizz buzz test?"),
+        {"role": "system", "content": "You are a helpful coding assistant."},
+        {"role": "user", "content": "Can you write a Python function to the fizz buzz test?"},
     ],
     temperature=1.0,
     top_p=1.0,
@@ -209,33 +231,35 @@ print(response.choices[0].message.content)
 
 ```
 
-## Mistral NeMo  
+## மிஸ்ரால் நேமோ
 
-இந்தப் பாடலில் விவாதிக்கப்பட்ட மற்ற இரண்டு மாடல்களுடன் ஒப்பிடுகையில், Mistral NeMo மறைமுக Apache2 உரிமத்துடன் இலவசமாக கிடைக்கும் ஒரே மாடல் ஆகும்.  
+மிஸ்ரால் நேமோ என்பது அப்பாச்சி 2.0 உரிமத்துடன் வெளியிடப்பட்ட திறந்த மாதிரி ஆகும்.
 
-இது Mistral இன் முந்தைய திறந்த மூல LLM, Mistral 7B க்கு மேம்பாடு என்று பார்க்கப்படுகிறது.  
+இது முந்தைய மிஸ்ரால் 7B திறந்த மூல LLMக்கு மேம்படுத்தல் ஆகக் கருதப்படுகிறது.
 
-NeMo மாடலின் பிற அம்சங்கள்:  
+நேமோ மாதிரியின் சில மற்ற அம்சங்கள்:
 
-- *மேலும் திறமையான tokenization:* இந்த மாடல் பொதுவான tiktoken க்கு பதிலாக Tekken tokenizer பயன்படுத்துகிறது. இது அதிக மொழிகள் மற்றும் குறியீடுகளில் சிறந்த செயல்திறனைக் கொடுக்கிறது.  
+- *மேம்பட்ட டோக்கனைசிங்:* இந்த மாதிரி tiktokenக்கு பதிலாக Tekken டோக்கனைசரை பயன்படுத்துகிறது. இது மொழிகள் மற்றும் குறியீடுகளுக்கு மேம்பட்ட செயல்திறனை வழங்குகிறது.
 
-- *Finetuning:* அடிப்படை மாடல் finetuning க்கு கிடைக்கிறது. இது தேவையான பயன்பாடுகளுக்கான அதிக தழுவலை வழங்குகிறது.  
+- *படைப்புத்திறன்:* அடிப்படை மாதிரி படைப்புத்திறனுக்கு கிடைக்கிறது. இதனால் படைப்புத்திறன் தேவையான சூழல்களில் அதிக நெகிழ்வை வழங்குகிறது.
 
-- *சொந்த செயல்பாடு அழைப்பு* - Mistral Large போலே இந்த மாடலும் செயல்பாடு அழைப்பில் பயிற்சி பெற்றுள்ளது. இது திறந்த மூல மாடல்களில் முதல் முறையாக இருப்பதைக் குறிப்பிடுகிறது.  
+- *இயல்பான செயல்பாடுகளுக்கு அழைப்பு* - மிஸ்ரால் லார்ஜ் மாதிரியே, இந்த மாதிரியும் செயல்பாடுகளுக்கு அழைப்புத் திறன் உள்ளது. இது திறந்த மூல மாதிரிகளில் முதன்மையான ஒன்றாக இருக்க வைக்கிறது.
 
 
-### Tokenizer களை ஒப்பிடல்  
+### டோக்கனைசர்களைப் பொருந்துதல்
 
-இந்த எடுத்துக்காட்டில், Mistral NeMo tokenization ஐ Mistral Large உடன் ஒப்பிடப்போவது.  
+இந்த உதாரணத்தில், மிஸ்ரால் நேமோ எப்படி டோக்கனைசிங் செய்கிறது என்பது மிஸ்ரால் லார்ஜுடன் ஒப்பிடப்படுகிறது.
 
-இரண்டும் ஒரே பிராம்டை எடுக்கின்றன, ஆனால் NeMo குறைவான token களை வழங்குவதை நீங்கள் காணலாம்.  
+இரு உதாரணங்களும் ஒரே முன்நிலை எடுத்துக்கொள்ளுகின்றன. மிஸ்ரால் நேமோ Tekken டோக்கனைசரை அறிமுகப்படுத்தியது, இது பழைய SentencePiece டோக்கனைசருடன் ஒப்பிடுகையில் குறைவான டோக்கன்களை பயன்படுத்துகிறது. மிஸ்ரால் லார்ஜ் 3 இப்போது Tekken பயன்படுத்துகிறது, ஆகையால் இரு உதாரணங்களும் ஒரே டோக்கன் எண்ணிக்கையை தருவதை நீங்கள் காண முடியும்.
+
+> **குறிப்பு:** மிஸ்ரால் நேமோ இனி Microsoft Foundry மாதிரி பட்டியலில் இல்லை. கீழ்க்காணும் டோக்கனைசர் உதாரணங்கள் `mistral-common` தொகுப்பை பயன்படுத்தி உள்ளூரில் இயங்கின்றன, இது ஒவ்வொரு மாதிரியின் டோக்கனையர் கோப்பை Hugging Face இலிருந்து பதிவிறக்கம் செய்கிறது, எனவே மாதிரி பூட்டி அல்லது API சாவி தேவையில்லை.
 
 ```bash
-pip install mistral-common
+pip install "mistral-common[hf-hub]"
 ```
 
 ```python 
-# தேவையான பேக்கேஜ்களை இறக்குமதி செய்க:
+# Import needed packages:
 from mistral_common.protocol.instruct.messages import (
     UserMessage,
 )
@@ -246,13 +270,13 @@ from mistral_common.protocol.instruct.tool_calls import (
 )
 from mistral_common.tokens.tokenizers.mistral import MistralTokenizer
 
-# மிஸ்ட்ரல் டோக்கனைசரை ஏற்றவும்
+# Load the Mistral tokenizer from Hugging Face
 
-model_name = "open-mistral-nemo"
+model_name = "mistralai/Mistral-Nemo-Instruct-2407"
 
-tokenizer = MistralTokenizer.from_model(model_name)
+tokenizer = MistralTokenizer.from_hf_hub(model_name)
 
-# செய்திகளின் பட்டியலை டோக்கன்செய்க
+# Tokenize a list of messages
 tokenized = tokenizer.encode_chat_completion(
     ChatCompletionRequest(
         tools=[
@@ -286,12 +310,12 @@ tokenized = tokenizer.encode_chat_completion(
 )
 tokens, text = tokenized.tokens, tokenized.text
 
-# டோக்கன்களின் எண்ணிக்கையை எண்ணுக
+# Count the number of tokens
 print(len(tokens))
 ```
 
 ```python
-# தேவைப்படும் பாக்கேஜ்களை இறக்குமதி செய்க:
+# Import needed packages:
 from mistral_common.protocol.instruct.messages import (
     UserMessage,
 )
@@ -302,13 +326,13 @@ from mistral_common.protocol.instruct.tool_calls import (
 )
 from mistral_common.tokens.tokenizers.mistral import MistralTokenizer
 
-# மிஸ்ட்ரால் டோக்கனைசரை ஏற்றுகொள்
+# Load the Mistral tokenizer from Hugging Face
 
-model_name = "mistral-large-latest"
+model_name = "mistralai/Mistral-Large-3-675B-Instruct-2512"
 
-tokenizer = MistralTokenizer.from_model(model_name)
+tokenizer = MistralTokenizer.from_hf_hub(model_name)
 
-# செய்திகளின் பட்டியலை டோக்கனைஸ் செய்க
+# Tokenize a list of messages
 tokenized = tokenizer.encode_chat_completion(
     ChatCompletionRequest(
         tools=[
@@ -342,13 +366,13 @@ tokenized = tokenizer.encode_chat_completion(
 )
 tokens, text = tokenized.tokens, tokenized.text
 
-# டோக்கன்களின் எண்ணிக்கை கணக்கிடுக
+# Count the number of tokens
 print(len(tokens))
 ```
 
-## கற்குதல் இங்கே நிற்பது இல்லை, பயணத்தை தொடருங்கள்  
+## கற்றல் இங்கு நிற்காது, பயணத்தை தொடருங்கள்
 
-இந்த பாடத்தை முடித்த பிறகு, நமது [Generative AI கற்றல் தொகுப்பை](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) பார்வையிட்டு உங்கள் Generative AI அறிவை மேம்படுத்திக் கொள்ளுங்கள்!  
+இந்த பாடத்தை முடித்த பிறகு, நமது [Generative AI கற்றல் தொகுப்பு](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) யைப் பார்த்து உங்கள் Generative AI அறிவை மேலும் மேம்படுத்தவும்!
 
 ---
 

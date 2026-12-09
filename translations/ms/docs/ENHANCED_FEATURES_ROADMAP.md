@@ -1,139 +1,139 @@
-# Ciri Canggih dan Peta Jalan Penambahbaikan
+# Pelan Hala Tuju Ciri dan Penambahbaikan yang Dipertingkat
 
-Dokumen ini menggariskan penambahbaikan dan peningkatan yang disyorkan untuk kurikulum Generative AI for Beginners, berdasarkan ulasan kod menyeluruh dan analisis amalan terbaik industri.
+Dokumen ini menggariskan peningkatan dan penambahbaikan yang disyorkan untuk kurikulum Generative AI for Beginners, berdasarkan semakan kod yang menyeluruh dan analisis amalan terbaik industri.
 
 ## Ringkasan Eksekutif
 
-Pangkalan kod telah dianalisis dari segi keselamatan, kualiti kod, dan keberkesanan pendidikan. Dokumen ini memberikan cadangan untuk pembaikan segera, penambahbaikan jangka pendek, dan peningkatan masa depan.
+Pangkalan kod telah dianalisis dari segi keselamatan, kualiti kod dan keberkesanan pendidikan. Dokumen ini memberikan cadangan untuk pembaikan segera, penambahbaikan jangka pendek dan peningkatan masa hadapan.
 
 ---
 
-## 1. Penambahbaikan Keselamatan (Keutamaan: Kritikal)
+## 1. Peningkatan Keselamatan (Keutamaan: Kritikal)
 
 ### 1.1 Pembaikan Segera (Selesai)
 
 | Isu | Fail Terjejas | Status |
 |-------|----------------|--------|
-| SECRET_KEY yang dikodkan keras | `05-advanced-prompts/python/aoai-solution.py` | Diperbaiki |
-| Tiada pengesahan env | Pelbagai fail JS/TS | Diperbaiki |
-| Panggilan fungsi tidak selamat | `11-integrating-with-function-calling/js-githubmodels/app.js` | Diperbaiki |
-| Kebocoran pemegang fail | `08-building-search-applications/scripts/` | Diperbaiki |
-| Tiada had masa permintaan | `09-building-image-applications/python/` | Diperbaiki |
+| SECRET_KEY dikodkan secara keras | `05-advanced-prompts/python/aoai-solution.py` | Dibaiki |
+| Pengesahan env tiada | Berbilang fail JS/TS | Dibaiki |
+| Panggilan fungsi tidak selamat | `11-integrating-with-function-calling/js-githubmodels/app.js` | Dibaiki |
+| Kebocoran pemegang fail | `08-building-search-applications/scripts/` | Dibaiki |
+| Had masa permintaan tiada | `09-building-image-applications/python/` | Dibaiki |
 
 ### 1.2 Ciri Keselamatan Tambahan yang Disyorkan
 
-1. **Contoh Had Laju**
-   - Tambah kod contoh menunjukkan cara melaksanakan had laju untuk panggilan API
-   - Demonstrasi corak pemulaan semula eksponen
+1. **Contoh Pengehadan Kadar**
+   - Tambahkan contoh kod yang menunjukkan cara melaksanakan pengehadan kadar untuk panggilan API
+   - Tunjukkan corak sela masa eksponen
 
-2. **Putaran Kunci API**
-   - Tambah dokumentasi amalan terbaik untuk putaran kunci API
-   - Sertakan contoh menggunakan Azure Key Vault atau perkhidmatan serupa
+2. **Penggiliran Kunci API**
+   - Tambahkan dokumentasi tentang amalan terbaik untuk menggilirkankan kunci API
+   - Sertakan contoh penggunaan Azure Key Vault atau perkhidmatan yang serupa
 
-3. **Integrasi Keselamatan Kandungan**
-   - Tambah contoh menggunakan Azure Content Safety API
-   - Demonstrasi corak moderasi input/output
+3. **Penyepaduan Keselamatan Kandungan**
+   - Tambahkan contoh yang menggunakan Azure Content Safety API
+   - Tunjukkan corak penyederhanaan input/output
 
 ---
 
 ## 2. Penambahbaikan Kualiti Kod
 
-### 2.1 Fail Konfigurasi Ditambah
+### 2.1 Fail Konfigurasi Ditambahkan
 
 | Fail | Tujuan |
 |------|---------|
-| `.eslintrc.json` | Peraturan lintingan JavaScript/TypeScript |
-| `.prettierrc` | Standard format kod |
-| `pyproject.toml` | Konfigurasi alatan Python (Black, Ruff, mypy) |
+| `.eslintrc.json` | Peraturan pelintingan JavaScript/TypeScript |
+| `.prettierrc` | Piawaian pemformatan kod |
+| `pyproject.toml` | Konfigurasi perkakasan Python (Black, Ruff, mypy) |
 
-### 2.2 Utiliti Berkongsi Dibuat
+### 2.2 Utiliti Kongsi Dicipta
 
-Modul baru `shared/python/` dengan:
-- `env_utils.py` - Pengendalian pembolehubah persekitaran
+Modul `shared/python/` baharu dengan:
+- `env_utils.py` - Pengendalian pemboleh ubah persekitaran
 - `input_validation.py` - Pengesahan dan sanitasi input
 - `api_utils.py` - Pembalut permintaan API yang selamat
 
 ### 2.3 Penambahbaikan Kod yang Disyorkan
 
-1. **Liputan Hint Jenis**
-   - Tambah hint jenis ke semua fail Python
-   - Aktifkan mod TypeScript ketat dalam semua projek TS
+1. **Liputan Petunjuk Jenis**
+   - Tambahkan petunjuk jenis pada semua fail Python
+   - Dayakan mod TypeScript ketat dalam semua projek TS
 
-2. **Standard Dokumentasi**
-   - Tambah docstring ke semua fungsi Python
-   - Tambah ulasan JSDoc ke semua fungsi JavaScript/TypeScript
+2. **Piawaian Dokumentasi**
+   - Tambahkan docstring pada semua fungsi Python
+   - Tambahkan ulasan JSDoc pada semua fungsi JavaScript/TypeScript
 
-3. **Rangka Kerja Ujian**
-   - Tambah konfigurasi pytest dan ujian contoh _(selesai: konfigurasi pytest dalam `pyproject.toml`; ujian contoh untuk utiliti berkongsi dalam [`tests/`](../../../tests) dijalankan dalam CI)_
-   - Tambah konfigurasi Jest untuk JavaScript/TypeScript
+3. **Rangka Kerja Pengujian**
+   - Tambahkan konfigurasi pytest dan ujian contoh _(selesai: konfigurasi pytest dalam `pyproject.toml`; ujian contoh untuk utiliti kongsi dalam [`tests/`](../../../tests) dijalankan dalam CI)_
+   - Tambahkan konfigurasi Jest untuk JavaScript/TypeScript
 
 ---
 
-## 3. Penambahbaikan Pendidikan
+## 3. Peningkatan Pendidikan
 
-### 3.1 Topik Pelajaran Baru
+### 3.1 Topik Pengajaran Baharu
 
-1. **Keselamatan dalam Aplikasi AI** (Pelajaran Cadangan 22)
-   - Serangan suntikan arahan dan pertahanan
+1. **Keselamatan dalam Aplikasi AI** (Pengajaran 22 yang Dicadangkan)
+   - Serangan suntikan prompt dan pertahanan
    - Pengurusan kunci API
-   - Moderasi kandungan
-   - Had laju dan pencegahan penyalahgunaan
+   - Penyederhanaan kandungan
+   - Pengehadan kadar dan pencegahan penyalahgunaan
 
-2. **Pengeluaran Produksi** (Pelajaran Cadangan 23)
-   - Pengkonteineraan dengan Docker
-   - Saluran CI/CD
-   - Pemantauan dan perekodan log
+2. **Penggunaan dalam Pengeluaran** (Pengajaran 23 yang Dicadangkan)
+   - Pengkontenaan dengan Docker
+   - Saluran paip CI/CD
+   - Pemantauan dan pengelogan
    - Pengurusan kos
 
-3. **Teknik RAG Lanjutan** (Pelajaran Cadangan 24)
+3. **Teknik RAG Lanjutan** (Pengajaran 24 yang Dicadangkan)
    - Carian hibrid (kata kunci + semantik)
-   - Strategi penyusunan semula
-   - RAG berbilang modal
-   - Metodik penilaian
+   - Strategi pemeringkatan semula
+   - RAG multimodal
+   - Metrik penilaian
 
-### 3.2 Penambahbaikan Pelajaran Sedia Ada
+### 3.2 Penambahbaikan Pengajaran Sedia Ada
 
-| Pelajaran | Penambahbaikan yang Disyorkan |
+| Pengajaran | Penambahbaikan yang Disyorkan |
 |--------|------------------------|
-| 06 - Penjanaan Teks | Tambah contoh respons penstriman |
-| 07 - Aplikasi Sembang | Tambah corak memori perbualan |
-| 08 - Aplikasi Carian | Tambah perbandingan pangkalan data vektor |
-| 09 - Penjanaan Gambar | Tambah contoh penyuntingan/variasi imej |
-| 11 - Panggilan Fungsi | Tambah panggilan fungsi selari |
-| 15 - RAG | Tambah perbandingan strategi pemecahan |
-| 17 - Ejen AI | Tambah orkestrasi ejen berganda |
+| 06 - Penjanaan Teks | Tambahkan contoh respons penstriman |
+| 07 - Aplikasi Sembang | Tambahkan corak memori perbualan |
+| 08 - Aplikasi Carian | Tambahkan perbandingan pangkalan data vektor |
+| 09 - Penjanaan Imej | Tambahkan contoh penyuntingan/variasi imej |
+| 11 - Panggilan Fungsi | Tambahkan panggilan fungsi selari |
+| 15 - RAG | Tambahkan perbandingan strategi pembahagian kepada cebisan |
+| 17 - Ejen AI | Tambahkan orkestrasi berbilang ejen |
 
 ---
 
 ## 4. Pemodenan API
 
-### 4.1 Corak API Yang Digugurkan (Migrasi Selesai)
+### 4.1 Corak API yang Tidak Digalakkan (Penghijrahan Selesai)
 
-Semua contoh **sembang** Python dan TypeScript telah dipindahkan dari Chat Completions API ke **Responses API** (`client.responses.create(...)` → `response.output_text`).
+Semua contoh **sembang** Python dan TypeScript telah dipindahkan daripada Chat Completions API kepada **Responses API** (`client.responses.create(...)` → `response.output_text`).
 
-| Corak Lama | Corak Baru | Status |
+| Corak Lama | Corak Baharu | Status |
 |-------------|-------------|--------|
 | `openai.api_type = "azure"` / `AzureOpenAI()` (sembang) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Selesai |
 | `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Selesai |
-| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` pakej `client.responses.create()` → `response.output_text` | Selesai |
+| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | Pakej `openai` `client.responses.create()` → `response.output_text` | Selesai |
 | `df.append()` (pandas) | `pd.concat()` | Selesai |
 
-> **Nota:** Contoh Microsoft Foundry Models yang menggunakan SDK `azure-ai-inference` / `@azure-rest/ai-inference` (`client.complete()`) kekal pada Model Inference API, yang tidak menyokong Responses API. `AzureOpenAI()` sengaja dikekalkan di tempat yang masih sah (embedding dan penjanaan imej).
+> **Nota:** SDK beta `azure-ai-inference` / `@azure-rest/ai-inference` (`client.complete()`) telah ditamatkan pada 2026-08-26. Contoh Microsoft Foundry Models kini menggunakan SDK `openai` dengan titik akhir Foundry `/openai/v1/`: `client.responses.create()` untuk model OpenAI seperti `gpt-5-mini`, dan `client.chat.completions.create()` untuk model bukan OpenAI (cth. Llama) serta demo `temperature`. `AzureOpenAI()` sengaja dikekalkan apabila masih sah (pembenaman dan penjanaan imej).
 
-### 4.2 Ciri API Baru Untuk Demonstrasi
+### 4.2 Ciri API Baharu untuk Ditunjukkan
 
 1. **Output Berstruktur** (OpenAI)
    - Mod JSON
    - Panggilan fungsi dengan skema ketat
 
-2. **Keupayaan Visi**
-   - Analisis imej dengan GPT-4o (visi)
-   - Prompt berbilang modal
+2. **Keupayaan Penglihatan**
+   - Analisis imej dengan GPT-4o (penglihatan)
+   - Prompt multimodal
 
-3. **Alatan Terbina Dalam Responses API** (menggantikan Assistants API lama)
-   - Penterjemah kod
+3. **Alat Terbina dalam Responses API** (menggantikan Assistants API lama)
+   - Pentafsir kod
    - Carian fail
-   - Carian web dan alatan tersuai
+   - Carian web dan alat tersuai
 
 ---
 
@@ -141,7 +141,7 @@ Semua contoh **sembang** Python dan TypeScript telah dipindahkan dari Chat Compl
 
 ### 5.1 Penambahbaikan CI/CD
 
-Dilaksanakan dalam [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): linting/formatting Python (Ruff + Black) **dikuatkuasakan** pada modul utiliti `shared/` yang diselenggara dan dijalankan secara **nasihat** merentasi seluruh kurikulum, serta laluan ESLint nasihat untuk JavaScript/TypeScript. Garis dasar ilustrasi adalah:
+Dilaksanakan dalam [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): pelintingan/pemformatan Python (Ruff + Black) **dikuatkuasakan** pada modul utiliti `shared/` yang diselenggara dan dijalankan sebagai **nasihat** merentasi seluruh kurikulum, selain satu proses ESLint nasihat untuk JavaScript/TypeScript. Garis dasar ilustrasi ialah:
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -174,7 +174,7 @@ jobs:
 
 ### 5.2 Pengimbasan Keselamatan
 
-Dilaksanakan dalam [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): analisis CodeQL untuk Python dan JavaScript/TypeScript (semasa push, pull request, dan jadual mingguan) serta ulasan kebergantungan pada pull request. Garis dasar ilustrasi adalah:
+Dilaksanakan dalam [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): analisis CodeQL untuk Python dan JavaScript/TypeScript (semasa push, permintaan tarik dan mengikut jadual mingguan) serta semakan kebergantungan pada permintaan tarik. Garis dasar ilustrasi ialah:
 
 ```yaml
 # .github/workflows/security.yml
@@ -205,7 +205,7 @@ jobs:
 
 ### 6.1 Penambahbaikan DevContainer
 
-Dilaksanakan dalam [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) dan [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): kontena kini membekalkan Pylance, pemformat Black, Ruff, ESLint, Prettier, dan peluasan Copilot, mengaktifkan format-on-save yang dipautkan kepada konfigurasi Black/Prettier repo, dan memasang alatan pembangun (`ruff`, `black`, `mypy`, `pytest`) supaya [alur kerja kualiti kod](../../../.github/workflows/code-quality.yml) dapat dihasilkan semula secara tempatan. Imej asas `mcr.microsoft.com/devcontainers/universal` telah pun membundel Python dan Node, jadi tiada ciri tambahan diperlukan. Garis dasar ilustrasi adalah:
+Dilaksanakan dalam [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) dan [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): kontena kini disertakan dengan sambungan Pylance, pemformat Black, Ruff, ESLint, Prettier dan Copilot, membolehkan pemformatan semasa penyimpanan yang disambungkan kepada konfigurasi Black/Prettier repositori, serta memasang perkakasan pembangun (`ruff`, `black`, `mypy`, `pytest`) supaya [aliran kerja kualiti kod](../../../.github/workflows/code-quality.yml) boleh dihasilkan semula secara setempat. Imej asas `mcr.microsoft.com/devcontainers/universal` sudah menyertakan Python dan Node, jadi tiada ciri tambahan diperlukan. Garis dasar ilustrasi ialah:
 
 ```json
 {
@@ -239,30 +239,30 @@ Dilaksanakan dalam [`.devcontainer/devcontainer.json`](../../../.devcontainer/de
 }
 ```
 
-### 6.2 Tempat Permainan Interaktif
+### 6.2 Taman Permainan Interaktif
 
-Pertimbangkan untuk menambah:
-- Buku nota Jupyter dengan kunci API telah diisi (melalui persekitaran)
+Pertimbangkan untuk menambahkan:
+- Buku nota Jupyter dengan kunci API yang telah diisi (melalui persekitaran)
 - Demo Gradio/Streamlit untuk pelajar visual
-- Kuiz interaktif untuk penilaian pengetahuan
+- Kuiz interaktif untuk menilai pengetahuan
 
 ---
 
-## 7. Sokongan Pelbagai Bahasa
+## 7. Sokongan Berbilang Bahasa
 
 ### 7.1 Liputan Bahasa Semasa
 
-| Teknologi | Pelajaran Diliputi | Status |
+| Teknologi | Pengajaran yang Diliputi | Status |
 |------------|-----------------|--------|
 | Python | Semua | Lengkap |
-| TypeScript | 06-09, 11 | Separuh |
-| JavaScript | 06-08, 11 | Separuh |
-| .NET/C# | Beberapa | Separuh |
+| TypeScript | 06-09, 11 | Separa |
+| JavaScript | 06-08, 11 | Separa |
+| .NET/C# | Beberapa | Separa |
 
-### 7.2 Penambahan Disyorkan
+### 7.2 Penambahan yang Disyorkan
 
-1. **Go** - Berkembang dalam alatan AI/ML
-2. **Rust** - Aplikasi yang kritikal kepada prestasi
+1. **Go** - Semakin berkembang dalam perkakasan AI/ML
+2. **Rust** - Aplikasi yang kritikal dari segi prestasi
 3. **Java/Kotlin** - Aplikasi perusahaan
 
 ---
@@ -272,20 +272,20 @@ Pertimbangkan untuk menambah:
 ### 8.1 Pengoptimuman Peringkat Kod
 
 1. **Corak Async/Await**
-   - Tambah contoh async untuk pemprosesan kelompok
-   - Demonstrasi panggilan API serentak
+   - Tambahkan contoh async untuk pemprosesan kelompok
+   - Tunjukkan panggilan API serentak
 
-2. **Strategi Caching**
-   - Tambah contoh caching embedding
-   - Demonstrasi corak caching respons
+2. **Strategi Pengecachean**
+   - Tambahkan contoh pengecachean pembenaman
+   - Tunjukkan corak pengecachean respons
 
 3. **Pengoptimuman Token**
-   - Tambah contoh penggunaan tiktoken
-   - Demonstrasi teknik pemampatan prompt
+   - Tambahkan contoh penggunaan tiktoken
+   - Tunjukkan teknik pemampatan prompt
 
 ### 8.2 Contoh Pengoptimuman Kos
 
-Tambah contoh menunjukkan:
+Tambahkan contoh yang menunjukkan:
 - Pemilihan model berdasarkan kerumitan tugas
 - Kejuruteraan prompt untuk kecekapan token
 - Pemprosesan kelompok untuk operasi pukal
@@ -296,19 +296,19 @@ Tambah contoh menunjukkan:
 
 ### 9.1 Status Terjemahan Semasa
 
-Semua terjemahan adalah **lengkap** dan dihasilkan secara automatik oleh [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), yang menghasilkan dan mengekalkan lebih 50 versi bahasa kurikulum selari dengan sumber bahasa Inggeris. Kandungan terjemahan berada di bawah `translations/` dan imej diterjemah di bawah `translated_images/`; senarai penuh bahasa yang tersedia diterbitkan di atas README repositori.
+Semua terjemahan **telah lengkap** dan dijana secara automatik oleh [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), yang menghasilkan dan memastikan lebih daripada 50 versi bahasa kurikulum sentiasa selaras dengan sumber bahasa Inggeris. Kandungan terjemahan disimpan di bawah `translations/` dan imej setempat di bawah `translated_images/`; senarai penuh bahasa yang tersedia diterbitkan di bahagian atas README repositori.
 
 | Aspek | Status |
 |--------|--------|
-| Liputan terjemahan | Lengkap — 50+ bahasa, semua pelajaran |
+| Liputan terjemahan | Lengkap — lebih daripada 50 bahasa, semua pengajaran |
 | Kaedah terjemahan | Automatik melalui [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
-| Disegerakkan dengan sumber Inggeris | Ya — dijana semula secara automatik |
+| Diselaraskan dengan sumber bahasa Inggeris | Ya — dijana semula secara automatik |
 
 ### 9.2 Penambahbaikan Kebolehcapaian
 
-1. Tambah teks alt kepada semua imej
-2. Pastikan contoh kod mempunyai penyorotan sintaks yang betul
-3. Tambah transkrip video untuk semua kandungan video
+1. Tambahkan teks alt pada semua imej
+2. Pastikan contoh kod mempunyai penyerlahan sintaks yang betul
+3. Tambahkan transkrip video untuk semua kandungan video
 4. Pastikan kontras warna memenuhi garis panduan WCAG
 
 ---
@@ -316,36 +316,36 @@ Semua terjemahan adalah **lengkap** dan dihasilkan secara automatik oleh [Azure 
 ## 10. Keutamaan Pelaksanaan
 
 ### Fasa 1: Segera (Minggu 1-2)
-- [x] Betulkan isu keselamatan kritikal
-- [x] Tambah konfigurasi kualiti kod
-- [x] Buat utiliti berkongsi
-- [x] Dokumen panduan keselamatan
+- [x] Baiki isu keselamatan kritikal
+- [x] Tambahkan konfigurasi kualiti kod
+- [x] Cipta utiliti kongsi
+- [x] Dokumentasikan garis panduan keselamatan
 
 ### Fasa 2: Jangka Pendek (Minggu 3-4)
-- [x] Kemas kini corak API yang digugurkan (Chat Completions → Responses API, Python + TypeScript)
-- [ ] Tambah hint jenis ke semua fail Python (selesai untuk modul `shared/` yang diselenggara; contoh pelajaran dikekalkan mudah)
-- [x] Tambah alur kerja CI/CD untuk kualiti kod
-- [x] Buat alur kerja imbasan keselamatan
+- [x] Kemas kini corak API yang tidak digalakkan (Chat Completions → Responses API, Python + TypeScript)
+- [ ] Tambahkan petunjuk jenis pada semua fail Python (selesai untuk modul `shared/` yang diselenggara; contoh pengajaran dikekalkan ringkas)
+- [x] Tambahkan aliran kerja CI/CD untuk kualiti kod
+- [x] Cipta aliran kerja pengimbasan keselamatan
 
 ### Fasa 3: Jangka Sederhana (Bulan 2-3)
-- [ ] Tambah pelajaran keselamatan baru
-- [ ] Tambah pelajaran pengeluaran produksi
-- [x] Perbaiki persediaan DevContainer
-- [ ] Tambah demo interaktif
+- [ ] Tambahkan pengajaran keselamatan baharu
+- [ ] Tambahkan pengajaran penggunaan dalam pengeluaran
+- [x] Perbaik persediaan DevContainer
+- [ ] Tambahkan demo interaktif
 
 ### Fasa 4: Jangka Panjang (Bulan 4+)
-- [ ] Tambah pelajaran RAG lanjutan
-- [ ] Kembangkan liputan bahasa
-- [ ] Tambah suite ujian menyeluruh
-- [ ] Buat program pensijilan
+- [ ] Tambahkan pengajaran RAG lanjutan
+- [ ] Luaskan liputan bahasa
+- [ ] Tambahkan suite ujian yang menyeluruh
+- [ ] Cipta program pensijilan
 
 ---
 
 ## Kesimpulan
 
-Peta jalan ini menyediakan pendekatan berstruktur untuk memperbaiki kurikulum Generative AI for Beginners. Dengan menangani kebimbangan keselamatan, memodenkan API, dan menambah kandungan pendidikan, kursus ini akan menyediakan pelajar dengan lebih baik untuk pembangunan aplikasi AI dunia sebenar.
+Pelan hala tuju ini menyediakan pendekatan berstruktur untuk menambah baik kurikulum Generative AI for Beginners. Dengan menangani kebimbangan keselamatan, memodenkan API dan menambahkan kandungan pendidikan, kursus ini akan menyediakan pelajar dengan lebih baik untuk pembangunan aplikasi AI dunia sebenar.
 
-Untuk sebarang pertanyaan atau sumbangan, sila buka isu di repositori GitHub.
+Untuk pertanyaan atau sumbangan, sila buka isu dalam repositori GitHub.
 
 ---
 

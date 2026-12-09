@@ -1,20 +1,20 @@
-# Retrieval Augmented Generation (RAG) at Mga Vector Database
+# Retrieval Augmented Generation (RAG) at mga Vector Database
 
-[![Retrieval Augmented Generation (RAG) at Mga Vector Database](../../../translated_images/tl/15-lesson-banner.ac49e59506175d4f.webp)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
+[![Retrieval Augmented Generation (RAG) at mga Vector Database](../../../translated_images/tl/15-lesson-banner.ac49e59506175d4f.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
 
-Sa aralin tungkol sa mga aplikasyon ng paghahanap, bahagya nating natutunan kung paano isama ang iyong sariling data sa Malalaking Language Models (LLMs). Sa araling ito, hihimayin pa natin ang mga konsepto ng pag-ground ng iyong data sa iyong aplikasyon ng LLM, ang mekaniks ng proseso, at mga pamamaraan para sa pag-iimbak ng data, kabilang ang mga embeddings at teksto.
+Sa aralin tungkol sa mga search application, sandali nating natutunan kung paano isama ang sarili mong data sa Large Language Models (LLM). Sa araling ito, higit pa nating tatalakayin ang mga konsepto ng pag-ground ng iyong data sa iyong LLM application, ang mga mekanika ng prosesong ito, at ang mga paraan ng pag-iimbak ng data, kabilang ang mga embedding at text.
 
-> **Malapit nang Ilabas ang Video**
+> **Malapit nang Ipalabas ang Video**
 
 ## Panimula
 
-Sa araling ito, tatalakayin natin ang mga sumusunod:
+Tatalakayin natin sa araling ito ang mga sumusunod:
 
-- Isang panimula sa RAG, kung ano ito at bakit ito ginagamit sa AI (artificial intelligence).
+- Isang panimula sa RAG, kung ano ito at kung bakit ito ginagamit sa AI (artificial intelligence).
 
-- Pag-unawa kung ano ang mga vector database at paggawa ng isa para sa ating aplikasyon.
+- Pag-unawa sa mga vector database at paggawa ng isa para sa ating application.
 
-- Isang praktikal na halimbawa kung paano isasama ang RAG sa isang aplikasyon.
+- Isang praktikal na halimbawa kung paano isama ang RAG sa isang application.
 
 ## Mga Layunin sa Pagkatuto
 
@@ -22,69 +22,69 @@ Pagkatapos makumpleto ang araling ito, magagawa mong:
 
 - Ipaliwanag ang kahalagahan ng RAG sa pagkuha at pagproseso ng data.
 
-- I-set up ang aplikasyon ng RAG at i-ground ang iyong data sa isang LLM
+- Mag-set up ng RAG application at i-ground ang isang LLM gamit ang iyong data
 
-- Mabisang pagsasama ng RAG at Mga Vector Database sa Mga Aplikasyon ng LLM.
+- Mabisang isama ang RAG at mga vector database sa mga LLM application.
 
-## Ang Ating Senaryo: pagpapahusay ng ating mga LLM gamit ang sariling data
+## Ang Ating Sitwasyon: pagpapahusay sa ating mga LLM gamit ang sarili nating data
 
-Para sa araling ito, nais nating idagdag ang sariling mga tala sa edukasyong startup, na nagpapahintulot sa chatbot na makakuha ng mas maraming impormasyon tungkol sa iba't ibang paksa. Gamit ang mga tala na mayroon tayo, mas mapag-aaralan ng mga mag-aaral nang mas mabuti at maiintindihan ang iba't ibang paksa, na nagpapadali ng pag-uulit para sa kanilang mga pagsusulit. Para likhain ang ating senaryo, gagamitin natin ang:
+Para sa araling ito, gusto nating idagdag ang sarili nating mga tala sa pang-edukasyong startup upang makakuha ng higit pang impormasyon ang chatbot tungkol sa iba't ibang asignatura. Gamit ang mga tala natin, mas mahusay na makakapag-aral ang mga mag-aaral at mauunawaan ang iba't ibang paksa, kaya mas madali silang makapaghahanda para sa kanilang mga pagsusulit. Para buuin ang sitwasyon natin, gagamitin natin ang:
 
-- `Azure OpenAI:` ang LLM na gagamitin natin para likhain ang chatbot
+- `Azure OpenAI:` ang LLM na gagamitin natin para gumawa ng chatbot
 
-- `Aralin ng AI para sa mga baguhan sa Neural Networks` : ito ang magiging data na pag-uugatang ng ating LLM
+- `AI for beginners' lesson on Neural Networks`: ito ang magiging data na gagamitin nating pang-ground sa ating LLM
 
-- `Azure AI Search` at `Azure Cosmos DB:` vector database para itago ang ating data at gumawa ng search index
+- `Azure AI Search` at `Azure Cosmos DB:` vector database para iimbak ang ating data at gumawa ng search index
 
-Magagawa ng mga user na gumawa ng mga practice quiz mula sa kanilang mga tala, revision flash cards at buodin ito sa mga maigsi at kontekstuwal na buod. Upang magsimula, tingnan muna natin kung ano ang RAG at paano ito gumagana:
+Makakagawa ang mga user ng mga practice quiz at flashcard para sa pagrerepaso mula sa kanilang mga tala, at makagagawa rin ng maiikling buod ng mga ito. Para makapagsimula, tingnan natin kung ano ang RAG at kung paano ito gumagana:
 
 ## Retrieval Augmented Generation (RAG)
 
-Ang chatbot na pinalakas ng LLM ay nagpoproseso ng mga prompt ng user upang bumuo ng mga sagot. Ito ay dinisenyo upang maging interactive at nakikipag-ugnayan sa mga user sa malawak na hanay ng mga paksa. Gayunpaman, ang mga sagot nito ay limitado sa kontekstong ibinigay at batay sa pundasyong data ng pagsasanay. Halimbawa, ang cutoff ng kaalaman ng GPT-4 ay Setyembre 2021, nangangahulugang kulang ito sa kaalaman tungkol sa mga pangyayaring naganap pagkatapos ng panahong iyon. Bukod dito, ang data na ginamit para sanayin ang mga LLM ay hindi kasama ang mga kumpidensyal na impormasyon tulad ng personal na mga tala o manu-manong gamit ng kumpanya.
+Pinoproseso ng chatbot na pinapagana ng LLM ang mga prompt ng user upang bumuo ng mga sagot. Dinisenyo ito upang maging interaktibo at makipag-ugnayan sa mga user tungkol sa napakaraming paksa. Gayunpaman, limitado ang mga sagot nito sa ibinigay na konteksto at sa paunang data ng pagsasanay nito. Halimbawa, ang knowledge cutoff ng GPT-4 ay Setyembre 2021, kaya wala itong kaalaman tungkol sa mga pangyayaring naganap pagkatapos ng panahong iyon. Bukod dito, hindi kasama sa data na ginagamit sa pagsasanay ng mga LLM ang kumpidensiyal na impormasyon gaya ng mga personal na tala o manwal ng produkto ng isang kumpanya.
 
-### Paano Gumagana ang mga RAG (Retrieval Augmented Generation)
+### Paano gumagana ang mga RAG (Retrieval Augmented Generation)
 
-![drawing showing how RAGs work](../../../translated_images/tl/how-rag-works.f5d0ff63942bd3a6.webp)
+![drawing showing how RAGs work](../../../translated_images/tl/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
 
-Ipagpalagay na nais mong mag-deploy ng chatbot na lumilikha ng mga quiz mula sa iyong mga tala, kakailanganin mo ng koneksyon sa knowledge base. Dito pumapasok ang RAG bilang solusyon. Ang mga RAG ay gumagana sa mga sumusunod:
+Ipagpalagay na gusto mong mag-deploy ng chatbot na gumagawa ng mga quiz mula sa iyong mga tala; kakailanganin mo itong ikonekta sa knowledge base. Dito sumasaklolo ang RAG. Ganito gumagana ang mga RAG:
 
-- **Knowledge base:** Bago ang retrieval, kailangang ma-ingest at ma-preprocess ang mga dokumentong ito, karaniwang hinahati ang malalaking dokumento sa mas maliliit na bahagi, binabago ito sa text embedding at iniimbak sa database.
+- **Knowledge base:** Bago kunin ang impormasyon, kailangang ipasok at paunang iproseso ang mga dokumentong ito—karaniwang hinahati ang malalaking dokumento sa mas maliliit na bahagi, ginagawang text embedding ang mga ito, at iniimbak sa isang database.
 
-- **User Query:** nagtatanong ang user ng isang katanungan
+- **Query ng user:** nagtatanong ang user
 
-- **Retrieval:** Kapag may tanong ang user, kinukuha ng embedding model ang kaugnay na impormasyon mula sa ating knowledge base upang magbigay ng karagdagang konteksto na isasama sa prompt.
+- **Pagkuha ng impormasyon:** Kapag nagtanong ang isang user, kinukuha ng embedding model ang may-kaugnayang impormasyon mula sa ating knowledge base upang magbigay ng higit pang kontekstong isasama sa prompt.
 
-- **Augmented Generation:** pinahusay ng LLM ang sagot nito base sa nakuhang data. Pinapayagan nito na ang sagot na mabubuo ay hindi lamang batay sa pre-trained na data kundi pati na rin sa relevanteng impormasyon mula sa dagdag na konteksto. Ginagamit ang nakuha na data upang dagdagan ang mga sagot ng LLM. Pagkatapos, ibinabalik ng LLM ang sagot sa tanong ng user.
+- **Augmented Generation:** pinahuhusay ng LLM ang sagot nito batay sa nakuhang data. Dahil dito, hindi lamang sa paunang sinanay na data ibabatay ang nabuong sagot, kundi pati sa may-kaugnayang impormasyong mula sa idinagdag na konteksto. Ginagamit ang nakuhang data upang dagdagan ang mga sagot ng LLM. Pagkatapos, nagbibigay ang LLM ng sagot sa tanong ng user.
 
-![drawing showing how RAGs architecture](../../../translated_images/tl/encoder-decode.f2658c25d0eadee2.webp)
+![Diagram showing RAG architecture](../../../translated_images/tl/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-Ang arkitektura ng mga RAG ay ipinatutupad gamit ang transformers na binubuo ng dalawang bahagi: isang encoder at isang decoder. Halimbawa, kapag nagtatanong ang user, ang input na teksto ay ‘encoded’ sa mga vector na kumakatawan sa kahulugan ng mga salita at ang mga vector ay ‘decoded’ sa index ng dokumento at bumubuo ng bagong teksto base sa tanong ng user. Ginagamit ng LLM ang parehong encoder-decoder model para bumuo ng output.
+Pinagsasama ng RAG ang isang retriever at isang generator: kino-convert ang query bilang vector, itinutugma ito sa index ng dokumento upang mahanap ang may-kaugnayang mga tipak ng teksto, at ibinibigay ang mga tipak na iyon bilang konteksto sa isang LLM, na bumubuo ng sagot. Maaaring gumamit ng magkaibang modelo ang retriever at generator; hindi nangangailangan ang RAG ng encoder-decoder transformer.
 
-Dalawang pamamaraan sa pagpapatupad ng RAG ayon sa inilahad na papel: [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) ay:
+Ang dalawang paraan ng pagpapatupad ng RAG ayon sa iminungkahing papel na [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) ay:
 
-- **_RAG-Sequence_** gamit ang nakuha na dokumento upang hulaan ang pinakamahusay na posibleng sagot sa tanong ng user
+- **_RAG-Sequence_** gumagamit ng mga nakuhang dokumento upang hulaan ang pinakamainam na sagot sa query ng isang user
 
-- **RAG-Token** gamit ang mga dokumento upang bumuo ng susunod na token, pagkatapos ay kunin ang mga ito upang sagutin ang tanong ng user
+- **RAG-Token** gumagamit ng mga dokumento upang bumuo ng susunod na token, pagkatapos ay kinukuha ang mga ito upang sagutin ang query ng user
 
-### Bakit gagamit ng RAG? 
+### Bakit gagamit ng mga RAG? 
 
-- **Yamang impormasyon:** tinitiyak na ang mga sagot na teksto ay napapanahon at kasalukuyan. Pinapahusay nito ang performans sa mga domain specific tasks sa pamamagitan ng pag-access sa internal na knowledge base.
+- **Yamang impormasyon:** tinitiyak na napapanahon at kasalukuyan ang mga sagot na teksto. Dahil dito, pinahuhusay nito ang performance sa mga gawaing partikular sa isang domain sa pamamagitan ng pag-access sa panloob na knowledge base.
 
-- Binabawasan ang paggawa ng imbento sa pamamagitan ng paggamit ng **mapapatunayang data** sa knowledge base upang magbigay ng konteksto sa mga tanong ng user.
+- Binabawasan ang paggawa-gawa ng impormasyon sa pamamagitan ng paggamit ng **napapatunayang data** sa knowledge base upang magbigay ng konteksto para sa mga query ng user.
 
-- Ito ay **matiwasay na gastusin** dahil mas mura ito kumpara sa pag-fine tune ng LLM.
+- **Matipid** ito dahil mas ekonomiko ito kumpara sa fine-tuning ng isang LLM
 
 ## Paggawa ng knowledge base
 
-Ang ating aplikasyon ay batay sa ating personal na data i.e., ang Aralin sa Neural Network sa kurikulum ng AI Para sa Mga Baguhan.
+Batay ang ating application sa personal nating data, ibig sabihin, sa aralin tungkol sa Neural Network mula sa kurikulum na AI for Beginners.
 
 ### Mga Vector Database
 
-Ang vector database, hindi tulad ng mga tradisyunal na database, ay isang espesyal na database na disenyo para mag-imbak, mag-manage at maghanap ng embedded vectors. Iniimbak nito ang numerikal na representasyon ng mga dokumento. Ang paghahati ng data sa mga numerikal na embedding ay nagpapadali para sa ating AI system na maunawaan at maproseso ang data.
+Di-gaya ng mga tradisyonal na database, ang vector database ay isang espesyalisadong database na idinisenyo upang mag-imbak, mamahala, at maghanap ng mga naka-embed na vector. Nag-iimbak ito ng mga numerikal na representasyon ng mga dokumento. Kapag hinati ang data sa mga numerikal na embedding, mas madali itong maunawaan at maproseso ng ating AI system.
 
-Iniimbak natin ang ating mga embedding sa vector database dahil may limitasyon ang mga LLM sa bilang ng mga token na tinatanggap bilang input. Dahil hindi mo maipapasa ang buong embedding sa isang LLM, kailangan nating hatiin ito sa mga bahagi at kapag nagtatanong ang user, ibabalik ang mga embedding na pinaka-akma sa tanong kasama ang prompt. Nakakatulong din ang paghahati upang mabawasan ang gastos sa bilang ng token na ipinapadaan sa LLM.
+Dahil may limitasyon ang mga LLM sa dami ng input token, hinahati natin ang mga dokumento sa mga tipak bago i-embed ang mga ito. Kapag nagtanong ang isang user, tinutukoy ng mga embedding na pinakakapareho sa query ang mga may-kaugnayang tipak ng teksto, na ibinabalik kasama ng prompt. Binabawasan din ng paghahati sa mga tipak ang bilang ng mga token na ipinapasa sa LLM, kaya maaari nitong mapababa ang mga gastos.
 
-Ilan sa mga kilalang vector database ay ang Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant at DeepLake. Maaari kang gumawa ng Azure Cosmos DB model gamit ang Azure CLI sa pamamagitan ng sumusunod na utos:
+Kabilang sa ilang sikat na vector database ang Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant at DeepLake. Maaari kang gumawa ng modelo ng Azure Cosmos DB gamit ang Azure CLI sa pamamagitan ng sumusunod na command:
 
 ```bash
 az login
@@ -93,9 +93,9 @@ az cosmosdb create -n <cosmos-db-name> -r <resource-group-name>
 az cosmosdb list-keys -n <cosmos-db-name> -g <resource-group-name>
 ```
 
-### Mula sa teksto patungo sa embeddings
+### Mula sa teksto tungo sa mga embedding
 
-Bago tayo mag-imbak ng data, kailangan muna itong i-convert sa vector embeddings bago ito maiimbak sa database. Kung nagtatrabaho ka sa malalaki o mahahabang teksto, maaari mong hatiin ito ayon sa mga tanong na inaasahan mo. Maaaring hatiin ang mga ito sa antas ng pangungusap o talata. Dahil ang paghahati ay nagmula sa kahulugan ng mga salita sa paligid, maaari kang magdagdag ng iba pang konteksto sa isang chunk, halimbawa, sa pamamagitan ng pagdagdag ng pamagat ng dokumento o paglakip ng ilang teksto bago o pagkatapos ng chunk. Maaari mong hatiin ang data tulad ng sumusunod:
+Bago natin iimbak ang data, kakailanganin muna natin itong i-convert sa mga vector embedding. Kung malalaki ang mga dokumentong ginagamit mo o mahahaba ang mga teksto, maaari mong hatiin ang mga ito batay sa mga query na inaasahan mo. Maaaring hatiin ang mga ito sa antas ng pangungusap o talata. Dahil kinukuha ng paghahati ang kahulugan mula sa mga salitang nakapaligid sa mga ito, maaari kang magdagdag ng iba pang konteksto sa isang tipak, halimbawa, sa pamamagitan ng pagdaragdag ng pamagat ng dokumento o pagsasama ng ilang teksto bago o pagkatapos ng tipak. Maaari mong hatiin ang data gaya ng sumusunod:
 
 ```python
 def split_text(text, max_length, min_length):
@@ -109,107 +109,102 @@ def split_text(text, max_length, min_length):
             chunks.append(' '.join(current_chunk))
             current_chunk = []
 
-    # Kung ang huling bahagi ay hindi umabot sa pinakamababang haba, idagdag pa rin ito
+    # If the last chunk didn't reach the minimum length, add it anyway
     if current_chunk:
         chunks.append(' '.join(current_chunk))
 
     return chunks
 ```
 
-Kapag nahati na, maaari nating i-embed ang ating teksto gamit ang iba't ibang embedding model. Ilan sa mga modelong maaaring gamitin ay: word2vec, ada-002 ng OpenAI, Azure Computer Vision at marami pang iba. Ang pagpili ng modelong gagamitin ay depende sa wika na ginagamit mo, uri ng content (teksto/larawan/audio), laki ng input na kaya nitong i-encode at haba ng embedding output.
+Pagkahati sa mga tipak, maaari na nating i-embed ang teksto gamit ang iba't ibang embedding model. Kabilang sa ilang modelong magagamit mo ang: word2vec, ada-002 ng OpenAI, Azure Computer Vision at marami pang iba. Nakadepende ang pagpili ng modelong gagamitin sa mga wikang ginagamit mo, sa uri ng content na ie-encode (teksto/larawan/audio), sa laki ng input na kaya nitong i-encode, at sa haba ng output ng embedding.
 
-Isang halimbawa ng naka-embed na teksto gamit ang OpenAI na `text-embedding-ada-002` na modelo ay:
-![an embedding of the word cat](../../../translated_images/tl/cat.74cbd7946bc9ca38.webp)
+Narito ang isang halimbawa ng naka-embed na teksto gamit ang modelong `text-embedding-ada-002` ng OpenAI:
+![an embedding of the word cat](../../../translated_images/tl/cat.74cbd7946bc9ca38.webp?WT.mc_id=academic-105485-koreyst)
 
-## Pagkuha at Paghahanap gamit ang Vector
+## Pagkuha ng Impormasyon at Vector Search
 
-Kapag nagtatanong ang user, ini-transform ng retriever ito sa vector gamit ang query encoder, pagkatapos ay hahanapin nito sa dokumento sa index ng paghahanap ang mga vector na may kaugnayan sa input. Kapag tapos na, iko-convert nito parehong ang input vector at mga document vector sa teksto at ipapasa ito sa LLM.
+Kapag nagtanong ang isang user, ginagawa itong vector ng retriever gamit ang query encoder, at pagkatapos ay hinahanap nito sa search index ng ating mga dokumento ang mga may-kaugnayang vector sa dokumentong may kaugnayan sa input. Kapag tapos na ito, kino-convert nito sa teksto ang input vector at mga vector ng dokumento, at ipinapasa ang mga ito sa LLM.
 
-### Pagkuha (Retrieval)
+### Pagkuha ng Impormasyon
 
-Nangyayari ang retrieval kapag sinusubukan ng sistema na mabilis mahanap ang mga dokumento mula sa index na tumutugma sa criteria ng paghahanap. Layunin ng retriever na makuha ang mga dokumento na gagamitin upang magbigay ng konteksto at i-ground ang LLM sa iyong data.
+Nagaganap ang pagkuha ng impormasyon kapag sinusubukan ng system na mabilis na hanapin sa index ang mga dokumentong tumutugon sa pamantayan ng paghahanap. Layunin ng retriever na kumuha ng mga dokumentong gagamitin upang magbigay ng konteksto at i-ground ang LLM gamit ang iyong data.
 
-Mayroong ilang paraan upang magsagawa ng paghahanap sa ating database katulad ng:
+May ilang paraan upang magsagawa ng paghahanap sa ating database, gaya ng:
 
-- **Keyword search** - ginagamit para sa paghahanap sa teksto
+- **Paghahanap ayon sa keyword** - ginagamit para sa mga paghahanap ng teksto
 
-- **Vector search** - nagko-convert ng mga dokumento mula sa teksto patungong vector representations gamit ang embedding models, na nagpapahintulot ng **semantic search** gamit ang kahulugan ng mga salita. Ang retrieval ay gagawin sa pamamagitan ng pag-query sa mga dokumentong ang vector representation ay pinakamalapit sa tanong ng user.
+- **Vector search** - kino-convert ang mga dokumento mula sa teksto tungo sa mga representasyong vector gamit ang mga embedding model, na nagbibigay-daan sa **semantic search** gamit ang kahulugan ng mga salita. Isinasagawa ang pagkuha ng impormasyon sa pamamagitan ng pag-query sa mga dokumentong may mga representasyong vector na pinakamalapit sa tanong ng user.
 
-- **Hybrid** - kumbinasyon ng keyword at vector search.
+- **Hybrid** - kumbinasyon ng paghahanap ayon sa keyword at vector search.
 
-Isang hamon sa retrieval ay kapag walang kaparehong sagot sa query sa database, ibabalik ng sistema ang pinakamainam na impormasyong nakuha, subalit maaaring gumamit ng mga taktika tulad ng pagtatakda ng maximum distance para sa relevance o paggamit ng hybrid search na pinagsasama ang keyword at vector search. Sa araling ito gagamit tayo ng hybrid search, isang kumbinasyon ng vector at keyword search. Iimbak natin ang data sa isang dataframe na may mga kolum para sa mga chunks kasama ang embedding.
+Nagiging hamon ang pagkuha ng impormasyon kapag walang katulad na sagot sa query sa database. Ibabalik ng system ang pinakamainam na impormasyong makukuha nito; gayunpaman, maaari kang gumamit ng mga taktika gaya ng pagtatakda ng pinakamalaking distansya para sa pagiging may-kaugnayan o paggamit ng hybrid search na pinagsasama ang paghahanap ayon sa keyword at vector search. Sa araling ito, gagamit tayo ng hybrid search, isang kumbinasyon ng vector search at paghahanap ayon sa keyword. Iimbak natin ang ating data sa isang dataframe na may mga column na naglalaman ng mga tipak at mga embedding ng mga ito.
 
-### Vector Similarity
+### Pagkakatulad ng mga Vector
 
-Hahanapin ng retriever sa knowledge database ang mga embedding na magkalapit, ang pinakamalapit na kapitbahay, dahil ito ay mga teksto na magkatulad. Kapag nagtanong ang user, unang ni-embed ito at pagkatapos ay tinutugma sa mga magkaparehong embedding. Ang karaniwang sukat na ginagamit upang matukoy kung gaano kasimilar ang dalawang vector ay cosine similarity na batay sa anggulo sa pagitan ng dalawang vector.
+Hahanapin ng retriever sa knowledge database ang magkakalapit na embedding—ang mga pinakamalapit na kapitbahay—dahil kumakatawan ang mga ito sa magkatulad na teksto. Sa sitwasyong ito, kapag nagsumite ng query ang isang user, i-e-embed muna ito at pagkatapos ay itutugma sa mga katulad na embedding. Ang pinakakaraniwang panukat sa paghahambing ng pagkakatulad ng mga vector ay cosine similarity, na nakabatay sa anggulo sa pagitan ng dalawang vector.
 
-Maaari rin nating sukatin ang similarity gamit ang ibang alternatibo katulad ng Euclidean distance na siyang tuwid na linya sa pagitan ng mga dulo ng vector at dot product na sumusukat sa kabuuan ng produkto ng mga kaugnay na elemento ng dalawang vector.
+Kabilang sa iba pang panukat na magagamit natin sa pagsukat ng pagkakatulad ang Euclidean distance, na siyang tuwid na linyang nasa pagitan ng mga dulo ng vector, at dot product, na sumusukat sa kabuuan ng mga produkto ng magkakatugmang elemento sa dalawang vector.
 
 ### Search index
 
-Kapag gumagawa ng retrieval, kailangan nating bumuo ng search index para sa knowledge base bago tayo magsagawa ng paghahanap. Ang isang index ay nagsasave ng ating mga embedding at mabilis na nakakakuha ng mga pinaka-magkaparehong chunks kahit sa malalaking database. Maaari nating gawin ang ating index nang lokal gamit ang:
+Kapag kumukuha ng impormasyon, kailangan nating gumawa ng search index para sa ating knowledge base bago magsagawa ng paghahanap. Iniimbak ng isang index ang ating mga embedding at mabilis nitong makukuha ang mga pinakakaparehong tipak kahit sa isang malaking database. Maaari nating gawin ang index nang lokal gamit ang:
 
 ```python
 from sklearn.neighbors import NearestNeighbors
 
 embeddings = flattened_df['embeddings'].to_list()
 
-# Lumikha ng search index
+# Create the search index
 nbrs = NearestNeighbors(n_neighbors=5, algorithm='ball_tree').fit(embeddings)
 
-# Upang mag-query sa index, maaari mong gamitin ang kneighbors method
+# To query the index, you can use the kneighbors method
 distances, indices = nbrs.kneighbors(embeddings)
 ```
 
-### Pag-re-rank
+### Muling pagraranggo
 
-Kapag nag-query ka sa database, maaaring kailanganin mong isalansan ang mga resulta mula sa pinaka-kaugnay. Ang isang reranking LLM ay gumagamit ng Machine Learning upang pagandahin ang kaugnayan ng mga resulta ng paghahanap sa pamamagitan ng pagsasaayos mula sa pinaka-kaugnay. Sa paggamit ng Azure AI Search, awtomatikong ginagawa ang reranking gamit ang semantic reranker. Halimbawa ng pag-re-rank gamit ang nearest neighbours:
+Kapag nag-query ka na sa database, maaaring kailanganin mong ayusin ang mga resulta mula sa pinaka-may-kaugnayan. Gumagamit ang reranking LLM ng Machine Learning upang pahusayin ang pagiging may-kaugnayan ng mga resulta ng paghahanap sa pamamagitan ng pag-aayos sa mga ito mula sa pinakanauugnay. Gamit ang Azure AI Search, awtomatikong isinasagawa ang muling pagraranggo sa pamamagitan ng semantic reranker. Narito ang isang halimbawa kung paano gumagana ang muling pagraranggo gamit ang mga pinakamalapit na kapitbahay:
 
 ```python
-# Hanapin ang mga pinakaparehong dokumento
+# Find the most similar documents
 distances, indices = nbrs.kneighbors([query_vector])
 
-index = []
-# I-print ang mga pinakaparehong dokumento
-for i in range(3):
-    index = indices[0][i]
-    for index in indices[0]:
-        print(flattened_df['chunks'].iloc[index])
-        print(flattened_df['path'].iloc[index])
-        print(flattened_df['distances'].iloc[index])
-    else:
-        print(f"Index {index} not found in DataFrame")
+# Print the three most similar documents with their distance to the question
+for distance, index in zip(distances[0][:3], indices[0][:3]):
+    print(flattened_df['chunks'].iloc[index])
+    print(flattened_df['path'].iloc[index])
+    print(distance)
 ```
 
-## Pagbubuo ng kabuuan
+## Pagsasama-sama ng Lahat
 
-Ang huling hakbang ay ang pagdaragdag ng ating LLM sa halo upang makakuha ng mga sagot na naka-ground sa ating data. Maaari natin itong ipatupad tulad ng sumusunod:
+Ang huling hakbang ay idagdag ang ating LLM upang makakuha tayo ng mga sagot na naka-ground sa ating data. Maaari natin itong ipatupad gaya ng sumusunod:
 
 ```python
 user_input = "what is a perceptron?"
 
 def chatbot(user_input):
-    # I-convert ang tanong sa query vector
+    # Convert the question to a query vector
     query_vector = create_embeddings(user_input)
 
-    # Hanapin ang pinaka-magkakatulad na mga dokumento
+    # Find the most similar documents
     distances, indices = nbrs.kneighbors([query_vector])
 
-    # idagdag ang mga dokumento sa query upang magbigay ng konteksto
+    # add documents to query  to provide context
     history = []
     for index in indices[0]:
         history.append(flattened_df['chunks'].iloc[index])
 
-    # pagsamahin ang kasaysayan at ang input ng user
+    # combine the history and the user input
     history.append(user_input)
 
-    # gumawa ng isang message object
+    # create a message object
     messages=[
         {"role": "system", "content": "You are an AI assistant that helps with AI questions."},
         {"role": "user", "content": "\n\n".join(history) }
     ]
 
-    # gamitin ang Responses API upang gumawa ng sagot
+    # use the Responses API to generate a response
     response = client.responses.create(
         model="gpt-5-mini",
         max_output_tokens=800,
@@ -222,47 +217,47 @@ def chatbot(user_input):
 chatbot(user_input)
 ```
 
-## Pagsusuri ng ating aplikasyon
+## Pagsusuri sa Ating Application
 
-### Mga Sukatan ng Pagsusuri
+### Mga Sukatan sa Pagsusuri
 
-- Kalidad ng mga sagot na ibinigay, na tinitiyak na ito ay natural, malinis magsalita at parang tao
+- Kalidad ng mga ibinigay na sagot, tinitiyak na natural, matatas, at parang tao ang dating ng mga ito
 
-- Kakatakan ng data: pagsusuri kung ang sagot ay nagmula sa ibinigay na mga dokumento
+- Pagkakaangkla ng data: pagsusuri kung nagmula sa mga ibinigay na dokumento ang sagot
 
-- Kaugnayan: pagsusuri kung ang sagot ay tumutugma at may kaugnayan sa tanong na tinanong
+- Kaugnayan: pagsusuri kung tumutugma at may kaugnayan ang sagot sa itinanong
 
-- Daloy ng pagsasalita - kung ang sagot ay grammatikal na makatwiran
+- Katusayan - kung wasto sa gramatika ang sagot
 
 ## Mga Gamit ng RAG (Retrieval Augmented Generation) at mga vector database
 
-Maraming mga iba't ibang gamit kung saan mapapabuti ng function calls ang iyong app katulad ng:
+Maraming iba't ibang sitwasyon kung saan mapapahusay ng RAG ang iyong app, gaya ng:
 
-- Tanong at Sagot: paga-ground ng data ng iyong kumpanya para sa chat na magagamit ng mga empleyado sa pagtatanong.
+- Pagsagot sa mga Tanong: pag-ground sa data ng iyong kumpanya sa isang chat na magagamit ng mga empleyado sa pagtatanong.
 
-- Recommendation Systems: kung saan maaari kang gumawa ng sistema na tumutugma sa pinakakahawig na mga halaga halimbawa mga pelikula, mga restawran at marami pa.
+- Mga Sistema ng Rekomendasyon: kung saan makakagawa ka ng sistemang nagtutugma sa mga halagang pinakakapareho, halimbawa, mga pelikula, restawran at marami pang iba.
 
-- Serbisyo ng chatbot: maaari kang mag-imbak ng kasaysayan ng chat at personalisahin ang pag-uusap base sa data ng user.
+- Mga serbisyo ng chatbot: maaari kang mag-imbak ng kasaysayan ng chat at i-personalize ang usapan batay sa data ng user.
 
-- Paghahanap ng larawan base sa vector embeddings, kapaki-pakinabang sa pagkilala ng larawan at pagtuklas ng anomalya.
+- Paghahanap ng larawan batay sa mga vector embedding, na kapaki-pakinabang sa pagkilala ng larawan at pagtukoy ng anomalya.
 
 ## Buod
 
-Natakpan natin ang mga pangunahing bahagi ng RAG mula sa pagdagdag ng ating data sa aplikasyon, ang query ng user at output. Upang mapadali ang paggawa ng RAG, maaari mong gamitin ang mga framework tulad ng Semanti Kernel, Langchain o Autogen.
+Tinalakay sa araling ito ang mga batayang kaalaman tungkol sa RAG, mula sa pagdaragdag ng data sa iyong application hanggang sa pagproseso ng query at pagbuo ng sagot. Makakatulong ang mga framework gaya ng Semantic Kernel at LangChain sa pagsasaayos ng mga retrieval pipeline. Kung kailangan ng iyong application ng agent na pipili kung kailan kukuha ng impormasyon o tatawag ng iba pang tool, magpatuloy sa [Aralin 17: Pagbuo ng mga AI agent](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), na gumagamit ng Microsoft Agent Framework at Microsoft Foundry.
 
 ## Takdang-Aralin
 
-Para ipagpatuloy ang iyong pag-aaral sa Retrieval Augmented Generation (RAG), maaari kang bumuo ng:
+Upang ipagpatuloy ang pag-aaral mo tungkol sa Retrieval Augmented Generation (RAG), maaari kang bumuo ng:
 
-- Gumawa ng front-end para sa aplikasyon gamit ang framework na iyong napili
+- Gumawa ng front-end para sa application gamit ang framework na pinili mo
 
-- Gamitin ang isang framework, alinman sa LangChain o Semantic Kernel, at gawin muli ang iyong aplikasyon.
+- Gumamit ng framework, alinman sa LangChain o Semantic Kernel, at buuing muli ang iyong application.
 
-Binabati kita sa pagkumpleto ng aralin 👏.
+Binabati ka namin sa pagkumpleto ng aralin 👏.
 
-## Hindi dito nagtatapos ang pagkatuto, ipagpatuloy ang Paglalakbay
+## Hindi dito nagtatapos ang pagkatuto, ipagpatuloy ang paglalakbay
 
-Pagkatapos makumpleto ang araling ito, tingnan ang aming [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) upang ipagpatuloy ang pag-level up ng iyong kaalaman sa Generative AI!
+Pagkatapos makumpleto ang araling ito, tingnan ang aming [koleksiyon ng Pagkatuto sa Generative AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) upang patuloy na mapalawak ang iyong kaalaman sa Generative AI!
 
 ---
 

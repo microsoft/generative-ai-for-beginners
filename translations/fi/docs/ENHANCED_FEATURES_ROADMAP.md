@@ -1,71 +1,71 @@
-# Parannettujen ominaisuuksien ja kehityssuunnitelman tiekartta
+# Ominaisuuksien ja parannusten etenemissuunnitelma
 
-Tämä asiakirja kuvaa suositeltuja parannuksia ja kehitysehdotuksia Generative AI for Beginners -opetussuunnitelmaan, perustuen kattavaan koodin tarkastukseen ja alan parhaiden käytäntöjen analyysiin.
+Tässä dokumentissa esitellään Generative AI for Beginners -opintokokonaisuuteen suositeltuja parannuksia, jotka perustuvat kattavaan koodikatselmointiin ja alan parhaiden käytäntöjen analyysiin.
 
 ## Tiivistelmä
 
-Koodikanta on analysoitu turvallisuuden, koodin laadun ja opetuksellisen tehokkuuden näkökulmasta. Tämä asiakirja tarjoaa suosituksia välittömistä korjauksista, lähiajan parannuksista ja tulevista kehityksistä.
+Koodikanta on analysoitu tietoturvan, koodin laadun ja opetuksellisen vaikuttavuuden näkökulmista. Tässä dokumentissa annetaan suosituksia välittömistä korjauksista, lähiajan parannuksista ja tulevista kehityskohteista.
 
 ---
 
-## 1. Turvallisuuden parannukset (Prioriteetti: Kriittinen)
+## 1. Tietoturvan parannukset (prioriteetti: kriittinen)
 
-### 1.1 Välittömät korjaukset (Valmiit)
+### 1.1 Välittömät korjaukset (valmiit)
 
-| Ongelma | Vaikuttavat tiedostot | Tila |
+| Ongelma | Tiedostot, joita ongelma koskee | Tila |
 |-------|----------------|--------|
-| Koodiin kirjoitettu SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Korjattu |
-| Puuttuva ympäristömuuttujien validointi | Useita JS/TS-tiedostoja | Korjattu |
+| Kovakoodattu SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Korjattu |
+| Ympäristömuuttujien validointi puuttuu | Useita JS/TS-tiedostoja | Korjattu |
 | Turvattomat funktiokutsut | `11-integrating-with-function-calling/js-githubmodels/app.js` | Korjattu |
-| Tiedostokahvojen vuoto | `08-building-search-applications/scripts/` | Korjattu |
-| Puuttuvat pyynnön aikakatkaisut | `09-building-image-applications/python/` | Korjattu |
+| Tiedostokahvojen vuodot | `08-building-search-applications/scripts/` | Korjattu |
+| Pyyntöjen aikakatkaisut puuttuvat | `09-building-image-applications/python/` | Korjattu |
 
-### 1.2 Suositellut lisäturvallisuusominaisuudet
+### 1.2 Suositellut lisätietoturvaominaisuudet
 
-1. **Rajoitusesimerkit**
-   - Lisää esimerkkikoodi, joka näyttää kuinka toteuttaa rajoitus API-kutsuissa
-   - Havainnollista eksponentiaalinen palautuskäyttäytyminen
+1. **Esimerkkejä kutsumäärän rajoittamisesta**
+   - Lisää esimerkkikoodia, joka näyttää, miten API-kutsujen määrää rajoitetaan
+   - Havainnollista eksponentiaalisesti kasvavan uudelleenyritysviiveen malleja
 
-2. **API-avaimen kierto**
-   - Lisää dokumentaatio parhaista käytännöistä API-avainten kiertoon
+2. **API-avainten kierrätys**
+   - Lisää dokumentaatiota API-avainten kierrätyksen parhaista käytännöistä
    - Sisällytä esimerkkejä Azure Key Vaultin tai vastaavien palveluiden käytöstä
 
-3. **Sisällön turvallisuuden integrointi**
-   - Lisää esimerkkejä Azure Content Safety API:sta
-   - Havainnollista syötteen ja tuloksen moderointimalleja
+3. **Sisältöturvallisuuden integrointi**
+   - Lisää esimerkkejä Azure Content Safety API:n käytöstä
+   - Havainnollista syötteiden ja tulosteiden moderointimalleja
 
 ---
 
 ## 2. Koodin laadun parannukset
 
-### 2.1 Konfiguraatiotiedostot lisätty
+### 2.1 Lisätyt asetustiedostot
 
 | Tiedosto | Tarkoitus |
 |------|---------|
-| `.eslintrc.json` | JavaScript/TypeScript-linttausasetukset |
-| `.prettierrc` | Koodin muotoilun standardit |
-| `pyproject.toml` | Python-työkalujen konfiguraatio (Black, Ruff, mypy) |
+| `.eslintrc.json` | JavaScriptin/TypeScriptin linttaussäännöt |
+| `.prettierrc` | Koodin muotoilustandardit |
+| `pyproject.toml` | Python-työkalujen asetukset (Black, Ruff, mypy) |
 
-### 2.2 Jaetut apuohjelmat luotu
+### 2.2 Luodut yhteiset apuohjelmat
 
-Uusi `shared/python/` -moduuli sisältää:
+Uusi `shared/python/`-moduuli, joka sisältää:
 - `env_utils.py` - Ympäristömuuttujien käsittely
 - `input_validation.py` - Syötteiden validointi ja puhdistus
-- `api_utils.py` - Turvalliset API-pyyntöjen rullaukset
+- `api_utils.py` - Turvalliset API-pyyntöjen käärefunktiot
 
 ### 2.3 Suositellut koodin parannukset
 
 1. **Tyyppivihjeiden kattavuus**
    - Lisää tyyppivihjeet kaikkiin Python-tiedostoihin
-   - Ota käyttöön tiukka TypeScript-tila kaikissa TS-projekteissa
+   - Ota TypeScriptin tiukka tila käyttöön kaikissa TS-projekteissa
 
 2. **Dokumentointistandardit**
-   - Lisää docstringit kaikkiin Python-funktioihin
+   - Lisää dokumentointimerkkijonot kaikkiin Python-funktioihin
    - Lisää JSDoc-kommentit kaikkiin JavaScript/TypeScript-funktioihin
 
 3. **Testauskehys**
-   - Lisää pytest-asetukset ja esimerkkitestit _(valmiina: pytest-asetus `pyproject.toml`-tiedostossa; esimerkkitestit jaetuille apuohjelmille [`tests/`](../../../tests) -hakemistossa, joita ajaa CI)_
-   - Lisää Jest-konfiguraatio JavaScript/TypeScriptille
+   - Lisää pytest-asetukset ja esimerkkitestit _(tehty: pytest-asetukset tiedostossa `pyproject.toml`; yhteisten apuohjelmien esimerkkitestit kohdassa [`tests/`](../../../tests) suoritetaan CI:ssä)_
+   - Lisää Jest-asetukset JavaScriptille/TypeScriptille
 
 ---
 
@@ -73,65 +73,65 @@ Uusi `shared/python/` -moduuli sisältää:
 
 ### 3.1 Uudet oppituntien aiheet
 
-1. **Turvallisuus tekoälysovelluksissa** (Ehdotettu oppitunti 22)
-   - Kehoteinjektiohyökkäykset ja suojaukset
+1. **Tekoälysovellusten tietoturva** (ehdotettu oppitunti 22)
+   - Kehoteinjektiohyökkäykset ja niiltä puolustautuminen
    - API-avainten hallinta
    - Sisällön moderointi
-   - Rajoitus ja väärinkäytön ehkäisy
+   - Kutsumäärän rajoittaminen ja väärinkäytösten ehkäisy
 
-2. **Tuotantoon käyttöönotto** (Ehdotettu oppitunti 23)
+2. **Tuotantokäyttöönotto** (ehdotettu oppitunti 23)
    - Kontitus Dockerilla
    - CI/CD-putket
-   - Monitorointi ja lokitus
+   - Valvonta ja lokitus
    - Kustannusten hallinta
 
-3. **Edistyneet RAG-tekniikat** (Ehdotettu oppitunti 24)
-   - Hybridihaku (avainsanat + semanttinen)
+3. **Edistyneet RAG-tekniikat** (ehdotettu oppitunti 24)
+   - Hybridihaku (avainsana + semanttinen)
    - Uudelleenjärjestelystrategiat
-   - Monimodaalinen RAG
+   - Multimodaalinen RAG
    - Arviointimittarit
 
 ### 3.2 Nykyisten oppituntien parannukset
 
 | Oppitunti | Suositeltu parannus |
 |--------|------------------------|
-| 06 - Tekstintuotanto | Lisää suoravirtauksen esimerkit |
-| 07 - Chat-sovellukset | Lisää keskustelumuistin mallit |
-| 08 - Hakusovellukset | Lisää vektoripohjaisten tietokantojen vertailu |
-| 09 - Kuvantuotanto | Lisää kuvan muokkaus/variaatioesimerkit |
+| 06 - Tekstin generointi | Lisää esimerkkejä suoratoistetuista vastauksista |
+| 07 - Chat-sovellukset | Lisää keskustelumuistin toteutusmalleja |
+| 08 - Hakusovellukset | Lisää vektoritietokantojen vertailu |
+| 09 - Kuvien generointi | Lisää esimerkkejä kuvien muokkauksesta ja variaatioista |
 | 11 - Funktiokutsut | Lisää rinnakkaiset funktiokutsut |
-| 15 - RAG | Lisää pilkkomisstrategian vertailu |
-| 17 - Tekoälyagentit | Lisää moni-agenttien orkestrointi |
+| 15 - RAG | Lisää paloittelustrategioiden vertailu |
+| 17 - Tekoälyagentit | Lisää usean agentin orkestrointi |
 
 ---
 
-## 4. API:n modernisointi
+## 4. API-rajapintojen modernisointi
 
-### 4.1 Vanhentuneet API-kuviot (Migraatio valmis)
+### 4.1 Vanhentuneet API-mallit (siirto valmis)
 
-Kaikki Python- ja TypeScript-chat-esimerkit on muunnettu Chat Completions APIsta Responses APIin (`client.responses.create(...)` → `response.output_text`).
+Kaikki Pythonin ja TypeScriptin **chat**-esimerkit on siirretty Chat Completions API:sta **Responses API:in** (`client.responses.create(...)` → `response.output_text`).
 
-| Vanha kuvio | Uusi kuvio | Tila |
+| Vanha malli | Uusi malli | Tila |
 |-------------|-------------|--------|
 | `openai.api_type = "azure"` / `AzureOpenAI()` (chat) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Valmis |
 | `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Valmis |
-| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` paketti `client.responses.create()` → `response.output_text` | Valmis |
+| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai`-paketti `client.responses.create()` → `response.output_text` | Valmis |
 | `df.append()` (pandas) | `pd.concat()` | Valmis |
 
-> **Huom:** Microsoft Foundry Models -esimerkit, jotka käyttävät `azure-ai-inference` / `@azure-rest/ai-inference` SDK:ta (`client.complete()`), pysyvät Model Inference API:ssa, joka ei tue Responses APIa. `AzureOpenAI()` pidetään tarkoituksella siellä missä se edelleen on voimassa (embeddings ja kuvantuotanto).
+> **Huomautus:** Beta-vaiheen `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) poistettiin käytöstä 2026-08-26. Microsoft Foundry Models -esimerkit käyttävät nyt `openai` SDK:ta Foundryn `/openai/v1/`-päätepisteen kanssa: `client.responses.create()` OpenAI-malleille kuten `gpt-5-mini` sekä `client.chat.completions.create()` muille kuin OpenAI-malleille (esim. Llama) ja `temperature`-demoille. `AzureOpenAI()` säilytetään tarkoituksellisesti siellä, missä se on edelleen käyttökelpoinen (upotukset ja kuvien generointi).
 
-### 4.2 Uudet API-ominaisuudet esitettäväksi
+### 4.2 Havainnollistettavat uudet API-ominaisuudet
 
-1. **Rakenteelliset vastaukset** (OpenAI)
+1. **Rakenteiset tulosteet** (OpenAI)
    - JSON-tila
    - Funktiokutsut tiukkojen skeemojen kanssa
 
-2. **Näkökyvyt**
-   - Kuvanalyysi GPT-4o (vision) avulla
-   - Monimodaaliset kehoteet
+2. **Kuvantunnistusominaisuudet**
+   - Kuva-analyysi GPT-4o:lla (vision)
+   - Multimodaaliset kehotteet
 
 3. **Responses API:n sisäänrakennetut työkalut** (korvaa vanhan Assistants API:n)
-   - Koodin tulkki
+   - Kooditulkki
    - Tiedostohaku
    - Verkkohaku ja mukautetut työkalut
 
@@ -141,7 +141,7 @@ Kaikki Python- ja TypeScript-chat-esimerkit on muunnettu Chat Completions APIsta
 
 ### 5.1 CI/CD-parannukset
 
-Toteutettu tiedostossa [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): Pythonin linttaus/muotoilu (Ruff + Black) on **pakollinen** ylläpidetyssä `shared/` apuohjelmamoduulissa ja toimii **suosituksena** muissa opetussisällöissä, sekä suosituksena ESLint-käsky JavaScript/TypeScriptille. Esimerkkiperustaso oli:
+Toteutettu kohdassa [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): Pythonin linttaus ja muotoilu (Ruff + Black) ovat **pakollisia** ylläpidetylle `shared/`-apuohjelmamoduulille ja **suositusluonteisia** muualla opintokokonaisuudessa, minkä lisäksi JavaScriptille/TypeScriptille suoritetaan suositusluonteinen ESLint-tarkistus. Havainnollistava lähtökohta oli:
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -172,9 +172,9 @@ jobs:
       - run: npx eslint .
 ```
 
-### 5.2 Turvallisuusskannaus
+### 5.2 Tietoturvaskannaus
 
-Toteutettu tiedostossa [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): CodeQL-analyysi Pythonille ja JavaScript/TypeScriptille (push, pull request ja viikoittain) sekä riippuvuuksien tarkastus pull requesteissa. Esimerkkiperustaso oli:
+Toteutettu kohdassa [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): CodeQL-analyysi Pythonille ja JavaScriptille/TypeScriptille (push- ja pull request -tapahtumissa sekä viikoittain) sekä riippuvuuksien tarkistus pull request -pyynnöissä. Havainnollistava lähtökohta oli:
 
 ```yaml
 # .github/workflows/security.yml
@@ -205,7 +205,7 @@ jobs:
 
 ### 6.1 DevContainer-parannukset
 
-Toteutettu tiedostoissa [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) ja [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): säiliö sisältää nyt Pylancen, Black-muotoilijan, Ruffin, ESLintin, Prettierin ja Copilotin laajennukset, sallii muotoilun tallennettaessa repo-laajuisella Black/Prettier-konfiguraatiolla ja asentaa kehitystyökalut (`ruff`, `black`, `mypy`, `pytest`), jotta [code-quality työnkulku](../../../.github/workflows/code-quality.yml) voidaan toistaa paikallisesti. `mcr.microsoft.com/devcontainers/universal` peruskuva sisältää Pythonin ja Noden, joten lisäominaisuuksia ei tarvita. Esimerkkiperustaso oli:
+Toteutettu kohdissa [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) ja [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): kontti sisältää nyt Pylance-, Black-muotoilu-, Ruff-, ESLint-, Prettier- ja Copilot-laajennukset, ottaa käyttöön tallennuksen yhteydessä tehtävän muotoilun tietovaraston Black/Prettier-asetusten mukaisesti ja asentaa kehittäjätyökalut (`ruff`, `black`, `mypy`, `pytest`), jotta [koodin laadun työnkulku](../../../.github/workflows/code-quality.yml) voidaan suorittaa paikallisesti. `mcr.microsoft.com/devcontainers/universal`-peruslevykuva sisältää jo Pythonin ja Noden, joten lisäominaisuuksia ei tarvita. Havainnollistava lähtökohta oli:
 
 ```json
 {
@@ -239,113 +239,113 @@ Toteutettu tiedostoissa [`.devcontainer/devcontainer.json`](../../../.devcontain
 }
 ```
 
-### 6.2 Interaktiivinen harjoitusympäristö
+### 6.2 Interaktiivinen kokeiluympäristö
 
-Harkitse seuraavia lisäyksiä:
-- Jupyter-muistikirjat esitäytetyillä API-avaimilla (ympäristömuuttujien kautta)
+Harkitse seuraavien lisäämistä:
+- Jupyter-muistikirjat, joissa API-avaimet on täytetty valmiiksi (ympäristöstä)
 - Gradio/Streamlit-demot visuaalisille oppijoille
-- Interaktiiviset tietovisat tiedon arvioimiseksi
+- Interaktiiviset tietovisat osaamisen arviointiin
 
 ---
 
-## 7. Monikielinen tuki
+## 7. Usean ohjelmointikielen tuki
 
-### 7.1 Nykyinen kielituki
+### 7.1 Nykyinen kielikattavuus
 
-| Teknologia | Käsitellyt oppitunnit | Tila |
+| Teknologia | Katetut oppitunnit | Tila |
 |------------|-----------------|--------|
-| Python | Kaikki | Täydellinen |
+| Python | Kaikki | Kattava |
 | TypeScript | 06-09, 11 | Osittainen |
 | JavaScript | 06-08, 11 | Osittainen |
-| .NET/C# | Jotkut | Osittainen |
+| .NET/C# | Jotkin | Osittainen |
 
 ### 7.2 Suositellut lisäykset
 
-1. **Go** - Kasvava AI/ML-työkalujen kieli
-2. **Rust** - Suorituskykykritiikka sovelluksissa
-3. **Java/Kotlin** - Enterprise-sovellukset
+1. **Go** - Yleistyy tekoäly- ja koneoppimistyökaluissa
+2. **Rust** - Suorituskykykriittiset sovellukset
+3. **Java/Kotlin** - Yrityssovellukset
 
 ---
 
-## 8. Suorituskyvyn optimoinnit
+## 8. Suorituskyvyn optimointi
 
-### 8.1 Kooditasoiset optimoinnit
+### 8.1 Kooditason optimoinnit
 
 1. **Async/Await-mallit**
-   - Lisää asynkronisia esimerkkejä eräprosessoinnista
-   - Havainnollista rinnakkaiset API-kutsut
+   - Lisää asynkronisia esimerkkejä eräkäsittelystä
+   - Havainnollista samanaikaisia API-kutsuja
 
 2. **Välimuististrategiat**
-   - Lisää upotusten välimuistiesimerkkejä
-   - Havainnollista vastausvälimuistimallit
+   - Lisää esimerkkejä upotusten välimuistitallennuksesta
+   - Havainnollista vastausten välimuistitallennuksen malleja
 
-3. **Tokenien optimointi**
-   - Lisää tiktokenin käytön esimerkkejä
-   - Havainnollista kehotteen pakkaustekniikoita
+3. **Tokenien käytön optimointi**
+   - Lisää tiktokenin käyttöesimerkkejä
+   - Havainnollista kehotteiden tiivistämistekniikoita
 
-### 8.2 Kustannusten optimointiesimerkit
+### 8.2 Esimerkkejä kustannusten optimoinnista
 
-Lisää esimerkkejä, jotka osoittavat:
-- Mallin valinnan tehtävän monimutkaisuuden mukaan
-- Kehotteen optimointia token-efektiivisyyteen
-- Eräprosessi bulk-toimintoihin
+Lisää esimerkkejä, jotka havainnollistavat:
+- Mallin valintaa tehtävän monimutkaisuuden perusteella
+- Kehotesuunnittelua tokenien tehokasta käyttöä varten
+- Eräkäsittelyä suurille työmäärille
 
 ---
 
-## 9. Saavutettavuus ja kansainvälistyminen
+## 9. Saavutettavuus ja kansainvälistäminen
 
-### 9.1 Nykyinen käännösten tila
+### 9.1 Käännösten nykytila
 
-Kaikki käännökset ovat **valmiit** ja tuotettu automaattisesti [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) -työkalulla, joka tuottaa ja pitää yli 50 kieliversiota opetussuunnitelmasta synkronoituna englanninkielisen lähteen kanssa. Käännetty sisältö sijaitsee `translations/`-kansiossa ja lokalisoidut kuvat `translated_images/`-kansiossa; kaikkien saatavilla olevien kielten täydellinen lista on julkaistu projektin README-tiedoston alussa.
+Kaikki käännökset ovat **valmiita** ja automaattisesti [Azure Co-op Translatorin](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) tuottamia. Se tuottaa opintokokonaisuudesta yli 50 kieliversiota ja pitää ne synkronoituina englanninkielisen lähteen kanssa. Käännetty sisältö sijaitsee kohdassa `translations/` ja lokalisoidut kuvat kohdassa `translated_images/`; täydellinen luettelo saatavilla olevista kielistä on julkaistu tietovaraston README-tiedoston alussa.
 
-| Näkökulma | Tila |
+| Osa-alue | Tila |
 |--------|--------|
 | Käännösten kattavuus | Täydellinen — yli 50 kieltä, kaikki oppitunnit |
-| Käännösmenetelmä | Automaattinen Azure Co-op Translatorin kautta |
-| Synkronoitu englanninkielisen lähteen kanssa | Kyllä — uudelleenluotu automaattisesti |
+| Käännösmenetelmä | Automaattinen, [Azure Co-op Translatorilla](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
+| Synkronoitu englanninkielisen lähteen kanssa | Kyllä — luodaan uudelleen automaattisesti |
 
 ### 9.2 Saavutettavuuden parannukset
 
 1. Lisää vaihtoehtoinen teksti kaikkiin kuviin
-2. Varmista, että koodiesimerkeissä on asianmukainen syntaksiväritys
-3. Lisää videotekstit kaikille videoaineistoille
-4. Varmista, että värikontrasti täyttää WCAG-ohjeet
+2. Varmista, että koodiesimerkeissä on asianmukainen syntaksin korostus
+3. Lisää tekstivastineet kaikkeen videosisältöön
+4. Varmista, että värikontrasti täyttää WCAG-ohjeistuksen vaatimukset
 
 ---
 
 ## 10. Toteutuksen priorisointi
 
-### Vaihe 1: Välittömät toimet (Viikko 1-2)
-- [x] Korjaa kriittiset turvallisuusongelmat
-- [x] Lisää koodin laadun konfigurointi
-- [x] Luo jaetut apuohjelmat
-- [x] Dokumentoi turvallisuusohjeet
+### Vaihe 1: Välitön (viikot 1-2)
+- [x] Korjaa kriittiset tietoturvaongelmat
+- [x] Lisää koodin laadun asetukset
+- [x] Luo yhteiset apuohjelmat
+- [x] Dokumentoi tietoturvaohjeet
 
-### Vaihe 2: Lyhyen aikavälin toimet (Viikko 3-4)
-- [x] Päivitä vanhentuneet API-kuviot (Chat Completions → Responses API, Python + TypeScript)
-- [ ] Lisää tyyppivihjeet kaikkiin Python-tiedostoihin (valmiina ylläpidetylle `shared/` moduulille; oppituntiesimerkit pidetään yksinkertaisina)
-- [x] Lisää CI/CD-työnkulut koodin laadulle
-- [x] Luo turvallisuusskannaus työnkulku
+### Vaihe 2: Lyhyt aikaväli (viikot 3-4)
+- [x] Päivitä vanhentuneet API-mallit (Chat Completions → Responses API, Python + TypeScript)
+- [ ] Lisää tyyppivihjeet kaikkiin Python-tiedostoihin (tehty ylläpidetylle `shared/`-moduulille; oppituntien esimerkit pidetty yksinkertaisina)
+- [x] Lisää CI/CD-työnkulut koodin laadun tarkistamiseen
+- [x] Luo tietoturvaskannauksen työnkulku
 
-### Vaihe 3: Keskipitkän aikavälin toimet (Kuukaudet 2-3)
-- [ ] Lisää uusi turvallisuusoppitunti
-- [ ] Lisää tuotantoon käyttöönotto opetukseen
-- [x] Paranna DevContainerin asetuksia
-- [ ] Lisää interaktiiviset demot
+### Vaihe 3: Keskipitkä aikaväli (kuukaudet 2-3)
+- [ ] Lisää uusi tietoturvaoppitunti
+- [ ] Lisää tuotantokäyttöönottoa käsittelevä oppitunti
+- [x] Paranna DevContainer-asetuksia
+- [ ] Lisää interaktiivisia demoja
 
-### Vaihe 4: Pitkän aikavälin toimet (Kuukaudet 4+)
+### Vaihe 4: Pitkä aikaväli (kuukaudesta 4 alkaen)
 - [ ] Lisää edistynyt RAG-oppitunti
-- [ ] Laajenna kielitukea
-- [ ] Lisää kattava testauspaketti
+- [ ] Laajenna ohjelmointikielten kattavuutta
+- [ ] Lisää kattava testikokoelma
 - [ ] Luo sertifiointiohjelma
 
 ---
 
 ## Yhteenveto
 
-Tämä tiekartta tarjoaa rakenteellisen lähestymistavan Generative AI for Beginners -opetussuunnitelman parantamiseen. Käsittelemällä turvallisuuskysymyksiä, modernisoimalla API:t ja lisäämällä opetussisältöjä, kurssi valmistaa opiskelijat paremmin käytännön tekoälysovellusten kehitykseen.
+Tämä etenemissuunnitelma tarjoaa jäsennellyn lähestymistavan Generative AI for Beginners -opintokokonaisuuden parantamiseen. Tietoturvaongelmien ratkaiseminen, API-rajapintojen modernisointi ja opetussisällön lisääminen valmistavat opiskelijoita paremmin tekoälysovellusten kehittämiseen käytännössä.
 
-Kysymyksiä tai kontribuutioita varten avaa issue GitHub-repositoriossa.
+Jos sinulla on kysyttävää tai haluat osallistua kehitykseen, avaa issue GitHub-tietovarastossa.
 
 ---
 

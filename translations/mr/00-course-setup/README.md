@@ -1,124 +1,126 @@
-# या कोर्ससह सुरूवात करणे
+# या अभ्यासक्रमाची सुरुवात करा
 
-आम्ही तुम्हाला हा कोर्स सुरू करताना आणि तुम्ही जनरेटिव्ह AI सह काय तयार कराल हे पाहताना अत्यंत उत्साहित आहोत!
+तुम्ही हा अभ्यासक्रम सुरू करणार आहात आणि जनरेटिव्ह AI वापरून काय तयार करण्याची प्रेरणा मिळते ते पाहणार आहात, याचा आम्हाला खूप आनंद आहे!
 
-तुमच्या यशासाठी, या पृष्ठावर सेटअप पावले, तांत्रिक आवश्यकता, आणि आवश्यक असल्यास मदत कुठे मिळेल हे स्पष्ट केले आहे.
+तुमचे यश सुनिश्चित करण्यासाठी, या पृष्ठावर सेटअपच्या पायऱ्या, तांत्रिक आवश्यकता आणि मदतीची गरज भासल्यास ती कुठे मिळेल याची माहिती दिली आहे.
 
-## सेटअप पावले
+## सेटअपच्या पायऱ्या
 
-हा कोर्स सुरू करण्यासाठी, तुम्हाला खालील पावले पूर्ण करावी लागतील.
+हा अभ्यासक्रम सुरू करण्यासाठी, तुम्हाला पुढील पायऱ्या पूर्ण कराव्या लागतील.
 
-### 1. हा रेपो Fork करा
+### १. या रेपोची फोर्क प्रत तयार करा
 
-[हा संपूर्ण रेपो Fork करा](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) तुमच्या स्वतःच्या GitHub खात्यावर जेणेकरून तुम्ही कोणताही कोड बदलू शकता आणि आव्हाने पूर्ण करू शकता. तुम्ही हा रेपो आणि संबंधित रेपोज शोधण्यासाठी [स्टार (🌟)](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) देखील देऊ शकता.
+[या संपूर्ण रेपोची फोर्क प्रत तयार करा](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) कोडमध्ये बदल करता यावेत आणि आव्हाने पूर्ण करता यावीत यासाठी ती तुमच्या स्वतःच्या GitHub खात्यावर तयार करा. तुम्ही हा रेपो आणि त्याच्याशी संबंधित रेपो सहज शोधण्यासाठी त्याला [स्टार (🌟) देखील करू शकता](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) .
 
-### 2. कोडस्पेस तयार करा
+### २. कोडस्पेस तयार करा
 
-कोड चालवताना कोणत्याही अवलंबित्वाच्या समस्या टाळण्यासाठी, आम्ही शिफारस करतो की तुम्ही हा कोर्स [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst) मध्ये चालवा.
+कोड चालवताना अवलंबित्वाच्या समस्या टाळण्यासाठी, आम्ही हा अभ्यासक्रम [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
 
-आपल्या Fork मध्ये: **Code -> Codespaces -> New on main**
+तुमच्या फोर्कमध्ये: **कोड -> कोडस्पेसेस -> मुख्य शाखेवर नवीन**
 
-![Dialog showing buttons to create a codespace](../../../translated_images/mr/who-will-pay.4c0609b1c7780f44.webp)
+![कोडस्पेस तयार करण्यासाठीची बटणे दाखवणारा संवाद](../../../translated_images/mr/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-#### 2.1 एक गुपित जोडा
+#### २.१ OpenAI उदाहरणांसाठी सिक्रेट जोडा
 
-1. ⚙️ गियर आयकॉन -> कमांड पॅलेट -> Codespaces : Manage user secret -> नव्या गुपित जोडा.
-2. नाव OPENAI_API_KEY, तुमचा की पेस्ट करा, जतन करा.
+1. ⚙️ गिअर चिन्ह -> कमांड पॅलेट-> कोडस्पेसेस : वापरकर्ता सिक्रेट व्यवस्थापित करा -> नवीन सिक्रेट जोडा.
+2. नाव OPENAI_API_KEY, तुमची की पेस्ट करा आणि सेव्ह करा.
 
-### 3. पुढे काय?
+साठी [धडा 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), ही API कीची पायरी वगळा. त्यातील Python आणि .NET नमुन्यांमध्ये Foundry प्रोजेक्टसह Microsoft Entra ID साइन-इन वापरले जाते. Python 3.11+ किंवा .NET 8 SDK अथवा त्यानंतरच्या आवृत्तीसह, धड्यात दिलेल्या अवलंबित्व आणि पर्यावरण सेटअपच्या सूचनांचे पालन करा.
 
-| मला काय करायचंय…        | येथे जा…                                                            |
-|------------------------|--------------------------------------------------------------------|
-| धडा 1 सुरू करा          | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| ऑफलाइन काम करा         | [`setup-local.md`](02-setup-local.md)                                   |
-| LLM प्रदाता सेटअप करा   | [`providers.md`](03-providers.md)                                        |
-| इतर शिकणाऱ्यांना भेटा   | [आमच्या Discord मध्ये सामील व्हा](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+### ३. पुढे काय?
 
-## समस्या निराकरण
+| मला हवे आहे…          | येथे जा…                                                                  |
+|---------------------|-------------------------------------------------------------------------|
+| धडा १ सुरू करा      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| ऑफलाइन काम करा        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| LLM प्रदाता सेटअप करा | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| इतर शिकणाऱ्यांना भेटा | [आमच्या Discord मध्ये सामील व्हा](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+
+## समस्यानिवारण
 
 
-| लक्षण                                   | निराकरण                                                       |
-|---------------------------------------|---------------------------------------------------------------|
-| कंटेनर बिल्ड 10 मिनिटांपेक्षा जास्त अडकला | **Codespaces ➜ “Rebuild Container”**                         |
-| `python: command not found`              | टर्मिनल जोडले नाही; **+** क्लिक करा ➜ *bash*                   |
-| OpenAI कडून `401 Unauthorized`           | चुकीचा / कालबाह्य `OPENAI_API_KEY`                          |
-| VS Code “Dev container mounting…” दाखवतो | ब्राउझर टॅब रिफ्रेश करा—Codespaces कधी कधी कनेक्शन गमावतो   |
-| नोटबुक कर्नल गायब                     | नोटबुक मेन्यू ➜ **Kernel ▸ Select Kernel ▸ Python 3**           |
+| लक्षण                                   | उपाय                                                             |
+|-------------------------------------------|-----------------------------------------------------------------|
+| कंटेनर बिल्ड अडकला > १० मिनिटे            | **Codespaces ➜ “कंटेनर पुन्हा बिल्ड करा”**                            |
+| `python: command not found`               | टर्मिनल जोडले गेले नाही; क्लिक करा **+** ➜ *bash*                    |
+| `401 Unauthorized` OpenAI मधून            | चुकीची / कालबाह्य `OPENAI_API_KEY`                                |
+| VS Code मध्ये “Dev container mounting…” दिसते   | ब्राउझर टॅब रिफ्रेश करा—कधी कधी Codespaces चे कनेक्शन तुटते   |
+| नोटबुक कर्नल दिसत नाही                   | नोटबुक मेनू ➜ **कर्नल ▸ कर्नल निवडा ▸ Python 3**           |
 
-   Unix-आधारित सिस्टमसाठी:
+   Unix-आधारित प्रणाली:
 
    ```bash
    touch .env
    ```
 
-   Windows साठी:
+   Windows:
 
    ```cmd
    echo . > .env
    ```
 
-3. **`.env` फाइल संपादित करा**: `.env` फाइल टेक्स्ट एडिटरमध्ये (जसे VS Code, Notepad++, किंवा इतर कोणताही) उघडा. खालील ओळ तुमच्या Microsoft Foundry Models चे एंडपॉइंट आणि कीसह फाइलमध्ये जोडा (हे कसे मिळवायचे ते पाहण्यासाठी [`providers.md`](03-providers.md) पहा):
+3. **यामध्ये बदल करा `.env` फाइल**: उघडा `.env` फाइल मजकूर संपादकामध्ये (उदा., VS Code, Notepad++ किंवा इतर कोणतेही संपादक). या ओळी फाइलमध्ये जोडा आणि प्लेसहोल्डरच्या जागी तुमचा Microsoft Foundry Models एंडपॉइंट आणि की द्या (पहा [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) हे कसे मिळवायचे यासाठी):
 
-   > **टीप:** GitHub Models (आणि त्याचा `GITHUB_TOKEN` व्हेरिएबल) जुलै 2026 च्या शेवटी बंद होणार आहे. त्याऐवजी [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) वापरा.
+   > **टीप:** वापरा [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) होस्ट केलेल्या मॉडेल्ससाठी. [धडा 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) मॉडेल API कीऐवजी Microsoft Entra ID वापरतो; त्या धड्यातील सेटअपच्या सूचनांचे पालन करा.
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **फाइल जतन करा**: बदल जतन करून टेक्स्ट एडिटर बंद करा.
+4. **फाइल सेव्ह करा**: बदल सेव्ह करा आणि मजकूर संपादक बंद करा.
 
-5. **`python-dotenv` इंस्टॉल करा**: जर तुम्ही आधीपासून न केल्यास, `.env` फाइलमधील पर्यावरण व्हेरिएबल्स तुमच्या Python अ‍ॅप्लिकेशनमध्ये लोड करण्यासाठी `python-dotenv` पॅकेज इंस्टॉल करावे लागेल. तुम्ही `pip` वापरून हे इंस्टॉल करू शकता:
+5. **इन्स्टॉल करा `python-dotenv`**: तुम्ही आधीच इन्स्टॉल केले नसेल, तर पर्यावरण चल लोड करण्यासाठी तुम्हाला हे इन्स्टॉल करावे लागेल `python-dotenv` पॅकेज `.env` फाइलमधून तुमच्या Python ॲप्लिकेशनमध्ये. तुम्ही हे वापरून इन्स्टॉल करू शकता `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **तुमच्या Python स्क्रिप्टमध्ये पर्यावरण व्हेरिएबल्स लोड करा**: तुमच्या Python स्क्रिप्टमध्ये, `.env` फाइलमधील व्हेरिएबल्स लोड करण्यासाठी `python-dotenv` पॅकेज वापरा:
+6. **तुमच्या Python स्क्रिप्टमध्ये पर्यावरण चल लोड करा**: तुमच्या Python स्क्रिप्टमध्ये, हे वापरा `python-dotenv` पॅकेज वापरून पर्यावरण चल लोड करा `.env` फाइलमधून:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # .env फाईलमधून पर्यावरण चल वाचा
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Microsoft Foundry Models चलांना प्रवेश करा
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-एवढेच! तुम्ही यशस्वीपणे `.env` फाइल तयार केली आहे, तुमचे Microsoft Foundry Models क्रेडेन्शियल्स जोडले आहेत आणि त्यांना Python अ‍ॅप्लिकेशनमध्ये लोड केले आहे.
+एवढेच! तुम्ही यशस्वीरित्या तयार केली आहे `.env` फाइल, तुमची Microsoft Foundry Models क्रेडेन्शियल्स जोडली आहेत आणि ती तुमच्या Python ॲप्लिकेशनमध्ये लोड केली आहेत.
 
-## तुमच्या संगणकावर लोकली कसे चालवायचे
+## तुमच्या संगणकावर स्थानिक पातळीवर कसे चालवावे
 
-कोड तुमच्या संगणकावर लोकली चालविण्यासाठी, तुम्हाला काही आवृत्तीचे [Python इंस्टॉल करणे](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) आवश्यक आहे.
+Python उदाहरणे स्थानिक पातळीवर चालवण्यासाठी, [Python इन्स्टॉल करा](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) आणि तुमच्या धड्याच्या आवश्यकता तपासा. धडा 17 साठी Python 3.11+ आणि त्याची स्वतंत्र अवलंबित्वे आवश्यक आहेत; .NET पर्यायासाठी .NET 8 SDK किंवा त्यानंतरची आवृत्ती आवश्यक आहे.
 
-नंतर रेपॉजिटरी वापरण्यासाठी, तुम्हाला ते क्लोन करावे लागेल:
+त्यानंतर रेपो वापरण्यासाठी, तुम्हाला त्याची क्लोन प्रत तयार करावी लागेल:
 
 ```shell
 git clone https://github.com/microsoft/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-एकदा सगळे चेकआउट केल्यावर, तुम्ही सुरुवात करू शकता!
+सर्व गोष्टी क्लोन करून तयार झाल्यावर, तुम्ही सुरुवात करू शकता!
 
-## पर्यायी पावले
+## पर्यायी पायऱ्या
 
-### Miniconda इंस्टॉल करणे
+### Miniconda इन्स्टॉल करणे
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) हा [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python आणि काही पॅकेजेस इंस्टॉल करण्यासाठी एक हलका इंस्टॉलर आहे.
-Conda हा एक पॅकेज मॅनेजर आहे, जो विविध Python [**व्हर्चुअल एन्व्हायर्नमेंट्स**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) आणि पॅकेजेस सेटअप करणे आणि स्विच करणे सुलभ करतो. तसेच काही पॅकेजेस जे `pip` द्वारे उपलब्ध नाहीत, ते इंस्टॉल करण्यासाठी उपयुक्त आहे.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) इन्स्टॉल करण्यासाठीचा हलका इंस्टॉलर आहे [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python आणि काही पॅकेजेस.
+Conda हे स्वतः एक पॅकेज व्यवस्थापक आहे, ज्यामुळे वेगवेगळे Python [**व्हर्च्युअल एन्व्हायर्नमेंट्स**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) आणि पॅकेजेस सेटअप करणे व त्यांमध्ये स्विच करणे सोपे होते. याचा उपयोग द्वारे उपलब्ध नसलेली पॅकेजेस इन्स्टॉल करण्यासाठीही होतो `pip`.
 
-तुम्ही [MiniConda इंस्टॉलेशन गाइड](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) अनुसरू शकता.
+तुम्ही [MiniConda इन्स्टॉलेशन मार्गदर्शक](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) वापरून ते सेटअप करू शकता.
 
-Miniconda इंस्टॉल केल्यावर, तुम्हाला रेपॉजिटरी क्लोन करावी लागेल (जर तुम्ही आधीच केले नसेल तर) [रेपॉजिटरी](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst).
+Miniconda इन्स्टॉल केल्यानंतर, तुम्हाला [रेपॉजिटरीची](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (आधी क्लोन प्रत तयार केली नसेल, तर ती तयार करावी लागेल)
 
-पुढे, तुम्हाला एक व्हर्चुअल एन्व्हायर्नमेंट तयार करावी लागेल. Conda वापरून हे करण्यासाठी, एका नवीन एन्भायर्नमेंट फाइल (_environment.yml_) तयार करा. जर तुम्ही Codespaces वापरत असाल तर ती `.devcontainer` डायरेक्टरीमध्ये तयार करा, म्हणजे `.devcontainer/environment.yml`.
+यानंतर, तुम्हाला व्हर्च्युअल एन्व्हायर्नमेंट तयार करावे लागेल. Conda वापरून हे करण्यासाठी, नवीन एन्व्हायर्नमेंट फाइल तयार करा (_environment.yml_). तुम्ही Codespaces वापरत असल्यास, ही फाइल पुढील `.devcontainer` डिरेक्टरीमध्ये तयार करा `.devcontainer/environment.yml`.
 
-खालील कोड स्निपेटने तुमची एन्व्हायर्नमेंट फाइल भरून ठेवा:
+खालील स्निपेट वापरून तुमची एन्व्हायर्नमेंट फाइल तयार करा:
 
 ```yml
 name: <environment-name>
@@ -134,38 +136,38 @@ dependencies:
       - azure-ai-ml
 ```
 
-जर तुम्हाला conda वापरताना त्रुटी येत असतील तर तुम्ही खालील कमांडने Microsoft AI Libraries manually इंस्टॉल करू शकता.
+Conda वापरताना त्रुटी येत असल्यास, टर्मिनलमध्ये पुढील कमांड वापरून तुम्ही Microsoft AI Libraries स्वतः इन्स्टॉल करू शकता.
 
 ```
 conda install -c microsoft azure-ai-ml
 ```
 
-एन्व्हायर्नमेंट फाइलमध्ये आपल्याला आवश्यक अवलंबित्वे नमूद केली आहेत. `<environment-name>` हे तुमच्या Conda एन्व्हायर्नमेंटचे नाव असून, `<python-version>` ही Python ची आवृत्ती आहे जी तुम्हाला वापरायची आहे, उदाहरणार्थ, `3` ही Python ची नवीनतम मुख्य आवृत्ती आहे.
+एन्व्हायर्नमेंट फाइलमध्ये आपल्याला आवश्यक असलेली अवलंबित्वे नमूद केलेली असतात. `<environment-name>` हे तुमच्या Conda एन्व्हायर्नमेंटसाठी वापरू इच्छित असलेल्या नावाचा संदर्भ देते, आणि `<python-version>` तुम्हाला वापरायच्या Python आवृत्तीचा संदर्भ देते. धडा 17 साठी निवडा `3.11` किंवा त्यानंतरची आवृत्ती आणि फक्त या सर्वसाधारण एन्व्हायर्नमेंटवर अवलंबून न राहता, त्या धड्यातील स्वतंत्र आवश्यकता इन्स्टॉल करा.
 
-आता, खालील कमांड्स चालवून तुमची Conda एन्व्हायर्नमेंट तयार करा:
+हे झाल्यावर, कमांड लाइनमध्ये खालील कमांड चालवून तुम्ही तुमचे Conda एन्व्हायर्नमेंट तयार करू शकता/टर्मिनल
 
 ```bash
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer उपपथ फक्त Codespace सेटअपसाठी लागू होते
+conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
 conda activate ai4beg
 ```
 
-काही समस्या आल्यास [Conda environments guide](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) पहा.
+काही समस्या आल्यास [Conda एन्व्हायर्नमेंट्स मार्गदर्शक](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) पहा.
 
 ### Python सपोर्ट एक्स्टेंशनसह Visual Studio Code वापरणे
 
-या कोर्ससाठी आमच्या शिफारशीमध्ये [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) एडिटर आणि [Python सपोर्ट एक्स्टेंशन](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) चा समावेश आहे. मात्र ही केवळ शिफारस आहे, नक्की गरज नाही.
+आम्ही [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) एडिटर वापरण्याची शिफारस करतो; या अभ्यासक्रमासाठी त्यामध्ये [Python सपोर्ट एक्स्टेंशन](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) इन्स्टॉल केलेले असावे. मात्र, ही केवळ शिफारस आहे; ती अनिवार्य आवश्यकता नाही
 
-> **टीप:** कोर्स रेपॉजिटरी VS Code मध्ये उघडल्यानंतर, तुम्हाला प्रोजेक्ट कंटेनरमध्ये सेटअप करण्याचा पर्याय मिळेल. ते कारण म्हणजे कोर्स रेपॉजिटरीमध्ये [विशेष `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) फोल्डर आहे. याबद्दल खाली अधिक माहिती आहे.
+> **टीप**: अभ्यासक्रमाचे रेपॉजिटरी VS Code मध्ये उघडल्यास, तुम्हाला प्रोजेक्ट कंटेनरमध्ये सेटअप करण्याचा पर्याय मिळतो. याचे कारण अभ्यासक्रमाच्या रेपॉजिटरीमध्ये असलेली [विशेष `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) डिरेक्टरी आहे. याबद्दल पुढे अधिक माहिती दिली आहे.
 
-> **टीप:** रेपॉजिटरी क्लोन आणि VS Code मध्ये उघडल्यावर, तो आपोआप तुम्हाला Python सपोर्ट एक्स्टेंशन इंस्टॉल करण्याचा प्रस्ताव देतो.
+> **टीप**: रेपॉजिटरीची क्लोन प्रत तयार करून ती VS Code मध्ये उघडल्यानंतर, Python सपोर्ट एक्स्टेंशन इन्स्टॉल करण्याची सूचना आपोआप दिसेल.
 
-> **टीप:** जर VS Code तुम्हाला रेपो कंटेनरमध्ये पुन्हा उघडण्याचा प्रस्ताव दिला, तर तो नाकारून लोकली इंस्टॉल केलेला Python वापरा.
+> **टीप**: VS Code ने रेपॉजिटरी कंटेनरमध्ये पुन्हा उघडण्याची सूचना दिल्यास, स्थानिकरीत्या इन्स्टॉल केलेली Python आवृत्ती वापरण्यासाठी ती नाकारा.
 
 ### ब्राउझरमध्ये Jupyter वापरणे
 
-तुम्ही प्रोजेक्ट ब्राउझरमध्येच [Jupyter environment](https://jupyter.org?WT.mc_id=academic-105485-koreyst) वापरून देखील काम करू शकता. पारंपरिक Jupyter आणि [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) दोघेही ऑटो-कम्प्लीशन, कोड हायलाइटिंग अशा सुविधांसह छान विकास वातावरण पुरवतात.
+तुम्ही प्रोजेक्टवर काम करण्यासाठी [Jupyter एन्व्हायर्नमेंट](https://jupyter.org?WT.mc_id=academic-105485-koreyst) थेट तुमच्या ब्राउझरमध्येही वापरू शकता. क्लासिक Jupyter आणि [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) या दोन्हींचे ऑटोकंप्लीशन, कोड हायलाइटिंग इत्यादी वैशिष्ट्यांसह विकासाचे वातावरण छान आहे.
 
-लोकली Jupyter सुरू करण्यासाठी, टर्मिनल/कमांड लाईनमध्ये जा, कोर्स डायरेक्टरीमध्ये जा, आणि हे चालवा:
+Jupyter स्थानिक पातळीवर सुरू करण्यासाठी, टर्मिनल उघडा/कमांड लाइनमध्ये अभ्यासक्रमाच्या डिरेक्टरीमध्ये जा आणि पुढील कमांड चालवा:
 
 ```bash
 jupyter notebook
@@ -177,59 +179,58 @@ jupyter notebook
 jupyterhub
 ```
 
-ही Jupyter इन्स्टन्स सुरू करेल आणि त्याचा URL कमांड लाइन विंडोमध्ये दिसेल.
+यामुळे Jupyter सुरू होईल आणि त्यात प्रवेश करण्यासाठीची URL कमांड लाइन विंडोमध्ये दिसेल.
 
-URL ऍक्सेस केल्यावर, तुम्हाला कोर्सचे आऊटलाइन दिसेल आणि तुम्ही कोणत्याही `*.ipynb` फाइलवर जाऊ शकता. उदा., `08-building-search-applications/python/oai-solution.ipynb`.
+URL वर गेल्यावर, तुम्हाला अभ्यासक्रमाची रूपरेषा दिसेल आणि कोणत्याही `*.ipynb` फाइलवर जाता येईल. उदाहरणार्थ, `08-building-search-applications/python/oai-solution.ipynb`.
 
 ### कंटेनरमध्ये चालवणे
 
-संगणकावर किंवा Codespace वर सगळे सेटअप करण्याचा पर्याय म्हणजे [कंटेनर](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>) वापरणे. कोर्स रेपॉजिटरीमधील `.devcontainer` फोल्डर VS Code ला प्रोजेक्ट कंटेनरमध्ये सेटअप करण्यास मदत करतो. Codespaces व्यतिरिक्त, यासाठी Docker इंस्टॉल करावा लागेल, आणि थोडा काम लागतो, म्हणून कंटेनर काम करता येणाऱ्यांसाठीच याची शिफारस करतो.
+तुमच्या संगणकावर किंवा Codespace मध्ये सर्व गोष्टी सेटअप करण्याऐवजी, दुसरा पर्याय म्हणजे [कंटेनर](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>)वापरणे. अभ्यासक्रमाच्या रेपॉजिटरीमधील विशेष `.devcontainer` फोल्डरमुळे VS Code ला प्रोजेक्ट कंटेनरमध्ये सेटअप करता येतो. Codespaces च्या बाहेर हे करण्यासाठी Docker इन्स्टॉल करावे लागेल; आणि खरे सांगायचे तर, यात थोडे काम आहे. त्यामुळे कंटेनरचा अनुभव असलेल्यांनीच हा पर्याय वापरावा, अशी आमची शिफारस आहे.
 
-GitHub Codespaces मध्ये API की सुरक्षित ठेवण्याचा सर्वोत्तम मार्ग म्हणजे Codespace Secrets वापरणे. यासाठी कृपया [Codespaces secrets management](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) मार्गदर्शक वाचा.
+GitHub Codespaces वापरताना तुमच्या API की सुरक्षित ठेवण्याचा एक उत्तम मार्ग म्हणजे Codespace Secrets वापरणे. याबद्दल अधिक जाणून घेण्यासाठी [Codespaces सिक्रेट्स व्यवस्थापन](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) मार्गदर्शकाचे पालन करा.
 
 
 ## धडे आणि तांत्रिक आवश्यकता
 
-कोर्समध्ये "Learn" धडे आहेत जे जनरेटिव्ह AI संकल्पना समजावतात आणि "Build" धडे आहेत ज्यात शक्य असल्यास **Python** आणि **TypeScript** मध्ये प्रत्यक्ष कोड उदाहरणे आहेत.
+या अभ्यासक्रमात जनरेटिव्ह AI संकल्पना समजावणारे “Learn” धडे आणि प्रत्यक्ष कोड उदाहरणे असलेले “Build” धडे आहेत; शक्य असेल तिथे हे उदाहरणे **Python** आणि **TypeScript** या दोन्ही भाषांमध्ये दिली आहेत.
 
-कोडिंग धड्यांसाठी, आम्ही Microsoft Foundry मध्ये Azure OpenAI वापरतो. तुम्हाला Azure सबस्क्रिप्शन व API की लागेल. प्रवेश खुला आहे - कोणतीही अर्ज करण्याची गरज नाही - म्हणून तुम्ही [Microsoft Foundry रिसोर्स तयार करा आणि मॉडेल तैनात करा](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) आणि एंडपॉइंट व की मिळवा.
+कोडिंगच्या धड्यांसाठी, आम्ही Microsoft Foundry मधील Azure OpenAI वापरतो. तुम्हाला Azure सबस्क्रिप्शन आणि API की लागेल. प्रवेश खुला आहे—अर्ज करण्याची गरज नाही—म्हणून तुम्ही [Microsoft Foundry संसाधन तयार करून मॉडेल डिप्लॉय करू शकता](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) आणि तुमचा एंडपॉइंट व की मिळवू शकता.
 
-प्रत्येक कोडिंग धड्याबरोबर `README.md` फाइल असते, जी कोड आणि आउटपुट रन न करता पाहता येते.
+प्रत्येक कोडिंग धड्यात `README.md` फाइल देखील असते, ज्यामध्ये काहीही न चालवता तुम्ही कोड आणि आउटपुट पाहू शकता.
 
-## प्रथमच Azure OpenAI सेवा वापरताना
+## पहिल्यांदा Azure OpenAI Service वापरणे
 
-जर तुम्ही प्रथमच Azure OpenAI सेवा वापरत असाल, तर कृपया [Azure OpenAI सेवा रिसोर्स तयार करणे आणि तैनात करणे](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) मार्गदर्शक फॉलो करा.
+तुम्ही पहिल्यांदाच Azure OpenAI service वापरत असल्यास, कसे ते जाणून घेण्यासाठी कृपया या मार्गदर्शकाचे पालन करा [Azure OpenAI Service संसाधन तयार करून डिप्लॉय करा.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
 
-## प्रथमच OpenAI API वापरताना
+## पहिल्यांदा OpenAI API वापरणे
 
-जर तुम्ही प्रथमच OpenAI API वापरत असाल, तर कृपया [Interface तयार करणे आणि वापरणे](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst) मार्गदर्शक फॉलो करा.
+तुम्ही पहिल्यांदाच OpenAI API वापरत असल्यास, कसे करायचे यासाठी कृपया या मार्गदर्शकाचे पालन करा [इंटरफेस तयार करा आणि वापरा.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
 
 ## इतर शिकणाऱ्यांना भेटा
 
-आम्ही अधिक शिकणाऱ्यांना भेटण्यासाठी आमच्या अधिकृत [AI Community Discord सर्व्हर](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) मध्ये चॅनेल तयार केले आहेत. हे इतर समान विचारसरणीच्या उद्योजक, निर्मात्या, विद्यार्थ्यांशी नेटवर्किंग करण्याचा उत्तम मार्ग आहे आणि जनरेटिव्ह AI मध्ये वाढ करण्यासाठी उपयुक्त आहे.
+आम्ही आमच्या अधिकृत [AI Community Discord सर्व्हरवर](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) इतर शिकणाऱ्यांना भेटण्यासाठी चॅनेल तयार केले आहेत. इतर समविचारी उद्योजक, निर्माते, विद्यार्थी आणि जनरेटिव्ह AI मधील कौशल्ये वाढवू इच्छिणाऱ्या कोणाशीही संपर्क साधण्याचा हा उत्तम मार्ग आहे.
 
-[![Join discord channel](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+[![Discord चॅनेलमध्ये सामील व्हा](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 
-प्रोजेक्ट टीमही या Discord सर्व्हरवर शिकणाऱ्यांना मदत करण्यासाठी असेल.
+शिकणाऱ्यांना मदत करण्यासाठी प्रोजेक्ट टीमही या Discord सर्व्हरवर असेल.
 
 ## योगदान द्या
 
-हा कोर्स एक ओपन-सोर्स उपक्रम आहे. तुम्हाला सुधारणा किंवा समस्या दिसल्या तर कृपया [Pull Request तयार करा](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) किंवा [GitHub Issue नोंदवा](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
+हा अभ्यासक्रम मुक्त-स्रोत उपक्रम आहे. तुम्हाला सुधारण्यासारखे काही दिसल्यास किंवा समस्या आढळल्यास, कृपया [Pull Request](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) तयार करा किंवा [GitHub issue](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
 
-प्रोजेक्ट टीम सर्व योगदानांवर लक्ष ठेवेल. ओपन सोर्स मध्ये योगदान करणे हे जनरेटिव्ह AI मध्ये आपले करिअर घडवण्याचा अद्भुत मार्ग आहे.
+नोंदवा. प्रोजेक्ट टीम सर्व योगदानांचा मागोवा ठेवेल. मुक्त-स्रोत प्रकल्पांमध्ये योगदान देणे हा जनरेटिव्ह AI क्षेत्रात तुमचे करिअर घडवण्याचा एक उत्तम मार्ग आहे.
 
-बहुतेक योगदानांसाठी तुम्हाला Contributor License Agreement (CLA) सहमत व्हावे लागते ज्यात तुम्ही स्पष्ट करता की तुम्हाला तुमच्या योगदानाचा वापर करण्याचा अधिकार आहे. तपशीलासाठी येथे पहा: [CLA, Contributor License Agreement वेबसाइट](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
+बहुतेक योगदानांसाठी तुम्हाला Contributor License Agreement शी सहमत व्हावे लागते (CLA) यामध्ये तुम्हाला तुमचे योगदान वापरण्याचे अधिकार आम्हाला देण्याचा अधिकार आहे आणि तुम्ही ते अधिकार आम्हाला देता, असे घोषित केले जाते. तपशीलांसाठी भेट द्या [CLA, Contributor License Agreement वेबसाइट](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
 
-महत्त्वाचे: या रेपॉमध्ये मजकूर अनुवाद करताना कृपया मशीन अनुवाद वापरू नका. आम्ही समुदायाद्वारे अनुवादांची तपासणी करू, म्हणून फक्त तुम्हाला चांगल्या प्राविण्य असलेल्या भाषांमध्येच अनुवादासाठी स्वयंसेवक व्हा.
+महत्त्वाचे: या रेपोमधील मजकूर अनुवादित करताना कृपया मशीन भाषांतर वापरू नका. आम्ही समुदायामार्फत अनुवादांची पडताळणी करू; म्हणून ज्या भाषांमध्ये तुम्ही प्रवीण आहात त्यांच्यासाठीच अनुवाद करण्यास स्वयंसेवक म्हणून पुढे या.
 
+तुम्ही pull request सबमिट केल्यावर, तुम्हाला CLA द्यावा लागेल का हे CLA-bot आपोआप ठरवेल आणि PR वर योग्य माहिती दाखवेल (उदा., लेबल, टिप्पणी). बॉटने दिलेल्या सूचनांचे पालन करा. आमचा CLA वापरणाऱ्या सर्व रेपॉजिटरींसाठी तुम्हाला हे एकदाच करावे लागेल.
 
-जेव्हा आपण पुल विनंती सादर करता, तेव्हा CLA-बॉट आपोआप ठरवेल की आपल्याला CLA प्रदान करण्याची आवश्यकता आहे का आणि PR योग्यरित्या डेकोरेट करेल (उदा., लेबल, टिप्पण्या). फक्त बॉटद्वारे दिलेल्या सूचनांचे पालन करा. आपल्याला आमच्या CLA वापरणाऱ्या सर्व रेपॉजिटरीमध्ये हे एकदाच करायचे आहे.
+या प्रकल्पाने [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst)स्वीकारले आहे. अधिक माहितीसाठी Code of Conduct FAQ वाचा किंवा [opencode ला ईमेल करा](mailto:opencode@microsoft.com) आणि तुमचे अतिरिक्त प्रश्न किंवा टिप्पण्या कळवा.
 
-या प्रकल्पाने [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst) स्वीकारला आहे. अधिक माहितीसाठी Code of Conduct FAQ वाचा किंवा अतिरिक्त प्रश्न किंवा टिप्पण्या असल्यास [Email opencode](opencode@microsoft.com) शी संपर्क साधा.
+## चला, सुरुवात करूया
 
-## चला सुरू करूया
-
-आता आपण हा कोर्स पूर्ण करण्यासाठी आवश्यक टप्पे पूर्ण केले आहेत, तर चला सुरू करू या [Generative AI आणि LLMs परिचय](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst) घेऊन.
+या अभ्यासक्रमासाठी आवश्यक पायऱ्या तुम्ही पूर्ण केल्या आहेत. आता सुरुवात करण्यासाठी, [जनरेटिव्ह AI आणि LLMs ची ओळख करून घेऊया.](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
 
 ---
 

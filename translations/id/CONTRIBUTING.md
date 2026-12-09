@@ -1,131 +1,146 @@
-# Contributing
+# Berkontribusi
 
 Proyek ini menyambut kontribusi dan saran. Sebagian besar kontribusi mengharuskan Anda
-menyetujui Contributor License Agreement (CLA) yang menyatakan bahwa Anda memiliki hak,
-dan memang memberikan kami hak untuk menggunakan kontribusi Anda. Untuk detailnya, kunjungi
+menyetujui Contributor License Agreement (CLA) yang menyatakan bahwa Anda berhak untuk,
+dan benar-benar memberikan, hak kepada kami untuk menggunakan kontribusi Anda. Untuk detailnya, kunjungi
 <https://cla.microsoft.com>.
 
-> Penting: saat menerjemahkan teks di repo ini, pastikan Anda tidak menggunakan terjemahan mesin. Kami akan memverifikasi terjemahan melalui komunitas, jadi harap hanya sukarela untuk menerjemahkan dalam bahasa yang Anda kuasai.
+> Penting: saat menerjemahkan teks di repositori ini, pastikan Anda tidak menggunakan terjemahan mesin. Kami akan memverifikasi terjemahan melalui komunitas, jadi mohon hanya menjadi sukarelawan untuk menerjemahkan ke bahasa yang Anda kuasai.
 
-Saat Anda mengirimkan pull request, CLA-bot akan secara otomatis menentukan apakah Anda perlu
-menyediakan CLA dan menandai PR dengan tepat (misalnya, label, komentar). Cukup ikuti
-instruksi yang diberikan oleh bot. Anda hanya perlu melakukan ini sekali untuk semua repositori yang menggunakan CLA kami.
+Saat Anda mengirimkan pull request, bot CLA akan secara otomatis menentukan apakah Anda perlu
+memberikan CLA dan menandai PR dengan semestinya (misalnya, label, komentar). Cukup ikuti
+instruksi yang diberikan oleh bot. Anda hanya perlu melakukannya sekali untuk semua repositori yang menggunakan CLA kami.
 
-## Code of Conduct
+## Kode Etik
 
-Proyek ini telah mengadopsi [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
-Untuk informasi lebih lanjut, baca [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) atau hubungi [opencode@microsoft.com](mailto:opencode@microsoft.com) jika ada pertanyaan atau komentar tambahan.
+Proyek ini telah mengadopsi [Kode Etik Sumber Terbuka Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
+Untuk informasi selengkapnya, baca [FAQ Kode Etik](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) atau hubungi [opencode@microsoft.com](mailto:opencode@microsoft.com) jika ada pertanyaan atau komentar tambahan.
 
 ## Pertanyaan atau Masalah?
 
-Harap jangan membuka isu GitHub untuk pertanyaan dukungan umum karena daftar GitHub sebaiknya digunakan untuk permintaan fitur dan laporan bug. Dengan cara ini kami dapat lebih mudah melacak masalah atau bug yang sebenarnya dari kode dan memisahkan diskusi umum dari kode yang sebenarnya.
+Mohon jangan membuat issue GitHub untuk pertanyaan dukungan umum karena daftar GitHub sebaiknya digunakan untuk permintaan fitur dan laporan bug. Dengan demikian, kami dapat melacak masalah atau bug yang sebenarnya dalam kode dengan lebih mudah dan memisahkan diskusi umum dari kode itu sendiri.
 
-## Typo, Masalah, Bug, dan kontribusi
+## Salah Ketik, Masalah, Bug, dan Kontribusi
 
-Setiap kali Anda mengirimkan perubahan ke repositori Generative AI for Beginners, harap ikuti rekomendasi berikut.
+Setiap kali Anda mengirimkan perubahan ke repositori Generative AI for Beginners, ikuti rekomendasi berikut.
 
-* Selalu fork repositori ke akun Anda sendiri sebelum melakukan modifikasi
-* Jangan gabungkan beberapa perubahan dalam satu pull request. Misalnya, kirim perbaikan bug dan pembaruan dokumentasi menggunakan PR terpisah
-* Jika pull request Anda menunjukkan konflik merge, pastikan untuk memperbarui main lokal Anda agar mencerminkan isi repositori utama sebelum melakukan modifikasi
-* Jika Anda mengirimkan terjemahan, harap buat satu PR untuk semua file yang diterjemahkan karena kami tidak menerima terjemahan parsial untuk konten
-* Jika Anda mengirimkan perbaikan typo atau dokumentasi, Anda dapat menggabungkan modifikasi ke dalam satu PR jika sesuai
+* Selalu fork repositori ke akun Anda sendiri sebelum melakukan perubahan
+* Jangan gabungkan beberapa perubahan dalam satu pull request. Misalnya, kirimkan perbaikan bug dan pembaruan dokumentasi melalui PR terpisah
+* Jika pull request Anda menunjukkan konflik penggabungan, pastikan untuk memperbarui main lokal Anda agar mencerminkan main di repositori utama sebelum melakukan perubahan
+* Jika Anda mengirimkan terjemahan, buat satu PR untuk semua file yang diterjemahkan karena kami tidak menerima terjemahan konten yang tidak lengkap
+* Jika Anda mengirimkan perbaikan salah ketik atau dokumentasi, Anda dapat menggabungkan perubahan dalam satu PR jika sesuai
 
-## Panduan Umum untuk menulis
+## Cakupan editorial dan produk pihak ketiga
 
-- Pastikan semua URL Anda dibungkus dalam tanda kurung siku diikuti tanda kurung biasa tanpa spasi tambahan di sekitarnya atau di dalamnya `[](../..)`.
-- Pastikan setiap tautan relatif (yaitu tautan ke file dan folder lain dalam repositori) dimulai dengan `./` yang merujuk ke file atau folder yang berada di direktori kerja saat ini atau `../` yang merujuk ke file atau folder yang berada di direktori induk.
-- Pastikan setiap tautan relatif memiliki ID pelacakan (yaitu `?` atau `&` lalu `wt.mc_id=` atau `WT.mc_id=`) di akhir tautan.
-- Pastikan setiap URL dari domain berikut _github.com, microsoft.com, visualstudio.com, aka.ms, dan azure.com_ memiliki ID pelacakan (yaitu `?` atau `&` lalu `wt.mc_id=` atau `WT.mc_id=`) di akhir URL.
-- Pastikan tautan Anda tidak mengandung locale spesifik negara (misalnya `/en-us/` atau `/en/`).
+Kurikulum ini berfokus pada teknologi Microsoft dan standar terbuka yang netral terhadap vendor. Kontribusi harus memiliki tujuan edukasi yang jelas dan tidak boleh terutama dimaksudkan untuk memperkenalkan atau mempromosikan produk komersial pihak ketiga, layanan terkelola, perute model, SDK, server MCP, atau penawaran khusus vendor lainnya.
+
+Perangkat lunak sumber terbuka dan dependensi pihak ketiga dapat disebutkan jika diperlukan untuk menjelaskan standar terbuka atau skenario interoperabilitas, disajikan secara netral, dan tidak berpusat pada produk atau endpoint terkelola milik suatu vendor. Jika kontribusi yang Anda usulkan mencakup produk atau layanan khusus vendor, buat issue dan dapatkan persetujuan maintainer sebelum mengirimkan pull request.
+
+Kontributor harus mengungkapkan hubungan pekerjaan, kepemilikan, sponsor, atau afiliasi lain yang relevan dengan produk atau layanan yang disebutkan dalam kontribusinya. Jangan menyertakan klaim harga, kinerja, keamanan, privasi, atau perbandingan yang tidak didukung. Contoh yang dapat dijalankan tidak boleh mengirimkan data pelajar atau melakukan tindakan publik melalui layanan pihak ketiga eksternal secara default.
+
+## Panduan Umum Penulisan
+
+- Pastikan semua URL Anda diapit tanda kurung siku yang diikuti tanda kurung biasa tanpa spasi tambahan di sekeliling atau di dalamnya `[]()`.
+- Pastikan setiap tautan relatif (yaitu tautan ke file dan folder lain di repositori) diawali dengan `./` yang merujuk ke file atau folder di direktori kerja saat ini, atau `../` yang merujuk ke file atau folder di direktori kerja induk.
+- Pastikan setiap tautan relatif (yaitu tautan ke file dan folder lain di repositori) memiliki ID pelacakan (yaitu `?` atau `&` lalu `wt.mc_id=` atau `WT.mc_id=`) di bagian akhir.
+- Pastikan setiap URL dari domain berikut _github.com, microsoft.com, visualstudio.com, aka.ms, dan azure.com_ memiliki ID pelacakan (yaitu `?` atau `&` lalu `wt.mc_id=` atau `WT.mc_id=`) di bagian akhir.
+- Pastikan tautan Anda tidak menyertakan lokal khusus negara (yaitu `/en-us/` atau `/en/`).
 - Pastikan semua gambar disimpan di folder `./images`.
-- Pastikan gambar memiliki nama deskriptif menggunakan karakter bahasa Inggris, angka, dan tanda hubung dalam nama gambar Anda.
+- Pastikan gambar memiliki nama deskriptif yang menggunakan karakter, angka, dan tanda hubung bahasa Inggris.
 
-## GitHub Workflows
+## Alur Kerja GitHub
 
-Saat Anda mengirimkan pull request, empat workflow berbeda akan dijalankan untuk memvalidasi aturan sebelumnya.
-Cukup ikuti instruksi yang tercantum di sini untuk melewati pemeriksaan workflow.
+Untuk penyiapan ekspor PDF dan pemeliharaan dependensi TypeScript, lihat
+[Peralatan repositori](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-- [Check Broken Relative Paths](../..)
-- [Check Paths Have Tracking](../..)
-- [Check URLs Have Tracking](../..)
-- [Check URLs Don't Have Locale](../..)
+Saat Anda mengirimkan pull request, empat alur kerja berbeda akan dipicu untuk memvalidasi aturan sebelumnya.
+Cukup ikuti instruksi yang tercantum di sini agar pemeriksaan alur kerja berhasil.
 
-### Check Broken Relative Paths
+- [Periksa Jalur Relatif yang Rusak](#check-broken-relative-paths)
+- [Periksa Apakah Jalur Memiliki Pelacakan](#check-paths-have-tracking)
+- [Periksa Apakah URL Memiliki Pelacakan](#check-urls-have-tracking)
+- [Periksa Apakah URL Tidak Memiliki Lokal](#check-urls-dont-have-locale)
 
-Workflow ini memastikan bahwa setiap path relatif dalam file Anda berfungsi.
-Repositori ini dideploy ke GitHub pages jadi Anda harus sangat berhati-hati saat mengetik tautan agar tidak mengarahkan ke tempat yang salah.
+### Periksa Jalur Relatif yang Rusak
 
-Untuk memastikan tautan Anda berfungsi dengan baik, cukup gunakan VS code untuk memeriksanya.
+Alur kerja ini memastikan semua jalur relatif dalam file Anda berfungsi.
+Repositori ini diterapkan ke GitHub Pages, jadi Anda perlu sangat berhati-hati saat mengetik tautan yang menghubungkan semuanya agar tidak mengarahkan siapa pun ke tempat yang salah.
 
-Misalnya, saat Anda mengarahkan kursor ke tautan dalam file Anda, Anda akan diberi opsi untuk mengikuti tautan dengan menekan **ctrl + klik**
+Untuk memastikan tautan Anda berfungsi dengan baik, cukup gunakan VS Code untuk memeriksanya.
 
-![VS code follow links screenshot](../../translated_images/id/vscode-follow-link.85520ab6a1237adc.webp)
+Misalnya, saat Anda mengarahkan kursor ke tautan di file mana pun, Anda akan diminta untuk membuka tautan dengan menekan **ctrl + click**
 
-Jika Anda mengklik tautan dan tautan tersebut tidak berfungsi secara lokal, maka pasti akan memicu workflow dan tidak akan berfungsi di GitHub.
+![Tangkapan layar fitur ikuti tautan di VS Code](../../translated_images/id/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Tangkapan layar perintah VS Code untuk mengikuti tautan saat Anda mengarahkan kursor ke tautan.")
 
-Untuk memperbaiki masalah ini, coba ketik tautan dengan bantuan VS code.
+Jika Anda mengeklik tautan dan tautan tersebut tidak berfungsi secara lokal, alur kerja pasti akan terpicu dan tautan itu tidak akan berfungsi di GitHub.
 
-Saat Anda mengetik `./` atau `../` VS code akan menampilkan pilihan yang tersedia sesuai dengan yang Anda ketik.
+Untuk memperbaiki masalah ini, coba ketik tautan dengan bantuan VS Code.
 
-![VS code select relative path screenshot](../../translated_images/id/vscode-select-relative-path.3804eb73c3a9e5f2.webp)
+Saat Anda mengetik `./` atau `../`, VS Code akan meminta Anda memilih dari opsi yang tersedia sesuai dengan yang Anda ketik.
 
-Ikuti path dengan mengklik file atau folder yang diinginkan dan Anda akan yakin bahwa path Anda tidak rusak.
+![Tangkapan layar pemilihan jalur relatif di VS Code](../../translated_images/id/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Tangkapan layar perintah VS Code untuk memilih jalur relatif dari daftar pop-up.")
 
-Setelah Anda menambahkan path relatif yang benar, simpan, dan dorong perubahan Anda, workflow akan dijalankan lagi untuk memverifikasi perubahan Anda.
-Jika Anda lolos pemeriksaan, maka Anda siap melanjutkan.
+Ikuti jalur dengan mengeklik file atau folder yang diinginkan, dan Anda dapat memastikan bahwa jalur Anda tidak rusak.
 
-### Check Paths Have Tracking
+Setelah menambahkan jalur relatif yang benar, simpan dan push perubahan Anda; alur kerja akan terpicu lagi untuk memverifikasi perubahan tersebut.
+Jika pemeriksaan berhasil, berarti Anda siap melanjutkan.
 
-Workflow ini memastikan bahwa setiap path relatif memiliki pelacakan di dalamnya.
-Repositori ini dideploy ke GitHub pages jadi kita perlu melacak pergerakan antar file dan folder.
+### Periksa Apakah Jalur Memiliki Pelacakan
 
-Untuk memastikan path relatif Anda memiliki pelacakan, cukup periksa apakah ada teks `?wt.mc_id=` di akhir path.
-Jika sudah ditambahkan ke path relatif Anda, maka Anda akan lolos pemeriksaan ini.
+Alur kerja ini memastikan setiap jalur relatif memiliki pelacakan.
+Repositori ini diterapkan ke GitHub Pages, jadi kita perlu melacak perpindahan di antara berbagai file dan folder.
 
-Jika tidak, Anda mungkin akan mendapatkan error berikut.
+Untuk memastikan jalur relatif Anda memiliki pelacakan, cukup periksa teks berikut `?wt.mc_id=` di bagian akhir jalur.
+Jika teks tersebut ditambahkan ke jalur relatif Anda, pemeriksaan ini akan berhasil.
 
-![GitHub check paths missing tracking comment screenshot](../../translated_images/id/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp)
+Jika tidak, Anda mungkin mendapatkan kesalahan berikut.
 
-Untuk memperbaiki masalah ini, coba buka file path yang disorot oleh workflow dan tambahkan ID pelacakan di akhir path relatif.
+![Tangkapan layar komentar pemeriksaan jalur GitHub yang menunjukkan pelacakan hilang](../../translated_images/id/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Tangkapan layar komentar GitHub yang menunjukkan pelacakan yang hilang dari jalur relatif")
 
-Setelah Anda menambahkan ID pelacakan, simpan, dan dorong perubahan Anda, workflow akan dijalankan lagi untuk memverifikasi perubahan Anda.
-Jika Anda lolos pemeriksaan, maka Anda siap melanjutkan.
+Untuk memperbaiki masalah ini, coba buka jalur file yang ditandai oleh alur kerja dan tambahkan ID pelacakan di bagian akhir jalur relatif.
 
-### Check URLs Have Tracking
+Setelah menambahkan ID pelacakan, simpan dan push perubahan Anda; alur kerja akan terpicu lagi untuk memverifikasi perubahan tersebut.
+Jika pemeriksaan berhasil, berarti Anda siap melanjutkan.
 
-Workflow ini memastikan bahwa setiap URL web memiliki pelacakan di dalamnya.
-Repositori ini tersedia untuk semua orang jadi Anda harus memastikan untuk melacak akses agar tahu dari mana lalu lintas berasal.
+### Periksa Apakah URL Memiliki Pelacakan
 
-Untuk memastikan URL Anda memiliki pelacakan, cukup periksa apakah ada teks `?wt.mc_id=` di akhir URL.
-Jika sudah ditambahkan ke URL Anda, maka Anda akan lolos pemeriksaan ini.
+Alur kerja ini memastikan setiap URL web memiliki pelacakan.
+Repositori ini tersedia untuk semua orang, jadi Anda perlu memastikan aksesnya dilacak untuk mengetahui asal lalu lintas.
 
-Jika tidak, Anda mungkin akan mendapatkan error berikut.
+Untuk memastikan URL Anda memiliki pelacakan, cukup periksa teks berikut `?wt.mc_id=` di bagian akhir URL.
+Jika teks tersebut ditambahkan ke URL Anda, pemeriksaan ini akan berhasil.
 
-![GitHub check urls missing tracking comment screenshot](../../translated_images/id/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp)
+Jika tidak, Anda mungkin mendapatkan kesalahan berikut.
 
-Untuk memperbaiki masalah ini, coba buka file path yang disorot oleh workflow dan tambahkan ID pelacakan di akhir URL.
+![Tangkapan layar komentar pemeriksaan URL GitHub yang menunjukkan pelacakan hilang](../../translated_images/id/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Tangkapan layar komentar GitHub yang menunjukkan pelacakan yang hilang dari URL")
 
-Setelah Anda menambahkan ID pelacakan, simpan, dan dorong perubahan Anda, workflow akan dijalankan lagi untuk memverifikasi perubahan Anda.
-Jika Anda lolos pemeriksaan, maka Anda siap melanjutkan.
+Untuk memperbaiki masalah ini, coba buka jalur file yang ditandai oleh alur kerja dan tambahkan ID pelacakan di bagian akhir URL.
 
-### Check URLs Don't Have Locale
+Setelah menambahkan ID pelacakan, simpan dan push perubahan Anda; alur kerja akan terpicu lagi untuk memverifikasi perubahan tersebut.
+Jika pemeriksaan berhasil, berarti Anda siap melanjutkan.
 
-Workflow ini memastikan bahwa setiap URL web tidak mengandung locale spesifik negara.
-Repositori ini tersedia untuk semua orang di seluruh dunia jadi Anda harus memastikan untuk tidak menyertakan locale negara Anda dalam URL.
+### Periksa Apakah URL Tidak Memiliki Lokal
 
-Untuk memastikan URL Anda tidak mengandung locale negara, cukup periksa apakah ada teks `/en-us/` atau `/en/` atau locale bahasa lain di mana pun dalam URL.
-Jika tidak ada dalam URL Anda, maka Anda akan lolos pemeriksaan ini.
+Alur kerja ini memastikan URL web tidak memiliki lokal khusus negara.
+Repositori ini tersedia bagi semua orang di seluruh dunia, jadi pastikan Anda tidak menyertakan lokal negara Anda dalam URL.
 
-Jika tidak, Anda mungkin akan mendapatkan error berikut.
+Untuk memastikan URL Anda tidak memiliki lokal negara, cukup periksa apakah teks berikut `/en-us/` atau `/en/` atau lokal bahasa lainnya muncul di mana saja dalam URL.
+Jika teks tersebut tidak ada dalam URL Anda, pemeriksaan ini akan berhasil.
 
-![GitHub check country locale comment screenshot](../../translated_images/id/github-check-country-locale-comment.2f4fe93228161dee.webp)
+Jika tidak, Anda mungkin mendapatkan kesalahan berikut.
 
-Untuk memperbaiki masalah ini, coba buka file path yang disorot oleh workflow dan hapus locale negara dari URL.
+![Tangkapan layar komentar pemeriksaan lokal negara GitHub](../../translated_images/id/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Tangkapan layar komentar GitHub yang menunjukkan lokal negara telah ditambahkan ke URL")
 
-Setelah Anda menghapus locale negara, simpan, dan dorong perubahan Anda, workflow akan dijalankan lagi untuk memverifikasi perubahan Anda.
-Jika Anda lolos pemeriksaan, maka Anda siap melanjutkan.
+Untuk memperbaiki masalah ini, coba buka jalur file yang ditandai oleh alur kerja dan hapus lokal negara dari URL.
 
-Selamat! Kami akan segera menghubungi Anda dengan umpan balik tentang kontribusi Anda.
+Setelah menghapus lokal negara, simpan dan push perubahan Anda; alur kerja akan terpicu lagi untuk memverifikasi perubahan tersebut.
+Jika pemeriksaan berhasil, berarti Anda siap melanjutkan.
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sahih. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+Selamat! Kami akan segera menghubungi Anda dengan masukan tentang kontribusi Anda.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

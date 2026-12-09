@@ -1,42 +1,46 @@
-# Рад са Мистрал моделима 
+# Развој помоћу модела Mistral 
 
 ## Увод 
 
-Ова лекција ће обухватити: 
-- Истраживање различитих Мистрал модела 
-- Разумевање примене и сценарија за сваки модел 
-- Истраживање примера кода који показују јединствене карактеристике сваког модела. 
+У овој лекцији обрадићемо: 
+- Упознавање са различитим моделима Mistral 
+- Разумевање случајева употребе и сценарија за сваки модел 
+- Упознавање са примерима кода који приказују јединствене функције сваког модела. 
 
-## Мистрал модели 
+## Модели Mistral 
 
-У овој лекцији ћемо истражити 3 различита Мистрал модела: 
+У овој лекцији упознаћемо се са 3 различита модела Mistral: 
 **Mistral Large**, **Mistral Small** и **Mistral Nemo**. 
 
-Сваки од ових модела је доступан бесплатно на [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). Код у овом ноутбуку ће користити ове моделе за извршавање кода.
+Модели Mistral Large и Mistral Small доступни су на [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) и наплаћују се по принципу плаћања по потрошњи на вашој Azure претплати. Mistral NeMo се више не нуди на Foundry-у, па се у овој лекцији користи само његов токенизатор, који се извршава локално без API позива.
 
-> **Напомена:** GitHub Models се повлачи крајем јула 2026. Више детаља о коришћењу [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) за прототипизацију са AI моделима можете пронаћи овде. 
+> **Напомена:** GitHub Models је укинут крајем јула 2026, па се у овој лекцији користе Microsoft Foundry Models. Ево више детаља о коришћењу услуге [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) за израду прототипова помоћу модела вештачке интелигенције. 
 
 
-## Mistral Large 2 (2407)
-Mistral Large 2 је тренутно водећи модел компаније Mistral и намењен је за корпоративну употребу. 
+## Mistral Large 3
+Mistral Large 3 је тренутно водећи модел компаније Mistral и намењен је употреби у предузећима. На Microsoft Foundry-у је доступан са ИД-ом модела `Mistral-Large-3`.
 
-Модел је надоградња у односу на оригинални Mistral Large нудећи 
-- Већи контекстний прозор - 128к уместо 32к 
-- Боље перформансе на задацима из математике и програмирања - 76.9% просечне тачности уместо 60.4% 
-- Побољшану мултилингвистичку подршку - језици укључују: енглески, француски, немачки, шпански, италијански, португалски, холандски, руски, кинески, јапански, корејски, арапски и хинди.
+> **Напомена:** У ранијим верзијама ове лекције коришћен је Mistral Large 2 (`Mistral-large-2407`). Тај модел и његов наследник `Mistral-large-2411` повучени су из понуде услуге Microsoft Foundry, па се у примерима сада користи Mistral Large 3.
 
-Са овим карактеристикама, Mistral Large изузетно добро ради на 
-- *Retrieval Augmented Generation (RAG)* - захваљујући већем контекстном прозору
-- *Function Calling* - овај модел има уграђено позивање функција што омогућава интеграцију са спољним алатима и API-јима. Ови позиви могу бити направљени и паралелно и један за другим по реду. 
-- *Code Generation* - овај модел је изузетан у генерисању Питон, Јава, Тајпскрипт и Ц++ кода. 
+У поређењу са ранијим верзијама модела Mistral Large, овај модел нуди
+-  Већи контекстни прозор — до 256k токена
+-  Отворене тежине под лиценцом Apache 2.0, уз коришћење ретке архитектуре мешавине стручњака (MoE)
+-  Снажне вишејезичке перформансе — језици укључују: енглески, француски, немачки, шпански, италијански, португалски, холандски, руски, кинески, јапански, корејски, арапски и хинди.
 
-### Пример RAG користећи Mistral Large 2 
+Захваљујући овим функцијама, Mistral Large је одличан за 
+- *Генерисање уз проширено преузимање података (RAG)* — захваљујући већем контекстном прозору
+- *Позивање функција* — овај модел има изворну подршку за позивање функција, што омогућава интеграцију са спољним алатима и API-јима. Ови позиви могу да се извршавају паралелно или један за другим, редом. 
+- *Генерисање кода* — овај модел је одличан у генерисању кода на језицима Python, Java, TypeScript и C++. 
 
-У овом примеру користимо Mistral Large 2 да покренемо RAG образац преко текстуалног документа. Питање је написано на корејском и тражи информације о активностима аутора пре колеџа. 
+### Пример RAG-а помоћу модела Mistral Large 3 
 
-Користи Cohere Embeddings модел за креирање угнежђених представки текста документа као и питања. За овај пример користи се faiss Python пакет као векторска продавница. 
+У овом примеру користимо Mistral Large 3 за примену RAG обрасца над текстуалним документом. Питање је написано на корејском и односи се на активности аутора пре факултета. 
 
-Подстицај послат Мистрал моделу укључује и питања и пронађене делове текста сличне питању. Затим модел даје одговор на природном језику. 
+За креирање угнежђења текстуалног документа и питања користи се модел Cohere Embed v4 (`embed-v-4-0`). У овом примеру се као складиште вектора користи Python пакет faiss. 
+
+Узорци позивају Microsoft Foundry Models помоћу Python пакета `openai` (`pip install openai`), преко крајње тачке `/openai/v1/` компатибилне са OpenAI-јем ресурса Foundry. 
+
+Упит послат моделу Mistral обухвата и питање и преузете делове текста који су слични питању. Модел затим генерише одговор на природном језику. 
 
 ```python 
 pip install faiss-cpu
@@ -48,36 +52,38 @@ import numpy as np
 import faiss
 import os
 
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-from azure.ai.inference import EmbeddingsClient
+from openai import OpenAI
 
-# Узмите ово са странице "Преглед" вашег Microsoft Foundry пројекта
+# Get these from your Microsoft Foundry project's "Overview" page
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Mistral-large"
+model_name = "Mistral-Large-3"
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The openai SDK uses the Foundry resource's OpenAI-compatible /openai/v1/ route.
+# This works whether your endpoint is the resource URL, ends in /models, or is a project endpoint.
+# e.g. https://<resource>.services.ai.azure.com/models -> https://<resource>.services.ai.azure.com/openai/v1/
+from urllib.parse import urlsplit
+
+parsed_endpoint = urlsplit(endpoint)
+resource_url = f"{parsed_endpoint.scheme}://{parsed_endpoint.netloc}"
+base_url = f"{resource_url}/openai/v1/"
+
+client = OpenAI(
+    base_url=base_url,
+    api_key=token,
 )
 
-response = requests.get('https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt')
+response = requests.get('https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt')
 text = response.text
 
 chunk_size = 2048
 chunks = [text[i:i + chunk_size] for i in range(0, len(text), chunk_size)]
 len(chunks)
 
-embed_model_name = "cohere-embed-v3-multilingual" 
+embed_model_name = "embed-v-4-0" # Cohere Embed v4
 
-embed_client = EmbeddingsClient(
-        endpoint=endpoint,
-        credential=AzureKeyCredential(token)
-)
-
-embed_response = embed_client.embed(
+# The same client is used to create embeddings
+embed_response = client.embeddings.create(
     input=chunks,
     model=embed_model_name
 )
@@ -97,7 +103,7 @@ index.add(text_embeddings)
 
 question = "저자가 대학에 오기 전에 주로 했던 두 가지 일은 무엇이었나요?"
 
-question_embedding = embed_client.embed(
+question_embedding = client.embeddings.create(
     input=[question],
     model=embed_model_name
 )
@@ -105,7 +111,7 @@ question_embedding = embed_client.embed(
 question_embeddings = np.array(question_embedding.data[0].embedding)
 
 
-D, I = index.search(question_embeddings.reshape(1, -1), k=2) # растојање, индекс
+D, I = index.search(question_embeddings.reshape(1, -1), k=2) # distance, index
 retrieved_chunks = [chunks[i] for i in I.tolist()[0]]
 
 prompt = f"""
@@ -119,10 +125,10 @@ Answer:
 """
 
 
-chat_response = client.complete(
+chat_response = client.chat.completions.create(
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content=prompt),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": prompt},
     ],
     temperature=1.0,
     top_p=1.0,
@@ -134,39 +140,50 @@ print(chat_response.choices[0].message.content)
 ```
 
 ## Mistral Small 
-Mistral Small је још један модел из породице Мистрал у премијум/корпоративној категорији. Као што име каже, овај модел је мали језички модел (SLM). Предности коришћења Mistral Small су: 
-- Уштеда трошкова у односу на веће Мистрал LLM-ове попут Mistral Large и NeMo - 80% смањења цене
-- Ниска латенција - бржи одговор у поређењу са Mistral LLM-овима
-- Флексибилан - може се распоредити у различитим окружењима са мање ограничења у потребним ресурсима. 
+Mistral Small је још један модел из породице модела Mistral у премијум/пословној категорији. Као што име говори, овај модел је мали језички модел (SLM). Предности коришћења модела Mistral Small су: 
+- Уштеда у трошковима у поређењу са великим језичким моделима Mistral, попут Mistral Large и NeMo — 80% нижа цена
+- Мала латенција — бржи одговор у поређењу са великим језичким моделима Mistral
+- Флексибилност — може да се примени у различитим окружењима уз мање ограничења у погледу потребних ресурса. 
 
 
 Mistral Small је одличан за: 
-- Задатке засноване на тексту као што су сажимање, анализа сентимента и превођење. 
-- Апликације где се врше чести захтеви због ефикасности трошкова 
-- Нисколатентне задатке као што су преглед и предлози кода 
+- Задатке засноване на тексту, као што су сажимање, анализа сентимента и превођење. 
+- Апликације које често примају захтеве, захваљујући исплативости 
+- Задатке са кодом који захтевају малу латенцију, као што су преглед кода и предлози за код 
 
-## Поређење Mistral Small и Mistral Large 
+> **Напомена:** Првобитни модел `Mistral-small` повучен је из понуде услуге Microsoft Foundry. У примерима се користи `mistral-small-2503` (Mistral Small 3.1). Модели се временом повлаче из понуде, зато проверите [распоред повлачења модела из понуде услуге Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst) и користите најновији модел Mistral Small доступан у вашем каталогу услуге Foundry ако је овај повучен из понуде.
 
-Да бисте видели разлике у латенцији између Mistral Small и Large, покрените ћелије испод. 
+## Поређење модела Mistral Small и Mistral Large 
 
-Требало би да видите разлику у времену одговора од 3-5 секунди. Такође обратите пажњу на дужину и стил одговора на исти подстицај.  
+Да бисте уочили разлике у латенцији између модела Mistral Small и Large, покрените ћелије у наставку. 
+
+Требало би да уочите разлику у времену одзива од 3–5 секунди. Обратите пажњу и на дужину и стил одговора на исти упит.  
 
 ```python 
 
 import os 
+from urllib.parse import urlsplit
+from openai import OpenAI
+
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Mistral-small"
+model_name = "mistral-small-2503"
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# Point the openai SDK at the Foundry resource's /openai/v1/ route
+# e.g. https://<resource>.services.ai.azure.com/models -> https://<resource>.services.ai.azure.com/openai/v1/
+parsed_endpoint = urlsplit(endpoint)
+resource_url = f"{parsed_endpoint.scheme}://{parsed_endpoint.netloc}"
+base_url = f"{resource_url}/openai/v1/"
+
+client = OpenAI(
+    base_url=base_url,
+    api_key=token,
 )
 
-response = client.complete(
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(content="You are a helpful coding assistant."),
-        UserMessage(content="Can you write a Python function to the fizz buzz test?"),
+        {"role": "system", "content": "You are a helpful coding assistant."},
+        {"role": "user", "content": "Can you write a Python function to the fizz buzz test?"},
     ],
     temperature=1.0,
     top_p=1.0,
@@ -181,23 +198,28 @@ print(response.choices[0].message.content)
 ```python 
 
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from urllib.parse import urlsplit
+from openai import OpenAI
 
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Mistral-large"
+model_name = "Mistral-Large-3"
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# Point the openai SDK at the Foundry resource's /openai/v1/ route
+# e.g. https://<resource>.services.ai.azure.com/models -> https://<resource>.services.ai.azure.com/openai/v1/
+parsed_endpoint = urlsplit(endpoint)
+resource_url = f"{parsed_endpoint.scheme}://{parsed_endpoint.netloc}"
+base_url = f"{resource_url}/openai/v1/"
+
+client = OpenAI(
+    base_url=base_url,
+    api_key=token,
 )
 
-response = client.complete(
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(content="You are a helpful coding assistant."),
-        UserMessage(content="Can you write a Python function to the fizz buzz test?"),
+        {"role": "system", "content": "You are a helpful coding assistant."},
+        {"role": "user", "content": "Can you write a Python function to the fizz buzz test?"},
     ],
     temperature=1.0,
     top_p=1.0,
@@ -211,31 +233,33 @@ print(response.choices[0].message.content)
 
 ## Mistral NeMo
 
-У поређењу са друга два модела обрађена у овој лекцији, Mistral NeMo је једини бесплатан модел са Apache2 лиценцом. 
+Mistral NeMo је отворени модел објављен под лиценцом Apache 2.0. 
 
-Сматра се надоградњом ранијег open source LLM-а од Mistral-а, Mistral 7B. 
+Сматра се унапређењем ранијег отвореног језичког модела великог обима (LLM) компаније Mistral, Mistral 7B. 
 
-Неке друге карактеристике NeMo модела су: 
+Неке друге функције модела NeMo су: 
 
-- *Ефикаснија токенизација:* Овај модел користи Tekken токенизатор уместо чешће коришћеног tiktoken. Ово омогућава боље перформансе преко више језика и кода. 
+- *Ефикаснија токенизација:* Овај модел користи токенизатор Tekken уместо чешће коришћеног токенизатора tiktoken. То омогућава боље перформансе на већем броју језика и кода. 
 
-- *Фајнтјунирање:* Основни модел је доступан за фајнтјунирање. Ово пружа већу флексибилност за употребу у случајевима када је потребно фајнтјунирање. 
+- *Фино подешавање:* Основни модел је доступан за фино подешавање. То омогућава већу флексибилност у случајевима употребе у којима је можда потребно фино подешавање. 
 
-- *Нативно позивање функција* - Као и Mistral Large, овај модел је обучен за позивање функција. Ово га чини јединственим као један од првих open source модела са овом могућношћу. 
+- *Изворно позивање функција* — Као и Mistral Large, овај модел је обучаван за позивање функција. Због тога је јединствен као један од првих отворених модела који то могу. 
 
 
 ### Поређење токенизатора 
 
-У овом примеру ћемо видети како Mistral NeMo обрађује токенизацију у поређењу са Mistral Large. 
+У овом примеру погледаћемо како Mistral NeMo обавља токенизацију у поређењу са моделом Mistral Large. 
 
-Оба примера користе исти подстицај, али требало би да видите да NeMo враћа мање токена него Mistral Large. 
+Оба примера користе исти упит. Mistral NeMo је увео токенизатор Tekken, коме је потребно мање токена него старијем токенизатору SentencePiece који су користиле раније верзије модела Mistral Large. Mistral Large 3 сада такође користи Tekken, па би оба примера требало да врате исти број токена. 
+
+> **Напомена:** Mistral NeMo се више не нуди у каталогу модела Microsoft Foundry. Примери токенизатора у наставку извршавају се локално помоћу пакета `mistral-common`, који преузима датотеку токенизатора сваког модела са Hugging Face-а, тако да није потребна примена модела нити API кључ.
 
 ```bash
-pip install mistral-common
+pip install "mistral-common[hf-hub]"
 ```
 
 ```python 
-# Увези потребне пакете:
+# Import needed packages:
 from mistral_common.protocol.instruct.messages import (
     UserMessage,
 )
@@ -246,13 +270,13 @@ from mistral_common.protocol.instruct.tool_calls import (
 )
 from mistral_common.tokens.tokenizers.mistral import MistralTokenizer
 
-# Учитај Mistral токенизер
+# Load the Mistral tokenizer from Hugging Face
 
-model_name = "open-mistral-nemo"
+model_name = "mistralai/Mistral-Nemo-Instruct-2407"
 
-tokenizer = MistralTokenizer.from_model(model_name)
+tokenizer = MistralTokenizer.from_hf_hub(model_name)
 
-# Токенизуј листу порука
+# Tokenize a list of messages
 tokenized = tokenizer.encode_chat_completion(
     ChatCompletionRequest(
         tools=[
@@ -286,12 +310,12 @@ tokenized = tokenizer.encode_chat_completion(
 )
 tokens, text = tokenized.tokens, tokenized.text
 
-# Изброј број токена
+# Count the number of tokens
 print(len(tokens))
 ```
 
 ```python
-# Увези потребне пакете:
+# Import needed packages:
 from mistral_common.protocol.instruct.messages import (
     UserMessage,
 )
@@ -302,13 +326,13 @@ from mistral_common.protocol.instruct.tool_calls import (
 )
 from mistral_common.tokens.tokenizers.mistral import MistralTokenizer
 
-# Учитај Мистрал токенизер
+# Load the Mistral tokenizer from Hugging Face
 
-model_name = "mistral-large-latest"
+model_name = "mistralai/Mistral-Large-3-675B-Instruct-2512"
 
-tokenizer = MistralTokenizer.from_model(model_name)
+tokenizer = MistralTokenizer.from_hf_hub(model_name)
 
-# Токенизуј листу порука
+# Tokenize a list of messages
 tokenized = tokenizer.encode_chat_completion(
     ChatCompletionRequest(
         tools=[
@@ -342,13 +366,13 @@ tokenized = tokenizer.encode_chat_completion(
 )
 tokens, text = tokenized.tokens, tokenized.text
 
-# Изброј број токена
+# Count the number of tokens
 print(len(tokens))
 ```
 
-## Учити се овде не завршава, наставите путовање
+## Учење се не завршава овде, наставите путовање
 
-Након завршетка ове лекције, погледајте нашу [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) да наставите да унапређујете своје знање о генеративној вештачкој интелигенцији!
+Када завршите ову лекцију, погледајте нашу [колекцију за учење о генеративној вештачкој интелигенцији](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) да бисте наставили да унапређујете своје знање о генеративној вештачкој интелигенцији!
 
 ---
 

@@ -1,82 +1,82 @@
 # テキスト生成アプリケーションの構築
 
-[![テキスト生成アプリケーションの構築](../../../translated_images/ja/06-lesson-banner.a5c629f990a636c8.webp)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
+[![テキスト生成アプリケーションの構築](../../../translated_images/ja/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
 
-> _(このレッスンのビデオを見るには上の画像をクリックしてください)_
+> _(上の画像をクリックして、このレッスンの動画を見る)_
 
-これまでのカリキュラムで、プロンプトのようなコアコンセプトや「プロンプトエンジニアリング」という分野があることを見てきました。ChatGPT、Office 365、Microsoft Power Platform など、多くのツールは、何かを達成するためにプロンプトを使うことをサポートしています。
+このカリキュラムではこれまで、プロンプトのような中核的な概念や、「プロンプトエンジニアリング」という一つの分野があることを見てきました。ChatGPT、Office 365、Microsoft Power Platformなど、利用できる多くのツールは、プロンプトを使って目的を達成することをサポートしています。
 
-そのような体験をアプリに追加するには、プロンプトやコンプリーションの概念を理解し、使うライブラリを選ぶ必要があります。本章でまさにそれを学びます。
+このような体験をアプリに追加するには、プロンプトや補完などの概念を理解し、使用するライブラリを選ぶ必要があります。この章では、まさにそれを学びます。
 
 ## はじめに
 
-この章では、以下を学びます：
+この章では、以下を学びます。
 
-- openai ライブラリとそのコアコンセプトについて学ぶ。
-- openai を使ってテキスト生成アプリを構築する。
-- プロンプト、温度、トークンなどの概念を使用してテキスト生成アプリを作成する方法を理解する。
+- openaiライブラリとその中核的な概念を学びます。
+- openaiを使ってテキスト生成アプリを構築します。
+- プロンプト、温度、トークンなどの概念をテキスト生成アプリの構築にどう活用するかを理解します。
 
 ## 学習目標
 
-このレッスンの終わりには、以下ができるようになります：
+このレッスンの終了時には、以下ができるようになります。
 
-- テキスト生成アプリとは何か説明できる。
-- openai を使ってテキスト生成アプリを構築できる。
-- より多くまたは少ないトークンを使用するようアプリを構成し、出力のバリエーションのために温度も変更できる。
+- テキスト生成アプリとは何かを説明する。
+- openaiを使ってテキスト生成アプリを構築する。
+- アプリが使用するトークン数を増減し、温度を変更して、さまざまな出力を得られるように設定する。
 
 ## テキスト生成アプリとは？
 
-通常、アプリを作るときは以下のようなインターフェイスがあります：
+通常、アプリを構築するときには、以下のような何らかのインターフェイスを用意します。
 
-- コマンドベース。コンソールアプリは典型的なアプリで、コマンドを入力してタスクを実行します。例として `git` はコマンドベースのアプリです。
-- ユーザーインターフェース（UI）。ボタンをクリックしたり、テキストを入力したり、オプションを選択したりするグラフィカルユーザーインターフェース (GUI) を持つアプリもあります。
+- コマンドベース。コンソールアプリは、コマンドを入力してタスクを実行する典型的なアプリです。例えば、 `git` はコマンドベースのアプリです。
+- ユーザーインターフェイス (UI)。アプリによってはグラフィカルユーザーインターフェイス (GUI) を備えており、ボタンのクリック、テキストの入力、オプションの選択などができます。
 
-### コンソールおよびUIアプリの制限
+### コンソールアプリとUIアプリの制限
 
-コマンドベースのアプリでコマンドを入力する場合と比較すると：
+コマンドを入力するコマンドベースのアプリと比較してみましょう。
 
-- <strong>制限がある</strong>。サポートされているコマンドのみ入力可能で、どんなコマンドでも入力できるわけではありません。
-- <strong>言語特化型</strong>。多言語対応のアプリもありますが、通常は特定の言語向けに作られており、追加できてもデフォルトの言語は決まっています。
+- <strong>制限がある</strong>。任意のコマンドを入力できるわけではなく、アプリがサポートするコマンドしか使えません。
+- <strong>言語が限定される</strong>。多くの言語をサポートするアプリもありますが、言語のサポートを追加できる場合でも、アプリは通常、特定の言語向けに構築されています。
 
 ### テキスト生成アプリの利点
 
-では、テキスト生成アプリはどう違うのでしょうか？
+では、テキスト生成アプリはどのように違うのでしょうか？
 
-テキスト生成アプリでは柔軟性が高く、決まったコマンドや特定の入力言語に制限されません。代わりに自然言語を使ってアプリとやり取りできます。さらに、既に膨大な情報コーパスで訓練されたデータソースとやり取りしているため、従来のアプリのようにデータベースの内容に制限されません。
+テキスト生成アプリはより柔軟で、決まったコマンドや特定の入力言語に制限されません。代わりに、自然言語を使ってアプリとやり取りできます。もう一つの利点は、膨大な情報コーパスで学習されたデータソースとやり取りできることです。一方、従来のアプリでは、データベース内の情報に制限されることがあります。
 
-### テキスト生成アプリで何が作れる？
+### テキスト生成アプリで何を構築できる？
 
-様々なものが作れます。例えば：
+さまざまなものを構築できます。例えば、以下のようなものです。
 
-- <strong>チャットボット</strong>。会社や製品について質問に答えるチャットボットなどに適しています。
-- <strong>ヘルパー</strong>。LLM はテキストの要約、テキストからの洞察取得、履歴書などの文章生成が得意です。
-- <strong>コードアシスタント</strong>。使用する言語モデルによっては、コードを書くのを支援するコードアシスタントを作れます。例として GitHub Copilot や ChatGPTがコード作成を支援します。
+- <strong>チャットボット</strong>。自社やその製品などに関する質問に答えるチャットボットは、適した活用例です。
+- <strong>ヘルパー</strong>。LLMは、テキストの要約、テキストからの洞察の抽出、履歴書などのテキストの作成を得意としています。
+- <strong>コードアシスタント</strong>。使用する言語モデルに応じて、コードの作成を支援するコードアシスタントを構築できます。例えば、GitHub CopilotやChatGPTのような製品を使って、コードの作成を支援してもらえます。
 
-## どうやって始める？
+## どう始めればよい？
 
-通常は LLM と統合する方法を見つける必要があり、通常以下の二つのアプローチがあります：
+まず、LLMと連携する方法を見つける必要があります。通常、以下の2つの方法があります。
 
-- API を使う。ここではプロンプトを含むウェブリクエストを作成し、生成されたテキストを受け取ります。
-- ライブラリを使う。ライブラリは API 呼び出しをカプセル化して使いやすくします。
+- APIを使う。プロンプトを含むWebリクエストを作成し、生成されたテキストを受け取ります。
+- ライブラリを使う。ライブラリはAPI呼び出しをカプセル化し、使いやすくします。
 
 ## ライブラリ/SDK
 
-LLM によく使われる有名なライブラリには以下があります：
+LLMを扱うためのよく知られたライブラリには、次のようなものがあります。
 
-- **openai**。モデルとの接続やプロンプト送信を簡単に行えます。
+- **openai**。このライブラリを使うと、モデルへの接続とプロンプトの送信が簡単になります。
 
-より高レベルで動作するライブラリもあります：
+また、より高いレベルで動作するライブラリには、次のようなものがあります。
 
-- **Langchain**。Langchain は有名で Python をサポートしています。
-- **Semantic Kernel**。Semantic Kernel は Microsoft のライブラリで C#, Python, Java をサポートしています。
+- **Langchain**。Langchainはよく知られており、Pythonをサポートしています。
+- **Semantic Kernel**。Semantic KernelはMicrosoftのライブラリで、C#、Python、Javaをサポートしています。
 
-## openai を使った最初のアプリ
+## openaiを使った最初のアプリ
 
-最初のアプリの作り方、必要なライブラリ、どのくらい必要かなど見ていきましょう。
+最初のアプリをどのように構築するか、どのライブラリが必要か、どれくらいの作業が必要かなどを見ていきましょう。
 
-### openai のインストール
+### openaiのインストール
 
-OpenAI または Azure OpenAI とやり取りするためのライブラリは数多くあります。使用可能な言語も C#, Python, JavaScript, Java など多数あります。ここでは `openai` Python ライブラリを使い、`pip`でインストールします。
+OpenAIやAzure OpenAIとやり取りするためのライブラリは数多くあります。また、C#、Python、JavaScript、Javaなど、多くのプログラミング言語を使用できます。今回は `openai` というPythonライブラリを使うことにしたので、 `pip` を使ってインストールします。
 
 ```bash
 pip install openai
@@ -84,34 +84,34 @@ pip install openai
 
 ### リソースの作成
 
-以下の手順を実行してください：
+以下の手順を実行する必要があります。
 
-- Azure でアカウントを作成する [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst)。
-- Azure OpenAI へのアクセス許可を得る。[https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) にアクセスし、アクセス申請を行う。
+- Azureでアカウントを作成します。 [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
+- Azure OpenAIへのアクセス権を取得します。次の場所にアクセスし、 [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) アクセスを申請します。
 
   > [!NOTE]
-  > 執筆時点では、Azure OpenAI へのアクセス申請が必要です。
+  > 執筆時点では、Azure OpenAIへのアクセスを申請する必要があります。
 
-- Python をインストールする <https://www.python.org/>
-- Azure OpenAI サービスリソースを作成済みであること。[リソースの作成方法](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst)を参照してください。
+- Pythonをインストールします。 <https://www.python.org/>
+- Azure OpenAI Serviceリソースを作成しておきます。方法については、次のガイドを参照してください。 [リソースの作成](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
 
-### API キーとエンドポイントの確認
+### APIキーとエンドポイントの確認
 
-ここで、`openai` ライブラリに使う API キーを設定する必要があります。API キーは Azure OpenAI リソースの「キーとエンドポイント」セクションの「キー1」の値をコピーしてください。
+ここで、 `openai` ライブラリに使用するAPIキーを指定する必要があります。APIキーを確認するには、Azure OpenAIリソースの「Keys and Endpoint」セクションに移動し、「Key 1」の値をコピーします。
 
-![Azure ポータルのキーとエンドポイントリソースブレード](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
+![Azure PortalのKeys and Endpointリソースブレード](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
 
-この情報をコピーしたら、ライブラリに使用させましょう。
+この情報をコピーしたので、ライブラリにこれを使用するよう指示しましょう。
 
 > [!NOTE]
-> API キーはコードから分離することをお勧めします。環境変数を使うと良いです。
+> APIキーはコードから分離しておくことをお勧めします。環境変数を使えば分離できます。
 >
-> - 環境変数 `OPENAI_API_KEY` に API キーを設定する。
+> - 環境変数 `OPENAI_API_KEY` にAPIキーを設定します。
 >   `export OPENAI_API_KEY='sk-...'`
 
-### Azure の設定方法
+### Azureの構成設定
 
-Azure OpenAI（Microsoft Foundry の一部）を使う場合の設定方法です。標準の `OpenAI` クライアントを使い、Azure OpenAI の `/openai/v1/` エンドポイントを指します。これは Responses API と連携し、`api_version` は不要です：
+Azure OpenAI (現在はMicrosoft Foundryの一部)を使用している場合、以下のように構成を設定します。標準の `OpenAI` クライアントをAzure OpenAIの `/openai/v1/` エンドポイントに向けます。これはResponses APIで動作し、次のものを必要としません。 `api_version`:
 
 ```python
 import os
@@ -123,33 +123,33 @@ client = OpenAI(
 )
 ```
 
-上記で設定しているのは：
+上記では以下を設定しています。
 
-- `api_key` は Azure ポータルまたは Microsoft Foundry ポータルで見つかる API キーです。
-- `base_url` は Foundry リソースのエンドポイントで、末尾に `/openai/v1/` を付けたものです。安定した v1 エンドポイントは OpenAI と Azure OpenAI の両方で `api_version` 管理不要で動作します。
+- `api_key`。これはAzure PortalまたはMicrosoft Foundryポータルで確認できるAPIキーです。
+- `base_url`。これはFoundryリソースのエンドポイントに `/openai/v1/` を追加したものです。安定版のv1エンドポイントはOpenAIとAzure OpenAIの両方で動作し、次の管理は不要です。 `api_version` 。
 
-> [!NOTE] > `os.environ` は環境変数を読み込みます。`AZURE_OPENAI_API_KEY` や `AZURE_OPENAI_ENDPOINT` のような環境変数を読むのに使えます。環境変数はターミナルで設定するか、`dotenv` のようなライブラリで設定してください。
+> [!NOTE] > `os.environ` は環境変数を読み取ります。これを使って、 `AZURE_OPENAI_API_KEY` や `AZURE_OPENAI_ENDPOINT`などの環境変数を読み取れます。これらの環境変数は、ターミナルで設定するか、次のようなライブラリを使って設定してください。 `dotenv`.
 
-## テキスト生成
+## テキストの生成
 
-テキスト生成は Responses API の `responses.create` メソッド経由で行います。例を示します：
+テキストを生成するには、Responses APIを `responses.create` メソッド経由で使用します。以下はその例です。
 
 ```python
 prompt = "Complete the following: Once upon a time there was a"
 
 response = client.responses.create(
-    model="gpt-5-mini",  # これはあなたのモデル展開名です
+    model="gpt-5-mini",  # this is your model deployment name
     input=prompt,
     store=False,
 )
 print(response.output_text)
 ```
 
-上のコードでは、応答を作成し、使用モデルとプロンプトを渡します。そして `response.output_text` で生成されたテキストを表示します。
+上記のコードでは、レスポンスを作成し、使用するモデルとプロンプトを渡しています。その後、生成されたテキストを次のプロパティを通じて出力します。 `response.output_text`.
 
-### 複数ターン会話
+### 複数ターンの会話
 
-Responses API は単一ターンのテキスト生成にも複数ターンのチャットボットにも適しています。会話を積み上げるために `input` にメッセージのリストを渡します：
+Responses APIは、単一ターンのテキスト生成にも、複数ターンのチャットボットにも適しています。会話を組み立てるには、メッセージのリストを `input` に指定します。
 
 ```python
 from openai import OpenAI
@@ -160,13 +160,13 @@ response = client.responses.create(model="gpt-5-mini", input="Hello world", stor
 print(response.output_text)
 ```
 
-この機能については次章で詳しく扱います。
+この機能については、後の章で詳しく説明します。
 
-## 演習 - あなたの最初のテキスト生成アプリ
+## 演習 - 最初のテキスト生成アプリ
 
-openai の設定方法を学んだので、最初のテキスト生成アプリを構築しましょう。以下の手順に従ってください：
+openaiのセットアップと構成の方法を学んだので、最初のテキスト生成アプリを構築しましょう。以下の手順に従ってください。
 
-1. 仮想環境を作成し openai をインストールする：
+1. 仮想環境を作成し、openaiをインストールします。
 
    ```bash
    python -m venv venv
@@ -175,12 +175,12 @@ openai の設定方法を学んだので、最初のテキスト生成アプリ�
    ```
 
    > [!NOTE]
-   > Windows 環境の場合は `source venv/bin/activate` の代わりに `venv\Scripts\activate` を入力してください。
+   > Windowsを使用している場合は、 `venv\Scripts\activate` の代わりに次を入力してください。 `source venv/bin/activate`.
 
    > [!NOTE]
-   > Azure OpenAI のキーは [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) で「Open AI」を検索し、「Open AI リソース」を選択、次に「キーとエンドポイント」から「キー1」をコピーしてください。
+   > Azure OpenAIキーを確認するには、次の場所に移動し、 [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) を検索して、 `Open AI` を選択し、 `Open AI resource` を選択して、 `Keys and Endpoint` の値をコピーします。 `Key 1` を確認してください。
 
-1. _app.py_ ファイルを作成し、以下のコードを記述する：
+1. 新しい _app.py_ ファイルを作成し、以下のコードを記述します。
 
    ```python
    import os
@@ -192,20 +192,20 @@ openai の設定方法を学んだので、最初のテキスト生成アプリ�
    )
    deployment_name = "<deployment name>"
 
-   # 完了コードを追加してください
+   # add your completion code
    prompt = "Complete the following: Once upon a time there was a"
 
-   # Responses APIを使用してリクエストを作成します
+   # make a request using the Responses API
    response = client.responses.create(model=deployment_name, input=prompt, store=False)
 
-   # 応答を出力します
+   # print response
    print(response.output_text)
    ```
 
    > [!NOTE]
-   > 純粋な OpenAI（Azure ではなく）を使う場合は `client = OpenAI(api_key="<replace this value with your OpenAI key>")`（`base_url` は使わない）を使い、モデル名には `gpt-5-mini` のようなモデル名を渡してください（デプロイ名ではなく）。
+   > 通常のOpenAIを使用している場合 (Azureではない場合)は、 `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (次を含まない `base_url`) を使用し、デプロイ名の代わりに次のようなモデル名を渡します。 `gpt-5-mini` 。
 
-   以下のような出力が表示されるはずです：
+   次のような出力が表示されるはずです。
 
    ```output
     very unhappy _____.
@@ -213,25 +213,25 @@ openai の設定方法を学んだので、最初のテキスト生成アプリ�
    Once upon a time there was a very unhappy mermaid.
    ```
 
-## 用途に応じた異なるタイプのプロンプト
+## 用途に応じたさまざまな種類のプロンプト
 
-今、プロンプトを使ったテキスト生成の方法がわかりました。プログラムも動いており、変更してさまざまなテキストを生成できます。
+ここまで、プロンプトを使ってテキストを生成する方法を見てきました。変更を加えることでさまざまな種類のテキストを生成できるプログラムも、すでに実行できています。
 
-プロンプトはさまざまなタスクに使えます。例えば：
+プロンプトはさまざまなタスクに使用できます。例えば、以下のようなものです。
 
-- <strong>特定のタイプのテキスト生成</strong>。例えば、詩やクイズの問題を生成など。
-- <strong>情報検索</strong>。プロンプトを使って「Web開発における CORS とは？」のような情報を探せます。
-- <strong>コード生成</strong>。プロンプトでコードを生成でき、例としてメール検証用の正規表現を作ったり、ウェブアプリのようなプログラム全体を生成したりもできます。
+- <strong>特定の種類のテキストを生成する</strong>。例えば、詩やクイズの問題などを生成できます。
+- <strong>情報を調べる</strong>。例えば「Web開発におけるCORSとは何ですか？」のように、プロンプトを使って情報を調べることができます。
+- <strong>コードを生成する</strong>。プロンプトを使ってコードを生成できます。例えば、メールアドレスの検証に使う正規表現を作成したり、Webアプリのようなプログラム全体を生成したりできます。
 
-## 実用的な例：レシピジェネレーター
+## より実用的なユースケース：レシピジェネレーター
 
-家にある材料を使って料理をしたいとします。そのためにレシピが必要です。レシピを探すには検索エンジンを使うか、LLM を使うこともできます。
+家にある食材で何かを作りたいと想像してください。そのためにはレシピが必要です。レシピを探すには検索エンジンを使う方法もありますが、LLMを使うこともできます。
 
-以下のようなプロンプトを書けます：
+例えば、次のようなプロンプトを書けます。
 
-> "鶏肉、ジャガイモ、ニンジンを材料にした料理のレシピを5つ見せてください。各レシピごとに使われている材料を一覧にしてください"
+> 「鶏肉、ジャガイモ、ニンジンを使った料理のレシピを5つ教えてください。各レシピについて、使用する食材をすべて挙げてください」
 
-このプロンプトで、次のような回答が得られるかもしれません：
+上記のプロンプトに対して、次のような回答が得られるかもしれません。
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -295,16 +295,16 @@ Ingredients:
 - 1 teaspoon dried oregano
 ```
 
-この結果は素晴らしいです。何を作るか分かりました。この時点で役立つ改善案は：
+これで何を作るか分かりました。ここで役立つ改善点としては、次のようなものがあります。
 
-- 嫌いな材料やアレルギーの材料を除外すること。
-- 家にない材料があれば買い物リストを生成すること。
+- 嫌いな食材やアレルギーのある食材を除外する。
+- 家にすべての食材がそろっていない場合に備えて、買い物リストを作成する。
 
-これらの場合、追加のプロンプトを加えましょう：
+上記に対応するため、追加のプロンプトを入力してみましょう。
 
-> "ニンニクはアレルギーなので含まれるレシピは除外し、代わりの材料を入れてください。また、鶏肉、ジャガイモ、ニンジンは家にあるので、この材料を考慮した買い物リストも作成してください。"
+> 「ニンニクにアレルギーがあるので、ニンニクを使うレシピを除外し、別のものに置き換えてください。また、鶏肉、ジャガイモ、ニンジンはすでに家にあることを考慮して、レシピの買い物リストを作成してください」
 
-新しい結果は以下の通りです：
+すると、次のような新しい結果が得られます。
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -371,20 +371,20 @@ Shopping List:
 - Pepper
 ```
 
-これが5つのレシピで、ニンニクを含まず、家にある材料を考慮した買い物リストも含まれています。
+ニンニクを含まない5つのレシピに加え、家にすでにある食材を考慮した買い物リストも得られました。
 
-## 演習 - レシピジェネレーターの作成
+## 演習 - レシピジェネレーターの構築
 
-シナリオを体験したので、それに合うコードを書いてみましょう。以下の手順に従ってください：
+シナリオを試したので、実演した内容に合わせてコードを書いてみましょう。以下の手順に従ってください。
 
-1. 既存の _app.py_ ファイルを出発点として使います
-1. `prompt` 変数を見つけて、次のコードに書き換えます：
+1. 既存の _app.py_ ファイルを出発点として使用します。
+1. 次の変数を探し、 `prompt` そのコードを以下のように変更します。
 
    ```python
    prompt = "Show me 5 recipes for a dish with the following ingredients: chicken, potatoes, and carrots. Per recipe, list all the ingredients used"
    ```
 
-   今コードを実行すると以下のような出力が見られます：
+   ここでコードを実行すると、次のような出力が表示されるはずです。
 
    ```output
    -Chicken Stew with Potatoes and Carrots: 3 tablespoons oil, 1 onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 bay leaf, 1 thyme sprig, 1/2 teaspoon salt, 1/4 teaspoon black pepper, 1 1/2 cups chicken broth, 1/2 cup dry white wine, 2 tablespoons chopped fresh parsley, 2 tablespoons unsalted butter, 1 1/2 pounds boneless, skinless chicken thighs, cut into 1-inch pieces
@@ -396,22 +396,22 @@ Shopping List:
    -Chicken, Potato, and Carrot Curry: 1 tablespoon vegetable oil, 1 large onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 teaspoon ground coriander, 1 teaspoon ground cumin, 1/2 teaspoon ground turmeric, 1/2 teaspoon ground ginger, 1/4 teaspoon cayenne pepper, 2 cups chicken broth, 1/2 cup dry white wine, 1 (15-ounce) can chickpeas, drained and rinsed, 1/2 cup raisins, 1/2 cup chopped fresh cilantro
    ```
 
-   > 注意、LLM は非決定的なので、実行するたびに異なる結果になる場合があります。
+   > 注：LLMは非決定的なため、プログラムを実行するたびに異なる結果が得られることがあります。
 
-   よし、改善方法を見ていきましょう。改善のためにコードの柔軟性を持たせ、材料やレシピ数を変更できるようにしたいです。
+   では、どのように改善できるか見てみましょう。食材やレシピの数を調整・変更できるように、コードを柔軟にする必要があります。
 
-1. 次のようにコードを変更しましょう：
+1. コードを次のように変更しましょう。
 
    ```python
    no_recipes = input("No of recipes (for example, 5): ")
 
    ingredients = input("List of ingredients (for example, chicken, potatoes, and carrots): ")
 
-   # プロンプトと材料にレシピの数を補間する
+   # interpolate the number of recipes into the prompt an ingredients
    prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used"
    ```
 
-   テスト実行用コードは次のようになります：
+   コードを試しに実行すると、次のようになるでしょう。
 
    ```output
    No of recipes (for example, 5): 3
@@ -422,13 +422,13 @@ Shopping List:
    -Strawberry milk: milk, strawberries, sugar, vanilla extract
    ```
 
-### フィルターと買い物リストを追加して改善
+### フィルターと買い物リストを追加して改善する
 
-これでレシピを作れる実用的なアプリになりました。ユーザーの入力でレシピ数や材料を柔軟に変えられます。
+レシピを生成できるアプリが完成しました。レシピの数と使用する食材の両方をユーザーが入力できるため、柔軟に利用できます。
 
-さらに改善するためには、以下を加えたいです：
+さらに改善するために、以下を追加します。
 
-- <strong>材料のフィルタリング</strong>。嫌いな材料やアレルギーの材料を除外できるようにしたいです。そのためには、既存のプロンプトにフィルター条件を加えます：
+- <strong>食材を除外する</strong>。嫌いな食材やアレルギーのある食材を除外できるようにします。そのために、既存のプロンプトを編集し、末尾に次のようなフィルター条件を追加します。
 
   ```python
   filter = input("Filter (for example, vegetarian, vegan, or gluten-free): ")
@@ -436,9 +436,9 @@ Shopping List:
   prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used, no {filter}"
   ```
 
-  上のコードでは、プロンプトの末尾に `{filter}` を追加し、ユーザーからのフィルター値も受け取ります。
+  上記では、プロンプトの末尾に `{filter}` を追加し、ユーザーからフィルターの値を受け取っています。
 
-  プログラムの実行時の入力例は以下のようになります：
+  プログラム実行時の入力例は次のようになります。
 
   ```output
   No of recipes (for example, 5): 3
@@ -505,14 +505,13 @@ Shopping List:
   5. Add to soup and simmer for an additional 5 minutes, or until soup has thickened.
   ```
 
-  ご覧の通り、牛乳を含むレシピはフィルタリングされています。ただし乳糖不耐症の場合はチーズも除去したいかもしれませんので、詳細な指定が必要です。
+  ご覧のとおり、牛乳を含むレシピはすべて除外されています。ただし、乳糖不耐症の場合は、チーズを含むレシピも除外したいかもしれないので、明確に指定する必要があります。
 
+- <strong>買い物リストを作成する</strong>。家にすでにある食材を考慮して、買い物リストを作成します。
 
-- <strong>買い物リストを作成する</strong>。家にすでにあるものを考慮しながら、買い物リストを作成したいと思います。
+  この機能については、1つのプロンプトですべてを解決するか、2つのプロンプトに分ける方法があります。後者を試してみましょう。ここではプロンプトを追加しますが、機能させるには、最初のプロンプトの結果を後のプロンプトにコンテキストとして追加する必要があります。
 
-  この機能を実現するために、すべてを1つのプロンプトで解決する方法と、2つのプロンプトに分ける方法があります。後者の方法を試してみましょう。ここでは追加のプロンプトを加えることを提案していますが、それを実現するには前のプロンプトの結果を後のプロンプトのコンテキストとして追加する必要があります。
-
-  最初のプロンプトの結果を表示しているコードの部分を見つけ、以下のコードをその下に追加してください：
+  最初のプロンプトの結果を出力するコードの部分を探し、その下に次のコードを追加します。
 
   ```python
   old_prompt_result = response.output_text
@@ -521,26 +520,26 @@ Shopping List:
   new_prompt = f"{old_prompt_result} {prompt}"
   response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
 
-  # レスポンスを出力する
+  # print response
   print("Shopping list:")
   print(response.output_text)
   ```
 
-  次の点に注意してください：
+  以下の点に注目してください。
 
-  1. 最初のプロンプトの結果を新しいプロンプトに追加して新しいプロンプトを作成しています：
+  1. 最初のプロンプトの結果を新しいプロンプトに追加して、新たなプロンプトを組み立てています。
 
      ```python
      new_prompt = f"{old_prompt_result} {prompt}"
      ```
 
-  1. 新しいリクエストを作成しますが、最初のプロンプトで指定したトークン数も考慮して、今回は`max_output_tokens`を1200に設定しています。
+  1. 新しいリクエストを作成しますが、最初のプロンプトで要求したトークン数も考慮し、今回は `max_output_tokens` を1200に設定します。
 
      ```python
      response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
      ```
 
-     このコードを実行すると、次のような出力が得られます：
+     このコードを実行すると、次のような出力が得られます。
 
      ```output
      No of recipes (for example, 5): 2
@@ -554,19 +553,19 @@ Shopping List:
      -Flour, baking powder, baking soda, salt, sugar, egg, buttermilk, butter, apple, nutmeg, cinnamon, allspice
      ```
 
-## セットアップの改善
+## セットアップを改善する
 
-これまでのコードは動作しますが、さらに改善すべきいくつかの調整があります。やるべきことは以下の通りです：
+ここまでで動作するコードができましたが、さらに改善するためにいくつか調整すべき点があります。たとえば、次のようなことができます。
 
-- <strong>コードからシークレットを分離する</strong>。APIキーなどのシークレットはコードに含めるべきではなく、安全な場所に保管する必要があります。コードからシークレットを分離するには、環境変数を使用し、`python-dotenv`のようなライブラリでファイルから読み込む方法があります。コード上での例は以下の通りです：
+- <strong>シークレットをコードから分離する</strong>。API キーなどがその例です。シークレットをコードに含めるべきではなく、安全な場所に保存する必要があります。シークレットをコードから分離するには、環境変数や、 `python-dotenv` ファイルから環境変数を読み込むためのライブラリを使えます。コードでは次のようになります。
 
-  1. 以下の内容で `.env` ファイルを作成します：
+  1. 次の内容を記述した `.env` ファイルを作成します。
 
      ```bash
      OPENAI_API_KEY=sk-...
      ```
 
-     > 注意：Microsoft Foundry の Azure OpenAI を使用する場合は、代わりに以下の環境変数を設定する必要があります：
+     > なお、Microsoft Foundry の Azure OpenAI では、代わりに次の環境変数を設定する必要があります。
 
      ```bash
      AZURE_OPENAI_API_KEY=<replace>
@@ -574,7 +573,7 @@ Shopping List:
      AZURE_OPENAI_API_VERSION=2024-10-21
      ```
 
-     コード内で環境変数を読み込むには、次のようにします：
+     コードでは、次のように環境変数を読み込みます。
 
      ```python
      import os
@@ -586,45 +585,45 @@ Shopping List:
      client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
      ```
 
-- <strong>トークン長についての注意</strong>。生成するテキストに必要なトークン数を考慮する必要があります。トークンはコストがかかるため、可能な限りトークン数を節約するようにしましょう。例えば、プロンプトの表現を工夫してトークンを減らせるか検討してください。
+- <strong>トークン数について</strong>。生成するテキストに必要なトークン数を考慮する必要があります。トークンは有料なので、できる限り使用するトークン数を抑えるようにしましょう。たとえば、プロンプトの表現を工夫してトークン数を減らせるでしょうか。
 
-  トークンの使用量を変更するには、`max_output_tokens` パラメーターを使います。例えば、100トークンを使いたい場合は次のようにします：
+  使用するトークン数を変更するには、 `max_output_tokens` パラメーターを使います。たとえば、100 トークンを使う場合は次のようにします。
 
   ```python
   response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, store=False)
   ```
 
-- **温度（temperature）の実験**。温度はこれまで触れていませんでしたが、プログラムの振る舞いに重要な影響を与えます。温度の値が高いほど出力がランダムになり、低いほど予測可能になります。出力にバリエーションを持たせたいかどうかで設定を考えてください。
+- **temperature を試す**。これまで触れていませんでしたが、temperature はプログラムの動作にとって重要な要素です。temperature の値が高いほど、出力はランダムになります。逆に、値が低いほど、出力は予測しやすくなります。出力に多様性を持たせたいかどうかを検討しましょう。
 
-  温度を変更するには、`temperature` パラメーターを使います。例えば、0.5の温度にしたい場合は以下のようにします：
+  temperature を変更するには、 `temperature` パラメーターを使います。たとえば、temperature を 0.5 にする場合は次のようにします。
 
   ```python
   response = client.responses.create(model=deployment, input=prompt, temperature=0.5, store=False)
   ```
 
-  > 注意：1.0に近いほど出力が多様になります。
+  > なお、値が 1.0 に近いほど、出力の多様性が高まります。
 
-- **推論モデルは`temperature`を使いません<strong>。これは2026年の重要な変化です。現在Microsoft Foundryの非非推奨モデルは</strong>推論モデル**（GPT-5ファミリー、o-series）であり、`temperature`や`top_p`（および`max_tokens`；代わりに`max_output_tokens`を使用）は<strong>サポートしていません</strong>。`gpt-5-mini`に`temperature`を送ると「パラメーターがサポートされていない」エラーになります。上記の温度の例を試すには、サンプリング制御をまだサポートするモデル（例えば[Microsoft Foundryモデルカタログ](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst)の`Llama-3.3-70B-Instruct`のようなオープンなLlamaモデル）を使い、Foundry Models / Azure AI Inferenceエンドポイント経由で呼び出してください（`githubmodels-*`サンプルと同様の方法）。GPT-5のような推論モデルの制御方法は異なります：
-  - <strong>プロンプトエンジニアリング</strong> - 明確な指示、例、構造化された出力（レッスン[04 - Prompt Engineering](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)参照）がサンプリングパラメーターの役割を担います。
-  - <strong>推論コントロール</strong> - 推論努力量や冗長度などのパラメーターが、推論の深さとレイテンシおよびコストを調節します。
+- **推論モデルでは使わない `temperature`**。これは 2026 年の重要な変化です。Microsoft Foundry で現在利用できる、非推奨ではないモデルは <strong>推論モデル</strong> (（GPT-5 ファミリーや o シリーズ）) で、 **次のパラメーターには対応していません： `temperature` や `top_p`** (、 `max_tokens`。代わりに `max_output_tokens`)もし `temperature` を `gpt-5-mini` に送ると、「parameter not supported」というエラーが返されます。したがって、上記の temperature の例を試すには、サンプリング制御にまだ対応しているモデルを指定してください。たとえば、Microsoft Foundry モデル カタログにあるオープンな **Llama** モデル、たとえば `Llama-3.3-70B-Instruct` の [Microsoft Foundry モデル カタログ](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst)から利用できる Foundry Models の / Azure AI Inference エンドポイント (を使って、 `githubmodels-*` サンプル)と同じ方法で呼び出せます。GPT-5 のような推論モデルでは、出力を別の方法で調整します。
+  - <strong>プロンプトエンジニアリング</strong> — 明確な指示、例、構造化された出力 (についてはレッスン [04 - Prompt Engineering](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) が、かつてサンプリングの調整項目が担っていた役割を果たします。
+  - <strong>推論制御</strong> — reasoning effort や/verbosity などのパラメーターで、推論の深さ、レイテンシ、コストのバランスを取ります。
 
-  要約すると：`temperature`/`top_p`は多くのモデル（Llama、Mistral、Phi、GPT-4.xファミリー- GPT-4.xは廃止傾向）でまだ有効ですが、推論モデルの方向性はプロンプトエンジニアリングと推論コントロールに移っています。
+  要するに、 `temperature`/`top_p` は多くのモデルで引き続き使用できます (（Llama、Mistral、Phi、GPT-4.x ファミリー。ただし GPT-4.x は非推奨になりつつあります）)が、推論モデルでは GPT-5 のように、プロンプトエンジニアリングと推論制御を使う方向に進んでいます。
 
 ## 課題
 
-この課題では、作成するものを自由に選択してください。
+この課題では、自由に作るものを選べます。
 
-以下はいくつかの提案です：
+アイデアをいくつか紹介します。
 
-- レシピジェネレーターアプリをさらに改善するために温度値やプロンプトをいじってみましょう。
-- 「スタディバディ」を作成しましょう。例えばPythonに関するトピックについて質問に答えられるアプリで、「Pythonのあるトピックとは？」や「あるトピックのコードを見せて」といったプロンプトが考えられます。
-- 歴史ボットを作り、歴史上の人物を演じさせ、その人物の人生や時代について質問できるようにしましょう。
+- レシピ生成アプリをさらに改善してみましょう。temperature の値やプロンプトをいろいろ試し、どんなことができるか見てみましょう。
+- 「学習パートナー」を作りましょう。このアプリは、たとえば Python などのトピックに関する質問に答えられるようにします。「Python のあるトピックについて教えて」のようなプロンプトや、「あるトピックのコードを見せて」といったプロンプトを用意できます。
+- 歴史ボットを作り、歴史上の人物を演じるようにボットに指示して、その人物の生涯や時代について質問し、歴史を生き生きと感じられるようにしましょう。
 
-## 解決例
+## 解答例
 
-### スタディバディ
+### 学習パートナー
 
-以下はスタータープロンプトです。使い方を試して好みに合わせて調整してください。
+以下は最初のプロンプト例です。使ってみて、自分の好みに合わせて調整してみましょう。
 
 ```text
 - "You're an expert on the Python language
@@ -639,7 +638,7 @@ Shopping List:
 
 ### 歴史ボット
 
-使えるプロンプト例は以下の通りです：
+使えるプロンプトの例をいくつか紹介します。
 
 ```text
 - "You are Abe Lincoln, tell me about yourself in 3 sentences, and respond using grammar and words like Abe would have used"
@@ -648,23 +647,23 @@ Shopping List:
    Tell me about your greatest accomplishments, in 300 words"
 ```
 
-## 知識チェック
+## 理解度チェック
 
-温度の概念は何をするものですか？
+temperature の概念は何をするものですか？
 
-1. 出力のランダムさを制御する。
-1. 応答の大きさを制御する。
-1. 使われるトークン数を制御する。
+1. 出力のランダムさを制御します。
+1. 応答の長さを制御します。
+1. 使用するトークン数を制御します。
 
 ## 🚀 チャレンジ
 
-課題に取り組む際は、温度を変えてみてください。0、0.5、1に設定してみましょう。0は最も変動が少なく、1は最も多様です。どの値があなたのアプリに最適か試してみてください。
+課題に取り組む際は、temperature を変えて、0、0.5、1 に設定してみましょう。0 は最も多様性が低く、1 は最も高いことを覚えておいてください。アプリにはどの値が最適でしょうか？
 
-## よくできました！ 続けて学びましょう
+## よくできました! 学習を続ける
 
-このレッスンを終えた後は、[Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst)をチェックして、ジェネレーティブAIの知識をさらにレベルアップしましょう！
+このレッスンを終えたら、こちらをご覧ください。 [生成 AI 学習コレクション](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) 生成 AI の知識をさらに深めましょう!
 
-レッスン7に進んで、[チャットアプリケーションの作り方](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)を学びましょう！
+レッスン 7 に進み、次の内容を見てみましょう。 [チャットアプリケーションの構築](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

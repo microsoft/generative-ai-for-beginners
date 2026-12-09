@@ -2,29 +2,29 @@
 
 يمكن أيضًا إعداد المهام للعمل مع نشر نموذج أو أكثر من نماذج اللغة الكبيرة (LLM) من خلال مزود خدمة مدعوم مثل OpenAI أو Azure أو Hugging Face. توفر هذه نقطة نهاية مستضافة (API) يمكننا الوصول إليها برمجيًا باستخدام بيانات الاعتماد المناسبة (مفتاح API أو رمز توكن). في هذه الدورة، نناقش هؤلاء المزودين:
 
- - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) مع نماذج متنوعة بما في ذلك سلسلة GPT الأساسية.
+ - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) مع مجموعة متنوعة من النماذج، بما في ذلك سلسلة GPT الأساسية.
  - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) لنماذج OpenAI مع التركيز على الجاهزية للمؤسسات
- - [نماذج Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) لنقطة نهاية واحدة ومفتاح API للوصول إلى مئات النماذج من OpenAI وMeta وMistral وCohere وMicrosoft والمزيد (تستبدل نماذج GitHub التي ستتوقف نهاية يوليو 2026)
+ - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) لنماذج OpenAI وMeta وMistral وCohere وMicrosoft وغيرها، مع المصادقة باستخدام Microsoft Entra ID أو مفتاح API للمورد، حسبما تدعمه نقطة النهاية
  - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) للنماذج مفتوحة المصدر وخادم الاستدلال
- - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) أو [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) إذا كنت تفضل تشغيل النماذج بشكل كامل دون اتصال على جهازك الخاص، دون الحاجة لاشتراك في السحابة
+ - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) أو [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) إذا كنت تفضل تشغيل النماذج بالكامل دون اتصال بالإنترنت على جهازك، دون الحاجة إلى اشتراك سحابي
 
 **ستحتاج إلى استخدام حساباتك الخاصة لهذه التمارين**. المهام اختيارية لذا يمكنك اختيار إعداد واحد أو جميع المزودين أو لا شيء حسب اهتماماتك. بعض التوجيهات للتسجيل:
 
-| التسجيل | التكلفة | مفتاح API | ساحة اللعب | التعليقات |
+| التسجيل | التكلفة | مفتاح API | ساحة التجربة | ملاحظات |
 |:---|:---|:---|:---|:---|
-| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [التسعير](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [مفتاح يعتمد على المشروع](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [واجهة بدون كود، ويب](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | نماذج متعددة متاحة |
-| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [التسعير](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [البدء السريع عبر SDK](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [البدء السريع عبر الاستوديو](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) | [يجب التقديم مسبقًا للوصول](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
-| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [التسعير](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [صفحة نظرة عامة على المشروع](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) | [ساحة لعب Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | طبقة مجانية متاحة؛ نقطة نهاية واحدة + مفتاح للعديد من مزودي النماذج |
-| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [التسعير](https://huggingface.co/pricing) | [رموز الوصول](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [محادثة Hugging](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [محادثة Hugging بها نماذج محدودة](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
-| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | مجاني (يعمل على جهازك) | غير مطلوب | [أوامر CLI/SDK محلية](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | نقطة نهاية متوافقة مع OpenAI تمامًا بدون اتصال |
+| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [الأسعار](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [قائم على المشروع](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [بدون برمجة، ويب](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | تتوفر نماذج متعددة |
+| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [الأسعار](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [بدء سريع لـ SDK](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [بدء سريع لـ Studio](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [يجب التقديم مسبقًا للحصول على إمكانية الوصول](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
+| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [الأسعار](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [إعداد المشروع](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [ساحة تجربة Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | يتطلب اشتراك Azure؛ تحقّق من رسوم النماذج والأدوات، وأهلية الفترة التجريبية والحصص |
+| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [الأسعار](https://huggingface.co/pricing) | [رموز الوصول](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [تتوفر في Hugging Chat نماذج محدودة](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
+| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | مجاني (يعمل على جهازك) | غير مطلوب | [CLI/SDK محلي](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | يعمل بالكامل دون اتصال، ونقطة نهاية متوافقة مع OpenAI |
 | | | | | |
 
 اتبع التعليمات أدناه لـ _تكوين_ هذا المستودع لاستخدامه مع المزودين المختلفين. ستحتوي المهام التي تتطلب مزودًا معينًا على واحدة من هذه العلامات في اسم الملف:
 
-- `aoai` - يتطلب نقطة نهاية Azure OpenAI ومفتاح
-- `oai` - يتطلب نقطة نهاية OpenAI ومفتاح
-- `hf` - يتطلب رمز توكن Hugging Face
-- `githubmodels` - يتطلب نقطة نهاية نماذج Microsoft Foundry ومفتاح (نماذج GitHub ستتوقف نهاية يوليو 2026)
+- `aoai` - يتطلب نقطة نهاية Azure OpenAI ومفتاحًا
+- `oai` - يتطلب نقطة نهاية OpenAI ومفتاحًا
+- `hf` - يتطلب رمز Hugging Face
+- `githubmodels` - بادئة اسم ملف قديمة؛ تتطلب هذه العينات المُرحّلة نقطة نهاية Microsoft Foundry Models ومفتاحًا
 
 يمكنك تكوين واحد، لا شيء، أو جميع المزودين. ستتسبب المهام ذات الصلة في ظهور خطأ في حالة عدم وجود بيانات اعتماد.
 
@@ -34,37 +34,37 @@
 
 الخطوة التالية هي تكوين **متغيرات البيئة المحلية** كما يلي:
 
-1. ابحث في المجلد الجذر عن ملف `.env.copy` الذي يجب أن يحتوي على محتويات مثل هذه:
+1. ابحث في المجلد الجذر عن ملف `.env.copy` الذي ينبغي أن يحتوي على شيء مثل هذا:
 
    ```bash
-   # مزود OpenAI
+   # OpenAI Provider
    OPENAI_API_KEY='<add your OpenAI API key here>'
 
-   ## Azure OpenAI في Microsoft Foundry
-   ## (خدمة Azure OpenAI أصبحت الآن جزءًا من Microsoft Foundry: https://ai.azure.com)
-   AZURE_OPENAI_API_VERSION='2024-10-21' # تم تعيين الافتراضي! (إصدار API المستقر الحالي)
+   ## Azure OpenAI in Microsoft Foundry
+   ## (Azure OpenAI Service is now part of Microsoft Foundry: https://ai.azure.com)
+   AZURE_OPENAI_API_VERSION='2024-10-21' # Default is set! (current stable GA API version)
    AZURE_OPENAI_API_KEY='<add your Foundry resource key here>'
    AZURE_OPENAI_ENDPOINT='<add your Foundry resource endpoint here, e.g. https://<resource-name>.openai.azure.com>'
    AZURE_OPENAI_DEPLOYMENT='<add your chat completion model deployment name here, e.g. gpt-5-mini>'
    AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='<add your embeddings model deployment name here, e.g. text-embedding-3-small>'
 
-   ## نماذج Microsoft Foundry (كتالوج نماذج متعدد المزودين، يحل محل نماذج GitHub التي تتوقف عن العمل في نهاية يوليو 2026)
-   AZURE_INFERENCE_ENDPOINT='<add your Microsoft Foundry project endpoint here>'
+   ## Microsoft Foundry Models (multi-provider model catalogue)
+   AZURE_INFERENCE_ENDPOINT='<add your Microsoft Foundry resource endpoint here, e.g. https://<resource-name>.services.ai.azure.com>'
    AZURE_INFERENCE_CREDENTIAL='<add your Microsoft Foundry Models API key here>'
 
    ## Hugging Face
    HUGGING_FACE_API_KEY='<add your HuggingFace API or token here>'
    ```
 
-2. انسخ هذا الملف إلى `.env` باستخدام الأمر أدناه. هذا الملف _مضاف إلى gitignore_ للحفاظ على السرية.
+2. انسخ هذا الملف إلى `.env` باستخدام الأمر أدناه. هذا الملف _مستثنى من Git_، مما يحافظ على أمان الأسرار.
 
    ```bash
    cp .env.copy .env
    ```
 
-3. املأ القيم (استبدل نائبات الرموز على الجانب الأيمن من `=`) كما هو موضح في القسم التالي.
+3. أدخل القيم (استبدل العناصر النائبة على الجانب الأيمن من `=`) كما هو موضح في القسم التالي.
 
-4. (اختياري) إذا كنت تستخدم GitHub Codespaces، لديك خيار حفظ متغيرات البيئة كـ _أسرار Codespaces_ مرتبطة بهذا المستودع. في هذه الحالة، لن تحتاج إلى إعداد ملف .env محلي. **لكن، لاحظ أن هذا الخيار يعمل فقط إذا كنت تستخدم GitHub Codespaces.** ستحتاج إلى إعداد ملف .env إذا كنت تستخدم Docker Desktop بدلاً من ذلك.
+4. (اختياري) إذا كنت تستخدم GitHub Codespaces، فلديك خيار حفظ متغيرات البيئة كـ _أسرار Codespaces_ مرتبطة بهذا المستودع. في هذه الحالة، لن تحتاج إلى إعداد ملف .env محلي. **لكن لاحظ أن هذا الخيار يعمل فقط إذا كنت تستخدم GitHub Codespaces.** وستظل بحاجة إلى إعداد ملف .env إذا كنت تستخدم Docker Desktop بدلاً من ذلك.
 
 ## تعبئة ملف `.env`
 
@@ -72,13 +72,13 @@
 
 | المتغير  | الوصف  |
 | :--- | :--- |
-| HUGGING_FACE_API_KEY | هذا هو رمز الوصول الذي قمت بإعداده في ملفك الشخصي |
-| OPENAI_API_KEY | هذا هو مفتاح التفويض لاستخدام الخدمة لنقاط نهاية OpenAI غير Azure |
-| AZURE_OPENAI_API_KEY | هذا هو مفتاح التفويض لاستخدام تلك الخدمة |
-| AZURE_OPENAI_ENDPOINT | هذه نقطة النهاية المنشورة لمورد Azure OpenAI |
-| AZURE_OPENAI_DEPLOYMENT | هذه نقطة نهاية نشر نموذج _توليد النص_ |
-| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | هذه نقطة نهاية نشر نموذج _تضمين النصوص_ |
-| AZURE_INFERENCE_ENDPOINT | هذه نقطة النهاية لمشروع Microsoft Foundry الخاص بك، تُستخدم لنماذج Microsoft Foundry |
+| HUGGING_FACE_API_KEY | هذا هو رمز وصول المستخدم الذي أعددته في ملفك الشخصي |
+| OPENAI_API_KEY | هذا هو مفتاح التفويض لاستخدام الخدمة مع نقاط نهاية OpenAI غير التابعة لـ Azure |
+| AZURE_OPENAI_API_KEY | هذا هو مفتاح التفويض لاستخدام هذه الخدمة |
+| AZURE_OPENAI_ENDPOINT | هذه هي نقطة النهاية المنشورة لمورد Azure OpenAI |
+| AZURE_OPENAI_DEPLOYMENT | هذه هي نقطة نهاية نشر نموذج _توليد النصوص_ |
+| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | هذه هي نقطة نهاية نشر نموذج _تضمينات النصوص_ |
+| AZURE_INFERENCE_ENDPOINT | هذه هي نقطة النهاية الأساسية لمورد Microsoft Foundry الخاص بك (مثل `https://<resource-name>.services.ai.azure.com`)، وتُستخدم مع نماذج Microsoft Foundry. تُضاف إليها `/openai/v1/` في الأمثلة |
 | AZURE_INFERENCE_CREDENTIAL | هذا هو مفتاح API لمشروع Microsoft Foundry الخاص بك |
 | | |
 
@@ -130,12 +130,34 @@ AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='text-embedding-3-small'
 
 ## تكوين نماذج Microsoft Foundry: من البوابة
 
-> **ملاحظة:** نماذج GitHub ستتوقف نهاية يوليو 2026. نماذج Microsoft Foundry هي البديل المباشر، تقدم نفس كتالوج النماذج المجاني للتجربة وتجربة SDK استدلال Azure AI / OpenAI SDK.
+> **ملاحظة:** يوفّر Microsoft Foundry Models كتالوجًا للنماذج من مزوّدين متعددين. لا يكون الاستخدام مجانيًا بالضرورة: تحقّق من فوترة الاشتراك وأسعار النماذج والحصص. تستخدم أمثلة الدورة التدريبية الحالية حزمة OpenAI SDK القياسية عبر نقطة النهاية `/openai/v1/` لأحد الموارد.
 
-1. اذهب إلى [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) وأنشئ (أو افتح) مشروع Foundry.
-1. تصفح [كتالوج النماذج](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) وانشر نموذجًا، على سبيل المثال `gpt-5-mini`.
-1. في صفحة **نظرة عامة** للمشروع، انسخ **نقطة النهاية** و **مفتاح API**.
-1. استخدم قيمة نقطة النهاية لـ `AZURE_INFERENCE_ENDPOINT` وقيمة المفتاح لـ `AZURE_INFERENCE_CREDENTIAL` في ملف `.env` الخاص بك.
+1. انتقل إلى [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) وأنشئ مشروع Foundry (أو افتح مشروعًا موجودًا).
+1. تصفح [كتالوج النماذج](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) وانشر نموذجًا، مثل `gpt-5-mini`.
+1. في صفحة **نظرة عامة** للمشروع، انسخ **نقطة النهاية** و**مفتاح API**.
+1. استخدم قيمة المفتاح لـ `AZURE_INFERENCE_CREDENTIAL` وعنوان URL الأساسي للمورد لـ `AZURE_INFERENCE_ENDPOINT` في ملف `.env` - أي `https://<resource-name>.services.ai.azure.com` فقط، من دون أي لاحقة `/models` أو `/api/projects/...`. تضيف الأمثلة `/openai/v1/` إليه وتستخدم SDK `openai`، لذا تعمل نقطة النهاية نفسها مع نماذج OpenAI (مثل `gpt-5-mini`) ونماذج الكتالوج الأخرى (مثل `Llama-3.3-70B-Instruct`).
+
+### الدرس 17: إعداد وكيل بلا مفاتيح
+
+[الدرس 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) يستخدم **نقطة نهاية المشروع
+**، وليس عنوان URL الأساسي للمورد أعلاه. ويتطلب Python 3.11+ (أو حزمة تطوير البرامج .NET 8
+SDK)، ونشر نموذج، وهوية Entra ذات دور **Foundry User**
+(المعروف سابقًا باسم **Azure AI User**) ضمن
+النطاق المناسب. يتطلب إنشاء الموارد وعمليات النشر أذونات إضافية.
+اتبع [البدء السريع لمورد Foundry](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst).
+
+شغّل `az login`، وحدّد اشتراكك، ثم انسخ ما يخص الدرس 17
+[`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) إلى `.env` في مجلد ذلك الدرس:
+
+```env
+FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
+FOUNDRY_MODEL=<your-gpt-5-mini-deployment-name>
+```
+
+ثبّت المتطلبات المحددة للدرس بدلاً من إضافة Agent Framework إلى
+بيئة المقرر بأكمله. تستخدم الأمثلة `AzureCliCredential` في Python و
+`DefaultAzureCredential` في .NET. بالنسبة إلى التطبيقات المنشورة، اضبط هوية مُدارة
+صراحةً. لا حاجة إلى مفتاح API للنموذج أو بيانات اعتماد GitHub.
 
 ## المزودون المحليون / دون اتصال
 

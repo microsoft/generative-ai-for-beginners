@@ -1,6 +1,6 @@
 # Persiapan data transkripsi
 
-Skrip persiapan data transkripsi mengunduh transkrip video YouTube dan menyiapkannya untuk digunakan dengan contoh Semantic Search menggunakan OpenAI Embeddings dan Fungsi.
+Skrip persiapan data transkripsi mengunduh transkrip video YouTube dan menyiapkannya untuk digunakan dengan contoh Pencarian Semantik dengan Embedding dan Fungsi OpenAI.
 
 Skrip persiapan data transkripsi telah diuji pada rilis terbaru Windows 11, macOS Ventura, dan Ubuntu 22.04 (dan yang lebih baru).
 
@@ -13,8 +13,8 @@ Skrip persiapan data transkripsi telah diuji pada rilis terbaru Windows 11, macO
 1. Buat grup sumber daya
 
 > [!NOTE]
-> Untuk petunjuk ini, kami menggunakan grup sumber daya bernama "semantic-video-search" di East US.
-> Anda dapat mengubah nama grup sumber daya, tetapi saat mengubah lokasi sumber daya,
+> Untuk instruksi ini, kami menggunakan grup sumber daya bernama "semantic-video-search" di East US.
+> Anda dapat mengubah nama grup sumber daya, tetapi saat mengubah lokasi sumber daya, 
 > periksa [tabel ketersediaan model](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
@@ -38,16 +38,16 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Terapkan model berikut:
-   - `text-embedding-ada-002` versi `2` atau lebih tinggi, bernama `text-embedding-ada-002`
+   - `text-embedding-3-small` versi `1`, bernama `text-embedding-3-small`
    - `gpt-5-mini` bernama `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -70,7 +70,7 @@ Variabel lingkungan berikut diperlukan untuk menjalankan skrip persiapan data tr
 
 ### Di Windows
 
-Disarankan menambahkan variabel ke variabel lingkungan `user` Anda.
+Sebaiknya tambahkan variabel ke variabel lingkungan `user` Anda.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` untuk [USER] > `New`.
 
 ```text
@@ -80,18 +80,18 @@ AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment 
 GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
 ```
 
-<!-- Anda dapat menambahkan variabel lingkungan ke profil PowerShell Anda.
+<!-- You can add the environment variables to your PowerShell profile.
 
 ```powershell
-$env:AZURE_OPENAI_API_KEY = "<kunci API Azure OpenAI Service anda>"
-$env:AZURE_OPENAI_ENDPOINT = "<endpoint Azure OpenAI Service anda>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<nama penyebaran model Azure OpenAI Service anda>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<kunci API pengembang Google anda>"
+$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
+$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
+$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
+$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
 ``` -->
 
 ### Di Linux dan macOS
 
-Disarankan menambahkan ekspor berikut ke file `~/.bashrc` atau `~/.zshrc` Anda.
+Sebaiknya tambahkan ekspor berikut ke file `~/.bashrc` atau `~/.zshrc` Anda.
 
 ```bash
 export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
@@ -100,16 +100,16 @@ export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deplo
 export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-## Instal perpustakaan Python yang diperlukan
+## Menginstal pustaka Python yang diperlukan
 
-1. Instal [git client](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) jika belum terinstal.
-1. Dari jendela `Terminal`, kloning contoh ke folder repo pilihan Anda.
+1. Instal [klien git](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) jika belum terinstal.
+1. Dari jendela `Terminal`, klon contoh ke folder repo pilihan Anda.
 
     ```bash
     git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
     ```
 
-1. Navigasi ke folder `data_prep`.
+1. Buka folder `data_prep`.
 
    ```bash
    cd semanic-search-openai-embeddings-functions/src/data_prep
@@ -143,7 +143,7 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
    source .venv/bin/activate
    ```
 
-1. Instal perpustakaan yang diperlukan.
+1. Instal pustaka yang diperlukan.
 
    Di Windows:
 
@@ -157,7 +157,7 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
    pip3 install -r requirements.txt
    ```
 
-## Jalankan skrip persiapan data transkripsi YouTube
+## Menjalankan skrip persiapan data transkripsi YouTube
 
 ### Di Windows
 

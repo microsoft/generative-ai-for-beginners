@@ -1,117 +1,117 @@
-# Metin Üretme Uygulamaları Oluşturma
+# Metin Üretimi Uygulamaları Geliştirme
 
-[![Metin Üretme Uygulamaları Oluşturma](../../../translated_images/tr/06-lesson-banner.a5c629f990a636c8.webp)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
+[![Metin Üretimi Uygulamaları Geliştirme](../../../translated_images/tr/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
 
-> _(Dersi izlemek için yukarıdaki resme tıklayın)_
+> _(Bu dersin videosunu izlemek için yukarıdaki görsele tıklayın)_
 
-Bu müfredat boyunca şimdiye kadar istemler gibi temel kavramları ve hatta "istem mühendisliği" diye adlandırılan bir disiplini gördünüz. ChatGPT, Office 365, Microsoft Power Platform gibi etkileşimde bulunabileceğiniz birçok araç, bir şeyi başarmak için istemleri kullanmanızı destekler.
+Bu müfredat boyunca istemler gibi temel kavramların ve hatta "istem mühendisliği" adlı bir disiplinin olduğunu gördünüz. ChatGPT, Office 365, Microsoft Power Platform ve etkileşim kurabileceğiniz diğer birçok araç, bir işi gerçekleştirmek için istemleri kullanmanızı destekler.
 
-Böyle bir deneyimi bir uygulamaya ekleyebilmeniz için istemler, tamamlamalar gibi kavramları anlamanız ve çalışmak için bir kütüphane seçmeniz gerekir. Tam olarak bu, bu bölümde öğreneceğiniz şeydir.
+Bir uygulamaya böyle bir deneyim eklemek için istemler ve tamamlamalar gibi kavramları anlamanız ve kullanacağınız bir kütüphane seçmeniz gerekir. Bu bölümde tam olarak bunları öğreneceksiniz.
 
 ## Giriş
 
 Bu bölümde şunları yapacaksınız:
 
-- openai kütüphanesi ve temel kavramları hakkında bilgi edinin.
-- openai kullanarak bir metin oluşturma uygulaması oluşturun.
-- Metin oluşturma uygulaması yapmak için istem, sıcaklık ve tokenlar gibi kavramların nasıl kullanılacağını anlayın.
+- openai kütüphanesini ve temel kavramlarını öğreneceksiniz.
+- openai kullanarak bir metin üretimi uygulaması geliştireceksiniz.
+- Metin üretimi uygulaması geliştirmek için istem, sıcaklık ve belirteç gibi kavramların nasıl kullanılacağını anlayacaksınız.
 
 ## Öğrenme hedefleri
 
-Bu dersin sonunda şunları yapabilecek duruma geleceksiniz:
+Bu dersin sonunda şunları yapabileceksiniz:
 
-- Metin oluşturma uygulamasının ne olduğunu açıklayın.
-- openai kullanarak bir metin oluşturma uygulaması geliştirin.
-- Uygulamanızın daha fazla veya daha az token kullanacak şekilde yapılandırılmasını sağlayın ve değişken çıktı için sıcaklığı değiştirin.
+- Metin üretimi uygulamasının ne olduğunu açıklamak.
+- openai kullanarak bir metin üretimi uygulaması geliştirmek.
+- Farklı çıktılar elde etmek için uygulamanızı daha fazla veya daha az belirteç kullanacak şekilde yapılandırmak ve sıcaklığı değiştirmek.
 
-## Metin oluşturma uygulaması nedir?
+## Metin üretimi uygulaması nedir?
 
-Normalde bir uygulama oluşturduğunuzda şöyle bir arayüze sahiptir:
+Normalde bir uygulama geliştirdiğinizde, uygulamanın aşağıdakiler gibi bir arayüzü vardır:
 
-- Komut tabanlı. Konsol uygulamaları tipik olarak bir komut yazdığınız ve görevi gerçekleştirdiği uygulamalardır. Örneğin, `git` komut tabanlı bir uygulamadır.
-- Kullanıcı arayüzü (UI). Bazı uygulamalarda düğmelere tıklamanız, metin girmeniz, seçenekleri seçmeniz gibi grafiksel kullanıcı arayüzleri (GUI) vardır.
+- Komut tabanlı. Konsol uygulamaları, bir komut yazdığınız ve bu komutun bir görevi yerine getirdiği tipik uygulamalardır. Örneğin, `git` komut tabanlı bir uygulamadır.
+- Kullanıcı arayüzü (UI). Bazı uygulamaların grafiksel kullanıcı arayüzleri (GUI) vardır; bunlarda düğmelere tıklayabilir, metin girebilir, seçenekleri belirleyebilir ve daha fazlasını yapabilirsiniz.
 
-### Konsol ve UI uygulamaları sınırlıdır
+### Konsol ve kullanıcı arayüzü uygulamaları sınırlıdır
 
-Bir komut tabanlı uygulama ile karşılaştırın, komut yazdığınızda:
+Bunu komut yazdığınız komut tabanlı bir uygulamayla karşılaştıralım:
 
-- **Sınırlıdır**. Her komutu yazamazsınız, sadece uygulamanın desteklediği komutları kullanabilirsiniz.
-- **Dil spesifik**. Bazı uygulamalar birçok dili destekler, ancak varsayılan olarak uygulama belirli bir dil için oluşturulmuştur, ek dil desteği ekleyebilirsiniz.
+- **Sınırlıdır**. İstediğiniz herhangi bir komutu değil, yalnızca uygulamanın desteklediği komutları yazabilirsiniz.
+- **Dile özgüdür**. Bazı uygulamalar birçok dili destekler, ancak daha fazla dil desteği ekleyebilseniz bile uygulama varsayılan olarak belirli bir dil için geliştirilir.
 
-### Metin oluşturma uygulamalarının faydaları
+### Metin üretimi uygulamalarının avantajları
 
-Peki metin oluşturma uygulaması nasıl farklıdır?
+Peki metin üretimi uygulaması nasıl farklılaşır?
 
-Bir metin oluşturma uygulamasında daha fazla esnekliğiniz vardır, önceden belirlenmiş komutlarla veya belirli bir giriş diliyle sınırlı değilsiniz. Bunun yerine, doğal dili kullanarak uygulamayla etkileşime geçebilirsiniz. Bir diğer avantaj ise; zaten geniş bir bilgi dizisini öğrenmiş bir veri kaynağı ile etkileşimdesiniz, oysa geleneksel bir uygulama veri tabanındaki bilgilerle sınırlı olabilir.
+Bir metin üretimi uygulamasında daha fazla esnekliğe sahipsinizdir; belirli komutlarla veya belirli bir giriş diliyle sınırlı değilsinizdir. Bunun yerine, uygulamayla etkileşim kurmak için doğal dili kullanabilirsiniz. Bir başka avantaj da çok geniş bir bilgi bütünüyle eğitilmiş bir veri kaynağıyla etkileşim kurmanızdır; geleneksel bir uygulama ise bir veritabanındaki bilgilerle sınırlı olabilir.
 
-### Metin oluşturma uygulaması ile ne yapabilirim?
+### Metin üretimi uygulamasıyla neler geliştirebilirim?
 
-Birçok şey yapabilirsiniz. Örneğin:
+Geliştirebileceğiniz birçok şey var. Örneğin:
 
-- **Bir sohbet botu**. Şirketiniz ve ürünleri hakkında soruları yanıtlayan bir sohbet botu iyi bir eşleşme olabilir.
-- **Yardımcı**. LLM'ler metin özetlemek, metinden içgörü almak, özgeçmiş gibi metinler üretmek gibi konularda çok iyidir.
-- **Kod asistanı**. Kullandığınız dil modeline bağlı olarak, kod yazmanıza yardımcı olan bir kod asistanı oluşturabilirsiniz. Örneğin, GitHub Copilot ve ChatGPT gibi ürünleri kullanabilirsiniz.
+- **Sohbet botu**. Şirketiniz ve ürünleri gibi konulardaki soruları yanıtlayan bir sohbet botu iyi bir seçenek olabilir.
+- **Yardımcı**. LLM'ler metin özetleme, metinden içgörü çıkarma ve özgeçmiş gibi metinler üretme gibi işlerde çok başarılıdır.
+- **Kod asistanı**. Kullandığınız dil modeline bağlı olarak kod yazmanıza yardımcı olan bir kod asistanı geliştirebilirsiniz. Örneğin, kod yazarken size yardımcı olması için GitHub Copilot gibi bir ürünün yanı sıra ChatGPT'yi de kullanabilirsiniz.
 
 ## Nasıl başlayabilirim?
 
-Genellikle LLM ile entegre olmak için aşağıdaki iki yöntemden biri gerekir:
+Bir LLM ile entegrasyon kurmanın bir yolunu bulmanız gerekir. Bunun için genellikle şu iki yaklaşımdan biri kullanılır:
 
-- Bir API kullanmak. Burada isteminizle web isteği oluşturur ve oluşturulan metni alırsınız.
-- Bir kütüphane kullanmak. Kütüphaneler API çağrılarını kapsüller ve kullanımı kolaylaştırır.
+- API kullanmak. Bu yaklaşımda isteminizi içeren web istekleri oluşturur ve karşılığında üretilen metni alırsınız.
+- Kütüphane kullanmak. Kütüphaneler, API çağrılarını kapsülleyerek kullanımlarını kolaylaştırır.
 
 ## Kütüphaneler/SDK'lar
 
-LLM'lerle çalışmak için bazı bilinen kütüphaneler şunlardır:
+LLM'lerle çalışmak için kullanılan birkaç iyi bilinen kütüphane vardır:
 
-- **openai**, bu kütüphane modelinize kolayca bağlanmayı ve istem göndermeyi sağlar.
+- **openai**, bu kütüphane modelinize bağlanmayı ve istem göndermeyi kolaylaştırır.
 
 Daha üst düzeyde çalışan kütüphaneler de vardır:
 
-- **Langchain**. Langchain iyi bilinir ve Python'u destekler.
-- **Semantic Kernel**. Semantic Kernel Microsoft'un C#, Python ve Java dillerini destekleyen bir kütüphanesidir.
+- **Langchain**. Langchain iyi bilinir ve Python'ı destekler.
+- **Semantic Kernel**. Semantic Kernel, Microsoft tarafından geliştirilen ve C#, Python ve Java dillerini destekleyen bir kütüphanedir.
 
-## openai kullanarak ilk uygulama
+## openai kullanan ilk uygulama
 
-İlk uygulamamızı nasıl oluşturacağımızı, hangi kütüphanelere ihtiyaç duyacağımızı ve ne kadarının gerekli olduğunu görelim.
+İlk uygulamamızı nasıl geliştirebileceğimize, hangi kütüphanelere ihtiyacımız olduğuna ve ne kadar çalışma gerektiğine bakalım.
 
-### openai yükleyin
+### openai kurulumu
 
-OpenAI veya Azure OpenAI ile etkileşim için birçok kütüphane vardır. C#, Python, JavaScript, Java gibi birçok programlama dili de kullanılabilir. Biz `openai` Python kütüphanesini seçtik, bu yüzden `pip` ile yükleyeceğiz.
+OpenAI veya Azure OpenAI ile etkileşim kurmak için birçok kütüphane vardır. C#, Python, JavaScript, Java ve daha birçok programlama dilini kullanmak da mümkündür. Biz `openai` Python kütüphanesini kullanmayı seçtik, bu yüzden kurulum için `pip` kullanacağız.
 
 ```bash
 pip install openai
 ```
 
-### Bir kaynak oluşturun
+### Kaynak oluşturma
 
-Şu adımları gerçekleştirmelisiniz:
+Aşağıdaki adımları gerçekleştirmeniz gerekir:
 
-- Azure'da bir hesap oluşturun [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-- Azure OpenAI erişimi edinin. [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) adresine gidin ve erişim isteyin.
+- Azure üzerinde bir hesap oluşturun [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
+- Azure OpenAI'a erişim sağlayın. Şu adrese gidin: [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) ve erişim talep edin.
 
   > [!NOTE]
-  > Yazım tarihi itibarıyla Azure OpenAI erişimi için başvurmanız gerekmektedir.
+  > Bu yazının hazırlandığı sırada Azure OpenAI'a erişim için başvurmanız gerekiyor.
 
-- Python yükleyin <https://www.python.org/>
-- Azure OpenAI Servis kaynağı oluşturduğunuzdan emin olun. Kaynak oluşturma rehberine buradan bakabilirsiniz: [kaynak oluşturma](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
+- Python'ı kurun <https://www.python.org/>
+- Bir Azure OpenAI Service kaynağı oluşturmuş olun. Nasıl yapılacağını öğrenmek için şu kılavuza bakın: [kaynak oluşturma](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
 
-### API anahtarı ve uç noktayı bulun
+### API anahtarını ve uç noktayı bulma
 
-Şu anda, `openai` kütüphanenize hangi API anahtarını kullanacağını söylemeniz gerekir. API anahtarınızı bulmak için Azure OpenAI kaynağınızın "Anahtarlar ve Uç Nokta" bölümüne gidin ve "Anahtar 1" değerini kopyalayın.
+Bu noktada `openai` kütüphanesine hangi API anahtarını kullanacağını söylemeniz gerekir. API anahtarınızı bulmak için Azure OpenAI kaynağınızın "Keys and Endpoint" bölümüne gidin ve "Key 1" değerini kopyalayın.
 
-![Azure Portal’da Anahtarlar ve Uç Nokta kaynağı](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
+![Azure Portal'daki Keys and Endpoint kaynak bölmesi](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
 
-Bu bilgileri kopyaladıktan sonra, kütüphanelere bunları kullanmasını söyleyelim.
+Bu bilgiyi kopyaladığınıza göre şimdi kütüphaneleri bu bilgiyi kullanacak şekilde ayarlayalım.
 
 > [!NOTE]
-> API anahtarınızı kodunuzdan ayrı tutmak faydalıdır. Bunu ortam değişkenleri kullanarak yapabilirsiniz.
+> API anahtarınızı kodunuzdan ayrı tutmanız önemlidir. Bunu ortam değişkenlerini kullanarak yapabilirsiniz.
 >
-> - `OPENAI_API_KEY` ortam değişkenini API anahtarınız olarak ayarlayın.
+> - Şu ortam değişkenini `OPENAI_API_KEY` API anahtarınıza ayarlayın.
 >   `export OPENAI_API_KEY='sk-...'`
 
 ### Azure yapılandırmasını ayarlama
 
-Azure OpenAI (şimdi Microsoft Foundry'nin bir parçası) kullanıyorsanız, yapılandırmayı şöyle ayarlarsınız. Standart `OpenAI` istemcisini Azure OpenAI `/openai/v1/` uç noktasına yönlendiriyoruz; bu, Responses API ile çalışır ve `api_version` gerekmez:
+Azure OpenAI kullanıyorsanız (artık Microsoft Foundry'nin bir parçası), yapılandırmayı şu şekilde yapabilirsiniz. Azure OpenAI `OpenAI` uç noktasına yönlendirilmiş standart `/openai/v1/` istemcisini kullanıyoruz; bu istemci Responses API ile çalışır ve şuna ihtiyaç duymaz: `api_version`:
 
 ```python
 import os
@@ -125,31 +125,31 @@ client = OpenAI(
 
 Yukarıda şunları ayarlıyoruz:
 
-- `api_key`, bu Azure Portal veya Microsoft Foundry portalında bulunan API anahtarınızdır.
-- `base_url`, bu Foundry kaynak uç noktasıdır ve `/openai/v1/` eklenmiştir. Kararlı v1 uç noktası OpenAI ve Azure OpenAI arasında `api_version` yönetimine gerek kalmadan çalışır.
+- `api_key`, Azure Portal'da veya Microsoft Foundry portalında bulabileceğiniz API anahtarınızdır.
+- `base_url`, Foundry kaynak uç noktanızdır; sonuna `/openai/v1/` eklenmiştir. Kararlı v1 uç noktası OpenAI ve Azure OpenAI genelinde çalışır ve şu tür bir yönetim gerektirmez: `api_version` yönetimi.
 
-> [!NOTE] > `os.environ` ortam değişkenlerini okur. `AZURE_OPENAI_API_KEY` ve `AZURE_OPENAI_ENDPOINT` gibi ortam değişkenlerini okumak için kullanabilirsiniz. Bu ortam değişkenlerini terminalde veya `dotenv` gibi kütüphane ile ayarlayın.
+> [!NOTE] > `os.environ` ortam değişkenlerini okur. Bunu, şu ortam değişkenlerini okumak için kullanabilirsiniz: `AZURE_OPENAI_API_KEY` ve `AZURE_OPENAI_ENDPOINT`. Bu ortam değişkenlerini terminalinizde veya şu tür bir kütüphane kullanarak ayarlayın: `dotenv`.
 
 ## Metin üretme
 
-Metin üretmek için `responses.create` yöntemiyle Responses API’yi kullanırsınız. İşte bir örnek:
+Metin üretmek için Responses API, `responses.create` yöntemi aracılığıyla kullanılır. İşte bir örnek:
 
 ```python
 prompt = "Complete the following: Once upon a time there was a"
 
 response = client.responses.create(
-    model="gpt-5-mini",  # bu sizin model dağıtım adınızdır
+    model="gpt-5-mini",  # this is your model deployment name
     input=prompt,
     store=False,
 )
 print(response.output_text)
 ```
 
-Yukarıdaki kodda, bir yanıt oluşturuyoruz ve kullanmak istediğimiz modeli ve istemi geçiriyoruz. Sonra `response.output_text` üzerinden oluşturulan metni yazdırıyoruz.
+Yukarıdaki kodda bir yanıt oluşturuyor ve kullanmak istediğimiz modeli ve istemi iletiyoruz. Ardından üretilen metni şu şekilde yazdırıyoruz: `response.output_text`.
 
-### Çok turlu sohbetler
+### Çok turlu konuşmalar
 
-Responses API, tek tur metin oluşturma ve çok turlu sohbet botları için uygundur - `input` parametresine mesaj listesi vererek bir konuşma oluşturuyorsunuz:
+Responses API hem tek turlu metin üretimi hem de çok turlu sohbet botları için uygundur. Konuşmayı oluşturmak üzere `input` içinde bir mesaj listesi sağlarsınız:
 
 ```python
 from openai import OpenAI
@@ -160,13 +160,13 @@ response = client.responses.create(model="gpt-5-mini", input="Hello world", stor
 print(response.output_text)
 ```
 
-Bu işlevselliğin detaylarını sonraki bir bölümde göreceğiz.
+Bu işlev hakkında gelecek bir bölümde daha fazla bilgi verilecek.
 
-## Alıştırma - ilk metin oluşturma uygulamanız
+## Alıştırma - ilk metin üretimi uygulamanız
 
-Artık openai’yı nasıl kurulup yapılandıracağımızı öğrendiğimize göre, ilk metin oluşturma uygulamanızı oluşturalım. Uygulamanızı oluşturmak için şu adımları izleyin:
+Artık openai kurulumunu ve yapılandırmasını öğrendiğimize göre ilk metin üretimi uygulamanızı geliştirme zamanı. Uygulamanızı geliştirmek için şu adımları izleyin:
 
-1. Sanal bir ortam oluşturun ve openai yükleyin:
+1. Bir sanal ortam oluşturun ve openai kütüphanesini kurun:
 
    ```bash
    python -m venv venv
@@ -175,12 +175,12 @@ Artık openai’yı nasıl kurulup yapılandıracağımızı öğrendiğimize g�
    ```
 
    > [!NOTE]
-   > Windows kullanıyorsanız `source venv/bin/activate` yerine `venv\Scripts\activate` yazın.
+   > Windows kullanıyorsanız `venv\Scripts\activate` yerine şunu yazın: `source venv/bin/activate`.
 
    > [!NOTE]
-   > Azure OpenAI anahtarınızı bulmak için [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) adresine gidin, `Open AI` araması yapın, `Open AI kaynağı` seçin, `Anahtarlar ve Uç Nokta`ya gidin ve `Anahtar 1` değerini kopyalayın.
+   > Azure OpenAI anahtarınızı bulmak için şu adrese gidin: [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) ve şunu arayın: `Open AI` ardından şunu seçin: `Open AI resource` ve sonra şunu seçin: `Keys and Endpoint` ve şu değeri kopyalayın: `Key 1` değeri.
 
-1. Bir _app.py_ dosyası oluşturun ve içine şu kodu yazın:
+1. Bir _app.py_ dosyası oluşturun ve içine aşağıdaki kodu yazın:
 
    ```python
    import os
@@ -192,20 +192,20 @@ Artık openai’yı nasıl kurulup yapılandıracağımızı öğrendiğimize g�
    )
    deployment_name = "<deployment name>"
 
-   # tamamlayıcı kodunuzu ekleyin
+   # add your completion code
    prompt = "Complete the following: Once upon a time there was a"
 
-   # Responses API kullanarak bir istek yapın
+   # make a request using the Responses API
    response = client.responses.create(model=deployment_name, input=prompt, store=False)
 
-   # yanıtı yazdırın
+   # print response
    print(response.output_text)
    ```
 
    > [!NOTE]
-   > Sadece OpenAI (Azure değil) kullanıyorsanız, `client = OpenAI(api_key="<OpenAI anahtarınız ile değiştirin>")` (base_url olmadan) kullanın ve deployment ismi yerine `gpt-5-mini` gibi model adı verin.
+   > Doğrudan OpenAI kullanıyorsanız (Azure değil), şunu kullanın: `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (şu olmadan: `base_url`) ve dağıtım adı yerine şu tür bir model adı iletin: `gpt-5-mini` .
 
-   Şu çıktıyı görmelisiniz:
+   Aşağıdakine benzer bir çıktı görmelisiniz:
 
    ```output
     very unhappy _____.
@@ -215,23 +215,23 @@ Artık openai’yı nasıl kurulup yapılandıracağımızı öğrendiğimize g�
 
 ## Farklı işler için farklı istem türleri
 
-Artık bir istem kullanarak metin üretmeyi gördünüz. Değiştirip farklı türde metinler oluşturabileceğiniz bir programınız var.
+Artık bir istem kullanarak nasıl metin üreteceğinizi gördünüz. Hatta farklı türlerde metinler üretmek için değiştirebileceğiniz ve düzenleyebileceğiniz çalışan bir programınız bile var.
 
 İstemler her türlü görev için kullanılabilir. Örneğin:
 
-- **Bir tür metin oluşturma**. Örneğin, şiir, quiz soruları oluşturabilirsiniz.
-- **Bilgi arama**. Örneğin "Web geliştirmede CORS ne anlama gelir?" gibi bilgiler için istem kullanabilirsiniz.
-- **Kod oluşturma**. İstemler kullanarak kod oluşturabilirsiniz, örneğin e-posta doğrulayan bir düzenli ifade geliştirme ya da bir web uygulaması gibi tüm bir program yazma.
+- **Bir tür metin üretme**. Örneğin bir şiir, bir kısa sınav için sorular ve benzeri içerikler üretebilirsiniz.
+- **Bilgi arama**. İstemleri, 'Web geliştirmede CORS ne anlama gelir?' örneğinde olduğu gibi bilgi aramak için kullanabilirsiniz.
+- **Kod üretme**. İstemleri kod üretmek için kullanabilirsiniz. Örneğin, e-postaları doğrulamak için kullanılan bir düzenli ifade geliştirebilir veya neden bir web uygulaması gibi eksiksiz bir program üretmeyesiniz?
 
-## Daha pratik bir örnek: tarif oluşturucu
+## Daha pratik bir kullanım örneği: yemek tarifi üreticisi
 
-Evde malzemeleriniz var ve bir şey pişirmek istiyorsunuz. Bunun için tarif gerekir. Tarif bulmak için arama motoru kullanabilir ya da LLM kullanabilirsiniz.
+Evde malzemeleriniz olduğunu ve bir şeyler pişirmek istediğinizi düşünün. Bunun için bir tarife ihtiyacınız var. Tarif bulmanın bir yolu arama motoru kullanmaktır; bunun için bir LLM de kullanabilirsiniz.
 
-Örneğin şu istemi yazabilirsiniz:
+Şöyle bir istem yazabilirsiniz:
 
-> "Aşağıdaki malzemelerle yapılacak yemek için 5 tarif göster: tavuk, patates ve havuç. Her tarif için kullanılan tüm malzemeleri listele"
+> "Bana şu malzemeleri içeren 5 yemek tarifi göster: tavuk, patates ve havuç. Her tarif için kullanılan tüm malzemeleri listele"
 
-Yukarıdaki istem verildiğinde şöyle bir yanıt gelebilir:
+Yukarıdaki isteme karşılık şuna benzer bir yanıt alabilirsiniz:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -295,16 +295,16 @@ Ingredients:
 - 1 teaspoon dried oregano
 ```
 
-Sonuç harika, ne pişireceğimi biliyorum. Bu aşamada faydalı olacak iyileştirmeler şunlar olabilir:
+Bu sonuç harika, artık ne pişireceğimi biliyorum. Bu noktada şu iyileştirmeler faydalı olabilir:
 
-- Sevmediğim veya alerjim olan malzemeleri filtreleme.
-- Evde olmayan malzemeler için alışveriş listesi oluşturma.
+- Sevmediğim veya alerjim olan malzemeleri filtrelemek.
+- Tüm malzemelerin evde bulunmaması ihtimaline karşı bir alışveriş listesi oluşturmak.
 
-Bu durumlar için ek bir istem ekleyelim:
+Yukarıdaki durumlar için ek bir istem yazalım:
 
-> "Sarımsak alerjim olduğu için tariflerden çıkar ve yerine başka bir şey koy. Ayrıca, evde zaten tavuk, patates ve havuç olduğunu göz önüne alarak tarifler için bir alışveriş listesi hazırla."
+> "Alerjim olduğu için lütfen sarımsak içeren tarifleri çıkar ve onların yerine başka tarifler koy. Ayrıca, evde zaten tavuk, patates ve havuç bulunduğunu dikkate alarak tarifler için bir alışveriş listesi hazırla."
 
-Şimdi yeni bir sonuç alırsınız, yani:
+Artık yeni bir sonuç elde ettiniz:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -371,20 +371,20 @@ Shopping List:
 - Pepper
 ```
 
-Bu, sarımsak içermeyen beş tarif ve evde olanlara göre oluşturulmuş bir alışveriş listesidir.
+İşte içinde sarımsak geçmeyen beş tarifiniz ve evde zaten bulunanları dikkate alan bir alışveriş listeniz var.
 
-## Alıştırma - tarif oluşturucu yapın
+## Alıştırma - yemek tarifi üreticisi geliştirme
 
-Senaryoyu oynadığımıza göre, bunu kodla uygulayalım. Şu adımları izleyin:
+Artık bir senaryoyu canlandırdığımıza göre gösterilen senaryoya uygun kodu yazalım. Bunun için şu adımları izleyin:
 
-1. Var olan _app.py_ dosyasını başlangıç noktası olarak kullanın.
-1. `prompt` değişkenini bulun ve kodunu şu şekilde değiştirin:
+1. Mevcut _app.py_ dosyasını başlangıç noktası olarak kullanın
+1. Şu değişkeni bulun: `prompt` ve kodunu aşağıdaki gibi değiştirin:
 
    ```python
    prompt = "Show me 5 recipes for a dish with the following ingredients: chicken, potatoes, and carrots. Per recipe, list all the ingredients used"
    ```
 
-   Şimdi kodu çalıştırırsanız, şu çıktıyı görmelisiniz:
+   Kodu şimdi çalıştırırsanız şuna benzer bir çıktı görmelisiniz:
 
    ```output
    -Chicken Stew with Potatoes and Carrots: 3 tablespoons oil, 1 onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 bay leaf, 1 thyme sprig, 1/2 teaspoon salt, 1/4 teaspoon black pepper, 1 1/2 cups chicken broth, 1/2 cup dry white wine, 2 tablespoons chopped fresh parsley, 2 tablespoons unsalted butter, 1 1/2 pounds boneless, skinless chicken thighs, cut into 1-inch pieces
@@ -396,9 +396,9 @@ Senaryoyu oynadığımıza göre, bunu kodla uygulayalım. Şu adımları izleyi
    -Chicken, Potato, and Carrot Curry: 1 tablespoon vegetable oil, 1 large onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 teaspoon ground coriander, 1 teaspoon ground cumin, 1/2 teaspoon ground turmeric, 1/2 teaspoon ground ginger, 1/4 teaspoon cayenne pepper, 2 cups chicken broth, 1/2 cup dry white wine, 1 (15-ounce) can chickpeas, drained and rinsed, 1/2 cup raisins, 1/2 cup chopped fresh cilantro
    ```
 
-   > NOT: LLM'ler deterministik değildir, bu yüzden her çalıştırmada farklı sonuçlar alabilirsiniz.
+   > NOT: LLM'niz deterministik değildir; bu nedenle programı her çalıştırdığınızda farklı sonuçlar alabilirsiniz.
 
-   Harika, işleri nasıl geliştirebileceğimize bakalım. Daha esnek olması için malzeme ve tarif sayısının değiştirilebilmesini istiyoruz.
+   Harika, şimdi neleri iyileştirebileceğimize bakalım. İyileştirme için kodun esnek olmasını sağlamalıyız; böylece malzemeler ve tarif sayısı düzenlenip değiştirilebilir.
 
 1. Kodu şu şekilde değiştirelim:
 
@@ -407,11 +407,11 @@ Senaryoyu oynadığımıza göre, bunu kodla uygulayalım. Şu adımları izleyi
 
    ingredients = input("List of ingredients (for example, chicken, potatoes, and carrots): ")
 
-   # tarif sayısını, talimata ve malzemelere yerleştiriniz
+   # interpolate the number of recipes into the prompt an ingredients
    prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used"
    ```
 
-   Kodu test çalıştırması yapmak şöyle görünebilir:
+   Kodu deneme amaçlı çalıştırdığınızda şöyle bir sonuç alabilirsiniz:
 
    ```output
    No of recipes (for example, 5): 3
@@ -422,13 +422,13 @@ Senaryoyu oynadığımıza göre, bunu kodla uygulayalım. Şu adımları izleyi
    -Strawberry milk: milk, strawberries, sugar, vanilla extract
    ```
 
-### Filtre ve alışveriş listesi ekleyerek geliştir
+### Filtre ve alışveriş listesi ekleyerek iyileştirme
 
-Şimdi malzeme ve tarif sayısını kullanıcı girdisine bağlı olarak değiştirebilen çalışan bir uygulamamız var.
+Artık tarif üretebilen çalışan bir uygulamamız var. Uygulamamız hem tarif sayısı hem de kullanılan malzemeler için kullanıcı girdilerine dayandığından esnek.
 
-Daha da geliştirmek için şu özellikleri eklemek istiyoruz:
+Uygulamayı daha da iyileştirmek için şunları eklemek istiyoruz:
 
-- **Malzemeleri filtreleme**. Sevmediğimiz veya alerjimiz olan malzemeleri filtreleyebilmek istiyoruz. Bunu yapmak için istemimizi değiştirip sonuna şu filtre koşulunu ekleyebiliriz:
+- **Malzemeleri filtreleme**. Sevmediğimiz veya alerjimiz olan malzemeleri filtreleyebilmek istiyoruz. Bu değişikliği yapmak için mevcut istemimizi düzenleyebilir ve sonuna şöyle bir filtre koşulu ekleyebiliriz:
 
   ```python
   filter = input("Filter (for example, vegetarian, vegan, or gluten-free): ")
@@ -436,9 +436,9 @@ Daha da geliştirmek için şu özellikleri eklemek istiyoruz:
   prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used, no {filter}"
   ```
 
-  Yukarıda, istemin sonuna `{filter}` ekliyoruz ve aynı zamanda kullanıcıdan filtre değerini alıyoruz.
+  Yukarıda istemin sonuna şunu ekliyoruz: `{filter}` ve filtre değerini kullanıcıdan alıyoruz.
 
-  Programı çalıştırırken örnek giriş şöyle görünebilir:
+  Programı çalıştırırken artık şöyle bir örnek girdi kullanılabilir:
 
   ```output
   No of recipes (for example, 5): 3
@@ -505,14 +505,13 @@ Daha da geliştirmek için şu özellikleri eklemek istiyoruz:
   5. Add to soup and simmer for an additional 5 minutes, or until soup has thickened.
   ```
 
-  Gördüğünüz gibi, içinde süt olan tarifler filtrelenmiş. Ancak laktoz intoleransınız varsa, peynir içeren tarifleri de filtrelemek isteyebilirsiniz, bu yüzden açık olunması gerekir.
+  Gördüğünüz gibi süt içeren tüm tarifler filtrelendi. Ancak laktoz intoleransınız varsa peynir içeren tarifleri de filtrelemek isteyebilirsiniz; bu nedenle açık olmak gerekir.
 
+- **Alışveriş listesi oluşturma**. Evde zaten bulunanları dikkate alarak bir alışveriş listesi oluşturmak istiyoruz.
 
-- **Bir alışveriş listesi oluşturun**. Evde zaten nelerimiz olduğunu göz önünde bulundurarak bir alışveriş listesi oluşturmak istiyoruz.
+  Bu işlev için her şeyi tek bir istemde çözmeyi deneyebilir veya işi iki isteme bölebiliriz. İkinci yaklaşımı deneyelim. Burada ek bir istem öneriyoruz, ancak bunun işe yaraması için ilk istemin sonucunu ikinci isteme bağlam olarak eklememiz gerekiyor.
 
-  Bu işlevsellik için her şeyi tek bir istemde çözmeyi deneyebiliriz ya da bunu iki isteme bölebiliriz. İkinci yaklaşımı deneyelim. Burada ek bir istem eklemeyi öneriyoruz, ancak bunun işlemesi için ilk istemin sonucunu ikinci isteğe bağlamamız gerekiyor.
-
-  İlk istemden çıkan sonucu yazdıran kod kısmını bulun ve altına aşağıdaki kodu ekleyin:
+  Kodda ilk istemin sonucunu yazdıran bölümü bulun ve altına şu kodu ekleyin:
 
   ```python
   old_prompt_result = response.output_text
@@ -521,26 +520,26 @@ Daha da geliştirmek için şu özellikleri eklemek istiyoruz:
   new_prompt = f"{old_prompt_result} {prompt}"
   response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
 
-  # yanıtı yazdır
+  # print response
   print("Shopping list:")
   print(response.output_text)
   ```
 
   Şunlara dikkat edin:
 
-  1. İlk istemden gelen sonucu yeni isteme ekleyerek yeni bir istem oluşturuyoruz:
+  1. İlk istemin sonucunu yeni isteme ekleyerek yeni bir istem oluşturuyoruz:
 
      ```python
      new_prompt = f"{old_prompt_result} {prompt}"
      ```
 
-  1. Yeni bir istek yapıyoruz, ancak ilk istemde sorduğumuz token sayısını da göz önünde bulundurarak bu sefer `max_output_tokens` değerini 1200 olarak belirtiyoruz.
+  1. Yeni bir istek yapıyoruz ancak ilk istemde istediğimiz belirteç sayısını da dikkate alıyoruz; bu yüzden bu kez `max_output_tokens` değerini 1200 olarak belirliyoruz.
 
      ```python
      response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
      ```
 
-     Bu kodu çalıştırdığımızda aşağıdaki çıktıya ulaşıyoruz:
+     Bu kodu denediğimizde aşağıdaki çıktıyı elde ediyoruz:
 
      ```output
      No of recipes (for example, 5): 2
@@ -554,11 +553,11 @@ Daha da geliştirmek için şu özellikleri eklemek istiyoruz:
      -Flour, baking powder, baking soda, salt, sugar, egg, buttermilk, butter, apple, nutmeg, cinnamon, allspice
      ```
 
-## Kurulumunuzu geliştirin
+## Kurulumunuzu iyileştirin
 
-Şimdiye kadar elimizde çalışan bir kod var, ancak işi daha da iyileştirmek için bazı düzenlemeler yapmalıyız. Yapmamız gereken bazı şeyler şunlar:
+Şimdiye kadar elimizde çalışan bir kod var, ancak işleri daha da iyileştirmek için yapmamız gereken bazı düzenlemeler var. Yapmamız gerekenlerden bazıları şunlar:
 
-- **Koddan gizli bilgileri ayırın**, örneğin API anahtarı. Gizli bilgiler koda ait olmayıp güvenli bir yerde saklanmalıdır. Gizli bilgileri koddan ayırmak için ortam değişkenlerini ve `python-dotenv` gibi bir dosyadan yüklemeye yarayan kütüphaneleri kullanabiliriz. Bu kodda şöyle görünür:
+- **Gizli bilgileri koddan ayırın**, API anahtarı gibi. Gizli bilgiler kodda bulunmamalı, güvenli bir konumda saklanmalıdır. Gizli bilgileri koddan ayırmak için ortam değişkenlerini ve `python-dotenv` bunları bir dosyadan yüklemek için kullanılan kütüphaneleri kullanabiliriz. Kodda bunun görünümü şöyle olur:
 
   1. Aşağıdaki içeriğe sahip bir `.env` dosyası oluşturun:
 
@@ -566,7 +565,7 @@ Daha da geliştirmek için şu özellikleri eklemek istiyoruz:
      OPENAI_API_KEY=sk-...
      ```
 
-     > Not: Microsoft Foundry'de Azure OpenAI kullanırken aşağıdaki ortam değişkenlerini ayarlamanız gerekir:
+     > Microsoft Foundry'deki Azure OpenAI için bunun yerine aşağıdaki ortam değişkenlerini ayarlamanız gerektiğini unutmayın:
 
      ```bash
      AZURE_OPENAI_API_KEY=<replace>
@@ -574,7 +573,7 @@ Daha da geliştirmek için şu özellikleri eklemek istiyoruz:
      AZURE_OPENAI_API_VERSION=2024-10-21
      ```
 
-     Koddaki ortam değişkenlerini şöyle yüklersiniz:
+     Kodda ortam değişkenlerini şöyle yüklersiniz:
 
      ```python
      import os
@@ -586,45 +585,45 @@ Daha da geliştirmek için şu özellikleri eklemek istiyoruz:
      client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
      ```
 
-- **Token uzunluğuna dair bir not**. Üretmek istediğimiz metnin kaç token gerektirdiğini dikkate almalıyız. Tokenlar maliyetlidir, bu yüzden mümkünse token kullanımını ekonomik yapmalıyız. Örneğin, istemi daha az token kullanacak şekilde ifade edebilir miyiz?
+- **Token uzunluğu hakkında**. İstediğimiz metni oluşturmak için kaç token gerektiğini göz önünde bulundurmalıyız. Token'lar ücretlidir; bu nedenle mümkün olduğunda kullandığımız token sayısını ekonomik tutmaya çalışmalıyız. Örneğin, daha az token kullanmak için istemi farklı şekilde ifade edebilir miyiz?
 
-  Kullanılan token sayısını değiştirmek için `max_output_tokens` parametresini kullanabilirsiniz. Örneğin, 100 token kullanmak isterseniz:
+  Kullanılan token sayısını değiştirmek için `max_output_tokens` parametresini kullanabilirsiniz. Örneğin, 100 token kullanmak istiyorsanız şöyle yaparsınız:
 
   ```python
   response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, store=False)
   ```
 
-- **Temperature ile denemeler yapmak**. Temperature'dan daha önce bahsetmedik ancak program performansımız için önemli bir bağlamdır. Temperature değeri ne kadar yüksekse çıktı o kadar rastgele olur. Tam tersine low temperature değeri çıktı daha öngörülebilir yapar. Çıktınızda varyasyon isteyip istemediğinizi düşünün.
+- **Sıcaklık değerini deneme**. Şimdiye kadar bahsetmediğimiz sıcaklık, programımızın performansını etkileyen önemli bir unsurdur. Sıcaklık değeri ne kadar yüksekse çıktı o kadar rastgele olur. Buna karşılık, sıcaklık değeri ne kadar düşükse çıktı o kadar öngörülebilir olur. Çıktınızda çeşitlilik isteyip istemediğinizi değerlendirin.
 
-  Temperature parametresini değiştirmek için `temperature` parametresini kullanabilirsiniz. Örneğin, 0.5 temperature kullanmak isterseniz:
+  Sıcaklık değerini değiştirmek için `temperature` parametresini kullanabilirsiniz. Örneğin, sıcaklığı 0,5 yapmak istiyorsanız şöyle yaparsınız:
 
   ```python
   response = client.responses.create(model=deployment, input=prompt, temperature=0.5, store=False)
   ```
 
-  > Not: 1.0'a ne kadar yakınsa çıktı o kadar çeşitli olur.
+  > Değer 1,0'a ne kadar yakınsa çıktının o kadar çeşitli olacağını unutmayın.
 
-- **Akıl yürütme modelleri `temperature` kullanmaz**. Bu, 2026 için önemli bir değişikliktir. Microsoft Foundry'deki mevcut, kullanımda olan modeller **akıl yürütme modelleridir** (GPT-5 ailesi, o-serisi) - ve bu modeller **`temperature` veya `top_p` (veya `max_tokens`; bunun yerine `max_output_tokens` kullanın) desteklemez. `gpt-5-mini` modeline `temperature` gönderirseniz "parameter not supported" hatası alırsınız. Yukarıdaki temperature örneğini denemek için, hala örnekleme kontrolünü destekleyen bir modele yönelmelisiniz - örneğin Microsoft Foundry model kataloğundaki [open Llama modeli](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) olan `Llama-3.3-70B-Instruct`, Foundry Models / Azure AI Inference endpoint üzerinden çağrılır (tıpkı `githubmodels-*` örneklerindeki gibi). GPT-5 gibi akıl yürütme modellerinde çıktı farklı şekilde yönlendirilir:
-  - **İstem mühendisliği** - açık talimatlar, örnekler ve yapılandırılmış çıktı (bkz: ders [04 - İstem Mühendisliği](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) örnekleme ayarlarının yaptığı işi yapar.
-  - **Akıl yürütme kontrolleri** - akıl yürütme çabası/detay parametreleri derinlik ile gecikme ve maliyeti dengeler.
+- **Akıl yürütme modelleri `temperature`**. kullanmaz. Bu, 2026'daki önemli bir değişikliktir. Microsoft Foundry'de kullanımdan kaldırılmamış mevcut modeller **akıl yürütme modelleridir** (GPT-5 ailesi ve o serisi) - ve bunlar **desteklemez `temperature` veya `top_p`** (ya da `max_tokens`; şunu kullanın: `max_output_tokens`)Gönderirseniz `temperature` modeline `gpt-5-mini` "parametre desteklenmiyor" hatası alırsınız. Dolayısıyla yukarıdaki sıcaklık örneğini denemek için, bunu örnekleme denetimlerini hâlâ destekleyen bir modele yönlendirin; örneğin açık bir **Llama** modeli; örneğin `Llama-3.3-70B-Instruct` şuradaki [Microsoft Foundry model kataloğundan](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), Foundry Models / Azure AI Inference uç noktası üzerinden (ile aynı şekilde `githubmodels-*` örnekleri). GPT-5 gibi akıl yürütme modellerinde çıktıyı farklı şekilde yönlendirirsiniz:
+  - **İstem mühendisliği** - açık talimatlar, örnekler ve yapılandırılmış çıktı (derse bakın: [04 - İstem Mühendisliği](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) önceden örnekleme ayarlarının yaptığı işi görür.
+  - **Akıl yürütme denetimleri** - akıl yürütme çabası gibi parametreler/ve ayrıntı düzeyi, akıl yürütme derinliğini gecikme ve maliyetle dengeler.
 
-  Özetle: `temperature`/`top_p` birçok modelde (Llama, Mistral, Phi ve GPT-4.x ailesi - ancak GPT-4.x eskimekte) hala geçerlidir, ancak yönelim GPT-5 gibi akıl yürütme modellerinde istem mühendisliği + akıl yürütme kontrolüne doğru kaymaktadır.
+  Kısacası: `temperature`/`top_p` birçok modelde hâlâ geçerlidir (Llama, Mistral, Phi ve GPT-4.x ailesi (ancak GPT-4.x'in kullanımdan kaldırılma süreci devam ediyor))ancak gidişat, GPT-5 gibi akıl yürütme modellerinde istem mühendisliği ve akıl yürütme denetimlerinin birlikte kullanılması yönündedir.
 
 ## Ödev
 
-Bu ödev için ne yapacağınızı seçebilirsiniz.
+Bu ödev için ne geliştireceğinizi seçebilirsiniz.
 
-İşte bazı öneriler:
+İşte birkaç öneri:
 
-- Tarif oluşturucu uygulamasını daha da geliştirmek için oynayın. Temperature değerleri ve istemlerle ne çıkarabileceğinize bakın.
-- Bir "çalışma arkadaşı" oluşturun. Bu uygulama, örneğin Python hakkında soruları yanıtlayabilmeli; "Python'da belirli bir konu nedir?" gibi istemler içerebilir veya belirli bir konu için kod gösteren bir istem olabilir.
-- Tarih botu, tarihi canlandırın, bota belirli bir tarihi karakteri canlandırması talimatını verin ve hayatı ve dönemi hakkında sorular sorun.
+- Tarif oluşturucu uygulamasını daha da geliştirmek için üzerinde değişiklikler yapın. Farklı sıcaklık değerleri ve istemlerle denemeler yaparak neler ortaya çıkarabileceğinizi görün.
+- Bir "çalışma arkadaşı" oluşturun. Bu uygulama, örneğin Python gibi bir konu hakkındaki soruları yanıtlayabilmelidir. "Python'da belirli bir konu nedir?" gibi istemler kullanabilir veya belirli bir konuyla ilgili kod göstermesini isteyebilirsiniz.
+- Tarih botu: Belirli bir tarihî karakteri canlandırması için bota talimat verin ve ona karakterin yaşamı ve dönemi hakkında sorular sorun; tarihi canlandırın.
 
 ## Çözüm
 
 ### Çalışma arkadaşı
 
-Aşağıda başlangıç için bir istem var, nasıl kullanabileceğinizi ve isteğinizi nasıl ayarlayabileceğinizi görün.
+Aşağıda başlangıç için bir istem verilmiştir. Nasıl kullanabileceğinize bakın ve isteğinize göre düzenleyin.
 
 ```text
 - "You're an expert on the Python language
@@ -639,7 +638,7 @@ Aşağıda başlangıç için bir istem var, nasıl kullanabileceğinizi ve iste
 
 ### Tarih botu
 
-Kullanabileceğiniz bazı istemler şunlar:
+Kullanabileceğiniz bazı istemler şunlardır:
 
 ```text
 - "You are Abe Lincoln, tell me about yourself in 3 sentences, and respond using grammar and words like Abe would have used"
@@ -648,23 +647,23 @@ Kullanabileceğiniz bazı istemler şunlar:
    Tell me about your greatest accomplishments, in 300 words"
 ```
 
-## Bilgi testi
+## Bilgi kontrolü
 
-Temperature kavramı ne işe yarar?
+Sıcaklık kavramı ne işe yarar?
 
-1. Çıktının ne kadar rastgele olduğunu kontrol eder.
-1. Yanıtın ne kadar büyük olduğunu kontrol eder.
-1. Kaç token kullanıldığını kontrol eder.
+1. Çıktının ne kadar rastgele olacağını kontrol eder.
+1. Yanıtın ne kadar uzun olacağını kontrol eder.
+1. Kaç token kullanılacağını kontrol eder.
 
 ## 🚀 Meydan okuma
 
-Ödev üzerinde çalışırken temperature değerini değiştirerek 0, 0.5 ve 1 yapmayı deneyin. Unutmayın, 0 en az varyasyonlu, 1 ise en çok varyasyonlu değerdir. Sizin uygulamanız için en iyi değer hangisidir?
+Ödev üzerinde çalışırken sıcaklığı değiştirmeyi deneyin; 0, 0,5 ve 1 olarak ayarlayın. 0'ın en az, 1'in ise en çok çeşitlilik sağladığını unutmayın. Uygulamanız için hangi değer en iyi sonucu veriyor?
 
-## Harika İş! Öğrenmeye Devam Edin
+## Harika iş! Öğrenmeye devam edin
 
-Bu dersi tamamladıktan sonra, Generative AI bilginizi ilerletmeye devam etmek için [Generative AI Öğrenme koleksiyonumuzu](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) inceleyin!
+Bu dersi tamamladıktan sonra, üretken yapay zekâ bilginizi geliştirmeye devam etmek için [Üretken Yapay Zekâ Öğrenme koleksiyonumuza](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) göz atın!!
 
-Devamında, [sohbet uygulamaları nasıl oluşturulur](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst) konusuna baktığımız 7. derse geçin!
+Üretken yapay zekâ bilginizi geliştirmeye devam etmek için [sohbet uygulamalarının nasıl oluşturulacağını inceleyeceğimiz 7. derse geçin](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

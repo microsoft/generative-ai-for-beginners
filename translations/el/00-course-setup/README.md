@@ -20,19 +20,21 @@
 
 ![Dialog showing buttons to create a codespace](../../../translated_images/el/who-will-pay.4c0609b1c7780f44.webp)
 
-#### 2.1 Προσθέστε ένα μυστικό
+#### 2.1 Προσθήκη ενός μυστικού για παραδείγματα OpenAI
 
 1. ⚙️ Εικονίδιο γραναζιού -> Command Pallete-> Codespaces : Manage user secret -> Add a new secret.
 2. Όνομα OPENAI_API_KEY, επικολλήστε το κλειδί σας, Αποθήκευση.
 
+Για το [Μάθημα 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), παραλείψτε αυτό το βήμα για το κλειδί API. Τα δείγματα κώδικα Python και .NET χρησιμοποιούν σύνδεση με Microsoft Entra ID μέσω ενός έργου Foundry. Ακολουθήστε τις οδηγίες του μαθήματος για τη ρύθμιση των εξαρτήσεων και του περιβάλλοντος, συμπεριλαμβανομένης της Python 3.11+ ή του .NET 8 SDK ή νεότερης έκδοσης.
+
 ### 3. Τι ακολουθεί;
 
-| Θέλω να…              | Πηγαίνω σε…                                                                |
+| Θέλω να…          | Μετάβαση σε…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Ξεκινήσω το Μάθημα 1 | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| Δουλέψω εκτός σύνδεσης | [`setup-local.md`](02-setup-local.md)                                   |
-| Ρυθμίσω έναν Πάροχο LLM | [`providers.md`](03-providers.md)                                        |
-| Γνωρίσω άλλους μαθητές | [Join our Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Ξεκινήστε το Μάθημα 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Εργασία εκτός σύνδεσης        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| Ρύθμιση ενός παρόχου LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| Γνωρίστε άλλους μαθητευόμενους | [Εγγραφείτε στο Discord μας](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## Αντιμετώπιση Προβλημάτων
 
@@ -57,33 +59,33 @@
    echo . > .env
    ```
 
-3. **Επεξεργαστείτε το αρχείο `.env`**: Ανοίξτε το αρχείο `.env` σε ένα κειμενογράφο (π.χ., VS Code, Notepad++ ή οποιοδήποτε άλλο πρόγραμμα). Προσθέστε τις ακόλουθες γραμμές στο αρχείο, αντικαθιστώντας τις θέσεις κρατήσεων με το πραγματικό σας endpoint και κλειδί για Microsoft Foundry Models (βλέπε [`providers.md`](03-providers.md) για οδηγίες λήψης):
+3. **Επεξεργαστείτε το αρχείο `.env`**: Ανοίξτε το αρχείο `.env` σε ένα πρόγραμμα επεξεργασίας κειμένου (π.χ. VS Code, Notepad++ ή οποιοδήποτε άλλο πρόγραμμα επεξεργασίας). Προσθέστε τις παρακάτω γραμμές στο αρχείο, αντικαθιστώντας τα σύμβολα κράτησης θέσης με το πραγματικό τελικό σημείο και κλειδί του Microsoft Foundry Models (ανατρέξτε στο [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) για οδηγίες σχετικά με την απόκτησή τους):
 
-   > **Σημείωση:** Τα GitHub Models (και η μεταβλητή `GITHUB_TOKEN`) αποσύρονται στο τέλος Ιουλίου 2026. Χρησιμοποιήστε αντί αυτού τα [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+   > **Σημείωση:** Χρησιμοποιήστε το [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) για φιλοξενούμενα μοντέλα. Το [Μάθημα 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) χρησιμοποιεί το Microsoft Entra ID αντί για κλειδιά API μοντέλων· ακολουθήστε τις οδηγίες ρύθμισης του συγκεκριμένου μαθήματος.
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Αποθηκεύστε το αρχείο**: Αποθηκεύστε τις αλλαγές και κλείστε τον κειμενογράφο.
+4. **Αποθηκεύστε το αρχείο**: Αποθηκεύστε τις αλλαγές και κλείστε το πρόγραμμα επεξεργασίας κειμένου.
 
-5. **Εγκαταστήστε το `python-dotenv`**: Αν δεν το έχετε ήδη, πρέπει να εγκαταστήσετε το πακέτο `python-dotenv` για να φορτώσει τις μεταβλητές περιβάλλοντος από το αρχείο `.env` στην εφαρμογή Python σας. Μπορείτε να το εγκαταστήσετε με `pip`:
+5. **Εγκαταστήστε το `python-dotenv`**: Αν δεν το έχετε κάνει ήδη, θα χρειαστεί να εγκαταστήσετε το πακέτο `python-dotenv` για να φορτώσετε τις μεταβλητές περιβάλλοντος από το αρχείο `.env` στην εφαρμογή Python. Μπορείτε να το εγκαταστήσετε χρησιμοποιώντας το `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Φορτώστε τις Μεταβλητές Περιβάλλοντος στο Python Script σας**: Στο Python script σας, χρησιμοποιήστε το πακέτο `python-dotenv` για να φορτώσετε τις μεταβλητές περιβάλλοντος από το αρχείο `.env`:
+6. **Φορτώστε τις μεταβλητές περιβάλλοντος στο σκριπτ Python**: Στο σκριπτ Python, χρησιμοποιήστε το πακέτο `python-dotenv` για να φορτώσετε τις μεταβλητές περιβάλλοντος από το αρχείο `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Φόρτωση μεταβλητών περιβάλλοντος από το αρχείο .env
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Πρόσβαση στις μεταβλητές των Microsoft Foundry Models
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
@@ -94,7 +96,7 @@
 
 ## Πώς να τρέξετε τοπικά στον υπολογιστή σας
 
-Για να τρέξετε τον κώδικα τοπικά στον υπολογιστή σας, θα χρειαστεί να έχετε κάποια έκδοση του [εγκατεστημένου Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Για να εκτελέσετε τοπικά παραδείγματα Python, [εγκαταστήστε την Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) και ελέγξτε τις απαιτήσεις του μαθήματός σας. Το μάθημα 17 απαιτεί Python 3.11+ και τις δικές του εξαρτήσεις· η εναλλακτική του .NET απαιτεί το .NET 8 SDK ή νεότερη έκδοση.
 
 Για να χρησιμοποιήσετε το αποθετήριο, πρέπει να το κλωνοποιήσετε:
 
@@ -140,7 +142,7 @@ dependencies:
 conda install -c microsoft azure-ai-ml
 ```
 
-Το αρχείο περιβάλλοντος ορίζει τις εξαρτήσεις που χρειαζόμαστε. Το `<environment-name>` αναφέρεται στο όνομα που θέλετε να χρησιμοποιήσετε για το Conda περιβάλλον σας, και το `<python-version>` είναι η έκδοση του Python που θέλετε να χρησιμοποιήσετε, για παράδειγμα, το `3` είναι η τελευταία κύρια έκδοση του Python.
+Το αρχείο περιβάλλοντος καθορίζει τις εξαρτήσεις που χρειαζόμαστε. Το `<environment-name>` αναφέρεται στο όνομα που θα θέλατε να χρησιμοποιήσετε για το περιβάλλον Conda, ενώ το `<python-version>` είναι η έκδοση της Python που θα θέλατε να χρησιμοποιήσετε. Για το Μάθημα 17, επιλέξτε `3.11` ή νεότερη έκδοση και εγκαταστήστε τις απαιτήσεις που αφορούν το συγκεκριμένο μάθημα, αντί να βασιστείτε αποκλειστικά σε αυτό το γενικό περιβάλλον.
 
 Με αυτόν τον τρόπο, μπορείτε να δημιουργήσετε το περιβάλλον Conda εκτελώντας τις παρακάτω εντολές στη γραμμή εντολών/τερματικό σας
 
@@ -225,7 +227,7 @@ jupyterhub
 
 Όταν υποβάλλετε ένα pull request, ένα CLA-bot θα καθορίσει αυτόματα αν χρειάζεται να παράσχετε ένα CLA και θα διακοσμήσει κατάλληλα το PR (π.χ., ετικέτα, σχόλιο). Απλώς ακολουθήστε τις οδηγίες που παρέχονται από το bot. Θα χρειαστεί να το κάνετε μόνο μία φορά σε όλα τα αποθετήρια που χρησιμοποιούν το CLA μας.
 
-Αυτό το έργο έχει υιοθετήσει τον [Κώδικα Δεοντολογίας Ανοιχτού Κώδικα της Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Για περισσότερες πληροφορίες διαβάστε το FAQ του Κώδικα Δεοντολογίας ή επικοινωνήστε με το [Email opencode](opencode@microsoft.com) για οποιεσδήποτε επιπλέον ερωτήσεις ή σχόλια.
+Αυτό το έργο έχει υιοθετήσει τον [Κώδικα Δεοντολογίας Ανοιχτού Κώδικα της Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Για περισσότερες πληροφορίες, διαβάστε τις Συχνές ερωτήσεις σχετικά με τον Κώδικα Δεοντολογίας ή επικοινωνήστε με το [opencode μέσω email](mailto:opencode@microsoft.com) για τυχόν πρόσθετες ερωτήσεις ή σχόλια.
 
 ## Ας Ξεκινήσουμε
 

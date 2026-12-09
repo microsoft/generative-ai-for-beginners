@@ -6,15 +6,18 @@
 
 ## 1. Требования
 
-| Инструмент           | Версия / Примечания                                                                  |
-|----------------------|--------------------------------------------------------------------------------------|
-| **Python**           | 3.10+ (скачайте с <https://python.org>)                                              |
-| **Git**              | Последняя версия (входит в Xcode / Git для Windows / пакетный менеджер Linux)         |
-| **VS Code**          | Опционально, но рекомендуется <https://code.visualstudio.com>                         |
-| **Docker Desktop**   | *Только* для варианта B. Бесплатная установка: <https://docs.docker.com/desktop/>     |
+| Инструмент        | Версия / примечания                                                                 |
+|--------------------|--------------------------------------------------------------------------------------|
+| **Python**         | 3.10 + (скачайте здесь <https://python.org>)                                            |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) для примеров на TypeScript в уроках 6–9 и 11 |
+| **Git**            | Последняя версия (поставляется с Xcode / Git for Windows / менеджером пакетов Linux)   |
+| **VS Code**        | Необязательно, но рекомендуется <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *Только* для варианта B. Бесплатная установка: <https://docs.docker.com/desktop/>                |
 
 > 💡 **Совет** – Проверьте инструменты в терминале:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
+
+Для примеров на TypeScript ознакомьтесь с `node --version` перед установкой зависимостей. В каталоге каждого примера выполните `npm ci`, `npm run build` и `npm start`. Используйте включённый компилятор TypeScript 5: в примерах применяется `ts-node`, которому нужен API компилятора, отсутствующий в TypeScript 7.
 
 ## 2. Вариант А – Нативный Python (быстрее всего)
 
@@ -141,53 +144,53 @@ jupyterhub
 Важно хранить API ключи в безопасности при разработке любых приложений. Рекомендуем не сохранять ключи напрямую в коде. Выкладка этих данных в публичный репозиторий может привести к проблемам с безопасностью и нежелательным расходам, если ключи попадут к злоумышленникам.
 Вот пошаговое руководство, как создать файл `.env` для Python и добавить ваши учетные данные Microsoft Foundry Models:
 
-> **Примечание:** GitHub Models (и переменная `GITHUB_TOKEN`) будет закрыт в конце июля 2026. Это руководство использует [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). Предпочитаете полностью офлайн? Смотрите [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Примечание:** В этом руководстве используются [модели Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). Для [урока 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) требуется Python 3.11+; в нём используется аутентификация Microsoft Entra ID вместо ключей API модели. Следуйте инструкциям по настройке в этом уроке. Хотите работать полностью в автономном режиме? См. [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **Перейдите в каталог проекта**: Откройте терминал или командную строку и перейдите в корневой каталог вашего проекта, где создадите файл `.env`.
+1. **Перейдите в каталог проекта**: Откройте терминал или командную строку и перейдите в корневой каталог проекта, в котором хотите создать файл `.env`.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **Создайте файл `.env`**: Используйте любимый текстовый редактор для создания файла с именем `.env`. В командной строке можно использовать `touch` (на Unix) или `echo` (на Windows):
+2. **Создайте файл `.env`**: С помощью предпочитаемого текстового редактора создайте новый файл с именем `.env`. Если вы используете командную строку, можно воспользоваться командой `touch` (в системах на базе Unix) или `echo` (в Windows):
 
-   На Unix-системах:
+   Системы на базе Unix:
 
    ```bash
    touch .env
    ```
 
-   На Windows:
+   Windows:
 
    ```cmd
    echo . > .env
    ```
 
-3. **Отредактируйте файл `.env`**: Откройте `.env` в текстовом редакторе (например, VS Code, Notepad++ или любом другом). Добавьте следующие строки, заменив заполнители на реальные данные вашего проекта Microsoft Foundry и API ключ:
+3. **Отредактируйте файл `.env`**: Откройте файл `.env` в текстовом редакторе (например, VS Code, Notepad++ или любом другом редакторе). Добавьте в файл следующие строки, заменив заполнители на фактическую конечную точку проекта Microsoft Foundry и ключ API:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Сохраните файл**: Сохраните изменения и закройте редактор.
+4. **Сохраните файл**: Сохраните изменения и закройте текстовый редактор.
 
-5. **Установите `python-dotenv`**: Если ещё не сделали, установите пакет `python-dotenv`, чтобы загружать переменные окружения из файла `.env` в ваше Python-приложение. Установите через `pip`:
+5. **Установите `python-dotenv`**: Если вы ещё не сделали этого, установите пакет `python-dotenv`, чтобы загрузить переменные среды из файла `.env` в приложение Python. Установить его можно с помощью команды `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Загрузите переменные окружения в скрипте Python**: В вашем скрипте используйте пакет `python-dotenv`, чтобы загрузить переменные из `.env`:
+6. **Загрузите переменные среды в скрипт Python**: В скрипте Python используйте пакет `python-dotenv`, чтобы загрузить переменные среды из файла `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Загрузить переменные окружения из файла .env
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Получить доступ к переменным Microsoft Foundry Models
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
@@ -196,16 +199,16 @@ jupyterhub
 
 Вот и всё! Вы успешно создали `.env` файл, добавили учетные данные Microsoft Foundry Models и загрузили их в Python-приложение.
 
-🔐 Никогда не коммитьте `.env` — он уже добавлен в `.gitignore`.
-Полные инструкции от провайдера доступны в [`providers.md`](03-providers.md).
+🔐 Никогда не добавляйте .env в коммит — он уже указан в .gitignore.
+Полные инструкции для провайдера находятся в [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. Что дальше?
 
-| Я хочу…               | Перейти к…                                                             |
-|-----------------------|------------------------------------------------------------------------|
-| Начать урок 1          | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)    |
-| Настроить провайдера LLM | [`providers.md`](03-providers.md)                                     |
-| Познакомиться с другими учениками | [Присоединиться к нашему Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) |
+| Я хочу…          | Перейти к…                                                                  |
+|---------------------|-------------------------------------------------------------------------|
+| Начать урок 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Настроить провайдера LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| Познакомиться с другими учащимися | [Присоединяйтесь к нашему Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## 5. Устранение неполадок
 

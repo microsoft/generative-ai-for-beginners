@@ -1,76 +1,84 @@
-# மேட்டா குடும்ப மாதிரிகளுடன் கட்டமைத்தல்
+# மெட்டா குடும்ப மாதிரிகளுடன் கட்டமைத்தல் 
 
-## அறிமுகம்
+## அறிமுகம் 
 
-இந்த பாடத்தில் இதுகள் கவரப்படும்:
+இந்த பாடம் கீழ்காணும் விஷயங்களைப் பதிவு செய்யும்: 
 
-- இரண்டு முக்கிய மேட்டா குடும்ப மாதிரிகள் - லாமா 3.1 மற்றும் லாமா 3.2 பரிசோதனை
-- ஒவ்வொரு மாதிரிக்கும் பயன்பாடுகள் மற்றும் சூழல்களை புரிந்துகொள்ளுதல்
-- ஒவ்வொரு மாதிரியின் தனித்துவ வாய்ப்புகளை காட்டும் குறியீட்டுக்கான உதாரணம்
+- இரண்டு முக்கிய மெட்டா குடும்ப மாதிரிகள் - Llama 3.1 மற்றும் Llama 3.2-ஐ ஆராய்தல், மற்றும் தற்போது இடுகைகள் பயன்பாட்டில் உள்ள மாற்றுப்பிகளான (Llama 3.3 மற்றும் Llama 4) குறியீடு எடுத்துக்காட்டுக்களில் பயன்படுத்தப்படும் மாற்றுகள் 
+- ஒவ்வொரு மாதிரிக்கும் பயன்படுத்தப்படும் பயன்பாடுகள் மற்றும் சூழ்நிலைகளை புரிந்து கொள்வது 
+- ஒவ்வொரு மாதிரியின் தனித்துவ அம்சங்களை காட்ட குறியீடு எடுத்துக்காட்டு 
 
 
-## மேட்டா குடும்ப மாதிரிகள்
+## மெட்டா குடும்ப மாதிரிகள் 
 
-இந்த பாடத்தில், நாங்கள் மேட்டா குடும்பத்திலிருந்து அல்லது "லாமா குபாய்"யில் இருந்து 2 மாதிரிகளை ஆராய்வோம் - லாமா 3.1 மற்றும் லாமா 3.2.
+இந்த பாடத்தில், நாம் மெட்டா குடும்பத்திலிருந்து 2 மாதிரிகள் அல்லது "Llama Herd" - Llama 3.1 மற்றும் Llama 3.2-ஐ ஆராயப்போகிறோம். இயங்கக்கூடிய குறியீடு எடுத்துக்காட்டுகள் தற்போதைய Microsoft Foundry Models பட்டியலில் உள்ள Llama 3.3 மற்றும் Llama 4 ஆகிய மாற்றுப்பிகளைக் கையாளுகின்றன.
 
-இந்த மாதிரிகள் வெவ்வேறு வேரியண்ட்களில் வரும் மற்றும் [Microsoft Foundry Models catalog](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) இல் கிடைக்கின்றன.
+இந்த மாதிரிகள் பல்வேறு வகைகளில் கிடைக்கின்றன மற்றும் [Microsoft Foundry Models பட்டியலில்](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) உள்ளன.
 
-> **குறிப்பு:** GitHub Models 2026 ஜூலை இறுதியில் ஓய்வு பெறுகிறது. AI மாதிரிகளோடு ஆரம்பிக்க [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) பற்றி மேலும் விவரங்கள்.
+> **குறிப்பு:** GitHub Models ஜூலை 2026-இல் முடிவடைந்துவிட்டது. AI மாதிரிகளுடன் முன்மாதிரியாக பயன்படுத்த [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) பற்றிய மேலும் விவரங்கள் இங்கே உள்ளன.
 
-மாதிரி வேரியண்டுகள்:
-- லாமா 3.1 - 70B Instruct
-- லாமா 3.1 - 405B Instruct
-- லாமா 3.2 - 11B Vision Instruct
-- லாமா 3.2 - 90B Vision Instruct
+> **குறிப்பு:** இந்த பாடம் ஆரம்பத்தில் எழுதப்பட்ட குறிப்பிட்ட மாதிரி பதிப்புகள் (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct) Microsoft Foundry Models பட்டியலிலிருந்து விலகியுள்ளன. கீழுள்ள குறியீடு எடுத்துக்காட்டுகள் தற்போது Microsoft Foundry Models பட்டியலில் உள்ள `Llama-3.3-70B-Instruct` மற்றும் `Llama-4-Scout-17B-16E-Instruct` மாற்றுப்பிகளை பயன்படுத்துகின்றன, எனவே இவை இன்றும் இயங்குகின்றன.
 
-*குறிப்பு: லாமா 3 Microsoft Foundry மாதிரிகளில் கிடைக்கிறது ஆனால் இந்த பாடத்தில் நடைபெறாது*
+மாதிரி வகைகள் (இந்த பாடத்தில் ஆரம்பத்தில் வந்தவாறு): 
+- Llama 3.1 - 70B Instruct (முடிவடைந்தது) 
+- Llama 3.1 - 405B Instruct (முடிவடைந்தது) 
+- Llama 3.2 - 11B Vision Instruct (முடிவடைந்தது) 
+- Llama 3.2 - 90B Vision Instruct (முடிவடைந்தது) 
 
-## லாமா 3.1
+தற்போது குறியீடு எடுத்துக்காட்டுகளில் பயன்படுத்தப்படும் மாற்றுப் பதிப்புகள்: 
+- Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
+- Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
 
-405 பில்லியன் பண்புகளுடன், லாமா 3.1 திறந்த மூல LLM வகையை சேர்ந்தது.
+*குறிப்பு: மேலே விவாதிக்கப்பட்ட Llama 3 வகைகள் வரலாற்று சின்னமாகக் கொடுக்கப்பட்டுள்ளன மற்றும் Microsoft Foundry Models இல் இனிமேல் இல்லை.*
 
-இந்த மாதிரி முன்பு வெளியிடப்பட்ட லாமா 3 ஐ மேம்படுத்துகிறது:
+## Llama 3.1 
 
-- பெரிய சூழல் ஜன்னல் - 128k டோக்கன்கள் مقابل 8k டோக்கன்கள்
-- அதிகபட்ச வெளியீட்டு டோக்கன்கள் - 4096 مقابل 2048
-- மேம்பட்ட பன்மொழி ஆதரவு - பயிற்சி டோக்கன்களை அதிகரிப்பதால்
+405 பில்லியன் அளவுடைய Llama 3.1 திறந்த மூல LLM வகையில் அடக்கம் பெறுகிறது. 
 
-இவை லாமா 3.1-க்கு ஜென்ஏஇ செயலிகள் கட்டும் போது கூடுதல் சிக்கலான பயன்பாடுகளை கையாள உதவுகின்றன:
-- இயல்பான செயல்பாட்டு அழைத்தல் - LLM பணி ஓட்டத்தில் வெளியக கருவிகளையும் செயல்பாடுகளையும் அழைக்க கூடிய திறன்
-- மேம்பட்ட RAG செயல்திறன் - உயர் சூழல் ஜன்னலால்
-- செயற்கை தரவு உருவாக்கம் - சிறந்த அழுத்தத்திற்கு பயனுள்ள தரவை உருவாக்க திறன்
+இந்த மாதிரி பழைய Llama 3 வெளியீட்டின் மேம்படுத்தப்பட்டது, கீழ்காணும் அம்சங்களுடன்: 
 
-### இயல்பான செயல்பாட்டு அழைத்தல்
+- பெரிதான பொற்கண் வாசகம் - 128k சொற்கள் مقابل 8k சொற்கள் 
+- உயர்ந்த அதிகபட்ச வெளியீட்டுச் சொற்கள் - 4096 مقابل 2048 
+- மேம்பட்ட பன்மொழி ஆதரவு - பயிற்சி சொற்களின் எண்ணிக்கை அதிகரித்ததால் 
 
-லாமா 3.1 செயல்கள் அல்லது கருவிகளை அழைப்பதில் சிறந்த தாக்கம் மீது சிறப்படுத்தப்பட்டுள்ளது. இதனுடன் இரண்டு கட்டமைக்கப்பட்ட கருவிகள் இருக்கும், மாதிரி பயனரின் குறியீட்டு அடிப்படையில் அவற்றைப் பயன்படுத்த வேண்டியதாக அடையாளம் காண்கிறது. இந்த கருவிகள்:
+இவை Llama 3.1-க்கு GenAI பயன்பாடுகளை கட்டமைப்பதில் மேலும் சிக்கலான பயன்பாடுகளை கையாள அனுமதிக்கின்றன, இவற்றில்: 
+- உள்ளூர் செயல்பாட்டு அழைப்பு - LLM வேலைநிலையைத் தாண்டி வெளிப்புற கருவிகள் மற்றும் செயல்பாடுகளை அழைக்கும் திறன்
+- மேம்பட்ட RAG செயல்திறன் - உயர் பொற்கண் வாசகத்தால் 
+- செயற்கை தரவு உருவாக்கம் - சிறப்பிக்கப் பயிற்சி போன்ற பணிகளுக்கான பயனுள்ள தரவை உருவாக்கும் திறன் 
 
-- **Brave Search** - இணையத் தேடல் மூலம் காலநிலைக்கான தகவல் பெற பயன்படும்
-- **Wolfram Alpha** - அதிக மருத்துவ கணக்கீடுகளுக்கு பயன்படும்; உங்களது சொந்த செயல்பாடுகளை எழுத தேவையில்லை.
+### உள்ளூர் செயல்பாட்டு அழைப்பு 
 
-நீங்கள் உங்கள் சொந்த தனிப்பயன் கருவிகளையும் உருவாக்கலாம், அவ்வாறு LLM அழைக்கலாம்.
+Llama 3.1 செயல்பாடுகளும் கருவி அழைப்புகளும் செய்ய மிகவும் திறனாக பரிசோதிக்கப்பட்டது. மேலும், இது பயனர் முன்மொழிவின் அடிப்படையில் தேவையானதில் கருதப்படும் இரண்டு கட்டமைக்கப்பட்ட கருவிகள் உள்ளன. இந்த கருவிகள்: 
 
-கீழே உள்ள குறியீட்டு உதாரணத்தில்:
+- **Brave Search** - வலை தேடலில் காலத்தைப் போன்ற உள்நிலைத் தகவல்களை பெற பயன்படுத்தக்கூடியது 
+- **Wolfram Alpha** - தனிப்பயன் செயல்பாடுகள் தேவையின்றி சிக்கலான கணித கணக்கீடுகளுக்கு பயன்படுத்தக்கூடியது. 
 
-- கிடைக்கும் கருவிகள் (brave_search, wolfram_alpha) ஐ அமைப்பு குறியீட்டில் வரையறுக்கின்றோம்.
-- ஒரு பயனர் கோரிக்கை அனுப்புதல், குறிப்பாக ஒரு நகரத்தில் காலநிலை பற்றி கேள்வி கேட்பது.
-- LLM Brave Search கருவியை அழைக்கும், இது `<|python_tag|>brave_search.call(query="Stockholm weather")` போன்றதாக தோற்றமளிக்கும்.
+நீங்கள் தனிப்பயன் கருவிகளையும் உருவாக்கலாம், அவை LLM அழைக்க முடியும். 
 
-*குறிப்பு: இந்த உதாரணம் கருவி அழைப்பை மட்டுமே செய்கிறது, முடிவுகளை பெற விரும்பினால், Brave API பக்கத்தில் இலவச கணக்கைத் திறக்கவும் மற்றும் செயல்பாட்டை வரையறுக்கவும்.*
+கீழ்காணும் குறியீடு எடுத்துக்காட்டில்: 
+
+- திட்ட_prompt இல் उपलब्ध கருவிகள் (brave_search, wolfram_alpha) வரையறுக்கப்பட்டுள்ளன. 
+- ஒரு நகரத்தின் வானிலை பற்றி கேட்கும் பயனர் முன்மொழிவு அனுப்பப்பட்டுள்ளது. 
+- LLM Brave Search கருவி அழைப்புடன் பதில் அளிக்கும், இது பின்வரும் போல இருக்கும் `<|python_tag|>brave_search.call(query="Stockholm weather")` 
+
+*குறிப்பு: இந்த எடுத்துக்காட்டு கருவி அழைப்பை மட்டுமே செய்கிறது, விளைவுகள்欲ன்பது என்றால், நீங்கள் Brave API பக்கத்தில் இலவச கணக்கை உருவாக்கி பயன்பாட்டை வரையறுக்க வேண்டும்.
 
 ```python 
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# உங்கள் Microsoft Foundry திட்டத்தின் "மேலோட்டம்" பக்கத்திலிருந்து இதை பெறுங்கள்
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Meta-Llama-3.1-405B-Instruct"
+# Meta-Llama-3.1-405B-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-3.3-70B-Instruct, a currently available alternative, instead
+model_name = "Llama-3.3-70B-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
 
@@ -86,68 +94,71 @@ You are a helpful assistant<|eot_id|>
 """
 
 messages = [
-    SystemMessage(content=tool_prompt),
-    UserMessage(content="What is the weather in Stockholm?"),
+    {"role": "system", "content": tool_prompt},
+    {"role": "user", "content": "What is the weather in Stockholm?"},
 
 ]
 
-response = client.complete(messages=messages, model=model_name)
+response = client.chat.completions.create(messages=messages, model=model_name)
 
 print(response.choices[0].message.content)
 ```
 
-## லாமா 3.2
+## Llama 3.2 
 
-LLM ஆக இருந்தும், லாமா 3.1 ஓர் வரம்பு உள்ளது அது பன்முகத்தன்மை இல்லை என்பது. அதாவது, படங்களை போன்ற வித்தியாசமான உள்ளீடுகளைப் பயன்படுத்த முடியாது, மற்றும் பதில்களை அளிக்க முடியாது. இது லாமா 3.2 இன் பிரதான அம்சங்களில் ஒன்றாகும். இவை மேலும் உள்ளன:
+LLM ஆனாலும், Llama 3.1 இல் ஒரு குறைவாக பன்மொழி செயல்பாடு இல்லாதது. அதாவது, படங்களை முன்மொழிவாக பயன்படுத்த முடியாமல் இருப்பது மற்றும் பதிலளிக்க முடியாமை. இந்த திறன் Llama 3.2 இன் முதன்மை அம்சங்களில் ஒன்று. மேலும் உள்ள அம்சங்கள்: 
 
-- பன்முகத்தன்மை - உரையும் படங்களும் உள்ளீடாக மதிப்பீடு செய்யும் திறன்
-- சிறிய முதல் நடுத்தர அளவுகளுக்கு மாறுபாடுகள் (11B மற்றும் 90B) - நெகிழ்வான அமைப்புக்கு வாய்ப்பு வழங்குகிறது,
-- உரை மட்டும் மாறுபாடுகள் (1B மற்றும் 3B) - இதனால் மாதிரி முனை/மொபைல் சாதனங்களில் செயல்படுத்த முடியும் மற்றும் குறைந்த பின்னடைவு உள்ளது
+- பன்மொழி திறன் - உரை மற்றும் பட முன்மொழிவுகளைக் கூட மதிப்பீடு செய்யும் திறன் 
+- சிறிய மற்றும் நடுத்தர அளவிலான விதிவிதானங்கள் (11B மற்றும் 90B) - இது தகுந்த அமர்வு விருப்பங்களை வழங்கும், 
+- உரை மட்டும் விதிவிதானங்கள் (1B மற்றும் 3B) - இது எல்லை அல்லது மொபைல் சாதனங்களில் மாதிரியை இயக்க அனுமதித்து குறைந்த தாமதம் வழங்கும் 
 
-பன்முகத்தன்மை ஆதரவு திறந்த மூல மாதிரிகளின் உலகில் ஒரு பெரிய முன்னேற்றமாகும். கீழே உள்ள குறியீட்டுக்கான உதாரணம் படமும் உரை கோரிக்கையும் எடுத்துக் கொண்டு லாமா 3.2 90B இல் இருந்து படத்தின் பகுப்பாய்வை பெறுகிறது.
+பன்மொழி ஆதரவு திறந்த மூல மாதிரிகளின் உலகில் பெரிய படியாக்கதை குறிக்கிறது. கீழுள்ள குறியீடு எடுத்துக்காட்டு ஒரு படம் மற்றும் உரை முன்மொழிவை எடுத்து படத்தின் பகுப்பாய்வைக் கொண்டுவரும். Llama 3.2 90B Vision Instruct முடிவடைந்துள்ளதால், எடுத்துக்காட்டு தற்போதைய பழக்கவழக்க விசேடமான `Llama-4-Scout-17B-16E-Instruct` பயன்படுத்துகிறது. 
 
 
-### லாமா 3.2 உடன் பன்முக ஆதரவு
+### பன்மொழி ஆதரவு (Llama 3.2 கருத்து; எடுத்துக்காட்டு `Llama-4-Scout-17B-16E-Instruct` பயன்படுத்துகிறது)
 
 ```python 
+import base64
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import (
-    SystemMessage,
-    UserMessage,
-    TextContentItem,
-    ImageContentItem,
-    ImageUrl,
-    ImageDetailLevel,
-)
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# உங்கள் Microsoft Foundry திட்டத்தின் "மேலோட்டம்" பக்கத்திலிருந்து இதை பெறுக
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Llama-3.2-90B-Vision-Instruct"
+# Llama-3.2-90B-Vision-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-4-Scout-17B-16E-Instruct, a currently available natively multimodal alternative, instead
+model_name = "Llama-4-Scout-17B-16E-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
-response = client.complete(
+# Images are sent as a base64-encoded data URL inside the user message
+with open("sample.jpg", "rb") as image_file:
+    image_data = base64.b64encode(image_file.read()).decode("utf-8")
+
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(
-            content="You are a helpful assistant that describes images in details."
-        ),
-        UserMessage(
-            content=[
-                TextContentItem(text="What's in this image?"),
-                ImageContentItem(
-                    image_url=ImageUrl.load(
-                        image_file="sample.jpg",
-                        image_format="jpg",
-                        detail=ImageDetailLevel.LOW)
-                ),
+        {
+            "role": "system",
+            "content": "You are a helpful assistant that describes images in detail.",
+        },
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "What's in this image?"},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{image_data}",
+                        "detail": "low",
+                    },
+                },
             ],
-        ),
+        },
     ],
     model=model_name,
 )
@@ -155,9 +166,9 @@ response = client.complete(
 print(response.choices[0].message.content)
 ```
 
-## கற்றல் இங்கே நிற்கவில்லை, பயணத்தை தொடரவும்
+## கற்கை இங்கே தங்காது, பயணம் தொடருங்கள்
 
-இந்த பாடத்தை முடித்த பிறகு, எங்கள் [திருத்துதல் AI கற்றல் தொகுப்பு](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ஐப் பாருங்கள், உங்கள் திருத்துதல் AI அறிவை மேம்படுத்த தொடர!
+இந்த பாடத்தை முடித்த பின்னர், எங்கள் [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) பாருங்கள் மற்றும் உங்கள் Generative AI அறிவை மேம்படுத்துங்கள்!
 
 ---
 

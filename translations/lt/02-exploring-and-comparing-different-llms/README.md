@@ -1,207 +1,206 @@
-# Skirtumų tyrinėjimas ir palyginimas tarp skirtingų LLM
+# Tyrinėjame ir lyginame skirtingus LLM modelius
 
-[![Skirtumų tyrinėjimas ir palyginimas tarp skirtingų LLM](../../../translated_images/lt/02-lesson-banner.ef94c84979f97f60.webp)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
+[![Tyrinėjame ir lyginame skirtingus LLM modelius](../../../translated_images/lt/02-lesson-banner.ef94c84979f97f60.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
 
-> _Spustelėkite aukščiau esančią nuotrauką, kad peržiūrėtumėte pamokos vaizdo įrašą_
+> _Spustelėkite aukščiau esančią nuotrauką, kad peržiūrėtumėte šios pamokos vaizdo įrašą_
 
-Ankstesnėje pamokoje matėme, kaip Generatyvioji AI keičia technologijų kraštovaizdį, kaip veikia dideli kalbos modeliai (LLM) ir kaip verslas – pavyzdžiui, mūsų startuolis – gali juos pritaikyti savo atvejams ir augti! Šiame skyriuje siekiame palyginti ir prieštarauti skirtingų tipų dideliems kalbos modeliams (LLM), kad suprastume jų privalumus ir trūkumus.
+Ankstesnėje pamokoje matėme, kaip Generatyvioji DI keičia technologijų kraštovaizdį, kaip veikia dideli kalbos modeliai (LLM) ir kaip verslas – mūsų startuolis – gali juos pritaikyti savo atvejams ir augti! Šiame skyriuje lyginsime ir palyginsime skirtingų tipų didelius kalbos modelius (LLM), kad suprastume jų privalumus ir trūkumus.
 
-Kitas žingsnis mūsų startuolio kelionėje yra ištirti dabartinį LLM kraštovaizdį ir suprasti, kurie tinka mūsų atvejui.
+Kitas žingsnis mūsų startuolio kelionėje yra pažvelgti į dabartinį LLM kraštovaizdį ir suprasti, kurie iš jų yra tinkami mūsų naudojimo atvejui.
 
 ## Įvadas
 
-Ši pamoka apims:
+Šioje pamokoje aptarsime:
 
-- Dabartinio kraštovaizdžio skirtingų tipų LLM.
-- Testavimą, iteravimą ir palyginimą skirtingų modelių jūsų atvejui Azure aplinkoje.
-- Kaip įdiegti LLM.
+- Skirtingus LLM tipus dabartiniame kraštovaizdyje.
+- Kaip testuoti, iteruoti ir lyginti skirtingus modelius jūsų naudojimo atvejui Azure aplinkoje.
+- Kaip diegti LLM.
 
 ## Mokymosi tikslai
 
 Baigę šią pamoką galėsite:
 
-- Pasirinkti tinkamą modelį jūsų atvejui.
-- Suprasti, kaip testuoti, iteruoti ir gerinti modelio našumą.
+- Pasirinkti tinkamą modelį savo naudojimo atvejui.
+- Suprasti, kaip testuoti, iteruoti ir tobulinti modelio veikimą.
 - Žinoti, kaip verslai diegia modelius.
 
-## Suprasti skirtingų tipų LLM
+## Suprasti skirtingus LLM tipus
 
-LLM galima skirtingai klasifikuoti pagal jų architektūrą, mokymosi duomenis ir panaudojimo atvejį. Šių skirtumų supratimas padės mūsų startuoliui pasirinkti tinkamą modelį scenarijui ir suprasti, kaip testuoti, iteruoti ir pagerinti našumą.
+LLM gali būti skirtingai klasifikuojami pagal jų architektūrą, mokymo duomenis ir naudojimo atvejį. Šių skirtumų supratimas padės mūsų startuoliui pasirinkti tinkamą modelį konkrečiai situacijai ir suprasti, kaip testuoti, iteruoti ir tobulinti našumą.
 
-Yra daug skirtingų LLM modelių tipų, o jūsų modelio pasirinkimas priklauso nuo to, kam juos ketinate naudoti, jūsų duomenų, kiek esate pasiruošę mokėti ir kitų veiksnių.
+Yra daug skirtingų LLM modelių tipų, o jūsų modelio pasirinkimas priklauso nuo to, kam juos planuojate naudoti, jūsų duomenų, kiek esate pasirengę mokėti ir pan.
 
-Priklausomai nuo to, ar ketinate naudoti modelius tekstui, garsui, vaizdo įrašams, vaizdų generavimui ir panašiai, galite pasirinkti skirtingo tipo modelį.
+Priklausomai nuo to, ar norite naudoti modelius tekstui, garsui, vaizdo įrašams, vaizdų generavimui ir pan., galite pasirinkti skirtingo tipo modelį.
 
-- **Garsas ir kalbos atpažinimas**. Whisper tipo modeliai vis dar yra naudingi bendrojo paskyrimo kalbos atpažinimo modeliai, tačiau gamybos pasirinkimai dabar taip pat apima naujesnius kalbos į tekstą modelius, tokius kaip `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` ir diarinimo variantus. Įvertinkite kalbų aprėptį, diarizaciją, realaus laiko palaikymą, delsą ir kainą jūsų scenarijui. Daugiau sužinokite [OpenAI kalbos į tekstą dokumentacijoje](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst).
+- **Garsas ir kalbos atpažinimas**. Whisper tipo modeliai vis dar yra naudingi bendrai paskirčiai skirti kalbos atpažinimo modeliai, tačiau gamyboje dabar taip pat naudojami naujesni kalbos į tekstą modeliai, tokie kaip `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, ir diarizacijos variantai. Įvertinkite kalbų aprėptį, diarizaciją, realaus laiko palaikymą, delsą ir kainą jūsų scenarijui. Daugiau sužinokite [OpenAI kalbos į tekstą dokumentacijoje](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst).
 
-- **Vaizdų generavimas**. DALL-E ir Midjourney yra gerai žinomos vaizdų generavimo parinktys, tačiau dabartiniai OpenAI vaizdų API daugiausia orientuoti į GPT vaizdų modelius, tokius kaip `gpt-image-2`, o taip pat dažnai naudojamos ir Stable Diffusion, Imagen, Flux bei kitos modelių šeimos. Palyginkite prompto atitikimą, redagavimo palaikymą, stiliaus valdymą, saugumo reikalavimus ir licencijavimą. Daugiau sužinokite [OpenAI vaizdų generavimo gairėse](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) ir šio mokymo plano 9 skyriuje.
+- **Vaizdų generavimas**. DALL-E ir Midjourney yra gerai žinomi vaizdų generavimo variantai, tačiau dabartinės OpenAI vaizdų API labiausiai orientuojasi į GPT vaizdų modelius, tokius kaip `gpt-image-2`, o taip pat dažnai naudojamos Stable Diffusion, Imagen, Flux ir kitos modelių šeimos. Palyginkite užklausų laikymąsi, redagavimo palaikymą, stiliaus valdymą, saugumo reikalavimus ir licencijavimą. Daugiau informacijos rasite [OpenAI vaizdų generavimo gairėse](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) ir 9 skyriuje.
 
-- **Teksto generavimas**. Teksto modeliai dabar apima pažangius modelius, mąstymo modelius, mažesnius žemų delsos modelius ir atviro svorio modelius. Dabartiniai pavyzdžiai apima OpenAI GPT-5.x modelius, Anthropic Claude 4.x modelius, Google Gemini 3.x modelius, Meta Llama 4 modelius ir Mistral modelius. Nenaudokite tik išleidimo datos ar kainos; palyginkite užduoties kokybę, delsą, konteksto langą, priemonių naudojimą, saugumo elgesį, regioninį prieinamumą ir bendrą kainą. [Microsoft Foundry modelių katalogas](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) yra gera vieta palyginti Azure prieinamus modelius.
+- **Teksto generavimas**. Teksto modeliai dabar apima pažangius, samprotavimo, mažos delsos ir atviro svorio modelius. Dabartiniai pavyzdžiai yra OpenAI GPT-5.x modeliai, Anthropic Claude 4.x modeliai, Google Gemini 3.x modeliai, Meta Llama 4 modeliai ir Mistral modeliai. Nerenkite tik pagal išleidimo datą ar kainą; palyginkite užduoties kokybę, delsą, konteksto langą, įrankių naudojimą, saugumo elgesį, regioninę prieinamumą ir bendrą kainą. [Microsoft Foundry modelių katalogas](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) yra gera vieta lyginti Azure prieinamus modelius.
 
-- **Multi-modalumas**. Daugelis dabartinių modelių gali apdoroti daugiau kaip tik tekstą. Kai kurie priima vaizdo, garso ar vaizdo įrašo įvestis; kai kurie gali kviesti įrankius; o specializuoti modeliai gali generuoti vaizdus, garsus ar vaizdo įrašus. Pavyzdžiui, dabartiniai OpenAI modeliai palaiko tekstą ir vaizdo įvestį, Gemini modeliai gali palaikyti tekstą, kodą, vaizdą, garsą ir vaizdo įrašą priklausomai nuo varianto, o Llama 4 Scout ir Maverick yra atviro svorio natūraliai daugiamodaliai modeliai. Visada patikrinkite kiekvienos modelio kortelės palaikomus įvesties ir išvesties modalumus prieš kurdami darbo eigą.
+- **Daugiapoliškumas**. Daugelis dabartinių modelių gali apdoroti ne tik tekstą. Kai kurie priima vaizdo, garso ar vaizdo įrašų įėjimus; kai kurie gali kviesti įrankius; specializuoti modeliai gali generuoti vaizdus, garsą ar vaizdo įrašus. Pavyzdžiui, dabartiniai OpenAI modeliai palaiko tekstą ir vaizdų įvestį, Gemini modeliai gali palaikyti tekstą, kodą, vaizdą, garsą ir vaizdo įrašą priklausomai nuo varianto, o Llama 4 Scout ir Maverick yra atviro svorio natūraliai daugiamodaliniai modeliai. Visada patikrinkite kiekvieno modelio kortelę dėl palaikomų įėjimo ir išėjimo modalių prieš naudodami jį darbo procese.
 
-Pasirinkus modelį jūs gaunate kai kurias pagrindines galimybes, kurios gali būti nepakankamos. Dažnai turite įmonės specifinius duomenis, kuriuos kažkaip turite pateikti LLM. Yra keletas skirtingų būdų tai padaryti – apie tai daugiau būsimame skyriuje.
+Pasirinkdami modelį gaunate kai kurias pagrindines galimybes, tačiau jos gali nepakakti. Dažnai turite įmonės specifinius duomenis, apie kuriuos kažkaip reikia pranešti LLM. Yra keletas skirtingų būdų tai padaryti, apie kuriuos daugiau sužinosite būsimuose skyriuose.
 
-### Pamatiniai modeliai prieš LLM
+### Pagrindiniai modeliai prieš LLM
 
-Terminas Pamatinis modelis buvo [sukurtas Stanfordo tyrėjų](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) ir apibrėžiamas kaip AI modelis, kuris atitinka tam tikrus kriterijus, tokius kaip:
+Terminas Pagrindinis Modelis buvo [įvestas Stanfordo tyrėjų](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) ir apibrėžiamas kaip DI modelis, atitinkantis tam tikrus kriterijus, tokius kaip:
 
-- **Jie yra mokomi naudojant nekontroliuojamo mokymosi arba savikontrolinio mokymosi metodus**, tai reiškia, kad jie mokomi iš nerūšiuotų daugiamodalių duomenų ir jų mokymuisi nereikia žmogaus anotacijų ar ženklinimo.
+- **Jie mokomi nenurodytuoju arba savarankišku mokymusi**, tai reiškia, kad jie mokomi nepažymėtais daugiamodaliais duomenimis ir nereikalauja žmogaus anotacijų ar žymėjimo mokymosi procese.
 - **Tai labai dideli modeliai**, pagrįsti labai giliais neuroniniais tinklais, mokytais naudojant milijardus parametrų.
-- **Dažniausiai jie yra skirti būti „pamatine“ baze kitiems modeliams**, tai reiškia, kad juos galima naudoti kaip pradinį tašką kitų modelių kūrimui, kuris gali būti atliekamas per smulkų pritaikymą.
+- **Paprastai skirti tarnauti kaip „pagrindas“ kitiems modeliams**, reiškiantys, kad juos galima naudoti kaip pradinį tašką kitiems modeliui kurti, pritaikant (fine-tuning).
 
-![Pamatiniai modeliai prieš LLM](../../../translated_images/lt/FoundationModel.e4859dbb7a825c94.webp)
+![Pagrindiniai modeliai prieš LLM](../../../translated_images/lt/FoundationModel.e4859dbb7a825c94.webp?WT.mc_id=academic-105485-koreyst)
 
-Vaizdo šaltinis: [Essential Guide to Foundation Models and Large Language Models | by Babar M Bhatti | Medium
+Paveikslėlio šaltinis: [Essential Guide to Foundation Models and Large Language Models | by Babar M Bhatti | Medium
 ](https://thebabar.medium.com/essential-guide-to-foundation-models-and-large-language-models-27dab58f7404)
 
-Kad dar labiau paaiškintume šį skirtumą, paimkime ChatGPT kaip istorinį pavyzdį. Ankstyvos ChatGPT versijos naudojo GPT-3.5 kaip pamatinį modelį. OpenAI tada naudojo pokalbių specifinius duomenis ir suderinimo metodus, kad sukurtų optimizuotą versiją, kuri geriau veiktų pokalbių scenarijuose, pavyzdžiui, pokalbių robotuose. Šiuolaikinės AI paslaugos dažnai naudoja kelis modelių variantus, todėl paslaugos pavadinimas ir pagrindinio modelio pavadinimas ne visada yra tas pats.
+Kad dar labiau paaiškintume šį skirtumą, pasižiūrėkime į ChatGPT kaip istorijinį pavyzdį. Ankstesnės ChatGPT versijos naudojo GPT-3.5 kaip pagrindinį modelį. OpenAI tada naudojo su pokalbiais susijusius duomenis ir suderinimo technikas, kad sukurtų pritaikytą versiją, kuri geriau veikė pokalbių scenarijuose, tokiuose kaip chatbotai. Šiuolaikinės DI paslaugos dažnai perjungia kelių modelių variantus, todėl paslaugos pavadinimas ir pagrindinio modelio pavadinimas ne visada sutampa.
 
-![Pamatinis modelis](../../../translated_images/lt/Multimodal.2c389c6439e0fc51.webp)
+![Pagrindinis modelis](../../../translated_images/lt/Multimodal.2c389c6439e0fc51.webp?WT.mc_id=academic-105485-koreyst)
 
-Vaizdo šaltinis: [2108.07258.pdf (arxiv.org)](https://arxiv.org/pdf/2108.07258.pdf?WT.mc_id=academic-105485-koreyst)
+Paveikslėlio šaltinis: [2108.07258.pdf (arxiv.org)](https://arxiv.org/pdf/2108.07258.pdf?WT.mc_id=academic-105485-koreyst)
 
-### Atviro svorio/atviro kodo prieš nuosavybinius modelius
+### Atviro svorio / atviro kodo prieš savininkinius modelius
 
-Kita LLM kategorizavimo schema yra atviro svorio, atviro kodo ar nuosavybiniai modeliai.
+Kitas būdas kategorizuoti LLM yra pagal tai, ar jie yra atviro svorio, atviro kodo ar savininkiniai.
 
-Atviro kodo ir atviro svorio modeliai leidžia peržiūrėti, parsisiųsti ar suasmeninti modelio artefaktus, tačiau jų licencijos skiriasi. Kai kurie yra visiškai atviro kodo, o kiti – atviro svorio modeliai su naudojimo apribojimais. Jie gali būti naudingi, kai verslui reikia daugiau kontrolės diegimo, duomenų lokalumo, kaštų ar pritaikymo srityje. Tačiau komandos vis tiek turi peržiūrėti licencijos sąlygas, aptarnavimo išlaidas, priežiūrą, saugumo atnaujinimus ir vertinimo kokybę prieš naudodamos juos gamyboje. Pavyzdžiai yra [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), kai kurie [Mistral modeliai](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst) ir daugelis modelių esančių [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst).
+Atviro kodo ir atviro svorio modeliai leidžia modelio artefaktus peržiūrėti, atsisiųsti ar pritaikyti, tačiau jų licencijos skiriasi. Kai kurie yra visiškai atviro kodo, kiti yra atviro svorio modeliai su naudojimo apribojimais. Jie naudingi, kai verslui reikia daugiau kontrolės diegimo, duomenų lokalumo, kainos ar pritaikymo srityse. Tačiau komandos vis tiek turi peržiūrėti licencijos sąlygas, aptarnavimo išlaidas, priežiūrą, saugumo atnaujinimus bei vertinimo kokybę prieš naudodamosi gamyboje. Pavyzdžiai – [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), kai kurie [Mistral modeliai](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst) ir daug modelių, talpinamų [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst).
 
-Nuosavybiniai modeliai priklauso ir yra talpinami paslaugos teikėjo. Šie modeliai dažnai yra optimizuoti valdomam gamybiniam naudojimui ir gali pasiūlyti tvirtą palaikymą, saugumo sistemas, įrankių integraciją ir mastelį. Tačiau klientai paprastai negali tikrinti ar keisti modelio svorių, ir jie privalo peržiūrėti teikėjo sąlygas dėl privatumo, saugojimo, atitikties ir tinkamo naudojimo. Pavyzdžiai yra [OpenAI modeliai](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst) ir [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst).
+Savininkiniai modeliai priklauso ir yra talpinami paslaugų tiekėjo. Šie modeliai dažnai optimizuoti valdomam gamybiniam naudojimui ir gali pasiūlyti stiprią pagalbą, saugumo sistemas, įrankių integraciją ir mastelį. Tačiau klientai paprastai negali tikrinti ar modifikuoti modelio svorių ir turi peržiūrėti paslaugų teikėjo sąlygas dėl privatumo, duomenų išlaikymo, atitikimo reikalavimams ir priimtino naudojimo. Pavyzdžiai apima [OpenAI modelius](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst) ir [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst).
 
-### Įterpimas prieš vaizdų generavimą prieš teksto ir kodo generavimą
+### Įdėinių prieš vaizdų generavimą prieš teksto ir kodo generavimą
 
-LLM taip pat galima skirstyti pagal generuojamą išvestį.
+LLM taip pat galima klasifikuoti pagal generuojamą išvestį.
 
-Įterpimai yra modelių rinkinys, kurie gali transformuoti tekstą į skaitmeninę formą, vadinamą įterpimu, kuris yra tekstinės įvesties skaitmeninė reprezentacija. Įterpimai palengvina mašinoms suprasti žodžių ar sakinių tarpusavio ryšius ir gali būti naudojami kaip įvestys kitų modelių, tokių kaip klasifikavimo ar klasterizacijos modeliai, kurių našumas geresnis su skaitmeniniais duomenimis. Įterpimo modeliai dažnai naudojami perdavimo mokyme, kai modelis sukuriamas pakaitinei užduočiai, kuriai yra gausu duomenų, o tada modelio svoriai (įterpimai) pernaudojami kitoms vėlesnėms užduotims. Šios kategorijos pavyzdys yra [OpenAI įterpimai](https://platform.openai.com/docs/models/embeddings?WT.mc_id=academic-105485-koreyst).
+Įdėjiniai yra modelių rinkinys, galintis paversti tekstą į skaitmeninę formą, vadinamą įdėtiniu, kuri yra skaitmeninė įvesto teksto reprezentacija. Įdėjiniai palengvina mašinoms suprasti žodžių ar sakinių tarpusavio ryšius ir gali būti naudojami kaip įėjimai kitiems modeliams, pavyzdžiui, klasifikavimo ar klasterizavimo modeliams, kurie geriau veikia su skaitmeniniais duomenimis. Įdėjiniai dažnai naudojami perdavimo mokyme, kai modelis kuriamas tarpinei užduočiai, kuriose yra daug duomenų, o modelio svoriai (įdėjiniai) vėliau pakartotinai naudojami kitoms užduotims. Šios kategorijos pavyzdys yra [OpenAI įdėjiniai](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
 
-![Įterpimas](../../../translated_images/lt/Embedding.c3708fe988ccf760.webp)
+![Įdėjinys](../../../translated_images/lt/Embedding.c3708fe988ccf760.webp?WT.mc_id=academic-105485-koreyst)
 
-Vaizdų generavimo modeliai yra modeliai, kurie generuoja vaizdus. Šie modeliai dažnai naudojami vaizdų redagavimui, sintezei ir vertimui. Vaizdų generavimo modeliai dažnai yra mokomi didelėse vaizdų duomenų bazėse, tokiose kaip [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), ir gali būti naudojami naujų vaizdų generavimui arba esamų vaizdų redagavimui naudojant inpaintingo, aukštos skiriamosios gebos ir spalvinimo metodus. Pavyzdžiai: [GPT vaizdų modeliai](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusion modeliai](https://github.com/Stability-AI/StableDiffusion?WT.mc_id=academic-105485-koreyst) ir Imagen modeliai.
+Vaizdų generavimo modeliai generuoja vaizdus. Šie modeliai dažnai naudojami vaizdų redagavimui, sintezei ir vertimui. Jie dažnai apmokyti dideliuose vaizdų duomenų rinkiniuose, tokiuose kaip [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), ir gali generuoti naujus vaizdus arba redaguoti esamus vaizdus naudojant įkrentinį piešimą, super-riskią ir spalvų pritaikymą. Pavyzdžiai yra [GPT vaizdų modeliai](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusion modeliai](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst) ir Imagen modeliai.
 
-![Vaizdų generavimas](../../../translated_images/lt/Image.349c080266a763fd.webp)
+![Vaizdų generavimas](../../../translated_images/lt/Image.349c080266a763fd.webp?WT.mc_id=academic-105485-koreyst)
 
-Teksto ir kodo generavimo modeliai yra modeliai, kurie generuoja tekstą arba kodą. Šie modeliai dažnai naudojami teksto santraukų kūrimui, vertimui ir klausimų atsakymui. Teksto generavimo modeliai dažnai mokomi didelėse tekstinėse duomenų bazėse, tokiose kaip [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst), ir gali būti naudojami naujo teksto generavimui arba klausimų atsakymui. Kodo generavimo modeliai, tokie kaip [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst), dažnai mokomi didelėse kodo duomenų bazėse, tokiose kaip GitHub, ir gali būti naudojami naujo kodo generavimui arba klaidų taisymui esamame kode.
+Teksto ir kodo generavimo modeliai generuoja tekstą arba kodą. Jie dažnai naudojami teksto santraukai, vertimui ir atsakymams į klausimus. Teksto generavimo modeliai dažnai mokomi dideliuose tekstiniuose duomenų rinkiniuose, tokiuose kaip [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst), ir gali generuoti naują tekstą arba atsakyti į klausimus. Kodo generavimo modeliai, tokie kaip [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst), dažnai mokomi dideliuose kodų duomenų rinkiniuose, pavyzdžiui, iš GitHub, ir gali generuoti naują kodą arba taisyti esamus klaidas.
 
-![Teksto ir kodo generavimas](../../../translated_images/lt/Text.a8c0cf139e5cc2a0.webp)
+![Teksto ir kodo generavimas](../../../translated_images/lt/Text.a8c0cf139e5cc2a0.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Encoder-Decoder prieš tik Decoder
 
-Kalbėdami apie skirtingų tipų LLM architektūras, naudokime analogiją.
+Kalbant apie skirtingų LLM architektūrų tipus, naudokime analogiją.
 
-Įsivaizduokite, kad jūsų vadovas jums davė užduotį parašyti viktoriną studentams. Turite du kolegas; vienas prižiūri turinio kūrimą, kitas – peržiūrą.
+Įsivaizduokite, kad jūsų vadovas pavedė jums sukurti testą studentams. Turite du kolegas: vienas kuria turinį, kitas jį peržiūri.
 
-Turinio kūrėjas yra kaip tik Decoder modelis: jis gali pažvelgti į temą, matyti, ką jau parašėte, ir tada tęsti turinio generavimą pagal tą kontekstą. Jie labai gerai rašo įtraukiantį ir informatyvų turinį, tačiau ne visada yra geriausias pasirinkimas užduotims, kurios tik klasifikuoja, paima ar koduoja informaciją. Decoder modelių šeimos pavyzdžiai yra GPT ir Llama modeliai.
+Turinį kuriantis kolega yra kaip tik decoder modelis: jis gali pažiūrėti į temą, matyti, ką jau parašėte, ir toliau generuoti turinį remdamasis kontekstu. Jie labai geri rašantys patrauklų ir informatyvų turinį, bet ne visada yra geriausias pasirinkimas, kai užduotis yra tik klasifikuoti, rasti ar koduoti informaciją. Decoder modelių šeima apima GPT ir Llama modelius.
 
-Peržiūrėjas yra kaip tik Encoder modelis: jis žiūri į parašytą kursą ir atsakymus, pastebėdamas ryšį tarp jų ir suprasdamas kontekstą, bet nėra geras turinio generavimui. Encoder modelių pavyzdys būtų BERT.
+Peržiūrintis kolega yra kaip encoder modelis, jis žiūri į parašytą kursą ir atsakymus, pastebi santykius ir supranta kontekstą, bet nėra geras generuoti turinį. Encoder modelio pavyzdys būtų BERT.
 
-Įsivaizduokite, kad turime asmenį, kuris galėtų kurti ir tikrinti viktoriną – tai yra Encoder-Decoder modelis. Kai kurie pavyzdžiai yra BART ir T5.
+Įsivaizduokite, kad turime asmenį, kuris gali kurti ir peržiūrėti testą – tai yra Encoder-Decoder modelis. Pavyzdžiai būtų BART ir T5.
 
-### Paslauga prieš modelį
+### Paslauga prieš Modelį
 
-Dabar pakalbėkime apie skirtumą tarp paslaugos ir modelio. Paslauga yra produktas, kurį teikia debesų paslaugų teikėjas, dažnai tai yra modelių, duomenų ir kitų komponentų derinys. Modelis yra pagrindinis paslaugos komponentas, dažnai tai yra pamatinis modelis, pavyzdžiui, LLM.
+Dabar pakalbėkime apie skirtumą tarp paslaugos ir modelio. Paslauga yra produktas, siūlomas debesų paslaugų teikėjo, dažnai sudarytas iš modelių, duomenų ir kitų komponentų. Modelis yra paslaugos pagrindas, dažniausiai pagrindinis modelis, pavyzdžiui, LLM.
 
-Paslaugos dažnai yra optimizuotos gamybiniam naudojimui ir dažnai lengviau naudojamos nei modeliai, per grafinę vartotojo sąsają. Tačiau paslaugos ne visada yra nemokamos ir gali reikėti prenumeratos arba mokėjimo už naudojimąsi, mainais už paslaugos savininko įrangos ir išteklių naudojimą, optimizuojant išlaidas ir lengvą mastelio keitimą. Paslaugos pavyzdys yra [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst), kuri siūlo mokėjimą pagal naudojimą, t.y., vartotojai moka proporcingai naudotos paslaugos apimčiai. Azure OpenAI Service taip pat siūlo įmonių lygio saugumą ir atsakingo AI lauko rėmus virš modelių galimybių.
+Paslaugos dažnai optimizuotos gamybiniam naudojimui ir yra lengviau naudojamos nei modeliai, per grafinę vartotojo sąsają. Tačiau paslaugos ne visada yra nemokamos ir gali reikalauti prenumeratos arba mokėjimo mainais už paslaugos savininko įrangos ir išteklių naudojimą, išlaidų optimizavimą ir lengvą mastelį. Paslaugos pavyzdys yra [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst), kuri siūlo mokėjimą pagal naudojimą, t. y. vartotojai mokami proporcingai naudoto paslaugos kiekiui. Azure OpenAI Service taip pat suteikia įmonių klasės saugumą ir atsakingos DI sistemą, kurios viršuje yra modelių galimybės.
 
-Modeliai yra neuroninių tinklų artefaktai: parametrai, svoriai, architektūra, žodžių tvarkytojas ir palaikanti konfigūracija. Modelio paleidimas vietoje arba privačioje aplinkoje reikalauja tinkamos techninės įrangos, aptarnavimo infrastruktūros, stebėjimo ir arba suderinamos atviro kodo/atviro svorio licencijos, arba komercinės licencijos. Atviro svorio modelius, tokius kaip Llama 4 ar Mistral modelius, galima talpinti patiems, tačiau vis tiek reikia skaičiavimo galios ir operacinės patirties.
+Modeliai yra neuroninių tinklų artefaktai: parametrai, svoriai, architektūra, tokenizatorius ir palaikanti konfigūracija. Modelio paleidimas vietoje arba privačioje aplinkoje reikalauja tinkamos aparatūros, aptarnavimo infrastruktūros, stebėjimo bei suderinamos atviro kodo/atviro svorio licencijos arba komercinės licencijos. Atviro svorio modelius, tokius kaip Llama 4 arba Mistral modelius, galima diegti savarankiškai, bet vis tiek reikia skaičiavimo galios ir veiklos ekspertizės.
 
-## Kaip testuoti ir iteruoti su skirtingais modeliais siekiant suprasti našumą Azure
+## Kaip testuoti ir iteruoti su skirtingais modeliais, kad suprasti našumą Azure
 
+Kai mūsų komanda ištirs dabartinį LLM kraštovaizdį ir išrinks kelis gerus kandidatus savo scenarijams, kitas žingsnis yra juos išbandyti savo duomenyse ir darbo krūvyje. Tai iteracinis procesas, atliekamas eksperimento ir matavimo būdu.
+Dauguma modelių, kuriuos minėjome ankstesniuose paragrafuose (OpenAI modeliai, atviro svorio modeliai, tokie kaip Llama 4 ir Mistral, ir Hugging Face modeliai) yra prieinami [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).
 
-Kai mūsų komanda ištyrė esamą LLM (didelių kalbinių modelių) kraštovaizdį ir identifikavo gerus kandidatus jų scenarijams, kitas žingsnis yra juos išbandyti su savo duomenimis ir darbuotojų apkrova. Tai iteracinis procesas, atliekamas eksperimentų ir matavimų būdu.
-Dauguma ankstesniuose skyriuose minėtų modelių (OpenAI modeliai, atviro svorio modeliai, tokie kaip Llama 4 ir Mistral, bei Hugging Face modeliai) yra prieinami [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).
+[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), anksčiau žinomas kaip Azure AI Studio/Azure AI Foundry, yra bendra Azure platforma DI programų ir agentų kūrimui. Ji padeda kūrėjams valdyti gyvenimo ciklą nuo eksperimentavimo ir vertinimo iki diegimo, stebėjimo ir valdymo. Microsoft Foundry modelių katalogas leidžia naudotojui:
 
-[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), anksčiau žinomas kaip Azure AI Studio/Azure AI Foundry, yra integruota Azure platforma AI programoms ir agentams kurti. Ji padeda kūrėjams valdyti gyvavimo ciklą nuo eksperimentavimo ir vertinimo iki diegimo, stebėjimo ir valdymo. Modelių katalogas Microsoft Foundry leidžia vartotojui:
+- Rasti dominančius pagrindinius modelius kataloge, įskaitant Azure siūlomus ir partnerių bei bendruomenės modelius. Galite filtruoti pagal užduotį, tiekėją, licenciją, diegimo parinktį ar pavadinimą.
 
-- Rasti dominantį pagrindinį modelį kataloge, įskaitant modelius, kuriuos parduoda Azure, bei partnerių ir bendruomenės tiekėjų modelius. Vartotojai gali filtruoti pagal užduotį, tiekėją, licenciją, diegimo parinktį ar pavadinimą.
+![Modelių katalogas](../../../translated_images/lt/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model catalog](../../../translated_images/lt/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp)
+- Peržiūrėti modelio kortelę, įskaitant išsamią paskirtys aprašymą ir mokymosi duomenis, kodo pavyzdžius ir vertinimo rezultatus vidinėje vertinimo bibliotekoje.
 
-- Peržvelgti modelio kortelę, įskaitant išsamų aprašymą apie numatomą naudojimą ir mokymo duomenis, kodo pavyzdžius ir vertinimo rezultatus vidinėje vertinimo bibliotekoje.
+![Modelio kortelė](../../../translated_images/lt/ModelCard.598051692c6e400d.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model card](../../../translated_images/lt/ModelCard.598051692c6e400d.webp)
+- Palyginti etaloninius rezultatus tarp modelių ir pramonėje prieinamų duomenų rinkinių, kad įvertintumėte, kuris geriausiai atitinka verslo scenarijų, per [Model Benchmarks](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst) skiltį.
 
-- Palyginti standartinius rodiklius tarp modelių ir pramonėje prieinamų duomenų rinkinių, kad įvertintumėte, kuris atitinka verslo scenarijų per [Model Benchmarks](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst) skiltį.
+![Modelių etalonai](../../../translated_images/lt/ModelBenchmarks.254cb20fbd06c03a.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model benchmarks](../../../translated_images/lt/ModelBenchmarks.254cb20fbd06c03a.webp)
+- Pritaikyti palaikomus modelius pagal savo mokymo duomenis, kad pagerintumėte modelio našumą specifinėje darbo apkrovoje, pasinaudodami Microsoft Foundry eksperimentavimo ir sekimo galimybėmis.
 
-- Tobulinti palaikomus modelius su individualiais mokymo duomenimis, siekiant pagerinti modelio našumą specifinėje darbo apkrovoje, pasinaudojant Microsoft Foundry eksperimentavimo ir sekimo galimybėmis.
+![Modelio pritaikymas](../../../translated_images/lt/FineTuning.aac48f07142e36fd.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model fine-tuning](../../../translated_images/lt/FineTuning.aac48f07142e36fd.webp)
+- Diegti originalų iš anksto apmokytą modelį arba pritaikytą versiją į nuotolinį realaus laiko prognozavimo tašką, naudojant valdomą skaičiavimą arba serverless diegimo parinktis, kad programos galėtų jį naudoti.
 
-- Diegti originalų išankstinį mokytą modelį arba patobulintą versiją į nuotolinį realaus laiko spėjimo tašką, naudojant valdomas skaičiavimo ar serverless diegimo parinktis, kad programos galėtų jį naudoti.
-
-![Model deployment](../../../translated_images/lt/ModelDeploy.890da48cbd0bccdb.webp)
+![Modelio diegimas](../../../translated_images/lt/ModelDeploy.890da48cbd0bccdb.webp?WT.mc_id=academic-105485-koreyst)
 
 > [!NOTE]
-> Ne visi katalogo modeliai šiuo metu yra prieinami fine-tuning (detaliai derinant) ir/arba pay-as-you-go (mokėti už naudojimą) diegimui. Patikrinkite modelio kortelę dėl išsamesnės informacijos apie modelio galimybes ir apribojimus.
+> Ne visi kataloge esantys modeliai šiuo metu yra prieinami fine-tuninimui ir/ar mokėjimui už naudojimą. Išsamiau apie modelio galimybes ir apribojimus žr. modelio kortelėje.
 
-## LLM rezultatų tobulinimas
+## LLM rezultatų gerinimas
 
-Mūsų startuolio komanda išbandė įvairius LLM tipus ir debesų platformą (Microsoft Foundry), kuri leidžia palyginti skirtingus modelius, įvertinti juos pagal testinius duomenis, pagerinti našumą ir diegti spėjimo taškuose.
+Mūsų startuolio komanda išbandė įvairius LLM tipus ir debesų platformą (Microsoft Foundry), kuri leidžia mums palyginti skirtingus modelius, įvertinti juos testiniuose duomenyse, pagerinti našumą ir paskirstyti juos sprendimų taškuose.
 
-Tačiau kada reikėtų apsvarstyti modelio fine-tuning (detalų pritaikymą), o ne naudoti iš anksto apmokytą modelį? Ar yra kitų būdų pagerinti modelio našumą tam tikrose darbo aplinkose?
+Bet kada verta svarstyti modelio fine-tuninimą vietoje naudoti jau iš anksto apmokytą modelį? Ar yra kitų būdų patobulinti modelio našumą specifinėse užduotyse?
 
-Yra keli būdai, kaip verslas gali pasiekti reikalingus LLM rezultatus. Diegiant LLM produkcijoje, galite rinktis skirtingų tipų modelius su skirtingu apmokymo laipsniu, turinčius skirtingą sudėtingumo, kainos ir kokybės lygį. Štai keletas skirtingų požiūrių:
+Verslas gali naudoti keletą skirtingų metodų, kad gautų reikiamus rezultatus iš LLM. Diegiant LLM gamyboje galima pasirinkti skirtingus modelius su skirtingu apmokymo laipsniu, skirtingu sudėtingumo, sąnaudų ir kokybės lygiu. Štai keletas skirtingų požiūrių:
 
-- **Konteksto pagrindu sukurti užklausą (Prompt engineering with context)**. Idėja yra suteikti pakankamai konteksto užklausoje, kad gautumėte reikiamus atsakymus.
+- **Prašymo inžinerija su kontekstu**. Idėja – pateikti pakankamai konteksto prašyme, kad gautumėte reikiamus atsakymus.
 
-- **Retrieval Augmented Generation, RAG**. Jūsų duomenys gali būti duomenų bazėje arba žiniatinklio taške, pavyzdžiui, o norint užtikrinti, kad šie duomenys arba jų dalis būtų įtraukti užklausos metu, galite paimti aktualius duomenis ir įtraukti juos į vartotojo užklausą.
+- **Ištraukomasi paremta generacija (RAG)**. Jūsų duomenys gali būti duomenų bazėje ar žiniatinklio taške, pvz., kad užtikrintumėte, kad šie duomenys ar jų dalis yra įtraukti prašymo metu, galite paimti atitinkamus duomenis ir įtraukti juos į naudotojo prašymą.
 
-- **Fine-tuned modelis (detaliai pritaikytas modelis)**. Čia jūs tęstinate modelio mokymą savo duomenimis, dėl ko modelis tampa tikslesnis ir jautresnis jūsų poreikiams, tačiau tai gali būti brangu.
+- **Fine-tunintas modelis**. Čia modelis yra toliau apmokytas jūsų duomenimis, todėl jis tampa tikslesnis ir jautresnis jūsų poreikiams, bet gali būti brangus.
 
-![LLMs deployment](../../../translated_images/lt/Deploy.18b2d27412ec8c02.webp)
+![LLM diegimas](../../../translated_images/lt/Deploy.18b2d27412ec8c02.webp?WT.mc_id=academic-105485-koreyst)
 
-Paveikslėlio šaltinis: [Four Ways that Enterprises Deploy LLMs | Fiddler AI Blog](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
+Nuotraukos šaltinis: [Four Ways that Enterprises Deploy LLMs | Fiddler AI Blog](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
 
-### Konteksto pagrindu kuriama užklausa
+### Prašymo inžinerija su kontekstu
 
-Iš anksto apmokyti LLM labai gerai atlieka bendrines natūralios kalbos užduotis, net jei jiems pateikiama trumpa užklausa, pavyzdžiui, sakinys užbaigti ar klausimas – vadinamasis „zero-shot“ mokymasis.
+Iš anksto apmokyti LLM puikiai veikia bendrose natūralios kalbos užduotyse, net ir naudojant trumpą prašymą, pavyzdžiui, pabaigti sakinį ar užduoti klausimą – taip vadinamą „zero-shot“ mokymą.
 
-Tačiau kuo vartotojas gali labiau suformuluoti savo užklausą, pateikdamas išsamią užklausą ir pavyzdžius – Kontekstą – tuo tikslesnis ir arčiau vartotojo lūkesčių bus atsakymas. Tokiu atveju kalbame apie „one-shot“ mokymą, jei užklausoje yra tik vienas pavyzdys, ir „few-shot“ mokymą, jei yra keli pavyzdžiai.
-Konteksto pagrindu kuriama užklausa yra ekonomiškiausias būdas pradėti.
+Tačiau kuo daugiau naudotojas gali sukonkretinti savo užklausą, pateikdamas detalų prašymą ir pavyzdžius – Kontekstą – tuo tikslesnis ir arčiau naudotojo lūkesčių bus atsakymas. Tokiu atveju kalbame apie „one-shot“ mokymą, jei prašymas turi tik vieną pavyzdį, arba „few-shot“ mokymą, jei pavyzdžių yra keli.
+Prašymo inžinerija su kontekstu yra ekonomiškiausias būdas pradėti.
 
-### Retrieval Augmented Generation (RAG)
+### Ištraukomasi paremta generacija (RAG)
 
-LLM turi ribotumą, nes jie gali naudoti tik mokymų metu panaudotus duomenis atsakymui sugeneruoti. Tai reiškia, kad jie nieko nežino apie faktus, įvykusius po mokymo proceso, ir neturi prieigos prie ne viešos informacijos (pvz., įmonės duomenų).
-Tai galima išspręsti naudojant RAG, techniką, kuri papildo užklausą išoriniais duomenimis dokumentų gabalų pavidalu, atsižvelgiant į užklausos ilgio ribas. Tai remiama vektorinės duomenų bazės įrankiais (pvz., [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)), kurie gauna naudingus gabalus iš įvairių iš anksto apibrėžtų duomenų šaltinių ir prideda juos prie užklausos konteksto.
+LLM turi ribotumą – jie gali naudoti tik tuos duomenis, kurie buvo naudojami mokymui, generuodami atsakymus. Tai reiškia, kad jie nežino apie faktus, įvykusius po jų mokymo proceso, ir negali pasiekti ne viešos informacijos (pvz., įmonės duomenų).
+Tai galima išspręsti naudojant RAG – techniką, kuri papildomai įtraukia išorinius duomenis kaip dokumentų fragmentus, atsižvelgiant į prašymo ilgio ribas. Šią funkciją palaiko Vektorinės duomenų bazės įrankiai (pvz., [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)), kurie surenka naudingus fragmentus iš įvairių iš anksto nustatytų duomenų šaltinių ir prideda juos prie prašymo konteksto.
 
-Ši technika ypač naudinga, kai verslas neturi pakankamai duomenų, laiko ar išteklių detaliai fine-tuning LLM, bet vis tiek nori pagerinti našumą specifinėje darbo apkrovoje ir sumažinti išgalvotų, pasenusių ar nepalaikomų atsakymų riziką.
+Ši technika yra labai naudinga, kai verslas neturi pakankamai duomenų, laiko ar išteklių fine-tuninti LLM, bet vis tiek nori pagerinti našumą konkrečiam uždaviniui ir sumažinti hallucinuotų, pasenusių ar nepagrįstų atsakymų riziką.
 
-### Fine-tuned modelis
+### Fine-tunintas modelis
 
-Fine-tuning yra procesas, kuris pasinaudoja perdavimo mokymusi, kad „pritaikytų“ modelį žemesnio lygio užduočiai ar konkrečios problemos sprendimui. Skirtingai nuo few-shot mokymosi ir RAG, tai sukuria naują modelį su atnaujintais svoriais ir posvoriais. Reikia rinkinio mokymo pavyzdžių, sudarytų iš vieno įėjimo (užklausos) ir atitinkamo jo išėjimo (užbaigimo).
-Tai būtų pageidaujamas požiūris, jei:
+Fine-tuninimas yra procesas, kuris pasinaudoja perkeliamuoju mokymu adaptuoti modelį specifinei užduočiai arba problemai spręsti. Skirtingai nuo few-shot mokymo ir RAG, tai sukuria naują modelį su atnaujintais svoriais ir posvoriais. Tam reikalingas rinkinys mokymo pavyzdžių, sudarytas iš vieno įvesties elemento (prašo) ir jam priskirto išėjimo (užbaigimo).
+Tai būtų pageidaujamas būdas, jei:
 
-- **Naudojami mažesni specifiniai užduočiai skirti modeliai**. Verslas norėtų detalizuoti mažesnį modelį siaurai užduočiai, o ne pakartotinai kviesti didesnį pagrindinį modelį, tai būtų ekonomiškesnis ir greitesnis sprendimas.
+- **Naudojate mažesnius, užduočiai skirtus modelius**. Verslas norėtų fine-tuninti mažesnį modelį siaurai užduočiai vietoje nuolat naudoti didesnį modelį, gaunant ekonomiškesnį ir greitesnį sprendimą.
 
-- **Svarstoma delsimo reikšmė**. Delsimas svarbus konkrečiu atveju, todėl negalima naudoti labai ilgų užklausų ar pavyzdžių kiekis, iš kurio modelis turėtų mokytis, nesutampa su užklausos ilgio limita.
+- **Svarstote vėlavimo laiką**. Vėlavimas yra svarbus konkrečiam panaudojimui, todėl negalima naudoti labai ilgų prašymų arba pavyzdžių kiekis, kurį modelis turėtų išmokti, neatitinka prašymo ilgio ribos.
 
-- **Pritaikant stabilų elgesį**. Verslas turi daug aukštos kokybės pavyzdžių ir nori, kad modelis nuosekliai laikytųsi užduoties šablono, išėjimo formato, tono ar konkretaus domeno stiliaus. Jei pagrindinė problema yra šviežios žinios ar privataus pobūdžio informacija, kuri dažnai keičiasi, naudokite RAG vietoj vien fine-tuningo.
+- **Adaptuojate nuoseklų elgesį**. Verslas turi daug aukštos kokybės pavyzdžių ir nori, kad modelis nuosekliai sektų užduoties modelį, išvesties formatą, toną ar domenui būdingą stilių. Jei pagrindinė problema yra švieži faktai arba dažnai kintanti privataus pobūdžio informacija, vietoje vien tik fine-tuningo naudokite RAG.
 
-### Išmokytas modelis
+### Apmokytas modelis
 
-Mokyti LLM nuo nulio neabejotinai yra pats sudėtingiausias ir sudėtingiausias būdas, reikalaujantis milžiniškų duomenų kiekių, kvalifikuotų resursų ir tinkamos kompiuterinės galios. Ši galimybė turėtų būti svarstoma tik tais atvejais, kai verslas turi specifinį domeno naudojimą ir didelį domeno centrinių duomenų kiekį.
+LLM apmokymas nuo nulio yra be abejo pats sudėtingiausias ir sudėtingiausias būdas, reikalaujantis milžiniškų duomenų kiekių, kvalifikuotų išteklių ir tinkamos skaičiavimo galios. Ši parinktis turėtų būti svarstoma tik tada, kai verslas turi domenui būdingą panaudojimo atvejį ir didelį domeno duomenų kiekį.
 
-## Žinių patikrinimas
+## Žinių patikra
 
 Koks galėtų būti geras būdas pagerinti LLM užbaigimo rezultatus?
 
-1. Konteksto pagrindu kuriama užklausa
+1. Prašymo inžinerija su kontekstu
 1. RAG
-1. Detaliai pritaikytas modelis
+1. Fine-tunintas modelis
 
-A: Visi trys gali padėti. Pradėkite nuo konteksto pagrindu kuriamos užklausos greitiems patobulinimams ir naudokite RAG, kai modeliui reikalingi dabartiniai faktai ar privatūs verslo duomenys. Pasirinkite fine-tuning, kai turite pakankamai aukštos kokybės pavyzdžių ir reikia, kad modelis nuosekliai laikytųsi užduoties, formato, tono ar domeno šablono.
+A: Visi trys gali padėti. Pradėkite nuo prašymo inžinerijos ir konteksto greitiems patobulinimams, o RAG naudokite, kai modeliui reikalingi dabartiniai faktai ar privatūs verslo duomenys. Pasirinkite fine-tuning, kai turite pakankamai aukštos kokybės pavyzdžių ir reikia, kad modelis nuosekliai sektų užduotį, formatą, toną ar domeno modelį.
 
 ## 🚀 Iššūkis
 
-Perskaitykite daugiau, kaip galite [naudoti RAG](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst) savo verslui.
+Sužinokite daugiau, kaip galite [naudoti RAG](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst) savo verslui.
 
-## Puikiai padirbėta, tęskite mokymąsi
+## Puikus darbas, tęsiate mokymąsi
 
-Baigę šią pamoką, peržiūrėkite mūsų [Generative AI mokymosi kolekciją](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), kad toliau tobulintumėte savo žinias apie generatyviąją dirbtinį intelektą!
+Baigę šią pamoką, peržiūrėkite mūsų [Generatyvios AI mokymosi rinkinį](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), kad toliau gerintumėte savo žinias apie Generatyvų AI!
 
-Pereikite prie Pamokos 3, kur žiūrėsime, kaip [atsakingai kurti su Generative AI](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)!
+Pereikite į 3 pamoką, kur aptarsime, kaip [atsakingai kurti su Generatyvios AI](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

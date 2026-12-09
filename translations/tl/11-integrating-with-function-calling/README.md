@@ -1,57 +1,57 @@
 # Pagsasama sa pagtawag ng function
 
-[![Integrating with function calling](../../../translated_images/tl/11-lesson-banner.d78860d3e1f041e2.webp)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
+[![Pagsasama sa pagtawag ng function](../../../translated_images/tl/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-Marami ka nang natutunan sa mga naunang aralin. Gayunpaman, maaari pa natin itong pagbutihin. Ang ilan sa mga bagay na maaari nating tugunan ay kung paano tayo makakakuha ng mas pare-parehong format ng tugon upang mas madali itong gamitin sa susunod na proseso. Gayundin, maaaring nais nating magdagdag ng datos mula sa ibang mga pinagmulan upang higit pang pagyamanin ang ating aplikasyon.
+Marami ka nang natutuhan sa mga nakaraang aralin. Gayunpaman, maaari pa nating pagbutihin ito. May ilang bagay tayong maaaring tugunan, gaya ng kung paano makakakuha ng mas pare-parehong format ng tugon para mas madaling magamit ang tugon sa mga susunod na hakbang. Maaari rin tayong magdagdag ng data mula sa iba pang mga source para higit pang mapahusay ang ating application.
 
-Ang mga nabanggit na problema ang nais tugunan ng kabanatang ito.
+Ang mga problemang nabanggit sa itaas ang siyang tutugunan ng kabanatang ito.
 
 ## Panimula
 
 Tatalakayin sa araling ito ang:
 
-- Ipaliwanag kung ano ang function calling at ang mga gamit nito.
-- Paggawa ng function call gamit ang Azure OpenAI.
-- Paano isasama ang function call sa isang aplikasyon.
+- Ipaliwanag kung ano ang pagtawag ng function at ang mga gamit nito.
+- Gumawa ng function call gamit ang Azure OpenAI.
+- Paano isasama ang function call sa isang application.
 
 ## Mga Layunin sa Pagkatuto
 
-Sa pagtatapos ng araling ito, kaya mong:
+Sa pagtatapos ng araling ito, magagawa mong:
 
-- Ipaliwanag ang layunin sa paggamit ng function calling.
-- I-set up ang Function Call gamit ang Azure OpenAI Service.
-- Magdisenyo ng epektibong function calls para sa gamit ng iyong aplikasyon.
+- Ipaliwanag ang layunin ng paggamit ng pagtawag ng function.
+- I-setup ang Function Call gamit ang Azure OpenAI Service.
+- Magdisenyo ng mga epektibong function call para sa gamit ng iyong application.
 
-## Senaryo: Pagpapabuti ng aming chatbot gamit ang mga function
+## Sitwasyon: Pagpapahusay sa ating chatbot gamit ang mga function
 
-Para sa araling ito, nais nating bumuo ng tampok para sa aming edukasyong startup na nagbibigay-daan sa mga user na gamitin ang chatbot upang maghanap ng mga kurso sa teknikal. Rerekomenda namin ang mga kurso na angkop sa kanilang antas ng kakayahan, kasalukuyang posisyon, at teknolohiyang interesado sila.
+Para sa araling ito, gusto nating bumuo ng feature para sa ating startup sa edukasyon na nagbibigay-daan sa mga user na gumamit ng chatbot para maghanap ng mga kursong teknikal. Magrerekomenda tayo ng mga kursong babagay sa antas ng kasanayan, kasalukuyang posisyon, at teknolohiyang kinaiinteresan nila.
 
-Para makumpleto ang senaryong ito, gagamit tayo ng kombinasyon ng:
+Para makumpleto ang sitwasyong ito, gagamit tayo ng kombinasyon ng:
 
-- `Azure OpenAI` upang lumikha ng chat experience para sa user.
-- `Microsoft Learn Catalog API` upang tulungan ang mga user na maghanap ng mga kurso base sa kahilingan ng user.
-- `Function Calling` upang kunin ang query ng user at ipadala ito sa isang function upang gawin ang kahilingan sa API.
+- `Azure OpenAI` para gumawa ng karanasan sa chat para sa user.
+- `Microsoft Learn Catalog API` para tulungan ang mga user na maghanap ng mga kurso batay sa kahilingan ng user.
+- `Function Calling` para kunin ang query ng user at ipadala ito sa isang function para gawin ang kahilingan sa API.
 
-Para makapagsimula, tingnan muna natin kung bakit natin gusto gamitin ang function calling:
+Para makapagsimula, tingnan natin kung bakit natin gugustuhing gumamit ng pagtawag ng function:
 
-## Bakit Function Calling
+## Bakit gagamit ng Pagtawag ng Function
 
-Bago ang function calling, ang mga tugon mula sa LLM ay hindi nakaayos at hindi pare-pareho. Kinakailangan ng mga developer na magsulat ng komplikadong validation code upang matiyak na kaya nilang hawakan ang bawat iba't ibang anyo ng tugon. Hindi makakuha ang mga user ng mga sagot tulad ng "Ano ang kasalukuyang panahon sa Stockholm?". Ito ay dahil limitado ang mga modelo sa oras kung kailan sinanay ang datos.
+Bago nagkaroon ng pagtawag ng function, walang istruktura at hindi pare-pareho ang mga tugon mula sa isang LLM. Kinailangang magsulat ang mga developer ng masalimuot na code sa validation para matiyak na kaya nilang pangasiwaan ang bawat pagkakaiba-iba ng tugon. Hindi makakuha ng mga sagot ang mga user sa mga tanong na gaya ng "Ano ang kasalukuyang lagay ng panahon sa Stockholm?". Ito ay dahil limitado ang mga modelo sa panahong sinanay ang data.
 
-Ang Function Calling ay isang tampok ng Azure OpenAI Service upang malampasan ang mga sumusunod na limitasyon:
+Isang feature ng Azure OpenAI Service ang Function Calling na tumutugon sa mga sumusunod na limitasyon:
 
-- **Pare-parehong format ng tugon**. Kung kaya nating kontrolin nang mas mabuti ang format ng tugon, mas madali nating maisasama ito sa ibang sistema.
-- **Panlabas na datos**. Kakayahang gumamit ng datos mula sa ibang pinagmulan ng aplikasyon sa konteksto ng chat.
+- **Pare-parehong format ng tugon**. Kung mas makokontrol natin ang format ng tugon, mas madali nating maisasama ang tugon sa mga susunod na hakbang sa iba pang system.
+- **Panlabas na data**. Kakayahang gumamit ng data mula sa iba pang source ng isang application sa konteksto ng chat.
 
-## Pagpapakita ng problema sa pamamagitan ng senaryo
+## Paglalarawan sa problema sa pamamagitan ng isang sitwasyon
 
-> Inirerekomenda namin na gamitin mo ang [kasamang notebook](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) kung gusto mong isagawa ang senaryong nasa ibaba. Maaari ka ring magbasa lang habang sinusubukan naming ipakita ang isang problema kung saan makakatulong ang mga function upang lutasin ito.
+> Inirerekomenda naming gamitin mo ang [kasamang notebook](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) kung gusto mong patakbuhin ang sitwasyon sa ibaba. Maaari mo ring basahin na lang ito habang inilalarawan namin ang isang problemang makatutulong lutasin ng mga function.
 
-Tingnan natin ang halimbawa na nagpapakita ng problema sa format ng tugon:
+Tingnan natin ang halimbawang naglalarawan sa problema sa format ng tugon:
 
-Sabihin nating nais nating gumawa ng isang database ng datos ng estudyante upang makapagmungkahi tayo ng tamang kurso sa kanila. Sa ibaba, may dalawang paglalarawan ng mga estudyante na halos magkapareho ang mga datos na nilalaman.
+Ipagpalagay na gusto nating gumawa ng database ng data ng mag-aaral para makapagmungkahi tayo sa kanila ng angkop na kurso. Nasa ibaba ang dalawang paglalarawan ng mga mag-aaral na halos magkapareho ang nilalaman ng data.
 
-1. Gumawa ng koneksyon sa aming Azure OpenAI resource:
+1. Gumawa ng koneksyon sa ating Azure OpenAI resource:
 
    ```python
    import os
@@ -60,8 +60,8 @@ Sabihin nating nais nating gumawa ng isang database ng datos ng estudyante upang
    from dotenv import load_dotenv
    load_dotenv()
 
-   # Ang Responses API ay pinagsisilbihan mula sa Azure OpenAI (Microsoft Foundry) v1
-   # endpoint, kaya tinuturo namin ang OpenAI client sa <your-endpoint>/openai/v1/.
+   # The Responses API is served from the Azure OpenAI (Microsoft Foundry) v1
+   # endpoint, so we point the OpenAI client at <your-endpoint>/openai/v1/.
    endpoint = os.environ['AZURE_OPENAI_ENDPOINT']
    client = OpenAI(
    api_key=os.environ['AZURE_OPENAI_API_KEY'],
@@ -71,9 +71,9 @@ Sabihin nating nais nating gumawa ng isang database ng datos ng estudyante upang
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   Nasa ibaba ang ilang Python code para i-configure ang aming koneksyon sa Azure OpenAI. Dahil ginagamit namin ang v1 endpoint, kailangan lamang namin itakda ang `api_key` at `base_url` (hindi na kailangan ang `api_version`).
+   Nasa ibaba ang ilang Python code para i-configure ang ating koneksyon sa Azure OpenAI. Dahil ginagamit natin ang v1 endpoint, kailangan lang nating itakda ang `api_key` at `base_url` (hindi kailangan ang `api_version`).
 
-1. Gumawa ng dalawang paglalarawan ng estudyante gamit ang mga variable na `student_1_description` at `student_2_description`.
+1. Gumawa ng dalawang paglalarawan ng mag-aaral gamit ang mga variable na `student_1_description` at `student_2_description`.
 
    ```python
    student_1_description="Emily Johnson is a sophomore majoring in computer science at Duke University. She has a 3.7 GPA. Emily is an active member of the university's Chess Club and Debate Team. She hopes to pursue a career in software engineering after graduating."
@@ -81,9 +81,9 @@ Sabihin nating nais nating gumawa ng isang database ng datos ng estudyante upang
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   Nais nating ipadala ang mga paglalarawan ng estudyante sa itaas sa isang LLM upang i-parse ang datos. Maaari itong magamit sa aming aplikasyon at ipadala sa isang API o iimbak sa database.
+   Gusto nating ipadala sa isang LLM ang mga paglalarawan ng mag-aaral sa itaas para ma-parse ang data. Magagamit ang data na ito sa ating application sa susunod at maipapadala sa isang API o maiimbak sa isang database.
 
-1. Gumawa tayo ng dalawang magkaparehong prompt kung saan ituturo natin sa LLM kung anong impormasyon ang gusto nating makuha:
+1. Gumawa tayo ng dalawang magkaparehong prompt kung saan itinuturo natin sa LLM kung anong impormasyon ang gusto nating makuha:
 
    ```python
    prompt1 = f'''
@@ -113,12 +113,12 @@ Sabihin nating nais nating gumawa ng isang database ng datos ng estudyante upang
    '''
    ```
 
-   Inaatasan ng mga prompt sa itaas ang LLM na kunin ang impormasyon at ibalik ang tugon sa format na JSON.
+   Inuutusan ng mga prompt sa itaas ang LLM na kumuha ng impormasyon at ibalik ang tugon sa JSON format.
 
-1. Pagkatapos i-setup ang mga prompt at ang koneksyon sa Azure OpenAI, ipapadala natin ang mga prompt sa LLM gamit ang `client.responses.create`. Iniimbak natin ang prompt sa `input` variable at ina-assign ang role bilang `user`. Ginagawa ito upang gayahin ang mensahe mula sa user na isinulat sa chatbot.
+1. Pagkatapos i-setup ang mga prompt at ang koneksyon sa Azure OpenAI, ipapadala na natin ang mga prompt sa LLM gamit ang `client.responses.create`. Iniimbak natin ang prompt sa variable na `input` at itinatalaga ang role na `user`. Ginagawa natin ito para gayahin ang mensaheng isinusulat ng isang user sa chatbot.
 
    ```python
-   # tugon mula sa unang prompt
+   # response from prompt one
    openai_response1 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt1}],
@@ -126,7 +126,7 @@ Sabihin nating nais nating gumawa ng isang database ng datos ng estudyante upang
    )
    openai_response1.output_text
 
-   # tugon mula sa pangalawang prompt
+   # response from prompt two
    openai_response2 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt2}],
@@ -135,12 +135,12 @@ Sabihin nating nais nating gumawa ng isang database ng datos ng estudyante upang
    openai_response2.output_text
    ```
 
-Ngayon ay maaari nating ipadala ang parehong request sa LLM at suriin ang natanggap na tugon sa ganitong paraan `openai_response1.output_text`.
+Ngayon ay maaari na nating ipadala ang dalawang kahilingan sa LLM at suriin ang tugong matatanggap natin sa pamamagitan ng paghahanap nito gaya nito `openai_response1.output_text`.
 
-1. Sa wakas, maaari nating i-convert ang tugon sa JSON format gamit ang pagtawag ng `json.loads`:
+1. Panghuli, maaari nating i-convert ang tugon sa JSON format sa pamamagitan ng pagtawag sa `json.loads`:
 
    ```python
-   # Ikinakarga ang tugon bilang isang JSON na bagay
+   # Loading the response as a JSON object
    json_response1 = json.loads(openai_response1.output_text)
    json_response1
    ```
@@ -169,55 +169,55 @@ Ngayon ay maaari nating ipadala ang parehong request sa LLM at suriin ang natang
    }
    ```
 
-   Kahit na pareho ang mga prompt at halos kapareho ang mga paglalarawan, nakikita natin na iba ang pagkaka-format ng mga halaga ng `Grades` property, kung minsan ay format na `3.7` o `3.7 GPA` halimbawa.
+   Kahit magkapareho ang mga prompt at magkahawig ang mga paglalarawan, makikita nating magkaiba ang format ng mga value ng property na `Grades`; halimbawa, maaari nating makuha ang format na `3.7` o `3.7 GPA`.
 
-   Ang resulta nito ay dahil kumukuha ang LLM ng hindi nakaayos na datos mula sa anyo ng nakasulat na prompt at nagbabalik din ng hindi nakaayos na datos. Kailangan nating magkaroon ng nakaayos na format upang malaman natin kung ano ang aasahan kapag iniimbak o ginamit ang datos na ito.
+   Ito ang kinalabasan dahil kumukuha ang LLM ng walang istrukturang data mula sa nakasulat na prompt at nagbabalik din ito ng walang istrukturang data. Kailangan natin ng may-istrukturang format para malaman natin kung ano ang aasahan kapag iniimbak o ginagamit ang data na ito
 
-Paano natin malulutas ang problema sa pag-format? Sa pamamagitan ng paggamit ng function calling, makatitiyak tayo na makakatanggap tayo ng nakaayos na datos pabalik. Kapag gumagamit ng function calling, hindi talaga tinatawag o pinaandar ng LLM ang anumang mga function. Sa halip, gumagawa tayo ng istrakturang sinusundan ng LLM para sa mga tugon nito. Pagkatapos ay ginagamit natin ang mga nakaayos na tugong iyon upang malaman kung aling function ang dapat patakbuhin sa ating mga aplikasyon.
+Kung gayon, paano natin lulutasin ang problema sa pag-format? Sa paggamit ng pagtawag ng function, matitiyak nating makakakuha tayo ng may-istrukturang data. Kapag gumagamit ng pagtawag ng function, hindi talaga tumatawag o nagpapatakbo ng anumang function ang LLM. Sa halip, gumagawa tayo ng istrukturang susundin ng LLM para sa mga tugon nito. Pagkatapos ay ginagamit natin ang mga nakaayos na tugong iyon para malaman kung aling function ang patatakbuhin sa ating mga application.
 
-![function flow](../../../translated_images/tl/Function-Flow.083875364af4f4bb.webp)
+![daloy ng function](../../../translated_images/tl/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-Maaari nating kunin ang output mula sa function at ipadala ito pabalik sa LLM. Ang LLM ay tutugon gamit ang natural na wika upang sagutin ang query ng user.
+Pagkatapos, maaari nating kunin ang ibinalik ng function at ipadala ito pabalik sa LLM. Sasagot naman ang LLM gamit ang natural na wika para sagutin ang query ng user.
 
-## Mga Gamit ng function calls
+## Mga Gamit ng mga function call
 
-Maraming iba't ibang gamit kung saan makakapagpabuti ang function calls sa iyong app gaya ng:
+Maraming iba't ibang gamit ang mga function call na makapagpapahusay sa app mo, gaya ng:
 
-- **Pagtawag sa Panlabas na Tools**. Mahusay ang mga chatbot sa pagbibigay sagot sa mga tanong mula sa user. Sa paggamit ng function calling, maaaring gamitin ng mga chatbot ang mga mensahe mula sa user upang tapusin ang ilang mga gawain. Halimbawa, maaaring hilingin ng isang estudyante sa chatbot na "Magpadala ng email sa aking instruktor na nagsasabing kailangan ko pa ng karagdagang tulong sa asignaturang ito". Maaari itong gumawa ng function call sa `send_email(to: string, body: string)`
+- **Pagtawag sa mga Panlabas na Tool**. Mahusay ang mga chatbot sa pagsagot sa mga tanong ng user. Sa paggamit ng pagtawag ng function, magagamit ng mga chatbot ang mga mensahe ng user para kumpletuhin ang ilang partikular na gawain. Halimbawa, maaaring hilingin ng isang mag-aaral sa chatbot na "Magpadala ng email sa aking instructor para sabihing kailangan ko ng higit pang tulong sa paksang ito". Maaari itong gumawa ng function call sa `send_email(to: string, body: string)`
 
-- **Gumawa ng API o Database Queries**. Maaaring maghanap ang mga user ng impormasyon gamit ang natural na wika na binabago sa isang naka-format na query o kahilingan sa API. Halimbawa nito ay ang guro na nagtanong ng "Sino ang mga estudyanteng nakatapos ng huling assignment" na maaaring tumawag sa function na `get_completed(student_name: string, assignment: int, current_status: string)`
+- **Paggawa ng mga Query sa API o Database**. Makakahanap ng impormasyon ang mga user gamit ang natural na wika na nako-convert sa naka-format na query o kahilingan sa API. Halimbawa nito ang gurong nagtatanong ng "Sino-sino ang mga mag-aaral na nakatapos sa huling takdang-aralin" na maaaring tumawag sa function na pinangalanang `get_completed(student_name: string, assignment: int, current_status: string)`
 
-- **Paggawa ng Nakaayos na Datos**. Maaaring kumuha ang mga user ng isang teksto o CSV at gamitin ang LLM upang kunin ang mahahalagang impormasyon mula dito. Halimbawa, maaaring gumawa ang estudyante ng flashcards mula sa isang Wikipedia article tungkol sa peace agreements. Magagawa ito gamit ang function na `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
+- **Paglikha ng May-istrukturang Data**. Maaaring gumamit ang mga user ng LLM para kumuha ng mahalagang impormasyon mula sa isang bloke ng teksto o CSV. Halimbawa, maaaring i-convert ng isang mag-aaral ang artikulo sa Wikipedia tungkol sa mga kasunduan sa kapayapaan para gumawa ng mga AI flashcard. Magagawa ito gamit ang function na tinatawag na `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
 
 ## Paggawa ng Iyong Unang Function Call
 
-Ang proseso ng paggawa ng function call ay may 3 pangunahing hakbang:
+May 3 pangunahing hakbang sa proseso ng paggawa ng function call:
 
-1. **Pagtawag** sa Responses API gamit ang listahan ng iyong mga function (tools) at mensahe ng user.
-2. **Pagbabasa** ng tugon ng modelo upang magsagawa ng aksyon katulad ng pagpapatakbo ng isang function o API Call.
-3. **Paggawa** ng isa pang tawag sa Responses API gamit ang tugon mula sa iyong function upang gamitin ang impormasyong iyon sa paggawa ng tugon para sa user.
+1. **Tawagan** ang Responses API gamit ang listahan ng mga function (tool) mo at mensahe ng user.
+2. **Basahin** ang tugon ng modelo para magsagawa ng aksyon, gaya ng pagpapatakbo ng function o API Call.
+3. **Gumawa** ng isa pang tawag sa Responses API gamit ang tugon mula sa function mo para magamit ang impormasyong iyon sa paggawa ng tugon para sa user.
 
-![LLM Flow](../../../translated_images/tl/LLM-Flow.3285ed8caf4796d7.webp)
+![Daloy ng LLM](../../../translated_images/tl/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Hakbang 1 - paggawa ng mga mensahe
 
-Ang unang hakbang ay gumawa ng mensahe para sa user. Maaari itong ibigay nang dinamiko sa pamamagitan ng pagkuha ng halaga mula sa input na teksto o maaari kang magbigay dito ng halaga. Kung ito ang unang pagkakataon mong gamitin ang Responses API, kailangan nating tukuyin ang `role` at ang `content` ng mensahe.
+Ang unang hakbang ay gumawa ng mensahe ng user. Maaari itong italaga nang dinamiko sa pamamagitan ng pagkuha sa value ng input ng teksto, o maaari kang magtalaga ng value dito. Kung ito ang unang beses mong gagamitin ang Responses API, kailangan nating tukuyin ang `role` at ang `content` ng mensahe.
 
-Ang `role` ay maaaring `system` (gumagawa ng mga patakaran), `assistant` (ang modelo) o `user` (ang end-user). Para sa function calling, itatalaga natin ito bilang `user` kasama ang halimbawa ng tanong.
+Maaaring `role` ang `system` (gumagawa ng mga panuntunan), `assistant` (ang modelo), o `user` (ang end-user). Para sa pagtawag ng function, itatalaga natin ito bilang `user` at isang halimbawang tanong.
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Sa pamamagitan ng pagtatalaga ng iba't ibang roles, nagiging malinaw sa LLM kung ang sistema ba ang nagsasalita o ang user, na tumutulong upang makabuo ng history ng usapan na mapagtatagumpayan ng LLM.
+Sa pagtatalaga ng iba't ibang role, nagiging malinaw sa LLM kung ang system o ang user ang nagsasabi ng isang bagay, na nakatutulong sa pagbuo ng kasaysayan ng pag-uusap na magagamit ng LLM.
 
 ### Hakbang 2 - paggawa ng mga function
 
-Susunod, tutukuyin natin ang isang function at ang mga parameter nito. Isang function lang ang gagamitin dito na tinatawag na `search_courses` pero maaari kang gumawa ng maraming function.
+Susunod, tutukuyin natin ang isang function at ang mga parameter nito. Isang function lang ang gagamitin natin dito na tinatawag na `search_courses`, pero maaari kang gumawa ng maraming function.
 
-> **Mahalaga** : Ang mga function ay isinasama sa system message sa LLM at kabilang ito sa bilang ng mga token na mayroon ka.
+> **Mahalaga** : Isinasama ang mga function sa system message para sa LLM at kabilang ang mga ito sa bilang ng mga available na token mo.
 
-Sa ibaba, ginagawa natin ang mga function bilang isang array ng mga item. Bawat item ay isang tool sa flat Responses API format, na may mga katangiang `type`, `name`, `description` at `parameters`:
+Sa ibaba, ginagawa natin ang mga function bilang array ng mga item. Bawat item ay isang tool sa flat Responses API format, na may mga property na `type`, `name`, `description` at `parameters`:
 
 ```python
 functions = [
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-Ilalarawan natin nang mas detalyado ang bawat instance ng function sa ibaba:
+Ilarawan natin nang mas detalyado sa ibaba ang bawat instance ng function:
 
-- `name` - Ang pangalan ng function na nais nating tawagin.
-- `description` - Ito ang paglalarawan kung paano gumagana ang function. Mahalaga dito na maging tiyak at malinaw.
-- `parameters` - Isang listahan ng mga halaga at format na nais mong ipagawa ng modelo sa tugon nito. Binubuo ang parameters array ng mga item na may mga sumusunod na katangian:
-  1.  `type` - Ang uri ng datos ng mga property na itatago.
-  1.  `properties` - Listahan ng mga espesipikong halaga na gagamitin ng modelo sa tugon nito
-      1. `name` - Ang susi ay ang pangalan ng property na gagamitin ng modelo sa naka-format na tugon, halimbawa, `product`.
-      1. `type` - Uri ng dato ng property na ito, halimbawa, `string`.
-      1. `description` - Paglalarawan ng espesipikong property.
+- `name` - Ang pangalan ng function na gusto nating matawag.
+- `description` - Ito ang paglalarawan kung paano gumagana ang function. Mahalagang maging tiyak at malinaw dito.
+- `parameters` - Listahan ng mga value at format na gusto mong likhain ng modelo sa tugon nito. Binubuo ang array ng mga parameter ng mga item na may mga sumusunod na property:
+  1.  `type` - Ang uri ng data kung saan iimbak ang mga property.
+  1.  `properties` - Listahan ng mga partikular na value na gagamitin ng modelo sa tugon nito
+      1. `name` - Ang key ang pangalan ng property na gagamitin ng modelo sa naka-format nitong tugon, halimbawa, `product`.
+      1. `type` - Ang uri ng data ng property na ito, halimbawa, `string`.
+      1. `description` - Paglalarawan ng partikular na property.
 
-Mayroon ding opsyonal na property na `required` - kinakailangang property upang makumpleto ang pagtawag ng function.
+Mayroon ding opsyonal na property na `required` - kinakailangang property para makumpleto ang function call.
 
 ### Hakbang 3 - Paggawa ng function call
 
-Pagkatapos magtukoy ng function, kailangan na natin itong isama sa tawag sa Responses API. Ginagawa ito sa pamamagitan ng pagdagdag ng `tools` sa request. Sa kasong ito, `tools=functions`.
+Pagkatapos tukuyin ang isang function, kailangan na natin itong isama sa tawag sa Responses API. Ginagawa natin ito sa pamamagitan ng pagdaragdag ng `tools` sa kahilingan. Sa kasong ito, `tools=functions`.
 
-May opsyon din na itakda ang `tool_choice` sa `auto`. Ibig sabihin nito ay hahayaan natin ang LLM ang pumili kung aling function ang tatawagin base sa mensahe ng user kaysa sa ating pagtatalaga.
+Maaari ring itakda ang `tool_choice` sa `auto`. Nangangahulugan ito na hahayaan nating magpasya ang LLM kung aling function ang tatawagin batay sa mensahe ng user, sa halip na tayo mismo ang magtalaga nito.
 
-Narito ang code sa ibaba kung saan tinatawag natin ang `client.responses.create`, pansinin kung paano natin itinakda ang `tools=functions` at `tool_choice="auto"` kaya ang LLM ang nagdedesisyon kung kailan tatawagin ang mga ibinigay nating function:
+Nasa ibaba ang ilang code kung saan tinatawag natin ang `client.responses.create`. Pansinin kung paano natin itinatakda ang `tools=functions` at `tool_choice="auto"` at sa gayon ay binibigyan natin ang LLM ng pagpipilian kung kailan tatawagin ang mga function na ibinibigay natin dito:
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-Kasama na sa tugon ang item na `function_call` sa `response.output` na ganito ang hitsura:
+May kasama na ngayong item na `function_call` ang tugong bumabalik sa loob ng `response.output`, na ganito ang hitsura:
 
 ```json
 {
@@ -291,34 +291,34 @@ Kasama na sa tugon ang item na `function_call` sa `response.output` na ganito an
 }
 ```
 
-Dito makikita natin kung paano tinawag ang function na `search_courses` at kung ano ang mga argumento nito, na nakalista sa property na `arguments` sa JSON na tugon.
+Makikita natin dito kung paano tinawag ang function na `search_courses` at kung anu-anong argumento ang ginamit dito, gaya ng nakalista sa property na `arguments` sa JSON response.
 
-Ang konklusyon ay nagawang hanapin ng LLM ang datos na angkop sa mga argumento ng function sa pamamagitan ng pagkuha nito mula sa halaga na ibinigay sa `input` parameter sa tawag sa Responses API. Narito ang paalala ng `messages` na halaga:
+Napagpasyahan ng LLM kung aling data ang babagay sa mga argumento ng function habang kinukuha ito mula sa value na ibinigay sa parameter na `input` sa tawag sa Responses API. Nasa ibaba ang paalala tungkol sa value na `messages`:
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Tulad ng makikita mo, ang `student`, `Azure` at `beginner` ay na-extract mula sa `messages` at naitakda bilang input sa function. Ang paggamit ng functions sa ganitong paraan ay mahusay upang kumuha ng impormasyon mula sa prompt at magbigay din ng istruktura sa LLM at magkaroon ng muling magagamit na functionality.
+Gaya ng nakikita mo, nakuha ang `student`, `Azure` at `beginner` mula sa `messages` at itinakda bilang input sa function. Mahusay na paraan ang paggamit ng mga function nang ganito para kumuha ng impormasyon mula sa isang prompt, pero nakatutulong din ito sa pagbibigay ng istruktura sa LLM at sa pagkakaroon ng functionality na magagamit muli.
 
-Susunod, kailangan nating tingnan kung paano natin magagamit ito sa ating app.
+Susunod, titingnan natin kung paano natin ito magagamit sa ating app.
 
-## Pagsasama ng Function Calls sa isang Aplikasyon
+## Pagsasama ng mga Function Call sa isang Application
 
-Matapos nating subukan ang na-format na tugon mula sa LLM, maaari na natin itong isama sa isang aplikasyon.
+Pagkatapos nating subukan ang naka-format na tugon mula sa LLM, maaari na natin itong isama sa isang application.
 
-### Pamamahala ng daloy
+### Pamamahala sa daloy
 
-Para maisama ito sa ating aplikasyon, sundan natin ang mga sumusunod na hakbang:
+Para maisama ito sa ating application, sundin natin ang mga hakbang na ito:
 
-1. Una, gawin ang tawag sa OpenAI services at kunin ang function call items mula sa tugon `output`.
+1. Una, tawagan natin ang mga serbisyo ng OpenAI at kunin ang mga item ng function call mula sa tugon na `output`.
 
    ```python
    response_items = response.output
    tool_calls = [item for item in response_items if item.type == "function_call"]
    ```
 
-1. Ngayon ay tutukuyin natin ang function na tatawag sa Microsoft Learn API upang makakuha ng listahan ng mga kurso:
+1. Ngayon ay tutukuyin natin ang function na tatawag sa Microsoft Learn API para kumuha ng listahan ng mga kurso:
 
    ```python
    import requests
@@ -340,21 +340,21 @@ Para maisama ito sa ating aplikasyon, sundan natin ang mga sumusunod na hakbang:
      return str(results)
    ```
 
-   Pansinin kung paano natin ngayon ginagawa ang isang totoong Python function na tumutugma sa mga pangalan ng function na ipinakilala sa variable na `functions`. Gumagawa rin tayo ng totoong panlabas na tawag sa API upang makuha ang kinakailangang datos. Sa kasong ito, nakikipag-ugnayan tayo sa Microsoft Learn API upang maghanap ng mga training modules.
+   Pansinin kung paano tayo gumagawa ngayon ng aktuwal na Python function na tumutugma sa mga pangalan ng function na ipinakilala sa variable na `functions`. Gumagawa rin tayo ng mga aktuwal na panlabas na API call para kunin ang data na kailangan natin. Sa kasong ito, ginagamit natin ang Microsoft Learn API para maghanap ng mga training module.
 
-Sige, kaya nga gumawa tayo ng mga variable na `functions` at isang katugmang Python function, paano natin sasabihin sa LLM kung paano i-map ang dalawa upang matawagan ang ating Python function?
+Sige, nakagawa na tayo ng mga variable na `functions` at kaukulang Python function. Paano natin sasabihin sa LLM kung paano iugnay ang dalawang ito para matawag ang ating Python function?
 
-1. Upang makita kung kailangang tawagan ang isang Python function, tingnan natin ang tugon ng LLM at suriin kung bahagi nito ang `function_call` item at tawagan ang tinukoy na function. Narito kung paano gawin ang pagsusuri sa ibaba:
+1. Para malaman kung kailangan nating tumawag ng Python function, kailangan nating tingnan ang tugon ng LLM at alamin kung bahagi nito ang isang item na `function_call`, at tawagin ang tinukoy na function. Ganito mo maisasagawa ang nabanggit na pagsusuri:
 
    ```python
-   # Suriin kung nais ng modelo na tumawag ng isang function
+   # Check if the model wants to call a function
    if tool_calls:
     for tool_call in tool_calls:
      print("Recommended Function call:")
      print(tool_call.name)
      print()
 
-     # Tawagin ang function.
+     # Call the function.
      function_name = tool_call.name
 
      available_functions = {
@@ -369,10 +369,10 @@ Sige, kaya nga gumawa tayo ng mga variable na `functions` at isang katugmang Pyt
      print(function_response)
      print(type(function_response))
 
-     # Idagdag ang pagtawag ng function at ang resulta nito pabalik sa pag-uusap.
-     # Ang function_call item ng modelo ay dapat idugtong bago ang output nito.
-     messages.append(tool_call)  # ang function_call item ng assistant
-     messages.append( # ang resulta ng function
+     # Add the function call and its result back to the conversation.
+     # The model's function_call item must be appended before its output.
+     messages.append(tool_call)  # the assistant's function_call item
+     messages.append( # the function result
          {
              "type": "function_call_output",
              "call_id": tool_call.call_id,
@@ -381,7 +381,7 @@ Sige, kaya nga gumawa tayo ng mga variable na `functions` at isang katugmang Pyt
      )
    ```
 
-   Tinitiyak ng tatlong linyang ito na makukuha natin ang pangalan ng function, ang mga argumento at ginagawa ang tawag:
+   Tinitiyak ng tatlong linyang ito na makukuha natin ang pangalan ng function at ang mga argumento, at matatawag natin ito:
 
    ```python
    function_to_call = available_functions[function_name]
@@ -390,7 +390,7 @@ Sige, kaya nga gumawa tayo ng mga variable na `functions` at isang katugmang Pyt
    function_response = function_to_call(**function_args)
    ```
 
-   Narito ang output mula sa pagpapatakbo ng ating code:
+   Nasa ibaba ang output mula sa pagpapatakbo ng ating code:
 
    **Output**
 
@@ -411,7 +411,7 @@ Sige, kaya nga gumawa tayo ng mga variable na `functions` at isang katugmang Pyt
    <class 'str'>
    ```
 
-1. Ngayon ay ipapadala natin ang na-update na mensahe, `messages` sa LLM upang makatanggap tayo ng tugon gamit ang natural na wika sa halip na naka-format na JSON mula sa API.
+1. Ngayon ay ipapadala natin ang na-update na mensaheng `messages` sa LLM para makatanggap tayo ng tugon sa natural na wika sa halip na tugong naka-format bilang API JSON.
 
    ```python
    print("Messages in next request:")
@@ -423,9 +423,8 @@ Sige, kaya nga gumawa tayo ng mga variable na `functions` at isang katugmang Pyt
       model=deployment,
       tool_choice="auto",
       tools=functions,
-      temperature=0,
       store=False,
-         )  # kumuha ng bagong tugon mula sa modelo kung saan makikita nito ang tugon ng function
+         )  # get a new response from the model where it can see the function response
 
 
    print(second_response.output_text)
@@ -445,22 +444,21 @@ Sige, kaya nga gumawa tayo ng mga variable na `functions` at isang katugmang Pyt
    You can click on the links to access the courses.
    ```
 
-## Takdang Aralin
+## Takdang-aralin
 
-Upang ipagpatuloy ang iyong pagkatuto sa Azure OpenAI Function Calling maaari kang bumuo ng:
+Upang maipagpatuloy ang iyong pag-aaral tungkol sa Azure OpenAI Function Calling, maaari mong buuin ang mga sumusunod:
 
-- Mas marami pang mga parameter ng function na maaaring makatulong sa mga learners na makahanap pa ng maraming kurso.
+- Magdagdag ng mga parameter sa function na maaaring makatulong sa mga mag-aaral na makahanap ng higit pang mga kurso.
+- Gumawa ng isa pang function call na kumukuha ng higit pang impormasyon mula sa mag-aaral, gaya ng kanilang katutubong wika
+- Gumawa ng paghawak ng error kapag walang angkop na kursong naibabalik ang function call at/o API call
 
-- Gumawa ng isa pang tawag sa function na kumukuha ng mas maraming impormasyon mula sa mag-aaral tulad ng kanilang katutubong wika
-- Gumawa ng paghawak sa error kapag ang tawag sa function at/o tawag sa API ay hindi nagbalik ng angkop na mga kurso
+Pahiwatig: Sundan ang pahina ng [dokumentasyon ng sanggunian sa Learn API](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) upang makita kung paano at saan makukuha ang data na ito.
 
-Hint: Sundin ang [Learn API reference documentation](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) na pahina upang makita kung paano at saan available ang datos na ito.
+## Mahusay! Ipagpatuloy ang Paglalakbay
 
-## Mahusay na Gawain! Ipagpatuloy ang Paglalakbay
+Pagkatapos makumpleto ang araling ito, tingnan ang aming [koleksiyon ng pag-aaral tungkol sa Generative AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) upang patuloy na palalimin ang iyong kaalaman sa Generative AI!
 
-Pagkatapos matapos ang leksyon na ito, tingnan ang aming [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) upang ipagpatuloy ang pagpapalawak ng iyong kaalaman sa Generative AI!
-
-Pumunta sa Lesson 12, kung saan tatalakayin natin kung paano [magdisenyo ng UX para sa mga AI application](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Pumunta sa Aralin 12, kung saan titingnan natin kung paano [magdisenyo ng UX para sa mga AI application](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

@@ -5,11 +5,12 @@
 本儲存庫包含一個完整的21課程綱要，教導生成式 AI 的基礎和應用開發。此課程專為初學者設計，涵蓋從基礎概念到建立可投入生產的應用程式。
 
 **核心技術：**
-- Python 3.9+，搭配以下套件：`openai`、`python-dotenv`、`tiktoken`、`azure-ai-inference`、`pandas`、`numpy`、`matplotlib`
-- TypeScript/JavaScript，搭配 Node.js 及套件：`openai`（Azure OpenAI 透過 v1 端點和 Responses API）、`@azure-rest/ai-inference`（Microsoft Foundry 模型）
-- Azure OpenAI 服務、OpenAI API 與 Microsoft Foundry 模型（GitHub Models 將於2026年7月底停用）
-- 使用 Jupyter 筆記本進行互動式學習
-- 使用開發容器以保持一致的開發環境
+- Python 3.9+ 搭配下列程式庫： `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript 搭配 Node.js 和程式庫： `openai` (Azure OpenAI 和 Microsoft Foundry Models，兩者皆透過 `/openai/v1/` 端點)
+- Beta 版 `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK 已於 2026-08-26 停用；請勿使用，請改用 `openai` SDK 連線至 Foundry `/openai/v1/` 端點。
+- Azure OpenAI Service、OpenAI API 和 Microsoft Foundry Models (GitHub Models 已於 2026 年 7 月底停用)
+- 用於互動式學習的 Jupyter Notebooks
+- 用於建立一致開發環境的 Dev Containers
 
 **儲存庫結構：**
 - 21 個按序號命名的課程目錄（00-21），包含 README、程式碼範例和作業
@@ -74,16 +75,16 @@ npm install
 
 所有需要 API 訪問的課程均使用 `.env` 檔案定義的環境變數：
 
-- `OPENAI_API_KEY` - OpenAI API 金鑰
-- `AZURE_OPENAI_API_KEY` - 用於 Microsoft Foundry 的 Azure OpenAI（金鑰）（Azure OpenAI 服務現為 Microsoft Foundry 一部分：https://ai.azure.com）
+- `OPENAI_API_KEY` - 適用於 OpenAI API
+- `AZURE_OPENAI_API_KEY` - 適用於 Microsoft Foundry 中的 Azure OpenAI（Azure OpenAI Service 現已成為 Microsoft Foundry 的一部分：https://ai.azure.com）
 - `AZURE_OPENAI_ENDPOINT` - Azure OpenAI 端點 URL（Foundry 資源端點）
-- `AZURE_OPENAI_DEPLOYMENT` - 聊天完成模型部署名稱（課程預設：`gpt-5-mini`）
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - 向量嵌入模型部署名稱（課程預設：`text-embedding-3-small`）
-- `AZURE_OPENAI_API_VERSION` - API 版本（預設：`2024-10-21`）
-- `HUGGING_FACE_API_KEY` - Hugging Face 模型金鑰
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry 模型端點（多供應商模型目錄）
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry 模型 API 金鑰（取代即將停用的 `GITHUB_TOKEN`）
-- `AZURE_INFERENCE_CHAT_MODEL` - 一個非推理模型（例如 `Llama-3.3-70B-Instruct`），用於 `temperature` 範例，因為推理模型不支援抽樣控制參數
+- `AZURE_OPENAI_DEPLOYMENT` - 聊天完成模型部署名稱（課程預設值：`gpt-5-mini`）
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - 嵌入模型部署名稱（課程預設值：`text-embedding-3-small`）
+- `AZURE_OPENAI_API_VERSION` - API 版本（預設值：`2024-10-21`）
+- `HUGGING_FACE_API_KEY` - 適用於 Hugging Face 模型
+- `AZURE_INFERENCE_ENDPOINT` - 多提供者模型目錄的 Microsoft Foundry 資源基底 URL（例如 `https://<resource-name>.services.ai.azure.com`，不含 `/models` 後綴）；範例會附加 `/openai/v1/`，並使用 `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API 金鑰（取代已停用的 `GITHUB_TOKEN`）
+- `AZURE_INFERENCE_CHAT_MODEL` - 非推理模型（例如 `Llama-3.3-70B-Instruct`），由 `temperature` 範例使用，因為推理模型不支援取樣控制
 
 ### 模型慣例（重要）
 
@@ -143,11 +144,11 @@ jupyter notebook
 
 ### TypeScript
 
-- 使用 `dotenv` 套件管理環境變數
-- 各應用的 TypeScript 配置存於 `tsconfig.json`
-- 使用 `openai` 套件調用 Azure OpenAI（客戶端指向 `/openai/v1/` 端點並呼叫 `client.responses.create`）；使用 `@azure-rest/ai-inference` 呼叫 Microsoft Foundry 模型
-- 使用 `nodemon` 進行自動重載開發
-- 執行前請先 build：`npm run build`，再 `npm start`
+- 使用 `dotenv` 套件來管理環境變數
+- TypeScript 設定位於 `tsconfig.json` 中，適用於每個應用程式
+- 使用 `openai` 套件，同時支援 Azure OpenAI 和 Microsoft Foundry Models (將用戶端指向 `/openai/v1/` 端點)。呼叫 `client.responses.create` 用於 OpenAI 模型，例如 `gpt-5-mini`；非 OpenAI 模型則使用 `client.chat.completions.create` 用於非 OpenAI 模型 (例如 Llama、Mistral) 以及 `temperature` 示範
+- 使用 `nodemon` 進行開發並啟用自動重新載入
+- 執行前先建置： `npm run build` 然後 `npm start`
 
 ### 通用慣例
 

@@ -1,10 +1,10 @@
 # Pregătirea datelor de transcriere
 
-Scripturile de pregătire a datelor de transcriere descarcă transcrierile videoclipurilor YouTube și le pregătesc pentru utilizare cu exemplul Căutare Semantică cu OpenAI Embeddings și Funcții.
+Scripturile de pregătire a datelor de transcriere descarcă transcrierile video YouTube și le pregătesc pentru utilizare cu exemplul Căutare Semantică cu Embedari OpenAI și Funcții.
 
-Scripturile de pregătire a datelor de transcriere au fost testate pe cele mai recente versiuni Windows 11, macOS Ventura și Ubuntu 22.04 (și mai noi).
+Scripturile de pregătire a datelor de transcriere au fost testate pe cele mai recente versiuni Windows 11, macOS Ventura și Ubuntu 22.04 (și versiuni ulterioare).
 
-## Creați resursele necesare serviciului Azure OpenAI
+## Creați resursele necesare Azure OpenAI Service
 
 > [!IMPORTANT]
 > Vă sugerăm să actualizați Azure CLI la cea mai recentă versiune pentru a asigura compatibilitatea cu OpenAI
@@ -14,8 +14,8 @@ Scripturile de pregătire a datelor de transcriere au fost testate pe cele mai r
 
 > [!NOTE]
 > Pentru aceste instrucțiuni folosim grupul de resurse numit "semantic-video-search" în East US.
-> Puteți schimba numele grupului de resurse, dar la schimbarea locației pentru resurse,
-> verificați [tabelul de disponibilitate al modelelor](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> Puteți schimba numele grupului de resurse, dar când schimbați locația resurselor,
+> verificați [tabelul de disponibilitate a modelelor](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Obțineți endpoint-ul și cheile pentru utilizare în această aplicație
+1. Obțineți endpoint-ul și cheile pentru utilizarea în această aplicație
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,16 +38,16 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Implementați următoarele modele:
-   - `text-embedding-ada-002` versiunea `2` sau mai mare, numit `text-embedding-ada-002`
+   - `text-embedding-3-small` versiunea `1`, numit `text-embedding-3-small`
    - `gpt-5-mini` numit `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -62,7 +62,7 @@ az cognitiveservices account deployment create \
 
 ## Software necesar
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) sau mai nou
+- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) sau versiune superioară
 
 ## Variabile de mediu
 
@@ -70,7 +70,7 @@ Următoarele variabile de mediu sunt necesare pentru rularea scripturilor de pre
 
 ### Pe Windows
 
-Se recomandă adăugarea variabilelor în variabilele de mediu `user`.
+Recomandăm adăugarea variabilelor la variabilele de mediu `user`.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` pentru [USER] > `New`.
 
 ```text
@@ -80,18 +80,18 @@ AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment 
 GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
 ```
 
-<!-- Puteți adăuga variabilele de mediu în profilul PowerShell.
+<!-- Puteți adăuga variabilele de mediu în profilul dvs. PowerShell.
 
 ```powershell
-$env:AZURE_OPENAI_API_KEY = "<cheia dumneavoastră API Azure OpenAI Service>"
-$env:AZURE_OPENAI_ENDPOINT = "<endpoint-ul dumneavoastră Azure OpenAI Service>"
+$env:AZURE_OPENAI_API_KEY = "<cheia API Azure OpenAI Service>"
+$env:AZURE_OPENAI_ENDPOINT = "<endpointul Azure OpenAI Service>"
 $env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<numele implementării modelului Azure OpenAI Service>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<cheia API dezvoltator Google>"
+$env:GOOGLE_DEVELOPER_API_KEY = "<cheia API Google developer>"
 ``` -->
 
 ### Pe Linux și macOS
 
-Se recomandă adăugarea următoarelor exporturi în fișierul `~/.bashrc` sau `~/.zshrc`.
+Recomandăm adăugarea următoarelor exporturi în fișierul `~/.bashrc` sau `~/.zshrc`.
 
 ```bash
 export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
@@ -100,7 +100,7 @@ export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deplo
 export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-## Instalarea bibliotecilor Python necesare
+## Instalați bibliotecile Python necesare
 
 1. Instalați [clientul git](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) dacă nu este deja instalat.
 1. Dintr-o fereastră `Terminal`, clonați exemplul în folderul repo preferat.
@@ -109,7 +109,7 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
     git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
     ```
 
-1. Navigați în folderul `data_prep`.
+1. Navigați la folderul `data_prep`.
 
    ```bash
    cd semanic-search-openai-embeddings-functions/src/data_prep

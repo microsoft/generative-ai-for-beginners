@@ -1,76 +1,84 @@
-# Meta မိသားစု မော်ဒယ်များဖြင့် ဆောက်လုပ်ခြင်း
+# Meta မိသားစု ပုံစံများနှင့် တည်ဆောက်ခြင်း 
 
-## အကြောင်းအရာဝင်
+## နိဒါန်း 
 
-ဒီသင်ခန်းစာမှာ လေ့လာမယ့်အကြောင်းအရာတွေက:
+ဒီသင်ခန်းစာမှာ လေ့လာမှာတွေက: 
 
-- Meta မိသားစု၏ အဓိက မော်ဒယ်နှစ်မျိုးဖြစ်တဲ့ Llama 3.1 နဲ့ Llama 3.2 ကို ရှာဖွေခြင်း
-- မော်ဒယ်တိုင်းအတွက် အသုံးပြုမှုနှင့် နောက်ခံအခြေအနေများကို နားလည်ခြင်း
-- မော်ဒယ်တစ်ခုချင်းစီ၏ ထူးခြားတဲ့ လက္ခဏာများကိုပြသရန် ကုဒ်နမူနာ
+- Meta မိသားစုပုံစံများ ဒုတိယအချက်အလက် Llama 3.1 နှင့် Llama 3.2 ကို အသုံးပြုပြီး၊ လက်ရှိ ရရှိနိုင်သော ဥပမာများတွင် အသုံးပြုထားသော အခြားရွေးချယ်စရာများ (Llama 3.3 နှင့် Llama 4) ကို စူးစမ်းလေ့လာခြင်း 
+- မည်သည့်ပုံစံအတွက် နောက်ခံအသုံးပြုမူများနှင့် ရှုမြင်ပုံစံများကို နားလည်ခြင်း 
+- ပုံစံတစ်ခုစီ၏ ထူးခြားသောလက္ခဏာများကို ပြသရန် ကုဒ်ဥပမာ 
 
 
-## Meta မိသားစု မော်ဒယ်များ
+## Meta မိသားစုပုံစံများ 
 
-ဒီသင်ခန်းစာမှာတော့ Meta မိသားစု သို့မဟုတ် "Llama Herd" က မော်ဒယ် ၂ မျိုးဖြစ်တဲ့ Llama 3.1 နဲ့ Llama 3.2 ကို အကျယ်ကြီး လေ့လာပါမယ်။
+ဒီသင်ခန်းစာမှာ Meta မိသားစု သို့မဟုတ် "Llama Herd" မှ ပုံစံ၂ခုဖြစ်တဲ့ Llama 3.1 နှင့် Llama 3.2 ကို ရှာဖွေသွားမှာဖြစ်ပါတယ်။ အသုံးပြုနိုင်သည့်ကုဒ်ဥပမာများမှာ Llama 3.3 နှင့် Llama 4 ကို အသုံးပြုထားပြီး၊ ဒီပုံစံများမှာ Microsoft Foundry Models စာမျက်နှာတွင် လက်ရှိ ရရှိနိုင်သော ဥင္လယ်များဖြစ်သည်။ 
 
-မော်ဒယ်တွေဟာ မတူညီတဲ့ ဗားရှင်းတွေထဲက ရရှိနိုင်ပြီး [Microsoft Foundry Models catalog](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) မှာ ရရှိနိုင်ပါတယ်။
+ဒီပုံစံများသည် အမျိုးမျိုးသော အမျိုးအစားများဖြင့် ရရှိနိုင်ပြီး [Microsoft Foundry Models ထောက်ခံစာရင်း](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst)တွင် ရှိသည်။ 
 
-> **မှတ်ချက်။** GitHub Models ကို 2026 ခုနှစ် ဇူလိုင်လ အဆုံးတွင် သုံးရပ်သွားပါပြီ။ AI မော်ဒယ်များနဲ့ စမ်းသပ်ဖို့ [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) ကို အသုံးပြုခြင်းအကြောင်း အသေးစိတ်ကို ဒီမှာ ကြည့်နိုင်ပါတယ်။
+> **မှတ်ချက်:** GitHub Models ကို 2026 ခုနှစ် ဇူလိုင်လကုန်တွင် ပိတ်သိမ်းခဲ့သည်။ [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) ကို AI ပုံစံများအတွက် ပုံနမူနာ ဖန်တီးရာတွင် အသုံးပြုခြင်းအကြောင်း အပြည့်အစုံကို ဒီမှာ ဖတ်ရှုနိုင်ပါတယ်။ 
 
-မော်ဒယ် ဗားရှင်းများ:
-- Llama 3.1 - 70B Instruct 
-- Llama 3.1 - 405B Instruct 
-- Llama 3.2 - 11B Vision Instruct 
-- Llama 3.2 - 90B Vision Instruct 
+> **မှတ်ချက်:** ဒီသင်ခန်းစာမှာ အစပိုင်းမှာ အသုံးပြုထားသောပုံစံ version များ (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct) ကို Microsoft Foundry Models စာရင်းမှ ပယ်ဖျက်ခဲ့ပြီး ဖြစ်သည်။ အောက်တွင် ပါရှိသောကုဒ်ဥပမာများမှာ `Llama-3.3-70B-Instruct` နှင့် `Llama-4-Scout-17B-16E-Instruct` ကို အသုံးပြုထားပြီး လက်ရှိ Microsoft Foundry Models စာရင်းထဲက ရရှိနိုင်သော ဗားရှင်းများဖြစ်သည်။ ထို့ကြောင့် ယနေ့တွင်လည်း လည်ပတ်နိုင်ပါသည်။ 
 
-*မှတ်ချက်။ Llama 3 ကို Microsoft Foundry Models မှာလည်း ရနိုင်သော်လည်း ဒီသင်ခန်းစာမှာ မဖော်ပြပါဘူး*
+ပုံစံအမျိုးအစားများ (ဒီသင်ခန်းစာအရလေ့လာခဲ့သောအတိုင်း): 
+- Llama 3.1 - 70B Instruct (ပယ်ဖျက်ပြီး) 
+- Llama 3.1 - 405B Instruct (ပယ်ဖျက်ပြီး) 
+- Llama 3.2 - 11B Vision Instruct (ပယ်ဖျက်ပြီး) 
+- Llama 3.2 - 90B Vision Instruct (ပယ်ဖျက်ပြီး) 
 
-## Llama 3.1
+လက်ရှိ အသုံးပြုနိုင်သော အခြားရွေးချယ်စရာများ (ကုဒ်ဥပမာတွင် အသုံးပြုထားသည်): 
+- Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
+- Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
 
-Parameters ၄၀၅ ဘီလီယံပါဝင်သော Llama 3.1 သည် အခမဲ့ LLM များအုပ်စုတွင်ပါဝင်သည်။
+*မှတ်ချက်: အထက်ဖော်ပြထားသော Llama 3 ဝါးရွေးများသည် သမိုင်းအချက်အလက်အတွက်သာ ထိန်းသိမ်းထားခြင်းဖြစ်ပြီး Microsoft Foundry Models တွင် မရရှိတော့ပါ။*
 
-ဒီမော်ဒယ်ဟာ Llama 3 ရဲ့ ဒေသန္တရ version ကို အောက်ပါအတိုင်း အဆင့်မြှင့်ထားတာဖြစ်ပါတယ်။
+## Llama 3.1 
 
-- ကြီးမားသည့် context window - ၁၂၈ကေတင် vs ၈ကေတင်
-- ကြီးမားသည့် Max Output Tokens - ၄၀၉၆ vs ၂၀၄၈
-- Multilingual ပိုမိုကောင်းမွန်စွာ ထောက်ပံ့မှု - သင်ကြားမှု token များ ပိုမိုရှိခြင်းကြောင့်
+၄၀၅ ဘီလျံ Parameters ရှိသော Llama 3.1 သည် ဖွင့်လှစ်သော အတိုင်းအတာ LLM အမျိုးအစားထဲသို့ ပါဝင်သည်။ 
 
-ဒီအရာတွေကြောင့် Llama 3.1 ဟာ GenAI အက်ပ်လီကေးရှင်းတွေကို ဆောက်လုပ်ချိန်မှာ ပိုမိုရှုပ်ထွေးတဲ့ အသုံးချမှုနယ်ပယ်များကို ကိုင်တွယ်နိုင်ပါတယ်။
-- Native Function Calling - LLM workflow ပြင်ပက ကိရိယာများနှင့် လုပ်ဆောင်ချက်များကို ခေါ်ယူနိုင်စွမ်း
-- ပိုမိုကောင်းမွန်သည့် RAG ဖော်ဆောင်ချက် - context window ကြီးပါသောကြောင့်
-- Synthetic Data Generation - fine-tuning စသည့် လုပ်ငန်းများအတွက် ထိရောက်သော ဒေတာဖန်တီးနိုင်ခြင်း
+ဒီပုံစံမှာ ယခင်ထွက်ရှိခဲ့သော Llama 3 ထက် ထပ်မံတိုးတက်မှုများမှာ: 
 
-### Native Function Calling
+- ပိုကြီးသော context ဧရိယာ - 128k token အား 8k token ထက် 
+- ပိုကြီးသော Max Output Tokens - 4096 နှင့် 2048 ထက် 
+- ပိုကောင်းမွန်သော ဘာသာစကားများစွမ်းဆောင်မှု - လေ့ကျင့်မှု token များ တိုးတက်မှုကြောင့် 
 
-Llama 3.1 ကို function သို့မဟုတ် tool call များကို ပိုကောင်းစွာ ပြုလုပ်နိုင်ရန် အကောင်းဆုံး ပြုလုပ်ရေး ထားပြီး ရှိပါတယ်။ မော်ဒယ်မှာ အသုံးပြုသူ၏ prompt အရ ထောက်ခံရန် လိုအပ်သော ပြင်ပ tools နှစ်ခု built-in ပါဝင်သည်။ အဲ့ဒီ tool များမှာ:
+ဒီအချက်များကြောင့် Llama 3.1 သည် GenAI ရေးဆွဲမှုများတွင် ပိုမိုရှုပ်ထွေးသော အသုံးပြုမှုများ ကိုင်တွယ်နိုင်သည်။ 
+- Native Function Calling - LLM workflow အပြင်ရှိ အင်အားစွမ်းရည်များနှင့် function များကို ခေါ်ယူနိုင်ခြင်း 
+- ပိုမိုကောင်းမွန်သော RAG အောင်မြင်မှု - context window ကြီးမားခြင်းကြောင့် 
+- Synthetic Data Generation - ဖိုင်(ကောင်း) အတိပြုရန် အတတ်နိုင်ဆုံး ဒေတာဖန်တီးနိုင်ခြင်း 
 
-- **Brave Search** - ဘာသာရပ် အသစ်များကို ရှာဖွေရန် အင်တာနက်ရှာဖွေရေးအတွက် အသုံးပြုနိုင်သည်၊ ဥပမာ - ရာသီဥတု
-- **Wolfram Alpha** - ပိုမိုရှုပ်ထွေးသော သင်္ချာကဏ္ဍများတွက်ချက်ရန်အသုံးပြုနိုင်ပြီး ကိုယ်ပိုင် function ရေးရန် မလိုအပ်ပါ။
+### Native Function Calling 
 
-လဲ၊ LLM က ခေါ်ယူနိုင်တဲ့ ကိုယ်ပိုင် tools များကိုလည်း ဖန်တီးနိုင်ပါတယ်။
+Llama 3.1 ကို function သို့မဟုတ် tool များ ခေါ်ယူရာတွင် ပိုမိုထိရောက်အောင် Fine-tune ပြုလုပ်ထားသည်။ သို့သော်မဟုတ် အသုံးပြုသူ၏ prompt အပေါ်မှ အဆိုပါ tool များ အသုံးပြုရန်လိုအပ်ကြောင်း သတ်မှတ်နိုင်သည်။ ဒီ tool များမှာ: 
 
-အောက်တွင် ကုဒ်ဥပမာမှာ:
+- **Brave Search** - သဘာဝဘေးလေဖြတ်အခြေအနေကဲ့သို့ အပ်ဒိတ်ရသော သတင်းအချက်အလက်များကို ဝက်ဘ်ရှာဖွေရေးဖြင့် ရယူနိုင်သည် 
+- **Wolfram Alpha** - ပိုမိုရှုပ်ထွေးသော သင်္ချာတွက်ချက်မှုများအတွက် အသုံးပြုနိုင်ပြီး သင်ဟာ သင့် function ကို မရေးရန်လိုအပ် 
 
-- စနစ် prompt ထဲမှာ အသုံးပြုနိုင် tool များ (brave_search, wolfram_alpha) ကို သတ်မှတ်ထားပါတယ်။
-- အသုံးပြုသူက ထူးခြားတဲ့ မြို့တစ်မြို့ရဲ့ ရာသီဥတုကို မေးမြန်းတဲ့ prompt ပို့သည်။
-- LLM က Brave Search tool ကို tool call အဖြစ် တုံ့ပြန်ပါလိမ့်မယ်။ ဥပမာ `<|python_tag|>brave_search.call(query="Stockholm weather")`
+ပြီးတော့ သင်တန်းသားသုံး ဆန်းသစ် tool များကိုလည်း LLM က ခေါ်ယူနိုင်အောင် ဖန်တီးနိုင်သည်။ 
 
-*မှတ်ချက်။ ဒီဥပမာမှာ tool call ကိုသာ ပြုလုပ်ထားပြီး၊ ရလဒ်ရရှိရန်အတွက် Brave API စာမျက်နှာမှာ အခမဲ့ အကောင့်ဖွင့်ပြီး function ကို သင့်ဘာသာ သတ်မှတ်ရပါမယ်။
+အောက်ပါကုဒ်ဥပမာမှာ: 
+
+- ပြင်ဆင်ထားသော tool များ (brave_search, wolfram_alpha) ကို system prompt တွင် သတ်မှတ်သည်။ 
+- အသုံးပြုသူ prompt တစ်ခုကို ရေးထည့်ပြီး တစ်မြို့တည်း၏ ရာသီဥတုအခြေအနေကို မေးမြန်းသည်။ 
+- LLM က Brave Search tool ကို ခေါ်ယူသော response ပြန်သည် `<|python_tag|>brave_search.call(query="Stockholm weather")`  ကဲ့သို့ ဖြစ်ပါမည်။ 
+
+*မှတ်ချက်: ဤဥပမာသည် tool ခေါ်ယူခြင်းသာ လုပ်ဆောင်သည်၊ ရလဒ်ရယူရန် ဖြစ်ပါက Brave API နေရာတွင် အခမဲ့ အကောင့်ဖန်တီး၍ မြှင့်တင်ထားသည့် function ကို သတ်မှတ်ရန် လိုအပ်ပါသည်။*
 
 ```python 
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# သင်၏ Microsoft Foundry ပရောဂျက်၏ "အကျဉ်းချုပ်" စာမျက်နှာမှ ဒီအချက်တွေကိုရယူပါ
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Meta-Llama-3.1-405B-Instruct"
+# Meta-Llama-3.1-405B-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-3.3-70B-Instruct, a currently available alternative, instead
+model_name = "Llama-3.3-70B-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
 
@@ -86,68 +94,71 @@ You are a helpful assistant<|eot_id|>
 """
 
 messages = [
-    SystemMessage(content=tool_prompt),
-    UserMessage(content="What is the weather in Stockholm?"),
+    {"role": "system", "content": tool_prompt},
+    {"role": "user", "content": "What is the weather in Stockholm?"},
 
 ]
 
-response = client.complete(messages=messages, model=model_name)
+response = client.chat.completions.create(messages=messages, model=model_name)
 
 print(response.choices[0].message.content)
 ```
 
-## Llama 3.2
+## Llama 3.2 
 
-Llama 3.1 သည် LLM ဖြစ်ပေမယ့် မျိုးစုံ input များကို အသုံးပြု၍ တုံ့ပြန်နိုင်ခြင်းမရှိခြင်းမှာ အားနည်းချက်တစ်ခုဖြစ်သည်။ ဤစွမ်းရည်သည် Llama 3.2 ၏ အခြေခံ လက္ခဏာတစ်ခုဖြစ်သည်။ ထို့အပြင် အခြား feature များမှာ:
+Llama 3.1 သည် LLM ဖြစ်သော်လည်း Multimodality မရရှိခြင်းမှ ကန့်သတ်မှုတစ်ခု ရှိသည်။ သို့သော် Llama 3.2 ၏ အဓိကလက္ခဏာတစ်ရပ်မှာ multi-input type များကို အသုံးပြုနိုင်သော အရည်အချင်းဖြစ်သည်၊ ဥပမာ- ဓာတ်ပုံများအဖြစ် prompt များကိုလည်း အသုံးပြုပေးကာ တုံ့ပြန်ချက်များ ပေးနိုင်သည်။ ၎င်း features များမှာ - 
 
-- Multimodality - စာသားနှင့် ဓာတ်ပုံ prompt နှစ်မျိုးကိုလည်း သုံးပြီး ဖော်ထုတ်နိုင်စွမ်း
-- အရွယ်အစား အသေးစားမှ အလယ်အလတ် (11B နှင့် 90B) - ကြိုက်တဲ့ deployment options ပေးသည်
-- စာသားပဲ ပါဝင်သော အမျိုးအစားများ (1B နှင့် 3B) - edge / mobile devices တွင် တပ်ဆင်ရန် လွယ်ကူပြီး latency နည်းစေသည်
+- Multimodality - စာသားနှင့် ဓာတ်ပုံ prompt များနှစ်မျိုးစလုံးကို တန်ဖိုးထားသုံးနိုင်ခြင်း 
+- အသေးစားမှ အလယ်အလတ် အရွယ်အစား မျိုးစုံ (11B နှင့် 90B) - ပြင်ဆင်ရလွယ်ကူရေးနှင့် လွှဲပြောင်းအသုံးပြုနိုင်ရေး 
+- စာသားပဲ မျိုးစိတ်များ (1B နှင့် 3B) - edge / mobile စက်များတွင် အသုံးပြုနိုင်ပြီး latency နည်းခြင်းကို ပံ့ပိုး 
 
-Multimodal support သည် အခမဲ့ models လောကတွင် အဆင့်ကြီးတစ်ခု ဖြစ်သည်။ အောက်ပါကုဒ်ဥပမာသည် Llama 3.2 90B မှ အဖြေကို ရယူရန် ဓာတ်ပုံနှင့် စာသား prompt နှစ်ခုကို လက်ခံသည်။
+မူလ open source ပုံစံများကမ္ဘာဆိုင်ရာမှာ အဖိုးတန်တိုးတက်မှုတစ်ခုဖြစ်သော multimodal မောဒယ်ပံ့ပိုးမှု။ အောက်ဖော်ပြထားသောကုဒ်ဥပမာသည် ဓာတ်ပုံနှင့် စာသား prompt နှစ်မျိုးကို ရယူပြီး ဓာတ်ပုံကို မှတ်ချက်ရေးတယ်။ Llama 3.2 90B Vision Instruct သည် ပယ်ဖျက်ပြီးဖြစ်သောကြောင့် ဤဥပမာတွင် `Llama-4-Scout-17B-16E-Instruct` ကို အသုံးပြုထားသည့် နေရာအသစ်ဖြစ်သည်။ 
 
 
-### Llama 3.2 ဖြင့် Multimodal Support
+### Multimodal Support (Llama 3.2 အယူအဆ; ဥပမာတွင် `Llama-4-Scout-17B-16E-Instruct` ကို အသုံးပြုထားသည်)
 
 ```python 
+import base64
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import (
-    SystemMessage,
-    UserMessage,
-    TextContentItem,
-    ImageContentItem,
-    ImageUrl,
-    ImageDetailLevel,
-)
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# သင့် Microsoft Foundry ပရောဂျက်၏ "အကျဉ်းချုပ်" စာမျက်နှာမှ ဤအချက်များကို ရယူပါ
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Llama-3.2-90B-Vision-Instruct"
+# Llama-3.2-90B-Vision-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-4-Scout-17B-16E-Instruct, a currently available natively multimodal alternative, instead
+model_name = "Llama-4-Scout-17B-16E-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
-response = client.complete(
+# Images are sent as a base64-encoded data URL inside the user message
+with open("sample.jpg", "rb") as image_file:
+    image_data = base64.b64encode(image_file.read()).decode("utf-8")
+
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(
-            content="You are a helpful assistant that describes images in details."
-        ),
-        UserMessage(
-            content=[
-                TextContentItem(text="What's in this image?"),
-                ImageContentItem(
-                    image_url=ImageUrl.load(
-                        image_file="sample.jpg",
-                        image_format="jpg",
-                        detail=ImageDetailLevel.LOW)
-                ),
+        {
+            "role": "system",
+            "content": "You are a helpful assistant that describes images in detail.",
+        },
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "What's in this image?"},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{image_data}",
+                        "detail": "low",
+                    },
+                },
             ],
-        ),
+        },
     ],
     model=model_name,
 )
@@ -155,9 +166,9 @@ response = client.complete(
 print(response.choices[0].message.content)
 ```
 
-## သင်ယူမှုကို ဒီမှာ မရပ်ပါနဲ့၊ ခြေလှမ်းဆက်လက်လျောက်ပါ
+## သင်ယူမှုသည် ဒီမှာ မရပ်စဲပဲ ခရီးကို ဆက်လက်လုပ်ဆောင်ပါ 
 
-ဒီသင်ခန်းစာပြီးစီးပြီးနောက်၊ ကျွန်ုပ်တို့၏ [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ကို ကြည့်ရှု၍ Generative AI အသိပညာကို ဆက်လက်မြှင့်တင်ပါ!
+ဒီသင်ခန်းစာပြီးပြီးအပ်ချိန်မှာ ကျွန်တော်တို့ရဲ့ [Generative AI သင်ယူမှု စုစည်းမှု](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ကို ကြည့်ပြီး Generative AI ကွန်မြူနတီမှာ စွမ်းဆောင်ရည်များကို ဆက်လက်မြှင့်တင်လိုက်ပါ! 
 
 ---
 

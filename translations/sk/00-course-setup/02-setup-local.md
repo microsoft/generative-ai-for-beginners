@@ -1,24 +1,27 @@
-# Miestne nastavenie 🖥️
+# Lokálne nastavenie 🖥️
 
-**Použite tento návod, ak dávate prednosť spusteniu všetkého na vlastnom notebooku.**   
+**Použite tento návod, ak uprednostňujete spustiť všetko na vlastnom notebooku.**   
 Máte dve možnosti: **(A) natívny Python + virtual-env** alebo **(B) VS Code Dev Container s Dockerom**.  
-Vyberte si, čo vám príde jednoduchšie—obe vedú k rovnakým lekciám.
+Vyberte si, čo vám príde jednoduchšie – obe vedú k rovnakým lekciám.
 
-## 1.  Požiadavky
+## 1. Požiadavky
 
-| Nástroj            | Verzia / Poznámky                                                                  |
-|--------------------|-----------------------------------------------------------------------------------|
-| **Python**         | 3.10+ (stiahnite z <https://python.org>)                                          |
-| **Git**            | Najnovšia (súčasť Xcode / Git pre Windows / balíček správcu Linuxu)                |
-| **VS Code**        | Voliteľný, ale odporúčaný <https://code.visualstudio.com>                          |
-| **Docker Desktop** | *Len* pre možnosť B. Bezplatná inštalácia: <https://docs.docker.com/desktop/>     |
+| Nástroj            | Verzia / Poznámky                                                                    |
+|--------------------|--------------------------------------------------------------------------------------|
+| **Python**         | 3.10+ (stiahnuť z <https://python.org>)                                                |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) pre TypeScript príklady v lekciách 6-9 a 11       |
+| **Git**            | Najnovšia verzia (prichádza s Xcode / Git pre Windows / Linux package manager)          |
+| **VS Code**        | Nepovinné, ale odporúčané <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *Iba* pre možnosť B. Bezplatná inštalácia: <https://docs.docker.com/desktop/>                  |
 
 > 💡 **Tip** – Overte nástroje v termináli:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-## 2.  Možnosť A – natívny Python (najrýchlejšie)
+Pre TypeScript príklady skontrolujte `node --version` pred inštaláciou závislostí. V každom adresári príkladu spustite `npm ci`, `npm run build` a `npm start`. Zachovajte zahrnutý TypeScript 5 kompilátor: príklady používajú `ts-node`, ktorý potrebuje API kompilátora, ktoré TypeScript 7 neposkytuje.
 
-### Krok 1  Naklonujte tento repozitár
+## 2. Možnosť A – Natívny Python (najrýchlejšie)
+
+### Krok 1  Klonujte tento repozitár
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
@@ -28,12 +31,12 @@ cd generative-ai-for-beginners
 ### Krok 2 Vytvorte a aktivujte virtuálne prostredie
 
 ```bash
-python -m venv .venv          # vytvoriť jeden
+python -m venv .venv          # make one
 source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ Výzva by teraz mala začínať na (.venv)—to znamená, že ste vo vnútri prostredia.
+✅ V príkazovom riadku by sa malo zobraziť (.venv)—to znamená, že ste vo vnútri prostredia.
 
 ### Krok 3 Nainštalujte závislosti
 
@@ -41,35 +44,35 @@ source .venv/bin/activate     # macOS / Linux
 pip install -r requirements.txt
 ```
 
-Preskočte na Sekciu 3 o [API kľúčoch](#3-pridajte-svoje-api-kľúče)
+Preskočte na sekciu 3 o [API kľúčoch](#3-add-your-api-keys)
 
 ## 2. Možnosť B – VS Code Dev Container (Docker)
 
-Tento repozitár a kurz sme nastavili s [development containerom](https://containers.dev?WT.mc_id=academic-105485-koreyst), ktorý má univerzálne prostredie podporujúce Python3, .NET, Node.js a Java vývoj. Súvisiaca konfigurácia je definovaná v súbore `devcontainer.json` v priečinku `.devcontainer/` v koreňovom adresári tohto repozitára.
+Tento repozitár a kurz sme nastavili s [vývojárskym kontajnerom](https://containers.dev?WT.mc_id=academic-105485-koreyst), ktorý obsahuje univerzálne prostredie podporujúce vývoj v Pythone3, .NET, Node.js a Jave. Súvisiaca konfigurácia je definovaná v súbore `devcontainer.json`, ktorý sa nachádza v priečinku `.devcontainer/` v koreňovom adresári tohto repozitára.
 
->**Prečo si to vybrať?**
->Identické prostredie ako Codespaces; žiadne posuny v závislostiach.
+>**Prečo si vybrať túto možnosť?**
+>Identické prostredie ako v Codespaces; bez posunu závislostí.
 
-### Krok 0 Inštalujte dodatočné nástroje
+### Krok 0 Nainštalujte doplnky
 
-Docker Desktop – overte, že príkaz ```docker --version``` funguje.
+Docker Desktop – overte, že ```docker --version``` funguje.
 Rozšírenie VS Code Remote – Containers (ID: ms-vscode-remote.remote-containers).
 
 ### Krok 1 Otvorte repozitár vo VS Code
 
 Súbor ▸ Otvoriť priečinok…  → generative-ai-for-beginners
 
-VS Code rozpozná `.devcontainer/` a zobrazí výzvu.
+VS Code zistí priečinok .devcontainer/ a zobrazí výzvu.
 
-### Krok 2 Otvorte znova v konteineri
+### Krok 2 Znova otvorte v kontajneri
 
-Kliknite na „Reopen in Container“. Docker najprv zostaví obraz (≈ 3 min pri prvom spustení).
-Keď sa objaví výzva v termináli, ste vo vnútri kontajnera.
+Kliknite na „Reopen in Container“. Docker vytvorí obraz (≈ 3 minúty pri prvom spustení).
+Keď sa zobrazí terminálový prompt, ste vo vnútri kontajnera.
 
-## 2.  Možnosť C – Miniconda
+## 2. Možnosť C – Miniconda
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) je ľahký inštalátor pre inštaláciu [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Pythonu, ako aj niekoľkých balíčkov.
-Conda je správca balíčkov, ktorý uľahčuje vytváranie a prepínanie medzi rôznymi Python [**virtuálnymi prostrediami**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) a balíčkami. Je tiež užitočný pri inštalácii balíčkov, ktoré nie sú dostupné cez `pip`.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) je ľahký inštalátor na inštaláciu [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Pythonu a pár ďalších balíkov.
+Samotný Conda je správca balíkov, ktorý umožňuje ľahko nastavovať a prepínať medzi rôznymi Python [**virtuálnymi prostrediami**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) a balíkmi. Je tiež užitočný na inštaláciu balíkov, ktoré nie sú dostupné cez `pip`.
 
 ### Krok 0  Nainštalujte Miniconda
 
@@ -81,11 +84,11 @@ conda --version
 
 ### Krok 1 Vytvorte virtuálne prostredie
 
-Vytvorte nový súbor pre prostredie (*environment.yml*). Ak používate Codespaces, vytvorte ho v priečinku `.devcontainer`, teda `.devcontainer/environment.yml`.
+Vytvorte nový súbor prostredia (*environment.yml*). Ak používate Codespaces, vytvorte ho v priečinku `.devcontainer`, teda `.devcontainer/environment.yml`.
 
-### Krok 2  Naplňte váš environment file
+### Krok 2  Vyplňte súbor prostredia
 
-Pridajte nasledujúci úryvok do vášho `environment.yml`
+Pridajte nasledujúci úryvok do vášho súboru `environment.yml`
 
 ```yml
 name: <environment-name>
@@ -104,23 +107,23 @@ dependencies:
 
 ### Krok 3 Vytvorte svoje Conda prostredie
 
-Spustite nižšie uvedené príkazy v termináli/príkazovom riadku
+Spustite tieto príkazy v príkazovom riadku/termináli
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # Podcesta .devcontainer sa vzťahuje iba na nastavenia Codespace
+conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
 conda activate ai4beg
 ```
 
-Ak narazíte na problémy, pozrite si [návod na správu Conda prostredí](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst).
+Ak narazíte na problémy, pozrite si [návod na Conda prostredia](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst).
 
-## 2  Možnosť D – Klasický Jupyter / Jupyter Lab (vo vašom prehliadači)
+## 2  Možnosť D – Klasický Jupyter / Jupyter Lab (v prehliadači)
 
 > **Pre koho je to určené?**  
-> Pre všetkých, ktorí milujú klasické rozhranie Jupyter alebo chcú spustiť notebooky bez VS Code.  
+> Pre každého, kto má rád klasické rozhranie Jupyter alebo chce spúšťať notebooky bez VS Code.  
 
-### Krok 1  Uistite sa, že máte nainštalovaný Jupyter
+### Krok 1  Overte, či máte nainštalovaný Jupyter
 
-Pre spustenie Jupyter lokálne otvorte terminál/príkazový riadok, prejdite do adresára kurzu a vykonajte:
+Pre spustenie Jupyter lokálne, v termináli/příkazovom riadku prejdite do adresára kurzu a spustite:
 
 ```bash
 jupyter notebook
@@ -132,24 +135,24 @@ alebo
 jupyterhub
 ```
 
-Spustí sa inštancia Jupyter a URL na prístup k nej sa zobrazí v okne terminálu.
+Týmto sa spustí inštancia Jupyter a URL na prístup sa zobrazí v okne príkazového riadku.
 
-Po prístupe na URL by ste mali vidieť osnovu kurzu a môžete prechádzať k ľubovoľnému súboru `*.ipynb`. Napríklad, `08-building-search-applications/python/oai-solution.ipynb`.
+Po prístupe na URL uvidíte osnovu kurzu a môžete prechádzať do ľubovoľných `*.ipynb` súborov. Napríklad `08-building-search-applications/python/oai-solution.ipynb`.
 
 ## 3. Pridajte svoje API kľúče
 
-Je dôležité udržiavať vaše API kľúče bezpečné pri tvorbe akejkoľvek aplikácie. Odporúčame neukladať žiadne API kľúče priamo v kóde. Uloženie týchto údajov do verejného repozitára by mohlo viesť k bezpečnostným problémom a dokonca neželaným nákladom, ak by ich zneužil niekto s zlým úmyslom.
-Tu je krok za krokom návod, ako vytvoriť `.env` súbor pre Python a pridať svoje prihlasovacie údaje pre Microsoft Foundry Models:
+Uchovávanie API kľúčov bezpečne je dôležité pri tvorbe akýchkoľvek aplikácií. Odporúčame neukladať API kľúče priamo do kódu. Zverejnenie týchto údajov v verejnom repozitári môže viesť k bezpečnostným problémom a neželaným nákladom, ak ich zneužije niekto zlý.
+Tu je krok za krokom návod, ako vytvoriť `.env` súbor v Pythone a pridať prihlasovacie údaje k Microsoft Foundry Models:
 
-> **Poznámka:** GitHub Models (a jeho premenná `GITHUB_TOKEN`) budú ukončené koncom júla 2026. Tento návod používa namiesto toho [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). Preferujete prácu úplne offline? Pozrite sa na [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Poznámka:** Tento návod používa [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [Lekcia 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) vyžaduje Python 3.11+ a používa autentifikáciu Microsoft Entra ID namiesto modelových API kľúčov; postupujte podľa jej lokálneho nastavenia v lekcii. Chcete pracovať úplne offline? Pozrite si [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **Prejdite do adresára svojho projektu**: Otvorte terminál alebo príkazový riadok a prejdite do koreňového adresára projektu, kde chcete vytvoriť `.env` súbor.
+1. **Prejdite do svojho projektového adresára**: Otvorte terminál alebo príkazový riadok a prejdite do koreňového adresára svojho projektu, kde chcete vytvoriť `.env` súbor.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **Vytvorte `.env` súbor**: Použite preferovaný textový editor na vytvorenie nového súboru s názvom `.env`. Ak používate príkazový riadok, môžete použiť `touch` (na Unixových systémoch) alebo `echo` (na Windows):
+2. **Vytvorte súbor `.env`**: Použite svoj preferovaný textový editor na vytvorenie nového súboru s názvom `.env`. Ak používate príkazový riadok, môžete použiť `touch` (na Unixových systémoch) alebo `echo` (na Windows):
 
    Unixové systémy:
 
@@ -163,61 +166,61 @@ Tu je krok za krokom návod, ako vytvoriť `.env` súbor pre Python a pridať sv
    echo . > .env
    ```
 
-3. **Upravte `.env` súbor**: Otvorte `.env` súbor v textovom editore (napr. VS Code, Notepad++ alebo akýkoľvek iný editor). Pridajte do súboru nasledujúce riadky a nahraďte zástupné hodnoty vaším skutočným koncovým bodom projektu Microsoft Foundry a API kľúčom:
+3. **Upravte súbor `.env`**: Otvorte súbor `.env` v textovom editore (napríklad VS Code, Notepad++ alebo inom editore). Pridajte nasledujúce riadky, pričom nahraďte zástupné údaje vašim skutočným Microsoft Foundry endpointom a API kľúčom:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
 4. **Uložte súbor**: Uložte zmeny a zatvorte textový editor.
 
-5. **Nainštalujte `python-dotenv`**: Ak ste tak ešte neurobili, budete potrebovať nainštalovať balík `python-dotenv` na načítanie premenných prostredia zo súboru `.env` do vášho Python skriptu. Môžete ho nainštalovať pomocou `pip`:
+5. **Nainštalujte `python-dotenv`**: Ak ste tak ešte neurobili, budete musieť nainštalovať balík `python-dotenv`, ktorý načíta premenné prostredia zo súboru `.env` do vašej Python aplikácie. Môžete ho nainštalovať pomocou `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Načítajte premenné prostredia vo vašom Python skripte**: Vo vašom Python skripte použite balík `python-dotenv` na načítanie premenných prostredia zo súboru `.env`:
+6. **Načítajte premenné prostredia vo svojom Python skripte**: Vo vašom Python skripte použite balík `python-dotenv` na načítanie premenných prostredia zo súboru `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Načítajte premenné prostredia zo súboru .env
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Prístup k premenným Microsoft Foundry Models
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-To je všetko! Úspešne ste vytvorili `.env` súbor, pridali svoje prihlasovacie údaje Microsoft Foundry Models a načítali ich vo vašej Python aplikácii.
+Hotovo! Úspešne ste vytvorili `.env` súbor, pridali prihlasovacie údaje Microsoft Foundry Models a načítali ich do vašej Python aplikácie.
 
-🔐 Nikdy necommitujte `.env`—je už v `.gitignore`.
-Kompletné pokyny poskytovateľa nájdete v [`providers.md`](03-providers.md).
+🔐 Nikdy necommitujte .env – už je pridaný v .gitignore.
+Kompletné inštrukcie poskytovateľa nájdete v [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. Čo ďalej?
 
-| Chcem…              | Ísť na…                                                                |
-|---------------------|------------------------------------------------------------------------|
-| Začať Lekciu 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| Nastaviť poskytovateľa LLM | [`providers.md`](03-providers.md)                                       |
-| Stretnúť ďalších študentov | [Pridajte sa k nášmu Discordu](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) |
+| Chcem…             | Ísť na…                                                             |
+|---------------------|-------------------------------------------------------------------|
+| Začať lekciu 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)                     |
+| Nastaviť poskytovateľa LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                           |
+| Spoznajte iných študentov | [Pripojte sa k nášmu Discordu](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)           |
 
 ## 5. Riešenie problémov
 
-| Príznak                                   | Riešenie                                                         |
-|-------------------------------------------|-----------------------------------------------------------------|
-| `python not found`                        | Pridajte Python do PATH alebo znova otvorte terminál po inštalácii|
-| `pip` nemôže vytvoriť wheels (Windows)   | `pip install --upgrade pip setuptools wheel` a potom skúste znova.|
-| `ModuleNotFoundError: dotenv`             | Spustite `pip install -r requirements.txt` (env nebolo nainštalované).|
-| Zlyhanie Docker buildu *No space left*    | Docker Desktop ▸ *Settings* ▸ *Resources* → zväčšite diskovú šírku.|
-| VS Code stále žiada opätovné otvorenie    | Môžete mať aktivované obe možnosti; vyberte si jednu (venv **alebo** kontajner)|
-| OpenAI chyby 401 / 429                    | Skontrolujte hodnotu `OPENAI_API_KEY` / limity požiadaviek.       |
-| Chyby pri používaní Conda                 | Nainštalujte Microsoft AI knižnice cez `conda install -c microsoft azure-ai-ml`|
+| Príznak                                   | Riešenie                                                      |
+|-------------------------------------------|--------------------------------------------------------------|
+| `python not found`                        | Pridajte Python do PATH alebo znova otvorte terminál po inštalácii  |
+| `pip` nemôže vytvoriť kolieska (Windows) | Nainštalujte `pip install --upgrade pip setuptools wheel` a skúste znova.          |
+| `ModuleNotFoundError: dotenv`             | Spustite `pip install -r requirements.txt` (prostredie nebolo nainštalované).      |
+| Docker build zlyháva *No space left*        | Docker Desktop ▸ *Settings* ▸ *Resources* → zväčšite veľkosť disku. |
+| VS Code stále žiada o znovuotvorenie         | Môžete mať aktívne obe možnosti; vyberte jednu (venv **alebo** kontajner)|
+| OpenAI chyby 401 / 429                   | Skontrolujte hodnotu `OPENAI_API_KEY` / limity požiadaviek.         |
+| Chyby pri používaní Conda                       | Nainštalujte Microsoft AI knižnice pomocou `conda install -c microsoft azure-ai-ml`|
 
 ---
 

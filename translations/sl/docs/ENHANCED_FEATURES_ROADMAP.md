@@ -1,38 +1,38 @@
-# Načrt izboljšav in nadgradenj
+# Načrt izboljšanih funkcij in nadgradenj
 
-Ta dokument povzema priporočene izboljšave in nadgradnje učnega načrta Generative AI for Beginners, temelječe na celovitem pregledu kode in analizi najboljših praks v industriji.
+Ta dokument predstavlja priporočene nadgradnje in izboljšave učnega načrta Generative AI for Beginners na podlagi celovitega pregleda kode in analize najboljših praks v panogi.
 
 ## Povzetek za vodstvo
 
-Koda je bila analizirana glede varnosti, kakovosti kode in izobraževalne učinkovitosti. Ta dokument poda priporočila za takojšnje popravke, izboljšave na kratki rok in prihodnje nadgradnje.
+Zbirka kode je bila analizirana z vidika varnosti, kakovosti kode in učinkovitosti pri učenju. Ta dokument vsebuje priporočila za takojšnje popravke, kratkoročne izboljšave in prihodnje nadgradnje.
 
 ---
 
-## 1. Varnostne izboljšave (Prednost: Kritično)
+## 1. Varnostne izboljšave (prednostna naloga: kritično)
 
-### 1.1 Tekoči popravki (Zaključeno)
+### 1.1 Takojšnji popravki (dokončano)
 
-| Težava | Vplivane datoteke | Status |
+| Težava | Prizadete datoteke | Stanje |
 |-------|----------------|--------|
 | Trdo kodiran SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Popravljeno |
-| Manjkajoča validacija okolja | Več JS/TS datotek | Popravljeno |
+| Manjkajoče preverjanje env | Več datotek JS/TS | Popravljeno |
 | Nevarni klici funkcij | `11-integrating-with-function-calling/js-githubmodels/app.js` | Popravljeno |
-| Izpusti ročajev datotek | `08-building-search-applications/scripts/` | Popravljeno |
-| Manjkajoči zahtevi za timeout | `09-building-image-applications/python/` | Popravljeno |
+| Puščanje ročic datotek | `08-building-search-applications/scripts/` | Popravljeno |
+| Manjkajoče časovne omejitve zahtev | `09-building-image-applications/python/` | Popravljeno |
 
 ### 1.2 Priporočene dodatne varnostne funkcije
 
 1. **Primeri omejevanja hitrosti**
-   - Dodajte primer kode, ki prikazuje, kako uvesti omejevanje hitrosti za API klice
-   - Prikažite vzorce eksponentnega vračanja nazaj
+   - Dodajte vzorčno kodo, ki prikazuje, kako implementirati omejevanje hitrosti za klice API-ja
+   - Predstavite vzorce eksponentnega čakanja pred ponovnim poskusom
 
-2. **Rotacija API ključev**
-   - Dodajte dokumentacijo o najboljših praksah za rotacijo API ključev
-   - Vključite primere uporabe Azure Key Vault ali podobnih storitev
+2. **Menjava ključev API-ja**
+   - Dodajte dokumentacijo o najboljših praksah za menjavo ključev API-ja
+   - Vključite primere uporabe storitve Azure Key Vault ali podobnih storitev
 
 3. **Integracija varnosti vsebine**
-   - Dodajte primere uporabe Azure Content Safety API
-   - Prikažite vzorce moderiranja vhodnih/izhodnih podatkov
+   - Dodajte primere uporabe API-ja Azure Content Safety
+   - Predstavite vzorce moderiranja vhodnih in izhodnih podatkov
 
 ---
 
@@ -42,29 +42,29 @@ Koda je bila analizirana glede varnosti, kakovosti kode in izobraževalne učink
 
 | Datoteka | Namen |
 |------|---------|
-| `.eslintrc.json` | Pravila za lintanje JavaScript/TypeScript |
-| `.prettierrc` | Standardi oblikovanja kode |
-| `pyproject.toml` | Konfiguracija orodij za Python (Black, Ruff, mypy) |
+| `.eslintrc.json` | Pravila za preverjanje kode JavaScript/TypeScript |
+| `.prettierrc` | Standardi za oblikovanje kode |
+| `pyproject.toml` | Konfiguracija orodij Python (Black, Ruff, mypy) |
 
-### 2.2 Ustvarjene deljene pripomočke
+### 2.2 Ustvarjeni skupni pripomočki
 
-Novi modul `shared/python/` z:
-- `env_utils.py` - Upravljanje okoljskih spremenljivk
-- `input_validation.py` - Validacija in sanacija vhodnih podatkov
-- `api_utils.py` - Varnostni ovoji za klice API
+Nov modul `shared/python/` z:
+- `env_utils.py` - Upravljanje spremenljivk okolja
+- `input_validation.py` - Preverjanje in očiščenje vhodnih podatkov
+- `api_utils.py` - Varni ovoji za zahteve API-ja
 
 ### 2.3 Priporočene izboljšave kode
 
-1. **Pokritost s tipi**
-   - Dodajte tipizirane napovedi v vse Python datoteke
-   - Omogočite strogi način TypeScript za vse TS projekte
+1. **Pokritost z namigi za tipe**
+   - Dodajte namige za tipe vsem datotekam Python
+   - V vseh projektih TS omogočite strogi način TypeScripta
 
 2. **Standardi dokumentacije**
-   - Dodajte docstring-e v vse Python funkcije
-   - Dodajte JSDoc komentarje v vse JavaScript/TypeScript funkcije
+   - Dodajte docstringe vsem funkcijam Python
+   - Dodajte komentarje JSDoc vsem funkcijam JavaScript/TypeScript
 
-3. **Testni okvir**
-   - Dodajte konfiguracijo pytest in primere testov _(izvedeno: pytest konfiguracija v `pyproject.toml`; primeri testov za deljene pripomočke v [`tests/`](../../../tests) se izvajajo v CI)_
+3. **Oglasno ogrodje za testiranje**
+   - Dodajte konfiguracijo pytest in vzorčne teste _(opravljeno: konfiguracija pytest v `pyproject.toml`; vzorčni testi za skupne pripomočke v [`tests/`](../../../tests) se izvajajo v CI)_
    - Dodajte konfiguracijo Jest za JavaScript/TypeScript
 
 ---
@@ -73,67 +73,67 @@ Novi modul `shared/python/` z:
 
 ### 3.1 Nove teme lekcij
 
-1. **Varnost v AI aplikacijah** (Predlagana lekcija 22)
-   - Napadi in obrambe pred vbrizgavanjem promptov
-   - Upravljanje API ključev
+1. **Varnost v aplikacijah umetne inteligence** (predlagana lekcija 22)
+   - Napadi z vbrizgavanjem pozivov in zaščita pred njimi
+   - Upravljanje ključev API-ja
    - Moderiranje vsebine
    - Omejevanje hitrosti in preprečevanje zlorab
 
-2. **Produkcijska uvedba** (Predlagana lekcija 23)
+2. **Uvajanje v produkcijo** (predlagana lekcija 23)
    - Kontejnerizacija z Dockerjem
-   - CI/CD pipeline-i
-   - Nadzor in beleženje
+   - Cevovodi CI/CD
+   - Spremljanje in beleženje
    - Upravljanje stroškov
 
-3. **Napredne RAG tehnike** (Predlagana lekcija 24)
-   - Hibridno iskanje (ključna beseda + semantično)
-   - Strategije ponovnega razvrščanja
+3. **Napredne tehnike RAG** (predlagana lekcija 24)
+   - Hibridno iskanje (ključne besede + semantično)
+   - Strategije prerazvrščanja
    - Večmodalni RAG
-   - Merjenje učinkovitosti
+   - Merila za vrednotenje
 
 ### 3.2 Izboljšave obstoječih lekcij
 
 | Lekcija | Priporočena izboljšava |
 |--------|------------------------|
 | 06 - Generiranje besedila | Dodajte primere pretočnih odzivov |
-| 07 - Chat aplikacije | Dodajte vzorce pogovorne memorije |
-| 08 - Iskalne aplikacije | Dodajte primerjavo vektorskih baz podatkov |
-| 09 - Generiranje slik | Dodajte primere urejanja/variacij slik |
-| 11 - Klic funkcij | Dodajte vzporedni klic funkcij |
-| 15 - RAG | Dodajte primerjavo strategije razdelitve |
-| 17 - AI agenti | Dodajte orkestracijo več agentov |
+| 07 - Klepetalne aplikacije | Dodajte vzorce pomnilnika pogovora |
+| 08 - Iskalne aplikacije | Dodajte primerjavo vektorskih podatkovnih baz |
+| 09 - Generiranje slik | Dodajte primere urejanja in variacij slik |
+| 11 - Klicanje funkcij | Dodajte vzporedno klicanje funkcij |
+| 15 - RAG | Dodajte primerjavo strategij razčlenjevanja na odseke |
+| 17 - Agenti umetne inteligence | Dodajte orkestracijo več agentov |
 
 ---
 
-## 4. Modernizacija API
+## 4. Posodobitev API-jev
 
-### 4.1 Zastareli vzorci API (Migracija zaključena)
+### 4.1 Zastareli vzorci API-jev (selitev dokončana)
 
-Vsi Python in TypeScript **chat** primeri so bili migrirani iz Chat Completions API na **Responses API** (`client.responses.create(...)` → `response.output_text`).
+Vsi vzorci **klepeta** v Pythonu in TypeScriptu so bili preseljeni z API-ja Chat Completions na **Responses API** (`client.responses.create(...)` → `response.output_text`).
 
-| Stari vzorec | Nov vzorec | Status |
+| Stari vzorec | Novi vzorec | Stanje |
 |-------------|-------------|--------|
-| `openai.api_type = "azure"` / `AzureOpenAI()` (chat) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Zaključeno |
-| `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Zaključeno |
-| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` paket `client.responses.create()` → `response.output_text` | Zaključeno |
-| `df.append()` (pandas) | `pd.concat()` | Zaključeno |
+| `openai.api_type = "azure"` / `AzureOpenAI()` (klepet) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Dokončano |
+| `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Dokončano |
+| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | Paket `openai` `client.responses.create()` → `response.output_text` | Dokončano |
+| `df.append()` (pandas) | `pd.concat()` | Dokončano |
 
-> **Opomba:** Primeri Microsoft Foundry Models, ki uporabljajo `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`), ostajajo na Model Inference API, ki ne podpira Responses API. `AzureOpenAI()` je namensko ohranjen tam, kjer je še veljaven (vdelave in generiranje slik).
+> **Opomba:** Beta SDK `azure-ai-inference` / `@azure-rest/ai-inference` (`client.complete()`) je bil ukinjen 2026-08-26. Vzorci Microsoft Foundry Models zdaj uporabljajo SDK `openai` z vstopno točko Foundry `/openai/v1/`: `client.responses.create()` za modele OpenAI, kot je `gpt-5-mini`, in `client.chat.completions.create()` za modele, ki niso OpenAI (npr. Llama), ter predstavitve `temperature`. `AzureOpenAI()` je namenoma ohranjen tam, kjer je še veljaven (vdelave in generiranje slik).
 
-### 4.2 Nove funkcije API za demonstracijo
+### 4.2 Nove funkcije API-ja za predstavitev
 
 1. **Strukturirani izhodi** (OpenAI)
-   - JSON način
-   - Klic funkcij z natančnimi shemami
+   - Način JSON
+   - Klicanje funkcij s strogimi shemami
 
-2. **Vidne zmožnosti**
-   - Analiza slik z GPT-4o (vision)
-   - Večmodalni prompti
+2. **Zmožnosti vida**
+   - Analiza slik z GPT-4o (vid)
+   - Večmodalni pozivi
 
-3. **Orodja vgrajena v Responses API** (nadomešča zastareli Assistants API)
-   - Interpreter kode
-   - Iskanje datotek
-   - Iskanje po spletu in prilagojena orodja
+3. **Vgrajena orodja Responses API** (nadomeščajo zastareli Assistants API)
+   - Tolmač kode
+   - Iskanje po datotekah
+   - Spletno iskanje in orodja po meri
 
 ---
 
@@ -141,7 +141,7 @@ Vsi Python in TypeScript **chat** primeri so bili migrirani iz Chat Completions 
 
 ### 5.1 Izboljšave CI/CD
 
-Implementirano v [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): Python lintanje/formatiranje (Ruff + Black) je **prisilno** za vzdrževani modul `shared/` in se izvaja **svetovalno** za preostanek učnega načrta, poleg tega je svetovalni prehod ESLint za JavaScript/TypeScript. Ilustrativna izhodiščna točka je bila:
+Implementirano v [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): preverjanje in oblikovanje kode Python (Ruff + Black) se **obvezno** izvaja v vzdrževanem modulu pripomočkov `shared/`, v preostalem učnem načrtu pa **svetovalno**; poleg tega se svetovalno izvaja ESLint za JavaScript/TypeScript. Izhodiščna ponazoritev je bila:
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -174,7 +174,7 @@ jobs:
 
 ### 5.2 Varnostno pregledovanje
 
-Implementirano v [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): analiza CodeQL za Python in JavaScript/TypeScript (ob push-u, pull requestu in tedenskih urnikih) ter pregled odvisnosti pri pull requestih. Ilustrativna izhodiščna točka je bila:
+Implementirano v [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): analiza CodeQL za Python in JavaScript/TypeScript (ob potisku sprememb, zahtevi za povleci in tedensko) ter pregled odvisnosti pri zahtevah za povlek. Izhodiščna ponazoritev je bila:
 
 ```yaml
 # .github/workflows/security.yml
@@ -203,9 +203,9 @@ jobs:
 
 ## 6. Izboljšave izkušnje razvijalcev
 
-### 6.1 Izboljšave DevContainer
+### 6.1 Izboljšave DevContainerja
 
-Implementirano v [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) in [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): container zdaj vključuje razširitve Pylance, Black, Ruff, ESLint, Prettier in Copilot, omogoča oblikovanje ob shranjevanju povezano s konfiguracijo Black/Prettier iz repozitorija ter namesti orodja za razvoj (`ruff`, `black`, `mypy`, `pytest`), da je [workflow za kakovost kode](../../../.github/workflows/code-quality.yml) mogoče reproducirati lokalno. Osnovna slika `mcr.microsoft.com/devcontainers/universal` že vsebuje Python in Node, zato dodatnih funkcij ni potrebno. Ilustrativna izhodiščna točka je bila:
+Implementirano v [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) in [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): vsebnik zdaj vključuje razširitve Pylance, oblikovalnik Black, Ruff, ESLint, Prettier in Copilot, omogoča oblikovanje ob shranjevanju, povezano s konfiguracijo Black/Prettier v repozitoriju, ter namesti orodja za razvijalce (`ruff`, `black`, `mypy`, `pytest`), tako da je mogoče [potek dela za kakovost kode](../../../.github/workflows/code-quality.yml) ponoviti lokalno. Osnovna slika `mcr.microsoft.com/devcontainers/universal` že vključuje Python in Node, zato dodatne funkcije niso potrebne. Izhodiščna ponazoritev je bila:
 
 ```json
 {
@@ -239,113 +239,113 @@ Implementirano v [`.devcontainer/devcontainer.json`](../../../.devcontainer/devc
 }
 ```
 
-### 6.2 Interaktivno igrališče
+### 6.2 Interaktivno okolje
 
 Razmislite o dodajanju:
-- Jupiter zvezkov z vnaprej izpolnjenimi API ključi (prek okolja)
-- Demo-ja Gradio/Streamlit za vizualne učence
-- Interaktivnih kvizov za ocenjevanje znanja
+- Zvezkov Jupyter z vnaprej izpolnjenimi ključi API-ja (prek okolja)
+- Predstavitev Gradio/Streamlit za vizualne učence
+- Interaktivnih kvizov za preverjanje znanja
 
 ---
 
-## 7. Podpora več jezikom
+## 7. Podpora za več programskih jezikov
 
 ### 7.1 Trenutna pokritost jezikov
 
-| Tehnologija | Pokrite lekcije | Status |
+| Tehnologija | Zajete lekcije | Stanje |
 |------------|-----------------|--------|
-| Python | Vse | Popolno |
+| Python | Vse | Dokončano |
 | TypeScript | 06-09, 11 | Delno |
 | JavaScript | 06-08, 11 | Delno |
 | .NET/C# | Nekatere | Delno |
 
 ### 7.2 Priporočene dopolnitve
 
-1. **Go** - rast orodij za AI/ML
-2. **Rust** - aplikacije, kritične za zmogljivost
-3. **Java/Kotlin** - poslovne aplikacije
+1. **Go** - Vse bolj razširjen v orodjih za AI/ML
+2. **Rust** - Aplikacije, kjer je zmogljivost ključnega pomena
+3. **Java/Kotlin** - Poslovne aplikacije
 
 ---
 
 ## 8. Optimizacije zmogljivosti
 
-### 8.1 Optimizacije na nivoju kode
+### 8.1 Optimizacije na ravni kode
 
-1. **Vzorec Async/Await**
-   - Dodajte asinhrone primere za obdelavo serij
-   - Pokažite vzporedne klice API
+1. **Vzorci async/await**
+   - Dodajte asinhrone primere za paketno obdelavo
+   - Predstavite sočasne klice API-ja
 
 2. **Strategije predpomnjenja**
    - Dodajte primere predpomnjenja vdelav
-   - Prikažite vzorce predpomnjenja odgovorov
+   - Predstavite vzorce predpomnjenja odzivov
 
-3. **Optimizacija tokenov**
+3. **Optimizacija žetonov**
    - Dodajte primere uporabe tiktoken
-   - Prikažite tehnike stiskanja promptov
+   - Predstavite tehnike stiskanja pozivov
 
 ### 8.2 Primeri optimizacije stroškov
 
 Dodajte primere, ki prikazujejo:
 - Izbiro modela glede na zahtevnost naloge
-- Inženiring promptov za učinkovito rabo tokenov
-- Serijsko obdelavo za količinske operacije
+- Inženiring pozivov za učinkovito rabo žetonov
+- Paketno obdelavo za operacije v velikem obsegu
 
 ---
 
 ## 9. Dostopnost in internacionalizacija
 
-### 9.1 Trenutni status prevodov
+### 9.1 Trenutno stanje prevodov
 
-Vsi prevodi so **popolni** in avtomatsko ustvarjeni z [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), ki ohranja več kot 50 jezikov učnega načrta skladno z izvirnikom v angleščini. Prevedena vsebina je shranjena pod `translations/`, lokalizirane slike pod `translated_images/`; celoten seznam razpoložljivih jezikov je objavljen na vrhu README v repozitoriju.
+Vsi prevodi so **dokončani** in jih samodejno ustvari [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), ki pripravi in ohranja več kot 50 jezikovnih različic učnega načrta usklajenih z angleškim izvirnikom. Prevedena vsebina je shranjena v `translations/`, lokalizirane slike pa v `translated_images/`; celoten seznam razpoložljivih jezikov je objavljen na vrhu datoteke README v repozitoriju.
 
-| Vidik | Status |
+| Vidik | Stanje |
 |--------|--------|
-| Pokritost prevodov | Popolno — več kot 50 jezikov, vse lekcije |
-| Metoda prevoda | Avtomatizirano prek [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
-| Sinhronizacija z angleškim izvirnikom | Da — samodejno obnovljeno |
+| Pokritost prevodov | Dokončano — več kot 50 jezikov, vse lekcije |
+| Način prevajanja | Samodejno prek [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
+| Usklajenost z angleškim izvirnikom | Da — samodejno se znova ustvari |
 
 ### 9.2 Izboljšave dostopnosti
 
-1. Dodajte alt besedilo v vse slike
-2. Zagotovite pravilno osvetlitev sintakse v primerih kode
-3. Dodajte prepis videov za vse video vsebine
-4. Zagotovite barvni kontrast po WCAG smernicah
+1. Dodajte nadomestno besedilo vsem slikam
+2. Poskrbite za ustrezno označevanje sintakse v vzorcih kode
+3. Dodajte prepise za vse videoposnetke
+4. Poskrbite, da barvni kontrast ustreza smernicam WCAG
 
 ---
 
-## 10. Prednostna izvedba
+## 10. Prednostni vrstni red implementacije
 
-### Faza 1: Takojšnje (1-2 teden)
-- [x] Popravite kritične varnostne težave
-- [x] Dodajte konfiguracijo kakovosti kode
-- [x] Ustvarite deljene pripomočke
-- [x] Dokumentirajte varnostna navodila
+### Faza 1: Takoj (1.–2. teden)
+- [x] Odpravite kritične varnostne težave
+- [x] Dodajte konfiguracijo za kakovost kode
+- [x] Ustvarite skupne pripomočke
+- [x] Dokumentirajte varnostne smernice
 
-### Faza 2: Kratkoročno (3-4 teden)
-- [x] Posodobite zastarele vzorce API (Chat Completions → Responses API, Python + TypeScript)
-- [ ] Dodajte tipizirane napovedi v vse Python datoteke (izvedeno za vzdrževani modul `shared/`; primeri lekcij so ostali preprosti)
-- [x] Dodajte CI/CD workflow-e za kakovost kode
-- [x] Ustvarite workflow za varnostno pregledovanje
+### Faza 2: Kratkoročno (3.–4. teden)
+- [x] Posodobite zastarele vzorce API-jev (Chat Completions → Responses API, Python + TypeScript)
+- [ ] Dodajte namige za tipe vsem datotekam Python (opravljeno za vzdrževani modul `shared/`; vzorci lekcij so ostali preprosti)
+- [x] Dodajte poteke dela CI/CD za kakovost kode
+- [x] Ustvarite potek dela za varnostno pregledovanje
 
-### Faza 3: Srednjeročno (2-3 mesec)
+### Faza 3: Srednjeročno (2.–3. mesec)
 - [ ] Dodajte novo lekcijo o varnosti
-- [ ] Dodajte lekcijo o produkcijski uvedbi
-- [x] Izboljšajte nastavitev DevContainer
-- [ ] Dodajte interaktivne demoje
+- [ ] Dodajte lekcijo o uvajanju v produkcijo
+- [x] Izboljšajte nastavitev DevContainerja
+- [ ] Dodajte interaktivne predstavitve
 
-### Faza 4: Dolgoročno (4+ mesec)
-- [ ] Dodajte napredno lekcijo o RAG
-- [ ] Razširite jezikovno pokritost
-- [ ] Dodajte obsežen testni paket
-- [ ] Ustvarite certifikacijski program
+### Faza 4: Dolgoročno (4. mesec in pozneje)
+- [ ] Dodajte napredno lekcijo RAG
+- [ ] Razširite podporo za jezike
+- [ ] Dodajte celovit nabor testov
+- [ ] Ustvarite program certificiranja
 
 ---
 
 ## Zaključek
 
-Ta načrt predstavlja strukturiran pristop k izboljšanju učnega načrta Generative AI for Beginners. Z reševanjem varnostnih vprašanj, modernizacijo API-jev in dodajanjem izobraževalne vsebine bo tečaj bolje pripravil študente na razvoj AI aplikacij v resničnem svetu.
+Ta načrt predstavlja strukturiran pristop k izboljšanju učnega načrta Generative AI for Beginners. Z obravnavo varnostnih vprašanj, posodobitvijo API-jev in dodajanjem izobraževalnih vsebin bo tečaj študente bolje pripravil na razvoj aplikacij umetne inteligence v resničnem svetu.
 
-Za vprašanja ali prispevke odprite težavo v GitHub repozitoriju.
+Če imate vprašanja ali želite prispevati, odprite prijavo v repozitoriju GitHub.
 
 ---
 

@@ -20,19 +20,21 @@
 
 ![Dialog showing buttons to create a codespace](../../../translated_images/zh-TW/who-will-pay.4c0609b1c7780f44.webp)
 
-#### 2.1 新增秘密金鑰
+#### 2.1 為 OpenAI 範例新增密鑰
 
 1. ⚙️ 齒輪圖示 -> Command Pallete-> Codespaces : Manage user secret -> Add a new secret。
 2. 名稱輸入 OPENAI_API_KEY，貼上你的 API 金鑰，點擊儲存。
 
+對於[課程 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)，請略過此 API 金鑰步驟。其 Python 和 .NET 範例使用 Microsoft Entra ID 登入 Foundry 專案。請依照課程本身的相依性與環境設定，包括 Python 3.11+ 或 .NET 8 SDK 或更新版本。
+
 ### 3. 下一步？
 
-| 我想要…           | 前往…                                                                          |
-|---------------------|-------------------------------------------------------------------------------|
-| 開始第一堂課      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)            |
-| 離線使用            | [`setup-local.md`](02-setup-local.md)                                          |
-| 設定大型語言模型提供者 | [`providers.md`](03-providers.md)                                               |
-| 認識其他學員       | [加入我們的 Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)  |
+| 我想要…          | 前往…                                                                  |
+|---------------------|-------------------------------------------------------------------------|
+| 開始第 1 課      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| 離線工作        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| 設定 LLM 提供者 | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| 認識其他學習者 | [加入我們的 Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## 疑難排解
 
@@ -57,33 +59,33 @@
    echo . > .env
    ```
 
-3. **編輯 `.env` 檔案**：使用文字編輯器（例如 VS Code、Notepad++ 或任一編輯器）開啟 `.env` 檔案，加入以下幾行，並以你自己的 Microsoft Foundry Models 端點與金鑰替換佔位符（詳見[`providers.md`](03-providers.md) 取得方法）：
+3. **編輯 `.env` 檔案**: 使用文字編輯器開啟 `.env` 檔案 (例如 VS Code、Notepad++ 或任何其他編輯器)。將下列幾行新增至檔案，並將預留位置替換為您實際的 Microsoft Foundry Models 端點和金鑰 (請參閱 [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) 以了解如何取得這些資訊):
 
-   > **注意：** GitHub Models（及其 `GITHUB_TOKEN` 變數）將於 2026 年 7 月底下架，請改用 [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst)。
+   > **注意:** 使用 [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) 來使用代管模型。 [第 17 課](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) 使用 Microsoft Entra ID，而非模型 API 金鑰；請依照該課程中的設定步驟操作。
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. <strong>儲存檔案</strong>：儲存修改後關閉文字編輯器。
+4. <strong>儲存檔案</strong>: 儲存變更並關閉文字編輯器。
 
-5. **安裝 `python-dotenv` 套件**：若尚未安裝，請使用 `pip` 安裝 `python-dotenv`，以便從 `.env` 檔案載入環境變數到你的 Python 應用程式：
+5. **安裝 `python-dotenv`**: 如果您尚未安裝，則需要安裝 `python-dotenv` 套件，以從 `.env` 檔案將環境變數載入您的 Python 應用程式。您可以使用以下指令安裝： `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **在 Python 腳本中載入環境變數**：使用 `python-dotenv` 套件從 `.env` 檔案載入環境變數：
+6. **在 Python 指令碼中載入環境變數**: 在 Python 指令碼中，使用 `python-dotenv` 套件從 `.env` 檔案載入環境變數：
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # 從 .env 檔案載入環境變數
+   # Load environment variables from .env file
    load_dotenv()
 
-   # 存取 Microsoft Foundry Models 的變數
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
@@ -94,7 +96,7 @@
 
 ## 如何在本機電腦上執行
 
-若你想在本機電腦上執行程式碼，需先安裝某版本的 [Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst)。
+若要在本機執行 Python 範例，[安裝 Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) 並查看課程的需求。第 17 課需要 Python 3.11 以上版本及其專屬相依項目；其 .NET 替代方案則需要 .NET 8 SDK 或更新版本。
 
 之後，你必須將本程式庫克隆（clone）下來：
 
@@ -140,7 +142,7 @@ dependencies:
 conda install -c microsoft azure-ai-ml
 ```
 
-環境檔案指定我們的依賴。`<environment-name>` 代表你想使用的 Conda 環境名稱，`<python-version>` 為想使用的 Python 版本，例如 `3` 代表 Python 最新大版本。
+環境檔案會指定我們需要的相依套件。`<environment-name>` 指的是您想用於 Conda 環境的名稱，而 `<python-version>` 是您想使用的 Python 版本。對於第 17 課，請選擇 `3.11` 或更新版本，並安裝該課程專屬的需求套件，而不要只依賴這個通用環境。
 
 完成後，在命令列/終端機執行以下指令，建立你的 Conda 環境。
 
@@ -225,7 +227,7 @@ jupyterhub
 
 當您提交拉取請求時，CLA-bot 將自動判斷您是否需要提供 CLA 並相應地標註 PR（例如標籤、評論）。只需按照機器人提供的指示操作即可。您只需在所有使用我們 CLA 的倉庫中執行一次此操作。
 
-本專案已採用 [Microsoft 開源行為準則](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst)。如需更多資訊，請閱讀行為準則常見問題或使用 [Email opencode](opencode@microsoft.com) 聯絡我們，提出任何其他問題或意見。
+本專案已採用 [Microsoft 開放原始碼行為準則](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst)。如需更多資訊，請閱讀行為準則常見問題，或透過 [寄電子郵件給 opencode](mailto:opencode@microsoft.com) 聯絡我們，提出其他問題或意見。
 
 ## 讓我們開始吧
 

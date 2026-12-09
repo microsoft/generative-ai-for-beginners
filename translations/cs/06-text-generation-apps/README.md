@@ -1,117 +1,117 @@
-# Tvorba aplikací pro generování textu
+# Vytváření aplikací pro generování textu
 
-[![Tvorba aplikací pro generování textu](../../../translated_images/cs/06-lesson-banner.a5c629f990a636c8.webp)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
+[![Vytváření aplikací pro generování textu](../../../translated_images/cs/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
 
-> _(Klikněte na obrázek výše pro zhlédnutí videa této lekce)_
+> _(Kliknutím na obrázek výše zobrazíte video této lekce)_
 
-Zatím jste v tomto kurzu viděli, že existují základní koncepty jako promptování a dokonce celá disciplína zvaná „prompt engineering“. Mnoho nástrojů, se kterými můžete komunikovat, jako ChatGPT, Office 365, Microsoft Power Platform a další, podporuje použití promptů k dosažení určitého cíle.
+V tomto kurikulu jste se už seznámili se základními pojmy, jako jsou prompty, a dokonce i s celým oborem zvaným „prompt engineering“. Mnoho nástrojů, se kterými můžete pracovat, například ChatGPT, Office 365, Microsoft Power Platform a další, podporuje používání promptů k provádění různých úkolů.
 
-Abychom mohli takovou zkušenost přidat do aplikace, je potřeba pochopit koncepty jako prompty, completions a zvolit knihovnu, se kterou budeme pracovat. To přesně se naučíte v této kapitole.
+Chcete-li podobné prostředí přidat do aplikace, musíte porozumět pojmům, jako jsou prompty a vygenerované odpovědi, a vybrat si knihovnu, se kterou budete pracovat. Právě to se v této kapitole naučíte.
 
 ## Úvod
 
-V této kapitole se naučíte:
+V této kapitole:
 
-- Seznámit se s knihovnou openai a jejími základními koncepty.
-- Vytvořit aplikaci pro generování textu pomocí openai.
-- Pochopit, jak používat koncepty jako prompt, temperature a tokens k tvorbě aplikace pro generování textu.
+- Seznámíte se s knihovnou openai a jejími základními pojmy.
+- Vytvoříte aplikaci pro generování textu pomocí knihovny openai.
+- Pochopíte, jak při vytváření aplikace pro generování textu používat pojmy jako prompt, teplota a tokeny.
 
-## Cíle učení
+## Cíle výuky
 
-Na konci této lekce budete schopni:
+Na konci této lekce budete umět:
 
 - Vysvětlit, co je aplikace pro generování textu.
-- Vytvořit aplikaci pro generování textu pomocí openai.
-- Nastavit aplikaci tak, aby používala více či méně tokenů a také změnit teplotu pro rozmanitější výstup.
+- Vytvořit aplikaci pro generování textu pomocí knihovny openai.
+- Nastavit, zda má aplikace používat více, nebo méně tokenů, a také měnit teplotu pro dosažení různých výstupů.
 
 ## Co je aplikace pro generování textu?
 
-Obvykle když vytváříte aplikaci, má nějaké uživatelské rozhraní, například:
+Aplikace, které vytváříte, mají obvykle nějaké rozhraní, například toto:
 
-- Na příkazové bázi. Konzolové aplikace jsou typické aplikace, kde zadáváte příkaz a aplikace vykoná úkol. Například `git` je aplikace na příkazové bázi.
-- Uživatelské rozhraní (UI). Některé aplikace mají grafické uživatelské rozhraní (GUI), kde klikáte na tlačítka, zadáváte text, vybíráte možnosti a další.
+- Založené na příkazech. Konzolové aplikace jsou typickým příkladem aplikací, do kterých zadáte příkaz a ony provedou úlohu. Například `git` je aplikace založená na příkazech.
+- Uživatelské rozhraní (UI). Některé aplikace mají grafické uživatelské rozhraní (GUI) , ve kterém klikáte na tlačítka, zadáváte text, vybíráte možnosti a podobně.
 
-### Konzolové a UI aplikace mají omezení
+### Konzolové aplikace a aplikace s uživatelským rozhraním mají omezení
 
-Porovnejte to s aplikací na příkazové bázi, kde zadáváte příkaz:
+Srovnejte to s aplikací založenou na příkazech, do které zadáváte příkaz:
 
-- **Je omezená**. Nemůžete zadávat jakýkoliv příkaz, pouze ty, které aplikace podporuje.
-- **Jazykově specifická**. Některé aplikace podporují mnoho jazyků, ale výchozí aplikace je vytvořená pro konkrétní jazyk, i když můžete přidat podporu dalších.
+- **Jsou omezené**. Nemůžete zadat libovolný příkaz, pouze ty, které aplikace podporuje.
+- **Závislé na jazyce**. Některé aplikace podporují mnoho jazyků, ale ve výchozím nastavení jsou vytvořené pro konkrétní jazyk, i když lze podporu dalších jazyků doplnit.
 
 ### Výhody aplikací pro generování textu
 
-Jak se tedy aplikace pro generování textu liší?
+V čem se tedy aplikace pro generování textu liší?
 
-V aplikaci pro generování textu máte větší flexibilitu, nejste omezeni na sadu příkazů ani konkrétní vstupní jazyk. Místo toho můžete použít přirozený jazyk k interakci s aplikací. Další výhodou je, že již komunikujete se zdrojem dat, který byl vytrénován na rozsáhlém korpusu informací, zatímco tradiční aplikace může být omezená tím, co je v databázi.
+Aplikace pro generování textu vám poskytuje větší flexibilitu a neomezuje vás na sadu příkazů ani na konkrétní jazyk vstupu. Místo toho můžete s aplikací komunikovat přirozeným jazykem. Další výhodou je, že už pracujete se zdrojem dat natrénovaným na rozsáhlém korpusu informací, zatímco tradiční aplikace může být omezená obsahem databáze.
 
-### Co mohu vytvořit pomocí aplikace pro generování textu?
+### Co můžu vytvořit pomocí aplikace pro generování textu?
 
-Můžete vytvořit mnoho věcí, například:
+Můžete vytvořit mnoho různých věcí. Například:
 
-- **Chatbota**. Chatbot odpovídající na otázky o tématech, jako je vaše firma a její produkty, může být dobrou volbou.
-- **Pomocníka**. Velké jazykové modely (LLM) jsou skvělé na věci jako shrnutí textu, získání poznatků z textu, tvorbu textů jako životopisy a další.
-- **Asistenta kódu**. V závislosti na použitém jazykovém modelu můžete vytvořit asistenta, který vám pomůže psát kód. Například můžete použít produkt jako GitHub Copilot i ChatGPT pro pomoc s psaním kódu.
+- **Chatbota**. Chatbot, který odpovídá na otázky týkající se témat, jako je vaše společnost a její produkty, může být dobrou volbou.
+- **Pomocníka**. LLM jsou skvělé například při shrnování textu, získávání poznatků z textu, vytváření textů, jako jsou životopisy, a mnoha dalších úlohách.
+- **Asistenta pro programování**. V závislosti na použitém jazykovém modelu můžete vytvořit asistenta pro programování, který vám pomůže psát kód. S psaním kódu vám mohou pomáhat například produkty jako GitHub Copilot nebo ChatGPT.
 
 ## Jak začít?
 
-Potřebujete najít způsob, jak se integrovat s LLM, což obvykle znamená tyto dvě možnosti:
+Nejprve musíte najít způsob, jak se integrovat s LLM. Obvykle to zahrnuje jeden z následujících dvou přístupů:
 
-- Použití API. V tomto případě vytváříte webové požadavky s vaším promptem a získáváte generovaný text zpět.
-- Použití knihovny. Knihovny pomáhají zapouzdřit API volání a usnadňují jejich použití.
+- Použijte API. Vytvoříte webové požadavky se svým promptem a získáte vygenerovaný text.
+- Použijte knihovnu. Knihovny zapouzdřují volání API a usnadňují jejich používání.
 
 ## Knihovny/SDK
 
-Existuje několik známých knihoven pro práci s LLM, například:
+Pro práci s LLM existuje několik známých knihoven, například:
 
-- **openai**, tato knihovna zjednodušuje připojení k vašemu modelu a odesílání promptů.
+- **openai**, Tato knihovna usnadňuje připojení k vašemu modelu a odesílání promptů.
 
-Pak jsou zde knihovny operující na vyšší úrovni, jako například:
+Pak existují knihovny, které pracují na vyšší úrovni, například:
 
-- **Langchain**. Langchain je známý a podporuje Python.
-- **Semantic Kernel**. Semantic Kernel je knihovna od Microsoftu podporující jazyky C#, Python a Java.
+- **Langchain**. Langchain je známá knihovna a podporuje Python.
+- **Semantic Kernel**. Semantic Kernel je knihovna od společnosti Microsoft, která podporuje jazyky C#, Python a Java.
 
 ## První aplikace s openai
 
-Podívejme se, jak můžeme vytvořit naši první aplikaci, jaké knihovny potřebujeme, kolik je třeba a tak dále.
+Podívejme se, jak vytvořit naši první aplikaci, jaké knihovny potřebujeme, co všechno je nutné a podobně.
 
 ### Instalace openai
 
-Existuje mnoho knihoven pro práci s OpenAI nebo Azure OpenAI. Je možné použít mnoho programovacích jazyků jako C#, Python, JavaScript, Java a další. Rozhodli jsme se použít knihovnu `openai` pro Python, takže ji nainstalujeme pomocí `pip`.
+Pro práci s OpenAI nebo Azure OpenAI je k dispozici mnoho knihoven. Lze také použít řadu programovacích jazyků, například C#, Python, JavaScript, Java a další. Rozhodli jsme se použít `openai` knihovnu pro Python, takže ji nainstalujeme pomocí `pip` .
 
 ```bash
 pip install openai
 ```
 
-### Vytvoření zdroje
+### Vytvoření prostředku
 
-Musíte provést následující kroky:
+Proveďte následující kroky:
 
-- Vytvořit účet na Azure [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-- Získat přístup k Azure OpenAI. Přejděte na [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) a požádejte o přístup.
+- Vytvořte si účet v Azure [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
+- Získejte přístup k Azure OpenAI. Přejděte na stránku [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) a požádejte o přístup.
 
   > [!NOTE]
-  > V době psaní je potřeba požádat o přístup do Azure OpenAI.
+  > V době psaní tohoto textu je nutné požádat o přístup k Azure OpenAI.
 
-- Nainstalovat Python <https://www.python.org/>
-- Vytvořit Azure OpenAI službu. Viz průvodce, jak [vytvořit zdroj](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
+- Nainstalujte Python <https://www.python.org/>
+- Vytvořte prostředek Azure OpenAI Service. Jak na to, se dozvíte v tomto průvodci: [vytvořit prostředek](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
 
-### Najděte API klíč a endpoint
+### Vyhledejte klíč API a koncový bod
 
-Teď musíte knihovně `openai` říct, jaký API klíč má použít. Pro nalezení API klíče přejděte do sekce "Keys and Endpoint" ve vašem Azure OpenAI zdroji a zkopírujte hodnotu „Key 1“.
+V této chvíli musíte své knihovně `openai` sdělit, který klíč API má používat. Klíč API najdete v části „Keys and Endpoint“ prostředku Azure OpenAI. Zkopírujte hodnotu „Key 1“.
 
-![Klíče a endpoint zdroje v Azure Portálu](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
+![Okno prostředku Keys and Endpoint na portálu Azure Portal](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
 
-Nyní když máte tuto informaci zkopírovanou, nastavme knihovny, aby ji používaly.
+Teď, když jste si tyto informace zkopírovali, nastavíme knihovny tak, aby je používaly.
 
 > [!NOTE]
-> Stojí za to oddělit váš API klíč od kódu. Můžete to udělat pomocí proměnných prostředí.
+> Klíč API byste měli uchovávat odděleně od kódu. Můžete k tomu použít proměnné prostředí.
 >
-> - Nastavte proměnnou prostředí `OPENAI_API_KEY` na váš API klíč.
+> - Nastavte proměnnou prostředí `OPENAI_API_KEY` na hodnotu svého klíče API.
 >   `export OPENAI_API_KEY='sk-...'`
 
-### Nastavení konfigurace pro Azure
+### Nastavení konfigurace Azure
 
-Pokud používáte Azure OpenAI (nyní součást Microsoft Foundry), zde je nastavení konfigurace. Používáme standardního klienta `OpenAI` směřujícího na endpoint Azure OpenAI `/openai/v1/`, který pracuje s Responses API a nevyžaduje `api_version`:
+Pokud používáte Azure OpenAI (nyní součást Microsoft Foundry), konfiguraci nastavíte takto. Použijeme standardního klienta `OpenAI` směřujícího na koncový bod Azure OpenAI `/openai/v1/` , který funguje s Responses API a nevyžaduje žádnou `api_version`:
 
 ```python
 import os
@@ -123,33 +123,33 @@ client = OpenAI(
 )
 ```
 
-Výše nastavujeme následující:
+Výše nastavujeme následující hodnoty:
 
-- `api_key`, což je váš API klíč nalezený v Azure Portal nebo portálu Microsoft Foundry.
-- `base_url`, což je endpoint vašeho Foundry zdroje s připojeným `/openai/v1/`. Stabilní v1 endpoint funguje napříč OpenAI a Azure OpenAI bez správy `api_version`.
+- `api_key`, což je váš klíč API, který najdete na portálu Azure Portal nebo Microsoft Foundry.
+- `base_url`, což je koncový bod vašeho prostředku Foundry s připojeným `/openai/v1/` . Stabilní koncový bod v1 funguje pro OpenAI i Azure OpenAI a nevyžaduje žádnou `api_version` správu.
 
-> [!NOTE] > `os.environ` čte proměnné prostředí. Můžete ji použít k načtení proměnných prostředí jako `AZURE_OPENAI_API_KEY` a `AZURE_OPENAI_ENDPOINT`. Nastavte tyto proměnné prostředí v terminálu nebo pomocí knihovny jako `dotenv`.
+> [!NOTE] > `os.environ` načítá proměnné prostředí. Můžete ho použít ke čtení proměnných prostředí, jako jsou `AZURE_OPENAI_API_KEY` a `AZURE_OPENAI_ENDPOINT`. Tyto proměnné prostředí nastavte v terminálu nebo pomocí knihovny, jako je `dotenv`.
 
 ## Generování textu
 
-Způsob generování textu je použití Responses API přes metodu `responses.create`. Zde je příklad:
+Text vygenerujete pomocí Responses API prostřednictvím metody `responses.create` . Tady je příklad:
 
 ```python
 prompt = "Complete the following: Once upon a time there was a"
 
 response = client.responses.create(
-    model="gpt-5-mini",  # toto je název nasazení vašeho modelu
+    model="gpt-5-mini",  # this is your model deployment name
     input=prompt,
     store=False,
 )
 print(response.output_text)
 ```
 
-Ve výše uvedeném kódu vytvoříme odpověď, zadáme model, který chceme použít, a prompt. Pak vypíšeme generovaný text přes `response.output_text`.
+Ve výše uvedeném kódu vytvoříme odpověď a předáme jí model, který chceme použít, a prompt. Vygenerovaný text pak vypíšeme pomocí `response.output_text`.
 
-### Vícekolové konverzace
+### Víceotáčkové konverzace
 
-Responses API je vhodné pro generování textu jednorázově i pro vícekolové chatboty - poskytnete seznam zpráv v `input` pro vytvoření konverzace:
+Responses API se hodí jak pro jednorázové generování textu, tak pro chatboty s více koly konverzace. Seznam zpráv předáte v `input` a sestavíte tak konverzaci:
 
 ```python
 from openai import OpenAI
@@ -160,11 +160,11 @@ response = client.responses.create(model="gpt-5-mini", input="Hello world", stor
 print(response.output_text)
 ```
 
-Více o této funkčnosti v následující kapitole.
+O této funkci se více dozvíte v nadcházející kapitole.
 
-## Cvičení - vaše první aplikace pro generování textu
+## Cvičení – vaše první aplikace pro generování textu
 
-Teď, když jsme se naučili, jak nastavit a konfigurovat openai, je čas vytvořit vaši první aplikaci pro generování textu. Postupujte podle těchto kroků:
+Teď, když jsme se naučili nastavit a nakonfigurovat openai, je čas vytvořit první aplikaci pro generování textu. Postupujte takto:
 
 1. Vytvořte virtuální prostředí a nainstalujte openai:
 
@@ -178,7 +178,7 @@ Teď, když jsme se naučili, jak nastavit a konfigurovat openai, je čas vytvo�
    > Pokud používáte Windows, zadejte `venv\Scripts\activate` místo `source venv/bin/activate`.
 
    > [!NOTE]
-   > Najděte svůj Azure OpenAI klíč na [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst), vyhledejte `Open AI`, vyberte `Open AI resource` a poté `Keys and Endpoint` a zkopírujte hodnotu `Key 1`.
+   > Klíč Azure OpenAI najdete tak, že přejdete na [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) a vyhledáte `Open AI` a vyberete `Open AI resource` a poté vyberete `Keys and Endpoint` a zkopírujete hodnotu `Key 1` .
 
 1. Vytvořte soubor _app.py_ a vložte do něj následující kód:
 
@@ -192,20 +192,20 @@ Teď, když jsme se naučili, jak nastavit a konfigurovat openai, je čas vytvo�
    )
    deployment_name = "<deployment name>"
 
-   # přidejte svůj dokončovací kód
+   # add your completion code
    prompt = "Complete the following: Once upon a time there was a"
 
-   # proveďte požadavek pomocí Responses API
+   # make a request using the Responses API
    response = client.responses.create(model=deployment_name, input=prompt, store=False)
 
-   # vytiskněte odpověď
+   # print response
    print(response.output_text)
    ```
 
    > [!NOTE]
-   > Pokud používáte čisté OpenAI (ne Azure), použijte `client = OpenAI(api_key="<nahraďte tuto hodnotu vaším OpenAI klíčem>")` (bez `base_url`) a jako model zadejte název modelu například `gpt-5-mini` místo názvu nasazení.
+   > Pokud používáte běžné OpenAI (nikoli Azure), použijte `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (žádný `base_url`) a místo názvu nasazení zadejte název modelu, například `gpt-5-mini` .
 
-   Měli byste vidět výstup podobný následujícímu:
+   Měli byste vidět výstup podobný tomuto:
 
    ```output
     very unhappy _____.
@@ -215,23 +215,23 @@ Teď, když jsme se naučili, jak nastavit a konfigurovat openai, je čas vytvo�
 
 ## Různé typy promptů pro různé účely
 
-Nyní jste viděli, jak generovat text pomocí promptu. Dokonce máte spuštěný program, který můžete upravovat a měnit tak, aby generoval různé typy textu.
+Už víte, jak generovat text pomocí promptu. Máte dokonce spuštěný program, který můžete upravovat a měnit tak, aby generoval různé typy textu.
 
-Prompty lze použít pro různé úkoly. Například:
+Prompty lze použít k nejrůznějším úkolům. Například:
 
-- **Generování určitého typu textu**. Například generovat báseň, otázky do kvízu atd.
-- **Vyhledávání informací**. Můžete použít prompty k vyhledání informací, například „Co znamená CORS ve webovém vývoji?“.
-- **Generování kódu**. Můžete použít prompty k generování kódu, například vytvoření regulárního výrazu pro validaci emailů nebo třeba generování celé aplikace jako webové aplikace.
+- **Generování určitého typu textu**. Můžete například vytvořit báseň, otázky do kvízu a podobně.
+- **Vyhledávání informací**. Pomocí promptů můžete hledat informace, jako v následujícím příkladu: „Co znamená CORS při vývoji webových aplikací?“
+- **Generování kódu**. Prompty můžete použít ke generování kódu, například k vytvoření regulárního výrazu pro ověřování e-mailových adres. Nebo proč rovnou nevygenerovat celý program, třeba webovou aplikaci?
 
-## Praktický případ: generátor receptů
+## Praktičtější případ použití: generátor receptů
 
-Představte si, že máte doma ingredience a chcete něco uvařit. K tomu potřebujete recept. Jeden způsob, jak najít recepty, je použít vyhledávač nebo můžete použít LLM.
+Představte si, že máte doma nějaké suroviny a chcete něco uvařit. Potřebujete tedy recept. Recepty můžete hledat ve vyhledávači nebo k tomu použít LLM.
 
-Můžete napsat prompt třeba takto:
+Můžete napsat například takový prompt:
 
-> „Ukáž mi 5 receptů na jídlo s následujícími ingrediencemi: kuře, brambory a mrkev. U každého receptu vyjmenuj všechny použité ingredience.“
+> „Ukaž mi 5 receptů na jídlo z následujících surovin: kuřecí maso, brambory a mrkev. U každého receptu vypiš všechny použité suroviny.“
 
-Na základě výše uvedeného promptu můžete získat odpověď podobnou:
+Na uvedený prompt můžete dostat odpověď podobnou této:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -295,16 +295,16 @@ Ingredients:
 - 1 teaspoon dried oregano
 ```
 
-Tento výsledek je skvělý, vím, co uvařit. V tuto chvíli by mohly být užitečné následující vylepšení:
+Tohle je skvělý výsledek, už vím, co uvařit. Dále by se hodilo například:
 
-- Odfiltrování ingrediencí, které nemám rád nebo jsem na ně alergický.
-- Vytvoření nákupního seznamu, pokud doma nemám všechny ingredience.
+- Vynechat suroviny, které mi nechutnají nebo na které jsem alergický.
+- Vytvořit nákupní seznam pro případ, že nemám všechny suroviny doma.
 
-Pro výše uvedené případy přidáme další prompt:
+Pro tyto případy přidejme další prompt:
 
-> „Prosím odstraň recepty s česnekem, protože jsem na něj alergický, a nahraď je něčím jiným. Také prosím vytvoř nákupní seznam pro recepty, vezmeme-li v úvahu, že doma už mám kuře, brambory a mrkev.“
+> „Odstraň prosím recepty s česnekem, protože jsem na něj alergický, a nahraď ho něčím jiným. Vytvoř také nákupní seznam pro uvedené recepty s ohledem na to, že už mám doma kuřecí maso, brambory a mrkev.“
 
-Nyní máte nový výsledek, konkrétně:
+Teď dostanete nový výsledek, například:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -371,20 +371,20 @@ Shopping List:
 - Pepper
 ```
 
-To jsou vaše pět receptů bez česneku a také nákupní seznam s ohledem na to, co už máte doma.
+Máte svých pět receptů bez česneku a také nákupní seznam, který zohledňuje suroviny, jež už máte doma.
 
-## Cvičení - vytvořte generátor receptů
+## Cvičení – vytvořte generátor receptů
 
-Nyní když jsme provedli scénář, napišme kód odpovídající demonstrovanému scénáři. Postupujte podle těchto kroků:
+Teď, když jsme si vyzkoušeli scénář, vytvoříme kód, který odpovídá předvedenému příkladu. Postupujte takto:
 
-1. Použijte stávající soubor _app.py_ jako výchozí bod
-1. Najděte proměnnou `prompt` a změňte její kód na následující:
+1. Jako výchozí použijte existující soubor _app.py_ .
+1. Najděte proměnnou `prompt` a nahraďte její kód následujícím:
 
    ```python
    prompt = "Show me 5 recipes for a dish with the following ingredients: chicken, potatoes, and carrots. Per recipe, list all the ingredients used"
    ```
 
-   Pokud nyní kód spustíte, měli byste vidět výstup podobný:
+   Když teď kód spustíte, měli byste vidět výstup podobný tomuto:
 
    ```output
    -Chicken Stew with Potatoes and Carrots: 3 tablespoons oil, 1 onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 bay leaf, 1 thyme sprig, 1/2 teaspoon salt, 1/4 teaspoon black pepper, 1 1/2 cups chicken broth, 1/2 cup dry white wine, 2 tablespoons chopped fresh parsley, 2 tablespoons unsalted butter, 1 1/2 pounds boneless, skinless chicken thighs, cut into 1-inch pieces
@@ -396,22 +396,22 @@ Nyní když jsme provedli scénář, napišme kód odpovídající demonstrovan�
    -Chicken, Potato, and Carrot Curry: 1 tablespoon vegetable oil, 1 large onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 teaspoon ground coriander, 1 teaspoon ground cumin, 1/2 teaspoon ground turmeric, 1/2 teaspoon ground ginger, 1/4 teaspoon cayenne pepper, 2 cups chicken broth, 1/2 cup dry white wine, 1 (15-ounce) can chickpeas, drained and rinsed, 1/2 cup raisins, 1/2 cup chopped fresh cilantro
    ```
 
-   > POZNÁMKA: váš LLM je nedeterministický, takže můžete dostat pokaždé jiný výsledek.
+   > POZNÁMKA: Výsledky LLM nejsou deterministické, takže při každém spuštění programu můžete dostat jiné výsledky.
 
-   Skvělé, podívejme se, jak to můžeme zlepšit. Chceme, aby byl kód flexibilní, takže ingredience i počet receptů by měly být snadno měnitelné.
+   Skvělé, podívejme se, jak můžeme aplikaci vylepšit. Chceme, aby byl kód flexibilní, a mohli jsme tak měnit suroviny i počet receptů.
 
-1. Změňme kód následovně:
+1. Upravme kód následujícím způsobem:
 
    ```python
    no_recipes = input("No of recipes (for example, 5): ")
 
    ingredients = input("List of ingredients (for example, chicken, potatoes, and carrots): ")
 
-   # interpolovat počet receptů do promptu a ingrediencí
+   # interpolate the number of recipes into the prompt an ingredients
    prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used"
    ```
 
-   Testovací spuštění kódu může vypadat takto:
+   Při zkušebním spuštění tohoto kódu můžeme dostat například tento výsledek:
 
    ```output
    No of recipes (for example, 5): 3
@@ -424,11 +424,11 @@ Nyní když jsme provedli scénář, napišme kód odpovídající demonstrovan�
 
 ### Vylepšení přidáním filtru a nákupního seznamu
 
-Nyní máme funkční aplikaci na generování receptů a je flexibilní, protože spoléhá na vstupy od uživatele, jak v počtu receptů, tak v použitých ingrediencích.
+Máme funkční aplikaci, která umí vytvářet recepty. Je flexibilní, protože vychází ze vstupů uživatele, a to jak z počtu receptů, tak z použitých surovin.
 
-Pro další zlepšení chceme přidat následující:
+Pro další vylepšení chceme přidat následující funkce:
 
-- **Filtrovat ingredience**. Chceme mít možnost vyřadit ingredience, které nemáme rádi nebo na které jsme alergičtí. Pro tuto změnu můžeme upravit náš existující prompt a přidat podmínku filtru na konec takto:
+- **Filtrování surovin**. Chceme mít možnost vyřadit suroviny, které nám nechutnají nebo na které jsme alergičtí. Stačí upravit stávající prompt a na jeho konec přidat podmínku filtru, například takto:
 
   ```python
   filter = input("Filter (for example, vegetarian, vegan, or gluten-free): ")
@@ -436,9 +436,9 @@ Pro další zlepšení chceme přidat následující:
   prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used, no {filter}"
   ```
 
-  Výše přidáváme `{filter}` na konec promptu a také zachytáváme hodnotu filtru od uživatele.
+  Výše přidáme `{filter}` na konec promptu a od uživatele načteme také hodnotu filtru.
 
-  Příklad vstupu při spuštění programu může vypadat takto:
+  Příklad vstupu při spuštění programu teď může vypadat takto:
 
   ```output
   No of recipes (for example, 5): 3
@@ -505,14 +505,13 @@ Pro další zlepšení chceme přidat následující:
   5. Add to soup and simmer for an additional 5 minutes, or until soup has thickened.
   ```
 
-  Jak vidíte, všechny recepty obsahující mléko byly odfiltrovány. Ale pokud jste laktózově intolerantní, mohli byste chtít také vyfiltrovat recepty se sýrem, takže je potřeba být jasný.
+  Jak vidíte, všechny recepty obsahující mléko byly odfiltrovány. Pokud ale trpíte intolerancí laktózy, možná budete chtít vyřadit také recepty se sýrem, takže je potřeba zadání upřesnit.
 
+- **Vytvoření nákupního seznamu**. Chceme vytvořit nákupní seznam s ohledem na suroviny, které už máme doma.
 
-- **Vytvořte nákupní seznam**. Chceme vytvořit nákupní seznam s ohledem na to, co už máme doma.
+  Tuto funkci bychom mohli zkusit vyřešit jedním promptem, nebo ji rozdělit do dvou promptů. Zkusme druhý přístup. Navrhujeme přidat další prompt, ale aby to fungovalo, musíme do něj jako kontext přidat výsledek předchozího promptu.
 
-  Pro tuto funkci bychom mohli buď zkusit vyřešit vše v jednom promptu, nebo to rozdělit do dvou promptů. Zkusme ten druhý přístup. Zde navrhujeme přidat další prompt, ale aby to fungovalo, musíme výsledek prvního promptu přidat jako kontext do druhého promptu.
-
-  Najděte část v kódu, která vypisuje výsledek z prvního promptu, a přidejte níže následující kód:
+  V kódu najděte část, která vypisuje výsledek prvního promptu, a přidejte pod ni následující kód:
 
   ```python
   old_prompt_result = response.output_text
@@ -521,26 +520,26 @@ Pro další zlepšení chceme přidat následující:
   new_prompt = f"{old_prompt_result} {prompt}"
   response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
 
-  # vytisknout odpověď
+  # print response
   print("Shopping list:")
   print(response.output_text)
   ```
 
   Všimněte si následujícího:
 
-  1. Vytváříme nový prompt tak, že přidáme výsledek z prvního promptu do nového promptu:
+  1. Nový prompt sestavíme tak, že do něj přidáme výsledek prvního promptu:
 
      ```python
      new_prompt = f"{old_prompt_result} {prompt}"
      ```
 
-  1. Vytvoříme nový požadavek, ale zároveň zohledňujeme počet tokenů, o které jsme žádali v prvním promptu, takže tentokrát nastavujeme `max_output_tokens` na 1200.
+  1. Vytvoříme nový požadavek a zároveň zohledníme počet tokenů, o který jsme požádali v prvním promptu. Tentokrát tedy uvedeme, že `max_output_tokens` je 1200.
 
      ```python
      response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
      ```
 
-     Po spuštění tohoto kódu dostaneme následující výstup:
+     Po vyzkoušení tohoto kódu získáme následující výstup:
 
      ```output
      No of recipes (for example, 5): 2
@@ -554,11 +553,11 @@ Pro další zlepšení chceme přidat následující:
      -Flour, baking powder, baking soda, salt, sugar, egg, buttermilk, butter, apple, nutmeg, cinnamon, allspice
      ```
 
-## Vylepšete své nastavení
+## Vylepšení nastavení
 
-Co zatím máme, je funkční kód, ale existují některé úpravy, které by měly věci dále zlepšit. Některé věci, které bychom měli udělat, jsou:
+Dosud máme kód, který funguje, ale měli bychom provést několik úprav, abychom ho ještě vylepšili. Měli bychom například:
 
-- **Oddělte tajné klíče od kódu**, například API klíč. Tajné údaje nepatří do kódu a měly by být uloženy na bezpečném místě. Pro oddělení tajných klíčů od kódu můžeme použít proměnné prostředí a knihovny jako `python-dotenv`, které je načítají ze souboru. Takto by to v kódu vypadalo:
+- **Oddělit tajné údaje od kódu**, například klíč API. Tajné údaje do kódu nepatří a měly by být uloženy na zabezpečeném místě. K oddělení tajných údajů od kódu můžeme použít proměnné prostředí a knihovny jako `python-dotenv`, které je načtou ze souboru. V kódu by to vypadalo takto:
 
   1. Vytvořte soubor `.env` s následujícím obsahem:
 
@@ -566,7 +565,7 @@ Co zatím máme, je funkční kód, ale existují některé úpravy, které by m
      OPENAI_API_KEY=sk-...
      ```
 
-     > Poznámka, pro Azure OpenAI v Microsoft Foundry je místo toho potřeba nastavit následující proměnné prostředí:
+     > Upozornění: Pro Azure OpenAI v Microsoft Foundry je třeba místo toho nastavit následující proměnné prostředí:
 
      ```bash
      AZURE_OPENAI_API_KEY=<replace>
@@ -574,7 +573,7 @@ Co zatím máme, je funkční kód, ale existují některé úpravy, které by m
      AZURE_OPENAI_API_VERSION=2024-10-21
      ```
 
-     V kódu byste načítali proměnné prostředí takto:
+     V kódu byste proměnné prostředí načetli takto:
 
      ```python
      import os
@@ -586,45 +585,45 @@ Co zatím máme, je funkční kód, ale existují některé úpravy, které by m
      client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
      ```
 
-- **Slovo o délce tokenů**. Měli bychom zvážit, kolik tokenů potřebujeme k vygenerování požadovaného textu. Tokeny něco stojí, takže tam, kde je to možné, bychom měli snažit se být ekonomičtí s jejich počtem. Můžeme například formulovat prompt tak, abychom mohli použít méně tokenů?
+- **Něco málo o délce výstupu v tokenech**. Měli bychom zvážit, kolik tokenů potřebujeme k vygenerování požadovaného textu. Tokeny stojí peníze, takže bychom se měli snažit jejich počet využívat úsporně. Můžeme například formulovat prompt tak, abychom mohli použít méně tokenů?
 
-  Pro změnu počtu použitých tokenů můžete použít parametr `max_output_tokens`. Například pokud chcete použít 100 tokenů, uděláte to takto:
+Počet použitých tokenů můžete změnit pomocí parametru `max_output_tokens`. Chcete-li například použít 100 tokenů, zadali byste:
 
   ```python
   response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, store=False)
   ```
 
-- **Experimentování s teplotou**. Teplota je něco, o čem jsme zatím nemluvili, ale je to důležitý kontext pro výkon našeho programu. Čím vyšší hodnota teploty, tím náhodnější bude výstup. Naopak čím nižší hodnota teploty, tím předvídatelnější výstup bude. Zvažte, zda chcete mít ve výstupu variace, nebo ne.
+- **Experimentování s teplotou**. O teplotě jsme se dosud nezmínili, ale je důležitá pro to, jak se náš program chová. Čím vyšší je hodnota teploty, tím náhodnější bude výstup. Naopak čím nižší je hodnota teploty, tím předvídatelnější bude výstup. Zvažte, zda chcete ve výstupu variabilitu.
 
-  Pro změnu teploty můžete použít parametr `temperature`. Například pokud chcete použít teplotu 0,5, uděláte to takto:
+Teplotu můžete upravit pomocí parametru `temperature`. Chcete-li například nastavit teplotu na 0.5, zadali byste:
 
   ```python
   response = client.responses.create(model=deployment, input=prompt, temperature=0.5, store=False)
   ```
 
-  > Poznámka, čím blíže je hodnota k 1,0, tím je výstup různorodější.
+  > Upozornění: Čím blíže je hodnota k 1.0, tím různorodější je výstup.
 
-- **Modely pro odvozování nepoužívají `temperature`**. Toto je důležitá změna pro rok 2026. Aktuální, nepřestárlé modely v Microsoft Foundry jsou **modely pro odvozování** (rodina GPT-5, o-series) - a ty **nepodporují `temperature` ani `top_p`** (ani `max_tokens`; místo toho používejte `max_output_tokens`). Pokud pošlete `temperature` do `gpt-5-mini`, dostanete chybu "parameter not supported". Pro vyzkoušení příkladu s teplotou výše použijte model, který ještě podporuje řízení vzorkování - například otevřený model **Llama** jako `Llama-3.3-70B-Instruct` z [Microsoft Foundry katalogu modelů](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), volaný pomocí Foundry Models / Azure AI Inference endpointu (stejným způsobem jako vzorky `githubmodels-*`). U modelů pro odvozování jako GPT-5 se výstup řídí jinak:
-  - **Inženýrství promptů** - jasné instrukce, příklady a strukturovaný výstup (viz lekce [04 - Prompt Engineering](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) zastanou práci, kterou dříve dělala nastavení vzorkování.
-  - **Řízení odvozování** - parametry jako snaha o odvozování/verbosity vyvažují hloubku odvozování vůči latenci a nákladům.
+- **Reasoning modely nepoužívají `temperature`**. Jde o důležitou změnu v roce 2026. Současné, nezastaralé modely v Microsoft Foundry jsou **reasoning modely** (rodina GPT-5 a řada o) – a **nepodporují `temperature` ani `top_p`** (ani `max_tokens`; použijte `max_output_tokens`). Pokud pošlete `temperature` do `gpt-5-mini`, zobrazí se chyba „parameter not supported“. Chcete-li tedy vyzkoušet výše uvedený příklad s teplotou, použijte model, který stále podporuje ovládání vzorkování – například otevřený model **Llama**, jako je `Llama-3.3-70B-Instruct` z [katalogu modelů Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), volaný přes koncový bod Foundry Models / Azure AI Inference (stejně jako ukázky `githubmodels-*`). Výstup reasoning modelů, jako je GPT-5, ovlivníte jinak:
+  - **Prompt engineering** – jasné pokyny, příklady a strukturovaný výstup (viz lekce [04 - Prompt Engineering](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) nahrazují funkci, kterou dříve plnily ovladače vzorkování.
+  - **Ovládací prvky uvažování** – parametry, jako je míra úsilí věnovaného uvažování nebo jeho podrobnost, představují kompromis mezi hloubkou uvažování, latencí a náklady.
 
-  Stručně: `temperature`/`top_p` jsou stále platné u mnoha modelů (Llama, Mistral, Phi a rodina GPT-4.x - ačkoli GPT-4.x je ve fázi vyřazování), ale směřování je inženýrství promptů + řízení odvozování u modelů pro odvozování jako GPT-5.
+Stručně řečeno: `temperature`/`top_p` jsou stále platné u mnoha modelů (Llama, Mistral, Phi a rodina GPT-4.x – i když GPT-4.x zastarává), ale směřujeme k prompt engineeringu a ovládacím prvkům uvažování u reasoning modelů, jako je GPT-5.
 
 ## Zadání
 
-Pro toto zadání si můžete vybrat, co postavíte.
+V tomto zadání si můžete vybrat, co vytvoříte.
 
-Zde jsou některé návrhy:
+Zde je několik návrhů:
 
-- Vylepšete aplikaci generátoru receptů, zkuste si hrát s hodnotami teploty a prompty, abyste zjistili, co můžete vytvořit.
-- Vytvořte „studijního kamaráda“. Tato aplikace by měla být schopná odpovídat na otázky k určitému tématu, například Python, můžete mít prompty jako „Co je určitý pojem v Pythonu?“ nebo prompt, který říká, ukaž mi kód pro určitý pojem atd.
-- Historický bot, oživte historii, nařiďte botovi, aby hrál určitou historickou osobu a ptejte se ho na otázky o jeho životě a době.
+- Upravte aplikaci pro generování receptů a dále ji vylepšete. Pohrajte si s hodnotami teploty a prompty a zjistěte, na co přijdete.
+- Vytvořte „studijního parťáka“. Tato aplikace by měla umět odpovídat na otázky týkající se nějakého tématu, například Pythonu. Můžete použít prompty jako „Co je určité téma v Pythonu?“, případně zadat prompt, který ji požádá, aby ukázala kód pro konkrétní téma.
+- Historický bot: oživte historii, dejte botovi pokyn, aby hrál určitou historickou postavu, a pokládejte mu otázky o jejím životě a době.
 
 ## Řešení
 
-### Studijní kamarád
+### Studijní parťák
 
-Níže je počáteční prompt, podívejte se, jak ho můžete použít a upravit podle svých představ.
+Níže je úvodní prompt. Podívejte se, jak ho můžete použít a upravit podle svých představ.
 
 ```text
 - "You're an expert on the Python language
@@ -639,7 +638,7 @@ Níže je počáteční prompt, podívejte se, jak ho můžete použít a upravi
 
 ### Historický bot
 
-Zde jsou některé prompty, které byste mohli používat:
+Zde je několik promptů, které můžete použít:
 
 ```text
 - "You are Abe Lincoln, tell me about yourself in 3 sentences, and respond using grammar and words like Abe would have used"
@@ -648,23 +647,23 @@ Zde jsou některé prompty, které byste mohli používat:
    Tell me about your greatest accomplishments, in 300 words"
 ```
 
-## Kontrola znalostí
+## Ověření znalostí
 
-Co dělá koncept teploty?
+Co dělá parametr teplota?
 
 1. Řídí, jak náhodný je výstup.
-1. Řídí, jak velká je odpověď.
-1. Řídí, kolik tokenů se použije.
+1. Řídí, jak dlouhá je odpověď.
+1. Řídí, kolik se použije tokenů.
 
 ## 🚀 Výzva
 
-Při práci na zadání zkuste měnit teplotu, nastavte ji na 0, 0,5 a 1. Pamatujte, že 0 znamená nejmenší variabilitu a 1 největší. Jaká hodnota funguje nejlépe pro vaši aplikaci?
+Při práci na zadání zkuste měnit teplotu, například ji nastavte na 0, 0.5 a 1. Nezapomeňte, že 0 znamená nejmenší variabilitu a 1 největší. Jaká hodnota se pro vaši aplikaci osvědčí nejlépe?
 
-## Skvělá práce! Pokračujte ve vzdělávání
+## Skvělá práce! Pokračujte v učení
 
-Po dokončení této lekce si prohlédněte naši [kolekci vzdělávání o Generativní AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), kde můžete dál vylepšovat své znalosti Generativní AI!
+Po dokončení této lekce navštivte naši [kolekci výukových materiálů o generativní AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a dále rozvíjejte své znalosti generativní AI!
 
-Přejděte do Lekce 7, kde se podíváme, jak [stavět chatovací aplikace](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Přejděte k lekci 7, kde se podíváme na to, jak [vytvářet chatovací aplikace](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

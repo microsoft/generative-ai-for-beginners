@@ -20,19 +20,21 @@
 
 ![Диалоговое окно с кнопками для создания codespace](../../../translated_images/ru/who-will-pay.4c0609b1c7780f44.webp)
 
-#### 2.1 Добавить секрет
+#### 2.1 Добавьте секрет для примеров OpenAI
 
 1. ⚙️ Иконка шестеренки -> Command Pallete -> Codespaces : Manage user secret -> Add a new secret.
 2. Назовите его OPENAI_API_KEY, вставьте свой ключ, Сохраните.
 
+Для [урока 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) пропустите этот шаг с API-ключом. В примерах на Python и .NET используется вход с помощью Microsoft Entra ID в проект Foundry. Следуйте инструкциям по настройке зависимостей и среды из самого урока, включая Python 3.11+ или .NET 8 SDK либо более позднюю версию.
+
 ### 3. Что дальше?
 
-| Я хочу…              | Перейти к…                                                              |
+| Я хочу…          | Перейти…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Начать урок 1        | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| Работать офлайн      | [`setup-local.md`](02-setup-local.md)                                   |
-| Настроить поставщика LLM | [`providers.md`](03-providers.md)                                        |
-| Познакомиться с другими учащимися | [Присоединиться к нашему Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Начать урок 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Работать офлайн        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| Настроить провайдера LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| Познакомиться с другими учащимися | [Присоединяйтесь к нашему Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## Решение проблем
 
@@ -57,33 +59,33 @@
    echo . > .env
    ```
 
-3. **Отредактируйте файл `.env`**: Откройте файл `.env` в текстовом редакторе (например, VS Code, Notepad++ или любом другом). Добавьте в файл следующие строки, заменив заполнители на действительные конечную точку и ключ Microsoft Foundry Models (смотрите [`providers.md`](03-providers.md) для информации, как их получить):
+3. **Отредактируйте файл `.env`**: Откройте файл `.env` в текстовом редакторе (например, VS Code, Notepad++ или любом другом редакторе). Добавьте в файл следующие строки, заменив заполнители фактической конечной точкой и ключом Microsoft Foundry Models (о том, как их получить, см. [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)):
 
-   > **Примечание:** GitHub Models (и переменная `GITHUB_TOKEN`) будет закрыт в конце июля 2026 года. Используйте вместо него [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+   > **Примечание:** Используйте [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) для размещённых моделей. В [уроке 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) используется Microsoft Entra ID, а не ключи API моделей; следуйте инструкциям по настройке в самом уроке.
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
 4. **Сохраните файл**: Сохраните изменения и закройте текстовый редактор.
 
-5. **Установите `python-dotenv`**: Если вы еще этого не сделали, установите пакет `python-dotenv`, чтобы загружать переменные окружения из файла `.env` в ваше Python-приложение. Это можно сделать с помощью `pip`:
+5. **Установите `python-dotenv`**: Если вы ещё не сделали этого, установите пакет `python-dotenv`, чтобы загружать переменные среды из файла `.env` в приложение Python. Установить его можно с помощью `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Загрузите переменные окружения в вашем Python-скрипте**: В вашем Python-скрипте используйте пакет `python-dotenv` для загрузки переменных из файла `.env`:
+6. **Загрузите переменные среды в скрипт Python**: В скрипте Python используйте пакет `python-dotenv`, чтобы загрузить переменные среды из файла `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Загрузить переменные окружения из файла .env
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Получить доступ к переменным Microsoft Foundry Models
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
@@ -94,7 +96,7 @@
 
 ## Как запускать локально на вашем компьютере
 
-Чтобы запускать код локально на вашем компьютере, необходимо иметь установленную версию [Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Чтобы запускать примеры на Python локально, [установите Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) и проверьте требования к вашему уроку. Для урока 17 требуется Python 3.11+ и его собственные зависимости; для альтернативного варианта на .NET требуется .NET 8 SDK или более поздняя версия.
 
 Чтобы использовать репозиторий, вам нужно его клонировать:
 
@@ -140,7 +142,7 @@ dependencies:
 conda install -c microsoft azure-ai-ml
 ```
 
-Файл окружения указывает необходимые зависимости. `<environment-name>` — имя вашего Conda-окружения, `<python-version>` — версия Python, которую вы хотите использовать, например, `3` — последняя основная версия Python.
+Файл среды указывает необходимые нам зависимости. `<environment-name>` — это имя, которое вы хотите использовать для среды Conda, а `<python-version>` — версия Python, которую вы хотите использовать. Для урока 17 выберите `3.11` или более позднюю версию и установите зависимости, указанные для этого урока, а не полагайтесь только на эту общую среду.
 
 После этого создайте окружение Conda, выполнив следующие команды в командной строке/терминале
 
@@ -225,7 +227,7 @@ jupyterhub
 
 Когда вы создаете pull request, CLA-бот автоматически определит, нужно ли вам предоставить CLA, и соответствующим образом отметит PR (например, меткой, комментарием). Просто следуйте инструкциям, предоставленным ботом. Вам нужно будет сделать это только один раз для всех репозиториев, использующих наш CLA.
 
-Этот проект принял [Кодекс поведения с открытым исходным кодом Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Для получения дополнительной информации прочитайте FAQ по Кодексу поведения или свяжитесь с [Email opencode](opencode@microsoft.com) для любых дополнительных вопросов или комментариев.
+Этот проект принял [Кодекс поведения Microsoft для проектов с открытым исходным кодом](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Дополнительную информацию можно найти в разделе часто задаваемых вопросов о Кодексе поведения. Если у вас есть дополнительные вопросы или комментарии, свяжитесь с нами по [электронной почте](mailto:opencode@microsoft.com).
 
 ## Начнем
 

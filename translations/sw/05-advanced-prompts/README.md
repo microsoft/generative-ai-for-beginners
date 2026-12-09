@@ -1,126 +1,126 @@
-# Kuunda Maelekezo ya Juu
+# Kuunda vidokezo vya hali ya juu
 
-[![Kuunda Maelekezo ya Juu](../../../translated_images/sw/05-lesson-banner.522610fd4a2cd82d.webp)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
+[![Kuunda Vidokezo vya Hali ya Juu](../../../translated_images/sw/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Hebu tukumbuke baadhi ya masomo kutoka sura iliyopita:
+Turejee baadhi ya mambo tuliyojifunza katika sura iliyotangulia:
 
-> Uhandisi wa maelekezo ni mchakato wa **kuongoza modeli kuelekea majibu yanayofaa zaidi** kwa kutoa maelekezo au muktadha wa maana zaidi.
+> _Uhandisi_ wa vidokezo ni mchakato ambao **huuelekeza modeli kwenye majibu yanayofaa zaidi** kwa kutoa maagizo au muktadha wenye manufaa zaidi.
 
-Pia kuna hatua mbili za kuandika maelekezo: kuunda maelekezo kwa kutoa muktadha unaofaa, na _kuboresha_, jinsi ya kuboresha maelekezo hatua kwa hatua.
+Pia kuna hatua mbili za kuandika vidokezo: kuunda kidokezo kwa kutoa muktadha unaofaa, na _uboreshaji_, yaani jinsi ya kukiboresha kidokezo hatua kwa hatua.
 
-Kwa sasa, tuna uelewa wa msingi wa jinsi ya kuandika maelekezo, lakini tunahitaji kwenda zaidi. Katika sura hii, utatoka kujaribu maelekezo mbalimbali hadi kuelewa kwa nini maelekezo fulani ni bora kuliko mengine. Utajifunza jinsi ya kuunda maelekezo ukifuata mbinu za msingi ambazo zinaweza kutumika kwa LLM yoyote.
+Kufikia sasa, tuna ufahamu wa kimsingi kuhusu jinsi ya kuandika vidokezo, lakini tunahitaji kuchunguza zaidi. Katika sura hii, utatoka kwenye kujaribu vidokezo mbalimbali hadi kuelewa kwa nini kidokezo kimoja ni bora kuliko kingine. Utajifunza jinsi ya kuunda vidokezo kwa kufuata baadhi ya mbinu za kimsingi zinazoweza kutumika kwa LLM yoyote.
 
 ## Utangulizi
 
 Katika sura hii, tutashughulikia mada zifuatazo:
 
-- Panua maarifa yako ya uhandisi wa maelekezo kwa kutumia mbinu tofauti kwenye maelekezo yako.
-- Sanidi maelekezo yako ili kubadilisha matokeo.
+- Panua maarifa yako ya uhandisi wa vidokezo kwa kutumia mbinu mbalimbali katika vidokezo vyako.
+- Kusanidi vidokezo vyako ili kubadilisha matokeo.
 
-## Malengo ya Kujifunza
+## Malengo ya kujifunza
 
 Baada ya kukamilisha somo hili, utaweza:
 
-- Tumia mbinu za uhandisi wa maelekezo zinazoboresha matokeo ya maelekezo yako.
-- Fanya maelekezo ambayo ni ya kubadilika au ya uhakika.
+- Kutumia mbinu za uhandisi wa vidokezo zinazoboresha matokeo ya vidokezo vyako.
+- Kuunda vidokezo vinavyotoa matokeo tofauti au yasiyobadilika.
 
-## Uhandisi wa Maelekezo
+## Uhandisi wa vidokezo
 
-Uhandisi wa maelekezo ni mchakato wa kuunda maelekezo yatakayotoa matokeo unayotaka. Kuna zaidi ya uhandisi wa maelekezo kuliko tu kuandika maelekezo ya maandishi. Uhandisi wa maelekezo si taaluma ya uhandisi, ni seti ya mbinu unazoweza kutumia kupata matokeo unayotaka.
+Uhandisi wa vidokezo ni mchakato wa kuunda vidokezo vitakavyotoa matokeo unayotaka. Uhandisi wa vidokezo unahusisha mengi zaidi ya kuandika tu kidokezo cha maandishi. Uhandisi wa vidokezo si taaluma ya uhandisi; ni zaidi mkusanyiko wa mbinu unazoweza kutumia ili kupata matokeo unayotaka.
 
-### Mfano wa Maelekezo
+### Mfano wa kidokezo
 
-Hebu tuchukue maelekezo ya msingi kama haya:
+Tuchukulie kidokezo cha msingi kama hiki:
 
 > Tengeneza maswali 10 kuhusu jiografia.
 
-Katika maelekezo haya, unatumia seti ya mbinu tofauti za maelekezo.
+Katika kidokezo hiki, kwa hakika unatumia mkusanyiko wa mbinu mbalimbali za vidokezo.
 
-Hebu tuyaangalie kwa undani.
+Tuchanganue hili.
 
-- **Muktadha**, unataja kuwa inapaswa kuwa kuhusu "jiografia".
-- **Kuweka mipaka ya matokeo**, unataka maswali yasizidi 10.
+- **Muktadha**, unabainisha kuwa kinapaswa kuhusiana na "jiografia".
+- **Kuweka kikomo cha matokeo**, hutaki maswali zaidi ya 10.
 
-### Mapungufu ya Maelekezo Rahisi
+### Mapungufu ya kutumia vidokezo rahisi
 
-Huenda ukapata au usipate matokeo unayotaka. Utapata maswali yako yameundwa, lakini jiografia ni mada kubwa na huenda usipate unachotaka kwa sababu zifuatazo:
+Huenda ukapata au usipate matokeo unayotaka. Utapata maswali yako yaliyotengenezwa, lakini jiografia ni mada pana na huenda usipate unachotaka kwa sababu zifuatazo:
 
-- **Mada kubwa**, hujui kama itakuwa kuhusu nchi, miji mikuu, mito na kadhalika.
-- **Muundo**, vipi kama ulitaka maswali yawe na muundo fulani?
+- **Mada pana**, hujui kama maswali yatahusu nchi, miji mikuu, mito na kadhalika.
+- **Muundo**, vipi ikiwa ulitaka maswali yapangwe kwa namna fulani?
 
-Kama unavyoona, kuna mengi ya kuzingatia unapounda maelekezo.
+Kama unavyoona, kuna mambo mengi ya kuzingatia unapounda vidokezo.
 
-Hadi sasa, tumeona mfano wa maelekezo rahisi, lakini AI ya kizazi inaweza kufanya mengi zaidi kusaidia watu katika majukumu na sekta mbalimbali. Hebu tuangalie mbinu za msingi zinazofuata.
+Kufikia sasa, tumeona mfano wa kidokezo rahisi, lakini AI zalishi ina uwezo wa kufanya mengi zaidi ili kuwasaidia watu katika majukumu na sekta mbalimbali. Hebu tuchunguze baadhi ya mbinu za kimsingi.
 
-### Mbinu za Maelekezo
+### Mbinu za kuunda vidokezo
 
-Kwanza, tunahitaji kuelewa kuwa maelekezo ni mali inayojitokeza ya LLM, ikimaanisha kuwa hii si kipengele kilichojengwa ndani ya modeli bali kitu tunachogundua tunapotumia modeli.
+Kwanza, tunahitaji kuelewa kuwa uundaji wa vidokezo ni sifa _inayojitokeza_ ya LLM, maana yake si kipengele kilichojengewa ndani ya modeli bali ni jambo tunalogundua tunapotumia modeli.
 
-Kuna mbinu za msingi tunazoweza kutumia kuongoza LLM. Hebu tuzichunguze.
+Kuna baadhi ya mbinu za kimsingi tunazoweza kutumia kuunda vidokezo vya LLM. Hebu tuzichunguze.
 
-- **Maelekezo ya bila mfano**, hii ni aina ya msingi kabisa ya maelekezo. Ni maelekezo moja yanayoomba jibu kutoka kwa LLM kulingana tu na data yake ya mafunzo.
-- **Maelekezo ya mfano mdogo**, aina hii ya maelekezo inaongoza LLM kwa kutoa mfano 1 au zaidi ambayo inaweza kutegemea kutoa jibu lake.
-- **Mnyororo wa mawazo**, aina hii ya maelekezo inaelekeza LLM jinsi ya kugawanya tatizo katika hatua.
-- **Maarifa yaliyotengenezwa**, ili kuboresha jibu la maelekezo, unaweza kutoa ukweli au maarifa yaliyotengenezwa kwa nyongeza kwenye maelekezo yako.
-- **Kidogo hadi kikubwa**, kama mnyororo wa mawazo, mbinu hii inahusu kugawanya tatizo katika mfululizo wa hatua na kisha kuomba hatua hizi zifanywe kwa mpangilio.
-- **Jiboresha mwenyewe**, mbinu hii inahusu kukosoa matokeo ya LLM na kisha kuiomba iyaboreshe.
-- **Maelekezo ya maieutic**, hapa unataka kuhakikisha jibu la LLM ni sahihi na unaiomba kuelezea sehemu mbalimbali za jibu. Hii ni aina ya jiboresha mwenyewe.
+- **Uundaji wa kidokezo cha zero-shot**, huu ndio mfumo wa msingi zaidi wa kuunda vidokezo. Ni kidokezo kimoja kinachoomba jibu kutoka kwa LLM kwa kutegemea tu data yake ya mafunzo.
+- **Uundaji wa kidokezo cha few-shot**, aina hii ya uundaji wa vidokezo huiongoza LLM kwa kutoa mfano mmoja au zaidi ambayo inaweza kutegemea ili kutoa jibu lake.
+- **Mnyororo wa mawazo**, aina hii ya uundaji wa vidokezo huiambia LLM jinsi ya kugawanya tatizo katika hatua.
+- **Maarifa yaliyotengenezwa**, ili kuboresha jibu la kidokezo, unaweza kuongeza ukweli au maarifa yaliyotengenezwa kwenye kidokezo chako.
+- **Kuanzia rahisi hadi ngumu**, kama ilivyo kwa mnyororo wa mawazo, mbinu hii inahusu kugawanya tatizo katika mfululizo wa hatua, kisha kuomba hatua hizo zifanywe kwa mpangilio.
+- **Kujiboresha**, mbinu hii inahusu kukosoa matokeo ya LLM na kisha kuiomba iyaboreshe.
+- **Uundaji wa kidokezo cha maieutic**. Unachotaka hapa ni kuhakikisha jibu la LLM ni sahihi, na unaiomba ieleze sehemu mbalimbali za jibu. Huu ni mfumo wa kujiboresha.
 
-### Maelekezo ya bila mfano
+### Uundaji wa kidokezo cha zero-shot
 
-Mtindo huu wa maelekezo ni rahisi sana, unajumuisha maelekezo moja. Mbinu hii huenda ndiyo unayotumia unapoanza kujifunza kuhusu LLM. Hapa kuna mfano:
+Mtindo huu wa kuunda vidokezo ni rahisi sana; una kidokezo kimoja tu. Huenda hii ndiyo mbinu unayotumia unapoanza kujifunza kuhusu LLM. Huu hapa mfano:
 
-- Maelekezo: "Algebra ni nini?"
-- Jibu: "Algebra ni tawi la hisabati linalochunguza alama za hisabati na sheria za kuzibadilisha."
+- Kidokezo: "Aljebra ni nini?"
+- Jibu: "Aljebra ni tawi la hisabati linalochunguza alama za hisabati na kanuni za kutumia alama hizo."
 
-### Maelekezo ya mfano mdogo
+### Uundaji wa kidokezo cha few-shot
 
-Mtindo huu wa maelekezo husaidia modeli kwa kutoa mifano michache pamoja na ombi. Unajumuisha maelekezo moja na data ya ziada maalum kwa kazi. Hapa kuna mfano:
+Mtindo huu wa kuunda vidokezo huisaidia modeli kwa kutoa mifano michache pamoja na ombi. Una kidokezo kimoja chenye data ya ziada mahususi kwa kazi. Huu hapa mfano:
 
-- Maelekezo: "Andika shairi kwa mtindo wa Shakespeare. Hapa kuna mifano michache ya soneti za Shakespeare:
-  Soneti 18: 'Je, nikulinganishe na siku ya kiangazi? Wewe ni mzuri zaidi na mpole zaidi...'
-  Soneti 116: 'Usiniruhusu kwa ndoa ya akili za kweli Kukubali vikwazo. Upendo si upendo Ambayo hubadilika inapopata mabadiliko...'
-  Soneti 132: 'Macho yako ninayapenda, na yanavyonihurumia, Kujua moyo wako unanisumbua kwa dharau,...'
+- Kidokezo: "Andika shairi kwa mtindo wa Shakespeare. Hii hapa mifano michache ya soneti za Shakespeare.:
+  Soneti ya 18: 'Je, nikulinganishe na siku ya kiangazi? Wewe ni mrembo na mtulivu zaidi...'
+  Soneti ya 116: 'Usinipinge ndoa ya mioyo ya kweli, Wala usiweke vizuizi. Upendo si upendo, Unaobadilika mabadiliko yanapotokea...'
+  Soneti ya 132: 'Nayapenda macho yako, nayo yakinihurumia, Nikijua moyo wako unanitesa kwa dharau,...'
   Sasa, andika soneti kuhusu uzuri wa mwezi."
-- Jibu: "Juu ya anga, mwezi unang'aa kwa upole, Katika mwanga wa fedha unaotoa neema yake ya upole,..."
+- Jibu: "Angani, mwezi unang'aa kwa upole, Katika mwanga wa fedha unaotawanya uzuri wake mtulivu,..."
 
-Mifano hutoa LLM muktadha, muundo au mtindo wa matokeo yanayotakiwa. Zinasaidia modeli kuelewa kazi maalum na kutoa majibu sahihi na yanayofaa zaidi.
+Mifano huipa LLM muktadha, muundo au mtindo wa matokeo yanayotakiwa. Huisaidia modeli kuelewa kazi mahususi na kutoa majibu sahihi na yanayofaa zaidi.
 
 ### Mnyororo wa mawazo
 
-Mnyororo wa mawazo ni mbinu ya kuvutia sana kwani inahusu kupeleka LLM kupitia mfululizo wa hatua. Wazo ni kuelekeza LLM kwa njia ambayo inaelewa jinsi ya kufanya kitu. Fikiria mfano ufuatao, na bila mnyororo wa mawazo:
+Mnyororo wa mawazo ni mbinu ya kuvutia sana kwa kuwa inahusu kuiongoza LLM kupitia mfululizo wa hatua. Wazo ni kuielekeza LLM kwa namna itakayoiwezesha kuelewa jinsi ya kufanya jambo fulani. Fikiria mfano ufuatao, ukiwa na mnyororo wa mawazo na bila:
 
-    - Maelekezo: "Alice ana maapulo 5, anatupa maapulo 3, anampa Bob maapulo 2 na Bob anamrudishia moja, Alice ana maapulo mangapi?"
-    - Jibu: 5
+    - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
+    - Answer: 5
 
-LLM inajibu na 5, ambalo si sahihi. Jibu sahihi ni maapulo 1, ukizingatia hesabu (5 -3 -2 + 1 = 1).
+LLM inajibu 5, ambalo si sahihi. Jibu sahihi ni tufaha 1, kulingana na hesabu (5 -3 -2 + 1 = 1).
 
-Kwa hivyo tunawezaje kufundisha LLM kufanya hili kwa usahihi?
+Basi, tunawezaje kuifundisha LLM kufanya hili kwa usahihi?
 
-Hebu tujaribu mnyororo wa mawazo. Kutumia mnyororo wa mawazo kunamaanisha:
+Tujaribu mnyororo wa mawazo. Kutumia mnyororo wa mawazo kunamaanisha:
 
-1. Toa mfano sawa kwa LLM.
-1. Onyesha hesabu, na jinsi ya kuhesabu kwa usahihi.
-1. Toa maelekezo ya awali.
+1. Ipe LLM mfano unaofanana.
+1. Onyesha hesabu na jinsi ya kuifanya kwa usahihi.
+1. Toa kidokezo cha awali.
 
 Hivi ndivyo:
 
-- Maelekezo: "Lisa ana maapulo 7, anatupa maapulo 1, anampa Bart maapulo 4 na Bart anamrudishia moja:
+- Kidokezo: "Lisa ana tufaha 7, anatupa tufaha 1, anampa Bart tufaha 4 na Bart anamrudishia moja:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alice ana maapulo 5, anatupa maapulo 3, anampa Bob maapulo 2 na Bob anamrudishia moja, Alice ana maapulo mangapi?"
+  Alice ana tufaha 5, anatupa tufaha 3, anampa Bob tufaha 2 na Bob anamrudishia moja; Alice ana tufaha ngapi?"
   Jibu: 1
 
-Angalia jinsi tunavyoandika maelekezo marefu kwa kiasi kikubwa na mfano mwingine, hesabu na kisha maelekezo ya awali na tunafikia jibu sahihi 1.
+Angalia jinsi tunavyoandika vidokezo virefu zaidi, tukiwa na mfano mwingine, hesabu, kisha kidokezo cha awali, na tunapata jibu sahihi la 1.
 
 Kama unavyoona, mnyororo wa mawazo ni mbinu yenye nguvu sana.
 
 ### Maarifa yaliyotengenezwa
 
-Mara nyingi unapotaka kuunda maelekezo, unataka kufanya hivyo kwa kutumia data ya kampuni yako mwenyewe. Unataka sehemu ya maelekezo iwe kutoka kwa kampuni na sehemu nyingine iwe maelekezo unayovutiwa nayo.
+Mara nyingi unapotaka kuunda kidokezo, unataka kufanya hivyo kwa kutumia data ya kampuni yako mwenyewe. Unataka sehemu ya kidokezo itokane na kampuni na sehemu nyingine iwe kidokezo halisi unachohitaji.
 
-Kwa mfano, hivi ndivyo maelekezo yako yanaweza kuonekana ikiwa uko katika biashara ya bima:
+Kwa mfano, kidokezo chako kinaweza kuonekana hivi ikiwa unafanya kazi katika biashara ya bima:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Hapo juu, unaona jinsi maelekezo yanavyoundwa kwa kutumia kiolezo. Katika kiolezo kuna idadi ya vigezo, vilivyowakilishwa na `{{variable}}`, ambavyo vitabadilishwa na maadili halisi kutoka kwa API ya kampuni.
+Hapo juu, unaona jinsi kidokezo kinavyoundwa kwa kutumia kiolezo. Katika kiolezo kuna vigeu kadhaa, vilivyoonyeshwa kwa `{{variable}}`, ambavyo vitabadilishwa na thamani halisi kutoka kwa API ya kampuni.
 
-Hapa kuna mfano wa jinsi maelekezo yanaweza kuonekana mara tu vigezo vimebadilishwa na maudhui kutoka kwa kampuni yako:
+Huu hapa mfano wa jinsi kidokezo kinavyoweza kuonekana vigeu hivyo vikibadilishwa na maudhui kutoka kwa kampuni yako:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Kuendesha maelekezo haya kupitia LLM kutatoa jibu kama hili:
+Kuendesha kidokezo hiki kupitia LLM kutatoa jibu kama hili:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Kama unavyoona, pia inapendekeza bima ya maisha, ambayo haipaswi. Matokeo haya ni dalili kwamba tunahitaji kuboresha maelekezo kwa kuyabadilisha ili kuwa wazi zaidi kuhusu kile kinachoruhusiwa. Baada ya _majaribio na makosa_, tunafikia maelekezo yafuatayo:
+Kama unavyoona, pia inapendekeza bima ya maisha, ambayo haikupaswa kufanya. Matokeo haya yanaonyesha kwamba tunahitaji kuboresha kidokezo kwa kukibadilisha ili kueleza kwa uwazi zaidi kile kinachoruhusiwa. Baada ya _kujaribu na kukosea_ mara kadhaa, tunapata kidokezo kifuatacho:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,7 +174,7 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Angalia jinsi ya kuongeza _aina_ na _gharama_ na pia kutumia neno _zuia_ kunasaidia LLM kuelewa tunachotaka.
+Angalia jinsi kuongeza _aina_ na _gharama_ na pia kutumia neno muhimu _zuia_ kunavyoisaidia LLM kuelewa tunachotaka.
 
 Sasa tunapata jibu lifuatalo:
 
@@ -182,38 +182,38 @@ Sasa tunapata jibu lifuatalo:
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Lengo la mfano huu lilikuwa kuonyesha kwamba hata tunapotumia mbinu ya msingi kama _maarifa yaliyotengenezwa_, bado tunahitaji kuboresha maelekezo katika hali nyingi ili kupata matokeo yanayotakiwa.
+Lengo la mfano huu lilikuwa kuonyesha kwamba ingawa tunatumia mbinu ya msingi kama _maarifa yaliyotengenezwa_, bado tunahitaji kuboresha kidokezo mara nyingi ili kupata matokeo tunayotaka.
 
-### Kidogo hadi kikubwa
+### Kuanzia rahisi hadi ngumu
 
-Wazo la maelekezo ya Kidogo hadi Kikubwa ni kugawanya tatizo kubwa katika matatizo madogo. Kwa njia hiyo, unasaidia kuongoza LLM jinsi ya "kushinda" tatizo kubwa. Mfano mzuri unaweza kuwa kwa sayansi ya data ambapo unaweza kuomba LLM kugawanya tatizo kama hivi:
+Wazo la uundaji wa vidokezo kwa mpangilio wa kuanzia rahisi hadi ngumu ni kugawanya tatizo kubwa katika matatizo madogo. Kwa njia hiyo, unasaidia kuiongoza LLM kuhusu jinsi ya "kulitatua" tatizo kubwa. Mfano mzuri unaweza kuwa katika sayansi ya data, ambapo unaweza kuiomba LLM igawanye tatizo kama hivi:
 
-> Maelekezo: Jinsi ya kufanya sayansi ya data kwa hatua 5?
+> Kidokezo: Jinsi ya kufanya sayansi ya data kwa hatua 5?
 
-Na msaidizi wako wa AI akijibu:
+Msaidizi wako wa AI anaweza kujibu hivi:
 
-1. Kukusanya data
-1. Kusafisha data
-1. Kuchambua data
-1. Kuchora data
-1. Kuwasilisha data
+1. Kusanya data
+1. Safisha data
+1. Changanua data
+1. Chora data
+1. Wasilisha data
 
-### Jiboresha mwenyewe, kosoa matokeo
+### Kujiboresha, kukosoa matokeo
 
-Kwa AI za kizazi na LLM, huwezi kuamini matokeo. Unahitaji kuyathibitisha. Baada ya yote, LLM inakupa tu kile kinachoweza kuwa kitu kinachofuata cha kusema, si kile kilicho sahihi. Kwa hivyo, wazo zuri ni kuomba LLM kujikosoa yenyewe, ambayo inatupeleka kwenye mbinu ya jiboresha mwenyewe.
+Ukiwa na AI zalishi na LLM, huwezi kuamini matokeo moja kwa moja. Unahitaji kuyathibitisha. Baada ya yote, LLM inakuonyesha tu jambo linalowezekana zaidi kusema linalofuata, si jambo lililo sahihi. Kwa hiyo, ni vyema kuiomba LLM ijikosoe, jambo linalotuleta kwenye mbinu ya kujiboresha.
 
-Jinsi inavyofanya kazi ni kwamba unafuata hatua zifuatazo:
+Hufanya kazi kwa kufuata hatua hizi:
 
-1. Maelekezo ya awali ya kuomba LLM kutatua tatizo
+1. Kidokezo cha awali kinachoiomba LLM kutatua tatizo
 1. LLM inajibu
-1. Unakosoa jibu na kuomba AI kuboresha
-1. LLM inajibu tena, wakati huu ikizingatia ukosoaji na kupendekeza suluhisho ilizokuja nazo
+1. Unakosoa jibu na kuiomba AI iliboreshe
+1. LLM inajibu tena, wakati huu ikizingatia ukosoaji na kupendekeza masuluhisho iliyopata
 
-Unaweza kurudia mchakato huu mara nyingi unavyotaka.
+Unaweza kurudia mchakato huu mara nyingi upendavyo.
 
-Hapa kuna mfano wa kutumia mbinu hii:
+Huu hapa mfano unaotumia mbinu hii:
 
-> Maelekezo: "Tengeneza API ya Wavuti ya Python yenye njia za bidhaa na wateja"
+> Kidokezo: "Unda API ya Wavuti ya Python yenye njia za bidhaa na wateja"
 
 Jibu la AI:
 
@@ -230,7 +230,7 @@ def customers():
     return 'Customers'
 ```
 
-> Maelekezo: pendekeza maboresho 3 ya msimbo hapo juu
+> Kidokezo: pendekeza maboresho 3 ya msimbo ulio hapo juu
 
 Jibu la AI:
 
@@ -261,21 +261,21 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Kama unavyoona, jibu la AI hapo juu linaboresha msimbo uliopendekezwa wa awali shukrani kwa ukosoaji wa jibu la kwanza.
+Kama unavyoona, jibu la AI lililo hapo juu linaboresha msimbo wa kwanza uliopendekezwa kutokana na kuukosoa jibu la kwanza.
 
-### Maelekezo ya maieutic
+### Uundaji wa kidokezo cha maieutic
 
-Maelekezo ya maieutic ni mbinu inayofanana na jiboresha mwenyewe lakini inahusu zaidi kuomba LLM kujieleza. Lengo ni kupunguza kutokuwepo kwa uthabiti katika matokeo ya LLM ili kuhakikisha inafikia jibu sahihi. Utaratibu wa kufuata ni:
+Uundaji wa kidokezo cha maieutic ni mbinu inayofanana na kujiboresha, lakini inahusu zaidi kuiomba LLM ijieleze. Lengo ni kupunguza kutolingana katika matokeo ya LLM ili kuhakikisha inafikia jibu sahihi. Mchakato wa kufuata ni:
 
-1. Omba LLM kujibu swali
-1. Kwa kila sehemu ya jibu, omba LLM kuelezea kwa undani zaidi.
-1. Ikiwa kuna kutokuwepo kwa uthabiti, ondoa sehemu ambazo si thabiti.
+1. Iombe LLM ijibu swali
+1. Kwa kila sehemu ya jibu, iombe LLM ieleze kwa undani zaidi.
+1. Ikiwa kuna sehemu zisizolingana, ondoa sehemu hizo.
 
-Rudia hatua ya 2 na 3 hadi umepitia sehemu zote na unaridhika na jibu.
+Rudia hatua za 2 na 3 hadi upitie sehemu zote na uridhike na jibu.
 
-Hapa kuna mfano wa maelekezo:
+Huu hapa mfano wa kidokezo:
 
-> Maelekezo: Jinsi gani ninaweza kuunda mpango wa dharura kupunguza athari za janga kwa hatua 5?
+> kidokezo: Ninawezaje kuunda mpango wa kukabiliana na janga ili kupunguza athari za janga la kuambukiza kwa hatua 5?
 > Jibu la LLM:
 
 ```text
@@ -286,9 +286,9 @@ Hapa kuna mfano wa maelekezo:
 1. Identify the communication channels
 ```
 
-Imebainisha hatua 5, lakini tunaweza kuamua ikiwa hii ni sahihi? Hebu tuombe LLM kuelezea kila hatua kwa undani zaidi:
+Imetambua hatua 5, lakini tunaweza kubaini kama ni sahihi? Tuiombe LLM ieleze kila hatua:
 
-> Maelekezo: Eleza hatua ya kwanza kwa undani zaidi, ni hatari gani kwa undani zinazohusiana na janga?
+> kidokezo: Eleza hatua ya kwanza kwa undani zaidi; ni hatari gani zinazohusiana na janga la kuambukiza?
 
 ```text
 The risks are the following:
@@ -300,25 +300,25 @@ The risks are the following:
 - Loss of employees
 ```
 
-Kwa hatua hii, tunataka kuhakikisha LLM iko sahihi kwa hivyo tunaomba ieleze hatari ya kwanza kwa undani zaidi na tunatumai inalingana na jibu hapo juu:
+Kwa wakati huu, tunataka kuhakikisha kuwa LLM iko sahihi, kwa hiyo tunaiomba ieleze hatari ya kwanza kwa undani zaidi na tunatumaini kuwa jibu litalingana na lililo hapo juu:
 
-> Maelekezo: Katika janga, ni hatari gani kubwa zaidi na kwa nini?
+> kidokezo: Katika janga la kuambukiza, ni hatari ipi kubwa zaidi na kwa nini?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
 ```
 
-> Ni hatari gani mbili kubwa zaidi katika janga?
+> Ni hatari gani mbili kubwa zaidi katika janga la kuambukiza?
 
 ```text
 The two biggest risks are loss of life and loss of business.
 ```
 
-Kwa hatua hii, LLM ni thabiti na inataja "maisha" na "biashara" kama hatari mbili kuu. Sasa tunaweza kuendelea na hatua inayofuata na kujisikia kuwa na uhakika. Hata hivyo, hatupaswi kuamini LLM bila shaka, tunapaswa kila mara kuthibitisha matokeo.
+Kwa wakati huu, LLM inalingana na majibu yake na inataja "maisha" na "biashara" kuwa hatari mbili kuu. Sasa tunaweza kuendelea na hatua inayofuata tukiwa na uhakika kiasi. Hata hivyo, hatupaswi kuiamini LLM bila kufikiri; tunapaswa kuthibitisha matokeo kila wakati.
 
 ## Badilisha matokeo yako
 
-LLMs ni za asili zisizo na uhakika, ikimaanisha kuwa utapata matokeo tofauti kila wakati unapokimbia maelekezo yale yale. Jaribu maelekezo yafuatayo kwa mfano:
+LLM hazitoi matokeo yale yale kwa asili yake, maana yake utapata matokeo tofauti kila unapotekeleza kidokezo kilekile. Kwa mfano, jaribu kidokezo kifuatacho:
 
 > "Tengeneza msimbo wa API ya Wavuti ya Python"
 
@@ -356,7 +356,7 @@ if __name__ == '__main__':
 
 ```
 
-Kuendesha maelekezo yale yale tena kunatoa jibu tofauti kidogo:
+Kutekeleza kidokezo kilekile tena kunatoa jibu tofauti kidogo:
 
 ```python
 #import necessary packages
@@ -424,15 +424,15 @@ def api_id():
 app.run()
 ```
 
-> Je, matokeo yanayobadilika ni tatizo?
+> Basi, je, matokeo tofauti ni tatizo?
 
-Inategemea unachojaribu kufanya. Ikiwa unataka jibu maalum basi ni tatizo. Ikiwa uko sawa na matokeo yanayobadilika kama "Tengeneza maswali yoyote 3 kuhusu jiografia", basi si tatizo.
+Inategemea unachojaribu kufanya. Ikiwa unataka jibu mahususi, basi ni tatizo. Ikiwa unaridhika na matokeo tofauti kama vile "Tengeneza maswali yoyote 3 kuhusu jiografia", basi si tatizo.
 
-### Kutumia joto kubadilisha matokeo yako
+### Kutumia temperature kubadilisha matokeo yako
 
-Sawa, kwa hivyo tumeamua tunataka kupunguza matokeo ili yawe ya kutabirika zaidi, yaani yawe ya uhakika zaidi. Tunafanyaje hivyo?
+Sawa, basi tumeamua kutaka kuweka kikomo cha matokeo ili yawe yanayotabirika zaidi, yaani yasiyobadilika zaidi. Tunafanyaje hivyo?
 
-Joto ni thamani kati ya 0 na 1, ambapo 0 ni ya uhakika zaidi na 1 ni ya kubadilika zaidi. Thamani ya kawaida ni 0.7. Hebu tuone kinachotokea na majaribio mawili ya maelekezo yale yale na joto limewekwa kuwa 0.1:
+Temperature ni thamani kati ya 0 na 1, ambapo 0 ndiyo isiyobadilika zaidi na 1 ndiyo inayobadilika zaidi. Thamani chaguomsingi ni 0.7. Hebu tuone kinachotokea tunapotumia kidokezo kilekile mara mbili huku temperature ikiwa 0.1:
 
 > "Tengeneza msimbo wa API ya Wavuti ya Python"
 
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-Kuendesha maelekezo tena kunatoa matokeo haya:
+Kutekeleza kidokezo tena kunatupa matokeo haya:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Kuna tofauti ndogo tu kati ya matokeo haya mawili. Hebu tufanye kinyume wakati huu, tuweke joto kuwa 0.9:
+Kuna tofauti ndogo tu kati ya matokeo haya mawili. Sasa tufanye kinyume; tuweke temperature kuwa 0.9:
 
 ```python
 # Import necessary libraries
@@ -542,7 +542,7 @@ if __name__ == '__main__':
 
 ```
 
-na jaribio la pili kwa joto la 0.9 kama thamani:
+na jaribio la pili likiwa na thamani ya temperature ya 0.9:
 
 ```python
 import flask
@@ -568,27 +568,39 @@ def home():
 
 ```
 
-Kama unavyoona, matokeo hayawezi kuwa tofauti zaidi.
+Kama unavyoona, matokeo hayawezi kutofautiana zaidi.
 
-> Kumbuka, kuna vigezo zaidi unavyoweza kubadilisha ili kutofautisha matokeo, kama top-k, top-p, adhabu ya kurudia, adhabu ya urefu na adhabu ya utofauti lakini haya yako nje ya mafunzo haya.
+> Kumbuka, kuna vigezo vingine unavyoweza kubadilisha ili kufanya matokeo yatofautiane, kama vile top-k, top-p, adhabu ya marudio, adhabu ya urefu na adhabu ya utofauti, lakini vigezo hivi haviko ndani ya upeo wa mtaala huu.
 
-## Mazoea Mazuri
+## Mbinu bora
 
-Kuna mazoea mengi unayoweza kutumia kujaribu kupata kile unachotaka. Utapata mtindo wako mwenyewe kadri unavyotumia kuandika maelekezo zaidi na zaidi.
+Kuna mbinu nyingi unazoweza kutumia ili kujaribu kupata unachotaka. Utajipatia mtindo wako mwenyewe kadiri unavyozidi kutumia uandishi wa vidokezo.
 
-Mbali na mbinu tulizozungumzia, kuna mazoea mazuri ya kuzingatia unapotoa maelekezo kwa LLM.
+Mbali na mbinu ambazo tumejadili, kuna mbinu kadhaa nzuri za kuzingatia unapoandika vidokezo kwa LLM.
 
-Hapa kuna mazoea mazuri ya kuzingatia:
+Hapa kuna baadhi ya mbinu nzuri za kuzingatia:
 
-- **Eleza muktadha**. Muktadha ni muhimu, kadri unavyoweza kueleza kama eneo, mada, n.k. ndivyo bora zaidi.
-- Punguza matokeo. Ikiwa unataka idadi maalum ya vitu au urefu maalum, eleza.
-- **Eleza nini na jinsi gani**. Kumbuka kutaja kile unachotaka na jinsi unavyotaka, kwa mfano "Tengeneza Python Web API yenye njia za bidhaa na wateja, igawanye katika faili 3".
-- **Tumia templeti**. Mara nyingi, utataka kuboresha maelekezo yako kwa data kutoka kwa kampuni yako. Tumia templeti kufanya hivyo. Templeti zinaweza kuwa na vigezo ambavyo unabadilisha na data halisi.
-- **Andika kwa usahihi**. LLM inaweza kukupa jibu sahihi, lakini ukiandika kwa usahihi, utapata jibu bora zaidi.
+- **Bainisha muktadha**. Muktadha ni muhimu; kadiri unavyoweza kubainisha zaidi, kama vile eneo la utaalamu, mada, n.k., ndivyo inavyokuwa bora zaidi.
+- Weka kikomo kwa matokeo. Ikiwa unataka idadi mahususi ya vipengee au urefu mahususi, bainisha hilo.
+- **Bainisha unachotaka na jinsi unavyokitaka**. Kumbuka kutaja unachotaka na jinsi unavyokitaka, kwa mfano "Unda API ya Wavuti ya Python yenye njia za bidhaa na wateja, igawanye katika faili 3".
+- **Tumia violezo**. Mara nyingi, utataka kuboresha vidokezo vyako kwa kutumia data kutoka kwa kampuni yako. Tumia violezo kufanya hivyo. Violezo vinaweza kuwa na vigeu ambavyo unabadilisha kwa data halisi.
+- **Andika kwa usahihi**. LLM zinaweza kukupa jibu sahihi, lakini ukiandika kwa usahihi, utapata jibu bora zaidi.
 
-## Kazi
+## Zoezi
 
-Hapa kuna msimbo wa Python unaoonyesha jinsi ya kujenga API rahisi kwa kutumia Flask:
+Kutoka kwenye mzizi wa hazina, sakinisha vitegemezi vya zoezi la Flask na suluhisho la marejeo.
+
+```bash
+python -m pip install -r 05-advanced-prompts/python/requirements.txt
+```
+
+Endesha programu ya mwanzo kutoka kwenye mzizi wa hazina.
+
+```bash
+python 05-advanced-prompts/python/aoai-assignment.py
+```
+
+Huu hapa msimbo wa Python unaoonyesha jinsi ya kuunda API rahisi kwa kutumia Flask:
 
 ```python
 from flask import Flask, request
@@ -604,38 +616,46 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Tumia msaidizi wa AI kama GitHub Copilot au ChatGPT na tumia mbinu ya "kujiboresha" kuboresha msimbo.
+Tumia msaidizi wa AI kama GitHub Copilot au ChatGPT na utumie mbinu ya "kujiboresha" ili kuboresha msimbo.
 
 ## Suluhisho
 
-Tafadhali jaribu kutatua kazi kwa kuongeza maelekezo yanayofaa kwenye msimbo.
+Tafadhali jaribu kutatua zoezi kwa kuongeza vidokezo vinavyofaa kwenye msimbo.
 
 > [!TIP]
-> Eleza maelekezo ya kuomba kuboresha, ni wazo zuri kupunguza idadi ya maboresho. Unaweza pia kuomba kuboresha kwa njia fulani, kwa mfano usanifu, utendaji, usalama, n.k.
+> Andika kidokezo kinachoomba iboreshe; ni vyema kuweka kikomo kwa idadi ya maboresho. Unaweza pia kuiomba iboreshe kwa njia fulani, kwa mfano usanifu, utendaji, usalama, n.k.
 
-[Solution](../../../05-advanced-prompts/python/aoai-solution.py)
+[Suluhisho](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
 
-## Ukaguzi wa Maarifa
+Baada ya kusimamisha seva ya mwanzo, endesha suluhisho kwa kutumia mazingira yale yale ya Python.
 
-Kwa nini ningetumia maelekezo ya mnyororo wa mawazo? Nionyeshe jibu 1 sahihi na majibu 2 yasiyo sahihi.
+```bash
+python 05-advanced-prompts/python/aoai-solution.py
+```
+
+## Jaribio la maarifa
+
+Kwa nini nitumie uandishi wa vidokezo vya mnyororo wa mawazo? Nionyeshe jibu 1 sahihi na majibu 2 yasiyo sahihi.
 
 1. Kufundisha LLM jinsi ya kutatua tatizo.
 1. B, Kufundisha LLM kutafuta makosa kwenye msimbo.
-1. C, Kuelekeza LLM kuja na suluhisho tofauti.
+1. C, Kuelekeza LLM itoe suluhisho tofauti.
 
-A: 1, kwa sababu mnyororo wa mawazo unahusu kuonyesha LLM jinsi ya kutatua tatizo kwa kuipatia mfululizo wa hatua, na matatizo yanayofanana na jinsi yalivyotatuliwa.
+A: 1, kwa sababu mnyororo wa mawazo unahusu kuonyesha LLM jinsi ya kutatua tatizo kwa kuipa mfululizo wa hatua, pamoja na matatizo yanayofanana na jinsi yalivyotatuliwa.
 
 ## 🚀 Changamoto
 
-Umetumia tu mbinu ya kujiboresha katika kazi. Chukua programu yoyote uliyotengeneza na fikiria maboresho unayotaka kuifanyia. Sasa tumia mbinu ya kujiboresha kutekeleza mabadiliko yaliyopendekezwa. Ulifikiria matokeo, bora au mbaya?
+Umetumia mbinu ya kujiboresha katika zoezi. Chukua programu yoyote uliyoijenga na ufikirie maboresho ambayo ungependa kuyatekeleza. Sasa tumia mbinu ya kujiboresha kutekeleza mabadiliko yaliyopendekezwa. Unafikiri matokeo yalikuwa bora au mabaya?
 
 ## Kazi Nzuri! Endelea Kujifunza
 
-Baada ya kukamilisha somo hili, angalia [Mkusanyiko wa Kujifunza AI ya Kizazi](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili kuendelea kuongeza maarifa yako ya AI ya Kizazi!
+Baada ya kukamilisha somo hili, tembelea [mkusanyiko wetu wa mafunzo ya AI zalishi](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili uendelee kuongeza maarifa yako kuhusu AI zalishi!
 
-Nenda kwenye Somo la 6 ambapo tutatumia maarifa yetu ya Uhandisi wa Maelekezo kwa [kujenga programu za kizazi cha maandishi](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
+Nenda kwenye Somo la 6 ambapo tutatumia maarifa yetu ya Uhandisi wa Vidokezo kwa [kujenga programu za uzalishaji wa maandishi](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya kiasili inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

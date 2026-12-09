@@ -1,39 +1,42 @@
-# Persediaan Tempatan 🖥️
+# Persediaan Setempat 🖥️
 
-**Gunakan panduan ini jika anda lebih suka menjalankan semuanya di komputer riba anda sendiri.**   
-Anda mempunyai dua pilihan: **(A) Python asli + virtual-env** atau **(B) VS Code Dev Container dengan Docker**.  
-Pilih yang mana-mana yang anda rasa lebih mudah—kedua-duanya membawa ke pelajaran yang sama.
+**Gunakan panduan ini jika anda lebih suka menjalankan semuanya pada komputer riba anda sendiri.**   
+Anda mempunyai dua pilihan: **(A) Python asli + persekitaran maya** atau **(B) Bekas Pembangunan VS Code dengan Docker**.  
+Pilih yang mana lebih mudah—kedua-duanya membawa kepada pelajaran yang sama.
 
 ## 1.  Prasyarat
 
-| Alat               | Versi / Nota                                                                        |
-|--------------------|------------------------------------------------------------------------------------|
-| **Python**         | 3.10 + (dapatkan dari <https://python.org>)                                        |
-| **Git**            | Terkini (datang dengan Xcode / Git untuk Windows / pengurus pakej Linux)           |
-| **VS Code**        | Pilihan tetapi disyorkan <https://code.visualstudio.com>                           |
-| **Docker Desktop** | *Hanya* untuk Pilihan B. Pasang secara percuma: <https://docs.docker.com/desktop/> |
+| Alat               | Versi / Nota                                                                      |
+|--------------------|--------------------------------------------------------------------------------------|
+| **Python**         | 3.10 + (dapatkannya daripada <https://python.org>)                                            |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) untuk contoh TypeScript dalam pelajaran 6-9 dan 11 |
+| **Git**            | Terkini (disertakan dengan Xcode / Git for Windows / pengurus pakej Linux)                   |
+| **VS Code**        | Pilihan tetapi disyorkan <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *Hanya* untuk Pilihan B. Pemasangan percuma: <https://docs.docker.com/desktop/>                |
 
 > 💡 **Petua** – Sahkan alat dalam terminal:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-## 2.  Pilihan A – Python Asli (paling cepat)
+Untuk contoh TypeScript, semak `node --version` sebelum memasang kebergantungan. Dalam setiap direktori contoh, jalankan `npm ci`, `npm run build`, dan `npm start`. Kekalkan pengkompil TypeScript 5 yang disertakan: contoh-contoh ini menggunakan `ts-node`, yang memerlukan API pengkompil yang tidak disediakan oleh TypeScript 7.
 
-### Langkah 1  Klon repo ini
+## 2.  Pilihan A – Python Asli (paling pantas)
+
+### Langkah 1  Klon repositori ini
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-### Langkah 2 Buat & aktifkan persekitaran maya
+### Langkah 2 Cipta & aktifkan persekitaran maya
 
 ```bash
-python -m venv .venv          # buat satu
+python -m venv .venv          # make one
 source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ Prompt kini harus bermula dengan (.venv)—itu bermaksud anda sudah berada dalam env.
+✅ Gesaan kini sepatutnya bermula dengan (.venv)—ini bermakna anda berada di dalam persekitaran tersebut.
 
 ### Langkah 3 Pasang kebergantungan
 
@@ -41,51 +44,51 @@ source .venv/bin/activate     # macOS / Linux
 pip install -r requirements.txt
 ```
 
-Teruskan ke Seksyen 3 mengenai [kunci API](#3-tambah-kunci-api-anda)
+Langkau ke Bahagian 3 tentang [kunci API](#3-add-your-api-keys)
 
-## 2. Pilihan B – VS Code Dev Container (Docker)
+## 2. Pilihan B – Bekas Pembangunan VS Code (Docker)
 
-Kami menyediakan repositori dan kursus ini dengan [kontena pembangunan](https://containers.dev?WT.mc_id=academic-105485-koreyst) yang mempunyai runtime Universal yang boleh menyokong pembangunan Python3, .NET, Node.js dan Java. Konfigurasi berkaitan ditakrifkan dalam fail `devcontainer.json` yang terletak dalam folder `.devcontainer/` di akar repositori ini.
+Kami menyediakan repositori dan kursus ini dengan [bekas pembangunan](https://containers.dev?WT.mc_id=academic-105485-koreyst) yang mempunyai masa jalan Universal yang menyokong pembangunan Python3, .NET, Node.js dan Java. Konfigurasi berkaitan ditakrifkan dalam fail `devcontainer.json` yang terletak dalam folder `.devcontainer/` di akar repositori ini.
 
->**Kenapa pilih ini?**
->Persekitaran yang sama seperti Codespaces; tiada pergeseran kebergantungan.
+>**Mengapa memilih pilihan ini?**
+>Persekitaran serupa dengan Codespaces; tiada perubahan kebergantungan.
 
-### Langkah 0 Pasang tambahan
+### Langkah 0 Pasang komponen tambahan
 
-Docker Desktop – sahkan ```docker --version``` berjalan.
-VS Code Remote – Extension Containers (ID: ms-vscode-remote.remote-containers).
+Docker Desktop – pastikan ```docker --version``` berfungsi.
+Sambungan VS Code Remote – Containers (ID: ms-vscode-remote.remote-containers).
 
-### Langkah 1 Buka repo di VS Code
+### Langkah 1 Buka repositori dalam VS Code
 
 Fail ▸ Buka Folder…  → generative-ai-for-beginners
 
-VS Code mengesan .devcontainer/ dan memaparkan prompt.
+VS Code mengesan .devcontainer/ dan memaparkan gesaan.
 
-### Langkah 2 Buka semula dalam kontena
+### Langkah 2 Buka semula dalam bekas
 
-Klik “Buka semula dalam Kontena”. Docker bina imej (≈ 3 minit kali pertama).
-Apabila prompt terminal muncul, anda berada dalam kontena.
+Klik “Buka Semula dalam Bekas”. Docker membina imej (≈ 3 minit kali pertama).
+Apabila gesaan terminal muncul, anda berada di dalam bekas.
 
 ## 2.  Pilihan C – Miniconda
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) adalah pemasang ringan untuk memasang [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python, dan beberapa pakej.
-Conda sendiri adalah pengurus pakej, yang memudahkan penyediaan dan pertukaran antara [**persekitaran maya**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) Python dan pakej. Ia juga berguna untuk memasang pakej yang tidak tersedia melalui `pip`.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) ialah pemasang ringan untuk memasang [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python serta beberapa pakej.
+Conda sendiri ialah pengurus pakej yang memudahkan persediaan dan pertukaran antara [**persekitaran maya**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) dan pakej Python yang berbeza. Ia juga berguna untuk memasang pakej yang tidak tersedia melalui `pip`.
 
 ### Langkah 0  Pasang Miniconda
 
-Ikuti [panduan pemasangan MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) untuk menyediakan.
+Ikuti [panduan pemasangan MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) untuk menyediakannya.
 
 ```bash
 conda --version
 ```
 
-### Langkah 1 Buat persekitaran maya
+### Langkah 1 Cipta persekitaran maya
 
-Buat fail persekitaran baru (*environment.yml*). Jika anda mengikuti menggunakan Codespaces, buat ini dalam direktori `.devcontainer`, iaitu `.devcontainer/environment.yml`.
+Cipta fail persekitaran baharu (*environment.yml*). Jika anda mengikuti panduan ini menggunakan Codespaces, cipta fail ini dalam direktori `.devcontainer`, iaitu `.devcontainer/environment.yml`.
 
 ### Langkah 2  Isi fail persekitaran anda
 
-Tambah potongan berikut ke `environment.yml` anda
+Tambahkan cebisan berikut pada  `environment.yml`
 
 ```yml
 name: <environment-name>
@@ -102,25 +105,25 @@ dependencies:
 
 ```
 
-### Langkah 3 Buat persekitaran Conda anda
+### Langkah 3 Cipta persekitaran Conda anda
 
 Jalankan arahan di bawah dalam baris perintah/terminal anda
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # Laluan sub .devcontainer hanya terpakai untuk tetapan Codespace sahaja
+conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
 conda activate ai4beg
 ```
 
-Rujuk [panduan persekitaran Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) jika menghadapi sebarang isu.
+Rujuk [panduan persekitaran Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) jika anda menghadapi sebarang masalah.
 
 ## 2  Pilihan D – Jupyter Klasik / Jupyter Lab (dalam pelayar anda)
 
-> **Untuk siapa ini?**  
-> Sesiapa yang suka antaramuka Jupyter klasik atau ingin menjalankan notebook tanpa VS Code.  
+> **Untuk siapa pilihan ini?**  
+> Sesiapa sahaja yang menyukai antara muka Jupyter klasik atau ingin menjalankan buku nota tanpa VS Code.  
 
 ### Langkah 1  Pastikan Jupyter dipasang
 
-Untuk memulakan Jupyter secara tempatan, pergi ke terminal/command line, navigasi ke direktori kursus, dan jalankan:
+Untuk memulakan Jupyter secara setempat, buka terminal/baris perintah, navigasi ke direktori kursus dan jalankan:
 
 ```bash
 jupyter notebook
@@ -132,24 +135,24 @@ atau
 jupyterhub
 ```
 
-Ini akan memulakan instans Jupyter dan URL untuk mengaksesnya akan dipaparkan dalam tetingkap baris perintah.
+Ini akan memulakan tika Jupyter dan URL untuk mengaksesnya akan dipaparkan dalam tetingkap baris perintah.
 
-Setelah mengakses URL, anda sepatutnya dapat melihat garis besar kursus dan boleh menavigasi mana-mana fail `*.ipynb`. Sebagai contoh, `08-building-search-applications/python/oai-solution.ipynb`.
+Sebaik sahaja anda mengakses URL tersebut, anda sepatutnya dapat melihat rangka kursus dan menavigasi ke mana-mana fail `*.ipynb`. Contohnya, `08-building-search-applications/python/oai-solution.ipynb`.
 
 ## 3. Tambah Kunci API Anda
 
-Menjaga kunci API anda selamat adalah penting ketika membina apa juga jenis aplikasi. Kami mengesyorkan agar tidak menyimpan sebarang kunci API secara langsung dalam kod anda. Menyertakan butiran tersebut dalam repositori awam boleh menyebabkan isu keselamatan dan juga kos tidak diingini jika digunakan oleh pihak jahat.
-Berikut adalah panduan langkah demi langkah tentang cara membuat fail `.env` untuk Python dan menambah kelayakan Microsoft Foundry Models anda:
+Memastikan kunci API anda selamat dan terjamin adalah penting semasa membina apa-apa jenis aplikasi. Kami mengesyorkan agar anda tidak menyimpan sebarang kunci API secara langsung dalam kod anda. Menerbitkan butiran tersebut ke repositori awam boleh mengakibatkan isu keselamatan dan juga kos yang tidak diingini jika digunakan oleh pihak berniat jahat.
+Berikut ialah panduan langkah demi langkah untuk mencipta fail `.env` bagi Python dan menambahkan kelayakan Microsoft Foundry Models anda:
 
-> **Nota:** GitHub Models (dan pembolehubah `GITHUB_TOKEN` nya) akan dihentikan pada akhir Julai 2026. Panduan ini menggunakan [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) sebagai gantinya. Lebih suka bekerja sepenuhnya luar talian? Lihat [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Nota:** Panduan ini menggunakan [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [Pelajaran 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) memerlukan Python 3.11+ dan menggunakan pengesahan Microsoft Entra ID dan bukannya kunci API model; ikuti persediaan khusus pelajaran tersebut. Lebih suka bekerja sepenuhnya di luar talian? Lihat [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **Navigasi ke Direktori Projek Anda**: Buka terminal atau command prompt anda dan pergi ke direktori akar projek anda di mana anda mahu cipta fail `.env`.
+1. **Navigasi ke Direktori Projek Anda**: Buka terminal atau gesaan perintah anda dan navigasi ke direktori akar projek tempat anda ingin mencipta fail `.env`.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **Cipta Fail `.env`**: Gunakan penyunting teks pilihan anda untuk mencipta fail baru bernama `.env`. Jika menggunakan baris perintah, anda boleh gunakan `touch` (pada sistem Unix) atau `echo` (pada Windows):
+2. **Cipta Fail `.env`**: Gunakan penyunting teks pilihan anda untuk mencipta fail baharu bernama `.env`. Jika anda menggunakan baris perintah, anda boleh menggunakan `touch` (pada sistem berasaskan Unix) atau `echo` (pada Windows):
 
    Sistem berasaskan Unix:
 
@@ -163,61 +166,61 @@ Berikut adalah panduan langkah demi langkah tentang cara membuat fail `.env` unt
    echo . > .env
    ```
 
-3. **Sunting Fail `.env`**: Buka fail `.env` dalam penyunting teks (contoh: VS Code, Notepad++, atau editor lain). Tambah baris berikut dalam fail tersebut, ganti tempat letak dengan endpoint projek Microsoft Foundry dan kunci API sebenar anda:
+3. **Sunting Fail `.env`**: Buka fail `.env` dalam penyunting teks (cth., VS Code, Notepad++ atau mana-mana penyunting lain). Tambahkan baris berikut pada fail tersebut, gantikan ruang letak dengan titik akhir projek dan kunci API Microsoft Foundry sebenar anda:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Simpan Fail**: Simpan perubahan dan tutup editor teks.
+4. **Simpan Fail**: Simpan perubahan dan tutup penyunting teks.
 
-5. **Pasang `python-dotenv`**: Jika belum, anda perlu memasang pakej `python-dotenv` untuk memuatkan pemboleh ubah persekitaran dari fail `.env` ke dalam aplikasi Python anda. Anda boleh pasang menggunakan `pip`:
+5. **Pasang `python-dotenv`**: Jika anda belum berbuat demikian, anda perlu memasang pakej `python-dotenv` untuk memuatkan pemboleh ubah persekitaran daripada fail `.env` ke dalam aplikasi Python anda. Anda boleh memasangnya menggunakan `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Muatkan Pemboleh Ubah Persekitaran dalam Skrip Python Anda**: Dalam skrip Python anda, gunakan pakej `python-dotenv` untuk memuatkan pemboleh ubah persekitaran dari fail `.env`:
+6. **Muatkan Pemboleh Ubah Persekitaran dalam Skrip Python Anda**: Dalam skrip Python anda, gunakan pakej `python-dotenv` untuk memuatkan pemboleh ubah persekitaran daripada fail `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Muatkan pembolehubah persekitaran daripada fail .env
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Akses pembolehubah Model Microsoft Foundry
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-Itu sahaja! Anda telah berjaya mencipta fail `.env`, menambah kelayakan Microsoft Foundry Models anda, dan memuatkannya ke dalam aplikasi Python anda.
+Selesai! Anda telah berjaya mencipta fail `.env`, menambahkan kelayakan Microsoft Foundry Models anda dan memuatkannya ke dalam aplikasi Python anda.
 
-🔐 Jangan sesekali commit .env—ia sudah disenaraikan dalam .gitignore.
-Arahan penuh penyedia ada dalam [`providers.md`](03-providers.md).
+🔐 Jangan sekali-kali komit .env—fail ini sudah disenaraikan dalam .gitignore.
+Arahan penuh penyedia tersedia dalam [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. Apa seterusnya?
 
-| Saya mahu…          | Pergi ke…                                                               |
-|---------------------|------------------------------------------------------------------------|
-| Mula Pelajaran 1    | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)    |
-| Sediakan Penyedia LLM | [`providers.md`](03-providers.md)                                      |
-| Temui pelajar lain  | [Sertai Discord kami](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) |
+| Saya mahu…          | Pergi ke…                                                                  |
+|---------------------|-------------------------------------------------------------------------|
+| Mulakan Pelajaran 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Sediakan Penyedia LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| Temui pelajar lain | [Sertai Discord kami](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
-## 5. Penyelesaian Masalah
+## 5. Penyelesaian masalah
 
-| Gejala                                   | Pembetulan                                                      |
-|-----------------------------------------|----------------------------------------------------------------|
-| `python tidak ditemui`                   | Tambah Python ke PATH atau buka semula terminal selepas pemasangan|
-| `pip` tidak boleh bina roda (Windows)    | `pip install --upgrade pip setuptools wheel` kemudian cuba lagi. |
-| `ModuleNotFoundError: dotenv`            | Jalankan `pip install -r requirements.txt` (env belum dipasang).   |
-| Docker build gagal *Tiada ruang tinggal*| Docker Desktop ▸ *Tetapan* ▸ *Sumber* → tambahkan saiz cakera.   |
-| VS Code asyik minta buka semula          | Anda mungkin aktifkan kedua-dua Pilihan; pilih satu (venv **atau** kontena)|
+| Gejala                                   | Penyelesaian                                                             |
+|-------------------------------------------|-----------------------------------------------------------------|
+| `python not found`                        | Tambahkan Python pada PATH atau buka semula terminal selepas pemasangan            |
+| `pip` tidak dapat membina wheels (Windows)       | `pip install --upgrade pip setuptools wheel` kemudian cuba semula.        |
+| `ModuleNotFoundError: dotenv`             | Jalankan `pip install -r requirements.txt` (persekitaran belum dipasang).   |
+| Binaan Docker gagal *Tiada ruang yang tinggal*        | Docker Desktop ▸ *Tetapan* ▸ *Sumber* → tingkatkan saiz cakera. |
+| VS Code terus meminta untuk membuka semula         | Anda mungkin mengaktifkan kedua-dua Pilihan; pilih satu (venv **atau** bekas)|
 | Ralat OpenAI 401 / 429                   | Semak nilai `OPENAI_API_KEY` / had kadar permintaan.             |
-| Ralat guna Conda                         | Pasang perpustakaan AI Microsoft menggunakan `conda install -c microsoft azure-ai-ml`|
+| Ralat menggunakan Conda                        | Pasang pustaka Microsoft AI menggunakan `conda install -c microsoft azure-ai-ml`|
 
 ---
 

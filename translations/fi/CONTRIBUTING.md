@@ -1,126 +1,146 @@
 # Osallistuminen
 
-Tämä projekti toivottaa tervetulleiksi panokset ja ehdotukset. Useimmat panokset edellyttävät, että hyväksyt Contributor License Agreementin (CLA), jossa vahvistat, että sinulla on oikeus ja todellisuudessa myönnät meille oikeudet käyttää panostasi. Lisätietoja löytyy osoitteesta <https://cla.microsoft.com>.
+Tämä projekti toivottaa tervetulleiksi osallistumiset ja ehdotukset. Useimmat osallistumiset edellyttävät, että
+hyväksyt Contributor License Agreement (CLA) -sopimuksen, jossa ilmoitat, että sinulla on oikeus
+myöntää meille oikeudet käyttää osallistumistasi ja että todella myönnät nämä oikeudet. Lisätietoja on osoitteessa
+<https://cla.microsoft.com>.
 
-> Tärkeää: kun käännät tekstiä tässä repossa, varmista, ettet käytä konekäännöstä. Tarkistamme käännökset yhteisön avulla, joten ilmoittaudu vapaaehtoiseksi vain kielissä, joissa olet taitava.
+> Tärkeää: kun käännät tämän repositorion tekstejä, älä käytä konekäännöstä. Tarkistamme käännökset yhteisön avulla, joten ilmoittaudu vapaaehtoiseksi kääntämään vain niille kielille, joita osaat hyvin.
 
-Kun lähetät pull requestin, CLA-botti määrittää automaattisesti, tarvitsetko CLA:n ja merkitsee PR:n asianmukaisesti (esim. tunniste, kommentti). Noudata vain botin antamia ohjeita. Tämä riittää tekemään vain kerran kaikissa CLA:ta käyttävissä repohin.
+Kun lähetät pull requestin, CLA-botti selvittää automaattisesti, onko sinun toimitettava
+CLA, ja merkitsee PR:n asianmukaisesti (esim. tunnisteella tai kommentilla). Noudata vain botin antamia
+ohjeita. Sinun tarvitsee tehdä tämä vain kerran kaikissa CLA-sopimustamme käyttävissä repositorioissa.
 
-## Käyttäytymissäännöt
+## Toimintaohjeet
 
-Tämä projekti on ottanut käyttöön [Microsoft Open Source Code of Conductin](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).  
-Lisätietoja löydät [Code of Conduct FAQ:sta](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) tai ota yhteyttä osoitteeseen [opencode@microsoft.com](mailto:opencode@microsoft.com) lisäkysymyksiä tai kommentteja varten.
+Tämä projekti noudattaa [Microsoftin avoimen lähdekoodin toimintaohjeita](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
+Lisätietoja saat lukemalla [toimintaohjeiden usein kysytyt kysymykset](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) tai ottamalla yhteyttä osoitteeseen [opencode@microsoft.com](mailto:opencode@microsoft.com), jos sinulla on muita kysymyksiä tai kommentteja.
 
 ## Kysymys tai ongelma?
 
-Älä avaa GitHub-issueita yleisille tukikysymyksille, sillä GitHub-listaa tulisi käyttää ominaisuuspyyntöihin ja bugiraportteihin. Näin voimme helpommin seurata todellisia ongelmia tai bugeja koodissa ja pitää yleisen keskustelun erillään varsinaisesta koodista.
+Älä avaa GitHub-ongelmaraportteja yleisiä tukikysymyksiä varten, sillä GitHubin luetteloa tulee käyttää ominaisuuspyyntöihin ja virheraportteihin. Näin voimme seurata varsinaisia koodiin liittyviä ongelmia ja virheitä helpommin ja pitää yleisen keskustelun erillään varsinaisesta koodista.
 
-## Kirjoitusvirheet, ongelmat, bugit ja panokset
+## Kirjoitusvirheet, ongelmat, bugit ja osallistuminen
 
-Kun teet muutoksia Generative AI for Beginners -repossa, noudata seuraavia suosituksia.
+Noudata näitä suosituksia, kun teet muutoksia Generative AI for Beginners -repositorioon.
 
-* Tee aina oma fork reposta ennen kuin teet muutoksia
-* Älä yhdistä useita muutoksia yhteen pull requestiin. Esimerkiksi lähetä bugikorjaukset ja dokumentaatiopäivitykset erillisinä PR:inä
-* Jos pull requestissasi on merge-konflikteja, varmista, että päivität paikallisen main-haarasi vastaamaan päärepossa olevaa main-haaraa ennen muutosten tekemistä
-* Jos lähetät käännöksen, tee yksi PR kaikista käännetyistä tiedostoista, sillä emme hyväksy osittaisia käännöksiä sisällöstä
-* Jos lähetät kirjoitusvirheen tai dokumentaatiokorjauksen, voit yhdistää muutokset yhteen PR:ään, jos se on sopivaa
+* Haarauta repositorio aina omaan tiliisi ennen muutosten tekemistä
+* Älä yhdistä useita muutoksia yhteen pull requestiin. Lähetä esimerkiksi virheenkorjaukset ja dokumentaatiopäivitykset erillisinä PR:inä
+* Jos pull requestissasi on yhdistämisristiriitoja, päivitä paikallinen main-haarasi vastaamaan päärepositoriossa olevaa versiota ennen muutosten tekemistä
+* Jos lähetät käännöksen, luo yksi PR kaikille käännetyille tiedostoille, sillä emme hyväksy sisällöstä osittaisia käännöksiä
+* Jos korjaat kirjoitusvirheen tai dokumentaatiota, voit tarvittaessa yhdistää muutokset yhdeksi PR:ksi
 
-## Yleisiä ohjeita kirjoittamiseen
+## Toimituksellinen laajuus ja kolmansien osapuolten tuotteet
 
-- Varmista, että kaikki URL-osoitteesi ovat hakasulkeissa ja niitä seuraa sulkeet ilman ylimääräisiä välilyöntejä `[](../..)`.
-- Varmista, että kaikki suhteelliset linkit (eli linkit muihin tiedostoihin ja kansioihin repossa) alkavat `./` viitaten nykyisen työskentelykansion tiedostoon tai kansioon tai `../` viitaten ylemmän tason kansioon tai tiedostoon.
-- Varmista, että kaikissa suhteellisissa linkeissä on seuranta-ID (eli `?` tai `&` ja sitten `wt.mc_id=` tai `WT.mc_id=`) linkin lopussa.
-- Varmista, että kaikissa seuraavien domainien URL-osoitteissa _github.com, microsoft.com, visualstudio.com, aka.ms ja azure.com_ on seuranta-ID (eli `?` tai `&` ja sitten `wt.mc_id=` tai `WT.mc_id=`) linkin lopussa.
-- Varmista, ettei linkeissäsi ole maakohtaisia paikallisasetuksia (esim. `/en-us/` tai `/en/`).
-- Varmista, että kaikki kuvat ovat tallennettu `./images`-kansioon.
-- Varmista, että kuvilla on kuvaavat nimet, joissa on englanninkielisiä merkkejä, numeroita ja väliviivoja.
+Tämä opetussuunnitelma keskittyy Microsoftin teknologioihin ja toimittajariippumattomiin avoimiin standardeihin. Osallistumisilla tulee olla selkeä opetuksellinen tarkoitus, eikä niiden ensisijaisena tarkoituksena saa olla kolmannen osapuolen kaupallisen tuotteen, isännöidyn palvelun, mallireitittimen, SDK:n, MCP-palvelimen tai muun toimittajakohtaisen tarjonnan esittely tai mainostaminen.
 
-## GitHub-työnkulut
+Avoimen lähdekoodin ohjelmistoihin ja kolmansien osapuolten riippuvuuksiin voidaan viitata, kun ne ovat tarpeen avoimen standardin tai yhteentoimivuustilanteen selittämiseksi, ne esitellään puolueettomasti eivätkä ne keskity toimittajan tuotteeseen tai isännöityyn päätepisteeseen. Jos ehdottamaasi osallistumiseen sisältyy toimittajakohtainen tuote tai palvelu, avaa ongelmaraportti ja hanki ylläpitäjän hyväksyntä ennen pull requestin lähettämistä.
 
-Kun lähetät pull requestin, neljä eri työnkulkua käynnistyy tarkistamaan yllä olevat säännöt.  
-Noudata tässä annettuja ohjeita läpäistäksesi työnkulkujen tarkistukset.
+Osallistujien on ilmoitettava kaikki merkitykselliset työsuhteet, omistukset, sponsoroinnit ja muut sidonnaisuudet osallistumisessaan mainittuun tuotteeseen tai palveluun. Älä esitä perusteettomia hinta-, suorituskyky-, tietoturva-, tietosuoja- tai vertailuväitteitä. Suoritettavat esimerkit eivät oletusarvoisesti saa lähettää oppijoiden tietoja tai suorittaa julkisia toimintoja ulkoisen kolmannen osapuolen palvelun kautta.
 
-- [Tarkista rikkinäiset suhteelliset polut](../..)
-- [Tarkista, että poluissa on seuranta](../..)
-- [Tarkista, että URL-osoitteissa on seuranta](../..)
-- [Tarkista, ettei URL-osoitteissa ole paikallisasetuksia](../..)
+## Yleisiä kirjoitusohjeita
 
-### Tarkista rikkinäiset suhteelliset polut
+- Varmista, että kaikki URL-osoitteet on ympäröity hakasulkeilla, joita seuraa sulkeissa oleva osoite, eikä niiden ympärillä tai sisällä ole ylimääräisiä välilyöntejä `[]()`.
+- Varmista, että suhteelliset linkit (eli linkit muihin tiedostoihin ja kansioihin repositoriossa) alkavat merkillä `./`, joka viittaa nykyisessä työhakemistossa sijaitsevaan tiedostoon tai kansioon, tai merkillä `../`, joka viittaa ylemmässä työhakemistossa sijaitsevaan tiedostoon tai kansioon.
+- Varmista, että kaikissa suhteellisissa linkeissä (eli linkeissä muihin tiedostoihin ja kansioihin repositoriossa) on lopussa seurantatunnus (eli `?` tai `&`, jota seuraa `wt.mc_id=` tai `WT.mc_id=`).
+- Varmista, että kaikissa seuraavien verkkotunnusten URL-osoitteissa _github.com, microsoft.com, visualstudio.com, aka.ms ja azure.com_ on lopussa seurantatunnus (eli `?` tai `&`, jota seuraa `wt.mc_id=` tai `WT.mc_id=`).
+- Varmista, etteivät linkkisi sisällä maakohtaista kieliasetusta (eli `/en-us/` tai `/en/`).
+- Varmista, että kaikki kuvat on tallennettu kansioon `./images`.
+- Varmista, että kuvilla on kuvaavat nimet, joissa käytetään englannin kirjaimia, numeroita ja väliviivoja.
 
-Tämä työnkulku varmistaa, että tiedostoissasi olevat suhteelliset polut toimivat.  
-Tämä repo on julkaistu GitHub Pages -palvelussa, joten sinun täytyy olla tarkkana linkkien kanssa, jotta kukaan ei päädy väärään paikkaan.
+## GitHubin työnkulut
 
-Varmista linkkien toimivuus käyttämällä VS Codea.
+Katso PDF-vientiä koskevat määritykset ja TypeScript-riippuvuuksien ylläpito-ohjeet kohdasta
+[Repositorion työkalut](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-Esimerkiksi, kun viet hiiren minkä tahansa linkin päälle tiedostoissasi, voit seurata linkkiä painamalla **ctrl + klikkaus**
+Kun lähetät pull requestin, käynnistyy neljä eri työnkulkua aiempien sääntöjen tarkistamiseksi.
+Noudata tässä lueteltuja ohjeita, jotta työnkulkujen tarkistukset menevät läpi.
 
-![VS code follow links screenshot](../../translated_images/fi/vscode-follow-link.85520ab6a1237adc.webp)
+- [Tarkista rikkinäiset suhteelliset polut](#check-broken-relative-paths)
+- [Tarkista, että poluissa on seurantatunnus](#check-paths-have-tracking)
+- [Tarkista, että URL-osoitteissa on seurantatunnus](#check-urls-have-tracking)
+- [Tarkista, ettei URL-osoitteissa ole kieliasetusta](#check-urls-dont-have-locale)
 
-Jos klikkaat linkkiä ja se ei toimi paikallisesti, työnkulku varmasti epäonnistuu eikä linkki toimi GitHubissa.
+### Rikkinäisten suhteellisten polkujen tarkistaminen
 
-Korjataksesi tämän, kirjoita linkki VS Coden avulla.
+Tämä työnkulku varmistaa, että kaikki tiedostojesi suhteelliset polut toimivat.
+Tämä repositorio julkaistaan GitHub Pagesissa, joten linkkejä kirjoittaessasi sinun on oltava hyvin huolellinen, jotta et ohjaa ketään väärään paikkaan.
 
-Kun kirjoitat `./` tai `../`, VS Code ehdottaa käytettävissä olevia vaihtoehtoja kirjoittamasi perusteella.
+Varmista linkkien toimivuus helposti tarkistamalla ne VS Codessa.
 
-![VS code select relative path screenshot](../../translated_images/fi/vscode-select-relative-path.3804eb73c3a9e5f2.webp)
+Kun viet hiiren minkä tahansa tiedostossasi olevan linkin päälle, sinua kehotetaan avaamaan linkki painamalla **ctrl + click**
 
-Seuraa polkua klikkaamalla haluamaasi tiedostoa tai kansiota, niin voit olla varma, ettei polkusi ole rikki.
+![VS Coden kuvakaappaus linkin avaamisesta](../../translated_images/fi/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Kuvakaappaus VS Coden kehotteesta avata linkki, kun siirrät hiiren linkin päälle.")
 
-Kun lisäät oikean suhteellisen polun, tallenna ja työnnä muutokset, työnkulku käynnistyy uudelleen tarkistamaan muutokset.  
-Jos tarkistus menee läpi, voit jatkaa.
+Jos napsautat linkkiä eikä se toimi paikallisesti, työnkulku käynnistyy varmasti eikä linkki toimi GitHubissa.
 
-### Tarkista, että poluissa on seuranta
+Korjaa ongelma kirjoittamalla linkki VS Coden avulla.
 
-Tämä työnkulku varmistaa, että kaikissa suhteellisissa poluissa on seuranta.  
-Repo on julkaistu GitHub Pages -palvelussa, joten meidän täytyy seurata liikkumista eri tiedostojen ja kansioiden välillä.
+Kun kirjoitat `./` tai `../`, VS Code kehottaa valitsemaan kirjoittamaasi tekstiä vastaavista käytettävissä olevista vaihtoehdoista.
 
-Varmista, että suhteellisissa poluissasi on seuranta tarkistamalla, että polun lopussa on teksti `?wt.mc_id=`.  
-Jos se on lisätty, tarkistus menee läpi.
+![VS Coden kuvakaappaus suhteellisen polun valinnasta](../../translated_images/fi/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Kuvakaappaus VS Coden ponnahdusluettelosta, jossa voi valita suhteellisen polun.")
 
-Jos ei, saatat saada seuraavan virheen.
+Seuraa polkua napsauttamalla haluamaasi tiedostoa tai kansiota, niin voit olla varma, ettei polkusi ole rikkinäinen.
 
-![GitHub check paths missing tracking comment screenshot](../../translated_images/fi/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp)
+Kun olet lisännyt oikean suhteellisen polun, tallentanut ja lähettänyt muutoksesi, työnkulku käynnistyy uudelleen muutosten tarkistamiseksi.
+Jos läpäiset tarkistuksen, olet valmis.
 
-Korjataksesi tämän, avaa työnkulun osoittama tiedostopolku ja lisää seuranta-ID suhteellisten polkujen loppuun.
+### Polkujen seurantatunnusten tarkistaminen
 
-Kun lisäät seuranta-ID:n, tallenna ja työnnä muutokset, työnkulku käynnistyy uudelleen tarkistamaan muutokset.  
-Jos tarkistus menee läpi, voit jatkaa.
+Tämä työnkulku varmistaa, että kaikissa suhteellisissa poluissa on seurantatunnus.
+Tämä repositorio julkaistaan GitHub Pagesissa, joten tiedostojen ja kansioiden välistä siirtymistä on seurattava.
 
-### Tarkista, että URL-osoitteissa on seuranta
+Varmista, että suhteellisissa poluissasi on seurantatunnus, tarkistamalla, että polun lopussa on seuraava teksti `?wt.mc_id=`.
+Jos se on lisätty suhteellisiin polkuihisi, läpäiset tämän tarkistuksen.
 
-Tämä työnkulku varmistaa, että kaikissa web-URL-osoitteissa on seuranta.  
-Repo on kaikkien saatavilla, joten sinun täytyy varmistaa, että liikenteen lähde voidaan jäljittää.
+Muussa tapauksessa saatat nähdä seuraavan virheen.
 
-Varmista, että URL-osoitteissasi on seuranta tarkistamalla, että URL:n lopussa on teksti `?wt.mc_id=`.  
-Jos se on lisätty, tarkistus menee läpi.
+![Kuvakaappaus GitHubin kommentista, joka ilmoittaa polkujen puuttuvista seurantatunnuksista](../../translated_images/fi/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Kuvakaappaus GitHubin kommentista, joka kertoo suhteellisista poluista puuttuvista seurantatunnuksista")
 
-Jos ei, saatat saada seuraavan virheen.
+Korjaa ongelma avaamalla työnkulun korostama tiedostopolku ja lisäämällä seurantatunnus suhteellisten polkujen loppuun.
 
-![GitHub check urls missing tracking comment screenshot](../../translated_images/fi/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp)
+Kun olet lisännyt seurantatunnuksen, tallentanut ja lähettänyt muutoksesi, työnkulku käynnistyy uudelleen muutosten tarkistamiseksi.
+Jos läpäiset tarkistuksen, olet valmis.
 
-Korjataksesi tämän, avaa työnkulun osoittama tiedostopolku ja lisää seuranta-ID URL-osoitteiden loppuun.
+### URL-osoitteiden seurantatunnusten tarkistaminen
 
-Kun lisäät seuranta-ID:n, tallenna ja työnnä muutokset, työnkulku käynnistyy uudelleen tarkistamaan muutokset.  
-Jos tarkistus menee läpi, voit jatkaa.
+Tämä työnkulku varmistaa, että kaikissa verkko-URL-osoitteissa on seurantatunnus.
+Tämä repositorio on kaikkien saatavilla, joten sinun on seurattava käyttöä, jotta tiedät, mistä liikenne tulee.
 
-### Tarkista, ettei URL-osoitteissa ole paikallisasetuksia
+Varmista, että URL-osoitteissasi on seurantatunnus, tarkistamalla, että URL-osoitteen lopussa on seuraava teksti `?wt.mc_id=`.
+Jos se on lisätty URL-osoitteisiisi, läpäiset tämän tarkistuksen.
 
-Tämä työnkulku varmistaa, ettei web-URL-osoitteissa ole maakohtaisia paikallisasetuksia.  
-Repo on kaikkien saatavilla ympäri maailmaa, joten sinun täytyy varmistaa, ettei URL-osoitteissa ole oman maasi paikallisasetusta.
+Muussa tapauksessa saatat nähdä seuraavan virheen.
 
-Varmista, ettei URL-osoitteissasi ole paikallisasetusta tarkistamalla, ettei URL:ssa ole tekstiä `/en-us/`, `/en/` tai muita kielikohtaisia paikallisasetuksia.  
-Jos niitä ei ole, tarkistus menee läpi.
+![Kuvakaappaus GitHubin kommentista, joka ilmoittaa URL-osoitteiden puuttuvista seurantatunnuksista](../../translated_images/fi/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Kuvakaappaus GitHubin kommentista, joka kertoo URL-osoitteista puuttuvista seurantatunnuksista")
 
-Jos on, saatat saada seuraavan virheen.
+Korjaa ongelma avaamalla työnkulun korostama tiedostopolku ja lisäämällä seurantatunnus URL-osoitteiden loppuun.
 
-![GitHub check country locale comment screenshot](../../translated_images/fi/github-check-country-locale-comment.2f4fe93228161dee.webp)
+Kun olet lisännyt seurantatunnuksen, tallentanut ja lähettänyt muutoksesi, työnkulku käynnistyy uudelleen muutosten tarkistamiseksi.
+Jos läpäiset tarkistuksen, olet valmis.
 
-Korjataksesi tämän, avaa työnkulun osoittama tiedostopolku ja poista maakohtainen paikallisasetus URL-osoitteista.
+### URL-osoitteiden kieliasetusten tarkistaminen
 
-Kun poistat paikallisasetuksen, tallenna ja työnnä muutokset, työnkulku käynnistyy uudelleen tarkistamaan muutokset.  
-Jos tarkistus menee läpi, voit jatkaa.
+Tämä työnkulku varmistaa, ettei missään verkko-URL-osoitteessa ole maakohtaista kieliasetusta.
+Tämä repositorio on saatavilla kaikkialla maailmassa, joten varmista, ettet lisää URL-osoitteisiin oman maasi kieliasetusta.
 
-Onnittelut! Otamme sinuun yhteyttä mahdollisimman pian palautteen kanssa panoksestasi.
+Varmista, ettei URL-osoitteissasi ole maakohtaista kieliasetusta, tarkistamalla, ettei URL-osoitteessa esiinny seuraavia tekstejä `/en-us/` tai `/en/` tai mitään muuta kieliasetusta.
+Jos niitä ei esiinny URL-osoitteissasi, läpäiset tämän tarkistuksen.
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattikäännöksissä saattaa esiintyä virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäiskielellä tulee pitää virallisena lähteenä. Tärkeissä tiedoissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+Muussa tapauksessa saatat nähdä seuraavan virheen.
+
+![Kuvakaappaus GitHubin kommentista, joka ilmoittaa maakohtaisesta kieliasetuksesta](../../translated_images/fi/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Kuvakaappaus GitHubin kommentista, joka kertoo URL-osoitteisiin lisätystä maakohtaisesta kieliasetuksesta")
+
+Korjaa ongelma avaamalla työnkulun korostama tiedostopolku ja poistamalla maakohtainen kieliasetus URL-osoitteista.
+
+Kun olet poistanut maakohtaisen kieliasetuksen, tallentanut ja lähettänyt muutoksesi, työnkulku käynnistyy uudelleen muutosten tarkistamiseksi.
+Jos läpäiset tarkistuksen, olet valmis.
+
+Onnittelut! Palaamme asiaan mahdollisimman pian ja annamme palautetta osallistumisestasi.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

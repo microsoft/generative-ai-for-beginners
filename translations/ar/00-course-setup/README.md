@@ -20,19 +20,21 @@
 
 ![Dialog showing buttons to create a codespace](../../../translated_images/ar/who-will-pay.4c0609b1c7780f44.webp)
 
-#### 2.1 إضافة سر
+#### 2.1 أضف سرًا لأمثلة OpenAI
 
 1. ⚙️ أيقونة الترس -> لوحة الأوامر -> Codespaces: إدارة سر المستخدم -> أضف سرًا جديدًا.
 2. اسم OPENAI_API_KEY، الصق مفتاحك، ثم احفظ.
 
+بالنسبة إلى [الدرس 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)، تخطَّ هذه الخطوة الخاصة بمفتاح API. تستخدم عينتا Python و.NET فيه تسجيل الدخول باستخدام Microsoft Entra ID مع مشروع Foundry. اتبع إعداد التبعيات والبيئة الخاص بالدرس، بما في ذلك Python 3.11+ أو .NET 8 SDK أو إصدار أحدث.
+
 ### 3. ما التالي؟
 
-| أريد أن…          | اذهب إلى…                                                                  |
+| أريد أن…          | انتقل إلى…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| بدء الدرس 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| العمل دون اتصال بالإنترنت        | [`setup-local.md`](02-setup-local.md)                                   |
-| إعداد موفر نموذج كبير | [`providers.md`](03-providers.md)                                        |
-| لقاء متعلمين آخرين | [انضم إلى Discord الخاص بنا](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| ابدأ الدرس 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| العمل دون اتصال        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| إعداد مزوّد LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| تعرّف على متعلمين آخرين | [انضم إلى Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## استكشاف المشاكل وإصلاحها
 
@@ -57,33 +59,33 @@
    echo . > .env
    ```
 
-3. **تحرير ملف `.env`**: افتح ملف `.env` في محرر نصوص (مثل VS Code، Notepad++ أو أي محرر آخر). أضف السطور التالية إلى الملف، مع استبدال القيم النائبة بنقطة النهاية والمفتاح الفعليين من نماذج Microsoft Foundry (انظر [`providers.md`](03-providers.md) لمعرفة كيفية الحصول عليها):
+3. **تحرير ملف `.env`**: افتح ملف `.env` في محرر نصوص (مثل VS Code أو Notepad++ أو أي محرر آخر). أضف الأسطر التالية إلى الملف، واستبدل العناصر النائبة بنقطة نهاية Microsoft Foundry Models ومفتاحها الفعليين (راجع [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) لمعرفة كيفية الحصول عليهما):
 
-   > **ملاحظة:** نماذج GitHub (ومتغير `GITHUB_TOKEN` الخاص بها) ستتوقف عن الاستخدام في نهاية يوليو 2026. يُرجى استخدام [نماذج Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) بدلاً منها.
+   > **ملاحظة:** استخدم [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) للنماذج المستضافة. يستخدم [الدرس 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) Microsoft Entra ID بدلاً من مفاتيح واجهة برمجة التطبيقات للنماذج؛ اتبع إعدادات ذلك الدرس.
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
 4. **حفظ الملف**: احفظ التغييرات وأغلق محرر النصوص.
 
-5. **تثبيت `python-dotenv`**: إذا لم تكن قد فعلت ذلك بعد، ستحتاج إلى تثبيت حزمة `python-dotenv` لتحميل متغيرات البيئة من ملف `.env` إلى تطبيق Python الخاص بك. يمكنك تثبيتها باستخدام `pip`:
+5. **تثبيت `python-dotenv`**: إذا لم تكن قد ثبّتّه بالفعل، فستحتاج إلى تثبيت حزمة `python-dotenv` لتحميل متغيرات البيئة من ملف `.env` إلى تطبيق Python. يمكنك تثبيتها باستخدام `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **تحميل متغيرات البيئة في برنامج Python الخاص بك**: في برنامج Python، استخدم حزمة `python-dotenv` لتحميل متغيرات البيئة من ملف `.env`:
+6. **تحميل متغيرات البيئة في برنامج Python النصي**: في برنامج Python النصي، استخدم حزمة `python-dotenv` لتحميل متغيرات البيئة من ملف `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # تحميل متغيرات البيئة من ملف .env
+   # Load environment variables from .env file
    load_dotenv()
 
-   # الوصول إلى متغيرات نماذج Microsoft Foundry
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
@@ -94,7 +96,7 @@
 
 ## كيفية التشغيل محليًا على جهاز الكمبيوتر الخاص بك
 
-لتشغيل الكود محليًا على جهازك، تحتاج إلى تثبيت إصدار من [Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+لتشغيل أمثلة Python محليًا، [ثبّت Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) وتحقّق من متطلبات الدرس. يتطلب الدرس 17 الإصدار Python 3.11+ وتبعياته الخاصة؛ ويتطلب بديله .NET حزمة SDK لـ .NET 8 أو إصدارًا أحدث.
 
 لاستخدام المستودع، تحتاج إلى نسخه (استنساخه):
 
@@ -140,7 +142,7 @@ dependencies:
 conda install -c microsoft azure-ai-ml
 ```
 
-يحدد ملف البيئة الاعتمادات التي نحتاجها. `<environment-name>` يشير للاسم الذي ترغب باستخدامه لبيئة Conda الخاص بك، و`<python-version>` هو إصدار Python الذي تريد استخدامه، على سبيل المثال، `3` هو أحدث إصدار رئيسي من Python.
+يحدد ملف البيئة التبعيات التي نحتاج إليها. يشير `<environment-name>` إلى الاسم الذي ترغب في استخدامه لبيئة Conda، ويشير `<python-version>` إلى إصدار Python الذي ترغب في استخدامه. بالنسبة إلى الدرس 17، اختر `3.11` أو إصدارًا أحدث وثبّت متطلباته الخاصة بالدرس بدلًا من الاعتماد على هذه البيئة العامة وحدها.
 
 بعد ذلك، يمكنك متابعة إنشاء بيئة Conda بتنفيذ الأوامر التالية في سطر الأوامر/الطرفية
 
@@ -225,7 +227,7 @@ jupyterhub
 
 عند تقديم طلب سحب، سيقوم روبوت CLA تلقائيًا بتحديد ما إذا كنت بحاجة إلى تقديم اتفاقية CLA وتزيين طلب السحب بشكل مناسب (مثل التسمية أو التعليق). ما عليك سوى اتباع التعليمات التي يقدمها الروبوت. ستحتاج إلى القيام بذلك مرة واحدة فقط عبر جميع المستودعات التي تستخدم CLA الخاص بنا.
 
-لقد تبنى هذا المشروع [مدونة قواعد السلوك مفتوحة المصدر من مايكروسوفت](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). لمزيد من المعلومات، اقرأ الأسئلة الشائعة حول مدونة قواعد السلوك أو تواصل مع [البريد الإلكتروني opencode](opencode@microsoft.com) لأي أسئلة أو تعليقات إضافية.
+اعتمد هذا المشروع [مدونة قواعد السلوك للمصدر المفتوح من Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). لمزيد من المعلومات، اقرأ الأسئلة الشائعة حول مدونة قواعد السلوك أو تواصل مع [راسل opencode](mailto:opencode@microsoft.com) إذا كانت لديك أي أسئلة أو تعليقات إضافية.
 
 ## لنبدأ
 

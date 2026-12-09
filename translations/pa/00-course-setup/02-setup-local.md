@@ -6,15 +6,18 @@
 
 ## 1.  ਜਰੂਰੀਆਂ
 
-| ਟੂਲ                | ਵਰਜ਼ਨ / ਨੋਟਸ                                                                      |
+| ਟੂਲ               | ਵਰਜਨ / ਨੋਟਸ                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
-| **ਪਾਈਥਨ**          | 3.10 + (ਇਹਨੂੰ <https://python.org> ਤੋਂ ਲੈਵੋ)                                            |
-| **ਗੀਟ**             | ਤਾਜ਼ਾ (Xcode / Git for Windows / Linux ਪੈਕੇਜ ਮੈਨੇਜਰ ਨਾਲ ਆਉਂਦਾ ਹੈ)                   |
-| **VS ਕੋਡ**           | ਵਿਕਲਪੀ ਪਰ ਸਿਫਾਰਸ਼ੀ <https://code.visualstudio.com>                             |
-| **ਡੌਕਰ ਡੈਸਕਟਾਪ**   | ਸਿਰਫ਼ ਵਿਕਲਪ B ਲਈ। ਮੁਫ਼ਤ ਇੰਸਟਾਲ: <https://docs.docker.com/desktop/>                |
+| **Python**         | 3.10 + (ਇੱਥੋਂ ਪ੍ਰਾਪਤ ਕਰੋ <https://python.org>)                                            |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) ਪਾਠ 6–9 ਅਤੇ 11 ਦੇ TypeScript ਨਮੂਨਿਆਂ ਲਈ |
+| **Git**            | ਨਵੀਨਤਮ (Xcode ਨਾਲ ਆਉਂਦਾ ਹੈ / Git for Windows / Linux ਪੈਕੇਜ ਮੈਨੇਜਰ)                   |
+| **VS Code**        | ਵਿਕਲਪਿਕ ਪਰ ਸਿਫ਼ਾਰਸ਼ੀ <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *ਸਿਰਫ਼* Option B ਲਈ। ਮੁਫ਼ਤ ਇੰਸਟਾਲ: <https://docs.docker.com/desktop/>                |
 
 > 💡 **ਟਿਪ** – ਟਰਮੀਨਲ ਵਿੱਚ ਟੂਲਾਂ ਦੀ ਜਾਂਚ ਕਰੋ:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
+
+TypeScript ਦੇ ਨਮੂਨਿਆਂ ਲਈ, ਨਿਰਭਰਤਾਵਾਂ ਇੰਸਟਾਲ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ `node --version` ਵੇਖੋ। ਹਰੇਕ ਨਮੂਨਾ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ, `npm ci`, `npm run build`, ਅਤੇ `npm start` ਚਲਾਓ। ਸ਼ਾਮਲ TypeScript 5 ਕੰਪਾਈਲਰ ਨੂੰ ਹੀ ਰੱਖੋ: ਨਮੂਨੇ `ts-node` ਵਰਤਦੇ ਹਨ, ਜਿਸ ਲਈ ਅਜਿਹੀ ਕੰਪਾਈਲਰ API ਦੀ ਲੋੜ ਹੈ ਜੋ TypeScript 7 ਮੁਹੱਈਆ ਨਹੀਂ ਕਰਦਾ।
 
 ## 2.  ਵਿਕਲਪ A – ਨੈਟਿਵ ਪਾਈਥਨ (ਸਭ ਤੋਂ ਤੇਜ਼)
 
@@ -141,53 +144,53 @@ jupyterhub
 ਆਪਣੀਆਂ API ਕੀਜ਼ ਨੂੰ ਸੁਰੱਖਿਅਤ ਰੱਖਣਾ ਕਿਸੇ ਵੀ ਕਿਸਮ ਦੀ ਐਪਲੀਕੇਸ਼ਨ ਬਣਾਉਂਦੇ ਸਮੇਂ ਮਹੱਤਵਪੂਰਨ ਹੈ। ਅਸੀਂ ਸਿਫਾਰਸ਼ ਕਰਦੇ ਹਾਂ ਕਿ ਕੋਈ ਵੀ API ਕੀਜ਼ ਸਿੱਧਾ ਆਪਣੇ ਕੋਡ ਵਿੱਚ ਸਟੋਰ ਨਾ ਕਰੋ। ਜੇ ਇਹ ਵੇਰਵੇ ਕਿਸੇ ਪਬਲਿਕ ਰਿਪੋ ਵਿੱਚ ਦਾਖਲ ਹੋ ਜਾਣ, ਤਾਂ ਸੁਰੱਖਿਆ ਸਮੱਸਿਆਵਾਂ ਅਤੇ ਨੁਕਸਾਨਦਾਇਕ ਖਰਚ ਵਰਗੀਆਂ ਮੁਸ਼ਕਲਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ ਜੋ ਬੁਰੇ ਇਰਾਦੇ ਵਾਲੇ ਵਰਤੋਂਕਾਰ ਦਾ ਨਤੀਜਾ ਹੋ ਸਕਦੀਆਂ ਹਨ।
 ਹੇਠਾਂ ਇੱਕ ਕਦਮ-ਬਾਈ-ਕਦਮ ਗਾਈਡ ਹੈ ਕਿ ਕਿਵੇਂ Python ਲਈ `.env` ਫਾਈਲ ਬਣਾਈਏ ਅਤੇ ਆਪਣੀਆਂ Microsoft Foundry Models ਕ੍ਰੈਡੈਂਸ਼ਲਜ਼ ਸ਼ਾਮਲ ਕਰੋ:
 
-> **ਨੋਟ:** GitHub Models (ਅਤੇ ਇਸਦਾ `GITHUB_TOKEN` ਵੈਰੀਏਬਲ) ਜੁਲਾਈ 2026 ਦੇ ਅਖੀਰ ਵਿੱਚ ਰਿਟਾਇਰ ਹੋ ਰਹਿਆ ਹੈ। ਇਹ ਗਾਈਡ ਵਜੋਂ [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ਦੀ ਵਰਤੋਂ ਕਰਦੀ ਹੈ। ਜੇ ਤੁਸੀਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਫਲਾਈਨ ਕੰਮ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) ਵੇਖੋ।
+> **ਨੋਟ:** ਇਹ ਗਾਈਡ [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ਦੀ ਵਰਤੋਂ ਕਰਦੀ ਹੈ। [ਪਾਠ 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) ਲਈ Python 3.11+ ਦੀ ਲੋੜ ਹੈ ਅਤੇ ਮਾਡਲ API ਕੁੰਜੀਆਂ ਦੀ ਬਜਾਏ Microsoft Entra ID ਪ੍ਰਮਾਣੀਕਰਨ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ; ਇਸ ਦੇ ਪਾਠ-ਵਿਸ਼ੇਸ਼ ਸੈੱਟਅੱਪ ਦੀ ਪਾਲਣਾ ਕਰੋ। ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਫ਼ਲਾਈਨ ਕੰਮ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ? [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) ਵੇਖੋ।
 
-1. **ਆਪਣੀ ਪ੍ਰੋਜੈਕਟ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਜਾਓ**: ਆਪਣਾ ਟਰਮੀਨਲ ਜਾਂ ਕਮਾਂਡ ਪ੍ਰਾਂਪਟ ਖੋਲ੍ਹੋ ਅਤੇ ਆਪਣੀ ਪ੍ਰੋਜੈਕਟ ਦੀ ਰੂਟ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਜਾਓ ਜਿੱਥੇ ਤੁਸੀਂ `.env` ਫਾਈਲ ਬਣਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ।
+1. **ਆਪਣੀ ਪ੍ਰੋਜੈਕਟ ਡਾਇਰੈਕਟਰੀ 'ਤੇ ਜਾਓ**: ਆਪਣਾ ਟਰਮੀਨਲ ਜਾਂ ਕਮਾਂਡ ਪ੍ਰੌਮਪਟ ਖੋਲ੍ਹੋ ਅਤੇ ਆਪਣੇ ਪ੍ਰੋਜੈਕਟ ਦੀ ਰੂਟ ਡਾਇਰੈਕਟਰੀ 'ਤੇ ਜਾਓ, ਜਿੱਥੇ ਤੁਸੀਂ `.env` ਫਾਈਲ ਬਣਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ।
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **`.env` ਫਾਈਲ ਬਣਾਓ**: ਆਪਣੇ ਮਨਪਸੰਦ ਟੈਕਸਟ ਐਡੀਟਰ ਦੀ ਵਰਤੋਂ ਕਰਕੇ `.env` ਨਾਮਕ ਨਵੀਂ ਫਾਈਲ ਬਣਾਓ। ਜੇ ਤੁਹਾਨੂੰ ਕਮਾਂਡ ਲਾਈਨ ਵਰਤੀ ਜਾ ਰਹੀ ਹੈ, ਤਾਂ ਤੁਸੀਂ Unix-ਅਧਾਰਿਤ ਸਿਸਟਮਾਂ 'ਤੇ `touch` ਜਾਂ Windows 'ਤੇ `echo` ਵਰਤ ਸਕਦੇ ਹੋ:
+2. **`.env` ਫਾਈਲ ਬਣਾਓ**: ਇੱਕ ਨਵੀਂ ਫਾਈਲ ਬਣਾਉਣ ਲਈ ਆਪਣਾ ਪਸੰਦੀਦਾ ਟੈਕਸਟ ਐਡੀਟਰ ਵਰਤੋ, ਜਿਸਦਾ ਨਾਮ `.env` ਰੱਖੋ। ਜੇ ਤੁਸੀਂ ਕਮਾਂਡ ਲਾਈਨ ਵਰਤ ਰਹੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ `touch` (Unix-ਆਧਾਰਿਤ ਸਿਸਟਮਾਂ 'ਤੇ) ਜਾਂ `echo` (Windows 'ਤੇ) ਵਰਤ ਸਕਦੇ ਹੋ:
 
-   ਯੂਨਿਕਸ-ਅਧਾਰਿਤ ਸਿਸਟਮਾਂ:
+   Unix-ਆਧਾਰਿਤ ਸਿਸਟਮ:
 
    ```bash
    touch .env
    ```
 
-   ਵਿਂਡੋਜ਼:
+   Windows:
 
    ```cmd
    echo . > .env
    ```
 
-3. **`.env` ਫਾਈਲ ਸੋਧੋ**: `.env` ਫਾਈਲ ਨੂੰ ਕਿਸੇ ਟੈਕਸਟ ਐਡੀਟਰ (ਜਿਵੇਂ VS ਕੋਡ, ਨੋਟਪੈਡ++, ਜਾਂ ਹੋਰ ਕਿਸੇ ਐਡੀਟਰ) ਵਿੱਚ ਖੋਲ੍ਹੋ। ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਲਾਈਨਾਂ ਸ਼ਾਮਿਲ ਕਰੋ, ਆਪਣੀ ਅਸਲੀ Microsoft Foundry ਪ੍ਰੋਜੈਕਟ ਏਂਡਪੌਇੰਟ ਅਤੇ API ਕੁੰਜੀ ਨਾਲ ਪਲੇਸਹੋਲਡਰ ਬਦਲ ਕੇ:
+3. **`.env` ਫਾਈਲ ਸੰਪਾਦਿਤ ਕਰੋ**: `.env` ਫਾਈਲ ਨੂੰ ਟੈਕਸਟ ਐਡੀਟਰ (ਜਿਵੇਂ ਕਿ VS Code, Notepad++, ਜਾਂ ਕੋਈ ਹੋਰ ਐਡੀਟਰ) ਵਿੱਚ ਖੋਲ੍ਹੋ। ਫਾਈਲ ਵਿੱਚ ਹੇਠ ਲਿਖੀਆਂ ਲਾਈਨਾਂ ਸ਼ਾਮਲ ਕਰੋ ਅਤੇ ਪਲੇਸਹੋਲਡਰਾਂ ਦੀ ਥਾਂ ਆਪਣੇ Microsoft Foundry ਪ੍ਰੋਜੈਕਟ ਦਾ ਅਸਲ ਐਂਡਪੁਆਇੰਟ ਅਤੇ API ਕੁੰਜੀ ਪਾਓ:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **ਫਾਈਲ ਸੇਵ ਕਰੋ**: ਬਦਲਾਅ ਸੇਵ ਕਰੋ ਅਤੇ ਟੈਕਸਟ ਐਡੀਟਰ ਬੰਦ ਕਰੋ।
+4. **ਫਾਈਲ ਸੰਭਾਲੋ**: ਤਬਦੀਲੀਆਂ ਸੰਭਾਲੋ ਅਤੇ ਟੈਕਸਟ ਐਡੀਟਰ ਬੰਦ ਕਰੋ।
 
-5. **`python-dotenv` ਇੰਸਟਾਲ ਕਰੋ**: ਜੇ ਤੁਸੀਂ ਪਹਿਲਾਂ ਨਹੀਂ ਕੀਤਾ ਤਾਂ, ਤੁਹਾਨੂੰ `.env` ਫਾਈਲ ਤੋਂ ਵਾਤਾਵਰਣ ਚਲ ਬਣਾਉਣ ਵਾਸਤੇ `python-dotenv` ਪੈਕੇਜ ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਹੈ। ਤੁਸੀਂ ਇਸਨੂੰ `pip` ਰਾਹੀਂ ਇੰਸਟਾਲ ਕਰ ਸਕਦੇ ਹੋ:
+5. **`python-dotenv` ਇੰਸਟਾਲ ਕਰੋ**: ਜੇ ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਇਹ ਨਹੀਂ ਕੀਤਾ, ਤਾਂ ਤੁਹਾਨੂੰ `python-dotenv` ਪੈਕੇਜ ਇੰਸਟਾਲ ਕਰਨਾ ਪਵੇਗਾ, ਤਾਂ ਜੋ `.env` ਫਾਈਲ ਤੋਂ ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲਾਂ ਨੂੰ ਆਪਣੀ Python ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਲੋਡ ਕੀਤਾ ਜਾ ਸਕੇ। ਤੁਸੀਂ ਇਸਨੂੰ `pip` ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਇੰਸਟਾਲ ਕਰ ਸਕਦੇ ਹੋ:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **ਆਪਣੇ ਪਾਈਥਨ ਸਕ੍ਰਿਪਟ ਵਿੱਚ ਵਾਤਾਵਰਣ ਚਲ ਚਾਰਜ ਕਰੋ**: ਆਪਣੇ ਪਾਈਥਨ ਸਕ੍ਰਿਪਟ ਵਿੱਚ, `.env` ਫਾਈਲ ਤੋਂ ਵਾਤਾਵਰਣ ਚਲ ਲੋਡ ਕਰਨ ਲਈ `python-dotenv` ਪੈਕੇਜ ਦੀ ਵਰਤੋਂ ਕਰੋ:
+6. **ਆਪਣੀ Python ਸਕ੍ਰਿਪਟ ਵਿੱਚ ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ ਲੋਡ ਕਰੋ**: ਆਪਣੀ Python ਸਕ੍ਰਿਪਟ ਵਿੱਚ, `python-dotenv` ਪੈਕੇਜ ਦੀ ਵਰਤੋਂ ਕਰਕੇ `.env` ਫਾਈਲ ਤੋਂ ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ ਲੋਡ ਕਰੋ:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # .env ਫਾਇਲ ਤੋਂ ਵਾਤਾਵਰਣ ਕਰਦੀਆਂ ਲੋਡ ਕਰੋ
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Microsoft Foundry ਮਾਡਲ ਵੈਰੀਏਬਲਾਂ ਨੂੰ ਪਹੁੰਚ ਕਰੋ
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
@@ -197,15 +200,15 @@ jupyterhub
 ਹੋ ਗਿਆ! ਤੁਸੀਂ ਸਫਲਤਾਪੂਰਵਕ `.env` ਫਾਈਲ ਬਣਾਈ, ਆਪਣੀਆਂ Microsoft Foundry Models ਕ੍ਰੈਡੈਂਸ਼ਲਜ਼ ਜੋੜੀਆਂ, ਅਤੇ ਉਹਨਾਂ ਨੂੰ ਆਪਣੀ ਪਾਈਥਨ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਲੋਡ ਕੀਤਾ।
 
 🔐 ਕਦੇ ਵੀ .env ਨੂੰ ਕਮਿਟ ਨਾ ਕਰੋ—ਇਹ ਪਹਿਲਾਂ ਹੀ .gitignore ਵਿੱਚ ਹੈ।
-ਪੂਰੀ ਪ੍ਰਦਾਤਾ ਹਦਾਇਤਾਂ [`providers.md`](03-providers.md) ਵਿੱਚ ਮਿਲਦੀਆਂ ਹਨ।
+ਪ੍ਰਦਾਤਾ ਲਈ ਪੂਰੇ ਨਿਰਦੇਸ਼ [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) ਵਿੱਚ ਹਨ।
 
 ## 4. ਅਗਲਾ ਕੀ?
 
-| ਮੈਂ ਚਾਹੁੰਦਾ ਹਾਂ…        | ਜਾਵਾਂ…                                                                |
-|-------------------------|-------------------------------------------------------------------------|
-| ਪਾਠ 1 ਸ਼ੁਰੂ ਕਰਨਾ       | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| ਇੱਕ LLM ਪ੍ਰਦਾਤਾ ਸੈੱਟਅੱਪ ਕਰੋ | [`providers.md`](03-providers.md)                                       |
-| ਹੋਰ ਸਿੱਖਿਅਰਾਂ ਨਾਲ ਮਿਲੋ | [ਸਾਡੇ ਡਿਸਕੋਰਡ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| ਮੈਂ ਕਰਨਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ…          | ਇੱਥੇ ਜਾਓ…                                                                  |
+|---------------------|-------------------------------------------------------------------------|
+| ਪਾਠ 1 ਸ਼ੁਰੂ ਕਰੋ      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| ਇੱਕ LLM ਪ੍ਰਦਾਤਾ ਸੈੱਟ ਅੱਪ ਕਰੋ | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| ਹੋਰ ਸਿਖਿਆਰਥੀਆਂ ਨੂੰ ਮਿਲੋ | [ਸਾਡੇ Discord ਨਾਲ ਜੁੜੋ](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## 5. ਸਮੱਸਿਆ ਸਮਾਧਾਨ
 

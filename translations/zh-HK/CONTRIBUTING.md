@@ -1,127 +1,146 @@
-# Contributing
+# 貢獻
 
-本項目歡迎各種貢獻和建議。大部分貢獻都需要您同意一份 Contributor License Agreement (CLA)，聲明您有權利並且確實授權我們使用您的貢獻。詳情請參閱  
+本專案歡迎各位貢獻和提出建議。大部分貢獻都需要你
+同意一份貢獻者授權協議（CLA），聲明你有權利
+並確實授予我們使用你的貢獻的權利。詳情請瀏覽
 <https://cla.microsoft.com>。
 
-> 重要提示：在翻譯本倉庫中的文字時，請務必避免使用機器翻譯。我們會透過社群驗證翻譯品質，因此請只自願翻譯您熟悉的語言。
+> 重要提示：翻譯此存放庫中的文字時，請確保不要使用機器翻譯。我們會透過社群核實翻譯內容，因此請只自願翻譯自己精通的語言。
 
-當您提交 pull request 時，CLA-bot 會自動判斷您是否需要提供 CLA，並適當標註 PR（例如標籤、評論）。只需按照機器人的指示操作即可。您在所有使用我們 CLA 的倉庫中只需完成一次此流程。
+當你提交拉取要求時，CLA-bot 會自動判斷你是否需要
+提供 CLA，並以適當方式標示 PR（例如加上標籤、留言）。只需按照
+bot 提供的指示操作即可。使用我們 CLA 的所有存放庫，你只需完成此程序一次。
 
-## Code of Conduct
+## 行為守則
 
-本項目已採用 [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst)。  
-欲了解更多資訊，請閱讀 [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst)，或透過 [opencode@microsoft.com](mailto:opencode@microsoft.com) 聯絡我們，提出任何問題或意見。
+本專案已採用 [Microsoft 開源行為守則](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst)。
+如需更多資訊，請閱讀[行為守則常見問題](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst)，或就任何其他問題或意見聯絡 [opencode@microsoft.com](mailto:opencode@microsoft.com)。
 
-## Question or Problem?
+## 有疑問或遇到問題？
 
-請勿針對一般支援問題開啟 GitHub issue，因為 GitHub 用於功能請求和錯誤回報。這樣我們能更有效追蹤程式碼中的實際問題或錯誤，並將一般討論與程式碼問題分開。
+一般支援問題請勿在 GitHub 開立問題，因為 GitHub 討論區應用於功能要求和錯誤報告。這樣我們便能更容易追蹤程式碼中的實際問題或錯誤，並將一般討論與實際程式碼分開。
 
-## Typos, Issues, Bugs and contributions
+## 錯別字、問題、錯誤和貢獻
 
-每當您對 Generative AI for Beginners 倉庫提交任何更改時，請遵循以下建議：
+每當你向 Generative AI for Beginners 存放庫提交任何變更時，請遵循以下建議。
 
-* 修改前，務必先 fork 倉庫到您自己的帳號
-* 不要將多個更改合併到同一個 pull request。例如，錯誤修正和文件更新請分別提交不同的 PR
-* 若您的 pull request 顯示有合併衝突，請先將本地 main 分支更新為主倉庫的最新狀態，再進行修改
-* 若您提交翻譯，請將所有翻譯檔案合併成一個 PR，因為我們不接受部分內容的翻譯
-* 若您提交錯字或文件修正，適合時可將多項修改合併成一個 PR
+* 修改前，請先將存放庫 fork 至自己的帳戶
+* 請勿在同一個拉取要求中合併多項變更。例如，請分別提交錯誤修正和文件更新的 PR
+* 如果你的拉取要求顯示合併衝突，請確保先更新本機的 main，使其與主存放庫中的內容一致，再進行修改
+* 如果你要提交翻譯，請為所有已翻譯檔案建立一個 PR，因為我們不接受內容的部分翻譯
+* 如果你要提交錯別字或文件修正，在適當情況下，可以將多項修改合併至同一個 PR
 
-## General Guidance for writing
+## 編輯範圍及第三方產品
 
-- 確保所有 URL 都用中括號包住，後面緊接著小括號，且中間及內部無多餘空格 `[](../..)`。
-- 確保任何相對連結（即指向倉庫內其他檔案或資料夾的連結）以 `./` 開頭，指向當前工作目錄的檔案或資料夾，或以 `../` 開頭，指向上層工作目錄的檔案或資料夾。
-- 確保任何相對連結的結尾都帶有追蹤 ID（即 `?` 或 `&` 後接 `wt.mc_id=` 或 `WT.mc_id=`）。
-- 確保以下網域的 URL _github.com、microsoft.com、visualstudio.com、aka.ms、azure.com_ 都帶有追蹤 ID（即 `?` 或 `&` 後接 `wt.mc_id=` 或 `WT.mc_id=`）。
-- 確保您的連結中不包含特定國家地區語系（例如 `/en-us/` 或 `/en/`）。
-- 確保所有圖片都存放在 `./images` 資料夾中。
-- 確保圖片檔名具描述性，且使用英文字母、數字及連字號。
+本課程專注於 Microsoft 技術和不受供應商限制的開放標準。貢獻應具備明確的教育目的，不得主要用於引入或推廣第三方商業產品、託管服務、模型路由器、SDK、MCP 伺服器或其他特定供應商的產品。
 
-## GitHub Workflows
+如有需要用開源軟件和第三方相依項目來解釋開放標準或互通情境，並以中立方式呈現，且內容並非以某供應商的產品或託管端點為中心，則可以提及。如你提出的貢獻包含特定供應商的產品或服務，請先開立問題並取得維護者批准，然後才提交拉取要求。
 
-當您提交 pull request 時，會觸發四個不同的工作流程來驗證上述規則。  
-只要依照這裡列出的指示操作，即可通過工作流程檢查。
+貢獻者必須披露與其貢獻中提及的產品或服務有關的任何僱傭、持有權益、贊助或其他隸屬關係。請勿加入未經支持的定價、效能、安全、私隱或比較聲稱。可執行範例預設不得透過外部第三方服務傳送學員資料或執行公開操作。
 
-- [Check Broken Relative Paths](../..)
-- [Check Paths Have Tracking](../..)
-- [Check URLs Have Tracking](../..)
-- [Check URLs Don't Have Locale](../..)
+## 撰寫的一般指引
 
-### Check Broken Relative Paths
+- 確保所有 URL 都以方括號括起，後接括號，中間和括號內均不得有額外空格 `[]()`。
+- 確保任何相對連結（即指向存放庫中其他檔案和資料夾的連結）都以 `./` 開頭，指向目前工作目錄中的檔案或資料夾；或以 `../` 開頭，指向上層工作目錄中的檔案或資料夾。
+- 確保任何相對連結（即指向存放庫中其他檔案和資料夾的連結）末尾都有追蹤 ID（即 `?` 或 `&`，後接 `wt.mc_id=` 或 `WT.mc_id=`）。
+- 確保以下網域中的任何 URL：_github.com、microsoft.com、visualstudio.com、aka.ms 和 azure.com_，末尾都有追蹤 ID（即 `?` 或 `&`，後接 `wt.mc_id=` 或 `WT.mc_id=`）。
+- 確保連結中不含特定國家的地區設定（即 `/en-us/` 或 `/en/`）。
+- 確保所有圖片都儲存在 `./images` 資料夾中。
+- 確保圖片名稱具描述性，並使用英文字元、數字和連字號。
 
-此工作流程確保您檔案中的相對路徑有效。  
-本倉庫部署於 GitHub Pages，因此您在輸入連結時必須非常小心，避免導向錯誤位置。
+## GitHub 工作流程
 
-要確認連結是否正常，請使用 VS Code 檢查。
+如需 PDF 匯出設定和 TypeScript 相依項目維護的資訊，請參閱
+[存放庫工具](./docs/tooling.md?WT.mc_id=academic-105485-koreyst)。
 
-例如，當您將滑鼠移到檔案中的連結上時，會提示您按 **ctrl + click** 以跟隨連結。
+提交拉取要求時，系統會觸發四個不同的工作流程，以驗證上述規則。
+只需按照此處列出的指示操作，即可通過工作流程檢查。
 
-![VS code follow links screenshot](../../translated_images/zh-HK/vscode-follow-link.85520ab6a1237adc.webp)
+- [檢查相對路徑是否失效](#check-broken-relative-paths)
+- [檢查路徑是否包含追蹤 ID](#check-paths-have-tracking)
+- [檢查 URL 是否包含追蹤 ID](#check-urls-have-tracking)
+- [檢查 URL 是否不含地區設定](#check-urls-dont-have-locale)
 
-如果您點擊連結後在本地無法開啟，工作流程也會失敗，GitHub 上同樣無法正常運作。
+### 檢查相對路徑是否失效
 
-要修正此問題，請利用 VS Code 輸入連結。
+此工作流程會確保檔案中的任何相對路徑都有效。
+此存放庫部署於 GitHub Pages，因此輸入用來連接各處的連結時必須格外小心，避免將任何人導向錯誤位置。
 
-當您輸入 `./` 或 `../` 時，VS Code 會根據您輸入的內容提示可選擇的檔案或資料夾。
+如要確保連結正常運作，只需使用 VS Code 檢查即可。
 
-![VS code select relative path screenshot](../../translated_images/zh-HK/vscode-select-relative-path.3804eb73c3a9e5f2.webp)
+例如，將滑鼠游標停在檔案中的任何連結上時，系統會提示你按 **ctrl + click** 來開啟連結
 
-點擊想要的檔案或資料夾，即可確保路徑正確無誤。
+![VS Code 開啟連結的螢幕截圖](../../translated_images/zh-HK/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "將滑鼠游標停在連結上時，VS Code 提示開啟連結的螢幕截圖。")
 
-加入正確的相對路徑後，儲存並推送更改，工作流程會再次執行驗證。  
-通過檢查後即可繼續。
+如果你點擊連結後，它在本機無法運作，那麼工作流程肯定會因此觸發，而且該連結在 GitHub 上也無法運作。
 
-### Check Paths Have Tracking
+如要修正此問題，請嘗試使用 VS Code 輸入連結。
 
-此工作流程確保所有相對路徑都帶有追蹤參數。  
-本倉庫部署於 GitHub Pages，因此我們需要追蹤不同檔案和資料夾間的流量。
+當你輸入 `./` 或 `../` 時，VS Code 會根據你輸入的內容，提示你從可用選項中選擇。
 
-要確認相對路徑有追蹤參數，請檢查路徑結尾是否有 `?wt.mc_id=`。  
-若有，則可通過此檢查。
+![VS Code 選擇相對路徑的螢幕截圖](../../translated_images/zh-HK/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "VS Code 提示從彈出式清單中選擇相對路徑的螢幕截圖。")
 
-若沒有，您可能會看到以下錯誤訊息。
+按一下所需的檔案或資料夾，沿著路徑逐步選取，即可確保路徑沒有失效。
 
-![GitHub check paths missing tracking comment screenshot](../../translated_images/zh-HK/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp)
+加入正確的相對路徑後，儲存並推送變更，工作流程便會再次觸發，以驗證你的變更。
+如果通過檢查，就大功告成。
 
-要修正此問題，請打開工作流程標示的檔案路徑，並在相對路徑結尾加上追蹤 ID。
+### 檢查路徑是否包含追蹤 ID
 
-加入追蹤 ID 後，儲存並推送更改，工作流程會再次執行驗證。  
-通過檢查後即可繼續。
+此工作流程會確保任何相對路徑都包含追蹤 ID。
+此存放庫部署於 GitHub Pages，因此我們需要追蹤不同檔案和資料夾之間的瀏覽情況。
 
-### Check URLs Have Tracking
+如要確保相對路徑包含追蹤 ID，只需檢查路徑末尾是否有以下文字 `?wt.mc_id=`。
+如果你的相對路徑末尾有此文字，就能通過這項檢查。
 
-此工作流程確保所有網頁 URL 都帶有追蹤參數。  
-本倉庫對所有人開放，因此需要追蹤流量來源。
+否則，你可能會看到以下錯誤。
 
-要確認 URL 有追蹤參數，請檢查 URL 結尾是否有 `?wt.mc_id=`。  
-若有，則可通過此檢查。
+![GitHub 檢查路徑缺少追蹤 ID 的留言螢幕截圖](../../translated_images/zh-HK/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "GitHub 留言顯示相對路徑缺少追蹤 ID 的螢幕截圖")
 
-若沒有，您可能會看到以下錯誤訊息。
+如要修正此問題，請嘗試開啟工作流程標示的檔案路徑，並在相對路徑末尾加入追蹤 ID。
 
-![GitHub check urls missing tracking comment screenshot](../../translated_images/zh-HK/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp)
+加入追蹤 ID 後，儲存並推送變更，工作流程便會再次觸發，以驗證你的變更。
+如果通過檢查，就大功告成。
 
-要修正此問題，請打開工作流程標示的檔案路徑，並在 URL 結尾加上追蹤 ID。
+### 檢查 URL 是否包含追蹤 ID
 
-加入追蹤 ID 後，儲存並推送更改，工作流程會再次執行驗證。  
-通過檢查後即可繼續。
+此工作流程會確保任何網絡 URL 都包含追蹤 ID。
+此存放庫開放予所有人使用，因此你需要確保追蹤瀏覽來源，以了解流量來自何處。
 
-### Check URLs Don't Have Locale
+如要確保 URL 包含追蹤 ID，只需檢查 URL 末尾是否有以下文字 `?wt.mc_id=`。
+如果你的 URL 末尾有此文字，就能通過這項檢查。
 
-此工作流程確保所有網頁 URL 不包含特定國家地區語系。  
-本倉庫面向全球使用者，因此請勿在 URL 中加入您所在國家的語系。
+否則，你可能會看到以下錯誤。
 
-要確認 URL 不含國家語系，請檢查 URL 中是否有 `/en-us/`、`/en/` 或其他語言代碼。  
-若沒有，則可通過此檢查。
+![GitHub 檢查 URL 缺少追蹤 ID 的留言螢幕截圖](../../translated_images/zh-HK/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "GitHub 留言顯示 URL 缺少追蹤 ID 的螢幕截圖")
 
-若有，您可能會看到以下錯誤訊息。
+如要修正此問題，請嘗試開啟工作流程標示的檔案路徑，並在 URL 末尾加入追蹤 ID。
 
-![GitHub check country locale comment screenshot](../../translated_images/zh-HK/github-check-country-locale-comment.2f4fe93228161dee.webp)
+加入追蹤 ID 後，儲存並推送變更，工作流程便會再次觸發，以驗證你的變更。
+如果通過檢查，就大功告成。
 
-要修正此問題，請打開工作流程標示的檔案路徑，並移除 URL 中的國家語系。
+### 檢查 URL 是否不含地區設定
 
-移除後，儲存並推送更改，工作流程會再次執行驗證。  
-通過檢查後即可繼續。
+此工作流程會確保任何網絡 URL 都不含特定國家的地區設定。
+此存放庫開放予世界各地的人士使用，因此請確保 URL 不包含你所在國家的地區設定。
 
-恭喜！我們會盡快回覆您對貢獻的反饋。
+如要確保 URL 不含國家地區設定，只需檢查 URL 中是否出現以下文字 `/en-us/`、`/en/` 或任何其他語言地區設定。
+如果 URL 中沒有這些內容，就能通過這項檢查。
 
-**免責聲明**：  
-本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於確保準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議採用專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或誤釋承擔責任。
+否則，你可能會看到以下錯誤。
+
+![GitHub 檢查國家地區設定的留言螢幕截圖](../../translated_images/zh-HK/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "GitHub 留言顯示 URL 加入了國家地區設定的螢幕截圖")
+
+如要修正此問題，請嘗試開啟工作流程標示的檔案路徑，並從 URL 中移除國家地區設定。
+
+移除國家地區設定後，儲存並推送變更，工作流程便會再次觸發，以驗證你的變更。
+如果通過檢查，就大功告成。
+
+恭喜！我們會盡快回覆你，提供有關你貢獻的意見。
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

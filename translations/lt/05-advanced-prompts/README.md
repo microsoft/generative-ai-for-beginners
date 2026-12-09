@@ -1,126 +1,126 @@
-# Išplėstinių užklausų kūrimas
+# Pažangių užklausų kūrimas
 
-[![Creating Advanced Prompts](../../../translated_images/lt/05-lesson-banner.522610fd4a2cd82d.webp)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
+[![Pažangių užklausų kūrimas](../../../translated_images/lt/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Apžvelkime kai kurias išmoktas temas iš ankstesnio skyriaus:
+Apžvelkime keletą pamokų iš ankstesnio skyriaus:
 
-> Užklausų _kūrimas_ yra procesas, kuriuo mes **vedame modelį link tinkamesnių atsakymų** pateikdami naudingesnes instrukcijas ar kontekstą.
+> Užklausų _inžinerija_ yra procesas, kurio metu mes **gairuojame modelį link aktualių atsakymų** suteikdami naudingesnes instrukcijas ar kontekstą.
 
-Taip pat yra du užklausų rašymo etapai: užklausos konstravimas, pateikiant aktualų kontekstą, ir _optimizavimas_, kaip palaipsniui tobulinti užklausą.
+Užklausų rašyme taip pat yra du žingsniai: užklausos sudarymas pateikiant tinkamą kontekstą ir _optimizavimas_, kaip palaipsniui gerinti užklausą.
 
-Šiuo metu turime pagrindinį supratimą, kaip rašyti užklausas, tačiau reikia žengti giliau. Šiame skyriuje pereisite nuo įvairių užklausų išbandymo prie supratimo, kodėl viena užklausa yra geresnė nei kita. Išmoksite kurti užklausas, remdamiesi pagrindinėmis technikomis, kurios taikomos bet kuriam LLM.
+Šiuo metu turime pagrindinį supratimą, kaip rašyti užklausas, tačiau turime gilintis toliau. Šiame skyriuje pereisite nuo įvairių užklausų bandymų prie supratimo, kodėl viena užklausa yra geresnė už kitą. Išmoksite kurti užklausas pagal keletą pagrindinių metodų, kuriuos galima taikyti bet kuriam LLM.
 
 ## Įvadas
 
 Šiame skyriuje aptarsime šias temas:
 
-- Išplėsti savo žinias apie užklausų kūrimą taikant skirtingas technikas savo užklausoms.
-- Konfigūruoti savo užklausas, kad keistumėte išvestį.
+- Išplėskite savo užklausų inžinerijos žinias taikydami įvairias technikas.
+- Konfigūruokite savo užklausas, kad išvestis kisti.
 
 ## Mokymosi tikslai
 
-Baigę šią pamoką, galėsite:
+Baigus pamoką, mokėsite:
 
-- Taikyti užklausų kūrimo technikas, gerinančias užklausų rezultatą.
-- Atlikti užklausas, kurios yra arba įvairios, arba deterministinės.
+- Taikyti užklausų inžinerijos metodus, gerinančius užklausų rezultatus.
+- Atlikti užklausas, kurios yra įvairios arba deterministinės.
 
-## Užklausų kūrimas
+## Užklausų inžinerija
 
-Užklausų kūrimas yra procesas, kuriuo sudaromos užklausos, kurios duos norimą rezultatą. Tai ne tik tekstinės užklausos rašymas. Užklausų kūrimas nėra inžinerijos disciplina, tai daugiau technikų rinkinys, kurį galite taikyti, kad gautumėte norimą rezultatą.
+Užklausų inžinerija yra procesas, kuriuo kuriamos užklausos, suteikiančios pageidaujamą rezultatą. Užklausų inžinerija nėra tik tekstinės užklausos rašymas. Tai ne inžinerijos disciplina, o metodų rinkinys, kurį galite taikyti norėdami gauti norimą rezultatą.
 
 ### Užklausos pavyzdys
 
-Paimkime paprastą užklausą:
+Pažiūrėkime paprastą užklausą:
 
 > Sugeneruokite 10 klausimų apie geografiją.
 
-Šioje užklausoje taikote kelias skirtingas užklausų technikas.
+Šioje užklausoje iš tikrųjų taikote keletą skirtingų užklausų technikų.
 
-Išskaidykime tai.
+Paaiškinkime tai detaliau.
 
-- **Kontekstas**, jūs nurodote, kad tai turi būti apie "geografiją".
+- **Kontekstas**, nurodote, kad klausimai turėtų būti apie „geografiją“.
 - **Išvesties apribojimas**, norite ne daugiau kaip 10 klausimų.
 
-### Paprastų užklausų ribotumai
+### Paprastų užklausų apribojimai
 
-Galite gauti norimą rezultatą arba ne. Jūs gausite sugeneruotus klausimus, bet geografija yra plati tema ir gali būti, kad negausite to, ko norite dėl šių priežasčių:
+Gali būti, kad negausite pageidaujamo rezultato. Gaunate klausimus, bet geografija yra plati tema, ir galbūt negausite to, ko norite dėl šių priežasčių:
 
-- **Plati tema**, nežinote, ar tai bus apie šalis, sostines, upes ir pan.
-- **Formatas**, o jei norėtumėte, kad klausimai būtų pateikti tam tikru formatu?
+- **Plati tema**, nežinote, ar bus apie šalis, sostines, upes ir pan.
+- **Formatas**, o jei norėjote, kad klausimai būtų tam tikru formatu?
 
 Kaip matote, kuriant užklausas reikia daug ką apsvarstyti.
 
-Iki šiol matėme paprastą užklausos pavyzdį, bet generatyvioji dirbtinis intelektas gali daug daugiau – padėti žmonėms įvairiose rolėse ir pramonės šakose. Toliau apžvelgsime pagrindines technikas.
+Iki šiol matėme paprastą užklausos pavyzdį, tačiau generatyvioji dirbtinis intelektas gali žymiai daugiau padėti žmonėms įvairiose profesijose ir pramonės šakose. Toliau aptarsime keletą pagrindinių technikų.
 
 ### Užklausų technikos
 
-Pirmiausia turime suprasti, kad užklausų kūrimas yra _išliekanti_ LLM savybė, reiškianti, kad tai nėra modelio funkcija, o kažkas, ką atrandame naudodamiesi modeliu.
+Pirmiausia turime suprasti, kad užklausų kūrimas yra _iškilęs_ LLM požymis, tai nėra funkcija, įdiegta modelyje, o atrandama naudojant modelį.
 
-Yra kelios pagrindinės technikos, kurias galime naudoti užklausoms kurti. Panagrinėkime jas.
+Yra keletas pagrindinių metodų, kuriuos galime naudoti užklausoms, pažvelkime į juos.
 
-- **Nulinės užklausos (zero-shot) metodas**, tai pats paprasčiausias užklausos forma. Tai viena užklausa, kuri prašo LLM atsakyti remiantis tik mokymo duomenimis.
-- **Kelių pavyzdžių užklausa (few-shot)**, šio tipo užklausa nukreipia LLM, pateikdama vieną ar kelis pavyzdžius, kuriais jis gali remtis generuodamas atsakymą.
-- **Minties grandinė (chain-of-thought)**, šis metodas moko LLM, kaip išskaidyti problemą į žingsnius.
-- **Generuotos žinios**, norint pagerinti užklausos atsakymą, galima papildomai pateikti sugeneruotą informaciją ar žinias kartu su užklausa.
-- **Nuo mažiausio iki didžiausio (least to most)**, panašiai kaip minties grandinė, ši technika kurią problemą išskaido į žingsnius ir prašo juos atlikti paeiliui.
-- **Savarankiškas tobulinimas (self-refine)**, ši technika reiškia kritiškai vertinti LLM atsakymą ir tada prašyti jį patobulinti.
-- **Maieutica (maieutic prompting)**. Čia norite įsitikinti, kad LLM atsakymas yra teisingas ir prašote jį paaiškinti įvairius atsakymo dalykus. Tai yra savarankiško tobulinimo forma.
+- **Nulinio šūvio (zero-shot) užklausos**, tai paprasčiausia užklausos forma. Tai viena užklausa, kuri remiasi tik LLM apmokymo duomenimis.
+- **Kelias užklausas (few-shot) užklausos**, šis metodas nukreipia LLM pateikdamas vieną ar daugiau pavyzdžių, į kuriuos ji gali remtis generuodama atsakymą.
+- **Grandinės mąstymo (chain-of-thought)** užklausos, šis metodas moko LLM, kaip išskaidyti problemą į žingsnius.
+- **Sukurta žinių** metodas, siekiant pagerinti užklausos atsakymą, papildomai pateikiate sukurtus faktus ar žinias.
+- **Nuo mažiausiai prie daugiausiai (least to most)**, panašiai kaip grandinės mąstymas, ši technika skirta išskaidyti problemą į žingsnių seriją ir pateikti prašymą atlikti žingsnius paeiliui.
+- **Savikritika (self-refine)**, ši technika orientuota į LLM atsakymo kritiką ir prašymą ją pagerinti.
+- **Maieutinės užklausos (maieutic prompting)**. Čia siekiama užtikrinti, kad LLM atsakymas būtų teisingas, ir prašoma paaiškinti atsakymo dalis. Tai yra savikritikos forma.
 
-### Nulinės užklausos metodas
+### Nulinio šūvio užklausos
 
-Šis užklausos būdas labai paprastas, jis susideda iš vienos užklausos. Ši technika tikriausiai yra ta, kurią naudojate pradėdami mokytis apie LLM. Štai pavyzdys:
+Šis užklausų stilius labai paprastas, sudarytas iš vienos užklausos. Tai tikriausiai kažkas, ką naudojate pradėdami mokytis apie LLM. Štai pavyzdys:
 
-- Užklausa: "Kas yra algebra?"
-- Atsakymas: "Algebra yra matematikos šaka, kuri tiria matematinius simbolius ir taisykles, kaip manipuliuoti šiais simboliais."
+- Užklausa: „Kas yra algebra?“
+- Atsakymas: „Algebra yra matematikos sritis, tirianti matematinius simbolius ir taisykles, kaip su jais tvarkytis.“
 
-### Kelių pavyzdžių užklausa
+### Kelias užklausas (few-shot) užklausos
 
-Ši užklausų forma padeda modeliui suteikdama keletą pavyzdžių kartu su užklausa. Ji susideda iš vienos užklausos su papildomais užduoties specifiniais duomenimis. Štai pavyzdys:
+Šis užklausų stilius padeda modeliui pateikiant kelis pavyzdžius kartu su užklausa. Tai viena užklausa su papildomais užduoties specifiniais duomenimis. Štai pavyzdys:
 
-- Užklausa: "Parašyk eilėraštį Šekspyro stiliumi. Štai keletas Šekspyro sonetų pavyzdžių.:
-  Sonetas 18: 'Ar lyginsiu tave su vasaros diena? Tu švelnesnė ir rimtesnė...'
-  Sonetas 116: 'Neprieštarauju tikrų protų susijungimui. Meilė nėra meilė, kuri keičiasi, kai randa pokytį...'
-  Sonetas 132: 'Tavo akis myliu, ir jos, atjaučiančios mane, Žino, kad tavo širdis mane kankina panieka,...'
-  Dabar parašyk sonetą apie mėnulio grožį."
-- Atsakymas: "Danguje švelniai žiba mėnulis, Sidabrinė šviesa, metanti jo švelnų žavesį,..."
+- Užklausa: „Parašyk eilėraštį Šekspyro stiliumi. Štai keletas Šekspyro sonetų pavyzdžių:
+  Sonetas 18: 'Ar palyginsiu tave su vasaros diena? Tu gražesnė ir santūresnė...'
+  Sonetas 116: 'Tegul man netrukdo tikrųjų protų susivienijimas. Meilė nėra meilė, jei ji keičiasi, kai pokytis ją randa...'
+  Sonetas 132: 'Tavo akimis žaviuosi, jos man gailestingai nuolat kankina širdį panieka,...'
+  Dabar parašyk sonetą apie mėnulio grožį.“
+- Atsakymas: „Danguje mėnulis švelniai šviečia, sidabriniu spindesiu apgaubia, ...“
 
-Pavyzdžiai suteikia LLM kontekstą, formatą ar norimą stilių. Jie padeda modeliui suprasti konkrečią užduotį ir sugeneruoti tikslesnius bei atitinkančius atsakymus.
+Pavyzdžiai suteikia LLM kontekstą, formatą ar pageidaujamą stilių. Jie padeda modeliui suprasti konkrečią užduotį ir sugeneruoti tikslesnius bei aktualius atsakymus.
 
-### Minties grandinė
+### Grandinės mąstymas (Chain-of-thought)
 
-Minties grandinė yra labai įdomi technika, nes ji leidžia LLM atlikti veiksmų seką. Idėja yra nurodyti LLM, kaip atlikti kažką žingsniais. Pažvelkime į pavyzdį, su ir be minties grandinės:
+Grandinės mąstymas yra labai įdomi technika, nes ji veda LLM per žingsnių seką. Idėja – suteikti modeliui instrukcijas, kaip ką nors atlikti. Pažiūrėkime pavyzdį su ir be grandinės mąstymo:
 
-    - Užklausa: "Alice turi 5 obuolius, meta 3 obuolius, duoda 2 Bobui, o Bobas grąžina vieną, kiek obuolių turi Alice?"
-    - Atsakymas: 5
+    - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
+    - Answer: 5
 
-LLM atsako 5, kas neteisinga. Teisingas atsakymas yra 1 obuolys, atsižvelgiant į skaičiavimą (5 -3 -2 + 1 = 1).
+LLM atsako 5, kas yra klaidinga. Teisingas atsakymas yra 1 obuolys, atsižvelgiant į skaičiavimą (5 -3 -2 + 1 = 1).
 
-Kaip galima išmokyti LLM tai padaryti teisingai?
+Tai kaip mokyti LLM atlikti teisingai?
 
-Pabandykime minties grandinę. Taikyti minties grandinę reiškia:
+Išbandykime grandinės mąstymą. Taikant grandinės mąstymą reiškia:
 
 1. Duoti LLM panašų pavyzdį.
-1. Pademonstruoti skaičiavimą ir kaip teisingai jį atlikti.
-1. Pateikti pirminę užklausą.
+1. Parodyti skaičiavimą ir kaip jį teisingai atlikti.
+1. Pateikti pradinę užklausą.
 
-Štai kaip:
+Štai kaip tai atrodo:
 
-- Užklausa: "Lisa turi 7 obuolius, meta 1 obuolį, duoda 4 obuolius Bartui, o Bartas grąžina vieną:
+- Užklausa: „Liza turi 7 obuolius, meta 1, duoda 4 Bartui, o Bartas grąžina vieną:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alice turi 5 obuolius, meta 3 obuolius, duoda 2 Bobui ir Bobas grąžina vieną, kiek obuolių turi Alice?"
+  Alicija turi 5 obuolius, meta 3, duoda 2 Bobui, o Bobas grąžina vieną, kiek obuolių pasilieka Alicija?“
   Atsakymas: 1
 
-Pastebėkite, kad rašome žymiai ilgesnes užklausas su kitu pavyzdžiu, skaičiavimu ir tada pagrindine užklausa ir gauname teisingą atsakymą 1.
+Atkreipkite dėmesį, kaip rašome gerokai ilgesnes užklausas su kitu pavyzdžiu, skaičiavimu ir pradiniu užklausa, kad gautume teisingą atsakymą 1.
 
-Kaip matote, minties grandinė yra labai galinga technika.
+Kaip matote, grandinės mąstymas yra itin galinga technika.
 
-### Generuotos žinios
+### Sukurtos žinios
 
-Daugelis kartų, kai norite suformuluoti užklausą, norite naudoti savo įmonės duomenis. Norite, kad dalis užklausos būtų iš įmonės, o kita dalis – tai pati domina užklausa.
+Dažnai norint sudaryti užklausą, norite naudoti savo įmonės duomenis. Norite, kad užklausos dalis būtų iš įmonės, o kita dalis – pati užklausa, kuria domitės.
 
-Kaip pavyzdys, ši jūsų užklausa gali atrodyti taip, jei dirbate draudimo versle:
+Pavyzdžiui, jei dirbate draudimo versle, jūsų užklausa gali atrodyti taip:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Viršuje matote, kaip užklausa sukonstruota naudojant šabloną. Šablone yra keletas kintamųjų, pažymėtų `{{variable}}`, kurie bus pakeisti aktualiomis reikšmėmis iš įmonės API.
+Aukščiau matote, kaip užklausa sudaryta naudojant šabloną. Šablone yra keletas kintamųjų, pažymėtų kaip `{{variable}}`, kurie bus pakeisti faktinėmis vertėmis iš įmonės API.
 
-Štai kaip užklausa galėtų atrodyti, kai kintamieji pakeisti jūsų įmonės turiniu:
+Štai kaip užklausa gali atrodyti, kai kintamieji pakeisti jūsų įmonės turiniu:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Paleidus šią užklausą per LLM, bus gautas toks atsakymas:
+Užklausą paleidus per LLM bus gautas toks atsakymas:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Kaip matote, taip pat siūloma gyvybės draudimas, ko neturėtų būti. Šis rezultatas rodo, kad reikia optimizuoti užklausą pakeičiant ją aiškesne, ko galima leisti. Po kai kurių _bandymų ir klaidų_ gauname šią užklausą:
+Kaip matote, atsakymas taip pat siūlo gyvybės draudimą, ko neturėtų būti. Šis rezultatas rodo, kad turime optimizuoti užklausą, aiškiau nurodydami, ką leidžiame. Po kelių _bandymų ir klaidų_ gavome tokią užklausą:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,7 +174,7 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Pastebėkite, kaip pridėjus _tipą_, _kainą_ ir panaudojus raktinį žodį _riboti_ padeda LLM geriau suprasti, ko norime.
+Atkreipkite dėmesį, kaip pridėjus _tipą_ ir _kainą_ bei raktinį žodį _apriboti_ padeda LLM suprasti, ko norime.
 
 Dabar gauname tokį atsakymą:
 
@@ -182,38 +182,38 @@ Dabar gauname tokį atsakymą:
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Šio pavyzdžio tikslas buvo parodyti, kad nors naudojame paprastą techniką kaip _generuotos žinios_, daugeliu atvejų vis tiek reikia optimizuoti užklausą norint gauti norimą rezultatą.
+Šio pavyzdžio tikslas buvo parodyti, kad net naudojant bazinę techniką kaip _sukurta žinia_, daugeliu atvejų reikia optimizuoti užklausą, kad gautumėte pageidaujamą rezultatą.
 
-### Nuo mažiausio iki didžiausio
+### Nuo mažiausiai prie daugiausiai (Least-to-most)
 
-Idėja su Least-to-most užklausa yra išskaidyti didesnę problemą į smulkesnes problemas. Tokiu būdu padedate nukreipti LLM, kaip „įveikti“ didesnę problemą. Geras pavyzdys galėtų būti duomenų mokslas, kai galite paprašyti LLM padalyti problemą taip:
+Idėja su šiuo metodu – išskaidyti didesnę problemą į mažesnes dalis. Taip padedate nukreipti LLM, kaip „įveikti“ didesnę problemą. Geras pavyzdys galėtų būti duomenų mokslas, kai galite paprašyti LLM šią problemą išskaidyti taip:
 
-> Užklausa: Kaip atlikti duomenų mokslą per 5 žingsnius?
+> Užklausa: Kaip atlikti duomenų mokslą 5 žingsniais?
 
-Jūsų AI padėjėjas atsakytų:
+AI asistentas atsako:
 
-1. Surinkti duomenis
-1. Išvalyti duomenis
-1. Analizuoti duomenis
-1. Nupiešti duomenis
-1. Pristatyti duomenis
+1. Duomenų rinkimas
+1. Duomenų valymas
+1. Duomenų analizė
+1. Duomenų pavaizdavimas
+1. Duomenų pristatymas
 
-### Savarankiškas tobulinimas, kritikuokite rezultatus
+### Savikritika, atsakymų vertinimas
 
-Su generatyviniu DI ir LLM negalite visiškai pasitikėti išvestimi. Turite ją patikrinti. Galų gale, LLM tiesiog pateikia jums, kas greičiausiai bus toliau sakoma, o ne kas yra teisinga. Todėl gera idėja yra paprašyti LLM save kritikuoti, kas veda prie savarankiško tobulinimo technikos.
+Naudojant generatyvų DI ir LLM negalima aklai pasitikėti išvestimi. Reikia ją tikrinti. Galiausiai, LLM tiesiog pateikia, kas labiausiai tikėtina būti sakoma toliau, bet ne kas yra teisinga. Todėl gera idėja – paprašyti LLM pats įvertinti savo atsakymą, kas veda prie savikritikos metodo.
 
 Kaip tai veikia:
 
-1. Pradinė užklausa LLM spręsti problemą
-1. LLM atsako
-1. Jūs kritikuojate atsakymą ir prašote DI patobulinti
-1. LLM vėl atsako, atsižvelgdamas į kritiką ir siūlo sprendimus
+1. Pradinė užklausa, prašanti LLM spręsti problemą
+1. LLM atsakymas
+1. Jūs įvertinate atsakymą ir prašote DI patobulinti
+1. LLM vėl atsako, šį kartą atsižvelgdamas į kritiką ir siūlydamas sprendimus
 
 Šį procesą galite kartoti tiek kartų, kiek norite.
 
-Štai pavyzdys naudojant šią techniką:
+Štai pavyzdys, kuriame naudojama ši technika:
 
-> Užklausa: "Sukurk Python Web API su maršrutais products ir customers"
+> Užklausa: „Sukurti Python Web API su maršrutais produktams ir klientams“
 
 DI atsakymas:
 
@@ -261,21 +261,21 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Kaip matote, aukščiau pateiktas DI atsakymas tobulina pirmą pateiktą kodą kritikų dėka.
+Kaip matote, aukščiau pateiktas DI atsakymas tobulina pirmą siūlomą kodą dėka savikritikos.
 
-### Maieutic užklausa
+### Maieutinės užklausos
 
-Maieutic užklausa yra technika, panaši į savarankišką tobulinimą, tačiau labiau orientuota į LLM prašymą paaiškinti save. Tikslas – sumažinti prieštaravimus LLM atsakyme ir užtikrinti teisingą atsakymą. Sekti reikia tokį procesą:
+Maieutinės užklausos technika yra panaši į savikritiką, bet labiau orientuota į LLM prašymą paaiškinti save. Tikslas – sumažinti neatitikimus LLM atsakyme, kad būtų užtikrintas teisingas atsakymas. Darbo eiga:
 
-1. Paprašyti LLM atsakyti į klausimą
-1. Kiekvienai atsakymo daliai paprašyti LLM paaiškinti išsamiau.
-1. Jei yra prieštaravimų, atmesti prieštaringas dalis.
+1. Paprašykite LLM atsakyti į klausimą
+1. Kiekvienai atsakymo daliai paprašykite LLM ją išsamiau paaiškinti
+1. Jei yra neatitikimų, atminkite tas dalis, kurios nesutampa
 
 Kartokite 2 ir 3, kol peržiūrėsite visas dalis ir būsite patenkinti atsakymu.
 
-Štai pavyzdinė užklausa:
+Štai užklausos pavyzdys:
 
-> užklausa: Kaip sukurti krizių planą, skirtą pandemijos mažinimui per 5 žingsnius?
+> užklausa: Kaip sukurti krizės planą pandemijos suvaldymui 5 žingsniais?
 > LLM atsakymas:
 
 ```text
@@ -286,9 +286,9 @@ Kartokite 2 ir 3, kol peržiūrėsite visas dalis ir būsite patenkinti atsakymu
 1. Identify the communication channels
 ```
 
-Identifikuota 5 žingsniai, bet ar galime nustatyti, ar tai teisinga? Paprašykime LLM išsamiau paaiškinti kiekvieną žingsnį:
+Išskiriama 5 žingsniai, bet ar galime patikrinti, ar tai teisinga? Paprašykime LLM paaiškinti kiekvieną žingsnį:
 
-> užklausa: Paaiškink pirmą žingsnį išsamiau, kokios yra pandemijos rizikos detalizuotai?
+> užklausa: Paaiškink pirmą žingsnį išsamiau, kokios yra pandemijos rizikos detaliai?
 
 ```text
 The risks are the following:
@@ -300,74 +300,74 @@ The risks are the following:
 - Loss of employees
 ```
 
-Šiuo metu norime įsitikinti, kad LLM yra teisingas, todėl paprašome paaiškinti pirmą riziką išsamiau ir tikimės, kad ji sutaps su aukščiau pateiktu atsakymu:
+Šiuo metu norime įsitikinti, kad LLM atsakymas teisingas, todėl paprašome paaiškinti pirmą riziką išsamiau ir tikimės, kad jis sutampa su aukščiau pateiktu atsakymu:
 
-> užklausa: Pandemijos atveju, kuri yra didžiausia rizika ir kodėl?
+> užklausa: Pandemijos metu, kas yra didžiausia rizika ir kodėl?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
 ```
 
-> Kokios yra dvi didžiausios rizikos pandemijoje?
+> Kokios yra dvi didžiausios pandemijos rizikos?
 
 ```text
 The two biggest risks are loss of life and loss of business.
 ```
 
-Šiuo momentu LLM yra nuoseklus ir mini „gyvenimą“ ir „verslą“ kaip dvi didžiausias rizikas. Dabar galime tęsti į kitą žingsnį ir jaustis gana užtikrintai. Tačiau neturėtume aklai tikėti LLM, visuomet reikia patikrinti atsakymą.
+Šiuo metu LLM atsakymai yra nuoseklūs ir mini „gyvybę“ bei „verslą“ kaip dvi didžiausias rizikas. Dabar galime tęsti prie kito žingsnio ir jausti didelį pasitikėjimą. Tačiau nereikėtų aklai pasitikėti LLM, visada reikia tikrinti išvestį.
 
-## Kituokite savo išvestį
+## Kintama išvestis
 
-LLM pagal prigimtį yra nedeterministiniai, tai reiškia, kad kiekvieną kartą paleidus tą pačią užklausą, gausite skirtingą rezultatą. Išbandykite šią užklausą pavyzdžiui:
+LLM pagal prigimtį yra nedeterministiniai, tai reiškia, kad paleidžiant tą pačią užklausą kiekvieną kartą gausite skirtingus rezultatus. Štai pabandykite tokią užklausą:
 
-> „Sugeneruokite Python Web API kodą“
+> „Sugeneruok Python Web API kodą“
 
 ```python
-# Importuoti reikiamus modulius
+# Import necessary modules
 import flask
 from flask import request, jsonify
 
-# Sukurti Flask programėlę
+# Create a Flask app
 app = flask.Flask(__name__)
 
-# Sukurti maršrutą API
+# Create a route for the API
 @app.route('/api', methods=['GET'])
 def api():
-    # Gauti duomenis iš užklausos
+    # Get the data from the request
     data = request.args
 
-    # Apdoroti duomenis
+    # Process the data
     result = process_data(data)
 
-    # Grąžinti rezultatą JSON formatu
+    # Return the result as JSON
     return jsonify(result)
 
-# Funkcija duomenims apdoroti
+# Function to process the data
 def process_data(data):
-    # Atlikti veiksmą su duomenimis
+    # Do something with the data
     result = data + 1
 
-    # Grąžinti rezultatą
+    # Return the result
     return result
 
-# Paleisti programėlę
+# Run the app
 if __name__ == '__main__':
     app.run()
 
 ```
 
-Paleidus tą pačią užklausą dar kartą, sugeneruojamas šiek tiek skirtingas atsakymas:
+Paleidus tą pačią užklausą dar kartą, pateikiamas šiek tiek kitoks atsakymas:
 
 ```python
-#importuoti reikiamas paketas
+#import necessary packages
 import flask
 from flask import request, jsonify
 
-#sukurti Flask programą
+#create the Flask application
 app = flask.Flask(__name__)
 app.config["DEBUG"] = True
 
-#sukurti knygų sąrašą
+#create a list of books
 books = [
     {'id': 0,
      'title': 'A Fire Upon the Deep',
@@ -386,180 +386,180 @@ books = [
      'published': '1975'}
 ]
 
-#sukurti API galinį tašką
+#create an endpoint for the API
 @app.route('/', methods=['GET'])
 def home():
     return '''<h1>Books API</h1>
 <p>A prototype API for retrieving books.</p>'''
 
-#sukurti galinį tašką, kuris grąžina visas knygas
+#create an endpoint to return all books
 @app.route('/api/v1/resources/books/all', methods=['GET'])
 def api_all():
     return jsonify(books)
 
-#sukurti galinį tašką, kuris grąžina vieną knygą
+#create an endpoint to return a single book
 @app.route('/api/v1/resources/books', methods=['GET'])
 def api_id():
-    #patikrinti, ar ID buvo pateiktas URL dalyje
-    #jei ID pateiktas, priskirti jį kintamajam
-    #jei ID nepateiktas, parodyti klaidą
+    #check if an ID was provided as part of the URL
+    #if ID is provided, assign it to a variable
+    #if no ID is provided, display an error
     if 'id' in request.args:
         id = int(request.args['id'])
     else:
         return "Error: No id field provided. Please specify an id."
 
-    #sukurti tuščią sąrašą mūsų rezultatams
+    #create an empty list for our results
     results = []
 
-    #pereiti per duomenis ir surasti atitinkančius prašomą ID rezultatus
-    #ID yra unikalūs, bet kiti laukai gali grąžinti daug rezultatų
+    #loop through the data and match results that fit the requested ID
+    #IDs are unique, but other fields might return many results
     for book in books:
         if book['id'] == id:
             results.append(book)
 
-    #naudoti Flask funkciją jsonify, kad konvertuotume sąrašą
-    #Python žodynų į JSON formatą
+    #use the jsonify function from Flask to convert our list of
+    #Python dictionaries to the JSON format
     return jsonify(results)
 
 app.run()
 ```
 
-> Ar tai, kad išvestis skirtinga, yra problema?
+> Ar kintama išvestis yra problema?
 
-Priklauso nuo to, ką bandote daryti. Jei norite konkretaus atsakymo, tuomet tai problema. Jei esate patenkintas įvairia išvestimi, pavyzdžiui, „Sugeneruok bet kokius 3 klausimus apie geografiją“, tai problema nėra.
+Priklauso nuo to, ką norite pasiekti. Jei norite konkretaus atsakymo, tai problema. Jei esate patenkinti įvairiais atsakymais, pvz., „Sugeneruok bet kuriuos 3 klausimus apie geografiją“, tai problema nėra.
 
-### Naudojant temperatūrą išvesties variacijai reguliuoti
+### Temperatūros naudojimas išvesties kintamumui reguliuoti
 
-Gerai, nusprendėme apriboti išvestį, kad ji būtų labiau prognozuojama, t.y. labiau deterministinė. Kaip tai padaryti?
+Taigi nusprendėme, kad norime apriboti išvestį, kad ji būtų prognozuojamesnė, tai yra labiau deterministinė. Kaip tai padaryti?
 
-Temperatūra yra reikšmė nuo 0 iki 1, kur 0 – labiausiai deterministiška, o 1 – labiausiai įvairi. Numatytoji reikšmė yra 0,7. Pažiūrėkime, kas nutinka paleidus tą pačią užklausą du kartus, nustatant temperatūrą 0,1:
+Temperatūra yra reikšmė nuo 0 iki 1, kur 0 yra labiausiai deterministinė, o 1 – labiausiai kintama. Numatytoji reikšmė yra 0,7. Pažiūrėkime, kas nutinka, kai du kartus paleidžiame tą pačią užklausą su temperatūra nustatyta 0,1:
 
 > „Sugeneruok Python Web API kodą“
 
 ```python
-#importuoti reikalingas bibliotekas
+#import necessary libraries
 import flask
 from flask import request, jsonify
 
-#sukurti Flask klasės egzempliorių
+#create an instance of the Flask class
 app = flask.Flask(__name__)
 
-#sukurti API galinį tašką
+#create an endpoint for the API
 @app.route('/api/v1/endpoint', methods=['GET'])
 def api_endpoint():
-    #gauti užklausos duomenis
+    #get the request data
     data = request.get_json()
 
-    #apdoroti duomenis
+    #process the data
     result = process_data(data)
 
-    #grąžinti rezultatą
+    #return the result
     return jsonify(result)
 
-#funkcija duomenims apdoroti
+#function to process the data
 def process_data(data):
-    #apdoroti duomenis
+    #process the data
     result = {'result': 'success'}
 
-    #grąžinti rezultatą
+    #return the result
     return result
 
-#paleisti Flask programą
+#run the Flask app
 if __name__ == '__main__':
     app.run()
 
 ```
 
-Paleidus vėl gauname tokį rezultatą:
+Paleidus užklausą dar kartą, gauname tokį rezultatą:
 
 ```python
-#importuoti reikiamas bibliotekas
+#import necessary libraries
 import flask
 from flask import request, jsonify
 
-#sukurti Flask programą
+#create a Flask app
 app = flask.Flask(__name__)
 
-#sukurti API maršrutą
+#create a route for the API
 @app.route('/api', methods=['GET'])
 def api_call():
-    #gauti duomenis iš užklausos
+    #get the data from the request
     data = request.get_json()
 
-    #apdoroti duomenis
+    #process the data
     result = process_data(data)
 
-    #grąžinti rezultatą
+    #return the result
     return jsonify(result)
 
-#apibrėžti process_data funkciją
+#define the process_data function
 def process_data(data):
-    #kažką daryti su duomenimis
+    #do something with the data
     result = data + 1
 
-    #grąžinti rezultatą
+    #return the result
     return result
 
-#paleisti programą
+#run the app
 if __name__ == '__main__':
     app.run()
 
 ```
 
-Šių dviejų išvestių skirtumas labai mažas. Dabar darykime priešingai – nustatykime temperatūrą 0,9:
+Šie du atsakymai skiriasi tik nedaug. Dabar darykime atvirkščiai – nustatykime temperatūrą 0,9:
 
 ```python
-# Importuokite reikalingas bibliotekas
+# Import necessary libraries
 import flask
 from flask import request, jsonify
 
-# Sukurkite Flask programėlę
+# Create a Flask app
 app = flask.Flask(__name__)
 
-# Sukurkite API maršrutą
+# Create a route for the API
 @app.route('/api', methods=['GET'])
 def api_call():
-    # Gaukite duomenis iš užklausos
+    # Get the data from the request
     data = request.args
 
-    # Apdorokite duomenis
+    # Process the data
     result = process_data(data)
 
-    # Grąžinkite rezultatą
+    # Return the result
     return jsonify(result)
 
-# Funkcija duomenims apdoroti
+# Function to process the data
 def process_data(data):
-    # Atlikite ką nors su duomenimis
+    # Do something with the data
     result = data + 1
 
-    # Grąžinkite rezultatą
+    # Return the result
     return result
 
-# Paleiskite programėlę
+# Run the app
 if __name__ == '__main__':
     app.run()
 
 ```
 
-ir antras bandymas su temperatūra 0,9:
+ir antras bandymas, taip pat su temperatūra 0,9:
 
 ```python
 import flask
 from flask import request, jsonify
 
-# sukurti Flask programėlę
+# create the Flask app
 app = flask.Flask(__name__)
 app.config['DEBUG'] = True
 
-# sukurti kai kuriuos testinius duomenis
+# create some test data
 books = [
     {'id': 0, 'title': 'A Fire Upon The Deep', 'author': 'Vernor Vinge', 'first_sentence': 'The coldsleep itself was dreamless.', 'year_published': '1992'},
     {'id': 1, 'title': 'The Ones Who Walk Away From Omelas', 'author': 'Ursula K. Le Guin', 'first_sentence': 'With a clamor of bells that set the swallows soaring, the Festival of Summer came to the city Omelas, bright-towered by the sea.', 'published': '1973'},
     {'id': 2, 'title': 'Dhalgren', 'author': 'Samuel R. Delany', 'first_sentence': 'to wound the autumnal city.', 'published': '1975'}
 ]
 
-# sukurti galinį tašką
+# create an endpoint
 @app.route('/', methods=['GET'])
 def home():
     return '''<h1>Welcome to our book API!</h1>'''
@@ -568,26 +568,39 @@ def home():
 
 ```
 
-Kaip matote, rezultatai yra be galo įvairūs.
-> Atkreipkite dėmesį, kad yra daugiau parametrų, kuriuos galite keisti norėdami įvairovinti išvestį, pavyzdžiui, top-k, top-p, pakartojimo bauda, ilgio bauda ir įvairovės bauda, tačiau šie dalykai yra už šio mokymo kurso ribų.
+Kaip matote, rezultatai yra žymiai labiau kintantys.
 
-## Geros praktikos
+> Žymėtina, kad yra ir daugiau parametrų, kuriuos galima keisti norint reguliuoti išvestį, tokių kaip top-k, top-p, kartojimų bausmė, ilgio bausmė ir įvairumo bausmė, tačiau jie neaptariami šioje pamokoje.
 
-Yra daug praktikų, kurias galite taikyti, kad gautumėte norimą rezultatą. Jūs rasite savo stilių naudodamiesi paklausimus vis daugiau.
+## Gerosios praktikos
 
-Be technikų, kurias aptarėme, yra keletas gerų praktikų, kurias verta apsvarstyti formuluojant klausimus dideliems kalbos modeliams (LLM).
+Yra daug praktikų, kurias galite taikyti, kad gautumėte tai, ko norite. Naudodamiesi užklausų formavimu vis dažniau, atrasite savo stilių.
 
-Štai keletas gerų praktikų, kurias verta apsvarstyti:
+Be jau aptartų metodų, yra keletas gerų praktikų, kurias verta apsvarstyti formuojant užklausas LLM.
 
-- **Nurodykite kontekstą**. Kontekstas svarbus, kuo daugiau galite nurodyti, pavyzdžiui, sritį, temą ir pan., tuo geriau.
-- Apribokite išvestį. Jei norite tam tikro elementų skaičiaus arba tam tikro ilgio, nurodykite tai.
-- **Nurodykite tiek ką, tiek kaip**. Prisiminkite paminėti tiek ką norite, tiek kaip norite, pavyzdžiui „Sukurkite Python Web API su maršrutais products ir customers, padalinkite jį į 3 failus“.
-- **Naudokite šablonus**. Dažnai norėsite praturtinti savo paklausimus duomenimis iš savo įmonės. Tam naudokite šablonus. Šablonai gali turėti kintamuosius, kuriuos pakeičiate tikrais duomenimis.
+Štai keletas gerų praktikų, kurias verta laikytis:
+
+- **Nurodykite kontekstą**. Kontekstas svarbus, kuo daugiau galite nurodyti, pvz., domeną, temą ir pan., tuo geriau.
+- Ribokite išvestį. Jei norite tam tikro skaičiaus elementų arba tam tikro ilgio, nurodykite tai.
+- **Nurodykite ir ką, ir kaip**. Atminkite, kad reikia paminėti tiek ką norite, tiek kaip norite, pavyzdžiui, „Sukurkite Python Web API su maršrutais products ir customers, padalykite į 3 failus“.
+- **Naudokite šablonus**. Dažnai norėsite praturtinti savo užklausas duomenimis iš savo įmonės. Tam naudokite šablonus. Šablonuose gali būti kintamųjų, kuriuos pakeičiate tikrais duomenimis.
 - **Rašykite taisyklingai**. LLM gali pateikti teisingą atsakymą, tačiau jei rašysite taisyklingai, gausite geresnį atsakymą.
 
 ## Užduotis
 
-Štai Python kodas, rodantis, kaip sukurti paprastą API naudojant Flask:
+Iš repozitorijos šaknies įdiekite priklausomybes Flask užduočiai ir etaloniniam sprendimui.
+
+```bash
+python -m pip install -r 05-advanced-prompts/python/requirements.txt
+```
+
+Paleiskite starterį iš repozitorijos šaknies.
+
+```bash
+python 05-advanced-prompts/python/aoai-assignment.py
+```
+
+Čia pateikiamas Python kodas, parodantis, kaip sukurti paprastą API naudojant Flask:
 
 ```python
 from flask import Flask, request
@@ -603,36 +616,42 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Naudokite AI asistentą, tokį kaip GitHub Copilot arba ChatGPT, ir taikykite „self-refine“ techniką, kad pagerintumėte kodą.
+Naudokite dirbtinio intelekto asistentą, pvz., GitHub Copilot ar ChatGPT, ir taikykite "savireflekcijos" būdą, kad pagerintumėte kodą.
 
 ## Sprendimas
 
-Pabandykite išspręsti užduotį pridėdami tinkamus paklausimus prie kodo.
+Bandykite išspręsti užduotį pridėdami tinkamas užklausas prie kodo.
 
 > [!TIP]
-> Formuluokite paklausimą, prašydami patobulinti, gerai apriboti patobulinimų skaičių. Taip pat galite prašyti patobulinti tam tikru aspektu, pvz., architektūra, našumu, saugumu ir pan.
+> Sukurkite užklausą, kuri prašo patobulinti kodą, verta riboti patobulinimų skaičių. Taip pat galite paprašyti patobulinti tam tikra kryptimi, pavyzdžiui, architektūra, našumu, saugumu ir pan.
 
-[Sprendimas](../../../05-advanced-prompts/python/aoai-solution.py)
+[Sprendimas](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
+
+Sustabdę starterio serverį, paleiskite sprendimą naudojant tą patį Python aplinką.
+
+```bash
+python 05-advanced-prompts/python/aoai-solution.py
+```
 
 ## Žinių patikrinimas
 
-Kodėl naudotumėte chain-of-thought paklausimą? Parodykite man 1 teisingą atsakymą ir 2 neteisingus atsakymus.
+Kodėl naudotume minties grandinės (chain-of-thought) užklausų formavimą? Parodykite vieną teisingą atsakymą ir du neteisingus.
 
-1. Kad išmokytumėte LLM, kaip spręsti problemą.
-1. B, Kad išmokytumėte LLM rasti klaidas kode.
-1. C, Kad nurodytumėte LLM pasiūlyti skirtingus sprendimus.
+1. Kad išmokytume LLM, kaip spręsti problemą.
+1. B, Kad išmokytume LLM rasti klaidas kode.
+1. C, Kad nurodytume LLM sugalvoti skirtingus sprendimus.
 
-A: 1, nes chain-of-thought reiškia parodyti LLM, kaip spręsti problemą, pateikiant jam žingsnių seką, panašias problemas ir kaip jos buvo sprendžiamos.
+A: 1, nes minties grandinė reiškia, kad rodomame LLM, kaip spręsti problemą, pateikiama žingsnių seka ir panašios problemos bei jų sprendimo būdai.
 
 ## 🚀 Iššūkis
 
-Jūs ką tik pritaikėte self-refine techniką užduotyje. Paimkite bet kurį sukurtą programą ir apsvarstykite, kokius patobulinimus norėtumėte pritaikyti. Dabar naudokite self-refine techniką, kad įgyvendintumėte pasiūlytus pakeitimus. Koks, jūsų nuomone, buvo rezultatas – geresnis ar blogesnis?
+Jūs ką tik panaudojote savireflekcijos techniką užduotyje. Paimkite bet kurį sukurtą programą ir pagalvokite, kokius patobulinimus norėtumėte taikyti. Dabar panaudokite savireflekciją, kad įgyvendintumėte siūlomus pakeitimus. Koks, jūsų nuomone, buvo rezultatas – geresnis ar blogesnis?
 
-## Puikus darbas! Tęskite mokymąsi
+## Puiku! Tęskite mokymąsi
 
-Baigę šią pamoką, apsilankykite mūsų [Generatyvios AI mokymosi kolekcijoje](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), kad toliau gilintumėte savo žinias apie generatyviąją AI!
+Baigę šią pamoką, apsilankykite mūsų [Generavimo DI mokymosi kolekcijoje](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ir toliau gilinkite savo žinias apie Generatyvų DI!
 
-Pereikite prie 6 pamokos, kur pritaikysime žinias apie paklausimų inžineriją, [kuriant teksto generavimo programas](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
+Pereikite prie 6 pamokos, kur taikysime pažintį su Užklausų inžinerija kurdami [teksto generavimo programas](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 

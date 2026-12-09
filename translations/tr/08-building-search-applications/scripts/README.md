@@ -1,34 +1,34 @@
-# Transkripsiyon veri hazırlığı
+# Transkripsiyon verilerini hazırlama
 
-Transkripsiyon veri hazırlığı betikleri, YouTube video transkriptlerini indirir ve Semantic Search with OpenAI Embeddings and Functions örneği ile kullanıma hazırlar.
+Transkripsiyon verilerini hazırlama betikleri, YouTube video dökümlerini indirir ve bunları OpenAI Embeddings ve Functions ile Semantik Arama örneğinde kullanılmak üzere hazırlar.
 
-Transkripsiyon veri hazırlığı betikleri, Windows 11, macOS Ventura ve Ubuntu 22.04 (ve üstü) en son sürümlerinde test edilmiştir.
+Transkripsiyon verilerini hazırlama betikleri, Windows 11, macOS Ventura ve Ubuntu 22.04'ün (ve üzeri sürümlerin) en son sürümlerinde test edilmiştir.
 
-## Gerekli Azure OpenAI Hizmeti kaynaklarını oluşturma
+## Gerekli Azure OpenAI Service kaynaklarını oluşturma
 
 > [!IMPORTANT]
-> Uyumluluğu sağlamak için Azure CLI'yi en son sürüme güncellemenizi öneririz
-> Bkz. [Dokümantasyon](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> OpenAI ile uyumluluğu sağlamak için Azure CLI'yi en son sürüme güncellemenizi öneririz
+> [Belgeler](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst) bölümüne bakın
 
 1. Bir kaynak grubu oluşturun
 
 > [!NOTE]
-> Bu talimatlarda, East US'de "semantic-video-search" adlı kaynak grubu kullanılmıştır.
-> Kaynak grubunun adını değiştirebilirsiniz, ancak kaynakların konumunu değiştirirken,
-> [model uygunluk tablosunu](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst) kontrol edin.
+> Bu yönergelerde, Doğu ABD'de bulunan "semantic-video-search" adlı kaynak grubunu kullanıyoruz.
+> Kaynak grubunun adını değiştirebilirsiniz; ancak kaynakların konumunu değiştirirken,
+> [model kullanılabilirliği tablosunu](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst) kontrol edin.
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Bir Azure OpenAI Hizmeti kaynağı oluşturun.
+1. Bir Azure OpenAI Service kaynağı oluşturun.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Bu uygulamada kullanım için uç nokta ve anahtarları alın
+1. Bu uygulamada kullanmak üzere uç noktayı ve anahtarları alın
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,16 +38,16 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Aşağıdaki modelleri dağıtın:
-   - `text-embedding-ada-002` sürüm `2` veya üzeri, adı `text-embedding-ada-002`
+   - `text-embedding-3-small` sürüm `1`, adı `text-embedding-3-small`
    - `gpt-5-mini` adı `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -60,18 +60,18 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## Gerekli yazılım
+## Gerekli yazılımlar
 
 - [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) veya üzeri
 
 ## Ortam değişkenleri
 
-Aşağıdaki ortam değişkenleri, YouTube transkripsiyon veri hazırlığı betiklerini çalıştırmak için gereklidir.
+YouTube transkripsiyon verilerini hazırlama betiklerini çalıştırmak için aşağıdaki ortam değişkenleri gereklidir.
 
 ### Windows'ta
 
-Değişkenleri `kullanıcı` ortam değişkenlerinize eklemenizi öneririz.
-`Windows Başlat` > `Sistem ortam değişkenlerini düzenle` > `Ortam Değişkenleri` > [KULLANICI] için `Kullanıcı değişkenleri` > `Yeni`.
+Değişkenleri `user` ortam değişkenlerinize eklemeniz önerilir.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` for [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
@@ -80,18 +80,18 @@ AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment 
 GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
 ```
 
-<!-- Ortam değişkenlerini PowerShell profilinize de ekleyebilirsiniz.
+<!-- You can add the environment variables to your PowerShell profile.
 
 ```powershell
-$env:AZURE_OPENAI_API_KEY = "<Azure OpenAI Hizmeti API anahtarınız>"
-$env:AZURE_OPENAI_ENDPOINT = "<Azure OpenAI Hizmeti uç noktanız>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<Azure OpenAI Hizmeti model dağıtım adınız>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<Google geliştirici API anahtarınız>"
+$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
+$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
+$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
+$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
 ``` -->
 
 ### Linux ve macOS'ta
 
-Aşağıdaki export komutlarını `~/.bashrc` veya `~/.zshrc` dosyanıza eklemenizi öneririz.
+Aşağıdaki dışa aktarma komutlarını `~/.bashrc` veya `~/.zshrc` dosyanıza eklemeniz önerilir.
 
 ```bash
 export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
@@ -100,10 +100,10 @@ export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deplo
 export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-## Gerekli Python kütüphanelerini yükleyin
+## Gerekli Python kitaplıklarını yükleme
 
-1. [git istemcisini](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) yüklü değilse yükleyin.
-1. Bir `Terminal` penceresinden, örneği tercih ettiğiniz depo klasörüne klonlayın.
+1. Henüz yüklenmemişse [git istemcisini](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) yükleyin.
+1. Bir `Terminal` penceresinde örneği tercih ettiğiniz depo klasörüne klonlayın.
 
     ```bash
     git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
@@ -143,7 +143,7 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
    source .venv/bin/activate
    ```
 
-1. Gerekli kütüphaneleri yükleyin.
+1. Gerekli kitaplıkları yükleyin.
 
    Windows'ta:
 
@@ -157,7 +157,7 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
    pip3 install -r requirements.txt
    ```
 
-## YouTube transkripsiyon veri hazırlığı betiklerini çalıştırın
+## YouTube transkripsiyon verilerini hazırlama betiklerini çalıştırma
 
 ### Windows'ta
 

@@ -1,76 +1,84 @@
-# Membina Dengan Model Keluarga Meta 
+# Membina dengan Model Keluarga Meta 
 
 ## Pengenalan 
 
-Pelajaran ini akan meliputi: 
+Pelajaran ini akan merangkumi: 
 
-- Meneroka dua model utama keluarga Meta - Llama 3.1 dan Llama 3.2 
-- Memahami kes penggunaan dan senario untuk setiap model 
-- Contoh kod untuk menunjukkan ciri unik setiap model 
+- Meneroka dua model utama keluarga Meta - Llama 3.1 dan Llama 3.2, serta alternatif yang tersedia pada masa ini dan digunakan dalam sampel kod (Llama 3.3 dan Llama 4) 
+- Memahami kes penggunaan dan senario bagi setiap model 
+- Sampel kod untuk menunjukkan ciri unik setiap model 
 
 
 ## Keluarga Model Meta 
 
-Dalam pelajaran ini, kami akan meneroka 2 model dari keluarga Meta atau "Llama Herd" - Llama 3.1 dan Llama 3.2.
+Dalam pelajaran ini, kita akan meneroka 2 model daripada keluarga Meta atau "Kawanan Llama" - Llama 3.1 dan Llama 3.2. Contoh kod yang boleh dijalankan menggunakan Llama 3.3 dan Llama 4, yang merupakan alternatif yang tersedia pada masa ini dalam katalog Microsoft Foundry Models.
 
-Model-model ini datang dalam varian yang berbeza dan tersedia dalam [katalog Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+Model ini hadir dalam pelbagai varian dan tersedia dalam [katalog Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
-> **Nota:** GitHub Models akan dihentikan pada akhir Julai 2026. Berikut adalah maklumat lanjut tentang menggunakan [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) untuk membuat prototaip dengan model AI.
+> **Nota:** GitHub Models telah ditamatkan pada penghujung Julai 2026. Berikut ialah butiran lanjut tentang penggunaan [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) untuk membuat prototaip dengan model AI.
 
-Varian Model: 
-- Llama 3.1 - 70B Instruct 
-- Llama 3.1 - 405B Instruct 
-- Llama 3.2 - 11B Vision Instruct 
-- Llama 3.2 - 90B Vision Instruct 
+> **Nota:** Versi model khusus yang pada asalnya digunakan untuk menulis pelajaran ini (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct) telah ditamatkan daripada katalog Microsoft Foundry Models. Contoh kod di bawah menggunakan `Llama-3.3-70B-Instruct` dan `Llama-4-Scout-17B-16E-Instruct` sebagai alternatif yang tersedia pada masa ini dalam katalog Microsoft Foundry Models, jadi contoh tersebut masih boleh dijalankan sekarang.
 
-*Nota: Llama 3 juga tersedia dalam Microsoft Foundry Models tetapi tidak akan dibincangkan dalam pelajaran ini*
+Varian Model (seperti yang dibincangkan pada asalnya dalam pelajaran ini): 
+- Llama 3.1 - 70B Instruct (ditamatkan) 
+- Llama 3.1 - 405B Instruct (ditamatkan) 
+- Llama 3.2 - 11B Vision Instruct (ditamatkan) 
+- Llama 3.2 - 90B Vision Instruct (ditamatkan) 
+
+Alternatif yang tersedia pada masa ini dan digunakan dalam contoh kod: 
+- Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
+- Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
+
+*Nota: Varian Llama 3 yang dibincangkan di atas dikekalkan untuk konteks sejarah dan tidak lagi tersedia dalam Microsoft Foundry Models.*
 
 ## Llama 3.1 
 
-Dengan 405 Bilion Parameter, Llama 3.1 tergolong dalam kategori LLM sumber terbuka. 
+Dengan 405 bilion parameter, Llama 3.1 tergolong dalam kategori LLM sumber terbuka. 
 
-Model ini adalah peningkatan daripada keluaran awal Llama 3 dengan menawarkan: 
+Model ini merupakan peningkatan daripada keluaran terdahulu, Llama 3, dengan menawarkan: 
 
 - Tetingkap konteks yang lebih besar - 128k token berbanding 8k token 
-- Token Output Maksimum yang lebih besar - 4096 berbanding 2048 
-- Sokongan Multibahasa yang lebih baik - disebabkan peningkatan token latihan 
+- Token Output Maksimum yang lebih banyak - 4096 berbanding 2048 
+- Sokongan berbilang bahasa yang lebih baik - hasil daripada peningkatan token latihan 
 
-Ini membolehkan Llama 3.1 menangani kes penggunaan yang lebih kompleks apabila membina aplikasi GenAI termasuk: 
+Ciri-ciri ini membolehkan Llama 3.1 mengendalikan kes penggunaan yang lebih kompleks semasa membina aplikasi GenAI, termasuk: 
 - Panggilan Fungsi Asli - keupayaan untuk memanggil alat dan fungsi luaran di luar aliran kerja LLM
-- Prestasi RAG yang lebih baik - disebabkan tetingkap konteks yang lebih tinggi 
-- Penjanaan Data Sintetik - keupayaan untuk mencipta data berkesan untuk tugasan seperti penalaan halus 
+- Prestasi RAG yang lebih baik - hasil daripada tetingkap konteks yang lebih besar 
+- Penjanaan Data Sintetik - keupayaan untuk mencipta data yang berkesan bagi tugas seperti penalaan halus 
 
 ### Panggilan Fungsi Asli 
 
-Llama 3.1 telah ditalaan halus untuk menjadi lebih berkesan dalam membuat panggilan fungsi atau alat. Ia juga mempunyai dua alat terbina dalam yang model boleh kenal pasti sebagai perlu digunakan berdasarkan arahan dari pengguna. Alat-alat ini adalah: 
+Llama 3.1 telah ditala halus supaya lebih berkesan dalam membuat panggilan fungsi atau alat. Model ini juga mempunyai dua alat terbina dalam yang boleh dikenal pasti oleh model sebagai perlu digunakan berdasarkan gesaan daripada pengguna. Alat ini ialah: 
 
 - **Brave Search** - Boleh digunakan untuk mendapatkan maklumat terkini seperti cuaca dengan melakukan carian web 
-- **Wolfram Alpha** - Boleh digunakan untuk pengiraan matematik yang lebih kompleks jadi menulis fungsi sendiri tidak diperlukan. 
+- **Wolfram Alpha** - Boleh digunakan untuk pengiraan matematik yang lebih kompleks supaya anda tidak perlu menulis fungsi sendiri. 
 
-Anda juga boleh mencipta alat tersuai anda sendiri yang LLM boleh panggil. 
+Anda juga boleh mencipta alat tersuai anda sendiri yang boleh dipanggil oleh LLM. 
 
 Dalam contoh kod di bawah: 
 
-- Kami mentakrifkan alat yang tersedia (brave_search, wolfram_alpha) dalam arahan sistem. 
-- Menghantar arahan pengguna yang bertanya tentang cuaca di sesuatu bandar. 
-- LLM akan membalas dengan panggilan alat ke alat Brave Search yang akan kelihatan seperti ini `<|python_tag|>brave_search.call(query="Stockholm weather")` 
+- Kami mentakrifkan alat yang tersedia (brave_search, wolfram_alpha) dalam gesaan sistem. 
+- Hantar gesaan pengguna yang bertanyakan tentang cuaca di bandar tertentu. 
+- LLM akan membalas dengan panggilan alat kepada alat Brave Search yang akan kelihatan seperti ini `<|python_tag|>brave_search.call(query="Stockholm weather")` 
 
-*Nota: Contoh ini hanya membuat panggilan alat, jika anda ingin mendapatkan keputusan, anda perlu membuat akaun percuma di halaman API Brave dan mendefinisikan fungsi itu sendiri.
+*Nota: Contoh ini hanya membuat panggilan alat. Jika anda ingin mendapatkan hasilnya, anda perlu membuat akaun percuma di halaman API Brave dan mentakrifkan fungsi itu sendiri.
 
 ```python 
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# Dapatkan ini dari halaman "Gambaran Keseluruhan" projek Microsoft Foundry anda
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Meta-Llama-3.1-405B-Instruct"
+# Meta-Llama-3.1-405B-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-3.3-70B-Instruct, a currently available alternative, instead
+model_name = "Llama-3.3-70B-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
 
@@ -86,68 +94,71 @@ You are a helpful assistant<|eot_id|>
 """
 
 messages = [
-    SystemMessage(content=tool_prompt),
-    UserMessage(content="What is the weather in Stockholm?"),
+    {"role": "system", "content": tool_prompt},
+    {"role": "user", "content": "What is the weather in Stockholm?"},
 
 ]
 
-response = client.complete(messages=messages, model=model_name)
+response = client.chat.completions.create(messages=messages, model=model_name)
 
 print(response.choices[0].message.content)
 ```
 
 ## Llama 3.2 
 
-Walaupun merupakan LLM, satu kekurangan Llama 3.1 ialah kekurangan multimodaliti. Iaitu, ketidakmampuan menggunakan jenis input yang berbeza seperti imej sebagai arahan dan memberikan respons. Keupayaan ini adalah salah satu ciri utama Llama 3.2. Ciri-ciri ini juga termasuk: 
+Walaupun merupakan LLM, salah satu batasan Llama 3.1 ialah kekurangan keupayaan multimodal. Maksudnya, model ini tidak dapat menggunakan pelbagai jenis input seperti imej sebagai gesaan dan memberikan respons. Keupayaan ini merupakan salah satu ciri utama Llama 3.2. Ciri-ciri ini juga merangkumi: 
 
-- Multimodaliti - mempunyai keupayaan untuk menilai arahan teks dan imej 
-- Variasi saiz kecil hingga sederhana (11B dan 90B) - ini menyediakan pilihan penggunaan yang fleksibel, 
-- Variasi hanya teks (1B dan 3B) - ini membolehkan model digunakan pada peranti edge / mudah alih dan memberikan latensi rendah 
+- Multimodaliti - mempunyai keupayaan untuk menilai gesaan teks dan imej 
+- Varian saiz kecil hingga sederhana (11B dan 90B) - ini menyediakan pilihan penggunaan yang fleksibel, 
+- Varian teks sahaja (1B dan 3B) - ini membolehkan model digunakan pada peranti pinggir / mudah alih serta memberikan kependaman rendah 
 
-Sokongan multimodal mewakili langkah besar dalam dunia model sumber terbuka. Contoh kod di bawah mengambil kedua-dua arahan imej dan teks untuk mendapatkan analisis imej dari Llama 3.2 90B. 
+Sokongan multimodal merupakan satu langkah besar dalam dunia model sumber terbuka. Contoh kod di bawah menggunakan gesaan imej dan teks untuk mendapatkan analisis imej tersebut. Oleh sebab Llama 3.2 90B Vision Instruct telah ditamatkan, contoh ini menggunakan `Llama-4-Scout-17B-16E-Instruct`, iaitu alternatif multimodal asli yang tersedia pada masa ini. 
 
 
-### Sokongan Multimodal dengan Llama 3.2
+### Sokongan Multimodal (konsep Llama 3.2; contoh menggunakan `Llama-4-Scout-17B-16E-Instruct`)
 
 ```python 
+import base64
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import (
-    SystemMessage,
-    UserMessage,
-    TextContentItem,
-    ImageContentItem,
-    ImageUrl,
-    ImageDetailLevel,
-)
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# Dapatkan ini dari halaman "Gambaran Keseluruhan" projek Microsoft Foundry anda
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Llama-3.2-90B-Vision-Instruct"
+# Llama-3.2-90B-Vision-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-4-Scout-17B-16E-Instruct, a currently available natively multimodal alternative, instead
+model_name = "Llama-4-Scout-17B-16E-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
-response = client.complete(
+# Images are sent as a base64-encoded data URL inside the user message
+with open("sample.jpg", "rb") as image_file:
+    image_data = base64.b64encode(image_file.read()).decode("utf-8")
+
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(
-            content="You are a helpful assistant that describes images in details."
-        ),
-        UserMessage(
-            content=[
-                TextContentItem(text="What's in this image?"),
-                ImageContentItem(
-                    image_url=ImageUrl.load(
-                        image_file="sample.jpg",
-                        image_format="jpg",
-                        detail=ImageDetailLevel.LOW)
-                ),
+        {
+            "role": "system",
+            "content": "You are a helpful assistant that describes images in detail.",
+        },
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "What's in this image?"},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{image_data}",
+                        "detail": "low",
+                    },
+                },
             ],
-        ),
+        },
     ],
     model=model_name,
 )
@@ -155,9 +166,9 @@ response = client.complete(
 print(response.choices[0].message.content)
 ```
 
-## Pembelajaran tidak berhenti di sini, teruskan perjalanan
+## Pembelajaran tidak terhenti di sini, teruskan perjalanan anda
 
-Selepas menamatkan pelajaran ini, lihat koleksi [Pembelajaran AI Generatif](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kami untuk terus meningkatkan pengetahuan AI Generatif anda!
+Selepas melengkapkan pelajaran ini, lihat [koleksi Pembelajaran AI Generatif](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kami untuk terus meningkatkan pengetahuan AI Generatif anda!
 
 ---
 

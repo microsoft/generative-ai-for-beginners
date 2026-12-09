@@ -1,10 +1,10 @@
-# Verbesserte Funktionen und Verbesserungsfahrplan
+# Roadmap für erweiterte Funktionen und Verbesserungen
 
-Dieses Dokument skizziert empfohlene Erweiterungen und Verbesserungen für das Curriculum Generative AI für Anfänger, basierend auf einer umfassenden Code-Analyse und der Analyse von Best Practices der Branche.
+Dieses Dokument beschreibt empfohlene Erweiterungen und Verbesserungen für den Lehrplan „Generative KI für Einsteiger“, basierend auf einer umfassenden Codeüberprüfung und einer Analyse bewährter Branchenpraktiken.
 
 ## Zusammenfassung
 
-Die Codebasis wurde hinsichtlich Sicherheit, Codequalität und pädagogischer Wirksamkeit analysiert. Dieses Dokument enthält Empfehlungen für sofortige Fehlerbehebungen, kurzfristige Verbesserungen und zukünftige Erweiterungen.
+Die Codebasis wurde im Hinblick auf Sicherheit, Codequalität und pädagogische Wirksamkeit analysiert. Dieses Dokument enthält Empfehlungen für sofortige Fehlerbehebungen, kurzfristige Verbesserungen und künftige Erweiterungen.
 
 ---
 
@@ -14,25 +14,25 @@ Die Codebasis wurde hinsichtlich Sicherheit, Codequalität und pädagogischer Wi
 
 | Problem | Betroffene Dateien | Status |
 |-------|----------------|--------|
-| Hardcodierter SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Behoben |
-| Fehlende env-Validierung | Mehrere JS/TS-Dateien | Behoben |
+| Fest codierter SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Behoben |
+| Fehlende Validierung von Umgebungsvariablen | Mehrere JS-/TS-Dateien | Behoben |
 | Unsichere Funktionsaufrufe | `11-integrating-with-function-calling/js-githubmodels/app.js` | Behoben |
-| Dateihandhabungs-Lecks | `08-building-search-applications/scripts/` | Behoben |
-| Fehlende Anforderungs-Timeouts | `09-building-image-applications/python/` | Behoben |
+| Nicht freigegebene Datei-Handles | `08-building-search-applications/scripts/` | Behoben |
+| Fehlende Timeouts für Anfragen | `09-building-image-applications/python/` | Behoben |
 
 ### 1.2 Empfohlene zusätzliche Sicherheitsfunktionen
 
-1. **Beispiele für Rate Limiting**
-   - Beispielcode, wie Rate Limiting für API-Aufrufe implementiert wird
-   - Demonstration von Exponential Backoff-Mustern
+1. **Beispiele zur Ratenbegrenzung**
+   - Beispielcode zur Implementierung einer Ratenbegrenzung für API-Aufrufe hinzufügen
+   - Muster für exponentielles Backoff veranschaulichen
 
-2. **API-Key-Rotation**
-   - Dokumentation zu Best Practices für die Rotation von API-Schlüsseln
-   - Beispiele für die Verwendung von Azure Key Vault oder ähnlichen Diensten
+2. **Rotation von API-Schlüsseln**
+   - Dokumentation zu bewährten Verfahren für die Rotation von API-Schlüsseln hinzufügen
+   - Beispiele für die Verwendung von Azure Key Vault oder ähnlichen Diensten einfügen
 
-3. **Integration von Content Safety**
-   - Beispiele zur Nutzung der Azure Content Safety API
-   - Demonstration von Eingabe-/Ausgabe-Moderationsmustern
+3. **Integration von Inhaltssicherheitsfunktionen**
+   - Beispiele zur Verwendung der Azure Content Safety API hinzufügen
+   - Muster für die Moderation von Eingaben/und Ausgaben veranschaulichen
 
 ---
 
@@ -42,106 +42,106 @@ Die Codebasis wurde hinsichtlich Sicherheit, Codequalität und pädagogischer Wi
 
 | Datei | Zweck |
 |------|---------|
-| `.eslintrc.json` | Linting-Regeln für JavaScript/TypeScript |
-| `.prettierrc` | Kodierungsformatierungsstandards |
-| `pyproject.toml` | Python-Tooling-Konfiguration (Black, Ruff, mypy) |
+| `.eslintrc.json` | Linting-Regeln für JavaScript/und TypeScript |
+| `.prettierrc` | Standards zur Codeformatierung |
+| `pyproject.toml` | Konfiguration der Python-Tools (Black, Ruff, mypy) |
 
-### 2.2 Gemeinsame Utilities erstellte
+### 2.2 Erstellte gemeinsam genutzte Hilfsprogramme
 
-Neues Modul `shared/python/` mit:
-- `env_utils.py` - Umgang mit Umgebungsvariablen
-- `input_validation.py` - Eingabevalidierung und -bereinigung
-- `api_utils.py` - Sichere API-Anfrage-Wrapper
+Neues `shared/python/` Modul mit:
+- `env_utils.py` - Verarbeitung von Umgebungsvariablen
+- `input_validation.py` - Validierung und Bereinigung von Eingaben
+- `api_utils.py` - Sichere Wrapper für API-Anfragen
 
 ### 2.3 Empfohlene Codeverbesserungen
 
-1. **Typ-Hinweise Abdeckung**
-   - Typ-Hinweise für alle Python-Dateien hinzufügen
-   - Strikten TypeScript-Modus in allen TS-Projekten aktivieren
+1. **Abdeckung mit Typannotationen**
+   - Allen Python-Dateien Typannotationen hinzufügen
+   - Den strikten TypeScript-Modus in allen TS-Projekten aktivieren
 
 2. **Dokumentationsstandards**
-   - Docstrings für alle Python-Funktionen hinzufügen
-   - JSDoc-Kommentare für alle JavaScript/TypeScript-Funktionen hinzufügen
+   - Allen Python-Funktionen Docstrings hinzufügen
+   - Allen JavaScript-/und TypeScript-Funktionen JSDoc-Kommentare hinzufügen
 
-3. **Testframework**
-   - pytest-Konfiguration und Beispieltests hinzufügen _(erledigt: pytest-Konfiguration in `pyproject.toml`; Beispieltests für die gemeinsamen Utilities in [`tests/`](../../../tests) laufen in CI)_
-   - Jest-Konfiguration für JavaScript/TypeScript hinzufügen
+3. **Test-Framework**
+   - pytest-Konfiguration und Beispieltests hinzufügen _(Erledigt: pytest-Konfiguration in `pyproject.toml`; Beispieltests für die gemeinsam genutzten Hilfsprogramme in [`tests/`](../../../tests) in CI ausführen)_
+   - Jest-Konfiguration für JavaScript/und TypeScript hinzufügen
 
 ---
 
-## 3. Pädagogische Verbesserungen
+## 3. Pädagogische Erweiterungen
 
-### 3.1 Neue Lektionsthemen
+### 3.1 Neue Unterrichtsthemen
 
 1. **Sicherheit in KI-Anwendungen** (Vorgeschlagene Lektion 22)
-   - Prompt Injection Angriffe und Verteidigungen
-   - API-Schlüsselverwaltung
+   - Prompt-Injection-Angriffe und Abwehrmaßnahmen
+   - Verwaltung von API-Schlüsseln
    - Inhaltsmoderation
-   - Rate Limiting und Missbrauchsprävention
+   - Ratenbegrenzung und Missbrauchsprävention
 
-2. **Produktions-Deployment** (Vorgeschlagene Lektion 23)
+2. **Bereitstellung in der Produktion** (Vorgeschlagene Lektion 23)
    - Containerisierung mit Docker
-   - CI/CD-Pipelines
+   - CI-/CD-Pipelines
    - Überwachung und Protokollierung
-   - Kostenkontrolle
+   - Kostenverwaltung
 
 3. **Fortgeschrittene RAG-Techniken** (Vorgeschlagene Lektion 24)
-   - Hybrid-Suche (Keyword + Semantik)
-   - Re-Ranking-Strategien
+   - Hybride Suche (Stichwortsuche + semantische Suche)
+   - Strategien für das Re-Ranking
    - Multimodale RAG
-   - Evaluationsmetriken
+   - Evaluierungsmetriken
 
-### 3.2 Verbesserungen bestehender Lektionen
+### 3.2 Verbesserungen vorhandener Lektionen
 
 | Lektion | Empfohlene Verbesserung |
 |--------|------------------------|
-| 06 - Textgenerierung | Streaming-Antwortbeispiele hinzufügen |
-| 07 - Chat-Anwendungen | Konversationsspeicher-Muster hinzufügen |
-| 08 - Suchanwendungen | Vektor-Datenbankvergleich hinzufügen |
-| 09 - Bildgenerierung | Beispiele für Bildbearbeitung/Variation hinzufügen |
-| 11 - Funktionsaufrufe | Parallele Funktionsaufrufe hinzufügen |
-| 15 - RAG | Vergleich von Chunking-Strategien hinzufügen |
-| 17 - KI-Agenten | Multi-Agent Orchestrierung hinzufügen |
+| 06 – Textgenerierung | Beispiele für Streaming-Antworten hinzufügen |
+| 07 – Chat-Anwendungen | Muster für den Gesprächsspeicher hinzufügen |
+| 08 – Suchanwendungen | Vergleich von Vektordatenbanken hinzufügen |
+| 09 – Bildgenerierung | Beispiele für die Bildbearbeitung/und Bildvariationen hinzufügen |
+| 11 – Funktionsaufrufe | Parallele Funktionsaufrufe hinzufügen |
+| 15 – RAG | Vergleich von Chunking-Strategien hinzufügen |
+| 17 – KI-Agenten | Orchestrierung mehrerer Agenten hinzufügen |
 
 ---
 
-## 4. API-Modernisierung
+## 4. Modernisierung der APIs
 
-### 4.1 Veraltete API-Muster (Migration Abgeschlossen)
+### 4.1 Veraltete API-Muster (Migration abgeschlossen)
 
-Alle Python- und TypeScript-**Chat**-Beispiele wurden von der Chat Completions API auf die **Responses API** migriert (`client.responses.create(...)` → `response.output_text`).
+Alle Python- und TypeScript- **Chat** Beispiele wurden von der Chat Completions API zur **Responses API migriert** (`client.responses.create(...)` → `response.output_text`).
 
 | Altes Muster | Neues Muster | Status |
 |-------------|-------------|--------|
 | `openai.api_type = "azure"` / `AzureOpenAI()` (Chat) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Abgeschlossen |
 | `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Abgeschlossen |
-| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai`-Paket `client.responses.create()` → `response.output_text` | Abgeschlossen |
+| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` Paket `client.responses.create()` → `response.output_text` | Abgeschlossen |
 | `df.append()` (pandas) | `pd.concat()` | Abgeschlossen |
 
-> **Hinweis:** Microsoft Foundry Models-Beispiele, die das `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) verwenden, bleiben bei der Model Inference API, welche die Responses API nicht unterstützt. `AzureOpenAI()` wird absichtlich behalten, wo es noch gültig ist (Embeddings und Bildgenerierung).
+> **Hinweis:** Das Beta- `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) wurde am 26.08.2026 eingestellt. Die Beispiele für Microsoft Foundry Models verwenden jetzt das `openai` SDK mit dem Foundry `/openai/v1/` Endpunkt: `client.responses.create()` für OpenAI-Modelle wie `gpt-5-mini`sowie `client.chat.completions.create()` für Nicht-OpenAI-Modelle (z. B. Llama) und die `temperature` Demos. `AzureOpenAI()` wird absichtlich beibehalten, sofern es weiterhin gültig ist (Einbettungen und Bildgenerierung).
 
 ### 4.2 Neue API-Funktionen zur Demonstration
 
 1. **Strukturierte Ausgaben** (OpenAI)
    - JSON-Modus
-   - Funktionsaufrufe mit strikten Schemata
+   - Funktionsaufrufe mit strikten Schemas
 
-2. **Vision-Fähigkeiten**
+2. **Vision-Funktionen**
    - Bildanalyse mit GPT-4o (Vision)
    - Multimodale Prompts
 
-3. **Eingebaute Werkzeuge der Responses API** (ersetzt die veraltete Assistants API)
+3. **Integrierte Tools der Responses API** (ersetzt die veraltete Assistants API)
    - Code-Interpreter
    - Dateisuche
    - Websuche und benutzerdefinierte Tools
 
 ---
 
-## 5. Infrastrukturverbesserungen
+## 5. Verbesserungen der Infrastruktur
 
-### 5.1 CI/CD-Verbesserungen
+### 5.1 CI-/CD-Verbesserungen
 
-Implementiert in [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): Python-Linting/Formattierung (Ruff + Black) wird **erzwungen** im gepflegten `shared/` Utilities-Modul und läuft **beratend** im Rest des Curriculums, plus ein beratender ESLint-Durchlauf für JavaScript/TypeScript. Die illustrative Basislinie war:
+Implementiert in [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): Python-Linting,/Formatierung (Ruff + Black) wird **verbindlich durchgesetzt** für das gepflegte `shared/` Hilfsmodul verwendet und ausgeführt **unverbindlich** im gesamten restlichen Lehrplan sowie ein unverbindlicher ESLint-Durchlauf für JavaScript und/TypeScript. Die beispielhafte Basiskonfiguration lautete:
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -172,9 +172,9 @@ jobs:
       - run: npx eslint .
 ```
 
-### 5.2 Sicherheits-Scans
+### 5.2 Sicherheitsüberprüfungen
 
-Implementiert in [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): CodeQL-Analyse für Python und JavaScript/TypeScript (bei Push, Pull Request und wöchentlichem Zeitplan) sowie eine Abhängigkeitsprüfung bei Pull Requests. Die illustrative Basislinie war:
+Implementiert in [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): CodeQL-Analyse für Python und JavaScript/und TypeScript (bei Pushes, Pull Requests und nach einem wöchentlichen Zeitplan) sowie eine Abhängigkeitsprüfung bei Pull Requests. Die beispielhafte Basiskonfiguration lautete:
 
 ```yaml
 # .github/workflows/security.yml
@@ -203,9 +203,9 @@ jobs:
 
 ## 6. Verbesserungen der Entwicklererfahrung
 
-### 6.1 DevContainer-Verbesserungen
+### 6.1 Verbesserungen am DevContainer
 
-Implementiert in [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) und [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): Der Container liefert jetzt Pylance, den Black-Formatter, Ruff, ESLint, Prettier und Copilot-Erweiterungen, aktiviert Format-on-Save, verdrahtet mit den Black/Prettier-Konfigurationen des Repos, und installiert die Entwicklerwerkzeuge (`ruff`, `black`, `mypy`, `pytest`), so dass der [Code-Quality-Workflow](../../../.github/workflows/code-quality.yml) lokal reproduzierbar ist. Das Basis-Image `mcr.microsoft.com/devcontainers/universal` enthält bereits Python und Node, daher sind keine zusätzlichen Features notwendig. Die illustrative Basislinie war:
+Implementiert in [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) und [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): Der Container enthält jetzt die Erweiterungen Pylance, Black Formatter, Ruff, ESLint, Prettier und Copilot, aktiviert die Formatierung beim Speichern gemäß der Black-/und Prettier-Konfiguration des Repos und installiert die Entwicklerwerkzeuge (`ruff`, `black`, `mypy`, `pytest`) damit der [Workflow zur Codequalität](../../../.github/workflows/code-quality.yml) lokal reproduziert werden `mcr.microsoft.com/devcontainers/universal` kann. Das Basis-Image enthält bereits Python und Node, daher sind keine zusätzlichen Funktionen erforderlich. Die beispielhafte Basiskonfiguration lautete:
 
 ```json
 {
@@ -241,10 +241,10 @@ Implementiert in [`.devcontainer/devcontainer.json`](../../../.devcontainer/devc
 
 ### 6.2 Interaktiver Playground
 
-Folgendes kann in Erwägung gezogen werden:
-- Jupyter-Notebooks mit vorausgefüllten API-Schlüsseln (über Umgebung)
-- Gradio/Streamlit-Demos für visuelle Lerner
-- Interaktive Quizze zur Wissensbewertung
+Erwägen Sie, Folgendes hinzuzufügen:
+- Jupyter-Notebooks mit vorausgefüllten API-Schlüsseln (über die Umgebung)
+- Gradio-/und Streamlit-Demos für visuell Lernende
+- Interaktive Quizze zur Wissensüberprüfung
 
 ---
 
@@ -254,86 +254,86 @@ Folgendes kann in Erwägung gezogen werden:
 
 | Technologie | Abgedeckte Lektionen | Status |
 |------------|-----------------|--------|
-| Python | Alle | Komplett |
+| Python | Alle | Abgeschlossen |
 | TypeScript | 06-09, 11 | Teilweise |
 | JavaScript | 06-08, 11 | Teilweise |
-| .NET/C# | Einige | Teilweise |
+| .NET/C## | Einige | Teilweise |
 
 ### 7.2 Empfohlene Ergänzungen
 
-1. **Go** - Wachsende AI/ML-Toolchain
-2. **Rust** - Leistungskritische Anwendungen
-3. **Java/Kotlin** - Enterprise-Anwendungen
+1. **Go** – Wachsende Zahl an Tools für KI/und maschinelles Lernen
+2. **Rust** – Leistungskritische Anwendungen
+3. **Java/und Kotlin** – Unternehmensanwendungen
 
 ---
 
-## 8. Performance-Optimierungen
+## 8. Leistungsoptimierungen
 
-### 8.1 Optimierungen auf Code-Ebene
+### 8.1 Optimierungen auf Codeebene
 
-1. **Async/Await-Muster**
-   - Async-Beispiele für Batch-Verarbeitung hinzufügen
-   - Gleichzeitige API-Aufrufe demonstrieren
+1. **Asynchrone/Await-Muster**
+   - Asynchrone Beispiele für die Stapelverarbeitung hinzufügen
+   - Gleichzeitige API-Aufrufe veranschaulichen
 
 2. **Caching-Strategien**
-   - Beispiele für Embedding-Caching hinzufügen
-   - Antwort-Caching-Muster demonstrieren
+   - Beispiele für das Zwischenspeichern von Einbettungen hinzufügen
+   - Muster für das Zwischenspeichern von Antworten veranschaulichen
 
 3. **Token-Optimierung**
    - Beispiele zur Verwendung von tiktoken hinzufügen
-   - Techniken zur Prompt-Komprimierung demonstrieren
+   - Techniken zur Prompt-Komprimierung veranschaulichen
 
 ### 8.2 Beispiele zur Kostenoptimierung
 
-Beispiele hinzufügen, die zeigen:
-- Modellauswahl basierend auf Komplexität der Aufgabe
-- Prompt-Engineering für Token-Effizienz
-- Batch-Verarbeitung für Bulk-Operationen
+Beispiele hinzufügen, die Folgendes veranschaulichen:
+- Modellauswahl basierend auf der Aufgabenkomplexität
+- Prompt Engineering für effiziente Token-Nutzung
+- Stapelverarbeitung für Massenoperationen
 
 ---
 
 ## 9. Barrierefreiheit und Internationalisierung
 
-### 9.1 Aktueller Übersetzungsstand
+### 9.1 Aktueller Übersetzungsstatus
 
-Alle Übersetzungen sind **fertiggestellt** und werden automatisch durch den [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) erzeugt, der über 50 Sprachversionen des Curriculums synchron mit der englischen Quelle hält. Übersetzte Inhalte befinden sich unter `translations/`, lokalisierte Bilder unter `translated_images/`; die vollständige Liste der verfügbaren Sprachen wird im oberen Bereich des Repository-README veröffentlicht.
+Alle Übersetzungen sind **vollständig** und werden automatisch vom [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst)erstellt. Dieser erzeugt mehr als 50 Sprachversionen des Lehrplans und hält sie mit der englischen Originalversion synchron. Übersetzte Inhalte befinden sich unter `translations/` und lokalisierte Bilder unter `translated_images/`; die vollständige Liste der verfügbaren Sprachen ist oben in der README des Repositorys veröffentlicht.
 
 | Aspekt | Status |
 |--------|--------|
-| Übersetzungsabdeckung | Komplett — 50+ Sprachen, alle Lektionen |
-| Übersetzungsmethode | Automatisiert via [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
-| Synchron mit englischer Quelle gehalten | Ja — automatisch neu generiert |
+| Übersetzungsabdeckung | Vollständig – mehr als 50 Sprachen, alle Lektionen |
+| Übersetzungsmethode | Automatisiert mit [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
+| Mit der englischen Originalversion synchronisiert | Ja – wird automatisch neu generiert |
 
 ### 9.2 Verbesserungen der Barrierefreiheit
 
-1. Alt-Text für alle Bilder hinzufügen
-2. Sicherstellen, dass Codebeispiele ordnungsgemäßes Syntax-Highlighting haben
-3. Video-Transkripte für alle Videoinhalte hinzufügen
+1. Alternativtexte zu allen Bildern hinzufügen
+2. Sicherstellen, dass Codebeispiele korrekt syntaxhervorgehoben werden
+3. Transkripte für alle Videoinhalte hinzufügen
 4. Sicherstellen, dass der Farbkontrast den WCAG-Richtlinien entspricht
 
 ---
 
-## 10. Priorität der Umsetzung
+## 10. Umsetzungsprioritäten
 
-### Phase 1: Sofortig (Woche 1-2)
+### Phase 1: Sofort (Woche 1–2)
 - [x] Kritische Sicherheitsprobleme beheben
-- [x] Codequalitätskonfiguration hinzufügen
-- [x] Gemeinsame Utilities erstellen
+- [x] Konfiguration zur Codequalität hinzufügen
+- [x] Gemeinsam genutzte Hilfsprogramme erstellen
 - [x] Sicherheitsrichtlinien dokumentieren
 
-### Phase 2: Kurzfristig (Woche 3-4)
+### Phase 2: Kurzfristig (Woche 3–4)
 - [x] Veraltete API-Muster aktualisieren (Chat Completions → Responses API, Python + TypeScript)
-- [ ] Typ-Hinweise für alle Python-Dateien hinzufügen (fertig für das gepflegte `shared/`-Modul; Beispiel-Lektionen bleiben einfach)
-- [x] CI/CD-Workflows für Codequalität hinzufügen
-- [x] Sicherheits-Scan-Workflow erstellen
+- [ ] Allen Python-Dateien Typannotationen hinzufügen (Für das gepflegte `shared/` Modul erledigt; die Beispiele in den Lektionen bleiben einfach gehalten)
+- [x] CI-/CD-Workflows zur Codequalität hinzufügen
+- [x] Workflow zur Sicherheitsüberprüfung erstellen
 
-### Phase 3: Mittelfristig (Monate 2-3)
-- [ ] Neue Sicherheitselektion hinzufügen
-- [ ] Lektion zum Produktions-Deployment hinzufügen
-- [x] DevContainer-Setup verbessern
+### Phase 3: Mittelfristig (Monat 2–3)
+- [ ] Neue Sicherheitslektion hinzufügen
+- [ ] Lektion zur Bereitstellung in der Produktion hinzufügen
+- [x] DevContainer-Konfiguration verbessern
 - [ ] Interaktive Demos hinzufügen
 
-### Phase 4: Langfristig (Monat 4+)
+### Phase 4: Langfristig (Ab Monat 4)
 - [ ] Fortgeschrittene RAG-Lektion hinzufügen
 - [ ] Sprachabdeckung erweitern
 - [ ] Umfassende Testsuite hinzufügen
@@ -343,9 +343,9 @@ Alle Übersetzungen sind **fertiggestellt** und werden automatisch durch den [Az
 
 ## Fazit
 
-Dieser Fahrplan bietet einen strukturierten Ansatz zur Verbesserung des Curriculums Generative AI für Anfänger. Durch die Behandlung von Sicherheitsaspekten, die Modernisierung der APIs und das Hinzufügen von Bildungsinhalten wird der Kurs die Studierenden besser auf die Entwicklung von realen KI-Anwendungen vorbereiten.
+Diese Roadmap bietet einen strukturierten Ansatz zur Verbesserung des Lehrplans „Generative KI für Einsteiger“. Durch die Berücksichtigung von Sicherheitsaspekten, die Modernisierung von APIs und das Hinzufügen pädagogischer Inhalte bereitet der Kurs die Lernenden besser auf die Entwicklung realer KI-Anwendungen vor.
 
-Für Fragen oder Beiträge öffnen Sie bitte ein Issue im GitHub-Repository.
+Bei Fragen oder Beiträgen erstellen Sie bitte ein Issue im GitHub-Repository.
 
 ---
 

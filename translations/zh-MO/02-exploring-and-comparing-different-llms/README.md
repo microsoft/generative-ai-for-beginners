@@ -73,11 +73,11 @@ LLM 可依其架構、訓練資料與應用案例進行多種分類。理解這�
 
 LLM 也可依輸出類型分類。
 
-Embedding 是一種將文字轉換成數字形式的模型稱為嵌入向量，能數字化表示輸入的文字。Embedding 有助機器理解詞彙或句子之間的關係，也可作為其他模型的輸入，如分類模型、聚類模型等，在數字資料上表現更佳。嵌入模型常用於遷移學習，先建立一個有大量資料的替代任務模型，再重用模型權重（即嵌入）於下游任務。此類模型例子有 [OpenAI 嵌入](https://platform.openai.com/docs/models/embeddings?WT.mc_id=academic-105485-koreyst)。
+嵌入是一組可將文字轉換為數值形式的模型，這種形式稱為嵌入，是輸入文字的數值表示。嵌入讓機器更容易理解詞語或句子之間的關係，亦可作為其他模型的輸入，例如分類模型，或在數值資料上表現更佳的分群模型。嵌入模型常用於遷移學習：先針對一項有大量資料可用的代理任務建立模型，然後模型權重 (嵌入) 會重新用於其他下游任務。此類模型的一個例子是 [OpenAI 嵌入](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
 
 ![嵌入](../../../translated_images/zh-MO/Embedding.c3708fe988ccf760.webp)
 
-圖片生成模型是生成圖片的模型。此類模型通常用於圖片編輯、合成與轉換，基於大型圖片數據集訓練，如 [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst)，能生成新圖片或利用修補、超解析與著色等技術編輯既有圖片。例子包括 [GPT 影像模型](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst)、[Stable Diffusion 模型](https://github.com/Stability-AI/StableDiffusion?WT.mc_id=academic-105485-koreyst) 及 Imagen 模型。
+圖像生成模型是用來生成圖像的模型。這些模型常用於圖像編輯、圖像合成及圖像轉換。圖像生成模型通常以大型圖像資料集（例如 [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst)）進行訓練，並可用於生成新圖像，或透過圖像修補、超解像度及色彩化技術編輯現有圖像。例子包括 [GPT Image 模型](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst)、[Stable Diffusion 模型](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst)及 Imagen 模型。
 
 ![圖片生成](../../../translated_images/zh-MO/Image.349c080266a763fd.webp)
 

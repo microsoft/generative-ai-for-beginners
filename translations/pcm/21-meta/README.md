@@ -1,76 +1,84 @@
-# Building Wit de Meta Family Models 
+# Building Wit di Meta Family Models 
 
 ## Introduction 
 
 Dis lesson go cover: 
 
-- Exploring di two main Meta family models - Llama 3.1 an Llama 3.2 
-- Understanding di use-cases an scenarios for each model 
+- Explore di two main Meta family models - Llama 3.1 and Llama 3.2, plus di currently available alternatives wey dem dey use for di code samples (Llama 3.3 and Llama 4) 
+- Understand di use-cases and scenarios for each model 
 - Code sample to show di unique features of each model 
 
 
-## The Meta Family of Models 
+## Di Meta Family of Models 
 
-For dis lesson, we go explore 2 models from di Meta family or "Llama Herd" - Llama 3.1 an Llama 3.2.
+For dis lesson, we go explore 2 models from di Meta family or "Llama Herd" - Llama 3.1 and Llama 3.2. Di runnable code examples use Llama 3.3 and Llama 4, wey be currently available alternatives for di Microsoft Foundry Models catalog.
 
-Dem models dey come for different variants an dem dey available for di [Microsoft Foundry Models catalog](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+Dem models get different variants and dem dey available for di [Microsoft Foundry Models catalog](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
-> **Note:** GitHub Models dey retire by end July 2026. Here na more details on how to use [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) to prototype wit AI models.
+> **Note:** GitHub Models don retire for di end of July 2026. Here na more details on how to use [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) to prototype wit AI models.
 
-Model Variants: 
-- Llama 3.1 - 70B Instruct 
-- Llama 3.1 - 405B Instruct 
-- Llama 3.2 - 11B Vision Instruct 
-- Llama 3.2 - 90B Vision Instruct 
+> **Note:** Di specific model versions wey dis lesson dem originally write am for (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct) don retire from di Microsoft Foundry Models catalog. Di code examples wey dey below dey use `Llama-3.3-70B-Instruct` and `Llama-4-Scout-17B-16E-Instruct` as currently available alternatives for Microsoft Foundry Models catalog, so dem still dey run today.
 
-*Note: Llama 3 still dey for Microsoft Foundry Models but dis lesson no go cover am*
+Model Variants (as originally cover for dis lesson): 
+- Llama 3.1 - 70B Instruct (retired) 
+- Llama 3.1 - 405B Instruct (retired) 
+- Llama 3.2 - 11B Vision Instruct (retired) 
+- Llama 3.2 - 90B Vision Instruct (retired) 
+
+Currently available alternatives wey dem dey use for di code examples: 
+- Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
+- Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
+
+*Note: Di Llama 3 variants wey dem discuss for above na only for historical context and dem no dey available again for Microsoft Foundry Models.*
 
 ## Llama 3.1 
 
-For 405 Billion Parameters, Llama 3.1 dey fit inside di open source LLM category. 
+Llama 3.1 get 405 Billion Parameters, e fit inside di open source LLM category. 
 
-Di model na upgrade from di earlier release Llama 3 by offering: 
+Di model na upgrade to di earlier Llama 3 release by offering: 
 
-- Bigger context window - 128k tokens vs 8k tokens 
-- Bigger Max Output Tokens - 4096 vs 2048 
-- Better Multilingual Support - cause e get more training tokens 
+- Bigger context window - 128k tokens compared to 8k tokens 
+- Bigger Max Output Tokens - 4096 compared to 2048 
+- Better Multilingual Support - because increase for training tokens 
 
-Dis ones help Llama 3.1 handle more complex use cases when you dey build GenAI apps including: 
-- Native Function Calling - ability to call external tools an functions wey no be part of di LLM workflow
-- Better RAG Performance - cause e get higher context window 
-- Synthetic Data Generation - ability to create better data for things like fine-tuning 
+Dis ones make Llama 3.1 fit handle more complex use cases when you dey build GenAI applications like: 
+- Native Function Calling - di ability to call external tools and functions outside di LLM workflow
+- Better RAG Performance - because of di higher context window 
+- Synthetic Data Generation - di ability to create correct data for tasks like fine-tuning 
 
 ### Native Function Calling 
 
-Llama 3.1 don dey fine-tuned well to make function or tool calls better. E get two tools wey di model fit sabi say e go use based on di user prompt. Dem tools be: 
+Llama 3.1 don fine-tune make e dey more effective for to make function or tool calls. E get two built-in tools wey di model fit identify say e need to use dem based on di prompt from di user. Dis tools na: 
 
-- **Brave Search** - Fit use am get up-to-date info like weather by doing web search 
-- **Wolfram Alpha** - Fit use am for more complex maths calculations so you no need write your own functions. 
+- **Brave Search** - Fit use am to get up-to-date information like weather by perform web search 
+- **Wolfram Alpha** - Fit use am for more complex mathematical calculations so you no go need write your own functions. 
 
-You fit still create your own custom tools wey di LLM fit call. 
+You fit create your own custom tools wey di LLM fit call too. 
 
-For di code example below: 
+For di code example wey dey below: 
 
-- We define di tools wey dey available (brave_search, wolfram_alpha) inside di system prompt. 
-- Send user prompt wey dey ask about weather for one city. 
-- Di LLM go respond wit tool call to Brave Search tool wey go look like dis `<|python_tag|>brave_search.call(query="Stockholm weather")` 
+- We define di available tools (brave_search, wolfram_alpha) for di system prompt. 
+- Send user prompt wey dey ask about weather for some city. 
+- Di LLM go respond wit tool call to di Brave Search tool wey go look like dis `<|python_tag|>brave_search.call(query="Stockholm weather")` 
 
-*Note: Dis example na to make di tool call only, if you want get results, you go need create free account for Brave API page an define di function itself.
+*Note: Dis example na just to make di tool call, if you want get di results, you go need create free account for Brave API page and define di function itself.*
 
 ```python 
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# Comot dem from your Microsoft Foundry project "Overview" page
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Meta-Llama-3.1-405B-Instruct"
+# Meta-Llama-3.1-405B-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-3.3-70B-Instruct, a currently available alternative, instead
+model_name = "Llama-3.3-70B-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
 
@@ -86,68 +94,71 @@ You are a helpful assistant<|eot_id|>
 """
 
 messages = [
-    SystemMessage(content=tool_prompt),
-    UserMessage(content="What is the weather in Stockholm?"),
+    {"role": "system", "content": tool_prompt},
+    {"role": "user", "content": "What is the weather in Stockholm?"},
 
 ]
 
-response = client.complete(messages=messages, model=model_name)
+response = client.chat.completions.create(messages=messages, model=model_name)
 
 print(response.choices[0].message.content)
 ```
 
 ## Llama 3.2 
 
-Even though na LLM, one wahala for Llama 3.1 na say e no fit do multimodality. Meaning say e no fit use different kinds input like images as prompts an give answer. Dis ability na one of di main features for Llama 3.2. Di features dem also include: 
+Even though e still be LLM, one limitation for Llama 3.1 na say e no get multimodality. Dat one mean say e no fit use different types of input like images as prompts and give responses. Dis ability na one of di main features of Llama 3.2. Di features still include: 
 
-- Multimodality - fit look text an image prompts well 
-- Small to Medium size variations (11B an 90B) - dis one dey give flexible deployment options, 
-- Text-only variations (1B an 3B) - dis one make di model fit to deploy for edge / mobile devices an e get low latency 
+- Multimodality - e fit evaluate both text and image prompts 
+- Small to Medium size variations (11B and 90B) - dis one give flexible deployment options, 
+- Text-only variations (1B and 3B) - dis one make di model fit deploy for edge / mobile devices and e get low latency 
 
-Di multimodal support na big step for di open source models world. Di code example below dey take both image an text prompt to get analysis of di image from Llama 3.2 90B. 
+Di multimodal support na big step for di world of open source models. Di code example wey dey below take both image and text prompt to get analysis of di image. Because Llama 3.2 90B Vision Instruct don retire, di example dey use `Llama-4-Scout-17B-16E-Instruct`, a currently available native multimodal alternative. 
 
 
-### Multimodal Support wit Llama 3.2
+### Multimodal Support (Llama 3.2 concept; example dey use `Llama-4-Scout-17B-16E-Instruct`)
 
 ```python 
+import base64
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import (
-    SystemMessage,
-    UserMessage,
-    TextContentItem,
-    ImageContentItem,
-    ImageUrl,
-    ImageDetailLevel,
-)
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# Collect dis from your Microsoft Foundry project "Overview" page side
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Llama-3.2-90B-Vision-Instruct"
+# Llama-3.2-90B-Vision-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-4-Scout-17B-16E-Instruct, a currently available natively multimodal alternative, instead
+model_name = "Llama-4-Scout-17B-16E-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
-response = client.complete(
+# Images are sent as a base64-encoded data URL inside the user message
+with open("sample.jpg", "rb") as image_file:
+    image_data = base64.b64encode(image_file.read()).decode("utf-8")
+
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(
-            content="You are a helpful assistant that describes images in details."
-        ),
-        UserMessage(
-            content=[
-                TextContentItem(text="What's in this image?"),
-                ImageContentItem(
-                    image_url=ImageUrl.load(
-                        image_file="sample.jpg",
-                        image_format="jpg",
-                        detail=ImageDetailLevel.LOW)
-                ),
+        {
+            "role": "system",
+            "content": "You are a helpful assistant that describes images in detail.",
+        },
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "What's in this image?"},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{image_data}",
+                        "detail": "low",
+                    },
+                },
             ],
-        ),
+        },
     ],
     model=model_name,
 )
@@ -155,9 +166,9 @@ response = client.complete(
 print(response.choices[0].message.content)
 ```
 
-## Learning no stop here, continue di journey
+## Learning no stop for here, continue di journey
 
-After you don finish dis lesson, check our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue to sabi more for Generative AI!
+After you finish dis lesson, check our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue to level up your Generative AI knowledge!
 
 ---
 

@@ -20,11 +20,11 @@ Nesta lição vamos cobrir o seguinte:
 
 Após completar esta lição, será capaz de:
 
-- Explicar a importância da RAG na recuperação e processamento de dados.
+- Explique a importância do RAG na recuperação e no processamento de dados.
 
-- Configurar uma aplicação RAG e fundamentar os seus dados num LLM
+- Configure uma aplicação RAG e fundamente um LLM nos seus dados
 
-- Integração eficaz de RAG e Bases de Dados Vetoriais em Aplicações LLM.
+- Integre eficazmente o RAG e bases de dados vetoriais em aplicações LLM.
 
 ## O Nosso Cenário: melhorar os nossos LLMs com os nossos próprios dados
 
@@ -36,7 +36,7 @@ Para esta lição, queremos adicionar as nossas próprias notas na startup de ed
 
 - `Azure AI Search` e `Azure Cosmos DB:` base de dados vetorial para armazenar os nossos dados e criar um índice de pesquisa
 
-Os usuários poderão criar quizzes práticos a partir das suas notas, cartões de revisão resumidos e sumarizá-los em visões concisas. Para começar, vejamos o que é RAG e como funciona:
+Os utilizadores poderão criar testes de treino e cartões de revisão a partir das suas notas e resumir essas notas em sínteses concisas. Para começar, vejamos o que é RAG e como funciona:
 
 ## Geração Aumentada por Recuperação (RAG)
 
@@ -56,9 +56,9 @@ Suponha que pretende lançar um chatbot que cria quizzes a partir das suas notas
 
 - **Geração Aumentada:** o LLM aprimora a sua resposta com base nos dados recuperados. Isso permite que a resposta gerada não seja apenas baseada em dados pré-treinados, mas também em informação relevante do contexto adicional. Os dados recuperados são usados para aumentar as respostas do LLM. O LLM então retorna uma resposta à pergunta do usuário.
 
-![desenho mostrando a arquitetura dos RAGs](../../../translated_images/pt-PT/encoder-decode.f2658c25d0eadee2.webp)
+![Diagrama que mostra a arquitetura RAG](../../../translated_images/pt-PT/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-A arquitetura dos RAGs é implementada usando transformers consistindo em duas partes: um codificador e um decodificador. Por exemplo, quando um usuário faz uma pergunta, o texto de entrada é 'codificado' em vetores que capturam o significado das palavras e os vetores são 'decodificados' no nosso índice de documentos e geram novo texto baseado na consulta do usuário. O LLM usa um modelo encoder-decoder para gerar a saída.
+O RAG combina um recuperador com um gerador: a consulta é convertida num vetor, comparada com o índice de documentos para encontrar segmentos de texto relevantes, e esses segmentos são fornecidos como contexto a um LLM, que gera a resposta. O recuperador e o gerador podem utilizar modelos diferentes; o RAG não exige um transformer codificador-descodificador.
 
 Duas abordagens para implementar RAG segundo o paper proposto: [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) são:
 
@@ -76,13 +76,13 @@ Duas abordagens para implementar RAG segundo o paper proposto: [Retrieval-Augmen
 
 ## Criar uma base de conhecimento
 
-A nossa aplicação baseia-se nos nossos dados pessoais, ou seja, a lição de Redes Neurais no currículo IA para Iniciantes.
+A nossa aplicação baseia-se nos nossos dados pessoais, ou seja, na lição sobre Redes Neuronais do currículo IA para principiantes.
 
 ### Bases de Dados Vetoriais
 
 Uma base de dados vetorial, ao contrário das bases tradicionais, é uma base especializada projetada para armazenar, gerir e pesquisar vetores embutidos. Armazena representações numéricas de documentos. Dividir dados em embeddings numéricos facilita a compreensão e processamento dos dados pelo nosso sistema de IA.
 
-Armazenamos os nossos embeddings em bases de dados vetoriais pois os LLMs têm um limite no número de tokens que aceitam como entrada. Como não pode passar o embedding completo para um LLM, será necessário dividi-los em partes e, quando o usuário fazer uma pergunta, os embeddings mais semelhantes são retornados juntamente com o prompt. A segmentação também reduz custos no número de tokens passados por um LLM.
+Como os LLM têm um limite no número de tokens de entrada, dividimos os documentos em segmentos antes de os transformar em embeddings. Quando um utilizador faz uma pergunta, os embeddings mais semelhantes à consulta identificam os segmentos de texto relevantes, que são devolvidos juntamente com o prompt. A divisão em segmentos também reduz o número de tokens enviados ao LLM e, por conseguinte, pode reduzir os custos.
 
 Algumas bases de dados vetoriais populares incluem Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant e DeepLake. Pode criar um modelo Azure Cosmos DB usando o Azure CLI com o seguinte comando:
 
@@ -141,9 +141,9 @@ Um desafio na recuperação ocorre quando não há uma resposta similar à consu
 
 ### Similaridade Vetorial
 
-O retriever pesquisa na base de conhecimento por embeddings próximos uns dos outros, o vizinho mais próximo, pois são textos semelhantes. No cenário, quando um usuário faz uma consulta, ela é primeiro embutida e depois comparada com embeddings semelhantes. A medida comum usada para encontrar quão semelhantes são diferentes vetores é a similaridade do cosseno, que é baseada no ângulo entre dois vetores.
+O recuperador pesquisará na base de conhecimento embeddings próximos entre si — os vizinhos mais próximos —, uma vez que representam textos semelhantes. Neste cenário, quando um utilizador envia uma consulta, esta é primeiro convertida num embedding e, em seguida, comparada com embeddings semelhantes. A medida mais comum utilizada para comparar a semelhança entre vetores é a similaridade do cosseno, que se baseia no ângulo entre dois vetores.
 
-Podemos medir a similaridade usando outras alternativas, como a distância euclidiana, que é a linha reta entre os extremos dos vetores, e o produto escalar, que mede a soma dos produtos de elementos correspondentes de dois vetores.
+Outras métricas que podemos utilizar para medir a semelhança incluem a distância euclidiana, que corresponde à linha recta entre as extremidades dos vectores, e o produto escalar, que mede a soma dos produtos dos elementos correspondentes de dois vectores.
 
 ### Índice de pesquisa
 
@@ -166,20 +166,26 @@ distances, indices = nbrs.kneighbors(embeddings)
 Depois de consultar a base de dados, poderá necessitar de ordenar os resultados do mais relevante. Um LLM de reclassificação utiliza Machine Learning para melhorar a relevância dos resultados da pesquisa ordenando-os do mais relevante. Usando Azure AI Search, a reclassificação é feita automaticamente para si usando um reclassificador semântico. Um exemplo de como a reclassificação funciona usando vizinhos mais próximos:
 
 ```python
-# Encontrar os documentos mais semelhantes
+# Find the most similar documents
 distances, indices = nbrs.kneighbors([query_vector])
 
-index = []
-# Imprimir os documentos mais semelhantes
-for i in range(3):
-    index = indices[0][i]
-    for index in indices[0]:
-        print(flattened_df['chunks'].iloc[index])
-        print(flattened_df['path'].iloc[index])
-        print(flattened_df['distances'].iloc[index])
-    else:
-        print(f"Index {index} not found in DataFrame")
+# Print the three most similar documents with their distance to the question
+for distance, index in zip(distances[0][:3], indices[0][:3]):
+    print(flattened_df['chunks'].iloc[index])
+    print(flattened_df['path'].iloc[index])
+    print(distance)
 ```
+
+### Exercício opcional: rejeitar perguntas sem passagens de apoio
+
+O índice acima utiliza a distância euclidiana predefinida: **distâncias mais pequenas são melhores**. `kneighbors` continua a devolver as passagens mais próximas mesmo quando nenhuma responde à pergunta. Experimente definir uma distância máxima antes de utilizar essas passagens:
+
+1. Crie um conjunto de calibração rotulado com várias perguntas respondidas pelos dados da lição, como "Que tipo de classificação realiza um perceptron?" e "Que frameworks de redes neuronais são abordadas?", e várias perguntas deliberadamente sem resposta nos dados, como "Qual é a capital do Japão?" e "Como faço pão de massa-mãe?" Consulte as passagens de origem para confirmar os rótulos.
+2. Incorpore cada pergunta com `create_embeddings`, consulte `nbrs.kneighbors([query_vector])` e registe a distância mais próxima (`distances[0][0]`) juntamente com o respetivo rótulo. Compare as distâncias e escolha um valor máximo a partir destes exemplos rotulados; pode haver sobreposição, por isso considere tanto perguntas respondidas que foram rejeitadas como perguntas sem resposta nos dados que foram aceites.
+3. Teste o valor máximo escolhido com perguntas respondidas e sem resposta nos dados separadas, que não tenham sido usadas na calibração. Inspecione as passagens recuperadas e compare as decisões com os rótulos. Se os resultados forem fracos, reveja o conjunto de calibração e volte a avaliar com novas perguntas reservadas para teste.
+4. Como extensão ao chatbot abaixo, associe cada distância devolvida ao respetivo índice e inclua apenas blocos cuja distância seja **menor ou igual a** ao valor máximo. Se nenhum bloco for aprovado, devolva uma mensagem como "As informações fornecidas nos documentos não são suficientes para responder a esta pergunta." antes de chamar o modelo. Caso contrário, use apenas os blocos aprovados como contexto.
+
+A distância é uma heurística, não uma prova de que um trecho responde a uma pergunta. Recalibre o máximo se o corpus ou os embeddings mudarem; não reutilize um limiar de uma métrica de distância ou semelhança diferente.
 
 ## Juntando tudo
 
@@ -236,7 +242,7 @@ chatbot(user_input)
 
 ## Casos de Uso para usar RAG (Geração Aumentada por Recuperação) e bases de dados vetoriais
 
-Existem muitos casos de uso onde as funções podem melhorar a sua aplicação, tais como:
+Existem muitos casos de utilização diferentes em que o RAG pode melhorar a sua aplicação, tais como:
 
 - Perguntas e Respostas: fundamentar os dados da sua empresa num chat que pode ser usado pelos funcionários para fazer perguntas.
 
@@ -248,7 +254,7 @@ Existem muitos casos de uso onde as funções podem melhorar a sua aplicação, 
 
 ## Resumo
 
-Abordámos as áreas fundamentais do RAG desde adicionar os nossos dados à aplicação, a consulta do usuário e a saída. Para simplificar a criação de RAG, pode usar frameworks como Semanti Kernel, Langchain ou Autogen.
+Esta lição abordou os fundamentos de RAG, desde adicionar dados à sua aplicação até processar uma consulta e gerar uma resposta. Frameworks como Semantic Kernel e LangChain podem ajudar a organizar pipelines de recuperação. Se a sua aplicação precisar de um agente para decidir quando recuperar informações ou chamar outras ferramentas, continue com [Lição 17: Criar agentes de IA](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), que utiliza o Microsoft Agent Framework e o Microsoft Foundry.
 
 ## Tarefa
 

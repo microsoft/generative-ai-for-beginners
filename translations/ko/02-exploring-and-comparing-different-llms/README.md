@@ -1,208 +1,206 @@
 # 다양한 LLM 탐색 및 비교
 
-[![다양한 LLM 탐색 및 비교](../../../translated_images/ko/02-lesson-banner.ef94c84979f97f60.webp)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
+[![다양한 LLM 탐색 및 비교](../../../translated_images/ko/02-lesson-banner.ef94c84979f97f60.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
 
-> _비디오 강의를 보려면 위 이미지를 클릭하세요_
+> _위 이미지를 클릭하면 이 강의의 동영상을 볼 수 있습니다_
 
-이전 강의에서 우리는 생성 AI가 기술 환경을 어떻게 변화시키고 있는지, 대형 언어 모델(LLM)이 어떻게 작동하는지, 그리고 스타트업과 같은 비즈니스가 이를 어떻게 활용해 성장할 수 있는지 살펴보았습니다! 이번 장에서는 다양한 유형의 대형 언어 모델(LLM)을 비교하고 대조하여 장단점을 이해해 보겠습니다.
+이전 강의에서는 생성형 AI가 기술 환경을 어떻게 변화시키고 있는지, 대규모 언어 모델(LLM)이 어떻게 작동하는지, 그리고 스타트업과 같은 기업이 이를 사용 사례에 적용해 성장할 수 있는 방법을 살펴보았습니다! 이 장에서는 다양한 유형의 대규모 언어 모델(LLM)을 비교하고 대조하여 장단점을 파악합니다.
 
-우리 스타트업 여정의 다음 단계는 현재 LLM 환경을 탐색하고 우리 사례에 적합한 모델을 이해하는 것입니다.
+우리 스타트업의 다음 단계는 현재 LLM 환경을 살펴보고 어떤 모델이 사용 사례에 적합한지 파악하는 것입니다.
 
 ## 소개
 
-이 강의에서는 다음 내용을 다룹니다:
+이 강의에서는 다음 내용을 다룹니다.
 
-- 현재 환경에서의 다양한 유형의 LLM.
-- Azure에서 다양한 모델을 테스트하고 반복하며 비교하는 방법.
-- LLM 배포 방법.
+- 현재 환경에서 사용 가능한 다양한 유형의 LLM.
+- Azure에서 사용 사례에 맞는 다양한 모델을 테스트하고, 반복 개선하고, 비교하기.
+- LLM을 배포하는 방법.
 
 ## 학습 목표
 
-이 강의를 완료하면 다음을 할 수 있게 됩니다:
+이 강의를 마치면 다음을 할 수 있습니다.
 
-- 사례에 적합한 모델 선택하기.
-- 모델의 성능을 테스트, 반복 및 개선하는 방법 이해하기.
-- 비즈니스가 모델을 어떻게 배포하는지 알기.
+- 사용 사례에 적합한 모델을 선택합니다.
+- 모델의 성능을 테스트하고, 반복 개선하고, 향상하는 방법을 이해합니다.
+- 기업이 모델을 배포하는 방법을 파악합니다.
 
 ## 다양한 유형의 LLM 이해하기
 
-LLM은 아키텍처, 학습 데이터, 사용 사례에 따라 여러 가지 분류가 가능합니다. 이러한 차이를 이해하면 스타트업이 적절한 모델을 선택하고, 테스트, 반복, 성능 개선 방법을 이해하는 데 도움이 됩니다.
+LLM은 아키텍처, 학습 데이터, 사용 사례를 기준으로 여러 가지로 분류할 수 있습니다. 이러한 차이를 이해하면 스타트업이 시나리오에 적합한 모델을 선택하고 성능을 테스트하고, 반복 개선하고, 향상하는 방법을 파악하는 데 도움이 됩니다.
 
-LLM 모델에는 다양한 유형이 있으며, 모델 선택은 사용 목적, 데이터, 지불 가능 금액 등 여러 요소에 달려 있습니다.
+다양한 LLM 모델이 있으며, 어떤 모델을 선택할지는 사용 목적, 데이터, 지불할 의향이 있는 비용 등에 따라 달라집니다.
 
-텍스트, 오디오, 비디오, 이미지 생성 등 어떤 용도로 모델을 사용할지에 따라 다른 유형의 모델을 선택할 수 있습니다.
+모델을 텍스트, 오디오, 비디오, 이미지 생성 등에 사용할 계획인지에 따라 다른 유형의 모델을 선택할 수 있습니다.
 
-- **오디오 및 음성 인식**. Whisper 스타일 모델은 여전히 범용 음성 인식 모델로 유용하지만, 이제는 `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` 등 최신 음성-텍스트 변환 모델과 발화자 분리(다이어리제이션) 변종도 선택지에 포함됩니다. 언어 지원 범위, 발화자 분리, 실시간 지원, 지연 시간, 비용 등을 평가하세요. 자세한 내용은 [OpenAI 음성-텍스트 문서](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst)를 참고하세요.
+- **오디오 및 음성 인식**. Whisper 스타일 모델은 여전히 범용 음성 인식 모델로 유용하지만, 프로덕션 환경에서 선택할 수 있는 모델에는 `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`와 같은 최신 음성-텍스트 변환 모델과 화자 분리 변형 모델도 포함됩니다. 시나리오에 맞게 언어 지원 범위, 화자 분리, 실시간 지원, 지연 시간, 비용을 평가하세요. 자세한 내용은 [OpenAI 음성-텍스트 변환 문서](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst)를 참조하세요.
 
-- **이미지 생성**. DALL-E와 Midjourney가 잘 알려진 이미지 생성 옵션이지만, 현재 OpenAI 이미지 API는 `gpt-image-2` 같은 GPT 이미지 모델 중심이며, Stable Diffusion, Imagen, Flux 등의 모델 계열도 많이 사용됩니다. 프롬프트 준수, 편집 지원, 스타일 제어, 안전 요구사항, 라이선싱을 비교하세요. 자세한 내용은 [OpenAI 이미지 생성 가이드](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst)와 이 커리큘럼 9장을 참고하세요.
+- **이미지 생성**. DALL-E와 Midjourney는 잘 알려진 이미지 생성 옵션이지만, 현재 OpenAI 이미지 API는 `gpt-image-2`와 같은 GPT Image 모델을 중심으로 하며, Stable Diffusion, Imagen, Flux 등 다양한 모델 계열도 널리 사용됩니다. 프롬프트 준수도, 편집 지원, 스타일 제어, 안전 요구 사항, 라이선스를 비교하세요. 자세한 내용은 [OpenAI 이미지 생성 가이드](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst)와 이 교육과정의 9장을 참조하세요.
 
-- **텍스트 생성**. 텍스트 모델은 첨단 모델, 추론 모델, 소형 저지연 모델, 오픈 웨이트 모델 등 다양합니다. 현재 예로는 OpenAI GPT-5.x 모델, Anthropic Claude 4.x 모델, Google Gemini 3.x 모델, Meta Llama 4 모델, Mistral 모델 등이 있습니다. 단순히 출시일이나 가격으로만 선택하지 마시고, 작업 품질, 지연 시간, 컨텍스트 창, 도구 사용, 안전 행동, 지역별 이용 가능성, 전체 비용을 비교하세요. [Microsoft Foundry 모델 카탈로그](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst)는 Azure에서 이용 가능한 모델 비교에 좋은 출처입니다.
+- **텍스트 생성**. 텍스트 모델에는 이제 최첨단 모델, 추론 모델, 지연 시간이 짧은 소형 모델, 오픈 웨이트 모델이 포함됩니다. 현재의 예로는 OpenAI GPT-5.x 모델, Anthropic Claude 4.x 모델, Google Gemini 3.x 모델, Meta Llama 4 모델, Mistral 모델이 있습니다. 출시일이나 가격만으로 선택하지 마세요. 작업 품질, 지연 시간, 컨텍스트 창, 도구 사용, 안전 동작, 지역별 이용 가능 여부, 총비용을 비교하세요. [Microsoft Foundry 모델 카탈로그](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst)는 Azure에서 사용할 수 있는 모델을 비교하기에 좋은 곳입니다.
 
-- <strong>멀티모달리티</strong>. 많은 최신 모델이 텍스트 이상의 입력을 처리할 수 있습니다. 일부는 이미지, 오디오, 비디오 입력을 받으며, 도구 호출이 가능하고, 전문화된 모델은 이미지, 오디오, 비디오를 생성할 수 있습니다. 예를 들어, 현재 OpenAI 모델은 텍스트와 이미지 입력을 지원하고, Gemini 모델은 변형에 따라 텍스트, 코드, 이미지, 오디오, 비디오 입력을 지원하며, Llama 4 Scout 및 Maverick는 오픈 웨이트의 본질적 멀티모달 모델입니다. 워크플로우 구축 전 각 모델 카드에서 지원하는 입력과 출력 형태를 반드시 확인하세요.
+- **다중 모달리티**. 현재 많은 모델은 텍스트 이외의 데이터도 처리할 수 있습니다. 일부 모델은 이미지, 오디오 또는 비디오 입력을 받고, 일부는 도구를 호출할 수 있으며, 특화된 모델은 이미지, 오디오 또는 비디오를 생성할 수 있습니다. 예를 들어, 현재 OpenAI 모델은 텍스트 및 이미지 입력을 지원하고, Gemini 모델은 변형에 따라 텍스트, 코드, 이미지, 오디오, 비디오 입력을 지원할 수 있으며, Llama 4 Scout 및 Maverick은 오픈 웨이트 방식의 네이티브 다중 모달 모델입니다. 워크플로를 모델에 맞춰 구축하기 전에 각 모델 카드에서 지원하는 입력 및 출력 모달리티를 반드시 확인하세요.
 
-모델을 선택한다는 것은 기본적인 기능을 얻는 것을 의미하지만, 이는 충분하지 않을 수 있습니다. 종종 회사별 특정 데이터를 LLM에 알려야 하는데, 이를 접근하는 몇 가지 방법이 있습니다. 이에 대해서는 다음 섹션에서 더 다룹니다.
+모델을 선택하면 기본 기능을 사용할 수 있지만, 이것만으로는 충분하지 않을 수 있습니다. 기업에는 LLM에 알려줘야 하는 자체 데이터가 있는 경우가 많습니다. 이를 위한 몇 가지 접근 방법이 있으며, 자세한 내용은 다음 섹션에서 살펴보겠습니다.
 
-### Foundation Models와 LLM 차이
+### 파운데이션 모델과 LLM 비교
 
-Foundation Model이라는 용어는 [스탠포드 연구진에 의해 만들어졌으며](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst), 다음과 같은 기준을 충족하는 AI 모델로 정의됩니다:
+파운데이션 모델이라는 용어는 [스탠퍼드 연구자들이 처음 사용했으며](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst), 다음과 같은 기준을 충족하는 AI 모델로 정의되었습니다.
 
-- <strong>비지도 학습 또는 자기지도 학습</strong>으로 훈련됨: 레이블 없는 다중 모달 데이터를 기반으로 훈련되며, 학습 과정에 인력에 의한 주석이나 라벨이 필요하지 않습니다.
-- **아주 큰 모델**: 수십억 개의 파라미터를 가진 매우 깊은 신경망 기반입니다.
-- **주로 다른 모델들의 ‘기초’ 역할 수행**: 미세 조정을 통해 다른 모델이 구축될 수 있는 출발점으로 활용됩니다.
+- **비지도 학습 또는 자기 지도 학습으로 훈련됩니다**. 즉, 레이블이 지정되지 않은 다중 모달 데이터를 사용해 학습하며, 학습 과정에서 데이터에 사람의 주석이나 레이블을 지정할 필요가 없습니다.
+- **규모가 매우 큰 모델입니다**. 수십억 개의 매개변수로 학습된 매우 깊은 신경망을 기반으로 합니다.
+- **일반적으로 다른 모델의 ‘기반’ 역할을 하도록 설계됩니다**. 즉, 다른 모델을 구축할 때 출발점으로 사용할 수 있으며, 미세 조정을 통해 이를 수행할 수 있습니다.
 
-![Foundation Models versus LLMs](../../../translated_images/ko/FoundationModel.e4859dbb7a825c94.webp)
+![파운데이션 모델과 LLM 비교](../../../translated_images/ko/FoundationModel.e4859dbb7a825c94.webp?WT.mc_id=academic-105485-koreyst)
 
-이미지 출처: [Essential Guide to Foundation Models and Large Language Models | by Babar M Bhatti | Medium
+이미지 출처: [파운데이션 모델 및 대규모 언어 모델 필수 가이드 | Babar M Bhatti 작성 | Medium
 ](https://thebabar.medium.com/essential-guide-to-foundation-models-and-large-language-models-27dab58f7404)
 
-이 차이를 더 명확히 하기 위해, 역사적 예로 ChatGPT를 볼 수 있습니다. 초기 ChatGPT 버전은 GPT-3.5를 기반 모델로 사용했으며, OpenAI는 이후 챗봇 같은 대화 시나리오에서 더 나은 성능을 내도록 특정 대화 데이터와 정렬 기법을 적용해 튜닝된 버전을 만들었습니다. 현대 AI 서비스는 여러 모델 변형을 경유하기 때문에, 서비스 이름과 기본 모델 이름이 항상 동일하지는 않습니다.
+이 차이를 더 명확히 설명하기 위해 ChatGPT를 역사적 사례로 살펴보겠습니다. 초기 버전의 ChatGPT는 GPT-3.5를 파운데이션 모델로 사용했습니다. 그런 다음 OpenAI는 채팅에 특화된 데이터와 정렬 기법을 사용해 챗봇과 같은 대화형 시나리오에서 더 나은 성능을 발휘하는 조정 버전을 만들었습니다. 최신 AI 서비스는 여러 모델 변형을 상황에 따라 전환하는 경우가 많으므로, 서비스 이름과 기반 모델 이름이 항상 같은 것은 아닙니다.
 
-![Foundation Model](../../../translated_images/ko/Multimodal.2c389c6439e0fc51.webp)
+![파운데이션 모델](../../../translated_images/ko/Multimodal.2c389c6439e0fc51.webp?WT.mc_id=academic-105485-koreyst)
 
 이미지 출처: [2108.07258.pdf (arxiv.org)](https://arxiv.org/pdf/2108.07258.pdf?WT.mc_id=academic-105485-koreyst)
 
-### 오픈 웨이트/오픈 소스와 독점 모델 차이
+### 오픈 웨이트/오픈 소스 모델과 독점 모델 비교
 
-또 다른 분류 기준은 LLM이 오픈 웨이트, 오픈 소스, 혹은 독점 모델인지 여부입니다.
+LLM을 분류하는 또 다른 방법은 오픈 웨이트, 오픈 소스, 독점 모델로 나누는 것입니다.
 
-오픈 소스 및 오픈 웨이트 모델은 모델 산출물을 검사, 다운로드, 맞춤화할 수 있지만 라이선스 조건이 다릅니다. 일부는 완전 오픈 소스이고, 일부는 사용 제한이 있는 오픈 웨이트 모델입니다. 비즈니스가 배포, 데이터 위치, 비용, 맞춤화에 더 많은 제어가 필요할 때 유용합니다. 다만, 실제 운영 전에 라이선스 조건, 제공 비용, 유지보수, 보안 업데이트, 평가 품질 등을 반드시 검토해야 합니다. 예로는 [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), 일부 [Mistral 모델](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst), 그리고 [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst)에서 호스팅되는 여러 모델이 있습니다.
+오픈 소스 및 오픈 웨이트 모델은 검사, 다운로드 또는 사용자 지정할 수 있도록 모델 아티팩트를 공개하지만, 라이선스는 서로 다릅니다. 일부는 완전한 오픈 소스인 반면, 다른 모델은 사용 제한이 있는 오픈 웨이트 모델입니다. 배포, 데이터 지역성, 비용 또는 사용자 지정에 대한 통제력을 높여야 하는 기업에 유용할 수 있습니다. 하지만 프로덕션 환경에서 사용하기 전에 팀은 라이선스 약관, 서빙 비용, 유지 관리, 보안 업데이트, 평가 품질도 검토해야 합니다. 예로는 [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), 일부 [Mistral 모델](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst), [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst)에서 호스팅되는 다수의 모델이 있습니다.
 
-독점 모델은 제공자가 소유하고 호스팅합니다. 이러한 모델은 관리형 생산 사용에 최적화되어 강력한 지원, 안전 시스템, 도구 통합, 확장성을 제공할 수 있습니다. 다만, 고객은 모델 웨이트를 검사하거나 수정할 수 없으며, 제공자의 개인정보, 보관, 준수, 허용 사용 조건을 반드시 확인해야 합니다. 예로는 [OpenAI 모델](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst), [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst)가 있습니다.
+독점 모델은 제공업체가 소유하고 호스팅합니다. 이러한 모델은 관리형 프로덕션 사용에 최적화된 경우가 많으며, 강력한 지원, 안전 시스템, 도구 통합, 확장성을 제공할 수 있습니다. 하지만 고객은 일반적으로 모델 가중치를 검사하거나 수정할 수 없으며, 개인정보 보호, 보존, 규정 준수, 허용되는 사용에 관한 제공업체 약관을 검토해야 합니다. 예로는 [OpenAI 모델](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst), [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst)가 있습니다.
 
-### 임베딩과 이미지 생성, 텍스트 및 코드 생성 비교
+### 임베딩, 이미지 생성, 텍스트 및 코드 생성 비교
 
-LLM은 생성하는 출력 형태에 따라 분류할 수도 있습니다.
+LLM은 생성하는 출력을 기준으로도 분류할 수 있습니다.
 
-임베딩은 텍스트를 임베딩이라 부르는 수치 형태로 변환하는 모델군입니다. 임베딩은 기계가 단어 또는 문장 간의 관계를 이해하기 쉽게 하며, 분류 모델이나 군집화 모델과 같이 수치 데이터에서 나은 성능을 내는 모델들이 입력으로 사용할 수 있습니다. 임베딩 모델은 종종 전이 학습에 사용되며, 대량의 데이터가 있는 대리 작업에 대해 모델을 구축한 후 해당 모델 가중치(임베딩)를 다른 하위 작업에 재활용합니다. 이 범주의 예는 [OpenAI 임베딩](https://platform.openai.com/docs/models/embeddings?WT.mc_id=academic-105485-koreyst)입니다.
+임베딩은 텍스트를 임베딩이라는 숫자 형태로 변환하는 모델군입니다. 임베딩은 입력 텍스트를 숫자로 표현한 것입니다. 임베딩을 사용하면 기계가 단어나 문장 사이의 관계를 더 쉽게 이해할 수 있으며, 분류 모델이나 숫자 데이터에서 더 나은 성능을 보이는 클러스터링 모델과 같은 다른 모델의 입력으로 사용할 수 있습니다. 임베딩 모델은 전이 학습에 자주 사용됩니다. 전이 학습에서는 데이터가 풍부한 대리 작업을 위해 모델을 구축한 뒤, 모델 가중치(임베딩)를 재사용하여 다른 다운스트림 작업을 수행합니다. 이 범주의 예로는 [OpenAI 임베딩](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst)이 있습니다.
 
-![Embedding](../../../translated_images/ko/Embedding.c3708fe988ccf760.webp)
+![임베딩](../../../translated_images/ko/Embedding.c3708fe988ccf760.webp?WT.mc_id=academic-105485-koreyst)
 
-이미지 생성 모델은 이미지를 생성하는 모델입니다. 이 모델은 주로 이미지 편집, 합성, 번역에 사용되며, [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst) 같은 대규모 이미지 데이터셋에서 학습되었습니다. 새 이미지를 생성하거나 인페인팅, 초해상도, 컬러라이징 기법으로 기존 이미지를 편집할 수 있습니다. 예로 [GPT 이미지 모델](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusion 모델](https://github.com/Stability-AI/StableDiffusion?WT.mc_id=academic-105485-koreyst), Imagen 모델이 있습니다.
+이미지 생성 모델은 이미지를 생성하는 모델입니다. 이러한 모델은 이미지 편집, 이미지 합성, 이미지 변환에 자주 사용됩니다. 이미지 생성 모델은 [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst)와 같은 대규모 이미지 데이터 세트로 학습되는 경우가 많으며, 새 이미지를 생성하거나 인페인팅, 초해상도, 컬러화 기법으로 기존 이미지를 편집하는 데 사용할 수 있습니다. 예로는 [GPT Image 모델](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusion 모델](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst), Imagen 모델이 있습니다.
 
-![Image generation](../../../translated_images/ko/Image.349c080266a763fd.webp)
+![이미지 생성](../../../translated_images/ko/Image.349c080266a763fd.webp?WT.mc_id=academic-105485-koreyst)
 
-텍스트 및 코드 생성 모델은 텍스트나 코드를 생성하는 모델입니다. 주로 텍스트 요약, 번역, 질문 응답에 사용됩니다. 텍스트 생성 모델은 [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst) 같은 대규모 텍스트 데이터셋에서 학습하고, 새 텍스트 생성이나 질문에 답하는 데 사용됩니다. 코드 생성 모델은 [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst)처럼 GitHub 같은 대규모 코드 데이터셋에서 학습하며, 새 코드 생성 또는 기존 코드의 버그 수정에 활용됩니다.
+텍스트 및 코드 생성 모델은 텍스트 또는 코드를 생성하는 모델입니다. 이러한 모델은 텍스트 요약, 번역, 질의응답에 자주 사용됩니다. 텍스트 생성 모델은 [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst)와 같은 대규모 텍스트 데이터 세트로 학습되는 경우가 많으며, 새 텍스트를 생성하거나 질문에 답하는 데 사용할 수 있습니다. [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst)과 같은 코드 생성 모델은 GitHub와 같은 대규모 코드 데이터 세트로 학습되는 경우가 많으며, 새 코드를 생성하거나 기존 코드의 버그를 수정하는 데 사용할 수 있습니다.
 
-![Text and code generation](../../../translated_images/ko/Text.a8c0cf139e5cc2a0.webp)
+![텍스트 및 코드 생성](../../../translated_images/ko/Text.a8c0cf139e5cc2a0.webp?WT.mc_id=academic-105485-koreyst)
 
-### 인코더-디코더와 디코더 전용 모델
+### 인코더-디코더와 디코더 전용 모델 비교
 
-LLM의 다양한 아키텍처 유형을 설명하기 위해 유추를 사용해 보겠습니다.
+LLM의 다양한 아키텍처 유형을 설명하기 위해 비유를 사용해 보겠습니다.
 
-매니저가 학생들을 위한 퀴즈 작성 작업을 부여했다고 가정합시다. 동료 두 명이 있는데, 한 명은 콘텐츠 생성, 다른 한 명은 검토를 담당합니다.
+관리자가 학생들을 위한 퀴즈를 작성하는 과제를 맡겼다고 상상해 보세요. 동료가 두 명 있는데, 한 명은 콘텐츠 제작을 맡고 다른 한 명은 검토를 맡습니다.
 
-콘텐츠 생성자는 디코더 전용 모델과 같습니다: 주어진 주제를 보고 이미 작성한 내용을 참고하여 그 맥락에 기반해 내용을 계속 생성합니다. 흥미롭고 유익한 콘텐츠 작성에 뛰어나지만, 정보 분류, 검색, 인코딩 작업에는 항상 최적이 아닙니다. 디코더 전용 모델 예시는 GPT 및 Llama 모델입니다.
+콘텐츠 제작자는 디코더 전용 모델과 같습니다. 주제를 살펴보고, 이미 작성한 내용을 확인한 다음, 그 맥락을 바탕으로 콘텐츠를 계속 생성할 수 있습니다. 흥미롭고 유익한 콘텐츠를 작성하는 데 매우 뛰어나지만, 분류, 검색 또는 정보 인코딩만 필요한 작업에는 항상 최선의 선택은 아닙니다. 디코더 전용 모델 계열의 예로는 GPT 및 Llama 모델이 있습니다.
 
-검토자는 인코더 전용 모델과 같으며, 작성된 내용과 답변을 보고 관계를 파악하고 맥락을 이해하지만, 직접 콘텐츠를 생성하는 데는 적합하지 않습니다. 인코더 전용 모델 예시는 BERT입니다.
+검토자는 인코더 전용 모델과 같습니다. 작성된 강의와 답변을 살펴보며 서로 간의 관계를 파악하고 맥락을 이해하지만, 콘텐츠 생성에는 능숙하지 않습니다. 인코더 전용 모델의 예로는 BERT가 있습니다.
 
-콘텐츠 생성과 검토를 모두 수행할 수 있는 사람이 있다고 상상해 보세요. 이것이 인코더-디코더 모델입니다. 예시로는 BART와 T5가 있습니다.
+퀴즈를 만들고 검토할 수 있는 사람도 있다고 상상해 보세요. 이것이 인코더-디코더 모델입니다. BART와 T5가 그 예입니다.
 
-### 서비스와 모델의 차이
+### 서비스와 모델 비교
 
-이제 서비스와 모델의 차이점을 이야기해봅시다. 서비스는 클라우드 서비스 제공자가 제공하는 제품으로, 보통 여러 모델, 데이터, 구성요소를 결합한 것입니다. 모델은 서비스의 핵심 구성 요소로, 보통 LLM과 같은 기초 모델입니다.
+이제 서비스와 모델의 차이점을 살펴보겠습니다. 서비스는 클라우드 서비스 제공업체가 제공하는 제품으로, 여러 모델과 데이터 및 기타 구성 요소가 결합된 경우가 많습니다. 모델은 서비스의 핵심 구성 요소이며, LLM과 같은 파운데이션 모델인 경우가 많습니다.
 
-서비스는 생산용으로 최적화되어 있고, 그래픽 사용자 인터페이스를 통해 모델보다 사용하기 쉬운 경우가 많습니다. 하지만 서비스는 항상 무료가 아니며, 구독이나 사용량 기반 과금이 있을 수 있습니다. 이는 서비스를 제공하는 업체의 장비와 자원을 활용하고, 비용을 최적화하며, 확장성을 쉽게 하는 대가입니다. 예로는 사용량 기반 과금제를 제공하는 [Azure OpenAI 서비스](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst)가 있습니다. Azure OpenAI 서비스는 또한 엔터프라이즈급 보안과 책임 있는 AI 프레임워크를 제공합니다.
+서비스는 프로덕션 사용에 최적화된 경우가 많고 그래픽 사용자 인터페이스를 통해 모델보다 사용하기 쉬운 경우가 많습니다. 하지만 서비스를 항상 무료로 이용할 수 있는 것은 아니며, 서비스 소유자의 장비와 리소스를 활용하고 비용을 최적화하며 쉽게 확장할 수 있도록 구독이나 사용료가 필요할 수 있습니다. 서비스의 예로는 [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst)가 있습니다. 이 서비스는 사용한 만큼 지불하는 요금제를 제공하므로 사용자는 서비스를 이용한 양에 비례하여 요금을 지불합니다. Azure OpenAI Service는 모델의 기능에 더해 엔터프라이즈급 보안과 책임 있는 AI 프레임워크도 제공합니다.
 
-모델은 신경망 산출물: 파라미터, 웨이트, 아키텍처, 토크나이저, 지원 구성 요소입니다. 로컬 또는 프라이빗 환경에서 모델을 실행하려면 적절한 하드웨어, 서빙 인프라, 모니터링이 필요하며, 호환 가능한 오픈 소스/오픈 웨이트 라이선스 또는 상업용 라이선스가 필요합니다. Llama 4나 Mistral 같은 오픈 웨이트 모델은 자체 호스팅할 수 있지만, 여전히 계산 능력과 운영 전문 지식이 요구됩니다.
+모델은 매개변수, 가중치, 아키텍처, 토크나이저, 지원 구성으로 이루어진 신경망 아티팩트입니다. 모델을 로컬이나 프라이빗 환경에서 실행하려면 적절한 하드웨어, 서빙 인프라, 모니터링, 그리고 호환되는 오픈 소스/오픈 웨이트 라이선스 또는 상용 라이선스가 필요합니다. Llama 4나 Mistral 모델과 같은 오픈 웨이트 모델은 자체 호스팅할 수 있지만, 여전히 컴퓨팅 성능과 운영 전문성이 필요합니다.
 
-## Azure에서 다양한 모델을 테스트하고 반복하여 성능 이해하기
+## Azure에서 다양한 모델의 성능을 파악하기 위한 테스트 및 반복 개선 방법
 
+팀에서 현재 LLM 환경을 살펴보고 시나리오에 적합한 후보를 몇 가지 파악한 뒤에는, 해당 데이터와 워크로드로 모델을 테스트해야 합니다. 이 과정은 실험과 측정을 통해 반복적으로 진행됩니다.
+이전 단락에서 언급한 대부분의 모델(OpenAI 모델, Llama 4 및 Mistral과 같은 오픈 웨이트 모델, Hugging Face 모델)은 [Microsoft Foundry 모델](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)에서 사용할 수 있습니다.
 
-우리 팀이 현재 LLM(대형 언어 모델) 환경을 탐색하고 시나리오에 적합한 후보를 선정했다면, 다음 단계는 해당 데이터와 작업 부하에서 모델을 테스트하는 것입니다. 이것은 실험과 측정을 통해 수행되는 반복적인 과정입니다.
-이전 단락에서 언급한 대부분의 모델(OpenAI 모델, Llama 4 및 Mistral 같은 오픈 웨이트 모델, Hugging Face 모델)은 [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)에서 이용할 수 있습니다.
+이전에 Azure AI Studio/Azure AI Foundry로 불렸던 [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst)는 AI 앱과 에이전트를 구축하기 위한 통합 Azure 플랫폼입니다. 개발자가 실험 및 평가부터 배포, 모니터링, 거버넌스까지 수명 주기를 관리하도록 지원합니다. Microsoft Foundry의 모델 카탈로그를 통해 사용자는 다음을 수행할 수 있습니다.
 
-[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst)는 이전의 Azure AI Studio/Azure AI Foundry였으며, AI 애플리케이션 및 에이전트를 구축하기 위한 통합 Azure 플랫폼입니다. 이는 개발자가 실험 및 평가에서 배포, 모니터링, 거버넌스에 이르기까지 수명 주기를 관리할 수 있도록 돕습니다. Microsoft Foundry의 모델 카탈로그를 통해 사용자는 다음을 할 수 있습니다:
+- Azure에서 판매하는 모델과 파트너 및 커뮤니티 제공업체의 모델을 포함해 관심 있는 파운데이션 모델을 카탈로그에서 찾습니다. 사용자는 작업, 제공업체, 라이선스, 배포 옵션 또는 이름으로 필터링할 수 있습니다.
 
-- Azure가 판매하는 모델과 파트너 및 커뮤니티 제공자의 모델을 포함하여 카탈로그에서 관심 있는 기본 모델을 찾을 수 있습니다. 사용자는 작업, 제공자, 라이선스, 배포 옵션 또는 이름별로 필터링할 수 있습니다.
+![모델 카탈로그](../../../translated_images/ko/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model catalog](../../../translated_images/ko/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp)
+- 모델 카드에서 의도된 사용 및 학습 데이터에 대한 상세 설명, 코드 샘플, 내부 평가 라이브러리의 평가 결과를 확인합니다.
 
-- 모델 카드(의도된 사용과 학습 데이터에 대한 상세 설명, 코드 샘플 및 내부 평가 라이브러리의 평가 결과 포함)를 검토할 수 있습니다.
+![모델 카드](../../../translated_images/ko/ModelCard.598051692c6e400d.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model card](../../../translated_images/ko/ModelCard.598051692c6e400d.webp)
+- [모델 벤치마크](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst) 창을 통해 업계에서 사용 가능한 모델 및 데이터 세트의 벤치마크를 비교하여 비즈니스 시나리오에 적합한 모델을 평가합니다.
 
-- [모델 벤치마크](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst) 창을 통해 산업 내 제공되는 모델과 데이터셋 간 벤치마크를 비교하여 비즈니스 시나리오에 적합한 모델을 평가할 수 있습니다.
+![모델 벤치마크](../../../translated_images/ko/ModelBenchmarks.254cb20fbd06c03a.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model benchmarks](../../../translated_images/ko/ModelBenchmarks.254cb20fbd06c03a.webp)
+- Microsoft Foundry의 실험 및 추적 기능을 활용하여 지원되는 모델을 사용자 지정 학습 데이터로 미세 조정하고 특정 워크로드에서 모델 성능을 향상합니다.
 
-- Microsoft Foundry의 실험 및 추적 기능을 활용해 특화된 워크로드에서 모델 성능을 향상시키기 위해 지원되는 모델을 맞춤 학습시킬 수 있습니다.
+![모델 미세 조정](../../../translated_images/ko/FineTuning.aac48f07142e36fd.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model fine-tuning](../../../translated_images/ko/FineTuning.aac48f07142e36fd.webp)
+- 관리형 컴퓨팅 또는 서버리스 배포 옵션을 사용해 원래의 사전 학습 모델이나 미세 조정 버전을 원격 실시간 추론 엔드포인트에 배포하여 애플리케이션에서 사용할 수 있도록 합니다.
 
-- 원래의 사전 학습된 모델 또는 맞춤 학습된 버전을 원격 실시간 추론 엔드포인트에 배포할 수 있으며, 관리형 컴퓨트 또는 서버리스 배포 옵션을 이용해 애플리케이션이 이를 사용할 수 있도록 합니다.
-
-![Model deployment](../../../translated_images/ko/ModelDeploy.890da48cbd0bccdb.webp)
+![모델 배포](../../../translated_images/ko/ModelDeploy.890da48cbd0bccdb.webp?WT.mc_id=academic-105485-koreyst)
 
 > [!NOTE]
-> 카탈로그 내 모든 모델이 현재 모두 맞춤 학습 및/또는 종량제 배포가 가능한 것은 아닙니다. 모델의 기능과 제한 사항에 관한 세부 내용은 모델 카드를 확인하십시오.
+> 카탈로그의 모든 모델을 현재 미세 조정 및/또는 종량제 배포에 사용할 수 있는 것은 아닙니다. 모델의 기능과 제한 사항에 대한 자세한 내용은 모델 카드를 확인하세요.
 
-## LLM 결과 개선하기
+## LLM 결과 개선
 
-우리 스타트업 팀은 다양한 종류의 LLM과 여러 모델을 비교, 테스트 데이터 평가, 성능 개선, 추론 엔드포인트에 배포할 수 있는 클라우드 플랫폼(Microsoft Foundry)을 탐색했습니다.
+스타트업 팀과 함께 다양한 종류의 LLM과 다양한 모델을 비교하고, 테스트 데이터로 평가하고, 성능을 개선하고, 추론 엔드포인트에 배포할 수 있는 클라우드 플랫폼(Microsoft Foundry)을 살펴보았습니다.
 
-하지만 언제 사전 학습된 모델을 사용하는 것보다 맞춤 학습하는 것이 좋을까요? 특정 워크로드에서 모델 성능을 향상할 수 있는 다른 접근법은 무엇이 있을까요?
+하지만 사전 학습된 모델을 사용하는 대신 모델을 미세 조정하는 것은 언제 고려해야 할까요? 특정 워크로드에서 모델 성능을 개선할 다른 방법이 있을까요?
 
-비즈니스가 LLM에서 원하는 결과를 얻기 위해 사용할 수 있는 여러 접근법이 있습니다. 각기 복잡성, 비용, 품질 면에서 다른 훈련 정도의 모델을 선택해 프로덕션에 배포할 수 있습니다. 다음은 몇 가지 다른 접근법입니다:
+기업은 LLM에서 필요한 결과를 얻기 위해 여러 가지 접근 방식을 사용할 수 있습니다. 프로덕션 환경에 LLM을 배포할 때 학습 수준이 서로 다른 다양한 유형의 모델을 선택할 수 있으며, 각 모델은 복잡성, 비용, 품질 수준이 다릅니다. 다음은 몇 가지 접근 방식입니다.
 
-- **맥락이 포함된 프롬프트 엔지니어링**. 프롬프트 시에 충분한 맥락을 제공하여 필요한 응답을 얻도록 하는 방법입니다.
+- **컨텍스트를 활용한 프롬프트 엔지니어링**. 필요한 응답을 얻을 수 있도록 프롬프트에 충분한 컨텍스트를 제공하는 방식입니다.
 
-- **검색 증강 생성(RAG)**. 데이터가 데이터베이스나 웹 엔드포인트 등에 존재할 수 있는데, 프롬프트 시에 그 데이터 또는 일부가 포함되도록 관련 데이터를 가져와 사용자 프롬프트의 일부로 만드는 방법입니다.
+- **검색 증강 생성(RAG)**. 예를 들어 데이터가 데이터베이스나 웹 엔드포인트에 있을 수 있습니다. 프롬프트를 작성할 때 해당 데이터 또는 일부 데이터가 포함되도록 관련 데이터를 가져와 사용자의 프롬프트에 포함할 수 있습니다.
 
-- **맞춤 학습된 모델**. 이 경우는 모델을 자체 데이터로 추가 학습시켜 모델이 필요에 더 정확하고 반응적이 되도록 하였으나 비용이 더 들 수 있습니다.
+- **미세 조정된 모델**. 이 경우 자체 데이터를 사용해 모델을 추가로 학습하므로 모델이 요구 사항에 더 정확하고 민감하게 반응하지만 비용이 많이 들 수 있습니다.
 
-![LLMs deployment](../../../translated_images/ko/Deploy.18b2d27412ec8c02.webp)
+![LLM 배포](../../../translated_images/ko/Deploy.18b2d27412ec8c02.webp?WT.mc_id=academic-105485-koreyst)
 
-이미지 출처: [Four Ways that Enterprises Deploy LLMs | Fiddler AI Blog](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
+이미지 출처: [기업의 LLM 배포를 위한 네 가지 방법 | Fiddler AI 블로그](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
 
-### 맥락이 포함된 프롬프트 엔지니어링
+### 컨텍스트를 활용한 프롬프트 엔지니어링
 
-사전 학습된 LLM은 간단한 프롬프트(예: 완성할 문장이나 질문)만으로도 일반화된 자연어 작업에서 매우 잘 작동합니다. 이를 흔히 “제로샷(zero-shot)” 학습이라고 합니다.
+사전 학습된 LLM은 일반적인 자연어 작업을 매우 잘 수행합니다. 문장을 완성하거나 질문하는 것과 같은 짧은 프롬프트만 입력해도 가능합니다. 이를 이른바 “제로샷” 학습이라고 합니다.
 
-그러나 사용자가 자세한 요청과 예시 — 즉, 맥락 —를 포함하여 쿼리를 구성할수록 응답은 더 정확하고 사용자의 기대에 가까워집니다. 프롬프트에 하나의 예시만 있다면 “원샷(one-shot)” 학습, 여러 예시가 있으면 “소수 샷(few-shot)” 학습이라 합니다. 맥락이 포함된 프롬프트 엔지니어링은 가장 비용 효율적으로 시작할 수 있는 방법입니다.
+그러나 사용자가 자세한 요청과 예시, 즉 컨텍스트를 통해 질문의 틀을 더 구체적으로 정할수록 답변은 더 정확해지고 사용자의 기대에 가까워집니다. 프롬프트에 예시가 하나만 포함된 경우 “원샷” 학습, 여러 개 포함된 경우 “퓨샷 학습”이라고 합니다.
+컨텍스트를 활용한 프롬프트 엔지니어링은 시작하기에 가장 비용 효율적인 접근 방식입니다.
 
+### 검색 증강 생성(RAG)
 
+LLM은 답변을 생성할 때 학습 중 사용된 데이터만 활용할 수 있다는 한계가 있습니다. 즉, 학습 과정 이후에 발생한 사실을 알지 못하며 회사 데이터와 같은 비공개 정보에 접근할 수도 없습니다.
+이는 프롬프트 길이 제한을 고려하면서 문서의 청크 형태로 외부 데이터를 프롬프트에 추가하는 기법인 RAG를 통해 해결할 수 있습니다. 이는 다양한 사전 정의 데이터 원본에서 유용한 청크를 검색해 프롬프트 컨텍스트에 추가하는 벡터 데이터베이스 도구(예: [Azure 벡터 검색](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst))를 통해 지원됩니다.
 
+이 기법은 기업에 LLM을 미세 조정할 충분한 데이터, 시간 또는 리소스가 없지만 특정 워크로드의 성능을 개선하고 환각, 오래되었거나 근거가 부족한 답변의 위험을 줄이고자 할 때 매우 유용합니다.
 
-이는 문서 조각 형태의 외부 데이터를 프롬프트에 추가하는 기술인 RAG로 극복할 수 있습니다. 프롬프트 길이 제한을 고려하여 Vector 데이터베이스 도구(예: [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst))가 다양한 사전 정의된 데이터 소스에서 유용한 조각을 검색해 프롬프트 맥락에 추가합니다.
+### 미세 조정된 모델
 
+미세 조정은 전이 학습을 활용해 모델을 다운스트림 작업에 ‘적응’시키거나 특정 문제를 해결하는 과정입니다. 퓨샷 학습 및 RAG와 달리, 업데이트된 가중치와 편향을 갖춘 새 모델을 생성합니다. 이를 위해서는 단일 입력(프롬프트)과 이에 연결된 출력(완성)으로 구성된 학습 예제 세트가 필요합니다.
+다음과 같은 경우 이 접근 방식을 선호할 수 있습니다.
 
+- **작업별 소형 모델 사용**. 기업이 대형 프런티어 모델에 반복해서 프롬프트를 입력하는 대신, 제한된 작업을 위한 소형 모델을 미세 조정하고자 하는 경우 더 비용 효율적이고 빠른 솔루션을 얻을 수 있습니다.
 
+- **지연 시간 고려**. 특정 사용 사례에서 지연 시간이 중요해 매우 긴 프롬프트를 사용할 수 없거나, 모델이 학습해야 할 예제 수가 프롬프트 길이 제한에 맞지 않는 경우입니다.
 
+- **안정적인 동작 조정**. 기업에 고품질 예제가 많고 모델이 작업 패턴, 출력 형식, 어조 또는 도메인별 스타일을 일관되게 따르도록 하고 싶은 경우입니다. 주요 문제가 자주 바뀌는 최신 사실이나 비공개 지식이라면 미세 조정에만 의존하지 말고 RAG를 사용하세요.
 
+### 학습된 모델
 
-이 방법은 다음과 같은 경우 선호됩니다:
+LLM을 처음부터 학습하는 것은 의심할 여지 없이 가장 어렵고 복잡한 접근 방식이며, 방대한 데이터와 숙련된 인력, 적절한 컴퓨팅 성능이 필요합니다. 기업에 도메인별 사용 사례와 대량의 도메인 중심 데이터가 있는 경우에만 이 옵션을 고려해야 합니다.
 
+## 지식 확인
 
+LLM의 완성 결과를 개선하기 위한 좋은 접근 방식은 무엇일까요?
 
-
-
-
-
-- **안정적인 동작 적응**. 비즈니스에는 많은 고품질 예제가 있고, 모델이 작업 패턴, 출력 형식, 톤 또는 도메인별 스타일을 일관되게 따라야 합니다. 주요 문제가 자주 변경되는 최신 사실이나 비공개 지식인 경우, 미세 조정만 의존하지 말고 RAG를 사용하세요.
-
-### 훈련된 모델
-
-LLM을 처음부터 훈련하는 것은 의심할 여지 없이 가장 어렵고 복잡한 접근 방식이며, 방대한 양의 데이터, 숙련된 인력, 적절한 컴퓨팅 파워가 필요합니다. 이 옵션은 비즈니스에 도메인별 사용 사례와 대량의 도메인 중심 데이터가 있을 때만 고려해야 합니다.
-
-## 지식 점검
-
-LLM 완성 결과를 개선하기 위한 좋은 접근법은 무엇일까요?
-
-1. 문맥을 활용한 프롬프트 엔지니어링
+1. 컨텍스트를 활용한 프롬프트 엔지니어링
 1. RAG
 1. 미세 조정된 모델
 
-답변: 세 가지 모두 도움이 될 수 있습니다. 빠른 개선을 위해 문맥을 활용한 프롬프트 엔지니어링부터 시작하고, 모델에 최신 사실이나 비공개 비즈니스 데이터가 필요할 때는 RAG를 사용하세요. 충분한 고품질 예제가 있고, 모델이 작업, 형식, 톤, 도메인 패턴을 일관되게 따라야 할 때는 미세 조정을 선택하세요.
+A: 세 가지 모두 도움이 될 수 있습니다. 빠르게 개선하려면 프롬프트 엔지니어링과 컨텍스트로 시작하고, 모델에 최신 사실이나 비공개 비즈니스 데이터가 필요한 경우 RAG를 사용하세요. 고품질 예제가 충분하고 모델이 작업, 형식, 어조 또는 도메인 패턴을 일관되게 따르도록 해야 한다면 미세 조정을 선택하세요.
 
 ## 🚀 도전 과제
 
-비즈니스에 [RAG 사용법](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst)에 대해 더 읽어보세요.
+비즈니스에 [RAG를 사용하는 방법](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst)에 대해 더 알아보세요.
 
-## 훌륭합니다, 학습을 계속하세요
+## 훌륭합니다. 계속 학습하세요
 
-이 강의를 완료한 후, 우리의 [Generative AI 학습 컬렉션](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst)을 확인하여 생성형 AI 지식을 계속 향상하세요!
+이 강의를 마친 후에는 [생성형 AI 학습 컬렉션](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst)을 확인해 생성형 AI 지식을 계속 쌓아 보세요!
 
-3강으로 이동하여 [책임감 있게 생성형 AI를 구축하는 방법](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)을 살펴봅니다!
+3강으로 이동해 [책임감 있게 생성형 AI를 구축하는 방법](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)을 살펴보세요!
 
 ---
 

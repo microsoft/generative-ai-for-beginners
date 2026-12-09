@@ -1,90 +1,90 @@
-# Generowanie Wzbogacone o Wyszukiwanie (RAG) i Bazy Danych Wektorowych
+# Generowanie wspomagane wyszukiwaniem (RAG) i bazy danych wektorowych
 
-[![Generowanie Wzbogacone o Wyszukiwanie (RAG) i Bazy Danych Wektorowych](../../../translated_images/pl/15-lesson-banner.ac49e59506175d4f.webp)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
+[![Generowanie wspomagane wyszukiwaniem (RAG) i bazy danych wektorowych](../../../translated_images/pl/15-lesson-banner.ac49e59506175d4f.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
 
-W lekcji o aplikacjach wyszukiwawczych krótko poznaliśmy, jak integrować własne dane z dużymi modelami językowymi (LLM). W tej lekcji zagłębimy się dalej w koncepcje osadzania danych w aplikacji LLM, mechanikę tego procesu oraz metody przechowywania danych, obejmujące zarówno osadzenia, jak i tekst.
+W lekcji poświęconej aplikacjom wyszukiwania krótko poznaliśmy sposób integrowania własnych danych z dużymi modelami językowymi (LLM). W tej lekcji dokładniej omówimy koncepcję ugruntowywania aplikacji LLM w danych, mechanikę tego procesu oraz metody przechowywania danych, w tym zarówno wektorów osadzeń, jak i tekstu.
 
-> **Wideo wkrótce**
+> **Wideo już wkrótce**
 
 ## Wprowadzenie
 
-W tej lekcji omówimy następujące zagadnienia:
+W tej lekcji omówimy:
 
-- Wprowadzenie do RAG, czym jest i dlaczego jest stosowany w AI (sztucznej inteligencji).
+- Wprowadzenie do RAG: czym jest i dlaczego jest stosowane w AI (sztucznej inteligencji).
 
-- Zrozumienie czym są bazy danych wektorowych i tworzenie jednej dla naszej aplikacji.
+- Zrozumienie, czym są wektorowe bazy danych, i utworzenie jednej na potrzeby naszej aplikacji.
 
-- Praktyczny przykład integracji RAG w aplikacji.
+- Praktyczny przykład integrowania RAG z aplikacją.
 
 ## Cele nauki
 
-Po ukończeniu tej lekcji będziesz potrafił/a:
+Po ukończeniu tej lekcji będziesz umieć:
 
-- Wyjaśnić znaczenie RAG w wyszukiwaniu i przetwarzaniu danych.
+- Wyjaśnić znaczenie RAG w pobieraniu i przetwarzaniu danych.
 
-- Skonfigurować aplikację RAG i osadzić swoje dane w LLM.
+- Skonfigurować aplikację RAG i ugruntować LLM w swoich danych
 
-- Skutecznie integrować RAG oraz bazy danych wektorowych w aplikacjach LLM.
+- Skutecznie integrować RAG i wektorowe bazy danych z aplikacjami LLM.
 
-## Nasz scenariusz: wzbogacanie naszych LLM o własne dane
+## Nasz scenariusz: wzbogacanie naszych LLM-ów o własne dane
 
-Na tę lekcję chcemy dodać własne notatki do startupu edukacyjnego, co pozwoli chatbotowi na uzyskanie większej ilości informacji na różne tematy. Korzystając z posiadanych notatek, uczący się będą mogli lepiej się uczyć i rozumieć różne tematy, co ułatwi przygotowania do egzaminów. Do stworzenia naszego scenariusza wykorzystamy:
+W tej lekcji chcemy dodać własne notatki do edukacyjnego startupu, aby chatbot mógł uzyskiwać więcej informacji na różne tematy. Dzięki posiadanym notatkom uczący się będą mogli lepiej się uczyć i rozumieć poszczególne zagadnienia, co ułatwi im powtórki przed egzaminami. Aby zrealizować nasz scenariusz, użyjemy:
 
-- `Azure OpenAI:` LLM, którego użyjemy do stworzenia chatbota
+- `Azure OpenAI:` — LLM-a, którego użyjemy do utworzenia chatbota
 
-- `Lekcja AI dla początkujących o Sieciach Neuronowych:` dane, na których opieramy nasz LLM
+- `AI for beginners' lesson on Neural Networks`: będą to dane, na których ugruntujemy naszego LLM-a
 
-- `Azure AI Search` i `Azure Cosmos DB:` baza danych wektorowych do przechowywania naszych danych i tworzenia indeksów wyszukiwania
+- `Azure AI Search` i `Azure Cosmos DB:` — wektorowej bazy danych do przechowywania naszych danych i tworzenia indeksu wyszukiwania
 
-Użytkownicy będą mogli tworzyć quizy na podstawie notatek, fiszki do powtórek oraz streszczenia w formie zwięzłych przeglądów. Aby zacząć, zobaczmy czym jest RAG i jak działa:
+Użytkownicy będą mogli tworzyć z notatek quizy ćwiczeniowe i fiszki do powtórek, a także streszczać te notatki w zwięzłe przeglądy. Na początek przyjrzyjmy się, czym jest RAG i jak działa:
 
-## Generowanie Wzbogacone o Wyszukiwanie (RAG)
+## Generowanie wspomagane wyszukiwaniem (RAG)
 
-Chatbot zasilany LLM przetwarza dane wejściowe użytkownika, aby generować odpowiedzi. Jest zaprojektowany tak, aby być interaktywny i angażować się w rozmowy na różne tematy. Jednak jego odpowiedzi są ograniczone do kontekstu podanego i bazowych danych treningowych. Na przykład, GPT-4 ma datę odcięcia wiedzy na wrzesień 2021, co oznacza, że nie zna wydarzeń, które nastąpiły po tym czasie. Dodatkowo, dane użyte do trenowania LLM nie zawierają informacji poufnych, takich jak notatki osobiste czy instrukcje obsługi firmy.
+Chatbot oparty na LLM przetwarza polecenia użytkownika, aby generować odpowiedzi. Został zaprojektowany tak, aby umożliwiać interakcję i prowadzić rozmowy z użytkownikami na wiele różnych tematów. Jego odpowiedzi są jednak ograniczone przez dostarczony kontekst i bazowe dane treningowe. Na przykład graniczną datą wiedzy GPT-4 jest wrzesień 2021 r., co oznacza, że model nie zna wydarzeń, które miały miejsce później. Ponadto dane używane do trenowania LLM-ów nie obejmują informacji poufnych, takich jak osobiste notatki czy podręcznik produktu firmy.
 
-### Jak działają RAG (Generowanie Wzbogacone o Wyszukiwanie)
+### Jak działają systemy RAG (generowanie wspomagane wyszukiwaniem)
 
-![rysunek pokazujący jak działają RAG](../../../translated_images/pl/how-rag-works.f5d0ff63942bd3a6.webp)
+![Rysunek przedstawiający działanie systemów RAG](../../../translated_images/pl/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
 
-Załóżmy, że chcesz wdrożyć chatbota tworzącego quizy na podstawie twoich notatek, potrzebujesz więc połączenia z bazą wiedzy. Tutaj z pomocą przychodzi RAG. RAG działa następująco:
+Załóżmy, że chcesz wdrożyć chatbota, który tworzy quizy na podstawie twoich notatek. Będzie on potrzebował połączenia z bazą wiedzy. Właśnie tutaj z pomocą przychodzi RAG. Systemy RAG działają w następujący sposób:
 
-- **Baza wiedzy:** Przed wyszukiwaniem dokumenty muszą zostać załadowane i przetworzone, zwykle poprzez podział dużych dokumentów na mniejsze fragmenty, przekształcenie ich na osadzenia tekstowe i zapisanie w bazie danych.
+- **Baza wiedzy:** przed pobieraniem dokumenty te należy wczytać i wstępnie przetworzyć, zwykle dzieląc duże dokumenty na mniejsze fragmenty, przekształcając je w osadzenia tekstowe i zapisując w bazie danych.
 
 - **Zapytanie użytkownika:** użytkownik zadaje pytanie
 
-- **Wyszukiwanie:** Gdy użytkownik pyta, model osadzający wyszukuje odpowiednie informacje w bazie wiedzy, aby dostarczyć więcej kontekstu, który zostanie dodany do prompta.
+- **Pobieranie:** gdy użytkownik zadaje pytanie, model osadzeń pobiera z naszej bazy wiedzy istotne informacje, aby dostarczyć dodatkowy kontekst, który zostanie uwzględniony w poleceniu.
 
-- **Generowanie wzbogacone:** LLM ulepsza swoją odpowiedź na podstawie pobranych danych. Pozwala to na generowanie odpowiedzi nie tylko w oparciu o dane wstępnie wytrenowane, ale także o relewantne informacje z dodanego kontekstu. Pobranie danych służy do wzbogacenia odpowiedzi LLM. LLM zwraca następnie odpowiedź na pytanie użytkownika.
+- **Generowanie wspomagane:** LLM ulepsza swoją odpowiedź na podstawie pobranych danych. Dzięki temu wygenerowana odpowiedź może bazować nie tylko na danych treningowych, ale też na istotnych informacjach z dodanego kontekstu. Pobrane dane służą do wzbogacenia odpowiedzi LLM-a. Następnie LLM zwraca odpowiedź na pytanie użytkownika.
 
-![rysunek pokazujący architekturę RAG](../../../translated_images/pl/encoder-decode.f2658c25d0eadee2.webp)
+![Diagram przedstawiający architekturę RAG](../../../translated_images/pl/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-Architektura RAG opiera się na transformatorach składających się z dwóch części: enkodera i dekodera. Na przykład, gdy użytkownik zadaje pytanie, tekst wejściowy jest "enkodowany" na wektory zawierające znaczenie słów, które następnie są "dekodowane" na nasz indeks dokumentów i generują nowy tekst na podstawie zapytania użytkownika. LLM używa modelu enkoder-dekoder do generowania wyjścia.
+RAG łączy moduł wyszukiwania z modułem generującym: zapytanie jest przekształcane w wektor, porównywane z indeksem dokumentów w celu znalezienia odpowiednich fragmentów tekstu, a te fragmenty są przekazywane jako kontekst do LLM-a, który generuje odpowiedź. Moduł wyszukiwania i moduł generujący mogą korzystać z różnych modeli; RAG nie wymaga transformera typu enkoder-dekoder.
 
-Dwa podejścia przy implementacji RAG według proponowanego artykułu: [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) to:
+W proponowanym artykule [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) przedstawiono dwa podejścia do implementacji RAG:
 
-- **_RAG-Sequence_** używający pobranych dokumentów do przewidywania najlepszej odpowiedzi na zapytanie użytkownika
+- **_RAG-Sequence_** — wykorzystanie pobranych dokumentów do przewidzenia najlepszej możliwej odpowiedzi na zapytanie użytkownika
 
-- **RAG-Token** używający dokumentów do generowania kolejnego tokenu, a następnie pobierający je ponownie, aby odpowiedzieć na zapytanie użytkownika
+- **RAG-Token** — wykorzystanie dokumentów do wygenerowania następnego tokenu, a następnie ich pobranie w celu udzielenia odpowiedzi na zapytanie użytkownika
 
-### Dlaczego warto używać RAG?
+### Dlaczego warto używać systemów RAG? 
 
-- **Bogactwo informacji:** zapewnia, że tekstowe odpowiedzi są aktualne i na czasie. Poprawia wydajność w zadaniach specyficznych dla danej dziedziny poprzez dostęp do wewnętrznej bazy wiedzy.
+- **Bogactwo informacji:** zapewnia aktualność odpowiedzi tekstowych. Zwiększa w ten sposób skuteczność w zadaniach specyficznych dla danej dziedziny dzięki dostępowi do wewnętrznej bazy wiedzy.
 
-- Zmniejsza zmyślanie, korzystając z **weryfikowalnych danych** w bazie wiedzy, by zapewnić kontekst do zapytań użytkowników.
+- Ogranicza zmyślanie odpowiedzi dzięki wykorzystaniu **weryfikowalnych danych** z bazy wiedzy, które dostarczają kontekstu dla zapytań użytkowników.
 
-- Jest **opłacalne**, ponieważ jest bardziej ekonomiczne w porównaniu do dostrajania LLM.
+- Jest **opłacalny**, ponieważ kosztuje mniej niż dostrajanie LLM-a
 
 ## Tworzenie bazy wiedzy
 
-Nasza aplikacja opiera się na naszych danych osobistych, tj. lekcji o Sieciach Neuronowych z kursu AI dla początkujących.
+Nasza aplikacja opiera się na naszych prywatnych danych, czyli lekcji o sieciach neuronowych z programu nauczania AI for Beginners.
 
-### Bazy danych wektorowych
+### Wektorowe bazy danych
 
-Baza danych wektorowa, w odróżnieniu od tradycyjnych baz, to specjalistyczna baza zaprojektowana do przechowywania, zarządzania i wyszukiwania osadzonych wektorów. Przechowuje numeryczne reprezentacje dokumentów. Rozbicie danych na numeryczne osadzenia ułatwia naszemu systemowi AI zrozumienie i przetworzenie danych.
+W przeciwieństwie do tradycyjnych baz danych, wektorowa baza danych to specjalistyczna baza danych przeznaczona do przechowywania, zarządzania i wyszukiwania osadzonych wektorów. Przechowuje ona numeryczne reprezentacje dokumentów. Przekształcenie danych w osadzenia numeryczne ułatwia naszemu systemowi AI ich rozumienie i przetwarzanie.
 
-Przechowujemy osadzenia w bazach danych wektorowych, ponieważ LLM mają limit liczby tokenów akceptowanych na wejściu. Nie można przekazać całych osadzeń do LLM, dlatego musimy podzielić je na fragmenty, a gdy użytkownik zada pytanie, zwrócone zostaną osadzenia najbardziej dopasowane wraz z promptem. Podział na fragmenty także obniża koszty związane z liczbą tokenów przesyłanych przez LLM.
+Ponieważ LLM-y mają limit liczby tokenów wejściowych, przed utworzeniem osadzeń dzielimy dokumenty na fragmenty. Gdy użytkownik zadaje pytanie, osadzenia najbardziej podobne do zapytania wskazują odpowiednie fragmenty tekstu, które są zwracane wraz z poleceniem. Dzielenie na fragmenty ogranicza także liczbę tokenów przekazywanych do LLM-a, a tym samym może obniżyć koszty.
 
-Do popularnych baz danych wektorowych należą Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant i DeepLake. Możesz utworzyć model Azure Cosmos DB używając Azure CLI poniższym poleceniem:
+Do popularnych wektorowych baz danych należą Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant i DeepLake. Model Azure Cosmos DB można utworzyć za pomocą interfejsu wiersza poleceń Azure CLI, używając następującego polecenia:
 
 ```bash
 az login
@@ -95,7 +95,7 @@ az cosmosdb list-keys -n <cosmos-db-name> -g <resource-group-name>
 
 ### Od tekstu do osadzeń
 
-Przed zapisaniem danych musimy przekształcić je w osadzenia wektorowe. Jeśli pracujesz z dużymi dokumentami lub długimi tekstami, możesz je podzielić na fragmenty według przewidywanych zapytań. Dzielenie może odbywać się na poziomie zdań lub akapitów. Ponieważ fragmenty czerpią znaczenie ze słów w ich otoczeniu, możesz dodać dodatkowy kontekst do fragmentu, np. tytuł dokumentu lub tekst przed lub po fragmencie. Fragmentowanie danych może wyglądać następująco:
+Przed zapisaniem danych w bazie musimy przekształcić je w osadzenia wektorowe. Jeśli pracujesz z dużymi dokumentami lub długimi tekstami, możesz podzielić je na fragmenty na podstawie przewidywanych zapytań. Dzielenie na fragmenty można przeprowadzić na poziomie zdań lub akapitów. Ponieważ znaczenie fragmentu zależy od otaczających go słów, możesz dodać do niego dodatkowy kontekst, na przykład tytuł dokumentu albo tekst znajdujący się przed fragmentem lub po nim. Dane można podzielić na fragmenty w następujący sposób:
 
 ```python
 def split_text(text, max_length, min_length):
@@ -109,107 +109,113 @@ def split_text(text, max_length, min_length):
             chunks.append(' '.join(current_chunk))
             current_chunk = []
 
-    # Jeśli ostatni fragment nie osiągnął minimalnej długości, dodaj go mimo to
+    # If the last chunk didn't reach the minimum length, add it anyway
     if current_chunk:
         chunks.append(' '.join(current_chunk))
 
     return chunks
 ```
 
-Po podzieleniu możemy osadzić tekst używając różnych modeli osadzania. Są to między innymi: word2vec, ada-002 od OpenAI, Azure Computer Vision i wiele innych. Wybór modelu zależy od języków, którymi pracujesz, rodzaju kodowanej treści (tekst/obraz/dźwięk), rozmiaru wejścia, które potrafi zakodować oraz długości wyjścia osadzenia.
+Po podzieleniu tekstu na fragmenty możemy utworzyć jego osadzenia za pomocą różnych modeli. Możesz użyć między innymi modeli word2vec, ada-002 firmy OpenAI, Azure Computer Vision i wielu innych. Wybór modelu zależy od używanych języków, rodzaju kodowanych treści (tekst/obrazy/audio), wielkości danych wejściowych, które może zakodować, oraz długości wektora osadzenia.
 
-Przykład osadzonego tekstu przy użyciu modelu `text-embedding-ada-002` od OpenAI:
-![osadzenie słowa cat](../../../translated_images/pl/cat.74cbd7946bc9ca38.webp)
+Przykład osadzonego tekstu utworzonego za pomocą modelu `text-embedding-ada-002` firmy OpenAI:
+![osadzenie słowa „kot”](../../../translated_images/pl/cat.74cbd7946bc9ca38.webp?WT.mc_id=academic-105485-koreyst)
 
-## Wyszukiwanie i przeszukiwanie wektorowe
+## Pobieranie i wyszukiwanie wektorowe
 
-Gdy użytkownik zada pytanie, system zamienia je na wektor za pomocą enkodera zapytań, a następnie przeszukuje indeks dokumentów, aby znaleźć wektory w dokumentach odpowiadające zapytaniu. Następnie konwertuje zarówno wektor wejściowy, jak i wektory dokumentów na tekst i przekazuje je do LLM.
+Gdy użytkownik zadaje pytanie, moduł wyszukiwania przekształca je w wektor za pomocą kodera zapytań, a następnie przeszukuje nasz indeks dokumentów w poszukiwaniu odpowiednich wektorów powiązanych z danymi wejściowymi. Po zakończeniu przekształca zarówno wektor wejściowy, jak i wektory dokumentów na tekst, a następnie przekazuje je do LLM-a.
 
-### Wyszukiwanie
+### Pobieranie
 
-Wyszukiwanie ma miejsce, gdy system próbuje szybko znaleźć dokumenty z indeksu spełniające kryteria wyszukiwania. Celem wyszukiwania jest znalezienie dokumentów, które posłużą do dostarczenia kontekstu i osadzenia LLM na twoich danych.
+Pobieranie odbywa się wtedy, gdy system próbuje szybko znaleźć w indeksie dokumenty spełniające kryteria wyszukiwania. Celem modułu wyszukiwania jest pobranie dokumentów, które posłużą do dostarczenia kontekstu i ugruntowania LLM-a w twoich danych.
 
-Istnieje kilka sposobów wyszukiwania w bazie danych, takich jak:
+Istnieje kilka sposobów wyszukiwania w naszej bazie danych, takich jak:
 
-- **Wyszukiwanie po słowach kluczowych** - używane do wyszukiwania tekstu
+- **Wyszukiwanie według słów kluczowych** — używane do wyszukiwania tekstu
 
-- **Wyszukiwanie wektorowe** - przekształca dokumenty z tekstu na reprezentacje wektorowe za pomocą modeli osadzania, umożliwiając **wyszukiwanie semantyczne** oparte na znaczeniu słów. Wyszukiwanie odbywa się poprzez zapytanie o dokumenty, których reprezentacje wektorowe są najbliższe zapytaniu użytkownika.
+- **Wyszukiwanie wektorowe** — przekształca dokumenty tekstowe w reprezentacje wektorowe za pomocą modeli osadzeń, umożliwiając **wyszukiwanie semantyczne** oparte na znaczeniu słów. Wyszukiwanie polega na pobieraniu dokumentów, których reprezentacje wektorowe są najbliższe pytaniu użytkownika.
 
-- **Hybrydowe** - połączenie wyszukiwania po słowach i wektorowego.
+- **Hybrydowe** — połączenie wyszukiwania według słów kluczowych i wyszukiwania wektorowego.
 
-Problem pojawia się, gdy w bazie nie ma podobnej odpowiedzi do zapytania; system wtedy zwraca najlepsze dostępne informacje. Można jednak stosować takie metody jak ustalanie maksymalnej odległości dla trafności lub używać wyszukiwania hybrydowego, łączącego obie metody. W tej lekcji użyjemy wyszukiwania hybrydowego, łączącego wyszukiwanie wektorowe i po słowach kluczowych. Dane będziemy przechowywać w dataframe z kolumnami zawierającymi fragmenty oraz osadzenia.
+Wyzwanie związane z pobieraniem pojawia się wtedy, gdy w bazie danych nie ma odpowiedzi podobnej do zapytania. System zwróci wówczas najlepsze znalezione informacje, ale można zastosować takie rozwiązania jak ustawienie maksymalnej odległości dla trafnych wyników albo użycie wyszukiwania hybrydowego łączącego wyszukiwanie według słów kluczowych i wektorowe. W tej lekcji użyjemy wyszukiwania hybrydowego, czyli połączenia wyszukiwania wektorowego i według słów kluczowych. Zapiszemy dane w ramce danych z kolumnami zawierającymi fragmenty oraz osadzenia.
 
-### Podobieństwo wektorów
+### Podobieństwo wektorowe
 
-Wyszukiwarka przeszukuje bazę wiedzy pod kątem osadzeń, które są blisko siebie, czyli najbliższego sąsiada, ponieważ teksty są podobne. W scenariuszu najpierw zapytanie użytkownika jest osadzone i dopasowywane do podobnych osadzeń. Popularną miarą podobieństwa wektorów jest podobieństwo cosinusowe oparte na kącie między dwoma wektorami.
+Moduł wyszukiwania przeszuka bazę wiedzy w poszukiwaniu osadzeń położonych blisko siebie — najbliższych sąsiadów — ponieważ odpowiadają one podobnym tekstom. W tym scenariuszu po przesłaniu zapytania przez użytkownika jest ono najpierw osadzane, a następnie porównywane z podobnymi osadzeniami. Najczęściej stosowaną miarą porównywania podobieństwa wektorów jest podobieństwo cosinusowe, oparte na kącie między dwoma wektorami.
 
-Możemy także mierzyć podobieństwo alternatywnie, np. za pomocą odległości euklidesowej będącej najkrótszą linią między końcami wektorów oraz iloczynu skalarnego mierzącego sumę iloczynów odpowiadających elementów wektorów.
+Inne miary podobieństwa to odległość euklidesowa, czyli odległość w linii prostej między końcami wektorów, oraz iloczyn skalarny, który mierzy sumę iloczynów odpowiadających sobie elementów dwóch wektorów.
 
 ### Indeks wyszukiwania
 
-Przed wykonaniem wyszukiwania musimy zbudować indeks wyszukiwania dla bazy wiedzy. Indeks przechowuje osadzenia i pozwala szybko odnaleźć najbardziej podobne fragmenty, nawet w dużej bazie danych. Możemy stworzyć indeks lokalnie za pomocą:
+Przed rozpoczęciem wyszukiwania musimy utworzyć indeks wyszukiwania dla naszej bazy wiedzy. Indeks przechowuje osadzenia i umożliwia szybkie pobieranie najbardziej podobnych fragmentów nawet z dużej bazy danych. Możemy utworzyć indeks lokalnie za pomocą:
 
 ```python
 from sklearn.neighbors import NearestNeighbors
 
 embeddings = flattened_df['embeddings'].to_list()
 
-# Utwórz indeks wyszukiwania
+# Create the search index
 nbrs = NearestNeighbors(n_neighbors=5, algorithm='ball_tree').fit(embeddings)
 
-# Aby przeszukać indeks, możesz użyć metody kneighbors
+# To query the index, you can use the kneighbors method
 distances, indices = nbrs.kneighbors(embeddings)
 ```
 
-### Ponowne sortowanie wyników (re-ranking)
+### Zmiana kolejności wyników
 
-Po wykonaniu zapytania do bazy możemy chcieć posortować wyniki od najbardziej relewantnych. LLM do ponownego sortowania wykorzystuje uczenie maszynowe, by poprawić trafność wyników poprzez ich uporządkowanie od najbardziej odpowiednich. Korzystając z Azure AI Search, ponowne sortowanie odbywa się automatycznie przez semantyczny reranker. Przykład działania ponownego sortowania z najbliższymi sąsiadami:
+Po wyszukaniu w bazie danych może być konieczne posortowanie wyników od najbardziej trafnych. LLM do ponownego rankingu wykorzystuje uczenie maszynowe, aby zwiększyć trafność wyników wyszukiwania, porządkując je od najbardziej trafnych. W Azure AI Search zmiana kolejności odbywa się automatycznie za pomocą semantycznego modelu do ponownego rankingu. Przykład działania ponownego rankingu z użyciem najbliższych sąsiadów:
 
 ```python
-# Znajdź najbardziej podobne dokumenty
+# Find the most similar documents
 distances, indices = nbrs.kneighbors([query_vector])
 
-index = []
-# Wydrukuj najbardziej podobne dokumenty
-for i in range(3):
-    index = indices[0][i]
-    for index in indices[0]:
-        print(flattened_df['chunks'].iloc[index])
-        print(flattened_df['path'].iloc[index])
-        print(flattened_df['distances'].iloc[index])
-    else:
-        print(f"Index {index} not found in DataFrame")
+# Print the three most similar documents with their distance to the question
+for distance, index in zip(distances[0][:3], indices[0][:3]):
+    print(flattened_df['chunks'].iloc[index])
+    print(flattened_df['path'].iloc[index])
+    print(distance)
 ```
 
-## Podsumowanie
+### Ćwiczenie dodatkowe: odrzucanie pytań bez wspierających je fragmentów
 
-Ostatnim krokiem jest dodanie naszego LLM do całego procesu, aby uzyskać odpowiedzi oparte na naszych danych. Możemy to zaimplementować w następujący sposób:
+Powyższy indeks domyślnie używa odległości euklidesowej: **mniejsze odległości są lepsze**. `kneighbors` nadal zwraca najbliższe fragmenty, nawet jeśli żaden z nich nie odpowiada na pytanie. Spróbuj ustawić maksymalną odległość przed użyciem tych fragmentów:
+
+1. Przygotuj oznaczony zestaw kalibracyjny zawierający kilka pytań, na które można odpowiedzieć na podstawie danych z lekcji, takich jak „Jaki rodzaj klasyfikacji wykonuje perceptron?” i „Jakie struktury sieci neuronowych omówiono?”, oraz kilka pytań, na które celowo nie ma odpowiedzi, takich jak „Jaka jest stolica Japonii?” i „Jak upiec chleb na zakwasie?”. Sprawdź fragmenty źródłowe, aby potwierdzić etykiety.
+2. Utwórz osadzenie każdego pytania za pomocą `create_embeddings`, odpytaj `nbrs.kneighbors([query_vector])` i zapisz najbliższą odległość (`distances[0][0]`) wraz z etykietą. Porównaj odległości i wybierz maksymalną wartość na podstawie tych oznaczonych przykładów. Wyniki mogą się nakładać, więc weź pod uwagę zarówno pytania, na które można odpowiedzieć, ale są odrzucane, jak i pytania, na które nie można odpowiedzieć, ale są akceptowane.
+3. Przetestuj wybraną maksymalną wartość na osobnych pytaniach, na które można i nie można odpowiedzieć, nieuwzględnionych w kalibracji. Sprawdź pobrane fragmenty i porównaj decyzje z etykietami. Jeśli wyniki są słabe, ponownie przejrzyj zestaw kalibracyjny i oceń wyniki na nowych pytaniach odłożonych do testów.
+4. Rozszerzając poniższy chatbot, przyporządkuj każdą zwróconą odległość do jej indeksu i uwzględnij tylko fragmenty, których odległość jest **mniejsza lub równa** wybranej wartości maksymalnej. Jeśli żaden fragment nie spełnia tego warunku, przed wywołaniem modelu zwróć komunikat, taki jak „W dostarczonych dokumentach nie ma wystarczających dowodów, aby odpowiedzieć na to pytanie.” W przeciwnym razie użyj jako kontekstu wyłącznie fragmentów spełniających warunek.
+
+Odległość jest heurystyką, a nie dowodem na to, że fragment odpowiada na pytanie. Ponownie skalibruj maksymalną wartość, jeśli zmienią się korpus lub osadzenia; nie używaj ponownie progu wyznaczonego dla innej miary odległości lub podobieństwa.
+
+## Połączenie wszystkich elementów
+
+Ostatnim krokiem jest dodanie naszego LLM-a, aby uzyskiwać odpowiedzi ugruntowane w naszych danych. Możemy zaimplementować to w następujący sposób:
 
 ```python
 user_input = "what is a perceptron?"
 
 def chatbot(user_input):
-    # Konwertuj pytanie na wektor zapytania
+    # Convert the question to a query vector
     query_vector = create_embeddings(user_input)
 
-    # Znajdź najbardziej podobne dokumenty
+    # Find the most similar documents
     distances, indices = nbrs.kneighbors([query_vector])
 
-    # dodaj dokumenty do zapytania, aby dostarczyć kontekst
+    # add documents to query  to provide context
     history = []
     for index in indices[0]:
         history.append(flattened_df['chunks'].iloc[index])
 
-    # połącz historię i dane wejściowe użytkownika
+    # combine the history and the user input
     history.append(user_input)
 
-    # utwórz obiekt wiadomości
+    # create a message object
     messages=[
         {"role": "system", "content": "You are an AI assistant that helps with AI questions."},
         {"role": "user", "content": "\n\n".join(history) }
     ]
 
-    # użyj API Odpowiedzi, aby wygenerować odpowiedź
+    # use the Responses API to generate a response
     response = client.responses.create(
         model="gpt-5-mini",
         max_output_tokens=800,
@@ -226,43 +232,43 @@ chatbot(user_input)
 
 ### Metryki oceny
 
-- Jakość dostarczanych odpowiedzi, zapewniając, że brzmią naturalnie, płynnie i ludzko
+- Jakość odpowiedzi — upewnienie się, że brzmią naturalnie, płynnie i po ludzku
 
-- Osadzenie danych: ocena, czy odpowiedź pochodzi z dostarczonych dokumentów
+- Ugruntowanie w danych — ocena, czy odpowiedź pochodzi z dostarczonych dokumentów
 
-- Trafność: ocena, czy odpowiedź pasuje i jest związana z zadanym pytaniem
+- Trafność — ocena, czy odpowiedź pasuje do zadanego pytania i jest z nim powiązana
 
-- Płynność – czy odpowiedź jest poprawna gramatycznie
+- Płynność — ocena, czy odpowiedź jest poprawna gramatycznie
 
-## Przypadki użycia RAG (Generowanie Wzbogacone o Wyszukiwanie) i baz danych wektorowych
+## Zastosowania RAG (generowania wspomaganego wyszukiwaniem) i wektorowych baz danych
 
-Istnieje wiele różnych zastosowań, gdzie wywołania funkcji mogą poprawić twoją aplikację, m.in.:
+Istnieje wiele zastosowań, w których RAG może ulepszyć twoją aplikację, takich jak:
 
-- Pytania i odpowiedzi: osadzenie danych firmy w czacie, z którego mogą korzystać pracownicy, zadając pytania.
+- Pytania i odpowiedzi: ugruntowanie czatu w danych firmy, z którego pracownicy mogą korzystać, aby zadawać pytania.
 
-- Systemy rekomendacji: tworzenie systemu dopasowującego najbardziej podobne wartości, np. filmy, restauracje i wiele innych.
+- Systemy rekomendacji: tworzenie systemu dopasowującego najbardziej podobne pozycje, np. filmy, restauracje i wiele innych.
 
-- Usługi chatbotów: przechowywanie historii rozmów i personalizacja konwersacji na podstawie danych użytkownika.
+- Usługi chatbotów: przechowywanie historii czatu i personalizowanie rozmowy na podstawie danych użytkownika.
 
-- Wyszukiwanie obrazów oparte na osadzeniach wektorowych, przydatne podczas rozpoznawania obrazów i wykrywania anomalii.
+- Wyszukiwanie obrazów na podstawie osadzeń wektorowych, przydatne w rozpoznawaniu obrazów i wykrywaniu anomalii.
 
 ## Podsumowanie
 
-Omówiliśmy podstawowe zagadnienia RAG, od dodania naszych danych do aplikacji, przez zapytanie użytkownika aż po wynik. Aby uprościć tworzenie RAG, możesz użyć frameworków takich jak Semantic Kernel, Langchain lub Autogen.
+W tej lekcji omówiliśmy podstawy RAG — od dodawania danych do aplikacji, przez przetwarzanie zapytania, po generowanie odpowiedzi. Struktury takie jak Semantic Kernel i LangChain mogą pomóc w organizowaniu potoków pobierania. Jeśli twoja aplikacja potrzebuje agenta, który decyduje, kiedy pobrać informacje lub wywołać inne narzędzia, przejdź do [Lekcji 17: Tworzenie agentów AI](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), w której użyjemy Microsoft Agent Framework i Microsoft Foundry.
 
-## Zadanie domowe
+## Zadanie
 
-Aby kontynuować naukę Generowania Wzbogaconego o Wyszukiwanie (RAG), możesz zbudować:
+Aby kontynuować naukę o generowaniu wspomaganym wyszukiwaniem (RAG), możesz:
 
-- Front-end aplikacji przy użyciu wybranego frameworka
+- Utworzyć interfejs front-end aplikacji za pomocą wybranej struktury
 
-- Wykorzystać framework, taki jak LangChain lub Semantic Kernel, i odtworzyć swoją aplikację.
+- Skorzystać ze struktury LangChain lub Semantic Kernel i odtworzyć aplikację.
 
-Gratulacje za ukończenie lekcji 👏.
+Gratulacje z okazji ukończenia lekcji 👏.
 
-## Nauka się tutaj nie kończy, kontynuuj podróż
+## Nauka na tym się nie kończy — kontynuuj swoją podróż
 
-Po ukończeniu lekcji zapoznaj się z naszą [kolekcją nauki Generatywnej AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), aby dalej rozwijać swoją wiedzę z zakresu Generatywnej AI!
+Po ukończeniu tej lekcji zajrzyj do naszej [kolekcji materiałów do nauki generatywnej AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), aby dalej rozwijać swoją wiedzę o generatywnej AI!
 
 ---
 

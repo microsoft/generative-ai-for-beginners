@@ -1,57 +1,57 @@
-# 與函數調用整合
+# 整合函數呼叫
 
-[![與函數調用整合](../../../translated_images/zh-HK/11-lesson-banner.d78860d3e1f041e2.webp)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
+[![整合函數呼叫](../../../translated_images/zh-HK/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-你已經在之前的課程中學到不少內容。然而，我們仍可進一步改進。一些我們可以處理的問題是如何獲得更一致的回應格式，以便在後續環節更輕鬆地處理回應。同時，我們亦可能希望加入來自其他來源的資料，以進一步豐富我們的應用程式。
+在之前的課堂中，你已經學到不少內容。不過，我們還可以做得更好。我們可以處理一些問題，例如如何讓回應格式更一致，方便在下游處理回應。此外，我們可能想加入來自其他來源的資料，進一步豐富應用程式。
 
-上述問題即是本章將要解決的。
+本章旨在處理上述問題。
 
-## 介紹
+## 簡介
 
-本課程將涵蓋：
+本課將涵蓋：
 
-- 解釋什麼是函數調用及其使用場景。
-- 使用 Azure OpenAI 建立函數調用。
-- 如何將函數調用整合到應用程式中。
+- 說明甚麼是函數呼叫及其使用情境。
+- 使用 Azure OpenAI 建立函數呼叫。
+- 如何將函數呼叫整合至應用程式。
 
 ## 學習目標
 
-在本課程結束時，你將能夠：
+完成本課後，你將能夠：
 
-- 解釋使用函數調用的目的。
-- 使用 Azure OpenAI 服務設定函數調用。
-- 設計有效的函數調用以符合你的應用案例。
+- 說明使用函數呼叫的目的。
+- 使用 Azure OpenAI Service 設定函數呼叫。
+- 為應用程式的使用情境設計有效的函數呼叫。
 
-## 情境：用函數改進聊天機械人
+## 情境：透過函數改進聊天機械人
 
-本課程中，我們希望為我們的教育新創公司建立一項功能，讓使用者能透過聊天機械人尋找技術課程。我們會根據使用者的技能水平、當前角色及感興趣的技術來推薦合適的課程。
+在本課中，我們想為教育初創企業建立一項功能，讓使用者透過聊天機械人尋找技術課程。我們會推薦符合他們技能水平、目前職位及感興趣技術的課程。
 
-為了完成這個情境，我們會結合以下工具：
+要完成這個情境，我們會結合使用：
 
-- 使用 `Azure OpenAI` 為使用者建立聊天體驗。
-- 使用 `Microsoft Learn Catalog API` 幫助使用者根據需求尋找課程。
-- 使用 `函數調用` 將使用者的查詢發送至函數以進行 API 請求。
+- `Azure OpenAI` 以建立使用者的聊天體驗。
+- `Microsoft Learn Catalog API` 以根據使用者的要求協助他們尋找課程。
+- `Function Calling` 以接收使用者的查詢並傳送至函數，發出 API 要求。
 
-讓我們先來看看為什麼想要使用函數調用：
+首先，讓我們看看為甚麼要使用函數呼叫：
 
-## 為什麼使用函數調用
+## 為甚麼要使用函數呼叫
 
-在函數調用之前，LLM 的回答是非結構化且不一致的。開發者需要撰寫複雜的驗證代碼來確保能處理每種回應變體。使用者無法得到像「斯德哥爾摩目前天氣如何？」這樣的答案，因為模型的資料是受限於訓練時間的。
+在函數呼叫出現之前，LLM 的回應並沒有結構，而且不一致。開發人員需要編寫複雜的驗證程式碼，確保能處理每種不同的回應。使用者無法取得例如「斯德哥爾摩目前的天氣如何？」這類答案，因為模型受限於其訓練資料的時間範圍。
 
-函數調用是 Azure OpenAI 服務的一個功能，用來克服以下限制：
+Azure OpenAI Service 的函數呼叫功能可克服以下限制：
 
-- <strong>一致的回應格式</strong>。如果我們能更好地控制回應格式，就能更容易將回應整合到下游系統中。
-- <strong>外部資料</strong>。能在聊天情景中使用應用程式其他來源的資料。
+- <strong>一致的回應格式</strong>. 如果我們能更好地控制回應格式，就能更輕易地將回應整合至下游的其他系統。
+- <strong>外部資料</strong>. 能夠在聊天情境中使用應用程式其他來源的資料。
 
 ## 透過情境說明問題
 
-> 建議你使用[包含的筆記本](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst)來運行下列情境。你也可以只讀解釋，我們會嘗試展示一個函數能幫助解決的問題。
+> 我們建議你使用 [隨附的筆記本](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) 來執行以下情境。你也可以只閱讀內容，因為我們正嘗試說明函數可以如何協助解決問題。
 
-讓我們來看一個說明回應格式問題的範例：
+讓我們看看這個說明回應格式問題的例子：
 
-假設我們想建立一個學生資料庫，以便向學生推薦合適的課程。下方有兩個學生的描述，它們所含的資料非常相似。
+假設我們想建立學生資料庫，以便向他們推薦合適的課程。以下有兩個學生的描述，所包含的資料非常相似。
 
-1. 建立與我們 Azure OpenAI 資源的連線：
+1. 連線至 Azure OpenAI 資源：
 
    ```python
    import os
@@ -60,8 +60,8 @@
    from dotenv import load_dotenv
    load_dotenv()
 
-   # Responses API 是由 Azure OpenAI（Microsoft Foundry）v1 端點提供服務
-   # 因此，我們將 OpenAI 用戶端指向 <your-endpoint>/openai/v1/。
+   # The Responses API is served from the Azure OpenAI (Microsoft Foundry) v1
+   # endpoint, so we point the OpenAI client at <your-endpoint>/openai/v1/.
    endpoint = os.environ['AZURE_OPENAI_ENDPOINT']
    client = OpenAI(
    api_key=os.environ['AZURE_OPENAI_API_KEY'],
@@ -71,9 +71,9 @@
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   以下是一些用於設定與 Azure OpenAI 連線的 Python 程式碼。由於我們使用的是 v1 端點，只需設定 `api_key` 和 `base_url`（不需要 `api_version`）。
+   以下是用來設定 Azure OpenAI 連線的 Python 程式碼。由於我們使用 v1 端點，因此只需設定 `api_key` 和 `base_url` (不 `api_version` 是必需的).
 
-1. 用變數 `student_1_description` 和 `student_2_description` 建立兩個學生描述。
+1. 使用變數建立兩份學生描述 `student_1_description` 和 `student_2_description`.
 
    ```python
    student_1_description="Emily Johnson is a sophomore majoring in computer science at Duke University. She has a 3.7 GPA. Emily is an active member of the university's Chess Club and Debate Team. She hopes to pursue a career in software engineering after graduating."
@@ -81,9 +81,9 @@
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   我們想將上面的學生描述發送給 LLM 來解析資料。這些資料稍後可在應用程式中使用，並可發送到 API 或儲存在資料庫中。
+   我們想將上述學生描述傳送至 LLM 以解析資料。這些資料之後可在應用程式中使用，並傳送至 API 或儲存至資料庫。
 
-1. 建立兩個相同的提示語，指示 LLM 我們感興趣的資料：
+1. 讓我們建立兩個相同的提示，指示 LLM 提取我們感興趣的資訊：
 
    ```python
    prompt1 = f'''
@@ -113,12 +113,12 @@
    '''
    ```
 
-   上述提示語指示 LLM 提取資訊並以 JSON 格式回應。
+   上述提示會指示 LLM 提取資訊，並以 JSON 格式傳回回應。
 
-1. 設定好提示語與連線到 Azure OpenAI 後，我們將使用 `client.responses.create` 傳送提示語給 LLM。將提示存放在 `input` 變數，並將角色設為 `user`，模擬使用者撰寫訊息給聊天機械人。
+1. 設定好提示和 Azure OpenAI 連線後，我們現在會使用 `client.responses.create`傳送提示至 LLM。我們將提示儲存在 `input` 變數中，並將角色指定為 `user`。這是為了模擬使用者向聊天機械人傳送訊息。
 
    ```python
-   # 來自提示一的回應
+   # response from prompt one
    openai_response1 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt1}],
@@ -126,7 +126,7 @@
    )
    openai_response1.output_text
 
-   # 來自提示二的回應
+   # response from prompt two
    openai_response2 = client.responses.create(
    model=deployment,
    input = [{'role': 'user', 'content': prompt2}],
@@ -135,12 +135,12 @@
    openai_response2.output_text
    ```
 
-現在我們可以同時向 LLM 傳送兩個請求，並透過 `openai_response1.output_text` 查看收到的回應。
+現在我們可以將兩個要求傳送至 LLM，並透過以下方式找出回應來檢視結果 `openai_response1.output_text`.
 
-1. 最後，我們可以使用 `json.loads` 將回應轉換成 JSON 格式：
+1. 最後，我們可以呼叫 `json.loads`:
 
    ```python
-   # 將回應載入為 JSON 物件
+   # Loading the response as a JSON object
    json_response1 = json.loads(openai_response1.output_text)
    json_response1
    ```
@@ -169,55 +169,55 @@
    }
    ```
 
-   即使提示語相同且描述相似，我們看到 `Grades` 屬性的值格式卻不同，例如有時是 `3.7`，有時是 `3.7 GPA`。
+   雖然提示相同，而且描述也很相似，但我們看到 `Grades` 屬性的格式各有不同，因為有時會得到 `3.7` 或 `3.7 GPA` 這種格式。
 
-   此結果是因為 LLM 處理的是非結構化的提示語資料，回傳也是非結構化資料。我們需要有結構化的格式，才能知道在儲存或使用這些資料時可期待什麼。
+   這個結果是因為 LLM 會接收以文字提示形式提供的非結構化資料，並同樣傳回非結構化資料。我們需要結構化格式，才能在儲存或使用這些資料時知道會有甚麼內容。
 
-那麼，我們要如何解決格式問題呢？透過函數調用，我們可以確保回傳的是結構化資料。使用函數調用時，LLM 並不會實際執行任何函數，而是我們為 LLM 回應建立了一個結構。接著，我們利用這些結構化回應來判斷應該在應用程式中執行哪個函數。
+那麼，如何解決格式問題？透過使用函數呼叫，我們可以確保收到結構化資料。使用函數呼叫時，LLM 並不會實際呼叫或執行任何函數。相反，我們會建立一個結構，讓 LLM 按照它來產生回應。然後，我們會使用這些結構化回應，判斷應用程式中要執行哪個函數。
 
-![函數流程](../../../translated_images/zh-HK/Function-Flow.083875364af4f4bb.webp)
+![函數流程](../../../translated_images/zh-HK/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-我們然後可拿函數回傳結果，再傳給 LLM，LLM 會以自然語言回應使用者的查詢。
+接着，我們可以取得函數傳回的內容，並傳送回 LLM。然後，LLM 會以自然語言回應使用者的查詢。
 
-## 函數調用的使用場景
+## 函數呼叫的使用情境
 
-函數調用有多種使用場景能改善你的應用程式，例如：
+函數呼叫有很多不同的使用情境，可以改進你的應用程式，例如：
 
-- <strong>調用外部工具</strong>。聊天機械人非常擅長回答使用者提問。透過函數調用，聊天機械人可以根據使用者訊息完成特定任務。例如，學生可請聊天機械人「發送郵件給我的講師，說我需要更多這科目的協助」。這時會呼叫 `send_email(to: string, body: string)` 函數。
+- <strong>呼叫外部工具</strong>. 聊天機械人非常擅長回答使用者的問題。透過使用函數呼叫，聊天機械人可以利用使用者的訊息完成某些工作。例如，學生可以要求聊天機械人「傳送電郵給我的導師，說我需要在這個科目上獲得更多協助」。這可以呼叫一個函數來 `send_email(to: string, body: string)`
 
-- **建立 API 或資料庫查詢**。使用者可用自然語言查找資訊，系統將其轉換成格式化查詢或 API 請求。舉例來說，老師想知道「哪些學生完成了最後的作業」，就可呼叫名為 `get_completed(student_name: string, assignment: int, current_status: string)` 的函數。
+- **建立 API 或資料庫查詢**. 使用者可以用自然語言尋找資訊，並將其轉換為格式化查詢或 API 要求。例如，老師可能會問「哪些學生完成了上一份作業？」，這可以呼叫一個名為 `get_completed(student_name: string, assignment: int, current_status: string)`
 
-- <strong>創建結構化資料</strong>。使用者可將一段文字或 CSV 檔案交給 LLM 從中提取重要資訊。例如，學生可以將一篇關於和平協議的維基百科文章轉成 AI 快閃卡。這可以使用 `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)` 函數來完成。
+- <strong>建立結構化資料</strong>. 使用者可以提供一段文字或 CSV，並利用 LLM 從中提取重要資訊。例如，學生可以將維基百科上有關和平協議的文章轉換成 AI 閃卡。這可以透過名為 `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
 
-## 創建你的第一個函數調用
+## 建立你的第一個函數呼叫
 
-創建函數調用的流程包含三個主要步驟：
+建立函數呼叫的流程包括 3 個主要步驟：
 
-1. 使用函數列表（工具）和使用者訊息調用 Responses API。
-2. 讀取模型的回應以執行動作，例如執行函數或 API 調用。
-3. 再次調用 Responses API，將函數回應用於產生回應給使用者。
+1. <strong>呼叫</strong> Responses API，並附上你的函數清單 (工具) 以及使用者訊息。
+2. <strong>讀取</strong> 模型的回應，以執行動作，例如執行函數或 API 呼叫。
+3. <strong>發出</strong> 另一次 Responses API 呼叫，並附上函數的回應，利用該資訊建立回覆使用者的內容。
 
-![LLM 流程](../../../translated_images/zh-HK/LLM-Flow.3285ed8caf4796d7.webp)
+![LLM 流程](../../../translated_images/zh-HK/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
-### 步驟一 - 創建訊息
+### 步驟 1 - 建立訊息
 
-首先創建一個使用者訊息，可動態分配該值（例如從文字輸入取得），或者直接在此指定值。如果你首次使用 Responses API，需要定義訊息的 `role` 與 `content`。
+第一步是建立使用者訊息。你可以從文字輸入中動態取得值，也可以在這裏指定一個值。如果你是首次使用 Responses API，我們需要定義 `role` 以及訊息的 `content` 。
 
-`role` 可為 `system`（制定規則）、`assistant`（模型）或 `user`（終端使用者）。函數調用我們將設為 `user`，並示範一個問題。
+可以是 `role` 或 `system` (建立規則), `assistant` (模型) 或 `user` (最終使用者)。對於函數呼叫，我們會將其指定為 `user` 並提供一個範例問題。
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-指定不同角色讓 LLM 明確得知此為系統訊息或使用者訊息，有助於建立 LLM 可依的對話歷史。
+指定不同角色，可以清楚表明是系統還是使用者在說話，從而建立 LLM 可延續的對話記錄。
 
-### 步驟二 - 創建函數
+### 步驟 2 - 建立函數
 
-接著定義函數及其參數。我們這次只用一個函數 `search_courses`，但是你可以建立多個函數。
+接下來，我們會定義一個函數及其參數。這裏只會使用一個名為 `search_courses` 的函數，但你可以建立多個函數。
 
-> <strong>重要</strong>：函數包含於發給 LLM 的系統訊息中，會佔用你的可用令牌數。
+> <strong>重要</strong> ：函數會包含在傳送給 LLM 的系統訊息中，並佔用可用的 token 配額。
 
-以下將函數建立為一個陣列，每一項目為一個工具，使用 Responses API 扁平格式，有 `type`、`name`、`description` 及 `parameters` 屬性：
+以下會將函數建立為項目陣列。每個項目都是採用 Responses API 扁平格式的工具，並包含以下屬性 `type`, `name`, `description` 和 `parameters`:
 
 ```python
 functions = [
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-下面更詳細說明各個函數實例：
+以下會更詳細地說明每個函數實例：
 
 - `name` - 要呼叫的函數名稱。
-- `description` - 函數運作描述，需明確且具體。
-- `parameters` - 希望模型在回應中產生的值及格式列表。parameters 陣列項目具備以下屬性：
-  1.  `type` - 屬性資料類型。
-  1.  `properties` - 用於回應的具體值列表
-      1. `name` - 屬性名稱，例如 `product`。
-      1. `type` - 該屬性資料型別，如 `string`。
-      1. `description` - 具體屬性描述。
+- `description` - 這是函數運作方式的描述。務必要具體清晰。
+- `parameters` - 你希望模型在回應中產生的值和格式清單。參數陣列由多個項目組成，每個項目都包含以下屬性：
+  1.  `type` - 屬性的資料類型會儲存在
+  1.  `properties` - 模型在回應中會使用的特定值清單
+      1. `name` - 鍵是模型在格式化回應中會使用的屬性名稱，例如 `product`.
+      1. `type` - 這項屬性的資料類型，例如 `string`.
+      1. `description` - 這項特定屬性的描述。
 
-同時有可選屬性 `required` - 指定函數調用時必須有此屬性。
+此外，還有一個可選屬性 `required` - 函數呼叫必須具備的屬性。
 
-### 步驟三 - 進行函數調用
+### 步驟 3 - 發出函數呼叫
 
-定義函數後，我們需在呼叫 Responses API 時包含它們，方法是將 `tools` 加入請求，此處為 `tools=functions`。
+定義函數後，我們需要將它加入 Responses API 呼叫中。我們會在要求中加入 `tools` 。在這個例子中 `tools=functions`.
 
-也可設定 `tool_choice` 為 `auto`，讓 LLM 根據使用者訊息自行決定呼叫哪個函數，而非我們指定。
+此外，亦可以將 `tool_choice` 設定為 `auto`。這表示我們會讓 LLM 根據使用者訊息決定要呼叫哪個函數，而不是由我們自行指定。
 
-以下程式碼示範如何呼叫 `client.responses.create`，注意我們設 `tools=functions` 與 `tool_choice="auto"`，讓 LLM 自行決定何時呼叫我們提供的函數：
+以下是呼叫 `client.responses.create`的程式碼，請留意我們如何設定 `tools=functions` 和 `tool_choice="auto"` ，從而讓 LLM 自行決定何時呼叫我們提供的函數：
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-回應中 `response.output` 將包含 `function_call` 項目，如下所示：
+現在傳回的回應會包含一個 `function_call` 項目，位於 `response.output` 之中，內容如下：
 
 ```json
 {
@@ -291,34 +291,34 @@ print(response.output)
 }
 ```
 
-在這裡我們可以看到 `search_courses` 函數被呼叫，及其參數列在 JSON 回應中的 `arguments` 屬性。
+在這裏，我們可以看到函數 `search_courses` 已被呼叫，以及傳入了哪些引數，詳見 JSON 回應中的 `arguments` 屬性。
 
-LLM 的判斷是從 Responses API 呼叫中 `input` 參數的值提取到能符合函數參數的資料。以下提醒你 `messages` 的值：
+LLM 能夠從提供給 Responses API 呼叫的 `input` 參數值中提取資料，並據此填入函數引數。以下重列 `messages` 的值：
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-可見 `student`、`Azure` 與 `beginner` 是從 `messages` 提取並作為函數輸入。如此利用函數不僅有效從提示提取資訊，亦可為 LLM 給予結構並實現可重複使用的功能。
+如你所見， `student`, `Azure` 和 `beginner` 是從 `messages` 中提取出來，並設定為函數的輸入值。以這種方式使用函數，是從提示中提取資訊的好方法，同時亦可為 LLM 提供結構，並實現可重用的功能。
 
-接著我們看看如何在應用程式中使用這些。
+接下來，我們要看看如何在應用程式中使用這項功能。
 
-## 將函數調用整合到應用程式中
+## 將函數呼叫整合至應用程式
 
-在測試過 LLM 結構化回應後，我們可將其整合到應用程式。
+測試過 LLM 傳回的格式化回應後，我們現在可以將其整合至應用程式。
 
 ### 管理流程
 
-整合到應用程式，我們可以進行以下步驟：
+要將這項功能整合至應用程式，請按以下步驟操作：
 
-1. 首先呼叫 OpenAI 服務並從回應 `output` 中提取函數調用項目。
+1. 首先，呼叫 OpenAI 服務，並從回應中提取函數呼叫項目。 `output`.
 
    ```python
    response_items = response.output
    tool_calls = [item for item in response_items if item.type == "function_call"]
    ```
 
-1. 現在定義一個函數呼叫 Microsoft Learn API 以取得課程清單：
+1. 現在，我們會定義一個函數，呼叫 Microsoft Learn API 以取得課程清單：
 
    ```python
    import requests
@@ -340,21 +340,21 @@ messages= [ {"role": "user", "content": "Find me a good course for a beginner st
      return str(results)
    ```
 
-   注意我們現在建立了對應於前面 `functions` 變數所列函數名稱的 Python 函數。我們也進行真正的外部 API 呼叫以擷取資料，此處是向 Microsoft Learn API 搜尋訓練模組。
+   請留意，我們現在建立了一個實際的 Python 函數，對應 `functions` 變數中引入的函數名稱。我們亦會實際呼叫外部 API，以取得所需資料。在這個例子中，我們會呼叫 Microsoft Learn API 搜尋訓練模組。
 
-好了，我們建立了 `functions` 變數及相符的 Python 函數，那要如何告訴 LLM 要映射這兩者，以便呼叫我們的 Python 函數？
+好，我們已建立 `functions` 變數及相應的 Python 函數，那麼如何告訴 LLM 將兩者對應起來，令其呼叫我們的 Python 函數？
 
-1. 要判斷是否需要呼叫 Python 函數，我們得查看 LLM 回應是否包含 `function_call` 項目，若有則呼叫該函數。以下示範如何檢查：
+1. 要判斷是否需要呼叫 Python 函數，我們需要查看 LLM 回應，看看當中是否包含 `function_call` 項目，然後呼叫指定的函數。以下是進行這項檢查的方法：
 
    ```python
-   # 檢查模型是否想調用函數
+   # Check if the model wants to call a function
    if tool_calls:
     for tool_call in tool_calls:
      print("Recommended Function call:")
      print(tool_call.name)
      print()
 
-     # 調用該函數。
+     # Call the function.
      function_name = tool_call.name
 
      available_functions = {
@@ -369,10 +369,10 @@ messages= [ {"role": "user", "content": "Find me a good course for a beginner st
      print(function_response)
      print(type(function_response))
 
-     # 將函數調用及其結果加入對話中。
-     # 模型的 function_call 項目必須在輸出之前附加。
-     messages.append(tool_call)  # 助理的 function_call 項目
-     messages.append( # 函數結果
+     # Add the function call and its result back to the conversation.
+     # The model's function_call item must be appended before its output.
+     messages.append(tool_call)  # the assistant's function_call item
+     messages.append( # the function result
          {
              "type": "function_call_output",
              "call_id": tool_call.call_id,
@@ -381,7 +381,7 @@ messages= [ {"role": "user", "content": "Find me a good course for a beginner st
      )
    ```
 
-   這三行確保我們提取函數名稱、參數並進行呼叫：
+   這三行程式碼會確保我們提取函數名稱和引數，並呼叫函數：
 
    ```python
    function_to_call = available_functions[function_name]
@@ -390,7 +390,7 @@ messages= [ {"role": "user", "content": "Find me a good course for a beginner st
    function_response = function_to_call(**function_args)
    ```
 
-   以下為執行程式的輸出：
+   以下是執行程式碼後的輸出：
 
    <strong>輸出</strong>
 
@@ -411,7 +411,7 @@ messages= [ {"role": "user", "content": "Find me a good course for a beginner st
    <class 'str'>
    ```
 
-1. 現在我們將更新後的訊息 `messages` 送給 LLM，以收到自然語言回答，取代 API JSON 格式的回應。
+1. 現在，我們會將更新後的訊息 `messages` 傳送至 LLM，這樣便會收到自然語言回應，而不是採用 API JSON 格式的回應。
 
    ```python
    print("Messages in next request:")
@@ -423,9 +423,8 @@ messages= [ {"role": "user", "content": "Find me a good course for a beginner st
       model=deployment,
       tool_choice="auto",
       tools=functions,
-      temperature=0,
       store=False,
-         )  # 從模型獲取一個新的回應，使其可以看到函數回應
+         )  # get a new response from the model where it can see the function response
 
 
    print(second_response.output_text)
@@ -447,20 +446,19 @@ messages= [ {"role": "user", "content": "Find me a good course for a beginner st
 
 ## 作業
 
-繼續學習 Azure OpenAI 函數調用，你可以建立：
+要繼續學習 Azure OpenAI 函數呼叫，你可以：
 
-- 函數更多參數，幫助學習者找到更多課程。
+- 為函數加入更多參數，協助學習者找到更多課程。
+- 建立另一個函數呼叫，向學習者收集更多資料，例如他們的母語
+- 當函數呼叫及／或 API 呼叫沒有傳回任何合適課程時，建立錯誤處理機制
 
-- 建立另一個函式呼叫，以取得學習者更多資訊，如他們的母語
-- 在函式呼叫和/或 API 呼叫未回傳任何合適課程時實作錯誤處理
+提示：請參閱 [Learn API 參考文件](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst)頁面，了解這些資料的用途和所在位置。
 
-提示：請參考[Learn API 參考文件](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) 頁面，以了解這些資料如何及在哪裡取得。
+## 做得好！繼續探索
 
-## 做得好！繼續你的旅程
+完成本課後，請瀏覽我們的[生成式 AI 學習合集](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst)，繼續提升你的生成式 AI 知識！
 
-完成本課程後，請瀏覽我們的[生成式 AI 學習合集](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst)，繼續提升你的生成式 AI 知識！
-
-前往第 12 課，我們將探討如何[設計 AI 應用程式的使用者體驗](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)！
+前往第 12 課，我們將探討如何[為 AI 應用程式設計 UX](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)！
 
 ---
 

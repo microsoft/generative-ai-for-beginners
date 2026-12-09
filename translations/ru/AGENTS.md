@@ -5,9 +5,10 @@
 Этот репозиторий содержит комплексный учебный курс из 21 урока, обучающий основам генеративного ИИ и разработке приложений. Курс предназначен для начинающих и охватывает всё — от базовых понятий до создания приложений, готовых к производству.
 
 **Ключевые технологии:**
-- Python 3.9+ с библиотеками: `openai`, `python-dotenv`, `tiktoken`, `azure-ai-inference`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript с Node.js и библиотеками: `openai` (Azure OpenAI через v1 эндпоинт + Responses API), `@azure-rest/ai-inference` (Microsoft Foundry Models)
-- Azure OpenAI Service, OpenAI API и Microsoft Foundry Models (GitHub Models выводятся из эксплуатации к концу июля 2026)
+- Python 3.9+ с библиотеками: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript с Node.js и библиотеками: `openai` (Azure OpenAI и Microsoft Foundry Models, обе через конечную точку `/openai/v1/`)
+- Бета-SDK `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) снят с поддержки 2026-08-26; не используйте его — вместо этого используйте SDK `openai` с конечной точкой Foundry `/openai/v1/`
+- Azure OpenAI Service, OpenAI API и Microsoft Foundry Models (поддержка GitHub Models завершилась в конце июля 2026 года)
 - Jupyter Notebooks для интерактивного обучения
 - Dev Containers для единообразной среды разработки
 
@@ -74,16 +75,16 @@ npm install
 
 Все уроки, требующие доступ к API, используют переменные окружения, определённые в `.env`:
 
-- `OPENAI_API_KEY` - для OpenAI API
-- `AZURE_OPENAI_API_KEY` - для Azure OpenAI в Microsoft Foundry (Azure OpenAI Service теперь часть Microsoft Foundry: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - URL эндпоинта Azure OpenAI (эндпоинт ресурса Foundry)
-- `AZURE_OPENAI_DEPLOYMENT` - имя деплоймента модели для чат-комплишнов (по умолчанию для курса: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - имя деплоймента модели для эмбеддингов (по умолчанию курса: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - версия API (по умолчанию: `2024-10-21`)
-- `HUGGING_FACE_API_KEY` - для моделей Hugging Face
-- `AZURE_INFERENCE_ENDPOINT` - эндпоинт Microsoft Foundry Models (мульти-провайдер каталог моделей)
-- `AZURE_INFERENCE_CREDENTIAL` - ключ API Microsoft Foundry Models (заменяет устаревающий `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - модель без механизмов рассуждений (например, `Llama-3.3-70B-Instruct`), используемая в примерах с `temperature`, поскольку у моделей с рассуждениями нет контроля семплирования
+- `OPENAI_API_KEY` - Для API OpenAI
+- `AZURE_OPENAI_API_KEY` - Для Azure OpenAI в Microsoft Foundry (Azure OpenAI Service теперь является частью Microsoft Foundry: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - URL конечной точки Azure OpenAI (конечная точка ресурса Foundry)
+- `AZURE_OPENAI_DEPLOYMENT` - Имя развертывания модели для завершения чата (значение по умолчанию для курса: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Имя развертывания модели эмбеддингов (значение по умолчанию для курса: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - Версия API (по умолчанию: `2024-10-21`)
+- `HUGGING_FACE_API_KEY` - Для моделей Hugging Face
+- `AZURE_INFERENCE_ENDPOINT` - Базовый URL ресурса Microsoft Foundry (например, `https://<resource-name>.services.ai.azure.com`, без суффикса `/models`) для каталога моделей с несколькими поставщиками; примеры добавляют `/openai/v1/` и используют SDK `openai`
+- `AZURE_INFERENCE_CREDENTIAL` - Ключ API Microsoft Foundry Models (заменяет выведенный из эксплуатации `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - Модель без рассуждений (например, `Llama-3.3-70B-Instruct`), используемая в примерах `temperature`, поскольку модели рассуждений не поддерживают настройки сэмплирования
 
 ### Конвенции моделирования (важно)
 
@@ -145,9 +146,9 @@ jupyter notebook
 
 - Используйте пакет `dotenv` для переменных окружения
 - Конфигурация TypeScript в `tsconfig.json` для каждого приложения
-- Используйте пакет `openai` для Azure OpenAI (клиент указывает на эндпоинт `/openai/v1/` и вызывает `client.responses.create`); используйте `@azure-rest/ai-inference` для Microsoft Foundry Models
-- Используйте `nodemon` для разработки с авто-перезагрузкой
-- Сначала сборка: `npm run build`, затем запуск: `npm start`
+- Используйте пакет `openai` как для Azure OpenAI, так и для Microsoft Foundry Models (направьте клиент на конечную точку `/openai/v1/`). Вызывайте `client.responses.create` для моделей OpenAI, таких как `gpt-5-mini`; используйте `client.chat.completions.create` для моделей не от OpenAI (например, Llama, Mistral) и для демонстраций `temperature`
+- Используйте `nodemon` для разработки с автоматической перезагрузкой
+- Перед запуском выполните сборку: `npm run build`, затем `npm start`
 
 ### Общие конвенции
 

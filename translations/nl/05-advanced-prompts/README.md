@@ -1,126 +1,126 @@
 # Geavanceerde prompts maken
 
-[![Geavanceerde Prompts Maken](../../../translated_images/nl/05-lesson-banner.522610fd4a2cd82d.webp)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
+[![Geavanceerde prompts maken](../../../translated_images/nl/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Laten we enkele leerpunten uit het vorige hoofdstuk samenvatten:
+Laten we een paar inzichten uit het vorige hoofdstuk samenvatten:
 
-> Prompt _engineering_ is het proces waarbij we het model **richten op relevantere reacties** door nuttigere instructies of context te geven.
+> Prompt _engineering_ is het proces waarbij we **het model naar relevantere antwoorden leiden** door nuttigere instructies of context te geven.
 
-Er zijn ook twee stappen voor het schrijven van prompts: het construeren van de prompt door relevante context te bieden, en _optimalisatie_, hoe je de prompt geleidelijk verbetert.
+Er zijn ook twee stappen bij het schrijven van prompts: de prompt samenstellen door relevante context te bieden, en _optimalisatie_: de prompt geleidelijk verbeteren.
 
-Op dit punt hebben we een basisbegrip van het schrijven van prompts, maar we moeten dieper gaan. In dit hoofdstuk ga je van het uitproberen van verschillende prompts naar het begrijpen waarom de ene prompt beter is dan de andere. Je leert hoe je prompts bouwt volgens enkele basistechnieken die op elke LLM toegepast kunnen worden.
+Op dit punt hebben we enig basisinzicht in het schrijven van prompts, maar we moeten dieper ingaan op de materie. In dit hoofdstuk ga je van het uitproberen van verschillende prompts naar het begrijpen waarom de ene prompt beter is dan de andere. Je leert hoe je prompts samenstelt aan de hand van een aantal basistechnieken die op elke LLM kunnen worden toegepast.
 
 ## Inleiding
 
 In dit hoofdstuk behandelen we de volgende onderwerpen:
 
 - Breid je kennis van prompt engineering uit door verschillende technieken op je prompts toe te passen.
-- Het configureren van je prompts om de output te variëren.
+- Je prompts zo configureren dat de uitvoer varieert.
 
 ## Leerdoelen
 
 Na het voltooien van deze les kun je:
 
-- Prompt engineeringstechnieken toepassen die het resultaat van je prompts verbeteren.
-- Prompting doen die ofwel gevarieerd of deterministisch is.
+- Prompt-engineeringtechnieken toepassen die het resultaat van je prompts verbeteren.
+- Prompting uitvoeren met gevarieerde of deterministische resultaten.
 
 ## Prompt engineering
 
-Prompt engineering is het proces van het creëren van prompts die het gewenste resultaat opleveren. Er komt meer kijken bij prompt engineering dan alleen het schrijven van een tekstprompt. Prompt engineering is geen technische discipline, het is meer een verzameling technieken die je kunt toepassen om het gewenste resultaat te bereiken.
+Prompt engineering is het proces van het maken van prompts die het gewenste resultaat opleveren. Er komt meer kijken bij prompt engineering dan alleen het schrijven van een tekstprompt. Prompt engineering is geen technische discipline, maar eerder een reeks technieken die je kunt toepassen om het gewenste resultaat te krijgen.
 
 ### Een voorbeeld van een prompt
 
-Laten we een eenvoudige prompt nemen zoals deze:
+Laten we een eenvoudige prompt nemen, zoals deze:
 
 > Genereer 10 vragen over aardrijkskunde.
 
-In deze prompt pas je eigenlijk een set van verschillende prompttechnieken toe.
+In deze prompt pas je eigenlijk een reeks verschillende prompttechnieken toe.
 
-Laten we dit opsplitsen.
+Laten we dit uitsplitsen.
 
-- **Context**, je specificeert dat het over "aardrijkskunde" moet gaan.
-- **Beperking van output**, je wilt niet meer dan 10 vragen.
+- **Context**: je geeft aan dat het over 'aardrijkskunde' moet gaan.
+- **De uitvoer beperken**: je wilt niet meer dan 10 vragen.
 
-### Beperkingen van simpele prompting
+### Beperkingen van eenvoudige prompting
 
-Je krijgt misschien wel of niet het gewenste resultaat. Je krijgt wel vragen gegenereerd, maar aardrijkskunde is een breed onderwerp en je krijgt misschien niet wat je wilt door de volgende redenen:
+Misschien krijg je wel, misschien krijg je niet het gewenste resultaat. Je krijgt je vragen gegenereerd, maar aardrijkskunde is een breed onderwerp en misschien krijg je niet wat je wilt om de volgende redenen:
 
-- **Groot onderwerp**, je weet niet of het over landen, hoofdsteden, rivieren enzovoort gaat.
-- **Formaat**, wat als je wilde dat de vragen op een bepaalde manier worden geformatteerd?
+- **Breed onderwerp**: je weet niet of het over landen, hoofdsteden, rivieren enzovoort zal gaan.
+- **Opmaak**: wat als je de vragen in een bepaalde vorm opgemaakt wilt hebben?
 
-Zoals je ziet is er veel om rekening mee te houden bij het maken van prompts.
+Zoals je ziet, moet je bij het maken van prompts met veel zaken rekening houden.
 
-Tot nu toe hebben we een eenvoudig promptvoorbeeld gezien, maar generatieve AI kan veel meer om mensen in allerlei rollen en sectoren te helpen. Laten we nu enkele basistechnieken verkennen.
+Tot nu toe hebben we een eenvoudig voorbeeld van een prompt gezien, maar generatieve AI kan nog veel meer en kan mensen in verschillende functies en sectoren helpen. Laten we nu enkele basistechnieken bekijken.
 
-### Technieken voor prompting
+### Promptingtechnieken
 
-Eerst moeten we begrijpen dat prompting een _emergente_ eigenschap is van een LLM, wat betekent dat dit geen functie is ingebouwd in het model maar iets wat we ontdekken naarmate we het model gebruiken.
+Ten eerste moeten we begrijpen dat prompting een _emergente_ eigenschap van een LLM is. Dat betekent dat dit geen functie is die in het model is ingebouwd, maar iets wat we ontdekken terwijl we het model gebruiken.
 
-Er zijn enkele basistechnieken die we kunnen gebruiken om een LLM te prompten. Laten we ze verkennen.
+Er zijn enkele basistechnieken die we kunnen gebruiken om een LLM prompts te geven. Laten we ze bekijken.
 
-- **Zero-shot prompting**, dit is de meest basale vorm van prompting. Het is een enkele prompt die een reactie van de LLM vraagt puur gebaseerd op de trainingsdata.
-- **Few-shot prompting**, deze prompting leidt de LLM door 1 of meer voorbeelden te geven waarop het de reactie kan baseren.
-- **Chain-of-thought**, deze prompting vertelt de LLM hoe het een probleem in stappen moet opsplitsen.
-- **Generated knowledge**, om de reactie op een prompt te verbeteren, kun je gegenereerde feiten of kennis aanvullend aan je prompt meegeven.
-- **Least to most**, net als chain-of-thought gaat deze techniek over het opsplitsen van een probleem in een reeks stappen en vervolgens vragen om deze stappen op volgorde uit te voeren.
-- **Self-refine**, deze techniek draait om het bekritiseren van de output van de LLM en het vervolgens vragen om te verbeteren.
-- **Maieutic prompting**. Wat je hier wilt is zekerstellen dat het antwoord van de LLM correct is en je vraagt het diverse delen van het antwoord uit te leggen. Dit is een vorm van self-refine.
+- **Zero-shot prompting**: dit is de meest basale vorm van prompting. Het is één enkele prompt die de LLM om een antwoord vraagt dat uitsluitend op de trainingsgegevens is gebaseerd.
+- **Few-shot prompting**: bij deze vorm van prompting wordt de LLM aangestuurd door een of meer voorbeelden te geven waarop het model zich kan baseren om een antwoord te genereren.
+- **Chain-of-thought**: bij deze vorm van prompting vertel je de LLM hoe die een probleem in stappen moet opsplitsen.
+- **Gegenereerde kennis**: om het antwoord op een prompt te verbeteren, kun je naast je prompt gegenereerde feiten of kennis toevoegen.
+- **Van weinig naar veel**: net als bij chain-of-thought draait deze techniek om het opsplitsen van een probleem in een reeks stappen en vervolgens vragen om die stappen in de juiste volgorde uit te voeren.
+- **Zelfverfijning**: bij deze techniek bekritiseer je de uitvoer van de LLM en vraag je het model die vervolgens te verbeteren.
+- **Maieutische prompting**. Hierbij wil je ervoor zorgen dat het antwoord van de LLM correct is en vraag je het model om verschillende onderdelen van het antwoord uit te leggen. Dit is een vorm van zelfverfijning.
 
 ### Zero-shot prompting
 
-Deze stijl van prompting is heel eenvoudig, het bestaat uit een enkele prompt. Deze techniek is waarschijnlijk wat je gebruikt als je begint met leren over LLM's. Hier is een voorbeeld:
+Deze stijl van prompting is heel eenvoudig en bestaat uit één enkele prompt. Dit is waarschijnlijk de techniek die je gebruikt wanneer je begint met leren over LLM's. Hier is een voorbeeld:
 
 - Prompt: "Wat is algebra?"
-- Antwoord: "Algebra is een tak van de wiskunde die wiskundige symbolen bestudeert en de regels voor het manipuleren van deze symbolen."
+- Antwoord: "Algebra is een tak van de wiskunde waarin wiskundige symbolen en de regels voor het bewerken van deze symbolen worden bestudeerd."
 
 ### Few-shot prompting
 
-Deze stijl van prompting helpt het model door een paar voorbeelden naast de vraag te geven. Het bestaat uit een enkele prompt met extra taakgerichte data. Hier is een voorbeeld:
+Deze stijl van prompting helpt het model door bij de opdracht enkele voorbeelden te geven. Het bestaat uit één enkele prompt met aanvullende taakspecifieke gegevens. Hier is een voorbeeld:
 
-- Prompt: "Schrijf een gedicht in de stijl van Shakespeare. Hier zijn een paar voorbeelden van Shakespeareaanse sonnetten.:
+- Prompt: "Schrijf een gedicht in de stijl van Shakespeare. Hier zijn enkele voorbeelden van sonnetten van Shakespeare:
   Sonnet 18: 'Zal ik je vergelijken met een zomerdag? Jij bent lieflijker en gematigder...'
-  Sonnet 116: 'Laat mij niet bij het huwelijk van ware geesten Belemmeringen toelaten. Liefde is geen liefde Die verandert wanneer zij verandering vindt...'
-  Sonnet 132: 'Jouw ogen lief ik, en zij, medelijdend met mij, Wetend dat jouw hart mij kwelt met minachting,...'
+  Sonnet 116: 'Laat me geen hinderpalen opwerpen voor het huwelijk van ware zielen. Liefde is geen liefde die verandert wanneer zij verandering aantreft...'
+  Sonnet 132: 'Jouw ogen heb ik lief, en zij, alsof ze medelijden met me hebben, wetend dat jouw hart me met minachting kwelt,...'
   Schrijf nu een sonnet over de schoonheid van de maan."
-- Antwoord: "Aan de hemel glanst de maan zachtjes, In zilveren licht dat zijn zachte gratie werpt,..."
+- Antwoord: "Hoog aan de hemel straalt de maan zo zacht, in zilv'ren licht, dat sierlijk over alles waakt,..."
 
-Voorbeelden geven de LLM de context, het format of de stijl van de gewenste output. Ze helpen het model de specifieke taak te begrijpen en nauwkeurigere en relevantere reacties te genereren.
+Voorbeelden geven de LLM context, opmaak of stijl van de gewenste uitvoer. Ze helpen het model de specifieke taak te begrijpen en nauwkeurigere en relevantere antwoorden te genereren.
 
 ### Chain-of-thought
 
-Chain-of-thought is een erg interessante techniek omdat het de LLM door een reeks stappen leidt. Het idee is om de LLM zo te instrueren dat het begrijpt hoe iets moet worden gedaan. Overweeg het volgende voorbeeld, met en zonder chain-of-thought:
+Chain-of-thought is een bijzonder interessante techniek, omdat je de LLM daarbij door een reeks stappen leidt. Het idee is om de LLM zo te instrueren dat het model begrijpt hoe het iets moet doen. Bekijk het volgende voorbeeld, met en zonder chain-of-thought:
 
-    - Prompt: "Alice heeft 5 appels, gooit er 3 weg, geeft er 2 aan Bob en Bob geeft er één terug, hoeveel appels heeft Alice?"
-    - Antwoord: 5
+    - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
+    - Answer: 5
 
-De LLM antwoordt 5, wat onjuist is. Het juiste antwoord is 1 appel, volgens de berekening (5 -3 -2 + 1 = 1).
+De LLM antwoordt met 5, wat onjuist is. Het juiste antwoord is 1 appel, op basis van de berekening (5 -3 -2 + 1 = 1).
 
-Hoe kunnen we de LLM dit dan correct laten doen?
+Hoe kunnen we de LLM dan leren dit goed te doen?
 
-Laten we chain-of-thought proberen. Toepassen van chain-of-thought betekent:
+Laten we chain-of-thought proberen. Chain-of-thought toepassen betekent:
 
-1. Geef de LLM een soortgelijk voorbeeld.
-1. Laat de berekening zien en hoe je deze correct uitvoert.
-1. Geef de originele prompt.
+1. Geef de LLM een vergelijkbaar voorbeeld.
+1. Laat de berekening zien en hoe je die correct uitvoert.
+1. Geef de oorspronkelijke prompt.
 
-Zo gaat het:
+Zo doe je dat:
 
-- Prompt: "Lisa heeft 7 appels, gooit er 1 weg, geeft er 4 aan Bart en Bart geeft er één terug:
+- Prompt: "Lisa heeft 7 appels, gooit 1 appel weg, geeft 4 appels aan Bart en Bart geeft er één terug:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alice heeft 5 appels, gooit er 3 weg, geeft er 2 aan Bob en Bob geeft er één terug, hoeveel appels heeft Alice?"
+  Alice heeft 5 appels, gooit 3 appels weg, geeft er 2 aan Bob en Bob geeft er één terug. Hoeveel appels heeft Alice?"
   Antwoord: 1
 
-Merk op hoe we substantieel langere prompts schrijven met een ander voorbeeld, een berekening en dan de originele prompt, en we komen op het juiste antwoord 1 uit.
+Merk op dat we aanzienlijk langere prompts schrijven, met een ander voorbeeld, een berekening en vervolgens de oorspronkelijke prompt, en zo komen we tot het juiste antwoord: 1.
 
-Zoals je ziet is chain-of-thought een zeer krachtige techniek.
+Zoals je ziet, is chain-of-thought een zeer krachtige techniek.
 
-### Generated knowledge
+### Gegenereerde kennis
 
-Vaak wil je bij het maken van een prompt je eigen bedrijfsdata gebruiken. Je wilt dat een deel van de prompt van het bedrijf komt en het andere deel de daadwerkelijke prompt is waarin je geïnteresseerd bent.
+Vaak wil je bij het samenstellen van een prompt daarvoor gegevens van je eigen bedrijf gebruiken. Je wilt dat een deel van de prompt afkomstig is van het bedrijf en het andere deel bestaat uit de eigenlijke prompt waarin je geïnteresseerd bent.
 
-Als voorbeeld kan je prompt er zo uitzien als je in de verzekeringsbranche zit:
+Zo zou je prompt er bijvoorbeeld uit kunnen zien als je in de verzekeringsbranche werkt:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Boven zie je hoe de prompt is opgebouwd met een template. In de template staat een aantal variabelen, aangeduid met `{{variable}}`, die vervangen worden door daadwerkelijke waarden uit een bedrijfs-API.
+Hierboven zie je hoe de prompt met behulp van een sjabloon wordt samengesteld. In het sjabloon staan een aantal variabelen, aangeduid met `{{variable}}`, die worden vervangen door echte waarden uit een API van het bedrijf.
 
-Hier is een voorbeeld van hoe de prompt eruit zou kunnen zien zodra de variabelen zijn vervangen door inhoud uit jouw bedrijf:
+Zo zou de prompt eruit kunnen zien nadat de variabelen zijn vervangen door inhoud van je bedrijf:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Als je deze prompt door een LLM haalt, levert dat een reactie op zoals deze:
+Als je deze prompt aan een LLM voorlegt, krijg je een antwoord zoals dit:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Zoals je ziet suggereert het ook Levensverzekering, wat het niet zou moeten doen. Dit resultaat geeft aan dat we de prompt moeten optimaliseren door de prompt duidelijker te maken over wat toegestaan is. Na wat _proberen en fouten_ komen we op de volgende prompt uit:
+Zoals je ziet, stelt het model ook een levensverzekering voor, wat het niet zou moeten doen. Dit resultaat geeft aan dat we de prompt moeten optimaliseren door die duidelijker te maken over wat wel is toegestaan. Na wat _trial-and-error_ komen we tot de volgende prompt:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,48 +174,48 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Let op hoe het toevoegen van _type_ en _kosten_ en ook het gebruik van het sleutelwoord _restrict_ helpt de LLM te begrijpen wat we willen.
+Merk op dat het toevoegen van _type_ en _cost_ en het gebruik van het trefwoord _restrict_ de LLM helpt te begrijpen wat we willen.
 
-Nu krijgen we de volgende reactie:
+Nu krijgen we het volgende antwoord:
 
 ```output
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Het punt van dit voorbeeld was aan te tonen dat zelfs als we een basistechniek zoals _generated knowledge_ gebruiken, we in de meeste gevallen de prompt moeten optimaliseren om het gewenste resultaat te krijgen.
+Het doel van dit voorbeeld was te laten zien dat we, ook als we een basistechniek zoals _gegenereerde kennis_ gebruiken, de prompt in de meeste gevallen nog steeds moeten optimaliseren om het gewenste resultaat te krijgen.
 
-### Least-to-most
+### Van weinig naar veel
 
-Het idee bij Least-to-most prompting is om een groter probleem op te splitsen in subproblemen. Zo help je de LLM om het grotere probleem "te overwinnen". Een goed voorbeeld kan zijn voor datawetenschap waarbij je de LLM kunt vragen om een probleem als volgt op te splitsen:
+Het idee achter prompting van weinig naar veel is om een groter probleem op te splitsen in deelproblemen. Zo help je de LLM om het grotere probleem te 'overwinnen'. Een goed voorbeeld is datawetenschap, waarbij je de LLM kunt vragen een probleem als volgt op te delen:
 
 > Prompt: Hoe voer je datawetenschap uit in 5 stappen?
 
-Met je AI-assistent die antwoordt met:
+Je AI-assistent antwoordt dan met:
 
 1. Gegevens verzamelen
-1. Gegevens schoonmaken
+1. Gegevens opschonen
 1. Gegevens analyseren
-1. Gegevens visualiseren
+1. Gegevens in een grafiek weergeven
 1. Gegevens presenteren
 
-### Self-refine, bekritiseer de resultaten
+### Zelfverfijning: de resultaten bekritiseren
 
-Met generatieve AI's en LLM's kun je de output niet blind vertrouwen. Je moet deze verifiëren. De LLM presenteert immers alleen wat het volgende meest waarschijnlijke is om te zeggen, niet wat correct is. Daarom is het een goed idee om de LLM zichzelf te laten bekritiseren, wat ons brengt bij de self-refine techniek.
+Je kunt de uitvoer van generatieve AI's en LLM's niet vertrouwen. Je moet die controleren. De LLM geeft je immers alleen weer wat het volgende meest waarschijnlijke is om te zeggen, niet wat correct is. Daarom is het een goed idee om de LLM zichzelf te laten bekritiseren. Dat brengt ons bij de techniek van zelfverfijning.
 
-Hoe het werkt is dat je de volgende stappen volgt:
+De techniek werkt als volgt:
 
-1. Initiele prompt die de LLM vraagt een probleem op te lossen
-1. LLM antwoordt
-1. Jij bekritiseert het antwoord en vraagt de AI om te verbeteren
-1. LLM antwoordt opnieuw, ditmaal rekening houdend met de kritiek en suggereert oplossingen die het heeft bedacht
+1. Eerste prompt waarin je de LLM vraagt een probleem op te lossen
+1. De LLM antwoordt
+1. Je bekritiseert het antwoord en vraagt de AI om het te verbeteren
+1. De LLM antwoordt opnieuw, dit keer met inachtneming van de kritiek en met suggesties voor oplossingen die het model heeft bedacht
 
 Je kunt dit proces zo vaak herhalen als je wilt.
 
-Hier is een voorbeeld dat deze techniek gebruikt:
+Hier is een voorbeeld van deze techniek:
 
-> Prompt: "Maak een Python Web API met routes products en customers"
+> Prompt: "Maak een Python-web-API met routes voor producten en klanten"
 
-AI Antwoord:
+AI-antwoord:
 
 ```python
 import flask
@@ -230,9 +230,9 @@ def customers():
     return 'Customers'
 ```
 
-> Prompt: stel 3 verbeteringen voor van bovenstaande code
+> Prompt: stel 3 verbeteringen voor voor de bovenstaande code
 
-AI Antwoord:
+AI-antwoord:
 
 ```text
 Sure, here are three suggestions to improve the code:
@@ -261,22 +261,22 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Zoals je ziet verbetert het bovenstaande AI-antwoord de eerste voorgestelde code dankzij het bekritiseren van het eerste antwoord.
+Zoals je ziet, verbetert het bovenstaande AI-antwoord de eerst voorgestelde code dankzij de kritiek op het eerste antwoord.
 
-### Maieutic prompting
+### Maieutische prompting
 
-Maieutic prompting is een techniek die lijkt op self-refine maar vooral gaat over het vragen aan de LLM om zichzelf uit te leggen. Het doel is inconsistenties in de output van de LLM te verminderen, om zo het juiste antwoord te verzekeren. De workflow om te volgen is:
+Maieutische prompting is een techniek die lijkt op zelfverfijning, maar draait meer om de LLM te vragen zichzelf uit te leggen. Het doel is tegenstrijdigheden in de uitvoer van de LLM te verminderen en ervoor te zorgen dat het model tot het juiste antwoord komt. De te volgen werkwijze is:
 
-1. Vraag de LLM een vraag te beantwoorden
-1. Vraag voor elk deel van het antwoord aan de LLM dit dieper uit te leggen.
-1. Als er inconsistenties zijn, verwerp de onderdelen die inconsistent zijn.
+1. Vraag de LLM om een vraag te beantwoorden
+1. Vraag de LLM om elk onderdeel van het antwoord uitgebreider uit te leggen.
+1. Als er tegenstrijdigheden zijn, verwerp dan de onderdelen die niet consistent zijn.
 
-Herhaal stap 2 en 3 totdat je alle delen hebt doorgenomen en tevreden bent met het antwoord.
+Herhaal stap 2 en 3 totdat je alle onderdelen hebt doorgenomen en tevreden bent met het antwoord.
 
 Hier is een voorbeeldprompt:
 
-> prompt: Hoe kan ik een crisisplan maken om een pandemie in 5 stappen te mitigeren?
-> LLM antwoord:
+> prompt: Hoe kan ik in 5 stappen een crisisplan opstellen om een pandemie te beperken?
+> Antwoord van de LLM:
 
 ```text
 1. Identify the risks
@@ -286,9 +286,9 @@ Hier is een voorbeeldprompt:
 1. Identify the communication channels
 ```
 
-Er zijn 5 stappen geïdentificeerd, maar kunnen we bepalen of dit correct is? Laten we de LLM elk stap laten uitleggen:
+Er zijn 5 stappen vastgesteld, maar kunnen we bepalen of ze correct zijn? Laten we de LLM vragen elke stap uit te leggen:
 
-> prompt: Leg de eerste stap in meer detail uit, wat zijn de risico's in detail bij een pandemie?
+> prompt: Leg de eerste stap uitgebreider uit. Wat zijn de risico's van een pandemie, in detail?
 
 ```text
 The risks are the following:
@@ -300,74 +300,74 @@ The risks are the following:
 - Loss of employees
 ```
 
-Op dit punt willen we zeker zijn dat de LLM correct is, dus vragen we het om het eerste risico meer gedetailleerd uit te leggen en hopen dat het consistent is met het bovenstaande antwoord:
+Op dit punt willen we zeker weten dat de LLM het bij het rechte eind heeft. Daarom vragen we het model het eerste risico uitgebreider uit te leggen en hopen we dat dit overeenkomt met het bovenstaande antwoord:
 
-> prompt: Wat is het grootste risico in een pandemie en waarom?
+> prompt: Wat is tijdens een pandemie het grootste risico en waarom?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
 ```
 
-> Wat zijn de twee grootste risico's in een pandemie?
+> Wat zijn de twee grootste risico's tijdens een pandemie?
 
 ```text
 The two biggest risks are loss of life and loss of business.
 ```
 
-Op dit punt is de LLM consistent en noemt "leven" en "bedrijf" als de twee grootste risico's. We kunnen nu doorgaan naar de volgende stap en redelijk vertrouwen hebben. Toch mogen we de LLM niet blindelings vertrouwen, we moeten altijd de output verifiëren.
+Op dit punt is de LLM consistent en noemt het 'leven' en 'bedrijfsleven' als de twee grootste risico's. We kunnen nu doorgaan naar de volgende stap en redelijk veel vertrouwen hebben. We moeten de LLM echter niet blindelings vertrouwen; we moeten de uitvoer altijd controleren.
 
-## Varieer je output
+## Varieer je uitvoer
 
-LLM's zijn van nature niet deterministisch, wat betekent dat je verschillende resultaten krijgt elke keer dat je dezelfde prompt uitvoert. Probeer bijvoorbeeld de volgende prompt eens:
+LLM's zijn van nature niet-deterministisch, wat betekent dat je elke keer dat je dezelfde prompt uitvoert andere resultaten krijgt. Probeer bijvoorbeeld de volgende prompt:
 
-> "Genereer code voor een Python Web API"
+> "Genereer code voor een Python-web-API"
 
 ```python
-# Importeer benodigde modules
+# Import necessary modules
 import flask
 from flask import request, jsonify
 
-# Maak een Flask-app aan
+# Create a Flask app
 app = flask.Flask(__name__)
 
-# Maak een route voor de API
+# Create a route for the API
 @app.route('/api', methods=['GET'])
 def api():
-    # Haal de gegevens uit het verzoek
+    # Get the data from the request
     data = request.args
 
-    # Verwerk de gegevens
+    # Process the data
     result = process_data(data)
 
-    # Geef het resultaat terug als JSON
+    # Return the result as JSON
     return jsonify(result)
 
-# Functie om de gegevens te verwerken
+# Function to process the data
 def process_data(data):
-    # Doe iets met de gegevens
+    # Do something with the data
     result = data + 1
 
-    # Geef het resultaat terug
+    # Return the result
     return result
 
-# Start de app
+# Run the app
 if __name__ == '__main__':
     app.run()
 
 ```
 
-Door dezelfde prompt opnieuw uit te voeren krijg je een iets andere reactie:
+Als je dezelfde prompt opnieuw uitvoert, krijg je een iets ander antwoord:
 
 ```python
-#importeer benodigde pakketten
+#import necessary packages
 import flask
 from flask import request, jsonify
 
-#maak de Flask-applicatie aan
+#create the Flask application
 app = flask.Flask(__name__)
 app.config["DEBUG"] = True
 
-#maak een lijst van boeken
+#create a list of books
 books = [
     {'id': 0,
      'title': 'A Fire Upon the Deep',
@@ -386,180 +386,180 @@ books = [
      'published': '1975'}
 ]
 
-#maak een endpoint voor de API
+#create an endpoint for the API
 @app.route('/', methods=['GET'])
 def home():
     return '''<h1>Books API</h1>
 <p>A prototype API for retrieving books.</p>'''
 
-#maak een endpoint om alle boeken te retourneren
+#create an endpoint to return all books
 @app.route('/api/v1/resources/books/all', methods=['GET'])
 def api_all():
     return jsonify(books)
 
-#maak een endpoint om één enkel boek te retourneren
+#create an endpoint to return a single book
 @app.route('/api/v1/resources/books', methods=['GET'])
 def api_id():
-    #controleer of een ID is opgegeven als onderdeel van de URL
-    #als een ID is opgegeven, ken deze toe aan een variabele
-    #als er geen ID is opgegeven, geef een foutmelding weer
+    #check if an ID was provided as part of the URL
+    #if ID is provided, assign it to a variable
+    #if no ID is provided, display an error
     if 'id' in request.args:
         id = int(request.args['id'])
     else:
         return "Error: No id field provided. Please specify an id."
 
-    #maak een lege lijst voor onze resultaten
+    #create an empty list for our results
     results = []
 
-    #loop door de data en zoek resultaten die passen bij de gevraagde ID
-    #ID's zijn uniek, maar andere velden kunnen meerdere resultaten teruggeven
+    #loop through the data and match results that fit the requested ID
+    #IDs are unique, but other fields might return many results
     for book in books:
         if book['id'] == id:
             results.append(book)
 
-    #gebruik de jsonify-functie van Flask om onze lijst van
-    #Python-dictionaries om te zetten naar het JSON-formaat
+    #use the jsonify function from Flask to convert our list of
+    #Python dictionaries to the JSON format
     return jsonify(results)
 
 app.run()
 ```
 
-> Is de gevarieerde output dan een probleem?
+> Is gevarieerde uitvoer dus een probleem?
 
-Dat hangt af van wat je wilt doen. Als je een specifiek antwoord wilt is het een probleem. Als je oké bent met gevarieerde output zoals "Genereer willekeurige 3 vragen over aardrijkskunde", dan is het geen probleem.
+Dat hangt ervan af wat je probeert te doen. Als je een specifiek antwoord wilt, is het een probleem. Als je een gevarieerde uitvoer zoals 'Genereer 3 willekeurige vragen over aardrijkskunde' prima vindt, is het geen probleem.
 
-### Gebruik temperatuur om je output te variëren
+### De temperatuur gebruiken om je uitvoer te variëren
 
-Oké, we hebben besloten dat we de output willen beperken tot meer voorspelbaar, dat wil zeggen deterministischer. Hoe doen we dat?
+Oké, we hebben dus besloten dat we de uitvoer willen beperken om die voorspelbaarder en dus deterministischer te maken. Hoe doen we dat?
 
-Temperatuur is een waarde tussen 0 en 1, waarbij 0 het meest deterministisch is en 1 het meest gevarieerd. De standaardwaarde is 0.7. Laten we kijken wat er gebeurt met twee runs van dezelfde prompt met de temperatuur ingesteld op 0.1:
+De temperatuur is een waarde tussen 0 en 1, waarbij 0 het meest deterministisch is en 1 de meeste variatie oplevert. De standaardwaarde is 0,7. Laten we bekijken wat er gebeurt als we dezelfde prompt twee keer uitvoeren met de temperatuur ingesteld op 0,1:
 
-> "Genereer code voor een Python Web API"
+> "Genereer code voor een Python-web-API"
 
 ```python
-#importeer benodigde bibliotheken
+#import necessary libraries
 import flask
 from flask import request, jsonify
 
-#maak een instantie van de Flask-klasse
+#create an instance of the Flask class
 app = flask.Flask(__name__)
 
-#maak een endpoint voor de API
+#create an endpoint for the API
 @app.route('/api/v1/endpoint', methods=['GET'])
 def api_endpoint():
-    #haal de requestgegevens op
+    #get the request data
     data = request.get_json()
 
-    #verwerk de gegevens
+    #process the data
     result = process_data(data)
 
-    #geef het resultaat terug
+    #return the result
     return jsonify(result)
 
-#functie om de gegevens te verwerken
+#function to process the data
 def process_data(data):
-    #verwerk de gegevens
+    #process the data
     result = {'result': 'success'}
 
-    #geef het resultaat terug
+    #return the result
     return result
 
-#start de Flask-app
+#run the Flask app
 if __name__ == '__main__':
     app.run()
 
 ```
 
-Door de prompt opnieuw uit te voeren krijgen we dit resultaat:
+Als je de prompt opnieuw uitvoert, krijg je dit resultaat:
 
 ```python
-#importeer benodigde bibliotheken
+#import necessary libraries
 import flask
 from flask import request, jsonify
 
-#maak een Flask-app
+#create a Flask app
 app = flask.Flask(__name__)
 
-#maak een route voor de API
+#create a route for the API
 @app.route('/api', methods=['GET'])
 def api_call():
-    #haal de gegevens uit het verzoek
+    #get the data from the request
     data = request.get_json()
 
-    #verwerk de gegevens
+    #process the data
     result = process_data(data)
 
-    #retourneer het resultaat
+    #return the result
     return jsonify(result)
 
-#definieer de functie process_data
+#define the process_data function
 def process_data(data):
-    #doe iets met de gegevens
+    #do something with the data
     result = data + 1
 
-    #retourneer het resultaat
+    #return the result
     return result
 
-#start de app
+#run the app
 if __name__ == '__main__':
     app.run()
 
 ```
 
-Er is maar een klein verschil tussen deze twee outputs. Laten we nu het tegenovergestelde doen, we zetten de temperatuur op 0.9:
+Er is slechts een klein verschil tussen deze twee resultaten. Laten we het tegenovergestelde proberen en de temperatuur instellen op 0,9:
 
 ```python
-# Importeer noodzakelijke bibliotheken
+# Import necessary libraries
 import flask
 from flask import request, jsonify
 
-# Maak een Flask-app aan
+# Create a Flask app
 app = flask.Flask(__name__)
 
-# Maak een route voor de API
+# Create a route for the API
 @app.route('/api', methods=['GET'])
 def api_call():
-    # Haal de gegevens op uit het verzoek
+    # Get the data from the request
     data = request.args
 
-    # Verwerk de gegevens
+    # Process the data
     result = process_data(data)
 
-    # Geef het resultaat terug
+    # Return the result
     return jsonify(result)
 
-# Functie om de gegevens te verwerken
+# Function to process the data
 def process_data(data):
-    # Doe iets met de gegevens
+    # Do something with the data
     result = data + 1
 
-    # Geef het resultaat terug
+    # Return the result
     return result
 
-# Start de app
+# Run the app
 if __name__ == '__main__':
     app.run()
 
 ```
 
-en de tweede poging met 0.9 als temperatuurwaarde:
+en de tweede poging met 0,9 als temperatuurwaarde:
 
 ```python
 import flask
 from flask import request, jsonify
 
-# maak de Flask-app aan
+# create the Flask app
 app = flask.Flask(__name__)
 app.config['DEBUG'] = True
 
-# maak wat testgegevens aan
+# create some test data
 books = [
     {'id': 0, 'title': 'A Fire Upon The Deep', 'author': 'Vernor Vinge', 'first_sentence': 'The coldsleep itself was dreamless.', 'year_published': '1992'},
     {'id': 1, 'title': 'The Ones Who Walk Away From Omelas', 'author': 'Ursula K. Le Guin', 'first_sentence': 'With a clamor of bells that set the swallows soaring, the Festival of Summer came to the city Omelas, bright-towered by the sea.', 'published': '1973'},
     {'id': 2, 'title': 'Dhalgren', 'author': 'Samuel R. Delany', 'first_sentence': 'to wound the autumnal city.', 'published': '1975'}
 ]
 
-# maak een endpoint aan
+# create an endpoint
 @app.route('/', methods=['GET'])
 def home():
     return '''<h1>Welcome to our book API!</h1>'''
@@ -568,28 +568,39 @@ def home():
 
 ```
 
-Zoals je ziet kunnen de resultaten niet meer variëren.
+Zoals je ziet, zijn de resultaten zo verschillend als maar kan.
 
+> Opmerking: er zijn meer parameters die je kunt aanpassen om de uitvoer te variëren, zoals top-k, top-p, repetition penalty, length penalty en diversity penalty, maar die vallen buiten het bestek van deze cursus.
 
-> Let op dat er meer parameters zijn die je kunt aanpassen om de output te variëren, zoals top-k, top-p, repetitietoeslag, lengtetoeslag en diversiteitstoeslag, maar deze vallen buiten de reikwijdte van dit curriculum.
+## Goede werkwijzen
 
-## Goede praktijken
+Er zijn veel praktijken die je kunt toepassen om te proberen te krijgen wat je wilt. Je zult je eigen stijl vinden naarmate je steeds vaker prompts gebruikt.
 
-Er zijn veel praktijken die je kunt toepassen om te proberen te krijgen wat je wilt. Je zult je eigen stijl vinden naarmate je meer en meer gebruik maakt van prompting.
+Naast de technieken die we hebben behandeld, zijn er enkele goede praktijken om in gedachten te houden wanneer je een LLM een prompt geeft.
 
-Naast de technieken die we hebben behandeld, zijn er enkele goede praktijken om rekening mee te houden bij het prompten van een LLM.
+Hier zijn enkele goede praktijken om in gedachten te houden:
 
-Hier zijn enkele goede praktijken om te overwegen:
-
-- **Specificeer de context**. Context is belangrijk, hoe meer je kunt specificeren zoals domein, onderwerp, enzovoort, hoe beter.
-- Beperk de output. Als je een specifiek aantal items of een specifieke lengte wilt, geef dat aan.
-- **Specificeer zowel wat als hoe**. Vergeet niet zowel te vermelden wat je wilt als hoe je het wilt, bijvoorbeeld "Maak een Python Web API met routes producten en klanten, verdeel het in 3 bestanden".
-- **Gebruik sjablonen**. Vaak wil je je prompts verrijken met gegevens van je bedrijf. Gebruik sjablonen om dit te doen. Sjablonen kunnen variabelen bevatten die je vervangt door echte gegevens.
-- **Spelling correct**. LLM's kunnen je een correct antwoord geven, maar als je correct spelt, krijg je een beter antwoord.
+- **Specificeer de context**. Context is belangrijk; hoe meer je kunt specificeren, zoals het domein, onderwerp, enzovoort, hoe beter.
+- Beperk de uitvoer. Als je een specifiek aantal items of een specifieke lengte wilt, geef dat dan aan.
+- **Specificeer zowel wat als hoe**. Vergeet niet te vermelden wat je wilt én hoe je het wilt, bijvoorbeeld: "Maak een Python Web API met de routes products en customers en verdeel deze over 3 bestanden".
+- **Gebruik sjablonen**. Vaak wil je je prompts verrijken met gegevens van je bedrijf. Gebruik hiervoor sjablonen. Sjablonen kunnen variabelen bevatten die je vervangt door daadwerkelijke gegevens.
+- **Spel correct**. LLM's geven je misschien een correct antwoord, maar als je correct spelt, krijg je een beter antwoord.
 
 ## Opdracht
 
-Hier is code in Python die laat zien hoe je een eenvoudige API bouwt met Flask:
+Installeer vanuit de hoofdmap van de repository de afhankelijkheden voor de Flask-opdracht en de referentieoplossing.
+
+```bash
+python -m pip install -r 05-advanced-prompts/python/requirements.txt
+```
+
+Voer de starter uit vanuit de hoofdmap van de repository.
+
+```bash
+python 05-advanced-prompts/python/aoai-assignment.py
+```
+
+Hier is Python-code die laat zien hoe je met Flask een eenvoudige API bouwt:
 
 ```python
 from flask import Flask, request
@@ -605,36 +616,42 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Gebruik een AI-assistent zoals GitHub Copilot of ChatGPT en pas de "zelf verbeteren"-techniek toe om de code te verbeteren.
+Gebruik een AI-assistent zoals GitHub Copilot of ChatGPT en pas de techniek "self-refine" toe om de code te verbeteren.
 
 ## Oplossing
 
 Probeer de opdracht op te lossen door geschikte prompts aan de code toe te voegen.
 
 > [!TIP]
-> Formuleer een prompt om verbetering te vragen, het is een goed idee om te beperken hoeveel verbeteringen. Je kunt ook vragen om het op een bepaalde manier te verbeteren, bijvoorbeeld architectuur, prestaties, beveiliging, enzovoort.
+> Formuleer een prompt om het te vragen iets te verbeteren; het is een goed idee om het aantal verbeteringen te beperken. Je kunt ook vragen om het op een bepaalde manier te verbeteren, bijvoorbeeld op het gebied van architectuur, prestaties, beveiliging, enzovoort.
 
-[Oplossing](../../../05-advanced-prompts/python/aoai-solution.py)
+[Oplossing](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
 
-## Kennischeck
+Stop de starterserver en voer de oplossing vervolgens uit met dezelfde Python-omgeving.
 
-Waarom zou ik chain-of-thought prompting gebruiken? Laat mij 1 correct antwoord en 2 onjuiste antwoorden zien.
+```bash
+python 05-advanced-prompts/python/aoai-solution.py
+```
 
-1. Om de LLM te leren hoe een probleem op te lossen.
+## Kennistest
+
+Waarom zou ik chain-of-thought-prompting gebruiken? Geef me 1 juist antwoord en 2 onjuiste antwoorden.
+
+1. Om de LLM te leren hoe die een probleem moet oplossen.
 1. B, Om de LLM te leren fouten in code te vinden.
-1. C, Om de LLM te instrueren verschillende oplossingen te bedenken.
+1. C, Om de LLM opdracht te geven met verschillende oplossingen te komen.
 
-A: 1, omdat chain-of-thought gaat over het laten zien aan de LLM hoe een probleem op te lossen door het te voorzien van een reeks stappen, soortgelijke problemen en hoe die zijn opgelost.
+A: 1, omdat chain-of-thought inhoudt dat je de LLM laat zien hoe die een probleem kan oplossen door een reeks stappen te geven, evenals vergelijkbare problemen en de manier waarop die zijn opgelost.
 
 ## 🚀 Uitdaging
 
-Je hebt zojuist de zelf verbeteren-techniek gebruikt in de opdracht. Neem een programma dat je hebt gebouwd en bedenk welke verbeteringen je eraan zou willen toepassen. Gebruik nu de zelf verbeteren-techniek om de voorgestelde wijzigingen toe te passen. Wat vond je van het resultaat, beter of slechter?
+Je hebt zojuist de self-refine-techniek gebruikt bij de opdracht. Kies een programma dat je hebt gebouwd en bedenk welke verbeteringen je erop zou willen toepassen. Gebruik nu de self-refine-techniek om de voorgestelde wijzigingen toe te passen. Wat vond je van het resultaat: beter of slechter?
 
-## Goed gedaan! Ga door met leren
+## Goed gedaan! Ga verder met leren
 
-Na het voltooien van deze les, bekijk onze [Collectie Generatieve AI Leren](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) om je kennis over Generatieve AI verder te verdiepen!
+Bekijk na het voltooien van deze les onze [Generatieve AI-leercollectie](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) om je kennis van generatieve AI verder uit te breiden!
 
-Ga naar Les 6 waar we onze kennis van Prompt Engineering toepassen door [tekstgeneratie-apps te bouwen](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
+Ga naar les 6, waar we onze kennis van prompt engineering toepassen door [apps voor tekstgeneratie te bouwen](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 

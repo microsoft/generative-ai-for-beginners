@@ -1,76 +1,84 @@
-# മെറ്റ ഫാമിലി മോഡലുകളുമായി നിർമ്മാണം 
+# മെറ്റാ കുടുംബ മോഡലുകൾ ഉപയോഗിച്ച് നിർമ്മിക്കൽ 
 
-## പരിചയം 
+## ആമുഖം 
 
-ഈ പാഠം ഇതുവരെയുണ്ടാക്കും: 
+ഈ പാഠത്തിൽ ഉൾപ്പെടുന്നത്: 
 
-- രണ്ട് പ്രധാന മെറ്റ ഫാമിലി മോഡലുകൾ പരിശോധിക്കുക - ല്ലാമ 3.1, ല്ലാമ 3.2 
-- ഓരോ മോഡലിനും ഉള്ള ഉപയോഗ കേസുകളും ദൃശ്യവുമായുള്ള അറിവ് 
-- ഓരോ മോഡലിന്റെയും വ്യത്യസ്ത സവിശേഷതകൾ ցույց കൊടുക്കുന്ന കോഡ് ഉദാഹരണം 
+- മെറ്റാ കുടുംബത്തിലെ രണ്ട് പ്രധാന മോഡലുകളായ Llama 3.1, Llama 3.2 എന്നിവയും കോഡ് മാതൃകകളിൽ ഉപയോഗിച്ചിരിക്കുന്ന നിലവിൽ ലഭ്യമായ ബദലുകളായ Llama 3.3, Llama 4 എന്നിവയും പരിശോധിക്കൽ 
+- ഓരോ മോഡലിന്റെയും ഉപയോഗസാഹചര്യങ്ങളും പ്രയോഗരീതികളും മനസ്സിലാക്കൽ 
+- ഓരോ മോഡലിന്റെയും സവിശേഷ സവിശേഷതകൾ കാണിക്കുന്ന കോഡ് മാതൃക 
 
 
-## മെറ്റ ഫാമിലി മോഡലുകൾ 
+## മെറ്റാ മോഡൽ കുടുംബം 
 
-ഈ പാഠത്തിൽ, നാം മെറ്റ ഫാമിലി അല്ലെങ്കിൽ "ല്ലാമ ഹെർഡ്" ൽ നിന്നുള്ള 2 മോഡലുകൾ പരിശോധിക്കും - ല്ലാമ 3.1, ല്ലാമ 3.2.
+ഈ പാഠത്തിൽ, മെറ്റാ കുടുംബത്തിൽ നിന്നുള്ള അല്ലെങ്കിൽ "Llama Herd" എന്നറിയപ്പെടുന്ന രണ്ട് മോഡലുകളായ Llama 3.1, Llama 3.2 എന്നിവ പരിശോധിക്കും. പ്രവർത്തിപ്പിക്കാവുന്ന കോഡ് ഉദാഹരണങ്ങളിൽ Microsoft Foundry Models കാറ്റലോഗിൽ നിലവിൽ ലഭ്യമായ ബദലുകളായ Llama 3.3, Llama 4 എന്നിവയാണ് ഉപയോഗിക്കുന്നത്.
 
-ഈ മോഡലുകൾ വ്യത്യസ്ത വേരിയന്റുകളിലുണ്ട്, [Microsoft Foundry Models catalog](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ൽ ലഭ്യമാണ്.
+ഈ മോഡലുകൾ വ്യത്യസ്ത വകഭേദങ്ങളായി ലഭ്യമാണ്; അവ [Microsoft Foundry Models കാറ്റലോഗിൽ](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ലഭ്യമാണ്.
 
-> **കുറിപ്പ്:** GitHub മോഡലുകൾ 2026 ജൂലൈ അവസാനം അവസാനിപ്പിക്കുന്നു. AI മോഡലുകളുമായി പ്രോട്ടോടൈപ്പ് ചെയ്യാൻ [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) ഉപയോഗിക്കുന്നതിന് കൂടുതൽ വിശദാംശങ്ങൾ ഇവിടെ കാണുക.
+> **കുറിപ്പ്:** GitHub Models 2026 ജൂലൈ അവസാനത്തോടെ പ്രവർത്തനം നിർത്തി. AI മോഡലുകൾ ഉപയോഗിച്ച് പ്രോട്ടോടൈപ്പ് ചെയ്യാൻ [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) ഉപയോഗിക്കുന്നതിനെക്കുറിച്ചുള്ള കൂടുതൽ വിവരങ്ങൾ ഇവിടെയുണ്ട്.
 
-മോഡൽ വേരിയന്റുകൾ: 
-- ല്ലാമ 3.1 - 70B ഇൻസ്ട്രക്റ്റ് 
-- ല്ലാമ 3.1 - 405B ഇൻസ്ട്രക്റ്റ് 
-- ല്ലാമ 3.2 - 11B വിഷൻ ഇൻസ്ട്രക്റ്റ് 
-- ല്ലാമ 3.2 - 90B വിഷൻ ഇൻസ്ട്രക്റ്റ് 
+> **കുറിപ്പ്:** ഈ പാഠം ആദ്യം എഴുതിയിരുന്ന നിർദ്ദിഷ്ട മോഡൽ പതിപ്പുകൾ (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct) പിന്നീട് Microsoft Foundry Models കാറ്റലോഗിൽ നിന്ന് പിൻവലിച്ചു. താഴെയുള്ള കോഡ് ഉദാഹരണങ്ങൾ Microsoft Foundry Models കാറ്റലോഗിൽ നിലവിൽ ലഭ്യമായ ബദലുകളായി `Llama-3.3-70B-Instruct`, `Llama-4-Scout-17B-16E-Instruct` എന്നിവ ഉപയോഗിക്കുന്നു; അതിനാൽ അവ ഇന്നും പ്രവർത്തിക്കും.
 
-*കുറിപ്പ്: ല്ലാമ 3 മൈക്രോസോഫ്റ്റ് ഫൌണ്ട്രി മോഡലുകളിൽ ലഭ്യമാണ്, പക്ഷേ ഈ പാഠത്തിൽ ഉൾപ്പെടുന്നില്ല*
+മോഡൽ വകഭേദങ്ങൾ (ഈ പാഠത്തിൽ ആദ്യം ഉൾപ്പെടുത്തിയിരുന്നതുപോലെ): 
+- Llama 3.1 - 70B Instruct (പിൻവലിച്ചു) 
+- Llama 3.1 - 405B Instruct (പിൻവലിച്ചു) 
+- Llama 3.2 - 11B Vision Instruct (പിൻവലിച്ചു) 
+- Llama 3.2 - 90B Vision Instruct (പിൻവലിച്ചു) 
 
-## ല്ലാമ 3.1 
+കോഡ് ഉദാഹരണങ്ങളിൽ ഉപയോഗിക്കുന്ന നിലവിൽ ലഭ്യമായ ബദലുകൾ: 
+- Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
+- Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
 
-405 ബില്ല്യൺ പാരാമീറ്ററുകളോടെ, ല്ലാമ 3.1 ഓപ്പൺ സോഴ്‌സ് LLM വിഭാഗത്തിൽപ്പെടുന്നത് ആണ്. 
+*കുറിപ്പ്: മുകളിൽ ചർച്ച ചെയ്ത Llama 3 വകഭേദങ്ങൾ ചരിത്രപരമായ പശ്ചാത്തലത്തിനായി നിലനിർത്തിയിട്ടുള്ളതാണ്; Microsoft Foundry Models-ൽ ഇനി ലഭ്യമല്ല.*
 
-ഈ മോഡൽ മുമ്പത്തെ റിലീസ് ല്ലാമ 3 നെ അപ്ഗ്രേഡ് ചെയ്യുന്നു: 
+## Llama 3.1 
 
-- വലിയ കണ്ടക്സ് വിൻഡോ - 128k ടോക്കണുകൾ എതിരെ 8k ടോക്കണുകൾ 
-- വലിയ പരമാവധി ഔട്ട്‌പുട്ട് ടോക്കണുകൾ - 4096 എതിർ 2048 
-- മെച്ചപ്പെട്ട ബഹുഭാഷാ പിന്തുണ - പരിശീലന ടോക്കണുകളുടെ വർധനവിന്റെ ഫലം 
+405 ബില്യൺ പാരാമീറ്ററുകളുള്ള Llama 3.1 ഓപ്പൺ സോഴ്‌സ് LLM വിഭാഗത്തിൽപ്പെടുന്നു. 
 
-ഇതുവഴി ല്ലാമ 3.1 ജനറേറ്റീവ് AI ആപ്ലിക്കേഷനുകൾക്ക് കൂടുതൽ സമുചിതമായ ഉപയോഗ കേസുകൾ കൈകാര്യം ചെയ്യാൻ കഴിയും, അവയിൽ: 
-- നാട്ടിൻതള്ള പ്രവർത്തന വിളി - LLM പ്രവൃത്തി പ്രക്രിയയ്ക്ക് പുറത്തുള്ള പുറത്തുള്ള ഉപകരണങ്ങളും ഫങ്ഷനുകളും വിളിക്കാൻ കഴിയുന്ന കഴിവ്
-- മെച്ചപ്പെട്ട RAG പെർഫോർമൻസ് - ഉയർന്ന കണ്ടക്സ് വിൻഡോ മൂലം 
-- സിന്തറ്റിക് ഡാറ്റ ജനറേഷൻ - ഫൈൻ-ട്യൂണിംഗിന് വേണ്ടിയുള്ള ഫലപ്രദമായ ഡാറ്റ സൃഷ്ടിക്കാൻ കഴിവ് 
+മുൻ പതിപ്പായ Llama 3-നെ അപേക്ഷിച്ച് താഴെപ്പറയുന്ന മെച്ചപ്പെടുത്തലുകൾ നൽകുന്നതിലൂടെ ഈ മോഡൽ അതിനെ നവീകരിക്കുന്നു: 
 
-### നാട്ടിൻതള്ള പ്രവർത്തന വിളി 
+- കൂടുതൽ വലിയ കോൺടെക്സ്റ്റ് വിൻഡോ - 8k ടോക്കണുകളെ അപേക്ഷിച്ച് 128k ടോക്കണുകൾ 
+- പരമാവധി ഔട്ട്‌പുട്ട് ടോക്കണുകളുടെ എണ്ണം കൂടുതൽ - 2048-നെ അപേക്ഷിച്ച് 4096 
+- മെച്ചപ്പെട്ട ബഹുഭാഷാ പിന്തുണ - പരിശീലന ടോക്കണുകളുടെ വർധനവിന്റെ ഫലമായി 
 
-ല്ലാമ 3.1 ഫങ്ഷൻ അല്ലെങ്കിൽ ടൂൾ വിളികൾ കൂടുതൽ ഫലപ്രദമാക്കാൻ ഫൈൻ-ട്യൂൺ ചെയ്‌തിരിക്കുന്നു. മോഡലിന് രണ്ട് ഇൻബിൽറ്റുൾ ടൂളുകൾ ഉണ്ട്, ഉപയോക്താവിന്റെ പ്രോസംബ് അടിസ്ഥാനമാക്കി ഉപയോഗിക്കേണ്ടതെന്ന് തിരിച്ചറിയാൻ കഴിയും. ഈ ടൂളുകൾ: 
+ഇവ GenAI ആപ്ലിക്കേഷനുകൾ നിർമ്മിക്കുമ്പോൾ കൂടുതൽ സങ്കീർണ്ണമായ ഉപയോഗസാഹചര്യങ്ങൾ കൈകാര്യം ചെയ്യാൻ Llama 3.1-നെ പ്രാപ്തമാക്കുന്നു; അവയിൽ ഉൾപ്പെടുന്നവ: 
+- നേറ്റീവ് ഫങ്ഷൻ കോളിംഗ് - LLM പ്രവർത്തനക്രമത്തിന് പുറത്തുള്ള ബാഹ്യ ടൂളുകളെയും ഫങ്ഷനുകളെയും വിളിക്കാനുള്ള കഴിവ്
+- മെച്ചപ്പെട്ട RAG പ്രകടനം - കൂടുതൽ ഉയർന്ന കോൺടെക്സ്റ്റ് വിൻഡോയുടെ ഫലമായി 
+- സിന്തറ്റിക് ഡാറ്റ സൃഷ്ടിക്കൽ - ഫൈൻ-ട്യൂണിംഗ് പോലുള്ള ജോലികൾക്കായി ഫലപ്രദമായ ഡാറ്റ സൃഷ്ടിക്കാനുള്ള കഴിവ് 
 
-- **Brave Search** - വെബ് സെർച്ച് നടത്തിക്കൊണ്ടു സമയബന്ധിത വിവരങ്ങൾ, പ്രധാനമായി കാലാവസ്ഥ പ്രാപ്തമാക്കാൻ ഉപയോഗിക്കുന്നു 
-- **Wolfram Alpha** - കൂടുതൽ സങ്കീർണ്ണ ഗണിത കണക്കുകൾക്കായി ഉപയോഗിക്കുന്നു, സ്വന്തം ഫങ്ഷനുകൾ എഴുതേണ്ടതില്ല. 
+### നേറ്റീവ് ഫങ്ഷൻ കോളിംഗ് 
 
-നിങ്ങൾക്ക് നിങ്ങൾക്കായി കസ്റ്റം ടൂളുകൾ സൃഷ്ടിക്കാൻ കഴിയും, അവ LLM വിളിക്കാം. 
+ഫങ്ഷൻ അല്ലെങ്കിൽ ടൂൾ കോളുകൾ നടത്തുന്നതിൽ കൂടുതൽ ഫലപ്രദമാകാൻ Llama 3.1-നെ ഫൈൻ-ട്യൂൺ ചെയ്തിട്ടുണ്ട്. ഉപയോക്താവിന്റെ പ്രോംപ്റ്റിന്റെ അടിസ്ഥാനത്തിൽ ഉപയോഗിക്കേണ്ടതുണ്ടെന്ന് മോഡലിന് തിരിച്ചറിയാൻ കഴിയുന്ന രണ്ട് ബിൽറ്റ്-ഇൻ ടൂളുകളും ഇതിലുണ്ട്. ഈ ടൂളുകൾ ഇവയാണ്: 
 
-താഴെ കൊടുത്തിരിക്കുന്ന കോഡ് ഉദാഹരണത്തിൽ: 
+- **Brave Search** - വെബ് തിരയൽ നടത്തി കാലാവസ്ഥ പോലുള്ള ഏറ്റവും പുതിയ വിവരങ്ങൾ ലഭിക്കാൻ ഉപയോഗിക്കാം 
+- **Wolfram Alpha** - കൂടുതൽ സങ്കീർണ്ണമായ ഗണിത കണക്കുകൂട്ടലുകൾക്കായി ഉപയോഗിക്കാം; അതിനാൽ സ്വന്തം ഫങ്ഷനുകൾ എഴുതേണ്ടതില്ല. 
 
-- സിസ്റ്റം പ്രോസംബിൽ ലഭ്യമായ ടൂളുകൾ (brave_search, wolfram_alpha) നിർവ്വചിക്കുന്നു. 
-- ഒരു യൂസർ പ്രോസംബ് അയയ്ക്കുന്നു, ഒരു പ്രത്യേക നഗരത്തിലെ കാലാവസ്ഥയെ കുറിച്ച് ചോദിക്കുന്നു. 
-- LLM Brave Search ടൂൾ കാൾ ആയി പ്രതികരിക്കും, ഇത് ഇങ്ങനെ കാണിക്കും `<|python_tag|>brave_search.call(query="Stockholm weather")` 
+LLM-ന് വിളിക്കാവുന്ന സ്വന്തം കസ്റ്റം ടൂളുകളും നിങ്ങൾക്ക് സൃഷ്ടിക്കാം. 
 
-*കുറിപ്പ്: ഈ ഉദാഹരണം ടൂൾ કોલ് മാത്രം നടത്തുന്നു, ഫലങ്ങൾ ലഭിക്കാൻ Brave API പേജിൽ നിങ്ങൾക്ക് സൗജന്യ അക്കൗണ്ട് ഉണ്ടാക്കേണ്ടതും ഫങ്ഷൻ തന്നെ നിർവ്വചിക്കേണ്ടതുമുണ്ട്.*
+താഴെയുള്ള കോഡ് ഉദാഹരണത്തിൽ: 
+
+- ലഭ്യമായ ടൂളുകൾ (brave_search, wolfram_alpha) സിസ്റ്റം പ്രോംപ്റ്റിൽ നിർവചിക്കുന്നു. 
+- ഒരു നിശ്ചിത നഗരത്തിലെ കാലാവസ്ഥയെക്കുറിച്ച് ചോദിക്കുന്ന ഉപയോക്തൃ പ്രോംപ്റ്റ് അയയ്ക്കുന്നു. 
+- LLM Brave Search ടൂളിലേക്ക് ഒരു ടൂൾ കോൾ മറുപടിയായി നൽകും; അത് ഇതുപോലെയിരിക്കും `<|python_tag|>brave_search.call(query="Stockholm weather")` 
+
+*കുറിപ്പ്: ഈ ഉദാഹരണം ടൂൾ കോൾ മാത്രം നടത്തുന്നു. ഫലങ്ങൾ ലഭിക്കണമെങ്കിൽ Brave API പേജിൽ സൗജന്യ അക്കൗണ്ട് സൃഷ്ടിച്ച് ഫങ്ഷൻ തന്നെ നിർവചിക്കേണ്ടതുണ്ട്.
 
 ```python 
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# മൈക്രോസോഫ്റ്റ് ഫൗണ്ട്രി പ്രോജക്ടിന്റെ "ഓവerview" പേജിൽ നിന്ന് ഇവ നേടുക
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Meta-Llama-3.1-405B-Instruct"
+# Meta-Llama-3.1-405B-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-3.3-70B-Instruct, a currently available alternative, instead
+model_name = "Llama-3.3-70B-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
 
@@ -86,68 +94,71 @@ You are a helpful assistant<|eot_id|>
 """
 
 messages = [
-    SystemMessage(content=tool_prompt),
-    UserMessage(content="What is the weather in Stockholm?"),
+    {"role": "system", "content": tool_prompt},
+    {"role": "user", "content": "What is the weather in Stockholm?"},
 
 ]
 
-response = client.complete(messages=messages, model=model_name)
+response = client.chat.completions.create(messages=messages, model=model_name)
 
 print(response.choices[0].message.content)
 ```
 
-## ല്ലാമ 3.2 
+## Llama 3.2 
 
-എൽഎൽഎം ആണെങ്കിലും, ല്ലാമ 3.1 ന്റെ ഒരു പരിമിതി ബഹുമാധ്യമതയുടെ അഭാവമാണ്. അതായത്, ചിത്രങ്ങൾ പോലുള്ള വിവിധ തരത്തിലുള്ള ഇൻപുട്ടുകൾ പ്രോസംബായി ഉപയോഗിക്കുകയും പ്രതികരിക്കുകയും ചെയ്യാൻ കഴിയാത്തത്. ഈ കഴിവ് ല്ലാമ 3.2 യുടെ മുഖ്യ സവിശേഷതയാണ്. ഇതിന് പുറമേയുള്ള സവിശേഷതകൾ: 
+LLM ആണെങ്കിലും, Llama 3.1-ന്റെ ഒരു പരിമിതി അതിന് മൾട്ടിമോഡാലിറ്റി ഇല്ലെന്നതാണ്. അതായത്, പ്രോംപ്റ്റുകളായി ചിത്രങ്ങൾ പോലുള്ള വിവിധ തരം ഇൻപുട്ടുകൾ ഉപയോഗിക്കാനും മറുപടികൾ നൽകാനുമുള്ള കഴിവില്ല. ഈ കഴിവാണ് Llama 3.2-ന്റെ പ്രധാന സവിശേഷതകളിലൊന്ന്. ഈ സവിശേഷതകളിൽ ഉൾപ്പെടുന്നവ: 
 
-- ബഹുമാധ്യമത - ടെക്സ്റ്റും ചിത്ര പ്രോസംബുകളും വിലയിരുത്താൻ കഴിവ് 
-- ചെറുതും മദ്ധ്യമാകുന്ന വലുപ്പ സാധ്യതകൾ (11B, 90B) - ഇതു വിന്യസിക്കുന്നതിൽ ലൈവറാണ്, 
-- ടെക്സ്റ്റ് മാത്രം വേരിയന്റുകൾ (1B, 3B) - ഇത് മോഡൽ എഡ്ജ്/മൊബൈൽ ഉപകരണങ്ങളിലാണ് വിന്യാസം നടത്താനും കുറഞ്ഞ ഇടവേള നൽകാനും സഹായിക്കുന്നു 
+- മൾട്ടിമോഡാലിറ്റി - ടെക്സ്റ്റ്, ഇമേജ് പ്രോംപ്റ്റുകൾ രണ്ടും വിലയിരുത്താനുള്ള കഴിവ് 
+- ചെറുതും ഇടത്തരവുമായ വലുപ്പത്തിലുള്ള വകഭേദങ്ങൾ (11B, 90B) - ഇത് വിന്യാസത്തിന് കൂടുതൽ വഴക്കമുള്ള തിരഞ്ഞെടുപ്പുകൾ നൽകുന്നു, 
+- ടെക്സ്റ്റ് മാത്രമുള്ള വകഭേദങ്ങൾ (1B, 3B) - ഇത് മോഡലിനെ എഡ്ജ് / മൊബൈൽ ഉപകരണങ്ങളിൽ വിന്യസിക്കാൻ അനുവദിക്കുകയും കുറഞ്ഞ ലേറ്റൻസി നൽകുകയും ചെയ്യുന്നു 
 
-ബഹുമാധ്യമ പിന്തുണ ഓപ്പൺ സോഴ്‌സ് മോഡലുകളുടെ ലോകത്ത് വലിയ മുന്നേറ്റമാണ്. താഴെ കൊടുത്തിരിക്കുന്ന കോഡ് ഉദാഹരണം ഒരു ചിത്രം കൂടാതെ ടെക്സ്റ്റ് പ്രോസംബ് സ്വീകരിച്ച് ല്ലാമ 3.2 90B നിൽ നിന്നുള്ള ചിത്ര വിശകലനം നേടുന്നു. 
+മൾട്ടിമോഡൽ പിന്തുണ ഓപ്പൺ സോഴ്‌സ് മോഡലുകളുടെ ലോകത്ത് വലിയൊരു മുന്നേറ്റമാണ്. താഴെയുള്ള കോഡ് ഉദാഹരണം ഒരു ചിത്രത്തിന്റെ വിശകലനം ലഭിക്കാൻ ചിത്രവും ടെക്സ്റ്റ് പ്രോംപ്റ്റും ഉപയോഗിക്കുന്നു. Llama 3.2 90B Vision Instruct പിൻവലിച്ചതിനാൽ, ഈ ഉദാഹരണം നിലവിൽ ലഭ്യമായ നേറ്റീവ് മൾട്ടിമോഡൽ ബദലായ `Llama-4-Scout-17B-16E-Instruct` ഉപയോഗിക്കുന്നു. 
 
 
-### ല്ലാമ 3.2 ൽ ബഹുമാധ്യമ പിന്തുണ
+### മൾട്ടിമോഡൽ പിന്തുണ (Llama 3.2 ആശയം; ഉദാഹരണത്തിൽ `Llama-4-Scout-17B-16E-Instruct` ഉപയോഗിക്കുന്നു)
 
 ```python 
+import base64
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import (
-    SystemMessage,
-    UserMessage,
-    TextContentItem,
-    ImageContentItem,
-    ImageUrl,
-    ImageDetailLevel,
-)
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-# നിങ്ങളുടെ Microsoft Foundry പ്രോജക്ടിന്റെ "അവലോകനം" പേജിൽ നിന്ന് ഇത് الحصول ചെയ്യുക
+# Get these from your Microsoft Foundry project's "Overview" page
 token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
-model_name = "Llama-3.2-90B-Vision-Instruct"
+# Llama-3.2-90B-Vision-Instruct was retired from Microsoft Foundry on 2026-06-13 with no replacement listed;
+# using Llama-4-Scout-17B-16E-Instruct, a currently available natively multimodal alternative, instead
+model_name = "Llama-4-Scout-17B-16E-Instruct"
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
+# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+client = OpenAI(
+    base_url=f"{endpoint.rstrip('/')}/openai/v1/",
+    api_key=token,
 )
 
-response = client.complete(
+# Images are sent as a base64-encoded data URL inside the user message
+with open("sample.jpg", "rb") as image_file:
+    image_data = base64.b64encode(image_file.read()).decode("utf-8")
+
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(
-            content="You are a helpful assistant that describes images in details."
-        ),
-        UserMessage(
-            content=[
-                TextContentItem(text="What's in this image?"),
-                ImageContentItem(
-                    image_url=ImageUrl.load(
-                        image_file="sample.jpg",
-                        image_format="jpg",
-                        detail=ImageDetailLevel.LOW)
-                ),
+        {
+            "role": "system",
+            "content": "You are a helpful assistant that describes images in detail.",
+        },
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "What's in this image?"},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{image_data}",
+                        "detail": "low",
+                    },
+                },
             ],
-        ),
+        },
     ],
     model=model_name,
 )
@@ -157,7 +168,7 @@ print(response.choices[0].message.content)
 
 ## പഠനം ഇവിടെ അവസാനിക്കുന്നില്ല, യാത്ര തുടരുക
 
-ഈ പാഠം പൂർത്തിയാക്കിയശേഷം, മെഴുകു നിങ്ങളുടെ ജനറേറ്റീവ് AI നോളജ് മെച്ചപ്പെടുത്താൻ നമ്മുടെ [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) കാണുക!
+ഈ പാഠം പൂർത്തിയാക്കിയ ശേഷം, നിങ്ങളുടെ ജനറേറ്റീവ് AI അറിവ് കൂടുതൽ മെച്ചപ്പെടുത്തുന്നത് തുടരാൻ ഞങ്ങളുടെ [ജനറേറ്റീവ് AI പഠന ശേഖരം](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) പരിശോധിക്കുക!
 
 ---
 

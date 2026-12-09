@@ -1,88 +1,88 @@
-# Het bouwen van tekstgeneratie-applicaties
+# Applicaties voor tekstgeneratie bouwen
 
-[![Het bouwen van tekstgeneratie-applicaties](../../../translated_images/nl/06-lesson-banner.a5c629f990a636c8.webp)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
+[![Applicaties voor tekstgeneratie bouwen](../../../translated_images/nl/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
 
 > _(Klik op de afbeelding hierboven om de video van deze les te bekijken)_
 
-Je hebt tot nu toe in deze leerroute gezien dat er kernconcepten zijn zoals prompts en zelfs een hele discipline genaamd "prompt engineering". Veel tools waarmee je kunt interacteren, zoals ChatGPT, Office 365, Microsoft Power Platform en meer, ondersteunen het gebruik van prompts om iets te bereiken.
+Je hebt in deze cursus tot nu toe gezien dat er kernconcepten zijn zoals prompts en zelfs een hele discipline die 'prompt engineering' heet. Veel tools waarmee je kunt communiceren, zoals ChatGPT, Office 365, Microsoft Power Platform en meer, ondersteunen het gebruik van prompts om iets te doen.
 
-Als je zo'n ervaring aan een app wilt toevoegen, moet je concepten zoals prompts en completions begrijpen en een bibliotheek kiezen om mee te werken. Dat is precies wat je in dit hoofdstuk zult leren.
+Om zo'n ervaring aan een app toe te voegen, moet je concepten zoals prompts en completions begrijpen en een bibliotheek kiezen om mee te werken. Dat is precies wat je in dit hoofdstuk leert.
 
-## Introductie
+## Inleiding
 
 In dit hoofdstuk ga je:
 
-- Leren over de openai-bibliotheek en de kernconcepten ervan.
-- Een tekstgeneratie-app bouwen met openai.
-- Begrijpen hoe je concepten als prompt, temperatuur en tokens gebruikt om een tekstgeneratie-app te bouwen.
+- Meer leren over de openai-bibliotheek en de kernconcepten ervan.
+- Een app voor tekstgeneratie bouwen met openai.
+- Begrijpen hoe je concepten zoals prompt, temperatuur en tokens gebruikt om een app voor tekstgeneratie te bouwen.
 
 ## Leerdoelen
 
 Aan het einde van deze les kun je:
 
-- Uitleggen wat een tekstgeneratie-app is.
-- Een tekstgeneratie-app bouwen met openai.
-- Je app configureren om meer of minder tokens te gebruiken en ook de temperatuur te wijzigen voor een gevarieerde output.
+- Uitleggen wat een app voor tekstgeneratie is.
+- Een app voor tekstgeneratie bouwen met openai.
+- Je app configureren om meer of minder tokens te gebruiken en ook de temperatuur aan te passen voor verschillende uitvoer.
 
-## Wat is een tekstgeneratie-app?
+## Wat is een app voor tekstgeneratie?
 
-Normaal gesproken heeft een app die je bouwt een soort interface zoals de volgende:
+Normaal gesproken heeft een app die je bouwt een soort interface, zoals de volgende:
 
-- Op commando gebaseerd. Console-apps zijn typische apps waarbij je een commando typt en die een taak uitvoert. Bijvoorbeeld, `git` is een op commando gebaseerde app.
-- Gebruikersinterface (UI). Sommige apps hebben grafische gebruikersinterfaces (GUIs) waar je op knoppen klikt, tekst invoert, opties selecteert en meer.
+- Opdrachtengebaseerd. Console-apps zijn typische apps waarin je een opdracht typt en de app een taak uitvoert. `git` is bijvoorbeeld een opdrachtengebaseerde app.
+- Gebruikersinterface (UI). Sommige apps hebben grafische gebruikersinterfaces (GUI's) waarin je op knoppen klikt, tekst invoert, opties selecteert en meer.
 
 ### Console- en UI-apps zijn beperkt
 
-Vergelijk het met een op commando gebaseerde app waarbij je een commando typt:
+Vergelijk dit met een opdrachtengebaseerde app waarin je een opdracht typt:
 
-- **Het is beperkt**. Je kunt niet zomaar elk commando typen, alleen de commando's die de app ondersteunt.
-- **Taalgebonden**. Sommige apps ondersteunen veel talen, maar standaard is de app gebouwd voor een specifieke taal, ook al kun je vaak extra taalondersteuning toevoegen.
+- **Beperkt**. Je kunt niet zomaar elke opdracht typen, alleen opdrachten die de app ondersteunt.
+- **Taalspecifiek**. Sommige apps ondersteunen veel talen, maar standaard is de app gebouwd voor een specifieke taal, zelfs als je ondersteuning voor meer talen kunt toevoegen.
 
-### Voordelen van tekstgeneratie-apps
+### Voordelen van apps voor tekstgeneratie
 
-Hoe verschilt een tekstgeneratie-app dan?
+Waarin verschilt een app voor tekstgeneratie dan?
 
-In een tekstgeneratie-app heb je meer flexibiliteit; je bent niet beperkt tot een set commando's of een specifieke invoertaal. In plaats daarvan kun je natuurlijke taal gebruiken om met de app te communiceren. Een ander voordeel is dat je al interactie hebt met een databron die getraind is op een enorme hoeveelheid informatie, terwijl een traditionele app vaak beperkt is tot wat er in een database staat.
+In een app voor tekstgeneratie heb je meer flexibiliteit: je bent niet beperkt tot een reeks opdrachten of een specifieke invoertaal. In plaats daarvan kun je natuurlijke taal gebruiken om met de app te communiceren. Een ander voordeel is dat je al communiceert met een gegevensbron die is getraind op een enorme hoeveelheid informatie, terwijl een traditionele app mogelijk beperkt is tot wat er in een database staat.
 
-### Wat kan ik bouwen met een tekstgeneratie-app?
+### Wat kan ik bouwen met een app voor tekstgeneratie?
 
-Er zijn veel dingen die je kunt bouwen. Bijvoorbeeld:
+Je kunt veel dingen bouwen. Bijvoorbeeld:
 
-- **Een chatbot**. Een chatbot die vragen beantwoordt over onderwerpen zoals je bedrijf en diens producten zou een goede match kunnen zijn.
-- **Helper**. LLM's zijn uitstekend in zaken zoals het samenvatten van tekst, het verkrijgen van inzichten uit tekst, het produceren van tekst zoals cv's en meer.
-- **Code-assistent**. Afhankelijk van het taalmodel dat je gebruikt, kun je een code-assistent bouwen die je helpt code te schrijven. Bijvoorbeeld kun je producten gebruiken zoals GitHub Copilot en ChatGPT om je code te helpen schrijven.
+- **Een chatbot**. Een chatbot die vragen beantwoordt over onderwerpen zoals je bedrijf en de producten ervan, kan een goede keuze zijn.
+- **Hulpmiddel**. LLM's zijn erg geschikt voor zaken als het samenvatten van tekst, inzichten uit tekst halen, tekst zoals cv's produceren en meer.
+- **Codeassistent**. Afhankelijk van het taalmodel dat je gebruikt, kun je een codeassistent bouwen die je helpt code te schrijven. Je kunt bijvoorbeeld een product zoals GitHub Copilot en ook ChatGPT gebruiken om code te schrijven.
 
-## Hoe kan ik beginnen?
+## Hoe kan ik aan de slag?
 
-Je moet een manier vinden om te integreren met een LLM, wat meestal neerkomt op de volgende twee benaderingen:
+Je moet een manier vinden om te integreren met een LLM. Dat houdt meestal de volgende twee benaderingen in:
 
-- Gebruik een API. Hierbij stel je webverzoeken samen met je prompt en krijg je de gegenereerde tekst terug.
-- Gebruik een bibliotheek. Bibliotheken helpen de API-aanroepen te kapselen en maken ze makkelijker te gebruiken.
+- Een API gebruiken. Hierbij stel je webverzoeken samen met je prompt en krijg je gegenereerde tekst terug.
+- Een bibliotheek gebruiken. Bibliotheken helpen de API-aanroepen in te kapselen en maken ze eenvoudiger te gebruiken.
 
 ## Bibliotheken/SDK's
 
-Er zijn een paar bekende bibliotheken om met LLM's te werken zoals:
+Er zijn een paar bekende bibliotheken voor het werken met LLM's, zoals:
 
-- **openai**, deze bibliotheek maakt het makkelijk om je model te verbinden en prompts te versturen.
+- **openai**. Deze bibliotheek maakt het eenvoudig om verbinding te maken met je model en prompts te versturen.
 
-Vervolgens zijn er bibliotheken die op een hoger niveau opereren zoals:
+Daarnaast zijn er bibliotheken die op een hoger niveau werken, zoals:
 
 - **Langchain**. Langchain is bekend en ondersteunt Python.
 - **Semantic Kernel**. Semantic Kernel is een bibliotheek van Microsoft die de talen C#, Python en Java ondersteunt.
 
-## Eerste app met openai
+## Je eerste app met openai
 
-Laten we bekijken hoe we onze eerste app kunnen bouwen, welke bibliotheken we nodig hebben, hoeveel er vereist is enzovoort.
+Laten we eens kijken hoe we onze eerste app kunnen bouwen, welke bibliotheken we nodig hebben, hoeveel er nodig is, enzovoort.
 
-### Installeer openai
+### openai installeren
 
-Er zijn veel bibliotheken om te communiceren met OpenAI of Azure OpenAI. Het is mogelijk om ook verschillende programmeertalen te gebruiken zoals C#, Python, JavaScript, Java en meer. Wij hebben gekozen om de `openai` Python-bibliotheek te gebruiken, dus we installeren die met `pip`.
+Er zijn veel bibliotheken beschikbaar om met OpenAI of Azure OpenAI te communiceren. Je kunt ook allerlei programmeertalen gebruiken, zoals C#, Python, JavaScript, Java en meer. We hebben ervoor gekozen de Python-bibliotheek `openai` te gebruiken, dus gebruiken we `pip` om deze te installeren.
 
 ```bash
 pip install openai
 ```
 
-### Maak een resource aan
+### Een resource maken
 
 Je moet de volgende stappen uitvoeren:
 
@@ -90,28 +90,28 @@ Je moet de volgende stappen uitvoeren:
 - Krijg toegang tot Azure OpenAI. Ga naar [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) en vraag toegang aan.
 
   > [!NOTE]
-  > Ten tijde van schrijven moet je toegang aanvragen voor Azure OpenAI.
+  > Op het moment van schrijven moet je toegang tot Azure OpenAI aanvragen.
 
 - Installeer Python <https://www.python.org/>
-- Heb een Azure OpenAI Service resource aangemaakt. Zie deze gids voor het [aanmaken van een resource](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
+- Maak een Azure OpenAI Service-resource. Raadpleeg deze handleiding voor informatie over hoe je [een resource maakt](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
 
-### Zoek API-sleutel en endpoint
+### API-sleutel en eindpunt zoeken
 
-Op dit moment moet je aan je `openai` bibliotheek doorgeven welke API-sleutel te gebruiken. Om je API-sleutel te vinden, ga je naar het gedeelte "Keys and Endpoint" van je Azure OpenAI-resource en kopieer je de waarde van "Key 1".
+Op dit punt moet je je `openai`-bibliotheek laten weten welke API-sleutel je wilt gebruiken. Ga naar de sectie 'Keys and Endpoint' van je Azure OpenAI-resource om je API-sleutel te vinden en kopieer de waarde 'Key 1'.
 
-![Keys and Endpoint resource blade in Azure Portal](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
+![Resourcevenster Keys and Endpoint in Azure Portal](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
 
-Nu je deze informatie hebt gekopieerd, laten we de bibliotheken instrueren deze te gebruiken.
+Nu je deze informatie hebt gekopieerd, gaan we de bibliotheken instrueren om deze te gebruiken.
 
 > [!NOTE]
-> Het is verstandig je API-sleutel van je code te scheiden. Dat kun je doen door gebruik te maken van omgevingsvariabelen.
+> Het is verstandig om je API-sleutel gescheiden te houden van je code. Dat kun je doen met omgevingsvariabelen.
 >
 > - Stel de omgevingsvariabele `OPENAI_API_KEY` in op je API-sleutel.
 >   `export OPENAI_API_KEY='sk-...'`
 
-### Stel Azure-configuratie in
+### Azure-configuratie instellen
 
-Als je Azure OpenAI (nu onderdeel van Microsoft Foundry) gebruikt, zo stel je de configuratie in. We gebruiken de standaard `OpenAI` client gericht op de Azure OpenAI `/openai/v1/` endpoint, die werkt met de Responses API en geen `api_version` nodig heeft:
+Als je Azure OpenAI gebruikt (nu onderdeel van Microsoft Foundry), stel je de configuratie als volgt in. We gebruiken de standaardclient `OpenAI` die is gericht op het Azure OpenAI-eindpunt `/openai/v1/`. Deze werkt met de Responses API en heeft geen `api_version` nodig:
 
 ```python
 import os
@@ -123,33 +123,33 @@ client = OpenAI(
 )
 ```
 
-Bovenstaande stelt het volgende in:
+Hierboven stellen we het volgende in:
 
-- `api_key`, dit is je API-sleutel gevonden in de Azure Portal of Microsoft Foundry portal.
-- `base_url`, dit is je Foundry resource endpoint met `/openai/v1/` eraan toegevoegd. De stabiele v1 endpoint werkt over OpenAI en Azure OpenAI heen zonder `api_version`-beheer.
+- `api_key`, dit is je API-sleutel die je vindt in Azure Portal of de Microsoft Foundry-portal.
+- `base_url`, dit is het eindpunt van je Foundry-resource met `/openai/v1/` eraan toegevoegd. Het stabiele v1-eindpunt werkt met OpenAI en Azure OpenAI zonder `api_version`-beheer.
 
-> [!NOTE] > `os.environ` leest omgevingsvariabelen. Je kunt het gebruiken om omgevingsvariabelen zoals `AZURE_OPENAI_API_KEY` en `AZURE_OPENAI_ENDPOINT` te lezen. Stel deze omgevingsvariabelen in je terminal in of gebruik een bibliotheek zoals `dotenv`.
+> [!NOTE] > `os.environ` leest omgevingsvariabelen. Je kunt dit gebruiken om omgevingsvariabelen zoals `AZURE_OPENAI_API_KEY` en `AZURE_OPENAI_ENDPOINT` te lezen. Stel deze omgevingsvariabelen in je terminal in of gebruik een bibliotheek zoals `dotenv`.
 
 ## Tekst genereren
 
-De manier om tekst te genereren is door de Responses API te gebruiken via de `responses.create` methode. Hier is een voorbeeld:
+Je genereert tekst met de Responses API via de methode `responses.create`. Hier volgt een voorbeeld:
 
 ```python
 prompt = "Complete the following: Once upon a time there was a"
 
 response = client.responses.create(
-    model="gpt-5-mini",  # dit is de naam van je modeluitrol
+    model="gpt-5-mini",  # this is your model deployment name
     input=prompt,
     store=False,
 )
 print(response.output_text)
 ```
 
-In bovenstaande code maken we een response aan en geven het model door dat we willen gebruiken en de prompt. Daarna printen we de gegenereerde tekst via `response.output_text`.
+In de bovenstaande code maken we een response en geven we het model op dat we willen gebruiken, samen met de prompt. Vervolgens drukken we de gegenereerde tekst af via `response.output_text`.
 
-### Conversaties met meerdere beurten
+### Gesprekken met meerdere beurten
 
-De Responses API is zeer geschikt voor zowel tekstgeneratie in één beurt als voor chatbots met meerdere beurten - je geeft een lijst met berichten in `input` mee om een gesprek op te bouwen:
+De Responses API is geschikt voor zowel tekstgeneratie in één beurt als chatbots met meerdere beurten: je geeft een lijst met berichten op in `input` om een gesprek op te bouwen:
 
 ```python
 from openai import OpenAI
@@ -160,11 +160,11 @@ response = client.responses.create(model="gpt-5-mini", input="Hello world", stor
 print(response.output_text)
 ```
 
-Meer over deze functionaliteit in een aankomend hoofdstuk.
+Meer over deze functionaliteit in een volgend hoofdstuk.
 
-## Oefening - jouw eerste tekstgeneratie-app
+## Oefening - je eerste app voor tekstgeneratie
 
-Nu we hebben geleerd hoe we openai kunnen instellen en configureren, is het tijd om je eerste tekstgeneratie-app te bouwen. Volg deze stappen om je app te bouwen:
+Nu we hebben geleerd hoe we openai instellen en configureren, is het tijd om je eerste app voor tekstgeneratie te bouwen. Volg deze stappen om je app te bouwen:
 
 1. Maak een virtuele omgeving en installeer openai:
 
@@ -175,12 +175,12 @@ Nu we hebben geleerd hoe we openai kunnen instellen en configureren, is het tijd
    ```
 
    > [!NOTE]
-   > Als je Windows gebruikt, typ dan `venv\Scripts\activate` in plaats van `source venv/bin/activate`.
+   > Als je Windows gebruikt, typ je `venv\Scripts\activate` in plaats van `source venv/bin/activate`.
 
    > [!NOTE]
-   > Vind je Azure OpenAI-sleutel door naar [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) te gaan, zoek naar `Open AI`, selecteer de `Open AI resource` en klik vervolgens op `Keys and Endpoint` en kopieer de waarde van `Key 1`.
+   > Zoek je Azure OpenAI-sleutel door naar [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) te gaan en te zoeken naar `Open AI`. Selecteer vervolgens `Open AI resource`, daarna `Keys and Endpoint` en kopieer de waarde `Key 1`.
 
-1. Maak een _app.py_-bestand aan en geef deze de volgende code:
+1. Maak een bestand _app.py_ en voeg de volgende code toe:
 
    ```python
    import os
@@ -192,20 +192,20 @@ Nu we hebben geleerd hoe we openai kunnen instellen en configureren, is het tijd
    )
    deployment_name = "<deployment name>"
 
-   # voeg je voltooiingscode toe
+   # add your completion code
    prompt = "Complete the following: Once upon a time there was a"
 
-   # doe een verzoek met de Responses API
+   # make a request using the Responses API
    response = client.responses.create(model=deployment_name, input=prompt, store=False)
 
-   # print antwoord
+   # print response
    print(response.output_text)
    ```
 
    > [!NOTE]
-   > Als je gewone OpenAI (niet Azure) gebruikt, gebruik `client = OpenAI(api_key="<vervang deze waarde door je OpenAI sleutel>")` (zonder `base_url`) en geef een modelnaam door zoals `gpt-5-mini` in plaats van een deploymentnaam.
+   > Als je gewone OpenAI gebruikt (geen Azure), gebruik je `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (geen `base_url`) en geef je een modelnaam zoals `gpt-5-mini` op in plaats van een implementatienaam.
 
-   Je zou ongeveer de volgende output moeten zien:
+   Je zou een uitvoer zoals de volgende moeten zien:
 
    ```output
     very unhappy _____.
@@ -213,25 +213,25 @@ Nu we hebben geleerd hoe we openai kunnen instellen en configureren, is het tijd
    Once upon a time there was a very unhappy mermaid.
    ```
 
-## Verschillende soorten prompts, voor verschillende dingen
+## Verschillende soorten prompts voor verschillende doeleinden
 
-Nu je hebt gezien hoe je tekst kunt genereren met een prompt, heb je zelfs een programma draaien dat je kunt aanpassen om verschillende soorten tekst te genereren.
+Nu heb je gezien hoe je tekst genereert met behulp van een prompt. Je hebt zelfs een programma dat werkt en dat je kunt aanpassen om verschillende soorten tekst te genereren.
 
-Prompts kunnen worden gebruikt voor allerlei taken. Bijvoorbeeld:
+Prompts kun je voor allerlei taken gebruiken. Bijvoorbeeld:
 
-- **Genereer een type tekst**. Bijvoorbeeld, je kunt een gedicht genereren, vragen voor een quiz, enzovoort.
-- **Zoek informatie op**. Je kunt prompts gebruiken om informatie op te zoeken zoals in het volgende voorbeeld: 'Wat betekent CORS in webontwikkeling?'.
-- **Genereer code**. Je kunt prompts gebruiken om code te genereren, bijvoorbeeld een reguliere expressie die e-mailadressen controleert of waarom niet een heel programma genereren, zoals een webapp?
+- **Een bepaald soort tekst genereren**. Je kunt bijvoorbeeld een gedicht of vragen voor een quiz genereren.
+- **Informatie opzoeken**. Je kunt prompts gebruiken om informatie op te zoeken, zoals in het volgende voorbeeld: 'Wat betekent CORS in webontwikkeling?'.
+- **Code genereren**. Je kunt prompts gebruiken om code te genereren, bijvoorbeeld om een reguliere expressie te ontwikkelen waarmee e-mailadressen worden gevalideerd. Of waarom genereer je niet een heel programma, zoals een webapp?
 
-## Een praktischer toepassingsvoorbeeld: een recepten-generator
+## Een praktischer gebruiksscenario: een receptengenerator
 
-Stel je voor dat je ingrediënten thuis hebt en iets wilt koken. Daarvoor heb je een recept nodig. Een manier om recepten te vinden is via een zoekmachine, of je kunt een LLM daarvoor gebruiken.
+Stel je voor dat je ingrediënten in huis hebt en iets wilt koken. Daarvoor heb je een recept nodig. Je kunt recepten zoeken met een zoekmachine, maar je kunt hiervoor ook een LLM gebruiken.
 
-Je zou een prompt kunnen schrijven zoals:
+Je zou bijvoorbeeld de volgende prompt kunnen schrijven:
 
-> "Toon me 5 recepten voor een gerecht met de volgende ingrediënten: kip, aardappelen en wortels. Per recept, lijst alle gebruikte ingrediënten op."
+> "Toon me 5 recepten voor een gerecht met de volgende ingrediënten: kip, aardappelen en wortels. Vermeld per recept alle gebruikte ingrediënten."
 
-Gegeven bovenstaande prompt zou je een vergelijkbare reactie kunnen krijgen:
+Op basis van de bovenstaande prompt krijg je misschien een antwoord zoals dit:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -295,14 +295,14 @@ Ingredients:
 - 1 teaspoon dried oregano
 ```
 
-Deze uitkomst is geweldig, ik weet wat ik kan koken. Op dit punt kunnen nuttige verbeteringen zijn:
+Dit is een geweldig resultaat: ik weet wat ik kan koken. Op dit punt zouden de volgende verbeteringen nuttig kunnen zijn:
 
-- Ingrediënten filteren die ik niet lekker vind of waar ik allergisch voor ben.
-- Een boodschappenlijst maken, voor het geval ik niet alle ingrediënten in huis heb.
+- Ingrediënten verwijderen die ik niet lust of waarvoor ik allergisch ben.
+- Een boodschappenlijst maken voor het geval ik niet alle ingrediënten in huis heb.
 
-Voor bovenstaande gevallen voegen we een extra prompt toe:
+Laten we voor de bovenstaande gevallen een extra prompt toevoegen:
 
-> "Verwijder alsjeblieft recepten met knoflook omdat ik daar allergisch voor ben en vervang het door iets anders. Maak ook een boodschappenlijst voor de recepten, rekening houdend met dat ik al kip, aardappelen en wortels in huis heb."
+> "Verwijder recepten met knoflook, want ik ben daarvoor allergisch, en vervang die door iets anders. Maak ook een boodschappenlijst voor de recepten, rekening houdend met het feit dat ik al kip, aardappelen en wortels in huis heb."
 
 Nu heb je een nieuw resultaat, namelijk:
 
@@ -371,20 +371,20 @@ Shopping List:
 - Pepper
 ```
 
-Dat zijn je vijf recepten zonder knoflook en je hebt ook een boodschappenlijst, rekening houdend met wat je al in huis hebt.
+Dat zijn je vijf recepten, zonder knoflook, en je hebt ook een boodschappenlijst waarin rekening wordt gehouden met wat je al in huis hebt.
 
-## Oefening - bouw een recepten-generator
+## Oefening - een receptengenerator bouwen
 
-Nu we een scenario hebben uitgewerkt, laten we code schrijven die bij het gedemonstreerde scenario past. Volg deze stappen:
+Nu we een scenario hebben doorlopen, gaan we code schrijven die overeenkomt met het getoonde scenario. Volg hiervoor deze stappen:
 
-1. Gebruik het bestaande _app.py_-bestand als startpunt
-1. Zoek de variabele `prompt` en verander de code ervan naar het volgende:
+1. Gebruik het bestaande bestand _app.py_ als uitgangspunt
+1. Zoek de variabele `prompt` en wijzig de code als volgt:
 
    ```python
    prompt = "Show me 5 recipes for a dish with the following ingredients: chicken, potatoes, and carrots. Per recipe, list all the ingredients used"
    ```
 
-   Als je nu de code uitvoert, zou je een vergelijkbare output moeten zien als:
+   Als je de code nu uitvoert, zou je een uitvoer moeten zien die lijkt op:
 
    ```output
    -Chicken Stew with Potatoes and Carrots: 3 tablespoons oil, 1 onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 bay leaf, 1 thyme sprig, 1/2 teaspoon salt, 1/4 teaspoon black pepper, 1 1/2 cups chicken broth, 1/2 cup dry white wine, 2 tablespoons chopped fresh parsley, 2 tablespoons unsalted butter, 1 1/2 pounds boneless, skinless chicken thighs, cut into 1-inch pieces
@@ -396,22 +396,22 @@ Nu we een scenario hebben uitgewerkt, laten we code schrijven die bij het gedemo
    -Chicken, Potato, and Carrot Curry: 1 tablespoon vegetable oil, 1 large onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 teaspoon ground coriander, 1 teaspoon ground cumin, 1/2 teaspoon ground turmeric, 1/2 teaspoon ground ginger, 1/4 teaspoon cayenne pepper, 2 cups chicken broth, 1/2 cup dry white wine, 1 (15-ounce) can chickpeas, drained and rinsed, 1/2 cup raisins, 1/2 cup chopped fresh cilantro
    ```
 
-   > LET OP, je LLM is niet deterministisch, dus je kunt elke keer dat je het programma uitvoert verschillende resultaten krijgen.
+   > LET OP: je LLM is niet-deterministisch, dus je kunt elke keer dat je het programma uitvoert andere resultaten krijgen.
 
-   Geweldig, laten we eens kijken hoe we dingen kunnen verbeteren. Om dingen te verbeteren willen we dat de code flexibel is, zodat ingrediënten en aantal recepten aangepast en veranderd kunnen worden.
+   Mooi, laten we eens kijken hoe we dingen kunnen verbeteren. We willen de code flexibel maken, zodat we de ingrediënten en het aantal recepten kunnen aanpassen.
 
-1. Laten we de code op de volgende manier wijzigen:
+1. Laten we de code als volgt aanpassen:
 
    ```python
    no_recipes = input("No of recipes (for example, 5): ")
 
    ingredients = input("List of ingredients (for example, chicken, potatoes, and carrots): ")
 
-   # interpoleer het aantal recepten in de prompt en ingrediënten
+   # interpolate the number of recipes into the prompt an ingredients
    prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used"
    ```
 
-   Het uitvoeren van de code voor een test kan er zo uitzien:
+   Een testrun met deze code kan er zo uitzien:
 
    ```output
    No of recipes (for example, 5): 3
@@ -422,13 +422,13 @@ Nu we een scenario hebben uitgewerkt, laten we code schrijven die bij het gedemo
    -Strawberry milk: milk, strawberries, sugar, vanilla extract
    ```
 
-### Verbeteren door filter en boodschappenlijst toe te voegen
+### Verbeteren door een filter en boodschappenlijst toe te voegen
 
-We hebben nu een werkende app die recepten kan produceren en het is flexibel omdat het afhankelijk is van invoer van de gebruiker, zowel qua aantal recepten als de gebruikte ingrediënten.
+We hebben nu een werkende app die recepten kan maken en flexibel is, omdat deze invoer van de gebruiker gebruikt, zowel voor het aantal recepten als voor de gebruikte ingrediënten.
 
-Om het verder te verbeteren willen we het volgende toevoegen:
+Om de app verder te verbeteren, willen we het volgende toevoegen:
 
-- **Ingrediënten filteren**. We willen in staat zijn om ingrediënten te filteren die we niet lekker vinden of waarvoor we allergisch zijn. Om deze wijziging door te voeren, kunnen we onze bestaande prompt aanpassen en een filtervoorwaarde aan het einde toevoegen zoals:
+- **Ingrediënten filteren**. We willen ingrediënten kunnen filteren die we niet lusten of waarvoor we allergisch zijn. Om deze wijziging door te voeren, kunnen we onze bestaande prompt aanpassen en er een filtervoorwaarde aan het einde aan toevoegen, zoals hier:
 
   ```python
   filter = input("Filter (for example, vegetarian, vegan, or gluten-free): ")
@@ -436,9 +436,9 @@ Om het verder te verbeteren willen we het volgende toevoegen:
   prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used, no {filter}"
   ```
 
-  Boven voegen we `{filter}` toe aan het einde van de prompt en we leggen ook de filterwaarde vast van de gebruiker.
+  Hierboven voegen we `{filter}` toe aan het einde van de prompt en halen we ook de filterwaarde op bij de gebruiker.
 
-  Een voorbeeldinvoer bij het uitvoeren van het programma kan nu zo eruitzien:
+  Een voorbeeld van invoer bij het uitvoeren van het programma kan er nu zo uitzien:
 
   ```output
   No of recipes (for example, 5): 3
@@ -505,14 +505,13 @@ Om het verder te verbeteren willen we het volgende toevoegen:
   5. Add to soup and simmer for an additional 5 minutes, or until soup has thickened.
   ```
 
-  Zoals je ziet zijn recepten met melk eruit gefilterd. Maar als je lactose-intolerant bent, wil je misschien ook recepten met kaas eruit filteren, dus het is belangrijk duidelijk te zijn.
+  Zoals je ziet, zijn alle recepten met melk eruit gefilterd. Maar als je lactose-intolerant bent, wil je misschien ook recepten met kaas eruit filteren. Het is dus belangrijk om duidelijk te zijn.
 
+- **Een boodschappenlijst maken**. We willen een boodschappenlijst maken en daarbij rekening houden met wat we al in huis hebben.
 
-- **Maak een boodschappenlijst**. We willen een boodschappenlijst maken, rekening houdend met wat we al thuis hebben.
+  Voor deze functionaliteit kunnen we proberen alles met één prompt op te lossen, of we kunnen het opsplitsen in twee prompts. Laten we de tweede aanpak proberen. We stellen voor een extra prompt toe te voegen, maar daarvoor moeten we het resultaat van de eerste prompt als context toevoegen aan de tweede prompt.
 
-  Voor deze functionaliteit kunnen we proberen alles in één prompt op te lossen, of we kunnen het opsplitsen in twee prompts. Laten we de laatste benadering proberen. Hier suggereert men een extra prompt toe te voegen, maar daarvoor moeten we het resultaat van de eerste prompt als context toevoegen aan de tweede prompt.
-
-  Zoek het deel in de code waar het resultaat van de eerste prompt wordt afgedrukt en voeg hieronder de volgende code toe:
+  Zoek het deel in de code waar het resultaat van de eerste prompt wordt afgedrukt en voeg de volgende code eronder toe:
 
   ```python
   old_prompt_result = response.output_text
@@ -521,26 +520,26 @@ Om het verder te verbeteren willen we het volgende toevoegen:
   new_prompt = f"{old_prompt_result} {prompt}"
   response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
 
-  # print antwoord
+  # print response
   print("Shopping list:")
   print(response.output_text)
   ```
 
   Let op het volgende:
 
-  1. We construeren een nieuwe prompt door het resultaat van de eerste prompt toe te voegen aan de nieuwe prompt:
+  1. We stellen een nieuwe prompt samen door het resultaat van de eerste prompt aan de nieuwe prompt toe te voegen:
 
      ```python
      new_prompt = f"{old_prompt_result} {prompt}"
      ```
 
-  1. We doen een nieuw verzoek, maar houden ook rekening met het aantal tokens dat we in de eerste prompt hebben gevraagd, dus zeggen we deze keer dat `max_output_tokens` 1200 is.
+  1. We doen een nieuw verzoek en houden ook rekening met het aantal tokens waar we in de eerste prompt om vroegen. Daarom stellen we `max_output_tokens` deze keer in op 1200.
 
      ```python
      response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
      ```
 
-     Als we deze code uitvoeren, komen we uit op het volgende resultaat:
+     Als we deze code uitproberen, krijgen we nu de volgende uitvoer:
 
      ```output
      No of recipes (for example, 5): 2
@@ -554,19 +553,19 @@ Om het verder te verbeteren willen we het volgende toevoegen:
      -Flour, baking powder, baking soda, salt, sugar, egg, buttermilk, butter, apple, nutmeg, cinnamon, allspice
      ```
 
-## Verbeter je opzet
+## Je configuratie verbeteren
 
-Wat we tot nu toe hebben is code die werkt, maar er zijn enkele aanpassingen die we moeten doen om de zaken verder te verbeteren. Enkele dingen die we moeten doen zijn:
+Wat we tot nu toe hebben, is code die werkt, maar er zijn een paar aanpassingen die we moeten doen om de zaken verder te verbeteren. Enkele dingen die we moeten doen zijn:
 
-- **Scheiding van geheimen en code**, zoals de API-sleutel. Geheimen horen niet in de code thuis en moeten op een veilige plek worden opgeslagen. Om geheimen te scheiden van code kunnen we omgevingsvariabelen gebruiken en bibliotheken zoals `python-dotenv` om deze uit een bestand te laden. Zo zou dat er in code uitzien:
+- **Geheimen scheiden van code**, zoals de API-sleutel. Geheimen horen niet in code thuis en moeten op een veilige locatie worden opgeslagen. Om geheimen van code te scheiden, kunnen we omgevingsvariabelen en bibliotheken zoals `python-dotenv` gebruiken om ze uit een bestand te laden. Zo zou dat er in code uitzien:
 
-  1. Maak een `.env`-bestand aan met de volgende inhoud:
+  1. Maak een bestand `.env` met de volgende inhoud:
 
      ```bash
      OPENAI_API_KEY=sk-...
      ```
 
-     > Let op, voor Azure OpenAI in Microsoft Foundry moet je in plaats daarvan de volgende omgevingsvariabelen instellen:
+     > Let op: voor Azure OpenAI in Microsoft Foundry moet je in plaats daarvan de volgende omgevingsvariabelen instellen:
 
      ```bash
      AZURE_OPENAI_API_KEY=<replace>
@@ -574,7 +573,7 @@ Wat we tot nu toe hebben is code die werkt, maar er zijn enkele aanpassingen die
      AZURE_OPENAI_API_VERSION=2024-10-21
      ```
 
-     In de code laad je de omgevingsvariabelen als volgt:
+     In code laad je de omgevingsvariabelen als volgt:
 
      ```python
      import os
@@ -586,7 +585,7 @@ Wat we tot nu toe hebben is code die werkt, maar er zijn enkele aanpassingen die
      client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
      ```
 
-- **Een woord over tokenlengte**. We moeten nadenken over hoeveel tokens we nodig hebben om de gewenste tekst te genereren. Tokens kosten geld, dus waar mogelijk moeten we proberen spaarzaam te zijn met het aantal tokens dat we gebruiken. Bijvoorbeeld, kunnen we de prompt zo formuleren dat we minder tokens nodig hebben?
+- **Een woord over de tokenlengte**. We moeten bedenken hoeveel tokens we nodig hebben om de gewenste tekst te genereren. Tokens kosten geld, dus waar mogelijk moeten we proberen zuinig om te gaan met het aantal tokens dat we gebruiken. Kunnen we de prompt bijvoorbeeld zo formuleren dat we minder tokens nodig hebben?
 
   Om het aantal gebruikte tokens te wijzigen, kun je de parameter `max_output_tokens` gebruiken. Als je bijvoorbeeld 100 tokens wilt gebruiken, doe je het volgende:
 
@@ -594,37 +593,37 @@ Wat we tot nu toe hebben is code die werkt, maar er zijn enkele aanpassingen die
   response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, store=False)
   ```
 
-- **Experimenteren met temperatuur**. Temperatuur hebben we tot nu toe niet besproken, maar het is een belangrijke context voor de werking van ons programma. Hoe hoger de temperatuurwaarde, hoe willekeuriger de output zal zijn. Hoe lager de temperatuurwaarde, hoe voorspelbaarder de output is. Bedenk of je variatie in je output wilt of niet.
+- **Experimenteren met temperatuur**. Temperatuur hebben we tot nu toe nog niet genoemd, maar het is een belangrijke factor die bepaalt hoe ons programma presteert. Hoe hoger de temperatuurwaarde, hoe willekeuriger de uitvoer. Omgekeerd geldt: hoe lager de temperatuurwaarde, hoe voorspelbaarder de uitvoer. Bedenk of je variatie in je uitvoer wilt of niet.
 
-  Om de temperatuur aan te passen, gebruik je de parameter `temperature`. Bijvoorbeeld, als je een temperatuur van 0,5 wilt gebruiken, doe je:
+  Om de temperatuur aan te passen, kun je de parameter `temperature` gebruiken. Als je bijvoorbeeld een temperatuur van 0.5 wilt gebruiken, doe je het volgende:
 
   ```python
   response = client.responses.create(model=deployment, input=prompt, temperature=0.5, store=False)
   ```
 
-  > Let op, hoe dichter bij 1.0, hoe gevarieerder de output.
+  > Let op: hoe dichter bij 1.0, hoe gevarieerder de uitvoer.
 
-- **Redeneringsmodellen gebruiken geen `temperature`**. Dit is een belangrijke verandering in 2026. De huidige, niet-verouderde modellen op Microsoft Foundry zijn **redeneringsmodellen** (de GPT-5 familie, o-series) – en ze **ondersteunen geen `temperature` of `top_p`** (evenmin `max_tokens`; gebruik `max_output_tokens`). Als je `temperature` naar `gpt-5-mini` stuurt, krijg je een "parameter niet ondersteund" foutmelding. Dus om het temperatuurvoorbeeld hierboven uit te proberen, gebruik je een model dat nog wel sampling-controles ondersteunt – bijvoorbeeld een open **Llama** model zoals `Llama-3.3-70B-Instruct` uit de [Microsoft Foundry model catalogus](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), aangeroepen via de Foundry Models / Azure AI Inference endpoint (net zoals de `githubmodels-*` voorbeelden). Voor redeneringsmodellen zoals GPT-5 stuur je output anders aan:
-  - **Prompt engineering** - duidelijke instructies, voorbeelden en gestructureerde output (zie les [04 - Prompt Engineering](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) doen het werk dat sampling-knoppen vroeger deden.
-  - **Redeneringscontroles** - parameters zoals redeneringsinspanning/woordrijkheid ruilen diepte van redenering in tegen latency en kosten.
+- **Redeneermodellen gebruiken geen `temperature`**. Dit is een belangrijke verschuiving in 2026. De huidige, niet-verouderde modellen op Microsoft Foundry zijn **redeneermodellen** (de GPT-5-familie en de o-serie) en **ondersteunen `temperature` of `top_p` niet** (en ook `max_tokens` niet; gebruik `max_output_tokens`). Als je `temperature` naar `gpt-5-mini` stuurt, krijg je de foutmelding 'parameter not supported'. Wil je dus het bovenstaande temperatuurvoorbeeld uitproberen, gebruik dan een model dat samplinginstellingen nog ondersteunt, zoals een open **Llama**-model, bijvoorbeeld `Llama-3.3-70B-Instruct` uit de [modelcatalogus van Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), aangeroepen via het Foundry Models-/Azure AI Inference-eindpunt (op dezelfde manier als de `githubmodels-*`-voorbeelden). Bij redeneermodellen zoals GPT-5 stuur je de uitvoer op een andere manier:
+  - **Prompt engineering** - duidelijke instructies, voorbeelden en gestructureerde uitvoer (zie les [04 - Prompt Engineering](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) nemen de rol over van de samplinginstellingen.
+  - **Redeneerinstellingen** - parameters zoals redeneerinspanning en uitvoerigheid vormen een afweging tussen de diepgang van het redeneren, de latentie en de kosten.
 
-  Kort gezegd: `temperature`/`top_p` zijn nog steeds geldig voor veel modellen (Llama, Mistral, Phi en de GPT-4.x familie – hoewel GPT-4.x wordt uitgefaseerd), maar de trend is prompt engineering + redeneringscontroles bij redeneringsmodellen zoals GPT-5.
+  Kortom: `temperature`/`top_p` zijn nog steeds geldig voor veel modellen (Llama, Mistral, Phi en de GPT-4.x-familie, hoewel GPT-4.x wordt uitgefaseerd), maar bij redeneermodellen zoals GPT-5 verschuift de focus naar prompt engineering en redeneerinstellingen.
 
 ## Opdracht
 
-Voor deze opdracht kun je zelf kiezen wat je bouwt.
+Voor deze opdracht kun je zelf kiezen wat je gaat bouwen.
 
 Hier zijn enkele suggesties:
 
-- Pas de receptengenerator-app aan om deze verder te verbeteren. Experimenteer met temperatuurwaarden en de prompts om te zien wat je kunt bedenken.
-- Bouw een "studiegenoot". Deze app moet in staat zijn vragen te beantwoorden over een onderwerp, bijvoorbeeld Python. Je kunt prompts gebruiken zoals "Wat is een bepaald onderwerp in Python?" of prompts die vragen om code te laten zien voor een bepaald onderwerp, enzovoorts.
-- Geschiedenisbott, laat geschiedenis tot leven komen, stuur de bot aan om een bepaalde historische figuur te spelen en stel hem vragen over zijn leven en tijd.
+- Pas de app voor het genereren van recepten verder aan. Experimenteer met temperatuurwaarden en prompts om te zien wat je kunt maken.
+- Bouw een 'studiebuddy'. Deze app moet vragen over een onderwerp kunnen beantwoorden, bijvoorbeeld Python. Je kunt prompts gebruiken zoals 'Wat is een bepaald onderwerp in Python?' of vragen om code voor een bepaald onderwerp te laten zien.
+- Geschieden chatbot: breng geschiedenis tot leven. Geef de bot de opdracht om een bepaalde historische figuur te spelen en stel hem vragen over diens leven en tijd.
 
 ## Oplossing
 
-### Studienoot
+### Studiebuddy
 
-Hieronder staat een startprompt, kijk hoe je die kunt gebruiken en aanpassen naar wens.
+Hieronder staat een startprompt. Kijk hoe je deze kunt gebruiken en naar wens kunt aanpassen.
 
 ```text
 - "You're an expert on the Python language
@@ -637,7 +636,7 @@ Hieronder staat een startprompt, kijk hoe je die kunt gebruiken en aanpassen naa
     - exercise in code with solutions"
 ```
 
-### Geschiedenisbott
+### Geschieden chatbot
 
 Hier zijn enkele prompts die je kunt gebruiken:
 
@@ -648,23 +647,23 @@ Hier zijn enkele prompts die je kunt gebruiken:
    Tell me about your greatest accomplishments, in 300 words"
 ```
 
-## Kenniscontrole
+## Kennisquiz
 
 Wat doet het concept temperatuur?
 
-1. Het bepaalt hoe willekeurig de output is.
-1. Het bepaalt hoe groot de respons is.
-1. Het bepaalt hoeveel tokens er worden gebruikt.
+1. Het bepaalt hoe willekeurig de uitvoer is.
+1. Het bepaalt hoe lang het antwoord is.
+1. Het bepaalt hoeveel tokens worden gebruikt.
 
 ## 🚀 Uitdaging
 
-Wanneer je aan de opdracht werkt, probeer dan de temperatuur te variëren, zet deze op 0, 0.5 en 1. Onthoud dat 0 het minst gevarieerd is en 1 het meest. Welke waarde werkt het beste voor jouw app?
+Probeer tijdens het werken aan de opdracht de temperatuur te variëren, bijvoorbeeld door deze in te stellen op 0, 0.5 en 1. Bedenk dat 0 de minste variatie geeft en 1 de meeste. Welke waarde werkt het best voor jouw app?
 
-## Goed gedaan! Ga door met leren
+## Goed gedaan! Ga verder met leren
 
-Na het voltooien van deze les, bekijk onze [Generative AI Learning collectie](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) om je kennis van Generative AI verder uit te breiden!
+Bekijk na het voltooien van deze les onze [collectie over generatieve AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) om je kennis over generatieve AI verder uit te breiden!
 
-Ga verder naar Les 7 waar we bekijken hoe je [chatapplicaties bouwt](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Ga naar les 7, waar we bekijken hoe je [chatapplicaties bouwt](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

@@ -1,49 +1,51 @@
-# Első lépések a tanfolyammal
+# A kurzus első lépései
 
-Nagyon izgatottak vagyunk, hogy elkezdheted ezt a tanfolyamot, és megnézheted, hogyan inspirálódhatsz a Generatív MI-vel való alkotáshoz!
+Nagy izgalommal várjuk, hogy elkezdd ezt a kurzust, és meglássuk, minek a megalkotására inspirál a generatív MI!
 
-A sikered érdekében ezen az oldalon összefoglaljuk a beállítási lépéseket, a technikai követelményeket és azt, hogy hol kérhetsz segítséget szükség esetén.
+A sikeres kezdés érdekében ez az oldal ismerteti a beállítás lépéseit, a technikai követelményeket és a segítségkérés lehetőségeit.
 
-## Beállítási lépések
+## A beállítás lépései
 
-A tanfolyam megkezdéséhez a következő lépéseket kell végrehajtanod.
+A kurzus megkezdéséhez az alábbi lépéseket kell elvégezned.
 
-### 1. Forkold ezt a repót
+### 1. Készíts forkot erről a tárolóról
 
-[Forkold le ezt az egész repót](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) a saját GitHub fiókodba, hogy módosíthasd a kódot és teljesíthesd a kihívásokat. Ezenkívül [csillagozhatod (🌟) ezt a repót](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst), hogy könnyebben megtaláld ezt és a kapcsolódó repókat.
+[Készíts forkot a teljes tárolóról](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) a saját GitHub-fiókodban, hogy módosíthasd a kódot és megoldhasd a feladatokat. Ezenkívül [csillaggal (🌟) is megjelölheted ezt a tárolót](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) hogy könnyebben megtaláld ezt és a kapcsolódó tárolókat.
 
-### 2. Hozz létre egy codespace-et
+### 2. Hozz létre egy codespace-t
 
-A kód futtatásakor felmerülő függőségi problémák elkerülése érdekében azt javasoljuk, hogy a tanfolyamot a [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst) használatával futtasd.
+A kód futtatásakor fellépő függőségi problémák elkerülése érdekében azt javasoljuk, hogy a kurzust ebben a környezetben végezd el: [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
 
 A forkodban: **Code -> Codespaces -> New on main**
 
-![A dialógus, amely gombokat mutat a codespace létrehozásához](../../../translated_images/hu/who-will-pay.4c0609b1c7780f44.webp)
+![A codespace létrehozására szolgáló gombokat megjelenítő párbeszédablak](../../../translated_images/hu/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-#### 2.1 Adj hozzá egy titkot
+#### 2.1 Adj hozzá egy titkos kulcsot az OpenAI-példákhoz
 
-1. ⚙️ Fogaskerék ikon -> Command Pallete-> Codespaces : Manage user secret -> Add a new secret.
-2. Nevezd el OPENAI_API_KEY-nek, illeszd be a kulcsod, Mentés.
+1. ⚙️ Fogaskerék ikon -> Command Palette -> Codespaces : Manage user secret -> Add a new secret.
+2. Név: OPENAI_API_KEY, illeszd be a kulcsodat, majd mentsd el.
 
-### 3. Mi a következő lépés?
+A következő esetén: [17. lecke](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst): hagyd ki ezt az API-kulcsra vonatkozó lépést. A Python- és .NET-példák Microsoft Entra ID-bejelentkezést használnak egy Foundry-projekttel. Kövesd a lecke saját függőségi és környezeti beállításait, beleértve a Python 3.11 vagy újabb verziót, illetve a .NET 8 SDK-t vagy újabbat.
 
-| Szeretném…          | Menj ide…                                                              |
+### 3. Hogyan tovább?
+
+| Ezt szeretném…          | Ide lépj…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Elkezdeni az 1. leckét| [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| Offline dolgozni     | [`setup-local.md`](02-setup-local.md)                                   |
-| LLM szolgáltató beállítása | [`providers.md`](03-providers.md)                                        |
-| Más tanulókkal találkozni | [Csatlakozz a Discord csatornánkhoz](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Az 1. lecke megkezdése      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Offline munka        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| LLM-szolgáltató beállítása | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| Találkozás más tanulókkal | [Csatlakozz a Discord-szerverünkhöz](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
-## Hibakeresés
+## Hibaelhárítás
 
 
-| Tünet                                   | Javítás                                                             |
+| Jelenség                                   | Megoldás                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
-| Konténer építése beragadt > 10 perc | **Codespaces ➜ „Rebuild Container”**                            |
-| `python: command not found`               | A terminál nem csatlakozott; kattints a **+** ➜ *bash*                    |
-| `401 Unauthorized` az OpenAI-tól           | Hibás / lejárt `OPENAI_API_KEY`                                |
-| VS Code „Dev container mounting…” üzenetet mutat | Frissítsd a böngészőfület—néha a Codespaces kapcsolat megszakad   |
-| Notebook kernel hiányzik                   | Notebook menü ➜ **Kernel ▸ Select Kernel ▸ Python 3**           |
+| A konténer létrehozása elakadt > 10 perc            | **Codespaces ➜ „Rebuild Container”**                            |
+| `python: command not found`               | A terminál nem csatlakozott; kattints a **+** ➜ *bash elemre*                    |
+| `401 Unauthorized` az OpenAI-tól            | Hibás / lejárt `OPENAI_API_KEY`                                |
+| A VS Code ezt mutatja: „Dev container mounting…”   | Frissítsd a böngészőlapot – a Codespaces néha elveszíti a kapcsolatot   |
+| Hiányzik a notebook kernelje                   | Notebook menü ➜ **Kernel ▸ Select Kernel ▸ Python 3**           |
 
    Unix-alapú rendszerek:
 
@@ -57,66 +59,66 @@ A forkodban: **Code -> Codespaces -> New on main**
    echo . > .env
    ```
 
-3. **Szerkeszd a `.env` fájlt**: Nyisd meg a `.env` fájlt egy szövegszerkesztőben (pl. VS Code, Notepad++, vagy bármilyen más szerkesztő). Add hozzá az alábbi sorokat, az adott helyekre a saját Microsoft Foundry Models végpontod és kulcsod beillesztésével (lásd a [`providers.md`](03-providers.md) fájlt, hogy hogyan szerezheted meg ezeket):
+3. **A `.env` fájl szerkesztése**: Nyisd meg a `.env` fájlt egy szövegszerkesztőben (például VS Code, Notepad++ vagy bármely más szerkesztő). Add hozzá az alábbi sorokat a fájlhoz, és helyettesítsd a helyőrzőket a saját Microsoft Foundry Models-végpontoddal és -kulcsoddal (lásd [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) a beszerzésük módjáért):
 
-   > **Megjegyzés:** A GitHub Models (és a `GITHUB_TOKEN` változó) 2026 július végén megszűnik. Helyette használd a [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+   > **Megjegyzés:** Használd ezt: [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) a hosztolt modellekhez. [A 17. lecke](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) modell-API-kulcsok helyett Microsoft Entra ID-t használ; kövesd a lecke saját beállítási útmutatóját.
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Mentés**: Mentsd el a változtatásokat, majd zárd be a szövegszerkesztőt.
+4. **A fájl mentése**: Mentsd a módosításokat, és zárd be a szövegszerkesztőt.
 
-5. **Telepítsd a `python-dotenv` csomagot**: Ha még nem tetted meg, szükséged lesz a `python-dotenv` csomagra, hogy betölthesd a `.env` fájlban definiált környezeti változókat a Python alkalmazásodba. Telepítheted a `pip` segítségével:
+5. **Telepítsd ezt: `python-dotenv`**: Ha még nem tetted meg, telepítened kell a `python-dotenv` csomagot, hogy betölthesd a környezeti változókat a `.env` fájlból a Python-alkalmazásodba. A telepítéshez használd ezt: `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Töltsd be a környezeti változókat a Python szkriptben**: A Python kódodban használd a `python-dotenv` csomagot a `.env` fájlban lévő változók betöltéséhez:
+6. **Környezeti változók betöltése a Python-szkriptbe**: A Python-szkriptedben használd a `python-dotenv` csomagot a környezeti változók betöltéséhez ebből a fájlból: `.env` :
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Környezeti változók betöltése a .env fájlból
+   # Load environment variables from .env file
    load_dotenv()
 
-   # A Microsoft Foundry Models változók elérése
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-Ennyi az egész! Sikeresen létrehoztad a `.env` fájlt, hozzáadtad a Microsoft Foundry Models hitelesítő adataidat, és betöltötted őket a Python alkalmazásodba.
+Ennyi az egész! Sikeresen létrehoztad a `.env` fájlt, hozzáadtad a Microsoft Foundry Models-hitelesítő adataidat, és betöltötted őket a Python-alkalmazásodba.
 
-## Hogyan futtasd a kódot helyben a számítógépeden
+## Helyi futtatás a számítógépeden
 
-A kód helyi futtatásához szükséged lesz valamilyen [Python verzió telepítésére](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+A Python-példák helyi futtatásához [telepítsd a Pythont](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) és ellenőrizd az adott lecke követelményeit. A 17. leckéhez Python 3.11 vagy újabb verzió és a lecke saját függőségei szükségesek; a .NET-alternatívához .NET 8 SDK vagy újabb verzió kell.
 
-Ezután klónoznod kell a repót:
+A tároló használatához ezután klónoznod kell azt:
 
 ```shell
 git clone https://github.com/microsoft/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-Ha mindent letöltöttél, kezdődhet a munka!
+Miután mindent letöltöttél, hozzá is kezdhetsz!
 
 ## Opcionális lépések
 
-### Miniconda telepítése
+### A Miniconda telepítése
 
-A [Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) egy könnyű telepítő a [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python és néhány csomag telepítéséhez.
-Maga a Conda egy csomagkezelő, amely megkönnyíti a különböző Python [**virtuális környezetek**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) és csomagok beállítását és váltását. Hasznos azoknak a csomagoknak a telepítéséhez is, amelyek nem érhetők el a `pip` segítségével.
+[A Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) egy könnyű telepítő, amellyel telepíthető a [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), a Python, valamint néhány csomag.
+Maga a Conda egy csomagkezelő, amely megkönnyíti a különböző Python [**virtuális környezetek**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) és csomagok beállítását, valamint a köztük való váltást. Olyan csomagok telepítéséhez is hasznos, amelyek nem érhetők el ezen keresztül: `pip`.
 
-Kövesd a [MiniConda telepítési útmutatót](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) a beállításhoz.
+A beállításhoz kövesd a [Miniconda telepítési útmutatóját](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) .
 
-Miniconda telepítése után klónozd a [repót](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (ha még nem tetted meg)
+A Miniconda telepítése után klónoznod kell a [tárolót](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (ha még nem tetted meg)
 
-Ezután létre kell hoznod egy virtuális környezetet. Erre Conda használatával hozz létre egy új környezeti fájlt (_environment.yml_). Ha Codespaces-t használsz, ezt a `.devcontainer` mappában hozd létre, tehát `.devcontainer/environment.yml`.
+Ezután létre kell hoznod egy virtuális környezetet. Ehhez a Conda használatával hozz létre egy új környezeti fájlt (_environment.yml_). Ha Codespaces használatával követed a kurzust, ezt a `.devcontainer` könyvtárban hozd létre, így: `.devcontainer/environment.yml`.
 
 Töltsd fel a környezeti fájlt az alábbi részlettel:
 
@@ -134,38 +136,38 @@ dependencies:
       - azure-ai-ml
 ```
 
-Ha conda használata közben hibák jelentkeznek, manuálisan is telepítheted a Microsoft AI Könyvtárakat a következő terminál parancs segítségével.
+Ha hibákat tapasztalsz a conda használatakor, a következő parancsot egy terminálban futtatva manuálisan telepítheted a Microsoft AI Libraries könyvtárakat.
 
 ```
 conda install -c microsoft azure-ai-ml
 ```
 
-A környezeti fájl meghatározza a szükséges függőségeket. A `<environment-name>` a Conda környezeted nevét jelenti, a `<python-version>` pedig a Python verzióját, például a `3` a Python legújabb fő verziója.
+A környezeti fájl megadja a szükséges függőségeket. `<environment-name>` a Conda-környezetedhez használni kívánt névre utal, míg `<python-version>` a használni kívánt Python-verziót jelöli. A 17. leckéhez válaszd ezt: `3.11` vagy egy újabb verziót, és telepítsd a lecke saját követelményeit ahelyett, hogy csak erre az általános környezetre hagyatkoznál.
 
-Ezzel elkészültél, most futtasd az alábbi parancsokat a parancssorban/terminálban a Conda környezet létrehozásához
+Ha ezzel elkészültél, létrehozhatod a Conda-környezetet az alábbi parancsok futtatásával a parancssorban/terminálban
 
 ```bash
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer alútvonal csak a Codespace beállításokra vonatkozik
+conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
 conda activate ai4beg
 ```
 
-Ha problémáid vannak, nézd meg a [Conda környezetkezelési útmutatót](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst).
+Probléma esetén olvasd el a [Conda-környezetek útmutatóját](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) .
 
-### Visual Studio Code használata a Python támogatással
+### A Visual Studio Code használata a Python-támogatási bővítménnyel
 
-Ajánljuk a [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) szerkesztőt a [Python támogatás kiterjesztésével](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) ehhez a tanfolyamhoz. Ez egy ajánlás, nem kötelező követelmény.
+A kurzushoz a [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) szerkesztő használatát javasoljuk a [Python-támogatási bővítmény](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) telepítésével. Ez azonban csupán ajánlás, nem feltétlen követelmény.
 
-> **Megjegyzés**: Ha a tanfolyam repót megnyitod VS Code-ban, lehetőséged van a projekt konfigurálására konténeren belül is. Ez a tanfolyam repóban található különleges `.devcontainer` mappának köszönhető. Ennek részleteit később tárgyaljuk.
+> **Megjegyzés**: Ha megnyitod a kurzus tárolóját a VS Code-ban, lehetőséged van a projektet konténerben beállítani. Ezt a kurzus tárolójában található [speciális `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) könyvtár teszi lehetővé. Erről később lesz szó.
 
-> **Megjegyzés**: Amint klónozod és megnyitod a repót VS Code-ban, automatikusan javasolni fogja egy Python támogatási kiterjesztés telepítését.
+> **Megjegyzés**: Miután klónoztad és megnyitottad a könyvtárat a VS Code-ban, a program automatikusan javasolni fogja egy Python-támogatási bővítmény telepítését.
 
-> **Megjegyzés**: Ha a VS Code egy konténerben való újranyitást javasol, utasítsd el, ha a helyi Python verziót szeretnéd használni.
+> **Megjegyzés**: Ha a VS Code javasolja a tároló újbóli megnyitását egy konténerben, utasítsd el a kérést, hogy a helyileg telepített Python-verziót használhasd.
 
-### Jupyter használata a böngészőben
+### A Jupyter használata a böngészőben
 
-A projektet a [Jupyter környezetben](https://jupyter.org?WT.mc_id=academic-105485-koreyst) is fejlesztheted közvetlenül a böngészőből. A klasszikus Jupyter és a [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) is kellemes fejlesztési környezetet kínál, például automatikus kiegészítéssel, kódszínezéssel stb.
+A projekten a [Jupyter-környezet](https://jupyter.org?WT.mc_id=academic-105485-koreyst) használatával is dolgozhatsz közvetlenül a böngészőben. A klasszikus Jupyter és a [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) is kellemes fejlesztői környezetet biztosít olyan funkciókkal, mint az automatikus kiegészítés és a szintaxiskiemelés.
 
-Helyi Jupyter indításához lépj a terminál/parancssorba, navigálj a tanfolyam mappájába, és futtasd:
+A Jupyter helyi indításához nyisd meg a terminált/parancssort, lépj a kurzus könyvtárába, és futtasd:
 
 ```bash
 jupyter notebook
@@ -177,59 +179,58 @@ vagy
 jupyterhub
 ```
 
-Ez elindítja a Jupyter-t, a hozzáférési URL pedig megjelenik a parancssor ablakában.
+Ez elindít egy Jupyter-példányt, és az eléréséhez szükséges URL megjelenik a parancssori ablakban.
 
-Ha hozzáférsz az URL-hez, látnod kell a tanfolyam tartalomjegyzékét, és bármelyik `*.ipynb` fájl megnyitható, például `08-building-search-applications/python/oai-solution.ipynb`.
+Az URL megnyitása után látnod kell a kurzus vázlatát, és el kell tudnod navigálni bármely `*.ipynb` fájlhoz. Például: `08-building-search-applications/python/oai-solution.ipynb`.
 
-### Konténerben futtatás
+### Futtatás konténerben
 
-A számítógépen vagy Codespace-ben való beállítás helyett használhatsz [konténert](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). A tanfolyam repóban található `.devcontainer` mappának köszönhetően a VS Code képes a projektet konténerben felállítani. Codespaces-en kívül ez Docker telepítését igényli, és őszintén szólva, némi munkával jár, ezért csak tapasztalt konténerhasználóknak ajánljuk.
+A számítógépen vagy Codespace-ben történő teljes beállítás alternatívája egy [konténer](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>)használata. A kurzus tárolójában található speciális `.devcontainer` mappa lehetővé teszi, hogy a VS Code konténerben állítsa be a projektet. A Codespaces-en kívül ehhez a Docker telepítése szükséges, és némi munkával is jár, ezért csak azoknak ajánljuk, akiknek van tapasztalatuk a konténerekkel.
 
-Az egyik legjobb módja az API kulcsaid biztonságos tárolásának GitHub Codespaces használata esetén a Codespace Secrets alkalmazása. Kérjük, kövesd a [Codespaces titokkezelés](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) útmutatót a további információkért.
+A GitHub Codespaces használatakor az API-kulcsok biztonságban tartásának egyik legjobb módja a Codespace Secrets használata. További információkért kövesd a [Codespaces titkos adatainak kezeléséről szóló](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) útmutatót.
 
 
 ## Leckék és technikai követelmények
 
-A tanfolyam „Tanulj” leckékből áll, amelyek bemutatják a Generatív MI fogalmait, és „Építs” leckékből, amelyek kézzel fogható kódpéldákat tartalmaznak **Python** és **TypeScript** nyelveken, ahol csak lehetséges.
+A kurzus generatív MI-fogalmakat ismertető „Learn” leckékből és gyakorlati kódpéldákat tartalmazó „Build” leckékből áll. A példák lehetőség szerint **Python** és **TypeScript** nyelven is elérhetők.
 
-A kódolós leckéknél az Azure OpenAI szolgáltatást használjuk a Microsoft Foundry-ben. Szükséged lesz egy Azure előfizetésre és egy API kulcsra. Az elérés nyitott - nem kell engedélyt kérni -, ezért [hozz létre egy Microsoft Foundry erőforrást és telepíts egy modellt](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst), hogy megkapd a végpontodat és kulcsodat.
+A programozási leckékhez az Azure OpenAI-t használjuk a Microsoft Foundryban. Szükséged lesz egy Azure-előfizetésre és egy API-kulcsra. A hozzáférés nyitott, külön jelentkezés nem szükséges, így [létrehozhatsz egy Microsoft Foundry-erőforrást és üzembe helyezhetsz egy modellt](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) a végpont és a kulcs beszerzéséhez.
 
-Minden kódolós leckének van egy `README.md` fájlja is, ahol megtekintheted a kódot és az eredményeket anélkül, hogy futtatnál bármit.
+Minden programozási lecke tartalmaz egy `README.md` fájlt is, amelyben futtatás nélkül megtekintheted a kódot és a kimeneteket.
 
-## Az Azure OpenAI szolgáltatás első használata
+## Az Azure OpenAI Service első használata
 
-Ha ez az első alkalom, hogy az Azure OpenAI szolgáltatást használod, kérjük, kövesd ezt az útmutatót, hogyan [hozz létre és telepíts egy Azure OpenAI szolgáltatás erőforrást.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
+Ha most először használod az Azure OpenAI szolgáltatást, kövesd az útmutatót az alábbiakhoz: [Azure OpenAI Service-erőforrás létrehozása és üzembe helyezése.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
 
 ## Az OpenAI API első használata
 
-Ha először használod az OpenAI API-t, kérjük, kövesd az útmutatót, hogyan [hozz létre és használj interfészt.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
+Ha most először használod az OpenAI API-t, kövesd az útmutatót az alábbiakhoz: [az interfész létrehozása és használata.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
 
-## Ismerkedj meg más tanulókkal
+## Találkozz más tanulókkal
 
-Létrehoztunk csatornákat a hivatalos [AI közösségi Discord szerverünkön](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst), hogy más tanulókkal találkozhass. Ez remek lehetőség, hogy kapcsolatokat építs más hasonló érdeklődésű vállalkozókkal, fejlesztőkkel, hallgatókkal, és bárkivel, aki fejlődni szeretne a Generatív MI terén.
+Hivatalos [AI Community Discord-szerverünkön](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) csatornákat hoztunk létre, ahol találkozhatsz más tanulókkal. Ez remek lehetőség arra, hogy kapcsolatba lépj hasonló gondolkodású vállalkozókkal, alkotókkal, diákokkal és bárkivel, aki fejlődni szeretne a generatív MI területén.
 
-[![Csatlakozz a discord csatornához](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+[![Csatlakozz a Discord-csatornához](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 
-A projekt csapata is jelen lesz ezen a Discord szerveren, hogy segítsen a tanulóknak.
+A projektcsapat szintén jelen lesz ezen a Discord-szerveren, hogy segítsen a tanulóknak.
 
-## Hozzájárulás
+## Közreműködés
 
-Ez a tanfolyam egy nyílt forráskódú kezdeményezés. Ha javítási javaslatod vagy hibajegyzésed van, kérjük, hozz létre egy [Pull Request-et](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst), vagy jelentkezz egy [GitHub hibával](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
+Ez a kurzus nyílt forráskódú kezdeményezés. Ha fejlesztési lehetőséget vagy problémát találsz, kérjük, hozz létre egy [pull requestet](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) vagy jelents be egy [GitHub issue-t](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
 
-A projekt csapata nyomon követi az összes hozzájárulást. A nyílt forráskódú munkához való hozzájárulás kiváló lehetőség karriered építésére a Generatív MI területén.
+A projektcsapat minden hozzájárulást nyomon követ. A nyílt forráskódú projektekhez való hozzájárulás nagyszerű módja annak, hogy építsd a karrieredet a generatív MI területén.
 
-A legtöbb hozzájáruláshoz szükség van arra, hogy elfogadd a Contributor License Agreement-et (CLA), amely igazolja, hogy jogod van hozzájárulásodat ilyen módon használni, és valóban megadod nekünk a használati jogokat. Részletekért látogass el a [CLA, Contributor License Agreement weboldalra](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
+A legtöbb hozzájáruláshoz el kell fogadnod egy közreműködői licencmegállapodást (CLA) amelyben kijelented, hogy jogosult vagy megadni és meg is adod nekünk a hozzájárulásod felhasználásához szükséges jogokat. Részletekért keresd fel a [CLA, Contributor License Agreement weboldalát](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
 
-Fontos: amikor ebben a repóban szöveget fordítasz, kérjük, ne használj gépi fordítást. A fordításokat a közösség ellenőrizni fogja, ezért csak olyan nyelven vállalj fordítást, amelyben jártas vagy.
+Fontos: amikor szöveget fordítasz ebben a tárolóban, kérjük, ne használj gépi fordítást. A fordításokat a közösség segítségével ellenőrizzük, ezért csak olyan nyelvekre vállalj fordítást, amelyeket jól ismersz.
 
+Amikor beküldesz egy pull requestet, egy CLA-bot automatikusan megállapítja, hogy szükséged van-e CLA-ra, és ennek megfelelően jelöli a PR-t (például címkével vagy megjegyzéssel). Egyszerűen kövesd a bot utasításait. Ezt a CLA-t használó összes tárolóban csak egyszer kell megtenned.
 
-Amikor benyújt egy pull requestet, egy CLA-bot automatikusan megállapítja, hogy szükséges-e CLA-t biztosítania, és ennek megfelelően díszíti a PR-t (például címke, megjegyzés). Egyszerűen kövesse a bot által adott utasításokat. Mindezt csak egyszer kell megtennie az összes CLA-t használó tároló esetén.
+Ez a projekt elfogadta a [Microsoft nyílt forráskódú magatartási kódexét](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). További információkért olvasd el a magatartási kódex GYIK-ját, vagy keresd ezt a címet: [opencode e-mail-cím](mailto:opencode@microsoft.com) ha további kérdésed vagy észrevételed van.
 
-Ez a projekt elfogadta a [Microsoft Nyílt Forráskódú Magatartási Kódexét](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). További információkért olvassa el a Magatartási Kódex GYIK-jét, vagy vegye fel a kapcsolatot a [Email opencode](opencode@microsoft.com) címen bármilyen további kérdéssel vagy megjegyzéssel.
+## Kezdjünk hozzá
 
-## Kezdjünk neki
-
-Most, hogy elvégezte a szükséges lépéseket a kurzus befejezéséhez, kezdjük azzal, hogy megismerkedünk egy [bevezetővel a Generatív MI és a LLM-ek világába](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
+Most, hogy elvégezted a kurzushoz szükséges lépéseket, kezdjük egy [bevezetéssel a generatív MI és az LLM-ek világába](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
 
 ---
 

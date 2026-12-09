@@ -1,79 +1,82 @@
-# Cài Đặt Cục Bộ 🖥️
+# Cài đặt cục bộ 🖥️
 
-**Sử dụng hướng dẫn này nếu bạn muốn chạy mọi thứ trên laptop của mình.**   
-Bạn có hai lựa chọn: **(A) Python bản gốc + virtual-env** hoặc **(B) VS Code Dev Container với Docker**.  
-Chọn cách nào thấy dễ hơn—cả hai đều dẫn đến cùng bài học.
+**Hãy dùng hướng dẫn này nếu bạn muốn chạy mọi thứ trên máy tính xách tay của mình.**   
+Bạn có hai lựa chọn: **(A) Python gốc + môi trường ảo** hoặc **(B) Dev Container trong VS Code với Docker**.  
+Hãy chọn cách nào bạn thấy dễ hơn—cả hai đều dẫn đến cùng những bài học.
 
-## 1.  Yêu Cầu Trước
+## 1.  Điều kiện tiên quyết
 
-| Công cụ            | Phiên bản / Ghi chú                                                                |
+| Công cụ            | Phiên bản / Ghi chú                                                                  |
 |--------------------|--------------------------------------------------------------------------------------|
-| **Python**          | 3.10 + (lấy tại <https://python.org>)                                               |
-| **Git**             | Mới nhất (đi kèm Xcode / Git cho Windows / trình quản lý gói trên Linux)             |
-| **VS Code**         | Tùy chọn nhưng khuyên dùng <https://code.visualstudio.com>                          |
-| **Docker Desktop**  | *Chỉ* cho Tùy chọn B. Cài đặt miễn phí: <https://docs.docker.com/desktop/>           |
+| **Python**         | 3.10 + (tải từ <https://python.org>)                                            |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) cho các mẫu TypeScript trong bài học 6-9 và 11 |
+| **Git**            | Mới nhất (đi kèm Xcode / Git for Windows / trình quản lý gói Linux)                   |
+| **VS Code**        | Không bắt buộc nhưng được khuyến nghị <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *Chỉ* dành cho Lựa chọn B. Cài đặt miễn phí: <https://docs.docker.com/desktop/>                |
 
 > 💡 **Mẹo** – Kiểm tra công cụ trong terminal:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-## 2.  Tùy Chọn A – Python bản gốc (nhanh nhất)
+Đối với các mẫu TypeScript, hãy kiểm tra `node --version` trước khi cài đặt các phần phụ thuộc. Trong từng thư mục mẫu, hãy chạy `npm ci`, `npm run build` và `npm start`. Giữ lại trình biên dịch TypeScript 5 đi kèm: các mẫu sử dụng `ts-node`, cần một API trình biên dịch mà TypeScript 7 không cung cấp.
 
-### Bước 1  Clone repo này
+## 2.  Lựa chọn A – Python gốc (nhanh nhất)
+
+### Bước 1  Sao chép repo này
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-### Bước 2 Tạo & kích hoạt môi trường ảo
+### Bước 2 Tạo và kích hoạt môi trường ảo
 
 ```bash
-python -m venv .venv          # tạo một
+python -m venv .venv          # make one
 source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ Dấu nhắc lệnh giờ nên bắt đầu với (.venv)—tức là bạn đã vào trong môi trường.
+✅ Dấu nhắc giờ sẽ bắt đầu bằng (.venv)—điều đó có nghĩa là bạn đang ở trong môi trường.
 
-### Bước 3 Cài đặt phụ thuộc
+### Bước 3 Cài đặt các phần phụ thuộc
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Bỏ qua đến Mục 3 về [khóa API](#3-thêm-khóa-api-của-bạn)
+Chuyển đến Mục 3 về [khóa API](#3-add-your-api-keys)
 
-## 2. Tùy Chọn B – VS Code Dev Container (Docker)
+## 2. Lựa chọn B – Dev Container trong VS Code (Docker)
 
-Chúng tôi thiết lập repo và khóa học này với một [container phát triển](https://containers.dev?WT.mc_id=academic-105485-koreyst) có môi trường runtime đa năng hỗ trợ phát triển Python3, .NET, Node.js và Java. Cấu hình liên quan được định nghĩa trong file `devcontainer.json` nằm trong thư mục `.devcontainer/` ở thư mục gốc của repo.
+Chúng tôi thiết lập kho lưu trữ này và khóa học bằng một [development container](https://containers.dev?WT.mc_id=academic-105485-koreyst) có môi trường chạy phổ quát hỗ trợ phát triển bằng Python3, .NET, Node.js và Java. Cấu hình liên quan được định nghĩa trong tệp `devcontainer.json` nằm trong thư mục `.devcontainer/` ở thư mục gốc của kho lưu trữ này.
 
->**Tại sao chọn cách này?**
->Môi trường giống hệt Codespaces; không bị lệch phụ thuộc.
+>**Vì sao nên chọn cách này?**
+>Môi trường giống hệt Codespaces; không bị sai lệch phần phụ thuộc.
 
-### Bước 0 Cài đặt bổ sung
+### Bước 0 Cài đặt các thành phần bổ sung
 
-Docker Desktop – kiểm tra ```docker --version``` vận hành.
-VS Code Remote – Containers extension (ID: ms-vscode-remote.remote-containers).
+Docker Desktop – xác nhận ```docker --version``` hoạt động.
+Phần mở rộng VS Code Remote – Containers (ID: ms-vscode-remote.remote-containers).
 
 ### Bước 1 Mở repo trong VS Code
 
-File ▸ Mở Thư mục…  → generative-ai-for-beginners
+File ▸ Open Folder…  → generative-ai-for-beginners
 
-VS Code sẽ phát hiện .devcontainer/ và hiển thị lời nhắc.
+VS Code phát hiện .devcontainer/ và hiển thị lời nhắc.
 
 ### Bước 2 Mở lại trong container
 
-Nhấn “Mở lại trong Container”. Docker xây dựng image (≈ 3 phút lần đầu).  
+Nhấp vào “Reopen in Container”. Docker sẽ dựng image (≈ 3 phút trong lần đầu).
 Khi dấu nhắc terminal xuất hiện, bạn đang ở trong container.
 
-## 2.  Tùy Chọn C – Miniconda
+## 2.  Lựa chọn C – Miniconda
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) là trình cài đặt nhẹ để cài [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python và một vài gói khác.  
-Bản thân Conda là trình quản lý gói, giúp dễ dàng thiết lập và chuyển đổi giữa các [môi trường ảo](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) Python và các gói. Nó cũng hữu ích khi cài các gói không có sẵn qua `pip`.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) là trình cài đặt gọn nhẹ để cài đặt [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python và một số gói.
+Bản thân Conda là một trình quản lý gói, giúp bạn dễ dàng thiết lập và chuyển đổi giữa các [**môi trường ảo**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) và gói Python khác nhau. Công cụ này cũng hữu ích khi cài đặt các gói không có sẵn thông qua `pip`.
 
 ### Bước 0  Cài đặt Miniconda
 
-Theo [hướng dẫn cài đặt MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) để thiết lập.
+Làm theo [hướng dẫn cài đặt MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) để thiết lập.
 
 ```bash
 conda --version
@@ -81,11 +84,11 @@ conda --version
 
 ### Bước 1 Tạo môi trường ảo
 
-Tạo file môi trường mới (*environment.yml*). Nếu bạn dùng Codespaces theo hướng dẫn, tạo trong thư mục `.devcontainer`, tức là `.devcontainer/environment.yml`.
+Tạo tệp môi trường mới (*environment.yml*). Nếu bạn làm theo hướng dẫn bằng Codespaces, hãy tạo tệp này trong thư mục `.devcontainer`, tức là `.devcontainer/environment.yml`.
 
-### Bước 2  Điền nội dung file môi trường
+### Bước 2  Điền thông tin vào tệp môi trường
 
-Thêm đoạn sau vào file `environment.yml`
+Thêm đoạn mã sau vào `environment.yml`
 
 ```yml
 name: <environment-name>
@@ -104,23 +107,23 @@ dependencies:
 
 ### Bước 3 Tạo môi trường Conda
 
-Chạy các lệnh dưới đây trong dòng lệnh/terminal của bạn
+Chạy các lệnh bên dưới trong dòng lệnh/terminal
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # Đường dẫn con .devcontainer chỉ áp dụng cho các thiết lập Codespace
+conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
 conda activate ai4beg
 ```
 
-Tham khảo [hướng dẫn môi trường Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) nếu gặp lỗi.
+Tham khảo [hướng dẫn về môi trường Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) nếu bạn gặp sự cố.
 
-## 2  Tùy Chọn D – Jupyter / Jupyter Lab cổ điển (trên trình duyệt)
+## 2  Lựa chọn D – Jupyter / Jupyter Lab cổ điển (trong trình duyệt)
 
 > **Dành cho ai?**  
-> Ai yêu giao diện Jupyter cổ điển hoặc muốn chạy notebook mà không cần VS Code.  
+> Bất kỳ ai yêu thích giao diện Jupyter cổ điển hoặc muốn chạy notebook mà không cần VS Code.  
 
-### Bước 1  Đảm bảo đã cài Jupyter
+### Bước 1  Đảm bảo Jupyter đã được cài đặt
 
-Để bắt đầu Jupyter cục bộ, vào terminal/dòng lệnh, chuyển đến thư mục khóa học rồi chạy:
+Để khởi động Jupyter cục bộ, hãy mở terminal/dòng lệnh, chuyển đến thư mục khóa học và thực thi:
 
 ```bash
 jupyter notebook
@@ -132,26 +135,26 @@ hoặc
 jupyterhub
 ```
 
-Lệnh này sẽ khởi động một instance Jupyter và URL truy cập sẽ hiển thị trong cửa sổ dòng lệnh.
+Thao tác này sẽ khởi chạy một phiên bản Jupyter và URL để truy cập sẽ hiển thị trong cửa sổ dòng lệnh.
 
-Khi truy cập URL đó, bạn sẽ thấy đề cương khóa học và có thể mở mọi file `*.ipynb`. Ví dụ, `08-building-search-applications/python/oai-solution.ipynb`.
+Sau khi truy cập URL, bạn sẽ thấy đề cương khóa học và có thể điều hướng đến bất kỳ tệp `*.ipynb` nào. Ví dụ: `08-building-search-applications/python/oai-solution.ipynb`.
 
-## 3. Thêm Khóa API Của Bạn
+## 3. Thêm khóa API
 
-Giữ khóa API an toàn rất quan trọng khi xây dựng ứng dụng. Chúng tôi khuyên bạn không lưu khóa API trực tiếp trong code. Đưa chi tiết vào repo công khai có thể gây rủi ro bảo mật và phí phát sinh nếu bị người xấu sử dụng.
-Đây là hướng dẫn từng bước cách tạo file `.env` cho Python và thêm thông tin đăng nhập Microsoft Foundry Models:
+Việc giữ an toàn cho các khóa API rất quan trọng khi xây dựng bất kỳ loại ứng dụng nào. Chúng tôi khuyên bạn không nên lưu trữ trực tiếp khóa API trong mã nguồn. Đưa những thông tin này vào kho lưu trữ công khai có thể gây ra vấn đề bảo mật và thậm chí phát sinh chi phí ngoài ý muốn nếu bị kẻ xấu sử dụng.
+Dưới đây là hướng dẫn từng bước cách tạo tệp `.env` cho Python và thêm thông tin xác thực Microsoft Foundry Models:
 
-> **Lưu ý:** GitHub Models (và biến `GITHUB_TOKEN`) sẽ ngưng hoạt động cuối tháng 7 năm 2026. Hướng dẫn này dùng [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) thay thế. Muốn làm việc hoàn toàn offline? Xem [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Lưu ý:** Hướng dẫn này sử dụng [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [Bài học 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) yêu cầu Python 3.11+ và sử dụng xác thực Microsoft Entra ID thay cho khóa API mô hình; hãy làm theo hướng dẫn thiết lập riêng của bài học đó. Bạn muốn làm việc hoàn toàn ngoại tuyến? Xem [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **Đi đến Thư mục Dự án**: Mở terminal hoặc command prompt, chuyển tới thư mục gốc dự án nơi bạn muốn tạo file `.env`.
+1. **Điều hướng đến thư mục dự án của bạn**: Mở terminal hoặc dấu nhắc lệnh và điều hướng đến thư mục gốc của dự án, nơi bạn muốn tạo tệp `.env`.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **Tạo file `.env`**: Dùng trình soạn thảo yêu thích tạo file mới tên `.env`. Nếu dùng dòng lệnh, bạn có thể dùng `touch` (trên hệ Unix) hoặc `echo` (trên Windows):
+2. **Tạo tệp `.env`**: Dùng trình soạn thảo văn bản bạn muốn để tạo một tệp mới có tên `.env`. Nếu bạn đang dùng dòng lệnh, hãy dùng `touch` (trên các hệ thống dựa trên Unix) hoặc `echo` (trên Windows):
 
-   Hệ Unix:
+   Hệ thống dựa trên Unix:
 
    ```bash
    touch .env
@@ -163,61 +166,61 @@ Giữ khóa API an toàn rất quan trọng khi xây dựng ứng dụng. Chúng
    echo . > .env
    ```
 
-3. **Chỉnh sửa file `.env`**: Mở file `.env` trong trình soạn thảo (ví dụ VS Code, Notepad++, hay bất kỳ editor nào). Thêm dòng sau, thay các chỗ giữ chỗ bằng endpoint dự án Microsoft Foundry và khóa API thật của bạn:
+3. **Chỉnh sửa tệp `.env`**: Mở tệp `.env` bằng trình soạn thảo văn bản (ví dụ: VS Code, Notepad++ hoặc bất kỳ trình soạn thảo nào khác). Thêm các dòng sau vào tệp, thay thế phần giữ chỗ bằng endpoint dự án Microsoft Foundry và khóa API thực tế của bạn:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Lưu file**: Lưu lại và đóng trình soạn thảo.
+4. **Lưu tệp**: Lưu các thay đổi và đóng trình soạn thảo văn bản.
 
-5. **Cài `python-dotenv`**: Nếu chưa cài, bạn cần cài package `python-dotenv` để tải biến môi trường từ file `.env` vào ứng dụng Python. Dùng `pip` để cài:
+5. **Cài đặt `python-dotenv`**: Nếu chưa cài đặt, bạn cần cài gói `python-dotenv` để tải các biến môi trường từ tệp `.env` vào ứng dụng Python. Bạn có thể cài đặt bằng `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Tải biến môi trường trong script Python**: Trong script Python, dùng package `python-dotenv` để tải biến từ file `.env`:
+6. **Tải các biến môi trường trong tập lệnh Python**: Trong tập lệnh Python, dùng gói `python-dotenv` để tải các biến môi trường từ tệp `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Tải các biến môi trường từ tệp .env
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Truy cập các biến Microsoft Foundry Models
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-Xong rồi! Bạn đã tạo file `.env`, thêm thông tin Microsoft Foundry Models và tải vào ứng dụng Python thành công.
+Vậy là xong! Bạn đã tạo thành công tệp `.env`, thêm thông tin xác thực Microsoft Foundry Models và tải chúng vào ứng dụng Python.
 
-🔐 Không bao giờ commit .env—nó đã nằm trong .gitignore rồi.
-Hướng dẫn đầy đủ của nhà cung cấp nằm trong [`providers.md`](03-providers.md).
+🔐 Không bao giờ commit .env—tệp này đã có trong .gitignore.
+Hướng dẫn đầy đủ dành cho nhà cung cấp nằm trong [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. Tiếp theo là gì?
 
-| Tôi muốn…          | Đến…                                                                 |
-|---------------------|---------------------------------------------------------------------|
-| Bắt đầu Bài 1       | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md) |
-| Cài đặt Nhà cung cấp LLM | [`providers.md`](03-providers.md)                                  |
-| Gặp gỡ học viên khác | [Tham gia Discord của chúng tôi](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Tôi muốn…          | Đi đến…                                                                  |
+|---------------------|-------------------------------------------------------------------------|
+| Bắt đầu Bài học 1   | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Thiết lập nhà cung cấp LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| Gặp gỡ những người học khác | [Tham gia Discord của chúng tôi](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
-## 5. Xử lý sự cố
+## 5. Khắc phục sự cố
 
-| Triệu chứng                              | Cách khắc phục                                                  |
-|-----------------------------------------|----------------------------------------------------------------|
-| `python không tìm thấy`                  | Thêm Python vào PATH hoặc mở lại terminal sau khi cài đặt       |
-| `pip` không thể build wheels (Windows)  | Chạy `pip install --upgrade pip setuptools wheel` rồi thử lại.  |
-| `ModuleNotFoundError: dotenv`            | Chạy `pip install -r requirements.txt` (chưa cài env).          |
-| Lỗi build Docker *No space left*         | Docker Desktop ▸ *Settings* ▸ *Resources* → tăng dung lượng đĩa|
-| VS Code cứ nhắc mở lại                   | Có thể cả hai Tùy chọn đang hoạt động; chỉ chọn một (venv **hoặc** container)|
-| OpenAI lỗi 401 / 429                      | Kiểm tra giá trị `OPENAI_API_KEY` / hạn mức yêu cầu             |
-| Lỗi khi dùng Conda                       | Cài thư viện Microsoft AI bằng `conda install -c microsoft azure-ai-ml`|
+| Triệu chứng                                | Cách khắc phục                                                    |
+|-------------------------------------------|-----------------------------------------------------------------|
+| `python not found`                        | Thêm Python vào PATH hoặc mở lại terminal sau khi cài đặt       |
+| `pip` không thể dựng wheels (Windows)       | `pip install --upgrade pip setuptools wheel` rồi thử lại.        |
+| `ModuleNotFoundError: dotenv`             | Chạy `pip install -r requirements.txt` (môi trường chưa được cài đặt).   |
+| Docker không dựng được *Không còn dung lượng*        | Docker Desktop ▸ *Settings* ▸ *Resources* → tăng dung lượng đĩa. |
+| VS Code liên tục nhắc mở lại         | Có thể bạn đang bật cả hai Lựa chọn; hãy chọn một (venv **hoặc** container)|
+| Lỗi OpenAI 401 / 429                   | Kiểm tra giá trị `OPENAI_API_KEY` / giới hạn tốc độ yêu cầu.             |
+| Lỗi khi dùng Conda                        | Cài đặt thư viện Microsoft AI bằng `conda install -c microsoft azure-ai-ml`|
 
 ---
 

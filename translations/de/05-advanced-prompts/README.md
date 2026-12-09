@@ -1,126 +1,126 @@
-# Erstellen von fortgeschrittenen Prompts
+# Fortgeschrittene Prompts erstellen
 
-[![Erstellen von fortgeschrittenen Prompts](../../../translated_images/de/05-lesson-banner.522610fd4a2cd82d.webp)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
+[![Fortgeschrittene Prompts erstellen](../../../translated_images/de/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Lassen Sie uns einige Erkenntnisse aus dem vorherigen Kapitel zusammenfassen:
+Fassen wir einige Erkenntnisse aus dem vorherigen Kapitel zusammen:
 
-> Prompt _Engineering_ ist der Prozess, mit dem wir **das Modell zu relevanteren Antworten führen**, indem wir nützlichere Anweisungen oder Kontext bereitstellen.
+> Prompt-_Engineering_ ist der Prozess, bei dem wir **das Modell durch nützlichere Anweisungen oder Kontext zu relevanteren Antworten führen**.
 
-Es gibt auch zwei Schritte beim Schreiben von Prompts: das Konstruieren des Prompts durch Bereitstellung relevanten Kontexts und die _Optimierung_, also die schrittweise Verbesserung des Prompts.
+Beim Schreiben von Prompts gibt es außerdem zwei Schritte: den Prompt zu erstellen, indem relevanter Kontext bereitgestellt wird, und die _Optimierung_, also die schrittweise Verbesserung des Prompts.
 
-An diesem Punkt haben wir ein grundlegendes Verständnis dafür, wie man Prompts schreibt, aber wir müssen tiefer gehen. In diesem Kapitel werden Sie von der bloßen Erprobung verschiedener Prompts dazu übergehen, zu verstehen, warum ein Prompt besser ist als ein anderer. Sie werden lernen, wie man Prompts nach einigen grundlegenden Techniken erstellt, die auf jedes LLM angewendet werden können.
+An diesem Punkt haben wir ein grundlegendes Verständnis davon, wie man Prompts schreibt, aber wir müssen tiefer einsteigen. In diesem Kapitel wirst du verschiedene Prompts ausprobieren und verstehen lernen, warum ein Prompt besser ist als ein anderer. Du lernst, Prompts anhand einiger grundlegender Techniken zu erstellen, die auf jedes LLM angewendet werden können.
 
 ## Einführung
 
-In diesem Kapitel behandeln wir die folgenden Themen:
+In diesem Kapitel behandeln wir folgende Themen:
 
-- Vertiefung Ihres Wissens über Prompt Engineering durch Anwendung verschiedener Techniken auf Ihre Prompts.
-- Konfiguration Ihrer Prompts, um die Ausgabe zu variieren.
+- Erweitere dein Wissen über Prompt-Engineering, indem du verschiedene Techniken auf deine Prompts anwendest.
+- Konfiguriere deine Prompts so, dass die Ausgabe variiert.
 
 ## Lernziele
 
-Nach Abschluss dieser Lektion können Sie:
+Nach Abschluss dieser Lektion kannst du:
 
-- Techniken des Prompt Engineering anwenden, die das Ergebnis Ihrer Prompts verbessern.
-- Prompts durchführen, die entweder variabel oder deterministisch sind.
+- Prompt-Engineering-Techniken anwenden, die das Ergebnis deiner Prompts verbessern.
+- Prompts so formulieren, dass die Ergebnisse variieren oder deterministisch sind.
 
-## Prompt Engineering
+## Prompt-Engineering
 
-Prompt Engineering ist der Prozess des Erstellens von Prompts, die das gewünschte Ergebnis liefern. Es geht dabei um mehr als nur das Schreiben eines Text-Prompts. Prompt Engineering ist keine Ingenieursdisziplin, sondern vielmehr eine Sammlung von Techniken, die angewendet werden können, um das gewünschte Ergebnis zu erzielen.
+Prompt-Engineering ist der Prozess, Prompts zu erstellen, die das gewünschte Ergebnis liefern. Prompt-Engineering umfasst mehr als nur das Schreiben eines Text-Prompts. Es ist keine Ingenieursdisziplin, sondern eher eine Reihe von Techniken, die du anwenden kannst, um das gewünschte Ergebnis zu erzielen.
 
 ### Ein Beispiel für einen Prompt
 
-Nehmen wir einen einfachen Prompt wie diesen:
+Sehen wir uns einen einfachen Prompt wie diesen an:
 
 > Erstelle 10 Fragen zur Geografie.
 
-In diesem Prompt wenden Sie tatsächlich eine Reihe verschiedener Prompt-Techniken an.
+In diesem Prompt wendest du tatsächlich eine Reihe verschiedener Prompt-Techniken an.
 
-Lassen Sie uns das aufschlüsseln.
+Sehen wir uns das genauer an.
 
-- **Kontext**, Sie geben an, dass es um "Geografie" gehen soll.
-- **Begrenzung der Ausgabe**, Sie möchten nicht mehr als 10 Fragen.
+- **Kontext**, du gibst an, dass es um „Geografie“ gehen soll.
+- **Begrenzung der Ausgabe**, du möchtest höchstens 10 Fragen.
 
 ### Einschränkungen einfacher Prompts
 
-Möglicherweise erhalten Sie nicht das gewünschte Ergebnis. Es werden zwar Fragen generiert, aber Geografie ist ein großes Thema, und Sie erhalten möglicherweise nicht das, was Sie möchten, aus den folgenden Gründen:
+Möglicherweise erhältst du das gewünschte Ergebnis, möglicherweise auch nicht. Du bekommst zwar deine Fragen, aber Geografie ist ein großes Thema, und aus folgenden Gründen bekommst du vielleicht nicht das, was du möchtest:
 
-- **Großes Thema**, Sie wissen nicht, ob es um Länder, Hauptstädte, Flüsse usw. geht.
-- **Format**, was ist, wenn Sie möchten, dass die Fragen in einer bestimmten Weise formatiert sind?
+- **Großes Thema**, du weißt nicht, ob es um Länder, Hauptstädte, Flüsse und Ähnliches geht.
+- **Format**, was, wenn du die Fragen in einem bestimmten Format haben möchtest?
 
-Wie Sie sehen können, gibt es viel zu beachten, wenn man Prompts erstellt.
+Wie du siehst, gibt es beim Erstellen von Prompts vieles zu beachten.
 
-Bisher haben wir ein einfaches Prompt-Beispiel gesehen, aber generative KI ist zu viel mehr fähig, um Menschen in verschiedenen Rollen und Branchen zu helfen. Lassen Sie uns als Nächstes einige grundlegende Techniken erkunden.
+Bisher haben wir ein einfaches Beispiel für einen Prompt gesehen, aber generative KI kann noch viel mehr und Menschen in den unterschiedlichsten Berufen und Branchen unterstützen. Sehen wir uns als Nächstes einige grundlegende Techniken an.
 
 ### Techniken für Prompts
 
-Zunächst müssen wir verstehen, dass das Erstellen von Prompts eine _emergente_ Eigenschaft eines LLM ist, was bedeutet, dass dies keine Funktion ist, die im Modell eingebaut ist, sondern etwas, das wir entdecken, während wir das Modell verwenden.
+Zunächst müssen wir verstehen, dass Prompting eine _emergente_ Eigenschaft eines LLM ist. Das bedeutet, dass es sich nicht um eine im Modell integrierte Funktion handelt, sondern vielmehr um etwas, das wir entdecken, während wir das Modell verwenden.
 
-Es gibt einige grundlegende Techniken, die wir verwenden können, um ein LLM zu prompten. Lassen Sie uns diese erkunden.
+Es gibt einige grundlegende Techniken, mit denen wir Prompts für ein LLM formulieren können. Sehen wir sie uns an.
 
-- **Zero-shot Prompting**, dies ist die einfachste Form des Prompting. Es handelt sich um einen einzelnen Prompt, der eine Antwort vom LLM basierend ausschließlich auf seinen Trainingsdaten anfordert.
-- **Few-shot Prompting**, diese Art des Prompting leitet das LLM, indem es 1 oder mehrere Beispiele bereitstellt, auf die es sich stützen kann, um seine Antwort zu generieren.
-- **Chain-of-Thought**, diese Art des Prompting zeigt dem LLM, wie ein Problem in Schritte unterteilt werden kann.
-- **Generiertes Wissen**, um die Antwort eines Prompts zu verbessern, können Sie zusätzlich zu Ihrem Prompt generierte Fakten oder Wissen bereitstellen.
-- **Least to Most**, ähnlich wie Chain-of-Thought, geht es bei dieser Technik darum, ein Problem in eine Reihe von Schritten zu unterteilen und diese Schritte dann in der Reihenfolge ausführen zu lassen.
-- **Self-refine**, diese Technik besteht darin, die Ausgabe des LLM zu kritisieren und es dann zu bitten, sie zu verbessern.
-- **Maieutisches Prompting**, hier möchten Sie sicherstellen, dass die Antwort des LLM korrekt ist, und bitten es, verschiedene Teile der Antwort zu erklären. Dies ist eine Form von Self-refine.
+- **Zero-Shot-Prompting**, dies ist die grundlegendste Form des Promptings. Es handelt sich um einen einzelnen Prompt, der eine Antwort vom LLM ausschließlich auf Grundlage seiner Trainingsdaten anfordert.
+- **Few-Shot-Prompting**, bei dieser Art des Promptings wird das LLM durch mindestens ein Beispiel angeleitet, an dem es sich beim Erstellen seiner Antwort orientieren kann.
+- **Chain-of-Thought**, bei dieser Art des Promptings wird dem LLM erklärt, wie es ein Problem in einzelne Schritte aufteilen kann.
+- **Generiertes Wissen**, um die Antwort auf einen Prompt zu verbessern, kannst du zusätzlich zu deinem Prompt generierte Fakten oder Wissen bereitstellen.
+- **Vom Einfachen zum Komplexen**, ähnlich wie bei Chain-of-Thought geht es bei dieser Technik darum, ein Problem in eine Reihe von Schritten aufzuteilen und dann aufzufordern, diese Schritte der Reihe nach auszuführen.
+- **Selbstverfeinerung**, bei dieser Technik wird die Ausgabe des LLM kritisiert und anschließend wird es aufgefordert, sie zu verbessern.
+- **Mäeutisches Prompting**. Dabei möchtest du sicherstellen, dass die Antwort des LLM korrekt ist, und es auffordern, verschiedene Teile der Antwort zu erklären. Dies ist eine Form der Selbstverfeinerung.
 
-### Zero-shot Prompting
+### Zero-Shot-Prompting
 
-Dieser Stil des Prompting ist sehr einfach und besteht aus einem einzigen Prompt. Diese Technik verwenden Sie wahrscheinlich, wenn Sie anfangen, sich mit LLMs vertraut zu machen. Hier ist ein Beispiel:
+Diese Art des Promptings ist sehr einfach und besteht aus einem einzelnen Prompt. Wahrscheinlich verwendest du diese Technik gerade, wenn du anfängst, dich mit LLMs vertraut zu machen. Hier ein Beispiel:
 
-- Prompt: "Was ist Algebra?"
-- Antwort: "Algebra ist ein Zweig der Mathematik, der mathematische Symbole und die Regeln für deren Manipulation untersucht."
+- Prompt: „Was ist Algebra?“
+- Antwort: „Algebra ist ein Teilgebiet der Mathematik, das mathematische Symbole und die Regeln für den Umgang mit diesen Symbolen untersucht.“
 
-### Few-shot Prompting
+### Few-Shot-Prompting
 
-Dieser Stil des Prompting hilft dem Modell, indem es einige Beispiele zusammen mit der Anfrage bereitstellt. Es besteht aus einem einzigen Prompt mit zusätzlichen aufgabenspezifischen Daten. Hier ist ein Beispiel:
+Diese Art des Promptings hilft dem Modell, indem sie zusammen mit der Anfrage einige Beispiele bereitstellt. Sie besteht aus einem einzelnen Prompt mit zusätzlichen aufgabenspezifischen Daten. Hier ein Beispiel:
 
-- Prompt: "Schreibe ein Gedicht im Stil von Shakespeare. Hier sind einige Beispiele für Shakespeare-Sonette:
-  Sonett 18: 'Soll ich dich mit einem Sommertag vergleichen? Du bist lieblicher und milder...'
-  Sonett 116: 'Lass mich nicht die Ehe wahrer Geister behindern. Liebe ist nicht Liebe, die sich verändert, wenn sie Veränderung findet...'
-  Sonett 132: 'Deine Augen liebe ich, und sie, als ob sie mich bemitleiden, quälen mein Herz mit Verachtung,...'
-  Nun schreibe ein Sonett über die Schönheit des Mondes."
-- Antwort: "Am Himmel glänzt der Mond so sanft, In silbernem Licht, das seine zarte Anmut wirft,..."
+- Prompt: „Schreibe ein Gedicht im Stil von Shakespeare. Hier sind einige Beispiele für Shakespeare-Sonette.:
+  Sonett 18: ‚Soll ich dich einem Sommertag vergleichen? Du bist lieblich und milder noch...‘
+  Sonett 116: ‚Lasst mich der Verbindung wahrer Geister kein Hindernis setzen. Liebe ist keine Liebe, die sich wandelt, wenn sie Wandel findet...‘
+  Sonett 132: ‚Deine Augen lieb ich, und sie, die mit mir Mitleid haben, wissen, dass dein Herz mich mit Verachtung quält,...‘
+  Schreibe nun ein Sonett über die Schönheit des Mondes.“
+- Antwort: „Am Himmel strahlt der Mond ganz sanft und klar, in silbrigem Licht, das zarte Anmut schenkt,...“
 
-Beispiele geben dem LLM den Kontext, das Format oder den Stil der gewünschten Ausgabe. Sie helfen dem Modell, die spezifische Aufgabe zu verstehen und genauere und relevantere Antworten zu generieren.
+Beispiele vermitteln dem LLM den Kontext, das Format oder den Stil der gewünschten Ausgabe. Sie helfen dem Modell, die konkrete Aufgabe zu verstehen und genauere und relevantere Antworten zu erzeugen.
 
 ### Chain-of-Thought
 
-Chain-of-Thought ist eine sehr interessante Technik, da es darum geht, das LLM durch eine Reihe von Schritten zu führen. Die Idee ist, das LLM so zu instruieren, dass es versteht, wie man etwas macht. Betrachten Sie das folgende Beispiel, mit und ohne Chain-of-Thought:
+Chain-of-Thought ist eine sehr interessante Technik, bei der das LLM durch eine Reihe von Schritten geführt wird. Die Idee besteht darin, das LLM so anzuleiten, dass es versteht, wie etwas zu tun ist. Betrachte das folgende Beispiel mit und ohne Chain-of-Thought:
 
-    - Prompt: "Alice hat 5 Äpfel, wirft 3 Äpfel, gibt 2 an Bob und Bob gibt einen zurück, wie viele Äpfel hat Alice?"
-    - Antwort: 5
+    - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
+    - Answer: 5
 
-Das LLM antwortet mit 5, was falsch ist. Die richtige Antwort ist 1 Apfel, basierend auf der Berechnung (5 -3 -2 + 1 = 1).
+Das LLM antwortet mit 5, was falsch ist. Die richtige Antwort ist 1 Apfel, gemäß der Rechnung (5 -3 -2 + 1 = 1).
 
-Wie können wir dem LLM beibringen, dies korrekt zu machen?
+Wie können wir dem LLM also beibringen, das richtig zu machen?
 
-Versuchen wir Chain-of-Thought. Chain-of-Thought anzuwenden bedeutet:
+Versuchen wir es mit Chain-of-Thought. Chain-of-Thought anzuwenden bedeutet:
 
-1. Geben Sie dem LLM ein ähnliches Beispiel.
-1. Zeigen Sie die Berechnung und wie man sie korrekt berechnet.
-1. Geben Sie den ursprünglichen Prompt an.
+1. Dem LLM ein ähnliches Beispiel geben.
+1. Die Rechnung und deren korrekte Durchführung zeigen.
+1. Den ursprünglichen Prompt bereitstellen.
 
-So sieht das aus:
+So geht es:
 
-- Prompt: "Lisa hat 7 Äpfel, wirft 1 Apfel, gibt 4 Äpfel an Bart und Bart gibt einen zurück:
+- Prompt: „Lisa hat 7 Äpfel, wirft 1 Apfel weg, gibt Bart 4 Äpfel, und Bart gibt einen zurück:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alice hat 5 Äpfel, wirft 3 Äpfel, gibt 2 an Bob und Bob gibt einen zurück, wie viele Äpfel hat Alice?"
+  Alice hat 5 Äpfel, wirft 3 Äpfel weg, gibt Bob 2 und Bob gibt einen zurück. Wie viele Äpfel hat Alice?“
   Antwort: 1
 
-Beachten Sie, wie wir wesentlich längere Prompts schreiben, mit einem weiteren Beispiel, einer Berechnung und dann dem ursprünglichen Prompt, und wir kommen zur richtigen Antwort 1.
+Beachte, dass wir deutlich längere Prompts schreiben: mit einem weiteren Beispiel, einer Rechnung und anschließend dem ursprünglichen Prompt. So kommen wir auf die richtige Antwort 1.
 
-Wie Sie sehen können, ist Chain-of-Thought eine sehr leistungsstarke Technik.
+Wie du siehst, ist Chain-of-Thought eine sehr leistungsstarke Technik.
 
 ### Generiertes Wissen
 
-Oftmals, wenn Sie einen Prompt erstellen möchten, möchten Sie dies mit den Daten Ihres eigenen Unternehmens tun. Ein Teil des Prompts soll aus dem Unternehmen stammen, und der andere Teil sollte der eigentliche Prompt sein, an dem Sie interessiert sind.
+Wenn du einen Prompt erstellst, möchtest du dies oft mit den Daten deines eigenen Unternehmens tun. Ein Teil des Prompts soll aus dem Unternehmen stammen, der andere Teil soll der eigentliche Prompt sein, der dich interessiert.
 
-Als Beispiel könnte Ihr Prompt so aussehen, wenn Sie im Versicherungswesen tätig sind:
+Als Beispiel: So könnte dein Prompt aussehen, wenn du in der Versicherungsbranche tätig bist:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Oben sehen Sie, wie der Prompt mithilfe einer Vorlage erstellt wird. In der Vorlage gibt es eine Reihe von Variablen, die durch `{{variable}}` gekennzeichnet sind und durch tatsächliche Werte aus einer Unternehmens-API ersetzt werden.
+Oben siehst du, wie der Prompt mithilfe einer Vorlage erstellt wird. In der Vorlage gibt es mehrere Variablen, gekennzeichnet durch `{{variable}}`, die durch tatsächliche Werte aus einer Unternehmens-API ersetzt werden.
 
-Hier ist ein Beispiel, wie der Prompt aussehen könnte, nachdem die Variablen durch Inhalte Ihres Unternehmens ersetzt wurden:
+Hier ist ein Beispiel dafür, wie der Prompt aussehen könnte, nachdem die Variablen durch Inhalte aus deinem Unternehmen ersetzt wurden:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Wenn Sie diesen Prompt durch ein LLM laufen lassen, wird eine Antwort wie diese erzeugt:
+Wenn du diesen Prompt an ein LLM übergibst, erhältst du eine Antwort wie diese:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Wie Sie sehen können, schlägt es auch die Lebensversicherung vor, was es nicht sollte. Dieses Ergebnis deutet darauf hin, dass wir den Prompt optimieren müssen, indem wir ihn klarer machen, was er zulassen kann. Nach einigen _Versuchen und Irrtümern_ kommen wir zu folgendem Prompt:
+Wie du siehst, schlägt es auch eine Lebensversicherung vor, was es nicht tun sollte. Dieses Ergebnis zeigt, dass wir den Prompt optimieren müssen, indem wir ihn klarer formulieren, was er zulassen darf. Nach einigem _Ausprobieren_ kommen wir zu folgendem Prompt:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,23 +174,23 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Beachten Sie, wie das Hinzufügen von _Typ_ und _Kosten_ sowie die Verwendung des Schlüsselworts _einschränken_ dem LLM hilft, zu verstehen, was wir wollen.
+Beachte, wie das Hinzufügen von _Typ_ und _Kosten_ sowie die Verwendung des Schlüsselworts _einschränken_ dem LLM hilft, zu verstehen, was wir möchten.
 
-Jetzt erhalten wir die folgende Antwort:
+Nun erhalten wir folgende Antwort:
 
 ```output
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Der Punkt dieses Beispiels war zu zeigen, dass wir, obwohl wir eine grundlegende Technik wie _generiertes Wissen_ verwenden, in den meisten Fällen den Prompt optimieren müssen, um das gewünschte Ergebnis zu erzielen.
+Dieses Beispiel sollte zeigen, dass wir den Prompt in den meisten Fällen auch bei einer grundlegenden Technik wie _generiertem Wissen_ optimieren müssen, um das gewünschte Ergebnis zu erhalten.
 
-### Least-to-Most
+### Vom Einfachen zum Komplexen
 
-Die Idee hinter Least-to-Most Prompting ist, ein größeres Problem in Teilprobleme zu zerlegen. Auf diese Weise helfen Sie dem LLM, das größere Problem zu "bewältigen". Ein gutes Beispiel könnte für Data Science sein, wo Sie das LLM bitten können, ein Problem wie folgt aufzuteilen:
+Die Idee beim Prompting vom Einfachen zum Komplexen besteht darin, ein größeres Problem in Teilprobleme aufzuteilen. So hilfst du dem LLM dabei, das größere Problem zu „bewältigen“. Ein gutes Beispiel wäre die Datenwissenschaft: Du kannst das LLM bitten, ein Problem folgendermaßen aufzuteilen:
 
-> Prompt: Wie führt man Datenanalyse in 5 Schritten durch?
+> Prompt: Wie betreibt man Datenwissenschaft in 5 Schritten?
 
-Mit der Antwort Ihres KI-Assistenten:
+Dein KI-Assistent antwortet:
 
 1. Daten sammeln
 1. Daten bereinigen
@@ -198,22 +198,22 @@ Mit der Antwort Ihres KI-Assistenten:
 1. Daten visualisieren
 1. Daten präsentieren
 
-### Self-refine, Ergebnisse kritisieren
+### Selbstverfeinerung: Ergebnisse kritisch bewerten
 
-Bei generativen KIs und LLMs können Sie der Ausgabe nicht blind vertrauen. Sie müssen sie überprüfen. Schließlich präsentiert Ihnen das LLM nur das, was als nächstes am wahrscheinlichsten gesagt wird, nicht unbedingt das, was korrekt ist. Daher ist es eine gute Idee, das LLM zu bitten, sich selbst zu kritisieren, was uns zur Self-refine-Technik führt.
+Bei generativer KI und LLMs kannst du der Ausgabe nicht vertrauen. Du musst sie überprüfen. Schließlich präsentiert dir das LLM lediglich, was als Nächstes am wahrscheinlichsten gesagt wird, nicht, was richtig ist. Daher ist es sinnvoll, das LLM aufzufordern, sich selbst zu kritisieren. Das führt uns zur Technik der Selbstverfeinerung.
 
-So funktioniert es:
+Sie funktioniert folgendermaßen:
 
-1. Anfangsprompt, der das LLM auffordert, ein Problem zu lösen
-1. LLM antwortet
-1. Sie kritisieren die Antwort und bitten die KI, sie zu verbessern
-1. LLM antwortet erneut, diesmal unter Berücksichtigung der Kritik und schlägt Lösungen vor, die es sich ausgedacht hat
+1. Ein erster Prompt, der das LLM auffordert, ein Problem zu lösen
+1. Das LLM antwortet
+1. Du kritisierst die Antwort und bittest die KI, sie zu verbessern
+1. Das LLM antwortet erneut und berücksichtigt diesmal die Kritik und schlägt Lösungen vor, die es erarbeitet hat
 
-Diesen Prozess können Sie so oft wiederholen, wie Sie möchten.
+Du kannst diesen Vorgang beliebig oft wiederholen.
 
-Hier ist ein Beispiel für die Verwendung dieser Technik:
+Hier ist ein Beispiel für die Anwendung dieser Technik:
 
-> Prompt: "Erstelle eine Python-Web-API mit den Routen Produkte und Kunden"
+> Prompt: „Erstelle eine Python-Web-API mit Routen für Produkte und Kunden“
 
 KI-Antwort:
 
@@ -261,21 +261,21 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Wie Sie sehen können, verbessert die obige KI-Antwort den zuerst vorgeschlagenen Code dank der Kritik an der ersten Antwort.
+Wie du siehst, verbessert die obige KI-Antwort den zuerst vorgeschlagenen Code, indem sie die erste Antwort kritisch bewertet.
 
-### Maieutisches Prompting
+### Mäeutisches Prompting
 
-Maieutisches Prompting ist eine Technik, die der Self-refine-Technik ähnlich ist, aber mehr darauf abzielt, das LLM zu bitten, sich selbst zu erklären. Das Ziel ist es, Inkonsistenzen in der Ausgabe des LLM zu reduzieren, um sicherzustellen, dass es zur richtigen Antwort gelangt. Der Arbeitsablauf, dem Sie folgen sollten, ist:
+Mäeutisches Prompting ist eine Technik, die der Selbstverfeinerung ähnelt, bei der es aber eher darum geht, das LLM aufzufordern, sich selbst zu erklären. Ziel ist es, Unstimmigkeiten in der Ausgabe des LLM zu reduzieren und so sicherzustellen, dass es zur richtigen Antwort kommt. Der Ablauf ist:
 
-1. Bitten Sie das LLM, eine Frage zu beantworten.
-1. Bitten Sie das LLM, jeden Teil der Antwort genauer zu erklären.
-1. Wenn es Inkonsistenzen gibt, verwerfen Sie die Teile, die inkonsistent sind.
+1. Das LLM bitten, eine Frage zu beantworten
+1. Das LLM bitten, jeden Teil der Antwort ausführlicher zu erklären.
+1. Bei Unstimmigkeiten die widersprüchlichen Teile verwerfen.
 
-Wiederholen Sie Schritt 2 und 3, bis Sie alle Teile durchgegangen sind und mit der Antwort zufrieden sind.
+Wiederhole die Schritte 2 und 3, bis du alle Teile durchgegangen bist und mit der Antwort zufrieden bist.
 
 Hier ist ein Beispiel-Prompt:
 
-> Prompt: Wie kann ich einen Krisenplan erstellen, um eine Pandemie in 5 Schritten zu bewältigen?
+> prompt: Wie kann ich in 5 Schritten einen Krisenplan erstellen, um eine Pandemie einzudämmen?
 > LLM-Antwort:
 
 ```text
@@ -286,9 +286,9 @@ Hier ist ein Beispiel-Prompt:
 1. Identify the communication channels
 ```
 
-Es hat 5 Schritte identifiziert, aber können wir feststellen, ob dies korrekt ist? Lassen Sie uns das LLM bitten, jeden Schritt genauer zu erklären:
+Es wurden 5 Schritte identifiziert, aber können wir feststellen, ob sie korrekt sind? Bitten wir das LLM, jeden Schritt zu erklären:
 
-> Prompt: Erklären Sie den ersten Schritt genauer, was sind die Risiken im Detail bei einer Pandemie?
+> prompt: Erkläre den ersten Schritt ausführlicher. Welche Risiken birgt eine Pandemie im Detail?
 
 ```text
 The risks are the following:
@@ -300,27 +300,27 @@ The risks are the following:
 - Loss of employees
 ```
 
-An diesem Punkt möchten wir sicherstellen, dass das LLM korrekt ist, also bitten wir es, das erste Risiko genauer zu erklären, und hoffen, dass es mit der obigen Antwort übereinstimmt:
+An diesem Punkt möchten wir sicherstellen, dass das LLM richtig liegt. Deshalb bitten wir es, das erste Risiko ausführlicher zu erklären, und hoffen, dass die Erklärung mit der obigen Antwort übereinstimmt:
 
-> Prompt: Was ist das größte Risiko in einer Pandemie und warum?
+> prompt: Was ist während einer Pandemie das größte Risiko und warum?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
 ```
 
-> Was sind die zwei größten Risiken in einer Pandemie?
+> Was sind die beiden größten Risiken während einer Pandemie?
 
 ```text
 The two biggest risks are loss of life and loss of business.
 ```
 
-An diesem Punkt ist das LLM konsistent und nennt "Leben" und "Geschäft" als die beiden größten Risiken. Wir können nun mit dem nächsten Schritt fortfahren und uns relativ sicher fühlen. Dennoch sollten wir dem LLM nicht blind vertrauen, sondern die Ausgabe immer überprüfen.
+An diesem Punkt ist das LLM konsistent und nennt „Leben“ und „Geschäft“ als die beiden größten Risiken. Wir können nun mit dem nächsten Schritt fortfahren und uns recht sicher fühlen. Wir sollten dem LLM jedoch nicht blind vertrauen und die Ausgabe immer überprüfen.
 
-## Variieren Sie Ihre Ausgabe
+## Variiere deine Ausgabe
 
-LLMs sind von Natur aus nicht deterministisch, was bedeutet, dass Sie jedes Mal, wenn Sie denselben Prompt ausführen, unterschiedliche Ergebnisse erhalten. Probieren Sie zum Beispiel den folgenden Prompt aus:
+LLMs sind von Natur aus nichtdeterministisch. Das bedeutet, dass du jedes Mal andere Ergebnisse erhältst, wenn du denselben Prompt ausführst. Probiere beispielsweise den folgenden Prompt aus:
 
-> "Generiere Code für eine Python-Web-API"
+> „Erstelle Code für eine Python-Web-API“
 
 ```python
 # Import necessary modules
@@ -356,7 +356,7 @@ if __name__ == '__main__':
 
 ```
 
-Wenn Sie denselben Prompt erneut ausführen, wird eine leicht unterschiedliche Antwort generiert:
+Wenn du denselben Prompt erneut ausführst, erhältst du eine etwas andere Antwort:
 
 ```python
 #import necessary packages
@@ -424,17 +424,17 @@ def api_id():
 app.run()
 ```
 
-> Ist die variierte Ausgabe also ein Problem?
+> Ist die variierende Ausgabe also ein Problem?
 
-Das hängt davon ab, was Sie erreichen möchten. Wenn Sie eine spezifische Antwort wünschen, ist es ein Problem. Wenn Sie mit einer variablen Ausgabe wie "Generiere beliebige 3 Fragen zur Geografie" einverstanden sind, dann ist es kein Problem.
+Das hängt davon ab, was du vorhast. Wenn du eine bestimmte Antwort möchtest, ist es ein Problem. Wenn eine variierende Ausgabe wie „Erstelle beliebige 3 Fragen zur Geografie“ für dich in Ordnung ist, ist es kein Problem.
 
-### Verwendung von Temperatur zur Variation der Ausgabe
+### Temperatur verwenden, um deine Ausgabe zu variieren
 
-Okay, wir haben entschieden, dass wir die Ausgabe begrenzen möchten, um sie vorhersehbarer zu machen, also deterministischer. Wie machen wir das?
+Gut, wir haben also beschlossen, die Ausgabe einzuschränken, damit sie vorhersehbarer, also deterministischer wird. Wie machen wir das?
 
-Temperatur ist ein Wert zwischen 0 und 1, wobei 0 am deterministischsten und 1 am variabelsten ist. Der Standardwert ist 0,7. Lassen Sie uns sehen, was passiert, wenn wir denselben Prompt mit einer Temperatur von 0,1 zweimal ausführen:
+Die Temperatur ist ein Wert zwischen 0 und 1, wobei 0 am deterministischsten und 1 am stärksten variierend ist. Der Standardwert ist 0,7. Sehen wir uns an, was bei zwei Ausführungen desselben Prompts mit einer Temperatur von 0,1 passiert:
 
-> "Generiere Code für eine Python-Web-API"
+> „Erstelle Code für eine Python-Web-API“
 
 ```python
 #import necessary libraries
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-Wenn wir den Prompt erneut ausführen, erhalten wir dieses Ergebnis:
+Wenn du den Prompt erneut ausführst, erhältst du folgendes Ergebnis:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Es gibt nur einen kleinen Unterschied zwischen diesen beiden Ausgaben. Machen wir diesmal das Gegenteil und setzen die Temperatur auf 0,9:
+Zwischen diesen beiden Ausgaben gibt es nur einen winzigen Unterschied. Machen wir diesmal das Gegenteil und setzen die Temperatur auf 0,9:
 
 ```python
 # Import necessary libraries
@@ -568,27 +568,39 @@ def home():
 
 ```
 
-Wie Sie sehen können, könnten die Ergebnisse nicht unterschiedlicher sein.
+Wie du siehst, könnten die Ergebnisse kaum unterschiedlicher sein.
 
-> Beachten Sie, dass es weitere Parameter gibt, die Sie ändern können, um die Ausgabe zu variieren, wie top-k, top-p, Wiederholungsstrafe, Längenstrafe und Diversitätsstrafe, aber diese liegen außerhalb des Umfangs dieses Lehrplans.
+> Hinweis: Es gibt weitere Parameter, die du ändern kannst, um die Ausgabe zu variieren, etwa top-k, top-p, Wiederholungsstrafe, Längenstrafe und Diversitätsstrafe. Diese liegen jedoch außerhalb des Umfangs dieses Lehrplans.
 
-## Gute Praktiken
+## Bewährte Verfahren
 
-Es gibt viele Vorgehensweisen, die Sie anwenden können, um das gewünschte Ergebnis zu erzielen. Mit zunehmender Nutzung des Promptings werden Sie Ihren eigenen Stil entwickeln.
+Es gibt viele Methoden, die du anwenden kannst, um zu versuchen, das zu bekommen, was du möchtest. Wenn du immer häufiger Prompts verwendest, wirst du deinen eigenen Stil finden.
 
-Zusätzlich zu den Techniken, die wir behandelt haben, gibt es einige gute Praktiken, die Sie beim Prompting eines LLM berücksichtigen sollten.
+Zusätzlich zu den Techniken, die wir behandelt haben, gibt es einige bewährte Vorgehensweisen, die du beim Prompting eines LLM berücksichtigen solltest.
 
-Hier sind einige gute Praktiken, die Sie beachten sollten:
+Hier sind einige bewährte Vorgehensweisen, die du berücksichtigen solltest:
 
-- **Kontext spezifizieren**. Kontext ist wichtig – je mehr Sie angeben können, wie z. B. Domain, Thema usw., desto besser.
-- Begrenzen Sie die Ausgabe. Wenn Sie eine bestimmte Anzahl von Elementen oder eine bestimmte Länge wünschen, geben Sie dies an.
-- **Spezifizieren Sie sowohl das Was als auch das Wie**. Denken Sie daran, sowohl das, was Sie möchten, als auch wie Sie es möchten, zu erwähnen, z. B. "Erstellen Sie eine Python-Web-API mit den Routen Produkte und Kunden, teilen Sie sie in 3 Dateien auf".
-- **Verwenden Sie Vorlagen**. Oft möchten Sie Ihre Prompts mit Daten aus Ihrem Unternehmen anreichern. Verwenden Sie Vorlagen, um dies zu tun. Vorlagen können Variablen enthalten, die Sie durch tatsächliche Daten ersetzen.
-- **Richtig schreiben**. LLMs können Ihnen möglicherweise eine korrekte Antwort geben, aber wenn Sie korrekt schreiben, erhalten Sie eine bessere Antwort.
+- **Gib den Kontext an**. Der Kontext ist wichtig. Je mehr du angeben kannst, etwa den Fachbereich, das Thema usw., desto besser.
+- Begrenze die Ausgabe. Wenn du eine bestimmte Anzahl von Elementen oder eine bestimmte Länge möchtest, gib dies an.
+- **Gib sowohl das Was als auch das Wie an**. Denk daran, sowohl zu erwähnen, was du möchtest, als auch, wie du es haben möchtest, zum Beispiel: „Erstelle eine Python-Web-API mit den Routen products und customers und teile sie in 3 Dateien auf“.
+- **Verwende Vorlagen**. Oft möchtest du deine Prompts mit Daten aus deinem Unternehmen anreichern. Verwende dazu Vorlagen. Vorlagen können Variablen enthalten, die du durch tatsächliche Daten ersetzt.
+- **Achte auf korrekte Rechtschreibung**. LLMs liefern dir vielleicht eine richtige Antwort, aber wenn du korrekt schreibst, erhältst du eine bessere Antwort.
 
 ## Aufgabe
 
-Hier ist ein Python-Code, der zeigt, wie man eine einfache API mit Flask erstellt:
+Installiere im Stammverzeichnis des Repositorys die Abhängigkeiten für die Flask-Aufgabe und die Referenzlösung.
+
+```bash
+python -m pip install -r 05-advanced-prompts/python/requirements.txt
+```
+
+Führe den Starter im Stammverzeichnis des Repositorys aus.
+
+```bash
+python 05-advanced-prompts/python/aoai-assignment.py
+```
+
+Hier ist Python-Code, der zeigt, wie man mit Flask eine einfache API erstellt:
 
 ```python
 from flask import Flask, request
@@ -604,38 +616,46 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Verwenden Sie einen KI-Assistenten wie GitHub Copilot oder ChatGPT und wenden Sie die Technik "Selbstverfeinerung" an, um den Code zu verbessern.
+Verwende einen KI-Assistenten wie GitHub Copilot oder ChatGPT und wende die „self-refine“-Technik an, um den Code zu verbessern.
 
 ## Lösung
 
-Versuchen Sie, die Aufgabe zu lösen, indem Sie geeignete Prompts zum Code hinzufügen.
+Versuche bitte, die Aufgabe zu lösen, indem du geeignete Prompts zum Code hinzufügst.
 
 > [!TIP]
-> Formulieren Sie einen Prompt, um nach Verbesserungen zu fragen. Es ist eine gute Idee, die Anzahl der Verbesserungen zu begrenzen. Sie können auch nach Verbesserungen in einer bestimmten Hinsicht fragen, z. B. Architektur, Leistung, Sicherheit usw.
+> Formuliere einen Prompt, der das Modell auffordert, den Code zu verbessern. Es ist eine gute Idee, die Anzahl der Verbesserungen zu begrenzen. Du kannst auch darum bitten, den Code auf eine bestimmte Weise zu verbessern, zum Beispiel hinsichtlich Architektur, Leistung, Sicherheit usw.
 
-[Lösung](../../../05-advanced-prompts/python/aoai-solution.py)
+[Lösung](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
+
+Nachdem du den Starter-Server angehalten hast, führe die Lösung mit derselben Python-Umgebung aus.
+
+```bash
+python 05-advanced-prompts/python/aoai-solution.py
+```
 
 ## Wissensüberprüfung
 
-Warum sollte ich Chain-of-Thought-Prompting verwenden? Zeigen Sie mir 1 richtige Antwort und 2 falsche Antworten.
+Warum sollte ich Chain-of-Thought-Prompting verwenden? Zeige mir 1 richtige und 2 falsche Antworten.
 
 1. Um dem LLM beizubringen, wie man ein Problem löst.
 1. B, Um dem LLM beizubringen, Fehler im Code zu finden.
-1. C, Um dem LLM zu sagen, dass es verschiedene Lösungen entwickeln soll.
+1. C, Um das LLM anzuweisen, verschiedene Lösungen zu entwickeln.
 
-A: 1, weil es bei Chain-of-Thought darum geht, dem LLM zu zeigen, wie man ein Problem löst, indem man ihm eine Reihe von Schritten und ähnliche Probleme sowie deren Lösungen bereitstellt.
+A: 1, denn bei Chain-of-Thought geht es darum, dem LLM zu zeigen, wie es ein Problem lösen kann, indem man ihm eine Reihe von Schritten sowie ähnliche Probleme und deren Lösungen vorgibt.
 
 ## 🚀 Herausforderung
 
-Sie haben gerade die Technik der Selbstverfeinerung in der Aufgabe angewendet. Nehmen Sie ein beliebiges Programm, das Sie erstellt haben, und überlegen Sie, welche Verbesserungen Sie daran vornehmen möchten. Wenden Sie nun die Technik der Selbstverfeinerung an, um die vorgeschlagenen Änderungen umzusetzen. Was halten Sie vom Ergebnis – besser oder schlechter?
+Du hast gerade bei der Aufgabe die self-refine-Technik verwendet. Nimm ein beliebiges Programm, das du erstellt hast, und überlege, welche Verbesserungen du daran vornehmen möchtest. Wende nun die self-refine-Technik an, um die vorgeschlagenen Änderungen umzusetzen. Was hältst du vom Ergebnis: besser oder schlechter?
 
-## Großartige Arbeit! Setzen Sie Ihr Lernen fort
+## Gute Arbeit! Setze dein Lernen fort
 
-Nachdem Sie diese Lektion abgeschlossen haben, schauen Sie sich unsere [Generative AI Learning Collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) an, um Ihr Wissen über Generative AI weiter zu vertiefen!
+Nachdem du diese Lektion abgeschlossen hast, sieh dir unsere [Sammlung zu generativer KI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) an, um deine Kenntnisse über generative KI weiter auszubauen!
 
-Gehen Sie zu Lektion 6, in der wir unser Wissen über Prompt Engineering anwenden, indem wir [Textgenerierungs-Apps erstellen](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst).
+Weiter geht es mit Lektion 6, in der wir unser Wissen über Prompt Engineering anwenden, indem wir [Apps zur Textgenerierung erstellen](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

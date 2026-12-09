@@ -1,130 +1,130 @@
-# Tworzenie aplikacji wyszukujących
+# Tworzenie aplikacji wyszukiwania
 
-[![Wprowadzenie do Generatywnej Sztucznej Inteligencji i Dużych Modeli Językowych](../../../translated_images/pl/08-lesson-banner.8fff48c566dad08a.webp)](https://youtu.be/W0-nzXjOjr0?si=GcsqiTTvd7RKbo7V)
+[![Wprowadzenie do generatywnej AI i dużych modeli językowych](../../../translated_images/pl/08-lesson-banner.8fff48c566dad08a.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/W0-nzXjOjr0?si=GcsqiTTvd7RKbo7V)
 
-> > _Kliknij obraz powyżej, aby obejrzeć film z tej lekcji_
+> > _Kliknij powyższy obraz, aby obejrzeć nagranie tej lekcji_
 
-Duże modele językowe to nie tylko chatboty i generowanie tekstu. Możliwe jest również tworzenie aplikacji wyszukujących przy użyciu Osadzeń (Embeddings). Osadzenia to numeryczne reprezentacje danych znane również jako wektory, które można wykorzystać do semantycznego wyszukiwania danych.
+LLM-y to nie tylko chatboty i generowanie tekstu. Możliwe jest również tworzenie aplikacji wyszukiwania z wykorzystaniem embeddingów. Embeddingi to liczbowe reprezentacje danych, znane również jako wektory, które można wykorzystać do semantycznego wyszukiwania danych.
 
-W tej lekcji zbudujesz aplikację wyszukującą dla naszego startupu edukacyjnego. Nasz startup to organizacja non-profit, która oferuje darmową edukację uczniom w krajach rozwijających się. Startup ma dużą liczbę filmów na YouTube, które uczniowie mogą wykorzystać do nauki o AI. Startup chce stworzyć aplikację wyszukującą, która pozwoli uczniom wyszukiwać filmy na YouTube, wpisując pytanie.
+W tej lekcji stworzysz aplikację wyszukiwania dla naszego start-upu edukacyjnego. Nasz start-up jest organizacją non-profit, która zapewnia bezpłatną edukację uczniom w krajach rozwijających się. Nasz start-up ma wiele filmów w serwisie YouTube, które uczniowie mogą wykorzystać do nauki o AI. Chcemy stworzyć aplikację wyszukiwania, która umożliwi uczniom znalezienie filmu w serwisie YouTube po wpisaniu pytania.
 
-Na przykład student może wpisać „Czym są notatniki Jupyter?” lub „Co to jest Azure ML”, a aplikacja wyszukująca zwróci listę filmów na YouTube powiązanych z pytaniem, a co więcej, aplikacja wskaże miejsce w filmie, gdzie znajduje się odpowiedź na pytanie.
+Na przykład uczeń może wpisać „Czym są Jupyter Notebooks?” lub „Czym jest Azure ML?”, a aplikacja wyszukiwania wyświetli listę filmów w serwisie YouTube związanych z pytaniem. Co więcej, aplikacja poda link do miejsca w filmie, w którym znajduje się odpowiedź na pytanie.
 
 ## Wprowadzenie
 
 W tej lekcji omówimy:
 
-- Wyszukiwanie semantyczne kontra wyszukiwanie po słowach kluczowych.
-- Czym są Osadzenia tekstowe (Text Embeddings).
-- Tworzenie indeksu Osadzeń tekstowych.
-- Wyszukiwanie w indeksie Osadzeń tekstowych.
+- Wyszukiwanie semantyczne a wyszukiwanie według słów kluczowych.
+- Czym są embeddingi tekstowe.
+- Tworzenie indeksu embeddingów tekstowych.
+- Wyszukiwanie w indeksie embeddingów tekstowych.
 
 ## Cele nauki
 
-Po ukończeniu tej lekcji będziesz potrafił:
+Po ukończeniu tej lekcji będziesz umieć:
 
-- Rozróżnić wyszukiwanie semantyczne od wyszukiwania po słowach kluczowych.
-- Wyjaśnić, czym są Osadzenia tekstowe.
-- Stworzyć aplikację korzystającą z Osadzeń do wyszukiwania danych.
+- Odróżniać wyszukiwanie semantyczne od wyszukiwania według słów kluczowych.
+- Wyjaśniać, czym są embeddingi tekstowe.
+- Tworzyć aplikację wykorzystującą embeddingi do wyszukiwania danych.
 
-## Dlaczego warto budować aplikację wyszukującą?
+## Po co tworzyć aplikację wyszukiwania?
 
-Tworzenie aplikacji wyszukującej pomoże Ci zrozumieć, jak korzystać z Osadzeń do wyszukiwania danych. Nauczysz się również, jak stworzyć aplikację, która umożliwi uczniom szybkie odnajdywanie informacji.
+Tworzenie aplikacji wyszukiwania pomoże Ci zrozumieć, jak wykorzystywać embeddingi do wyszukiwania danych. Dowiesz się również, jak zbudować aplikację wyszukiwania, dzięki której uczniowie będą mogli szybko znajdować informacje.
 
-Lekcja zawiera indeks Osadzeń dla transkrypcji filmów na kanale YouTube Microsoft [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1). AI Show to kanał na YouTube uczący o AI i uczeniu maszynowym. Indeks Osadzeń zawiera osadzenia dla każdej transkrypcji z filmów do października 2023. Użyjesz indeksu do zbudowania aplikacji wyszukującej dla naszego startupu. Aplikacja zwraca link do miejsca w filmie, gdzie znajduje się odpowiedź na pytanie. To świetny sposób, aby uczniowie szybko odnaleźli potrzebne informacje.
+Lekcja zawiera indeks embeddingów transkrypcji filmów z kanału YouTube [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) . AI Show to kanał YouTube, na którym możesz dowiedzieć się o AI i uczeniu maszynowym. Indeks embeddingów zawiera embeddingi wszystkich transkrypcji filmów z tego kanału opublikowanych do października 2023 r. Wykorzystasz ten indeks do zbudowania aplikacji wyszukiwania dla naszego start-upu. Aplikacja poda link do miejsca w filmie, w którym znajduje się odpowiedź na pytanie. To świetny sposób, by uczniowie mogli szybko znaleźć potrzebne informacje.
 
-Poniżej znajduje się przykład zapytania semantycznego dla pytania „czy można używać rstudio z Azure ML?”. Sprawdź adres URL YouTube, zobaczysz, że zawiera on znacznik czasu przenoszący do miejsca w filmie, gdzie znajduje się odpowiedź na pytanie.
+Poniżej znajduje się przykład zapytania semantycznego dla pytania „czy można używać RStudio z Azure ML?”. Sprawdź adres URL filmu w YouTube — zawiera on znacznik czasu, który przenosi do miejsca w filmie, w którym znajduje się odpowiedź na pytanie.
 
-![Zapytanie semantyczne dla pytania „czy można używać rstudio z Azure ML”](../../../translated_images/pl/query-results.bb0480ebf025fac6.webp)
+![Zapytanie semantyczne dla pytania „czy można używać RStudio z Azure ML”](../../../translated_images/pl/query-results.bb0480ebf025fac6.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Czym jest wyszukiwanie semantyczne?
 
-Możesz się zastanawiać, czym jest wyszukiwanie semantyczne? Wyszukiwanie semantyczne to technika wyszukiwania oparta na semantyce, czyli znaczeniu słów w zapytaniu, aby zwrócić trafne wyniki.
+Być może zastanawiasz się teraz, czym jest wyszukiwanie semantyczne. To technika wyszukiwania, która wykorzystuje semantykę, czyli znaczenie słów w zapytaniu, aby zwracać trafne wyniki.
 
-Oto przykład wyszukiwania semantycznego. Powiedzmy, że chcesz kupić samochód i wpisujesz „mój wymarzony samochód”. Wyszukiwanie semantyczne rozumie, że nie „marzysz” o aucie, lecz szukasz „idealnego” samochodu do kupienia. Wyszukiwanie semantyczne rozumie Twoją intencję i zwraca właściwe wyniki. Alternatywą jest wyszukiwanie po słowach kluczowych, które dosłownie wyszukałoby marzenia o samochodach i często zwracałoby nierelatywne wyniki.
+Oto przykład wyszukiwania semantycznego. Załóżmy, że chcesz kupić samochód. Możesz wyszukać hasło „mój wymarzony samochód”, a wyszukiwanie semantyczne rozumie, że nie chodzi Ci `dreaming` o samochód, ale o kupno wymarzonego `ideal` samochodu. Wyszukiwanie semantyczne rozpoznaje Twoje zamiary i zwraca trafne wyniki. Alternatywą jest wyszukiwanie `keyword search` dosłowne, które szukałoby snów o samochodach i często zwracałoby nieistotne wyniki.
 
-## Czym są Osadzenia tekstowe?
+## Czym są embeddingi tekstowe?
 
-[Osadzenia tekstowe](https://en.wikipedia.org/wiki/Word_embedding?WT.mc_id=academic-105485-koreyst) to technika reprezentacji tekstu używana w [przetwarzaniu języka naturalnego](https://en.wikipedia.org/wiki/Natural_language_processing?WT.mc_id=academic-105485-koreyst). Osadzenia to semantyczne numeryczne reprezentacje tekstu. Osadzenia służą do przedstawiania danych w formie łatwej do zrozumienia dla maszyny. Istnieje wiele modeli do tworzenia osadzeń tekstowych, a w tej lekcji skupimy się na generowaniu osadzeń przy użyciu modelu OpenAI Embedding.
+[Embeddingi tekstowe](https://en.wikipedia.org/wiki/Word_embedding?WT.mc_id=academic-105485-koreyst) to technika reprezentowania tekstu używana w [przetwarzaniu języka naturalnego](https://en.wikipedia.org/wiki/Natural_language_processing?WT.mc_id=academic-105485-koreyst). Embeddingi tekstowe to semantyczne, liczbowe reprezentacje tekstu. Służą do przedstawiania danych w sposób zrozumiały dla maszyny. Istnieje wiele modeli służących do tworzenia embeddingów tekstowych. W tej lekcji skupimy się na generowaniu embeddingów za pomocą modelu embeddingów OpenAI.
 
-Oto przykład: wyobraź sobie, że poniższy tekst pochodzi z transkrypcji jednego z odcinków na kanale YouTube AI Show:
+Oto przykład. Wyobraź sobie, że poniższy tekst pochodzi z transkrypcji jednego z odcinków kanału YouTube AI Show:
 
 ```text
 Today we are going to learn about Azure Machine Learning.
 ```
 
-Przekazujemy tekst do API OpenAI Embedding, które zwraca osadzenie składające się z 1536 liczb, czyli wektor. Każda liczba w wektorze reprezentuje inny aspekt tekstu. Dla zwięzłości pokazujemy pierwsze 10 liczb w wektorze.
+Przekazalibyśmy tekst do interfejsu API OpenAI Embedding, który zwróciłby poniższy embedding składający się z 1536 liczb, czyli wektor. Każda liczba w wektorze reprezentuje inny aspekt tekstu. Dla zwięzłości podano tu pierwsze 10 liczb wektora.
 
 ```python
 [-0.006655829958617687, 0.0026128944009542465, 0.008792596869170666, -0.02446001023054123, -0.008540431968867779, 0.022071078419685364, -0.010703742504119873, 0.003311325330287218, -0.011632772162556648, -0.02187200076878071, ...]
 ```
 
-## Jak tworzony jest indeks Osadzeń?
+## Jak powstaje indeks embeddingów?
 
-Indeks Osadzeń dla tej lekcji został utworzony za pomocą serii skryptów w Pythonie. Znajdziesz je razem z instrukcjami w [README](./scripts/README.md?WT.mc_id=academic-105485-koreyst) w folderze `scripts` do tej lekcji. Nie musisz uruchamiać tych skryptów, aby ukończyć lekcję, ponieważ indeks Osadzeń jest już dla Ciebie dostępny.
+Indeks embeddingów na potrzeby tej lekcji utworzono za pomocą zestawu skryptów w języku Python. Skrypty i instrukcje znajdziesz w pliku [README](./scripts/README.md?WT.mc_id=academic-105485-koreyst) w folderze „scripts` tej lekcji. Nie musisz uruchamiać tych skryptów, aby ukończyć lekcję, ponieważ indeks embeddingów jest już dla Ciebie przygotowany.
 
 Skrypty wykonują następujące operacje:
 
-1. Pobierają transkrypcje każdego filmu z playlisty YouTube [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1).
-2. Za pomocą [OpenAI Functions](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/function-calling?WT.mc_id=academic-105485-koreyst) próbują wyodrębnić nazwisko mówcy z pierwszych 3 minut transkrypcji YouTube. Nazwa mówcy dla każdego filmu jest zapisywana w indeksie Osadzeń `embedding_index_3m.json`.
-3. Transkrypcja jest dzielona na **segmenty tekstowe o długości 3 minut**. Segment zawiera około 20 słów z nakładką z następnego segmentu, aby zapewnić ciągłość osadzenia segmentu i lepszy kontekst do wyszukiwania.
-4. Każdy segment tekstowy jest przekazywany do OpenAI Chat API w celu streszczenia tekstu do 60 słów. Streszczenie jest również zapisywane w indeksie Osadzeń `embedding_index_3m.json`.
-5. Na końcu segment tekstowy jest przekazywany do OpenAI Embedding API. API zwraca wektor 1536 liczb, które reprezentują semantyczne znaczenie segmentu. Segment razem z wektorem jest zapisywany w indeksie Osadzeń `embedding_index_3m.json`.
+1. Pobierana jest transkrypcja każdego filmu z playlisty [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) w serwisie YouTube.
+2. Za pomocą [OpenAI Functions](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/function-calling?WT.mc_id=academic-105485-koreyst)podejmowana jest próba wyodrębnienia nazwiska lub imienia i nazwiska prelegenta z pierwszych 3 minut transkrypcji filmu w YouTube. Nazwa prelegenta z każdego filmu jest zapisywana w indeksie embeddingów o nazwie `embedding_index_3m.json`.
+3. Następnie tekst transkrypcji dzielony jest na **trzyminutowe fragmenty tekstu**. Każdy fragment zawiera około 20 słów z następnego fragmentu, aby embedding fragmentu nie był ucięty i aby zapewnić lepszy kontekst wyszukiwania.
+4. Każdy fragment tekstu jest następnie przekazywany do interfejsu API OpenAI Chat, który tworzy 60-wyrazowe podsumowanie. Podsumowanie również jest zapisywane w indeksie embeddingów `embedding_index_3m.json`.
+5. Na koniec tekst fragmentu jest przekazywany do interfejsu API OpenAI Embedding. Interfejs API zwraca wektor składający się z 1536 liczb, które reprezentują semantyczne znaczenie fragmentu. Fragment wraz z wektorem embeddingu OpenAI jest zapisywany w indeksie embeddingów `embedding_index_3m.json`.
 
 ### Bazy danych wektorowych
 
-Dla uproszczenia lekcji indeks Osadzeń przechowywany jest w pliku JSON o nazwie `embedding_index_3m.json` i ładowany do ramki danych Pandas. W produkcji indeks Osadzeń byłby przechowywany w bazie danych wektorowej, takiej jak [Azure Cognitive Search](https://learn.microsoft.com/training/modules/improve-search-results-vector-search?WT.mc_id=academic-105485-koreyst), [Redis](https://cookbook.openai.com/examples/vector_databases/redis/readme?WT.mc_id=academic-105485-koreyst), [Pinecone](https://cookbook.openai.com/examples/vector_databases/pinecone/readme?WT.mc_id=academic-105485-koreyst), [Weaviate](https://cookbook.openai.com/examples/vector_databases/weaviate/readme?WT.mc_id=academic-105485-koreyst), i inne.
+Dla uproszczenia tej lekcji indeks embeddingów jest przechowywany w pliku JSON o nazwie `embedding_index_3m.json` i wczytywany do ramki danych Pandas. W środowisku produkcyjnym indeks embeddingów byłby jednak przechowywany w wektorowej bazie danych, takiej jak [Azure Cognitive Search](https://learn.microsoft.com/training/modules/improve-search-results-vector-search?WT.mc_id=academic-105485-koreyst), [Redis](https://cookbook.openai.com/examples/vector_databases/redis/readme?WT.mc_id=academic-105485-koreyst), [Pinecone](https://cookbook.openai.com/examples/vector_databases/pinecone/readme?WT.mc_id=academic-105485-koreyst), [Weaviate](https://cookbook.openai.com/examples/vector_databases/weaviate/readme?WT.mc_id=academic-105485-koreyst), by wymienić tylko kilka.
 
-## Zrozumienie podobieństwa kosinusowego
+## Zrozumienie podobieństwa cosinusowego
 
-Poznaliśmy już osadzenia tekstowe, następnym krokiem jest nauka, jak użyć osadzeń do wyszukiwania danych i w szczególności, jak znaleźć najbardziej podobne osadzenia do danego zapytania, wykorzystując podobieństwo kosinusowe.
+Poznaliśmy embeddingi tekstowe. Następnym krokiem jest nauczenie się, jak wykorzystywać je do wyszukiwania danych, a w szczególności jak znajdować embeddingi najbardziej podobne do danego zapytania za pomocą podobieństwa cosinusowego.
 
-### Czym jest podobieństwo kosinusowe?
+### Czym jest podobieństwo cosinusowe?
 
-Podobieństwo kosinusowe to miara podobieństwa między dwoma wektorami, często nazywane „wyszukiwaniem najbliższego sąsiada”. Aby wykonać wyszukiwanie podobieństwa kosinusowego, musisz _wektoryzować_ tekst zapytania za pomocą OpenAI Embedding API. Następnie oblicz _podobieństwo kosinusowe_ między wektorem zapytania a każdym wektorem w indeksie Osadzeń. Pamiętaj, że indeks Osadzeń zawiera wektor dla każdego segmentu tekstu z transkrypcji YouTube. Na koniec posortuj wyniki według podobieństwa kosinusowego – segmenty o najwyższym podobieństwie są najbardziej zbliżone do zapytania.
+Podobieństwo cosinusowe to miara podobieństwa dwóch wektorów, nazywana również `nearest neighbor search`. Aby przeprowadzić wyszukiwanie z użyciem podobieństwa cosinusowego, musisz utworzyć wektor _dla_ tekstu _zapytania_ za pomocą interfejsu API OpenAI Embedding. Następnie obliczyć _podobieństwo cosinusowe_ między wektorem zapytania a każdym wektorem w indeksie embeddingów. Pamiętaj, że indeks zawiera wektor dla każdego fragmentu tekstu transkrypcji filmu z YouTube. Na koniec posortuj wyniki według podobieństwa cosinusowego — fragmenty tekstu z najwyższym podobieństwem cosinusowym są najbardziej podobne do zapytania.
 
-Z matematycznego punktu widzenia podobieństwo kosinusowe mierzy cosinus kąta między dwoma wektorami rzutowanymi w przestrzeni wielowymiarowej. Ta miara jest przydatna, ponieważ jeśli dwa dokumenty są od siebie daleko w metryce Euklidesowej ze względu na rozmiar, mogą mieć mniejszy kąt i tym samym wyższe podobieństwo kosinusowe. Więcej informacji o wzorach na podobieństwo kosinusowe znajdziesz pod [Cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity?WT.mc_id=academic-105485-koreyst).
+Z matematycznego punktu widzenia podobieństwo cosinusowe mierzy cosinus kąta między dwoma wektorami rzutowanymi w przestrzeni wielowymiarowej. Ta miara jest przydatna, ponieważ dwa dokumenty mogą być od siebie oddalone pod względem odległości euklidesowej ze względu na ich rozmiar, a mimo to tworzyć mniejszy kąt, a tym samym mieć większe podobieństwo cosinusowe. Więcej informacji o równaniach dotyczących podobieństwa cosinusowego znajdziesz w artykule [Podobieństwo cosinusowe](https://en.wikipedia.org/wiki/Cosine_similarity?WT.mc_id=academic-105485-koreyst).
 
-## Budowanie pierwszej aplikacji wyszukującej
+## Tworzenie pierwszej aplikacji wyszukiwania
 
-Teraz nauczymy się, jak zbudować aplikację wyszukującą używając Osadzeń. Aplikacja pozwoli uczniom wyszukiwać filmy, wpisując pytanie. Aplikacja zwróci listę filmów powiązanych z pytaniem i link do miejsca w filmie, gdzie znajduje się odpowiedź.
+Teraz dowiemy się, jak zbudować aplikację wyszukiwania z wykorzystaniem embeddingów. Uczniowie będą mogli wyszukiwać filmy, wpisując pytanie. Aplikacja wyświetli listę filmów związanych z pytaniem. Poda również link do miejsca w filmie, w którym znajduje się odpowiedź na pytanie.
 
-To rozwiązanie zostało zbudowane i przetestowane na Windows 11, macOS oraz Ubuntu 22.04 przy użyciu Pythona 3.10 lub nowszego. Pythona można pobrać z [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+To rozwiązanie zostało zbudowane i przetestowane w systemach Windows 11, macOS i Ubuntu 22.04 przy użyciu języka Python w wersji 3.10 lub nowszej. Pythona możesz pobrać ze strony [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
 
-## Zadanie - budowa aplikacji wyszukującej dla uczniów
+## Zadanie — tworzenie aplikacji wyszukiwania dla uczniów
 
-Przedstawiliśmy nasz startup na początku lekcji. Teraz czas umożliwić uczniom budowę aplikacji wyszukującej do ich ocen.
+Na początku tej lekcji przedstawiliśmy nasz start-up. Teraz pora umożliwić uczniom zbudowanie aplikacji wyszukiwania, która pomoże im w przygotowaniu się do ocenianych zadań.
 
-W tym zadaniu utworzysz usługi Azure OpenAI, które będą używane do stworzenia aplikacji wyszukującej. Utworzysz następujące usługi Azure OpenAI. Aby wykonać zadanie, potrzebujesz subskrypcji Azure.
+W tym zadaniu utworzysz usługi Azure OpenAI, które zostaną wykorzystane do zbudowania aplikacji wyszukiwania. Utworzysz następujące usługi Azure OpenAI. Do wykonania tego zadania potrzebna jest subskrypcja platformy Azure.
 
-### Uruchom Azure Cloud Shell
+### Uruchamianie usługi Azure Cloud Shell
 
 1. Zaloguj się do [portalu Azure](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst).
 2. Wybierz ikonę Cloud Shell w prawym górnym rogu portalu Azure.
 3. Wybierz **Bash** jako typ środowiska.
 
-#### Utwórz grupę zasobów
+#### Tworzenie grupy zasobów
 
-> W tych instrukcjach korzystamy z grupy zasobów o nazwie "semantic-video-search" w regionie East US.
-> Możesz zmienić nazwę grupy zasobów, lecz przy zmianie lokalizacji zasobów,
+> W tych instrukcjach używamy grupy zasobów o nazwie „semantic-video-search” w regionie East US.
+> Możesz zmienić nazwę grupy zasobów, ale jeśli zmieniasz lokalizację zasobów,
 > sprawdź [tabelę dostępności modeli](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```shell
 az group create --name semantic-video-search --location eastus
 ```
 
-#### Utwórz zasób Azure OpenAI Service
+#### Tworzenie zasobu Azure OpenAI Service
 
-W Azure Cloud Shell wykonaj następujące polecenie, aby utworzyć zasób Azure OpenAI Service.
+W usłudze Azure Cloud Shell uruchom następujące polecenie, aby utworzyć zasób Azure OpenAI Service.
 
 ```shell
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-#### Pobierz punkt końcowy i klucze do użycia w aplikacji
+#### Pobieranie punktu końcowego i kluczy do użycia w tej aplikacji
 
-W Azure Cloud Shell wykonaj następujące polecenia, aby pobrać adres punktu końcowego i klucze dla zasobu Azure OpenAI Service.
+W usłudze Azure Cloud Shell uruchom następujące polecenia, aby pobrać punkt końcowy i klucze zasobu Azure OpenAI Service.
 
 ```shell
 az cognitiveservices account show --name semantic-video-openai \
@@ -133,34 +133,34 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-#### Wdróż model OpenAI Embedding
+#### Wdrażanie modelu OpenAI Embedding
 
-W Azure Cloud Shell wykonaj następujące polecenie, aby wdrożyć model OpenAI Embedding.
+W usłudze Azure Cloud Shell uruchom następujące polecenie, aby wdrożyć model OpenAI Embedding.
 
 ```shell
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --sku-capacity 100 --sku-name "Standard"
 ```
 
 ## Rozwiązanie
 
-Otwórz [notatnik rozwiązania](./python/aoai-solution.ipynb?WT.mc_id=academic-105485-koreyst) w GitHub Codespaces i postępuj zgodnie z instrukcjami w Jupyter Notebook.
+Otwórz [notatnik z rozwiązaniem](./python/aoai-solution.ipynb?WT.mc_id=academic-105485-koreyst) w GitHub Codespaces i postępuj zgodnie z instrukcjami w notatniku Jupyter.
 
-Podczas uruchamiania notatnika pojawi się pole do wpisania zapytania. Pole będzie wyglądać tak:
+Po uruchomieniu notatnika pojawi się prośba o wpisanie zapytania. Pole wprowadzania będzie wyglądać tak:
 
-![Pole wejściowe do wpisania zapytania](../../../translated_images/pl/notebook-search.1e320b9c7fcbb0bc.webp)
+![Pole do wpisania zapytania przez użytkownika](../../../translated_images/pl/notebook-search.1e320b9c7fcbb0bc.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Świetna robota! Kontynuuj naukę
 
-Po ukończeniu lekcji zapoznaj się z naszą [kolekcją nauki o generatywnej AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), aby dalej rozwijać swoją wiedzę o Generatywnej AI!
+Po ukończeniu tej lekcji zapoznaj się z naszą kolekcją [materiałów do nauki o generatywnej AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) i dalej rozwijaj swoją wiedzę na temat generatywnej AI!
 
-Przejdź do Lekcji 9, gdzie pokażemy, jak [tworzyć aplikacje do generowania obrazów](../09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Przejdź do lekcji 9, w której omówimy, jak [tworzyć aplikacje do generowania obrazów](../09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

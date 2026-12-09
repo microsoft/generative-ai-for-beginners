@@ -20,11 +20,11 @@ I denna lektion kommer vi att gå igenom följande:
 
 Efter att ha genomfört denna lektion kommer du att kunna:
 
-- Förklara betydelsen av RAG vid datahämtning och -bearbetning.
+- Förklara betydelsen av RAG vid datahämtning och databearbetning.
 
-- Sätta upp en RAG-applikation och förankra din data till en LLM
+- Konfigurera ett RAG-program och förankra en LLM i dina data
 
-- Effektiv integration av RAG och vektordatabaser i LLM-applikationer.
+- Integrera effektivt RAG och vektordatabaser i LLM-applikationer.
 
 ## Vårt scenario: förbättra våra LLMs med vår egen data
 
@@ -36,7 +36,7 @@ För denna lektion vill vi lägga till våra egna anteckningar i utbildningsstar
 
 - `Azure AI Search` och `Azure Cosmos DB:` vektordatabas för att lagra vår data och skapa ett sökindex
 
-Användare kommer att kunna skapa träningsfrågor från sina anteckningar, repetitionsflashkort och sammanfatta dem till korta översikter. För att komma igång, låt oss titta på vad RAG är och hur det fungerar:
+Användare kommer att kunna skapa övningsquiz och repetitionskort utifrån sina anteckningar och sammanfatta anteckningarna i kortfattade översikter. För att komma igång ska vi titta på vad RAG är och hur det fungerar:
 
 ## Retrieval Augmented Generation (RAG)
 
@@ -56,9 +56,9 @@ Anta att du vill distribuera en chatbot som skapar quiz från dina anteckningar,
 
 - **Förstärkt generering:** LLM förbättrar sitt svar baserat på den hämtade datan. Det gör att svaret inte bara bygger på förtränad data utan även relevant information från tillagd kontext. Den hämtade datan används för att förstärka LLM:s svar. LLM returnerar sedan ett svar på användarens fråga.
 
-![ritning som visar hur RAG-arkitekturen ser ut](../../../translated_images/sv/encoder-decode.f2658c25d0eadee2.webp)
+![Diagram som visar RAG-arkitektur](../../../translated_images/sv/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-Arkitekturen för RAG implementeras med transformerare bestående av två delar: en kodare och en avkodare. Till exempel när en användare ställer en fråga, "kodas" ingångstexten till vektorer som fångar ordens betydelse, och vektorerna "avkodas" mot vårt dokumentindex och genererar ny text baserat på användarfrågan. LLM använder både en kodar-avkodarmodell för att generera utdata.
+RAG kombinerar en retriever med en generator: frågan omvandlas till en vektor, matchas mot dokumentindexet för att hitta relevanta textstycken, och dessa stycken tillhandahålls som kontext till en LLM, som genererar svaret. Retrievern och generatorn kan använda olika modeller; RAG kräver inte en encoder-decoder-transformer.
 
 Två tillvägagångssätt vid implementering av RAG enligt det föreslagna papperet: [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) är:
 
@@ -76,13 +76,13 @@ Två tillvägagångssätt vid implementering av RAG enligt det föreslagna pappe
 
 ## Skapa en kunskapsbas
 
-Vår applikation baseras på vår personliga data dvs. lektionen Neural Network i AI for Beginners-kurserna.
+Vår applikation bygger på våra personuppgifter, det vill säga lektionen om neurala nätverk i kursplanen AI for Beginners.
 
 ### Vektordatabaser
 
 En vektordatabas är till skillnad från traditionella databaser en specialiserad databas designad för att lagra, hantera och söka inbäddade vektorer. Den lagrar numeriska representationer av dokument. Att bryta ner data till numeriska inbäddningar gör det enklare för vårt AI-system att förstå och bearbeta datan.
 
-Vi lagrar våra inbäddningar i vektordatabaser eftersom LLM har en begränsning i hur många token de kan ta emot som input. Eftersom du inte kan skicka hela inbäddningarna till en LLM måste vi dela upp dem i delar och när en användare ställer en fråga kommer de inbäddningar som mest liknar frågan att returneras tillsammans med prompten. Att dela upp data minskar också kostnaderna för antalet token som passerar genom en LLM.
+Eftersom LLM:er har en gräns för antalet indatatoken delar vi upp dokument i segment innan vi bäddar in dem. När en användare ställer en fråga identifierar de inbäddningar som liknar frågan mest de relevanta textsegmenten, som returneras tillsammans med prompten. Segmentering minskar också antalet token som skickas till LLM:en och kan därför sänka kostnaderna.
 
 Några populära vektordatabaser inkluderar Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant och DeepLake. Du kan skapa en Azure Cosmos DB-modell med Azure CLI med följande kommando:
 
@@ -141,9 +141,9 @@ En utmaning med hämtning uppstår när det inte finns något liknande svar på 
 
 ### Vektorsimilaritet
 
-Hämtaren söker igenom kunskapsdatabasen efter inbäddningar som ligger nära varandra, den närmaste grannen, eftersom det är texter som är lika. I scenariot där en användare ställer en fråga bäddas den först in och matchas sedan med liknande inbäddningar. Den vanliga mätmetoden som används för att avgöra hur lika olika vektorer är kallas cosinuslikhet som baseras på vinkeln mellan två vektorer.
+Hämtaren söker igenom kunskapsdatabasen efter inbäddningar som ligger nära varandra – de närmaste grannarna – eftersom de representerar liknande texter. I det här scenariot bäddas en användares fråga först in och matchas sedan med liknande inbäddningar. Det vanligaste måttet för att jämföra vektorers likhet är cosinuslikhet, som baseras på vinkeln mellan två vektorer.
 
-Vi kan mäta likhet med andra alternativ såsom Euklidiskt avstånd vilket är rak linje mellan vektorändpunkter och skalärprodukt som mäter summan av produkterna av motsvarande element i två vektorer.
+Andra mått vi kan använda för att mäta likhet är euklidiskt avstånd, som är den raka linjen mellan vektorernas ändpunkter, och skalärprodukt, som mäter summan av produkterna av motsvarande element i två vektorer.
 
 ### Sökindex
 
@@ -166,20 +166,26 @@ distances, indices = nbrs.kneighbors(embeddings)
 När du har frågat databasen kan det vara nödvändigt att sortera resultaten från mest relevanta. En omdömande LLM använder maskininlärning för att förbättra relevansen av sökresultaten genom att ordna dem från mest relevanta. Med Azure AI Search görs omdömande automatiskt åt dig med en semantisk omdömare. Ett exempel på hur om­dömning fungerar med närmaste grannar:
 
 ```python
-# Hitta de mest liknande dokumenten
+# Find the most similar documents
 distances, indices = nbrs.kneighbors([query_vector])
 
-index = []
-# Skriv ut de mest liknande dokumenten
-for i in range(3):
-    index = indices[0][i]
-    for index in indices[0]:
-        print(flattened_df['chunks'].iloc[index])
-        print(flattened_df['path'].iloc[index])
-        print(flattened_df['distances'].iloc[index])
-    else:
-        print(f"Index {index} not found in DataFrame")
+# Print the three most similar documents with their distance to the question
+for distance, index in zip(distances[0][:3], indices[0][:3]):
+    print(flattened_df['chunks'].iloc[index])
+    print(flattened_df['path'].iloc[index])
+    print(distance)
 ```
+
+### Valfri övning: avvisa frågor utan stödjande textpassager
+
+Indexet ovan använder det euklidiska standardavståndet: **mindre avstånd är bättre**. `kneighbors` returnerar fortfarande de närmaste avsnitten även när inget av dem besvarar frågan. Prova att ställa in ett maximalt avstånd innan du använder dessa avsnitt:
+
+1. Skapa en etiketterad kalibreringsuppsättning med flera frågor som kan besvaras med lektionens data, till exempel ”Vilken typ av klassificering utför en perceptron?” och ”Vilka ramverk för neurala nätverk diskuteras?”, och flera avsiktligt frågor utan stöd i materialet, till exempel ”Vad är Japans huvudstad?” och ”Hur bakar jag surdegsbröd?” Kontrollera källavsnitten för att bekräfta etiketterna.
+2. Bädda in varje fråga med `create_embeddings`, gör en sökning med `nbrs.kneighbors([query_vector])` och registrera det närmaste avståndet (`distances[0][0]`) tillsammans med etiketten. Jämför avstånden och välj ett högsta värde utifrån dessa etiketterade exempel; det kan finnas överlappning, så ta hänsyn till både frågor som har stöd i materialet men avvisas och frågor som saknar stöd men godtas.
+3. Testa det valda högsta värdet på separata frågor med och utan stöd i materialet som inte användes för kalibreringen. Granska de hämtade avsnitten och jämför besluten med etiketterna. Om resultaten är dåliga kan du se över kalibreringsuppsättningen och utvärdera igen med nya frågor som hållits utanför kalibreringen.
+4. Som en utökning av chatboten nedan kan du koppla varje returnerat avstånd till dess index och endast inkludera segment vars avstånd är **mindre än eller lika med** ditt högsta värde. Om inget segment klarar villkoret ska du returnera ett meddelande som ”Det finns inte tillräckligt med belägg i de tillhandahållna dokumenten för att besvara den här frågan.” innan du anropar modellen. Använd annars endast de segment som klarar villkoret som kontext.
+
+Avstånd är en heuristik, inte ett bevis för att ett textavsnitt besvarar en fråga. Kalibrera om maxgränsen om korpusen eller inbäddningarna ändras; återanvänd inte en tröskel från ett annat avstånds- eller likhetsmått.
 
 ## Att sammanföra allt
 
@@ -236,7 +242,7 @@ chatbot(user_input)
 
 ## Användningsområden för att använda RAG (Retrieval Augmented Generation) och vektordatabaser
 
-Det finns många olika användningsområden där funktionsanrop kan förbättra din app som:
+Det finns många olika användningsfall där RAG kan förbättra din app, till exempel:
 
 - Frågor och svar: förankra ditt företagsdata i en chatt som anställda kan använda för att ställa frågor.
 
@@ -248,7 +254,7 @@ Det finns många olika användningsområden där funktionsanrop kan förbättra 
 
 ## Sammanfattning
 
-Vi har gått igenom grundläggande områden i RAG från att lägga till vår data i applikationen, användarfrågan och utdata. För att förenkla skapandet av RAG kan du använda ramverk som Semantic Kernel, Langchain eller Autogen.
+Den här lektionen gick igenom grunderna i RAG, från att lägga till data i ditt program till att bearbeta en fråga och generera ett svar. Ramverk som Semantic Kernel och LangChain kan hjälpa till att organisera hämtningspipelines. Om ditt program behöver en agent som väljer när information ska hämtas eller andra verktyg anropas, fortsätt med [Lektion 17: Bygga AI-agenter](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), som använder Microsoft Agent Framework och Microsoft Foundry.
 
 ## Uppgift
 
