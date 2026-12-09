@@ -54,10 +54,10 @@
     "translation_date": "2026-07-16T17:41:21+00:00"
   },
   "04-prompt-engineering-fundamentals/python/githubmodels-assignment.ipynb": {
-    "language_code": "vi",
-    "original_hash": "3614d43b3180a78fdea29e307721b8a7",
+    "original_hash": "f1c0693bfe041823bed823fb1c97e145",
+    "translation_date": "2026-12-09T16:10:39+00:00",
     "source_file": "04-prompt-engineering-fundamentals/python/githubmodels-assignment.ipynb",
-    "translation_date": "2026-12-07T00:16:19+00:00"
+    "language_code": "vi"
   },
   "04-prompt-engineering-fundamentals/python/oai-assignment.ipynb": {
     "language_code": "vi",
@@ -120,10 +120,10 @@
     "translation_date": "2026-12-07T00:13:29+00:00"
   },
   "07-building-chat-applications/python/githubmodels-assignment.ipynb": {
-    "language_code": "vi",
-    "original_hash": "e3cedc121da8ca6e8b241fd8e06aae5c",
+    "original_hash": "3902207fdd356a12fd5120f247a0e3a8",
+    "translation_date": "2026-12-09T16:10:15+00:00",
     "source_file": "07-building-chat-applications/python/githubmodels-assignment.ipynb",
-    "translation_date": "2026-12-07T00:14:20+00:00"
+    "language_code": "vi"
   },
   "07-building-chat-applications/python/oai-assigment-simple.ipynb": {
     "language_code": "vi",
@@ -234,16 +234,16 @@
     "translation_date": "2026-07-16T18:36:38+00:00"
   },
   "14-the-generative-ai-application-lifecycle/README.md": {
-    "language_code": "vi",
-    "original_hash": "bae3c0dd1d816c914d534c0769b66f96",
+    "original_hash": "412db46cadb4ca2302346baf41a083e0",
+    "translation_date": "2026-12-09T16:15:07+00:00",
     "source_file": "14-the-generative-ai-application-lifecycle/README.md",
-    "translation_date": "2026-07-14T09:10:53+00:00"
+    "language_code": "vi"
   },
   "15-rag-and-vector-databases/README.md": {
-    "language_code": "vi",
-    "original_hash": "4a30114a515f6eb727c9a1846d4ac219",
+    "original_hash": "24512c332124ffdf8d4398569a932584",
+    "translation_date": "2026-12-09T16:16:14+00:00",
     "source_file": "15-rag-and-vector-databases/README.md",
-    "translation_date": "2026-12-07T00:58:52+00:00"
+    "language_code": "vi"
   },
   "15-rag-and-vector-databases/data/frameworks.md": {
     "language_code": "vi",
