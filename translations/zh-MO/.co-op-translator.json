@@ -12,10 +12,10 @@
     "translation_date": "2026-12-07T08:14:19+00:00"
   },
   "00-course-setup/03-providers.md": {
-    "language_code": "zh-MO",
-    "original_hash": "fab863173e487cb258f7c6597986b7f8",
+    "original_hash": "affa0fe14b84ca0be9343b932c34e999",
+    "translation_date": "2026-12-09T16:03:37+00:00",
     "source_file": "00-course-setup/03-providers.md",
-    "translation_date": "2026-07-17T04:54:49+00:00"
+    "language_code": "zh-MO"
   },
   "00-course-setup/README.md": {
     "language_code": "zh-MO",
@@ -54,10 +54,10 @@
     "translation_date": "2026-07-17T04:08:32+00:00"
   },
   "04-prompt-engineering-fundamentals/python/githubmodels-assignment.ipynb": {
-    "language_code": "zh-MO",
-    "original_hash": "3614d43b3180a78fdea29e307721b8a7",
+    "original_hash": "f1c0693bfe041823bed823fb1c97e145",
+    "translation_date": "2026-12-09T15:59:09+00:00",
     "source_file": "04-prompt-engineering-fundamentals/python/githubmodels-assignment.ipynb",
-    "translation_date": "2026-12-07T07:41:08+00:00"
+    "language_code": "zh-MO"
   },
   "04-prompt-engineering-fundamentals/python/oai-assignment.ipynb": {
     "language_code": "zh-MO",
@@ -120,10 +120,10 @@
     "translation_date": "2026-12-07T07:37:15+00:00"
   },
   "07-building-chat-applications/python/githubmodels-assignment.ipynb": {
-    "language_code": "zh-MO",
-    "original_hash": "e3cedc121da8ca6e8b241fd8e06aae5c",
+    "original_hash": "3902207fdd356a12fd5120f247a0e3a8",
+    "translation_date": "2026-12-09T15:58:48+00:00",
     "source_file": "07-building-chat-applications/python/githubmodels-assignment.ipynb",
-    "translation_date": "2026-12-07T07:38:26+00:00"
+    "language_code": "zh-MO"
   },
   "07-building-chat-applications/python/oai-assigment-simple.ipynb": {
     "language_code": "zh-MO",
@@ -364,19 +364,6 @@
     "original_hash": "2d33a71bed73d6daee78e2d473ece975",
     "source_file": "SECURITY.md",
     "translation_date": "2025-07-09T06:51:23+00:00"
-  },
-  "__translation_failures__": {
-    "00-course-setup/03-providers.md": {
-      "error_message": "Markdown recovery failed for chunk 1 of '03-providers.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of '03-providers.md' could not rebuild the protected Markdown layout: Prose fragment 110 was empty or not a string.",
-      "error_type": "MarkdownRecoveryError",
-      "failure_date": "2026-12-07T08:16:37+00:00",
-      "failure_policy_version": 1,
-      "language_code": "zh-MO",
-      "original_hash": "affa0fe14b84ca0be9343b932c34e999",
-      "source_file": "00-course-setup/03-providers.md",
-      "status": "failed",
-      "translator_version": "0.24.3"
-    }
   },
   "comment.md": {
     "language_code": "zh-MO",
