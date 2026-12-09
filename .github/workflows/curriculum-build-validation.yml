@@ -1,0 +1,43 @@
+name: Curriculum build validation
+
+on:
+  pull_request:
+    paths:
+      - '09-building-image-applications/typescript/image-generation-app/**'
+      - '.github/tests/build-output.test.mjs'
+      - '.github/workflows/curriculum-build-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Image lesson TypeScript build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: 09-building-image-applications/typescript/image-generation-app
+    env:
+      CI: 'true'
+      BUILD_KIND: javascript
+      BUILD_ENTRY: dist/main.js
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Record runtime
+        run: node --version && npm --version
+      - name: Install the exact locked dependency graph
+        run: npm ci --no-audit --fund=false
+      - name: Remove the entry artifact so a stale file cannot pass
+        run: |
+          node --input-type=module -e 'import { rmSync } from "node:fs"; rmSync(process.env.BUILD_ENTRY, { force: true });'
+      - name: Compile the lesson without calling an AI service
+        run: npm run build
+      - name: Validate the generated build
+        run: node --test "$GITHUB_WORKSPACE/.github/tests/build-output.test.mjs"
