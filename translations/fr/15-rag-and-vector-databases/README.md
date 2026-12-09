@@ -20,11 +20,11 @@ Dans cette leçon, nous aborderons les points suivants :
 
 Après avoir terminé cette leçon, vous serez capable de :
 
-- Expliquez l'importance de RAG dans la récupération et le traitement des données.
+- Expliquer l’importance du RAG dans la récupération et le traitement des données.
 
-- Configurez une application RAG et ancrez un LLM avec vos données
+- Configurer une application RAG et ancrer un LLM avec vos données
 
-- Intégrez efficacement RAG et les bases de données vectorielles dans les applications LLM.
+- Intégrer efficacement le RAG et les bases de données vectorielles dans les applications LLM.
 
 ## Notre scénario : enrichir nos LLMs avec nos propres données
 
@@ -36,7 +36,7 @@ Pour cette leçon, nous souhaitons ajouter nos propres notes dans la startup éd
 
 - `Azure AI Search` et `Azure Cosmos DB :` base de données vectorielle pour stocker nos données et créer un index de recherche
 
-Les utilisateurs pourront créer des quiz d'entraînement et des fiches de révision à partir de leurs notes, ainsi que résumer ces notes en synthèses concises. Pour commencer, voyons ce qu'est RAG et comment cela fonctionne :
+Les utilisateurs pourront créer des quiz d’entraînement et des cartes mémoire de révision à partir de leurs notes, et résumer ces notes sous forme de synthèses concises. Pour commencer, voyons ce qu’est le RAG et comment il fonctionne :
 
 ## Génération augmentée par récupération (RAG)
 
@@ -56,9 +56,9 @@ Supposons que vous souhaitez déployer un chatbot qui crée des quiz à partir d
 
 - **Génération augmentée :** le LLM améliore sa réponse en fonction des données récupérées. Cela permet à la réponse générée de ne pas seulement être basée sur les données pré-entraînées, mais aussi sur les informations pertinentes du contexte ajouté. Les données récupérées sont utilisées pour augmenter les réponses du LLM. Le LLM renvoie alors une réponse à la question de l'utilisateur.
 
-![Diagram montrant l'architecture RAG](../../../translated_images/fr/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
+![Schéma montrant l’architecture RAG](../../../translated_images/fr/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-RAG combine un extracteur avec un générateur : la requête est convertie en vecteur, mise en correspondance avec l'index des documents pour trouver des morceaux de texte pertinents, et ces morceaux sont fournis comme contexte à un LLM, qui génère la réponse. L'extracteur et le générateur peuvent utiliser des modèles différents ; RAG ne nécessite pas un transformeur encodeur-décodeur.
+RAG associe un récupérateur à un générateur : la requête est convertie en vecteur, comparée à l’index de documents afin de trouver des segments de texte pertinents, puis ces segments sont fournis comme contexte à un LLM, qui génère la réponse. Le récupérateur et le générateur peuvent utiliser des modèles différents ; RAG n’exige pas de transformeur encodeur-décodeur.
 
 Deux approches pour implémenter RAG selon l'article proposé : [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) sont :
 
@@ -76,13 +76,13 @@ Deux approches pour implémenter RAG selon l'article proposé : [Retrieval-Augme
 
 ## Création d'une base de connaissances
 
-Notre application est basée sur nos données personnelles, c'est-à-dire la leçon sur les réseaux de neurones du programme AI for Beginners.
+Notre application est basée sur nos données personnelles, c’est-à-dire la leçon sur les réseaux neuronaux du programme L’IA pour les débutants.
 
 ### Bases de données vectorielles
 
 Une base de données vectorielle, contrairement aux bases de données traditionnelles, est une base spécialisée conçue pour stocker, gérer et rechercher des vecteurs embarqués. Elle stocke des représentations numériques des documents. Décomposer les données en embeddings numériques facilite la compréhension et le traitement des données par notre système IA.
 
-Parce que les LLM ont une limite sur le nombre de jetons d'entrée, nous divisons les documents en morceaux avant de les intégrer. Lorsqu'un utilisateur pose une question, les intégrations les plus similaires à la requête identifient les morceaux de texte pertinents, qui sont renvoyés avec l'invite. Le découpage réduit également le nombre de jetons transmis au LLM et peut donc réduire les coûts.
+Comme les LLM ont une limite quant au nombre de jetons d’entrée, nous divisons les documents en segments avant de les intégrer. Lorsqu’un utilisateur pose une question, les représentations vectorielles les plus proches de la requête permettent d’identifier les segments de texte pertinents, qui sont renvoyés avec l’invite. Le découpage en segments réduit également le nombre de jetons transmis au LLM et peut donc réduire les coûts.
 
 Certaines bases de données vectorielles populaires incluent Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant et DeepLake. Vous pouvez créer un modèle Azure Cosmos DB en utilisant Azure CLI avec la commande suivante :
 
@@ -141,9 +141,9 @@ Un défi avec la récupération survient quand il n'y a pas de réponse similair
 
 ### Similarité vectorielle
 
-Le récupérateur effectuera une recherche dans la base de connaissances pour trouver des embeddings proches les uns des autres—les plus proches voisins—car ils représentent des textes similaires. Dans ce scénario, lorsqu'un utilisateur soumet une requête, celle-ci est d'abord encodée en embedding, puis comparée à des embeddings similaires. La mesure la plus courante utilisée pour comparer la similarité entre vecteurs est la similarité cosinus, qui se base sur l'angle entre deux vecteurs.
+Le récupérateur recherchera dans la base de connaissances des plongements proches les uns des autres — les plus proches voisins — car ils représentent des textes similaires. Dans ce scénario, lorsqu’un utilisateur soumet une requête, celle-ci est d’abord transformée en plongement, puis mise en correspondance avec des plongements similaires. La mesure la plus couramment utilisée pour comparer la similarité des vecteurs est la similarité cosinus, qui repose sur l’angle entre deux vecteurs.
 
-D'autres mesures que nous pouvons utiliser pour évaluer la similarité incluent la distance euclidienne, qui est la ligne droite entre les extrémités des vecteurs, et le produit scalaire, qui mesure la somme des produits des éléments correspondants dans deux vecteurs.
+Parmi les autres métriques que nous pouvons utiliser pour mesurer la similarité figurent la distance euclidienne, qui correspond à la ligne droite entre les extrémités des vecteurs, et le produit scalaire, qui mesure la somme des produits des éléments correspondants de deux vecteurs.
 
 ### Index de recherche
 
@@ -175,6 +175,17 @@ for distance, index in zip(distances[0][:3], indices[0][:3]):
     print(flattened_df['path'].iloc[index])
     print(distance)
 ```
+
+### Exercice facultatif : rejeter les questions sans passages justificatifs
+
+L’index ci-dessus utilise la distance euclidienne par défaut : **les distances plus petites sont meilleures**. `kneighbors` renvoie tout de même les passages les plus proches même lorsqu’aucun ne répond à la question. Essayez de définir une distance maximale avant d’utiliser ces passages :
+
+1. Créez un jeu d’étalonnage étiqueté comprenant plusieurs questions auxquelles les données de la leçon permettent de répondre, comme « Quel type de classification un perceptron effectue-t-il ? » et « Quels frameworks de réseaux de neurones sont abordés ? », ainsi que plusieurs questions délibérément sans réponse dans les données, comme « Quelle est la capitale du Japon ? » et « Comment faire du pain au levain ? » Vérifiez les passages sources pour confirmer les étiquettes.
+2. Vectorisez chaque question avec `create_embeddings`, interrogez `nbrs.kneighbors([query_vector])` et consignez la distance la plus proche (`distances[0][0]`) avec son étiquette. Comparez les distances et choisissez un maximum parmi ces exemples étiquetés ; il peut y avoir un chevauchement, alors tenez compte à la fois des questions auxquelles les données permettent de répondre mais qui sont rejetées et des questions sans réponse dans les données qui sont acceptées.
+3. Testez le maximum choisi sur des questions distinctes, avec et sans réponse dans les données, qui n’ont pas été utilisées pour l’étalonnage. Examinez les passages récupérés et comparez les décisions aux étiquettes. Si les résultats sont mauvais, revoyez le jeu d’étalonnage et recommencez l’évaluation avec de nouvelles questions mises de côté.
+4. Pour étendre le chatbot ci-dessous, associez chaque distance renvoyée à son indice et incluez uniquement les segments dont la distance est **inférieure ou égale à** votre maximum. Si aucun segment ne satisfait ce critère, renvoyez un message tel que « Les documents fournis ne contiennent pas suffisamment d’éléments pour répondre à cette question. » avant d’appeler le modèle. Sinon, utilisez uniquement les segments retenus comme contexte.
+
+La distance est une heuristique, et non une preuve qu’un passage répond à une question. Réétalonnez la valeur maximale si le corpus ou les embeddings changent ; ne réutilisez pas un seuil associé à une autre métrique de distance ou de similarité.
 
 ## Tout assembler
 
@@ -231,7 +242,7 @@ chatbot(user_input)
 
 ## Cas d'utilisation pour RAG (Génération augmentée par récupération) et bases de données vectorielles
 
-Il existe de nombreux cas d'utilisation différents où RAG peut améliorer votre application, tels que :
+Il existe de nombreux cas d’utilisation différents où le RAG peut améliorer votre application, tels que :
 
 - Questions-réponses : ancrer les données de votre entreprise dans un chat que les employés peuvent utiliser pour poser des questions.
 
@@ -243,7 +254,7 @@ Il existe de nombreux cas d'utilisation différents où RAG peut améliorer votr
 
 ## Résumé
 
-Cette leçon a couvert les fondamentaux de RAG, depuis l'ajout de données à votre application jusqu'au traitement d'une requête et à la génération d'une réponse. Des frameworks tels que Semantic Kernel et LangChain peuvent aider à organiser les pipelines de récupération. Si votre application a besoin d'un agent pour choisir quand récupérer des informations ou appeler d'autres outils, poursuivez avec [Leçon 17 : Créer des agents IA](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), qui utilise Microsoft Agent Framework et Microsoft Foundry.
+Cette leçon a abordé les principes fondamentaux du RAG, de l’ajout de données à votre application au traitement d’une requête et à la génération d’une réponse. Des frameworks tels que Semantic Kernel et LangChain peuvent vous aider à organiser les pipelines de récupération. Si votre application a besoin d’un agent qui choisit quand récupérer des informations ou appeler d’autres outils, poursuivez avec [Leçon 17 : Créer des agents d’IA](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), qui utilise Microsoft Agent Framework et Microsoft Foundry.
 
 ## Exercice
 
