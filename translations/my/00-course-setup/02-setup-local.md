@@ -1,91 +1,94 @@
-# ဒေသတွင်းစက်တင် 🖥️
+# စက်တွင်းတွင် ပြင်ဆင်ခြင်း 🖥️
 
-**မိမိတို့ရဲ့ လက်ပ်တော့ပေါ်မှာ အားလုံးကို တိုက်ရိုက်လည်ပတ်လိုသူများအတွက် ဤလမ်းညွှန်ကို အသုံးပြုပါ။**   
-လမ်းကြောင်း နှစ်ခုရှိပါတယ်။ **(A) မူရင်း Python + virtual-env** သို့မဟုတ် **(B) Docker ဖြင့် VS Code Dev Container** ။  
-လွယ်ကူတယ်လို့ ခံစားရတဲ့ဟန်နဲ့ရွေးချယ်ပါ—နှစ်ခုစလုံးမှာ သင်ခန်းစာများ တူညီပဲဖြစ်ပါတယ်။
+**အရာအားလုံးကို သင့်လက်ပ်တော့ပေါ်တွင်ပဲ လုပ်ဆောင်လိုပါက ဤလမ်းညွှန်ကို အသုံးပြုပါ.**   
+နည်းလမ်းနှစ်ခု ရှိပါသည်။ **(A) စက်တွင်း Python + virtual-env** သို့မဟုတ် **(B) Docker ပါသော VS Code Dev Container**.  
+သင့်အတွက် ပိုလွယ်မည့်နည်းလမ်းကို ရွေးပါ။ နှစ်ခုစလုံးသည် တူညီသော သင်ခန်းစာများသို့ ရောက်ရှိစေပါသည်။
 
-## 1.  လိုအပ်သော အကြိုပြင်ဆင်မှုများ
+## ၁။ ကြိုတင်လိုအပ်ချက်များ
 
-| ကိရိယာ             | ဗားရှင်း / မှတ်ချက်များ                                                                |
+| ကိရိယာ               | ဗားရှင်း / မှတ်ချက်များ                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
-| **Python**         | 3.10 + (<https://python.org> မှ ရယူနိုင်သည်)                                           |
-| **Git**            | နောက်ဆုံးဗားရှင်း (Xcode၊ Git for Windows၊ Linux package manager နှင့် လာပါသည်)         |
-| **VS Code**        | ရွေးချယ်စရာဖြစ်သော်လည်း အကြံပြုသည် <https://code.visualstudio.com>                     |
-| **Docker Desktop** | *ရွေးချယ်မှု B အတွက်သာ။* အခမဲ့ 설치: <https://docs.docker.com/desktop/>                |
+| **Python**         | 3.10 + (ဤနေရာမှ ရယူပါ <https://python.org>)                                            |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) သင်ခန်းစာ ၆ မှ ၉ နှင့် ၁၁ ရှိ TypeScript နမူနာများအတွက် |
+| **Git**            | နောက်ဆုံးထွက် (Xcode နှင့်အတူ ပါဝင်သည် / Git for Windows / Linux package manager)                   |
+| **VS Code**        | မဖြစ်မနေ မလိုအပ်သော်လည်း အသုံးပြုရန် အကြံပြုပါသည် <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *ရွေးချယ်စရာ B* အတွက်သာ။ အခမဲ့ ထည့်သွင်းရန် - <https://docs.docker.com/desktop/>                |
 
-> 💡 **အကြံပြုချက်** – ကိရိယာများကို terminal မှာစစ်ဆေးပါ:  
+> 💡 **အကြံပြုချက်** – ကိရိယာများကို terminal တွင် စစ်ဆေးပါ -  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-## 2.  ရွေးချယ်မှု A – မူရင်း Python (အမြန်ဆုံး)
+TypeScript နမူနာများအတွက် dependency များ မထည့်သွင်းမီ `node --version` ကို စစ်ဆေးပါ။ နမူနာ directory တစ်ခုစီတွင် `npm ci`, `npm run build`၊ ထို့နောက် `npm start`ကို လုပ်ဆောင်ပါ။ ပါဝင်လာသော TypeScript 5 compiler ကို ဆက်ထားပါ။ နမူနာများသည် `ts-node`ကို အသုံးပြုပြီး ၎င်းအတွက် TypeScript 7 တွင် မပါဝင်သော compiler API လိုအပ်ပါသည်။
 
-### အဆင့် ၁  ဤ repo ကိုကလုံလုပ်ပါ
+## ၂။ ရွေးချယ်စရာ A – စက်တွင်း Python (အမြန်ဆုံး)
+
+### အဆင့် ၁ ဤ repo ကို clone လုပ်ပါ
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-### အဆင့် ၂ virtual environment တစ်ခု ဖန်တီးပြီး မှန်ကန်စွာ ဖွင့်ပါ
+### အဆင့် ၂ virtual environment တစ်ခု ဖန်တီးပြီး အသက်သွင်းပါ
 
 ```bash
-python -m venv .venv          # တစ်ခုဖန်တီးပါ
+python -m venv .venv          # make one
 source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ သင့် prompt သည် (.venv) ဖြင့် စတင်ပါက env အတွင်းမှာရှိနေသည်ကို ဆိုလိုသည်။
+✅ ယခု prompt သည် (.venv)ဖြင့် စတင်သင့်သည်။ ၎င်းသည် သင် environment အတွင်း ရောက်ရှိနေပြီဟု ဆိုလိုသည်။
 
-### အဆင့် ၃ လိုအပ်သော dependencies များ ထည့်သွင်းပါ
+### အဆင့် ၃ dependency များကို ထည့်သွင်းပါ
 
 ```bash
 pip install -r requirements.txt
 ```
 
-[API keys](#3-သင့်-api-keys-များ-ထည့်သွင်းခြင်း) အပိုင်း ၃ သို့ တိုက်ရိုက်သွားပါ
+အပိုင်း ၃ ရှိ [API key များ](#3-add-your-api-keys)
 
-## 2. ရွေးချယ်မှု B – VS Code Dev Container (Docker)
+## ၂။ ရွေးချယ်စရာ B – VS Code Dev Container (Docker)
 
-ဤ repository နှင့် သင်တန်းကို [development container](https://containers.dev?WT.mc_id=academic-105485-koreyst) ဖြင့် ပြင်ဆင်ထားပြီး Universal runtime ပါရှိသည်၊ Python3, .NET, Node.js နှင့် Java ဖွံ့ဖြိုးမှုများကို ထောက်ပံ့နိုင်သည်။ ဆက်စပ်သော configuration ကို ဒီ repository ၏ root တွင်ရှိသော `.devcontainer/` ဖိုလ်ဒါအတွင်းရှိ `devcontainer.json` ဖိုင်တွင် သတ်မှတ်ထားသည်။
+ဤ repository နှင့် သင်တန်းကို Python3၊ .NET၊ Node.js နှင့် Java ဖွံ့ဖြိုးရေးတို့ကို ပံ့ပိုးနိုင်သော Universal runtime ပါသည့် [development container](https://containers.dev?WT.mc_id=academic-105485-koreyst) ဖြင့် ပြင်ဆင်ထားပါသည်။ သက်ဆိုင်ရာ configuration ကို ဤ repository ၏ root ရှိ `devcontainer.json` ဖိုင်တွင် သတ်မှတ်ထားပြီး ၎င်းသည် `.devcontainer/` ဖိုလ်ဒါအတွင်း ရှိပါသည်။
 
->**ဘာကြောင့် ဤကို ရွေးချယ်သလဲ?**
->Codespaces နှင့် တူညီသော ပတ်ဝန်းကျင်ဖြစ်၍ dependency ပြောင်းလဲမှု မရှိပဲဖြစ်သည်။
+>**ဤနည်းလမ်းကို ဘာကြောင့် ရွေးသင့်သလဲ?**
+>Codespaces နှင့် environment တူညီသောကြောင့် dependency များ ကွဲလွဲမှု မရှိပါ။
 
-### အဆင့် ၀  အုတ်ဆောက်ပစ္စည်းများကို 설치ပါ
+### အဆင့် ၀ အပိုလိုအပ်ချက်များကို ထည့်သွင်းပါ
 
-Docker Desktop – ```docker --version``` အလုပ်လုပ်ကြောင်း အတည်ပြုပါ။
+Docker Desktop – ```docker --version``` အလုပ်လုပ်ကြောင်း စစ်ဆေးပါ။
 VS Code Remote – Containers extension (ID: ms-vscode-remote.remote-containers).
 
-### အဆင့် ၁  repo ကို VS Code မှာ ဖွင့်ပါ
+### အဆင့် ၁ repo ကို VS Code တွင် ဖွင့်ပါ
 
-ဖိုင် ▸ ဖိုလ်ဒါဖွင့်… → generative-ai-for-beginners
+File ▸ Open Folder… → generative-ai-for-beginners
 
-VS Code က .devcontainer/ ကိုတွေ့ပြီး prompt ပေါ်ပေါက်စေပါသည်။
+VS Code က .devcontainer ကို တွေ့ရှိပြီး/ prompt တစ်ခု ပြသပါမည်။
 
-### အဆင့် ၂ container ထဲ ပြန်ဖွင့်ပါ
+### အဆင့် ၂ container တွင် ပြန်ဖွင့်ပါ
 
-“Reopen in Container” ကိုနှိပ်ပါ။ Docker သည် ပုံတူကို တည်ဆောက်ပေးမည် (ပထမအကြိမ် ≈ ၃ မိနစ်)။
-terminal prompt ပေါ်လာသည်နှင့် သင် container အတွင်းရှိပြီဖြစ်သည်။
+“Reopen in Container” ကို နှိပ်ပါ။ Docker က image ကို build လုပ်ပါမည် (ပထမအကြိမ်တွင် ၃ မိနစ်ခန့် ကြာမည်).
+terminal prompt ပေါ်လာသောအခါ သင်သည် container အတွင်း ရောက်ရှိနေပြီဖြစ်သည်။
 
-## 2.  ရွေးချယ်မှု C – Miniconda
+## ၂။ ရွေးချယ်စရာ C – Miniconda
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) သည် [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python နှင့် အချို့သော package များ ထည့်သွင်းရန် အလှည့်ကျ သာမန်ထည့်သွင်းသည့် ပရိုဂရမ်ဖြစ်သည်။
-Conda ကိုယ်တိုင်သည် package manager ဖြစ်ပြီး Python [**virtual environments**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) များနှင့် package များကို အလွယ်တကူ စီမံလုပ်ဆောင်နိုင်စေနိုင်သည်။ `pip` ဖြင့် မရရှိနိုင်သော package များကို ထည့်သွင်းရာတွင်လည်း အထောက်အကူဖြစ်သည်။
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) သည် [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst)၊ Python နှင့် package အချို့ကို ထည့်သွင်းရန် ပေါ့ပါးသော installer တစ်ခု ဖြစ်သည်။
+Conda ကိုယ်တိုင်က package manager တစ်ခုဖြစ်ပြီး မတူညီသော Python [**virtual environment များ**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) နှင့် package များကို ပြင်ဆင်ရန်နှင့် ၎င်းတို့အကြား ပြောင်းလဲရန် လွယ်ကူစေသည်။ ထို့အပြင် ဤနည်းလမ်းမှတစ်ဆင့် မရနိုင်သော package များကို ထည့်သွင်းရာတွင်လည်း အသုံးဝင်သည် - `pip`.
 
-### အဆင့် ၀  Miniconda ကို 설치ပါ
+### အဆင့် ၀ Miniconda ကို ထည့်သွင်းပါ
 
-[MiniConda installation guide](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) အတိုင်း လိုက်နာရန်။
+ပြင်ဆင်ရန် [MiniConda ထည့်သွင်းနည်း လမ်းညွှန်](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) ကို လိုက်နာပါ။
 
 ```bash
 conda --version
 ```
 
-### အဆင့် ၁  virtual environment တစ်ခု ဖန်တီးပါ
+### အဆင့် ၁ virtual environment တစ်ခု ဖန်တီးပါ
 
-အသစ်သော environment ဖိုင် (*environment.yml*) ဖန်တီးပါ။ Codespaces ကိုလိုက်နာနေသူများအတွက် `.devcontainer` ဖိုလ်ဒါအတွင်း ဖန်တီးပါ၊ ဒါမှမဟုတ် `.devcontainer/environment.yml` ဖြစ်မည်။
+environment ဖိုင်အသစ်တစ်ခု ဖန်တီးပါ (*environment.yml*)။ Codespaces ကို အသုံးပြုပြီး လိုက်လုပ်နေပါက ၎င်းကို `.devcontainer` directory အတွင်း ဖန်တီးပါ။ ထို့ကြောင့် `.devcontainer/environment.yml`.
 
-### အဆင့် ၂  သင့် environment ဖိုင်ကို ဖြည့်စွက်ပါ
+### အဆင့် ၂ environment ဖိုင်တွင် အချက်အလက် ဖြည့်ပါ
 
- `environment.yml` ထဲ သို့ အောက်ပါ အပိုဒ်ကိုထည့်ပါ
+အောက်ပါ snippet ကို သင့်ဖိုင်တွင် ထည့်ပါ -  `environment.yml`
 
 ```yml
 name: <environment-name>
@@ -102,25 +105,25 @@ dependencies:
 
 ```
 
-### အဆင့် ၃  Conda environment ကို ဖန်တီးပါ
+### အဆင့် ၃ သင်၏ Conda environment ကို ဖန်တီးပါ
 
-အောက်ပါ command များကို command line/terminal တွင် chạy ပါ
+အောက်ပါ command များကို command line/terminal တွင် လုပ်ဆောင်ပါ
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer နောက်ခံလမ်းကြောင်းသည် Codespace စနစ်တွင်သာအသုံးပြုသည်
+conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
 conda activate ai4beg
 ```
 
-ပြဿနာရှိပါက [Conda environments guide](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) ကိုသွားကြည့်ပါ။
+ပြဿနာတစ်စုံတစ်ရာ ကြုံတွေ့ပါက [Conda environment များဆိုင်ရာ လမ်းညွှန်](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) ကို ကိုးကားပါ။
 
-## 2  ရွေးချယ်မှု D – Classic Jupyter / Jupyter Lab (သင့် browser တွင်)
+## ၂။ ရွေးချယ်စရာ D – Classic Jupyter / Jupyter Lab (သင့် browser တွင်)
 
-> **ဘယ်သူတွေအတွက်လဲ?**  
-> classic Jupyter interface ကို သဘောကျသူ သို့မဟုတ် VS Code မပါဘဲ notebooks များ run လုပ်ချင်သူများအတွက်ဖြစ်သည်။
+> **ဤနည်းလမ်းသည် မည်သူ့အတွက်လဲ?**  
+> Classic Jupyter interface ကို နှစ်သက်သူ သို့မဟုတ် VS Code မပါဘဲ notebook များကို လုပ်ဆောင်လိုသူတိုင်းအတွက် ဖြစ်သည်။  
 
-### အဆင့် ၁  Jupyter ထည့်သွင်းထားကြောင်း သေချာပါစေနိုင်ရန်
+### အဆင့် ၁ Jupyter ထည့်သွင်းထားကြောင်း သေချာစေပါ
 
-Jupyter ကို ဒေသတွင်း စတင်ရန် terminal/command line သို့သွားပြီး သင်တန်း ဖိုင်ကွက်သို့ သွားကာ အောက်ပါ command ကို ရိုက်ထည့်ပါ။
+Jupyter ကို စက်တွင်းတွင် စတင်ရန် terminal/command line သို့ သွားပြီး သင်တန်း directory သို့ ရွှေ့ကာ အောက်ပါတို့ကို လုပ်ဆောင်ပါ -
 
 ```bash
 jupyter notebook
@@ -132,92 +135,92 @@ jupyter notebook
 jupyterhub
 ```
 
-ဤသည်က Jupyter instance တစ်ခုကို စတင်မည်ဖြစ်ပြီး ဂျာနယ် URL ကို command line ကျယ်ပြန့်ထဲမှာ ပြသပါလိမ့်မည်။
+၎င်းသည် Jupyter instance တစ်ခုကို စတင်မည်ဖြစ်ပြီး ၎င်းကို ဝင်ရောက်ရန် URL ကို command line window တွင် ပြသပါမည်။
 
-URL ကို ဝင်ရောက်လိုက်ပါက သင်တန်း အကြောင်းအရာကို မြင်ရပြီး `*.ipynb` ဖိုင် မည်သည့်ထဲကိုမဆို လှည့်လည်ကြည့်ရှုနိုင်ပါသည်။ ဥပမာ၊ `08-building-search-applications/python/oai-solution.ipynb`
+URL သို့ ဝင်ရောက်ပြီးသည်နှင့် သင်တန်းအကြောင်းအရာ အကျဉ်းချုပ်ကို တွေ့ရပြီး မည်သည့် `*.ipynb` ဖိုင်သို့မဆို သွားနိုင်ပါမည်။ ဥပမာ - `08-building-search-applications/python/oai-solution.ipynb`.
 
-## 3. သင့် API Keys များ ထည့်သွင်းခြင်း
+## ၃။ သင်၏ API key များကို ထည့်ပါ
 
-API key များကို လုံခြုံစွာ ထိန်းသိမ်းခြင်းမှာ မည်သည့် application မဆို တည်ဆောက်ရာတွင် အရေးကြီးသည်။ API key များကို ကိုယ်ရေးcode ထဲတွင်တိုက်ရိုက် မမှတ်တမ်းမတင်ရန် အကြံပြုပီး၊ အများပြည်သူ repo တွင် commit လုပ်ခြင်းသည် လုံခြုံရေးပြဿနာများနှင့် မလိုလားသော ကုန်ကျစရိတ်များ ဖြစ်နိုင်သည်။
-သင့်၏ Microsoft Foundry Models အကြောင်း အဆိုပါ `.env` ဖိုင်တစ်ခု ဖန်တီးပြီး ထည့်သွင်းနည်း လမ်းညွှန်။
+မည်သည့် application အမျိုးအစားကိုမဆို တည်ဆောက်ရာတွင် API key များကို လုံခြုံစွာ ထိန်းသိမ်းထားရန် အရေးကြီးသည်။ API key များကို သင့် code ထဲတွင် တိုက်ရိုက် မသိမ်းဆည်းရန် အကြံပြုပါသည်။ ထိုအချက်အလက်များကို အများသုံး repository တစ်ခုသို့ commit လုပ်ခြင်းသည် လုံခြုံရေးပြဿနာများ ဖြစ်စေနိုင်ပြီး မသမာသူတစ်ဦးက အသုံးပြုပါက မလိုလားအပ်သော ကုန်ကျစရိတ်များပင် ဖြစ်ပေါ်နိုင်သည်။
+အောက်တွင် Python အတွက် `.env` ဖိုင်တစ်ခု ဖန်တီးပြီး သင်၏ Microsoft Foundry Models အထောက်အထားများကို ထည့်သွင်းနည်း အဆင့်ဆင့် လမ်းညွှန်ထားပါသည် -
 
-> **မှတ်ချက်:** GitHub Models (နှင့် ၎င်း၏ `GITHUB_TOKEN` variable) သည် ၂၀၂၆ ခုနှစ် ဇူလိုင်ကုန်တွင် သက်တမ်းကုန်ပါပြီ။ ဤလမ်းညွှန်တွင် [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) သာအသုံးပြုသည်။ အပြည့်အဝ အော့ဖ်လိုင်းလုပ်လိုပါသလား? [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) ကိုကြည့်ပါ။
+> **မှတ်ချက်:** ဤလမ်းညွှန်သည် [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [သင်ခန်းစာ ၁၇](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) တွင် Python 3.11+ လိုအပ်ပြီး model API key များအစား Microsoft Entra ID authentication ကို အသုံးပြုပါသည်။ ၎င်းသင်ခန်းစာအတွင်းရှိ ပြင်ဆင်နည်းကို လိုက်နာပါ။ အင်တာနက်မလိုဘဲ အပြည့်အဝ လုပ်ဆောင်လိုပါသလား။ ဤနေရာတွင် ကြည့်ပါ - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **သင့် ပရောဂျက် ဖိုင်တွဲသို့ သွားပါ**: terminal သို့ command prompt ကိုဖွင့်ပြီး `.env` ဖိုင် ဖန်တီးလိုသည့် သင့်ပရောဂျက် ရှေ့ပြေး directory သို့ သွားပါ။
+1. **သင့် project directory သို့ သွားပါ**: terminal သို့မဟုတ် command prompt ကို ဖွင့်ပြီး `.env` ဖိုင် ဖန်တီးလိုသည့် သင့် project ၏ root directory သို့ သွားပါ။
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **`.env` ဖိုင်ကို ဖန်တီးပါ**: မိမိကြိုက်နှစ်သက်သည့် စာအယ်ဒီတာဖြင့် `.env` နာမည်ရှိသော ဖိုင်အသစ်တစ်ခု ဖန်တီးပါ။ command line ကိုသုံးပါက Unix-based စနစ်များတွင် `touch` သို့မဟုတ် Windows တွင် `echo` ကို အသုံးပြုနိုင်သည်။
+2. **ဖိုင်ကို `.env` ဖန်တီးပါ**: သင်နှစ်သက်ရာ text editor ကို အသုံးပြုပြီး ဤအမည်ဖြင့် ဖိုင်အသစ်တစ်ခု ဖန်တီးပါ - `.env`။ command line ကို အသုံးပြုနေပါက `touch` (Unix အခြေခံ စနစ်များတွင်) သို့မဟုတ် `echo` (Windows တွင်):
 
-   Unix-based စနစ်များ:
+   Unix အခြေခံ စနစ်များ -
 
    ```bash
    touch .env
    ```
 
-   Windows:
+   Windows -
 
    ```cmd
    echo . > .env
    ```
 
-3. **`.env` ဖိုင်ကို တည်းဖြတ်ပါ**: `.env` ဖိုင်ကို text editor (ဥပမာ - VS Code, Notepad++ သို့မဟုတ် တခြား editor) ဖြင့် ဖွင့်ပြီး Microsoft Foundry project endpoint နှင့် API key တန်ဖိုးအစား ထည့်ပါ။
+3. **ဖိုင်ကို `.env` တည်းဖြတ်ပါ**: ဤ `.env` ဖိုင်ကို text editor ဖြင့် ဖွင့်ပါ (ဥပမာ VS Code၊ Notepad++ သို့မဟုတ် အခြား editor တစ်ခုခု)။ အောက်ပါစာကြောင်းများကို ဖိုင်တွင် ထည့်ပြီး နေရာပြစာသားများကို သင်၏ အမှန်တကယ် Microsoft Foundry project endpoint နှင့် API key တို့ဖြင့် အစားထိုးပါ -
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **ဖိုင်ကို သိမ်းပါ**: ပြင်ဆင်မှုများကို သိမ်းပြီး text editor ကို ပိတ်လိုက်ပါ။
+4. **ဖိုင်ကို သိမ်းဆည်းပါ**: ပြောင်းလဲမှုများကို သိမ်းဆည်းပြီး text editor ကို ပိတ်ပါ။
 
-5. **`python-dotenv` ကို 설치ပါ**: မပြုလုပ်ထားသေးလျှင် `.env` ဖိုင်မှ environment variables များကို Python application ထဲသို့ ကိုင်တွယ်ဖို့ `python-dotenv` package ကို install လုပ်ရန် လိုအပ်သည်။ `pip` ဖြင့် install ရပါမည်။
+5. **ဤ package ကို ထည့်သွင်းပါ - `python-dotenv`**: မထည့်သွင်းရသေးပါက environment variable များကို `python-dotenv` ဖိုင်မှ သင့် Python application ထဲသို့ ဖတ်ယူရန် `.env` package ကို ထည့်သွင်းရပါမည်။ ၎င်းကို ဤနည်းဖြင့် ထည့်သွင်းနိုင်ပါသည် - `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Python script တွင် environment variables များကို ဖတ်ပါ**: Python script ထဲတွင် `python-dotenv` package ကို အသုံးပြု၍ `.env` ဖိုင်မှ environment variables များကို ဖတ်ပါ။
+6. **သင့် Python script တွင် environment variable များကို ဖတ်ယူပါ**: သင့် Python script တွင် `python-dotenv` package ကို အသုံးပြုပြီး `.env` ဖိုင်မှ environment variable များကို ဖတ်ယူပါ -
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # .env ဖိုင်မှ ပတ်ဝန်းကျင်အပြောင်းအလဲများကို ပြန်ပြီးဖတ်ယူပါ
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Microsoft Foundry Models အပြောင်းအလဲများကို လက်လှမ်းမီအောင် ပြုလုပ်ပါ
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-သင်ပြုလုပ်ပြီးပါပြီ! `.env` ဖိုင်ကို အောင်မြင်စွာ ဖန်တီးပြီး Microsoft Foundry Models အချက်အလက်များ ထည့်သွင်းထားပြီး Python application သို့ စတင်သွင်းယူနိုင်ပါပြီ။
+ပြီးပါပြီ! သင်သည် `.env` ဖိုင်ကို အောင်မြင်စွာ ဖန်တီးပြီး Microsoft Foundry Models အထောက်အထားများကို ထည့်သွင်းကာ ၎င်းတို့ကို သင့် Python application ထဲသို့ ဖတ်ယူပြီးဖြစ်ပါသည်။
 
-🔐 `.env` ကို မည်သည့်အချိန်မျှ commit မလုပ်ပါနှင့်—it’s already in .gitignore.
-ပေးသွင်းသူ၏ လမ်းညွှန်ချက်များကို [`providers.md`](03-providers.md) တွင် ကြည့်ရှုနိုင်ပါသည်။
+🔐 .env ကို မည်သည့်အခါမျှ commit မလုပ်ပါနှင့်။ ၎င်းကို .gitignore တွင် ထည့်ထားပြီးဖြစ်သည်။
+provider အတွက် လမ်းညွှန်ချက်အပြည့်အစုံကို ဤနေရာတွင် ရှာနိုင်ပါသည် - [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
-## 4. နောက်တစ်ဆင့် များ?
+## ၄။ နောက်တစ်ဆင့် ဘာလုပ်မလဲ။
 
-| ကျွန်တော်/ကျွန်မ ယနေ့…      | သွားရန်…                                                               |
+| ကျွန်ုပ် လုပ်လိုသည်မှာ…          | ဤနေရာသို့ သွားပါ…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| သင်ခန်းစာ ၁ စတင်ရန်      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)       |
-| LLM Provider တစ်ခု စတင်ရန် | [`providers.md`](03-providers.md)                                       |
-| အခြား သင်ယူသူများနှင့် တွေ့ရန် | [Join our Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| သင်ခန်းစာ ၁ ကို စတင်ရန်      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| LLM Provider တစ်ခု ပြင်ဆင်ရန် | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| အခြား သင်ယူသူများနှင့် တွေ့ဆုံရန် | [ကျွန်ုပ်တို့၏ Discord သို့ ဝင်ပါ](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
-## 5. ပြဿနာဖြေရှင်းခြင်း
+## ၅။ ပြဿနာဖြေရှင်းခြင်း
 
-| လက္ခဏာ                                  | ဖြေရှင်းနည်း                                                       |
+| လက္ခဏာ                                   | ဖြေရှင်းနည်း                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
-| `python not found`                        | Python ကို PATH ထည့်ပါ သို့ terminal ကို install ပြီးနောက် ပြန်ဖွင့်ပါ            |
-| `pip` cannot build wheels (Windows)       | `pip install --upgrade pip setuptools wheel` ပြီးနောက် ထပ်မံကြိုးစားပါ        |
-| `ModuleNotFoundError: dotenv`             | `pip install -r requirements.txt` လုပ်ပါ (env ထည့်သွင်းထားခြင်းမရှိသေး)   |
-| Docker build fails *No space left*        | Docker Desktop ▸ *Settings* ▸ *Resources* → disk size တိုးမြှင့်ပါ          |
-| VS Code keeps prompting to reopen         | နှစ်ခုစလုံး အသုံးပြုနေသည့် အခြေအနေ ဖြစ်နိုင်သည်; တစ်ခုရွေးပါ (venv **သို့မဟုတ်** container)|
-| OpenAI 401 / 429 errors                   | `OPENAI_API_KEY` တန်ဖိုးကိုစစ်ပါ / များ၍တောင်းဆိုမှု၊ rate limits ကိုစစ်ပါ      |
-| Conda သုံးစွဲမှု ပြဿနာများ                 | Microsoft AI စာကြည့်တိုက်များကို `conda install -c microsoft azure-ai-ml` ဖြင့် 설치ပါ |
+| `python not found`                        | Python ကို PATH တွင် ထည့်ပါ သို့မဟုတ် ထည့်သွင်းပြီးနောက် terminal ကို ပြန်ဖွင့်ပါ            |
+| `pip` wheel များကို build မလုပ်နိုင်ပါ (Windows)       | `pip install --upgrade pip setuptools wheel` ကို လုပ်ဆောင်ပြီး ထပ်ကြိုးစားပါ။        |
+| `ModuleNotFoundError: dotenv`             | ဤ command ကို လုပ်ဆောင်ပါ - `pip install -r requirements.txt` (environment ကို မထည့်သွင်းရသေးပါ).   |
+| Docker build မအောင်မြင်ပါ *နေရာလွတ် မကျန်တော့ပါ*        | Docker Desktop ▸ *Settings* ▸ *Resources* သို့ သွားပြီး disk အရွယ်အစားကို တိုးပါ။ |
+| VS Code က ပြန်ဖွင့်ရန် ထပ်ခါတလဲလဲ တောင်းဆိုနေသည်         | ရွေးချယ်စရာနှစ်ခုလုံး အသက်ဝင်နေနိုင်သည်။ တစ်ခုတည်းကို ရွေးပါ (venv **သို့မဟုတ်** container)|
+| OpenAI 401 / 429 အမှားများ                   | ဤအရာ၏ `OPENAI_API_KEY` တန်ဖိုးကို စစ်ဆေးပါ / request နှုန်း ကန့်သတ်ချက်များကို စစ်ဆေးပါ။             |
+| Conda အသုံးပြုရာတွင် အမှားများ                        | Microsoft AI library များကို ဤနည်းဖြင့် ထည့်သွင်းပါ - `conda install -c microsoft azure-ai-ml`|
 
 ---
 

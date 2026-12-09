@@ -1,124 +1,126 @@
-# ဒီသင်တန်းနဲ့ စတင်လိုက်ပါ
+# ဤသင်တန်းကို စတင်လေ့လာခြင်း
 
-ဒီသင်တန်းကို စတင်ကြည့်ရှုဖို့အတွက် အရမ်းဝမ်းသာပါတယ် ဒီသင်တန်းမှ Generative AI နဲ့ ဘာကိုတည်ဆောက်ချင်တယ်ဆိုတာကို ကြည့်ရှု့ဖို့ဖြစ်ပါတယ်!
+ဤသင်တန်းကို စတင်လေ့လာပြီး Generative AI ဖြင့် ဖန်တီးရန် သင်စိတ်ကူးရလာသည့်အရာများကို မြင်တွေ့ရမည်ကို ကျွန်ုပ်တို့ အလွန်စိတ်လှုပ်ရှားမိပါသည်!
 
-သင့်ရဲ့ အောင်မြင်မှုအတွက် ဒီစာမျက်နှာမှာ Setup လုပ်ရန် အဆင့်များ၊ နည်းပညာလိုအပ်ချက်များ၊ ပြဿနာဖြေရှင်းရန် ဘယ်မှာအကူအညီရနိုင်မလဲဆိုတာတွေကို ဖော်ပြထားပါတယ်။
+အောင်မြင်စွာ လေ့လာနိုင်ရန် ဤစာမျက်နှာတွင် စတင်ပြင်ဆင်ရမည့် အဆင့်များ၊ နည်းပညာဆိုင်ရာ လိုအပ်ချက်များနှင့် လိုအပ်ပါက အကူအညီရယူနိုင်မည့် နေရာများကို ဖော်ပြထားပါသည်။
 
-## Setup အဆင့်များ
+## စတင်ပြင်ဆင်ရန် အဆင့်များ
 
-ဒီသင်တန်းကို စတင်ထည့်သွင်းရန်အတွက် အောက်ပါအဆင့်များကို ပြီးမြောက်ရန်လိုပါတယ်။
+ဤသင်တန်းကို စတင်လေ့လာရန် အောက်ပါအဆင့်များကို ပြီးမြောက်ရန် လိုအပ်ပါသည်။
 
-### 1. ဒီ Repo ကို Fork လုပ်ပါ
+### ၁။ ဤ Repo ကို Fork လုပ်ပါ
 
-[ဒီ repo အားလုံးကို Fork လုပ်ပါ](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) ကိုယ်ပိုင် GitHub အကောင့်ထဲသို့ ကိုယ်စိတ်ကြိုက်ကုဒ်ပြင်ဆင်နိုင်ဖို့နှင့် စိန်ခေါ်မှုများကို ပြီးမြောက်ချက်လုပ်ဖို့။ သင်နိုင်ပါတယ် [ဒီ repo ကို star (🌟) လုပ်ပါ](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) မှာ ရှာဖွေရန်နှင့် ဆက်စပ် repo များကို အလွယ်တကူ ရှာဖွေရန်။
+[ဤ repo တစ်ခုလုံးကို Fork လုပ်ပါ](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) ကုဒ်များကို ပြင်ဆင်ပြီး စိန်ခေါ်မှုများကို ပြီးမြောက်နိုင်ရန် သင့်ကိုယ်ပိုင် GitHub အကောင့်သို့။ ထို့အပြင် [ကြယ်အမှတ်ပေးနိုင်သည် (🌟) ဤ repo ကို](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) ၎င်းနှင့် ဆက်စပ်သော repo များကို ပိုမိုလွယ်ကူစွာ ရှာနိုင်ရန်။
 
-### 2. Codespace တစ်ခု ဖန်တီးပါ
+### ၂။ Codespace တစ်ခု ဖန်တီးပါ
 
-ကုဒ်ကို chạy ဖို့ သမာဓိပြုရန် အားလုံး Run မှားမှုများ မဖြစ်စေရန် ဒီသင်တန်းကို [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst) မှာ chạy ဖို့အကြံပြုပါတယ်။
+ကုဒ်ကို လည်ပတ်သည့်အခါ dependency ဆိုင်ရာ ပြဿနာများကို ရှောင်ရှားနိုင်ရန် ဤသင်တန်းကို [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
 
-ကိုယ်နှစ်သက် fork ထဲမှာ: **Code -> Codespaces -> New on main**
+သင့် fork ထဲတွင်- **Code -> Codespaces -> New on main**
 
-![Codespace ဖန်တီးဖို့ ညွှန်ပြတဲ့ Dialog](../../../translated_images/my/who-will-pay.4c0609b1c7780f44.webp)
+![Codespace ဖန်တီးရန် ခလုတ်များကို ပြသထားသော dialog](../../../translated_images/my/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-#### 2.1 Secret တစ်ခု ထည့်ပါ
+#### ၂.၁ OpenAI ဥပမာများအတွက် secret တစ်ခု ထည့်ပါ
 
-1. ⚙️ ကိရိယာသင်္ကေတ -> Command Pallete-> Codespaces : Manage user secret -> Secret အသစ်ထည့်ပါ။
-2. OpenAI_API_KEY အမည်ပေးပြီး ကိုယ့် key ကို ကူးထည့်၊ သိမ်းဆည်းပါ။
+1. ⚙️ ဂီယာပုံ အိုင်ကွန် -> Command Palette-> Codespaces : Manage user secret -> secret အသစ်တစ်ခု ထည့်ပါ။
+2. အမည် OPENAI_API_KEY, သင့် key ကို ကူးထည့်ပြီး Save ကိုနှိပ်ပါ။
 
-### 3. နောက်တစ်ဆင့်ဘာလုပ်မလဲ?
+အတွက် [သင်ခန်းစာ ၁၇](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)ဤ API key အဆင့်ကို ကျော်ပါ။ ၎င်းရှိ Python နှင့် .NET နမူနာများသည် Foundry project တစ်ခုဖြင့် Microsoft Entra ID မှတစ်ဆင့် အကောင့်ဝင်အသုံးပြုသည်။ Python 3.11+ သို့မဟုတ် .NET 8 SDK နှင့်အထက် အပါအဝင် သင်ခန်းစာ၏ ကိုယ်ပိုင် dependency နှင့် environment ပြင်ဆင်မှုများကို လိုက်နာပါ။
 
-| ကျွန်ုပ်နှစ်သက်သည်…       | သွားရန်…                                                                  |
-|---------------------------|-----------------------------------------------------------------------------|
-| သင်ခန်းစာ 1 စတင်ရန်      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)           |
-| အော့ဖ်လိုင်းလုပ်ရန်         | [`setup-local.md`](02-setup-local.md)                                       |
-| LLM Provider တစ်ခု Setup လုပ်ရန် | [`providers.md`](03-providers.md)                                            |
-| အခြားကျောင်းသူများ နှုတ်ဆက်ဖို့ | [ကျွန်တော်တို့ရဲ့ Discord ကို Join လုပ်ပါ](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)             |
+### ၃။ နောက်ဘာလုပ်မလဲ။
+
+| ကျွန်ုပ် လုပ်ချင်သည်မှာ…          | သွားရန်…                                                                  |
+|---------------------|-------------------------------------------------------------------------|
+| သင်ခန်းစာ ၁ ကို စတင်ပါ      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| အော့ဖ်လိုင်း လုပ်ဆောင်ပါ        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| LLM Provider တစ်ခုကို ပြင်ဆင်သတ်မှတ်ပါ | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| အခြားသင်တန်းသားများနှင့် တွေ့ဆုံပါ | [ကျွန်ုပ်တို့၏ Discord သို့ ဝင်ပါ](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## ပြဿနာဖြေရှင်းခြင်း
 
 
-| ရောဂါလက္ခဏာ                         | ဖြေရှင်းချက်                                                             |
-|--------------------------------------|-------------------------------------------------------------------------|
-| Container တည်ဆောက်ခြင်း ၁၀ မိနစ် ကျော် ရပ်တနောက်               | **Codespaces ➜ “Rebuild Container”**                                  |
-| `python: command not found`            | Terminal က မတွဲနေပါဘူး; **+** ကိုနှိပ်ပြီး *bash* ရွေးပါ                   |
-| OpenAI မှ `401 Unauthorized` error      | မှားသည့် / ကုန်ဆုံးသွားသော `OPENAI_API_KEY`                              |
-| VS Code မှ “Dev container mounting...” ပြတယ်   | Browser tab ကို ပြန် Refresh လုပ်ပါ—Codespaces သည် connection ပျောက်သွားတတ်သည်      |
-| Notebook kernel မရှိပါ                       | Notebook မီနူး ➜ **Kernel ▸ Select Kernel ▸ Python 3**                  |
+| လက္ခဏာ                                   | ဖြေရှင်းနည်း                                                             |
+|-------------------------------------------|-----------------------------------------------------------------|
+| Container တည်ဆောက်မှုတွင် ရပ်နေသည် > ၁၀ မိနစ်            | **Codespaces ➜ “Rebuild Container””**                            |
+| `python: command not found`               | Terminal ချိတ်ဆက်မလာပါက၊ နှိပ်ပါ **+** ➜ *bash*                    |
+| `401 Unauthorized` OpenAI မှ            | မမှန်ပါ / သက်တမ်းကုန်သွားသည် `OPENAI_API_KEY`                                |
+| VS Code တွင် “Dev container mounting…” ဟု ပြနေသည်   | ဘရောက်ဇာတက်ဘ်ကို ပြန်လည်ဖွင့်ပါ—တစ်ခါတစ်ရံ Codespaces ချိတ်ဆက်မှုပြတ်တောက်တတ်သည်   |
+| Notebook kernel မတွေ့ပါ                   | Notebook မီနူး ➜ **Kernel ▸ Select Kernel ▸ Python 3**           |
 
-   Unix-based စနစ်များအတွက်:
+   Unix အခြေပြုစနစ်များ-
 
    ```bash
    touch .env
    ```
 
-   Windows:
+   Windows-
 
    ```cmd
    echo . > .env
    ```
 
-3. **`.env` ဖိုင်ကို ပြင်ဆင်ပါ**: `.env` ဖိုင်ကို စာသားတည်းဖြတ်စက် (ဥပမာ - VS Code, Notepad++, သို့မဟုတ် တခြားတည်းဖြတ်စက်) ဖြင့် ဖွင့်ပါ။ တန်းတူ Microsoft Foundry Models endpoint နှင့် key (ရယူနည်းအတွက် [`providers.md`](03-providers.md) ကိုကြည့်ပါ) များကို ထည့်သွင်းပြီး အောက်ပါလိုင်းများထည့်ပါ။
+3. **ပြင်ဆင်ပါ `.env` ဖိုင်ကို**: ဖွင့်ပါ `.env` စာသားတည်းဖြတ်သည့် ပရိုဂရမ်တစ်ခုတွင် (ဥပမာ VS Code၊ Notepad++ သို့မဟုတ် အခြားတည်းဖြတ်သည့် ပရိုဂရမ်တစ်ခုခု)။ အောက်ပါစာကြောင်းများကို ဖိုင်ထဲသို့ ထည့်ပြီး placeholder များကို သင့် Microsoft Foundry Models endpoint နှင့် key အစစ်များဖြင့် အစားထိုးပါ (ရယူပုံကို ကြည့်ရန် [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) ၎င်းတို့ကို):
 
-   > **မှတ်ချက်:** GitHub Models (နှင့် ၎င်းရဲ့ `GITHUB_TOKEN` variable) ကို ၂၀၂၆ ခုနှစ် ဇူလိုင်လကုန်တွင် ပိတ်သိမ်းမည်ဖြစ်သည်။ အစားအစာအဖြစ် [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ကို သုံးပါ။
+   > **မှတ်ချက်:** အသုံးပြုပါ [Microsoft Foundry Models ကို](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) hosted model များအတွက်။ [သင်ခန်းစာ ၁၇](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) တွင် model API key များအစား Microsoft Entra ID ကို အသုံးပြုသည်။ သင်ခန်းစာအတွင်း ဖော်ပြထားသော ပြင်ဆင်မှုအဆင့်များကို လိုက်နာပါ။
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **ဖိုင်ကို သိမ်းပါ**: ပြင်ဆင်မှုများကို သိမ်းပြီး စာသားတည်းဖြတ်စက်ကိုပိတ်ပါ။
+4. **ဖိုင်ကို သိမ်းပါ**: ပြောင်းလဲမှုများကို သိမ်းပြီး စာသားတည်းဖြတ်သည့် ပရိုဂရမ်ကို ပိတ်ပါ။
 
-5. **`python-dotenv` ကို တပ်ဆင်ပါ**: မတပ်ဆင်ထားပါက `.env` ဖိုင်မှ ပတ်ဝန်းကျင် များကို Python အပလီကေးရှင်းထဲသို့ ကြိုတင် load လုပ်ရန် `python-dotenv` ပက်ကေ့ဂျ်ကို တပ်ဆင်ရန်လိုမယ်။ သင် `pip` ဖြင့် တပ်ဆင်နိုင်ပါတယ်။
+5. **ထည့်သွင်းပါ `python-dotenv`**: မထည့်သွင်းရသေးပါက `python-dotenv` package ကို ထည့်သွင်းရန် လိုအပ်ပါမည်။ ၎င်းသည် environment variable များကို `.env` ဖိုင်မှ သင့် Python အက်ပ်ထဲသို့ ဖတ်ယူရန် အသုံးပြုသည်။ ၎င်းကို အောက်ပါအတိုင်း ထည့်သွင်းနိုင်သည် `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Python script ထဲမှာ ပတ်ဝန်းကျင် များကို load လုပ်ပါ**: Python script ထဲမှာ `python-dotenv` package ကို အသုံးပြုပြီး `.env` ဖိုင်မှ ပတ်ဝန်းကျင် များကို load လုပ်ပါ။
+6. **သင့် Python Script တွင် Environment Variable များကို ဖတ်ယူပါ**: သင့် Python script တွင် `python-dotenv` package ကို အသုံးပြုပြီး environment variable များကို `.env` ဖိုင်မှ ဖတ်ယူပါ-
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # .env ဖိုင်မှ ပတ်ဝန်းကျင်အပြောင်းအလဲများကို ဖတ်ယူမည်
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Microsoft Foundry Models အပြောင်းအလဲများကို 접근မည်
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-အဲ့ဒါဆိုပြီးပါပြီ! သင် .env ဖိုင်တစ်ခုကို အောင်မြင်စွာ ဖန်တီးပြီး Microsoft Foundry Models မ်ားအတွက် ထိုးထည့်ချက်များကို ထည့်သွင်းပြီး Python အပလီကေးရှင်းထဲ load လုပ်နိုင်ပါပြီ။
+ဒါပါပဲ! သင် အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ `.env` ဖိုင်တစ်ခု၊ သင့် Microsoft Foundry Models အထောက်အထားများကို ထည့်သွင်းပြီး Python အက်ပ်ထဲသို့ ဖတ်ယူပြီးပါပြီ။
 
-## ကိုယ့်ကွန်ပျူတာမှာ locally လည်ပတ်စေဖို့
+## သင့်ကွန်ပျူတာတွင် စက်တွင်း လည်ပတ်ပုံ
 
-ကွန်ပျူတာမှာ locally ကုဒ်ကို လည်ပတ်ရန် Python တစ်ခုခု ရှိဖို့လိုပါတယ်။ [Python ကို 설치](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) လုပ်ထားဖို့လိုအပ်ပါသည်။
+Python ဥပမာများကို စက်တွင်းတွင် လည်ပတ်ရန် [Python ကို ထည့်သွင်းပါ](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ပြီးနောက် သင့်သင်ခန်းစာအတွက် လိုအပ်ချက်များကို စစ်ဆေးပါ။ သင်ခန်းစာ ၁၇ အတွက် Python 3.11+ နှင့် ၎င်း၏ကိုယ်ပိုင် dependency များ လိုအပ်သည်။ .NET ဖြင့် အသုံးပြုမည့် အစားထိုးနည်းလမ်းအတွက် .NET 8 SDK နှင့်အထက် လိုအပ်သည်။
 
-အဲ့ဒီနောက် repository ကို clone လုပ်ဖို့လိုပါသည်။
+ထို့နောက် repository ကို အသုံးပြုရန် ၎င်းကို clone လုပ်ရန် လိုအပ်သည်-
 
 ```shell
 git clone https://github.com/microsoft/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-အားလုံးစစ်ဆေးပြီး သင်ဝင်ကြည့်နိုင်ပါပြီ!
+အားလုံးကို checkout လုပ်ပြီးပါက စတင်နိုင်ပါပြီ!
 
-## ရွေးချယ်လိုဖြစ်စေသော အဆင့်များ
+## ရွေးချယ်နိုင်သော အဆင့်များ
 
-### Miniconda တပ်ဆင်ခြင်း
+### Miniconda ထည့်သွင်းခြင်း
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) သည် [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python နှင့် တခြား ပက်ကေ့ဂျ်အနည်းငယ်များ တပ်ဆင်ရန် အလင်းချိန် အင်စတော်လာ ဖြစ်ပါတယ်။
-Conda က ပက်ကေ့ဂျ် မန်နေဂျာတစ်ခုဖြစ်ပြီး Python [**virtual environments**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) များနဲ့ ပက်ကေ့ဂျ်များကို ဖွဲ့စည်းပြောင်းလဲရန် အရမ်းလွယ်ကူစေပါတယ်။ ဒါ့အပြင် pip ဖြင့် မရနိုင်တဲ့ packages များကို တပ်ဆင်ရာတွင်လည်း အထောက်အကူပြုပါတယ်။
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) ထည့်သွင်းရန်အတွက် ပေါ့ပါးသော installer တစ်ခုဖြစ်သည် [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst)အပြင် Python နှင့် package အချို့ကိုပါ။
+Conda ကိုယ်တိုင်သည် package manager တစ်ခုဖြစ်ပြီး မတူညီသော Python [**virtual environment များ**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) နှင့် package များအကြား ပြင်ဆင်သတ်မှတ်ခြင်းနှင့် ပြောင်းလဲအသုံးပြုခြင်းကို လွယ်ကူစေသည်။ ၎င်းသည် `pip`.
 
-[MiniConda installation guide](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) ကို နည်းလမ်းလိုက်ပြီး တပ်ဆင်နိုင်ပါတယ်။
+မှတစ်ဆင့် မရရှိနိုင်သော package များကို ထည့်သွင်းရာတွင်လည်း အသုံးဝင်သည်။ [MiniConda ထည့်သွင်းခြင်း လမ်းညွှန်](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) ကို လိုက်နာ၍ စတင်ပြင်ဆင်နိုင်ပါသည်။
 
-Miniconda တပ်ဆင်ပြီးရင် [repository ကို clone ထပ်လျှင်](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (မလုပ်ရသေးပါက)
+Miniconda ကို ထည့်သွင်းပြီးပါက [repository ကို clone လုပ်ရန် လိုအပ်ပါသည်](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (မလုပ်ရသေးပါက)
 
-နောက်တစ်ဆင့် virtual environment တစ်ခု ဖန်တီးရန်လိုမယ်။ Conda ဖြင့် အဲ့ဒါလုပ်ရန်တော့ environment ဖိုင် များ (_environment.yml_) ဖန်တီးပါ။ Codespaces ကို အသုံးပြုနေပါက `.devcontainer` ဖိုလ်ဒါအတွင်း `.devcontainer/environment.yml` မှာ ထည့်ပြုလုပ်ပါ။
+ထို့နောက် virtual environment တစ်ခု ဖန်တီးရန် လိုအပ်ပါသည်။ Conda ဖြင့် ပြုလုပ်ရန် environment ဖိုင်အသစ်တစ်ခုကို ဖန်တီးပါ (_environment.yml_)။ Codespaces ကို အသုံးပြုနေပါက ၎င်းကို `.devcontainer` directory အတွင်း ဖန်တီးပါ၊ ထို့ကြောင့် `.devcontainer/environment.yml`.
 
-အောက်ပါ snippet ဖြင့် environment ဖိုင်ကို ဖြည့်ပေးပါ။
+အောက်ပါ code အတိုအထွာဖြင့် သင့် environment ဖိုင်ကို ဖြည့်ပါ-
 
 ```yml
 name: <environment-name>
@@ -134,102 +136,101 @@ dependencies:
       - azure-ai-ml
 ```
 
-Conda အသုံးပြုရာတွင် အမှားတွေ ကြားရင် Microsoft AI Libraries ကို terminal ထဲမှာ အောက်ပါ command ဖြင့် စာရင်းသွင်းနိုင်သည်။
+conda အသုံးပြုရာတွင် အမှားများ ကြုံတွေ့ပါက Microsoft AI Libraries များကို terminal တွင် အောက်ပါ command ဖြင့် ကိုယ်တိုင် ထည့်သွင်းနိုင်ပါသည်။
 
 ```
 conda install -c microsoft azure-ai-ml
 ```
 
-အဲ့ဒီ environment ဖိုင်မှာ လိုအပ်ချက်တွေ အပ်နှံထားပြီး `<environment-name>` ဆိုတာ သင် အသုံးပြုလိုသော Conda environment အမည်ဖြစ်ပြီး `<python-version>` က သင် သုံးလိုသော Python ဗားရှင်း ဖြစ်သည်၊ ဥပမာ `3` သည်ล่าสุด Python များ၏ Major version ဖြစ်သည်။
+environment ဖိုင်တွင် ကျွန်ုပ်တို့ လိုအပ်သော dependency များကို သတ်မှတ်ထားသည်။ `<environment-name>` သည် သင့် Conda environment အတွက် အသုံးပြုလိုသော အမည်ကို ရည်ညွှန်းပြီး `<python-version>` သည် အသုံးပြုလိုသော Python ဗားရှင်းဖြစ်သည်။ သင်ခန်းစာ ၁၇ အတွက် `3.11` သို့မဟုတ် ၎င်းထက်နောက်ပိုင်းဗားရှင်းကို ရွေးချယ်ပြီး ယေဘုယျ environment တစ်ခုတည်းကို အားမကိုးဘဲ သင်ခန်းစာအတွင်း သတ်မှတ်ထားသော လိုအပ်ချက်များကို ထည့်သွင်းပါ။
 
-အဲ့ဒါလုပ်ပြီးရင် command line/terminal ထဲမှာ အောက်ပါ command ကို ဖြင့် Conda environment ဖန်တီးနိုင်ပါသည်။
+ထိုအဆင့်ပြီးပါက command line/terminal
 
 ```bash
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer အောက်မယ်ဖြစ်သော လမ်းကြောင်းကို Codespace တပ်ဆင်မှုများတွင်သာ သက်ရောက်သည်။
+conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
 conda activate ai4beg
 ```
 
-[Conda environments guide](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) ကို ပြဿနာတွေဖြစ်ရင် ရှာဖွေနိုင်ပါတယ်။
+တွင် အောက်ပါ command များကို လုပ်ဆောင်၍ Conda environment ကို ဖန်တီးနိုင်ပါသည်။ [Conda environment လမ်းညွှန်](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) ကို ကိုးကားပါ
 
-### Visual Studio Code ကို Python support extension နဲ့ သုံးခြင်း
+### Visual Studio Code တွင် Python support extension ကို အသုံးပြုခြင်း
 
-ဒီသင်တန်းအတွက် [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) editor ကို [Python support extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) ပါ တပ်ဆင်ပြီး သုံးနိုင်ဖို့ အကြံပြုပါတယ်။ ဒါပေမဲ့ ဤဟာ တပ်ဆင်ရန်ဆိုတာ တစ်ခုအကြံပြုချက်ဖြစ်ပြီး အတည်ပြုလိုက်ဘက်မဟုတ်ပါ။
+အသုံးပြုရန် အကြံပြုသည်မှာ [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) တည်းဖြတ်သည့် ပရိုဂရမ်နှင့် [Python support extension ကို](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) ဤသင်တန်းအတွက် ထည့်သွင်းအသုံးပြုခြင်းဖြစ်သည်။ သို့သော် ဤအရာသည် အကြံပြုချက်သာဖြစ်ပြီး မဖြစ်မနေ လိုအပ်ချက်မဟုတ်ပါ
 
-> **မှတ်ချက်**: သင်တန်း repository ကို VS Code မှာဖွင့်လိုက်တဲ့အခါ project ကို container အတွင်း သတ်မှတ်ဖို့ အခွင့်အရေး ရပါတယ်။ ဒီဟာက သင်တန်း repo အတွင်းရှိ [အထူး `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) ဖိုလ်ဒါကြောင့်ဖြစ်ပါတယ်။ နောက်ပိုင်းမှာ ဒါအကြောင်းပိုပြောပါမယ်။
+> **မှတ်ချက်**: သင်တန်း repository ကို VS Code တွင် ဖွင့်ပါက project ကို container အတွင်း ပြင်ဆင်သတ်မှတ်နိုင်သည်။ အကြောင်းရင်းမှာ သင်တန်း repository အတွင်း [အထူး `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) directory တစ်ခု ပါဝင်သောကြောင့်ဖြစ်သည်။ ဤအကြောင်းကို နောက်တွင် ထပ်မံဖော်ပြပါမည်။
 
-> **မှတ်ချက်**: သင် clone လုပ်ပြီး VS Code မှာ directory ဖွင့်လို့ရပြီဆို Python support extension တပ်ဆင်ဖို့ အလိုအလျောက် အကြံပြုပါလိမ့်မယ်။
+> **မှတ်ချက်**: repository ကို clone လုပ်ပြီး VS Code တွင် ဖွင့်သောအခါ Python support extension တစ်ခု ထည့်သွင်းရန် အလိုအလျောက် အကြံပြုပါလိမ့်မည်။
 
-> **မှတ်ချက်**: VS Code က repo ကို container အတွင်း ပြန်ဖွင့်ဖို့ အကြံပြုပြီဆိုထားရင် ဒါကို ငြင်းဆိုပြီး လက်ရှိ locally တပ်ဆင်ထားတဲ့ Python ထည့်သုံးဖို့ သတိပြုပါ။
+> **မှတ်ချက်**: VS Code က repository ကို container အတွင်း ပြန်ဖွင့်ရန် အကြံပြုပါက စက်တွင်းတွင် ထည့်သွင်းထားသော Python ဗားရှင်းကို အသုံးပြုရန် ထိုတောင်းဆိုချက်ကို ငြင်းပယ်ပါ။
 
-### Browser အတွင်း Jupyter သုံးခြင်း
+### ဘရောက်ဇာတွင် Jupyter ကို အသုံးပြုခြင်း
 
-Project ကို browser အတွင်း [Jupyter environment](https://jupyter.org?WT.mc_id=academic-105485-koreyst) သုံးပြီးလည်း အလုပ်လုပ်နိုင်တယ်။ classic Jupyter နှင့် [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) တွေက အော်တိုပြီးခွဲခြမ်းမှု၊ ကုဒ် highlight စတဲ့ features တွေနဲ့ စိတ်ချမ်းသာစရာ တိုးတက်မှုကောင်းပါတယ်။
+project ကို အသုံးပြုပြီးလည်း လုပ်ဆောင်နိုင်ပါသည် [Jupyter environment](https://jupyter.org?WT.mc_id=academic-105485-koreyst) ကို ဘရောက်ဇာအတွင်း တိုက်ရိုက် အသုံးပြုနိုင်သည်။ Classic Jupyter နှင့် [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) နှစ်မျိုးစလုံးတွင် အလိုအလျောက်ဖြည့်စွက်ခြင်း၊ ကုဒ်အရောင်ခွဲပြခြင်း စသည့် လုပ်ဆောင်ချက်များပါဝင်ပြီး သက်တောင့်သက်သာရှိသော development environment ကို ပေးစွမ်းသည်။
 
-Jupyter ကို locally start လုပ်ရန် terminal/command line မှာ သင်တန်း directory ကိုသွားပြီး အောက်က command ကို run ပါ။
+Jupyter ကို စက်တွင်းတွင် စတင်ရန် terminal/သို့ သွားပြီး command line တွင် သင်တန်း directory သို့ ရွှေ့ကာ အောက်ပါ command ကို လုပ်ဆောင်ပါ-
 
 ```bash
 jupyter notebook
 ```
 
-or
+သို့မဟုတ်
 
 ```bash
 jupyterhub
 ```
 
-ဒီဟာက Jupyter instance တစ်ခု စတင်ဖြင့်ပေးပြီး ဝင်ရောက်ရန် URL ကို command line window ထဲမှာ ပြပါလိမ့်မယ်။
+၎င်းသည် Jupyter instance တစ်ခုကို စတင်ပေးမည်ဖြစ်ပြီး ၎င်းကို အသုံးပြုနိုင်မည့် URL ကို command line window တွင် ပြသပါလိမ့်မည်။
 
-URL ကို ဝင်ရောက်ပြီးသွားသည်နှင့် သင်တန်း အကြောင်းအရာကို တွေ့နိုင်ပြီး `*.ipynb` ဖိုင်များပြုလုပ်နိုင်ပါသည်။ ဥပမာ `08-building-search-applications/python/oai-solution.ipynb` ကို run နိုင်ပါတယ်။
+URL ကို ဝင်ရောက်ကြည့်ရှုပြီးနောက် သင်တန်း၏ အကြမ်းဖျင်းကို မြင်ရပြီး မည်သည့် `*.ipynb` ဖိုင်ကိုမဆို ဝင်ရောက်ကြည့်ရှုနိုင်ပါမည်။ ဥပမာ၊ `08-building-search-applications/python/oai-solution.ipynb`.
 
-### Container အတွင်း Run ချင်
+### Container အတွင်း လည်ပတ်ခြင်း
 
-ကိုယ့်ကွန်ပျူတာမှာ သို့မဟုတ် Codespace မှာ တစ်ခုချင်းစီ setup လုပ်ရန် အစား [container](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>) တစ်ခု သုံးနိုင်ပါတယ်။ သင်တန်း repo အတွင်း အထူး `.devcontainer` ဖိုလ်ဒါကြောင့် VS Code သည် container အတွင်း project သက်ဆိုင် setup လုပ်နိုင်ပါတယ်။ Codespaces မဟုတ်တဲ့အခါ Docker တပ်ဆင်ရမယ်။ အနေအထားကို လုပ်ကိုင်ရင်းနည်းနည်းရှုပ်တတ်လို့ container နှင့်အတွေ့အကြုံရှိသူတွေလည်းသာ အကြံပြုပါတယ်။
+သင့်ကွန်ပျူတာ သို့မဟုတ် Codespace တွင် အားလုံးကို ပြင်ဆင်သတ်မှတ်မည့်အစား အခြားရွေးချယ်စရာတစ်ခုမှာ [container](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>)ကို အသုံးပြုခြင်းဖြစ်သည်။ အထူး `.devcontainer` သင်တန်း repository အတွင်းရှိ folder ကြောင့် VS Code သည် project ကို container အတွင်း ပြင်ဆင်သတ်မှတ်နိုင်သည်။ Codespaces ပြင်ပတွင် Docker ကို ထည့်သွင်းရန် လိုအပ်မည်ဖြစ်ပြီး အမှန်အတိုင်းဆိုရလျှင် အလုပ်အနည်းငယ် ရှုပ်ထွေးသဖြင့် container များနှင့် အလုပ်လုပ်ဖူးသော အတွေ့အကြုံရှိသူများကိုသာ ဤနည်းလမ်းကို အကြံပြုပါသည်။
 
-GitHub Codespaces အသုံးပြုမှုတွင် API keys များကို မနက်မဲထားရန်အတွက် Codespace Secrets ကိုအသုံးပြုရတာထိပ်ဆုံးနည်းလမ်း ဖြစ်ပါတယ်။ ဒီအကြောင်းအရာကို သေချာ သေချာနားလည်ဖို့ [Codespaces secrets management](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) လမ်းညွှန်ကို နှစ်သက်စွာ လိုက်နာပါ။
-
-
-## သင်ခန်းစာများနှင့် နည်းပညာလိုအပ်ချက်များ
-
-သင်တန်းတွင် Generative AI အကြောင်းများကို ရှင်းပြသည့် "Learn" သင်ခန်းစာများနှင့် လက်တွေ့ကုတ်နမူနာပါရှိသည့် **Python** နှင့် **TypeScript** ဘာသာစကားများဖြင့် "Build" သင်ခန်းစာများ ပါဝင်သည်။
-
-ကုတ်ရေးရာသင်ခန်းစာများအတွက် Microsoft Foundry တွင် Azure OpenAI ကို အသုံးပြုပါတယ်။ Azure subscription နဲ့ API key လိုအပ်ပါသည်။ ဝင်ရောက်ခွင့်ပိတ်ထားမှုမရှိ၊ လျ်သောမတောင်းဆိုဘဲ [Microsoft Foundry resource တစ်ခု ဖန်တီးပြီး model တင်ပါ](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) API endpoint နှင့် key ကိုရယူနိုင်ပါတယ်။
-
-အားလုံး coding သင်ခန်းစာများမှာ ကိုယ် run မလုပ်ဘဲ ကုဒ်နဲ့ output တွေကို ကြည့်ရှုနိုင်တဲ့ `README.md` ဖိုင်လည်း ပါဝင်ပါတယ်။
-
-## Azure OpenAI ဝန်ဆောင်မှုကို ပထမဆုံး အသုံးပြုခြင်း
-
-Azure OpenAI ဝန်ဆောင်မှုနှင့် ပထမဆုံးအကြိမ် အလုပ်လုပ်သူများအတွက် ဒီလမ်းညွှန်ကို လိုက်နာပါ [Azure OpenAI Service resource ဖန်တီးပုံ](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)။
-
-## OpenAI API ကို ပထမဆုံး အသုံးပြုခြင်း
-
-OpenAI API ကို ပထမဆုံးအကြိမ်အသုံးပြုသူများအတွက် ဒီလမ်းညွှန်ကို လိုက်နာပါ [Interface ဖန်တီးပုံနှင့် အသုံးပြုနည်း](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)။
-
-## အခြားကျောင်းသားတွေနဲ့ တွေ့ဆုံခြင်း
-
-ကျောင်းသားတွေကို တွေ့ဆုံဖို့အတွက် ကျွန်ုပ်တို့ရဲ့ တရားဝင် [AI Community Discord server](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) မှာ channel များ ဖန်တီးထားပါတယ်။ ဒီနေရာမှာ ထက်မြတ်သော စက္ကန့်စုတော်များ၊ ဆောက်လုပ်သူများ၊ ကျောင်းသားများ နှင့် Generative AI တွင် အဆင့်တက်လိုသူ တွေနဲ့ ကောင်းမွန်တဲ့ ကွန်ယက်တည်ဆောက်နိုင်ပါတယ်။
-
-[![Join discord channel](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-
-ဒီ project အဖွဲ့ဝင်များသည်လည်း ဒီ Discord server ထဲမှာ ကျောင်းသားများအား အကူအညီပေးရန် ရှိနေပါသည်။
-
-## တစ်ဆက်လက် ထောက်ပံ့ရန်
-
-ဒီသင်တန်းမှာ အဖွဲ့အစည်းဖြစ်ပြီး အခမဲ့စေ့စပ်စွာ အသုံးပြုနိုင်ပါတယ်။ တိုးတက်မှု ဒါမှမဟုတ် ပြဿနာတွေတွေ့ရင် [Pull Request တင်ပါ](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) သို့မဟုတ် [GitHub issue တစ်ခု တင်ပါ](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst)။
-
-Project အဖွဲ့သည် အားလုံးရဲ့ ပံ့ပိုးမှုများကို စောင့်ကြည့်မည်ဖြစ်သည်။ Open source ခြေရာ့မှုက Generative AI ထဲတွင် သင့်အလုပ်အကိုင် တိုးတက်မှုအတွက် မဟာထူးကောင်းသော နည်းလမ်းတစ်ခုဖြစ်သည်။
-
-များစုသော ပံ့ပိုးမှုများအတွက် Contributor License Agreement (CLA) ကို သဘောတူရန် လိုအပ်ပြီး သင့်ပံ့ပိုးမှုကို အသုံးပြုခွင့် ကျွန်ုပ်တို့ကို ချမှတ်ပေးသည်ကို ထောက်ခံရမည် ဖြစ်သည်။ အသေးစိတ်အချက်အလက်များအတွက် [CLA, Contributor License Agreement website](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst) ကို သွားရောက်ကြည့်ရှုပါ။
-
-အရေးကြီးချက်: ဒီ repo ထဲမှာ စာများကို ဘာသာပြန်ရာတွင် မျှော်လင့်ချက်ထားသော ကြားဖြတ်ဘာသာပြန်ခြင်း မလုပ်သင့်ပါ။ များစွာသောဘာသာပြန်မူများကို လုပ်ငန်းအသိုင်းအဝိုင်းမှ စစ်ဆေးမည်ဖြစ်ပြီး သင် အကျွမ်းတဝင်ငံအတွက်သာ ဘာသာပြန်မှုအတွက် ပါဝင်ပါ။
+GitHub Codespaces ကို အသုံးပြုသည့်အခါ သင့် API key များကို လုံခြုံစွာ ထိန်းသိမ်းရန် အကောင်းဆုံးနည်းလမ်းများထဲမှ တစ်ခုမှာ Codespace Secrets ကို အသုံးပြုခြင်းဖြစ်သည်။ [Codespaces secrets စီမံခန့်ခွဲမှု](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) လမ်းညွှန်ကို လိုက်နာပြီး ပိုမိုလေ့လာပါ။
 
 
-သင် pull request တင်သောအခါ၊ CLA-bot သည် သင် CLA ပေးအပ်ရန် လိုအပ်သည်ဟုကိုယ်တိုင် ဆုံးဖြတ်ပြီး PR အတွက် သင့်တော်သလို အမှတ်အသား (ဥပမာ၊ label, comment) ပေးပါလိမ့်မည်။ bot မှ ပေးထားသော အညွှန်းများကိုသာ လိုက်နာဆောင်ရွက် ပါ။ ဤအရာကို ကျွန်ုပ်တို့၏ CLA ကို အသုံးပြုသော ပေါင်းစပ်ထားသော repository များတွင် တစ်ကြိမ်တည်းသာ လုပ်ဆောင်ရပါမည်။
+## သင်ခန်းစာများနှင့် နည်းပညာဆိုင်ရာ လိုအပ်ချက်များ
 
-ဤပရောဂျက်သည် [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst) ကို လက်ခံလိုက်ပါသည်။ ပိုမိုသိရှိလိုပါက Code of Conduct FAQ ကို ဖတ်ပါ သို့မဟုတ် ဘယ်မေးလ် [Email opencode](opencode@microsoft.com) ကိုဆက်သွယ်မေးမြန်းနိုင်ပါသည်။
+သင်တန်းတွင် Generative AI သဘောတရားများကို ရှင်းပြသည့် “Learn” သင်ခန်းစာများနှင့် လက်တွေ့ကုဒ်နမူနာများပါဝင်သည့် “Build” သင်ခန်းစာများ ပါဝင်ပြီး ဖြစ်နိုင်သည့်အခါ **Python** နှင့် **TypeScript** နှစ်မျိုးစလုံးကို အသုံးပြုထားပါသည်။
 
-## စတင်လိုက်စို့
+ကုဒ်ရေးသားသည့် သင်ခန်းစာများတွင် Microsoft Foundry ရှိ Azure OpenAI ကို အသုံးပြုပါသည်။ Azure subscription နှင့် API key တစ်ခု လိုအပ်ပါမည်။ ဝင်ရောက်အသုံးပြုခွင့်ကို ဖွင့်ပေးထားပြီး လျှောက်ထားရန် မလိုအပ်ပါ—ထို့ကြောင့် [Microsoft Foundry resource တစ်ခု ဖန်တီးပြီး model တစ်ခု deploy လုပ်နိုင်သည်](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) ထို့နောက် သင့် endpoint နှင့် key ကို ရယူပါ။
 
-ယခု သင်သည် ဒီသင်တန်းကို ပြီးမြောက်ရန်လိုအပ်သည့် အဆင့်များ ပြီးမြောက်သွားပါပြီ၊ ဒါဆို [Generative AI နှင့် LLM များအကြောင်း နမူနာများ](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst) ရယူခြင်းဖြင့် စတင်လိုက်ရအောင်။
+ကုဒ်ရေးသားသည့် သင်ခန်းစာတိုင်းတွင် `README.md` ဖိုင်တစ်ခုလည်း ပါဝင်ပြီး မည်သည့်အရာကိုမျှ လည်ပတ်စရာမလိုဘဲ ကုဒ်နှင့် output များကို ကြည့်ရှုနိုင်ပါသည်။
+
+## Azure OpenAI Service ကို ပထမဆုံးအကြိမ် အသုံးပြုခြင်း
+
+Azure OpenAI service ကို ပထမဆုံးအကြိမ် အသုံးပြုခြင်းဖြစ်ပါက [Azure OpenAI Service resource တစ်ခု ဖန်တီးပြီး deploy လုပ်ပုံကို ဤလမ်းညွှန်တွင် လိုက်နာပါ။](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
+
+## OpenAI API ကို ပထမဆုံးအကြိမ် အသုံးပြုခြင်း
+
+OpenAI API ကို ပထမဆုံးအကြိမ် အသုံးပြုခြင်းဖြစ်ပါက [Interface ကို ဖန်တီးပြီး အသုံးပြုပုံ လမ်းညွှန်ကို လိုက်နာပါ။](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
+
+## အခြားသင်တန်းသားများနှင့် တွေ့ဆုံပါ
+
+ကျွန်ုပ်တို့၏ တရားဝင် [AI Community Discord server](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) တွင် အခြားသင်တန်းသားများနှင့် တွေ့ဆုံရန် channel များကို ဖန်တီးထားပါသည်။ Generative AI တွင် ပိုမိုတိုးတက်လိုသော စိတ်တူကိုယ်တူ စွန့်ဦးတီထွင်သူများ၊ ဖန်တီးသူများ၊ ကျောင်းသားများနှင့် အခြားသူများနှင့် အဆက်အသွယ်ရရန် ဤနေရာသည် အလွန်ကောင်းမွန်ပါသည်။
+
+[![Discord channel သို့ ဝင်ပါ](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+
+သင်တန်းသားများကို ကူညီပေးရန် project အဖွဲ့လည်း ဤ Discord server တွင် ရှိနေပါမည်။
+
+## ပါဝင်ကူညီပါ
+
+ဤသင်တန်းသည် open-source လုပ်ဆောင်မှုတစ်ခုဖြစ်သည်။ တိုးတက်စေနိုင်သည့် အချက်များ သို့မဟုတ် ပြဿနာများကို တွေ့ရှိပါက [Pull Request](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) တစ်ခု ပြုလုပ်ပါ သို့မဟုတ် [GitHub issue](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
+
+တစ်ခု တင်ပြပါ။ Project အဖွဲ့သည် ပါဝင်ကူညီမှုအားလုံးကို စောင့်ကြည့်သွားပါမည်။ Open source တွင် ပါဝင်ကူညီခြင်းသည် Generative AI နယ်ပယ်တွင် သင့်အလုပ်အကိုင် တည်ဆောက်ရန် အံ့ဩဖွယ်နည်းလမ်းတစ်ခုဖြစ်သည်။
+
+ပါဝင်ကူညီမှုအများစုအတွက် Contributor License Agreement ကို သဘောတူရန် လိုအပ်ပါသည် (CLA) ဖြစ်ပြီး သင့်ပါဝင်ကူညီမှုကို အသုံးပြုခွင့်ပေးရန် သင့်တွင် အခွင့်အရေးရှိကြောင်းနှင့် အမှန်တကယ် ခွင့်ပြုကြောင်း ဖော်ပြထားပါသည်။ အသေးစိတ်အတွက် [CLA, Contributor License Agreement ဝဘ်ဆိုက်](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
+
+အရေးကြီးသည်- ဤ repo ရှိ စာသားများကို ဘာသာပြန်သည့်အခါ စက်ဘာသာပြန်စနစ်ကို အသုံးမပြုကြောင်း သေချာပါစေ။ ဘာသာပြန်များကို community မှ စစ်ဆေးမည်ဖြစ်သောကြောင့် သင်ကျွမ်းကျင်သော ဘာသာစကားများအတွက်သာ ဘာသာပြန်ရန် စေတနာ့ဝန်ထမ်းပါ။
+
+Pull Request တင်သွင်းသည့်အခါ CLA-bot သည် CLA ပေးရန် လိုအပ်ခြင်း ရှိ၊ မရှိကို အလိုအလျောက် ဆုံးဖြတ်ပြီး PR ကို သင့်လျော်စွာ အမှတ်အသားပြုပါလိမ့်မည် (ဥပမာ၊ label၊ comment)။ bot က ပေးထားသော ညွှန်ကြားချက်များကို လိုက်နာပါ။ ကျွန်ုပ်တို့၏ CLA ကို အသုံးပြုသည့် repository အားလုံးအတွက် ဤအဆင့်ကို တစ်ကြိမ်သာ လုပ်ဆောင်ရန် လိုအပ်ပါမည်။
+
+ဤ project သည် [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst)ကို လက်ခံကျင့်သုံးထားပါသည်။ အသေးစိတ်အတွက် Code of Conduct FAQ ကို ဖတ်ရှုပါ သို့မဟုတ် [opencode သို့ အီးမေးလ်ပို့ပါ](mailto:opencode@microsoft.com) ထပ်မံမေးမြန်းလိုသည်များ သို့မဟုတ် မှတ်ချက်များရှိပါက။
+
+## စတင်လိုက်ကြစို့
+
+ဤသင်တန်းကို ပြီးမြောက်ရန် လိုအပ်သော အဆင့်များကို ပြီးစီးသွားပြီဖြစ်သဖြင့် ယခု [Generative AI နှင့် LLM များအကြောင်း မိတ်ဆက်ခြင်းကို လေ့လာပြီး စတင်လိုက်ကြစို့။](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
 
 ---
 
