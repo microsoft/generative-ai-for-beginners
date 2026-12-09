@@ -55,9 +55,9 @@
   },
   "04-prompt-engineering-fundamentals/python/githubmodels-assignment.ipynb": {
     "language_code": "mr",
-    "original_hash": "39f8e87f11abf8e57d65e5a1258866c7",
+    "original_hash": "f1c0693bfe041823bed823fb1c97e145",
     "source_file": "04-prompt-engineering-fundamentals/python/githubmodels-assignment.ipynb",
-    "translation_date": "2026-07-17T00:48:46+00:00"
+    "translation_date": "2026-12-09T05:33:12+00:00"
   },
   "04-prompt-engineering-fundamentals/python/oai-assignment.ipynb": {
     "language_code": "mr",
@@ -85,9 +85,9 @@
   },
   "06-text-generation-apps/python/githubmodels-assignment.ipynb": {
     "language_code": "mr",
-    "original_hash": "a23279e56fd19d1a5946bab150f39612",
+    "original_hash": "72d8a9e568be2d29a97e5da0b60c861e",
     "source_file": "06-text-generation-apps/python/githubmodels-assignment.ipynb",
-    "translation_date": "2026-07-17T00:41:05+00:00"
+    "translation_date": "2026-12-09T05:33:12+00:00"
   },
   "06-text-generation-apps/python/oai-assigment.ipynb": {
     "language_code": "mr",
@@ -121,9 +121,9 @@
   },
   "07-building-chat-applications/python/githubmodels-assignment.ipynb": {
     "language_code": "mr",
-    "original_hash": "9024a7326edc20acf240b7205ce7c9cd",
+    "original_hash": "361ff11fb23ae5a5bc324098cfd85133",
     "source_file": "07-building-chat-applications/python/githubmodels-assignment.ipynb",
-    "translation_date": "2026-07-17T00:43:52+00:00"
+    "translation_date": "2026-12-09T05:33:12+00:00"
   },
   "07-building-chat-applications/python/oai-assigment-simple.ipynb": {
     "language_code": "mr",
@@ -151,15 +151,21 @@
   },
   "08-building-search-applications/python/aoai-solution.ipynb": {
     "language_code": "mr",
-    "original_hash": "dcb13014f5063c82c1e37ce8ad3794be",
+    "original_hash": "10c7fda05148d1687f86a7dc8ca94c03",
     "source_file": "08-building-search-applications/python/aoai-solution.ipynb",
-    "translation_date": "2026-07-14T04:36:45+00:00"
+    "translation_date": "2026-12-09T05:33:12+00:00"
   },
   "08-building-search-applications/python/oai-assignment.ipynb": {
     "language_code": "mr",
     "original_hash": "fc2adccd0e3658d9fba97021c00387bc",
     "source_file": "08-building-search-applications/python/oai-assignment.ipynb",
     "translation_date": "2026-12-08T22:44:19+00:00"
+  },
+  "08-building-search-applications/python/oai-solution.ipynb": {
+    "language_code": "mr",
+    "original_hash": "d28033a119f99cba4abff7db63de5e17",
+    "source_file": "08-building-search-applications/python/oai-solution.ipynb",
+    "translation_date": "2026-12-09T05:33:12+00:00"
   },
   "08-building-search-applications/scripts/README.md": {
     "language_code": "mr",
@@ -319,9 +325,9 @@
   },
   "21-meta/python/githubmodels-assignment.ipynb": {
     "language_code": "mr",
-    "original_hash": "4431cd3304d97a25e47ace7cf60455c7",
+    "original_hash": "c2468263419f1d5e8febc3091097c2b4",
     "source_file": "21-meta/python/githubmodels-assignment.ipynb",
-    "translation_date": "2026-07-17T00:49:52+00:00"
+    "translation_date": "2026-12-09T05:33:12+00:00"
   },
   "AGENTS.md": {
     "language_code": "mr",
