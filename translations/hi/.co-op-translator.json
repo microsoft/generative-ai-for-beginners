@@ -54,10 +54,10 @@
     "translation_date": "2026-07-16T12:46:39+00:00"
   },
   "04-prompt-engineering-fundamentals/python/githubmodels-assignment.ipynb": {
-    "language_code": "hi",
-    "original_hash": "3614d43b3180a78fdea29e307721b8a7",
+    "original_hash": "f1c0693bfe041823bed823fb1c97e145",
+    "translation_date": "2026-12-09T18:16:59+00:00",
     "source_file": "04-prompt-engineering-fundamentals/python/githubmodels-assignment.ipynb",
-    "translation_date": "2026-12-08T03:28:46+00:00"
+    "language_code": "hi"
   },
   "04-prompt-engineering-fundamentals/python/oai-assignment.ipynb": {
     "language_code": "hi",
@@ -120,10 +120,10 @@
     "translation_date": "2026-12-08T03:28:47+00:00"
   },
   "07-building-chat-applications/python/githubmodels-assignment.ipynb": {
-    "language_code": "hi",
-    "original_hash": "e3cedc121da8ca6e8b241fd8e06aae5c",
+    "original_hash": "3902207fdd356a12fd5120f247a0e3a8",
+    "translation_date": "2026-12-09T18:16:37+00:00",
     "source_file": "07-building-chat-applications/python/githubmodels-assignment.ipynb",
-    "translation_date": "2026-12-08T03:28:47+00:00"
+    "language_code": "hi"
   },
   "07-building-chat-applications/python/oai-assigment-simple.ipynb": {
     "language_code": "hi",
@@ -354,10 +354,10 @@
     "translation_date": "2026-12-06 13:03:22.131242+00:00"
   },
   "README.md": {
-    "language_code": "hi",
-    "original_hash": "de1b331f18ea706f1a36b8d530edf74e",
+    "original_hash": "87899fa13f5be10c01bbe32606845ede",
+    "translation_date": "2026-12-09T18:21:50+00:00",
     "source_file": "README.md",
-    "translation_date": "2026-12-08T12:58:20+00:00"
+    "language_code": "hi"
   },
   "SECURITY.md": {
     "language_code": "hi",
