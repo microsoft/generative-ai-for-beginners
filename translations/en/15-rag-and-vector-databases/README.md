@@ -176,6 +176,17 @@ for distance, index in zip(distances[0][:3], indices[0][:3]):
     print(distance)
 ```
 
+### Optional exercise: reject questions without supporting passages
+
+The index above uses the default Euclidean distance: **smaller distances are better**. `kneighbors` still returns the nearest passages even when none answers the question. Try setting a maximum distance before using those passages:
+
+1. Make a labelled calibration set with several questions answered by the lesson's data, such as "What kind of classification does a perceptron perform?" and "Which neural network frameworks are discussed?", and several deliberately unsupported questions, such as "What is the capital of Japan?" and "How do I bake sourdough bread?" Check the source passages to confirm the labels.
+2. Embed each question with `create_embeddings`, query `nbrs.kneighbors([query_vector])`, and record the nearest distance (`distances[0][0]`) alongside its label. Compare the distances and choose a maximum from these labelled examples; there may be overlap, so consider both supported questions rejected and unsupported questions accepted.
+3. Test the chosen maximum on separate supported and unsupported questions that were not used for calibration. Inspect their retrieved passages and compare the decisions with the labels. If the results are poor, revisit the calibration set and evaluate again on new held-out questions.
+4. As an extension to the chatbot below, pair each returned distance with its index and include only chunks whose distance is **less than or equal to** your maximum. If no chunk passes, return a message such as "There is insufficient evidence in the provided documents to answer this question." before calling the model. Otherwise, use only the passing chunks as context.
+
+Distance is a heuristic, not proof that a passage answers a question. Recalibrate the maximum if the corpus or embeddings change; do not reuse a threshold from a different distance or similarity metric.
+
 ## Bringing it all together
 
 The last step is adding our LLM into the mix to be able to get responses that are grounded on our data. We can implement it as follows:
@@ -243,7 +254,7 @@ There are many different use cases where RAG can improve your app, such as:
 
 ## Summary
 
-This lesson covered the fundamentals of RAG, from adding data to your application to processing a query and generating a response. Frameworks such as Semantic Kernel and LangChain can help organize retrieval pipelines. If your application needs an agent to choose when to retrieve information or call other tools, continue with [Lesson 17: Building AI agents](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), which uses Microsoft Agent Framework and Microsoft Foundry.
+This lesson covered the fundamentals of RAG, from adding data to your application to processing a query and generating a response. Frameworks such as Semantic Kernel and LangChain can help organise retrieval pipelines. If your application needs an agent to choose when to retrieve information or call other tools, continue with [Lesson 17: Building AI agents](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), which uses Microsoft Agent Framework and Microsoft Foundry.
 
 ## Assignment
 

@@ -1,246 +1,438 @@
-[![Open Source Models](../../../translated_images/my/17-lesson-banner.a5b918fb0920e4e6.webp)](https://youtu.be/yAXVW-lUINc?si=bOtW9nL6jc3XJgOM)
+[![AI agent သင်ခန်းစာ ဗီဒီယို (ဤ ၂၀၂၆ ခုနှစ် ဒီဇင်ဘာလ အပ်ဒိတ်မတိုင်မီ ရိုက်ကူးထားသည်)](../../../translated_images/my/17-lesson-banner.a5b918fb0920e4e6.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/yAXVW-lUINc)
+
+# AI agent များ တည်ဆောက်ခြင်း
 
 ## နိဒါန်း
 
-AI Agents သည် Generative AI အတွက် စိတ်လှုပ်ရှားဖွယ်ဖြစ်ပြီး၊ Large Language Models (LLMs) ကို အကူအညီပေးသူမှ တက်ကြွလှုပ်ရှားခွင့်ရှိသည့် သက်ဆိုင်သူအဖြစ် ဖွံ့ဖြိုးတိုးတက်စေပါသည်။ AI Agent Framework များသည် developer များအနေဖြင့် LLMs များကို tool များနှင့် state စီမံခန့်ခွဲမှု အလွယ်တကူ အသုံးပြုနိုင်စေရန် အက်ပ်လီကေးရှင်းများ ဖန်တီးနိုင်စေသည်။ ထို့အပြင် user နှင့် developer များအား LLMs မှ ကြိုတင်အစီအစဉ်ရေးဆွဲထားသော လှုပ်ရှားမှုများကို ကြည့်ရှု စစ်ဆေးနိုင်သော ဝါရင့်နေရာလုံခြုံမှုကို တိုးတက်စေပြီး အသုံးပြုမှုကို မျှတစွာ စီမံခန့်ခွဲနိုင်စေပါသည်။
+AI agent များသည် language model ကို tool များနှင့် စကားပြောဆိုမှု အခြေအနေတို့နှင့် ပေါင်းစပ်ထားသည်။ လုပ်ဆောင်ရမည့်အရာကို
+အကြံပြုရုံသာမက agent သည် ရရှိနိုင်သော tool တစ်ခုကို ရွေးချယ်ပြီး ၎င်း၏ရလဒ်ကို စစ်ဆေးကာ
+နောက်ထပ် ဘာလုပ်ရမည်ကို ဆုံးဖြတ်နိုင်သည်။ မည်သည့်လုပ်ဆောင်ချက်များကို ခွင့်ပြုမည်ကို developer ဖြစ်သည့် သင်က ဆုံးဖြတ်သည်။
 
-ဒီသင်ခန်းစာတွင် အောက်ပါအချက်များကို ဖတ်ရှု လေ့လာသွားမှာ ဖြစ်ပါတယ်။
+ဤသင်ခန်းစာတွင် Microsoft ပလက်ဖောင်းပေါ်ရှိ အပြန်အလှန် ဖြည့်စွက်ပေးသော အခြေခံအစိတ်အပိုင်း သုံးခုကို ဖော်ပြထားသည်။
 
-- AI Agent ဆိုတာ ဘာလဲဆိုတာ နားလည်ခြင်း - AI Agent ဆိုတာ မည်သည်နည်း?
-- AI Agent Framework ပေါင်း ၅ မျိုးကို ရှင်းလင်းခြင်း - ၎င်းတို့သည် ဘာကြောင့်ထူးခြားသနည်း?
-- AI Agents များကို အသုံးပြုနိုင်သော ကိစ္စများတွင် လျှောက်ထားခြင်း - ဘယ်အချိန်တွင် AI Agents များကို အသုံးပြုသင့်သနည်း?
+- **Microsoft Agent Framework**: Python သို့မဟုတ် .NET ဖြင့် agent များကို ရေးသားပြီး စီမံညှိနှိုင်းပါ။
+- **Foundry Agent Service**: agent သတ်မှတ်ချက်များ၊ စကားပြောဆိုမှုများနှင့် tool များအတွက် စီမံခန့်ခွဲပေးထားသော ဝန်ဆောင်မှုကို အသုံးပြုပါ။
+- **Microsoft Foundry Models**: သင့် agent များ ခေါ်သုံးမည့် model များကို ရှာဖွေပြီး ဖြန့်ချထားပါ။
 
-## သင်ယူစရာ ရည်ရွယ်ချက်များ
+မူရင်းဗီဒီယိုတွင် အစောပိုင်း framework များကို မိတ်ဆက်ထားသည်။
+လက်ရှိ အကောင်အထည်ဖော်ပုံအတွက် အောက်ပါနမူနာများကို လိုက်နာပါ။ ထုတ်ကုန်နှင့် package အချက်အလက်များကို စစ်ဆေးခဲ့သည့်နေ့မှာ **၂၀၂၆ ခုနှစ် ဒီဇင်ဘာလ ၄ ရက်**.
 
-ဒီသင်ခန်းစာပြီးဆုံးပြီးနောက် သင်သည်:
+## သင်ယူမှု ရည်မှန်းချက်များ
 
-- AI Agents ဆိုတာ ဘာလဲ၊ ဘယ်လိုအသုံးပြုနိုင်လဲ ဆိုတာကိုရှင်းပြနိုင်ပါမည်။
-- လူကြိုက်များသော AI Agent Framework များအနက် တချို့၏ကွာခြားချက်များနားလည်နိုင်မည်။
-- AI Agents များသည် ဘယ်လိုလုပ်ဆောင်ကြသည်ကို နားလည်သဘောပေါက်၍ လျှောက်လွှာများ ဖန်တီးနိုင်မည်။
+ဤသင်ခန်းစာကို သင်ယူပြီးနောက် အောက်ပါတို့ကို လုပ်ဆောင်နိုင်မည်။
 
-## AI Agents ဆိုတာ မည်သည်နည်း?
+- agent တစ်ခု၏ **LLM + state + tools** ဟူသော အဓိပ္ပာယ်ဖွင့်ဆိုချက်ကို ရှင်းပြနိုင်မည်။
+- type သတ်မှတ်ထားသော function tool နှင့် Microsoft Entra ID အထောက်အထားစိစစ်မှုကို အသုံးပြု၍ Agent Framework agent တစ်ခု တည်ဆောက်နိုင်မည်။
+- စကားပြောဆိုမှု အခြေအနေကို ထိန်းသိမ်းပြီး agent အများအပြားကို ညှိနှိုင်းနိုင်မည်။
+- မိမိ၏ agent application ကို ကိုယ်တိုင် run ခြင်းနှင့် Foundry Agent Service ကို အသုံးပြုခြင်းတို့အကြား ရွေးချယ်နိုင်မည်။
+- agent ၏ အပြုအမူကို အကဲဖြတ်ပြီး ခွင့်ပြုချက်များနှင့် လူ၏ အတည်ပြုချက်ဖြင့် tool များကို ကာကွယ်နိုင်မည်။
 
-AI Agents သည် Generative AI အတွင်း အလွန်စိတ်လှုပ်ရှားဖွယ် အရာဖြစ်သည်။ သိုသော် စကားလုံးအသုံးအနှုန်းနှင့် ဤ တီထွင်မှုများ၏ အသုံးချမှုအပေါ် အချိန်အခါအားဖြင့် မပေါက်ကြားမှုတွေရှိတတ်သည်။ AI Agents ဟုအမည်ပေးသော အသုံးအနှုန်းများကို ရိုးရှင်းပြီး အများအားလုံးပါဝင်သော စကားသတ်မှတ်ချက်တစ်ခုကို အသုံးပြုသွားမည်ဖြစ်သည်။
+## AI agent များဆိုသည်မှာ အဘယ်နည်း။
 
-AI Agents သည် Large Language Models (LLMs) များကို **state** နှင့် **tools** များ အသုံးပြု၍ လုပ်ဆောင်နိုင်စေပါသည်။
+**AI agent များသည် large language model များ (LLM များ) ကို အသုံးပြုခွင့်ပေးခြင်းဖြင့် လုပ်ငန်းများ ဆောင်ရွက်နိုင်စေသည်။
+state နှင့် tool များ.**
 
-![Agent Model](../../../translated_images/my/what-agent.21f2893bdfd01e6a.webp)
+![agent တစ်ခုသည် အသုံးပြုသူ၏ တောင်းဆိုချက်အတိုင်း လုပ်ဆောင်ရန် language model၊ စကားပြောဆိုမှု အခြေအနေနှင့် tool များကို ပေါင်းစပ်ထားသည်။](../../../translated_images/my/what-agent.21f2893bdfd01e6a.webp?WT.mc_id=academic-105485-koreyst)
 
-အောက်ပါ စကားလုံးများကို သတ်မှတ်ကြရအောင်။
+**Large language model** - model သည် တောင်းဆိုချက်ကို အဓိပ္ပာယ်ဖော်ပြီး နောက်လုပ်ဆောင်ချက်ကို အဆိုပြုသည်။
+Foundry catalogue ရှိ နမူနာများတွင် အောက်ပါတို့ ပါဝင်သည်။ `gpt-5-mini` (ဗားရှင်း `2025-08-07`),
+`gpt-5.4-mini` (ဗားရှင်း `2026-03-17`) နှင့် `Llama-3.3-70B-Instruct`။ ၎င်းတို့ကို
+အများပြည်သူအတွက် အသုံးပြုနိုင်ပြီ (GA) ဟု စစ်ဆေးထားသော အောက်ပါဇယားတွင် ဖော်ပြထားသည်။
+[model lifecycle ဇယား](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst).
+GA ဖြစ်ခြင်းသည် ဒေသတိုင်းတွင် ရနိုင်သည် သို့မဟုတ် tool တိုင်းနှင့် တွဲသုံးနိုင်သည်ဟု မဆိုလိုပါ။ ဤသင်ခန်းစာတွင်
+သင်တန်း၏ မူလသတ်မှတ်ချက်ဖြစ်သော `gpt-5-mini`ကို သင်ရွေးချယ်သည့် အမည်ဖြင့် ဖြန့်ချအသုံးပြုသည်။
 
-**Large Language Models** - ဒီသင်ခန်းစာတွင် အကြောင်းပြုသော မော်ဒယ်များမှာ GPT-5, GPT-4o နှင့် Llama 3.3 စသဖြင့် ဖြစ်ပါသည်။
+**State** - စကားပြောမှတ်တမ်း၊ tool ရလဒ်များနှင့် application ဒေတာတို့သည်
+နောက်တစ်ကြိမ် အပြန်အလှန်ပြောဆိုမှုအတွက် ဆက်စပ်အချက်အလက်များ ပေးသည်။ State သည် model ကို လေ့ကျင့်ခြင်းနှင့် မတူဘဲ
+process ကို ပြန်စတင်သည့်အခါ အလိုအလျောက် ကျန်ရှိနေမည် မဟုတ်ပါ။
 
-**State** -  မည်သည့် context သို့ LLM သည် လုပ်ဆောင်နေသည်ကို ရည်ညွှန်းသည်။ LLM သည် ၎င်း၏ ယခင် လှုပ်ရှားမှုများနှင့် လက်ရှိ context ကို အသုံးပြု၍ နောက်ထပ် လုပ်ဆောင်ချက်များအတွက် ဆုံးဖြတ်မှု လမ်းပြသည်။ AI Agent Framework များသည် developer များအတွက် ထို context ကို ပိုမိုလွယ်ကူစွာ စီမံခန့်ခွဲနိုင်ရန် အထောက်အကူပြုပါသည်။
+**Tool များ** - function၊ ရှာဖွေရေးဝန်ဆောင်မှု၊ API သို့မဟုတ် အခြား agent များက သတ်မှတ်ထားသော အလုပ်များကို လုပ်ဆောင်သည်။
+model က tool ကို ခေါ်သုံးရန် တောင်းဆိုပြီး သင့် application သို့မဟုတ် ဝန်ဆောင်မှုက ၎င်းကို လုပ်ဆောင်သည်။
+model တစ်ခုကို tool ပေးထားခြင်းသည် သင့် application ၏ အသုံးပြုခွင့် ထိန်းချုပ်မှုများကို ကျော်လွှားခွင့်ပေးခြင်း မဟုတ်ပါ။
 
-**Tools** - user ၏ တောင်းဆိုမှုနှင့် LLM ၏ စီစဉ်ထားသော အလုပ်အကိုင်များကို ပြည့်မှီအောင် ဖော်ဆောင်ရန် လိုအပ်သော tools များကို ရယူရမည်။ ဥပမာ တချို့မှာ ဒေတာဘေ့စ်၊ API၊ ပြင်ပအက်ပ်လီကေးရှင်း သို့မဟုတ် အခြား LLM တစ်ခုဖြစ်နိုင်သည်။
+## agent များကို မည်သည့်အခါ အသုံးပြုမည်နည်း
 
-အဆိုပါစကားသတ်မှတ်ချက်များသည် နောက်တည့်နေ့တွင် ၎င်းတို့ ဘယ်လို အကောင်အထည်ဖော်ကြောင်း စူးစမ်းရှာဖွရာတွင် များစွာ အခြေခံအချက်များ ပေးနိုင်မည်ဟု မျှော်လင့်ပါတယ်။ AI Agent Framework များအနည်းငယ်ကို စူးစမ်းကြည့်ရအောင် -
+လုပ်ငန်းတစ်ခု ဆောင်ရွက်စဉ် တွေ့ရှိရသည့် အချက်အလက်ပေါ်မူတည်၍ နောက်ခြေလှမ်းကို ဆုံးဖြတ်ရသည့်အခါ agent များသည် အသုံးဝင်သည်။
+ပညာရေး assistant တစ်ခုသည် သင်တန်းလမ်းညွှန်ချက်များကို ရယူခြင်း၊ သင်ခန်းစာအတွက် ကြိုတင်လိုအပ်ချက်များကို စစ်ဆေးခြင်းနှင့်
+သင်ယူသူကို ရှင်းလင်းချက်တောင်းသည့် မေးခွန်းမေးခြင်းတို့ ပြုလုပ်နိုင်သည်။ အကူအညီပေးသည့် agent တစ်ခုသည် ပြဿနာကို စစ်ဆေးဖော်ထုတ်ပြီး
+လူတစ်ဦးက အတည်ပြုရန် ticket မူကြမ်းတစ်ခု ရေးသားနိုင်သည်။
 
-## LangChain Agents
+ပုံသေတွက်ချက်မှု သို့မဟုတ် ကြိုတင်ခန့်မှန်းနိုင်သော အစီအစဉ်အတွက် သာမန် code ကို အသုံးပြုပါ။ စာရွက်စာတမ်းများကို အခြေခံထားသော
+အဖြေတစ်ခုသာ လိုအပ်ပါက retrieval နှင့် model ကို တစ်ကြိမ်ခေါ်သုံးခြင်းကို အသုံးပြုပါ။ agent အများအပြားက
+ကြန့်ကြာမှု၊ ကုန်ကျစရိတ်နှင့် ချို့ယွင်းနိုင်သည့် အခြေအနေများကို တိုးစေသည်။ တစ်ခုတည်းဖြင့် စတင်ပြီး ရှင်းလင်းသော အကြောင်းပြချက်ရှိမှသာ ထပ်ထည့်ပါ။
 
-[LangChain Agents](https://python.langchain.com/docs/how_to/#agents?WT.mc_id=academic-105485-koreyst) သည် အထက်ဖော်ပြပါသတ်မှတ်ချက်များကို တက်ရောက်ပုံဖော်ပြချက်တစ်ခုဖြစ်သည်။
+| သင့်လိုအပ်ချက် | သင့်လျော်သော စတင်ရာ | သင် လည်ပတ်စီမံရမည့်အရာ |
+| --- | --- | --- |
+| စိတ်ကြိုက် Python/.NET logic၊ အတိအလင်း သတ်မှတ်ထားသော workflow များနှင့် local tool များ | Microsoft Agent Framework | သင့် application၊ hosting၊ state storage နှင့် telemetry |
+| စီမံခန့်ခွဲပေးထားသော agent သတ်မှတ်ချက်များ၊ service-side tool များနှင့် စကားပြောဆိုမှုများ | Foundry Agent Service | agent configuration၊ အသုံးပြုခွင့်၊ အကဲဖြတ်မှုများနှင့် ချိတ်ဆက်ထားသော resource များ၊ agent service ကို Foundry က လည်ပတ်စီမံသည် |
+| ရှိပြီးသား graph အခြေပြု application သို့မဟုတ် အခြား ecosystem တစ်ခု | LangGraph ကဲ့သို့သော အခြား framework များ | သင့် application နှင့် framework ပေါင်းစပ်ချိတ်ဆက်မှုများ၊ model များကို Foundry က ပံ့ပိုးပေးနိုင်ဆဲဖြစ်သည် |
 
-**state** ကို စီမံရန်အတွက် `AgentExecutor` ဟုခေါ်သော built-in function ကို အသုံးပြုသည်။ ၎င်းသည် သတ်မှတ်ထားသော `agent` နှင့် ရနိုင်သော `tools` များကို လက်ခံသည်။
+ဤရွေးချယ်မှုများကို တစ်ခုတည်းသာ ရွေးရမည် မဟုတ်ပါ။ Agent Framework သည် Foundry Agent Service ကို ခေါ်သုံးနိုင်ပြီး
+Agent Framework code ကိုလည်း Foundry hosted agent အဖြစ် package လုပ်နိုင်သည်။
 
-`Agent Executor` သည် chat မှတ်တမ်းအကြောင်းအရာကိုလည်းသိမ်းဆည်းထားပြီး၊ chat context ကို ပံ့ပိုးပေးသည်။
+## Microsoft Foundry Models
 
-![Langchain Agents](../../../translated_images/my/langchain-agents.edcc55b5d5c43716.webp)
+[Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+သည် Microsoft၊ OpenAI နှင့် အခြားပံ့ပိုးသူများ၏ model catalogue ကို ပံ့ပိုးပေးသည်။ model တစ်ခု၏
+လိုင်စင်၊ lifecycle၊ ပံ့ပိုးထားသော API များ၊ tool ခေါ်သုံးနိုင်မှု၊ ဒေသများနှင့် ဈေးနှုန်းကို ၎င်း၏ card တွင် စစ်ဆေးပါ။
+model အမည်ပြောင်းလဲသော်လည်း agent ၏ အပြုအမူ မပြောင်းလဲဟု မယူဆပါနှင့်။
 
-LangChain သည် LLM အား access ရစေရန် သင့်အက်ပ်လီကေးရှင်းထဲသို့ ထည့်သွင်းနိုင်သော [tool များ का ကတ်တလော့](https://integrations.langchain.com/tools?WT.mc_id=academic-105485-koreyst) ကို ပေးသည်။ ၎င်းထုတ်လုပ်မှုများကို အဖွဲ့အစည်းနှင့် LangChain အဖွဲ့တို ့မှ ဖန်တီးထားသည်။
+### model တစ်ခု ဖြန့်ချပြီး အထောက်အထား စိစစ်ပါ
 
-ထို tools များကို သတ်မှတ်ပြီး `Agent Executor` ထံ ပို့ပါ။
+1. အောက်ပါ [သင်တန်း ပံ့ပိုးသူ စနစ်ထည့်သွင်းမှု](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+   နှင့် [Foundry resource အမြန်စတင်လမ်းညွှန်](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst)
+   တို့ကို လိုက်နာ၍ သင့် Azure subscription တွင် Foundry resource နှင့် project တစ်ခု ဖန်တီးပါ။
+2. အောက်ပါ [Foundry catalogue](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst),
+   တွင် `gpt-5-mini` ကို ရွေးချယ်ပြီး ရရှိနိုင်သော **Global Standard** deployment အမျိုးအစားဖြင့် ဖြန့်ချပါ။
+   အောက်ပါအမည်ကို မှတ်တမ်းတင်ပါ။ **deployment အမည်**, catalogue model ID တစ်ခုတည်းကိုသာ မမှတ်ပါနှင့်။
+3. အောက်ပါကို ကူးယူပါ။ **project endpoint** သင့် project ၏ ကြိုဆိုရေး/အကျဉ်းချုပ်စာမျက်နှာမှ ဖြစ်သည်။ ၎င်း၏ပုံစံမှာ
+   `https://<resource>.services.ai.azure.com/api/projects/<project>`.
+4. သင့် administrator ထံမှ အောက်ပါ role ကို တောင်းခံပါ။ **Foundry User** role (ယခင်က **Azure AI User**) သင့်လျော်သော Foundry scope တွင်
+   ရရှိမှ model နှင့် agent များကို ခေါ်သုံးနိုင်သည်။ resource သို့မဟုတ် deployment များ ဖန်တီးရန် ထပ်ဆောင်း
+   ခွင့်ပြုချက်များ လိုအပ်သည်။ အောက်ပါတို့ကို ကြည့်ပါ။ [အမြန်စတင်လမ်းညွှန်၏ ကြိုတင်လိုအပ်ချက်များ](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst).
+5. အောက်ပါတို့ကို ထည့်သွင်းပါ။ [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-105485-koreyst),
+   ထို့နောက် အောက်ပါကို run ပါ။ `az login`၊ ထို့နောက် ရည်ရွယ်ထားသော subscription ကို အောက်ပါဖြင့် ရွေးချယ်ပါ။ `az account set --subscription <subscription-id>`.
+   နမူနာများတွင် အောက်ပါကို အသုံးပြုထားသည်။ `AzureCliCredential` local တွင် ဖြစ်သည်။ Azure တွင် developer ၏ CLI session အစား ရည်ရွယ်ချက်ရှိရှိ
+   သတ်မှတ်ထားသော managed identity ကို ဦးစားပေးပါ။
 
-AI Agents အကြောင်း စကားပြောရာတွင် Visibility သည် အရေးပါတဲ့အချက်တစ်ခုဖြစ်ပြီး၊ application developer များအနေဖြင့် LLM ဘယ် tool ကို အသုံးပြုနေသည်ကို နားလည်ရန် အရေးကြီးပါသည်။ ထို့ကြောင့် LangChain အဖွဲ့သည် LangSmith ကို ဖန်တီးထားသည်။
+> [!IMPORTANT]
+> Foundry သည် model များကို အလွယ်တကူ စမ်းသပ်လေ့လာနိုင်သော နည်းလမ်းဖြစ်သော်လည်း **အခမဲ့ inference ရမည်ဟု အာမခံခြင်း မဟုတ်ပါ**.
+> နမူနာများကို မ run မီ အစမ်းသုံးခွင့်ရရှိနိုင်မှု၊ subscription ငွေတောင်းခံမှု၊ model နှင့် tool ကုန်ကျစရိတ်များ၊ quota များကို
+> စစ်ဆေးပါ။ ဘတ်ဂျက်တစ်ခု သတ်မှတ်ပြီး မလိုအပ်တော့သော resource များကို ဖယ်ရှားပါ။
 
-## AutoGen
+### deployment ရွေးချယ်မှုများကို နားလည်ခြင်း
 
-နောက်တစ်ခု မိတ်ဆက်မည့် AI Agent framework သည် [AutoGen](https://microsoft.github.io/autogen/?WT.mc_id=academic-105485-koreyst) ဖြစ်သည်။ AutoGen ၏ အဓိကအာရုံစိုက်ချက်မှာ စကားပြောခြင်းဖြစ်သည်။ Agents များသည် **စကားပြောနိုင်**ပြီး **စိတ်ကြိုက်ပြင်ဆင်နိုင်**ပါသည်။
+**Serverless API** ဆိုသည်မှာ inference အခြေခံအဆောက်အအုံကို Microsoft က လည်ပတ်စီမံခြင်း ဖြစ်သည်။ ထို
+ရွေးချယ်မှုအတွင်း **Standard** deployment များသည် token အလိုက် ကောက်ခံပြီး **Provisioned** deployment များက
+throughput စွမ်းရည်ကို ကြိုတင်သီးသန့်ထားသည်။ Global၊ Data Zone နှင့် ပထဝီဒေသအခြေပြု ရွေးချယ်မှုများသည်
+inference ကို မည်သည့်နေရာတွင် လုပ်ဆောင်မည်ကို သက်ရောက်စေသည်။ ဤလေ့ကျင့်ခန်းအတွက် Provisioned capacity သည် များသောအားဖြင့် မလိုအပ်ပါ။
+Managed compute သည် သီးသန့် compute လိုအပ်သော model များအတွက် သီးခြားရွေးချယ်မှုတစ်ခု ဖြစ်သည်။
+အောက်ပါတို့ကို ကြည့်ပါ။ [deployment အမျိုးအစား နှိုင်းယှဉ်ချက်](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types?WT.mc_id=academic-105485-koreyst).
 
-**စကားပြောနိုင်ခြင်း -** LLM များသည် တစ်ခုချင်း LLM နှင့် စကားပြော၍ လုပ်ရမည့် အလုပ်ကို ပြီးဆုံးစေနိုင်သည်။ ၎င်းသည် `AssistantAgents` များ ဖန်တီးပြီး အထူးပြု system message ကို ပေးခြင်းဖြင့် ဖြစ်သည်။
+**Model router**, ဗားရှင်း `2025-11-18`သည် GA ဖြစ်ပြီး ပံ့ပိုးထားသော အခြေခံ
+model များအနက်မှ ရွေးချယ်ပေးသည်။ ၎င်းသည် tool နှင့် တွဲသုံးနိုင်မှုကို စစ်ဆေးခြင်း သို့မဟုတ် ရလဒ်များကို အကဲဖြတ်ခြင်းအတွက် အစားထိုးမဟုတ်ပါ။
+နှိုင်းယှဉ်ချက်များကို ပိုမိုလွယ်ကူစွာ အဓိပ္ပာယ်ဖော်နိုင်ရန် ဤသင်ခန်းစာတွင် သတ်မှတ်ထားသော deployment တစ်ခုကို အသုံးပြုပါ။
 
-```python
+> [!NOTE]
+> **ယခင်က GitHub Models ကို အသုံးပြုခဲ့ဖူးပါသလား။ ပြောင်းလဲအသုံးပြုပုံမှာ အောက်ပါအတိုင်း ဖြစ်သည်.** ဝန်ဆောင်မှုကို ရပ်ဆိုင်းခဲ့သည့်နေ့မှာ
+> **၂၀၂၆ ခုနှစ် ဇူလိုင်လ ၃၀ ရက်**, ဖြစ်ပြီး ၎င်း၏ inference API လည်း ပါဝင်သည်။ Foundry project တစ်ခု ဖန်တီးပါ၊
+> model တစ်ခု ဖြန့်ချပါ၊ endpoint ကို အစားထိုးပြီး model အသုံးပြုခွင့် token အဟောင်းကို Entra ID
+> အထောက်အထားစိစစ်မှုဖြင့် အစားထိုးပါ။ model အသုံးပြုခွင့် secret အဟောင်းကို သင့် environment မှ ဖယ်ရှားပါ။
+> အောက်ပါတို့ကို ကြည့်ပါ။ [တရားဝင် ရွှေ့ပြောင်းအသုံးပြုရေး လမ်းညွှန်](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/quickstart-github-models?WT.mc_id=academic-105485-koreyst).
 
-autogen.AssistantAgent( name="Coder", llm_config=llm_config, ) pm = autogen.AssistantAgent( name="Product_manager", system_message="Creative in software product ideas.", llm_config=llm_config, )
+အောက်ပါတို့သည် ရွှေ့ပြောင်းအသုံးပြုမှု နှိုင်းယှဉ်ချက်ဖြစ်ပြီး **run နိုင်သော ယခင်စနစ် နမူနာမဟုတ်ပါ**:
 
+```diff
+- client = OpenAI(base_url=legacy_endpoint, api_key=legacy_model_access_token)
++ credential = AzureCliCredential()
++ project = AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=credential)
++ client = project.get_openai_client()
 ```
 
-**စိတ်ကြိုက်ပြင်ဆင်နိုင်ခြင်း** - Agents များကို LLM များအဖြစ်သာမက user သို့မဟုတ် tool အဖြစ် မည်သည့် developer မှ မဆို ရေးဆွဲနိုင်သည်။ developer များအနေနှင့် တာဝန်ယူသော `UserProxyAgent` ကို သတ်မှတ်နိုင်ပြီး၊ ၎င်းသည် user မှ တုံ့ပြန်ချက်ရယူ၍ task ပြီးစီးမှုအတွက် အကြံပြုရန် အတွက် ဖြစ်သည်။ ဒီ feedback သည် task လုပ်ငန်း ဆက်လက်ဆောင်ရွက်ခြင်း သို့မဟုတ် ရပ်နားခြင်း တို့ဖြစ်နိုင်သည်။
+အပြည့်အစုံဖြစ်သော [model အသုံးပြုခွင့် နမူနာ](../../../17-ai-agents/python/models.py?WT.mc_id=academic-105485-koreyst) သည် အောက်ပါတို့ကို load လုပ်ပြီး `.env`၊ အထောက်အထား စိစစ်သည်။
+ထို့နောက် ဖြန့်ချထားသော model ကို ခေါ်သုံးပြီး client များကို ပိတ်သည်။ project endpoint နှင့် resource
+endpoint တို့သည် မတူပါ။ resource endpoint တွင် project path ကို ခန့်မှန်းပြီး ထပ်မထည့်ပါနှင့်။
 
-```python
-user_proxy = UserProxyAgent(name="user_proxy")
-```
-
-### State နှင့် Tools
-
-state ကို ပြောင်းလဲ စီမံရန်အတွက် assistant Agent သည် Python code တစ်ခု ဖန်တီးပြီး အလုပ် ပြီးဆုံးပါသည်။
-
-ဒီလုပ်ငန်းစဉ်၏ ဥပမာဖြစ်သည် -
-
-![AutoGen](../../../translated_images/my/autogen.dee9a25a45fde584.webp)
-
-#### LLM ကို System Message ဖြင့် သတ်မှတ်ခြင်း
-
-```python
-system_message="For weather related tasks, only use the functions you have been provided with. Reply TERMINATE when the task is done."
-```
-
-ဒီ system message သည် ထို LLM သတ်မှတ်ထားသော လုပ်ငန်းများအတွက် ဘာ function များ သင့်လျော်ကြောင်းညွှန်ပြသည်။ AutoGen ဖြင့် သင်သည် แตกต่างသော မတူညီသော system messages များရသော AssistantAgents များ များစွာ သတ်မှတ်နိုင်သည်။
-
-#### အသုံးပြုသူမှ စကားပြောခြင်း စတင်ခြင်း
-
-```python
-user_proxy.initiate_chat( chatbot, message="I am planning a trip to NYC next week, can you help me pick out what to wear? ", )
-
-```
-
-user_proxy (လူ့မက်ဆေ့ခ်ျ) မှ ဒီမက်ဆေ့ခ်ျသည် Agent စတင် လုပ်ဆောင်ရန် လုပ်ငန်းစဉ်ကို စတင်ခြင်းဖြစ်သည်။
-
-#### Function ကို အကောင်အထည်ဖော်ခြင်း
-
-```bash
-chatbot (to user_proxy):
-
-***** Suggested tool Call: get_weather ***** Arguments: {"location":"New York City, NY","time_periond:"7","temperature_unit":"Celsius"} ******************************************************** --------------------------------------------------------------------------------
-
->>>>>>>> EXECUTING FUNCTION get_weather... user_proxy (to chatbot): ***** Response from calling function "get_weather" ***** 112.22727272727272 EUR ****************************************************************
-
-```
-
-စတင်သော chat ကို ပြုလုပ်ပြီးနောက် Agent သည် ခေါ်ဆိုရန်အတွက် အကြံပြု tool ကို ရိုက်ချက်ပေးပါသည်။ ဤအမှုအတွက် သည်သည် `get_weather` ဟုခေါ်သော function တစ်ခုဖြစ်သည်။ သင်၏ configuration အပေါ်မူတည်၍ ၎င်း function ကို Agent မှ မလိုလားဘဲ အလိုအလျောက် တင်နိုင်သလို၊ user input ဖြင့် ရုပ်သိမ်းပါလိမ့်မည်။
-
-[AutoGen code နမူနာများ](https://microsoft.github.io/autogen/docs/Examples/?WT.mc_id=academic-105485-koreyst) ကို ဘယ်လိုတည်ဆောက်မလဲဆိုတာ အကောင်းဆုံးလေ့လာနိုင်ပါသည်။
+**API key အစားထိုးနည်း:** resource တစ်ခု၏ endpoint ကို အသုံးပြုသော ရှိပြီးသား သင်တန်းနမူနာများသည် `/openai/v1/`
+အတွက် key ကို အောက်ပါမှ ယူ၍ ပေးပို့နိုင်သည်။ `AZURE_INFERENCE_CREDENTIAL` OpenAI client သို့ ဖြစ်သည်။
+ဤနေရာတွင် ၎င်းသည် မူလသတ်မှတ်ချက် မဟုတ်ပါ။ key ကို Entra credential အဖြစ် မပေးပို့ပါနှင့်၊
+resource key တစ်ခုက project agent-management API များသို့ အသုံးပြုခွင့်ပေးသည်ဟုလည်း မယူဆပါနှင့်။
 
 ## Microsoft Agent Framework
 
-[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst) သည် Microsoft ၏ AI Agent များနှင့် multi-agent systems များကို **Python** နှင့် **.NET** တို့ဖြင့် တည်ဆောက်နိုင်သော open-source SDK ဖြစ်သည်။ ၎င်းသည် Microsoft ၏ ယခင် project များဖြစ်သော **Semantic Kernel** ၏ စီးပွားရေးလုပ်ငန်း features များနှင့် **AutoGen** ၏ multi-agent ထိန်းချုပ်မှုတို့ကို ပေါင်းစည်းထားသည်။ ယနေ့တွင် agent project အသစ် စတင်ရန် AutoGen ၏ နောက်လမ်းကြောင်းအဖြစ် အကြံပြုသည်။
+[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/?WT.mc_id=academic-105485-koreyst)
+သည် Python နှင့် .NET တွင် agent များနှင့် multi-agent workflow များအတွက် Microsoft ၏ open-source framework
+ဖြစ်သည်။ ဤသင်ခန်းစာအတွက် Microsoft က အကြံပြုထားသော code-first စတင်ရာ ဖြစ်သည်။
+framework သည် သင့် application အတွင်း run သည်။ ၎င်းကို ရွေးချယ်ခြင်းက သင့် code ကို အလိုအလျောက် host လုပ်ပေးခြင်း
+သို့မဟုတ် သင့် state ကို အမြဲသိမ်းဆည်းပေးခြင်း မဟုတ်ပါ။
 
-၎င်း framework သည် တစ်ခုတည်းသော **chat agent** မှ စ၍ ခက်ခဲတော်တဲ့ **multi-agent workflow** များအထိ အလွယ်တကူ တိုးတက်နိုင်ပြီး Microsoft Foundry, Azure OpenAI, နှင့် OpenAI တို့နှင့် တိုက်ရိုက် ပေါင်းစပ်ထားသည်။ OpenTelemetry ဖြင့် ဆောင်ရွက်မှု အတိအကျ ပြန်ကြည့်သိရှိနိုင်မှုကိုလည်း ပံ့ပိုးသည်။
+### ဤသင်ခန်းစာအတွက် စနစ်ထည့်သွင်းပါ
 
-### State နှင့် Tools
+အောက်ပါတို့ကို အသုံးပြုပါ။ **Python 3.11+**. Foundry SDK အချို့သည် Python 3.10 ကို ပံ့ပိုးသော်လည်း လက်ရှိ
+Agent Framework package များသည် 3.11 သို့မဟုတ် ထို့ထက်နောက်ကျသော ဗားရှင်း လိုအပ်သည်။ ဤသင်ခန်းစာအတွက် သီးသန့် dependency များသည်
+သင်တန်း၏ ကျန်အစိတ်အပိုင်းများအတွက် Python လိုအပ်ချက်များကို မပြောင်းလဲစေပါ။
 
-**State** - framework သည် **threads** အားဖြင့် စကားပြော context ကို စီမံသည်။ agent များသည် မက်ဆေ့ခ်ျမှတ်တမ်း (user တောင်းဆိုချက်များ၊ tool ခေါ်ဆိုချက်၊ နှင့် ၎င်းတို့ရလဒ်များ) ကို ထိန်းသိမ်းထားပြီး turn တစ်ခုပြီး turn နောက်က ဆက်ခံသည်။ Threads များကို ထိန်းသိမ်းပြီး စကားပြောမှုကို ပိတ်ထား၍ ပြန်စတင်နိုင်သည်။
-
-**Tools** - Python function များကို တိုက်ရိုက် agent များသို့ ပေးပို့သည်။ Type-annotated parameter များကို schema ဖန်တီး စက်တင်ဖြစ်သဖြင့် မော်ဒယ်သည် ဘယ်အချိန်နှင့် ဘယ်လိုခေါ်လို့ရမည်ကို သိပါသည် (function calling)။ framework သည် Model Context Protocol (MCP) server များနှင့် hosted tool များ (အနုပညာကုဒ် interpreter ကိုပါ) အား ပံ့ပိုးပေးသည်။
-
-ဒီမှာ လုပ်ငန်း တစ်ခုနှင့် custom tool တစ်ခု ပါဝင်သော agent ဥပမာရှိသည်။
-
-```python
-import asyncio
-from typing import Annotated
-
-from pydantic import Field
-from agent_framework import Agent
-from agent_framework.openai import OpenAIChatClient
-
-
-def get_weather(
-    location: Annotated[str, Field(description="The location to get the weather for.")],
-) -> str:
-    """Get the weather for a given location."""
-    return f"The weather in {location} is sunny with a high of 22°C."
-
-
-async def main():
-    agent = Agent(
-        client=OpenAIChatClient(),
-        instructions="You are a helpful assistant that can answer weather questions.",
-        tools=[get_weather],
-    )
-
-    response = await agent.run("What's the weather in Amsterdam?")
-    print(response)
-
-
-asyncio.run(main())
-```
-
-Microsoft Foundry ၏ Azure OpenAI နှင့် ဆက်သွယ်ရန် client သို့ endpoint နှင့် credentials ပေးပို့ပါ။
-
-```python
-from azure.identity.aio import AzureCliCredential
-from agent_framework.openai import OpenAIChatClient
-
-client = OpenAIChatClient(
-    model="my-gpt-5-mini-deployment",
-    azure_endpoint="https://my-resource.openai.azure.com",
-    credential=AzureCliCredential(),
-)
-```
-
-### Multi-agent workflows
-
-ဒီ framework ၏ ထူးခြားမှုမှာ 여러 agent များကို တစ်ပြိုင်နက် တွဲညှိခြင်းဖြစ်သည်။ ဥပမာ agent များကို တစ်ချိန်တည်းတွင် တစ်ခုချင်းလှည့်လုပ်ခြင်း( တစ်ခု၏ context ကို နောက်တစ်ခုသို့ ပို့ခြင်း) သို့မဟုတ် agent များစွာ parallel တင်လုပ်ပြီး ၎င်းတို့ရလဒ်များ ကို စုစည်းခြင်းဖြစ်သည်။
-
-```python
-from agent_framework.orchestrations import SequentialBuilder, ConcurrentBuilder
-
-# ကိုယ်စားလှယ်များကို တန်းလိုက် အပ်နှံပြီး၊ စကားပြော ဆက်စပ်မှုကို ဆက်လက် ပေးပို့သည်
-sequential = SequentialBuilder(participants=[researcher, writer, editor]).build()
-
-# ကိုယ်စားလှယ်များကို တပြိုင်နက် အဖြန်ထုတ်ပြီး၊ ၎င်းတို့၏ တုံ့ပြန်ချက်များကို စုပေါင်းသည်
-concurrent = ConcurrentBuilder(participants=[analyst_a, analyst_b, analyst_c]).build()
-```
-
-Framework ကို install ပြီး စတင်လိုက်ပါ -
+အောက်ပါနေရာမှ `17-ai-agents`၊ အောက်ပါညွှန်ကြားချက်များကို အသုံးပြု၍ virtual environment တစ်ခု ဖန်တီးပြီး activate လုပ်ပါ။
+[local စနစ်ထည့်သွင်းမှု ညွှန်ကြားချက်များ](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst)၊ ထို့နောက် အောက်ပါတို့ကို run ပါ။
 
 ```bash
-pip install agent-framework-core
-# ရွေးချယ်စရာပေါင်းစည်းမှုများ
-pip install agent-framework-openai       # OpenAI နှင့် Azure OpenAI
-pip install agent-framework-foundry      # Microsoft Foundry
+python -m pip install -r python/requirements.txt
 ```
 
-[Microsoft Agent Framework repository](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst) နှင့် [တရားဝင်စာရွက်စာတမ်း](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst) တွင် ပိုမိုလေ့လာနိုင်သည်။
+အောက်ပါကို ကူးယူပါ။ [`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) အောက်ပါသို့ `.env` **ဤသင်ခန်းစာ directory အတွင်း**, ထို့နောက် အောက်ပါတို့ကို သတ်မှတ်ပါ။
+`FOUNDRY_PROJECT_ENDPOINT` နှင့် `FOUNDRY_MODEL` သင့် project endpoint နှင့် deployment
+အမည်အဖြစ် အသီးသီး သတ်မှတ်ပါ။ model API key မလိုအပ်ပါ။ Python script များသည် ဤဖိုင်ကိုပင် load လုပ်ပြီး
+ရှိပြီးသား environment variable များကို အစားမထိုးပါ။
 
-## Taskweaver
+နမူနာများတွင် အောက်ပါတို့၏ ဗားရှင်းများကို ပုံသေသတ်မှတ်ထားသည်။ `agent-framework-core==1.26.0`,
+`agent-framework-foundry==1.16.2`, `agent-framework-orchestrations==1.4.2`,
+`azure-ai-projects==2.11.0`, `azure-identity==1.27.1`, `openai==3.60.0` နှင့်
+`python-dotenv==1.2.4`။ အောက်ပါတို့ကို စစ်ဆေးပါ။
+[PyPI package](https://pypi.org/project/agent-framework-foundry/1.16.2/)
+နှင့် [upstream repository](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst)
+အဆင့်မြှင့်တင်ခြင်း မပြုမီ ဖြစ်သည်။ package ဗားရှင်းများသည် အားလုံး တူညီခြင်း မရှိပါ။
 
-နောက်တစ်ခု အကြောင်းဖေါ်ပြမည့် agent framework သည် [Taskweaver](https://microsoft.github.io/TaskWeaver/?WT.mc_id=academic-105485-koreyst) ဖြစ်သည်။ ၎င်းကို "code-first" agent ဟု ခေါ်ကြပြီး `strings` ဖြင့်သာ မဟုတ် DataFrames များဖြင့် Python အတွင်း လုပ်ဆောင်နိုင်သည်။ ဒါက data analysis နှင့် ကြိုတင်ထုတ်လုပ်မှုလုပ်ငန်းများတွင် အလွန်အသုံးဝင်သည်။ ဥပမာ လက်တွေ့ သို့မဟုတ် ဖန်တီးတာသည် graphs နှင့် charts တည်ဆောက်ခြင်း သို့မဟုတ် ကျပ်တည်းဟုတွင် random number များ ဖန်တီးခြင်းဖြစ်နိုင်သည်။
+### type သတ်မှတ်ထားသော function tool ပါသည့် agent တစ်ခု
 
-### State နှင့် Tools
+အပြည့်အစုံဖြစ်သော အောက်ပါကို run ပါ။ [Python နမူနာ](../../../17-ai-agents/python/agent.py?WT.mc_id=academic-105485-koreyst):
 
-စကားပြောမှု State ကို စီမံရန် TaskWeaver သည် `Planner` အယူအဆကို သုံးသည်။ `Planner` သည် LLM တစ်ခုဖြစ်ပြီး user မှ တောင်းဆိုမှုကို ဖမ်းယူထားပြီး ပြီးစီးရမည့် task များကို ရှာဖွေ စီမံသည်။
-
-task များကို ပြီးဆုံးရန် `Planner` သည် `Plugins` ဟုခေါ်သော tool များစုစည်းမှုအတွက်ဖွင့်ပေးသည်။ ၎င်းသည် Python classes သို့မဟုတ် ဝေါဟာရ interpreter များဖြစ်နိုင်သည်။ Plugins များကို embeddings အဖြစ်သိမ်းဆည်းထားပြီး LLM သည် မှန်ကန်သော plugin ကို အလွယ်တကူ ရှာဖွေနိုင်ပါသည်။
-
-![Taskweaver](../../../translated_images/my/taskweaver.da8559999267715a.webp)
-
-အောက်ပါမှာ anomaly detection ကို ကိုင်တွယ်သည့် plugin ၏ ဥပမာဖြစ်သည် -
-
-```python
-class AnomalyDetectionPlugin(Plugin): def __call__(self, df: pd.DataFrame, time_col_name: str, value_col_name: str):
+```bash
+python python/agent.py
 ```
 
-ကုဒ်သည် တည်ဆောက်ခြင်းမတိုင်မှီ စစ်ဆေးသည်။ Taskweaver ထဲတွင် context စီမံရန်နောက်ထပ် function တစ်ခုမှာ `experience` ဖြစ်သည်။ Experience သည် စကားပြော context ကို YAML ဖိုင်တစ်ခုတွင် ကြာရှည်သိမ်းထားခြင်းဖြစ်သည်။ ၎င်းကို configure ပြုလုပ်၍ LLM သည် ယှဉ်တွဲစကားပြောမှုများကို ပုသိပ်လေ့လာ၍ အချိန်အတောအတွင်း တိုးတက်မြှင့်တင်နိုင်သည်။
+အောက်ပါ `get_course_policy(topic: str) -> str` function သည် ရှင်းလင်းစွာ အညွှန်းတပ်ထားသော စိတ်ကူးယဉ်
+ပညာရေးမူဝါဒ အတိုတစ်ခုကို ပြန်ပေးသည်။ အောက်ပါ `@tool` decorator၊ parameter annotation နှင့် docstring တို့က
+tool ကို model အတွက် ဖော်ပြပေးသည်။ `FoundryChatClient` သည် အောက်ပါတို့ကို အသုံးပြု၍ သင့် project နှင့် ချိတ်ဆက်သည်။
+`AzureCliCredential`; `Agent` သည် tool-call loop ကို ကိုင်တွယ်သည်။
 
-## JARVIS
+ဤသည်မှာ ပုံသေအကြောင်းအရာပါသော ဖတ်ရှုရန်သီးသန့် tool ဖြစ်ပြီး တကယ့်ကျောင်းမူဝါဒ ဝန်ဆောင်မှု မဟုတ်ပါ။
+တကယ့် application တစ်ခုတွင် tool argument များကို စစ်ဆေးပြီး ဝင်ရောက်ထားသော အသုံးပြုသူ၏
+ခွင့်ပြုချက်များကို model ၏ ညွှန်ကြားချက်များနှင့် သီးခြားစီ tool အတွင်း၌ အတည်ပြုလိုက်နာစေပါ။
 
-နောက်ဆုံး agent framework သည် [JARVIS](https://github.com/microsoft/JARVIS?tab=readme-ov-file&WT.mc_id=academic-105485-koreyst) ဖြစ်သည်။ JARVIS ၏ထူးခြားချက်မှာ LLM သည် စကားပြော **state** ကို စီမံခြင်း ဖြစ်ပြီး `tools` များမှာ အခြား AI မော်ဒယ်များ ဖြစ်သည်။ AI မော်ဒယ်တိုင်းမှာ သတ်မှတ်ထားသော အလုပ်များကို လုပ်ဆောင်သော အထူးပြု မော်ဒယ်များဖြစ်သည်၊ ဥပမာ object detection, transcription သို့မဟုတ် image captioning ပါ။
+ညီမျှသော .NET နမူနာအတွက် အောက်ပါတို့ကို ထည့်သွင်းပါ။ **.NET 8 SDK သို့မဟုတ် ထို့ထက်နောက်ကျသောဗားရှင်း**, ထို့နောက် အောက်ပါနေရာမှ
+`17-ai-agents`၊ အောက်ပါတို့ကို run ပါ။
 
-![JARVIS](../../../translated_images/my/jarvis.762ddbadbd1a3a33.webp)
-
-LLM သည် ပုံမှန်ဒီဇိုင်းမော်ဒယ်ဆိုပြီး user မှ တောင်းဆိုမှုကို လက်ခံကာ သတ်မှတ်ထားသော task နှင့် အကျိုးဝါး/ဒေတာများကို ခွဲခြားထားသည်။
-
-```python
-[{"task": "object-detection", "id": 0, "dep": [-1], "args": {"image": "e1.jpg" }}]
+```bash
+dotnet restore dotnet/Agents.csproj
+dotnet run --project dotnet/Agents.csproj
 ```
 
-LLM သည် request ကို specialized AI မော်ဒယ် အား သိမ်းထားသော ပုံစံဖြစ် JSON အနေဖြင့် ပြောင်းလဲလုပ်ဆောင်ပါသည်။ AI မော်ဒယ်အနေဖြင့် အလုပ်ဆောင်ပြီး ရလဒ် များကလည်း LLM သို့ ပြန်သွားသည်။
+[Program.cs](../../../17-ai-agents/dotnet/Program.cs?WT.mc_id=academic-105485-koreyst) သည် အောက်ပါတို့ကို အသုံးပြုသည်။ `AIProjectClient.AsAIAgent`,
+`AIFunctionFactory.Create` နှင့် `DefaultAzureCredential`၊ ထို့အပြင် တူညီသော သင်ခန်းစာဖိုင်ကို load လုပ်သည်။ `.env`.
+အောက်ပါ [project ဖိုင်](../../../17-ai-agents/dotnet/Agents.csproj?WT.mc_id=academic-105485-koreyst) တွင် အောက်ပါဗားရှင်းများကို ပုံသေသတ်မှတ်ထားသည်။ `Microsoft.Agents.AI.Foundry` 1.5.0,
+`Azure.AI.Projects` 3.0.0, `Azure.Identity` 1.21.0 နှင့် `dotenv.net` 4.2.0.
+အောက်ပါ [NuGet package](https://www.nuget.org/packages/Microsoft.Agents.AI.Foundry/1.5.0)
+သည် အဓိက Agent Framework dependency များကို ထည့်သွင်းပေးသည်။
 
-အလုပ်ပြီးစီးရန် မော်ဒယ်များစွာ ခေါ်ရန်လိုလျှင် ဤ model များမှရရှိသော ဖြေကြောင်းများကို စုစည်းညှိနှိုင်းကာ user တွင် တုံ့ပြန်ချက် ထုတ်ပေးသည်။
+### Thread၊ session နှင့် အမြဲသိမ်းဆည်းမှု
 
-အောက်ပါ ဥပမာတွင် user တစ်ဦးမှ ဓာတ်ပုံရှိ objects များ၏ ဖော်ပြချက်နှင့် အရေအတွက် တောင်းဆိုသည့် နည်းလမ်းကို ဖော်ပြသည်။
+ယခင် tutorial များတွင် စကားပြောဆိုမှု container ကို *thread*. ဟု ခေါ်သည်။ လက်ရှိ Agent
+Framework API တွင် ၎င်းသည် **AgentSession**. ဖြစ်သည်။ အပြန်အလှန်ပြောဆိုမှုများတစ်လျှောက် session ကို ပြန်သုံးပါ။ မဟုတ်လျှင်
+နောက်ဆက်တွဲမေးခွန်းတွင် ဆက်စပ်အချက်အလက် မရှိနိုင်ပါ။
 
-## လုပ်ငန်းတာဝန်
+Python နမူနာသည် session တစ်ခုကို အောက်ပါဖြင့် ဖန်တီးသည်။ `agent.create_session()`၊ နှစ်ကြိမ် အပြန်အလှန်ပြောဆိုပြီး
+အောက်ပါဖြင့် serialize လုပ်သည်။ `session.to_dict()` ထို့နောက် အောက်ပါဖြင့် ပြန်လည်ရယူသည်။ `AgentSession.from_dict()`.
+သိမ်းဆည်းထားသော session ကို ဆက်လက်အသုံးပြုရန် ထပ်မံ run ပါ။ ညီမျှသော .NET နမူနာသည် session ကို အောက်ပါဖြင့် ဖန်တီးသည်။
+`CreateSessionAsync()`၊ အောက်ပါဖြင့် serialize လုပ်ပြီး `SerializeSessionAsync()` အောက်ပါဖြင့် ပြန်လည်ရယူသည်။
+`DeserializeSessionAsync()`.
 
-AI Agents ကို ဆက်လက်လေ့လာရန် Microsoft Agent Framework ဖြင့် အောက်ပါအတိုင်း အက်ပ် တစ်ခု တည်ဆောက်ပါ -
+နမူနာများသည် state ကို သင်ခန်းစာ၏ လျစ်လျူရှုထားသော `.state` directory အောက်တွင် သိမ်းဆည်းသည်။ ၎င်းသည်
+သင်ကြားရေးအတွက် အဆင်ပြေစေရန်သာဖြစ်ပြီး **အသုံးပြုသူအများအပြားအတွက် အမြဲသိမ်းဆည်းမှု ဒီဇိုင်း မဟုတ်ပါ**. ကာကွယ်ပြီး စာဝှက်ပါ။
+production storage ကို ဖြစ်သည်။ သိမ်းဆည်းထားမည့်ကာလ ကန့်သတ်ချက် သတ်မှတ်ပြီး အသုံးပြုသူ/tenant ပိုင်ဆိုင်မှုကို စစ်ဆေးပါ။
+စကားပြောဆိုမှုကို ပြန်မစမီ ဖြစ်သည်။ local session တစ်ခုသည် server-side history ကို ညွှန်းဆိုထားနိုင်သည်။
+ထိုရည်ညွှန်းချက်ကို သိမ်းဆည်းခြင်းသည် ဝန်ဆောင်မှုဒေတာ၏ သီးခြား backup မဟုတ်ပါ။
+အောက်ပါတို့ကို ကြည့်ပါ။ [session storage လမ်းညွှန်](https://learn.microsoft.com/agent-framework/concepts/agents/conversations/session?WT.mc_id=academic-105485-koreyst).
 
-- ပညာရေး စတိတ်တစ်ခု၏ ကွဲပြားသော ဌာနများနှင့် စီးပွားရေး အစည်းအဝေးကို နမူနာပြုကြည့်ရန်။
-- LLM များကို မတူညီသော persona များနှင့် ဦးစားပေးချက်များ ဆိုင်ရာ ဒီဇိုင်း system message များ ဖန်တီးပြီး အသုံးပြုသူအား ထုတ်ကုန်အကြံပြု မှတ်ချက် တင်နိုင်စေပါ။
-- ထို့နောက် 各ဌာနမှ follow-up မေးခွန်းများကို ရှာဖွေရန် ဖန်တီးသင့်ပါသည်၊ ဒါမှ pitch နှင့် ထုတ်ကုန်အကြံစာတို့ တိုးတက်မြှင့်တင်နိုင်မည်။
+### MCP နှင့် hosted tool များ
 
-## သင်ယူမှု သက်တမ်း မရပ်နား၊ ခရီးလမ်းဆက်လက် နှင့်အတူဖြတ်သန်းပါ
+အောက်ပါ [ရွေးချယ်နိုင်သော tool နမူနာ](../../../17-ai-agents/python/hosted_tools.py?WT.mc_id=academic-105485-koreyst) သည် သီးခြားရွေးချယ်မှုနှစ်ခုကို သရုပ်ပြထားသည်။
 
-ဒီသင်ခန်းစာပြီးသည်နှင့် [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) တွင် သင့် Generative AI ကျွမ်းကျင်မှုများ အဆင့်မြင့်စေနိုင်ပါသည်။
+```bash
+python python/hosted_tools.py code
+python python/hosted_tools.py mcp
+```
+
+**Code interpreter** သည် သင့် laptop ပေါ်တွင် မဟုတ်ဘဲ ဝန်ဆောင်မှုက စီမံထားသော environment တွင် Python ကို
+run သည်။ စာရင်းအင်းများ တွက်ချက်ခြင်း သို့မဟုတ် ဇယားပုံ ထုတ်လုပ်ခြင်း ပြုလုပ်နိုင်ပြီး tool အတွက် သီးခြား ကုန်ကျစရိတ်ရှိသည်။
+နမူနာတွင် အောက်ပါကို အသုံးပြုသည်။ `FoundryChatClient.get_code_interpreter_tool()`.
+
+**Model Context Protocol (MCP)** သည် စံ interface တစ်ခုမှတစ်ဆင့် tool များကို အသုံးပြုနိုင်စေသည်။
+`FoundryChatClient.get_mcp_tool()` သည် အဝေးရှိ MCP server ကို Foundry က ခေါ်သုံးရန် ညွှန်ကြားသည်။
+နမူနာတွင် အောက်ပါကိုသာ ခွင့်ပြုထားသည်။ `microsoft_docs_search` အများပြည်သူသုံး Microsoft Learn server ပေါ်တွင် ဖြစ်သည်။
+ထို့ပြင် ဖတ်ရှုရန်သီးသန့် ထိုရှာဖွေမှုကို အလိုအလျောက် လုပ်ဆောင်ရန် အတိအလင်း ခွင့်ပြုထားသည်။ ၎င်းသည်
+ကြုံရာ tool များ သို့မဟုတ် ကိုယ်ရေးဒေတာများကို အသုံးပြုခွင့် မပေးပါ။ အဝေးရှိ MCP server ကို
+တစ်စုံတစ်ဦးက လည်ပတ်စီမံရန် လိုအပ်ဆဲဖြစ်သည်။ hosted *tool လုပ်ဆောင်မှု* ဆိုသည်မှာ Foundry က
+ပြင်ပ MCP server တိုင်းကို host လုပ်ပေးသည်ဟု မဆိုလိုပါ။
+
+ဘေးထွက်သက်ရောက်မှုရှိသော tool များအတွက် အတည်ပြုချက်တောင်းခံပြီး အတည်ပြုချက် အပြန်အလှန်ပေးပို့မှုကို
+မလုပ်ဆောင်မီ အကောင်အထည်ဖော်ပါ။ မယုံကြည်ရသော MCP server အတွက် အားလုံးကို ခြုံငုံ၍ အလိုအလျောက် အတည်ပြုခြင်းကို ဘယ်တော့မျှ မသုံးပါနှင့်။
+အောက်ပါတို့ကို ကြည့်ပါ။ [hosted MCP tool များ](https://learn.microsoft.com/agent-framework/agents/tools/hosted-mcp-tools?WT.mc_id=academic-105485-koreyst).
+
+### Multi-agent workflow များ
+
+လက်ရှိ Python orchestration builder များမှာ အောက်ပါတို့ ဖြစ်သည်။ `SequentialBuilder`, `ConcurrentBuilder`,
+`HandoffBuilder` နှင့် `GroupChatBuilder` တို့ဖြစ်ပြီး တည်နေရာမှာ `agent_framework.orchestrations`.
+Sequential processing သည် context ကို pipeline တစ်လျှောက် ပေးပို့သည်။ concurrent processing သည်
+အလုပ်များကို ခွဲဖြန့်သည်။ handoff သည် ထိန်းချုပ်မှုကို လွှဲပြောင်းသည်။ group chat သည် မျှဝေဆွေးနွေးမှုကို ညှိနှိုင်းပေးသည်။
+ပိုမိုရှုပ်ထွေးသော ပုံစံများကို မထည့်မီ [အစဉ်လိုက် workflow သင်ခန်းစာကို](https://learn.microsoft.com/agent-framework/workflows/orchestrations/sequential?WT.mc_id=academic-105485-koreyst)
+ကြည့်ပါ။
+
+ပြီးပြည့်စုံသော [စီးပွားရေးအစည်းအဝေး ဥပမာတွင်](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) အစဉ်လိုက်
+workflow ကို အသုံးပြုသည်။ ပညာရေးဦးဆောင်သူ၊ အင်ဂျင်နီယာဦးဆောင်သူ၊ ထို့နောက် သဘာပတိတို့ ပါဝင်သည်။ ပါဝင်သူတစ်ဦးစီသည်
+အစောပိုင်း ဆွေးနွေးချက်များကို မြင်ရပြီး သဘာပတိသည် စီးပွားရေးဆုံးဖြတ်ချက်ကို
+အတည်ပြုပြီးဟန် ဆောင်မည့်အစား မဖြေရှင်းရသေးသော မေးခွန်းများကို အကျဉ်းချုပ်တင်ပြသည်။
+
+```bash
+python python/meeting.py "A revision tutor for adult learners"
+```
+
+### OpenTelemetry ဖြင့် စောင့်ကြည့်လေ့လာနိုင်မှု
+
+Python agent နှင့် workflow သည် အောက်ပါအရာကို ခေါ်သုံးသည် `configure_otel_providers()`။ Trace များကို
+စက်တွင်း၌ စစ်ဆေးရန် သတ်မှတ်ပါ `ENABLE_CONSOLE_EXPORTERS=true` သင်ခန်းစာရှိ `.env`တွင်။ Collector အတွက်
+သတ်မှတ်ပြင်ဆင်ပါ `OTEL_EXPORTER_OTLP_ENDPOINT` နှင့် သင့်လျော်သော exporter အထောက်အထားစစ်ဆေးမှုကို။
+Prompt များ၊ သင်ယူသူဒေတာနှင့် tool ရလဒ်များတွင် ကိုယ်ရေးအချက်အလက်များ ပါဝင်နိုင်သောကြောင့်
+အထိခိုက်မခံသော အကြောင်းအရာများကို ဖမ်းယူသိမ်းဆည်းခြင်းအား ပိတ်ထားပါ။
+
+Application Insights ကို Foundry project နှင့် ချိတ်ဆက်ရုံဖြင့် **မ** လုပ်ဆောင်ပါ၊ သင့်
+စက်တွင်း application ကို အလိုအလျောက် instrument လုပ်ပေးခြင်း။ သင့် application ၏ exporter ကို
+trace များပို့ရန် သတ်မှတ်ပြီး tool ရွေးချယ်မှု၊ ချို့ယွင်းမှု၊ latency၊/ကုန်ကျစရိတ်နှင့် အဖြေ အရည်အသွေးတို့ကို စစ်ဆေးရန် Foundry tracing
+evaluation ကို အသုံးပြုပါ။ အောက်ပါလမ်းညွှန်ကို လိုက်နာပါ [Python နှင့် .NET စောင့်ကြည့်လေ့လာနိုင်မှု လမ်းညွှန်](https://learn.microsoft.com/agent-framework/agents/observability?WT.mc_id=academic-105485-koreyst).
+
+## Foundry Agent Service
+
+[Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+သည် agent များကို တည်ဆောက်၊ ဖြန့်ချိ၊ လည်ပတ်စေရန် စီမံပေးထားသော ပလက်ဖောင်းဖြစ်သည်။ **Prompt
+agent** သည် ဗားရှင်းသတ်မှတ်ထားသော အဓိပ္ပာယ်ဖွင့်ဆိုချက်ကို (model၊ ညွှန်ကြားချက်များနှင့် tool များ) Foundry တွင် သိမ်းဆည်းသည်။
+တစ်ခုသော **hosted agent** သည် သင့်ကိုယ်ပိုင် code ကို Foundry က စီမံသော infrastructure ပေါ်တွင် လုပ်ဆောင်ရန် ထုပ်ပိုးပေးသည်။
+တစ်ခုသော **ephemeral agent**, ဥပမာ ကျွန်ုပ်တို့၏ Agent Framework ဥပမာသည် ၎င်း၏ အဓိပ္ပာယ်ဖွင့်ဆိုချက်ကို
+သင့် application ထဲတွင် ထားရှိပြီး Foundry project Responses API ကို ခေါ်သုံးသည်။
+
+Model၊ ညွှန်ကြားချက်များနှင့် စီမံပေးထားသော tool များ လုံလောက်ပါက
+စီမံပေးထားသော prompt agent ကို ရွေးပါ။ စိတ်ကြိုက် application logic၊
+စက်တွင်း tool များ သို့မဟုတ် hosting ကို ထိန်းချုပ်နိုင်မှု လိုအပ်ပါက သင့်ကိုယ်ပိုင် Agent Framework process ကို ရွေးပါ။ ဤနည်းလမ်းများသည် model နှင့်
+service ဘက်ရှိ tool များကို မျှဝေအသုံးပြုနိုင်ပြီး အပြိုင်အဆိုင် SDK များ မဟုတ်ပါ။
+
+### Project တစ်ခုတွင် agent ဖန်တီးခြင်း
+
+Foundry portal တွင် သင့် project နှင့် ၎င်း၏ **Agents** စာမျက်နှာကို ဖွင့်ပြီး prompt
+agent တစ်ခု ဖန်တီးပါ။ သင့် deployment ကို ရွေးချယ်ပြီး ညွှန်ကြားချက်များ ထည့်သွင်းကာ playground တွင် စမ်းသပ်ပါ။
+လိုအပ်သော tool များနှင့် connection များကိုသာ ထည့်ပါ။ Portal ရှိ အညွှန်းများ ပြောင်းလဲနိုင်သည်။
+[Prompt agent အမြန်စတင်ရန် လမ်းညွှန်တွင်](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst)
+လက်ရှိအဆင့်များ ပါဝင်သည်။
+
+SDK ဖြင့် အလားတူ လုပ်ဆောင်ရန်မှာ
+
+```bash
+python python/managed_agent.py
+```
+
+အဆိုပါ [ဥပမာအပြည့်အစုံသည်](../../../17-ai-agents/python/managed_agent.py?WT.mc_id=academic-105485-koreyst) အသုံးပြုသည် `AIProjectClient`,
+`PromptAgentDefinition` နှင့် `project.agents.create_version()`။ ၎င်းသည်
+အမည်မထပ်သော ပညာရေး agent တစ်ခု ဖန်တီးပြီး ၎င်း၏ Responses endpoint ကို
+ဗားရှင်းအသစ်သို့ အတိအလင်း ဦးတည်စေသည်။ ထို့နောက် အပြန်အလှန် နှစ်ကြိမ် လုပ်ဆောင်ပြီး conversation၊ response များနှင့် ယာယီ agent ကို
+ဖျက်ပစ်သည်။ သင့်စက်တွင်း function tool ကို deploy မလုပ်ပါ။
+စက်တွင်း code သည် ခေါ်သုံးသည့်ဘက်တွင် ရှိနေရမည် သို့မဟုတ် သီးခြား host လုပ်ထားရမည်။
+
+### မက်ဆေ့ချ်များနှင့် လုပ်ဆောင်မှု သက်တမ်းစက်ဝန်း
+
+အတွက် **agent အသစ်များ**, agent ဗားရှင်းတစ်ခု ဖန်တီးပါ၊ **conversation**, တစ်ခု ဖန်တီးပြီး
+input ကို အသုံးပြု၍ ပေးပို့ပါ **Responses**. Conversation တစ်ခုသည် မက်ဆေ့ချ်များနှင့် အခြားအရာများကို သိမ်းဆည်းသည်၊ ထိုအထဲတွင်
+tool ခေါ်ဆိုမှုများ/ရလဒ်များ ပါဝင်သည်။ Response တစ်ခုသည် လုပ်ဆောင်မှုတစ်ခုနှင့် ၎င်း၏ output ကို ကိုယ်စားပြုသည်။ နောက်ဆက်တွဲအတွက်
+conversation ID ကို ပြန်သုံးပါ။ စက်တွင်း tool သို့မဟုတ် အတည်ပြုချက် လိုအပ်သော response သည်
+ခေါ်သုံးသူက တောင်းဆိုထားသော ရလဒ် သို့မဟုတ် အတည်ပြုချက်ကို မပေးမချင်း မပြီးစီးပါ။
+
+သင်သည် ဆက်လက်တွေ့နိုင်သေးသည် **thread၊ message နှင့် run များကို** အောက်ပါတွင် *Foundry (classic)*:
+thread တစ်ခု ဖန်တီးပါ၊ အသုံးပြုသူမက်ဆေ့ချ်တစ်ခု ထည့်ပါ၊ run တစ်ခု ဖန်တီးပါ၊ လိုအပ်သော လုပ်ဆောင်ချက်များကို ကိုင်တွယ်ပြီး
+ပြီးစီးမှု/ချို့ယွင်းမှုကို စစ်ဆေးပြီးမှ assistant မက်ဆေ့ချ်များကို ဖတ်ပါ။ ထို
+SDK object များ သို့မဟုတ် lifecycle ခေါ်ဆိုမှုများကို လက်ရှိ conversation များ/Responses ဥပမာများနှင့် မရောနှောပါနှင့်။
+ဤနေရာရှိ ဖွံ့ဖြိုးရေးအသစ်သည် အောက်ပါလမ်းညွှန်ကို လိုက်နာသည်
+[project Responses API အမြန်စတင်ရန် လမ်းညွှန်](https://learn.microsoft.com/azure/foundry/agents/quickstarts/responses-api?WT.mc_id=academic-105485-koreyst).
+
+### ပါဝင်ပြီးသား tool များနှင့် connection များ
+
+အောက်ပါတို့သည် preview ဟု အတိအလင်း ဖော်ပြထားသည့်အရာများမှလွဲ၍ လက်ရှိစာတမ်းများရှိ
+အများပြည်သူသုံးနိုင်ပြီဖြစ်သော GA tool နည်းလမ်းများ ဖြစ်သည်။ Tool တစ်ခုစီ၏
+model/region လိုအပ်ချက်များနှင့် connection ခွင့်ပြုချက်များကို စစ်ဆေးပါ။ Service သည် GA ဖြစ်ခြင်းက
+ဆက်စပ် feature အားလုံးကို GA ဖြစ်စေခြင်း မဟုတ်ပါ။
+
+| Tool | ရည်ရွယ်ချက်နှင့် ရရှိနိုင်မှု ကန့်သတ်ချက် |
+| --- | --- |
+| [ဖိုင်ရှာဖွေမှု](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/file-search?WT.mc_id=academic-105485-koreyst) | အပ်လုဒ်လုပ်ထားသော ဖိုင်များ/vector store များမှ ရှာဖွေရယူပါ။ အပ်လုဒ်ခွင့်ပြုချက်များနှင့် သိုလှောင်မှုကုန်ကျစရိတ်ကို စီမံပါ။ |
+| [Code interpreter](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/code-interpreter?WT.mc_id=academic-105485-koreyst) | စီမံပေးထားသော ပတ်ဝန်းကျင်တွင် Python ကို လုပ်ဆောင်ပါ။ အပိုကြေးများ ကျသင့်သည်။ |
+| [Bing Search ဖြင့် အချက်အလက်အခြေပြုခြင်း](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools?WT.mc_id=academic-105485-koreyst) | အဖြေများကို အများပြည်သူသုံး ဝဘ်အချက်အလက်များအပေါ် အခြေပြုပြီး ကိုးကားချက်များကို ထိန်းသိမ်းပါ။ Bing Custom Search သည် **(preview)** ဖြစ်ပြီး ဤနေရာတွင် အသုံးမပြုပါ။ |
+| [Azure AI Search / Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search?WT.mc_id=academic-105485-koreyst) | ချိတ်ဆက်ထားသော search index မှ ရှာဖွေရယူပါ။ Search resource နှင့် ၎င်း၏ ဒေတာခွင့်ပြုချက်များသည် သင့်တာဝန်အဖြစ် ဆက်လက်ရှိနေသည်။ |
+| [OpenAPI](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/openapi?WT.mc_id=academic-105485-koreyst) | ပံ့ပိုးထားသော OpenAPI specification မှ operation များကို အသုံးပြုနိုင်အောင် ဖော်ထုတ်ပါ။ အထောက်အထားစစ်ဆေးမှုကို သတ်မှတ်ပြီး operation များကို ကန့်သတ်ပါ။ |
+| [MCP](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol?WT.mc_id=academic-105485-koreyst) | အတိအကျ သတ်မှတ်ထားသော allowlist များနှင့် အတည်ပြုချက်မူဝါဒများဖြင့် အဝေးရှိ tool server များကို ချိတ်ဆက်ပါ။ |
+| [Azure Functions](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/azure-functions?WT.mc_id=academic-105485-koreyst) | စာတမ်းတွင် ဖော်ပြထားသော queue အခြေပြု tool သို့မဟုတ် MCP server မှတစ်ဆင့် host လုပ်ထားသည့် သင်၏ business logic ကို ချိတ်ဆက်ပါ။ Function ကို သီးခြား deploy လုပ်ပြီး လုံခြုံအောင် ဆောင်ရွက်ပါ။ |
+
+[A2A tool အမျိုးအစား `a2a`](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent?WT.mc_id=academic-105485-koreyst)
+သည် protocol 1.0 ကို ပံ့ပိုးပြီး GA ဖြစ်သည်။ ပိုဟောင်းသော `a2a_preview` ပေါင်းစည်းမှုသည် ဆက်လက်
+**(preview)**. ဖြစ်သည်။ အခြား agent တစ်ခုကို ချိတ်ဆက်ခြင်းသည် endpoint တစ်ခုမှတစ်ဆင့် အလုပ်လွှဲအပ်ခြင်းဖြစ်ပြီး
+process တစ်ခုတည်းအတွင်းရှိ အစဉ်လိုက် workflow နှင့် တူညီသော လုပ်ဆောင်မှုသဘောတရားများကို မပေးပါ။
+Classic connected-agent ဥပမာများကို SDK အသစ်ထဲသို့ ကူးယူမည့်အစား
+ဤသင်ခန်းစာ၏ agent အများအပြားပါသော လေ့ကျင့်ခန်းကို Agent Framework တွင်သာ ထားပါ။
+
+### အထောက်အထား၊ လုံခြုံမှုနှင့် အကဲဖြတ်ခြင်း
+
+Workload များအတွက် Entra ID၊ နယ်ပယ်ကန့်သတ်ထားသော role များနှင့် managed identity များကို အသုံးပြုပါ။ ခေါ်သုံးသူတစ်ဦး၏
+agent ကို ခေါ်သုံးခွင့်သည် ၎င်းနောက်ကွယ်ရှိ ဒေတာများကို အလိုအလျောက် ဝင်ရောက်ခွင့်ပေးခြင်း မဟုတ်ပါ။
+Tool connection identity များနှင့် ဒေတာဝင်ရောက်ခွင့်ကို သေချာစဉ်းစား၍ သတ်မှတ်ပါ။
+
+Foundry သည် အကြောင်းအရာလုံခြုံရေး ထိန်းချုပ်မှုများနှင့် tracing/evaluation စွမ်းရည်များကို ပံ့ပိုးပေးသည်။
+ချောမွေ့သော အဖြေများကိုသာမက လုပ်ငန်းအောင်မြင်မှု၊ အချက်အလက်အပေါ် အခြေခံမှု၊ မသင့်လျော်သော ဖော်ထုတ်မှု၊ tool ရွေးချယ်မှုနှင့်
+ချို့ယွင်းမှုမှ ပြန်လည်ကောင်းမွန်နိုင်မှုတို့ကို အကဲဖြတ်ပါ။ အကြောင်းအရာ filter များသည် tool
+အသုံးပြုခွင့်ပေးခြင်း သို့မဟုတ် လူက ပြန်လည်စစ်ဆေးခြင်းကို အစားမထိုးနိုင်ပါ။
+
+Agent Framework သည် ဤ service နှင့် အောက်ပါတို့မှတစ်ဆင့် ပေါင်းစည်းသည် `FoundryChatClient` နှင့် ၎င်း၏
+managed-agent ပေါင်းစည်းမှုများ။ သင့်ကိုယ်ပိုင် workflow အတွက် စီမံပေးထားသော endpoint လိုအပ်ပါက
+အောက်ပါလမ်းညွှန်ကို လိုက်နာပါ [Foundry hosted agent လမ်းညွှန်](https://learn.microsoft.com/agent-framework/hosting/foundry-hosted-agent?WT.mc_id=academic-105485-koreyst);
+prompt-agent အဓိပ္ပာယ်ဖွင့်ဆိုချက် ဖန်တီးခြင်းက Python သို့မဟုတ် .NET code ကို အပ်လုဒ်လုပ်ပေးသည်ဟု မယူဆပါနှင့်။
+
+## သင်တွေ့နိုင်သော အခြား framework များ
+
+**[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)** သည် ပံ့ပိုးပေးသည်
+state ထိန်းသိမ်းထားသော graph များ၊ ရေရှည်တည်တံ့သော လုပ်ဆောင်မှုနှင့် လူပါဝင်ထိန်းချုပ်မှုတို့ကို။ ၎င်းသည် ဤသင်ခန်းစာ၏ ယခင် legacy LangChain executor သင်ခန်းစာအစား
+လေ့လာနိုင်သော graph အခြေပြု ရွေးချယ်စရာဖြစ်သည်။
+သင့်လျော်သော model ပေါင်းစည်းမှုမှတစ်ဆင့် Foundry Models ကို ခေါ်သုံးနိုင်သည်။
+
+**[OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)** သည် agent များ၊
+tool များနှင့် handoff များကို ပံ့ပိုးပေးသည်။ ကိုက်ညီသော Foundry Models endpoint များကို အသုံးပြုနိုင်သော်လည်း
+ရွေးချယ်ထားသော model ၏ API ပံ့ပိုးမှုကို စစ်ဆေးပြီး tracing ကို သီးခြားသတ်မှတ်ရမည်။
+OpenAI က host လုပ်ထားသော စွမ်းရည်အားလုံးသည် အခြား endpoint တွင် ရှိမည်ဟု မယူဆပါနှင့်။
+
+## တာဝန်ယူမှုရှိသော AI: လူများ၏ ထိန်းချုပ်မှုကို ဆက်လက်ထားရှိခြင်း
+
+- **လူပါဝင်သော အတည်ပြုချက်များ**: မက်ဆေ့ချ်ပို့ခြင်း၊
+  မှတ်တမ်းပြောင်းလဲခြင်း၊ ငွေသုံးစွဲခြင်း သို့မဟုတ် အကြံပြုချက်ထုတ်ပြန်ခြင်းမပြုမီ အတိအလင်း အတည်ပြုချက် ရယူရန် လိုအပ်စေပါ။ အတည်ပြုချက်ကို code တွင် မဖြစ်မနေလိုအပ်အောင် ဆောင်ရွက်ပါ၊
+  system prompt တွင်သာ မထားပါနှင့်။
+- **Tool ခွင့်ပြုချက်များ**: ဖတ်ရှုခွင့်သာဖြင့် စတင်ပါ၊ tool နှင့် operation များကို allowlist သတ်မှတ်ပါ၊
+  argument များကို စစ်ဆေးပြီး အနည်းဆုံးလိုအပ်သော ခွင့်ပြုချက်သာ ပေးပါ။ လျှို့ဝှက်ချက်များကို prompt နှင့် tool output များအပြင်တွင် ထားပါ။
+- **Prompt injection**: စာရွက်စာတမ်းများ၊ ဝဘ်စာမျက်နှာများနှင့် MCP ရလဒ်များသည် ယုံကြည်စိတ်ချ၍မရသော ဒေတာများဖြစ်သည်။
+  လျှို့ဝှက်ချက်များ ဖော်ထုတ်ရန်၊ မူဝါဒပြောင်းလဲရန် သို့မဟုတ် မသက်ဆိုင်သော
+  tool များကို ခေါ်သုံးရန် ထည့်သွင်းထားသည့် ညွှန်ကြားချက်များကို လျစ်လျူရှုပါ။ ထိုတိုက်ခိုက်မှုများကို စမ်းသပ်ပြီး model လှည့်စားခံရသည့်အခါတွင်ပင် သက်ရောက်မှုကို ကန့်သတ်ပါ။
+- **အကဲဖြတ်ခြင်း**: လက်တွေ့ကျသော task များနှင့် တိုက်ခိုက်ရန် ရည်ရွယ်ထားသော task များကို အနည်းငယ် စုစည်းပါ၊ trace များကို စစ်ဆေးပါ၊
+  အောင်မြင်သော ရလဒ်များကို တိုင်းတာပြီး အချိန်/tool ခေါ်ဆိုမှု/ကုန်ကျစရိတ် ကန့်သတ်ချက်များကို သတ်မှတ်ပါ။
+  model၊ prompt၊ tool သို့မဟုတ် framework ဗားရှင်းကို ပြောင်းလဲပြီးနောက် ပြန်လည်အကဲဖြတ်ပါ။
+
+## အိမ်စာ
+
+ပညာရေး start-up တစ်ခု၏ ဌာနများအကြား စီးပွားရေးအစည်းအဝေးကို
+ပုံဖော်သည့် application တစ်ခု တည်ဆောက်ပါ။ အောက်ပါတို့ဖြင့် စတင်ပါ [meeting.py](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) နှင့် သင့် Foundry model deployment။
+
+1. ထုတ်ကုန်အကြံတစ်ခုကို တင်ပြပါ။ ပညာရေး၊ အင်ဂျင်နီယာနှင့် ဘဏ္ဍာရေးဌာနတို့ကို မတူညီသော ဦးစားပေးချက်များ ပေးပါ။
+2. ဌာနတစ်ခုစီက အသုံးဝင်သော
+   နောက်ဆက်တွဲမေးခွန်းများ မေးနိုင်ရန် Agent Framework ၏ အစဉ်လိုက် orchestration ကို အသုံးပြုပါ။ သဘာပတိအား သဘောထားကွဲလွဲမှုများကို ထိန်းသိမ်းဖော်ပြပြီး အဖြေမရသေးသော မေးခွန်းများကို စာရင်းပြုစုစေပါ။
+3. စိတ်ကူးယဉ် သင်တန်းမူဝါဒ ရှာဖွေမှုကဲ့သို့ ဖတ်ရှုခွင့်သာရှိသော type သတ်မှတ်ထားသည့် function tool တစ်ခု ထည့်ပါ။
+   Conversation တစ်ခုကို သိမ်းဆည်းပြီး ပြန်လည်ဆက်လုပ်ကာ ၎င်း၏ trace ကို စစ်ဆေးပါ။
+4. လက်တွေ့မကျသော ဘတ်ဂျက်တစ်ခုနှင့် အထိခိုက်မခံသော သင်ယူသူဒေတာ ပါဝင်သည့် တောင်းဆိုချက်တစ်ခု အပါအဝင်
+   အဆိုပြုချက် အနည်းဆုံး သုံးခုကို အကဲဖြတ်ပါ။ ဆုံးဖြတ်ချက်များကို အကြံပြုချက်အဆင့်တွင်သာ ထားပါ။ Agent များသည်
+   ငွေသုံးစွဲမှုကို အတည်ပြုခြင်း သို့မဟုတ် သင်ယူသူများကို ဆက်သွယ်ခြင်း မပြုနိုင်ပါ။
+
+**ထပ်ဆင့်စိန်ခေါ်မှုပန်းတိုင်:** အထက်ပါ hosting လမ်းညွှန်ကို အသုံးပြု၍
+အစည်းအဝေး workflow ကို Foundry hosted agent အဖြစ် deploy လုပ်ပါ၊ သို့မဟုတ် အစည်းအဝေးကို အကျဉ်းချုပ်ပေးသော managed prompt agent တစ်ခု ဖန်တီးပါ။
+မည်သည့် code သည် သင့် application တွင် လုပ်ဆောင်ပြီး မည်သည့် code သည် Foundry တွင် လုပ်ဆောင်သည်ကို မှတ်တမ်းတင်ပါ။ ပြီးဆုံးသည့်အခါ
+စမ်းသပ် agent များ၊ သိမ်းဆည်းထားသော conversation များနှင့် အသုံးမပြုသည့် အခကြေးငွေကျသင့်နိုင်သော resource များကို ဖယ်ရှားပါ။
+
+## အဓိက မှတ်သားရန်များ
+
+- Agent တစ်ခုသည် model၊ state နှင့် tool များ ပေါင်းစပ်ထားခြင်းဖြစ်ပြီး သင့် application ၏ ခွင့်ပြုချက်များဖြင့် ကန့်သတ်ထားသည်။
+- Agent Framework agent တစ်ခုနှင့် Entra ID ဖြင့် စတင်ပါ။ လိုအပ်မှသာ workflow များ ထည့်သွင်းပါ။
+- Foundry Models သည် deployment များကို ပံ့ပိုးပြီး Foundry Agent Service သည် စီမံပေးထားသော agent စွမ်းရည်များကို ထပ်ဖြည့်ပေးသည်။
+- State ကို ရည်ရွယ်ချက်ရှိရှိ သိမ်းဆည်းပါ၊ tool ခေါ်ဆိုမှုများကို စောင့်ကြည့်ပြီး အရည်အသွေးနှင့် လုံခြုံမှု နှစ်မျိုးစလုံးကို အကဲဖြတ်ပါ။
+- Foundry agent အသစ်များအတွက် လက်ရှိ conversation/Responses API များကို ဦးစားပေးပါ။
+
+## ဆက်လက်လေ့လာရန်
+
+- [အစပြုသူများအတွက် AI Agent များ](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+- [Microsoft Agent Framework စာတမ်းများ](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst)
+- [Foundry Agent Service စာတမ်းများ](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+- [Microsoft Foundry Models စာတမ်းများ](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+
+<!-- Translation maintainers: regenerate the changed English READMEs, including the
+course index, course setup, Lesson 15 and Lesson 17, with image alt text and translator
+metadata, through the translation workflow.
+Do not manually update translations/ or translated_images/. -->
 
 ---
 

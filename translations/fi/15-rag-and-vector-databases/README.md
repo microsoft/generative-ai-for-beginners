@@ -20,9 +20,9 @@ Tässä oppitunnissa käsittelemme seuraavaa:
 
 Oppitunnin suorittamisen jälkeen osaat:
 
-- Selitä RAG:n merkitys tiedonhakuun ja käsittelyyn.
+- Selitä RAG:n merkitys tietojen haussa ja käsittelyssä.
 
-- Määritä RAG-sovellus ja ankkuroi LLM omiin tietoihisi
+- Määritä RAG-sovellus ja ankkuroi LLM tietojesi avulla
 
 - Integroi RAG ja vektoritietokannat tehokkaasti LLM-sovelluksiin.
 
@@ -36,7 +36,7 @@ Tässä oppitunnissa haluamme lisätä omat muistiinpanomme koulutuksesta startu
 
 - `Azure AI Search` ja `Azure Cosmos DB:` vektoritietokanta tietojen tallentamiseen ja hakemisto hakemiseen
 
-Käyttäjät voivat luoda muistiinpanoistaan harjoitustestejä ja kertausmuistikortteja sekä tiivistää muistiinpanot ytimekkäiksi yleiskatsauksiksi. Aloitetaan tarkastelemalla, mitä RAG on ja miten se toimii:
+Käyttäjät voivat luoda muistiinpanoistaan harjoitusvisoja ja kertausmuistikortteja sekä tiivistää muistiinpanonsa ytimekkäiksi yleiskatsauksiksi. Aloitetaan tarkastelemalla, mitä RAG on ja miten se toimii:
 
 ## Hakuavusteinen generointi (RAG)
 
@@ -58,7 +58,7 @@ Oletetaan, että haluat ottaa käyttöön chatbotin, joka luo kyselyitä muistii
 
 ![Kaavio, joka esittää RAG-arkkitehtuuria](../../../translated_images/fi/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-RAG yhdistää hakijan ja generaattorin: kysely muunnetaan vektoriksi, sitä verrataan dokumenttihakemistoon osuvien tekstikatkelmien löytämiseksi, ja nämä katkelmat annetaan kontekstiksi LLM:lle, joka generoi vastauksen. Hakija ja generaattori voivat käyttää eri malleja; RAG ei edellytä enkooderi-dekooderi-transformeria.
+RAG yhdistää noutajan generaattoriin: kysely muunnetaan vektoriksi, sitä verrataan dokumentti-indeksiin relevanttien tekstikatkelmien löytämiseksi, ja nämä katkelmat annetaan kontekstiksi LLM:lle, joka tuottaa vastauksen. Noutaja ja generaattori voivat käyttää eri malleja; RAG ei edellytä encoder-decoder-transformeria.
 
 Kaksi lähestymistapaa RAG:n toteuttamiseen ehdotetun tutkimuspaperin mukaan: [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) ovat:
 
@@ -76,13 +76,13 @@ Kaksi lähestymistapaa RAG:n toteuttamiseen ehdotetun tutkimuspaperin mukaan: [R
 
 ## Tietopohjan luominen
 
-Sovelluksemme perustuu henkilökohtaisiin tietoihimme eli AI for Beginners -opetussuunnitelman neuroverkko-oppituntiin.
+Sovelluksemme perustuu henkilötietoihimme eli AI for Beginners -opetussuunnitelman Neuroverkko-oppituntiin.
 
 ### Vektoritietokannat
 
 Vektoritietokanta on erikoistunut tietokanta, joka on suunniteltu tallentamaan, hallitsemaan ja hakemaan upotettuja vektoreita. Se tallentaa asiakirjojen numeeriset esitykset. Datan pilkkominen numeerisiksi upotuksiksi helpottaa tekoälyjärjestelmää ymmärtämään ja käsittelemään dataa.
 
-Koska LLM:illä on syötettävien tokenien määrän rajoitus, jaamme dokumentit osiin ennen niiden upottamista. Kun käyttäjä esittää kysymyksen, kyselyä eniten muistuttavat upotukset tunnistavat olennaiset tekstiosat, jotka palautetaan kehotteen mukana. Osittaminen vähentää myös LLM:lle välitettävien tokenien määrää ja voi siten pienentää kustannuksia.
+Koska LLM-malleilla on syötetokenien määrää koskeva rajoitus, jaamme asiakirjat osiin ennen niiden upottamista. Kun käyttäjä esittää kysymyksen, kyselyä eniten muistuttavat upotukset tunnistavat olennaiset tekstiosat, jotka palautetaan kehotteen mukana. Osittelu vähentää myös LLM-mallille välitettävien tokenien määrää ja voi siten pienentää kustannuksia.
 
 Suosittuja vektoritietokantoja ovat esimerkiksi Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant ja DeepLake. Voit luoda Azure Cosmos DB -mallin Azure CLI:llä seuraavalla komennolla:
 
@@ -141,9 +141,9 @@ Haasteena haussa on, jos tietokannasta ei löydy vastausta vastaavaa sisältöä
 
 ### Vektoriläheisyys
 
-Noutaja etsii tietämyskannasta lähekkäin olevia upotuksia eli lähimpiä naapureita, sillä ne edustavat samankaltaisia tekstejä. Tässä tilanteessa käyttäjän lähettämä kysely ensin upotetaan ja sitten sitä verrataan samankaltaisiin upotuksiin. Yleisin vektorien samankaltaisuuden vertailuun käytetty mitta on kosinisamankaltaisuus, joka perustuu kahden vektorin väliseen kulmaan.
+Tiedonhakija etsii tietämyskannasta lähekkäin olevia upotuksia eli lähimpiä naapureita, sillä ne edustavat samankaltaisia tekstejä. Tässä tilanteessa käyttäjän lähettämä kysely muunnetaan ensin upotukseksi, minkä jälkeen sitä verrataan samankaltaisiin upotuksiin. Yleisin vektorien samankaltaisuuden vertailuun käytetty mitta on kosinisamankaltaisuus, joka perustuu kahden vektorin väliseen kulmaan.
 
-Muita metriikoita, joita voimme käyttää samankaltaisuuden mittaamiseen, ovat euklidinen etäisyys, joka on suora viiva vektorien päätepisteiden välillä, ja pistetulo, joka mittaa kahden vektorin vastaavien alkioiden tulojen summan.
+Muita samankaltaisuuden mittaamiseen käytettäviä metriikoita ovat euklidinen etäisyys, joka on vektorien päätepisteiden välinen suora, ja pistetulo, joka mittaa kahden vektorin vastaavien alkioiden tulojen summaa.
 
 ### Hakemisto
 
@@ -175,6 +175,17 @@ for distance, index in zip(distances[0][:3], indices[0][:3]):
     print(flattened_df['path'].iloc[index])
     print(distance)
 ```
+
+### Valinnainen harjoitus: hylkää kysymykset, joille ei ole niitä tukevia tekstikohtia
+
+Yllä oleva indeksi käyttää oletusarvoista euklidista etäisyyttä: **pienemmät etäisyydet ovat parempia**. `kneighbors` palauttaa silti lähimmät tekstikatkelmat, vaikka mikään niistä ei vastaisi kysymykseen. Kokeile asettaa enimmäisetäisyys ennen näiden tekstikatkelmien käyttöä:
+
+1. Luo merkitty kalibrointijoukko, jossa on useita oppitunnin aineiston perusteella vastattavia kysymyksiä, kuten "Millaisen luokittelun perceptron suorittaa?" ja "Mitä neuroverkkokehyksiä käsitellään?", sekä useita tarkoituksella aineiston ulkopuolisia kysymyksiä, kuten "Mikä on Japanin pääkaupunki?" ja "Miten leivon hapanjuurileipää?" Tarkista lähdetekstit varmistaaksesi merkinnät.
+2. Muodosta kunkin kysymyksen upotus käyttämällä `create_embeddings`, tee kysely `nbrs.kneighbors([query_vector])` ja kirjaa lähin etäisyys (`distances[0][0]`) merkinnän rinnalle. Vertaa etäisyyksiä ja valitse suurin näistä merkityistä esimerkeistä; tulokset voivat mennä päällekkäin, joten huomioi sekä aineiston mukaiset kysymykset, jotka hylätään, että aineiston ulkopuoliset kysymykset, jotka hyväksytään.
+3. Testaa valitsemaasi enimmäisarvoa erillisillä aineiston mukaisilla ja aineiston ulkopuolisilla kysymyksillä, joita ei käytetty kalibrointiin. Tarkastele haettuja tekstikatkelmia ja vertaa päätöksiä merkintöihin. Jos tulokset ovat heikkoja, käy kalibrointijoukko uudelleen läpi ja arvioi se uudestaan uusilla testijoukkoon jätetyillä kysymyksillä.
+4. Laajenna alla olevaa chatbotia yhdistämällä kuhunkin palautettuun etäisyyteen sen indeksi ja sisällyttämällä mukaan vain tekstikatkelmat, joiden etäisyys on **enintään** valitsemasi enimmäisarvo. Jos yksikään tekstikatkelma ei täytä ehtoa, palauta ennen mallin kutsumista esimerkiksi viesti "Annetuissa asiakirjoissa ei ole riittävästi näyttöä tähän kysymykseen vastaamiseksi." Käytä muussa tapauksessa kontekstina vain ehdon täyttäviä tekstikatkelmia.
+
+Etäisyys on heuristiikka, ei todiste siitä, että tekstikatkelma vastaa kysymykseen. Määritä enimmäisarvo uudelleen, jos korpus tai upotukset muuttuvat; älä käytä uudelleen kynnysarvoa, joka on määritetty eri etäisyys- tai samankaltaisuusmittarille.
 
 ## Kaiken yhdistäminen
 
@@ -243,7 +254,7 @@ On monia erilaisia käyttötapauksia, joissa RAG voi parantaa sovellustasi, kute
 
 ## Yhteenveto
 
-Tässä oppitunnissa käsiteltiin RAG:n perusteita datan lisäämisestä sovellukseen kyselyn käsittelyyn ja vastauksen luomiseen. Semantic Kernelin ja LangChainin kaltaiset viitekehykset voivat auttaa järjestämään tiedonhakuketjuja. Jos sovelluksesi tarvitsee agentin päättämään, milloin tietoa haetaan tai muita työkaluja kutsutaan, jatka oppituntiin [Oppitunti 17: Tekoälyagenttien rakentaminen](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), jossa käytetään Microsoft Agent Frameworkia ja Microsoft Foundrya.
+Tässä oppitunnissa käsiteltiin RAG:n perusteita aina tietojen lisäämisestä sovellukseen kyselyn käsittelyyn ja vastauksen luomiseen. Semantic Kernelin ja LangChainin kaltaiset kehykset voivat auttaa hakuprosessien järjestämisessä. Jos sovelluksesi tarvitsee agentin, joka valitsee, milloin tietoja haetaan tai muita työkaluja kutsutaan, jatka oppituntiin [Oppitunti 17: Tekoälyagenttien rakentaminen](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), jossa käytetään Microsoft Agent Frameworkia ja Microsoft Foundrya.
 
 ## Tehtävä
 

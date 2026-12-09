@@ -1,18 +1,18 @@
-# Retrieval Augmented Generation (RAG) és vektoradatbázisok
+# Visszakereséssel bővített generálás (RAG) és vektoradatbázisok
 
-[![Retrieval Augmented Generation (RAG) és vektoradatbázisok](../../../translated_images/hu/15-lesson-banner.ac49e59506175d4f.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
+[![Visszakereséssel bővített generálás (RAG) és vektoradatbázisok](../../../translated_images/hu/15-lesson-banner.ac49e59506175d4f.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
 
-A keresőalkalmazásokról szóló leckében röviden megtanultuk, hogyan integrálhatod saját adataidat a nagy nyelvi modellekbe (LLM-ekbe). Ebben a leckében részletesebben foglalkozunk azzal, hogyan alapozhatod az LLM-alkalmazásodat a saját adataidra, a folyamat működésével és az adatok – beleértve a beágyazásokat és a szöveget is – tárolásának módszereivel.
+A keresési alkalmazásokról szóló leckében röviden megtanultuk, hogyan integrálhatjuk saját adatainkat a nagy nyelvi modellekbe (LLM-ek). Ebben a leckében alaposabban megismerkedünk azzal, hogyan alapozhatjuk LLM-alkalmazásunkat az adatainkra, hogyan működik ez a folyamat, és milyen módszerekkel tárolhatjuk az adatokat, beleértve a beágyazásokat és a szöveget is.
 
-> **Hamarosan érkezik a videó**
+> **A videó hamarosan érkezik**
 
 ## Bevezetés
 
-Ebben a leckében a következőket vesszük át:
+Ebben a leckében a következő témákkal foglalkozunk:
 
-- A RAG bemutatása: mi ez, és miért használják a mesterséges intelligenciában (AI).
+- A RAG bemutatása: mi ez, és miért használják a mesterséges intelligenciában (mesterséges intelligencia).
 
-- A vektoradatbázisok megismerése, valamint egy létrehozása az alkalmazásunkhoz.
+- A vektoradatbázisok megismerése és egy ilyen adatbázis létrehozása az alkalmazásunkhoz.
 
 - Gyakorlati példa arra, hogyan integrálható a RAG egy alkalmazásba.
 
@@ -20,71 +20,71 @@ Ebben a leckében a következőket vesszük át:
 
 A lecke elvégzése után képes leszel:
 
-- Elmagyarázni a RAG jelentőségét az adatlekérésben és -feldolgozásban.
+- Elmagyarázni a RAG jelentőségét az adat-visszakeresésben és -feldolgozásban.
 
-- Beállítani egy RAG-alkalmazást, és a saját adataiddal megalapozni egy LLM válaszait.
+- Beállítani egy RAG-alkalmazást, és az adataiddal megalapozni egy LLM működését
 
-- Hatékonyan integrálni a RAG-et és a vektoradatbázisokat az LLM-alkalmazásokba.
+- Hatékonyan integrálni a RAG-ot és a vektoradatbázisokat az LLM-alkalmazásokba.
 
-## A forgatókönyvünk: LLM-jeink kiegészítése a saját adatainkkal
+## Példánk: LLM-jeink kiegészítése saját adatainkkal
 
-Ebben a leckében saját jegyzeteinket szeretnénk hozzáadni az oktatási startuphoz, így a chatbot több információt tudhat meg a különböző tantárgyakról. A jegyzetek segítségével a tanulók hatékonyabban készülhetnek, és jobban megérthetik a különböző témákat, így könnyebben ismételhetnek a vizsgáikra. A forgatókönyv megvalósításához a következőket használjuk:
+Ebben a leckében saját jegyzeteinket szeretnénk hozzáadni az oktatási startupunkhoz, hogy a chatbot több információt nyújthasson a különböző tantárgyakról. A jegyzeteink segítségével a tanulók hatékonyabban tanulhatnak és jobban megérthetik a különböző témákat, így könnyebben felkészülhetnek a vizsgáikra. A példánk elkészítéséhez a következőket használjuk:
 
-- `Azure OpenAI:` – az LLM, amelyet a chatbot létrehozásához használunk
+- `Azure OpenAI:` az LLM-et, amellyel létrehozzuk a chatbotunkat
 
-- `AI for beginners' lesson on Neural Networks`: ezek lesznek azok az adatok, amelyekre az LLM válaszait alapozzuk
+- `AI for beginners' lesson on Neural Networks`: ezek lesznek azok az adatok, amelyekre az LLM működését alapozzuk
 
-- `Azure AI Search` és `Azure Cosmos DB:` vektoradatbázis az adataink tárolására és keresési index létrehozására
+- `Azure AI Search` és egy `Azure Cosmos DB:` vektoradatbázist az adataink tárolására és egy keresési index létrehozására
 
-A felhasználók gyakorló kvízeket és ismétlőkártyákat készíthetnek a jegyzeteikből, valamint tömör áttekintésekké foglalhatják össze azokat. Kezdésként nézzük meg, mi a RAG, és hogyan működik:
+A felhasználók gyakorló kvízeket és ismétlőkártyákat készíthetnek a jegyzeteikből, valamint tömör összefoglalókat készíthetnek belőlük. Kezdésként nézzük meg, mi a RAG, és hogyan működik:
 
 ## Visszakereséssel bővített generálás (RAG)
 
-Egy LLM-alapú chatbot feldolgozza a felhasználói promptokat, és válaszokat generál. Interaktív használatra készült, és számos témában folytat párbeszédet a felhasználókkal. Válaszait azonban korlátozza a rendelkezésére bocsátott kontextus és az alapjául szolgáló betanítási adatok. A GPT-4 tudásának határideje például 2021 szeptembere, vagyis nem ismeri az ezt követően történt eseményeket. Emellett az LLM-ek betanításához használt adatokból hiányoznak a bizalmas információk, például a személyes jegyzetek vagy egy vállalat termékének kézikönyve.
+Egy LLM-alapú chatbot a felhasználói promptok feldolgozásával generál válaszokat. Interaktív használatra tervezték, és számos témában képes párbeszédet folytatni a felhasználókkal. Válaszait azonban korlátozza a rendelkezésére bocsátott kontextus és az alapjául szolgáló tanítási adatok. A GPT-4 tudásának például 2021 szeptemberében van a határa, vagyis nem ismeri az ezt követően történt eseményeket. Emellett az LLM-ek tanításához használt adatokból hiányoznak a bizalmas információk, például a személyes jegyzetek vagy egy vállalat termékkézikönyve.
 
-### Hogyan működik a RAG (visszakereséssel bővített generálás)?
+### Hogyan működnek a (visszakereséssel bővített generálási rendszerek) ?
 
-![ábra a RAG működéséről](../../../translated_images/hu/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
+![ábra a RAG-rendszerek működéséről](../../../translated_images/hu/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
 
-Tegyük fel, hogy olyan chatbotot szeretnél üzembe helyezni, amely kvízeket készít a jegyzeteidből. Ehhez hozzá kell férnie a tudásbázishoz. Itt jön segítségünkre a RAG. A RAG működése a következő:
+Tegyük fel, hogy olyan chatbotot szeretnél üzembe helyezni, amely kvízeket készít a jegyzeteidből. Ehhez hozzá kell kapcsolnod egy tudásbázist. Ebben segít a RAG. A RAG-rendszerek működése a következő:
 
-- **Tudásbázis:** A visszakeresés előtt a dokumentumokat be kell olvasni és elő kell készíteni: a nagy dokumentumokat jellemzően kisebb részekre bontjuk, szöveges beágyazásokká alakítjuk, majd adatbázisban tároljuk.
+- **Tudásbázis:** A visszakeresés előtt be kell tölteni és elő kell dolgozni ezeket a dokumentumokat: általában a nagy dokumentumokat kisebb részekre bontjuk, szövegbeágyazásokká alakítjuk, majd adatbázisban tároljuk.
 
 - **Felhasználói lekérdezés:** a felhasználó feltesz egy kérdést
 
-- **Visszakeresés:** Amikor a felhasználó kérdést tesz fel, a beágyazási modell releváns információkat keres a tudásbázisunkban, hogy további kontextust biztosítson, amely bekerül a promptba.
+- **Visszakeresés:** Amikor a felhasználó feltesz egy kérdést, a beágyazási modell releváns információkat keres a tudásbázisunkban, hogy további kontextust biztosítson a promptba foglaláshoz.
 
-- **Bővített generálás:** az LLM a visszakeresett adatok alapján javítja a válaszát. Így a generált válasz nemcsak a betanítás során használt adatokon alapul, hanem a hozzáadott kontextus releváns információin is. A visszakeresett adatok bővítik az LLM válaszait. Az LLM ezután megválaszolja a felhasználó kérdését.
+- **Kiegészített generálás:** az LLM a visszakeresett adatok alapján továbbfejleszti a válaszát. Így a generált válasz nemcsak az előzetesen betanított adatokon alapulhat, hanem a hozzáadott kontextusból származó releváns információkat is tartalmazhatja. A visszakeresett adatok kiegészítik az LLM válaszait. Ezután az LLM megválaszolja a felhasználó kérdését.
 
-![A RAG architektúráját bemutató diagram](../../../translated_images/hu/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
+![A RAG-architektúra ábrája](../../../translated_images/hu/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-A RAG egy keresőt és egy generátort kapcsol össze: a lekérdezést vektorrá alakítja, összeveti a dokumentumindexszel, hogy megtalálja a releváns szövegrészeket, majd ezeket a részeket kontextusként megadja egy LLM-nek, amely létrehozza a választ. A kereső és a generátor különböző modelleket is használhat; a RAG-hez nem szükséges encoder-decoder transzformer.
+A RAG egy visszakeresőt és egy generátort kapcsol össze: a lekérdezés vektorrá alakul, majd a dokumentumindexben keresünk hozzá illő elemeket a releváns szövegrészek megtalálásához. Ezek a részek kontextusként kerülnek az LLM-hez, amely létrehozza a választ. A visszakereső és a generátor eltérő modelleket is használhat; a RAG-hoz nem szükséges enkóder-dekóder transzformer.
 
-A javasolt tanulmányban, a [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) című munkában a RAG megvalósításának két megközelítése szerepel:
+A javasolt tanulmány két megközelítést ismertet a RAG megvalósítására: [Visszakereséssel kiegészített generálás a tudásintenzív NLP- (természetesnyelv-feldolgozó szoftver) feladatokhoz](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) :
 
-- **_RAG-Sequence_** – a visszakeresett dokumentumok használata a felhasználói lekérdezésre adható lehető legjobb válasz előrejelzésére
+- **_RAG-Sequence_** a visszakeresett dokumentumok felhasználása a felhasználói lekérdezésre adható legjobb válasz előrejelzésére
 
-- **RAG-Token** – dokumentumok használata a következő token generálásához, majd ezek visszakeresése a felhasználói lekérdezés megválaszolásához
+- **RAG-Token** dokumentumok felhasználása a következő token generálásához, majd ezek újbóli visszakeresése a felhasználói lekérdezés megválaszolásához
 
-### Miért érdemes RAG-et használni?
+### Miért érdemes RAG-rendszereket használni? 
 
-- **Gazdagabb információ:** naprakész és aktuális szöveges válaszokat biztosít. A belső tudásbázis elérésével javítja a teljesítményt a szakterület-specifikus feladatokban.
+- **Gazdag információtartalom:** biztosítja, hogy a szöveges válaszok naprakészek és aktuálisak legyenek. Ezáltal javítja a teljesítményt a szakterület-specifikus feladatokban, mivel hozzáfér a belső tudásbázishoz.
 
-- Csökkenti a kitalált információkat, mivel a felhasználói lekérdezések kontextusának biztosításához a tudásbázis **ellenőrizhető adatait** használja.
+- Csökkenti a kitalált válaszok számát azáltal, hogy **ellenőrizhető adatokat** használ fel a tudásbázisból a felhasználói lekérdezések kontextusának megadására.
 
-- **Költséghatékony**, mivel gazdaságosabb egy LLM finomhangolásánál.
+- Költséghatékony, **költséghatékonyak,** mivel gazdaságosabbak egy LLM finomhangolásánál
 
 ## Tudásbázis létrehozása
 
-Az alkalmazásunk a személyes adatainkra épül, azaz az AI for Beginners tananyag neurális hálózatokról szóló leckéjére.
+Alkalmazásunk a saját adatainkra épül, vagyis az AI kezdőknek szóló tananyag neurális hálózatokról szóló leckéjére.
 
 ### Vektoradatbázisok
 
-A hagyományos adatbázisoktól eltérően a vektoradatbázis olyan speciális adatbázis, amely beágyazott vektorok tárolására, kezelésére és keresésére szolgál. A dokumentumok numerikus reprezentációit tárolja. Az adatok numerikus beágyazásokká alakítása megkönnyíti, hogy a mesterséges intelligencián alapuló rendszerünk megértse és feldolgozza őket.
+A hagyományos adatbázisoktól eltérően a vektoradatbázisok olyan speciális adatbázisok, amelyeket beágyazott vektorok tárolására, kezelésére és keresésére terveztek. A dokumentumok numerikus reprezentációit tárolják. Az adatok numerikus beágyazásokká alakítása megkönnyíti a mesterségesintelligencia-rendszerünk számára az adatok megértését és feldolgozását.
 
-Mivel az LLM-ek által feldolgozható bemeneti tokenek száma korlátozott, a dokumentumokat beágyazásuk előtt részekre bontjuk. Nagy dokumentumok vagy hosszú szövegek esetén a várt lekérdezésekhez igazodva alakíthatjuk ki ezeket a részeket. A szöveget mondat- vagy bekezdésszinten is fel lehet darabolni. Mivel a részek jelentését a bennük szereplő szavak környezete is meghatározza, további kontextust adhatunk hozzájuk, például a dokumentum címét, illetve a rész előtti vagy utáni szöveget. Az adatokat a következőképpen darabolhatod fel:
+Mivel az LLM-ek korlátozott számú bemeneti tokent tudnak kezelni, a beágyazás előtt részekre bontjuk a dokumentumokat. Amikor a felhasználó kérdést tesz fel, a lekérdezéshez leginkább hasonló beágyazások azonosítják a releváns szövegrészeket, amelyeket a rendszer a prompttal együtt ad vissza. A részekre bontás csökkenti az LLM-nek átadott tokenek számát is, így a költségeket is mérsékelheti.
 
-Néhány népszerű vektoradatbázis: Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant és DeepLake. Az Azure CLI használatával a következő paranccsal hozhatsz létre Azure Cosmos DB-modellt:
+Néhány népszerű vektoradatbázis: Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant és DeepLake. Az Azure CLI segítségével a következő paranccsal hozhatsz létre Azure Cosmos DB-modellt:
 
 ```bash
 az login
@@ -93,9 +93,9 @@ az cosmosdb create -n <cosmos-db-name> -r <resource-group-name>
 az cosmosdb list-keys -n <cosmos-db-name> -g <resource-group-name>
 ```
 
-### Szövegből beágyazások
+### A szövegtől a beágyazásokig
 
-Az adatok tárolása előtt vektorbeágyazásokká kell alakítanunk őket. Nagy dokumentumok vagy hosszú szövegek esetén a várt lekérdezések alapján darabolhatod fel azokat. A darabolás mondat- vagy bekezdésszinten is elvégezhető. Mivel a darabolás a szövegkörnyezet alapján nyeri ki a jelentést, további kontextust adhatsz egy részhez, például a dokumentum címének hozzáadásával, vagy a rész előtti, illetve utáni szöveg bevonásával. Az adatokat így darabolhatod fel:
+Az adatok tárolása előtt vektorbeágyazásokká kell alakítanunk őket. Nagy dokumentumok vagy hosszú szövegek esetén az általad várt lekérdezések alapján darabolhatod fel őket. A darabolás történhet mondat- vagy bekezdésszinten. Mivel a darabok jelentését a környező szavak is befolyásolják, további kontextust adhatsz hozzájuk, például a dokumentum címét, vagy a darab előtti, illetve utáni szövegrészt. Az adatokat a következőképpen darabolhatod fel:
 
 ```python
 def split_text(text, max_length, min_length):
@@ -116,38 +116,38 @@ def split_text(text, max_length, min_length):
     return chunks
 ```
 
-A szöveg feldarabolása után különböző beágyazási modellekkel alakíthatjuk beágyazásokká. Néhány használható modell: word2vec, az OpenAI ada-002 modellje, az Azure Computer Vision és sok más. A modell kiválasztásakor figyelembe kell venni a használt nyelveket, a kódolt tartalom típusát (szöveg/kép/hang), a kódolható bemenet méretét és a beágyazás kimeneti hosszát.
+A darabolás után különböző beágyazási modellekkel alakíthatjuk beágyazásokká a szöveget. Használható például a word2vec, az OpenAI ada-002 modellje, az Azure Computer Vision és még sok más. A modell kiválasztásakor vedd figyelembe a használt nyelveket, a kódolt tartalom típusát (szöveg/kép/hang), a kódolható bemenet méretét és a beágyazás kimeneti hosszát.
 
-Az OpenAI `text-embedding-ada-002` modelljével beágyazott szövegre példa:
+Példa az OpenAI `text-embedding-ada-002` modelljével beágyazott szövegre:
 ![a „macska” szó beágyazása](../../../translated_images/hu/cat.74cbd7946bc9ca38.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Visszakeresés és vektorkeresés
 
-Amikor a felhasználó kérdést tesz fel, a kereső a lekérdezéskódoló segítségével vektorrá alakítja azt, majd a dokumentumok keresési indexében keres a bemenettel kapcsolatos releváns vektorok után. Ezt követően mind a bemeneti vektort, mind a dokumentumvektorokat szöveggé alakítja, majd átadja azokat az LLM-nek.
+Amikor a felhasználó kérdést tesz fel, a visszakereső a lekérdezésenkóder segítségével vektorrá alakítja azt, majd a dokumentumok keresési indexében a bemenethez kapcsolódó, releváns vektorokat keres. Ezután a bemeneti vektort és a dokumentumvektorokat is szöveggé alakítja, majd az LLM-nek adja át őket.
 
 ### Visszakeresés
 
-Visszakereséskor a rendszer gyorsan megpróbálja megtalálni az indexben azokat a dokumentumokat, amelyek megfelelnek a keresési feltételeknek. A kereső célja olyan dokumentumok lekérése, amelyek kontextusként szolgálnak, és amelyekre alapozva az LLM a saját adataid alapján adhat választ.
+A visszakeresés során a rendszer megpróbálja gyorsan megtalálni az indexben azokat a dokumentumokat, amelyek megfelelnek a keresési feltételeknek. A visszakereső célja, hogy olyan dokumentumokat találjon, amelyek kontextust biztosítanak, és megalapozzák az LLM válaszait az adataid alapján.
 
 Az adatbázisban többféleképpen is kereshetünk, például:
 
-- **Kulcsszavas keresés** – szöveges keresésekhez használatos
+- **Kulcsszavas keresés** – szöveges keresésre használható
 
-- **Vektorkeresés** – beágyazási modellekkel a dokumentumokat szövegből vektorreprezentációkká alakítja, és a szavak jelentését használó **szemantikus keresést** tesz lehetővé. A visszakeresés a vektorreprezentációjuk alapján a felhasználó kérdéséhez legközelebb álló dokumentumok lekérdezésével történik.
+- **Vektorkeresés** – beágyazási modellekkel szövegből vektoros reprezentációkká alakítja a dokumentumokat, lehetővé téve a **szemantikus keresést** a szavak jelentésének felhasználásával. A visszakeresés során azokat a dokumentumokat kérdezzük le, amelyek vektoros reprezentációi a legközelebb állnak a felhasználó kérdéséhez.
 
-- **Hibrid** – a kulcsszavas és a vektorkeresés kombinációja.
+- **Hibrid keresés** – a kulcsszavas és a vektorkeresés kombinációja.
 
-A visszakeresés egyik kihívása, hogy ha az adatbázisban nincs a lekérdezéshez hasonló válasz, a rendszer a lehető legjobb elérhető információt adja vissza. Használhatsz azonban olyan megoldásokat, mint a relevanciához tartozó maximális távolság beállítása, vagy a kulcsszavas és vektorkeresést kombináló hibrid keresés. Ebben a leckében hibrid keresést használunk, amely a vektoros és a kulcsszavas keresést ötvözi. Az adatainkat egy adatkeretben tároljuk, amelynek oszlopai a részeket és azok beágyazásait tartalmazzák.
+A visszakeresés egyik kihívása, hogy az adatbázisban előfordulhat, hogy nincs a lekérdezéshez hasonló válasz. Ilyenkor a rendszer az elérhető legjobb információt adja vissza. Alkalmazhatsz olyan módszereket, mint a relevancia maximális távolságának beállítása, vagy a kulcsszavas és vektorkeresést kombináló hibrid keresés. Ebben a leckében hibrid keresést használunk, amely a vektoros és a kulcsszavas keresést ötvözi. Az adatainkat egy adatkeretben tároljuk, amelynek oszlopai a szövegrészeket és a beágyazásokat tartalmazzák.
 
 ### Vektorhasonlóság
 
-A kereső a tudásbázisban egymáshoz közeli beágyazásokra – a legközelebbi szomszédokra – keres, mivel ezek hasonló szövegeket reprezentálnak. Ebben az esetben, amikor a felhasználó lekérdezést küld be, a rendszer először beágyazássá alakítja, majd hasonló beágyazásokkal veti össze. A vektorhasonlóság összehasonlítására leggyakrabban használt mérőszám a koszinuszos hasonlóság, amely két vektor közötti szögön alapul.
+A visszakereső a tudásbázisban olyan beágyazásokat keres, amelyek közel vannak egymáshoz – vagyis a legközelebbi szomszédokat –, mert ezek hasonló szövegeket jelölnek. Ebben a példában a felhasználói lekérdezést először beágyazzuk, majd hasonló beágyazásokkal vetjük össze. A vektorhasonlóság mérésének leggyakoribb módja a koszinuszhasonlóság, amely két vektor által bezárt szögön alapul.
 
-A hasonlóság mérésére más mutatókat is használhatunk, például az euklideszi távolságot, amely a vektorok végpontjai közötti egyenes távolság, illetve a skaláris szorzatot, amely két vektor megfelelő elemeinek szorzatösszegét méri.
+A hasonlóság mérésére más mutatókat is használhatunk, például az euklideszi távolságot, amely a vektorok végpontjai közötti egyenes távolság, valamint a skalárszorzatot, amely két vektor megfelelő elemeinek szorzatösszegét méri.
 
 ### Keresési index
 
-A visszakereséshez előbb keresési indexet kell létrehoznunk a tudásbázishoz. Az index tárolja a beágyazásainkat, és nagy adatbázis esetén is gyorsan vissza tudja keresni a leghasonlóbb részeket. Az indexet helyben a következőképpen hozhatjuk létre:
+A visszakereséshez előbb keresési indexet kell létrehoznunk a tudásbázisunkhoz. Az index tárolja a beágyazásainkat, és még nagy adatbázis esetén is gyorsan visszakeresi a leghasonlóbb részeket. Az indexet helyben is létrehozhatjuk a következővel:
 
 ```python
 from sklearn.neighbors import NearestNeighbors
@@ -163,7 +163,7 @@ distances, indices = nbrs.kneighbors(embeddings)
 
 ### Újrarangsorolás
 
-Az adatbázis lekérdezése után előfordulhat, hogy az eredményeket relevancia szerint kell rendezned. Az újrarangsoroló LLM gépi tanulással javítja a keresési eredmények relevanciáját, és a legrelevánsabbak szerint rendezi őket. Az Azure AI Search automatikusan, szemantikus újrarangsorolóval végzi ezt a feladatot. Íme egy példa arra, hogyan működik az újrarangsorolás a legközelebbi szomszédok használatával:
+Az adatbázis lekérdezése után előfordulhat, hogy a találatokat relevancia szerint kell sorba rendezned. Az újrarangsoroló LLM gépi tanulással javítja a keresési eredmények relevanciáját, és a legrelevánsabbakat teszi előre. Az Azure AI Search automatikusan végzi el az újrarangsorolást egy szemantikus újrarangsorolóval. Íme egy példa arra, hogyan működik az újrarangsorolás a legközelebbi szomszédok használatával:
 
 ```python
 # Find the most similar documents
@@ -176,9 +176,20 @@ for distance, index in zip(distances[0][:3], indices[0][:3]):
     print(distance)
 ```
 
-## Az egész összeállítása
+### Opcionális gyakorlat: utasítsd el azokat a kérdéseket, amelyekhez nincsenek alátámasztó szövegrészek
 
-Az utolsó lépés az LLM bevonása, hogy az adatainkra alapozott válaszokat kapjunk. A megvalósítás így néz ki:
+A fenti index az alapértelmezett euklideszi távolságot használja: **a kisebb távolságok jobbak**. `kneighbors` a legközelebbi szövegrészeket akkor is visszaadja, ha egyik sem válaszolja meg a kérdést. Próbálj meg maximális távolságot beállítani, mielőtt felhasználnád ezeket a szövegrészeket:
+
+1. Készíts címkézett kalibrációs adatkészletet olyan kérdésekkel, amelyekre választ ad a lecke anyaga, például: „Milyen típusú osztályozást végez egy perceptron?” és „Mely neurálishálózat-keretrendszerekről esik szó?”, valamint olyan, szándékosan alá nem támasztott kérdésekkel, mint például: „Mi Japán fővárosa?” és „Hogyan süssek kovászos kenyeret?” A forrásként szolgáló szövegrészek ellenőrzésével győződj meg a címkék helyességéről.
+2. Ágyazz be minden kérdést a `create_embeddings`lekérdezés `nbrs.kneighbors([query_vector])`segítségével, és rögzítsd a legközelebbi találat távolságát (`distances[0][0]`) a címkéjével együtt. Hasonlítsd össze a távolságokat, és válassz egy maximális értéket ezekből a címkézett példákból; előfordulhat átfedés, ezért vedd figyelembe az elutasított, alátámasztott kérdéseket és az elfogadott, alá nem támasztott kérdéseket is.
+3. A kiválasztott maximális értéket teszteld különálló, a kalibrációhoz nem használt alátámasztott és alá nem támasztott kérdéseken. Vizsgáld meg a visszakeresett szövegrészeket, és hasonlítsd össze a döntéseket a címkékkel. Ha az eredmények nem megfelelőek, módosítsd a kalibrációs adatkészletet, majd értékeld újra a rendszert új, félretett kérdéseken.
+4. Az alábbi chatbot kiegészítéseként párosítsd a visszaadott távolságokat a hozzájuk tartozó indexekkel, és csak azokat a szövegrészeket vedd figyelembe, amelyek távolsága **kisebb vagy egyenlő, mint** a beállított maximális érték. Ha egyik szövegrész sem felel meg ennek, az modellhívás előtti válaszként jelezze például a következőt: „A megadott dokumentumokban nincs elegendő bizonyíték a kérdés megválaszolásához.” Ellenkező esetben csak a megfelelő szövegrészeket használd kontextusként.
+
+A távolság heurisztika, nem bizonyíték arra, hogy egy szövegrész megválaszolja a kérdést. Ha a korpusz vagy a beágyazások megváltoznak, kalibráld újra a maximális értéket; ne használj fel újra egy másik távolság- vagy hasonlósági metrikához tartozó küszöbértéket.
+
+## Állítsuk össze a teljes megoldást
+
+Az utolsó lépés az LLM hozzáadása, hogy az adatainkra alapozott válaszokat kaphassunk. A megvalósítás menete:
 
 ```python
 user_input = "what is a perceptron?"
@@ -217,47 +228,47 @@ def chatbot(user_input):
 chatbot(user_input)
 ```
 
-## Az alkalmazásunk értékelése
+## Alkalmazásunk értékelése
 
 ### Értékelési mutatók
 
-- A válaszok minősége: természetesnek, gördülékenynek és emberinek hangzanak-e
+- A megadott válaszok minősége: természetes, gördülékeny és emberi hangzásúak-e
 
-- Az adatok megalapozottsága: annak értékelése, hogy a választ a megadott dokumentumok alapján adta-e a rendszer
+- Az adatokkal való megalapozottság: annak értékelése, hogy a megadott dokumentumokból származik-e a válasz
 
 - Relevancia: annak értékelése, hogy a válasz megfelel-e a feltett kérdésnek, és kapcsolódik-e hozzá
 
 - Gördülékenység – nyelvtanilag értelmes-e a válasz
 
-## Felhasználási esetek a RAG és a vektoradatbázisok alkalmazására
+## A RAG felhasználási esetei (Visszakereséssel bővített generálás) és vektoradatbázisok használata
 
-Számos területen javíthatja az alkalmazásodat a RAG, például:
+A RAG számos különböző felhasználási esetben javíthatja az alkalmazásodat, például:
 
-- Kérdések és válaszok: vállalati adatok használata egy olyan chatben, amelyben az alkalmazottak kérdéseket tehetnek fel.
+- Kérdések és válaszok: a vállalati adatok felhasználása egy olyan csevegőfelület megalapozására, amelyen az alkalmazottak kérdéseket tehetnek fel.
 
-- Ajánlórendszerek: olyan rendszer létrehozása, amely a leghasonlóbb értékeket párosítja, például filmek, éttermek és sok más esetében.
+- Ajánlórendszerek: olyan rendszer létrehozása, amely megtalálja a leginkább hasonló elemeket, például filmeket, éttermeket és sok mást.
 
-- Chatbotszolgáltatások: tárolhatod a csevegési előzményeket, és a felhasználói adatok alapján személyre szabhatod a beszélgetést.
+- Chatbotszolgáltatások: a beszélgetési előzmények tárolása és a felhasználói adatok alapján személyre szabott beszélgetés.
 
-- Képkeresés vektorbeágyazások alapján, amely hasznos képfelismerésnél és anomáliadetektálásnál.
+- Vektorbágyazásokon alapuló képkeresés, amely képfelismerésnél és anomáliadetektálásnál hasznos.
 
 ## Összefoglalás
 
-Ebben a leckében áttekintettük a RAG alapjait, az adatok alkalmazáshoz való hozzáadásától a lekérdezés feldolgozásán át a válasz generálásáig. Az olyan keretrendszerek, mint a Semantic Kernel és a LangChain, segíthetnek a visszakeresési folyamatok összeállításában. Ha az alkalmazásodnak olyan ügynökre van szüksége, amely eldönti, mikor keressen információt vagy hívjon meg más eszközöket, folytasd a [17. leckével: AI-ügynökök létrehozása](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), amely a Microsoft Agent Frameworköt és a Microsoft Foundryt használja.
+Ebben a leckében áttekintettük a RAG alapjait: az adatok alkalmazáshoz adásától kezdve a lekérdezés feldolgozásán át a válasz létrehozásáig. Az olyan keretrendszerek, mint a Semantic Kernel és a LangChain, segíthetnek a visszakeresési folyamatok rendszerezésében. Ha az alkalmazásodnak olyan ügynökre van szüksége, amely eldönti, mikor keressen vissza információkat vagy hívjon meg más eszközöket, folytasd a következő leckével: [17. lecke: MI-ügynökök létrehozása](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), amely a Microsoft Agent Frameworköt és a Microsoft Foundryt használja.
 
 ## Feladat
 
-A visszakereséssel bővített generálás (RAG) további megismeréséhez készítsd el a következőket:
+A visszakereséssel bővített generálás témájában való további tanuláshoz (RAG) készíthetsz egy alkalmazást az alábbiak szerint:
 
-- Készíts kezelőfelületet az alkalmazáshoz az általad választott keretrendszer használatával
+- Készítsd el az alkalmazás kezelőfelületét az általad választott keretrendszerrel.
 
-- Használj egy keretrendszert, a LangChaint vagy a Semantic Kernelt, és készítsd el újra az alkalmazásodat.
+- Használd a LangChain vagy a Semantic Kernel keretrendszert, és készítsd el újra az alkalmazásodat.
 
 Gratulálunk a lecke elvégzéséhez 👏.
 
 ## A tanulás itt nem ér véget, folytasd az utat
 
-A lecke elvégzése után nézd meg a [Generatív mesterséges intelligencia tanulási gyűjteményt](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), és mélyítsd tovább a generatív mesterséges intelligenciával kapcsolatos ismereteidet!
+A lecke elvégzése után nézd meg a [Generatív MI tanulási gyűjteményt](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a generatív MI-vel kapcsolatos ismereteid további bővítéséhez!!
 
 ---
 

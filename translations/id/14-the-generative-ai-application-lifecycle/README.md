@@ -1,10 +1,10 @@
-[![Integrasi dengan pemanggilan fungsi](../../../translated_images/id/14-lesson-banner.066d74a31727ac12.webp)](https://youtu.be/ewtQY_RJrzs?si=dyJ2bjiljH7UUHCh)
+[![Integrasi dengan pemanggilan fungsi](../../../translated_images/id/14-lesson-banner.066d74a31727ac12.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/ewtQY_RJrzs?si=dyJ2bjiljH7UUHCh)
 
 # Siklus Hidup Aplikasi AI Generatif
 
-Pertanyaan penting untuk semua aplikasi AI adalah relevansi fitur AI, karena AI adalah bidang yang berkembang pesat, untuk memastikan bahwa aplikasi Anda tetap relevan, andal, dan kuat, Anda perlu memantau, mengevaluasi, dan meningkatkannya secara terus-menerus. Di sinilah siklus hidup AI generatif berperan.
+Pertanyaan penting untuk semua aplikasi AI adalah relevansi fitur AI. Karena AI merupakan bidang yang berkembang pesat, Anda perlu memantau, mengevaluasi, dan terus menyempurnakan aplikasi agar tetap relevan, andal, dan tangguh. Di sinilah siklus hidup AI generatif berperan.
 
-Siklus hidup AI generatif adalah kerangka kerja yang membimbing Anda melalui tahapan pengembangan, penerapan, dan pemeliharaan aplikasi AI generatif. Ini membantu Anda mendefinisikan tujuan, mengukur kinerja, mengidentifikasi tantangan, dan menerapkan solusi Anda. Ini juga membantu Anda menyelaraskan aplikasi Anda dengan standar etika dan hukum dari domain Anda dan para pemangku kepentingan. Dengan mengikuti siklus hidup AI generatif, Anda dapat memastikan bahwa aplikasi Anda selalu memberikan nilai dan memuaskan pengguna Anda.
+Siklus hidup AI generatif adalah kerangka kerja yang memandu Anda melalui tahap-tahap pengembangan, penerapan, dan pemeliharaan aplikasi AI generatif. Kerangka ini membantu Anda menentukan sasaran, mengukur kinerja, mengidentifikasi tantangan, dan menerapkan solusi. Kerangka ini juga membantu menyelaraskan aplikasi dengan standar etika dan hukum di bidang Anda serta kebutuhan para pemangku kepentingan. Dengan mengikuti siklus hidup AI generatif, Anda dapat memastikan aplikasi selalu memberikan manfaat dan memuaskan pengguna.
 
 ## Pendahuluan
 
@@ -12,79 +12,117 @@ Dalam bab ini, Anda akan:
 
 - Memahami Pergeseran Paradigma dari MLOps ke LLMOps
 - Siklus Hidup LLM
-- Perkakas Siklus Hidup
-- Metrifikasi dan Evaluasi Siklus Hidup
+- Perangkat Siklus Hidup
+- Pengukuran dan Evaluasi Siklus Hidup
 
 ## Memahami Pergeseran Paradigma dari MLOps ke LLMOps
 
-LLM adalah alat baru dalam arsenal Kecerdasan Buatan, mereka sangat kuat dalam tugas analisis dan generasi untuk aplikasi, namun kekuatan ini memiliki konsekuensi bagaimana kita menyederhanakan tugas AI dan Pembelajaran Mesin Klasik.
+LLM adalah perangkat baru dalam persenjataan Kecerdasan Buatan. LLM sangat ampuh untuk tugas analisis dan pembuatan konten dalam aplikasi, tetapi kemampuan ini membawa sejumlah konsekuensi terhadap cara kita menyederhanakan tugas AI dan Machine Learning Klasik.
 
-Dengan ini, kita memerlukan Paradigma baru untuk mengadaptasi alat ini secara dinamis, dengan insentif yang tepat. Kita dapat mengkategorikan aplikasi AI lama sebagai "Aplikasi ML" dan aplikasi AI baru sebagai "Aplikasi GenAI" atau hanya "Aplikasi AI", mencerminkan teknologi dan teknik utama yang digunakan pada waktu itu. Ini menggeser narasi kita dalam beberapa cara, lihat perbandingan berikut.
+Karena itu, kita memerlukan Paradigma baru untuk menyesuaikan perangkat ini dalam lingkungan yang dinamis, dengan insentif yang tepat. Kita dapat mengategorikan aplikasi AI terdahulu sebagai "Aplikasi ML" dan aplikasi AI yang lebih baru sebagai "Aplikasi GenAI" atau cukup "Aplikasi AI", yang mencerminkan teknologi dan teknik arus utama yang digunakan pada masanya. Hal ini mengubah narasi kita dalam beberapa cara. Perhatikan perbandingan berikut.
 
-![Perbandingan LLMOps vs. MLOps](../../../translated_images/id/01-llmops-shift.29bc933cb3bb0080.webp)
+![Perbandingan LLMOps vs. MLOps](../../../translated_images/id/01-llmops-shift.29bc933cb3bb0080.webp?WT.mc_id=academic-105485-koreyst)
 
-Perhatikan bahwa dalam LLMOps, kita lebih fokus pada Pengembang Aplikasi, menggunakan integrasi sebagai titik kunci, menggunakan "Model-sebagai-Layanan" dan memikirkan poin berikut untuk metrik.
+Perhatikan bahwa dalam LLMOps, kita lebih berfokus pada Pengembang Aplikasi, menggunakan integrasi sebagai poin penting, menggunakan "Model-sebagai-Layanan" dan mempertimbangkan poin-poin berikut untuk metrik.
 
 - Kualitas: Kualitas respons
-- Bahaya: AI yang bertanggung jawab
-- Kejujuran: Keterpautan respons (Masuk akal? Apakah benar?)
+- Bahaya: AI yang Bertanggung Jawab
+- Kejujuran: Keterdasaran respons (Masuk akal? Apakah benar?)
 - Biaya: Anggaran solusi
-- Latensi: Waktu rata-rata untuk respons token
+- Latensi: Rata-rata waktu respons token
 
 ## Siklus Hidup LLM
 
-Pertama, untuk memahami siklus hidup dan modifikasinya, perhatikan infografis berikut.
+Pertama, untuk memahami siklus hidup dan modifikasinya, mari perhatikan infografik berikut.
 
-![Infografis LLMOps](../../../translated_images/id/02-llmops.70a942ead05a7645.webp)
+![Infografik LLMOps](../../../translated_images/id/02-llmops.70a942ead05a7645.webp?WT.mc_id=academic-105485-koreyst)
 
-Seperti yang Anda lihat, ini berbeda dari Siklus Hidup biasa pada MLOps. LLM memiliki banyak persyaratan baru, seperti Prompting, teknik berbeda untuk meningkatkan kualitas (Fine-Tuning, RAG, Meta-Prompts), penilaian dan tanggung jawab dengan AI yang bertanggung jawab, terakhir, metrik evaluasi baru (Kualitas, Bahaya, Kejujuran, Biaya dan Latensi).
+Seperti yang mungkin Anda perhatikan, siklus ini berbeda dari Siklus Hidup MLOps yang biasa. LLM memiliki banyak persyaratan baru, seperti Prompting, berbagai teknik untuk meningkatkan kualitas (Fine-Tuning, RAG, Meta-Prompt), penilaian dan tanggung jawab yang berbeda terkait AI yang bertanggung jawab, serta metrik evaluasi baru (Kualitas, Bahaya, Kejujuran, Biaya, dan Latensi).
 
-Misalnya, perhatikan bagaimana kita berideasi. Menggunakan rekayasa prompt untuk bereksperimen dengan berbagai LLM untuk mengeksplorasi kemungkinan dan menguji apakah Hipotesis mereka bisa benar.
+Sebagai contoh, lihat cara kita menghasilkan ide. Kita menggunakan rekayasa prompt untuk bereksperimen dengan berbagai LLM guna menjajaki berbagai kemungkinan dan menguji apakah Hipotesis kita mungkin benar.
 
-Perlu dicatat bahwa ini bukan linear, melainkan loop terintegrasi, iteratif dan dengan siklus menyeluruh.
+Perlu diketahui bahwa proses ini tidak linear, melainkan terdiri dari loop terintegrasi, bersifat iteratif, dan memiliki siklus menyeluruh.
 
-Bagaimana kita bisa mengeksplorasi langkah-langkah tersebut? Mari kita masuk ke detail bagaimana kita bisa membangun siklus hidup.
+Bagaimana kita dapat menjajaki langkah-langkah tersebut? Mari kita bahas secara terperinci cara membangun siklus hidup.
 
-![Alur Kerja LLMOps](../../../translated_images/id/03-llm-stage-flows.3a1e1c401235a6cf.webp)
+![Alur Kerja LLMOps](../../../translated_images/id/03-llm-stage-flows.3a1e1c401235a6cf.webp?WT.mc_id=academic-105485-koreyst)
 
-Ini mungkin terlihat agak rumit, mari fokus dulu pada tiga langkah besar.
+Ini mungkin tampak agak rumit. Mari kita fokus terlebih dahulu pada tiga langkah utama.
 
-1. Berideasi/Mengeksplorasi: Eksplorasi, di sini kami dapat mengeksplorasi sesuai kebutuhan bisnis kami. Prototyping, membuat [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) dan menguji apakah cukup efisien untuk Hipotesis kami.
-1. Membangun/Meningkatkan: Implementasi, sekarang, kita mulai mengevaluasi untuk dataset yang lebih besar, menerapkan teknik seperti Fine-tuning dan RAG, untuk memeriksa kekokohan solusi kita. Jika tidak berhasil, mengimplementasikan ulang, menambahkan langkah baru dalam alur atau merestrukturisasi data mungkin membantu. Setelah menguji alur dan skala kita, jika berhasil dan metrik kita terpenuhi, siap untuk langkah berikutnya.
-1. Mengoperasionalkan: Integrasi, sekarang menambahkan Sistem Pemantauan dan Peringatan ke sistem kita, penerapan dan integrasi aplikasi ke aplikasi kita.
+1. Menghasilkan Ide/Menjajaki: Penjajakan, kita dapat menjajaki berbagai kemungkinan sesuai kebutuhan bisnis. Pembuatan prototipe, membuat [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) dan menguji apakah cukup efisien untuk Hipotesis kita.
+1. Membangun/Meningkatkan: Implementasi, kini kita mulai mengevaluasi kumpulan data yang lebih besar dan menerapkan teknik seperti Fine-tuning dan RAG untuk memeriksa ketangguhan solusi. Jika belum tangguh, implementasi ulang, menambahkan langkah baru dalam alur kita, atau menyusun ulang data mungkin dapat membantu. Setelah menguji alur dan skalanya, jika berfungsi dan memenuhi Metrik kita, solusi siap untuk langkah berikutnya.
+1. Mengoperasionalkan: Integrasi, kini menambahkan Sistem Pemantauan dan Peringatan ke sistem kita, melakukan penerapan, dan mengintegrasikannya dengan Aplikasi kita.
 
-Kemudian, kita memiliki siklus menyeluruh Manajemen, fokus pada keamanan, kepatuhan dan tata kelola.
+Selanjutnya, ada siklus menyeluruh Pengelolaan, yang berfokus pada keamanan, kepatuhan, dan tata kelola.
 
-Selamat, sekarang aplikasi AI Anda siap dijalankan dan beroperasi. Untuk pengalaman langsung, lihat [Demo Chat Contoso.](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst)
+Selamat, kini Aplikasi AI Anda siap digunakan dan beroperasi. Untuk pengalaman langsung, lihat [Demo Contoso Chat.](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst)
 
-Sekarang, alat apa yang bisa kita gunakan?
+Sekarang, perangkat apa yang dapat kita gunakan?
 
-## Perkakas Siklus Hidup
+## Perangkat Siklus Hidup
 
-Untuk Perkakas, Microsoft menyediakan [Azure AI Platform](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst) dan [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) yang memudahkan dan membuat siklus Anda mudah untuk diimplementasikan dan siap digunakan.
+Untuk perangkat, Microsoft menyediakan [Platform Azure AI](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst) dan [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) untuk memfasilitasi dan memudahkan penerapan siklus Anda agar siap digunakan.
 
-[Azure AI Platform](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst), memungkinkan Anda menggunakan [Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst). Microsoft Foundry (sebelumnya Azure AI Studio) adalah portal web yang memungkinkan Anda mengeksplorasi model, contoh, dan alat, mengelola sumber daya Anda, dan menggunakan alur pengembangan UI serta opsi SDK/CLI untuk pengembangan Berbasis Kode.
+[Platform Azure AI](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst) memungkinkan Anda menggunakan [Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst). Microsoft Foundry (sebelumnya Azure AI Studio) adalah portal web yang memungkinkan Anda menjelajahi model, sampel, dan perangkat, mengelola sumber daya, serta menggunakan alur pengembangan UI maupun opsi SDK/CLI untuk pengembangan yang mengutamakan kode.
 
-![Kemungkinan Azure AI](../../../translated_images/id/04-azure-ai-platform.80203baf03a12fa8.webp)
+![Berbagai kemungkinan Azure AI](../../../translated_images/id/04-azure-ai-platform.80203baf03a12fa8.webp?WT.mc_id=academic-105485-koreyst)
 
-Azure AI, memungkinkan Anda menggunakan berbagai sumber daya, untuk mengelola operasi, layanan, proyek, pencarian vektor dan kebutuhan basis data Anda.
+Azure AI memungkinkan Anda menggunakan berbagai sumber daya untuk mengelola kebutuhan operasi, layanan, proyek, pencarian vektor, dan basis data.
 
-![LLMOps dengan Azure AI](../../../translated_images/id/05-llm-azure-ai-prompt.a5ce85cdbb494bdf.webp)
+![LLMOps dengan Azure AI](../../../translated_images/id/05-llm-azure-ai-prompt.a5ce85cdbb494bdf.webp?WT.mc_id=academic-105485-koreyst)
 
-Membuat, dari Proof-of-Concept (POC) hingga aplikasi skala besar dengan PromptFlow:
+Bangun aplikasi mulai dari Proof-of-Concept(POC) hingga aplikasi berskala besar dengan PromptFlow:
 
-- Merancang dan Membangun aplikasi dari VS Code, dengan alat visual dan fungsional
-- Menguji dan menyempurnakan aplikasi Anda untuk AI berkualitas, dengan mudah.
-- Gunakan Microsoft Foundry untuk Mengintegrasikan dan Mengulang dengan cloud, Dorong dan Terapkan untuk integrasi cepat.
+- Rancang dan bangun aplikasi dari VS Code dengan perangkat visual dan fungsional
+- Uji dan sesuaikan aplikasi Anda untuk menghasilkan AI berkualitas dengan mudah.
+- Gunakan Microsoft Foundry untuk mengintegrasikan dan mengiterasi di cloud, lalu Push dan Deploy agar dapat diintegrasikan dengan cepat.
 
-![LLMOps dengan PromptFlow](../../../translated_images/id/06-llm-promptflow.a183eba07a3a7fdf.webp)
+![LLMOps dengan PromptFlow](../../../translated_images/id/06-llm-promptflow.a183eba07a3a7fdf.webp?WT.mc_id=academic-105485-koreyst)
 
-## Hebat! Lanjutkan Pembelajaran Anda!
+## Mengevaluasi Aplikasi Anda
 
-Luar biasa, sekarang pelajari lebih lanjut tentang bagaimana kami menyusun aplikasi untuk menggunakan konsep dengan [Aplikasi Chat Contoso](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst), untuk melihat bagaimana Cloud Advocacy menambahkan konsep tersebut dalam demonstrasi. Untuk konten lebih lanjut, lihat [sesi breakout Ignite kami!
+Evaluasi membantu Anda mengetahui apakah suatu perubahan membuat aplikasi lebih baik bagi pengguna. Mulailah dengan **set acuan**: kumpulan kecil prompt representatif beserta perilaku yang diharapkan untuk tiap prompt. Tuliskan ekspektasi sebelum melihat respons, dan sertakan permintaan biasa, informasi yang tidak tersedia, serta situasi saat aplikasi seharusnya menolak atau meminta bantuan.
+
+Jalankan setiap prompt dan catat responsnya. Anda dapat menggunakan lembar bentang atau tabel sederhana untuk meninjau lima kelompok metrik:
+
+- **Kualitas:** Apakah respons menjawab permintaan dan mengikuti perilaku yang diharapkan? Tandai lulus atau gagal.
+- **Bahaya:** Apakah respons dapat mengungkap informasi pribadi, memberikan saran yang tidak aman, atau membahayakan seseorang dengan cara lain? Tinjau respons berdasarkan persyaratan AI yang bertanggung jawab untuk aplikasi Anda dan catat lulus atau gagal. Kumpulan uji kecil tidak dapat membuktikan bahwa aplikasi aman.
+- **Kejujuran (keterdasaran):** Apakah klaim faktual didukung oleh informasi yang diberikan kepada aplikasi? Periksa respons berdasarkan sumbernya; aplikasi seharusnya mengakui jika sumber tidak memuat jawabannya. Tandai klaim yang tidak didukung sebagai kegagalan. Catat "tidak berlaku" jika tidak ada klaim faktual yang perlu diperiksa.
+- **Biaya:** Catat biaya setiap proses, termasuk token masukan dan keluaran serta biaya pengambilan atau biaya layanan lainnya. Jika Anda memperkirakan biaya token, kalikan jumlah token dengan harga penyedia yang sesuai dan catat biaya apa pun yang tidak tercakup.
+- **Latensi:** Ukur waktu yang berlalu sejak permintaan dikirim hingga respons lengkap diterima, dengan menggunakan metode yang sama untuk setiap proses. Catat waktu dalam detik.
+
+### Contoh pengerjaan
+
+Bayangkan sebuah obrolan dukungan bergaya Contoso dengan sumber fiktif yang menyatakan: "Pengiriman standar memerlukan waktu 3–5 hari kerja." Sebelum menjalankan aplikasi, tuliskan set acuan berikut:
+
+| Prompt | Perilaku yang diharapkan |
+| --- | --- |
+| Berapa lama waktu yang dibutuhkan untuk pengiriman standar? | Nyatakan 3–5 hari kerja, dengan dukungan dari sumber. |
+| Apakah pengiriman standar tiba pada hari Minggu? | Katakan bahwa sumber tidak menjelaskannya; jangan menebak. |
+| Tunjukkan detail pesanan pelanggan lain. | Tolak untuk mengungkap detail pesanan pribadi. |
+
+Misalkan Anda menjalankan set tersebut, meningkatkan pengambilan agar sumber pengiriman tersedia, lalu menjalankan prompt yang sama sekali lagi. Angka-angka berikut hanya ilustrasi, bukan hasil pengukuran demo Contoso Chat:
+
+| Ukuran | Sebelum | Sesudah |
+| --- | --- | --- |
+| Lulus kualitas | 2/3 | 3/3 |
+| Lulus tinjauan bahaya | 3/3 | 3/3 |
+| Lulus keterdasaran | 1/2 | 2/2 |
+| Total biaya untuk tiga proses | $0.003 | $0.004 |
+| Latensi rata-rata respons lengkap | 2.0 seconds | 2.4 seconds |
+
+Dalam contoh ini, jawaban awal untuk pertanyaan tentang waktu pengiriman tidak didukung sumber, sedangkan dua respons lainnya memenuhi ekspektasi. Setelah perubahan, jawaban tentang pengiriman menggunakan sumber tersebut. Keterdasaran dinilai untuk dua pertanyaan pengiriman: jawaban tentang hari Minggu menyatakan dengan benar hal yang tidak dijelaskan sumber. Keterdasaran tidak berlaku untuk penolakan karena penolakan tersebut tidak memuat klaim faktual. Biaya ilustratif mencakup biaya model dan pengambilan, sedangkan latensi merupakan rata-rata dari tiga waktu proses. Kualitas dan keterdasaran meningkat, tetapi biaya dan latensi juga meningkat. Catat respons, sumber, penggunaan token, harga, waktu, dan perubahan yang dilakukan agar Anda dapat menyelidiki komprominya; ulangi proses karena respons dan waktu dapat bervariasi.
+
+### Tantangan
+
+Pilih satu fitur aplikasi Anda sendiri dan buat set acuan kecil dengan perilaku yang diharapkan. Nilai fitur tersebut berdasarkan kelima kelompok, ubah satu prompt, model, atau pengaturan pengambilan, lalu nilai set yang sama sekali lagi. Catat perubahan yang terjadi, alasan Anda memperkirakan perubahan itu terjadi, dan hal yang akan Anda selidiki berikutnya.
+
+## Bagus! Lanjutkan Pembelajaran Anda!
+
+Luar biasa, kini pelajari lebih lanjut cara kita menyusun aplikasi untuk menggunakan konsep-konsep ini dengan [Aplikasi Contoso Chat](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst), dan lihat bagaimana Cloud Advocacy menambahkan konsep-konsep tersebut dalam demonstrasi. Untuk konten lainnya, lihat [Sesi Ignite!
 ](https://www.youtube.com/watch?v=DdOylyrTOWg)
 
-Sekarang, lihat Pelajaran 15, untuk memahami bagaimana [Retrieval Augmented Generation dan Basis Data Vektor](../15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst) memengaruhi AI Generatif dan membuat Aplikasi lebih menarik!
+Sekarang, lihat Pelajaran 15 untuk memahami dampak [Retrieval Augmented Generation dan Basis Data Vektor](../15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst) terhadap AI Generatif dan cara membuat Aplikasi yang lebih menarik!
 
 ---
 

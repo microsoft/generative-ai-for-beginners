@@ -20,9 +20,9 @@ I denne leksjonen skal vi dekke følgende:
 
 Etter å ha fullført denne leksjonen vil du kunne:
 
-- Forklar betydningen av RAG i datainnhenting og -behandling.
+- Forklar betydningen av RAG for datahenting og -behandling.
 
-- Sett opp en RAG-applikasjon og forankre en LLM i dataene dine
+- Sett opp en RAG-applikasjon og forankre en LLM med dataene dine
 
 - Integrer RAG og vektordatabaser effektivt i LLM-applikasjoner.
 
@@ -58,7 +58,7 @@ Anta at du vil lansere en chatbot som lager quizzer fra notatene dine, da trenge
 
 ![Diagram som viser RAG-arkitektur](../../../translated_images/no/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-RAG kombinerer en retriever med en generator: Spørringen konverteres til en vektor, sammenlignes med dokumentindeksen for å finne relevante tekstbiter, og disse bitene gis som kontekst til en LLM, som genererer svaret. Retrieveren og generatoren kan bruke ulike modeller; RAG krever ikke en encoder-decoder-transformer.
+RAG kombinerer en søkekomponent med en generator: Spørringen konverteres til en vektor, matches mot dokumentindeksen for å finne relevante tekstbiter, og disse tekstbitene brukes som kontekst for en LLM, som genererer svaret. Søkekomponenten og generatoren kan bruke ulike modeller; RAG krever ikke en encoder-decoder-transformer.
 
 To tilnærminger ved implementering av RAG i henhold til det foreslåtte papiret: [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) er:
 
@@ -76,13 +76,13 @@ To tilnærminger ved implementering av RAG i henhold til det foreslåtte papiret
 
 ## Lage en kunnskapsbase
 
-Applikasjonen vår er basert på personopplysningene våre, det vil si leksjonen om nevrale nettverk fra læreplanen AI for Beginners.
+Applikasjonen vår er basert på våre personlige data, dvs. leksjonen om nevrale nettverk fra AI for Beginners-pensumet.
 
 ### Vektordatabaser
 
 En vektordatabase, i motsetning til tradisjonelle databaser, er en spesialisert database designet for å lagre, håndtere og søke i innebygde vektorer. Den lagrer numeriske representasjoner av dokumenter. Å bryte ned data til numeriske embeddings gjør det enklere for vårt AI-system å forstå og behandle dataene.
 
-Fordi LLM-er har en grense for hvor mange inputtokener de kan håndtere, deler vi dokumenter opp i deler før vi lager embedding-er av dem. Når en bruker stiller et spørsmål, identifiserer embedding-ene som ligner mest på søket, de relevante tekstdelene, som returneres sammen med prompten. Oppdeling reduserer også antallet tokener som sendes til LLM-en, og kan derfor redusere kostnadene.
+Fordi LLM-er har en grense for antall inndatatokener, deler vi dokumenter opp i deler før vi lager embeddingene deres. Når en bruker stiller et spørsmål, identifiserer embeddingene som ligner mest på forespørselen, de relevante tekstdelene, som returneres sammen med prompten. Oppdeling i deler reduserer også antallet tokener som sendes til LLM-en, og kan dermed redusere kostnadene.
 
 Noen populære vektordatabaser inkluderer Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant og DeepLake. Du kan opprette en Azure Cosmos DB-modell ved å bruke Azure CLI med følgende kommando:
 
@@ -141,9 +141,9 @@ En utfordring med innhenting oppstår når det ikke finnes lignende svar på sp�
 
 ### Vektorlignendehet
 
-Henteren søker gjennom kunnskapsdatabasen etter embedding-er som ligger nær hverandre – de nærmeste naboene – siden de representerer tekster som ligner på hverandre. I dette scenarioet blir en brukers spørring først konvertert til en embedding og deretter matchet med lignende embedding-er. Det vanligste målet som brukes til å sammenligne vektorsimilaritet, er cosinuslikhet, som er basert på vinkelen mellom to vektorer.
+Henteren søker gjennom kunnskapsdatabasen etter vektorreprensentasjoner som ligger nær hverandre – de nærmeste naboene – siden de representerer tekster som ligner på hverandre. I dette scenarioet blir et brukerinnsendt søk først konvertert til en vektorreprensentasjon og deretter matchet med lignende vektorreprensentasjoner. Det vanligste målet som brukes til å sammenligne vektorlikhet, er kosinuslikhet, som er basert på vinkelen mellom to vektorer.
 
-Andre metrikker vi kan bruke til å måle likhet, omfatter euklidsk avstand, som er den rette linjen mellom endepunktene til vektorene, og skalarprodukt, som måler summen av produktene av tilsvarende elementer i to vektorer.
+Andre metrikker vi kan bruke til å måle likhet, omfatter euklidsk avstand, som er den rette linjen mellom vektorenes endepunkter, og skalarprodukt, som måler summen av produktene av tilsvarende elementer i to vektorer.
 
 ### Søkeindeks
 
@@ -175,6 +175,17 @@ for distance, index in zip(distances[0][:3], indices[0][:3]):
     print(flattened_df['path'].iloc[index])
     print(distance)
 ```
+
+### Valgfri øvelse: avvis spørsmål uten støttende tekstpassasjer
+
+Indeksen ovenfor bruker standard euklidsk avstand: **kortere avstander er bedre**. `kneighbors` returnerer fortsatt de nærmeste passasjene selv når ingen av dem besvarer spørsmålet. Prøv å angi en maksimal avstand før du bruker disse passasjene:
+
+1. Lag et merket kalibreringssett med flere spørsmål som kan besvares ut fra dataene i leksjonen, for eksempel «Hvilken type klassifisering utfører en perceptron?» og «Hvilke rammeverk for nevrale nettverk omtales?», og flere spørsmål som bevisst ikke kan besvares ut fra dataene, for eksempel «Hva er hovedstaden i Japan?» og «Hvordan baker jeg surdeigsbrød?» Sjekk kildetekstene for å bekrefte merkingene.
+2. Bygg inn hvert spørsmål med `create_embeddings`, spør `nbrs.kneighbors([query_vector])`, og registrer den nærmeste avstanden (`distances[0][0]`) sammen med merkingen. Sammenlign avstandene og velg en maksimumsverdi blant disse merkede eksemplene. Det kan være overlapp, så ta hensyn til både spørsmål som kan besvares, men blir avvist, og spørsmål som ikke kan besvares, men blir godtatt.
+3. Test den valgte maksimumsverdien på separate spørsmål som kan og ikke kan besvares, og som ikke ble brukt til kalibrering. Undersøk de hentede tekstutdragene og sammenlign avgjørelsene med merkingene. Hvis resultatene er dårlige, gå gjennom kalibreringssettet på nytt og evaluer igjen med nye spørsmål som er holdt tilbake.
+4. Som en utvidelse av chatboten nedenfor kan du pare hver returnerte avstand med indeksen dens og bare inkludere tekstbiter med en avstand som er **mindre enn eller lik** maksimumsverdien din. Hvis ingen tekstbiter oppfyller kravet, returner en melding som «Det finnes ikke tilstrekkelig dokumentasjon i de oppgitte dokumentene til å besvare dette spørsmålet.» før du kaller modellen. Ellers bruker du bare tekstbitene som oppfyller kravet, som kontekst.
+
+Avstand er en heuristikk, ikke et bevis på at et tekstutdrag besvarer et spørsmål. Kalibrer maksimumsverdien på nytt hvis korpuset eller embeddingene endres; ikke bruk en terskel fra en annen avstands- eller likhetsmetrik om igjen.
 
 ## Sette det hele sammen
 
@@ -243,7 +254,7 @@ Det finnes mange ulike bruksområder der RAG kan forbedre appen din, for eksempe
 
 ## Oppsummering
 
-Denne leksjonen dekket det grunnleggende om RAG, fra å legge til data i programmet til å behandle en forespørsel og generere et svar. Rammeverk som Semantic Kernel og LangChain kan hjelpe med å organisere hentepipelines. Hvis programmet ditt trenger en agent som velger når den skal hente informasjon eller kalle på andre verktøy, kan du fortsette med [Leksjon 17: Bygging av AI-agenter](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), som bruker Microsoft Agent Framework og Microsoft Foundry.
+Denne leksjonen dekket det grunnleggende om RAG, fra å legge til data i applikasjonen din til å behandle en spørring og generere et svar. Rammeverk som Semantic Kernel og LangChain kan hjelpe med å organisere henteprosesser. Hvis applikasjonen din trenger en agent som kan velge når den skal hente informasjon eller kalle andre verktøy, kan du fortsette med [Leksjon 17: Bygging av AI-agenter](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), som bruker Microsoft Agent Framework og Microsoft Foundry.
 
 ## Oppgave
 

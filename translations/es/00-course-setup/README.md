@@ -20,18 +20,20 @@ En tu fork: **Código -> Codespaces -> Nuevo en main**
 
 ![Diálogo mostrando botones para crear un codespace](../../../translated_images/es/who-will-pay.4c0609b1c7780f44.webp)
 
-#### 2.1 Agregar un secreto
+#### 2.1 Añadir un secreto para los ejemplos de OpenAI
 
 1. ⚙️ Icono de engranaje -> Paleta de comandos-> Codespaces : Administrar secreto de usuario -> Agregar un nuevo secreto.
 2. Nombre OPENAI_API_KEY, pega tu clave, Guarda.
 
+Para la [Lección 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), omite este paso de la clave de API. Sus ejemplos de Python y .NET usan el inicio de sesión de Microsoft Entra ID con un proyecto de Foundry. Sigue la configuración de dependencias y entorno de la propia lección, incluido Python 3.11+ o el SDK de .NET 8 o posterior.
+
 ### 3. ¿Qué sigue?
 
-| Quiero...           | Ir a...                                                                 |
+| Quiero…            | Ir a…                                                                   |
 |---------------------|-------------------------------------------------------------------------|
-| Comenzar la Lección 1 | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| Trabajar sin conexión | [`setup-local.md`](02-setup-local.md)                                   |
-| Configurar un Proveedor LLM | [`providers.md`](03-providers.md)                                        |
+| Iniciar la lección 1 | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Trabajar sin conexión | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| Configurar un proveedor de LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
 | Conocer a otros estudiantes | [Únete a nuestro Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## Solución de problemas
@@ -57,33 +59,33 @@ En tu fork: **Código -> Codespaces -> Nuevo en main**
    echo . > .env
    ```
 
-3. **Editar el archivo `.env`**: Abre el archivo `.env` en un editor de texto (por ejemplo, VS Code, Notepad++, o cualquier otro editor). Agrega las siguientes líneas al archivo, reemplazando los marcadores de posición con tu endpoint y clave reales de Microsoft Foundry Models (consulta [`providers.md`](03-providers.md) para saber cómo obtenerlos):
+3. **Edita el archivo `.env`**: Abre el archivo `.env` en un editor de texto (p. ej., VS Code, Notepad++ u otro editor). Añade las siguientes líneas al archivo, reemplazando los marcadores de posición por el endpoint y la clave reales de Microsoft Foundry Models (consulta [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) para saber cómo obtenerlos):
 
-   > **Nota:** GitHub Models (y su variable `GITHUB_TOKEN`) se retirará a finales de julio de 2026. Usa [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) en su lugar.
+   > **Nota:** Usa [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) para los modelos alojados. [La lección 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) usa Microsoft Entra ID en lugar de claves de API del modelo; sigue la configuración específica de esa lección.
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Guardar el archivo**: Guarda los cambios y cierra el editor de texto.
+4. **Guarda el archivo**: Guarda los cambios y cierra el editor de texto.
 
-5. **Instalar `python-dotenv`**: Si aún no lo has hecho, necesitarás instalar el paquete `python-dotenv` para cargar variables de entorno desde el archivo `.env` en tu aplicación Python. Puedes instalarlo usando `pip`:
+5. **Instala `python-dotenv`**: Si aún no lo has hecho, tendrás que instalar el paquete `python-dotenv` para cargar las variables de entorno del archivo `.env` en tu aplicación de Python. Puedes instalarlo usando `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Cargar variables de entorno en tu script de Python**: En tu script de Python, usa el paquete `python-dotenv` para cargar las variables de entorno desde el archivo `.env`:
+6. **Carga las variables de entorno en tu script de Python**: En tu script de Python, usa el paquete `python-dotenv` para cargar las variables de entorno del archivo `.env`:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Cargar variables de entorno desde el archivo .env
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Acceder a las variables de Microsoft Foundry Models
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
@@ -94,7 +96,7 @@ En tu fork: **Código -> Codespaces -> Nuevo en main**
 
 ## Cómo ejecutar localmente en tu computadora
 
-Para ejecutar el código localmente en tu computadora, necesitarás tener alguna versión de [Python instalado](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Para ejecutar ejemplos de Python localmente, [instala Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) y consulta los requisitos de tu lección. La lección 17 requiere Python 3.11+ y sus propias dependencias; su alternativa de .NET requiere el SDK de .NET 8 o posterior.
 
 Para usar el repositorio, necesitas clonarlo:
 
@@ -140,7 +142,7 @@ Si encuentras errores usando conda, puedes instalar manualmente las bibliotecas 
 conda install -c microsoft azure-ai-ml
 ```
 
-El archivo de entorno especifica las dependencias que necesitamos. `<environment-name>` se refiere al nombre que te gustaría usar para tu entorno Conda, y `<python-version>` es la versión de Python que quieres usar, por ejemplo, `3` es la última versión mayor de Python.
+El archivo de entorno especifica las dependencias que necesitamos. `<environment-name>` se refiere al nombre que te gustaría usar para tu entorno de Conda, y `<python-version>` es la versión de Python que te gustaría usar. Para la lección 17, elige `3.11` o una versión posterior e instala los requisitos específicos de esa lección en lugar de depender únicamente de este entorno general.
 
 Con eso hecho, puedes crear tu entorno Conda ejecutando los siguientes comandos en tu línea de comandos/terminal
 
@@ -225,7 +227,7 @@ Importante: al traducir texto en este repositorio, asegúrate de no usar traducc
 
 Cuando envíes una solicitud de extracción, un bot CLA determinará automáticamente si necesitas proporcionar un CLA y decorará la PR apropiadamente (por ejemplo, etiqueta, comentario). Simplemente sigue las instrucciones proporcionadas por el bot. Solo necesitarás hacer esto una vez en todos los repositorios que usen nuestro CLA.
 
-Este proyecto ha adoptado el [Código de Conducta de Código Abierto de Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Para más información, lee las Preguntas Frecuentes del Código de Conducta o contacta a [Email opencode](opencode@microsoft.com) con cualquier pregunta o comentario adicional.
+Este proyecto ha adoptado el [Código de conducta para el código abierto de Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Para obtener más información, lee las preguntas frecuentes sobre el Código de conducta o contacta con [Correo electrónico de opencode](mailto:opencode@microsoft.com) si tienes otras preguntas o comentarios.
 
 ## Empecemos
 

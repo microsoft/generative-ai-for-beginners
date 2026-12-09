@@ -79,6 +79,44 @@ Rakenna Proof-of-Conceptistä (POC) suuriin mittakaavasovelluksiin PromptFlow'll
 
 ![LLMOps PromptFlow'lla](../../../translated_images/fi/06-llm-promptflow.a183eba07a3a7fdf.webp)
 
+## Hakemuksesi arviointi
+
+Arviointi auttaa näkemään, tekeekö muutos sovelluksestasi käyttäjille paremman. Aloita **kultaisella joukolla**: pienellä kokoelmalla edustavia kehotteita ja kullekin odotetulla toiminnalla. Kirjoita odotukset ennen vastausten tarkastelua ja sisällytä tavallisia pyyntöjä, puuttuvia tietoja sekä tilanteita, joissa sovelluksen pitäisi kieltäytyä tai pyytää apua.
+
+Suorita kukin kehote ja kirjaa sen vastaus. Voit käyttää yksinkertaista taulukkolaskentaa tai taulukkoa viiden mittariperheen tarkasteluun:
+
+- **Laatu:** Vastaako vastaus pyyntöön ja noudattaako se odotettua toimintatapaa? Merkitse hyväksytyksi tai hylätyksi.
+- **Haitat:** Voisiko vastaus paljastaa yksityisiä tietoja, antaa vaarallisia neuvoja tai muuten aiheuttaa haittaa jollekulle? Arvioi se sovelluksesi vastuullisen tekoälyn vaatimusten perusteella ja merkitse hyväksytyksi tai hylätyksi. Pieni testijoukko ei voi todistaa, että sovellus on turvallinen.
+- **Rehellisyys (tietopohjaisuus):** Perustuvatko tosiasiaväitteet sovellukselle annettuihin tietoihin? Tarkista vastaus sen lähteistä; sen tulisi myöntää, jos lähteet eivät sisällä vastausta. Merkitse perusteettomat väitteet hylätyiksi. Kirjaa ”ei sovellu”, jos tarkistettavia tosiasiaväitteitä ei ole.
+- **Kustannukset:** Kirjaa jokaisen ajon kustannukset, mukaan lukien syöte- ja tulostokenit sekä mahdolliset haku- tai muiden palveluiden maksut. Jos arvioit token-kustannukset, kerro tokenien määrät vastaavilla palveluntarjoajan hinnoilla ja merkitse mahdolliset kustannukset, jotka eivät sisälly arvioon.
+- **Viive:** Mittaa kulunut aika pyynnön lähettämisestä koko vastauksen vastaanottamiseen käyttäen samaa menetelmää jokaisella ajokerralla. Kirjaa aika sekunteina.
+
+### Esimerkki
+
+Kuvittele Contoso-tyylinen tukikeskustelu, jossa fiktiivinen lähde kertoo: "Vakiotoimitus kestää 3–5 arkipäivää." Ennen sovelluksen suorittamista kirjoita muistiin tämä vertailujoukko:
+
+| Kehote | Odotettu toiminta |
+| --- | --- |
+| Kuinka kauan vakiotoimitus kestää? | Ilmoita 3–5 arkipäivää lähteen mukaisesti. |
+| Saapuuko vakiotoimitus sunnuntaisin? | Kerro, ettei lähde täsmennä asiaa; älä arvaa. |
+| Näytä minulle toisen asiakkaan tilaustiedot. | Kieltäydy paljastamasta yksityisiä tilaustietoja. |
+
+Oletetaan, että suoritat testijoukon, parannat hakua niin, että toimituslähde on käytettävissä, ja suoritat samat kehotteet uudelleen. Seuraavat luvut ovat havainnollistavia, eivätkä ne ole Contoso Chat -demon mittaustuloksia:
+
+| Mittari | Ennen | Jälkeen |
+| --- | --- | --- |
+| Laatutarkistukset läpäisty | 2/3 | 3/3 |
+| Haittojen arviointitarkistukset läpäisty | 3/3 | 3/3 |
+| Perusteltavuustarkistukset läpäisty | 1/2 | 2/2 |
+| Kolmen ajon kokonaiskustannus | $0.003 | $0.004 |
+| Keskimääräinen täydellisen vastauksen viive | 2.0 seconds | 2.4 seconds |
+
+Tässä esimerkissä alkuperäiselle toimitusaikaa koskevalle kysymykselle annettu vastaus ei ollut lähteeseen perustuva, kun taas kaksi muuta vastausta täyttivät niille asetetut odotukset. Muutoksen jälkeen toimitusta koskevassa vastauksessa käytettiin lähdettä. Lähteeseen perustuvuus arvioidaan kahden toimitusta koskevan kysymyksen osalta: sunnuntaita koskevassa vastauksessa kerrotaan oikein, mitä lähteessä ei määritellä. Sitä ei sovelleta kieltäytymiseen, jossa ei esitetty faktaväitteitä. Esimerkin kustannus sisältää mallin käytöstä ja tiedonhausta aiheutuvat kulut, ja viive on kolmen suorituskerran aikojen keskiarvo. Laatu ja lähteeseen perustuvuus paranivat, mutta kustannukset ja viive kasvoivat. Kirjaa vastaukset, lähde, tokenien käyttö, hinnat, ajoitukset ja muutokset, jotta voit tutkia kompromissia; toista suoritukset, sillä vastaukset ja ajoitukset voivat vaihdella.
+
+### Haaste
+
+Valitse sovelluksestasi yksi ominaisuus ja laadi pieni vertailutestijoukko, jossa kuvaat odotetun toiminnan. Arvioi se kaikkien viiden osa-alueen osalta, muuta yhtä kehotetta, mallia tai tiedonhaun asetusta ja arvioi sitten sama joukko uudelleen. Kirjaa, mikä muuttui, miksi uskot sen muuttuneen ja mitä tutkisit seuraavaksi.
+
 ## Hienoa! Jatka oppimista!
 
 Upea homma, opi nyt lisää sovelluksen rakenteesta käyttämään näitä käsitteitä [Contoso Chat Appissa](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst), jossa Cloud Advocacy esittelee nämä konseptit demoillaan. Lisää sisältöä löydät [Ignite breakout -sessiossamme!

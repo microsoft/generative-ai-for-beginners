@@ -1,90 +1,90 @@
-# Paieškos Pagrindu Grįsta Generacija (RAG) ir Vektorinės Duomenų Bazės
+# Paieška papildytas generavimas (RAG) ir vektorinės duomenų bazės
 
-[![Paieškos Pagrindu Grįsta Generacija (RAG) ir Vektorinės Duomenų Bazės](../../../translated_images/lt/15-lesson-banner.ac49e59506175d4f.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
+[![Paieška papildytas generavimas (RAG) ir vektorinės duomenų bazės](../../../translated_images/lt/15-lesson-banner.ac49e59506175d4f.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
 
-Paieškos programų pamokoje trumpai apžvelgėme, kaip integruoti savo duomenis į Didelius Kalbos Modelius (LLM). Šioje pamokoje gilinsimės į jūsų duomenų pagrindimą jūsų LLM taikomojoje programoje, proceso mechaniką ir duomenų saugojimo metodus, įskaitant tiek įterpimus, tiek tekstą.
+Paieškos programų pamokoje trumpai sužinojome, kaip integruoti savo duomenis į didžiuosius kalbos modelius (LLM). Šioje pamokoje išsamiau nagrinėsime, kaip susieti duomenis su LLM programa, šio proceso mechaniką ir duomenų saugojimo metodus, įskaitant įterpinius ir tekstą.
 
 > **Vaizdo įrašas netrukus**
 
 ## Įvadas
 
-Šioje pamokoje apžvelgsime šiuos dalykus:
+Šioje pamokoje aptarsime:
 
-- Įvadas į RAG, kas tai yra ir kodėl tai naudojama dirbtiniame intelekte (DI).
+- RAG įvadą, kas tai yra ir kodėl jis naudojamas dirbtinio intelekto (DI) srityje.
 
-- Supratimas, kas yra vektorinės duomenų bazės ir kaip sukurti jas mūsų taikomajai programai.
+- Suprasime, kas yra vektorinės duomenų bazės, ir sukursime ją savo programai.
 
-- Praktinis pavyzdys, kaip integruoti RAG į taikomąją programą.
+- Praktinį pavyzdį, kaip integruoti RAG į programą.
 
-## Mokymosi Tikslai
+## Mokymosi tikslai
 
 Baigę šią pamoką galėsite:
 
-- Paaiškinti RAG svarbą duomenų paieškoje ir apdorojime.
+- Paaiškinti RAG svarbą nuskaitant ir apdorojant duomenis.
 
-- Sukonfigūruoti RAG taikomąją programą ir pagrįsti LLM savo duomenimis.
+- Sukurti RAG programą ir susieti LLM su savo duomenimis
 
-- Efektyviai integruoti RAG ir vektorines duomenų bazes LLM taikomosiose programose.
+- Veiksmingai integruoti RAG ir vektorines duomenų bazes LLM programose.
 
-## Mūsų Scenarijus: mūsų LLM praturtinimas savo duomenimis
+## Mūsų scenarijus: LLM papildymas savais duomenimis
 
-Šiai pamokai norime pridėti savo užrašus į švietimo startuolį, kad pokalbių robotas galėtų gauti daugiau informacijos apie įvairias temas. Naudodami mūsų užrašus, mokiniai galės geriau mokytis ir suprasti skirtingas temas, todėl lengviau ruošis egzaminams. Norėdami sukurti mūsų scenarijų, naudosime:
+Šioje pamokoje norime įtraukti savo užrašus į švietimo startuolio programą, kad pokalbių robotas galėtų pateikti daugiau informacijos apie įvairius dalykus. Naudodamiesi užrašais, mokiniai galės geriau mokytis ir suprasti įvairias temas, todėl jiems bus lengviau kartotis prieš egzaminus. Scenarijui įgyvendinti naudosime:
 
-- `Azure OpenAI:` LLM, kurį naudosime kurdami savo pokalbių robotą
+- `Azure OpenAI:` – LLM, kurį naudosime pokalbių robotui kurti
 
-- `AI for beginners' lesson on Neural Networks`: tai bus duomenys, kuriais pagrįsime savo LLM
+- `AI for beginners' lesson on Neural Networks`: tai bus duomenys, su kuriais susiesime LLM
 
-- `Azure AI Search` ir `Azure Cosmos DB:` vektorinę duomenų bazę mūsų duomenims saugoti ir paieškos indeksui kurti
+- `Azure AI Search` ir `Azure Cosmos DB:` vektorinę duomenų bazę duomenims saugoti ir paieškos indeksui kurti
 
-Vartotojai galės kurti praktikos viktorinas ir peržiūros atmintines iš savo užrašų ir apibendrinti tuos užrašus į glaustus apžvalginius tekstus. Pradžiai pažvelkime, kas yra RAG ir kaip jis veikia:
+Naudotojai galės iš savo užrašų kurti praktinius testus ir kartojimo korteles bei apibendrinti užrašus į glaustas apžvalgas. Pradėkime nuo to, kas yra RAG ir kaip jis veikia:
 
-## Paieškos Pagrindu Grįsta Generacija (RAG)
+## Paieška papildytas generavimas (RAG)
 
-Pokalbių robotas, veikiantis su LLM, apdoroja naudotojo užklausas generuoti atsakymus. Jis skirtas būti interaktyvus ir bendrauti su vartotojais plačiu temų spektru. Tačiau jo atsakymai ribojami pateikto konteksto ir pagrindinių mokymosi duomenų. Pavyzdžiui, GPT-4 žinių riba yra 2021 metų rugsėjis, reiškiantis, kad jis nesuvokia įvykių, įvykusių po šios datos. Be to, duomenys, naudoti LLM mokymuisi, neapima konfidencialios informacijos, tokios kaip asmeniniai užrašai ar įmonės produktų vadovai.
+LLM pagrindu veikiantis pokalbių robotas apdoroja naudotojų raginimus ir generuoja atsakymus. Jis sukurtas interaktyviam bendravimui su naudotojais įvairiomis temomis. Tačiau jo atsakymai ribojami pateiktu kontekstu ir pradiniais mokymo duomenimis. Pavyzdžiui, GPT-4 žinių riba yra 2021 m. rugsėjis, o tai reiškia, kad jis nežino apie po šio laikotarpio įvykius. Be to, LLM mokymui naudojami duomenys neapima konfidencialios informacijos, pavyzdžiui, asmeninių užrašų ar įmonės gaminio vadovo.
 
-### Kaip veikia RAG (Paieškos Pagrindu Grįsta Generacija)
+### Kaip veikia RAG (paieška papildytas generavimas)
 
-![braižinys, rodantis, kaip veikia RAG](../../../translated_images/lt/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
+![piešinys, rodantis, kaip veikia RAG](../../../translated_images/lt/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
 
-Tarkime, norite sukurti pokalbių robotą, kuris kuria viktorinas iš jūsų užrašų — tam reikės prisijungimo prie žinių bazės. Čia RAG ateina į pagalbą. RAG veikia taip:
+Tarkime, norite įdiegti pokalbių robotą, kuris kuria testus iš jūsų užrašų. Tam reikės prisijungti prie žinių bazės. Čia į pagalbą ateina RAG. RAG veikia taip:
 
-- **Žinių bazė:** prieš paiešką šie dokumentai turi būti įkelti ir išankstiniai apdoroti, dažniausiai dideli dokumentai suskaidomi į mažesnes dalis, paverčiami tekstiniais įterpimais ir saugomi duomenų bazėje.
+- **Žinių bazė:** prieš nuskaitant dokumentus, juos reikia įkelti ir išankstiniu būdu apdoroti – paprastai dideli dokumentai suskaidomi į mažesnes dalis, paverčiami tekstiniais įterpiniais ir išsaugomi duomenų bazėje.
 
-- **Vartotojo užklausa:** vartotojas užduoda klausimą
+- **Naudotojo užklausa:** naudotojas užduoda klausimą
 
-- **Paieška:** kai vartotojas užduoda klausimą, įterpimo modelis suranda susijusią informaciją iš mūsų žinių bazės, kuri suteiks daugiau konteksto, įtraukiamo į užklausą.
+- **Informacijos paieška:** kai naudotojas užduoda klausimą, įterpinių modelis iš mūsų žinių bazės nuskaito susijusią informaciją, kuri suteiks papildomo konteksto ir bus įtraukta į raginimą.
 
-- **Pagrįsta generacija:** LLM pagerina savo atsakymą, remdamasis surinktais duomenimis. Tai leidžia sugeneruotam atsakymui remtis ne tik iš anksto apmokytais duomenimis, bet ir svarbia informacija iš pridėto konteksto. Paieškos duomenys naudojami LLM atsakymų praturtinimui. Tada LLM pateikia atsakymą vartotojo klausimui.
+- **Papildytas generavimas:** LLM patobulina atsakymą, remdamasis nuskaitytais duomenimis. Taip sugeneruotas atsakymas grindžiamas ne tik iš anksto parengtais mokymo duomenimis, bet ir susijusia informacija iš pridėto konteksto. Nuskaityti duomenys naudojami LLM atsakymams papildyti. Tada LLM pateikia atsakymą į naudotojo klausimą.
 
-![Diagrama, rodanti RAG architektūrą](../../../translated_images/lt/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
+![diagrama, rodanti RAG architektūrą](../../../translated_images/lt/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-RAG sujungia paieškos sistemą su generatoriumi: užklausa paverčiama vektoriumi, kuris lyginamas su dokumentų indeksu, kad būtų surastos susijusios teksto dalys, ir tos dalys pateikiamos kaip kontekstas LLM, kuris sugeneruoja atsakymą. Paieškos sistema ir generatorius gali naudoti skirtingus modelius; RAG nereikalauja kodavimo-dekodavimo transformatoriaus.
+RAG sujungia informacijos paieškos komponentą su generavimo komponentu: užklausa paverčiama vektoriumi, palyginama su dokumentų indeksu, siekiant rasti susijusius teksto fragmentus, o šie fragmentai pateikiami kaip kontekstas LLM, kuris sugeneruoja atsakymą. Informacijos paieškos komponentas ir generavimo komponentas gali naudoti skirtingus modelius; RAG nereikalauja kodavimo ir dekodavimo transformerių.
 
-Du požiūriai į RAG įgyvendinimą pagal siūlomą straipsnį: [Retrieval-Augmented Generation for Knowledge intensive NLP (natūralios kalbos apdorojimo programinė įranga) užduotys](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) yra:
+Siūlomame straipsnyje [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) aprašomi du RAG įgyvendinimo būdai:
 
-- **_RAG-Sequence_** naudojant gautus dokumentus geriausio įmanomo atsakymo vartotojo užklausai prognozavimui
+- **_RAG-Sequence_** naudoja nuskaitytus dokumentus, kad numatytų geriausią atsakymą į naudotojo užklausą
 
-- **RAG-Token** naudojant dokumentus kitam simboliui generuoti, tada juos gaunant atsakyti į vartotojo užklausą
+- **RAG-Token** naudoja dokumentus kitam žetonui sugeneruoti, tada juos nuskaito ir atsako į naudotojo užklausą
 
-### Kodėl naudoti RAG? 
+### Kodėl verta naudoti RAG?
 
-- **Informacijos gausa:** užtikrina tekstinius atsakymus yra naujausius ir aktualius. Todėl jis pagerina našumą specifinėse srityse, pasiekiant vidinę žinių bazę.
+- **Informacijos išsamumas:** užtikrina, kad tekstiniai atsakymai būtų atnaujinti ir aktualūs. Todėl, pasitelkus vidinę žinių bazę, pagerinami konkrečios srities užduočių rezultatai.
 
-- Mažina išgalvojimą, naudodamas **patikrintus duomenis** žinių bazėje, kad suteiktų kontekstą vartotojo užklausoms.
+- Sumažina išgalvotų atsakymų tikimybę, naudodamas žinių bazėje esančius **patikrinamus duomenis** naudotojų užklausų kontekstui pateikti.
 
-- Tai yra **ekonomiškai efektyvus**, nes jie yra pigesni, palyginti su didelio kalbos modelio (LLM) papildomu mokymu
+- Tai **ekonomiškai efektyvu**, nes kainuoja mažiau nei LLM tikslusis derinimas
 
 ## Žinių bazės kūrimas
 
-Mūsų programa pagrįsta asmeniniais duomenimis, pvz., neuroninių tinklų pamoka iš AI pradedantiesiems programos.
+Mūsų programa pagrįsta asmeniniais duomenimis, t. y. AI for Beginners mokymo programos neuroninių tinklų pamoka.
 
 ### Vektorinės duomenų bazės
 
-Vektorinė duomenų bazė, skirtingai nuo tradicinių duomenų bazių, yra specializuota duomenų bazė, skirta saugoti, valdyti ir ieškoti įterptų vektorių. Ji saugo dokumentų skaitmenines reprezentacijas. Duomenų skaidymas į skaitmeninius įterpimus leidžia mūsų AI sistemai lengviau suprasti ir apdoroti duomenis.
+Vektorinė duomenų bazė, skirtingai nuo tradicinių duomenų bazių, yra specializuota duomenų bazė, skirta įterptiniams vektoriams saugoti, tvarkyti ir ieškoti. Joje saugomos dokumentų skaitinės išraiškos. Paversti duomenis skaitiniais įterpiniais lengviau mūsų DI sistemai juos suprasti ir apdoroti.
 
-Kadangi LLM turi ribotą įvesties simbolių skaičių, mes suskaidome dokumentus į dalis prieš juos įterpiant. Kai vartotojas užduoda klausimą, įterpimai, kurie yra panašiausi į užklausą, identifikuoja atitinkamas teksto dalis, kurios grąžinamos kartu su užklausa. Dalinimas taip pat sumažina simbolių kiekį, perduodamų LLM, taigi gali sumažinti ir kaštus.
+Kadangi LLM gali apdoroti tik ribotą įvesties žetonų skaičių, prieš kurdami įterpinius dokumentus suskaidome į dalis. Jei dirbate su dideliais dokumentais ar ilgais tekstais, galite juos suskaidyti pagal numatomas užklausas. Dalinti galima sakinių ar pastraipų lygmeniu. Kadangi skaidant fragmentų reikšmė išvedama atsižvelgiant į aplinkinius žodžius, prie fragmento galima pridėti papildomo konteksto, pavyzdžiui, dokumento pavadinimą arba prieš fragmentą ar po jo esantį tekstą. Duomenis galite suskaidyti taip:
 
-Populiarios vektorinių duomenų bazės yra Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant ir DeepLake. Galite sukurti Azure Cosmos DB modelį naudodami Azure CLI su šia komanda:
+Tarp populiarių vektorinių duomenų bazių yra Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant ir DeepLake. Azure Cosmos DB modelį galite sukurti naudodami Azure CLI ir šią komandą:
 
 ```bash
 az login
@@ -93,9 +93,9 @@ az cosmosdb create -n <cosmos-db-name> -r <resource-group-name>
 az cosmosdb list-keys -n <cosmos-db-name> -g <resource-group-name>
 ```
 
-### Iš teksto į įterpimus
+### Nuo teksto iki įterpinių
 
-Prieš saugodami duomenis turėsime paversti juos vektoriniais įterpimais prieš juos saugant duomenų bazėje. Jei dirbate su dideliais dokumentais ar ilgais tekstais, galite juos suskaidyti pagal tikimąsi užklausas. Skaidymas gali būti sakinio lygiu arba pastraipos lygiu. Kadangi dalijimosi prasmingumas priklauso nuo žodžių aplink, galite pridėti ir kitą kontekstą prie dalies, pavyzdžiui, pridėdami dokumento pavadinimą arba įtraukę tekstą prieš arba po dalies. Duomenis galite suskaidyti taip:
+Prieš išsaugodami duomenis, turėsime juos paversti vektoriniais įterpiniais. Jei dirbate su dideliais dokumentais ar ilgais tekstais, galite juos suskaidyti į dalis pagal numatomas užklausas. Dalinti galima sakinių ar pastraipų lygmeniu. Kadangi skaidant fragmentų reikšmė išvedama atsižvelgiant į aplinkinius žodžius, prie fragmento galima pridėti papildomo konteksto, pavyzdžiui, dokumento pavadinimą arba prieš fragmentą ar po jo esantį tekstą. Duomenis galite suskaidyti taip:
 
 ```python
 def split_text(text, max_length, min_length):
@@ -116,38 +116,38 @@ def split_text(text, max_length, min_length):
     return chunks
 ```
 
-Sukirčius, galime tada įterpti tekstą naudodami skirtingus įterpimo modelius. Kai kurie modeliai, kuriuos galite naudoti, yra: word2vec, OpenAI ada-002, Azure Kompiuterinė Vizija ir daugelis kitų. Modelio pasirinkimas priklausys nuo kalbų, kurias naudojate, užkoduoto turinio tipo (tekstai/vaizdai/garsai), įvesties dydžio ir įterpimo ilgumo.
+Suskaidę tekstą, galime jį paversti įterpiniais naudodami skirtingus įterpinių modelius. Galima naudoti tokius modelius kaip word2vec, OpenAI ada-002, Azure Computer Vision ir daugelį kitų. Modelį reikėtų rinktis atsižvelgiant į naudojamas kalbas, koduojamo turinio tipą (tekstą / vaizdus / garsą), įvesties dydį, kurį jis gali užkoduoti, ir išvesties įterpinio ilgį.
 
-Pavyzdys, kaip atrodo įterptas tekstas naudojant OpenAI `text-embedding-ada-002` modelį:
-![žodžio cat įterpimas](../../../translated_images/lt/cat.74cbd7946bc9ca38.webp?WT.mc_id=academic-105485-koreyst)
+Pavyzdžiui, štai kaip atrodo tekstas, paverstas įterpiniu naudojant OpenAI `text-embedding-ada-002` modelį:
+![žodžio „katė“ įterpinys](../../../translated_images/lt/cat.74cbd7946bc9ca38.webp?WT.mc_id=academic-105485-koreyst)
 
-## Gavimas ir vektorinė paieška
+## Informacijos paieška ir vektorinė paieška
 
-Kai vartotojas užduoda klausimą, gavėjas paverčia jį į vektorių naudodamas užklausos koduoklį, tuomet ieško mūsų dokumentų paieškos indekse atitinkamų vektorių, susijusių su įvestimi. Baigęs, jis paverčia tiek įvesties vektorių, tiek dokumentų vektorius į tekstą ir perduoda per LLM.
+Kai naudotojas užduoda klausimą, informacijos paieškos komponentas, naudodamas užklausų kodavimo priemonę, paverčia jį vektoriumi, tada dokumentų paieškos indekse ieško su įvestimi susijusių vektorių. Baigęs šį veiksmą, jis įvesties vektorių ir dokumentų vektorius paverčia tekstu ir perduoda jį LLM.
 
-### Gavimas
+### Informacijos paieška
 
-Gavimas vyksta, kai sistema bando greitai rasti dokumentus iš indekso, atitinkančius paieškos kriterijus. Gavėjo tikslas – gauti dokumentus, kurie bus naudojami kontekstui suteikti ir pagrįsti LLM jūsų duomenimis.
+Informacijos paieška vykdoma tada, kai sistema bando greitai rasti indekse esančius dokumentus, atitinkančius paieškos kriterijus. Paieškos komponento tikslas – rasti dokumentus, kurie suteiks kontekstą ir susies LLM su jūsų duomenimis.
 
-Galima keliais būdais atlikti paiešką mūsų duomenų bazėje, tokiomis kaip:
+Duomenų bazėje galima atlikti paiešką keliais būdais, pavyzdžiui:
 
-- **Raktinių žodžių paieška** – naudojama tekstinėms paieškoms
+- **Paieška pagal raktažodžius** – naudojama teksto paieškai
 
-- **Vektorų paieška** – paverčia dokumentus iš teksto į vektorių reprezentacijas naudojant įterpimo modelius, leidžiančius atlikti **semantinę paiešką** žodžių reikšmės pagrindu. Gavimas bus vykdomas užklausiant dokumentus, kurių vektorinės reprezentacijos yra arčiausiai vartotojo klausimo.
+- **Vektorinė paieška** – naudojant įterpinių modelius dokumentai iš teksto paverčiami vektorinėmis išraiškomis, todėl galima atlikti **semantinę paiešką**, pagrįstą žodžių reikšme. Informacijos ieškoma užklausiant dokumentų, kurių vektorinės išraiškos yra artimiausios naudotojo klausimui.
 
-- **Hibridinė** – abiejų, raktinių žodžių ir vektorinės paieškos, derinys.
+- **Mišri paieška** – paieškos pagal raktažodžius ir vektorinės paieškos derinys.
 
-Iššūkis gaunant yra tada, kai duomenų bazėje nėra panašaus atsakymo užklausai; sistema tuomet pateikia geriausią turimą informaciją, tačiau galite naudoti taktikas, tokias kaip nustatyti maksimalų reikšmingumo atstumą arba naudoti hibridinę paiešką, derinančią raktinių žodžių ir vektorinę paiešką. Šioje pamokoje naudosime hibridinę paiešką, apimančią tiek vektorinę, tiek raktinių žodžių paiešką. Mūsų duomenis saugosime duomenų lentelėje su stulpeliais, kuriuose yra dalys ir įterpimai.
+Informacijos paieškos iššūkis kyla tada, kai duomenų bazėje nėra į užklausą panašaus atsakymo. Tokiu atveju sistema pateikia geriausią rastą informaciją, tačiau galima taikyti tokias priemones kaip maksimaliojo aktualumo atstumo nustatymas arba mišri paieška, jungianti paiešką pagal raktažodžius ir vektorinę paiešką. Šioje pamokoje naudosime mišrią paiešką – vektorinės paieškos ir paieškos pagal raktažodžius derinį. Duomenis saugosime duomenų kadre, kurio stulpeliuose bus fragmentai ir jų įterpiniai.
 
-### Vektorinė panašumas
+### Vektorių panašumas
 
-Gavėjas ieškos žinių bazėje įterpimų, kurie yra arti vienas kito – artimiausių kaimynų – kadangi jie atspindi panašius tekstus. Šiuo atveju, kai vartotojas pateikia užklausą, ji pirmiausia įterpiama, o tada sutapatinama su panašiais įterpimais. Dažniausiai naudojamas vektorinės panašumo matas yra kosinuso panašumas, kuris grindžiamas kampu tarp dviejų vektorių.
+Paieškos komponentas žinių bazėje ieškos artimų įterpinių – artimiausių kaimynų, nes jie atitinka panašius tekstus. Šiame scenarijuje, kai naudotojas pateikia užklausą, ji pirmiausia paverčiama įterpiniu, o tada palyginama su panašiais įterpiniais. Dažniausiai vektorių panašumui palyginti naudojamas kosinusinis panašumas, grindžiamas kampu tarp dviejų vektorių.
 
-Kiti panašumo matavimai yra Euklido atstumas, tiesi linija tarp vektorių galų, ir skalini produktas, kuris matuoja atitinkamų elementų dauginio sumą dviejuose vektoriuose.
+Panašumui matuoti galima naudoti ir kitus rodiklius, įskaitant Euklido atstumą – tiesiosios atkarpos ilgį tarp vektorių galinių taškų, ir skaliarinę sandaugą, kuri matuoja dviejų vektorių atitinkamų elementų sandaugų sumą.
 
 ### Paieškos indeksas
 
-Atliekant gavimą, turėsime sukurti paieškos indeksą savo žinių bazei prieš atlikdami paiešką. Indeksas saugos mūsų įterpimus ir gali greitai rasti panašiausias dalis net didelėje duomenų bazėje. Galime sukurti indeksą vietoje naudodami:
+Prieš pradėdami ieškoti, turėsime sukurti žinių bazės paieškos indeksą. Indekse bus saugomi įterpiniai, ir net didelėje duomenų bazėje bus galima greitai rasti panašiausius fragmentus. Indeksą galime sukurti vietoje naudodami:
 
 ```python
 from sklearn.neighbors import NearestNeighbors
@@ -161,9 +161,9 @@ nbrs = NearestNeighbors(n_neighbors=5, algorithm='ball_tree').fit(embeddings)
 distances, indices = nbrs.kneighbors(embeddings)
 ```
 
-### Perskirstymas
+### Perreitingavimas
 
-Pateikus užklausą duomenų bazėje, gali reikėti rūšiuoti rezultatus nuo labiausiai aktualių. Perskirstymo LLM naudoja mašininį mokymąsi, kad pagerintų paieškos rezultatų aktualumą, surūšiuodamas juos nuo labiausiai tinkamų. Naudojant Azure AI Search perskirstymas atliekamas automatiškai, naudojant semantinį perskirstytoją. Pavyzdys, kaip veikia perskirstymas naudojant artimiausius kaimynus:
+Pateikus užklausą duomenų bazei, gali reikėti surikiuoti rezultatus pagal aktualumą. Perreitingavimo LLM naudoja mašininį mokymąsi, kad pagerintų paieškos rezultatų aktualumą ir surikiuotų juos nuo aktualiausių. Naudojant Azure AI Search, perreitingavimas atliekamas automatiškai, pasitelkiant semantinį perreitingavimo modelį. Štai pavyzdys, kaip veikia perreitingavimas naudojant artimiausius kaimynus:
 
 ```python
 # Find the most similar documents
@@ -176,9 +176,20 @@ for distance, index in zip(distances[0][:3], indices[0][:3]):
     print(distance)
 ```
 
-## Viso sutelkimas
+### Pasirenkama užduotis: atmesti klausimus, į kuriuos nėra atsakymą pagrindžiančių ištraukų
 
-Paskutinis žingsnis – pridėti mūsų LLM, kad galėtume gauti atsakymus, pagrįstus mūsų duomenimis. Galime jį įgyvendinti taip:
+Aukščiau pateiktame indekse pagal numatytuosius nustatymus naudojamas Euklido atstumas: **mažesnis atstumas yra geresnis**. `kneighbors` vis tiek pateikia artimiausias ištraukas, net jei nė viena neatsako į klausimą. Prieš naudodami šias ištraukas pabandykite nustatyti maksimalų atstumą:
+
+1. Sudarykite pažymėtą kalibravimo rinkinį iš kelių klausimų, į kuriuos atsakoma pamokos duomenyse, pavyzdžiui, „Kokio tipo klasifikaciją atlieka perceptronas?“ ir „Kokios neuroninių tinklų sistemos aptariamos?“, taip pat iš kelių klausimų, į kuriuos atsakymų tyčia nepateikta, pavyzdžiui, „Kokia yra Japonijos sostinė?“ ir „Kaip iškepti raugintos tešlos duoną?“ Patikrinkite šaltinio ištraukas, kad patvirtintumėte žymas.
+2. Paverskite kiekvieną klausimą įterpiniu naudodami `create_embeddings`, užklauskite `nbrs.kneighbors([query_vector])` ir užrašykite artimiausią atstumą (`distances[0][0]`) kartu su žyma. Palyginkite atstumus ir pasirinkite maksimalią reikšmę iš šių pažymėtų pavyzdžių; reikšmės gali persidengti, todėl įvertinkite ir atmestus atsakymus turinčius klausimus, ir priimtus klausimus, į kuriuos atsakymų nėra.
+3. Patikrinkite pasirinktą maksimalią reikšmę su atskirais klausimais, į kuriuos atsakymų yra ir nėra, tačiau kurie nebuvo naudojami kalibravimui. Peržiūrėkite gautas ištraukas ir palyginkite sprendimus su žymomis. Jei rezultatai prasti, peržiūrėkite kalibravimo rinkinį ir iš naujo įvertinkite naujus, anksčiau nenaudotus klausimus.
+4. Kaip pokalbių roboto toliau pateiktą plėtinį susiekite kiekvieną grąžintą atstumą su jo indeksu ir įtraukite tik tuos fragmentus, kurių atstumas yra **mažesnis arba lygus** jūsų maksimaliai reikšmei. Jei nė vienas fragmentas šios sąlygos neatitinka, prieš kreipdamiesi į modelį pateikite tokį pranešimą kaip „Pateiktuose dokumentuose nepakanka įrodymų, kad būtų galima atsakyti į šį klausimą.“ Kitu atveju kaip kontekstą naudokite tik sąlygą atitinkančius fragmentus.
+
+Atstumas yra euristinis rodiklis, o ne įrodymas, kad ištraukoje atsakoma į klausimą. Jei pasikeičia korpusas arba įterpiniai, iš naujo kalibruokite maksimalią reikšmę; nenaudokite slenksčio, nustatyto pagal kitą atstumo ar panašumo rodiklį.
+
+## Viską sujungiame
+
+Paskutinis žingsnis – įtraukti LLM, kad galėtume gauti mūsų duomenimis pagrįstus atsakymus. Tai galime įgyvendinti taip:
 
 ```python
 user_input = "what is a perceptron?"
@@ -217,47 +228,47 @@ def chatbot(user_input):
 chatbot(user_input)
 ```
 
-## Mūsų programos vertinimas
+## Programos vertinimas
 
-### Vertinimo metrikos
+### Vertinimo rodikliai
 
-- Atsakymų kokybė užtikrinant, kad jie skambėtų natūraliai, laisvai ir žmogaus kalbai būdingu stiliumi
+- Pateikiamų atsakymų kokybė – ar jie skamba natūraliai, sklandžiai ir žmogiškai
 
-- Duomenų pagrįstumas: vertinant, ar atsakymas buvo pateiktas iš pateiktų dokumentų
+- Duomenų pagrįstumas: vertinama, ar atsakymas pagrįstas pateiktais dokumentais
 
-- Reikšmingumas: vertinant, ar atsakymas atitinka ir yra susijęs su užduotu klausimu
+- Aktualumas: vertinama, ar atsakymas atitinka užduotą klausimą ir yra su juo susijęs
 
-- Sklandumas – ar atsakymas yra gramatiškai prasmingas
+- Sklandumas – ar atsakymas gramatiškai taisyklingas
 
-## RAG (Retrieval Augmented Generation) ir vektorinių duomenų bazių panaudojimo atvejai
+## RAG (paieška papildyto generavimo) ir vektorinių duomenų bazių naudojimo atvejai
 
-Yra daug įvairių panaudojimo atvejų, kai RAG gali pagerinti jūsų programą, pvz.:
+RAG gali pagerinti jūsų programą daugeliu atvejų, pavyzdžiui:
 
-- Klausimų ir atsakymų sistema: pagrindžiant įmonės duomenis pokalbiams, kuriuos darbuotojai gali naudoti užklausoms.
+- Klausimai ir atsakymai: įmonės duomenų susiejimas su pokalbių sistema, kuria darbuotojai gali naudotis užduodami klausimus.
 
-- Rekomendacijų sistemos: kur galite sukurti sistemą, kuri suranda panašiausias vertes, pvz., filmus, restoranus ir kt.
+- Rekomendavimo sistemos: galima sukurti sistemą, kuri parenka panašiausias vertes, pvz., filmus, restoranus ir daugelį kitų dalykų.
 
-- Pokalbių robotų paslaugos: galite saugoti pokalbių istoriją ir suasmeninti pokalbį pagal vartotojo duomenis.
+- Pokalbių robotų paslaugos: galima saugoti pokalbių istoriją ir pritaikyti pokalbį pagal naudotojo duomenis.
 
-- Vaizdų paieška, pagrįsta vektorinių įterpimų analize, naudinga atliekant vaizdų atpažinimą ir anomalijų aptikimą.
+- Vaizdų paieška pagal vektorinius įterpinius – naudinga atpažįstant vaizdus ir aptinkant anomalijas.
 
 ## Santrauka
 
-Ši pamoka apėmė RAG pagrindus – nuo duomenų įtraukimo į programą iki užklausos apdorojimo ir atsakymo generavimo. Tokie karkasai kaip Semantic Kernel ir LangChain gali padėti organizuoti gavimo srautus. Jei jūsų programa reikalauja agento, kuris pasirinktų, kada gauti informaciją ar kviesti kitus įrankius, tęskite su [Pamoka 17: AI agentų kūrimas](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), kuri naudoja Microsoft Agent Framework ir Microsoft Foundry.
+Šioje pamokoje aptarėme RAG pagrindus – nuo duomenų įtraukimo į programą iki užklausos apdorojimo ir atsakymo generavimo. Tokios sistemos kaip Semantic Kernel ir LangChain gali padėti organizuoti informacijos paieškos konvejerius. Jei jūsų programai reikia agento, kuris nuspręstų, kada ieškoti informacijos arba iškviesti kitus įrankius, tęskite mokymąsi pamokoje [17 pamoka: DI agentų kūrimas](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), kurioje naudojami Microsoft Agent Framework ir Microsoft Foundry.
 
 ## Užduotis
 
-Tęsdami RAG mokymąsi, galite sukurti:
+Norėdami toliau mokytis apie paieška papildytą generavimą (RAG), galite sukurti:
 
-- Priekinę programos dalį naudodami savo pasirinktą karkasą
+- Sukurkite programos priekinę dalį naudodami pasirinktą sistemą
 
-- Naudoti karkasą, pvz., LangChain arba Semantic Kernel, ir atkurti savo programą.
+- Pasirinkite sistemą – LangChain arba Semantic Kernel – ir atkurkite savo programą.
 
-Sveikiname įveikus pamoką 👏.
+Sveikiname baigus pamoką 👏.
 
-## Mokymasis čia nesibaigia, tęskite kelionę
+## Mokymasis čia nesibaigia – tęskite kelionę
 
-Baigę šią pamoką, pažiūrėkite mūsų [Generatyvios AI mokymosi kolekciją](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), kad toliau keltumėte savo generatyvios AI žinias!
+Baigę šią pamoką, apsilankykite mūsų [generatyvinio DI mokymosi rinkinyje](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ir toliau gilinkite generatyvinio DI žinias!
 
 ---
 

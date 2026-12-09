@@ -1,90 +1,90 @@
-# Taaste Tugevdatud Generatsioon (RAG) ja Vektorandmebaasid
+# Otsinguga täiendatud genereerimine (RAG) ja vektorandmebaasid
 
-[![Taaste Tugevdatud Generatsioon (RAG) ja Vektorandmebaasid](../../../translated_images/et/15-lesson-banner.ac49e59506175d4f.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
+[![Otsinguga täiendatud genereerimine (RAG) ja vektorandmebaasid](../../../translated_images/et/15-lesson-banner.ac49e59506175d4f.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
 
-Otsingu rakenduste õppetükis õppisime lühidalt, kuidas oma andmeid suures keelemudelis (LLM) integreerida. Selles õppetükis süveneme rohkem andmete kinnitamise kontseptsioonidesse LLM-rakenduses, protsessi mehhanismidesse ja andmete salvestamise meetoditesse, kaasa arvatud nii embeddingsid kui ka tekst.
+Otsingurakenduste õppetunnis õppisime põgusalt, kuidas integreerida suuri keelemudeleid (LLM-e) oma andmetega. Selles õppetunnis süveneme põhjalikumalt sellesse, kuidas siduda oma andmed LLM-rakendusega, millised on selle protsessi mehhanismid ning kuidas andmeid, sealhulgas manuseid ja teksti, talletada.
 
-> **Video saabub varsti**
+> **Video peagi saadaval**
 
 ## Sissejuhatus
 
-Selles õppetükis käsitleme järgmist:
+Selles õppetunnis käsitleme järgmist:
 
-- Sissejuhatus RAG-i, mis see on ja miks seda tehisintellektis (AI) kasutatakse.
+- RAG-i tutvustus: mis see on ja miks seda tehisintellektis (AI-s) kasutatakse.
 
-- Arusaamine sellest, mis on vektorandmebaasid ja kuidas meie rakenduseks sellist luua.
+- Vektorandmebaaside mõistmine ja meie rakenduse jaoks sellise andmebaasi loomine.
 
-- Praktiline näide, kuidas RAG-i rakendusse integreerida.
+- Praktiline näide RAG-i rakendusse integreerimise kohta.
 
 ## Õpieesmärgid
 
-Pärast selle õppetüki lõpetamist suudad:
+Pärast selle õppetunni läbimist oskad:
 
-- Selgitada RAG olulist rolli andmete hankimisel ja töötlemisel.
+- Selgitada RAG-i tähtsust andmete otsimisel ja töötlemisel.
 
-- Koostada RAG-rakendus ja kinnitada LLM oma andmetele
+- Seadistada RAG-rakenduse ja siduda LLM-i oma andmetega
 
-- Tõhusalt integreerida RAG ja vektorandmebaasid LLM-rakendustesse.
+- Integreerida RAG-i ja vektorandmebaase tõhusalt LLM-rakendustesse.
 
-## Meie stsenaarium: täiustame oma LLM-e oma andmetega
+## Meie stsenaarium: LLM-ide täiendamine oma andmetega
 
-Selle õppetüki jaoks tahame lisada oma märkmed haridusstartuppi, mis võimaldab vestlusrobotil saada rohkem infot erinevate teemade kohta. Kasutades meie olemasolevaid märkmeid, saavad õppijad paremini õppida ja mõista erinevaid teemasid, lihtsustades eksamiteks kordamist. Stsenaariumi loomiseks kasutame:
+Selles õppetunnis tahame lisada oma märkmed haridusvaldkonna idufirmasse, et vestlusrobot saaks eri teemade kohta rohkem teavet. Meie märkmete abil saavad õppijad paremini õppida ja eri teemasid mõista, mis muudab eksamiteks kordamise lihtsamaks. Stsenaariumi loomiseks kasutame järgmist:
 
-- `Azure OpenAI:` LLM-i, mida kasutame vestlusroboti tegemiseks
+- `Azure OpenAI:` LLM-i, mida kasutame vestlusroboti loomiseks
 
-- `AI for beginners' lesson on Neural Networks`: see on andmestik, millele meie LLM-i kinnitame
+- `AI for beginners' lesson on Neural Networks`: need on andmed, millega seome oma LLM-i
 
-- `Azure AI Search` ja `Azure Cosmos DB:` vektorandmebaasi oma andmete salvestamiseks ja otsinguloo loomiseks
+- `Azure AI Search` ja `Azure Cosmos DB:` vektorandmebaasi, kuhu talletame oma andmed ja loome otsinguindeksi
 
-Kasutajad saavad luua harjutusviktoriine ja kordamiskaarte oma märkmete põhjal ning kokku võtta need märkmed lühikesteks ülevaadeteks. Alustuseks vaatleme, mis on RAG ja kuidas see töötab:
+Kasutajad saavad märkmete põhjal luua harjutusteste ja kordamiseks mälukaarte ning teha märkmetest lühikesi ülevaateid. Alustuseks vaatame, mis on RAG ja kuidas see töötab:
 
-## Taaste Tugevdatud Generatsioon (RAG)
+## Otsinguga täiendatud genereerimine (RAG)
 
-LLM-i jõul töötav vestlusrobot töötleb kasutaja päringuid vastuste genereerimiseks. See on loodud interaktiivseks ja suhtleb kasutajatega paljudel teemadel. Kuid selle vastused on piiratud antud konteksti ja algse treeningandmestikuga. Näiteks GPT-4 teadmiste lõppkuupäev on september 2021, mis tähendab, et tal puudub teadmine sündmustest, mis on toimunud selle perioodi järel. Lisaks sisaldab LLM-ide treenerandmestik konfidentsiaalset infot, nagu isiklikud märkmed või ettevõtte tootejuhend, väldituna.
+LLM-il põhinev vestlusrobot töötleb kasutaja viipasid, et luua vastuseid. See on loodud suhtlema ja vestlema kasutajatega väga erinevatel teemadel. Selle vastused piirduvad aga antud konteksti ja algse treeningandmestikuga. Näiteks GPT-4 teadmiste lõppkuupäev on september 2021, mis tähendab, et mudel ei tea pärast seda aega toimunud sündmustest. Lisaks ei sisalda LLM-ide treenimiseks kasutatud andmed konfidentsiaalset teavet, näiteks isiklikke märkmeid või ettevõtte tootejuhendit.
 
-### Kuidas RAG-id (Taaste Tugevdatud Generatsioon) töötavad
+### Kuidas RAG-süsteemid (otsinguga täiendatud genereerimine) töötavad
 
-![joonis, mis näitab, kuidas RAG-id töötavad](../../../translated_images/et/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
+![joonis, mis näitab RAG-süsteemide tööpõhimõtet](../../../translated_images/et/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
 
-Oletame, et soovid juurutada vestlusroboti, mis loob viktoriine sinu märkmetest; selleks vajad ühendust teadmistebaasiga. Siin tulebki RAG appi. RAG-id toimivad järgmiselt:
+Oletame, et soovid juurutada vestlusroboti, mis koostab sinu märkmete põhjal teste. Selleks on vaja ühendust teadmistebaasiga. Siin tuleb appi RAG. RAG-süsteemid toimivad järgmiselt:
 
-- **Teadmistebaas:** Enne hankimist tuleb dokumendid sisse lugeda ja eeltöödelda, tavaliselt jagades suured dokumendid väiksemateks osadeks, teisendades need teksti-embeddinguteks ja salvestades need andmebaasi.
+- **Teadmistebaas:** enne otsingut tuleb need dokumendid süsteemi sisestada ja eeltöödelda. Tavaliselt jagatakse suured dokumendid väiksemateks osadeks, teisendatakse need tekstimanusteks ja talletatakse andmebaasis.
 
 - **Kasutaja päring:** kasutaja esitab küsimuse
 
-- **Hankimine:** Kui kasutaja esitab küsimuse, toob embeddingu mudel meie teadmistebaasist asjakohase info, mis lisatakse kontekstina päringusse.
+- **Otsing:** kui kasutaja esitab küsimuse, otsib manustusmudel meie teadmistebaasist asjakohast teavet, et anda rohkem konteksti, mis lisatakse viipasse.
 
-- **Tugevdatud genereerimine:** LLM täiendab oma vastust saadud andmete põhjal. See võimaldab vastusel põhineda mitte ainult eeltreenitud andmetel, vaid ka asjakohasel lisatud kontekstil. Hankitud andmed kasutatakse LLM-i vastuste parandamiseks. Seejärel tagastab LLM vastuse kasutaja küsimusele.
+- **Täiendatud genereerimine:** LLM täiendab oma vastust otsitud andmete põhjal. See võimaldab koostada vastuse, mis põhineb lisaks eeltreeningu andmetele ka lisatud konteksti asjakohasel teabel. Otsitud andmeid kasutatakse LLM-i vastuste täiendamiseks. Seejärel vastab LLM kasutaja küsimusele.
 
-![Diagramm, mis näitab RAG arhitektuuri](../../../translated_images/et/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
+![RAG-i arhitektuuri skeem](../../../translated_images/et/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-RAG ühendab hankija ja generaatori: päring teisendatakse vektoriks, otsitakse dokumendiindeksist asjakohaseid tekstitükke ja need tükid antakse kontekstina LLM-ile, mis genereerib vastuse. Hankija ja generaator võivad kasutada erinevaid mudeleid; RAG ei vaja encoder-decoder transformerit.
+RAG ühendab otsija ja generaatori: päring teisendatakse vektoriks, seda võrreldakse dokumendiindeksiga, et leida asjakohased tekstiosad, ja need osad antakse kontekstina LLM-ile, mis koostab vastuse. Otsija ja generaator võivad kasutada eri mudeleid; RAG ei nõua kodeerija-dekooderiga transformerit.
 
-Kaks lähenemisviisi RAG rakendamisel vastavalt ettepanekus olevale artiklile: [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst), on:
+Kavandatud artikli [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) järgi on RAG-i rakendamiseks kaks lähenemisviisi:
 
-- **_RAG-Sequence_** kasutades tagastatud dokumente kasutajapäringule parima võimaliku vastuse ennustamiseks
+- **_RAG-jada_** kasutab otsitud dokumente, et ennustada kasutaja päringule parimat võimalikku vastust
 
-- **RAG-Token** kasutades dokumente järgmise tokeni genereerimiseks ja seejärel nende tagastamiseks kasutaja päringu vastamiseks
+- **RAG-token** kasutab dokumente järgmise tokeni genereerimiseks ja otsib seejärel dokumentidest vastust kasutaja päringule
 
-### Miks kasutada RAG-e? 
+### Miks kasutada RAG-süsteeme? 
 
-- **Informatsiooni rikkus:** tagab, et tekstipõhised vastused on ajakohased ja värsked. Seega parandab see toimivust domeenipõhiste ülesannete puhul, kasutades sisemist teadmistebaasi.
+- **Teaberikkus:** tagab, et tekstivastused on ajakohased. Seega parandab see valdkonnaspetsiifiliste ülesannete sooritust, võimaldades kasutada sisemist teadmistebaasi.
 
-- Vähendab väljamõeldist, kasutades **kontrollitavaid andmeid** teadmistebaasis, et pakkuda kasutajapäringutele konteksti.
+- Vähendab väljamõeldud vastuseid, kasutades kasutaja päringutele konteksti andmiseks teadmistebaasis olevaid **kontrollitavaid andmeid**.
 
-- See on **kulutõhus**, sest need on odavamad võrreldes LLM-i peenhäälestamisega
+- See on **kulutõhus**, sest on LLM-i peenhäälestamisest ökonoomsem
 
 ## Teadmistebaasi loomine
 
-Meie rakendus põhineb meie isiklikel andmetel, st närvivõrgu loengul AI algajate õppekavast.
+Meie rakendus põhineb meie isiklikel andmetel, st tehisintellekti algajatele mõeldud õppekava närvivõrkude õppetunnil.
 
-### Vektoriandmebaasid
+### Vektorandmebaasid
 
-Vektoriandmebaas on erinevalt traditsioonilistest andmebaasidest eriline andmebaas, mis on mõeldud manustatud vektorite salvestamiseks, haldamiseks ja otsimiseks. See salvestab dokumentide numbrilised esindused. Andmete lagundamine numbrilisteks manusteks muudab meie tehisintellektisüsteemi jaoks andmete mõistmise ja töötlemise lihtsamaks.
+Vektorandmebaas on erinevalt tavapärasest andmebaasist eriotstarbeline andmebaas, mis on loodud manustatud vektorite talletamiseks, haldamiseks ja otsimiseks. Selles talletatakse dokumentide arvulisi esitusi. Andmete teisendamine arvulisteks manusteks aitab meie tehisintellektisüsteemil andmeid mõista ja töödelda.
 
-Kuna LLM-idel on piirang sisendtokenite arvu osas, jagame dokumendid enne manustamist tükkideks. Kui kasutaja esitab küsimuse, tuvastavad päringuga kõige sarnasemad manused asjakohased tekstilõigud, mis tagastatakse koos promptiga. Tükkideks jagamine vähendab ka LLM-i antavate tokenite arvu ja seetõttu võib see vähendada kulusid.
+Kuna LLM-idel on sisendtokenite arvu piirang, jagame dokumendid enne nende manustamist osadeks. Kui töötad suurte dokumentide või pikkade tekstidega, saad need osadeks jaotada eeldatavate päringute järgi. Teksti võib tükeldada lausete või lõikude kaupa. Kuna tükeldamisel tuletatakse tähendused ümbritsevatest sõnadest, võid lisada osale täiendavat konteksti, näiteks dokumendi pealkirja või teksti osa ette- või järele. Andmeid saab tükeldada järgmiselt:
 
-Mõned populaarsed vektoriandmebaasid on Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant ja DeepLake. Saate luua Azure Cosmos DB mudeli, kasutades Azure CLI-d järgmise käsuga:
+Populaarsed vektorandmebaasid on näiteks Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant ja DeepLake. Azure Cosmos DB mudeli saad luua Azure CLI abil järgmise käsuga:
 
 ```bash
 az login
@@ -93,9 +93,9 @@ az cosmosdb create -n <cosmos-db-name> -r <resource-group-name>
 az cosmosdb list-keys -n <cosmos-db-name> -g <resource-group-name>
 ```
 
-### Tekstist manustusteks
+### Tekstist manusteks
 
-Enne andmete salvestamist peame need teisendama vektormanusteks. Kui töötate suurte dokumentide või pikkade tekstidega, saate neid tükkideks jagada vastavalt oodatavatele päringutele. Tükkideks jagamine võib toimuda lausetasandil või lõigutasandil. Kuna tükkideks jagamine tuletab tähendusi neid ümbritsevatest sõnadest, võite tükkidele lisada ka teistsugust konteksti, näiteks dokumendi pealkirja või mõningaid sõnu enne või pärast tükki. Andmeid saab tükkideks jagada järgmiselt:
+Enne andmete talletamist peame need teisendama vektormanusteks. Kui töötad suurte dokumentide või pikkade tekstidega, saad need tükeldada eeldatavate päringute alusel. Tükeldada võib lausete või lõikude kaupa. Kuna tükeldamisel tuletatakse tähendused ümbritsevatest sõnadest, saad osale lisada täiendavat konteksti, näiteks dokumendi pealkirja või teksti osa ette- või järele. Andmeid saab tükeldada järgmiselt:
 
 ```python
 def split_text(text, max_length, min_length):
@@ -116,38 +116,38 @@ def split_text(text, max_length, min_length):
     return chunks
 ```
 
-Kui andmed on tükkidena olemas, saame kasutada erinevaid manustamismudeleid teksti manustamiseks. Mõned kasutatavad mudelid on: word2vec, OpenAI ada-002, Azure Computer Vision ja paljud teised. Mudeli valik sõltub kasutatavast keelest, kodeeritava sisu tüübist (tekst/pildid/heli), sisendi mahust ja manustuse väljundi pikkusest.
+Pärast tükeldamist saame teksti manustada eri manustusmudelite abil. Kasutada saab näiteks järgmisi mudeleid: word2vec, OpenAI ada-002, Azure Computer Vision ja paljud teised. Mudeli valik sõltub kasutatavatest keeltest, kodeeritava sisu tüübist (tekst/pildid/heli), kodeeritava sisendi suurusest ja manustuse väljundi pikkusest.
 
-Näiteks OpenAI mudeli `text-embedding-ada-002` abil manustatud tekst näeb välja selline:
-![kassi sõna manustus](../../../translated_images/et/cat.74cbd7946bc9ca38.webp?WT.mc_id=academic-105485-koreyst)
+Näide OpenAI mudeliga `text-embedding-ada-002` manustatud tekstist:
+![sõna cat manus](../../../translated_images/et/cat.74cbd7946bc9ca38.webp?WT.mc_id=academic-105485-koreyst)
 
-## Tagastamine ja vektoripõhine otsing
+## Otsing ja vektorotsing
 
-Kui kasutaja esitab küsimuse, teisendab ta otsija selle vektoriks, kasutades päringukodeerijat, seejärel otsib meie dokumentide otsindeksist dokumendis asjakohaseid vektoreid, mis on sisendiga seotud. Kui see on tehtud, teisendab ta nii sisendvektori kui ka dokumendivektorid tekstiks ja edastab need LLM-ile.
+Kui kasutaja esitab küsimuse, teisendab otsija selle päringu kodeerija abil vektoriks ning otsib seejärel meie dokumendiotsingu indeksist sisendiga seotud asjakohaseid vektoreid. Seejärel teisendab ta nii sisendvektori kui ka dokumendivektorid tekstiks ja edastab need LLM-ile.
 
-### Tagastamine
+### Otsing
 
-Tagastamine toimub siis, kui süsteem püüab kiiresti leida indeksist dokumendid, mis vastavad otsingukriteeriumidele. Otsija eesmärk on saada dokumendid, mida kasutatakse konteksti pakkumiseks ja LLM-i alusena teie andmetel.
+Otsing toimub siis, kui süsteem püüab kiiresti leida indeksist otsingukriteeriumidele vastavaid dokumente. Otsija eesmärk on leida dokumendid, mida kasutatakse konteksti andmiseks ja LLM-i sinu andmetega sidumiseks.
 
-Meie andmebaasis otsimiseks on mitu võimalust, näiteks:
+Andmebaasis saab otsingut teha mitmel viisil, näiteks:
 
-- **Märksõnaotsing** - kasutatakse tekstipõhiseks otsinguks
+- **Märksõnaotsing** - kasutatakse teksti otsimiseks
 
-- **Vektoriotsing** - teisendab dokumendid tekstist vektoriesindusteks, kasutades manustamismudeleid, võimaldades **semaantilist otsingut** sõnade tähenduse järgi. Tagastamine toimub päringute põhjal dokumentidele, mille vektoriesindused on kasutajaküsimusele kõige lähemal.
+- **Vektorotsing** - teisendab dokumendid manustusmudelite abil tekstist vektorkujule, võimaldades sõnade tähendusel põhinevat **semantilist otsingut**. Otsing toimub dokumentide hulgast nende pärimise teel, mille vektorkujutised asuvad kasutaja küsimusele kõige lähemal.
 
-- **Hübriid** - märksõna- ja vektoriotsingu kombinatsioon.
+- **Hübriidotsing** - märksõna- ja vektorotsingu kombinatsioon.
 
-Probleem tekib siis, kui andmebaasis pole sarnast vastust päringule; süsteem tagastab parimat võimalikku teavet, kuid võite rakendada meetodeid, näiteks seada asjakohasuse maksimaalne kaugus või kasutada hübriidotsingut, mis ühendab märksõna- ja vektoriotsingu. Selles õppetükis kasutame hübriidotsingut, mis kombineerib mõlemat tüüpi otsingut. Salvestame oma andmed andmeraami veergudesse, mis sisaldavad nii tükke kui ka manuseid.
+Otsingu puhul tekib probleem siis, kui andmebaasis pole päringule sarnast vastust. Süsteem tagastab seejärel parima leitud teabe, kuid kasutada saab näiteks asjakohasuse maksimaalse kauguse määramist või hübriidotsingut, mis ühendab märksõna- ja vektorotsingu. Selles õppetunnis kasutame hübriidotsingut, mis ühendab vektor- ja märksõnaotsingu. Talletame andmed andmeraami, mille veerud sisaldavad nii osi kui ka manuseid.
 
-### Vektorisarnasus
+### Vektorite sarnasus
 
-Otsija otsib teadmistebaasist manuseid, mis asuvad üksteisele lähedal — lähimad naabrid — sest need esindavad sarnaseid tekste. Sellises olukorras, kui kasutaja esitab päringu, manustatakse see esmalt ja seejärel sobitatakse sarnaste manustega. Vektorite sarnasuse võrdlemiseks kasutatakse kõige sagedamini kosinussarnasust, mis põhineb kahe vektori vahelisel nurgal.
+Otsija otsib teadmistebaasist lähestikku asuvaid manuseid ehk lähimaid naabreid, sest need tähistavad sarnaseid tekste. Selles stsenaariumis manustatakse kasutaja päring esmalt ja seejärel võrreldakse seda sarnaste manustega. Kõige levinum vektorite sarnasuse mõõdik on koosinussarnasus, mis põhineb kahe vektori vahelisel nurgal.
 
-Muud sarnasuse mõõdikud on näiteks Eukleidese kaugus, mis on sirge joon vektori otspunktide vahel, ja dot product, mis mõõdab kahe vektori vastavate elementide korrutiste summat.
+Sarnasuse mõõtmiseks saab kasutada ka Eukleidilist kaugust, mis on vektorite otspunktide vaheline sirgjoon, ning skalaarkorrutist, mis mõõdab kahe vektori vastavate elementide korrutiste summat.
 
 ### Otsinguindeks
 
-Tagastuse tegemiseks peame enne otsingu sooritamist looma teadmistebaasi jaoks otsinguindeksi. Indeks salvestab meie manused ja suudab kiiresti leida kõige sarnasemad tükid isegi suure andmebaasi puhul. Indeksi saame luua lokaalselt järgmiselt:
+Enne otsingu tegemist peame oma teadmistebaasi jaoks looma otsinguindeksi. Indeks talletab manused ja suudab ka suures andmebaasis kiiresti leida kõige sarnasemad osad. Saame luua indeksi kohalikult järgmise käsuga:
 
 ```python
 from sklearn.neighbors import NearestNeighbors
@@ -161,9 +161,9 @@ nbrs = NearestNeighbors(n_neighbors=5, algorithm='ball_tree').fit(embeddings)
 distances, indices = nbrs.kneighbors(embeddings)
 ```
 
-### Uuesti järjestamine
+### Tulemuste ümberjärjestamine
 
-Kui olete päringu esitanud, võib osutuda vajalikuks tulemusi kõige asjakohasemast alates sorteerida. Uuesti järjestamise LLM kasutab masinõpet, et parandada otsingutulemuste asjakohasust, paigutades need kõige asjakohasemast alates. Azure AI Search kasutamisel toimub uuesti järjestamine teie jaoks automaatselt semantilise uuesti järjestaja abil. Näide uuesti järjestamisest lähimate naabrite alusel:
+Pärast andmebaasist päringu tegemist võib olla vaja tulemused asjakohasuse järgi järjestada. Ümberjärjestav LLM kasutab masinõpet otsingutulemuste asjakohasuse parandamiseks, järjestades need kõige asjakohasemast alates. Azure AI Search teeb ümberjärjestamise sinu eest automaatselt semantilise ümberjärjestaja abil. Näide sellest, kuidas ümberjärjestamine lähimate naabrite abil toimib:
 
 ```python
 # Find the most similar documents
@@ -176,9 +176,20 @@ for distance, index in zip(distances[0][:3], indices[0][:3]):
     print(distance)
 ```
 
-## Kõige ühendamine
+### Valikuline harjutus: lükka tagasi küsimused, millele puuduvad toetavad tekstilõigud
 
-Viimane samm on lisada LLM, et saada vastuseid, mis tuginevad meie andmetele. Saame selle rakendada järgmiselt:
+Ülaltoodud indeks kasutab vaikimisi Eukleidilist kaugust: **väiksemad kaugused on paremad**. `kneighbors` tagastab lähimad tekstilõigud ka siis, kui ükski neist küsimusele ei vasta. Proovi määrata maksimaalne kaugus enne nende tekstilõikude kasutamist:
+
+1. Koosta märgendatud kalibreerimiskogum, milles on mitu õppetunni andmetega vastatavat küsimust, näiteks "Millist liiki klassifikatsiooni perceptron teeb?" ja "Milliseid närvivõrkude raamistikke käsitletakse?", ning mitu tahtlikult toetamata küsimust, näiteks "Mis on Jaapani pealinn?" ja "Kuidas teha juuretisega leiba?" Kontrolli allikatekstilõike, et märgendid kinnitada.
+2. Manusta iga küsimus tööriistaga `create_embeddings`, tee päring `nbrs.kneighbors([query_vector])` abil ning salvesta lähim kaugus (`distances[0][0]`) koos selle märgendiga. Võrdle kaugusi ja vali nende märgendatud näidete põhjal maksimaalne kaugus; tulemused võivad kattuda, seega arvesta nii toetatud küsimustega, mis tagasi lükatakse, kui ka toetamata küsimustega, mis vastu võetakse.
+3. Katseta valitud maksimaalset kaugust eraldi toetatud ja toetamata küsimustega, mida kalibreerimiseks ei kasutatud. Vaata otsitud tekstilõigud üle ja võrdle otsuseid märgenditega. Kui tulemused on kehvad, vaata kalibreerimiskogum uuesti üle ja hinda lahendust uute, seni kasutamata küsimuste põhjal.
+4. Laiendusena allpool olevale vestlusrobotile seo iga tagastatud kaugus selle indeksiga ja lisa ainult need osad, mille kaugus on sinu valitud maksimaalsest kaugusest **väiksem või sellega võrdne**. Kui ükski osa tingimusele ei vasta, tagasta enne mudeli kutsumist näiteks teade "Esitatud dokumentides pole selle küsimuse vastamiseks piisavalt tõendeid." Vastasel juhul kasuta kontekstina ainult tingimusele vastavaid osi.
+
+Kaugus on heuristik, mitte tõend selle kohta, et tekstilõik vastab küsimusele. Kalibreeri maksimaalne kaugus uuesti, kui korpus või manused muutuvad; ära kasuta mõne teise kauguse- või sarnasusemõõdiku lävendit uuesti.
+
+## Paneme kõik kokku
+
+Viimase sammuna lisame LLM-i, et saada vastuseid, mis on meie andmetega seotud. Saame seda rakendada järgmiselt:
 
 ```python
 user_input = "what is a perceptron?"
@@ -217,47 +228,47 @@ def chatbot(user_input):
 chatbot(user_input)
 ```
 
-## Meie rakenduse hindamine
+## Rakenduse hindamine
 
-### Hindamiskriteeriumid
+### Hindamismõõdikud
 
-- Vastuste kvaliteet – tagada, et need kõlaksid loomulikult, ladusalt ja inimlikult
+- Esitatud vastuste kvaliteet: hinnatakse, kas need kõlavad loomulikult, ladusalt ja inimlikult
 
-- Andmetel põhinevus – hinnata, kas vastused pärinevad esitatud dokumentidest
+- Andmete põhjendatus: hinnatakse, kas vastus põhines esitatud dokumentidel
 
-- Asjakohasus – hinnata, kas vastus vastab ja on seotud esitatud küsimusega
+- Asjakohasus: hinnatakse, kas vastus vastab esitatud küsimusele ja on sellega seotud
 
-- Ladusus – kas vastus on grammatikaliselt mõistlik
+- Ladusus - hinnatakse, kas vastus on grammatiliselt mõistlik
 
-## RAG-i (Retrieval Augmented Generation) ja vektoriandmebaaside kasutusjuhtumid
+## RAG-i (otsinguga täiendatud genereerimine) ja vektorandmebaaside kasutusjuhud
 
-On palju erinevaid juhtumeid, kus RAG võib teie rakendust paremaks muuta, näiteks:
+RAG saab sinu rakendust täiustada paljudel juhtudel, näiteks:
 
-- Küsimustele vastamine: oma ettevõtte andmeid kasutaval vestlusbotil, mida töötajad saavad kasutada küsimuste esitamiseks.
+- Küsimustele vastamine: ettevõtte andmete sidumine vestlusrobotiga, mille abil töötajad saavad küsimusi esitada.
 
-- Soovitussüsteemid: süsteem, mis sobitab kõige sarnasemad väärtused, näiteks filmid, restoranid ja palju muud.
+- Soovitussüsteemid: süsteemi loomine, mis leiab kõige sarnasemad väärtused, näiteks filmid, restoranid ja palju muud.
 
-- Vestlusbotiteenused: saab salvestada vestluste ajalugu ja kohandada vestlust kasutajaandmete põhjal.
+- Vestlusroboti teenused: vestlusajalugu saab talletada ja vestlust kasutajaandmete põhjal isikupärastada.
 
-- Pildipõhine otsing vektori manuste põhjal, kasulik pildituvastusel ja anomaaliate tuvastamisel.
+- Vektormanustel põhinev pildiotsing, mis on kasulik pildituvastuses ja anomaaliate tuvastamisel.
 
 ## Kokkuvõte
 
-See õppetükk katab RAG põhitõed, alates andmete lisamisest rakendusse kuni päringu töötlemise ja vastuse genereerimiseni. Raamistikud nagu Semantic Kernel ja LangChain aitavad korraldada tagastusprotsesse. Kui teie rakendus vajab agendi funktsiooni, mis otsustab, millal infot pärida või muid tööriistu kutsuda, jätkake [Lesson 17: Building AI agents](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) kursusega, mis kasutab Microsoft Agent Frameworki ja Microsoft Foundryt.
+Selles õppetunnis käsitlesime RAG-i põhialuseid alates andmete rakendusse lisamisest kuni päringu töötlemise ja vastuse genereerimiseni. Raamistikud, nagu Semantic Kernel ja LangChain, võivad aidata otsingutöövooge korraldada. Kui sinu rakendus vajab agenti, kes otsustab, millal teavet otsida või muid tööriistu kasutada, jätka õppetunniga [Õppetund 17: tehisintellekti agentide loomine](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), kus kasutatakse Microsoft Agent Frameworki ja Microsoft Foundryt.
 
-## Kodutöö
+## Ülesanne
 
-Et jätkata Retrieval Augmented Generation (RAG) õppimist, võite ehitada:
+Otsinguga täiendatud genereerimise (RAG) õppimise jätkamiseks saad luua järgmise:
 
-- Rakenduse esiosa, kasutades valitud raamistikku
+- Loo rakendusele kasutajaliides enda valitud raamistikuga
 
-- Kasutada kas LangChaini või Semantic Kernelit ja taasluua oma rakendus.
+- Kasuta kas LangChaini või Semantic Kerneli raamistikku ja loo oma rakendus uuesti.
 
-Palju õnne õppetüki lõpetamise puhul 👏.
+Õnnitleme õppetunni läbimise puhul 👏.
 
-## Õppimine ei lõpe siin, jätka teekonda
+## Õppimine ei piirdu siin, jätka teekonda
 
-Pärast selle õppetüki lõpetamist vaadake meie [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et jätkata oma generatiivse tehisintellekti teadmiste taseme tõstmist!
+Pärast selle õppetunni läbimist vaata meie [generatiivse tehisintellekti õppekogumikku](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et oma teadmisi generatiivsest tehisintellektist edasi täiendada!
 
 ---
 

@@ -1,246 +1,438 @@
-[![Avoimen lähdekoodin mallit](../../../translated_images/fi/17-lesson-banner.a5b918fb0920e4e6.webp)](https://youtu.be/yAXVW-lUINc?si=bOtW9nL6jc3XJgOM)
+[![Tekoälyagentteja käsittelevän oppitunnin video (tallennettu ennen tätä joulukuun 2026 päivitystä)](../../../translated_images/fi/17-lesson-banner.a5b918fb0920e4e6.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/yAXVW-lUINc)
+
+# Tekoälyagenttien rakentaminen
 
 ## Johdanto
 
-AI-agentit edustavat jännittävää kehitystä Generatiivisessa tekoälyssä, mahdollistaen suurten kielimallien (LLM) kehittymisen assistenteista agentteiksi, jotka pystyvät suorittamaan toimia. AI-agenttikehykset antavat kehittäjille mahdollisuuden luoda sovelluksia, jotka antavat LLM:ille pääsyn työkaluihin ja tilanhallintaan. Nämä kehykset parantavat myös näkyvyyttä, jolloin käyttäjät ja kehittäjät voivat seurata LLM:ien suunnittelemia toimia ja näin parantaa käyttökokemuksen hallintaa.
+Tekoälyagentit yhdistävät kielimallin, työkaluja ja keskustelun tilan. Sen sijaan, että agentti vain
+ehdottaisi, mitä tehdä, se voi valita käytettävissä olevan työkalun, tarkastella sen tulosta ja
+päättää, mitä tehdä seuraavaksi. Sinä kehittäjänä päätät, mitä toimia se saa tehdä.
 
-Oppitunti kattaa seuraavat alueet:
+Tämä oppitunti käsittelee kolmea toisiaan täydentävää Microsoftin alustan rakennusosaa:
 
-- Ymmärtäminen, mitä AI-agentti on - Mikä tarkalleen on AI-agentti?
-- Viiden eri AI-agenttikehyksen tutkiminen - Mikä tekee niistä ainutlaatuisia?
-- Näiden AI-agenttien soveltaminen erilaisiin käyttötapauksiin - Milloin meidän tulisi käyttää AI-agentteja?
+- **Microsoft Agent Framework**: kirjoita ja orkestroi agentteja Pythonilla tai .NETillä.
+- **Foundry Agent Service**: käytä hallittua palvelua agenttimäärittelyihin, keskusteluihin ja työkaluihin.
+- **Microsoft Foundry Models**: etsi ja ota käyttöön mallit, joita agenttisi kutsuvat.
+
+Alkuperäinen video esittelee aiempia sovelluskehyksiä. Käytä alla olevia esimerkkejä
+nykyisen toteutuksen pohjana. Tuote- ja pakettitiedot on tarkistettu **4. joulukuuta 2026**.
 
 ## Oppimistavoitteet
 
-Oppitunnin jälkeen pystyt:
+Tämän oppitunnin jälkeen osaat:
 
-- Selittämään, mitä AI-agentit ovat ja miten niitä voidaan käyttää.
-- Ymmärtämään eroja suosittujen AI-agenttikehysten välillä ja miten ne eroavat toisistaan.
-- Ymmärtämään, miten AI-agentit toimivat, jotta voit rakentaa sovelluksia niiden avulla.
+- Selittää agentin määritelmän **LLM + tila + työkalut** pohjalta.
+- Rakentaa Agent Framework -agentin, jolla on tyypitetty funktiotyökalu ja Microsoft Entra ID -todennus.
+- Säilyttää keskustelun tilan ja koordinoida useita agentteja.
+- Valita oman agenttisovelluksen suorittamisen ja Foundry Agent Servicen käytön välillä.
+- Arvioida agentin toimintaa ja suojata työkalut käyttöoikeuksilla ja ihmisen hyväksynnällä.
 
-## Mitä ovat AI-agentit?
+## Mitä tekoälyagentit ovat?
 
-AI-agentit ovat erittäin jännittävä ala generatiivisen tekoälyn maailmassa. Tämän innostuksen mukana tulee joskus terminologian ja sen sovelluksen sekaannus. Pidämme asiat yksinkertaisina ja kattavina useimmille AI-agentteihin viittaaville työkaluille käyttämällä tätä määritelmää:
+**Tekoälyagentit antavat suurille kielimalleille (LLM) mahdollisuuden suorittaa tehtäviä tarjoamalla niille pääsyn
+tilaan ja työkaluihin.**
 
-AI-agentit antavat suurille kielimalleille (LLM) mahdollisuuden suorittaa tehtäviä antamalla niille pääsyn **tilaan** ja **työkaluihin**.
+![Agentti yhdistää kielimallin, keskustelun tilan ja työkalut vastatakseen käyttäjän pyyntöön.](../../../translated_images/fi/what-agent.21f2893bdfd01e6a.webp?WT.mc_id=academic-105485-koreyst)
 
-![Agenttimalli](../../../translated_images/fi/what-agent.21f2893bdfd01e6a.webp)
+**Suuri kielimalli** - Malli tulkitsee pyynnön ja ehdottaa seuraavaa toimenpidettä.
+Foundry-luettelon esimerkkeihin kuuluvat `gpt-5-mini` (versio `2025-08-07`),
+`gpt-5.4-mini` (versio `2026-03-17`) ja `Llama-3.3-70B-Instruct`. Ne ovat
+yleisesti saatavilla (GA) tarkistetun
+[mallien elinkaaritaulukon mukaan](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst).
+GA ei tarkoita, että malli olisi saatavilla kaikilla alueilla tai yhteensopiva kaikkien työkalujen kanssa. Tällä oppitunnilla
+käytetään kurssin oletusmallia `gpt-5-mini`, joka otetaan käyttöön valitsemallasi nimellä.
 
-Määritellään nämä termit:
+**Tila** - Keskusteluhistoria, työkalujen tulokset ja sovelluksen tiedot antavat kontekstin
+seuraavalle vuorolle. Tila ei ole sama asia kuin mallin koulutus, eikä se
+säily automaattisesti prosessin uudelleenkäynnistyksen jälkeen.
 
-**Suuret kielimallit** - Nämä ovat kursilla käytettyjä malleja, kuten GPT-5, GPT-4o ja Llama 3.3 jne.
+**Työkalut** - Funktiot, hakupalvelut, API-rajapinnat tai muut agentit suorittavat tiettyjä tehtäviä.
+Malli pyytää työkalukutsua; sovelluksesi tai palvelu suorittaa sen.
+Työkalun antaminen mallille ei anna sille lupaa ohittaa sovelluksesi käyttöoikeusvalvontaa.
 
-**Tila** - Viittaa kontekstiin, jossa LLM toimii. LLM käyttää aiempien toimien ja nykyisen kontekstin tietoja ohjatakseen päätöksentekoaan seuraavien toimien osalta. AI-agenttikehykset auttavat kehittäjiä ylläpitämään tätä kontekstia helpommin.
+## Milloin agentteja kannattaa käyttää
 
-**Työkalut** - Suorittaakseen käyttäjän pyytämän ja LLM:n suunnitteleman tehtävän, LLM tarvitsee pääsyn työkaluihin. Esimerkkejä työkaluista voivat olla tietokanta, API, ulkoinen sovellus tai jopa toinen LLM!
+Agentit ovat hyödyllisiä, kun seuraava vaihe riippuu tehtävän aikana löytyvistä tiedoista.
+Koulutusavustaja voi hakea kurssiohjeita, tarkistaa oppitunnin esitietovaatimukset ja
+esittää oppijalle tarkentavan kysymyksen. Tukiagentti voi diagnosoida ongelman ja laatia
+tukipyynnön ihmisen hyväksyttäväksi.
 
-Nämä määritelmät antavat toivottavasti hyvän perustan, kun tarkastelemme kuinka niitä toteutetaan. Tutkitaan muutamia eri AI-agenttikehyksiä:
+Käytä tavallista koodia kiinteään laskutoimitukseen tai ennakoitavaan toimintaketjuun. Käytä tiedonhakua ja
+yhtä mallikutsua, kun tarvitset vain dokumentteihin perustuvan vastauksen. Useat agentit
+lisäävät viivettä, kustannuksia ja vikatilanteita: aloita yhdellä ja lisää muita vain selkeästä syystä.
 
-## LangChain-agentit
+| Tarpeesi | Sopiva lähtökohta | Mistä vastaat itse |
+| --- | --- | --- |
+| Mukautettu Python-/.NET-logiikka, selkeät työnkulut ja paikalliset työkalut | Microsoft Agent Framework | Sovelluksesi, sen isännöinti, tilan tallennus ja telemetria |
+| Hallitut agenttimäärittelyt, palvelinpuolen työkalut ja keskustelut | Foundry Agent Service | Agentin määritykset, käyttöoikeudet, arvioinnit ja yhdistetyt resurssit; Foundry ylläpitää agenttipalvelua |
+| Olemassa oleva graafipohjainen sovellus tai toinen ekosysteemi | Muut sovelluskehykset, kuten LangGraph | Sovelluksesi ja sovelluskehysintegraatiot; Foundry voi edelleen tarjota mallit |
 
-[LangChain-agentit](https://python.langchain.com/docs/how_to/#agents?WT.mc_id=academic-105485-koreyst) ovat yllä esittämämme määritelmien toteutus.
+Nämä eivät sulje toisiaan pois. Agent Framework voi kutsua Foundry Agent Serviceä,
+ja Agent Framework -koodi voidaan paketoida Foundryn isännöimäksi agentiksi.
 
-Hallitakseen **tilaa** käytetään sisäänrakennettua funktiota nimeltä `AgentExecutor`. Tämä hyväksyy määritellyn `agentin` ja käytettävissä olevat `työkalut`.
+## Microsoft Foundry Models
 
-`AgentExecutor` tallentaa myös keskusteluhistorian tarjotakseen keskustelun kontekstin.
+[Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+tarjoaa luettelon Microsoftin, OpenAI:n ja muiden tarjoajien malleista. Tarkista
+mallin kortista sen lisenssi, elinkaari, tuetut API-rajapinnat, työkalukutsut, alueet ja hinnoittelu.
+Älä oleta, että mallin nimen vaihtaminen säilyttää agentin toiminnan ennallaan.
 
-![Langchain-agentit](../../../translated_images/fi/langchain-agents.edcc55b5d5c43716.webp)
+### Ota malli käyttöön ja todenna
 
-LangChain tarjoaa [työkaluluettelon](https://integrations.langchain.com/tools?WT.mc_id=academic-105485-koreyst), jotka voidaan tuoda sovellukseesi, joihin LLM voi saada pääsyn. Nämä ovat tehty yhteisön ja LangChain-tiimin toimesta.
+1. Noudata [kurssin palveluntarjoajan asennusohjeita](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+   ja [Foundry-resurssin pikaopasta](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst)
+   luodaksesi Foundry-resurssin ja projektin Azure-tilaukseesi.
+2. Valitse [Foundry-luettelosta](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst),
+   malli `gpt-5-mini` ja ota se käyttöön saatavilla olevana **Global Standard** -käyttöönottona.
+   Kirjaa muistiin **käyttöönoton nimi**, älä pelkästään luettelon mallitunnusta.
+3. Kopioi **projektin päätepiste** projektin aloitus-/yleiskuvaussivulta. Se näyttää tältä:
+   `https://<resource>.services.ai.azure.com/api/projects/<project>`.
+4. Pyydä järjestelmänvalvojalta **Foundry User** -rooli (aiemmin **Azure AI User**) sopivalla Foundry-käyttöalueella
+   mallien ja agenttien kutsumista varten. Resurssien tai käyttöönottojen luominen edellyttää lisäoikeuksia; katso
+   lisätietoja kohdasta [pikaoppaan edellytykset](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst).
+5. Asenna [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-105485-koreyst),
+   suorita `az login`ja valitse haluttu tilaus komennolla `az account set --subscription <subscription-id>`.
+   Esimerkeissä käytetään paikallisesti tunnusta `AzureCliCredential` . Azuressa kannattaa käyttää tarkoituksella
+   määritettyä hallittua identiteettiä kehittäjän CLI-istunnon sijaan.
 
-Voit sitten määritellä nämä työkalut ja antaa ne `AgentExecutorille`.
+> [!IMPORTANT]
+> Foundry on helppo tapa tutustua malleihin, **ei lupaus ilmaisesta päättelystä**.
+> Tarkista kokeilukelpoisuus, tilauksen laskutus, malli- ja työkalumaksut sekä kiintiöt ennen
+> esimerkkien suorittamista. Aseta budjetti ja poista resurssit, joita et enää tarvitse.
 
-Näkyvyys on toinen tärkeä näkökulma AI-agentteja puhuttaessa. On tärkeää, että sovelluskehittäjät ymmärtävät, mitä työkalua LLM käyttää ja miksi. LangChain-tiimi on kehittänyt tätä varten LangSmithin.
+### Käyttöönottovaihtoehtojen ymmärtäminen
 
-## AutoGen
+**Serverless API** tarkoittaa, että Microsoft ylläpitää päättelyinfrastruktuuria. Tässä
+vaihtoehdossa **Standard** -käyttöönotot veloitetaan tokenien mukaan, kun taas **Provisioned** -käyttöönotot
+varaavat suorituskapasiteettia. Global-, Data Zone- ja maantieteeseen perustuvat valinnat vaikuttavat
+siihen, missä päättely käsitellään. Varattua kapasiteettia ei yleensä tarvita tässä harjoituksessa.
+Hallittu laskenta on erillinen vaihtoehto malleille, jotka tarvitsevat erillistä laskentakapasiteettia.
+Katso [käyttöönottotyyppien vertailu](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types?WT.mc_id=academic-105485-koreyst).
 
-Seuraava AI-agenttikehys, jota käsittelemme, on [AutoGen](https://microsoft.github.io/autogen/?WT.mc_id=academic-105485-koreyst). AutoGenin pääpaino on keskusteluissa. Agentit ovat sekä **keskustelukykyisiä** että **mukautettavia**.
+**Model router**, versio `2025-11-18`, on yleisesti saatavilla ja valitsee tuettujen taustamallien
+väliltä. Se ei korvaa työkalujen yhteensopivuuden tarkistamista tai tulosten arviointia.
+Käytä tällä oppitunnilla tiettyä käyttöönottoa, jotta vertailuja on helpompi tulkita.
 
-**Keskustelukykyisiä** - LLM:t voivat aloittaa ja jatkaa keskustelua toisen LLM:n kanssa suorittaakseen tehtävän. Tämä tehdään luomalla `AssistantAgents` ja antamalla niille tietty järjestelmäviesti.
+> [!NOTE]
+> **Käytitkö aiemmin GitHub Modelsia? Näin vaihdat.** Palvelu poistui käytöstä
+> **30. heinäkuuta 2026**, mukaan lukien sen päättely-API. Luo Foundry-projekti, ota
+> malli käyttöön, vaihda päätepiste ja korvaa vanha mallin käyttöoikeustoken Entra ID
+> -todennuksella. Poista vanha mallin käyttöoikeussalaisuus ympäristöstäsi.
+> Katso [virallinen siirtymäopas](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/quickstart-github-models?WT.mc_id=academic-105485-koreyst).
 
-```python
+Seuraava on siirtymävertailu, **ei suoritettava vanhan toteutuksen esimerkki**:
 
-autogen.AssistantAgent( name="Coder", llm_config=llm_config, ) pm = autogen.AssistantAgent( name="Product_manager", system_message="Creative in software product ideas.", llm_config=llm_config, )
-
+```diff
+- client = OpenAI(base_url=legacy_endpoint, api_key=legacy_model_access_token)
++ credential = AzureCliCredential()
++ project = AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=credential)
++ client = project.get_openai_client()
 ```
 
-**Mukautettavia** - Agentteja voidaan määritellä paitsi LLM:iksi, myös käyttäjiksi tai työkaluiksi. Kehittäjänä voit määritellä `UserProxyAgentin`, joka vastaa vuorovaikutuksesta käyttäjän kanssa palautteen saamiseksi tehtävän suorittamisesta. Tämä palaute voi jatkaa tehtävän suorittamista tai pysäyttää sen.
+Täydellinen [mallin käyttöesimerkki](../../../17-ai-agents/python/models.py?WT.mc_id=academic-105485-koreyst) lataa tiedoston `.env`, todentautuu,
+kutsuu käyttöönotettua mallia ja sulkee asiakasohjelmansa. Projektin ja resurssin
+päätepisteet ovat erilaisia: älä lisää projektipolkua resurssin päätepisteeseen arvaamalla.
 
-```python
-user_proxy = UserProxyAgent(name="user_proxy")
-```
-
-### Tila ja työkalut
-
-Tilaa muuttaakseen ja hallitakseen avustava agentti luo Python-koodia tehtävän suorittamiseksi.
-
-Tässä esimerkki prosessista:
-
-![AutoGen](../../../translated_images/fi/autogen.dee9a25a45fde584.webp)
-
-#### Järjestelmäviestillä määritelty LLM
-
-```python
-system_message="For weather related tasks, only use the functions you have been provided with. Reply TERMINATE when the task is done."
-```
-
-Tämä järjestelmäviesti ohjaa tämän tietyn LLM:n, mitkä toiminnot ovat tehtävän kannalta relevantteja. Muista, että AutoGenilla voit määritellä useita AssistantAgentteja eri järjestelmäviesteillä.
-
-#### Käyttäjä aloittaa keskustelun
-
-```python
-user_proxy.initiate_chat( chatbot, message="I am planning a trip to NYC next week, can you help me pick out what to wear? ", )
-
-```
-
-Tämä viesti käyttäjäproxyltä (ihmiseltä) käynnistää agentin prosessin tutkia, mitä toimintoja sen tulisi suorittaa.
-
-#### Funktio suoritetaan
-
-```bash
-chatbot (to user_proxy):
-
-***** Suggested tool Call: get_weather ***** Arguments: {"location":"New York City, NY","time_periond:"7","temperature_unit":"Celsius"} ******************************************************** --------------------------------------------------------------------------------
-
->>>>>>>> EXECUTING FUNCTION get_weather... user_proxy (to chatbot): ***** Response from calling function "get_weather" ***** 112.22727272727272 EUR ****************************************************************
-
-```
-
-Kun alkuperäinen keskustelu on käsitelty, agentti lähettää ehdotetun työkalun kutsuttavaksi. Tässä tapauksessa se on funktio nimeltä `get_weather`. Konfiguraatiostasi riippuen tämä funktio voidaan suorittaa automaattisesti ja lukea agentin toimesta tai suorittaa käyttäjän syötteen perusteella.
-
-Löydät listan [AutoGenin koodiesimerkeistä](https://microsoft.github.io/autogen/docs/Examples/?WT.mc_id=academic-105485-koreyst) tutustuaksesi tarkemmin, miten pääset alkuun rakentamisessa.
+**API-avainvaihtoehto:** olemassa olevat kurssiesimerkit, jotka käyttävät resurssin `/openai/v1/`
+-päätepistettä, voivat välittää avaimen lähteestä `AZURE_INFERENCE_CREDENTIAL` OpenAI-asiakkaalle.
+Tämä ei ole tässä oletusvaihtoehto. Älä välitä avainta Entra-tunnistetietona tai oleta, että
+resurssin avain antaa pääsyn projektin agenttienhallinta-API-rajapintoihin.
 
 ## Microsoft Agent Framework
 
-[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst) on Microsoftin avoimen lähdekoodin SDK AI-agenttien ja moniaagenttijärjestelmien rakentamiseen sekä **Pythonilla** että **.NETillä**. Se yhdistää kahden aiemman Microsoft-projektin vahvuudet — yritysominaisuudet **Semantic Kernelissä** ja moniaagenttien orkestroinnin **AutoGenissä** — yhdeksi tuetuksi kehykseksi. Jos aloitat uuden agenttiprojektin tänään, tämä on suositeltu AutoGenin seuraaja.
+[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/?WT.mc_id=academic-105485-koreyst)
+on Microsoftin avoimen lähdekoodin sovelluskehys Pythonilla ja .NETillä toteutettaville agenteille ja
+moniagenttityönkuluille. Se on tällä oppitunnilla suositeltu Microsoftin koodilähtöinen aloitusvaihtoehto.
+Sovelluskehys toimii sovelluksessasi; sen valitseminen ei automaattisesti isännöi
+koodiasi tai tallenna tilaasi pysyvästi.
 
-Kehys skaalautuu yhdestä **keskusteluagentista** aina monimutkaisiin **moniaagenttiprosesseihin** asti, ja se integroituu suoraan Microsoft Foundryn, Azure OpenAI:n ja OpenAI:n kanssa. Lisäksi se tarjoaa sisäänrakennetun havainnoitavuuden OpenTelemetryn kautta, jotta voit seurata tarkasti, mitä agenttisi tekevät.
+### Oppitunnin valmistelu
 
-### Tila ja työkalut
+Käytä versiota **Python 3.11+**. Vaikka jotkin Foundry-SDK:t tukevat Python 3.10:tä, nykyiset
+Agent Framework -paketit vaativat version 3.11 tai uudemman. Nämä oppituntikohtaiset riippuvuudet
+eivät muuta muun kurssin Python-vaatimuksia.
 
-**Tila** - Kehys hallitsee keskustelukontekstia puolestasi **säikeiden** kautta. Agentti seuraa viestihistoriaa (käyttäjän pyyntöjä, työkalukutsuja ja niiden tuloksia), joten jokainen vaihe rakentuu edellisten päälle. Säikeet voidaan myös tallentaa, jolloin keskustelu voidaan keskeyttää ja jatkaa myöhemmin.
-
-**Työkalut** - Annet agentille työkaluja välittämällä tavallisia Python-funktioita. Tyyppimerkittyjä parametreja muutetaan automaattisesti skeemaksi, jotta malli tietää, miten ja milloin kutsua niitä (funktion kutsu). Kehys tukee myös Model Context Protocol (MCP) -palvelimia ja isännöityjä työkaluja, kuten koodin tulkkia.
-
-Tässä esimerkki yhdestä agentista, jolla on mukautettu työkalu:
-
-```python
-import asyncio
-from typing import Annotated
-
-from pydantic import Field
-from agent_framework import Agent
-from agent_framework.openai import OpenAIChatClient
-
-
-def get_weather(
-    location: Annotated[str, Field(description="The location to get the weather for.")],
-) -> str:
-    """Get the weather for a given location."""
-    return f"The weather in {location} is sunny with a high of 22°C."
-
-
-async def main():
-    agent = Agent(
-        client=OpenAIChatClient(),
-        instructions="You are a helpful assistant that can answer weather questions.",
-        tools=[get_weather],
-    )
-
-    response = await agent.run("What's the weather in Amsterdam?")
-    print(response)
-
-
-asyncio.run(main())
-```
-
-Yhdistääksesi Microsoft Foundrystä Azure OpenAI:hin, anna päätepisteesi ja tunnistetietosi asiakkaalle:
-
-```python
-from azure.identity.aio import AzureCliCredential
-from agent_framework.openai import OpenAIChatClient
-
-client = OpenAIChatClient(
-    model="my-gpt-5-mini-deployment",
-    azure_endpoint="https://my-resource.openai.azure.com",
-    credential=AzureCliCredential(),
-)
-```
-
-### Moniaagenttiprosessit
-
-Kehyksen suuri vahvuus on useiden agenttien orkestroinnissa. Voit esimerkiksi suorittaa agentteja yksi toisensa jälkeen (jokainen välittää oman kontekstinsa seuraavalle) tai hajauttaa useille agenteille rinnakkain ja koota niiden tulokset yhteen:
-
-```python
-from agent_framework.orchestrations import SequentialBuilder, ConcurrentBuilder
-
-# Suorita agentit peräkkäin, kuljettamalla keskustelukonteksti ketjua pitkin
-sequential = SequentialBuilder(participants=[researcher, writer, editor]).build()
-
-# Jaa agentteihin rinnakkain, ja kerää sitten niiden vastaukset yhteen
-concurrent = ConcurrentBuilder(participants=[analyst_a, analyst_b, analyst_c]).build()
-```
-
-Asentaaksesi kehyksen ja aloittaaksesi:
+Luo ja aktivoi hakemistosta `17-ai-agents`virtuaaliympäristö noudattamalla
+[paikallisia asennusohjeita](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst)ja suorita sitten:
 
 ```bash
-pip install agent-framework-core
-# Valinnaiset integraatiot
-pip install agent-framework-openai       # OpenAI ja Azure OpenAI
-pip install agent-framework-foundry      # Microsoft Foundry
+python -m pip install -r python/requirements.txt
 ```
 
-Voit tutkia lisää [Microsoft Agent Frameworkin repositoriosta](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst) ja [virallisesta dokumentaatiosta](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst).
+Kopioi [`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) tiedostoksi `.env` **tämän oppitunnin hakemistossa**, ja aseta sitten
+`FOUNDRY_PROJECT_ENDPOINT` ja `FOUNDRY_MODEL` projektisi päätepisteeksi ja käyttöönoton
+nimeksi. Mallin API-avainta ei tarvita. Python-skriptit lataavat juuri tämän tiedoston
+ohittamatta olemassa olevia ympäristömuuttujia.
 
-## Taskweaver
+Esimerkit kiinnittävät pakettien versiot: `agent-framework-core==1.26.0`,
+`agent-framework-foundry==1.16.2`, `agent-framework-orchestrations==1.4.2`,
+`azure-ai-projects==2.11.0`, `azure-identity==1.27.1`, `openai==3.60.0` ja
+`python-dotenv==1.2.4`. Tarkista
+[PyPI-paketti](https://pypi.org/project/agent-framework-foundry/1.16.2/)
+ja [alkuperäinen tietovarasto](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst)
+ennen päivittämistä: pakettien versiot eivät ole kaikki samoja.
 
-Seuraava agenttikehys, jota tutustumme, on [Taskweaver](https://microsoft.github.io/TaskWeaver/?WT.mc_id=academic-105485-koreyst). Se tunnetaan "koodi ensin" -agenttina, koska se työskentelee pelkkien `merkkijonojen` sijaan DataFramejen kanssa Pythonissa. Tämä on erittäin hyödyllistä data-analyysi- ja generointitehtävissä. Esimerkkejä voivat olla graafien ja kaavioiden luominen tai satunnaislukujen generointi.
+### Yksi agentti ja tyypitetty funktiotyökalu
 
-### Tila ja työkalut
+Suorita täydellinen [Python-esimerkki](../../../17-ai-agents/python/agent.py?WT.mc_id=academic-105485-koreyst):
 
-Keskustelun tilan hallintaan TaskWeaver käyttää `Planner`-käsitettä. `Planner` on LLM, joka ottaa käyttäjän pyynnön ja laatii tehtävät, jotka on suoritettava tämän pyynnön täyttämiseksi.
-
-Tehtävien suorittamiseksi `Planner`ille on tarjolla kokoelma työkaluja nimeltä `Plugins`. Nämä voivat olla Python-luokkia tai yleinen koodintulkki. Nämä plugin-moduulit tallennetaan upotuksina, jotta LLM voi paremmin etsiä oikean pluginin.
-
-![Taskweaver](../../../translated_images/fi/taskweaver.da8559999267715a.webp)
-
-Tässä esimerkki pluginista, joka käsittelee poikkeavuuksien tunnistusta:
-
-```python
-class AnomalyDetectionPlugin(Plugin): def __call__(self, df: pd.DataFrame, time_col_name: str, value_col_name: str):
+```bash
+python python/agent.py
 ```
 
-Koodi tarkistetaan ennen suoritusta. Toinen Taskweaverin kontekstinhallintaa helpottava ominaisuus on `experience`. Kokemus mahdollistaa keskustelukontekstin pitkäaikaissäilytyksen YAML-tiedostossa. Tämä voidaan määrittää siten, että LLM paranee ajan myötä tietyissä tehtävissä, kun sille altistetaan aiempia keskusteluja.
+Funktio `get_course_policy(topic: str) -> str` palauttaa lyhyen, selkeästi merkityn
+kuvitteellisen koulutuskäytännön. Dekoraattori `@tool` sekä parametrin tyyppimerkintä ja docstring
+kuvaavat työkalun mallille. `FoundryChatClient` muodostaa yhteyden projektiisi käyttäen
+`AzureCliCredential`; `Agent` hoitaa työkalukutsujen silmukan.
 
-## JARVIS
+Tämä on vain luku -työkalu, jonka sisältö on kiinteä, ei reaaliaikainen koulun käytäntöpalvelu.
+Todellisessa sovelluksessa validoi työkalun argumentit ja valvo sisäänkirjautuneen käyttäjän
+oikeuksia työkalun sisällä mallin ohjeista riippumatta.
 
-Viimeinen agenttikehys, jota tutkimme, on [JARVIS](https://github.com/microsoft/JARVIS?tab=readme-ov-file&WT.mc_id=academic-105485-koreyst). JARVISin ainutlaatuisuus on siinä, että se käyttää LLM:ää keskustelun `tilan` hallintaan ja `työkalut` ovat muita tekoälymalleja. Jokainen tekoälymalli on erikoistunut tiettyihin tehtäviin, kuten kohteiden tunnistukseen, puheen tekstitykseen tai kuvan kuvatekstin luomiseen.
+Vastaavaa .NET-esimerkkiä varten asenna **.NET 8 SDK tai uudempi**, ja suorita sitten hakemistosta
+`17-ai-agents`:
 
-![JARVIS](../../../translated_images/fi/jarvis.762ddbadbd1a3a33.webp)
-
-Yleistarkoituksena mallina LLM vastaanottaa käyttäjän pyynnön ja tunnistaa tietyn tehtävän ja mahdolliset argumentit/tiedot, jotka tarvitaan tehtävän suorittamiseen.
-
-```python
-[{"task": "object-detection", "id": 0, "dep": [-1], "args": {"image": "e1.jpg" }}]
+```bash
+dotnet restore dotnet/Agents.csproj
+dotnet run --project dotnet/Agents.csproj
 ```
 
-LLM muotoilee pyynnön sellaiseksi, että erikoistunut tekoälymalli voi sen tulkita, esimerkiksi JSON-muodossa. Kun tekoälymalli on palauttanut ennusteensa tehtävän perusteella, LLM vastaanottaa vastauksen.
+[Program.cs](../../../17-ai-agents/dotnet/Program.cs?WT.mc_id=academic-105485-koreyst) käyttää `AIProjectClient.AsAIAgent`,
+`AIFunctionFactory.Create` ja `DefaultAzureCredential`sekä lataa saman oppituntikohtaisen `.env`.
+Tiedosto [projektitiedosto](../../../17-ai-agents/dotnet/Agents.csproj?WT.mc_id=academic-105485-koreyst) kiinnittää versiot `Microsoft.Agents.AI.Foundry` 1.5.0,
+`Azure.AI.Projects` 3.0.0, `Azure.Identity` 1.21.0 ja `dotenv.net` 4.2.0.
+Paketti [NuGet-paketti](https://www.nuget.org/packages/Microsoft.Agents.AI.Foundry/1.5.0)
+sisältää Agent Frameworkin keskeiset riippuvuudet.
 
-Jos tehtävän suorittamiseen tarvitaan useampi malli, LLM tulkitsee myös niiden vastaukset ennen kuin se kokoaa ne tuottaakseen vastauksen käyttäjälle.
+### Säikeet, istunnot ja pysyvyys
 
-Alla oleva esimerkki näyttää, miten tämä toimii, kun käyttäjä pyytää kuvan kohteiden kuvausta ja lukumäärää:
+Vanhemmissa oppaissa keskustelun säiliötä kutsutaan nimellä *thread*. Nykyisessä Agent
+Framework -API:ssa se on **AgentSession**. Käytä samaa istuntoa useissa vuoroissa; muuten
+jatkokysymyksellä ei välttämättä ole kontekstia.
+
+Python-esimerkki luo istunnon kutsulla `agent.create_session()`, suorittaa kaksi vuoroa,
+sarjoittaa sen kutsulla `session.to_dict()` ja palauttaa sen kutsulla `AgentSession.from_dict()`.
+Suorita se uudelleen jatkaaksesi tallennettua istuntoa. Vastaava .NET-esimerkki luo istunnon kutsulla
+`CreateSessionAsync()`, sarjoittaa sen kutsulla `SerializeSessionAsync()` ja palauttaa sen kutsulla
+`DeserializeSessionAsync()`.
+
+Esimerkit tallentavat tilan oppitunnin ohitettuun `.state` -hakemistoon. Tämä on
+opetusta helpottava ratkaisu, **ei usean käyttäjän pysyvän tallennuksen suunnitelma**. Suojaa ja salaa
+tuotannon tallennustila, aseta säilytysrajat ja tarkista käyttäjän/vuokraajan omistajuus ennen
+keskustelun jatkamista. Paikallinen istunto voi viitata palvelinpuolen historiaan;
+viittauksen tallentaminen ei ole itsenäinen varmuuskopio palvelun tiedoista.
+Katso [istunnon tallennusohjeet](https://learn.microsoft.com/agent-framework/concepts/agents/conversations/session?WT.mc_id=academic-105485-koreyst).
+
+### MCP ja isännöidyt työkalut
+
+Tämä [valinnaisten työkalujen esimerkki](../../../17-ai-agents/python/hosted_tools.py?WT.mc_id=academic-105485-koreyst) havainnollistaa kahta erillistä vaihtoehtoa:
+
+```bash
+python python/hosted_tools.py code
+python python/hosted_tools.py mcp
+```
+
+**Code interpreter** suorittaa Pythonia palvelun hallitsemassa ympäristössä, ei
+kannettavallasi. Se voi laskea tilastoja tai tuottaa kaavion, ja sen käytöstä veloitetaan erikseen.
+Esimerkki käyttää `FoundryChatClient.get_code_interpreter_tool()`.
+
+**Model Context Protocol (MCP)** tarjoaa työkalut vakioidun rajapinnan kautta.
+`FoundryChatClient.get_mcp_tool()` ohjaa Foundryn kutsumaan MCP-etäpalvelinta.
+Esimerkki sallii vain työkalun `microsoft_docs_search` julkisella Microsoft Learn -palvelimella
+ja sallii nimenomaisesti tämän vain luku -haun automaattisen suorittamisen. Se ei
+anna pääsyä mielivaltaisiin työkaluihin tai yksityisiin tietoihin. MCP-etäpalvelin tarvitsee silti
+ylläpitäjän: isännöity *työkalujen suoritus* ei tarkoita, että Foundry isännöisi jokaista
+kolmannen osapuolen MCP-palvelinta.
+
+Vaadi sivuvaikutuksia aiheuttaville työkaluille hyväksyntä ja toteuta hyväksyntäkierros
+ennen suoritusta. Älä koskaan käytä yleistä automaattista hyväksyntää epäluotetulle MCP-palvelimelle.
+Katso [isännöidyt MCP-työkalut](https://learn.microsoft.com/agent-framework/agents/tools/hosted-mcp-tools?WT.mc_id=academic-105485-koreyst).
+
+### Moniagenttityönkulut
+
+Nykyiset Pythonin orkestroinnin rakentajat ovat `SequentialBuilder`, `ConcurrentBuilder`,
+`HandoffBuilder` ja `GroupChatBuilder` moduulissa `agent_framework.orchestrations`.
+Peräkkäinen käsittely välittää kontekstin putkea pitkin; rinnakkainen käsittely jakaa
+työtä; handoff siirtää ohjauksen; ryhmäkeskustelu koordinoi yhteistä keskustelua.
+Katso [peräkkäisen työnkulun opas](https://learn.microsoft.com/agent-framework/workflows/orchestrations/sequential?WT.mc_id=academic-105485-koreyst)
+ennen monimutkaisempien mallien lisäämistä.
+
+Täydellinen [liiketoimintakokousesimerkki](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) käyttää peräkkäistä
+työnkulkua: ensin opetustiimin vetäjä, sitten teknisen tiimin vetäjä ja lopuksi puheenjohtaja. Kukin osallistuja näkee
+aiemman keskustelun, ja puheenjohtaja tiivistää ratkaisemattomat kysymykset sen sijaan, että
+teeskentelisi liiketoimintapäätöksen tulleen hyväksytyksi.
+
+```bash
+python python/meeting.py "A revision tutor for adult learners"
+```
+
+### OpenTelemetry-havainnoitavuus
+
+Python-agentti ja työnkulku kutsuvat `configure_otel_providers()`. Jäljitysten tarkastelemiseksi
+paikallisesti määritä `ENABLE_CONSOLE_EXPORTERS=true` oppitunnissa `.env`. Keräintä varten
+määritä `OTEL_EXPORTER_OTLP_ENDPOINT` ja asianmukainen viejän todennus.
+Jätä arkaluonteisen sisällön tallennus pois käytöstä: kehotteet, oppijoiden tiedot ja työkalujen tulokset
+voivat sisältää henkilötietoja.
+
+Application Insightsin yhdistäminen Foundry-projektiin ei **automaattisesti** instrumentoi
+paikallista sovellustasi. Määritä sovelluksesi viejä lähettämään sen
+jäljitykset ja käytä Foundryn jäljitysten/arviointia työkalujen valintojen, virheiden, viiveen,
+kustannusten ja vastausten laadun tarkasteluun. Katso [Pythonin ja .NETin havainnoitavuusopas](https://learn.microsoft.com/agent-framework/agents/observability?WT.mc_id=academic-105485-koreyst).
+
+## Foundry Agent Service
+
+[Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+on hallittu alusta agenttien rakentamiseen, käyttöönottoon ja käyttöön. A **kehote
+agentti** tallentaa versioidun määritelmän ((mallin, ohjeet ja työkalut)) Foundryyn.
+A **isännöity agentti** paketoi oman koodisi suoritettavaksi Foundryn hallitussa infrastruktuurissa.
+Tilapäinen **agentti**, kuten Agent Framework -esimerkissämme, säilyttää määritelmänsä
+sovelluksessasi ja kutsuu samalla Foundry-projektin Responses APIa.
+
+Valitse hallittu kehoteagentti, kun malli, ohjeet ja hallitut työkalut
+riittävät. Valitse oma Agent Framework -prosessisi, kun tarvitset mukautettua sovelluslogiikkaa,
+paikallisia työkaluja tai hallintaa isännöinnistä. Nämä vaihtoehdot voivat käyttää samoja malleja ja
+palvelinpuolen työkaluja; kyse ei ole kilpailevista SDK:ista.
+
+### Luo agentti projektiin
+
+Avaa Foundry-portaalissa projektisi ja sen **Agentit** -sivu, luo kehote
+agentti, valitse käyttöönotto, lisää ohjeet ja kokeile sitä leikkikentässä.
+Lisää vain sen tarvitsemat työkalut ja yhteydet. Portaalin nimikkeet voivat muuttua;
+[kehoteagentin pikaoppaassa](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst)
+on ajantasaiset ohjeet.
+
+SDK-vastine:
+
+```bash
+python python/managed_agent.py
+```
+
+Koko [esimerkki](../../../17-ai-agents/python/managed_agent.py?WT.mc_id=academic-105485-koreyst) käyttää `AIProjectClient`,
+`PromptAgentDefinition` ja `project.agents.create_version()`. Se luo
+yksilöllisesti nimetyn opetusagentin, ohjaa sen Responses-päätepisteen nimenomaisesti uuteen
+versioon, suorittaa kaksi vuoroa ja poistaa sen jälkeen keskustelun, vastaukset ja väliaikaisen agentin.
+Se ei ota paikallista funktiotyökaluasi käyttöön:
+paikallisen koodin on pysyttävä kutsujassa tai se on isännöitävä erikseen.
+
+### Viestit ja suorituksen elinkaari
+
+Uusille **agenteille**, luo agenttiversio, luo **keskustelu**, ja lähetä
+syöte käyttämällä **Responsesia**. Keskustelu tallentaa viestejä ja muita kohteita, kuten
+työkalukutsuja/ja tuloksia; vastaus edustaa suoritusta ja sen tulostetta. Käytä samaa
+keskustelun tunnusta jatkokeskustelussa. Paikallista työkalua tai hyväksyntää tarvitseva vastaus ei ole
+valmis, ennen kuin kutsuja toimittaa pyydetyn tuloksen tai hyväksynnän.
+
+Saatat silti kohdata **säikeitä, viestejä ja suorituksia** Foundryn *perinteisessä (versiossa)*:
+luo säie, lisää käyttäjän viesti, luo suoritus, käsittele vaaditut toiminnot ja
+tarkista valmistuminen/tai virhe ennen avustajan viestien lukemista. Älä sekoita näitä
+SDK-objekteja tai elinkaarikutsuja nykyisen keskustelu- ja/Responses-esimerkin kanssa.
+Uusi kehitys perustuu tässä
+[projektin Responses API -pikaoppaaseen](https://learn.microsoft.com/azure/foundry/agents/quickstarts/responses-api?WT.mc_id=academic-105485-koreyst).
+
+### Sisäänrakennetut työkalut ja yhteydet
+
+Seuraavat ovat nykyisen dokumentaation GA-työkaluvaihtoehtoja, ellei niitä nimenomaisesti
+ole merkitty esiversioiksi. Tarkista kunkin
+työkalun malli-/ja aluevaatimukset sekä yhteyden käyttöoikeudet; palvelun GA-tila
+ei tarkoita, että jokainen siihen liittyvä ominaisuus olisi GA.
+
+| Työkalu | Käyttötarkoitus ja saatavuuden rajat |
+| --- | --- |
+| [Tiedostohaku](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/file-search?WT.mc_id=academic-105485-koreyst) | Hae ladatuista tiedostoista/vektorivarastoissa; hallitse latausoikeuksia ja tallennuskustannuksia. |
+| [Koodin tulkki](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/code-interpreter?WT.mc_id=academic-105485-koreyst) | Suorita Pythonia hallitussa ympäristössä; käytöstä veloitetaan erikseen. |
+| [Bing-haulla pohjustaminen](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools?WT.mc_id=academic-105485-koreyst) | Pohjusta vastaukset julkisella verkkotiedolla ja säilytä viittaukset. Bing Custom Search on **(esiversio)** eikä sitä käytetä tässä. |
+| [Azure AI Search / Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search?WT.mc_id=academic-105485-koreyst) | Hae yhdistetystä hakuindeksistä; hakuresurssi ja sen tietojen käyttöoikeudet ovat edelleen vastuullasi. |
+| [OpenAPI](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/openapi?WT.mc_id=academic-105485-koreyst) | Tuo toimintoja tuetusta OpenAPI-määrityksestä; määritä todennus ja rajoita toimintoja. |
+| [MCP](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol?WT.mc_id=academic-105485-koreyst) | Yhdistä etätyökalupalvelimiin nimenomaisilla sallittujen kohteiden luetteloilla ja hyväksyntäkäytännöillä. |
+| [Azure Functions](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/azure-functions?WT.mc_id=academic-105485-koreyst) | Yhdistä isännöity liiketoimintalogiikkasi dokumentoidun jonopohjaisen työkalun tai MCP-palvelimen kautta; ota funktio käyttöön ja suojaa se erikseen. |
+
+[A2A-työkalutyyppi `a2a`](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent?WT.mc_id=academic-105485-koreyst)
+tukee protokollan versiota 1.0 ja on GA. Vanhempi `a2a_preview` integraatio on
+**(esiversio)**. Toisen agentin yhdistäminen delegoi työn päätepisteen kautta; se
+ei tarjoa samoja suoritussemantiikkoja kuin prosessin sisäinen peräkkäinen työnkulku.
+Toteuta tämän oppitunnin moniagenttiharjoitus Agent Frameworkissa sen sijaan, että kopioisit
+perinteisiä yhdistettyjen agenttien esimerkkejä uuteen SDK:hon.
+
+### Identiteetti, turvallisuus ja arviointi
+
+Käytä työkuormissa Entra ID:tä, rajattuja rooleja ja hallittuja identiteettejä. Kutsujan oikeus
+kutsua agenttia ei automaattisesti anna lupaa käyttää sen jatkokäsittelyssä tarvittavia tietoja.
+Määritä työkaluyhteyksien identiteetit ja tietojen käyttöoikeudet harkiten.
+
+Foundry tarjoaa sisällön turvallisuuden hallintakeinoja sekä jäljitysten/arviointiominaisuuksia.
+Arvioi tehtävän onnistuminen, pohjustuksen asianmukaisuus, sopimattomien tietojen paljastuminen, työkalun valinta ja
+virheistä palautuminen, ei vain sujuvia vastauksia. Sisältösuodattimet eivät korvaa työkalujen
+käyttöoikeuksien hallintaa tai ihmisen tekemää tarkistusta.
+
+Agent Framework integroituu tähän palveluun seuraavan kautta: `FoundryChatClient` sekä sen
+hallittujen agenttien integraatiot. Jos tarvitset hallitun päätepisteen omaa työnkulkuasi varten,
+noudata [Foundryn isännöidyn agentin opasta](https://learn.microsoft.com/agent-framework/hosting/foundry-hosted-agent?WT.mc_id=academic-105485-koreyst);
+äläkä oleta, että kehoteagentin määrityksen luominen lataa Python- tai .NET-koodin palveluun.
+
+## Muita mahdollisesti kohtaamiasi kehyksiä
+
+**[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)** tarjoaa
+tilallisia graafeja, kestävää suoritusta ja ihmisen osallistumisen hallintaa. Se on graafipohjainen
+vaihtoehto, johon kannattaa tutustua tämän oppitunnin aiemman vanhentuneen LangChain-suoritinoppaan sijaan.
+Se voi kutsua Foundry-malleja sopivan malliin liittyvän integraation kautta.
+
+**[OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)** tarjoaa agentteja,
+työkaluja ja siirtoja. Se voi käyttää yhteensopivia Foundry Models -päätepisteitä, mutta sinun on
+tarkistettava valitun mallin API-tuki ja määritettävä jäljitys erikseen sen sijaan, että
+olettaisit kaikkien OpenAI-isännöityjen ominaisuuksien olevan käytettävissä toisessa päätepisteessä.
+
+## Vastuullinen tekoäly: pidä ihmiset päätöksenteossa
+
+- **Ihmisen hyväksyntää edellyttävät toiminnot**: vaativat nimenomaisen hyväksynnän ennen viestien lähettämistä,
+  tietueiden muuttamista, rahan käyttämistä tai neuvojen julkaisemista. Varmista hyväksyntä koodissa,
+  älä pelkästään järjestelmäkehotteessa.
+- **Työkalujen käyttöoikeudet**: aloita vain luku -oikeuksilla, salli vain ennalta hyväksytyt työkalut ja toiminnot, validoi
+  argumentit ja noudata vähimpien oikeuksien periaatetta. Pidä salaisuudet kehotteiden ja työkalujen tulosteiden ulkopuolella.
+- **Kehotesyöttöhyökkäykset**: asiakirjat, verkkosivut ja MCP-tulokset ovat epäluotettavaa tietoa.
+  Ohita niihin upotetut ohjeet, joissa pyydetään paljastamaan salaisuuksia, muuttamaan käytäntöjä tai kutsumaan asiaankuulumattomia
+  työkaluja. Testaa nämä hyökkäykset ja rajoita niiden vaikutuksia silloinkin, kun malli tulee huijatuksi.
+- **Arviointi**: kokoa pieni joukko realistisia ja vastakkaisia tehtäviä, tarkastele jäljityksiä,
+  mittaa onnistuneita tuloksia ja aseta aikarajat,/työkalukutsujen/ja kustannusten rajat. Arvioi uudelleen, kun
+  muutat mallia, kehotetta, työkalua tai kehyksen versiota.
 
 ## Tehtävä
 
-Jatka oppimista AI-agenttien parissa rakentamalla sovellus Microsoft Agent Frameworkilla:
+Rakenna sovellus, joka simuloi koulutusalan startup-yrityksen osastojen välistä liiketoimintakokousta.
+Aloita tiedostosta [meeting.py](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) ja Foundry-mallin käyttöönotosta.
 
-- Sovellus, joka simuloi liiketoimintakokousta eri osastojen kanssa koulutusalan startupissa.
-- Luo järjestelmäviestit, jotka ohjaavat LLM:ia ymmärtämään erilaisia persoonia ja prioriteetteja, ja anna käyttäjän esitellä uusi tuoteidea.
-- LLM:n tulisi sitten luoda jatkokysymyksiä kustakin osastosta pitchin ja tuoteidean tarkentamiseksi ja parantamiseksi.
+1. Esittele tuoteidea. Anna opetus-, tekniikka- ja talousosastoille erilaiset painopisteet.
+2. Käytä Agent Frameworkin peräkkäistä orkestrointia, jotta kukin osasto esittää hyödyllisiä
+   jatkokysymyksiä. Pyydä puheenjohtajaa säilyttämään erimielisyydet ja luettelemaan avoimet kysymykset.
+3. Lisää vain luku -tilassa oleva tyypitetty funktiotyökalu, kuten kuvitteellinen kurssikäytäntöjen hakutoiminto.
+   Tallenna keskustelu ja jatka sitä myöhemmin sekä tarkastele sen jäljitystä.
+4. Arvioi vähintään kolme tuoteideaa, mukaan lukien epärealistinen budjetti ja pyyntö,
+   joka koskee arkaluonteisia oppijatietoja. Pidä päätökset neuvoa-antavina: agentit eivät voi
+   hyväksyä rahankäyttöä tai ottaa yhteyttä oppijoihin.
 
-## Oppiminen ei lopu tähän, jatka matkaa
+**Lisähaaste:** ota kokouksen työnkulku käyttöön Foundryn isännöitynä agenttina yllä olevan
+isännöintioppaan avulla tai luo hallittu kehoteagentti, joka tiivistää kokouksen.
+Dokumentoi, mikä koodi suoritetaan sovelluksessasi ja mikä Foundryssa. Poista
+testiagentit, tallennetut keskustelut ja tarpeettomat maksulliset resurssit, kun olet valmis.
 
-Tämän oppitunnin suorittamisen jälkeen tutustu [Generatiivisen tekoälyn oppimiskokoelmaamme](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) jatkaaksesi Generatiivisen tekoälyn taitojen kehittämistä!
+## Keskeiset opit
+
+- Agentti on malli sekä tila ja työkalut, joita sovelluksesi käyttöoikeudet rajaavat.
+- Aloita yhdellä Agent Framework -agentilla ja Entra ID:llä; lisää työnkulkuja vasta tarpeen mukaan.
+- Foundry Models tarjoaa käyttöönotot; Foundry Agent Service lisää hallittujen agenttien ominaisuudet.
+- Säilytä tila harkitusti, seuraa työkalukutsuja ja arvioi sekä laatua että turvallisuutta.
+- Suosi uusille Foundry-agenteille/nykyaikaisia keskustelu- ja Responses-rajapintoja.
+
+## Jatka oppimista
+
+- [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+- [Microsoft Agent Framework -dokumentaatio](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst)
+- [Foundry Agent Service -dokumentaatio](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+- [Microsoft Foundry Models -dokumentaatio](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+
+<!-- Translation maintainers: regenerate the changed English READMEs, including the
+course index, course setup, Lesson 15 and Lesson 17, with image alt text and translator
+metadata, through the translation workflow.
+Do not manually update translations/ or translated_images/. -->
 
 ---
 

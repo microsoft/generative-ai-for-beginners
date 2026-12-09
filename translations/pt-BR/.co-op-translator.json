@@ -54,10 +54,10 @@
     "translation_date": "2026-07-17T21:24:14+00:00"
   },
   "04-prompt-engineering-fundamentals/python/githubmodels-assignment.ipynb": {
-    "language_code": "pt-BR",
-    "original_hash": "3614d43b3180a78fdea29e307721b8a7",
+    "original_hash": "f1c0693bfe041823bed823fb1c97e145",
+    "translation_date": "2026-12-09T17:16:25+00:00",
     "source_file": "04-prompt-engineering-fundamentals/python/githubmodels-assignment.ipynb",
-    "translation_date": "2026-12-07T05:02:36+00:00"
+    "language_code": "pt-BR"
   },
   "04-prompt-engineering-fundamentals/python/oai-assignment.ipynb": {
     "language_code": "pt-BR",
@@ -120,10 +120,10 @@
     "translation_date": "2026-12-07T04:59:45+00:00"
   },
   "07-building-chat-applications/python/githubmodels-assignment.ipynb": {
-    "language_code": "pt-BR",
-    "original_hash": "e3cedc121da8ca6e8b241fd8e06aae5c",
+    "original_hash": "3902207fdd356a12fd5120f247a0e3a8",
+    "translation_date": "2026-12-09T17:16:03+00:00",
     "source_file": "07-building-chat-applications/python/githubmodels-assignment.ipynb",
-    "translation_date": "2026-12-07T05:00:29+00:00"
+    "language_code": "pt-BR"
   },
   "07-building-chat-applications/python/oai-assigment-simple.ipynb": {
     "language_code": "pt-BR",

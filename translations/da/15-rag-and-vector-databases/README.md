@@ -22,7 +22,7 @@ Efter at have gennemført denne lektion vil du kunne:
 
 - Forklar betydningen af RAG inden for datahentning og -behandling.
 
-- Opsæt en RAG-applikation, og forankr en LLM med dine data
+- Opsæt en RAG-applikation, og forankr en LLM i dine data
 
 - Integrer effektivt RAG og vektordatabaser i LLM-applikationer.
 
@@ -36,7 +36,7 @@ Til denne lektion ønsker vi at tilføje vores egne noter til uddannelsesstartup
 
 - `Azure AI Search` og `Azure Cosmos DB:` vektordatabaser til at gemme vores data og oprette en søgeindeks
 
-Brugere vil kunne oprette øvelsesquizzer og repetitionskort ud fra deres noter og opsummere noterne i korte oversigter. Lad os først se på, hvad RAG er, og hvordan det fungerer:
+Brugere vil kunne oprette øvelsesquizzer og repetitionskort ud fra deres noter og sammenfatte noterne til korte oversigter. Lad os begynde med at se på, hvad RAG er, og hvordan det fungerer:
 
 ## Retrieval Augmented Generation (RAG)
 
@@ -56,7 +56,7 @@ Forestil dig, at du vil udrulle en chatbot, der laver quizzer ud fra dine noter;
 
 - **Forstærket generering:** LLM'en forbedrer sit svar baseret på de hentede data. Det tillader, at det genererede svar ikke kun bygger på forudtrænede data men også relevant information fra den tilføjede kontekst. De hentede data bruges til at forstærke LLM’ens svar. LLM’en returnerer derefter et svar til brugerens spørgsmål.
 
-![Diagram over RAG-arkitektur](../../../translated_images/da/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
+![Diagram, der viser RAG-arkitektur](../../../translated_images/da/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
 RAG kombinerer en retriever med en generator: forespørgslen omdannes til en vektor, matches med dokumentindekset for at finde relevante tekststykker, og disse stykker leveres som kontekst til en LLM, der genererer svaret. Retrieveren og generatoren kan bruge forskellige modeller; RAG kræver ikke en encoder-decoder-transformer.
 
@@ -76,13 +76,13 @@ To tilgange til implementering af RAG ifølge den foreslåede artikel: [Retrieva
 
 ## Oprettelse af en vidensbase
 
-Vores applikation er baseret på vores personlige data, dvs. lektionen om neurale netværk fra pensummet AI for Beginners.
+Vores applikation er baseret på vores personlige data, dvs. lektionen om neurale netværk fra AI for Beginners-pensummet.
 
 ### Vektordatabaser
 
 En vektordatabase, i modsætning til traditionelle databaser, er en specialiseret database designet til at gemme, håndtere og søge i indlejrede vektorer. Den gemmer numeriske repræsentationer af dokumenter. At bryde data ned til numeriske embeddings gør det nemmere for vores AI-system at forstå og behandle dataene.
 
-Fordi LLM'er har en grænse for antallet af inputtokens, opdeler vi dokumenter i segmenter, før vi laver embeddings af dem. Når en bruger stiller et spørgsmål, identificerer de embeddings, der ligner forespørgslen mest, de relevante tekstsegmenter, som returneres sammen med prompten. Opdeling i segmenter reducerer også antallet af tokens, der sendes til LLM'en, og kan derfor reducere omkostningerne.
+Da LLM'er har en grænse for antallet af inputtokens, opdeler vi dokumenter i bidder, før vi indlejrer dem. Når en bruger stiller et spørgsmål, identificerer de indlejringer, der ligner forespørgslen mest, de relevante tekstbidder, som returneres sammen med prompten. Opdeling i bidder reducerer også antallet af tokens, der sendes til LLM'en, og kan derfor reducere omkostningerne.
 
 Nogle populære vektordatabaser inkluderer Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant og DeepLake. Du kan oprette en Azure Cosmos DB-model ved hjælp af Azure CLI med følgende kommando:
 
@@ -141,9 +141,9 @@ En udfordring ved indhentning opstår, når der ikke findes noget lignende svar 
 
 ### Vektorsimilitet
 
-Henteren søger gennem vidensdatabasen efter indlejringer, der ligger tæt på hinanden – de nærmeste naboer – da de repræsenterer tekster, der ligner hinanden. I dette scenarie indlejres en brugers forespørgsel først, når den indsendes, og matches derefter med lignende indlejringer. Det mest almindelige mål, der bruges til at sammenligne vektorsimilaritet, er cosinuslighed, som er baseret på vinklen mellem to vektorer.
+Hentningskomponenten søger i vidensdatabasen efter indlejringer, der ligger tæt på hinanden – de nærmeste naboer – da de repræsenterer tekster, der ligner hinanden. I dette scenarie bliver en brugers forespørgsel først indlejret og derefter matchet med lignende indlejringer. Det mest almindelige mål, der bruges til at sammenligne vektors lighed, er cosinuslighed, som er baseret på vinklen mellem to vektorer.
 
-Andre metrikker, vi kan bruge til at måle lighed, omfatter euklidisk afstand, som er den rette linje mellem vektorernes endepunkter, og prikproduktet, som måler summen af produkterne af tilsvarende elementer i to vektorer.
+Andre metrikker, vi kan bruge til at måle lighed, omfatter euklidisk afstand, som er den rette linje mellem vektorernes endepunkter, og prikprodukt, som måler summen af produkterne af tilsvarende elementer i to vektorer.
 
 ### Søgeindeks
 
@@ -175,6 +175,17 @@ for distance, index in zip(distances[0][:3], indices[0][:3]):
     print(flattened_df['path'].iloc[index])
     print(distance)
 ```
+
+### Valgfri øvelse: afvis spørgsmål uden understøttende tekstpassager
+
+Indekset ovenfor bruger standard-euklidisk afstand: **mindre afstande er bedre**. `kneighbors` returnerer stadig de nærmeste passager, selv når ingen besvarer spørgsmålet. Prøv at angive en maksimal afstand, før du bruger disse passager:
+
+1. Lav et mærket kalibreringssæt med flere spørgsmål, som lektionens data kan besvare, f.eks. "Hvilken type klassifikation udfører en perceptron?" og "Hvilke frameworks til neurale netværk omtales?", samt flere spørgsmål, der bevidst ikke understøttes, f.eks. "Hvad er Japans hovedstad?" og "Hvordan bager jeg surdejsbrød?" Tjek kildeteksterne for at bekræfte mærkaterne.
+2. Indlejr hvert spørgsmål med `create_embeddings`, forespørg `nbrs.kneighbors([query_vector])`, og registrer den mindste afstand (`distances[0][0]`) sammen med spørgsmålets mærkat. Sammenlign afstandene, og vælg en maksimal afstand ud fra disse mærkede eksempler; der kan være overlap, så overvej både understøttede spørgsmål, der afvises, og spørgsmål, der ikke understøttes, men accepteres.
+3. Afprøv den valgte maksimale afstand på separate understøttede og ikke-understøttede spørgsmål, der ikke blev brugt til kalibrering. Undersøg de hentede tekststykker, og sammenlign afgørelserne med mærkaterne. Hvis resultaterne er dårlige, skal du revidere kalibreringssættet og evaluere igen med nye spørgsmål, der er holdt udenfor.
+4. Som en udvidelse af chatbotten nedenfor skal du parre hver returneret afstand med dens indeks og kun medtage tekststykker, hvis afstand er **mindre end eller lig med** den maksimale afstand. Hvis ingen tekststykker består, skal du returnere en besked som "Der er ikke tilstrækkelig dokumentation i de angivne dokumenter til at besvare dette spørgsmål." før du kalder modellen. Ellers skal du kun bruge de tekststykker, der består, som kontekst.
+
+Afstand er en heuristik, ikke et bevis på, at et tekstafsnit besvarer et spørgsmål. Genkalibrer maksimumværdien, hvis korpusset eller indlejringerne ændres; genbrug ikke en tærskel fra en anden afstands- eller lighedsmetrik.
 
 ## Sæt det hele sammen
 
@@ -231,7 +242,7 @@ chatbot(user_input)
 
 ## Brugstilfælde for brug af RAG (Retrieval Augmented Generation) og vektordatabaser
 
-Der er mange forskellige anvendelsesscenarier, hvor RAG kan forbedre din app, f.eks.:
+Der er mange forskellige anvendelsestilfælde, hvor RAG kan forbedre din app, såsom:
 
 - Spørgsmål og svar: forankring af virksomhedens data til en chat, der kan bruges af medarbejdere til at stille spørgsmål.
 
@@ -243,7 +254,7 @@ Der er mange forskellige anvendelsesscenarier, hvor RAG kan forbedre din app, f.
 
 ## Resumé
 
-Denne lektion gennemgik grundprincipperne i RAG, fra at tilføje data til din applikation til at behandle en forespørgsel og generere et svar. Rammeværker som Semantic Kernel og LangChain kan hjælpe med at organisere hentningspipelines. Hvis din applikation har brug for en agent, der vælger, hvornår den skal hente oplysninger eller kalde andre værktøjer, kan du fortsætte med [Lektion 17: Bygning af AI-agenter](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), som bruger Microsoft Agent Framework og Microsoft Foundry.
+Denne lektion dækkede det grundlæggende i RAG, fra at tilføje data til din applikation til at behandle en forespørgsel og generere et svar. Frameworks som Semantic Kernel og LangChain kan hjælpe med at organisere hentningspipelines. Hvis din applikation har brug for en agent til at vælge, hvornår der skal hentes information eller kaldes andre værktøjer, kan du fortsætte med [Lektion 17: Opbygning af AI-agenter](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), som bruger Microsoft Agent Framework og Microsoft Foundry.
 
 ## Opgave
 
