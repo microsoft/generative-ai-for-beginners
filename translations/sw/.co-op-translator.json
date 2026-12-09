@@ -370,10 +370,10 @@
       "original_hash": "48c759146d160fb4ce94167052b3d19b",
       "source_file": "CHANGELOG.md",
       "language_code": "sw",
-      "failure_date": "2026-12-09T17:35:11+00:00",
+      "failure_date": "2026-12-09T23:17:11+00:00",
       "status": "failed",
       "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'CHANGELOG.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'CHANGELOG.md' could not rebuild the protected Markdown layout: Prose fragment 218 was empty or not a string.",
+      "error_message": "Markdown recovery failed for chunk 2 of 'CHANGELOG.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'CHANGELOG.md' could not rebuild the protected Markdown layout: Prose fragment 13 was empty or not a string.",
       "translator_version": "0.24.3",
       "failure_policy_version": 1
     }
