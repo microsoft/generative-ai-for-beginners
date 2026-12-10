@@ -25,8 +25,8 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "openai": "^7.66.0",
-    "axios": "^1.21.1",
+    "openai": "^7.71.0",
+    "axios": "^1.22.0",
     "dotenv": "^18.0.10",
     "rimraf": "^6.1.4"
   },
