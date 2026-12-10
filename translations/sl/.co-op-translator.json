@@ -370,10 +370,10 @@
       "original_hash": "91558e7ec96553d691fad7f8b187dfc3",
       "source_file": "17-ai-agents/README.md",
       "language_code": "sl",
-      "failure_date": "2026-12-09T20:30:57+00:00",
+      "failure_date": "2026-12-09T23:01:52+00:00",
       "status": "failed",
       "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Prose fragment 104 was empty or not a string.",
+      "error_message": "Markdown recovery failed for chunk 2 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'README.md' could not rebuild the protected Markdown layout: Prose fragment 36 was empty or not a string.",
       "translator_version": "0.24.3",
       "failure_policy_version": 1
     },
@@ -381,10 +381,10 @@
       "original_hash": "48c759146d160fb4ce94167052b3d19b",
       "source_file": "CHANGELOG.md",
       "language_code": "sl",
-      "failure_date": "2026-12-09T20:27:55+00:00",
+      "failure_date": "2026-12-09T22:56:51+00:00",
       "status": "failed",
       "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'CHANGELOG.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'CHANGELOG.md' could not rebuild the protected Markdown layout: Prose fragment 96 was empty or not a string.",
+      "error_message": "Markdown recovery failed for chunk 1 of 'CHANGELOG.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'CHANGELOG.md' could not rebuild the protected Markdown layout: Prose fragment 126 was empty or not a string.",
       "translator_version": "0.24.3",
       "failure_policy_version": 1
     }
