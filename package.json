@@ -25,9 +25,9 @@
 	"devDependencies": {
 		"@types/node": "^26.6.11",
 		"markdown-it": "^15.0.3",
-		"playwright": "~1.65.0"
+		"playwright": "~1.65.2"
 	},
 	"dependencies": {
-		"openai": "^7.66.0"
+		"openai": "^7.71.0"
 	}
 }
