@@ -276,10 +276,10 @@
     "translation_date": "2026-07-14T11:41:05+00:00"
   },
   "17-ai-agents/README.md": {
-    "language_code": "sl",
-    "original_hash": "ff394097f6ea0f6b234ed129254b5548",
+    "original_hash": "91558e7ec96553d691fad7f8b187dfc3",
+    "translation_date": "2026-12-10T10:31:57+00:00",
     "source_file": "17-ai-agents/README.md",
-    "translation_date": "2026-07-17T15:30:37+00:00"
+    "language_code": "sl"
   },
   "18-fine-tuning/README.md": {
     "language_code": "sl",
@@ -364,19 +364,6 @@
     "original_hash": "2d33a71bed73d6daee78e2d473ece975",
     "source_file": "SECURITY.md",
     "translation_date": "2025-07-09T06:56:41+00:00"
-  },
-  "__translation_failures__": {
-    "17-ai-agents/README.md": {
-      "original_hash": "91558e7ec96553d691fad7f8b187dfc3",
-      "source_file": "17-ai-agents/README.md",
-      "language_code": "sl",
-      "failure_date": "2026-12-10T06:55:05+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Prose fragment 104 was empty or not a string.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
   },
   "comment.md": {
     "language_code": "sl",
