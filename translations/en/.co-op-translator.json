@@ -370,7 +370,7 @@
       "original_hash": "94a70833382a4339c87494e7ee916011",
       "source_file": "05-advanced-prompts/README.md",
       "language_code": "en",
-      "failure_date": "2026-12-10T06:25:25+00:00",
+      "failure_date": "2026-12-10T10:23:21+00:00",
       "status": "failed",
       "error_type": "TranslationContentFilterError",
       "error_message": "Provider blocked markdown translation at prompt 1/2 because finish_reason was 'content_filter'.",
