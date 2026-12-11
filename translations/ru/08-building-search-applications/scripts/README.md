@@ -1,20 +1,20 @@
 # Подготовка данных транскрипции
 
-Скрипты подготовки данных транскрипции скачивают транскрипты видео YouTube и подготавливают их для использования в примере Semantic Search with OpenAI Embeddings and Functions.
+Скрипты подготовки данных транскрипции загружают расшифровки видео с YouTube и подготавливают их для использования в примере Semantic Search with OpenAI Embeddings and Functions.
 
-Скрипты подготовки данных транскрипции протестированы на последних выпусках Windows 11, macOS Ventura и Ubuntu 22.04 (и более поздних версиях).
+Скрипты подготовки данных транскрипции проверены на последних выпусках Windows 11, macOS Ventura и Ubuntu 22.04 (и более поздних версиях).
 
 ## Создание необходимых ресурсов Azure OpenAI Service
 
 > [!IMPORTANT]
-> Рекомендуем обновить Azure CLI до последней версии, чтобы обеспечить совместимость с OpenAI
+> Рекомендуем обновить Azure CLI до последней версии для обеспечения совместимости с OpenAI
 > См. [документацию](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Создайте группу ресурсов
 
 > [!NOTE]
 > В этих инструкциях используется группа ресурсов с именем "semantic-video-search" в регионе East US.
-> Имя группы ресурсов можно изменить, но при изменении расположения ресурсов 
+> Вы можете изменить имя группы ресурсов, но при смене расположения ресурсов 
 > проверьте [таблицу доступности моделей](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
@@ -62,15 +62,15 @@ az cognitiveservices account deployment create \
 
 ## Необходимое программное обеспечение
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) или выше
+- [Python 3.12 или более поздней версии](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); для новой среды рекомендуется Python 3.14.11.
 
 ## Переменные среды
 
-Для запуска скриптов подготовки данных транскрипции YouTube требуются следующие переменные среды.
+Для запуска скриптов подготовки данных транскрипции YouTube необходимы следующие переменные среды.
 
 ### В Windows
 
-Рекомендуем добавить переменные в ваши `user` переменные среды.
+Рекомендуем добавить переменные в `user` переменные среды.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` для [USER] > `New`.
 
 ```text
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Установка необходимых библиотек Python
 
-Скрипты подготовки данных включены в этот репозиторий; клонировать отдельный репозиторий с примером не нужно. В корне репозитория перейдите в папку scripts и создайте виртуальное окружение.
+Скрипты подготовки данных включены в этот репозиторий; клонировать отдельный репозиторий с примером не нужно. В корне репозитория перейдите в папку со скриптами и создайте виртуальную среду.
 
 В Windows:
 
@@ -117,7 +117,7 @@ python -m pip install -r requirements.txt
 
 ## Запуск скриптов подготовки данных транскрипции YouTube
 
-Выполните команду для своей операционной системы из папки `08-building-search-applications/scripts` . Скрипты вызывают YouTube Data API и Azure OpenAI, что может повлечь расходы.
+Выполните команду для своей операционной системы из папки `08-building-search-applications/scripts` . Скрипты обращаются к YouTube Data API и Azure OpenAI, за использование которых может взиматься плата.
 
 ### В Windows
 
@@ -131,7 +131,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-Индекс поиска для трех минут записывается в `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Индекс поиска для трёхминутных фрагментов записывается в `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
