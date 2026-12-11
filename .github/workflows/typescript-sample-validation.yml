@@ -1,0 +1,112 @@
+name: TypeScript sample validation
+
+on:
+  pull_request:
+    paths:
+      - '06-text-generation-apps/typescript/recipe-app/**'
+      - '07-building-chat-applications/typescript/chat-completions-app/**'
+      - '08-building-search-applications/typescript/search-app/**'
+      - '09-building-image-applications/typescript/image-generation-app/**'
+      - '.github/tests/typescript/**'
+      - '.github/workflows/typescript-sample-validation.yml'
+  workflow_dispatch:
+    inputs:
+      target_pr:
+        description: 'Positive PR number in this repository'
+        required: true
+        type: string
+      expected_head_sha:
+        description: 'Optional full expected PR head SHA'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    name: Resolve validation revisions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      base_sha: ${{ steps.revisions.outputs.base_sha }}
+      head_sha: ${{ steps.revisions.outputs.head_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: validation-tools
+          persist-credentials: false
+          sparse-checkout: .github/tests/typescript
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Test validation helpers without installing packages
+        run: node --test validation-tools/.github/tests/typescript/*.test.mjs
+      - name: Resolve current default branch and the exact PR head
+        id: revisions
+        run: node validation-tools/.github/tests/typescript/prepare.mjs resolve
+
+  samples:
+    name: ${{ matrix.app }} baseline and merged candidate
+    needs: resolve
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: recipe
+            path: 06-text-generation-apps/typescript/recipe-app
+          - app: chat
+            path: 07-building-chat-applications/typescript/chat-completions-app
+          - app: search
+            path: 08-building-search-applications/typescript/search-app
+          - app: image
+            path: 09-building-image-applications/typescript/image-generation-app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: validation-tools
+          persist-credentials: false
+          sparse-checkout: .github/tests/typescript
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.resolve.outputs.base_sha }}
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: ${{ matrix.path }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.resolve.outputs.base_sha }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: ${{ matrix.path }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Merge the selected head into the frozen current-main baseline
+        env:
+          VALIDATION_BASE_SHA: ${{ needs.resolve.outputs.base_sha }}
+          VALIDATION_HEAD_SHA: ${{ needs.resolve.outputs.head_sha }}
+        run: node validation-tools/.github/tests/typescript/prepare.mjs merge candidate
+      - name: Clean-install both exact locked graphs without lifecycle scripts
+        env:
+          APP_PATH: ${{ matrix.path }}
+        run: |
+          (cd "baseline/$APP_PATH" && npm ci --ignore-scripts --no-audit --fund=false)
+          (cd "candidate/$APP_PATH" && npm ci --ignore-scripts --no-audit --fund=false)
+      - name: Build and exercise both real SDKs against loopback HTTP fixtures
+        env:
+          SAMPLE_APP: ${{ matrix.app }}
+          SAMPLE_PATH: ${{ matrix.path }}
+        run: node validation-tools/.github/tests/typescript/sample-runtime.mjs
+      - name: Verify validation did not change either public manifest or lockfile
+        env:
+          APP_PATH: ${{ matrix.path }}
+        run: |
+          git -C baseline diff --exit-code -- "$APP_PATH/package.json" "$APP_PATH/package-lock.json"
+          git -C candidate diff --exit-code -- "$APP_PATH/package.json" "$APP_PATH/package-lock.json"
