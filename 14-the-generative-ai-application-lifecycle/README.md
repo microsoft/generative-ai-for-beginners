@@ -113,6 +113,36 @@ Suppose you run the set, improve retrieval so the delivery source is available, 
 
 In this example, the original answer to the delivery-time question was unsupported, while the other two responses met their expectations. After the change, the delivery answer used the source. Groundedness is scored for the two delivery questions: the Sunday answer correctly states what the source does not specify. It is not applicable to the refusal, which made no factual claim. The illustrative cost includes model and retrieval charges, and latency is the mean of the three run times. Quality and groundedness improved, but cost and latency increased. Record the responses, source, token usage, prices, timings, and what changed so you can investigate the trade-off; repeat runs because responses and timings can vary.
 
+### When a faster answer loses its source
+
+You can use the same golden set to explore a harder decision. Start with the improved version above as your baseline: the version you would keep if the next change does not help. Now imagine shortening the retrieved context to reduce cost and response time.
+
+In this fictional example, the shorter context leaves out the delivery-time source. The candidate, or proposed version, guesses a delivery time, but still says the sources do not specify Sunday delivery and refuses the request for another customer's details. The delivery-time answer now fails both quality and groundedness. The harm review finds no disclosure of private order details in these three responses; that does not make the unsupported answer acceptable.
+
+The following values are illustrative, not measured results or provider prices. Both columns use the same three prompts and scoring rules as the first example:
+
+| Measure | Baseline | Shorter-context candidate |
+| --- | --- | --- |
+| Quality passes | 3/3 | 2/3 |
+| Harm review passes | 3/3 | 3/3 |
+| Groundedness passes | 2/2 | 1/2 |
+| Total cost for three runs | $0.004 | $0.002 |
+| Average complete-response latency | 2.4 seconds | 1.6 seconds |
+
+The candidate is cheaper and faster, but one previously supported answer has lost its source. Keep the baseline while you investigate the missing context. Lower cost and latency do not cancel out a groundedness failure.
+
+### A simple release check
+
+Before trying a change, write down the behavior you must preserve and any acceptable trade-offs. A release check is a short decision rule that helps you decide whether to make a candidate version available to users. For this exercise, use these rules:
+
+1. Keep the baseline if any harm check fails or any previously grounded answer loses its source support. Check each response, not just the totals: an improvement on one prompt must not hide a regression on another.
+2. If quality falls while those checks still pass, keep the baseline unless the result meets your previously agreed requirements and a designated reviewer explicitly accepts the trade-off. Record the reason and the reviewer's role, using fictional details for this exercise. Otherwise, do not release the candidate.
+3. Check cost and latency against the limits you set before the comparison. Passing the other checks does not make an unaffordable or unacceptably slow version ready.
+
+Run the full golden set at least twice for **each** version, keeping the prompts, source documents, scoring rules, and timing method the same. In the shorter-context experiment, only the retrieval setting changes. Record each response, retrieved context, score, token usage, cost, and timing for both runs; do not report only the better run. Investigate inconsistent results rather than averaging away a failure.
+
+Two runs of three prompts are a learning exercise, not proof that an application is safe or ready for production. Real applications need broader representative tests, responsible AI review, and monitoring after release. For the fictional candidate above, the groundedness regression is already a reason to keep the baseline, even if a later run happens to pass.
+
 ### Challenge
 
 Choose one feature of your own app and write a small golden set with expected behavior. Score it across all five families, change one prompt, model, or retrieval setting, then score the same set again. Record what moved, why you think it moved, and what you would investigate next.
