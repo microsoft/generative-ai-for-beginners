@@ -1,34 +1,40 @@
-# This script will process the transcripts
-# 1. Download the transcripts from YouTube
-# 2. Enrich the transcripts with speaker information
-# 3. Enrich the transcripts into 3 minute buckets
-# 4. Enrich the transcripts with OpenAI ChatGPT summaries
-# 5. Enrich the transcripts with embeddings
-# 6. Enrich the transcripts with lite embeddings - removes the text property
+$ErrorActionPreference = "Stop"
 
-$TRANSCRIPT_FOLDER = "transcripts_the_ai_show"
-$TRANSCRIPT_BUCKET_MINUTES = 3
+Set-Location -LiteralPath $PSScriptRoot
 
-# Create output directory if it doesn't exist
-if (-Not (Test-Path "$TRANSCRIPT_FOLDER\output")) {
-    New-Item -ItemType Directory -Path "$TRANSCRIPT_FOLDER\output"
+$transcriptFolder = "transcripts_the_ai_show"
+$transcriptBucketMinutes = 3
+$playlistId = "PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1"
+$outputFolder = Join-Path $transcriptFolder "output"
+
+New-Item -ItemType Directory -Path $outputFolder -Force | Out-Null
+
+function Invoke-PrepScript {
+    param(
+        [Parameter(Mandatory)]
+        [string]$ScriptName,
+        [string[]]$Arguments = @()
+    )
+
+    & python $ScriptName @Arguments
+    if ($LASTEXITCODE -ne 0) {
+        throw "$ScriptName failed with exit code $LASTEXITCODE."
+    }
 }
 
-# Run the Python scripts
-python transcript_download.py -f $TRANSCRIPT_FOLDER -p "PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1"
+Invoke-PrepScript -ScriptName "transcript_download.py" -Arguments @("-f", $transcriptFolder, "-p", $playlistId)
+Invoke-PrepScript -ScriptName "transcript_enrich_speaker.py" -Arguments @("-f", $transcriptFolder)
+Invoke-PrepScript -ScriptName "transcript_enrich_bucket.py" -Arguments @("-f", $transcriptFolder, "-m", "$transcriptBucketMinutes")
+Invoke-PrepScript -ScriptName "transcript_enrich_summaries.py" -Arguments @("-f", $transcriptFolder)
+Invoke-PrepScript -ScriptName "transcript_enrich_embeddings.py" -Arguments @("-f", $transcriptFolder)
+Invoke-PrepScript -ScriptName "transcript_enrich_lite.py" -Arguments @("-f", $transcriptFolder)
 
-python transcript_enrich_speaker.py -f $TRANSCRIPT_FOLDER
-python transcript_enrich_bucket.py -f $TRANSCRIPT_FOLDER -m $TRANSCRIPT_BUCKET_MINUTES
-python transcript_enrich_summaries.py -f $TRANSCRIPT_FOLDER
-python transcript_enrich_embeddings.py -f $TRANSCRIPT_FOLDER
-python transcript_enrich_lite.py -f $TRANSCRIPT_FOLDER
-
-# Check if master_enriched.json file exists then rename it to include segment minutes
-if (Test-Path "$TRANSCRIPT_FOLDER\output\master_enriched.json") {
-    Move-Item -Path "$TRANSCRIPT_FOLDER\output\master_enriched.json" -Destination "$TRANSCRIPT_FOLDER\output\embedding_index_full_${TRANSCRIPT_BUCKET_MINUTES}m.json" -Force
+$fullIndex = Join-Path $outputFolder "master_enriched.json"
+if (Test-Path -LiteralPath $fullIndex) {
+    Move-Item -LiteralPath $fullIndex -Destination (Join-Path $outputFolder "embedding_index_full_${transcriptBucketMinutes}m.json") -Force
 }
 
-# Check if master_enriched_lite.json file exists then rename it to include segment minutes
-if (Test-Path "$TRANSCRIPT_FOLDER\output\master_enriched_lite.json") {
-    Move-Item -Path "$TRANSCRIPT_FOLDER\output\master_enriched_lite.json" -Destination "$TRANSCRIPT_FOLDER\output\embedding_index_${TRANSCRIPT_BUCKET_MINUTES}m.json" -Force
+$liteIndex = Join-Path $outputFolder "master_enriched_lite.json"
+if (Test-Path -LiteralPath $liteIndex) {
+    Move-Item -LiteralPath $liteIndex -Destination (Join-Path $outputFolder "embedding_index_${transcriptBucketMinutes}m.json") -Force
 }
