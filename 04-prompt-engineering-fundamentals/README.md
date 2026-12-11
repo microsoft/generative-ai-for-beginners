@@ -371,7 +371,7 @@ For our assignment, we'll be using a Jupyter Notebook with exercises you can com
 
 ### Next, open the Jupyter Notebook
 
-- Select the runtime kernel. If using options 1 or 2, simply select the default Python 3.10.x kernel provided by the dev container.
+- Select the runtime kernel. If using options 1 or 2, select **Python (GenAI course)**, the Python 3.14.11 kernel provided by the dev container.
 
 You're all set to run the exercises. Note that there are no _right and wrong_ answers here - just exploring options by trial-and-error and building intuition for what works for a given model and application domain.
 

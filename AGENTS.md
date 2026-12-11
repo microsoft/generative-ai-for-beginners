@@ -5,7 +5,7 @@
 This repository contains a comprehensive 21-lesson curriculum teaching Generative AI fundamentals and application development. The course is designed for beginners and covers everything from basic concepts to building production-ready applications.
 
 **Key Technologies:**
-- Python 3.9+ with libraries: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- Python 3.12+ (Python 3.14.11 recommended) with libraries: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
 - TypeScript/JavaScript with Node.js and libraries: `openai` (Azure OpenAI and Microsoft Foundry Models, both via the `/openai/v1/` endpoint)
 - The beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK was retired on 2026-08-26; do not use it - use the `openai` SDK against the Foundry `/openai/v1/` endpoint instead
 - Azure OpenAI Service, OpenAI API, and Microsoft Foundry Models (GitHub Models was retired at the end of July 2026)
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Python Environment Setup
+
+Use Python 3.14.11 for new environments. Python 3.12 is the minimum supported version.
+Create a separate environment for lessons with their own requirements file.
 
 ```bash
 # Create virtual environment
@@ -161,9 +164,10 @@ jupyter notebook
 
 ### Markdown Style
 
-- All URLs must be wrapped in `[text](url)` format with no extra spaces
+- Use descriptive Markdown links, with link text in square brackets and the URL in parentheses
 - Relative links must start with `./` or `../`
 - All links to Microsoft domains must include tracking ID: `?WT.mc_id=academic-105485-koreyst`
+- Links into the generated `translations/` directory do not need tracking IDs; their target files must still exist
 - No country-specific locales in URLs (avoid `/en-us/`)
 - Images stored in `./images` folder with descriptive names
 - Use English characters, numbers, and dashes in file names
@@ -203,12 +207,19 @@ This repository uses GitHub Actions for validation. Before submitting PRs:
    - Test with both Azure OpenAI and OpenAI API when applicable
    - Verify examples work with Microsoft Foundry Models where supported
 
-### No Automated Tests
+### Automated Tests
 
-This is an educational repository focused on tutorials and examples. There are no unit tests or integration tests to run. Validation is primarily:
-- Manual testing of code examples
-- GitHub Actions for Markdown validation
-- Community review of educational content
+Run the shared utility tests and scientific sample regression checks from the repository root:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+The scientific checks run notebook code with real numerical libraries and synthetic
+provider responses. They do not validate live model availability, credentials, or
+service behavior. Keep live-provider checks separate and never commit their secrets.
 
 ## Pull Request Guidelines
 
@@ -261,7 +272,7 @@ This is an educational repository focused on tutorials and examples. There are n
 1. Repository includes `.devcontainer/devcontainer.json`
 2. Post-create script installs Python dependencies automatically
 3. Extensions for Python and Jupyter are pre-configured
-4. Environment is based on `mcr.microsoft.com/devcontainers/universal:2.11.2`
+4. Environment is based on `mcr.microsoft.com/devcontainers/universal:2.13`, with Python 3.14.11 selected by the Python feature
 
 ## Deployment and Publishing
 
@@ -286,7 +297,7 @@ npm run convert
 **Python Import Errors**:
 - Ensure virtual environment is activated
 - Run `pip install -r requirements.txt`
-- Check Python version is 3.9+
+- Check Python version is 3.12 or later (3.14.11 recommended)
 
 **TypeScript Build Errors**:
 - Run `npm install` in the specific app directory
@@ -306,9 +317,9 @@ npm run convert
 ## Additional Resources
 
 - [Course Setup Guide](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Contributing Guidelines](./CONTRIBUTING.md)
-- [Code of Conduct](./CODE_OF_CONDUCT.md)
-- [Security Policy](./SECURITY.md)
+- [Contributing Guidelines](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Code of Conduct](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Security Policy](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 - [Collection of Advanced Code Samples](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 

@@ -1,8 +1,8 @@
-This file will use the official Python image as the base image for the 
-development container. It will also install some VS Code extensions for Python development,
-such as the Python extension and the Jupyter. 
+The development container uses the Universal image for Python, Node.js, .NET,
+and Java. The Python feature selects Python 3.14.11 without removing those runtimes.
 
-Finally, it will run the command pip install -r requirements.txt after the container is 
-created, which will install all the Python libraries listed in the requirements.txt file. 
-You can learn more about how to create and use dev containers in VS Code from this link or this link. 
-I hope this helps you with your project https://code.visualstudio.com?WT.mc_id=academic-105485-koreyst 
+The container installs the course requirements and developer tools, checks their
+compatibility, and registers the "Python (GenAI course)" Jupyter kernel. Select
+that kernel when opening a notebook.
+
+Follow the setup guide at ../00-course-setup/02-setup-local.md for local options.

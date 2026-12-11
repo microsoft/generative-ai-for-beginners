@@ -25,7 +25,7 @@ In your fork: **Code -> Codespaces -> New on main**
 1. ⚙️ Gear icon -> Command Pallete-> Codespaces : Manage user secret -> Add a new secret.
 2. Name OPENAI_API_KEY, paste your key, Save.
 
-For [Lesson 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), skip this API-key step. Its Python and .NET samples use Microsoft Entra ID sign-in with a Foundry project. Follow the lesson's own dependency and environment setup, including Python 3.11+ or the .NET 8 SDK or later.
+For [Lesson 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), skip this API-key step. Its Python and .NET samples use Microsoft Entra ID sign-in with a Foundry project. Follow the lesson's own dependency and environment setup, including Python 3.12+ (3.14.11 recommended) or the .NET 8 SDK or later.
 
 ### 3.  What’s next?
 
@@ -96,7 +96,7 @@ That's it! You've successfully created a `.env` file, added your Microsoft Found
 
 ## How to Run locally on your computer
 
-To run Python examples locally, [install Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) and check the requirements for your lesson. Lesson 17 requires Python 3.11+ and its own dependencies; its .NET alternative requires the .NET 8 SDK or later.
+To run Python examples locally, [install Python 3.14.11](https://www.python.org/downloads/release/python-31411/) and follow the [local setup guide](./02-setup-local.md?WT.mc_id=academic-105485-koreyst). Python 3.12 is the course minimum. Lesson 17 has its own dependencies; its .NET alternative requires the .NET 8 SDK or later.
 
 To then use the repository, you need to clone it:
 
@@ -118,37 +118,30 @@ You can follow the [MiniConda installation guide](https://docs.anaconda.com/free
 
 With Miniconda installed, you need to clone the [repository](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (if you haven't already)
 
-Next, you need to create a virtual environment. To do this with Conda, go ahead and create a new environment file (_environment.yml_). If you are following along using Codespaces, create this within the `.devcontainer` directory, thus `.devcontainer/environment.yml`.
-
-Go ahead and populate your environment file with the snippet below:
+Use the provided `.devcontainer/environment.yml` file. It selects the latest Python
+3.14 patch available in Conda's `defaults` channel:
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
   - defaults
-  - microsoft
 dependencies:
-  - python=<python-version>
-  - openai
-  - python-dotenv
+  - python=3.14
   - pip
-  - pip:
-      - azure-ai-ml
 ```
 
-If you find you are getting errors using conda you can manually install the Microsoft AI Libraries using the following command in a terminal.
-
-```
-conda install -c microsoft azure-ai-ml
-```
-
-The environment file specifies the dependencies we need. `<environment-name>` refers to the name you would like to use for your Conda environment, and `<python-version>` is the version of Python you would like to use. For Lesson 17, choose `3.11` or later and install its lesson-local requirements rather than relying on this general environment alone.
+Conda releases can lag behind Python.org. To use the exact Python 3.14.11 release,
+follow the native Python option in the [local setup guide](./02-setup-local.md?WT.mc_id=academic-105485-koreyst).
+For a lesson with its own requirements file, create a separate environment and
+install those requirements rather than mixing SDK stacks.
 
 With that done, you can go ahead and create your Conda environment by running the commands below in your command line/terminal
 
 ```bash
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 Refer to the [Conda environments guide](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) if you run into any issues.

@@ -62,7 +62,7 @@ az cognitiveservices account deployment create \
 
 ## Required software
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) or greater
+- [Python 3.12 or later](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); Python 3.14.11 is recommended for a new environment.
 
 ## Environment variables
 

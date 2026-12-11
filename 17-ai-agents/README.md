@@ -148,9 +148,9 @@ code or persist your state.
 
 ### Set up this lesson
 
-Use **Python 3.11+**. Although some Foundry SDKs support Python 3.10, the current
-Agent Framework packages require 3.11 or later. These lesson-local dependencies do
-not change the Python requirements for the rest of the course.
+Use **Python 3.14.11** for a new environment; **Python 3.12** is the course minimum.
+Keep this lesson's pinned Agent Framework packages in a separate virtual
+environment rather than mixing them with the root course dependencies.
 
 From `17-ai-agents`, create and activate a virtual environment using the
 [local setup instructions](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst), then run:
