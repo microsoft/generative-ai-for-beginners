@@ -1,20 +1,20 @@
 # Persediaan data transkripsi
 
-Skrip persediaan data transkripsi memuat turun transkrip video YouTube dan menyediakannya untuk digunakan dengan contoh Carian Semantik menggunakan OpenAI Embeddings dan Functions.
+Skrip persediaan data transkripsi memuat turun transkrip video YouTube dan menyediakannya untuk digunakan dengan sampel Carian Semantik dengan Embedding dan Fungsi OpenAI.
 
 Skrip persediaan data transkripsi telah diuji pada keluaran terkini Windows 11, macOS Ventura dan Ubuntu 22.04 (dan ke atas).
 
 ## Cipta sumber Azure OpenAI Service yang diperlukan
 
 > [!IMPORTANT]
-> Kami mencadangkan anda mengemas kini Azure CLI kepada versi terkini untuk memastikan keserasian dengan OpenAI
+> Kami mengesyorkan agar anda mengemas kini Azure CLI kepada versi terkini bagi memastikan keserasian dengan OpenAI
 > Lihat [Dokumentasi](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Cipta kumpulan sumber
 
 > [!NOTE]
 > Untuk arahan ini, kami menggunakan kumpulan sumber bernama "semantic-video-search" di East US.
-> Anda boleh menukar nama kumpulan sumber, tetapi apabila menukar lokasi sumber,
+> Anda boleh menukar nama kumpulan sumber, tetapi jika menukar lokasi sumber, 
 > semak [jadual ketersediaan model](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
@@ -62,7 +62,7 @@ az cognitiveservices account deployment create \
 
 ## Perisian yang diperlukan
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) atau lebih tinggi
+- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) atau lebih baharu
 
 ## Pemboleh ubah persekitaran
 
@@ -70,106 +70,68 @@ Pemboleh ubah persekitaran berikut diperlukan untuk menjalankan skrip persediaan
 
 ### Pada Windows
 
-Disyorkan supaya pemboleh ubah ditambahkan pada pemboleh ubah persekitaran `user` anda.
+Anda disyorkan untuk menambahkan pemboleh ubah pada `user` pemboleh ubah persekitaran.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` untuk [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- You can add the environment variables to your PowerShell profile.
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
-``` -->
 
 ### Pada Linux dan macOS
 
-Disyorkan supaya eksport berikut ditambahkan pada fail `~/.bashrc` atau `~/.zshrc` anda.
+Anda disyorkan untuk menambahkan arahan eksport berikut pada `~/.bashrc` atau `~/.zshrc` fail.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
 ## Pasang pustaka Python yang diperlukan
 
-1. Pasang [klien git](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) jika belum dipasang.
-1. Dari tetingkap `Terminal`, klon sampel ke folder repo pilihan anda.
+Skrip penyediaan data disertakan dalam repositori ini; anda tidak perlu mengklon repositori sampel yang berasingan. Dari akar repositori, masukkan folder skrip dan cipta persekitaran maya.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+Pada Windows:
 
-1. Navigasi ke folder `data_prep`.
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+Pada macOS dan Linux:
 
-1. Cipta persekitaran maya Python.
-
-    Pada Windows:
-
-    ```powershell
-    python -m venv .venv
-    ```
-
-    Pada macOS dan Linux:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Aktifkan persekitaran maya Python.
-
-   Pada Windows:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   Pada macOS dan Linux:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. Pasang pustaka yang diperlukan.
-
-   Pada Windows:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   Pada macOS dan Linux:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
 ## Jalankan skrip persediaan data transkripsi YouTube
+
+Jalankan arahan untuk sistem pengendalian anda dari folder `08-building-search-applications/scripts` . Skrip ini memanggil YouTube Data API dan Azure OpenAI, yang mungkin dikenakan caj.
 
 ### Pada Windows
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### Pada macOS dan Linux
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+Indeks carian tiga minit ditulis ke `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

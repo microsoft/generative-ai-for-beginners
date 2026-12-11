@@ -1,10 +1,10 @@
 # Persiapan data transkripsi
 
-Skrip persiapan data transkripsi mengunduh transkrip video YouTube dan menyiapkannya untuk digunakan dengan contoh Pencarian Semantik dengan Embedding dan Fungsi OpenAI.
+Skrip persiapan data transkripsi mengunduh transkrip video YouTube dan menyiapkannya agar dapat digunakan dengan contoh Pencarian Semantik menggunakan Embeddings dan Functions OpenAI.
 
 Skrip persiapan data transkripsi telah diuji pada rilis terbaru Windows 11, macOS Ventura, dan Ubuntu 22.04 (dan yang lebih baru).
 
-## Membuat sumber daya Azure OpenAI Service yang diperlukan
+## Buat sumber daya Azure OpenAI Service yang diperlukan
 
 > [!IMPORTANT]
 > Kami menyarankan Anda memperbarui Azure CLI ke versi terbaru untuk memastikan kompatibilitas dengan OpenAI
@@ -13,8 +13,8 @@ Skrip persiapan data transkripsi telah diuji pada rilis terbaru Windows 11, macO
 1. Buat grup sumber daya
 
 > [!NOTE]
-> Untuk instruksi ini, kami menggunakan grup sumber daya bernama "semantic-video-search" di East US.
-> Anda dapat mengubah nama grup sumber daya, tetapi saat mengubah lokasi sumber daya, 
+> Untuk petunjuk ini, kami menggunakan grup sumber daya bernama "semantic-video-search" di East US.
+> Anda dapat mengubah nama grup sumber daya, tetapi jika mengubah lokasi sumber daya, 
 > periksa [tabel ketersediaan model](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
@@ -70,106 +70,68 @@ Variabel lingkungan berikut diperlukan untuk menjalankan skrip persiapan data tr
 
 ### Di Windows
 
-Sebaiknya tambahkan variabel ke variabel lingkungan `user` Anda.
+Disarankan untuk menambahkan variabel ke `user` variabel lingkungan Anda.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` untuk [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- You can add the environment variables to your PowerShell profile.
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
-``` -->
 
 ### Di Linux dan macOS
 
-Sebaiknya tambahkan ekspor berikut ke file `~/.bashrc` atau `~/.zshrc` Anda.
+Disarankan untuk menambahkan ekspor berikut ke berkas `~/.bashrc` atau `~/.zshrc` Anda.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Menginstal pustaka Python yang diperlukan
+## Instal pustaka Python yang diperlukan
 
-1. Instal [klien git](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) jika belum terinstal.
-1. Dari jendela `Terminal`, klon contoh ke folder repo pilihan Anda.
+Skrip persiapan data disertakan dalam repositori ini; Anda tidak perlu mengkloning repositori contoh terpisah. Dari direktori root repositori, masuk ke folder skrip dan buat lingkungan virtual.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+Di Windows:
 
-1. Buka folder `data_prep`.
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+Di macOS dan Linux:
 
-1. Buat lingkungan virtual Python.
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-    Di Windows:
+## Jalankan skrip persiapan data transkripsi YouTube
 
-    ```powershell
-    python -m venv .venv
-    ```
-
-    Di macOS dan Linux:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Aktifkan lingkungan virtual Python.
-
-   Di Windows:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   Di macOS dan Linux:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. Instal pustaka yang diperlukan.
-
-   Di Windows:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   Di macOS dan Linux:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## Menjalankan skrip persiapan data transkripsi YouTube
+Jalankan perintah untuk sistem operasi Anda dari folder `08-building-search-applications/scripts` . Skrip tersebut memanggil YouTube Data API dan Azure OpenAI, yang dapat menimbulkan biaya.
 
 ### Di Windows
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### Di macOS dan Linux
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+Indeks pencarian tiga menit ditulis ke `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
