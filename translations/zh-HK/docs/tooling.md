@@ -2,7 +2,7 @@
 
 ## 將課程內容匯出為 PDF
 
-使用 Node.js 22 或以上版本。在儲存庫根目錄執行：
+請使用 Node.js 22 或更新版本。在儲存庫根目錄執行：
 
 ```shell
 npm ci
@@ -10,23 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-在 Linux 上，Playwright 可能亦需要瀏覽器系統相依項目。請使用
-安裝 `npx playwright install --with-deps chromium`.
+在 Linux 上，Playwright 可能亦需要瀏覽器系統相依套件。請安裝它們
+時使用 `npx playwright install --with-deps chromium`.
 
-轉換器會讀取 Markdown 章節連結所在的 `docs/_sidebar.md`，並依序
-寫入 `pdf/readme.pdf`。編輯 `docsifytopdf.js` 以變更內容檔案、
+轉換器會讀取 `docs/_sidebar.md`中的 Markdown 章節連結，並依序
+然後寫入 `pdf/readme.pdf`。編輯 `docsifytopdf.js` 以變更目錄檔案、
 輸出路徑、列印邊界或媒體模式。相對章節圖片會從
-其原始目錄解析。即使執行失敗，也一律會移除暫存 HTML。
+其原始目錄解析。臨時 HTML 一律會移除，即使發生錯誤也一樣。
 
-匯出功能使用 Markdown-it 和 Playwright 的 Chromium，而非已停止維護的
-docsify-to-pdf 工具鏈。渲染文件中的 JavaScript 已停用。
+匯出功能使用 Markdown-it 和 Playwright 的 Chromium，而非已停用的
+docsify-to-pdf 工具鏈。轉譯文件中的 JavaScript 會停用。
 
-## TypeScript 課程的相依項目
+## TypeScript 課程相依套件
 
-TypeScript 課程應用程式需要 Node.js 20 或 22 及以上版本。它們會暫時
-只將 nodemon 的 minimatch 相依項目覆寫為 11.0.8 或以上版本，因為
-nodemon 3.1.14 仍要求使用有漏洞的 10 版。當
-nodemon 在上游支援已修補的 minimatch 版本時，請移除這項覆寫。
+TypeScript 課程應用程式需要 Node.js 20 或 22 及更新版本。它們會暫時
+只將 nodemon 的 minimatch 相依套件覆寫為 11 版，因為 nodemon 3.1.14
+仍要求使用 10 版。請確保每份鎖定的 minimatch 副本皆為 11.0.10 或
+更新版本，包括 glob 的傳遞相依套件；nodemon 的覆寫並不涵蓋該相依套件。
+11.0.6 至 11.0.9 版本受
+[GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
+影響。當 nodemon 在上游支援已修補的 minimatch 版本後，請移除覆寫設定。
 
 ---
 
