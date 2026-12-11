@@ -197,13 +197,13 @@ Edu4All students need images for their assessments. Build an app that generates 
 
 Try it yourself, then compare with the reference solutions:
 
-- Python (Azure): [aoai-solution.py](./python/aoai-solution.py)
-- Python (Azure) full generation app: [aoai-app.py](./python/aoai-app.py)
-- Python (OpenAI): [oai-app.py](./python/oai-app.py)
-- TypeScript (Azure): [typescript/image-generation-app](./typescript/image-generation-app)
-- .NET (Azure): [dotnet/notebook-azure-openai.dib](./dotnet/notebook-azure-openai.dib) retains its older SDK path. Its Flare request contract and runtime still need validation; use the Python or TypeScript v1 example for this migration.
+- **Python (Azure) solution:** Compare your work with [aoai-solution.py](./python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **Python (Azure) app:** Explore the full generation example in [aoai-app.py](./python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Python (OpenAI) app:** See the direct OpenAI example in [oai-app.py](./python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **TypeScript (Azure) app:** Explore [the image-generation project](./typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **.NET (Azure) notebook:** [notebook-azure-openai.dib](./dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) retains its older SDK path. Its Flare request contract and runtime still need validation; use the Python or TypeScript v1 example for this migration.
 
-Also work through the notebooks in [python/](./python) (`aoai-assignment.ipynb` for Azure, `oai-assignment.ipynb` for OpenAI).
+For guided practice, work through the notebooks in [the Python folder](./python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` for Azure or `oai-assignment.ipynb` for OpenAI.
 
 ## Great work! Continue your learning
 
