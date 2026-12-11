@@ -1,34 +1,34 @@
 # ট্রান্সক্রিপশন ডেটা প্রস্তুতি
 
-ট্রান্সক্রিপশন ডেটা প্রস্তুতি স্ক্রিপ্টগুলি YouTube ভিডিও ট্রান্সক্রিপ্ট ডাউনলোড করে এবং সেগুলোকে Semantic Search with OpenAI Embeddings and Functions নমুনার সাথে ব্যবহারের জন্য প্রস্তুত করে।
+ট্রান্সক্রিপশন ডেটা প্রস্তুতির স্ক্রিপ্টগুলো YouTube ভিডিওর ট্রান্সক্রিপ্ট ডাউনলোড করে এবং OpenAI Embeddings ও Functions-সহ Semantic Search নমুনায় ব্যবহারের জন্য প্রস্তুত করে।
 
-ট্রান্সক্রিপশন ডেটা প্রস্তুতি স্ক্রিপ্টগুলি সর্বশেষ রিলিজ Windows 11, macOS Ventura এবং Ubuntu 22.04 (এবং তার উপরে) পরিক্ষিত হয়েছে।
+ট্রান্সক্রিপশন ডেটা প্রস্তুতির স্ক্রিপ্টগুলো Windows 11, macOS Ventura এবং Ubuntu 22.04-এর সর্বশেষ সংস্করণগুলোতে পরীক্ষা করা হয়েছে (এবং এর পরের সংস্করণগুলোতে).
 
-## প্রয়োজনীয় Azure OpenAI সার্ভিস রিসোর্স তৈরি করুন
+## প্রয়োজনীয় Azure OpenAI Service রিসোর্স তৈরি করুন
 
 > [!IMPORTANT]
-> OpenAI এর সাথে সামঞ্জস্যতা নিশ্চিত করার জন্য আমরা পরামর্শ দিই Azure CLI সর্বশেষ সংস্করণে আপডেট করুন
-> দেখুন [Documentation](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> OpenAI-এর সঙ্গে সামঞ্জস্য নিশ্চিত করতে Azure CLI-কে সর্বশেষ সংস্করণে আপডেট করার পরামর্শ দিচ্ছি
+> দেখুন [ডকুমেন্টেশন](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. একটি রিসোর্স গ্রুপ তৈরি করুন
 
 > [!NOTE]
-> এই নির্দেশনাগুলির জন্য আমরা East US এ "semantic-video-search" নামে একটি রিসোর্স গ্রুপ ব্যবহার করছি।
-> আপনি রিসোর্স গ্রুপের নাম পরিবর্তন করতে পারেন, কিন্তু রিসোর্সের অবস্থান পরিবর্তন করার সময়, 
-> চেক করুন [মডেল উপলব্ধতা টেবিল](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst)।
+> এই নির্দেশনাগুলোর জন্য আমরা East US-এ "semantic-video-search" নামের রিসোর্স গ্রুপটি ব্যবহার করছি।
+> আপনি রিসোর্স গ্রুপের নাম পরিবর্তন করতে পারেন, তবে রিসোর্সগুলোর অবস্থান পরিবর্তন করলে, 
+> দেখে নিন [মডেলের উপলভ্যতার সারণি](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. একটি Azure OpenAI পরিষেবা সম্পদ তৈরি করুন।
+1. একটি Azure OpenAI Service রিসোর্স তৈরি করুন।
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. এই অ্যাপ্লিকেশনে ব্যবহারের জন্য এন্ডপয়েন্ট এবং কী পান
+1. এই অ্যাপ্লিকেশনে ব্যবহারের জন্য এন্ডপয়েন্ট এবং কী সংগ্রহ করুন
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -37,9 +37,9 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. নিম্নলিখিত মডেলগুলি স্থাপন করুন:
+1. নিচের মডেলগুলো ডিপ্লয় করুন:
    - `text-embedding-3-small` সংস্করণ `1`, যার নাম `text-embedding-3-small`
-   - `gpt-5-mini` যার নাম `gpt-5-mini`
+   - `gpt-5-mini` নামক `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -62,114 +62,76 @@ az cognitiveservices account deployment create \
 
 ## প্রয়োজনীয় সফটওয়্যার
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) অথবা এর বেশি
+- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) বা তার পরবর্তী সংস্করণ
 
-## পরিবেশ ভেরিয়েবলগুলি
+## পরিবেশ ভেরিয়েবল
 
-YouTube ট্রান্সক্রিপশন ডেটা প্রস্তুতি স্ক্রিপ্ট চালানোর জন্য নিম্নলিখিত পরিবেশ ভেরিয়েবলগুলি প্রয়োজন।
+YouTube ট্রান্সক্রিপশন ডেটা প্রস্তুতির স্ক্রিপ্টগুলো চালাতে নিচের পরিবেশ ভেরিয়েবলগুলো প্রয়োজন।
 
-### উইন্ডোজ-এ
+### Windows-এ
 
-বিকল্প হিসেবে ভেরিয়েবলগুলি আপনার `user` পরিবেশ ভেরিয়েবলে যুক্ত করার পরামর্শ দেওয়া হয়।
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` জন্য [USER] > `New`।
+ভেরিয়েবলগুলো যোগ করার পরামর্শ দেওয়া হচ্ছে আপনার `user` পরিবেশ ভেরিয়েবলগুলোতে।
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` এর জন্য [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-<!-- আপনি আপনার PowerShell প্রোফাইলে পরিবেশের চলকগুলি যোগ করতে পারেন।
+### Linux ও macOS-এ
 
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
-``` -->
-
-### লিনাক্স এবং ম্যাকওএস এ
-
-আপনার `~/.bashrc` অথবা `~/.zshrc` ফাইলে নিম্নলিখিত এক্সপোর্টগুলি যোগ করার পরামর্শ দেওয়া হয়।
+নিচের export-গুলো যোগ করার পরামর্শ দেওয়া হচ্ছে আপনার `~/.bashrc` অথবা `~/.zshrc` ফাইলে।
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## প্রয়োজনীয় পাইথন লাইব্রেরিগুলি ইনস্টল করুন
+## প্রয়োজনীয় Python লাইব্রেরিগুলো ইনস্টল করুন
 
-1. যদি ইতোমধ্যে ইনস্টল করা না থাকে তবে [git ক্লায়েন্ট](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) ইনস্টল করুন।
-1. একটি `Terminal` উইন্ডো থেকে, উদাহরণটি আপনার পছন্দসই রিপো ফোল্ডারে ক্লোন করুন।
+ডেটা প্রস্তুতির স্ক্রিপ্টগুলো এই রিপোজিটরিতে অন্তর্ভুক্ত রয়েছে; আলাদা কোনো নমুনা রিপোজিটরি ক্লোন করার দরকার নেই। রিপোজিটরির মূল ডিরেক্টরি থেকে scripts ফোল্ডারে যান এবং একটি ভার্চুয়াল এনভায়রনমেন্ট তৈরি করুন।
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
-
-1. `data_prep` ফোল্ডারে যান।
-
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
-
-1. একটি পাইথন ভার্চুয়াল পরিবেশ তৈরি করুন।
-
-    উইন্ডোজে:
-
-    ```powershell
-    python -m venv .venv
-    ```
-
-    ম্যাকওএস এবং লিনাক্সে:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. পাইথন ভার্চুয়াল পরিবেশটি সক্রিয় করুন।
-
-   উইন্ডোজে:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   ম্যাকওএস এবং লিনাক্সে:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. প্রয়োজনীয় লাইব্রেরিগুলি ইনস্টল করুন।
-
-   উইন্ডোজে:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   ম্যাকওএস এবং লিনাক্সে:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## ইউটিউব ট্রান্সক্রিপশন ডেটা প্রিপ স্ক্রিপ্ট চালান
-
-### উইন্ডোজে
+Windows-এ:
 
 ```powershell
-.\transcripts_prepare.ps1
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-### ম্যাকওএস এবং লিনাক্সে
+macOS ও Linux-এ:
 
 ```bash
-./transcripts_prepare.sh
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
+
+## YouTube ট্রান্সক্রিপশন ডেটা প্রস্তুতির স্ক্রিপ্টগুলো চালান
+
+আপনার অপারেটিং সিস্টেমের জন্য প্রযোজ্য কমান্ডটি চালান `08-building-search-applications/scripts` ফোল্ডার থেকে। স্ক্রিপ্টগুলো YouTube Data API এবং Azure OpenAI ব্যবহার করে, যার জন্য চার্জ প্রযোজ্য হতে পারে।
+
+### Windows-এ
+
+```powershell
+.\prepare_transcripts_ai_show.ps1
+```
+
+### macOS ও Linux-এ
+
+```bash
+./prepare_transcripts_ai_show.sh
+```
+
+তিন মিনিটের সার্চ ইনডেক্সটি এখানে লেখা হয় `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
