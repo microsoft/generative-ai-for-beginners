@@ -1,21 +1,21 @@
-# Forberedelse av transkripsjonsdata
+# Klargjøring av transkripsjonsdata
 
-Skriptene for forberedelse av transkripsjonsdata laster ned YouTube-video transkripsjoner og forbereder dem for bruk med eksemplet Semantisk søk med OpenAI-innbokser og funksjoner.
+Skriptene for klargjøring av transkripsjonsdata laster ned transkripsjoner av YouTube-videoer og klargjør dem for bruk med eksempelet Semantic Search with OpenAI Embeddings and Functions.
 
-Skriptene for forberedelse av transkripsjonsdata er testet på nyeste utgaver av Windows 11, macOS Ventura og Ubuntu 22.04 (og nyere).
+Skriptene for klargjøring av transkripsjonsdata er testet på de nyeste versjonene av Windows 11, macOS Ventura og Ubuntu 22.04 (og nyere).
 
 ## Opprett nødvendige Azure OpenAI Service-ressurser
 
 > [!IMPORTANT]
-> Vi anbefaler at du oppdaterer Azure CLI til nyeste versjon for å sikre kompatibilitet med OpenAI
-> Se [Dokumentasjon](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Vi anbefaler at du oppdaterer Azure CLI til den nyeste versjonen for å sikre kompatibilitet med OpenAI
+> Se [dokumentasjonen](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Opprett en ressursgruppe
 
 > [!NOTE]
-> For disse instruksjonene bruker vi ressursgruppen som heter "semantic-video-search" i East US.
-> Du kan endre navnet på ressursgruppen, men når du endrer plasseringen for ressursene,
-> sjekk [tabellen for modelltilgjengelighet](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> I denne veiledningen bruker vi ressursgruppen «semantic-video-search» i East US.
+> Du kan endre navnet på ressursgruppen, men hvis du endrer plasseringen for ressursene, 
+> sjekk [tabellen over tilgjengelige modeller](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Hent endepunkt og nøkler for bruk i denne applikasjonen
+1. Hent endepunktet og nøklene som skal brukes i dette programmet
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -66,110 +66,72 @@ az cognitiveservices account deployment create \
 
 ## Miljøvariabler
 
-Følgende miljøvariabler er nødvendige for å kjøre skriptene for forberedelse av YouTube-transkripsjonsdata.
+Følgende miljøvariabler er nødvendige for å kjøre skriptene for klargjøring av YouTube-transkripsjonsdata.
 
 ### På Windows
 
-Anbefaler å legge til variablene i dine `user`-miljøvariabler.
-`Windows Start` > `Rediger systemmiljøvariabler` > `Miljøvariabler` > `Brukervariabler` for [USER] > `Ny`.
+Vi anbefaler at du legger til variablene i `user` miljøvariablene.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` for [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- Du kan legge til miljøvariablene i din PowerShell-profil.
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<din Azure OpenAI Service API-nøkkel>"
-$env:AZURE_OPENAI_ENDPOINT = "<ditt Azure OpenAI Service endepunkt>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<ditt Azure OpenAI Service modell distribusjonsnavn>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<din Google utvikler API-nøkkel>"
-``` -->
 
 ### På Linux og macOS
 
-Anbefaler å legge til følgende exports i din `~/.bashrc` eller `~/.zshrc`-fil.
+Vi anbefaler at du legger til følgende eksportkommandoer i `~/.bashrc` eller `~/.zshrc` filen.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Installer nødvendige Python-biblioteker
+## Installer de nødvendige Python-bibliotekene
 
-1. Installer [git-klienten](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) om den ikke allerede er installert.
-1. Fra et `Terminal`-vindu, klon eksemplet til din foretrukne repo-mappe.
+Skriptene for klargjøring av data er inkludert i dette repositoriet; du trenger ikke å klone et separat eksempelrepository. Gå til skriptmappen fra roten av repositoriet, og opprett et virtuelt miljø.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+På Windows:
 
-1. Naviger til `data_prep`-mappen.
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+På macOS og Linux:
 
-1. Opprett et Python virtuelt miljø.
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-    På Windows:
+## Kjør skriptene for klargjøring av YouTube-transkripsjonsdata
 
-    ```powershell
-    python -m venv .venv
-    ```
-
-    På macOS og Linux:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Aktiver det virtuelle Python-miljøet.
-
-   På Windows:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   På macOS og Linux:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. Installer nødvendige biblioteker.
-
-   På Windows:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   På macOS og Linux:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## Kjør skriptene for forberedelse av YouTube-transkripsjonsdata
+Kjør kommandoen for operativsystemet ditt fra mappen `08-building-search-applications/scripts` . Skriptene kaller YouTube Data API og Azure OpenAI, noe som kan medføre kostnader.
 
 ### På Windows
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### På macOS og Linux
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+Søkeindeksen for tre minutter skrives til `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
