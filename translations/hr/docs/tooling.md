@@ -1,8 +1,8 @@
 # Alati repozitorija
 
-## Izvoz nastavnog plana i programa u PDF
+## Izvoz kurikuluma u PDF
 
-Upotrijebite Node.js 22 ili noviju verziju. U korijenskom direktoriju repozitorija pokrenite:
+Koristite Node.js 22 ili noviji. U korijenu repozitorija pokrenite:
 
 ```shell
 npm ci
@@ -10,23 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-Na Linuxu će Playwrightu možda biti potrebne i sistemske ovisnosti preglednika. Instalirajte ih
+U Linuxu Playwright može zahtijevati i sistemske ovisnosti preglednika. Instalirajte ih
 pomoću `npx playwright install --with-deps chromium`.
 
-Pretvarač čita poveznice na poglavlja u Markdownu iz datoteke `docs/_sidebar.md` redom
-i zapisuje `pdf/readme.pdf`. Uredite `docsifytopdf.js` da biste promijenili datoteke sadržaja,
-izlaznu putanju, margine ispisa ili način rada medija. Putanje do slika u poglavljima određuju se
-prema njihovim izvornim direktorijima. Privremeni HTML uvijek se uklanja, čak i u slučaju pogreške.
+Pretvarač čita poveznice na poglavlja u Markdownu u `docs/_sidebar.md`, redom,
+i zapisuje `pdf/readme.pdf`. Uredite `docsifytopdf.js` da biste promijenili datoteke sa sadržajem,
+izlaznu putanju, margine ispisa ili način rada medija. Relativne slike poglavlja razrješavaju se iz
+njihovih izvornih direktorija. Privremeni HTML uvijek se uklanja, čak i u slučaju neuspjeha.
 
-Izvoz upotrebljava Markdown-it i Playwrightov Chromium umjesto zastarjelog
-skupa alata docsify-to-pdf. JavaScript u prikazanom dokumentu onemogućen je.
+Izvoz koristi Markdown-it i Chromium iz Playwrighta umjesto zastarjelog
+lanca alata docsify-to-pdf. JavaScript u prikazanom dokumentu je onemogućen.
 
-## Ovisnosti TypeScript lekcija
+## Ovisnosti lekcija za TypeScript
 
-Aplikacije TypeScript lekcija zahtijevaju Node.js 20 ili 22 i novije verzije. Privremeno
-nadjačavaju samo nodemonovu ovisnost minimatch i postavljaju je na verziju 11.0.8 ili noviju jer
-nodemon 3.1.14 i dalje traži ranjivu verziju 10. Uklonite nadjačavanje kada
-nodemon u upstreamu bude podržavao zakrpanu verziju minimatcha.
+Aplikacije lekcija za TypeScript zahtijevaju Node.js 20 ili 22 i noviji. Privremeno
+nadjačavaju samo ovisnost minimatch alata nodemon na verziju 11 jer nodemon 3.1.14
+i dalje traži verziju 10. Svaku zaključanu kopiju minimatcha zadržite na verziji 11.0.10 ili
+novijoj, uključujući tranzitivnu ovisnost paketa glob, koju nadjačavanje za nodemon ne
+obuhvaća. Verzije 11.0.6 do 11.0.9 zahvaćene su ranjivošću
+[GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
+Uklonite nadjačavanje kada nodemon u izvornom projektu podrži zakrpanu verziju minimatcha.
 
 ---
 

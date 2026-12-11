@@ -1,8 +1,8 @@
-# Orodja repozitorija
+# Orodja za repozitorij
 
 ## Izvoz učnega načrta v PDF
 
-Uporabite Node.js 22 ali novejšo različico. V korenski mapi repozitorija zaženite:
+Uporabite Node.js 22 ali novejšo različico. V korenu repozitorija zaženite:
 
 ```shell
 npm ci
@@ -10,23 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-V Linuxu lahko Playwright zahteva tudi sistemske odvisnosti brskalnika. Namestite jih
+V Linuxu bo Playwright morda potreboval tudi sistemske odvisnosti brskalnika. Namestite jih
 z `npx playwright install --with-deps chromium`.
 
-Pretvornik prebere povezave do poglavij Markdown v `docs/_sidebar.md` v navedenem vrstnem redu
-in zapiše `pdf/readme.pdf`. Uredite `docsifytopdf.js`, da spremenite datoteke z vsebino,
-izhodno pot, robove za tiskanje ali način medija. Relativne slike poglavij se razrešijo glede na
-njihove izvirne mape. Začasna koda HTML se vedno odstrani, tudi ob napaki.
+Pretvornik prebere povezave do poglavij Markdown v `docs/_sidebar.md`, po vrstnem redu,
+in zapiše `pdf/readme.pdf`. Uredite `docsifytopdf.js` za spremembo datotek z vsebino, izhodne poti, robov za tiskanje ali načina predstavnosti.
+Relativne slike poglavij se razrešujejo glede na
+njihove izvorne imenike. Začasni HTML se vedno odstrani, tudi ob napaki.
 
-Izvoz namesto opuščene verige orodij docsify-to-pdf uporablja Markdown-it in Chromium v Playwrightu.
-JavaScript v upodobljenem dokumentu je onemogočen.
+Izvoz namesto opuščene
+verige orodij docsify-to-pdf uporablja Markdown-it in Chromium v Playwrightu. JavaScript v upodobljenem dokumentu je onemogočen.
 
-## Odvisnosti lekcij TypeScript
+## Odvisnosti aplikacij lekcij TypeScript
 
 Aplikacije lekcij TypeScript zahtevajo Node.js 20 ali 22 oziroma novejšo različico. Začasno
-preglasijo samo odvisnost minimatch v nodemonu na različico 11.0.8 ali novejšo, ker
-nodemon 3.1.14 še vedno zahteva ranljivo različico 10. Odstranite preglasitev, ko
-nodemon v nadrejenem projektu podpre popravljeno različico minimatch.
+prepišejo samo odvisnost nodemon od minimatch na različico 11, ker nodemon 3.1.14
+še vedno zahteva različico 10. Vsako zaklenjeno kopijo minimatch ohranite na različici 11.0.10 ali
+novejši, vključno s prehodno odvisnostjo glob, ki je prepis za nodemon ne
+zajema. Različice od 11.0.6 do 11.0.9 so prizadete zaradi
+[GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
+Prepis odstranite, ko bo nodemon v nadaljnjih izdajah podpiral popravljeno različico minimatch.
 
 ---
 
