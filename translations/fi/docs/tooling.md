@@ -1,8 +1,8 @@
-# Repositorion työkalut
+# Tietovaraston työkalut
 
-## Vie opetussuunnitelma PDF-tiedostoksi
+## Vie opetussuunnitelma PDF:ksi
 
-Käytä Node.js-versiota 22 tai uudempaa. Suorita repositorion juurihakemistosta:
+Käytä Node.js 22:ta tai uudempaa. Suorita tietovaraston juuresta:
 
 ```shell
 npm ci
@@ -10,23 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-Linuxissa Playwright saattaa vaatia myös selaimen järjestelmäriippuvuuksia. Asenna ne
+Linuxissa Playwright saattaa tarvita myös selaimen järjestelmäriippuvuuksia. Asenna ne
 komennolla `npx playwright install --with-deps chromium`.
 
-Muunnin lukee Markdown-lukujen linkit tiedostosta `docs/_sidebar.md` järjestyksessä
-ja kirjoittaa tiedoston `pdf/readme.pdf`. Muokkaa tiedostoa `docsifytopdf.js` muuttaaksesi sisältötiedostoja,
-tulosteen polkua, tulostusmarginaaleja tai mediatilaa. Suhteelliset kuvatiedostojen polut ratkaistaan niiden
-alkuperäisistä hakemistoista. Väliaikainen HTML poistetaan aina, myös virhetilanteissa.
+Muunnin lukee Markdown-lukujen linkit tiedostosta `docs/_sidebar.md`, järjestyksessä,
+ja kirjoittaa `pdf/readme.pdf`. Muokkaa tiedostoa `docsifytopdf.js` muuttaaksesi sisältötiedostoja,
+tulostuspolkua, tulostusmarginaaleja tai mediatilaa. Suhteelliset lukukuvat ratkaistaan
+niiden alkuperäisistä hakemistoista. Väliaikainen HTML poistetaan aina, myös virheen sattuessa.
 
-Viennissä käytetään Markdown-it- ja Playwrightin Chromium-työkaluja käytöstä poistetun
-docsify-to-pdf-työkaluketjun sijaan. JavaScript on renderöidyssä dokumentissa pois käytöstä.
+Viennissä käytetään Markdown-it-kirjastoa ja Playwrightin Chromiumia vanhentuneen
+docsify-to-pdf-työkaluketjun sijaan. Renderöidyn dokumentin JavaScript on poistettu käytöstä.
 
-## TypeScript-oppitunnin riippuvuudet
+## TypeScript-oppituntien riippuvuudet
 
-TypeScript-oppitunnin sovellukset vaativat Node.js-version 20 tai 22 tai uudemman. Ne
-ohittavat väliaikaisesti vain nodemonin minimatch-riippuvuuden ja käyttävät versiota 11.0.8 tai uudempaa, koska
-nodemon 3.1.14 pyytää edelleen haavoittuvaa versiota 10. Poista ohitus, kun
-nodemon tukee ylävirrassa korjattua minimatch-versiota.
+TypeScript-oppituntien sovellukset edellyttävät Node.js 20:tä tai 22:ta tai uudempaa. Ne ohittavat tilapäisesti
+vain nodemonin minimatch-riippuvuuden ja asettavat sen versioksi 11, koska nodemon 3.1.14
+pyytää yhä versiota 10. Pidä jokainen lukittu minimatch-kopio versiossa 11.0.10 tai
+uudempana, mukaan lukien globin transitiivinen riippuvuus, jota nodemonin ohitus ei
+kata. Versioissa 11.0.6–11.0.9 on haavoittuvuus
+[GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
+Poista ohitus, kun nodemon tukee ylävirrassa korjattua minimatch-versiota.
 
 ---
 
