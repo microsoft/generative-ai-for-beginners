@@ -1,21 +1,21 @@
 # 文字起こしデータの準備
 
-文字起こしデータの準備スクリプトは、YouTube動画の文字起こしをダウンロードし、OpenAI EmbeddingsとFunctionsを使用したセマンティック検索のサンプルで利用できるように準備します。
+文字起こしデータ準備スクリプトは、YouTube動画の文字起こしをダウンロードし、OpenAI EmbeddingsとFunctionsを使用したセマンティック検索のサンプルで利用できるように準備します。
 
-文字起こしデータの準備スクリプトは、Windows 11、macOS Ventura、Ubuntu 22.04の最新リリースでテスト済みです (以降).
+文字起こしデータ準備スクリプトは、Windows 11、macOS Ventura、Ubuntu 22.04の最新リリースでテストされています (およびそれ以降のバージョン).
 
 ## 必要なAzure OpenAI Serviceリソースを作成する
 
 > [!IMPORTANT]
-> OpenAIとの互換性を確保するため、Azure CLIを最新バージョンに更新することをお勧めします。
-> 詳細は [ドキュメント](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> OpenAIとの互換性を確保するため、Azure CLIを最新バージョンに更新することをお勧めします
+> 参照： [ドキュメント](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. リソースグループを作成する
 
 > [!NOTE]
-> この手順では、米国東部にある「semantic-video-search」という名前のリソースグループを使用します。
+> ここでは、East USにある「semantic-video-search」という名前のリソースグループを使用します。
 > リソースグループの名前は変更できますが、リソースの場所を変更する場合は、 
-> 次の [モデルの利用可能状況一覧を](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> 以下の [モデルの利用可能性テーブル](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. 次のモデルをデプロイします：
-   - `text-embedding-3-small` バージョン `1`という名前の `text-embedding-3-small`
-   - `gpt-5-mini` という名前の `gpt-5-mini`
+   - `text-embedding-3-small` バージョン `1`、次の名前で `text-embedding-3-small`
+   - `gpt-5-mini` という名前で `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -66,110 +66,72 @@ az cognitiveservices account deployment create \
 
 ## 環境変数
 
-YouTube文字起こしデータの準備スクリプトを実行するには、次の環境変数が必要です。
+YouTube文字起こしデータ準備スクリプトを実行するには、次の環境変数が必要です。
 
 ### Windowsの場合
 
-変数をお使いの `user` 環境変数に追加することをお勧めします。
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` 用 [USER] > `New`.
+変数は次の `user` 環境変数に追加することをお勧めします。
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` で [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- You can add the environment variables to your PowerShell profile.
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
-``` -->
 
 ### LinuxおよびmacOSの場合
 
-次のexportコマンドをお使いの `~/.bashrc` または `~/.zshrc` ファイルに追加することをお勧めします。
+次のexport文を `~/.bashrc` または `~/.zshrc` ファイルに追加することをお勧めします。
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
 ## 必要なPythonライブラリをインストールする
 
-1. 次の [gitクライアントをインストールします](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) まだインストールされていない場合。
-1. ウィンドウから `Terminal` サンプルをお好みのリポジトリフォルダーにクローンします。
+データ準備スクリプトはこのリポジトリに含まれているため、別のサンプルリポジトリをクローンする必要はありません。リポジトリのルートからscriptsフォルダーに移動し、仮想環境を作成します。
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+Windowsの場合：
 
-1. 次のフォルダーに移動します `data_prep` フォルダー。
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+macOSおよびLinuxの場合：
 
-1. Python仮想環境を作成します。
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-    Windowsの場合：
+## YouTube文字起こしデータ準備スクリプトを実行する
 
-    ```powershell
-    python -m venv .venv
-    ```
-
-    macOSおよびLinuxの場合：
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Python仮想環境を有効にします。
-
-   Windowsの場合：
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   macOSおよびLinuxの場合：
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. 必要なライブラリをインストールします。
-
-   Windowsの場合：
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   macOSおよびLinuxの場合：
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## YouTube文字起こしデータの準備スクリプトを実行する
+ご利用のオペレーティングシステムに応じたコマンドを `08-building-search-applications/scripts` フォルダーから実行します。スクリプトはYouTube Data APIとAzure OpenAIを呼び出すため、料金が発生する場合があります。
 
 ### Windowsの場合
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### macOSおよびLinuxの場合
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+3分間の検索インデックスは次の場所に書き込まれます `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
