@@ -24,6 +24,9 @@ docsify-to-pdf toolchain. JavaScript in the rendered document is disabled.
 ## TypeScript lesson dependencies
 
 The TypeScript lesson apps require Node.js 20 or 22 and later. They temporarily
-override only nodemon's minimatch dependency to version 11.0.8 or later because
-nodemon 3.1.14 still requests the vulnerable version 10. Remove the override when
-nodemon supports a patched minimatch version upstream.
+override only nodemon's minimatch dependency to version 11 because nodemon 3.1.14
+still requests version 10. Keep every locked minimatch copy at version 11.0.10 or
+later, including glob's transitive dependency, which the nodemon override does not
+cover. Versions 11.0.6 through 11.0.9 are affected by
+[GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
+Remove the override when nodemon supports a patched minimatch version upstream.
