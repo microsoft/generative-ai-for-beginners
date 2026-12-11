@@ -13,7 +13,7 @@ const client = new OpenAI({
     baseURL: `${endpoint.replace(/\/$/, '')}/openai/v1/`,
 });
 
-export async function main() {
+export async function main(): Promise<void> {
     console.log("== Recipe Recommendation App ==");
 
     // Use the deployment name configured in your .env file

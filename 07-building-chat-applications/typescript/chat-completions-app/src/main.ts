@@ -13,7 +13,7 @@ const client = new OpenAI({
     baseURL: `${endpoint.replace(/\/$/, '')}/openai/v1/`,
 });
 
-export async function main() {
+export async function main(): Promise<void> {
     try {
         console.log("== Chat Completions App ==");
 

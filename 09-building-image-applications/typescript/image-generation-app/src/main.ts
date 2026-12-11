@@ -12,7 +12,7 @@ const deployment = process.env.AZURE_OPENAI_IMAGE_DEPLOYMENT ||
 
 const promptImage = "captain with a parrot on his shoulder";
 
-export async function main() {
+export async function main(): Promise<void> {
   try {
     console.log("== Image Generation App ==");
 

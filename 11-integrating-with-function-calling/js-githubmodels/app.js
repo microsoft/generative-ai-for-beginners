@@ -106,7 +106,7 @@ export async function main() {
         baseURL: `${endpoint.replace(/\/$/, "")}/openai/v1/`,
     });
 
-    let input = [
+    const input = [
         { role: "system", content: "You are an assistant that helps users find flight and hotel information." },
         { role: "user", content: "I'm interested in going to Miami and staying in a hotel." },
         // { role: "user", content: "I'm interested in going to Seattle. Are there flights to Denver?" },
@@ -118,6 +118,7 @@ export async function main() {
         tools: [tool, hotels],
         model: modelName,
         store: false,
+        include: ["reasoning.encrypted_content"],
     });
 
     // We expect the model to ask for a tool call: look for `function_call` items in the output
@@ -149,7 +150,7 @@ export async function main() {
         const functionReturn = callableFunc(functionArgs);
         console.log(`Function returned = ${functionReturn}`);
 
-        // Keep reasoning and function-call items together when continuing a stateless response.
+        // Keep encrypted reasoning and function-call items together for stateless continuation.
         input.push(...response.output);
         input.push(
             {
@@ -164,6 +165,7 @@ export async function main() {
             tools: [tool, hotels],
             model: modelName,
             store: false,
+            include: ["reasoning.encrypted_content"],
         });
         console.log(`Model response = ${response.output_text}`);
     }
