@@ -79,23 +79,30 @@ The repository includes a `.devcontainer` configuration for GitHub Codespaces or
 All lessons requiring API access use environment variables defined in `.env`:
 
 - `OPENAI_API_KEY` - For OpenAI API
+- `OPENAI_IMAGE_MODEL` - Optional direct OpenAI image snapshot override (default: `gpt-image-2.5-flare-2026-09-08`; lifecycle gate remains open)
 - `AZURE_OPENAI_API_KEY` - For Azure OpenAI in Microsoft Foundry (Azure OpenAI Service is now part of Microsoft Foundry: https://ai.azure.com)
 - `AZURE_OPENAI_ENDPOINT` - Azure OpenAI endpoint URL (Foundry resource endpoint)
-- `AZURE_OPENAI_DEPLOYMENT` - Chat completion model deployment name (course default: `gpt-5-mini`)
+- `AZURE_OPENAI_DEPLOYMENT` - Text model deployment name (course candidate: `gpt-6-luna`, Azure version `2026-09-22`)
 - `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Embeddings model deployment name (course default: `text-embedding-3-small`)
+- `AZURE_OPENAI_IMAGE_DEPLOYMENT` - Separate image deployment for lesson 09; never use the text deployment
 - `AZURE_OPENAI_API_VERSION` - API version (default: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - For Hugging Face models
 - `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry resource base URL (e.g. `https://<resource-name>.services.ai.azure.com`, no `/models` suffix) for the multi-provider model catalog; samples append `/openai/v1/` and use the `openai` SDK
 - `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API key (replaces the retired `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - A non-reasoning model (e.g. `Llama-3.3-70B-Instruct`) used by the `temperature` examples, since reasoning models don't support sampling controls
+- `AZURE_INFERENCE_AUTH` - Standalone Lesson 06 Python recipe sample only: `key` (default) or `entra` using Azure CLI credentials. Other key-based samples do not read this switch.
+- `AZURE_INFERENCE_CHAT_MODEL` - `gpt-6-luna` deployment used by the standalone Lesson 06 recipe and `temperature` examples with reasoning disabled
+- `AZURE_INFERENCE_EMBEDDINGS_MODEL` - `text-embedding-3-small` deployment used for both document and query embeddings in lesson 20
 
 ### Model conventions (important)
 
-- **Default chat model is `gpt-5-mini`** - a current, non-deprecated **reasoning** model. As of 2026 the older temperature-capable "mini" models (`gpt-4o-mini`, `gpt-4.1-mini`) are *deprecating*, so the curriculum standardizes on the GPT-5 family.
-- **Reasoning models reject `temperature` and `top_p`**, and use `max_output_tokens` (Responses API) / `max_completion_tokens` (chat completions) instead of `max_tokens`. Do **not** add `temperature`/`top_p`/`max_tokens` to samples that call `gpt-5-mini`.
-- **To demonstrate `temperature`**, samples use a **Llama** model (`Llama-3.3-70B-Instruct`) via the Microsoft Foundry Models endpoint (`AZURE_INFERENCE_CHAT_MODEL`). Steer reasoning models with prompt engineering + reasoning controls instead of sampling knobs.
-- **Fine-tuning (lesson 18)** keeps `gpt-4.1-mini`: GPT-5 only supports reinforcement fine-tuning (RFT), not the supervised fine-tuning (SFT) shown there.
-- Lessons 20 (Mistral) and 21 (Meta) keep `temperature`/`max_tokens` because they target Mistral/Llama models, which support them.
+- **Review deprecation and retirement separately.** The review dated **2026-12-11** targets **2027-06-11**. Record the provider, hosting path, exact version, deployment type, lifecycle stage and dates. A GA label or missing date is not a support guarantee. See [the provider lifecycle checklist](./00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review).
+- **The text migration candidate is `gpt-6-luna`**, using the Responses API. Its verified Azure GA launch on `2026-09-22` plus the normal twelve-month policy gives a policy-derived deprecation boundary of `2027-09-22`; scheduled retirement is separately `2028-03-11`. This supports the review window, not live-lab completion. Do not infer dates from version strings alone. Embedding version 1's retirement date does not establish availability to new subscriptions throughout the window. Direct OpenAI has a separate lifecycle.
+- **Sampling support is model-specific.** Lesson 04/06 exercises use `gpt-6-luna` through Chat Completions with `reasoning_effort="none"`, `temperature`/`top_p` and `max_completion_tokens`. Do not send `max_tokens` or assume other reasoning models accept these settings.
+- **Keep small output budgets usable.** Simple text exercises with tight token caps disable reasoning (`reasoning={"effort": "none"}` for Responses). For exercises that need reasoning, budget for reasoning tokens as well as visible output. Preserve all response output items when returning function results.
+- **Preserve blocked objectives.** Lesson 18's SFT exercise and lessons 20/21's Mistral/Meta generation remain blocked for the review window. Inference support or RFT is not an SFT replacement; another publisher is not an equivalent Mistral/Meta lab. Lesson 20 regenerates all document/query vectors and its FAISS index with the same embedding deployment.
+- **Images use a separate deployment and API.** Lesson 09's candidate Python/TypeScript migration uses `gpt-image-2.5-flare` with the v1 Images API, medium quality and PNG/base64 output, without a dated API version or legacy `response_format`. Exact lifecycle and live-image validation remain blocked; the .NET path is not validated.
+- **Foundry Local is not a drop-in cloud endpoint.** The verified CLI 0.14.0 text diagnostic uses `/v1/chat/completions`, not cloud `/openai/v1/responses`. Its preview support horizon is unresolved. A cached Phi text response does not validate embeddings, images, hosted agents, SFT, Mistral, or Meta. Never apply Azure-hosted retirement dates to downloaded weights.
+- **Keep local diagnostics bounded.** `19-slm/python/foundrylocal-chat.py` discovers the existing server's dynamic port and a cached model ID without starting a server or downloading models. Use the native host, not a Codespace's or container's loopback interface.
 
 ### Running Python Examples
 
@@ -149,7 +156,7 @@ jupyter notebook
 
 - Use `dotenv` package for environment variables
 - TypeScript configuration in `tsconfig.json` for each app
-- Use the `openai` package for both Azure OpenAI and Microsoft Foundry Models (point the client at the `/openai/v1/` endpoint). Call `client.responses.create` for OpenAI models such as `gpt-5-mini`; use `client.chat.completions.create` for non-OpenAI models (e.g. Llama, Mistral) and for the `temperature` demos
+- Use the `openai` package for Azure OpenAI and Microsoft Foundry Models (point the client at the `/openai/v1/` endpoint). Call `client.responses.create` for text and function-calling samples using `gpt-6-luna`; use `client.chat.completions.create` for provider-specific models and the explicitly configured temperature demos
 - Use `nodemon` for development with auto-reload
 - Build before running: `npm run build` then `npm start`
 
@@ -220,6 +227,8 @@ python -m pytest tests/
 The scientific checks run notebook code with real numerical libraries and synthetic
 provider responses. They do not validate live model availability, credentials, or
 service behavior. Keep live-provider checks separate and never commit their secrets.
+The model-request tests use the real Python OpenAI SDK with a mock HTTP transport;
+they validate request serialization and response handling, not hosted inference.
 
 ## Pull Request Guidelines
 

@@ -5,10 +5,10 @@ import * as dotenv from "dotenv";
 dotenv.config({ quiet: true });
 
 // SECURITY: Validate required environment variables
-const endpoint = process.env.AZURE_OPENAI_ENDPOINT;
-const azureApiKey = process.env.AZURE_OPENAI_API_KEY;
-const bingMapsBaseUrl = process.env.BING_MAPS_BASE_URL;
-const bingApiKey = process.env.BING_API_KEY;
+const endpoint = process.env.AZURE_OPENAI_ENDPOINT || '';
+const azureApiKey = process.env.AZURE_OPENAI_API_KEY || '';
+const bingMapsBaseUrl = process.env.BING_MAPS_BASE_URL || '';
+const bingApiKey = process.env.BING_API_KEY || '';
 
 if (!endpoint || !azureApiKey) {
   throw new Error("AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_API_KEY environment variables are required");
@@ -37,7 +37,7 @@ async function findWeather(currentLocation: string, placeType: string): Promise<
   const params = new URLSearchParams({
     query: currentLocation,
     type: placeType,
-    key: bingApiKey!
+    key: bingApiKey
   });
   const url = `${bingMapsBaseUrl}?${params.toString()}`;
 
@@ -79,16 +79,16 @@ const getCurrentWeatherTool = {
   },
 };
 
-async function main() {
+async function main(): Promise<void> {
   try {
     console.log("== Chat App with Functions (Responses API) ==");
 
     // The Responses API is served from the Azure OpenAI (Microsoft Foundry) v1 endpoint.
     const client = new OpenAI({
       apiKey: azureApiKey,
-      baseURL: `${endpoint!.replace(/\/$/, '')}/openai/v1/`,
+      baseURL: `${endpoint.replace(/\/$/, '')}/openai/v1/`,
     });
-    const deploymentName = process.env.AZURE_OPENAI_DEPLOYMENT || "gpt-5-mini";
+    const deploymentName = process.env.AZURE_OPENAI_DEPLOYMENT || "gpt-6-luna";
 
     const userParams = {
       location: "New York",
@@ -115,7 +115,7 @@ async function main() {
         let parsedArgs: { location?: string; unit?: string };
         try {
           parsedArgs = JSON.parse(item.arguments || '{}');
-        } catch (parseError) {
+        } catch {
           console.error('Failed to parse function arguments');
           continue;
         }

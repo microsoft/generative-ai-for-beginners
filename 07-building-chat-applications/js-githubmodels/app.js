@@ -16,9 +16,11 @@ if (!endpoint) {
 /* Because Microsoft Foundry serves many models through the same OpenAI-compatible
    /openai/v1/ endpoint, you can easily experiment with different models
    by modifying the value of `modelName` in the code below. The following models are
-   available in the Microsoft Foundry Models catalog:
+   examples from the Microsoft Foundry Models catalog, not six-month recommendations.
+   The hosted Meta/Phi offers retire before the review cutoff; see the course provider
+   lifecycle review before choosing an alternative:
 
-   OpenAI: gpt-5, gpt-5-mini
+   OpenAI: gpt-6-luna
    Meta: Llama-3.3-70B-Instruct, Llama-4-Scout-17B-16E-Instruct
    Mistral AI: Mistral-Large-3, mistral-small-2503 (see lesson 20)
    Microsoft: Phi-4, Phi-4-mini-instruct, Phi-4-multimodal-instruct, Phi-4-reasoning
@@ -26,7 +28,7 @@ if (!endpoint) {
    This sample uses the Responses API, which is the recommended API for OpenAI models.
    For the other models, call `client.chat.completions.create({ model, messages })`
    instead and read `response.choices[0].message.content`. */
-const modelName = "gpt-5-mini";
+const modelName = "gpt-6-luna";
 
 export async function main() {
 

@@ -13,12 +13,12 @@ const client = new OpenAI({
     baseURL: `${endpoint.replace(/\/$/, '')}/openai/v1/`,
 });
 
-export async function main() {
+export async function main(): Promise<void> {
     try {
         console.log("== Chat Completions App ==");
 
         // Use the deployment name configured in your .env file
-        const deploymentName = process.env.AZURE_OPENAI_DEPLOYMENT || 'gpt-5-mini';
+        const deploymentName = process.env.AZURE_OPENAI_DEPLOYMENT || 'gpt-6-luna';
 
         const result = await client.responses.create({
             model: deploymentName,
@@ -28,6 +28,7 @@ export async function main() {
                 { role: "user", content: "What tasks needs doing?" }
             ],
             max_output_tokens: 100,
+            reasoning: { effort: 'none' },
             store: false,
         });
 

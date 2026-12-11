@@ -34,7 +34,7 @@ OPENAI_REQUEST_TIMEOUT = 60
 
 OPENAI_MAX_TOKENS = 512
 AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = os.getenv(
-    "AZURE_OPENAI_MODEL_DEPLOYMENT_NAME", "gpt-5-mini"
+    "AZURE_OPENAI_MODEL_DEPLOYMENT_NAME", "gpt-6-luna"
 )
 
 
@@ -124,6 +124,7 @@ def get_speaker_info(text):
         ],
         tools=openai_functions,
         max_output_tokens=OPENAI_MAX_TOKENS,
+        reasoning={"effort": "none"},
         timeout=OPENAI_REQUEST_TIMEOUT,
         tool_choice={"type": "function", "name": "get_speaker_name"},
         store=False,

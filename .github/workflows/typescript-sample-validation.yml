@@ -7,6 +7,7 @@ on:
       - '07-building-chat-applications/typescript/chat-completions-app/**'
       - '08-building-search-applications/typescript/search-app/**'
       - '09-building-image-applications/typescript/image-generation-app/**'
+      - '11-integrating-with-function-calling/typescript/function-app/**'
       - '.github/tests/typescript/**'
       - '.github/workflows/typescript-sample-validation.yml'
   workflow_dispatch:
@@ -68,6 +69,8 @@ jobs:
             path: 08-building-search-applications/typescript/search-app
           - app: image
             path: 09-building-image-applications/typescript/image-generation-app
+          - app: function
+            path: 11-integrating-with-function-calling/typescript/function-app
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

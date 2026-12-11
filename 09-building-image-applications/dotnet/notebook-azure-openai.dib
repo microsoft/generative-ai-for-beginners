@@ -2,6 +2,14 @@
 
 {"kernelInfo":{"defaultKernelName":"csharp","items":[{"aliases":[],"name":"csharp"}]}}
 
+#!markdown
+
+**Migration status, 11 December 2026:** This notebook retains its older Azure SDK path.
+Its request contract has not been validated for GPT Image 2.5 Flare. Do not treat a
+model-name change alone as a working migration. Use the Python or TypeScript v1
+examples in the [lesson](../README.md?WT.mc_id=academic-105485-koreyst) until the
+.NET SDK path is updated and tested, and check the exact deployment lifecycle.
+
 #!csharp
 
 #r "nuget: Azure.AI.OpenAI, 2.1.0"

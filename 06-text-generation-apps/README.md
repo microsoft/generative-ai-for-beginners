@@ -59,6 +59,12 @@ Well, you need to find a way to integrate with an LLM which usually entails the 
 - Use an API. Here you're constructing web requests with your prompt and get generated text back.
 - Use a library. Libraries help encapsulate the API calls and make them easier to use.
 
+For Microsoft Foundry, follow the [provider and lifecycle setup](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+before deploying. The [standalone Python recipe sample](./python/githubmodels-app.py?WT.mc_id=academic-105485-koreyst)
+supports either a permitted resource key or [keyless Microsoft Entra ID authentication](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation).
+That authentication switch applies to this script only; the notebooks and
+TypeScript examples retain their documented key-based setup.
+
 ## Libraries/SDKs
 
 There are a few well known libraries for working with LLMs like:
@@ -138,7 +144,7 @@ The way to generate text is to use the Responses API via the `responses.create` 
 prompt = "Complete the following: Once upon a time there was a"
 
 response = client.responses.create(
-    model="gpt-5-mini",  # this is your model deployment name
+    model="gpt-6-luna",  # this is your model deployment name
     input=prompt,
     store=False,
 )
@@ -156,7 +162,7 @@ from openai import OpenAI
 
 client = OpenAI(api_key="sk-...")
 
-response = client.responses.create(model="gpt-5-mini", input="Hello world", store=False)
+response = client.responses.create(model="gpt-6-luna", input="Hello world", store=False)
 print(response.output_text)
 ```
 
@@ -203,7 +209,7 @@ Now that we learned how to set up and configure openai, it's time to build your 
    ```
 
    > [!NOTE]
-   > If you're using plain OpenAI (not Azure), use `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (no `base_url`) and pass a model name like `gpt-5-mini` instead of a deployment name.
+   > If you're using plain OpenAI (not Azure), use `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (no `base_url`) and pass a model name like `gpt-6-luna` instead of a deployment name. Check the [provider-specific lifecycle review](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review); Azure and direct OpenAI have different schedules.
 
    You should see an output like the following:
 
@@ -518,7 +524,7 @@ To further improve it, we want to add the following:
   prompt = "Produce a shopping list for the generated recipes and please don't include ingredients that I already have."
 
   new_prompt = f"{old_prompt_result} {prompt}"
-  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
 
   # print response
   print("Shopping list:")
@@ -536,7 +542,7 @@ To further improve it, we want to add the following:
   1. We make a new request, but also considering the number of tokens we asked for in the first prompt, so this time we say `max_output_tokens` is 1200.
 
      ```python
-     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
      ```
 
      Taking this code for a spin, we now arrive at the following output:
@@ -590,7 +596,7 @@ What we have so far is code that works, but there are some tweaks we should be d
   To change the tokens used, you can use the `max_output_tokens` parameter. For example, if you want to use 100 tokens, you would do:
 
   ```python
-  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, store=False)
+  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, reasoning={"effort": "none"}, store=False)
   ```
 
 - **Experimenting with temperature**. Temperature is something we haven't mentioned so far but is an important context for how our program performs. The higher the temperature value the more random the output will be. Conversely the lower the temperature value the more predictable the output will be. Consider whether you want variation in your output or not.
@@ -598,16 +604,16 @@ What we have so far is code that works, but there are some tweaks we should be d
   To alter the temperature, you can use the `temperature` parameter. For example, if you want to use a temperature of 0.5, you would do:
 
   ```python
-  response = client.responses.create(model=deployment, input=prompt, temperature=0.5, store=False)
+  response = client.responses.create(model=deployment, input=prompt, reasoning={"effort": "none"}, temperature=0.5, store=False)
   ```
 
   > Note, the closer to 1.0, the more varied the output.
 
-- **Reasoning models don't use `temperature`**. This is an important 2026 shift. The current, non-deprecated models on Microsoft Foundry are **reasoning models** (the GPT-5 family, o-series) - and they **don't support `temperature` or `top_p`** (nor `max_tokens`; use `max_output_tokens`). If you send `temperature` to `gpt-5-mini` you'll get a "parameter not supported" error. So to try the temperature example above, point it at a model that still supports sampling controls - for example an open **Llama** model such as `Llama-3.3-70B-Instruct` from the [Microsoft Foundry model catalog](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), called via the Foundry Models / Azure AI Inference endpoint (the same way as the `githubmodels-*` samples). For reasoning models like GPT-5, you steer output differently:
+- **Sampling depends on the model and reasoning setting**. These examples use `gpt-6-luna` with reasoning disabled. The `githubmodels-*` temperature notebooks and JavaScript sample use Chat Completions, so they set `reasoning_effort="none"` and `max_completion_tokens` instead. Keep that setting when comparing temperatures. Older `gpt-5-mini` samples did not support these sampling controls, and the previous hosted Llama choice retires before our review cutoff. For a model running with reasoning enabled, use:
   - **Prompt engineering** - clear instructions, examples, and structured output (see lesson [04 - Prompt Engineering](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) do the work that sampling knobs used to.
   - **Reasoning controls** - parameters like reasoning effort/verbosity trade depth of reasoning against latency and cost.
 
-  In short: `temperature`/`top_p` are still valid on many models (Llama, Mistral, Phi, and the GPT-4.x family - though GPT-4.x is deprecating), but the direction of travel is prompt engineering + reasoning controls on reasoning models like GPT-5.
+  Check the [GPT-6 parameter guidance](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra) and [Azure reasoning support](https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning?WT.mc_id=academic-105485-koreyst) before switching models. A reasoning-capable model does not automatically accept sampling controls. A small token cap also includes reasoning tokens, so these short exercises disable reasoning to leave room for visible output.
 
 ## Assignment
 

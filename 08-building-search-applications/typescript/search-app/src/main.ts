@@ -32,7 +32,7 @@ function cosineSimilarity(vector1: number[], vector2: number[]): number {
 /**
  * Main function to execute the document similarity comparison.
  */
-async function main() {
+async function main(): Promise<void> {
     try {
         
         console.log("== Building Search Applications with Azure OpenAI ==");

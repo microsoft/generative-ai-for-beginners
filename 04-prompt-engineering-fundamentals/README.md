@@ -89,7 +89,7 @@ To get an intuition for how tokenization works, try tools like the [OpenAI Token
 
 ### Concept: Foundation Models
 
-Once a prompt is tokenized, the primary function of the ["Base LLM"](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (or Foundation model) is to predict the token in that sequence. Since LLMs are trained on massive text datasets, they have a good sense of the statistical relationships between tokens and can make that prediction with some confidence. Note that they don't understand the _meaning_ of the words in the prompt or token; they just see a pattern they can "complete" with their next prediction. They can continue predicting the sequence till terminated by user intervention or some pre-established condition.
+Once a prompt is tokenized, a [base LLM](https://learn.microsoft.com/agent-framework/journey/llm-fundamentals?WT.mc_id=academic-105485-koreyst#stage-1-pretraining) predicts which token could come next. During **pretraining**, it learns patterns from large collections of text. It then uses those patterns to continue a prompt one token at a time, until it reaches a stopping condition. This training provides a foundation for other tasks, but does not by itself teach the model to follow instructions reliably.
 
 Want to see how prompt-based completion works? Enter the above prompt into the [Microsoft Foundry playground](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) with the default settings. The system is configured to treat prompts as requests for information - so you should see a completion that satisfies this context.
 
@@ -99,9 +99,9 @@ But what if the user wanted to see something specific that met some criteria or 
 
 ### Concept: Instruction Tuned LLMs
 
-An [Instruction Tuned LLM](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) starts with the foundation model and fine-tunes it with examples or input/output pairs (e.g., multi-turn "messages") that can contain clear instructions - and the response from the AI attempt to follow that instruction.
+An [instruction-tuned LLM](https://learn.microsoft.com/agent-framework/journey/llm-fundamentals?WT.mc_id=academic-105485-koreyst#stage-2-post-training) starts with a base model and trains it further on examples of instructions and useful responses. This step, called **supervised fine-tuning**, helps the model learn to answer a request rather than simply continue its text.
 
-This uses techniques like Reinforcement Learning with Human Feedback (RLHF) that can train the model to _follow instructions_ and _learn from feedback_ so that it produces responses that are better-suited to practical applications and more relevant to user objectives.
+Further training can use **Reinforcement Learning from Human Feedback (RLHF)**, which uses people's comparisons of responses to guide the model toward more helpful answers. These training steps improve instruction following, but do not guarantee that every response will be correct.
 
 Let's try it out - revisit the prompt above, but now change the _system message_ to provide the following instruction as context:
 
@@ -206,7 +206,7 @@ The request is now in the form below, where the _tokenization_ effectively captu
 
 ```python
 response = client.responses.create(
-    model="gpt-5-mini",
+    model="gpt-6-luna",
     input=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Who won the world series in 2020?"},

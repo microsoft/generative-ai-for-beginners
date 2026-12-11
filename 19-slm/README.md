@@ -37,7 +37,10 @@ By the end of this lesson, you should be able to answer the following questions:
 - What is the Microsoft Phi-3/3.5 Family?
 - How to run inference with the Microsoft Phi-3/3.5 Family?
 
-Ready? Let's get started.
+Ready? Let's get started. The Phi-3/3.5 comparisons below remain the lesson's
+learning objectives. The [Foundry Local text diagnostic](#foundry-local-text-diagnostic)
+checks a separate cached Phi model; it does not complete the vision or
+mixture-of-experts exercises.
 
 ## The Distinctions between Large Language Models (LLMs) and Small Language Models (SLMs)
 
@@ -86,7 +89,7 @@ Mainly for text generation, chat completion, and content information extraction,
 
 **Phi-3-mini**
 
-The 3.8B language model is available on Microsoft Foundry, Hugging Face, and Ollama. Phi-3 models significantly outperform language models of equal and larger sizes on key benchmarks (see benchmark numbers below, higher numbers are better). Phi-3-mini outperforms models twice its size, while Phi-3-small and Phi-3-medium outperform larger models, including GPT-3.5.
+The 3.8B language model was offered on Microsoft Foundry and distributed through Hugging Face and Ollama. Its Microsoft-hosted offer is now retired; downloadable weights and local runtimes need separate checks. Phi-3 models significantly outperform language models of equal and larger sizes on key benchmarks (see benchmark numbers below, higher numbers are better). Phi-3-mini outperforms models twice its size, while Phi-3-small and Phi-3-medium outperform larger models, including GPT-3.5.
 
 **Phi-3-small & medium**
 
@@ -138,9 +141,12 @@ We hope to use Phi-3/3.5 in different scenarios. Next, we will use Phi-3/3.5 bas
 
 > **Note:** GitHub Models was retired at the end of July 2026. [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) is the direct replacement.
 
-> **Note:** The entire Phi-3/3.5 family (Instruct, Vision, and MoE variants) was retired from the Microsoft Foundry Models catalog on 2025-08-30. Use `Phi-4` (Instruct) or `Phi-4-mini-instruct` there instead — the Phi-3/3.5 examples below still work via Hugging Face, Ollama, ONNX Runtime, and NVIDIA NIM.
+> **Lifecycle blocker (checked 11 December 2026):** The Phi-3/3.5 hosted offers were retired from Microsoft Foundry. The hosted Phi-4 successors retire **17 January 2027**, so they do not meet the course's **11 June 2027** review cutoff. Do not provision them as six-month replacements. See the [provider lifecycle review](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review).
 
-Microsoft Foundry Models now provides the Phi-4 successors. Use `Phi-4` or `Phi-4-mini-instruct` instead of the retired Phi-3/3.5 models when following the cloud API examples.
+The comparisons below show the original teaching scenarios, not a current
+deployment recommendation. Downloadable weights, local runtimes and third-party
+hosting have separate licences and support policies; none is certified by the
+retirement date of a Microsoft-hosted offer.
 
 - Demo: Comparison of the effects of Phi-3-mini and Phi-3.5-mini in Chinese scenarios
 
@@ -151,7 +157,12 @@ Microsoft Foundry Models now provides the Phi-4 successors. Use `Phi-4` or `Phi-
 
 **Microsoft Foundry**
 
-If you want to use vision (multimodal) models in the cloud, use the currently available `Phi-4-multimodal-instruct` through Microsoft Foundry instead of the retired Phi-3/3.5 Vision models; for text tasks use `Phi-4` or `Phi-4-mini-instruct`. The Phi-3.5 MoE model has been retired from Microsoft Foundry, so use the other options described in this lesson (for example Hugging Face) if you want to experiment with it. If you are interested, you can read the Phi Cookbook to learn how to call Phi models through Microsoft Foundry [Click this link](https://github.com/microsoft/PhiCookBook/blob/main/md/02.QuickStart/AzureAIFoundry_QuickStart.md?WT.mc_id=academic-105485-koreyst)
+The cloud text, vision and MoE exercises remain blocked until a supported Phi
+hosting path is verified for the required learning window. A text-only model
+cannot replace a vision model, and dense-model inference does not demonstrate
+MoE. The [Phi Cookbook](https://github.com/microsoft/PhiCookBook/blob/main/md/02.QuickStart/AzureAIFoundry_QuickStart.md?WT.mc_id=academic-105485-koreyst)
+provides implementation background, but its examples also need the lifecycle
+and capability checks above.
 
 
 **NVIDIA NIM**
@@ -207,33 +218,65 @@ ollama run phi3.5
 
 ```
 
-**Foundry Local**
+### Foundry Local text diagnostic
 
-[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) is Microsoft's offline, on-device runtime for running models like Phi entirely on your own hardware - no Azure subscription, API key, or network connection required. It automatically picks the best execution provider available (NPU, GPU, or CPU) and exposes an OpenAI-compatible endpoint, so existing `openai`/Azure AI Inference SDK code can point at it with minimal changes. See the [Foundry Local documentation](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) to get started.
+[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) runs
+inference on your own hardware without a cloud subscription or model API key.
+Initial installation, model downloads and execution-provider downloads require
+a network connection and enough disk space. An **execution provider** is the
+runtime component that runs the model on a CPU, GPU or NPU.
 
-```bash
+This optional diagnostic was checked with CLI **0.14.0** and the cached CPU
+variant **`Phi-4-mini-instruct-generic-cpu:5`**. Both CLI and OpenAI SDK requests
+returned text. The [CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli?WT.mc_id=academic-105485-koreyst)
+and [REST API](https://learn.microsoft.com/azure/foundry-local/reference/reference-rest?WT.mc_id=academic-105485-koreyst)
+are preview: their documentation permits breaking changes without notice.
+**A six-month support horizon is not verified.** Treat this as a current text
+diagnostic, not as completion of this lesson or a replacement for cloud labs.
 
-winget install Microsoft.FoundryLocal
-foundry model run phi-3.5-mini
+Install the runtime using the [Foundry Local setup guide](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst).
+Run the following on your native machine, not inside Codespaces or a dev
+container. In CLI 0.14.0, inspect the existing server and the selected model:
 
+```shell
+foundry server status --output json
+foundry model info phi-4-mini --output json
 ```
 
-Or use the SDK directly in Python:
+If no server is running, start it with `foundry server start`. If the selected
+model is not cached, first review its licence, download size and supported
+hardware. Downloading is a separate, explicit operation:
 
-```bash
-
-pip install foundry-local-sdk
-
+```shell
+foundry model download phi-4-mini
 ```
 
-```python
+Once the model is cached, try one short request. This checks generation, not the
+model's accuracy or support lifetime:
 
-from foundry_local import FoundryLocalManager
-
-manager = FoundryLocalManager("phi-3.5-mini")
-print(manager.endpoint, manager.api_key)
-
+```shell
+foundry complete phi-4-mini "Explain what a small language model is in one short sentence." --max-tokens 64 --temperature 0
 ```
+
+Next, use the course Python environment with the `openai` package installed.
+From the repository root, run the [Python diagnostic](./python/foundrylocal-chat.py?WT.mc_id=academic-105485-koreyst):
+
+```shell
+python 19-slm/python/foundrylocal-chat.py phi-4-mini
+```
+
+The script reads the server's current loopback address and the actual model ID
+selected by the CLI. It does not download a model, start a server, or use cloud
+credentials. The port can change between runs, so do not copy an old address.
+If the selected model is uncached or the server is not ready, it stops with an
+explanation.
+
+Foundry Local uses `/v1/chat/completions` here, not the cloud
+`/openai/v1/responses` route. The placeholder key is only required by the OpenAI
+client interface; it is not an Azure secret. An endpoint substitution alone
+cannot port the course's Responses history, embeddings, images, hosted agents or
+fine-tuning exercises. No local vision, MoE or tool-execution exercise was
+validated in this diagnostic.
 
 **ONNX Runtime for GenAI**
 

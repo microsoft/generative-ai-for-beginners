@@ -15,15 +15,16 @@ if (!endpoint) {
    /openai/v1/ endpoint, you can easily experiment with different models
    by modifying the value of `modelName` in the code below. For this code sample
    you need a model supporting tools. The following compatible models are
-   available in the Microsoft Foundry Models catalog:
+   catalog examples, not six-month recommendations. Mistral generation remains
+   blocked in the course provider lifecycle review:
 
-   OpenAI: gpt-5, gpt-5-mini
+   OpenAI: gpt-6-luna
    Mistral AI: Mistral-Large-3, mistral-small-2503 (see lesson 20)
 
    This sample uses the Responses API, which is the recommended API for OpenAI models.
    For non-OpenAI models, use `client.chat.completions.create(...)` with
    `{ type: "function", function: { name, description, parameters } }` tools instead. */
-const modelName = "gpt-5-mini";
+const modelName = "gpt-6-luna";
 
 function getFlightInfo({ originCity, destinationCity }) {
     if (originCity === "Seattle" && destinationCity === "Miami") {
@@ -105,7 +106,7 @@ export async function main() {
         baseURL: `${endpoint.replace(/\/$/, "")}/openai/v1/`,
     });
 
-    let input = [
+    const input = [
         { role: "system", content: "You are an assistant that helps users find flight and hotel information." },
         { role: "user", content: "I'm interested in going to Miami and staying in a hotel." },
         // { role: "user", content: "I'm interested in going to Seattle. Are there flights to Denver?" },
@@ -117,6 +118,7 @@ export async function main() {
         tools: [tool, hotels],
         model: modelName,
         store: false,
+        include: ["reasoning.encrypted_content"],
     });
 
     // We expect the model to ask for a tool call: look for `function_call` items in the output
@@ -148,16 +150,8 @@ export async function main() {
         const functionReturn = callableFunc(functionArgs);
         console.log(`Function returned = ${functionReturn}`);
 
-        // Append the model's function call, then the function result, to the conversation
-        // (matched by call_id; we use store: false, so nothing is kept server-side)
-        input.push(
-            {
-                "type": "function_call",
-                "call_id": toolCall.call_id,
-                "name": toolCall.name,
-                "arguments": toolCall.arguments,
-            }
-        );
+        // Keep encrypted reasoning and function-call items together for stateless continuation.
+        input.push(...response.output);
         input.push(
             {
                 "type": "function_call_output",
@@ -171,6 +165,7 @@ export async function main() {
             tools: [tool, hotels],
             model: modelName,
             store: false,
+            include: ["reasoning.encrypted_content"],
         });
         console.log(`Model response = ${response.output_text}`);
     }
