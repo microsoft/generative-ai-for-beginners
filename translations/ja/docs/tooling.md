@@ -1,8 +1,8 @@
-# リポジトリのツール
+# リポジトリのツール類
 
-## カリキュラムを PDF にエクスポートする
+## カリキュラムをPDFにエクスポートする
 
-Node.js 22 以降を使用してください。リポジトリのルートから次を実行します:
+Node.js 22以降を使用してください。リポジトリのルートから、次を実行します：
 
 ```shell
 npm ci
@@ -10,23 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-Linux では、Playwright にブラウザーのシステム依存関係も必要になる場合があります。これらを
-`npx playwright install --with-deps chromium` でインストールします。
+Linuxでは、Playwrightにブラウザーのシステム依存関係も必要になる場合があります。それらは
+次のコマンドでインストールできます： `npx playwright install --with-deps chromium`.
 
-コンバーターは `docs/_sidebar.md` 内の Markdown の章リンクを順に読み込み、
-`pdf/readme.pdf` に書き込みます。`docsifytopdf.js` を編集して、コンテンツファイル、
-出力先のパス、印刷余白、またはメディアモードを変更します。章内の相対画像は
-元のディレクトリを基準に解決されます。一時 HTML は、失敗時も含め、常に削除されます。
+コンバーターは `docs/_sidebar.md`に記載されたMarkdownの章リンクを順に読み取り、
+そして `pdf/readme.pdf`に書き出します。設定ファイル `docsifytopdf.js` を編集すると、コンテンツファイル、出力先、印刷余白、またはメディアモードを変更できます。
+相対パスの章画像は
+元のディレクトリを基準に解決されます。一時HTMLは、失敗した場合も含め、常に削除されます。
 
-エクスポートには、廃止された docsify-to-pdf ツールチェーンの代わりに Markdown-it と Playwright の Chromium を使用します。
-レンダリングされたドキュメント内の JavaScript は無効化されます。
+このエクスポートでは、廃止された
+docsify-to-pdfツールチェーンの代わりに、Markdown-itとPlaywrightのChromiumを使用します。レンダリングされたドキュメント内のJavaScriptは無効化されています。
 
-## TypeScript レッスンの依存関係
+## TypeScriptレッスンの依存関係
 
-TypeScript レッスンアプリには Node.js 20 または 22 以降が必要です。脆弱なバージョン 10 を
-nodemon 3.1.14 が引き続き要求するため、nodemon の minimatch 依存関係のみを一時的に
-バージョン 11.0.8 以降にオーバーライドします。nodemon が上流で修正済みの minimatch バージョンをサポートしたら、
-このオーバーライドを削除してください。
+TypeScriptのレッスンアプリにはNode.js 20または22以降が必要です。また、
+nodemonのminimatch依存関係のみを一時的にバージョン11に上書きします。これはnodemon 3.1.14が
+現在もバージョン10を要求しているためです。ロックされているすべてのminimatchのコピーをバージョン11.0.10
+以降に保ってください。これにはglobの推移的依存関係も含まれますが、nodemonの上書きでは
+カバーされません。バージョン11.0.6から11.0.9には、次の脆弱性の影響があります：
+[GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
+nodemonが上流で修正済みのminimatchバージョンに対応したら、この上書きを削除してください。
 
 ---
 
