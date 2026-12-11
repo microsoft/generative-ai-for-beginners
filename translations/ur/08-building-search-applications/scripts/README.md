@@ -1,34 +1,34 @@
-# نقل تحریر کے ڈیٹا کی تیاری
+# ٹرانسکرپشن ڈیٹا کی تیاری
 
-نقل تحریر کے ڈیٹا کی تیاری کے اسکرپٹس یوٹیوب ویڈیو کی نقل حروف کو ڈاؤن لوڈ کرتے ہیں اور انہیں Semantic Search with OpenAI Embeddings and Functions کے نمونے کے لیے استعمال کے قابل بناتے ہیں۔
+ٹرانسکرپشن ڈیٹا کی تیاری کے اسکرپٹس YouTube ویڈیو کے ٹرانسکرپٹس ڈاؤن لوڈ کرتے ہیں اور انہیں OpenAI Embeddings اور Functions کے ساتھ Semantic Search کے نمونے میں استعمال کے لیے تیار کرتے ہیں۔
 
-نقل تحریر کے ڈیٹا کی تیاری کے اسکرپٹس تازہ ترین ریلیزز Windows 11، macOS Ventura اور Ubuntu 22.04 (اور اس سے اوپر) پر آزماۓ گئے ہیں۔
+ٹرانسکرپشن ڈیٹا کی تیاری کے اسکرپٹس کو Windows 11، macOS Ventura اور Ubuntu 22.04 کے تازہ ترین ریلیزز پر آزمایا گیا ہے (اور اس کے بعد کے ورژنز).
 
-## مطلوبہ Azure OpenAI سروس کے وسائل بنائیں
+## Azure OpenAI Service کے مطلوبہ وسائل بنائیں
 
 > [!IMPORTANT]
-> ہم تجویز کرتے ہیں کہ آپ Azure CLI کو تازہ ترین ورژن میں اپ ڈیٹ کریں تاکہ OpenAI کے ساتھ مطابقت کو یقینی بنایا جا سکے
-> ملاحظہ کریں [Documentation](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> ہم تجویز کرتے ہیں کہ مطابقت یقینی بنانے کے لیے Azure CLI کو تازہ ترین ورژن پر اپ ڈیٹ کریں۔
+> دیکھیں [دستاویزات](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. ایک resource group بنائیں
+1. ایک ریسورس گروپ بنائیں
 
 > [!NOTE]
-> ان ہدایات کے لیے ہم "semantic-video-search" نامی resource group استعمال کر رہے ہیں جو East US میں ہے۔
-> آپ resource group کا نام تبدیل کر سکتے ہیں، لیکن جب وسائل کے لیے جگہ تبدیل کریں، 
-> [model availability table](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst) چیک کریں۔
+> ان ہدایات میں ہم East US میں موجود "semantic-video-search" نامی ریسورس گروپ استعمال کر رہے ہیں۔
+> آپ ریسورس گروپ کا نام تبدیل کر سکتے ہیں، لیکن وسائل کا مقام تبدیل کرتے وقت، 
+> یہ ضرور دیکھیں [ماڈل کی دستیابی کی جدول](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. ایک Azure OpenAI Service resource بنائیں۔
+1. Azure OpenAI Service کا ایک ریسورس بنائیں۔
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. اس ایپلیکیشن میں استعمال کے لیے endpoint اور keys حاصل کریں
+1. اس ایپلیکیشن میں استعمال کے لیے اینڈپوائنٹ اور کیز حاصل کریں۔
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. درج ذیل ماڈلز تعینات کریں:
-   - `text-embedding-3-small` ورژن `1`، جس کا نام `text-embedding-3-small` ہے
-   - `gpt-5-mini`، جس کا نام `gpt-5-mini` ہے
+   - `text-embedding-3-small` ورژن `1`، جس کا نام `text-embedding-3-small`
+   - `gpt-5-mini` نام `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -60,116 +60,78 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## مطلوبہ سوفٹ ویئر
+## مطلوبہ سافٹ ویئر
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) یا اس سے زیادہ
+- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) یا اس سے جدید تر
 
-## ماحول کی متغیرات
+## ماحولیاتی متغیرات
 
-یوٹیوب نقل تحریر کے ڈیٹا کی تیاری کے اسکرپٹس چلانے کے لیے درج ذیل ماحول کی متغیرات درکار ہیں۔
+YouTube ٹرانسکرپشن ڈیٹا کی تیاری کے اسکرپٹس چلانے کے لیے درج ذیل ماحولیاتی متغیرات درکار ہیں۔
 
-### ونڈوز پر
+### Windows پر
 
-تجویز ہے کہ متغیرات کو اپنے `user` ماحول کی متغیرات میں شامل کریں۔
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > [USER] کے لیے `User variables` > `New`۔
+تجویز ہے کہ متغیرات کو اپنے `user` ماحولیاتی متغیرات میں شامل کریں۔
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` کے لیے [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-<!-- آپ PowerShell پروفائل میں ماحول کی متغیرات شامل کر سکتے ہیں۔
+### Linux اور macOS پر
 
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
-``` -->
-
-### لینکس اور میک او ایس پر
-
-تجویز ہے کہ درج ذیل exports کو اپنی `~/.bashrc` یا `~/.zshrc` فائل میں شامل کریں۔
+تجویز ہے کہ درج ذیل ایکسپورٹ کمانڈز کو اپنی `~/.bashrc` یا `~/.zshrc` فائل میں شامل کریں۔
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
 ## مطلوبہ Python لائبریریاں انسٹال کریں
 
-1. اگر پہلے سے انسٹال نہیں ہے تو [git client](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) نصب کریں۔
-1. `Terminal` ونڈو سے نمونہ اپنے پسندیدہ ریپو فولڈر میں کلون کریں۔
+ڈیٹا کی تیاری کے اسکرپٹس اس ریپوزٹری میں شامل ہیں؛ آپ کو الگ نمونے کی ریپوزٹری کلون کرنے کی ضرورت نہیں۔ ریپوزٹری کے روٹ سے، scripts فولڈر میں جائیں اور ایک ورچوئل ماحول بنائیں۔
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
-
-1. `data_prep` فولڈر میں جائیں۔
-
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
-
-1. Python کا virtual environment بنائیں۔
-
-    ونڈوز پر:
-
-    ```powershell
-    python -m venv .venv
-    ```
-
-    میک او ایس اور لینکس پر:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Python virtual environment کو فعال کریں۔
-
-   ونڈوز پر:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   میک او ایس اور لینکس پر:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. مطلوبہ لائبریریاں انسٹال کریں۔
-
-   ونڈوز پر:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   میک او ایس اور لینکس پر:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## یوٹیوب نقل تحریر کے ڈیٹا کی تیاری کے اسکرپٹس چلائیں
-
-### ونڈوز پر
+Windows پر:
 
 ```powershell
-.\transcripts_prepare.ps1
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-### میک او ایس اور لینکس پر
+macOS اور Linux پر:
 
 ```bash
-./transcripts_prepare.sh
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
+
+## YouTube ٹرانسکرپشن ڈیٹا کی تیاری کے اسکرپٹس چلائیں
+
+اپنے آپریٹنگ سسٹم کے لیے کمانڈ، `08-building-search-applications/scripts` فولڈر سے چلائیں۔ یہ اسکرپٹس YouTube Data API اور Azure OpenAI کو کال کرتی ہیں، جس پر چارجز لگ سکتے ہیں۔
+
+### Windows پر
+
+```powershell
+.\prepare_transcripts_ai_show.ps1
+```
+
+### macOS اور Linux پر
+
+```bash
+./prepare_transcripts_ai_show.sh
+```
+
+تین منٹ کا سرچ انڈیکس یہاں لکھا جاتا ہے۔ `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
