@@ -1,4 +1,4 @@
-# Python 3.11+. Verified against these releases on 2026-12-04.
+# Python 3.12+. Use a separate environment for this lesson's pinned SDK stack.
 agent-framework-core==1.26.0
 agent-framework-foundry==1.16.2
 agent-framework-orchestrations==1.4.2

@@ -8,9 +8,16 @@ on:
       - '**.py'
       - '**.ts'
       - '**.js'
+      - '**.ipynb'
+      - '**/requirements*.txt'
+      - 'requirements.txt'
+      - '.python-version'
+      - '.devcontainer/**'
       - 'pyproject.toml'
       - '.eslintrc.json'
       - '.github/workflows/code-quality.yml'
+      - '!translations/**'
+      - '!translated_images/**'
   pull_request:
     branches:
       - main
@@ -18,9 +25,16 @@ on:
       - '**.py'
       - '**.ts'
       - '**.js'
+      - '**.ipynb'
+      - '**/requirements*.txt'
+      - 'requirements.txt'
+      - '.python-version'
+      - '.devcontainer/**'
       - 'pyproject.toml'
       - '.eslintrc.json'
       - '.github/workflows/code-quality.yml'
+      - '!translations/**'
+      - '!translated_images/**'
 
 permissions:
   contents: read
@@ -36,7 +50,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.11'
+          python-version-file: '.python-version'
 
       - name: Install linters
         run: python -m pip install --upgrade ruff black
@@ -55,8 +69,13 @@ jobs:
         run: ruff check .
 
   python-tests:
-    name: Python Tests
+    name: Python Tests (${{ matrix.python }})
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13', '3.14']
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -64,14 +83,55 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.11'
+          python-version: ${{ matrix.python }}
+          check-latest: true
 
       - name: Install test dependencies
-        run: python -m pip install pytest openai requests python-dotenv
+        run: python -m pip install -r tests/requirements.txt
 
-      - name: Run pytest (shared utilities)
-        run: pytest tests/
+      - name: Check dependency compatibility
+        run: python -m pip check
 
+      - name: Run shared utilities and scientific sample tests
+        run: python -m pytest tests/
+
+  python-lesson-dependencies:
+    name: Lesson Dependencies (${{ matrix.lesson }}, Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.14']
+        lesson:
+          - '05-advanced-prompts/python'
+          - '06-text-generation-apps/python'
+          - '08-building-search-applications/python'
+          - '08-building-search-applications/scripts'
+          - '09-building-image-applications'
+          - '17-ai-agents/python'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          check-latest: true
+
+      - name: Install lesson-local dependencies
+        env:
+          LESSON: ${{ matrix.lesson }}
+        run: python -m pip install -r "$LESSON/requirements.txt"
+
+      - name: Check dependency compatibility
+        run: python -m pip check
+
+      - name: Exercise imports and offline sample behavior
+        env:
+          LESSON: ${{ matrix.lesson }}
+        run: python .github/tests/python/lesson_smoke.py "$LESSON"
 
   js-quality:
     name: JavaScript/TypeScript Lint (advisory)

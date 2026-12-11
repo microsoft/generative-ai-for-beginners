@@ -3,6 +3,12 @@
 {
 	"name": "Generative AI For Beginners",
 	"image": "mcr.microsoft.com/devcontainers/universal:2.13",
+	"features": {
+		"ghcr.io/devcontainers/features/python:1.8.2": {
+			"version": "3.14.11",
+			"installTools": false
+		}
+	},
 	"hostRequirements": {
 		"cpus": 4
 	},
@@ -26,6 +32,7 @@
 			],
 			"settings": {
 				"editor.formatOnSave": true,
+				"python.defaultInterpreterPath": "/usr/local/python/current/bin/python",
 				"[python]": {
 					"editor.defaultFormatter": "ms-python.black-formatter"
 				},

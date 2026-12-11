@@ -2,7 +2,5 @@ name: dev
 channels:
  - defaults
 dependencies:
-- python=3.10.0
-- openai
-- python-dotenv
+- python=3.14
 - pip
