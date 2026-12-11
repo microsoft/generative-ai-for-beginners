@@ -168,10 +168,10 @@
     "translation_date": "2026-12-06T05:53:27+00:00"
   },
   "08-building-search-applications/scripts/README.md": {
-    "language_code": "fi",
-    "original_hash": "8c6ef9f766fc2a70ab5abd1c352faa5e",
+    "original_hash": "717e720833ad22d435e6759fa91713b2",
+    "translation_date": "2026-12-11T18:58:56+00:00",
     "source_file": "08-building-search-applications/scripts/README.md",
-    "translation_date": "2026-12-06T06:37:46+00:00"
+    "language_code": "fi"
   },
   "09-building-image-applications/README.md": {
     "language_code": "fi",
@@ -234,8 +234,8 @@
     "translation_date": "2026-07-17T10:22:42+00:00"
   },
   "14-the-generative-ai-application-lifecycle/README.md": {
-    "original_hash": "412db46cadb4ca2302346baf41a083e0",
-    "translation_date": "2026-12-09T19:50:34+00:00",
+    "original_hash": "3da4e83b202c4ecb7c3ad46e551ff421",
+    "translation_date": "2026-12-11T18:58:30+00:00",
     "source_file": "14-the-generative-ai-application-lifecycle/README.md",
     "language_code": "fi"
   },

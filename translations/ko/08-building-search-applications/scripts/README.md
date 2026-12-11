@@ -1,21 +1,21 @@
 # 전사 데이터 준비
 
-전사 데이터 준비 스크립트는 YouTube 동영상의 트랜스크립트를 다운로드하고 OpenAI 임베딩 및 함수와 함께하는 의미 검색 샘플에서 사용할 수 있도록 준비합니다.
+전사 데이터 준비 스크립트는 YouTube 동영상의 전사 내용을 다운로드하고, OpenAI 임베딩 및 함수를 사용한 시맨틱 검색 샘플에 사용할 수 있도록 준비합니다.
 
-전사 데이터 준비 스크립트는 최신 버전의 Windows 11, macOS Ventura 및 Ubuntu 22.04(이상)에서 테스트되었습니다.
+전사 데이터 준비 스크립트는 최신 버전의 Windows 11, macOS Ventura 및 Ubuntu 22.04 (이상에서 테스트되었습니다).
 
 ## 필요한 Azure OpenAI Service 리소스 만들기
 
 > [!IMPORTANT]
-> OpenAI와의 호환성을 보장하려면 Azure CLI를 최신 버전으로 업데이트하는 것이 좋습니다.
-> [설명서](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst) 참조
+> OpenAI와의 호환성을 보장하려면 Azure CLI를 최신 버전으로 업데이트하는 것이 좋습니다
+> 참조 [설명서](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. 리소스 그룹 만들기
 
 > [!NOTE]
-> 이 지침에서는 미국 동부에 있는 "semantic-video-search"라는 리소스 그룹을 사용합니다.
-> 리소스 그룹 이름은 변경할 수 있지만, 리소스 위치를 변경할 때는
-> [모델 가용성 표](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst)를 확인하세요.
+> 이 안내에서는 미국 동부에 있는 "semantic-video-search"라는 리소스 그룹을 사용합니다.
+> 리소스 그룹 이름은 변경할 수 있지만 리소스 위치를 변경하는 경우 
+> 다음을 확인하세요 [모델 가용성 표](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. 이 애플리케이션에서 사용할 엔드포인트와 키를 가져옵니다.
+1. 이 애플리케이션에서 사용할 엔드포인트와 키를 가져옵니다
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -37,8 +37,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. 다음 모델을 배포합니다.
-   - `text-embedding-3-small` 버전 `1`, 이름은 `text-embedding-3-small`
+1. 다음 모델을 배포합니다:
+   - `text-embedding-3-small` 버전 `1`이라는 이름의 `text-embedding-3-small`
    - `gpt-5-mini` 이름은 `gpt-5-mini`
 
 ```console
@@ -68,108 +68,70 @@ az cognitiveservices account deployment create \
 
 YouTube 전사 데이터 준비 스크립트를 실행하려면 다음 환경 변수가 필요합니다.
 
-### Windows
+### Windows에서
 
-변수를 `user` 환경 변수에 추가하는 것이 좋습니다.
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` for [USER] > `New`.
+변수를 다음에 추가하는 것을 권장합니다 `user` 환경 변수.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` 용 [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-<!-- You can add the environment variables to your PowerShell profile.
+### Linux 및 macOS에서
 
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
-``` -->
-
-### Linux 및 macOS
-
-다음 export 문을 `~/.bashrc` 또는 `~/.zshrc` 파일에 추가하는 것이 좋습니다.
+다음 export 명령을 다음에 추가하는 것을 권장합니다 `~/.bashrc` 또는 `~/.zshrc` 파일.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
 ## 필요한 Python 라이브러리 설치
 
-1. 아직 설치하지 않았다면 [git 클라이언트](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst)를 설치합니다.
-1. `Terminal` 창에서 샘플을 원하는 리포지토리 폴더에 복제합니다.
+데이터 준비 스크립트는 이 리포지토리에 포함되어 있으므로 별도의 샘플 리포지토리를 복제할 필요가 없습니다. 리포지토리 루트에서 scripts 폴더로 이동한 다음 가상 환경을 만듭니다.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+Windows:
 
-1. `data_prep` 폴더로 이동합니다.
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+macOS 및 Linux:
 
-1. Python 가상 환경을 만듭니다.
-
-    Windows:
-
-    ```powershell
-    python -m venv .venv
-    ```
-
-    macOS 및 Linux:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Python 가상 환경을 활성화합니다.
-
-   Windows:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   macOS 및 Linux:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. 필요한 라이브러리를 설치합니다.
-
-   Windows:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   macOS 및 Linux:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
 ## YouTube 전사 데이터 준비 스크립트 실행
+
+사용 중인 운영 체제에 맞는 명령을 다음 폴더에서 실행합니다 `08-building-search-applications/scripts` 폴더. 스크립트는 YouTube Data API와 Azure OpenAI를 호출하며, 이에 따라 요금이 부과될 수 있습니다.
 
 ### Windows
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### macOS 및 Linux
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+3분 검색 인덱스는 다음 위치에 기록됩니다 `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

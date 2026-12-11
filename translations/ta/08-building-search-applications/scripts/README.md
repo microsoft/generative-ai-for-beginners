@@ -1,21 +1,21 @@
 # படியெடுத்தல் தரவுத் தயாரிப்பு
 
-படியெடுத்தல் தரவுத் தயாரிப்புக்கான ஸ்கிரிப்டுகள், YouTube வீடியோவின் உரைப் பதிவிறக்கங்களைப் பதிவிறக்கி, OpenAI உட்பொதிவுகள் மற்றும் செயல்பாடுகளுடன் கூடிய சொற்பொருள் தேடல் மாதிரியில் பயன்படுத்துவதற்காக அவற்றைத் தயாரிக்கின்றன.
+படியெடுத்தல் தரவுத் தயாரிப்பு ஸ்கிரிப்டுகள், YouTube வீடியோங்களின் படியெடுத்தல்களைப் பதிவிறக்கி, OpenAI உட்பொதிவுகள் மற்றும் செயல்பாடுகளுடன் கூடிய சொற்பொருள் தேடல் மாதிரியில் பயன்படுத்துவதற்காக அவற்றைத் தயாரிக்கின்றன.
 
-படியெடுத்தல் தரவுத் தயாரிப்புக்கான ஸ்கிரிப்டுகள், Windows 11, macOS Ventura மற்றும் Ubuntu 22.04 ஆகியவற்றின் சமீபத்திய பதிப்புகளில் சோதிக்கப்பட்டுள்ளன (மற்றும் அதற்குப் பிந்தைய பதிப்புகளில்).
+படியெடுத்தல் தரவுத் தயாரிப்பு ஸ்கிரிப்டுகள், Windows 11, macOS Ventura மற்றும் Ubuntu 22.04 ஆகியவற்றின் சமீபத்திய வெளியீடுகளிலும் (அதற்குப் பிந்தைய பதிப்புகளிலும்).
 
 ## தேவையான Azure OpenAI Service வளங்களை உருவாக்குதல்
 
 > [!IMPORTANT]
-> OpenAI உடனான இணக்கத்தன்மையை உறுதிசெய்ய, Azure CLI-ஐ சமீபத்திய பதிப்புக்குப் புதுப்பிக்குமாறு பரிந்துரைக்கிறோம்
+> OpenAI உடன் இணக்கத்தன்மையை உறுதிசெய்ய, Azure CLI-ஐ சமீபத்திய பதிப்புக்குப் புதுப்பிக்குமாறு பரிந்துரைக்கிறோம்.
 > பார்க்கவும் [ஆவணங்கள்](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. ஒரு வளக் குழுவை உருவாக்கவும்
+1. வளக் குழுவை உருவாக்கவும்
 
 > [!NOTE]
 > இந்த வழிமுறைகளுக்கு, East US-இல் உள்ள "semantic-video-search" என்ற வளக் குழுவைப் பயன்படுத்துகிறோம்.
 > வளக் குழுவின் பெயரை மாற்றலாம்; ஆனால் வளங்களுக்கான இருப்பிடத்தை மாற்றும்போது, 
-> சரிபார்க்கவும் [மாதிரி கிடைக்கும் நிலை அட்டவணையை](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> சரிபார்க்கவும் [மாதிரி கிடைக்கும் தன்மை அட்டவணையை](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. இந்தப் பயன்பாட்டில் பயன்படுத்த, எண்ட்பாயிண்ட் மற்றும் விசைகளைப் பெறவும்
+1. இந்தப் பயன்பாட்டில் பயன்படுத்துவதற்கான endpoint மற்றும் விசைகளைப் பெறவும்
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. பின்வரும் மாதிரிகளைப் பயன்படுத்தவும்:
-   - `text-embedding-3-small` பதிப்பு `1`, பெயரிடப்பட்டது `text-embedding-3-small`
-   - `gpt-5-mini` பெயரிடப்பட்டது `gpt-5-mini`
+   - `text-embedding-3-small` பதிப்பு `1`எனப் பெயரிடப்பட்ட `text-embedding-3-small`
+   - `gpt-5-mini` எனப் பெயரிடப்பட்ட `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -64,112 +64,74 @@ az cognitiveservices account deployment create \
 
 - [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) அல்லது அதற்குப் பிந்தைய பதிப்பு
 
-## சுற்றுச்சூழல் மாறிகள்
+## சூழல் மாறிகள்
 
-YouTube படியெடுத்தல் தரவுத் தயாரிப்புக்கான ஸ்கிரிப்டுகளை இயக்க, பின்வரும் சுற்றுச்சூழல் மாறிகள் தேவை.
+YouTube படியெடுத்தல் தரவுத் தயாரிப்பு ஸ்கிரிப்டுகளை இயக்க, பின்வரும் சூழல் மாறிகள் தேவை.
 
 ### Windows-இல்
 
-மாறிகளை உங்கள் `user` சுற்றுச்சூழல் மாறிகளில் சேர்க்குமாறு பரிந்துரைக்கிறோம்.
+மாறிகளை உங்கள் `user` சூழல் மாறிகளில் சேர்க்குமாறு பரிந்துரைக்கிறோம்.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` க்காக [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- You can add the environment variables to your PowerShell profile.
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
-``` -->
 
 ### Linux மற்றும் macOS-இல்
 
 பின்வரும் ஏற்றுமதி கட்டளைகளை உங்கள் `~/.bashrc` அல்லது `~/.zshrc` கோப்பில் சேர்க்குமாறு பரிந்துரைக்கிறோம்.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
 ## தேவையான Python நூலகங்களை நிறுவுதல்
 
-1. நிறுவவும் [Git கிளையண்டை](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) அது ஏற்கெனவே நிறுவப்படவில்லை என்றால்.
-1. ஒரு `Terminal` சாளரத்திலிருந்து, மாதிரியை உங்களுக்கு விருப்பமான களஞ்சியக் கோப்புறையில் குளோன் செய்யவும்.
+தரவுத் தயாரிப்பு ஸ்கிரிப்டுகள் இந்தக் களஞ்சியத்திலேயே உள்ளன; தனியாக ஒரு மாதிரிக் களஞ்சியத்தை குளோன் செய்யத் தேவையில்லை. களஞ்சியத்தின் ரூட் கோப்பகத்திலிருந்து, scripts கோப்புறைக்குச் சென்று மெய்நிகர் சூழலை உருவாக்கவும்.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+Windows-இல்:
 
-1. இதற்குச் செல்லவும் `data_prep` கோப்புறை.
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+macOS மற்றும் Linux-இல்:
 
-1. ஒரு Python மெய்நிகர் சூழலை உருவாக்கவும்.
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-    Windows-இல்:
+## YouTube படியெடுத்தல் தரவுத் தயாரிப்பு ஸ்கிரிப்டுகளை இயக்குதல்
 
-    ```powershell
-    python -m venv .venv
-    ```
-
-    macOS மற்றும் Linux-இல்:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Python மெய்நிகர் சூழலைச் செயல்படுத்தவும்.
-
-   Windows-இல்:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   macOS மற்றும் Linux-இல்:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. தேவையான நூலகங்களை நிறுவவும்.
-
-   Windows-இல்:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   macOS மற்றும் Linux-இல்:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## YouTube படியெடுத்தல் தரவுத் தயாரிப்புக்கான ஸ்கிரிப்டுகளை இயக்குதல்
+உங்கள் இயக்க முறைமைக்கான கட்டளையை `08-building-search-applications/scripts` கோப்புறையிலிருந்து இயக்கவும். இந்த ஸ்கிரிப்டுகள் YouTube Data API மற்றும் Azure OpenAI-ஐ அழைக்கின்றன; இதற்குக் கட்டணங்கள் விதிக்கப்படலாம்.
 
 ### Windows-இல்
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### macOS மற்றும் Linux-இல்
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+மூன்று நிமிடத் தேடல் குறியீடு எழுதப்படும் இடம் `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

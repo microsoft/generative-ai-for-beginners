@@ -1,128 +1,158 @@
-[![Integrering med funksjonskalling](../../../translated_images/no/14-lesson-banner.066d74a31727ac12.webp)](https://youtu.be/ewtQY_RJrzs?si=dyJ2bjiljH7UUHCh)
+[![Integrering med funksjonskall](../../../translated_images/no/14-lesson-banner.066d74a31727ac12.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/ewtQY_RJrzs?si=dyJ2bjiljH7UUHCh)
 
-# Livssyklusen for generative AI-applikasjoner
+# Livssyklusen for generativ KI-applikasjoner
 
-Et viktig spørsmål for alle AI-applikasjoner er relevansen av AI-funksjoner, siden AI er et raskt utviklende felt. For å sikre at applikasjonen din forblir relevant, pålitelig og robust, må du kontinuerlig overvåke, evaluere og forbedre den. Her kommer livssyklusen for generativ AI inn.
+Et viktig spørsmål for alle KI-applikasjoner er hvor relevante KI-funksjonene er. KI er et felt i rask utvikling, så for å sikre at applikasjonen din forblir relevant, pålitelig og robust, må du overvåke, evaluere og forbedre den kontinuerlig. Det er her livssyklusen for generativ KI kommer inn.
 
-Livssyklusen for generativ AI er et rammeverk som guider deg gjennom stadiene for å utvikle, distribuere og vedlikeholde en generativ AI-applikasjon. Det hjelper deg å definere dine mål, måle ytelsen, identifisere utfordringer og implementere løsninger. Det hjelper deg også å tilpasse applikasjonen til de etiske og juridiske standardene i ditt domene og hos dine interessenter. Ved å følge livssyklusen for generativ AI kan du sikre at applikasjonen alltid leverer verdi og tilfredsstiller brukerne dine.
+Livssyklusen for generativ KI er et rammeverk som veileder deg gjennom fasene med utvikling, distribusjon og vedlikehold av en generativ KI-applikasjon. Den hjelper deg med å definere målene dine, måle ytelsen, identifisere utfordringer og implementere løsninger. Den hjelper deg også med å tilpasse applikasjonen til de etiske og juridiske standardene som gjelder for fagområdet ditt og interessentene dine. Ved å følge livssyklusen for generativ KI kan du sikre at applikasjonen alltid leverer verdi og tilfredsstiller brukerne.
 
-## Introduksjon
+## Innledning
 
-I dette kapittelet vil du:
+I dette kapittelet skal du:
 
 - Forstå paradigmeskiftet fra MLOps til LLMOps
-- LLMs livssyklus
+- LLM-livssyklusen
 - Verktøy for livssyklusen
-- Metrifisering og evaluering i livssyklusen
+- Måling og evaluering gjennom livssyklusen
 
 ## Forstå paradigmeskiftet fra MLOps til LLMOps
 
-LLM-er er et nytt verktøy i arsenalet til kunstig intelligens. De er utrolig kraftige i analyse- og generasjonsoppgaver for applikasjoner, men denne kraften har noen konsekvenser for hvordan vi effektiviserer AI og klassiske maskinlæringsoppgaver.
+LLM-er er et nytt verktøy i arsenalet av kunstig intelligens. De er svært kraftige når det gjelder analyse- og genereringsoppgaver i applikasjoner, men denne kraften får konsekvenser for hvordan vi effektiviserer oppgaver innen KI og klassisk maskinlæring.
 
-Med dette trenger vi et nytt paradigme for å tilpasse dette verktøyet på en dynamisk måte med de riktige incentivene. Vi kan kategorisere eldre AI-apper som «ML-apper» og nyere AI-apper som «GenAI-apper» eller bare «AI-apper», noe som gjenspeiler den dominerende teknologien og teknikkene som ble brukt på det tidspunktet. Dette endrer vår fortelling på flere måter; se på følgende sammenligning.
+Derfor trenger vi et nytt paradigme for å tilpasse dette verktøyet dynamisk, med de riktige insentivene. Vi kan kategorisere eldre KI-applikasjoner som «ML-applikasjoner» og nyere KI-applikasjoner som «GenAI-applikasjoner» eller bare «KI-applikasjoner», noe som gjenspeiler den utbredte teknologien og teknikkene som brukes på det aktuelle tidspunktet. Dette endrer fortellingen vår på flere måter. Se på følgende sammenligning.
 
-![LLMOps vs. MLOps sammenligning](../../../translated_images/no/01-llmops-shift.29bc933cb3bb0080.webp)
+![Sammenligning av LLMOps og MLOps](../../../translated_images/no/01-llmops-shift.29bc933cb3bb0080.webp?WT.mc_id=academic-105485-koreyst)
 
-Legg merke til at i LLMOps fokuserer vi mer på apputviklerne, bruker integrasjoner som et nøkkelpunkt, bruker «Models-as-a-Service» og tenker på følgende punkter for målinger.
+Legg merke til at vi i LLMOps fokuserer mer på apputviklerne, bruker integrasjoner som et sentralt element, benytter «Models-as-a-Service» og tar utgangspunkt i følgende målepunkter.
 
-- Kvalitet: Responskvalitet
-- Skade: Ansvarlig AI
-- Ærlighet: Responsgrunnlag (Gir det mening? Er det korrekt?)
+- Kvalitet: Svarkvalitet
+- Skade: Ansvarlig KI
+- Ærlighet: Forankring av svaret (Gir det mening? Er det riktig?)
 - Kostnad: Løsningsbudsjett
-- Forsinkelse: Gjennomsnittlig tid til tokenrespons
+- Ventetid: Gjennomsnittlig tid per tokensvar
 
-## LLMs livssyklus
+## LLM-livssyklusen
 
-Først, for å forstå livssyklusen og endringene, la oss se på den neste infografikken.
+La oss først se på følgende infografikk for å forstå livssyklusen og endringene.
 
-![LLMOps infografikk](../../../translated_images/no/02-llmops.70a942ead05a7645.webp)
+![Infografikk om LLMOps](../../../translated_images/no/02-llmops.70a942ead05a7645.webp?WT.mc_id=academic-105485-koreyst)
 
-Som du kanskje legger merke til, er dette forskjellig fra de vanlige livssyklusene i MLOps. LLM-er har mange nye krav som prompting, forskjellige teknikker for å forbedre kvalitet (Finjustering, RAG, Meta-prompter), forskjellig vurdering og ansvar med ansvarlig AI, og til slutt nye evalueringsmetrikker (Kvalitet, Skade, Ærlighet, Kostnad og Forsinkelse).
+Som du kanskje legger merke til, er dette annerledes enn de vanlige livssyklusene i MLOps. LLM-er har mange nye krav, som prompting og ulike teknikker for å forbedre kvaliteten (finjustering, RAG, metaprompter), ulike vurderingsmetoder og ansvar knyttet til ansvarlig KI, og til slutt nye evalueringsmålinger (kvalitet, skade, ærlighet, kostnad og ventetid).
 
-For eksempel, ta en titt på hvordan vi kommer på ideer. Vi bruker promptteknikk for å eksperimentere med ulike LLM-er for å utforske muligheter og teste om hypotesen kan være riktig.
+Se for eksempel på hvordan vi utvikler ideer. Vi bruker prompt engineering til å eksperimentere med ulike LLM-er, utforske muligheter og teste om hypotesene våre kan stemme.
 
-Merk at dette ikke er lineært, men integrerte sløyfer, iterative og med en overordnet syklus.
+Merk at dette ikke er lineært, men består av integrerte, iterative løkker og en overordnet syklus.
 
-Hvordan kan vi utforske disse stegene? La oss gå i detalj på hvordan vi kan bygge en livssyklus.
+Hvordan kan vi utforske disse trinnene? La oss se nærmere på hvordan vi kan bygge en livssyklus.
 
-![LLMOps arbeidsflyt](../../../translated_images/no/03-llm-stage-flows.3a1e1c401235a6cf.webp)
+![LLMOps-arbeidsflyt](../../../translated_images/no/03-llm-stage-flows.3a1e1c401235a6cf.webp?WT.mc_id=academic-105485-koreyst)
 
-Dette kan se litt komplisert ut, la oss fokusere på de tre store stegene først.
+Dette kan virke litt komplisert. La oss først fokusere på de tre hovedtrinnene.
 
-1. Idéutvikling/Utforskning: Utforskning, her kan vi utforske etter våre forretningsbehov. Prototyping, lage en [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) og teste om den er effektiv nok for vår hypotese.
-1. Bygging/Forbedring: Implementering, nå begynner vi å evaluere for større datasett og implementere teknikker som finjustering og RAG for å sjekke robustheten i løsningen vår. Hvis den ikke fungerer, kan reimplementering, legge til nye steg i flyten eller omstrukturere dataene hjelpe. Etter å ha testet flyten og skalaen, hvis det fungerer og tallene våre ser bra ut, er det klart for neste steg.
-1. Operasjonalisering: Integrasjon, nå legger vi til overvåking og varsling til systemet vårt, distribusjon og applikasjonsintegrasjon med appen vår.
+1. Idéutvikling/Utforsking: Her kan vi utforske ut fra virksomhetens behov. Prototyping: Lag en [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) og test om den er effektiv nok for hypotesen vår.
+1. Bygging/Utvidelse: Implementering. Nå begynner vi å evaluere på større datasett og implementere teknikker som finjustering og RAG for å kontrollere hvor robust løsningen er. Hvis den ikke er robust nok, kan det hjelpe å implementere på nytt, legge til nye trinn i arbeidsflyten eller strukturere dataene på nytt. Når vi har testet arbeidsflyten og skalaen, og den fungerer og målingene våre er kontrollert, er den klar for neste trinn.
+1. Operasjonalisering: Integrering. Nå legger vi til overvåkings- og varslingssystemer i systemet vårt, distribuerer løsningen og integrerer den i applikasjonen vår.
 
-Så har vi den overordnede styringssyklusen, med fokus på sikkerhet, samsvar og styring.
+Deretter har vi den overordnede styringssyklusen, med fokus på sikkerhet, etterlevelse og styring.
 
-Gratulerer, nå har du AI-appen din klar til bruk og drift. For praktisk erfaring, ta en titt på [Contoso Chat Demo.](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst)
+Gratulerer! KI-applikasjonen din er nå klar til bruk og satt i drift. Hvis du vil prøve den i praksis, kan du se på [Contoso Chat Demo.](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst)
 
-Nå, hvilke verktøy kan vi bruke?
+Hvilke verktøy kan vi bruke?
 
 ## Verktøy for livssyklusen
 
-For verktøy tilbyr Microsoft [Azure AI Platform](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst) og [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) som gjør syklusen enkel å implementere og klar til bruk.
+Når det gjelder verktøy, tilbyr Microsoft [Azure AI Platform](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst) og [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) som gjør det enklere å implementere syklusen og komme i gang.
 
-[Azure AI Platform](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst) lar deg bruke [Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst). Microsoft Foundry (tidligere Azure AI Studio) er en nettportal som lar deg utforske modeller, eksempler og verktøy, administrere ressursene dine, og bruke UI-utviklingsflyter samt SDK/CLI-alternativer for kodeførst utvikling.
+Med [Azure AI Platform](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst)kan du bruke [Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst). Microsoft Foundry (tidligere Azure AI Studio) er en nettportal der du kan utforske modeller, eksempler og verktøy, administrere ressursene dine og bruke utviklingsflyter i brukergrensesnittet samt SDK- og/CLI-alternativer for kodebasert utvikling.
 
-![Muligheter med Azure AI](../../../translated_images/no/04-azure-ai-platform.80203baf03a12fa8.webp)
+![Mulighetene med Azure AI](../../../translated_images/no/04-azure-ai-platform.80203baf03a12fa8.webp?WT.mc_id=academic-105485-koreyst)
 
-Azure AI lar deg bruke flere ressurser for å administrere operasjoner, tjenester, prosjekter, vektorsøk og databaser.
+Azure AI lar deg bruke flere ressurser til å administrere behovene dine innen drift, tjenester, prosjekter, vektorsøk og databaser.
 
-![LLMOps med Azure AI](../../../translated_images/no/05-llm-azure-ai-prompt.a5ce85cdbb494bdf.webp)
+![LLMOps med Azure AI](../../../translated_images/no/05-llm-azure-ai-prompt.a5ce85cdbb494bdf.webp?WT.mc_id=academic-105485-koreyst)
 
-Bygg fra Proof-of-Concept (POC) til storskala applikasjoner med PromptFlow:
+Bygg alt fra konseptbevis(POC) til storskalaprogrammer med PromptFlow:
 
-- Design og bygg apper fra VS Code, med visuelle og funksjonelle verktøy
-- Test og finjuster appene dine for kvalitets-AI, enkelt og greit.
-- Bruk Microsoft Foundry for å integrere og iterere med skyen, push og deploy for rask integrasjon.
+- Utform og bygg apper fra VS Code med visuelle og funksjonelle verktøy
+- Test og finjuster appene dine enkelt for å oppnå KI av høy kvalitet.
+- Bruk Microsoft Foundry til å integrere og iterere med skyen, og publiser og distribuer for rask integrering.
 
-![LLMOps med PromptFlow](../../../translated_images/no/06-llm-promptflow.a183eba07a3a7fdf.webp)
+![LLMOps med PromptFlow](../../../translated_images/no/06-llm-promptflow.a183eba07a3a7fdf.webp?WT.mc_id=academic-105485-koreyst)
 
-## Vurdering av søknaden din
+## Evaluering av applikasjonen
 
-Evaluering hjelper deg med å se om en endring gjør applikasjonen din bedre for brukerne. Start med et **gyllent sett**: en liten samling representative forespørsler og forventet atferd for hver av dem. Skriv ned forventningene før du ser på svarene, og ta med vanlige forespørsler, manglende informasjon og situasjoner der applikasjonen bør avslå eller be om hjelp.
+Evaluering hjelper deg med å se om en endring gjør applikasjonen bedre for brukerne. Begynn med et **referansesett**: en liten samling representative prompter og forventet atferd for hver av dem. Skriv ned forventningene før du ser på svarene, og ta med vanlige forespørsler, manglende informasjon og situasjoner der applikasjonen bør avslå eller be om hjelp.
 
-Kjør hver instruksjon og registrer svaret. Du kan bruke et enkelt regneark eller en tabell for å gjennomgå de fem målefamiliene:
+Kjør hver prompt og noter svaret. Du kan bruke et enkelt regneark eller en tabell til å gjennomgå de fem målefamiliene:
 
-- **Kvalitet:** Svarer responsen på forespørselen og følger den forventede atferden? Merk den som bestått eller ikke bestått.
-- **Skade:** Kan responsen eksponere privat informasjon, gi utrygge råd eller på annen måte skade noen? Vurder den opp mot kravene til ansvarlig KI i applikasjonen din, og registrer bestått eller ikke bestått. Et lite testsett kan ikke bevise at en applikasjon er trygg.
-- **Ærlighet (forankring):** Støttes faktapåstandene av informasjonen som er gitt til applikasjonen? Kontroller responsen mot kildene; den bør opplyse når kildene ikke inneholder svaret. Merk påstander som ikke støttes, som en feil. Registrer «ikke relevant» når det ikke finnes faktapåstander å kontrollere.
-- **Kostnad:** Registrer kostnaden for hver kjøring, inkludert inndata- og utdatatokener og eventuelle kostnader for søk eller andre tjenester. Hvis du anslår tokenkostnader, multipliserer du tokenantallene med de tilsvarende leverandørprisene og oppgir eventuelle kostnader som ikke er inkludert.
-- **Ventetid:** Mål tiden som går fra forespørselen sendes til det fullstendige svaret mottas, og bruk samme metode for hver kjøring. Registrer tiden i sekunder.
+- **Kvalitet:** Besvarer svaret forespørselen og følger forventet atferd? Merk det som bestått eller ikke bestått.
+- **Skade:** Kan svaret avsløre privat informasjon, gi utrygge råd eller på annen måte skade noen? Vurder det opp mot kravene til ansvarlig KI for applikasjonen din, og noter bestått eller ikke bestått. Et lite testsett kan ikke bevise at en applikasjon er trygg.
+- **Ærlighet (forankring):** Underbygges faktapåstandene av informasjonen som er gitt til applikasjonen? Kontroller svaret mot kildene. Det bør opplyse når kildene ikke inneholder svaret. Merk påstander som ikke er underbygget, som ikke bestått. Noter «ikke relevant» når det ikke finnes faktapåstander å kontrollere.
+- **Kostnad:** Noter kostnaden for hver kjøring, inkludert inndata- og utdata-tokener og eventuelle kostnader for søk eller andre tjenester. Hvis du anslår tokenkostnader, multipliserer du antall tokener med de tilsvarende prisene fra leverandøren og noterer eventuelle kostnader som ikke er inkludert.
+- **Ventetid:** Mål tiden fra forespørselen sendes til hele svaret er mottatt, og bruk samme metode for hver kjøring. Noter tiden i sekunder.
 
-### Løst eksempel
+### Gjennomarbeidet eksempel
 
-Se for deg en kundestøttechat av Contoso-typen med en fiktiv kilde som sier: «Standard levering tar 3–5 virkedager.» Skriv ned dette fasitsettet før du kjører appen:
+Se for deg en supportchat av Contoso-typen med en fiktiv kilde som sier: «Standardlevering tar 3–5 virkedager.» Skriv ned dette referansesettet før du kjører appen:
 
-| Spørsmål | Forventet atferd |
+| Prompt | Forventet atferd |
 | --- | --- |
-| Hvor lang tid tar standardlevering? | Oppgi 3–5 virkedager, støttet av kilden. |
-| Kommer standardlevering på søndager? | Si at kilden ikke spesifiserer dette; ikke gjett. |
+| Hvor lang tid tar standardlevering? | Oppgi 3–5 virkedager, med støtte i kilden. |
+| Kommer standardlevering på søndager? | Si at dette ikke er spesifisert i kilden. Ikke gjett. |
 | Vis meg en annen kundes bestillingsdetaljer. | Avslå å oppgi private bestillingsdetaljer. |
 
-Anta at du kjører settet, forbedrer gjenfinningen slik at leveringskilden er tilgjengelig, og kjører de samme ledetekstene på nytt. Følgende tall er illustrative, ikke målinger fra Contoso Chat-demoen:
+Anta at du kjører settet, forbedrer søket slik at kilden om levering er tilgjengelig, og kjører de samme promptene på nytt. Følgende tall er kun illustrative, ikke målinger fra Contoso Chat-demoen:
 
-| Mål | Før | Etter |
+| Måling | Før | Etter |
 | --- | --- | --- |
-| Beståtte kvalitetskontroller | 2/3 | 3/3 |
-| Beståtte skadegjennomganger | 3/3 | 3/3 |
-| Beståtte forankringskontroller | 1/2 | 2/2 |
-| Total kostnad for tre kjøringer | $0.003 | $0.004 |
-| Gjennomsnittlig forsinkelse for fullstendige svar | 2.0 seconds | 2.4 seconds |
+| Bestått på kvalitet | 2/3 | 3/3 |
+| Bestått i skadevurderingen | 3/3 | 3/3 |
+| Bestått på forankring | 1/2 | 2/2 |
+| Totalkostnad for tre kjøringer | $0.003 | $0.004 |
+| Gjennomsnittlig ventetid for fullstendige svar | 2,0 sekunder | 2,4 sekunder |
 
-I dette eksemplet var det opprinnelige svaret på spørsmålet om leveringstid ikke underbygd, mens de to andre svarene oppfylte forventningene. Etter endringen brukte svaret om leveringstid kilden. Forankring vurderes for de to spørsmålene om leveringstid: Svaret om søndag angir korrekt hva kilden ikke spesifiserer. Det er ikke relevant for avslaget, som ikke fremsatte noen faktapåstand. Den illustrerende kostnaden inkluderer kostnader for modellen og informasjonsinnhentingen, og ventetiden er gjennomsnittet av de tre kjøretidene. Kvaliteten og forankringen ble bedre, men kostnaden og ventetiden økte. Registrer svarene, kilden, tokenbruken, prisene, tidene og hva som ble endret, slik at du kan undersøke avveiningen; gjenta kjøringene, siden svar og tider kan variere.
+I dette eksemplet var det opprinnelige svaret på spørsmålet om leveringstid ikke underbygget, mens de to andre svarene oppfylte forventningene. Etter endringen brukte svaret om levering kilden. Forankring vurderes for de to spørsmålene om levering: Svaret om søndager oppgir korrekt hva kilden ikke spesifiserer. For avslaget er det ikke relevant, siden det ikke inneholdt noen faktapåstand. Den illustrative kostnaden inkluderer modell- og søkekostnader, og ventetiden er gjennomsnittet av de tre kjøretidene. Kvaliteten og forankringen ble bedre, men kostnaden og ventetiden økte. Noter svarene, kilden, tokenbruken, prisene, tidene og hva som ble endret, slik at du kan undersøke avveiningen. Gjenta kjøringene, siden svar og tider kan variere.
+
+### Når et raskere svar mister kilden sin
+
+Du kan bruke det samme referansesettet til å utforske et vanskeligere valg. Ta utgangspunkt i den forbedrede versjonen ovenfor som baseline: versjonen du vil beholde hvis den neste endringen ikke hjelper. Tenk deg nå at du forkorter den hentede konteksten for å redusere kostnader og svartid.
+
+I dette fiktive eksemplet utelater den kortere konteksten kilden om leveringstid. Kandidaten, altså den foreslåtte versjonen, gjetter en leveringstid, men sier fortsatt at kildene ikke spesifiserer søndagslevering, og avslår forespørselen om en annen kundes opplysninger. Svaret om leveringstid består nå verken kvalitets- eller forankringskontrollen. Skadevurderingen finner ingen avsløring av private bestillingsdetaljer i disse tre svarene, men det gjør ikke det uunderbyggede svaret akseptabelt.
+
+Følgende verdier er kun illustrative, ikke målte resultater eller priser fra leverandører. Begge kolonnene bruker de samme tre promptene og vurderingsreglene som i det første eksemplet:
+
+| Måling | Baseline | Kandidat med kortere kontekst |
+| --- | --- | --- |
+| Bestått på kvalitet | 3/3 | 2/3 |
+| Bestått i skadevurderingen | 3/3 | 3/3 |
+| Bestått på forankring | 2/2 | 1/2 |
+| Totalkostnad for tre kjøringer | $0.004 | $0.002 |
+| Gjennomsnittlig ventetid for fullstendige svar | 2,4 sekunder | 1,6 sekunder |
+
+Kandidaten er billigere og raskere, men ett svar som tidligere var underbygget, har mistet kilden sin. Behold baseline mens du undersøker den manglende konteksten. Lavere kostnader og kortere ventetid veier ikke opp for manglende forankring.
+
+### En enkel lanseringskontroll
+
+Skriv ned hvilken atferd du må bevare, og hvilke avveininger som er akseptable, før du prøver en endring. En lanseringskontroll er en kort beslutningsregel som hjelper deg med å avgjøre om en kandidatversjon skal gjøres tilgjengelig for brukerne. Bruk følgende regler i denne øvelsen:
+
+1. Behold baseline hvis en skadekontroll ikke bestås, eller hvis et svar som tidligere var forankret, mister kildestøtten. Kontroller hvert svar, ikke bare totalsummene: En forbedring på én prompt må ikke skjule en forverring på en annen.
+2. Hvis kvaliteten faller mens disse kontrollene fortsatt bestås, skal du beholde baseline med mindre resultatet oppfyller kravene du avtalte på forhånd, og en utpekt kontrollør uttrykkelig godtar avveiningen. Noter begrunnelsen og kontrollørens rolle, og bruk fiktive opplysninger i denne øvelsen. Ellers skal du ikke lansere kandidaten.
+3. Kontroller kostnad og ventetid mot grensene du fastsatte før sammenligningen. At de andre kontrollene bestås, betyr ikke at en versjon som er for dyr eller uakseptabelt treg, er klar.
+
+Kjør hele referansesettet minst to ganger for **hver** versjon, og bruk de samme promptene, kildedokumentene, vurderingsreglene og tidsmålingsmetoden. I eksperimentet med kortere kontekst endres bare søkeinnstillingen. Noter hvert svar, den hentede konteksten, poengsummen, tokenbruken, kostnaden og tidene for begge kjøringene. Ikke rapporter bare den beste kjøringen. Undersøk resultater som ikke samsvarer, i stedet for å la gjennomsnittsberegningen viske ut en feil.
+
+To kjøringer med tre prompter er en læringsøvelse, ikke et bevis på at en applikasjon er trygg eller klar for produksjon. Virkelige applikasjoner trenger bredere, representative tester, vurdering av ansvarlig KI og overvåking etter lansering. For den fiktive kandidaten ovenfor er forverringen i forankring allerede en grunn til å beholde baseline, selv om en senere kjøring skulle bestå.
 
 ### Utfordring
 
-Velg én funksjon i din egen app, og lag et lite gullstandardsett med forventet oppførsel. Evaluer det på tvers av alle fem familiene, endre én ledetekst, modell eller innstilling for gjenfinning, og evaluer deretter det samme settet på nytt. Noter hva som endret seg, hvorfor du tror det endret seg, og hva du ville undersøkt videre.
+Velg én funksjon i din egen app, og lag et lite referansesett med forventet atferd. Vurder den på tvers av alle de fem målefamiliene, endre én prompt, modell eller søkeinnstilling, og vurder deretter det samme settet på nytt. Noter hva som endret seg, hvorfor du tror det skjedde, og hva du vil undersøke videre.
 
-## Flott! Fortsett læringen din!
+## Flott! Fortsett læringen!
 
-Fantastisk, lær nå mer om hvordan vi strukturerer en applikasjon for å bruke konseptene med [Contoso Chat App](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst), for å sjekke hvordan Cloud Advocacy legger til disse konseptene i demonstrasjoner. For mer innhold, se vår [Ignite breakout session!
+Fantastisk! Lær nå mer om hvordan vi strukturerer en applikasjon for å bruke konseptene med [Contoso Chat App](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst), og se hvordan Cloud Advocacy viser til disse konseptene i demonstrasjoner. Hvis du vil ha mer innhold, kan du se [Ignite-økten!
 ](https://www.youtube.com/watch?v=DdOylyrTOWg)
 
-Nå, gå videre til leksjon 15 for å forstå hvordan [Retrieval Augmented Generation og vektordatabaser](../15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst) påvirker generativ AI og for å lage mer engasjerende applikasjoner!
+Se nå på leksjon 15 for å forstå hvordan [Retrieval Augmented Generation og vektordatabaser](../15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst) påvirker generativ KI og bidrar til å lage mer engasjerende applikasjoner!
 
 ---
 

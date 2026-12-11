@@ -1,34 +1,34 @@
-# ట్రాన్స్‌క్రిప్షన్ డేటా ప్రిప్  
+# ట్రాన్స్‌క్రిప్షన్ డేటా ప్రిపరేషన్
 
-ట్రాన్స్‌క్రిప్షన్ డేటా ప్రిప్ స్క్రిప్ట్‌లు యూట్యూబ్ వీడియో ట్రాన్స్‌క్రిప్ట్‌లను డౌన్లోడ్ చేసి, OpenAI ఎంబెడ్డింగ్స్ మరియు ఫంక్షన్స్ సమ్మిళిత సెమాంటిక్ సెర్చ్ కోసం ఉపయోగించడానికి సిద్ధం చేస్తాయి.  
+ట్రాన్స్‌క్రిప్షన్ డేటా ప్రిపరేషన్ స్క్రిప్ట్‌లు YouTube వీడియోల ట్రాన్స్‌క్రిప్ట్‌లను డౌన్‌లోడ్ చేసి, OpenAI ఎంబెడ్డింగ్‌లు మరియు ఫంక్షన్‌లతో సెమాంటిక్ సెర్చ్ నమూనాలో ఉపయోగించడానికి వాటిని సిద్ధం చేస్తాయి.
 
-ట్రాన్స్‌క్రిప్షన్ డేటా ప్రిప్ స్క్రిప్ట్‌లు తాజా రిలీజ్‌లైన Windows 11, macOS Ventura మరియు Ubuntu 22.04 (మరియు పై) వద్ద పరీక్షించబడ్డాయి.  
+ట్రాన్స్‌క్రిప్షన్ డేటా ప్రిపరేషన్ స్క్రిప్ట్‌లు Windows 11, macOS Ventura మరియు Ubuntu 22.04 యొక్క తాజా విడుదలల్లో పరీక్షించబడ్డాయి (మరియు తదుపరి సంస్కరణల్లో).
 
-## అవసరమైన Azure OpenAI సర్వీస్ వనరులు సృష్టించండి  
+## అవసరమైన Azure OpenAI Service వనరులను సృష్టించండి
 
-> [!IMPORTANT]  
-> OpenAI తో అనుకూలత కలిగి ఉండేందుకు Azure CLI ను తాజా సంస్కరణకు అప్డేట్ చేయాలని మేము సూచిస్తున్నాము  
-> [డాక్యుమెంటేషన్](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst) చూడండి  
+> [!IMPORTANT]
+> OpenAIతో అనుకూలతను నిర్ధారించడానికి Azure CLIని తాజా సంస్కరణకు నవీకరించాలని మేము సూచిస్తున్నాము
+> చూడండి [డాక్యుమెంటేషన్](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. ఒక రిసోర్స్ గ్రూప్ సృష్టించండి  
+1. రిసోర్స్ గ్రూప్‌ను సృష్టించండి
 
-> [!NOTE]  
-> ఈ సూచనల కోసం మేము "semantic-video-search" అనే రిసోర్స్ గ్రూపును East US లో ఉపయోగిస్తున్నాము.  
-> రిసోర్స్ గ్రూపు పేరును మీరు మార్చవచ్చు, కానీ వనరుల స్థానాన్ని మార్చేటప్పుడు,  
-> [మోడల్ అందుబాటు పట్టిక](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst) ని పరిశీలించండి.  
+> [!NOTE]
+> ఈ సూచనల కోసం, మేము East USలో "semantic-video-search" అనే రిసోర్స్ గ్రూప్‌ను ఉపయోగిస్తున్నాము.
+> మీరు రిసోర్స్ గ్రూప్ పేరును మార్చవచ్చు, అయితే వనరుల స్థానాన్ని మార్చేటప్పుడు, 
+> తనిఖీ చేయండి [మోడల్ లభ్యత పట్టికను](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
-  
-1. ఒక Azure OpenAI సర్వీస్ వనరును సృష్టించండి.  
+
+1. Azure OpenAI Service వనరును సృష్టించండి.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
-  
-1. ఈ అప్లికేషన్‌లో ఉపయోగించడానికి ఎండ్పాయింట్ మరియు కీలు పొందండి  
+
+1. ఈ అప్లికేషన్‌లో ఉపయోగించడానికి ఎండ్‌పాయింట్ మరియు కీలను పొందండి
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -36,10 +36,10 @@ az cognitiveservices account show --name semantic-video-openai \
 az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
-  
+
 1. కింది మోడళ్లను డిప్లాయ్ చేయండి:
-   - `text-embedding-3-small` సంస్కరణ `1`, పేరు `text-embedding-3-small`
-   - `gpt-5-mini` పేరు `gpt-5-mini`
+   - `text-embedding-3-small` వెర్షన్ `1`, పేరుతో `text-embedding-3-small`
+   - `gpt-5-mini` పేరుతో `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -60,116 +60,78 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## అవసరమైన సాఫ్ట్‌వేర్  
+## అవసరమైన సాఫ్ట్‌వేర్
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) లేదా అంతకంటే ఎక్కువ  
+- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) లేదా అంతకంటే కొత్తది
 
-## పర్యావరణ వేరియబుల్స్  
+## పర్యావరణ వేరియబుల్స్
 
-యూట్యూబ్ ట్రాన్స్‌క్రిప్షన్ డేటా ప్రిప్ స్క్రిప్ట్‌లను నడపడానికి క్రింది పర్యావరణ వేరియబుల్స్ అవసరం.  
+YouTube ట్రాన్స్‌క్రిప్షన్ డేటా ప్రిపరేషన్ స్క్రిప్ట్‌లను అమలు చేయడానికి కింది పర్యావరణ వేరియబుల్స్ అవసరం.
 
-### Windows పై  
+### Windowsలో
 
-వేరియబుల్స్‌ను మీ `user` పర్యావరణ వేరియబుల్స్‌లో జోడించమంటున్నాము.  
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > [USER] కి చెందిన `User variables` > `New`.  
+వేరియబుల్స్‌ను మీ `user` పర్యావరణ వేరియబుల్స్‌కు జోడించాలని సిఫార్సు చేస్తున్నాము.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` కోసం [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-  
-<!-- మీరు మీ PowerShell ప్రొఫైల్‌కు ఈ వేరియబుల్స్ జోడించవచ్చు.  
 
-```powershell  
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"  
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"  
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"  
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"  
-``` -->  
+### Linux మరియు macOSలో
 
-### Linux మరియు macOS పై  
-
-కింది ఎగుమతులను మీ `~/.bashrc` లేదా `~/.zshrc` ఫైల్‌కు జోడించమంటున్నాము.  
+కింది ఎగుమతి ఆదేశాలను మీ `~/.bashrc` లేదా `~/.zshrc` ఫైల్‌కు జోడించాలని సిఫార్సు చేస్తున్నాము.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
-  
-## అవసరమైన Python లైబ్రరీలను ఇన్‌స్టాల్ చేయండి  
 
-1. [git క్లయింట్](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) ఇన్‌స్టాల్ కాకపోతే ఇన్‌స్టాల్ చేయండి.  
-1. `Terminal` విండో నుండి, సాంపిల్ కోడ్‌ను మీ ఇష్టమైన రిపో ఫోల్డర్‌కు క్లోన్ చేయండి.  
+## అవసరమైన Python లైబ్రరీలను ఇన్‌స్టాల్ చేయండి
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
-  
-1. `data_prep` ఫోల్డర్‌లోకి వెళ్ళండి.  
+డేటా ప్రిపరేషన్ స్క్రిప్ట్‌లు ఈ రిపాజిటరీలో చేర్చబడ్డాయి; మీరు వేరే నమూనా రిపాజిటరీని క్లోన్ చేయనవసరం లేదు. రిపాజిటరీ రూట్ నుంచి scripts ఫోల్డర్‌లోకి వెళ్లి, వర్చువల్ ఎన్విరాన్‌మెంట్‌ను సృష్టించండి.
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
-  
-1. ఒక Python వర్చువల్ ఎన్‌విరాన్మెంట్ సృష్టించండి.  
-
-    Windows పై:  
-
-    ```powershell
-    python -m venv .venv
-    ```
-  
-    macOS మరియు Linux పై:  
-
-    ```bash
-    python3 -m venv .venv
-    ```
-  
-1. Python వర్చువల్ ఎన్‌విరాన్మెంట్ ను యాక్టివేట్ చేయండి.  
-
-   Windows పై:  
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-  
-   macOS మరియు Linux పై:  
-
-   ```bash
-   source .venv/bin/activate
-   ```
-  
-1. అవసరమైన లైబ్రరీలను ఇన్‌స్టాల్ చేయండి.  
-
-   Windows పై:  
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-  
-   macOS మరియు Linux పై:  
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-  
-## YouTube ట్రాన్స్‌క్రిప్షన్ డేటా ప్రిప్ స్క్రిప్ట్‌లను నడిపించండి  
-
-### Windows పై  
+Windowsలో:
 
 ```powershell
-.\transcripts_prepare.ps1
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
-  
-### macOS మరియు Linux పైన  
+
+macOS మరియు Linuxలో:
 
 ```bash
-./transcripts_prepare.sh
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
+
+## YouTube ట్రాన్స్‌క్రిప్షన్ డేటా ప్రిపరేషన్ స్క్రిప్ట్‌లను అమలు చేయండి
+
+మీ ఆపరేటింగ్ సిస్టమ్‌కు సంబంధించిన ఆదేశాన్ని `08-building-search-applications/scripts` ఫోల్డర్ నుంచి అమలు చేయండి. ఈ స్క్రిప్ట్‌లు YouTube Data API మరియు Azure OpenAIని పిలుస్తాయి, దీనికి ఛార్జీలు వర్తించవచ్చు.
+
+### Windowsలో
+
+```powershell
+.\prepare_transcripts_ai_show.ps1
+```
+
+### macOS మరియు Linuxలో
+
+```bash
+./prepare_transcripts_ai_show.sh
+```
+
+మూడు నిమిషాల శోధన సూచిక ఇక్కడ వ్రాయబడుతుంది `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

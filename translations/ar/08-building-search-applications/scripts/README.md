@@ -1,34 +1,34 @@
 # إعداد بيانات التفريغ النصي
 
-تقوم سكريبتات إعداد بيانات التفريغ النصي بتنزيل نصوص فيديوهات يوتيوب وتحضيرها للاستخدام مع نموذج البحث الدلالي مع تضمينات OpenAI والوظائف.
+تنزّل نصوص الفيديوهات من YouTube وتُعِدّها للاستخدام مع عيّنة البحث الدلالي باستخدام تضمينات OpenAI والدوال.
 
-تم اختبار سكريبتات إعداد بيانات التفريغ النصي على أحدث إصدارات Windows 11 وmacOS Ventura وUbuntu 22.04 (والأعلى).
+اختُبرت نصوص إعداد بيانات التفريغ على أحدث إصدارات Windows 11 وmacOS Ventura وUbuntu 22.04 (والإصدارات الأحدث).
 
-## إنشاء الموارد المطلوبة لخدمة Azure OpenAI
+## إنشاء موارد Azure OpenAI Service المطلوبة
 
 > [!IMPORTANT]
-> نقترح تحديث واجهة سطر أوامر Azure إلى أحدث إصدار لضمان التوافق مع OpenAI
-> راجع [التوثيق](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> نوصي بتحديث Azure CLI إلى أحدث إصدار لضمان التوافق مع OpenAI
+> راجع [الوثائق](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. إنشاء مجموعة موارد
+1. أنشئ مجموعة موارد
 
 > [!NOTE]
-> في هذه التعليمات نستخدم مجموعة الموارد المسماة "semantic-video-search" في شرق الولايات المتحدة.
+> تستخدم هذه التعليمات مجموعة الموارد المسماة "semantic-video-search" في شرق الولايات المتحدة.
 > يمكنك تغيير اسم مجموعة الموارد، ولكن عند تغيير موقع الموارد، 
-> تحقق من [جدول توفر النماذج](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> تحقّق من [جدول توفّر النماذج](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. إنشاء مورد خدمة Azure OpenAI.
+1. أنشئ مورداً في Azure OpenAI Service.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. الحصول على نقطة النهاية والمفاتيح لاستخدامها في هذا التطبيق
+1. احصل على نقطة النهاية والمفاتيح لاستخدامها في هذا التطبيق
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. انشر النماذج التالية:
-   - `text-embedding-3-small` الإصدار `1`، المسمى `text-embedding-3-small`
-   - `gpt-5-mini` المسمى `gpt-5-mini`
+   - `text-embedding-3-small` الإصدار `1`، باسم `text-embedding-3-small`
+   - `gpt-5-mini` باسم `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -62,114 +62,76 @@ az cognitiveservices account deployment create \
 
 ## البرامج المطلوبة
 
-- [بايثون 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) أو أعلى
+- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) أو أحدث
 
 ## متغيرات البيئة
 
-المتغيرات البيئية التالية مطلوبة لتشغيل سكريبتات إعداد بيانات تفريغ يوتيوب.
+متغيرات البيئة التالية مطلوبة لتشغيل نصوص إعداد بيانات التفريغ النصي من YouTube.
 
-### على ويندوز
+### في Windows
 
-يُوصى بإضافة المتغيرات إلى متغيرات بيئة المستخدم الخاصة بك.
-`بدء ويندوز` > `تحرير متغيرات نظام البيئة` > `متغيرات البيئة` > `متغيرات المستخدم` لـ [USER] > `جديد`.
+نوصي بإضافة المتغيرات إلى `user` متغيرات البيئة.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` لـ [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-<!-- يمكنك إضافة متغيرات البيئة إلى ملف التعريف PowerShell الخاص بك.
+### في Linux وmacOS
 
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<مفتاح API لخدمة Azure OpenAI الخاص بك>"
-$env:AZURE_OPENAI_ENDPOINT = "<نقطة نهاية خدمة Azure OpenAI الخاصة بك>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<اسم نشر نموذج خدمة Azure OpenAI الخاص بك>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<مفتاح API لمطور جوجل الخاص بك>"
-``` -->
-
-### على لينكس وmacOS
-
-يُوصى بإضافة الصادرات التالية إلى ملف `~/.bashrc` أو `~/.zshrc` الخاص بك.
+نوصي بإضافة أوامر التصدير التالية إلى `~/.bashrc` أو `~/.zshrc` ملف.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## تثبيت مكتبات بايثون المطلوبة
+## تثبيت مكتبات Python المطلوبة
 
-1. قم بتثبيت [عميل git](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) إذا لم يكن مثبتاً مسبقاً.
-1. من نافذة `الطرفية`، انسخ العينة إلى مجلد المستودع المفضل لديك.
+تتضمن هذه المستودعات نصوص إعداد البيانات؛ ولا تحتاج إلى استنساخ مستودع عيّنة منفصل. من جذر المستودع، انتقل إلى مجلد scripts وأنشئ بيئة افتراضية.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
-
-1. انتقل إلى مجلد `data_prep`.
-
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
-
-1. أنشئ بيئة افتراضية لبايثون.
-
-    على ويندوز:
-
-    ```powershell
-    python -m venv .venv
-    ```
-
-    على macOS ولينكس:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. فعّل البيئة الافتراضية لبايثون.
-
-   على ويندوز:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   على macOS ولينكس:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. ثبت المكتبات المطلوبة.
-
-   على ويندوز:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   على macOS ولينكس:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## تشغيل سكريبتات إعداد بيانات التفريغ النصي ليوتيوب
-
-### على ويندوز
+في Windows:
 
 ```powershell
-.\transcripts_prepare.ps1
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-### على macOS ولينكس
+في macOS وLinux:
 
 ```bash
-./transcripts_prepare.sh
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
+
+## تشغيل نصوص إعداد بيانات التفريغ النصي من YouTube
+
+شغّل الأمر الخاص بنظام التشغيل لديك من مجلد `08-building-search-applications/scripts` تستدعي النصوص واجهة YouTube Data API وAzure OpenAI، وقد تترتب على ذلك رسوم.
+
+### في Windows
+
+```powershell
+.\prepare_transcripts_ai_show.ps1
+```
+
+### في macOS وLinux
+
+```bash
+./prepare_transcripts_ai_show.sh
+```
+
+يُكتب فهرس البحث ذي الدقائق الثلاث في `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

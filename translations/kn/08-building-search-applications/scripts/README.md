@@ -1,34 +1,34 @@
-# ಲಿಪ್ಯಂತರಣ ಡೇಟಾ ತಯಾರಿ
+# ಪ್ರತಿಲಿಪಿ ಡೇಟಾ ಸಿದ್ಧತೆ
 
-ಲಿಪ್ಯಂತರಣ ಡೇಟಾ ತಯಾರಿ ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳು YouTube ವಿಡಿಯೋ ಲಿಪ್ಯಂತರಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡುತ್ತವೆ ಮತ್ತು ಅವನ್ನು OpenAI ಅಂಟಿಕೆಗಳೊಂದಿಗೆ ಸೆಮಾಂಟಿಕ್ ಸರ್ಚ್ ಮತ್ತು ಕ್ರಿಯೆಗಳ ಉದಾಹರಣೆಯಲ್ಲಿ ಬಳಕೆಗೆ ತಯಾರಿಸುತ್ತವೆ.
+ಪ್ರತಿಲಿಪಿ ಡೇಟಾ ಸಿದ್ಧತಾ ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳು YouTube ವೀಡಿಯೊಗಳ ಪ್ರತಿಲಿಪಿಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ, Semantic Search with OpenAI Embeddings and Functions ಮಾದರಿಯಲ್ಲಿ ಬಳಸಲು ಅವುಗಳನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತವೆ.
 
-ಲಿಪ್ಯಂತರಣ ಡೇಟಾ ತಯಾರಿ ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳಿಗೆ ಇತ್ತೀಚಿನ ಬಿಡುಗಡೆಯಾದ Windows 11, macOS Ventura ಮತ್ತು Ubuntu 22.04 (ಮತ್ತು ಮೇಲಕರು) ಮೇಲೆ ಪರೀಕ್ಷಿಸಲಾಗಿದೆ.
+ಪ್ರತಿಲಿಪಿ ಡೇಟಾ ಸಿದ್ಧತಾ ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳನ್ನು Windows 11, macOS Ventura ಮತ್ತು Ubuntu 22.04 ರ ಇತ್ತೀಚಿನ ಆವೃತ್ತಿಗಳಲ್ಲಿ ಪರೀಕ್ಷಿಸಲಾಗಿದೆ (ಮತ್ತು ಅದಕ್ಕಿಂತ ಮೇಲಿನ ಆವೃತ್ತಿಗಳಲ್ಲಿ).
 
-## ಅಗತ್ಯವಿರುವ Azure OpenAI ಸೇವೆ ಸಂಪನ್ಮೂಲಗಳನ್ನು ರಚಿಸಿ
+## ಅಗತ್ಯವಿರುವ Azure OpenAI Service ಸಂಪನ್ಮೂಲಗಳನ್ನು ರಚಿಸಿ
 
 > [!IMPORTANT]
-> OpenAI ಸಹಕಾರಕ್ಕಾಗಿ ಖಚಿತತೆ ಮಾಡಿಕೊಳ್ಳಲು Azure CLI ಅನ್ನು ಇತ್ತೀಚಿನ ಆವೃತ್ತಿಗೆ ನವಿಕರಿಸಲು ನಾವು ಸಲಹೆ ನೀಡುತ್ತೇವೆ
-> [ಡಾಕ್ಯುಮೆಂಟೇಶನ್](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst) ನೋಡಿ
+> OpenAI ಜೊತೆ ಹೊಂದಾಣಿಕೆಯನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು Azure CLI ಅನ್ನು ಇತ್ತೀಚಿನ ಆವೃತ್ತಿಗೆ ನವೀಕರಿಸಲು ನಾವು ಶಿಫಾರಸು ಮಾಡುತ್ತೇವೆ
+> ನೋಡಿ [ದಸ್ತಾವೇಜನ್ನು](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. ಒಂದು ಸಂಪನ್ಮೂಲ ಗುಂಪನ್ನು ರಚಿಸಿ
+1. ಸಂಪನ್ಮೂಲ ಗುಂಪನ್ನು ರಚಿಸಿ
 
 > [!NOTE]
-> ಈ ಸೂಚನೆಗಳಿಗೆ ನಾವು "semantic-video-search" ಎನ್ನುವ ಹೆಸರಿನ ಸಂಪನ್ಮೂಲ ಗುಂಪನ್ನು ಈಸ್ಟ್ ಯುಎಸ್ ನಲ್ಲಿ ಬಳಸುತ್ತಿದ್ದೇವೆ.
-> ಸಂಪನ್ಮೂಲಗಳ ಸ್ಥಾನವನ್ನು ಬದಲಾಯಿಸುವಾಗ, ನೀವು ಸಂಪನ್ಮೂಲ ಗುಂಪಿನ ಹೆಸರನ್ನು ಬದಲಾಯಿಸಬಹುದು,
-> [ಮಾದರಿ ಲಭ್ಯತೆ ಫಲಕ](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst) ಅನ್ನು ಪರಿಶೀಲಿಸಿ.
+> ಈ ಸೂಚನೆಗಳಿಗಾಗಿ, ನಾವು East US ಪ್ರದೇಶದಲ್ಲಿ "semantic-video-search" ಎಂಬ ಹೆಸರಿನ ಸಂಪನ್ಮೂಲ ಗುಂಪನ್ನು ಬಳಸುತ್ತಿದ್ದೇವೆ.
+> ನೀವು ಸಂಪನ್ಮೂಲ ಗುಂಪಿನ ಹೆಸರನ್ನು ಬದಲಾಯಿಸಬಹುದು, ಆದರೆ ಸಂಪನ್ಮೂಲಗಳ ಸ್ಥಳವನ್ನು ಬದಲಾಯಿಸುವಾಗ, 
+> ಪರಿಶೀಲಿಸಿ [ಮಾದರಿ ಲಭ್ಯತೆಯ ಕೋಷ್ಟಕವನ್ನು](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. ಒಂದು Azure OpenAI ಸೇವೆ ಸಂಪನ್ಮೂಲವನ್ನು ರಚಿಸಿ.
+1. Azure OpenAI Service ಸಂಪನ್ಮೂಲವನ್ನು ರಚಿಸಿ.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. ಈ ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ಬಳಕೆಗೆ ಎಂಡ್‌ಪಾಯಿಂಟ್ ಮತ್ತು ಕೀಗಳನ್ನು ಪಡೆಯಿರಿ
+1. ಈ ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ಬಳಸಲು ಎಂಡ್‌ಪಾಯಿಂಟ್ ಮತ್ತು ಕೀಗಳನ್ನು ಪಡೆಯಿರಿ
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -62,114 +62,76 @@ az cognitiveservices account deployment create \
 
 ## ಅಗತ್ಯವಿರುವ ಸಾಫ್ಟ್‌ವೇರ್
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ಅಥವಾ ಮೇಲಿನ ಆವೃತ್ತಿ
+- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚಿನದು
 
-## ಪರಿಸರ ವ್ಯತ್ಯاسಗಳು
+## ಪರಿಸರ ವೇರಿಯಬಲ್‌ಗಳು
 
-YouTube ಲಿಪ್ಯಂತರಣ ಡೇಟಾ ತಯಾರಿ ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳನ್ನು ಚಾಲನೆ ಮಾಡಲು ಕೆಳಗಿನ ಪರಿಸರ ವ್ಯತ್ಯಾಸಗಳು ಅಗತ್ಯವಿದ್ದು.
+YouTube ಪ್ರತಿಲಿಪಿ ಡೇಟಾ ಸಿದ್ಧತಾ ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳನ್ನು ಚಲಾಯಿಸಲು ಕೆಳಗಿನ ಪರಿಸರ ವೇರಿಯಬಲ್‌ಗಳು ಅಗತ್ಯವಿವೆ.
 
-### ವಿಂಡೋಸ್ ನಲ್ಲಿ
+### Windows ನಲ್ಲಿ
 
-ನಿಮ್ಮ `user` ಪರಿಸರ ವ್ಯತ್ಯಾಸಗಳಲ್ಲಿ ವ್ಯತ್ಯಾಸಗಳನ್ನು ಸೇರಿಸುವುದು ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ.
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > [USER] ಗೆ `User variables` > `New`.
+ವೇರಿಯಬಲ್‌ಗಳನ್ನು ನಿಮ್ಮ `user` ಪರಿಸರ ವೇರಿಯಬಲ್‌ಗಳಿಗೆ ಸೇರಿಸಲು ಶಿಫಾರಸು ಮಾಡುತ್ತೇವೆ.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` ಗಾಗಿ [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-<!-- ನೀವು ನಿಮ್ಮ PowerShell ಪ್ರೊಫೈಲ್‌ಗೆ ಪರಿಸರ ವ್ಯತ್ಯಾಸಗಳನ್ನು ಸೇರಿಸಬಹುದು.
+### Linux ಮತ್ತು macOS ನಲ್ಲಿ
 
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<ನಿಮ್ಮ Azure OpenAI ಸರ್ವಿಸ್ API ಕೀ>"
-$env:AZURE_OPENAI_ENDPOINT = "<ನಿಮ್ಮ Azure OpenAI ಸರ್ವಿಸ್ ಎಂಡ್ ಪಾಯಿಂಟ್>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<ನಿಮ್ಮ Azure OpenAI ಸರ್ವಿಸ್ ಮಾದರಿ ನಿಯೋಜನೆ ಹೆಸರು>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<ನಿಮ್ಮ Google ಡೆವಲಪರ್ API ಕೀ>"
-``` -->
-
-### ಲಿನಕ್ಸ ಮತ್ತು macOS ನಲ್ಲಿ
-
-ಕೆಳಗಿನ ರಫ್ತಿಗಳನ್ನು ನಿಮ್ಮ `~/.bashrc` ಅಥವಾ `~/.zshrc` ಫೈಲ್ ಗೆ ಸೇರಿಸಲು ಶಿಫಾರಸು ಮಾಡುತ್ತದೆ.
+ಕೆಳಗಿನ ರಫ್ತು ಆಜ್ಞೆಗಳನ್ನು ನಿಮ್ಮ `~/.bashrc` ಅಥವಾ `~/.zshrc` ಫೈಲ್‌ಗೆ ಸೇರಿಸಲು ಶಿಫಾರಸು ಮಾಡುತ್ತೇವೆ.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## ಅಗತ್ಯ Python ಗ್ರಂಥಾಲಯಗಳನ್ನು ಸ್ಥಾಪಿಸಿ
+## ಅಗತ್ಯವಿರುವ Python ಲೈಬ್ರರಿಗಳನ್ನು ಸ್ಥಾಪಿಸಿ
 
-1. ನೀವು ಈಗಾಗಲೇ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡದಿದ್ದರೆ [git ಕ್ಲೈಂಟ್](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) ಅನ್ನು ಸ್ಥಾಪಿಸಿ.
-1. `Terminal` ಕಿಟಕಿಯಿಂದ, ನಿಮ್ಮ ಇಚ್ಛಿತ ರೆಪೋ ಫೋಲ್ಡರ್‌ಗೆ ಉದಾಹರಣೆಯನ್ನು ಕ್ಲೋನ್ ಮಾಡಿ.
+ಡೇಟಾ ಸಿದ್ಧತಾ ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳು ಈ ರೆಪೊಸಿಟರಿಯಲ್ಲೇ ಸೇರಿವೆ; ಪ್ರತ್ಯೇಕ ಮಾದರಿ ರೆಪೊಸಿಟರಿಯನ್ನು ಕ್ಲೋನ್ ಮಾಡುವ ಅಗತ್ಯವಿಲ್ಲ. ರೆಪೊಸಿಟರಿಯ ಮೂಲ ಡೈರೆಕ್ಟರಿಯಿಂದ scripts ಫೋಲ್ಡರ್‌ಗೆ ಹೋಗಿ, ವರ್ಚುವಲ್ ಎನ್ವಿರಾನ್‌ಮೆಂಟ್ ರಚಿಸಿ.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
-
-1. `data_prep` ಫೋಲ್ಡರ್‌ಗೆ ನವಿಗೇಟ್ ಮಾಡಿ.
-
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
-
-1. Python ವರ್ಚುವಲ್ ಪರಿಸರವನ್ನು ರಚಿಸಿ.
-
-    ವಿಂಡೋಸ್‌ನಲ್ಲಿ:
-
-    ```powershell
-    python -m venv .venv
-    ```
-
-    macOS ಮತ್ತು ಲಿನಕ್ಸ್ನಲ್ಲಿ:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Python ವರ್ಚುವಲ್ ಪರಿಸರವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.
-
-   ವಿಂಡೋಸ್‌ನಲ್ಲಿ:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   macOS ಮತ್ತು ಲಿನಕ್ಸ್ನಲ್ಲಿ:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. ಅಗತ್ಯವಿರುವ ಗ್ರಂಥಾಲಯಗಳನ್ನು ಸ್ಥಾಪಿಸಿ.
-
-   ವಿಂಡೋಸ್‌ನಲ್ಲಿ:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   macOS ಮತ್ತು ಲಿನಕ್ಸ್ನಲ್ಲಿ:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## YouTube ಲಿಪ್ಯಂತರಣ ಡೇಟಾ ತಯಾರಿ ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳನ್ನು ರನ್ ಮಾಡಿ
-
-### ವಿಂಡೋಸ್‌ನಲ್ಲಿ
+Windows ನಲ್ಲಿ:
 
 ```powershell
-.\transcripts_prepare.ps1
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-### macOS ಮತ್ತು ಲಿನಕ್ಸ್ನಲ್ಲಿ
+macOS ಮತ್ತು Linux ನಲ್ಲಿ:
 
 ```bash
-./transcripts_prepare.sh
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
+
+## YouTube ಪ್ರತಿಲಿಪಿ ಡೇಟಾ ಸಿದ್ಧತಾ ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳನ್ನು ಚಲಾಯಿಸಿ
+
+ನಿಮ್ಮ ಆಪರೇಟಿಂಗ್ ಸಿಸ್ಟಮ್‌ಗೆ ಅನುಗುಣವಾದ ಆಜ್ಞೆಯನ್ನು `08-building-search-applications/scripts` ಫೋಲ್ಡರ್‌ನಿಂದ ಚಲಾಯಿಸಿ. ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳು YouTube Data API ಮತ್ತು Azure OpenAI ಅನ್ನು ಬಳಸುತ್ತವೆ; ಇದರಿಂದ ಶುಲ್ಕಗಳು ವಿಧಿಸಬಹುದು.
+
+### Windows ನಲ್ಲಿ
+
+```powershell
+.\prepare_transcripts_ai_show.ps1
+```
+
+### macOS ಮತ್ತು Linux ನಲ್ಲಿ
+
+```bash
+./prepare_transcripts_ai_show.sh
+```
+
+ಮೂರು ನಿಮಿಷಗಳ ಹುಡುಕಾಟ ಸೂಚ್ಯಂಕವನ್ನು ಬರೆಯುವ ಮಾರ್ಗ `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

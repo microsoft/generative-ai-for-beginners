@@ -1,21 +1,21 @@
 # 转录数据准备
 
-转录数据准备脚本会下载 YouTube 视频的转录文本，并将其准备好，以便用于 Semantic Search with OpenAI Embeddings and Functions 示例。
+转录数据准备脚本会下载 YouTube 视频字幕，并进行处理，以便在“使用 OpenAI 嵌入和函数的语义搜索”示例中使用。
 
-转录数据准备脚本已在最新版本的 Windows 11、macOS Ventura 和 Ubuntu 22.04（及更高版本）上进行测试。
+转录数据准备脚本已在最新版本的 Windows 11、macOS Ventura 和 Ubuntu 22.04 (及更高版本上测试).
 
 ## 创建所需的 Azure OpenAI Service 资源
 
 > [!IMPORTANT]
-> 我们建议将 Azure CLI 更新到最新版本，以确保与 OpenAI 兼容
-> 请参阅[文档](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> 建议将 Azure CLI 更新到最新版本，以确保与 OpenAI 兼容
+> 请参阅 [文档](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. 创建资源组
 
 > [!NOTE]
-> 在这些说明中，我们使用位于美国东部的名为“semantic-video-search”的资源组。
-> 你可以更改资源组的名称，但更改资源的位置时，
-> 请查看[模型可用性表](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst)。
+> 本说明使用位于美国东部、名为“semantic-video-search”的资源组。
+> 你可以更改资源组的名称，但更改资源的位置时， 
+> 请查看 [模型可用性表](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -39,7 +39,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 
 1. 部署以下模型：
    - `text-embedding-3-small` 版本 `1`，名称为 `text-embedding-3-small`
-   - `gpt-5-mini`，名称为 `gpt-5-mini`
+   - `gpt-5-mini` 名称为 `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -60,7 +60,7 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## 所需软件
+## 必需的软件
 
 - [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) 或更高版本
 
@@ -71,105 +71,67 @@ az cognitiveservices account deployment create \
 ### 在 Windows 上
 
 建议将变量添加到你的 `user` 环境变量中。
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` for [USER] > `New`。
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` 用于 [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- You can add the environment variables to your PowerShell profile.
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
-``` -->
 
 ### 在 Linux 和 macOS 上
 
-建议将以下导出语句添加到你的 `~/.bashrc` 或 `~/.zshrc` 文件中。
+建议将以下导出命令添加到你的 `~/.bashrc` 或 `~/.zshrc` 文件中。
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
 ## 安装所需的 Python 库
 
-1. 如果尚未安装，请安装 [git 客户端](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst)。
-1. 在 `Terminal` 窗口中，将示例克隆到你首选的仓库文件夹。
+数据准备脚本已包含在此存储库中；无需克隆单独的示例存储库。在存储库根目录中，进入 scripts 文件夹并创建虚拟环境。
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+在 Windows 上：
 
-1. 导航到 `data_prep` 文件夹。
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+在 macOS 和 Linux 上：
 
-1. 创建 Python 虚拟环境。
-
-    在 Windows 上：
-
-    ```powershell
-    python -m venv .venv
-    ```
-
-    在 macOS 和 Linux 上：
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. 激活 Python 虚拟环境。
-
-   在 Windows 上：
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   在 macOS 和 Linux 上：
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. 安装所需的库。
-
-   在 Windows 上：
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   在 macOS 和 Linux 上：
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
 ## 运行 YouTube 转录数据准备脚本
+
+在 `08-building-search-applications/scripts` 文件夹中运行适用于你操作系统的命令。这些脚本会调用 YouTube Data API 和 Azure OpenAI，可能会产生费用。
 
 ### 在 Windows 上
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### 在 macOS 和 Linux 上
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+三分钟搜索索引写入到 `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

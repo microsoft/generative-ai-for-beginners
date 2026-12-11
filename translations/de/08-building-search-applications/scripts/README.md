@@ -1,34 +1,34 @@
-# Transkriptionsdatenvorbereitung
+# Transkriptionsdaten vorbereiten
 
-Die Skripte zur Vorbereitung der Transkriptionsdaten laden YouTube-Video-Transkripte herunter und bereiten sie für die Verwendung mit dem Beispiel „Semantische Suche mit OpenAI-Embeddings und Funktionen“ vor.
+Die Skripte zur Vorbereitung der Transkriptionsdaten laden YouTube-Videotranskripte herunter und bereiten sie für die Verwendung mit dem Beispiel „Semantische Suche mit OpenAI-Embeddings und -Funktionen“ vor.
 
-Die Skripte zur Vorbereitung der Transkriptionsdaten wurden unter den neuesten Versionen von Windows 11, macOS Ventura und Ubuntu 22.04 (und höher) getestet.
+Die Skripte zur Vorbereitung der Transkriptionsdaten wurden mit den neuesten Versionen von Windows 11, macOS Ventura und Ubuntu 22.04 (und höher getestet).
 
-## Erstellen der erforderlichen Azure OpenAI Service-Ressourcen
+## Erforderliche Azure OpenAI Service-Ressourcen erstellen
 
 > [!IMPORTANT]
 > Wir empfehlen, die Azure CLI auf die neueste Version zu aktualisieren, um die Kompatibilität mit OpenAI sicherzustellen.
-> Siehe [Dokumentation](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Weitere Informationen finden Sie in der [Dokumentation](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Erstellen Sie eine Ressourcengruppe
+1. Eine Ressourcengruppe erstellen
 
 > [!NOTE]
-> Für diese Anleitung verwenden wir die Ressourcengruppe mit dem Namen „semantic-video-search“ in East US.
-> Sie können den Namen der Ressourcengruppe ändern, aber wenn Sie den Speicherort der Ressourcen ändern,
-> überprüfen Sie die [Modellverfügbarkeitstabelle](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> Für diese Anleitung verwenden wir die Ressourcengruppe „semantic-video-search“ in East US.
+> Sie können den Namen der Ressourcengruppe ändern. Wenn Sie jedoch den Standort der Ressourcen ändern, 
+> prüfen Sie die [Tabelle zur Modellverfügbarkeit](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Erstellen Sie eine Azure OpenAI Service-Ressource.
+1. Eine Azure OpenAI Service-Ressource erstellen.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Holen Sie sich den Endpunkt und die Schlüssel für die Nutzung in dieser Anwendung
+1. Endpunkt und Schlüssel für die Verwendung in dieser Anwendung abrufen
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -66,110 +66,72 @@ az cognitiveservices account deployment create \
 
 ## Umgebungsvariablen
 
-Die folgenden Umgebungsvariablen sind erforderlich, um die Skripte zur Vorbereitung von YouTube-Transkriptionsdaten auszuführen.
+Die folgenden Umgebungsvariablen sind erforderlich, um die Skripte zur Vorbereitung der YouTube-Transkriptionsdaten auszuführen.
 
 ### Unter Windows
 
-Es wird empfohlen, die Variablen zu Ihren `Benutzer`-Umgebungsvariablen hinzuzufügen.
-`Windows Start` > `Systemumgebungsvariablen bearbeiten` > `Umgebungsvariablen` > `Benutzervariablen` für [USER] > `Neu`.
+Es wird empfohlen, die Variablen zu Ihren `user` Umgebungsvariablen hinzuzufügen.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` für [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- Sie können die Umgebungsvariablen Ihrem PowerShell-Profil hinzufügen.
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<Ihr Azure OpenAI Service API-Schlüssel>"
-$env:AZURE_OPENAI_ENDPOINT = "<Ihr Azure OpenAI Service-Endpunkt>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<Ihr Azure OpenAI Service Modellbereitstellungsname>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<Ihr Google Developer API-Schlüssel>"
-``` -->
 
 ### Unter Linux und macOS
 
-Es wird empfohlen, die folgenden Exporte zu Ihrer `~/.bashrc` oder `~/.zshrc` Datei hinzuzufügen.
+Es wird empfohlen, die folgenden Export-Anweisungen zu Ihrer `~/.bashrc` oder `~/.zshrc` Datei hinzuzufügen.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Installation der erforderlichen Python-Bibliotheken
+## Erforderliche Python-Bibliotheken installieren
 
-1. Installieren Sie den [Git-Client](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst), falls er noch nicht installiert ist.
-1. Klonen Sie das Beispiel aus einem `Terminal`-Fenster in Ihren bevorzugten Repository-Ordner.
+Die Skripte zur Datenvorbereitung sind in diesem Repository enthalten; Sie müssen kein separates Beispiel-Repository klonen. Wechseln Sie vom Stammverzeichnis des Repositorys in den Ordner „scripts“ und erstellen Sie eine virtuelle Umgebung.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+Unter Windows:
 
-1. Navigieren Sie zum `data_prep`-Ordner.
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+Unter macOS und Linux:
 
-1. Erstellen Sie eine Python-virtuelle Umgebung.
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-    Unter Windows:
+## Die Skripte zur Vorbereitung der YouTube-Transkriptionsdaten ausführen
 
-    ```powershell
-    python -m venv .venv
-    ```
-
-    Unter macOS und Linux:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Aktivieren Sie die Python-virtuelle Umgebung.
-
-   Unter Windows:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   Unter macOS und Linux:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. Installieren Sie die erforderlichen Bibliotheken.
-
-   Unter Windows:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   Unter macOS und Linux:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## Führen Sie die Skripte zur Vorbereitung der YouTube-Transkriptionsdaten aus
+Führen Sie den Befehl für Ihr Betriebssystem aus dem `08-building-search-applications/scripts` Ordner aus. Die Skripte rufen die YouTube Data API und Azure OpenAI auf, wodurch Kosten entstehen können.
 
 ### Unter Windows
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### Unter macOS und Linux
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+Der Suchindex für die dreiminütige Suche wird geschrieben nach `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

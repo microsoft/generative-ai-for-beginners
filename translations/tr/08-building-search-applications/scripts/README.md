@@ -1,21 +1,21 @@
-# Transkripsiyon verilerini hazırlama
+# Transkripsiyon verisi hazırlama
 
-Transkripsiyon verilerini hazırlama betikleri, YouTube video dökümlerini indirir ve bunları OpenAI Embeddings ve Functions ile Semantik Arama örneğinde kullanılmak üzere hazırlar.
+Transkripsiyon verisi hazırlama betikleri, YouTube video dökümlerini indirir ve OpenAI Embeddings ve Functions ile Anlamsal Arama örneğinde kullanılmak üzere hazırlar.
 
-Transkripsiyon verilerini hazırlama betikleri, Windows 11, macOS Ventura ve Ubuntu 22.04'ün (ve üzeri sürümlerin) en son sürümlerinde test edilmiştir.
+Transkripsiyon verisi hazırlama betikleri, Windows 11, macOS Ventura ve Ubuntu 22.04'ün en son sürümlerinde test edilmiştir (ve üzeri).
 
-## Gerekli Azure OpenAI Service kaynaklarını oluşturma
+## Gerekli Azure OpenAI Service kaynaklarını oluşturun
 
 > [!IMPORTANT]
 > OpenAI ile uyumluluğu sağlamak için Azure CLI'yi en son sürüme güncellemenizi öneririz
-> [Belgeler](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst) bölümüne bakın
+> Bkz. [Belgeler](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Bir kaynak grubu oluşturun
+1. Kaynak grubu oluşturun
 
 > [!NOTE]
-> Bu yönergelerde, Doğu ABD'de bulunan "semantic-video-search" adlı kaynak grubunu kullanıyoruz.
-> Kaynak grubunun adını değiştirebilirsiniz; ancak kaynakların konumunu değiştirirken,
-> [model kullanılabilirliği tablosunu](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst) kontrol edin.
+> Bu yönergelerde, Doğu ABD bölgesinde bulunan "semantic-video-search" adlı kaynak grubunu kullanıyoruz.
+> Kaynak grubunun adını değiştirebilirsiniz; ancak kaynakların konumunu değiştirirken, 
+> şu [model kullanılabilirliği tablosunu kontrol edin](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Aşağıdaki modelleri dağıtın:
-   - `text-embedding-3-small` sürüm `1`, adı `text-embedding-3-small`
-   - `gpt-5-mini` adı `gpt-5-mini`
+   - `text-embedding-3-small` sürümü `1`, adı `text-embedding-3-small`
+   - `gpt-5-mini` adlı `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -66,110 +66,72 @@ az cognitiveservices account deployment create \
 
 ## Ortam değişkenleri
 
-YouTube transkripsiyon verilerini hazırlama betiklerini çalıştırmak için aşağıdaki ortam değişkenleri gereklidir.
+YouTube transkripsiyonu veri hazırlama betiklerini çalıştırmak için aşağıdaki ortam değişkenleri gereklidir.
 
 ### Windows'ta
 
-Değişkenleri `user` ortam değişkenlerinize eklemeniz önerilir.
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` for [USER] > `New`.
+Değişkenleri kendi `user` ortam değişkenlerinize eklemeniz önerilir.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` için [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- You can add the environment variables to your PowerShell profile.
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
-``` -->
 
 ### Linux ve macOS'ta
 
-Aşağıdaki dışa aktarma komutlarını `~/.bashrc` veya `~/.zshrc` dosyanıza eklemeniz önerilir.
+Aşağıdaki dışa aktarma komutlarını kendi `~/.bashrc` veya `~/.zshrc` dosyanıza eklemeniz önerilir.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Gerekli Python kitaplıklarını yükleme
+## Gerekli Python kitaplıklarını yükleyin
 
-1. Henüz yüklenmemişse [git istemcisini](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) yükleyin.
-1. Bir `Terminal` penceresinde örneği tercih ettiğiniz depo klasörüne klonlayın.
+Veri hazırlama betikleri bu depoda yer alır; ayrı bir örnek deposunu klonlamanız gerekmez. Depo kök dizininden betikler klasörüne girin ve bir sanal ortam oluşturun.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+Windows'ta:
 
-1. `data_prep` klasörüne gidin.
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+macOS ve Linux'ta:
 
-1. Bir Python sanal ortamı oluşturun.
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-    Windows'ta:
+## YouTube transkripsiyonu veri hazırlama betiklerini çalıştırın
 
-    ```powershell
-    python -m venv .venv
-    ```
-
-    macOS ve Linux'ta:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Python sanal ortamını etkinleştirin.
-
-   Windows'ta:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   macOS ve Linux'ta:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. Gerekli kitaplıkları yükleyin.
-
-   Windows'ta:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   macOS ve Linux'ta:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## YouTube transkripsiyon verilerini hazırlama betiklerini çalıştırma
+İşletim sisteminize uygun komutu `08-building-search-applications/scripts` klasöründen çalıştırın. Betikler YouTube Data API'yi ve Azure OpenAI'yi çağırır; bu da ücretlendirmeye neden olabilir.
 
 ### Windows'ta
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### macOS ve Linux'ta
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+Üç dakikalık arama dizini şuraya yazılır `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

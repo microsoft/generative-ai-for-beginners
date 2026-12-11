@@ -1,34 +1,34 @@
-# การเตรียมข้อมูลการถอดความ
+# เตรียมข้อมูลการถอดเสียง
 
-สคริปต์การเตรียมข้อมูลการถอดความจะดาวน์โหลดการถอดความวิดีโอ YouTube และเตรียมข้อมูลสำหรับใช้งานกับตัวอย่าง Semantic Search ด้วย OpenAI Embeddings และ Functions
+สคริปต์เตรียมข้อมูลการถอดเสียงจะดาวน์โหลดบทถอดเสียงวิดีโอจาก YouTube และเตรียมข้อมูลเหล่านั้นเพื่อนำไปใช้กับตัวอย่างการค้นหาเชิงความหมายด้วย OpenAI Embeddings และ Functions
 
-สคริปต์การเตรียมข้อมูลการถอดความได้รับการทดสอบบน Windows 11, macOS Ventura และ Ubuntu 22.04 (และรุ่นล่าสุด) แล้ว
+สคริปต์เตรียมข้อมูลการถอดเสียงผ่านการทดสอบกับระบบปฏิบัติการรุ่นล่าสุด ได้แก่ Windows 11, macOS Ventura และ Ubuntu 22.04 (ขึ้นไป).
 
-## สร้างทรัพยากรของ Azure OpenAI Service ที่ต้องการ
+## สร้างทรัพยากร Azure OpenAI Service ที่จำเป็น
 
 > [!IMPORTANT]
-> เราแนะนำให้คุณอัปเดต Azure CLI เป็นเวอร์ชันล่าสุดเพื่อให้แน่ใจว่ามีความเข้ากันได้กับ OpenAI
-> ดูได้ที่ [Documentation](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> เราแนะนำให้อัปเดต Azure CLI เป็นเวอร์ชันล่าสุดเพื่อให้แน่ใจว่าเข้ากันได้กับ OpenAI
+> ดู [เอกสารประกอบ](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. สร้าง resource group
+1. สร้างกลุ่มทรัพยากร
 
 > [!NOTE]
-> สำหรับคำแนะนำนี้ เราใช้ resource group ที่ชื่อว่า "semantic-video-search" ใน East US
-> คุณสามารถเปลี่ยนชื่อของ resource group ได้ แต่ถ้าเปลี่ยนตำแหน่งที่ตั้งของทรัพยากร,
-> โปรดตรวจสอบตาราง [ความพร้อมใช้งานของโมเดล](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst)
+> ในคำแนะนำนี้ เราใช้กลุ่มทรัพยากรชื่อ "semantic-video-search" ใน East US
+> คุณเปลี่ยนชื่อกลุ่มทรัพยากรได้ แต่หากเปลี่ยนตำแหน่งที่ตั้งของทรัพยากร 
+> โปรดตรวจสอบ [ตารางความพร้อมใช้งานของโมเดล](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. สร้าง Azure OpenAI Service resource
+1. สร้างทรัพยากร Azure OpenAI Service
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. รับ endpoint และ keys สำหรับใช้งานในแอปพลิเคชันนี้
+1. รับ endpoint และคีย์เพื่อนำไปใช้ในแอปพลิเคชันนี้
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,7 +38,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. ปรับใช้โมเดลต่อไปนี้:
-   - `text-embedding-3-small` เวอร์ชัน `1` ชื่อ `text-embedding-3-small`
+   - `text-embedding-3-small` เวอร์ชัน `1`ชื่อ `text-embedding-3-small`
    - `gpt-5-mini` ชื่อ `gpt-5-mini`
 
 ```console
@@ -60,116 +60,78 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## ซอฟต์แวร์ที่ต้องใช้
+## ซอฟต์แวร์ที่จำเป็น
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) หรือสูงกว่า
+- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) หรือใหม่กว่า
 
-## ตัวแปรแวดล้อม (Environment variables)
+## ตัวแปรสภาพแวดล้อม
 
-ตัวแปรแวดล้อมต่อไปนี้จำเป็นสำหรับการรันสคริปต์เตรียมข้อมูลการถอดความจาก YouTube
+ต้องกำหนดตัวแปรสภาพแวดล้อมต่อไปนี้เพื่อเรียกใช้สคริปต์เตรียมข้อมูลการถอดเสียงจาก YouTube
 
 ### บน Windows
 
-แนะนำให้เพิ่มตัวแปรเหล่านี้ในตัวแปรแวดล้อม `user`
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` สำหรับ [USER] > `New`
+แนะนำให้เพิ่มตัวแปรลงใน `user` ตัวแปรสภาพแวดล้อม
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` สำหรับ [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- คุณสามารถเพิ่มตัวแปรแวดล้อมลงในโปรไฟล์ PowerShell ของคุณได้
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
-``` -->
 
 ### บน Linux และ macOS
 
-แนะนำให้เพิ่มการส่งออกตัวแปรดังต่อไปนี้ในไฟล์ `~/.bashrc` หรือ `~/.zshrc` ของคุณ
+แนะนำให้เพิ่มคำสั่ง export ต่อไปนี้ลงใน `~/.bashrc` หรือ `~/.zshrc` ไฟล์
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
 ## ติดตั้งไลบรารี Python ที่จำเป็น
 
-1. ติดตั้ง [git client](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) หากยังไม่ได้ติดตั้ง
-1. จากหน้าต่าง `Terminal` ให้โคลนตัวอย่างไปยังโฟลเดอร์ repo ที่คุณต้องการ
+สคริปต์เตรียมข้อมูลรวมอยู่ใน repository นี้แล้ว คุณจึงไม่จำเป็นต้อง clone repository ตัวอย่างแยกต่างหาก จากรูทของ repository ให้เข้าไปยังโฟลเดอร์ scripts แล้วสร้าง virtual environment
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+บน Windows:
 
-1. ไปที่โฟลเดอร์ `data_prep`
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+บน macOS และ Linux:
 
-1. สร้าง Python virtual environment
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-    บน Windows:
+## เรียกใช้สคริปต์เตรียมข้อมูลการถอดเสียงจาก YouTube
 
-    ```powershell
-    python -m venv .venv
-    ```
-
-    บน macOS และ Linux:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. เปิดใช้งาน Python virtual environment
-
-   บน Windows:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   บน macOS และ Linux:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. ติดตั้งไลบรารีที่จำเป็น
-
-   บน Windows:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   บน macOS และ Linux:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## รันสคริปต์เตรียมข้อมูลการถอดความจาก YouTube
+เรียกใช้คำสั่งสำหรับระบบปฏิบัติการของคุณจากโฟลเดอร์ `08-building-search-applications/scripts` สคริปต์จะเรียกใช้ YouTube Data API และ Azure OpenAI ซึ่งอาจมีค่าใช้จ่าย
 
 ### บน Windows
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### บน macOS และ Linux
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+ดัชนีการค้นหาสามนาทีจะถูกเขียนไปยัง `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

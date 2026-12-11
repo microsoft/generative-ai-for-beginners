@@ -1,34 +1,34 @@
 # آماده‌سازی داده‌های رونویسی
 
-اسکریپت‌های آماده‌سازی داده‌های رونویسی، رونوشت‌های ویدئوهای YouTube را دانلود می‌کنند و برای استفاده در نمونهٔ جست‌وجوی معنایی با تعبیه‌ها و توابع OpenAI آماده می‌کنند.
+اسکریپت‌های آماده‌سازی داده‌های رونویسی، متن رونویسی ویدیوهای YouTube را دانلود می‌کنند و آن‌ها را برای استفاده در نمونهٔ جست‌وجوی معنایی با جاسازی‌ها و توابع OpenAI آماده می‌سازند.
 
-اسکریپت‌های آماده‌سازی داده‌های رونویسی روی آخرین نسخه‌های Windows 11، macOS Ventura و Ubuntu 22.04 (و بالاتر) آزمایش شده‌اند.
+اسکریپت‌های آماده‌سازی داده‌های رونویسی روی جدیدترین نسخه‌های Windows 11، macOS Ventura و Ubuntu 22.04 (و نسخه‌های بالاتر آزمایش شده‌اند).
 
 ## ایجاد منابع موردنیاز Azure OpenAI Service
 
 > [!IMPORTANT]
-> پیشنهاد می‌کنیم Azure CLI را به آخرین نسخه به‌روزرسانی کنید تا از سازگاری با OpenAI اطمینان حاصل شود
-> [مستندات](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst) را ببینید
+> پیشنهاد می‌کنیم Azure CLI را به جدیدترین نسخه به‌روزرسانی کنید تا از سازگاری با OpenAI مطمئن شوید
+> به [مستندات](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. ایجاد یک گروه منابع
 
 > [!NOTE]
-> در این دستورالعمل‌ها از گروه منابعی با نام "semantic-video-search" در East US استفاده می‌کنیم.
-> می‌توانید نام گروه منابع را تغییر دهید، اما هنگام تغییر مکان منابع،
-> [جدول دسترس‌پذیری مدل‌ها](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst) را بررسی کنید.
+> در این دستورالعمل‌ها، از گروه منابعی با نام «semantic-video-search» در East US استفاده می‌کنیم.
+> می‌توانید نام گروه منابع را تغییر دهید، اما اگر مکان منابع را تغییر می‌دهید، 
+> جدول در دسترس بودن [مدل‌ها را بررسی کنید](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. ایجاد یک منبع Azure OpenAI Service.
+1. یک منبع Azure OpenAI Service ایجاد کنید.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. دریافت نقطهٔ پایانی و کلیدها برای استفاده در این برنامه
+1. نقطه پایانی و کلیدها را برای استفاده در این برنامه دریافت کنید
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -37,8 +37,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. استقرار مدل‌های زیر:
-   - `text-embedding-3-small` نسخهٔ `1`، با نام `text-embedding-3-small`
+1. مدل‌های زیر را مستقر کنید:
+   - `text-embedding-3-small` نسخه `1`، با نام `text-embedding-3-small`
    - `gpt-5-mini` با نام `gpt-5-mini`
 
 ```console
@@ -62,7 +62,7 @@ az cognitiveservices account deployment create \
 
 ## نرم‌افزارهای موردنیاز
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) یا جدیدتر
+- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) یا بالاتر
 
 ## متغیرهای محیطی
 
@@ -70,106 +70,68 @@ az cognitiveservices account deployment create \
 
 ### در Windows
 
-توصیه می‌شود متغیرها را به متغیرهای محیطی `user` اضافه کنید.
+پیشنهاد می‌شود متغیرها را به `user` متغیرهای محیطی اضافه کنید.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` برای [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- You can add the environment variables to your PowerShell profile.
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
-``` -->
 
 ### در Linux و macOS
 
-توصیه می‌شود دستورهای export زیر را به فایل `~/.bashrc` یا `~/.zshrc` خود اضافه کنید.
+پیشنهاد می‌شود دستورهای export زیر را به `~/.bashrc` یا `~/.zshrc` فایل اضافه کنید.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
 ## نصب کتابخانه‌های Python موردنیاز
 
-1. اگر [کلاینت git](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) از قبل نصب نشده است، آن را نصب کنید.
-1. از پنجرهٔ `Terminal`، نمونه را در پوشهٔ مخزن دلخواه خود شبیه‌سازی کنید.
+اسکریپت‌های آماده‌سازی داده‌ها در این مخزن قرار دارند؛ نیازی به کلون‌کردن یک مخزن نمونهٔ جداگانه ندارید. از ریشهٔ مخزن، وارد پوشهٔ scripts شوید و یک محیط مجازی ایجاد کنید.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+در Windows:
 
-1. به پوشهٔ `data_prep` بروید.
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+در macOS و Linux:
 
-1. یک محیط مجازی Python ایجاد کنید.
-
-    در Windows:
-
-    ```powershell
-    python -m venv .venv
-    ```
-
-    در macOS و Linux:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. محیط مجازی Python را فعال کنید.
-
-   در Windows:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   در macOS و Linux:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. کتابخانه‌های موردنیاز را نصب کنید.
-
-   در Windows:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   در macOS و Linux:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
 ## اجرای اسکریپت‌های آماده‌سازی داده‌های رونویسی YouTube
+
+دستور مربوط به سیستم‌عامل خود را از پوشهٔ `08-building-search-applications/scripts` اجرا کنید. اسکریپت‌ها از YouTube Data API و Azure OpenAI استفاده می‌کنند که ممکن است هزینه‌هایی در پی داشته باشد.
 
 ### در Windows
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### در macOS و Linux
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+نمایهٔ جست‌وجوی سه‌دقیقه‌ای در `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
