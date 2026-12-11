@@ -1,21 +1,21 @@
-# ការរៀបចំទិន្នន័យ​បម្លែងអត្ថបទ
+# ការរៀបចំទិន្នន័យប្រតិចារឹក
 
-ស្ក្រិបបម្លែងទិន្នន័យ​បម្លែង​អត្ថបទ​ទាញយក​អត្ថបទ​វីដេអូ YouTube ហើយរៀបចំ​វាសម្រាប់​ប្រើប្រាស់ជាមួយ​ការ​ស្វែងរក​សមដ្ឋាន​ជាមួយ OpenAI Embeddings និង Functions គំរូ។
+ស្គ្រីបរៀបចំទិន្នន័យប្រតិចារឹកទាញយកប្រតិចារឹកវីដេអូ YouTube ហើយរៀបចំវាសម្រាប់ប្រើជាមួយគំរូ Semantic Search with OpenAI Embeddings and Functions។
 
-ស្ក្រិបបម្លែងទិន្នន័យ​បម្លែង​អត្ថបទ​ត្រូវ​បានសាកល្បងលើកំណែ​បច្ចុប្បន្ន​បំផុត Windows 11, macOS Ventura និង Ubuntu 22.04 (និងខាងលើ)។
+ស្គ្រីបរៀបចំទិន្នន័យប្រតិចារឹកត្រូវបានសាកល្បងជាមួយកំណែចេញផ្សាយចុងក្រោយបំផុតនៃ Windows 11, macOS Ventura និង Ubuntu 22.04 (និងកំណែខ្ពស់ជាងនេះ).
 
-## បង្កើតធនធានសរុប Azure OpenAI Service ត្រូវការ
+## បង្កើតធនធាន Azure OpenAI Service ដែលត្រូវការ
 
 > [!IMPORTANT]
-> យើង​ប្រ Ángelថាអ្នក​គួរអាប់ដេត Azure CLI ទៅកំណែ​បច្ចុប្បន្ន​បំផុត​ដើម្បីធានា​ការចងក្រង​ជាមួយ OpenAI
-> មើល [ឯកសារ](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> យើងសូមណែនាំឱ្យធ្វើបច្ចុប្បន្នភាព Azure CLI ទៅកំណែចុងក្រោយបំផុត ដើម្បីធានាភាពឆបគ្នាជាមួយ OpenAI
+> សូមមើល [ឯកសារ](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. បង្កើតក្រុមធនធាន
 
 > [!NOTE]
-> សម្រាប់ការណែនាំ​ទាំងនេះយើងកំពុងប្រើ​ក្រុមធនធាន​ឈ្មោះ "semantic-video-search" នៅ East US។
-> អ្នកអាចប្ដូរឈ្មោះក្រុមធនធានបាន ប៉ុន្តេលពេលប្ដូរទីតាំងសម្រាប់ធនធាន,
-> សូមពិនិត្យ [តារាងប្រើបានម៉ូដែល](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst)។
+> សម្រាប់ការណែនាំទាំងនេះ យើងប្រើក្រុមធនធានដែលមានឈ្មោះ "semantic-video-search" នៅ East US។
+> អ្នកអាចប្តូរឈ្មោះក្រុមធនធានបាន ប៉ុន្តែនៅពេលប្តូរទីតាំងសម្រាប់ធនធាន 
+> សូមពិនិត្យមើល [តារាងភាពអាចរកបានរបស់ម៉ូដែល](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. ទទួលអាសយដ្ឋានចុងក្រោយ និងកូនសោសម្រាប់ប្រើប្រាស់ក្នុងកម្មវិធីនេះ
+1. ទាញយក endpoint និង keys សម្រាប់ប្រើក្នុងកម្មវិធីនេះ
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,7 +38,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. ដាក់ពង្រាយម៉ូដែលដូចខាងក្រោម៖
-   - `text-embedding-3-small` កំណែ `1` ដែលមានឈ្មោះ `text-embedding-3-small`
+   - `text-embedding-3-small` កំណែ `1`, ដែលមានឈ្មោះ `text-embedding-3-small`
    - `gpt-5-mini` ដែលមានឈ្មោះ `gpt-5-mini`
 
 ```console
@@ -60,116 +60,78 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## កម្មវិធីត្រូវការ
+## កម្មវិធីដែលត្រូវការ
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ឬច្រើនជាងនេះ
+- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ឬខ្ពស់ជាងនេះ
 
-## អថេរ​បរិស្ថាន
+## អថេរបរិស្ថាន
 
-អថេរ​បរិស្ថាន​ខាងក្រោម​ត្រូវការ​ដើម្បី​រត់​ស្ក្រិប​បម្លែង​អត្ថបទ YouTube។
+អថេរបរិស្ថានខាងក្រោមត្រូវការដើម្បីដំណើរការស្គ្រីបរៀបចំទិន្នន័យប្រតិចារឹក YouTube។
 
 ### នៅលើ Windows
 
-ណែនាំឲ្យបន្ថែមអថេរ​ទៅអថេរក្នុង​បរិស្ធាន `user` របស់អ្នក។
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` សម្រាប់ [USER] > `New`។
+សូមណែនាំឱ្យបន្ថែមអថេរទៅក្នុង `user` អថេរបរិស្ថាន។
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` សម្រាប់ [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- អ្នកអាចបន្ថែមអថេរបរិស្ថានទៅប្រវត្តិ PowerShell របស់អ្នក។
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
-``` -->
 
 ### នៅលើ Linux និង macOS
 
-ណែនាំឲ្យបន្ថែមការនាំចេញខាងក្រោមទៅឯកសារ `~/.bashrc` ឬ `~/.zshrc` របស់អ្នក។
+សូមណែនាំឱ្យបន្ថែមពាក្យបញ្ជា export ខាងក្រោមទៅក្នុង `~/.bashrc` ឬ `~/.zshrc` ឯកសារ។
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## ដំឡើងបណ្ណាល័យ Python ត្រូវការ
+## ដំឡើងបណ្ណាល័យ Python ដែលត្រូវការ
 
-1. ដំឡើង [git client](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) ប្រសិនបើវាមិនត្រូវបានដំឡើងរួច។
-1. ពី​បង្អួច `Terminal` ចម្លងគំរូទៅថតភ្ជាប់ repo ដែលអ្នកចូលចិត្ត។
+ស្គ្រីបរៀបចំទិន្នន័យត្រូវបានរួមបញ្ចូលក្នុងឃ្លាំងនេះ ដូច្នេះអ្នកមិនចាំបាច់ក្លូនឃ្លាំងគំរូដាច់ដោយឡែកទេ។ ពីថត root នៃឃ្លាំង សូមចូលទៅកាន់ថត scripts ហើយបង្កើត virtual environment។
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+នៅលើ Windows៖
 
-1. ចូលទៅថត `data_prep`។
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+នៅលើ macOS និង Linux៖
 
-1. បង្កើតបរិស្ថាន Python ភាគច្រើន។
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-    នៅលើ Windows:
+## ដំណើរការស្គ្រីបរៀបចំទិន្នន័យប្រតិចារឹក YouTube
 
-    ```powershell
-    python -m venv .venv
-    ```
-
-    នៅលើ macOS និង Linux:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. បើកបរិស្ថាន Python ភាគច្រើន។
-
-   នៅលើ Windows:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   នៅលើ macOS និង Linux:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. ដំឡើងបណ្ណាល័យ​ត្រូវការ។
-
-   នៅលើ Windows:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   នៅលើ macOS និង Linux:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## រត់ស្ក្រិបបម្លែងអត្ថបទ YouTube
+ដំណើរការពាក្យបញ្ជាសម្រាប់ប្រព័ន្ធប្រតិបត្តិការរបស់អ្នកពីថត `08-building-search-applications/scripts` ។ ស្គ្រីបហៅ YouTube Data API និង Azure OpenAI ដែលអាចបង្កើតការគិតថ្លៃ។
 
 ### នៅលើ Windows
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### នៅលើ macOS និង Linux
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+លិបិក្រមស្វែងរករយៈពេលបីនាទីត្រូវបានសរសេរទៅ `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
