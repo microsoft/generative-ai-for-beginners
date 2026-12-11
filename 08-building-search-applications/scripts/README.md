@@ -106,13 +106,13 @@ export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 1. From a `Terminal` window, clone the sample to your preferred repo folder.
 
     ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
+    git clone https://github.com/gloveboxes/Semantic-Search-with-OpenAI-Embeddings-and-Functions.git
     ```
 
-1. Navigate to the `data_prep` folder.
+1. Navigate to the `prep` folder.
 
    ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
+   cd Semantic-Search-with-OpenAI-Embeddings-and-Functions/prep
    ```
 
 1. Create a Python virtual environment.
