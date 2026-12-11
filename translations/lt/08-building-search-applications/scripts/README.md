@@ -1,34 +1,34 @@
-# Pereinamojo teksto duomenų paruošimas
+# Transkripcijos duomenų paruošimas
 
-Pereinamojo teksto duomenų paruošimo scenarijai atsisiunčia YouTube vaizdo įrašų tekstus ir paruošia juos naudoti su pavyzdiniu Semantic Search su OpenAI įterpiniais ir funkcijomis.
+Transkripcijos duomenų paruošimo scenarijai atsisiunčia „YouTube“ vaizdo įrašų transkriptus ir paruošia juos naudoti pavyzdyje „Semantinė paieška naudojant OpenAI įterptinius vektorius ir funkcijas“.
 
-Pereinamojo teksto duomenų paruošimo scenarijai buvo išbandyti naujausiose Windows 11, macOS Ventura ir Ubuntu 22.04 (ir naujesnėse) versijose.
+Transkripcijos duomenų paruošimo scenarijai išbandyti su naujausiomis „Windows 11“, „macOS Ventura“ ir „Ubuntu 22.04“ versijomis (ir naujesnėmis).
 
-## Sukurkite reikiamus Azure OpenAI paslaugų išteklius
+## Reikiamų „Azure OpenAI Service“ išteklių kūrimas
 
 > [!IMPORTANT]
-> Siūlome atnaujinti Azure CLI į naujausią versiją, kad užtikrintumėte suderinamumą su OpenAI
-> Peržiūrėkite [Dokumentaciją](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Kad būtų užtikrintas suderinamumas su „OpenAI“, rekomenduojame atnaujinti „Azure CLI“ į naujausią versiją
+> Žr. [dokumentaciją](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Sukurkite išteklių grupę
 
 > [!NOTE]
-> Šioms instrukcijoms naudojame išteklių grupę pavadinimu „semantic-video-search“ East US regione.
-> Galite pakeisti išteklių grupės pavadinimą, tačiau keičiant išteklių vietą,
+> Šiose instrukcijose naudojame išteklių grupę „semantic-video-search“, esančią „East US“ regione.
+> Galite pakeisti išteklių grupės pavadinimą, tačiau keisdami išteklių vietą, 
 > patikrinkite [modelių prieinamumo lentelę](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Sukurkite Azure OpenAI paslaugos išteklių.
+1. Sukurkite „Azure OpenAI Service“ išteklių.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Gaukite galinį tašką ir raktus naudojimui šioje programoje
+1. Gaukite šioms programoms naudoti skirtą galinį punktą ir raktus
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Įdiekite šiuos modelius:
-   - `text-embedding-3-small` versiją `1`, pavadintą `text-embedding-3-small`
-   - `gpt-5-mini` pavadintą `gpt-5-mini`
+   - `text-embedding-3-small` versija `1`, pavadinimu `text-embedding-3-small`
+   - `gpt-5-mini` pavadinimu `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -62,114 +62,76 @@ az cognitiveservices account deployment create \
 
 ## Reikalinga programinė įranga
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) arba naujesnė versija
+- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) arba naujesnė
 
 ## Aplinkos kintamieji
 
-Norint paleisti YouTube perinamojo teksto duomenų paruošimo scenarijus, reikalingi šie aplinkos kintamieji.
+Norint vykdyti „YouTube“ transkripcijos duomenų paruošimo scenarijus, būtini šie aplinkos kintamieji.
 
-### Windows sistemoje
+### „Windows“ sistemoje
 
-Rekomenduojame pridėti kintamuosius prie jūsų `user` aplinkos kintamųjų.
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` naudotojui [USER] > `New`.
+Rekomenduojame įtraukti kintamuosius į savo `user` aplinkos kintamuosius.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` skirta [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-<!-- Galite pridėti aplinkos kintamuosius į savo PowerShell profilį.
+### „Linux“ ir „macOS“ sistemose
 
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<jūsų Azure OpenAI paslaugos API raktas>"
-$env:AZURE_OPENAI_ENDPOINT = "<jūsų Azure OpenAI paslaugos galinis taškas>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<jūsų Azure OpenAI paslaugos modelio diegimo pavadinimas>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<jūsų Google kūrėjo API raktas>"
-``` -->
-
-### Linux ir macOS sistemose
-
-Rekomenduojame pridėti šiuos eksporto kintamuosius į savo `~/.bashrc` arba `~/.zshrc` failą.
+Rekomenduojame įtraukti šias eksportavimo komandas į savo `~/.bashrc` arba `~/.zshrc` failą.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Įdiekite reikiamas Python bibliotekas
+## Įdiekite reikiamas „Python“ bibliotekas
 
-1. Įdiekite [git klientą](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst), jei jis dar neįdiegtas.
-1. Iš `Terminal` lango nuklonuokite pavyzdį į savo pageidaujamą repozitorijos aplanką.
+Duomenų paruošimo scenarijai yra šiame saugyklos kataloge; nereikia klonuoti atskiros pavyzdinės saugyklos. Būdami saugyklos šakniniame kataloge, atidarykite scenarijų aplanką ir sukurkite virtualiąją aplinką.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
-
-1. Pereikite į `data_prep` aplanką.
-
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
-
-1. Sukurkite Python virtualią aplinką.
-
-    Windows sistemoje:
-
-    ```powershell
-    python -m venv .venv
-    ```
-
-    macOS ir Linux sistemose:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Aktyvinkite Python virtualią aplinką.
-
-   Windows sistemoje:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   macOS ir Linux sistemose:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. Įdiekite reikiamas bibliotekas.
-
-   Windows sistemoje:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   macOS ir Linux sistemose:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## Paleiskite YouTube perinamojo teksto duomenų paruošimo scenarijus
-
-### Windows sistemoje
+„Windows“ sistemoje:
 
 ```powershell
-.\transcripts_prepare.ps1
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-### macOS ir Linux sistemose
+„macOS“ ir „Linux“ sistemose:
 
 ```bash
-./transcripts_prepare.sh
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
+
+## Paleiskite „YouTube“ transkripcijos duomenų paruošimo scenarijus
+
+Aplanke paleiskite savo operacinei sistemai skirtą komandą `08-building-search-applications/scripts` . Scenarijai naudoja „YouTube Data API“ ir „Azure OpenAI“, už kuriuos gali būti taikomi mokesčiai.
+
+### „Windows“ sistemoje
+
+```powershell
+.\prepare_transcripts_ai_show.ps1
+```
+
+### „macOS“ ir „Linux“ sistemose
+
+```bash
+./prepare_transcripts_ai_show.sh
+```
+
+Trijų minučių paieškos indeksas įrašomas į `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
