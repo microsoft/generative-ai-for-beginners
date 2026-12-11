@@ -1,34 +1,34 @@
-# ട്രാൻസ്ക്രിപ്ഷൻ ഡാറ്റ പ്രിപ്പ്
+# ട്രാൻസ്ക്രിപ്ഷൻ ഡാറ്റ തയ്യാറാക്കൽ
 
-ട്രാൻസ്ക്രിപ്ഷൻ ഡാറ്റ പ്രിപ്പ് സ്ക്രിപ്റ്റുകൾ YouTube വീഡിയോ ട്രാൻസ്ക്രിപ്റ്റുകൾ ഡൗൺലോഡ് ചെയ്യുകയും OpenAI എംബെഡിംഗുകളും ഫംക്ഷനുകളും ഉപയോഗിക്കുന്ന സെമാന്റിക് സെർച്ചിനു വേണ്ടി തയ്യാറാക്കുകയും ചെയ്യുന്നു.
+ട്രാൻസ്ക്രിപ്ഷൻ ഡാറ്റ തയ്യാറാക്കാനുള്ള സ്ക്രിപ്റ്റുകൾ YouTube വീഡിയോ ട്രാൻസ്ക്രിപ്റ്റുകൾ ഡൗൺലോഡ് ചെയ്ത്, OpenAI എംബെഡ്ഡിംഗുകളും ഫങ്ഷനുകളും ഉപയോഗിച്ചുള്ള സെമാന്റിക് തിരയൽ സാമ്പിളിൽ ഉപയോഗിക്കുന്നതിനായി അവ തയ്യാറാക്കുന്നു.
 
-ട്രാൻസ്ക്രിപ്ഷൻ ഡാറ്റ പ്രിപ്പ് സ്ക്രിപ്റ്റുകൾ ഏറ്റവും പുതിയ റിലീസായ Windows 11, macOS Ventura, Ubuntu 22.04 (മാഫ്‌) എന്നിവയിൽ പരീക്ഷിക്കപ്പെട്ടിരിക്കുന്നു.
+ട്രാൻസ്ക്രിപ്ഷൻ ഡാറ്റ തയ്യാറാക്കാനുള്ള സ്ക്രിപ്റ്റുകൾ Windows 11, macOS Ventura, Ubuntu 22.04 എന്നിവയുടെ ഏറ്റവും പുതിയ പതിപ്പുകളിൽ പരീക്ഷിച്ചിട്ടുണ്ട് (അതിനുശേഷമുള്ള പതിപ്പുകളിലും).
 
-## ആവശ്യമായ Azure OpenAI Service വിഭവങ്ങൾ സൃഷ്ടിക്കൽ
+## ആവശ്യമായ Azure OpenAI Service ഉറവിടങ്ങൾ സൃഷ്ടിക്കുക
 
 > [!IMPORTANT]
-> OpenAI-യുമായി പൊരുത്തപ്പെടുന്നതിനായി Azure CLI ഏറ്റവും പുതിയ പതിപ്പിലേക്ക് അപ്‌ഡേറ്റ് ചെയ്യാൻ നാം നിർദ്ദേശിക്കുന്നു
-> [Documentation](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst) കാണുക
+> OpenAI-യുമായുള്ള പൊരുത്തം ഉറപ്പാക്കാൻ Azure CLI ഏറ്റവും പുതിയ പതിപ്പിലേക്ക് അപ്‌ഡേറ്റ് ചെയ്യാൻ ഞങ്ങൾ ശുപാർശ ചെയ്യുന്നു
+> കാണുക [ഡോക്യുമെന്റേഷൻ](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. ഒരു റിസോർസ് ഗ്രൂപ്പ് സൃഷ്ടിക്കുക
+1. ഒരു റിസോഴ്‌സ് ഗ്രൂപ്പ് സൃഷ്ടിക്കുക
 
 > [!NOTE]
-> ഈ നിർദ്ദേശങ്ങൾക്കായി നാം East US-ൽ നാമകരണം ചെയ്ത "semantic-video-search" റിസോഴ്സ് ഗ്രൂപ്പ് ഉപയോഗിക്കുന്നു.
-> റിസോഴ്സുകളുടെ സ്ഥാനമാറ്റം വരുമ്പോൾ റിസോർസ് ഗ്രൂപ്പിന്റെ പേര് മാറ്റാം, പക്ഷേ 
-> [model availability table](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst) പരിശോധിക്കുക.
+> ഈ നിർദ്ദേശങ്ങൾക്കായി, East US-ൽ "semantic-video-search" എന്ന പേരിലുള്ള റിസോഴ്‌സ് ഗ്രൂപ്പാണ് ഞങ്ങൾ ഉപയോഗിക്കുന്നത്.
+> റിസോഴ്‌സ് ഗ്രൂപ്പിന്റെ പേര് മാറ്റാം; എന്നാൽ ഉറവിടങ്ങളുടെ സ്ഥാനം മാറ്റുമ്പോൾ, 
+> പരിശോധിക്കുക [മോഡൽ ലഭ്യതാ പട്ടിക](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. ഒരു Azure OpenAI Service വിഭവം സൃഷ്ടിക്കുക.
+1. ഒരു Azure OpenAI Service റിസോഴ്‌സ് സൃഷ്ടിക്കുക.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. ഈ അപ്ലിക്കേഷനിൽ ഉപയോഗത്തിനായി എന്റ്പോയിന്റും കീകളും കൈപ്പറ്റുക
+1. ഈ ആപ്ലിക്കേഷനിൽ ഉപയോഗിക്കുന്നതിനുള്ള എൻഡ്‌പോയിന്റും കീകളും നേടുക
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. താഴെപ്പറയുന്ന മോഡലുകൾ വിന്യസിക്കുക:
-   - `text-embedding-3-small` പതിപ്പ് `1`, പേര് `text-embedding-3-small`
-   - `gpt-5-mini` പേര് `gpt-5-mini`
+   - `text-embedding-3-small` പതിപ്പ് `1`, എന്ന പേരിൽ `text-embedding-3-small`
+   - `gpt-5-mini` എന്ന പേരിൽ `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -62,114 +62,76 @@ az cognitiveservices account deployment create \
 
 ## ആവശ്യമായ സോഫ്റ്റ്‌വെയർ
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) അല്ലെങ്കിൽ അതിനുശേഷം
+- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) അല്ലെങ്കിൽ അതിനു ശേഷമുള്ളത്
 
-## പരിസ്ഥിതി വ്യത്യസ്ഥങ്ങൾ
+## പരിസ്ഥിതി വേരിയബിളുകൾ
 
-YouTube ട്രാൻസ്ക്രിപ്ഷൻ ഡാറ്റ പ്രിപ്പ് സ്ക്രിപ്റ്റുകൾ പ്രവർത്തിപ്പിക്കാൻ താഴെപ്പറയുന്ന പരിസ്ഥിതി വ്യത്യസ്ഥങ്ങൾ ആവശ്യമുണ്ട്.
+YouTube ട്രാൻസ്ക്രിപ്ഷൻ ഡാറ്റ തയ്യാറാക്കാനുള്ള സ്ക്രിപ്റ്റുകൾ പ്രവർത്തിപ്പിക്കാൻ താഴെപ്പറയുന്ന പരിസ്ഥിതി വേരിയബിളുകൾ ആവശ്യമാണ്.
 
 ### Windows-ൽ
 
-`user` പരിസ്ഥിതി വ്യത്യസ്ഥങ്ങളെ നിങ്ങളുടെ സജസ്റ്റുചെയ്യുന്നു.
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > [USER] നുള്ള `User variables` > `New`.
+വേരിയബിളുകൾ ചേർക്കാൻ ശുപാർശ ചെയ്യുന്നു `user` പരിസ്ഥിതി വേരിയബിളുകളിലേക്ക്.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` വേണ്ടി [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-<!-- നിങ്ങൾ പരിസ്ഥിതി വ്യത്യസ്ഥങ്ങൾ നിങ്ങളുടെ PowerShell പ്രൊഫയലില്‍ ചേർക്കാം.
+### Linux, macOS എന്നിവയിൽ
 
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
-``` -->
-
-### Linux-ഉം macOS-ഉം
-
-നിങ്ങൾക്ക് ശുപാർശ ചെയ്യുന്നത് താഴെപ്പറയുന്ന എക്സ്പോർട്ടുകൾ നിങ്ങളുടെ `~/.bashrc` അല്ലെങ്കിൽ `~/.zshrc` ഫയലിൽ ചേർക്കുക എന്നതാണ്.
+താഴെപ്പറയുന്ന export കമാൻഡുകൾ ചേർക്കാൻ ശുപാർശ ചെയ്യുന്നു `~/.bashrc` അല്ലെങ്കിൽ `~/.zshrc` ഫയലിലേക്ക്.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
 ## ആവശ്യമായ Python ലൈബ്രറികൾ ഇൻസ്റ്റാൾ ചെയ്യുക
 
-1. [git client](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) ഇന്സ്റ്റാൾ ചെയ്തിട്ടില്ലെങ്കിൽ ഇൻസ്റ്റാൾ ചെയ്യുക.
-1. `Terminal` വിംഡോയിൽ നിന്നു് സാമ്പിൾ നിങ്ങളുടെ ഇഷ്ടപ്പെട്ട റെപ്പോ ഫോൾഡറിലേക്ക് ക്ലോൺ ചെയ്യുക.
+ഡാറ്റ തയ്യാറാക്കാനുള്ള സ്ക്രിപ്റ്റുകൾ ഈ ശേഖരത്തിൽ ഉൾപ്പെടുത്തിയിട്ടുണ്ട്; വേറൊരു സാമ്പിൾ ശേഖരം ക്ലോൺ ചെയ്യേണ്ടതില്ല. ശേഖരത്തിന്റെ റൂട്ട് ഡയറക്ടറിയിൽ നിന്ന് scripts ഫോൾഡറിലേക്ക് പോയി ഒരു വിർച്വൽ എൻവയോൺമെന്റ് സൃഷ്ടിക്കുക.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+Windows-ൽ:
 
-1. `data_prep` ഫോൾഡർ കാണുക.
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+macOS, Linux എന്നിവയിൽ:
 
-1. ഒരു Python വെർച്വൽ എൻവയോൺമെന്റ് സൃഷ്ടിക്കുക.
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-    Windows-ൽ:
+## YouTube ട്രാൻസ്ക്രിപ്ഷൻ ഡാറ്റ തയ്യാറാക്കാനുള്ള സ്ക്രിപ്റ്റുകൾ പ്രവർത്തിപ്പിക്കുക
 
-    ```powershell
-    python -m venv .venv
-    ```
-
-    macOS-ഉം Linux-ഉം:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Python വെർച്വൽ എൻവയോൺമെന്റ് സജീവമാക്കുക.
-
-   Windows-ൽ:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   macOS-ഉം Linux-ഉം:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. ആവശ്യമായ ലൈബ്രറികൾ ഇൻസ്റ്റാൾ ചെയ്യുക.
-
-   Windows-ൽ:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   macOS-ഉം Linux-ഉം:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## YouTube ട്രാൻസ്ക്രിപ്ഷൻ ഡാറ്റ പ്രിപ്പ് സ്ക്രിപ്റ്റുകൾ പ്രവർത്തിപ്പിക്കുക
+നിങ്ങളുടെ ഓപ്പറേറ്റിങ് സിസ്റ്റത്തിനുള്ള കമാൻഡ് പ്രവർത്തിപ്പിക്കുക `08-building-search-applications/scripts` ഫോൾഡറിൽ നിന്ന്. ഈ സ്ക്രിപ്റ്റുകൾ YouTube Data API-യും Azure OpenAI-യും ഉപയോഗിക്കുന്നു; അതിന് നിരക്കുകൾ ഈടാക്കിയേക്കാം.
 
 ### Windows-ൽ
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
-### macOS-ഉം Linux-ഉം
+### macOS, Linux എന്നിവയിൽ
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+മൂന്ന് മിനിറ്റ് ദൈർഘ്യമുള്ള തിരയൽ സൂചിക എഴുതപ്പെടുന്നത് `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
