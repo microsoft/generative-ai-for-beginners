@@ -4,6 +4,12 @@
 You have two paths: **(A) native Python + virtual-env** or **(B) VS Code Dev Container with Docker**.  
 Choose whichever feels easier—both lead to the same lessons.
 
+**Local code and local inference are different.** Options below install the course
+tools on your machine; cloud examples still require their provider. For on-device
+inference, use the native environment and the [Foundry Local diagnostic](../19-slm/README.md?WT.mc_id=academic-105485-koreyst#foundry-local-text-diagnostic).
+Codespaces cannot reach your laptop's loopback address, and a container's
+`localhost` refers to that container, not to the host machine.
+
 ## 1.  Prerequisites
 
 | Tool               | Version / Notes                                                                      |
@@ -161,7 +167,7 @@ Once you access the URL, you should see the course outline and be able to naviga
 Keeping your API keys safe and secure is important when building any type of application. We recommend not to store any API keys directly in your code. Committing those details to a public repository could result in security issues and even unwanted costs if used by a bad actor.
 Here's a step-by-step guide on how to create a `.env` file for Python and add your Microsoft Foundry Models credentials:
 
-> **Note:** This guide uses [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [Lesson 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) uses the same Python minimum and Microsoft Entra ID authentication instead of model API keys; follow its lesson-local setup. Prefer to work fully offline? See [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Note:** This section configures key-based [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) examples. If your resource disables API keys, do not enable keys just for the course: use the [keyless Lesson 06 setup](./03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation) or [Lesson 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst). Foundry Local needs no cloud key, but initial model/runtime downloads need a network connection and its preview support horizon remains unverified.
 
 1. **Navigate to Your Project Directory**: Open your terminal or command prompt and navigate to your project's root directory where you want to create the `.env` file.
 

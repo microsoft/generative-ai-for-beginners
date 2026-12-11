@@ -11,13 +11,19 @@ This lesson will cover:
 
 ## The Meta Family of Models 
 
-In this lesson, we will explore 2 models from the Meta family or "Llama Herd" - Llama 3.1 and Llama 3.2. The runnable code examples use Llama 3.3 and Llama 4, which are currently available alternatives in the Microsoft Foundry Models catalog.
+In this lesson, we will explore 2 models from the Meta family or "Llama Herd" - Llama 3.1 and Llama 3.2. The existing code examples use the hosted Llama 3.3 and Llama 4 offers, but remain blocked for the six-month learning window described below.
 
 These models come in different variants and are available in the [Microsoft Foundry Models catalog](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
 > **Note:** GitHub Models was retired at the end of July 2026. Here are more details on using [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) to prototype with AI models.
 
-> **Note:** The specific model versions this lesson was originally written against (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct) have since been retired from the Microsoft Foundry Models catalog. The code examples below use `Llama-3.3-70B-Instruct` and `Llama-4-Scout-17B-16E-Instruct` as currently available alternatives in the Microsoft Foundry Models catalog, so they still run today.
+> **Lifecycle blocker (checked 11 December 2026):** The hosted `Llama-3.3-70B-Instruct` and `Llama-4-Scout-17B-16E-Instruct` offers used below retire **3 February 2027**, before the **11 June 2027** cutoff. Their generation choices remain unchanged because no compatible Meta replacement with the required horizon has been verified. See the [provider lifecycle review](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review). This does not retire downloadable Llama weights or mean that another publisher is an equivalent replacement for this Meta lesson.
+
+To unblock the hosted lab, a maintainer needs to choose a same-publisher hosting path with a documented lifecycle: an approved managed-compute deployment or a separately supported local runtime. Confirm the Llama licence, accelerator or local hardware requirements, cost, and the tool-calling and image-input behaviors used below before changing the code. No replacement is listed for these hosted offers in the checked schedule; do not switch to another publisher or assume downloading weights proves the hosted lab still works.
+
+No Meta/Llama entry was returned by the Foundry Local catalog checked for this
+review. No Foundry Local substitute or working local tool/vision lab is claimed.
+See the [local compatibility matrix](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers).
 
 Model Variants (as originally covered in this lesson): 
 - Llama 3.1 - 70B Instruct (retired) 

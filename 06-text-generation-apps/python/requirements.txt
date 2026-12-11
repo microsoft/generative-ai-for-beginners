@@ -1,2 +1,3 @@
-openai>=1.66.0
+openai>=2.36.0
 python-dotenv==1.2.2
+azure-identity>=1.17.0

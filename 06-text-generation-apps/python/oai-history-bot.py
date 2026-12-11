@@ -7,7 +7,7 @@ load_dotenv()
 
 # configure OpenAI service client 
 client = OpenAI()
-deployment="gpt-5-mini"
+deployment="gpt-6-luna"
 
 # add your completion code
 persona = input("Tell me the historical character I want to be: ")

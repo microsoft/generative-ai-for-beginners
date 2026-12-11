@@ -8,6 +8,17 @@ To ensure your success, this page outlines setup steps, technical requirements, 
 
 To start taking this course, you will need to complete the following steps.
 
+First choose where your **model** will run. Running Python on your laptop does
+not automatically make a lesson offline: cloud samples still send requests to
+their configured provider. Check the [provider and lifecycle guide](./03-providers.md?WT.mc_id=academic-105485-koreyst)
+before choosing a model or paying for a deployment.
+
+| Your goal | Starting point |
+| --- | --- |
+| Use Microsoft Foundry cloud models | Follow the [cloud provider setup](./03-providers.md?WT.mc_id=academic-105485-koreyst#configure-microsoft-foundry-models-from-portal). Each model needs a deployment, an allowed authentication method and a lifecycle check. |
+| Use a Foundry resource with API keys disabled | Use the [keyless Lesson 06 Python sample](./03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation) or Lesson 17's own setup. Other key-based samples need adaptation; a CLI sign-in alone does not change their authentication. |
+| Inspect a downloaded model on your own device | Follow the [Foundry Local text diagnostic](../19-slm/README.md?WT.mc_id=academic-105485-koreyst#foundry-local-text-diagnostic). It is an optional preview check, not a six-month-approved replacement for the cloud labs. Run it natively, outside Codespaces. |
+
 ### 1. Fork this Repo
 
 [Fork this entire repo](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) to your own GitHub account to be able to change any code and complete the challenges. You can also [star (🌟) this repo](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) to find it and related repos easier.
@@ -187,7 +198,11 @@ One of the best ways to keep your API keys secure when using GitHub Codespaces i
 
 The course has "Learn" lessons that explain Generative AI concepts and "Build" lessons with hands-on code examples in both **Python** and **TypeScript** where possible.
 
-For the coding lessons, we use Azure OpenAI in Microsoft Foundry. You'll need an Azure subscription and an API key. Access is open - no application required - so you can [create a Microsoft Foundry resource and deploy a model](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) to get your endpoint and key.
+Many coding lessons use Azure OpenAI in Microsoft Foundry. You need an Azure
+subscription, an eligible model deployment and the authentication method supported
+by that sample. Model access, region, quota and lifecycle vary. Follow the
+[provider setup](./03-providers.md?WT.mc_id=academic-105485-koreyst) rather than
+assuming every resource permits API keys or every catalog model is deployable.
 
 Each coding lesson also includes a `README.md` file where you can view the code and outputs without running anything.
 

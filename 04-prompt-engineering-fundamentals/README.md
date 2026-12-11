@@ -206,7 +206,7 @@ The request is now in the form below, where the _tokenization_ effectively captu
 
 ```python
 response = client.responses.create(
-    model="gpt-5-mini",
+    model="gpt-6-luna",
     input=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Who won the world series in 2020?"},

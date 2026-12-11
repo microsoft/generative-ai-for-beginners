@@ -83,6 +83,6 @@ def get_env_with_default(var_name: str, default: str) -> str:
         The value of the environment variable or the default.
 
     Example:
-        >>> model = get_env_with_default("AZURE_OPENAI_DEPLOYMENT", "gpt-5-mini")
+        >>> model = get_env_with_default("AZURE_OPENAI_DEPLOYMENT", "gpt-6-luna")
     """
     return os.getenv(var_name, default)

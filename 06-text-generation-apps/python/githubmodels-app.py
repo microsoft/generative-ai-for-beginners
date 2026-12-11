@@ -1,15 +1,26 @@
 import os
+
+from dotenv import load_dotenv
 from openai import OpenAI
 
-# Get these from your Microsoft Foundry project's "Overview" page
-# (GitHub Models was retired at the end of July 2026 - see https://ai.azure.com/catalog/models)
-token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
+load_dotenv()
+
 endpoint = os.environ["AZURE_INFERENCE_ENDPOINT"]
+auth_mode = os.getenv("AZURE_INFERENCE_AUTH", "key")
+if auth_mode == "entra":
+    from azure.identity import AzureCliCredential, get_bearer_token_provider
 
-model_name = "gpt-5-mini"
+    token = get_bearer_token_provider(
+        AzureCliCredential(), "https://cognitiveservices.azure.com/.default"
+    )
+elif auth_mode == "key":
+    token = os.environ["AZURE_INFERENCE_CREDENTIAL"]
+else:
+    raise ValueError("AZURE_INFERENCE_AUTH must be 'key' or 'entra'.")
 
-# The OpenAI client points at the Microsoft Foundry OpenAI-compatible /openai/v1/ endpoint,
-# which serves OpenAI models as well as models like Llama, Mistral, and Phi.
+model_name = os.getenv("AZURE_INFERENCE_CHAT_MODEL", "gpt-6-luna")
+
+# Use the resource base URL, not the project endpoint or Foundry Local URL.
 client = OpenAI(
     base_url=f"{endpoint.rstrip('/')}/openai/v1/",
     api_key=token,
@@ -30,8 +41,13 @@ response = client.responses.create(
         },
     ],
     model=model_name,
-    # Note: gpt-5 reasoning models don't accept temperature/top_p; leave them at their defaults.
+    max_output_tokens=1200,
+    reasoning={"effort": "none"},
     store=False,
 )
 
+if not response.output_text:
+    raise RuntimeError(
+        "The model returned no recipe text. Check the response status and token budget."
+    )
 print(response.output_text)

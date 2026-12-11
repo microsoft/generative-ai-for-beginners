@@ -22,7 +22,7 @@ dotenv.load_dotenv()
 API_KEY = os.environ["AZURE_OPENAI_API_KEY"]
 RESOURCE_ENDPOINT = os.environ["AZURE_OPENAI_ENDPOINT"]
 AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = os.getenv(
-    "AZURE_OPENAI_MODEL_DEPLOYMENT_NAME", "gpt-5-mini"
+    "AZURE_OPENAI_MODEL_DEPLOYMENT_NAME", "gpt-6-luna"
 )
 MAX_TOKENS = 512
 PROCESSOR_THREADS = 10
@@ -94,6 +94,7 @@ def chatgpt_summary(text):
         model=AZURE_OPENAI_MODEL_DEPLOYMENT_NAME,
         input=messages,
         max_output_tokens=MAX_TOKENS,
+        reasoning={"effort": "none"},
         timeout=OPENAI_REQUEST_TIMEOUT,
         store=False,
     )

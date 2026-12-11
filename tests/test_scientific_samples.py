@@ -190,16 +190,35 @@ def test_rag_chunking_neighbors_and_precision(monkeypatch):
 
 def test_faiss_index_and_query(monkeypatch):
     namespace = {}
+    sdk = client()
+    embedding_models = []
+    create_embeddings = sdk.embeddings.create
+
+    def record_embeddings(**kwargs):
+        embedding_models.append(kwargs["model"])
+        return create_embeddings(**kwargs)
+
+    sdk.embeddings.create = record_embeddings
     essay = "".join(f"Synthetic paragraph {i} describes topic {i}. " * 20 for i in range(12))
     monkeypatch.setenv("AZURE_INFERENCE_ENDPOINT", "https://example.invalid")
     monkeypatch.setenv("AZURE_INFERENCE_CREDENTIAL", "synthetic-test-placeholder")
-    monkeypatch.setattr("openai.OpenAI", lambda **kwargs: client())
+    monkeypatch.setenv("AZURE_INFERENCE_EMBEDDINGS_MODEL", "example-embedding-deployment")
+    monkeypatch.setattr("openai.OpenAI", lambda **kwargs: sdk)
     monkeypatch.setattr("requests.get", lambda *args, **kwargs: SimpleNamespace(text=essay))
     run_cells("20-mistral/python/githubmodels-assignment.ipynb", [6], namespace)
     assert namespace["index"].ntotal == len(namespace["chunks"])
     assert namespace["I"].shape == (1, 2)
     assert np.all(namespace["I"] >= 0)
     assert np.isfinite(namespace["D"]).all()
+    assert embedding_models == ["example-embedding-deployment"] * 2
+    assert namespace["text_embeddings"].dtype == np.float32
+    original_index = namespace["index"]
+    sdk.embeddings.fixed = [1.0] + [0.0] * 15
+    run_cells("20-mistral/python/githubmodels-assignment.ipynb", [6], namespace)
+    assert namespace["index"] is not original_index
+    assert namespace["index"].d == 16
+    assert namespace["index"].ntotal == len(namespace["chunks"])
+    assert embedding_models == ["example-embedding-deployment"] * 4
 
 
 def test_pandas_matplotlib_rendering(tmp_path):

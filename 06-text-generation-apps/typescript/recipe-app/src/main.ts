@@ -17,7 +17,7 @@ export async function main() {
     console.log("== Recipe Recommendation App ==");
 
     // Use the deployment name configured in your .env file
-    const deploymentName = process.env.AZURE_OPENAI_DEPLOYMENT || 'gpt-5-mini';
+    const deploymentName = process.env.AZURE_OPENAI_DEPLOYMENT || 'gpt-6-luna';
 
     console.log("Number of recipes: (for example: 5): ");
     const numRecipes = "2";
@@ -44,6 +44,7 @@ export async function main() {
                 },
             ],
             max_output_tokens: 700,
+            reasoning: { effort: 'none' },
             store: false,
         });
 
@@ -68,6 +69,7 @@ export async function main() {
                 },
             ],
             max_output_tokens: 700,
+            reasoning: { effort: 'none' },
             store: false,
         });
 

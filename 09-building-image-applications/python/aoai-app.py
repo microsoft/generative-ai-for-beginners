@@ -1,4 +1,4 @@
-from openai import AzureOpenAI, BadRequestError
+from openai import OpenAI
 import os
 from PIL import Image
 import dotenv
@@ -10,14 +10,13 @@ dotenv.load_dotenv()
 
  
 
-# Assign the API version (check the Microsoft Foundry docs for the current API version required by your model)
-client = AzureOpenAI(
+# Use the v1 Images API; no dated api-version parameter is needed.
+client = OpenAI(
   api_key=os.environ['AZURE_OPENAI_API_KEY'],  # this is also the default, it can be omitted
-  api_version = "2025-04-01-preview",
-  azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT'] 
+  base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
   )
 
-model = os.environ['AZURE_OPENAI_DEPLOYMENT']
+model = os.getenv('AZURE_OPENAI_IMAGE_DEPLOYMENT') or os.environ['AZURE_OPENAI_DEPLOYMENT']
 
 
 try:
@@ -27,6 +26,8 @@ try:
         model=model,
         prompt='Bunny on horse, holding a lollipop, on a foggy meadow where it grows daffodils. It says "hello"',    # Enter your prompt text here
         size='1024x1024',
+        quality='medium',
+        output_format='png',
         n=1
     )
 

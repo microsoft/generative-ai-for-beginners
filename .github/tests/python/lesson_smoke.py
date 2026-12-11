@@ -11,7 +11,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[3]
 MODULES = {
     "05-advanced-prompts/python": ["flask", "flask_wtf", "markupsafe", "wtforms"],
-    "06-text-generation-apps/python": ["openai", "dotenv"],
+    "06-text-generation-apps/python": ["openai", "dotenv", "azure.identity"],
     "08-building-search-applications/python": [
         "openai",
         "ipykernel",

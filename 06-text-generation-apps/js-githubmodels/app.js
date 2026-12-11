@@ -12,9 +12,8 @@ const endpoint = process.env["AZURE_INFERENCE_ENDPOINT"];
 if (!endpoint) {
     throw new Error("AZURE_INFERENCE_ENDPOINT environment variable is required. Please set it before running this application.");
 }
-// temperature/top_p need a non-reasoning model (reasoning models like gpt-5 reject them),
-// so use a Llama model via the Microsoft Foundry Models endpoint to demonstrate temperature.
-const modelName = process.env["AZURE_INFERENCE_CHAT_MODEL"] || "Llama-3.3-70B-Instruct";
+// This model supports sampling when reasoning is disabled.
+const modelName = process.env["AZURE_INFERENCE_CHAT_MODEL"] || "gpt-6-luna";
 
 export async function main() {
 
@@ -39,16 +38,16 @@ export async function main() {
         baseURL: `${endpoint.replace(/\/$/, "")}/openai/v1/`,
     });
 
-    // Chat Completions is used here because temperature/top_p/max_tokens are
-    // supported by the Llama model (the SDK throws on non-2xx responses).
+    // Keep reasoning disabled so the exercise measures the effect of temperature.
     const response = await client.chat.completions.create({
         messages: [
             { role: "system", content: "You are a helpful assistant." },
             { role: "user", content: promptText }
         ],
         model: modelName,
+        reasoning_effort: "none",
         temperature: 1.0,
-        max_tokens: 1000,
+        max_completion_tokens: 1000,
         top_p: 1.0
     });
 
@@ -73,6 +72,7 @@ export async function main() {
             },
         ],
         model: modelName,
+        reasoning_effort: "none",
     });
 
     console.log("Shopping list:");

@@ -12,7 +12,21 @@ This lesson will cover:
 In this lesson, we will explore 3 different Mistral models: 
 **Mistral Large**, **Mistral Small** and **Mistral Nemo**. 
 
-Mistral Large and Mistral Small are available on [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) and are billed pay-as-you-go to your Azure subscription. Mistral NeMo is no longer offered on Foundry, so this lesson only uses its tokenizer, which runs locally without an API call.
+The hosted Mistral exercises below need a lifecycle update before they can be used throughout the six-month review window. As checked on **11 December 2026**, `Mistral-Large-3` is preview with no published retirement date, and `mistral-small-2503` is already deprecated and retires **15 February 2027**. See the [provider lifecycle review](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) before deploying.
+
+The generation model choices remain unchanged until a compatible Mistral replacement is verified. The suggested Small replacement, `mistralai-mistral-small-4-119b-2603`, uses managed compute. The [managed compute guide](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed?WT.mc_id=academic-105485-koreyst) documents the same `/openai/v1/` request shape, but requests must use a **deployment name**, not the catalog model ID. That shared API shape does not establish this particular model's sampling behavior or support through **11 June 2027**.
+
+To unblock the hosted exercise, a maintainer needs an approved Mistral model/version and runtime template, managed-compute accelerator quota, an inference budget, and lifecycle evidence for that hosting path. Managed compute bills for allocated accelerators and has different content-filtering responsibilities from the current hosted offer; do not provision it just to make the old model name work. `mistral-large-4-latest` is also preview in the checked schedule, so it is not a documented six-month alternative. The local NeMo/Large tokenizer exercises are separate: retiring a hosted offer does not retire downloaded tokenizer files.
+
+Foundry Local's catalog includes `mistral-nemo-12b-instruct`. On 11 December 2026,
+we downloaded its CPU variant, `mistral-nemo-12b-instruct-generic-cpu:1` (about
+7 GB), and tested it with Foundry Local CLI 0.14.0 and runtime package 2.4.1. It
+answered a short prompt and translated a phrase into Spanish. A request that
+offered the model a function tool failed with a server error, so don't rely on
+local tool calling with this variant in that release. These short checks do not
+validate the Large/Small comparison or the complete retrieval exercise. The
+[local compatibility matrix](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers)
+keeps these capability and lifecycle limits separate.
 
 > **Note:** GitHub Models was retired at the end of July 2026, so this lesson uses Microsoft Foundry Models. Here are more details on using [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) to prototype with AI models. 
 
@@ -36,7 +50,9 @@ With these features, Mistral Large excels at
 
 In this example, we are using Mistral Large 3 to run a RAG pattern over a text document. The question is written in Korean and asks about the author's activities before college. 
 
-It uses the Cohere Embed v4 model (`embed-v-4-0`) to create embeddings of the text document as well as the question. For this sample, it uses the faiss Python package as a vector store. 
+It uses `text-embedding-3-small` (Azure version `1`) to create embeddings of both the document and the question. An **embedding** is a list of numbers representing the meaning of text; FAISS searches those lists for similar passages. This replaces the hosted Cohere `embed-v-4-0` offer, which retires **1 June 2027**, without changing the Mistral generation exercise.
+
+Deploy the embedding model in the same Foundry resource and set `AZURE_INFERENCE_EMBEDDINGS_MODEL` to its deployment name. Rerun the whole retrieval cell to regenerate **all** document and query vectors and rebuild the index. Even when two models produce the same number of values, their vectors are not interchangeable. This embedding change does not resolve the Mistral generation lifecycle blocker.
 
 The samples call Microsoft Foundry Models with the `openai` Python package (`pip install openai`) through the Foundry resource's OpenAI-compatible `/openai/v1/` endpoint. 
 
@@ -80,7 +96,8 @@ chunk_size = 2048
 chunks = [text[i:i + chunk_size] for i in range(0, len(text), chunk_size)]
 len(chunks)
 
-embed_model_name = "embed-v-4-0" # Cohere Embed v4
+# Deploy text-embedding-3-small version 1; use it for both documents and queries.
+embed_model_name = os.environ.get("AZURE_INFERENCE_EMBEDDINGS_MODEL", "text-embedding-3-small")
 
 # The same client is used to create embeddings
 embed_response = client.embeddings.create(
@@ -94,10 +111,11 @@ text_embeddings = []
 for item in embed_response.data:
     length = len(item.embedding)
     text_embeddings.append(item.embedding)
-text_embeddings = np.array(text_embeddings)
+text_embeddings = np.array(text_embeddings, dtype=np.float32)
 
 
 d = text_embeddings.shape[1]
+# Rebuild from these new document vectors; do not reuse an index from another model.
 index = faiss.IndexFlatL2(d)
 index.add(text_embeddings)
 
@@ -108,7 +126,7 @@ question_embedding = client.embeddings.create(
     model=embed_model_name
 )
 
-question_embeddings = np.array(question_embedding.data[0].embedding)
+question_embeddings = np.array(question_embedding.data[0].embedding, dtype=np.float32)
 
 
 D, I = index.search(question_embeddings.reshape(1, -1), k=2) # distance, index
@@ -151,7 +169,7 @@ Mistral Small is great for:
 - Applications where frequent requests are made due to its cost effectiveness 
 - Low latency code tasks like review and code suggestions 
 
-> **Note:** The original `Mistral-small` model has been retired from Microsoft Foundry. The samples use `mistral-small-2503` (Mistral Small 3.1). Models are retired over time, so check the [Foundry model retirement schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst) and use the newest Mistral Small available in your Foundry catalog if this one has been retired.
+> **Lifecycle blocker:** `mistral-small-2503` was deprecated on **9 October 2026** and retires **15 February 2027**. Do not start a new deployment for this exercise. Check the [Foundry model retirement schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst); a replacement must preserve this comparison's Mistral objective and have a verified API contract.
 
 ## Comparing Mistral Small and Mistral Large 
 
@@ -243,7 +261,7 @@ Some other features of the NeMo model are:
 
 - *Finetuning:* The base model is available for finetuning. This allows for more flexibility for use-cases where finetuning may be needed. 
 
-- *Native Function Calling* - Like Mistral Large, this model has been trained on function calling. This makes it unique as being one of the first open source models to do so. 
+- *Function calling:* Mistral trained NeMo for function calling, which means the model can ask your code to run a tool. Your runtime must support tool calls too. In this review, Foundry Local rejected a function-tool request for the NeMo CPU variant, so test your own setup first.
 
 
 ### Comparing Tokenizers 
