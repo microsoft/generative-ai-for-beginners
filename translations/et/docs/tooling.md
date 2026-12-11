@@ -1,8 +1,8 @@
-# Hoidla tööriistad
+# Repositooriumi tööriistad
 
-## Eksporti õppekava PDF-failina
+## Ekspordi õppekava PDF-iks
 
-Kasuta Node.js versiooni 22 või uuemat. Hoidla juurist käivita:
+Kasutage Node.js-i versiooni 22 või uuemat. Käivitage hoidla juurkataloogist:
 
 ```shell
 npm ci
@@ -10,23 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-Linuxis võib Playwright vajada ka brauseri süsteemisõltuvusi. Paigalda need
+Linuxis võib Playwright vajada ka brauseri süsteemseid sõltuvusi. Installige need
 käsuga `npx playwright install --with-deps chromium`.
 
-Konverter loeb järjest Markdown'i peatükkide lingid failis `docs/_sidebar.md`,
-ja kirjutab faili `pdf/readme.pdf`. Muuda `docsifytopdf.js`, et muuta sisufailid,
-väljundtee, trükiservad või meediumirežiim. Suhtelised peatükkide pildid leitakse nende
-algsetest kataloogidest. Ajutine HTML eemaldatakse alati, ka ebaõnnestumise korral.
+Konverter loeb Markdowni peatükkide lingid failist `docs/_sidebar.md`, järjekorras,
+ja kirjutab `pdf/readme.pdf`. Muutke `docsifytopdf.js` sisufaile, väljundteed, printimise veeriseid või meediumirežiimi.
+Suhteliste peatükkide pildid leitakse
+nende algsetest kataloogidest. Ajutine HTML eemaldatakse alati, ka tõrke korral.
 
-Eksport kasutab Markdown-it ja Playwright'i Chromiumi, mitte pensionile jäänud
-docsify-to-pdf tööriistaketti. Renderdatud dokumendis on JavaScript keelatud.
+Ekspordiks kasutatakse Markdown-it-i ja Playwrighti Chromiumi, mitte enam kasutusel olevat
+docsify-to-pdf-i tööriistaahelat. Renderdatud dokumendis on JavaScript keelatud.
 
-## TypeScripti õppetüki sõltuvused
+## TypeScripti õppetundide sõltuvused
 
-TypeScripti õppetüki rakendused vajavad Node.js versiooni 20 või 22 ja uuemat. Nad ajutiselt
-asendavad ainult nodemoni minimatch sõltuvuse versiooniga 11.0.8 või uuem, kuna
-nodemon 3.1.14 kasutab veel haavatavat versiooni 10. Eemalda asendus, kui
-nodemon toetab upstream'is parandatud minimatch versiooni.
+TypeScripti õpperakendused vajavad Node.js-i versiooni 20 või 22 või uuemat. Need ajutiselt
+alistavad ainult nodemoni minimatch-sõltuvuse versioonile 11, sest nodemon 3.1.14
+nõuab endiselt versiooni 10. Hoidke kõik lukustatud minimatchi koopiad versioonil 11.0.10 või
+uuemal, sealhulgas globi transitiivne sõltuvus, mida nodemoni alistus ei
+hõlma. Versioonid 11.0.6 kuni 11.0.9 on mõjutatud turvanõrkusest
+[GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
+Eemaldage alistus, kui nodemon toetab ülesvoolus parandatud minimatchi versiooni.
 
 ---
 
