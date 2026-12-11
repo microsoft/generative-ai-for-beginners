@@ -46,6 +46,9 @@ jobs:
         run: node --test validation-tools/.github/tests/typescript/*.test.mjs
       - name: Resolve current default branch and the exact PR head
         id: revisions
+        env:
+          DISPATCH_TARGET_PR: ${{ inputs.target_pr }}
+          DISPATCH_EXPECTED_HEAD_SHA: ${{ inputs.expected_head_sha }}
         run: node validation-tools/.github/tests/typescript/prepare.mjs resolve
 
   samples:

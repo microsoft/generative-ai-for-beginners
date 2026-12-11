@@ -44,8 +44,8 @@ function resolveTarget() {
   assert.ok(manual || process.env.GITHUB_EVENT_NAME === 'pull_request', 'Unsupported event');
   if (!manual) assert.equal(event.pull_request.base.repo.full_name, process.env.GITHUB_REPOSITORY);
   const target = validateTarget(
-    manual ? event.inputs.target_pr : event.number,
-    manual ? (event.inputs.expected_head_sha ?? '') : event.pull_request.head.sha,
+    manual ? process.env.DISPATCH_TARGET_PR : event.number,
+    manual ? (process.env.DISPATCH_EXPECTED_HEAD_SHA ?? '') : event.pull_request.head.sha,
   );
   const branch = event.repository.default_branch;
   assert.equal(typeof branch, 'string');
