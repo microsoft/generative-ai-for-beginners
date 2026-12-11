@@ -1,27 +1,27 @@
 # Priprava podatkov za transkripcijo
 
-Skripti za pripravo podatkov za transkripcijo prenesejo prepise videoposnetkov YouTube in jih pripravijo za uporabo z vzorcem semantičnega iskanja z vdelavami in funkcijami OpenAI.
+Skripte za pripravo podatkov za transkripcijo prenesejo prepise videoposnetkov YouTube in jih pripravijo za uporabo z vzorcem Semantic Search with OpenAI Embeddings and Functions.
 
-Skripti za pripravo podatkov za transkripcijo so bili preizkušeni v najnovejših izdajah sistemov Windows 11, macOS Ventura in Ubuntu 22.04 (ter novejših).
+Skripte za pripravo podatkov za transkripcijo so bile preizkušene v najnovejših izdajah sistemov Windows 11, macOS Ventura in Ubuntu 22.04 (in novejših različicah).
 
-## Ustvarite zahtevane vire storitve Azure OpenAI
+## Ustvarjanje zahtevanih virov Azure OpenAI Service
 
 > [!IMPORTANT]
-> Predlagamo, da Azure CLI posodobite na najnovejšo različico, da zagotovite združljivost z OpenAI
-> Glejte [dokumentacijo](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Priporočamo, da Azure CLI posodobite na najnovejšo različico, da zagotovite združljivost z OpenAI
+> Oglejte si [dokumentacijo](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Ustvarite skupino virov
 
 > [!NOTE]
 > V teh navodilih uporabljamo skupino virov z imenom »semantic-video-search« v regiji East US.
-> Ime skupine virov lahko spremenite, vendar pri spreminjanju lokacije virov
+> Ime skupine virov lahko spremenite, vendar pri spreminjanju lokacije virov 
 > preverite [tabelo razpoložljivosti modelov](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Ustvarite vir storitve Azure OpenAI.
+1. Ustvarite vir Azure OpenAI Service.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
@@ -37,8 +37,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. Razmestite te modele:
-   - `text-embedding-3-small` različice `1` z imenom `text-embedding-3-small`
+1. Namestite te modele:
+   - `text-embedding-3-small` različice `1`, z imenom `text-embedding-3-small`
    - `gpt-5-mini` z imenom `gpt-5-mini`
 
 ```console
@@ -66,110 +66,72 @@ az cognitiveservices account deployment create \
 
 ## Spremenljivke okolja
 
-Za zagon skriptov za pripravo podatkov za prepisovanje videoposnetkov YouTube so potrebne te spremenljivke okolja.
+Za zagon skriptov za pripravo podatkov za transkripcijo videoposnetkov YouTube so potrebne te spremenljivke okolja.
 
 ### V sistemu Windows
 
-Priporočamo, da spremenljivke dodate med spremenljivke okolja `user`.
+Priporočamo, da spremenljivke dodate med svoje `user` spremenljivke okolja.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` za [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- You can add the environment variables to your PowerShell profile.
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
-``` -->
 
 ### V sistemih Linux in macOS
 
-Priporočamo, da naslednje ukaze export dodate v datoteko `~/.bashrc` ali `~/.zshrc`.
+Priporočamo, da naslednje ukaze za izvoz dodate v `~/.bashrc` ali `~/.zshrc` datoteko.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Namestite zahtevane knjižnice Python
+## Namestitev zahtevanih knjižnic Python
 
-1. Namestite [odjemalca git](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst), če še ni nameščen.
-1. V oknu `Terminal` klonirajte vzorec v želeno mapo repozitorija.
+Skripte za pripravo podatkov najdete v tem skladišču; ločenega vzorčnega skladišča vam ni treba klonirati. V korenski mapi skladišča odprite mapo scripts in ustvarite navidezno okolje.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+V sistemu Windows:
 
-1. Pomaknite se v mapo `data_prep`.
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+V sistemih macOS in Linux:
 
-1. Ustvarite navidezno okolje Python.
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-    V sistemu Windows:
+## Zagon skriptov za pripravo podatkov za transkripcijo videoposnetkov YouTube
 
-    ```powershell
-    python -m venv .venv
-    ```
-
-    V sistemih macOS in Linux:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Aktivirajte navidezno okolje Python.
-
-   V sistemu Windows:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   V sistemih macOS in Linux:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. Namestite zahtevane knjižnice.
-
-   V sistemu Windows:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   V sistemih macOS in Linux:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## Zaženite skripte za pripravo podatkov za prepisovanje videoposnetkov YouTube
+Zaženite ukaz za svoj operacijski sistem iz mape `08-building-search-applications/scripts` Skripti uporabljajo YouTube Data API in Azure OpenAI, kar lahko povzroči stroške.
 
 ### V sistemu Windows
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### V sistemih macOS in Linux
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+Indeks iskanja za triminutni posnetek se zapiše v `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
