@@ -94,8 +94,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       assert.equal(process.argv[3], 'candidate');
       mergeTarget(process.argv[3]);
     }
-  } catch {
-    console.error('Revision preparation failed: check inputs, expected head, fetch history or merge conflicts.');
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    const safeMessage = message.replace(/https:\/\/[^@\s]+@/g, 'https://[REDACTED]@').slice(0, 240);
+    console.error(`Revision preparation failed (${process.argv[2]}): ${safeMessage}`);
     process.exitCode = 1;
   }
 }
