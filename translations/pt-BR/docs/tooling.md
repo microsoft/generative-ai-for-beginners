@@ -18,15 +18,18 @@ e grava `pdf/readme.pdf`. Edite `docsifytopdf.js` para alterar os arquivos de co
 o caminho de saída, as margens de impressão ou o modo de mídia. As imagens relativas dos capítulos são resolvidas a partir
 dos diretórios originais. O HTML temporário é sempre removido, inclusive em caso de falha.
 
-A exportação usa Markdown-it e o Chromium do Playwright em vez da cadeia de ferramentas
-docsify-to-pdf descontinuada. O JavaScript no documento renderizado é desativado.
+A exportação usa Markdown-it e o Chromium do Playwright em vez da cadeia de ferramentas obsoleta
+docsify-to-pdf. O JavaScript no documento renderizado é desativado.
 
-## Dependências das aulas de TypeScript
+## Dependências das lições de TypeScript
 
-Os aplicativos das aulas de TypeScript exigem Node.js 20 ou 22 e posterior. Eles substituem temporariamente
-apenas a dependência minimatch do nodemon pela versão 11.0.8 ou posterior porque
-o nodemon 3.1.14 ainda solicita a versão vulnerável 10. Remova a substituição quando
-o nodemon oferecer suporte a uma versão corrigida do minimatch upstream.
+Os aplicativos das lições de TypeScript exigem Node.js 20 ou 22 ou posterior. Eles substituem temporariamente
+apenas a dependência minimatch do nodemon pela versão 11, porque o nodemon 3.1.14
+ainda solicita a versão 10. Mantenha todas as cópias bloqueadas do minimatch na versão 11.0.10 ou
+posterior, incluindo a dependência transitiva do glob, que não é coberta pela substituição do nodemon. As versões
+11.0.6 a 11.0.9 são afetadas por
+[GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
+Remova a substituição quando o nodemon passar a oferecer suporte a uma versão corrigida do minimatch.
 
 ---
 

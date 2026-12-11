@@ -2,7 +2,7 @@
 
 ## Eksporter læreplanen til PDF
 
-Bruk Node.js 22 eller nyere. Kjør følgende fra rotkatalogen til repositoriet:
+Bruk Node.js 22 eller nyere. Kjør følgende fra roten av repositoriet:
 
 ```shell
 npm ci
@@ -13,20 +13,23 @@ npm run convert
 På Linux kan Playwright også kreve systemavhengigheter for nettleseren. Installer dem
 med `npx playwright install --with-deps chromium`.
 
-Konvertereren leser Markdown-kapitellenkene i `docs/_sidebar.md` i rekkefølge
-og skriver til `pdf/readme.pdf`. Rediger `docsifytopdf.js` for å endre innholdsfilene,
-utdatafilbanen, utskriftsmargene eller mediemodusen. Relativt angitte kapittelbilder hentes fra
-de opprinnelige katalogene sine. Midlertidig HTML fjernes alltid, også ved feil.
+Konverteren leser Markdown-kapitellenkene i `docs/_sidebar.md`, i rekkefølge,
+og skriver `pdf/readme.pdf`. Rediger `docsifytopdf.js` for å endre innholdsfilene,
+utdatabanen, utskriftsmargene eller mediemodusen. Relative bilder i kapitlene finnes i
+de opprinnelige mappene sine. Midlertidig HTML fjernes alltid, også ved feil.
 
 Eksporten bruker Markdown-it og Playwrights Chromium i stedet for den utgåtte
 docsify-to-pdf-verktøykjeden. JavaScript i det gjengitte dokumentet er deaktivert.
 
-## Avhengigheter for TypeScript-leksjonene
+## TypeScript-leksjonenes avhengigheter
 
-TypeScript-leksjonsappene krever Node.js 20 eller 22 og nyere. De overstyrer midlertidig
-bare nodemons minimatch-avhengighet til versjon 11.0.8 eller nyere fordi
-nodemon 3.1.14 fortsatt ber om den sårbare versjon 10. Fjern overstyringen når
-nodemon støtter en oppdatert minimatch-versjon oppstrøms.
+TypeScript-leksjonsappene krever Node.js 20 eller 22 eller nyere. De overstyrer midlertidig
+bare nodemons minimatch-avhengighet til versjon 11 fordi nodemon 3.1.14
+fortsatt ber om versjon 10. Behold alle låste kopier av minimatch på versjon 11.0.10 eller
+nyere, inkludert globs transitive avhengighet, som nodemon-overstyringen ikke
+dekker. Versjonene 11.0.6 til og med 11.0.9 er berørt av
+[GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
+Fjern overstyringen når nodemon støtter en oppdatert minimatch-versjon oppstrøms.
 
 ---
 

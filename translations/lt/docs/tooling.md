@@ -1,8 +1,8 @@
 # Saugyklos įrankiai
 
-## Eksportuoti mokymo programą į PDF
+## Mokymo programos eksportavimas į PDF
 
-Naudokite Node.js 22 arba naujesnę versiją. Iš saugyklos šaknies vykdykite:
+Naudokite Node.js 22 arba naujesnę versiją. Iš saugyklos šakninio katalogo paleiskite:
 
 ```shell
 npm ci
@@ -10,23 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-Linux sistemoje Playwright taip pat gali reikėti naršyklės sistemos priklausomybių. Įdiekite jas
-su `npx playwright install --with-deps chromium`.
+Linux sistemoje „Playwright“ gali reikėti ir naršyklės sistemos priklausomybių. Įdiekite jas
+naudodami `npx playwright install --with-deps chromium`.
 
-Konverteris skaito Markdown skyriaus nuorodas `docs/_sidebar.md` tvarka,
-ir rašo `pdf/readme.pdf`. Redaguokite `docsifytopdf.js`, jei norite pakeisti turinio failus,
-išvesties kelią, spausdinimo paraštes ar medijos režimą. Santykiniai skyriaus vaizdai sprendžiami
-iš jų originalių katalogų. Laikinas HTML visada pašalinamas, įskaitant ir klaidos atveju.
+Konverteris skaito Markdown skyrių nuorodas faile `docs/_sidebar.md`, eilės tvarka,
+ir įrašo `pdf/readme.pdf`. Redaguokite `docsifytopdf.js` norėdami pakeisti turinio failus,
+išvesties kelią, spausdinimo paraštes arba medijos režimą. Santykinių skyrių paveikslėlių ieškoma
+jų pradiniuose kataloguose. Laikinasis HTML visada pašalinamas, net ir įvykus klaidai.
 
-Eksportas naudoja Markdown-it ir Playwright Chromium vietoje pasenusios
-docsify-to-pdf įrankių grandinės. JavaScript atvaizduotame dokumente yra išjungtas.
+Eksportuojant naudojami Markdown-it ir „Playwright“ Chromium, o ne nebenaudojamas
+docsify-to-pdf įrankių rinkinys. Atvaizduotame dokumente JavaScript išjungtas.
 
-## TypeScript pamokos priklausomybės
+## TypeScript pamokų priklausomybės
 
-TypeScript pamokų programėlėms reikia Node.js 20 arba 22 ir naujesnių versijų. Jos laikinai
-pakeičia tik nodemon minimatch priklausomybės versiją į 11.0.8 arba naujesnę, nes
-nodemon 3.1.14 vis dar naudoja pažeidžiamą 10 versiją. Pašalinkite pakeitimą, kai
-nodemon palaikys pataisytą minimatch versiją aukštesnėje grandyje.
+TypeScript pamokų programėlėms reikia Node.js 20 arba 22 ar naujesnės versijos. Jos laikinai
+pakeičia tik nodemon priklausomybės minimatch versiją į 11, nes nodemon 3.1.14
+vis dar reikalauja 10 versijos. Užtikrinkite, kad kiekviena užrakinta minimatch kopija būtų 11.0.10 arba
+naujesnė, įskaitant glob tranzityvinę priklausomybę, kuriai nodemon pakeitimas
+netaikomas. 11.0.6–11.0.9 versijos yra paveiktos
+[GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
+Pašalinkite pakeitimą, kai nodemon pagrindinėje saugykloje palaikys pataisytą minimatch versiją.
 
 ---
 

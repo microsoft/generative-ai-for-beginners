@@ -1,8 +1,8 @@
-# เครื่องมือสำหรับ repository
+# เครื่องมือสำหรับจัดการ repository
 
 ## ส่งออกหลักสูตรเป็น PDF
 
-ใช้ Node.js 22 หรือใหม่กว่า จากรากของ repository ให้เรียกใช้:
+ใช้ Node.js 22 ขึ้นไป จากไดเรกทอรีรากของ repository ให้เรียกใช้:
 
 ```shell
 npm ci
@@ -10,23 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-บน Linux, Playwright อาจต้องใช้ system dependencies ของเบราว์เซอร์ด้วย ติดตั้งสิ่งเหล่านี้
-ด้วย `npx playwright install --with-deps chromium`
+บน Linux, Playwright อาจต้องใช้ทรัพยากรระบบของเบราว์เซอร์เพิ่มเติมด้วย ติดตั้งทรัพยากรเหล่านั้น
+ด้วย `npx playwright install --with-deps chromium`.
 
-ตัวแปลงจะอ่านลิงก์บท Markdown ใน `docs/_sidebar.md` ตามลำดับ
-แล้วเขียนผลลัพธ์ลงใน `pdf/readme.pdf` แก้ไข `docsifytopdf.js` เพื่อเปลี่ยนไฟล์เนื้อหา
-พาธเอาต์พุต ระยะขอบการพิมพ์ หรือโหมดสื่อ รูปภาพของบทที่ใช้พาธสัมพัทธ์จะอ้างอิงจาก
-ไดเรกทอรีเดิมของรูปภาพเหล่านั้น ไฟล์ HTML ชั่วคราวจะถูกลบเสมอ รวมถึงกรณีที่เกิดข้อผิดพลาด
+ตัวแปลงจะอ่านลิงก์บทใน Markdown จาก `docs/_sidebar.md`ตามลำดับ
+และเขียนผลลัพธ์ไปยัง `pdf/readme.pdf`. แก้ไข `docsifytopdf.js` เพื่อเปลี่ยนไฟล์เนื้อหา
+เส้นทางเอาต์พุต ระยะขอบสำหรับพิมพ์ หรือโหมดสื่อ รูปภาพของบทที่ใช้เส้นทางสัมพัทธ์จะอ้างอิงจาก
+ไดเรกทอรีเดิมของรูปภาพเหล่านั้น ไฟล์ HTML ชั่วคราวจะถูกลบเสมอ รวมถึงเมื่อเกิดข้อผิดพลาด
 
-การส่งออกใช้ Markdown-it และ Chromium ของ Playwright แทน toolchain
-docsify-to-pdf ที่เลิกใช้งานแล้ว โดยจะปิดใช้งาน JavaScript ในเอกสารที่เรนเดอร์
+การส่งออกนี้ใช้ Markdown-it และ Chromium ของ Playwright แทน
+ชุดเครื่องมือ docsify-to-pdf ที่เลิกใช้แล้ว JavaScript ในเอกสารที่แสดงผลจะถูกปิดใช้งาน
 
-## dependencies ของบทเรียน TypeScript
+## ไลบรารีที่ต้องใช้สำหรับบทเรียน TypeScript
 
 แอปบทเรียน TypeScript ต้องใช้ Node.js 20 หรือ 22 ขึ้นไป โดยจะ
-override เฉพาะ dependency minimatch ของ nodemon ชั่วคราวให้เป็นเวอร์ชัน 11.0.8 หรือใหม่กว่า เนื่องจาก
-nodemon 3.1.14 ยังคงร้องขอเวอร์ชัน 10 ที่มีช่องโหว่ ให้ลบ override ออกเมื่อ
-nodemon รองรับ minimatch เวอร์ชันที่แก้ไขแล้วจาก upstream
+แทนที่เฉพาะ minimatch dependency ของ nodemon เป็นเวอร์ชัน 11 ชั่วคราว เพราะ nodemon 3.1.14
+ยังคงร้องขอเวอร์ชัน 10 ให้คงสำเนา minimatch ที่ล็อกไว้ทุกชุดเป็นเวอร์ชัน 11.0.10 หรือ
+ใหม่กว่า รวมถึง dependency ทางอ้อมของ glob ซึ่งการแทนที่ของ nodemon ไม่ได้
+ครอบคลุม เวอร์ชัน 11.0.6 ถึง 11.0.9 ได้รับผลกระทบจาก
+[GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
+นำการแทนที่ออกเมื่อ nodemon รองรับ minimatch เวอร์ชันที่แก้ไขช่องโหว่แล้วจากต้นทาง
 
 ---
 

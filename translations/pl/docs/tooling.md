@@ -1,8 +1,8 @@
 # Narzędzia repozytorium
 
-## Eksport programu nauczania do PDF
+## Eksportuj program nauczania do PDF
 
-Użyj Node.js w wersji 22 lub nowszej. W katalogu głównym repozytorium uruchom:
+Użyj Node.js 22 lub nowszej wersji. W katalogu głównym repozytorium uruchom:
 
 ```shell
 npm ci
@@ -13,20 +13,23 @@ npm run convert
 W systemie Linux Playwright może również wymagać systemowych zależności przeglądarki. Zainstaluj je
 za pomocą `npx playwright install --with-deps chromium`.
 
-Konwerter odczytuje linki do rozdziałów w formacie Markdown z `docs/_sidebar.md`, w podanej kolejności,
-i zapisuje `pdf/readme.pdf`. Edytuj `docsifytopdf.js`, aby zmienić pliki z treścią,
-ścieżkę wyjściową, marginesy wydruku lub tryb mediów. Ścieżki do obrazów względne względem rozdziału są rozwiązywane na podstawie
-ich oryginalnych katalogów. Tymczasowy kod HTML jest zawsze usuwany, również w przypadku błędu.
+Konwerter odczytuje odnośniki do rozdziałów Markdown w `docs/_sidebar.md`, po kolei,
+i zapisuje `pdf/readme.pdf`. Edytuj `docsifytopdf.js` aby zmienić pliki z treścią,
+ścieżkę wyjściową, marginesy wydruku lub tryb mediów. Obrazy rozdziałów ze ścieżkami względnymi są rozpoznawane względem
+ich oryginalnych katalogów. Tymczasowy kod HTML jest zawsze usuwany, także w przypadku błędu.
 
-Eksport korzysta z Markdown-it i Chromium z Playwrighta zamiast wycofanego
-zestawu narzędzi docsify-to-pdf. JavaScript w renderowanym dokumencie jest wyłączony.
+Eksport wykorzystuje Markdown-it i Chromium z Playwright zamiast wycofanego
+łańcucha narzędzi docsify-to-pdf. JavaScript w renderowanym dokumencie jest wyłączony.
 
 ## Zależności lekcji TypeScript
 
-Aplikacje lekcji TypeScript wymagają Node.js w wersji 20 lub 22 bądź nowszej. Tymczasowo
-nadpisują wyłącznie zależność minimatch pakietu nodemon, ustawiając wersję 11.0.8 lub nowszą, ponieważ
-nodemon 3.1.14 nadal wymaga podatnej wersji 10. Usuń nadpisanie, gdy
-nodemon będzie obsługiwał poprawioną wersję minimatch w swoim repozytorium nadrzędnym.
+Aplikacje lekcji TypeScript wymagają Node.js w wersji 20 lub 22 albo nowszej. Tymczasowo
+nadpisują wyłącznie zależność nodemon od minimatch, ustawiając jej wersję na 11, ponieważ nodemon 3.1.14
+nadal wymaga wersji 10. Wszystkie przypięte wersje minimatch powinny być równe 11.0.10 lub
+nowsze, w tym przechodnia zależność glob, której to nadpisanie nodemon nie
+obejmuje. Wersje od 11.0.6 do 11.0.9 są podatne na
+[GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
+Usuń to nadpisanie, gdy nodemon będzie obsługiwać poprawioną wersję minimatch w swojej oficjalnej wersji.
 
 ---
 

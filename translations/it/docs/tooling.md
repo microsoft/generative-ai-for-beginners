@@ -2,7 +2,7 @@
 
 ## Esportare il programma didattico in PDF
 
-Usa Node.js 22 o versioni successive. Dalla radice del repository, esegui:
+Usa Node.js 22 o versioni successive. Dalla directory principale del repository, esegui:
 
 ```shell
 npm ci
@@ -13,20 +13,23 @@ npm run convert
 Su Linux, Playwright potrebbe richiedere anche le dipendenze di sistema del browser. Installale
 con `npx playwright install --with-deps chromium`.
 
-Il convertitore legge, nell'ordine, i collegamenti ai capitoli Markdown in `docs/_sidebar.md`
+Il convertitore legge i collegamenti ai capitoli Markdown in `docs/_sidebar.md`, nell'ordine,
 e scrive `pdf/readme.pdf`. Modifica `docsifytopdf.js` per cambiare i file dei contenuti,
-il percorso di output, i margini di stampa o la modalità dei media. I percorsi relativi delle immagini dei capitoli
-vengono risolti a partire dalle rispettive directory originali. L'HTML temporaneo viene sempre rimosso, anche in caso di errore.
+il percorso di output, i margini di stampa o la modalità multimediale. Le immagini dei capitoli con percorsi relativi vengono risolte a partire
+dalle rispettive directory originali. L'HTML temporaneo viene sempre rimosso, anche in caso di errore.
 
-L'esportazione usa Markdown-it e Chromium di Playwright invece della toolchain
-docsify-to-pdf, ormai dismessa. JavaScript è disabilitato nel documento renderizzato.
+L'esportazione usa Markdown-it e Chromium di Playwright anziché la toolchain obsoleta
+docsify-to-pdf. JavaScript nel documento renderizzato è disabilitato.
 
 ## Dipendenze delle lezioni TypeScript
 
 Le app delle lezioni TypeScript richiedono Node.js 20 o 22 e versioni successive. Sovrascrivono temporaneamente
-solo la dipendenza minimatch di nodemon alla versione 11.0.8 o successiva, perché
-nodemon 3.1.14 richiede ancora la vulnerabile versione 10. Rimuovi la sovrascrittura quando
-nodemon supporterà a monte una versione di minimatch corretta.
+solo la dipendenza minimatch di nodemon, impostandola alla versione 11, perché nodemon 3.1.14
+richiede ancora la versione 10. Mantieni ogni copia bloccata di minimatch alla versione 11.0.10 o
+successiva, inclusa la dipendenza transitiva di glob, che la sovrascrittura di nodemon non
+copre. Le versioni dalla 11.0.6 alla 11.0.9 sono interessate da
+[GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
+Rimuovi la sovrascrittura quando nodemon supporterà a monte una versione corretta di minimatch.
 
 ---
 

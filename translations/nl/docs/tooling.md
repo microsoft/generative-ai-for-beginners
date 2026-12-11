@@ -1,4 +1,4 @@
-# Hulpmiddelen voor de repository
+# Repository-hulpmiddelen
 
 ## Het curriculum exporteren naar PDF
 
@@ -10,23 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-Op Linux heeft Playwright mogelijk ook browser-systeemafhankelijkheden nodig. Installeer ze
+Installeer ze
 met `npx playwright install --with-deps chromium`.
 
-De converter leest de Markdown-hoofdstuklinks in `docs/_sidebar.md`, in volgorde,
+De converter leest de Markdown-hoofdstuklinks in `docs/_sidebar.md`, op volgorde,
 en schrijft `pdf/readme.pdf`. Bewerk `docsifytopdf.js` om de inhoudsbestanden,
-het uitvoerpad, de afdrukmarges of de mediamodus te wijzigen. Relatieve hoofdstukafbeeldingen worden opgehaald uit
-hun oorspronkelijke mappen. Tijdelijke HTML wordt altijd verwijderd, ook als er een fout optreedt.
+het uitvoerpad, de afdrukmarges of de mediamodus aan te passen. Relatieve hoofdstukafbeeldingen worden gezocht in
+hun oorspronkelijke mappen. Tijdelijke HTML wordt altijd verwijderd, ook als er iets misgaat.
 
 De export gebruikt Markdown-it en Playwrights Chromium in plaats van de verouderde
 docsify-to-pdf-toolchain. JavaScript in het gerenderde document is uitgeschakeld.
 
-## Afhankelijkheden van TypeScript-lessen
+## TypeScript-lesafhankelijkheden
 
 De TypeScript-lesapps vereisen Node.js 20 of 22 en hoger. Ze overschrijven tijdelijk
-alleen de minimatch-afhankelijkheid van nodemon naar versie 11.0.8 of hoger, omdat
-nodemon 3.1.14 nog steeds de kwetsbare versie 10 aanvraagt. Verwijder de overschrijving wanneer
-nodemon upstream ondersteuning biedt voor een gepatchte versie van minimatch.
+alleen de minimatch-afhankelijkheid van nodemon naar versie 11, omdat nodemon 3.1.14
+nog steeds versie 10 vereist. Houd elke vastgelegde minimatch-kopie op versie 11.0.10 of
+hoger, inclusief de transitieve afhankelijkheid van glob, waarop de nodemon-overschrijving geen
+betrekking heeft. Versies 11.0.6 tot en met 11.0.9 zijn getroffen door
+[GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
+Verwijder de overschrijving zodra nodemon upstream een gepatchte minimatch-versie ondersteunt.
 
 ---
 
