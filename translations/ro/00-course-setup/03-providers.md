@@ -1,40 +1,40 @@
 # Alegerea și configurarea unui furnizor LLM 🔑
 
-Temele **pot** fi, de asemenea, configurate să funcționeze cu una sau mai multe implementări ale unui Large Language Model (LLM) prin intermediul unui furnizor de servicii suportat precum OpenAI, Azure sau Hugging Face. Acestea oferă un _endpoint găzduit_ (API) la care putem accesa programatic cu acreditările corecte (cheie API sau token). În acest curs, discutăm despre acești furnizori:
+Exercițiile **pot** fi configurate și pentru a funcționa cu una sau mai multe implementări de modele lingvistice mari (LLM) prin intermediul unui furnizor de servicii acceptat, precum OpenAI, Azure sau Hugging Face. Acestea oferă un _endpoint găzduit_ (API) pe care îl putem accesa programatic cu acreditările potrivite (cheie API sau token). În acest curs, discutăm despre acești furnizori:
 
- - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) cu modele diverse, inclusiv seria principală GPT.
- - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) pentru modelele OpenAI, axat pe pregătirea pentru mediul enterprise
- - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) pentru modelele de la OpenAI, Meta, Mistral, Cohere, Microsoft și altele, cu autentificare Microsoft Entra ID sau cheie API a resursei, așa cum este suportat de endpoint
- - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) pentru modele open-source și server de inferență
- - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) sau [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) dacă preferi să rulezi modelele complet offline pe propriul dispozitiv, fără abonament cloud necesar
+ - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) cu diverse modele, inclusiv seria GPT de bază.
+ - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) pentru modele OpenAI, cu accent pe utilizarea în mediul enterprise
+ - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) pentru modele de la OpenAI, Meta, Mistral, Cohere, Microsoft și alții, cu autentificare Microsoft Entra ID sau cu cheia API a resursei, în funcție de endpoint
+ - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) pentru modele open-source și servere de inferență
+ - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) sau [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) dacă preferați să rulați modelele complet offline pe propriul dispozitiv, fără a avea nevoie de un abonament cloud
 
-**Va trebui să folosești propriile conturi pentru aceste exerciții**. Temele sunt opționale, deci poți alege să configurezi unul, toate - sau niciunul - dintre furnizori în funcție de interesele tale. Iată câteva îndrumări pentru înregistrare:
+**Va trebui să vă folosiți propriile conturi pentru aceste exerciții**. Exercițiile sunt opționale, așa că puteți alege să configurați unul, toți sau niciunul dintre furnizori, în funcție de interesele voastre. Iată câteva indicații pentru înregistrare:
 
-| Înregistrare | Cost | Cheie API | Playground | Comentarii |
+| Înregistrare | Cost | Cheie API | Mediu de testare | Comentarii |
 |:---|:---|:---|:---|:---|
-| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [Prețuri](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [Pe bază de proiect](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [Fără cod, Web](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | Multiple modele disponibile |
-| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [Prețuri](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [SDK Quickstart](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [Studio Quickstart](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [Este necesară aplicarea în prealabil pentru acces](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
-| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [Prețuri](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [Configurare proiect](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [Foundry Playground](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | Este necesar abonament Azure; verifică taxele pentru modele/unelte, eligibilitatea pentru trial și cote |
-| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [Prețuri](https://huggingface.co/pricing) | [Tokenuri de acces](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chat are modele limitate](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
-| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | Gratuit (rulează pe dispozitivul tău) | Nu este necesară | [CLI/SDK Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | Endpoint complet offline, compatibil OpenAI |
+| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [Prețuri](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [Bazat pe proiecte](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [Fără cod, web](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | Sunt disponibile mai multe modele |
+| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [Prețuri](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [Ghid de pornire rapidă pentru SDK](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [Ghid de pornire rapidă pentru Studio](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [Accesul trebuie solicitat în prealabil](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
+| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [Prețuri](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [Configurarea proiectului](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [Mediul de testare Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | Este necesar un abonament Azure; verificați costurile pentru utilizarea modelului, eligibilitatea pentru perioada de probă și cotele/și cotele |
+| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [Prețuri](https://huggingface.co/pricing) | [Tokenuri de acces](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chat oferă un număr limitat de modele](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
+| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | Gratuit (rulează pe dispozitivul dvs.) | Nu este necesar | [CLI local/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | Complet offline, cu endpoint compatibil cu OpenAI |
 | | | | | |
 
-Urmează instrucțiunile de mai jos pentru a _configura_ acest repository pentru utilizare cu diferiți furnizori. Temele care necesită un anumit furnizor vor conține una dintre aceste etichete în numele fișierului:
+Urmați instrucțiunile de mai jos pentru a _configura_ acest depozit pentru a-l folosi cu diferiți furnizori. Exercițiile care necesită un anumit furnizor vor avea unul dintre aceste marcaje în numele fișierului:
 
-- `aoai` - necesită endpoint Azure OpenAI, cheie
-- `oai` - necesită endpoint OpenAI, cheie
+- `aoai` - necesită endpoint și cheie Azure OpenAI
+- `oai` - necesită endpoint și cheie OpenAI
 - `hf` - necesită token Hugging Face
-- `githubmodels` - prefix de fișier vechi; aceste exemple migrate necesită endpoint și cheie Microsoft Foundry Models
+- `githubmodels` - prefix de nume de fișier vechi; aceste exemple migrate necesită un endpoint și o cheie Microsoft Foundry Models
 
-Poți configura unul, niciunul sau toți furnizorii. Temele relevante vor da eroare dacă lipsește acreditarea.
+Puteți configura unul, niciunul sau toți furnizorii. Exercițiile corespunzătoare vor genera pur și simplu o eroare dacă lipsesc acreditările.
 
-## Creează fișierul `.env`
+## Creați `.env` fișierul
 
-Presupunem că ai citit deja îndrumările de mai sus, te-ai înregistrat la furnizorul relevant și ai obținut acreditările de autentificare necesare (API_KEY sau token). În cazul Azure OpenAI, presupunem că ai și o implementare validă a unui serviciu Azure OpenAI (endpoint) cu cel puțin un model GPT implementat pentru completare în chat.
+Presupunem că ați citit deja îndrumările de mai sus, v-ați înregistrat la furnizorul relevant și ați obținut acreditările de autentificare necesare (API_KEY sau tokenul). În cazul Azure OpenAI, presupunem și că aveți o implementare validă a unui serviciu Azure OpenAI (endpoint) cu cel puțin un model GPT implementat pentru completarea conversațiilor.
 
-Următorul pas este să configurezi **variabilele de mediu locale** astfel:
+Următorul pas este să configurați **variabilele de mediu locale** după cum urmează:
 
-1. Caută în folderul rădăcină un fișier `.env.copy` care ar trebui să conțină ceva de genul:
+1. Căutați în folderul rădăcină un `.env.copy` fișier care ar trebui să aibă un conținut similar cu acesta:
 
    ```bash
    # OpenAI Provider
@@ -56,117 +56,117 @@ Următorul pas este să configurezi **variabilele de mediu locale** astfel:
    HUGGING_FACE_API_KEY='<add your HuggingFace API or token here>'
    ```
 
-2. Copiază acel fișier în `.env` folosind comanda de mai jos. Acest fișier este _ignorată de git_, pentru a păstra secretele în siguranță.
+2. Copiați acel fișier în `.env` folosind comanda de mai jos. Acest fișier este _exclus din Git_, pentru a păstra secretele în siguranță.
 
    ```bash
    cp .env.copy .env
    ```
 
-3. Completează valorile (înlocuiește locurile rezervate din partea dreaptă a `=`) după cum este explicat în secțiunea următoare.
+3. Completați valorile (înlocuind substituenții din partea dreaptă a `=`) conform descrierii din secțiunea următoare.
 
-4. (Opțional) Dacă folosești GitHub Codespaces, ai opțiunea de a salva variabilele de mediu ca _secrete Codespaces_ asociate cu acest repository. În acest caz, nu va trebui să configurezi un fișier .env local. **Totuși, observă că această opțiune funcționează numai dacă utilizezi GitHub Codespaces.** Vei avea nevoie să configurezi fișierul .env dacă folosești Docker Desktop în schimb.
+4. (Opțiune) Dacă folosiți GitHub Codespaces, aveți opțiunea de a salva variabilele de mediu ca _secrete Codespaces_ asociate cu acest depozit. În acest caz, nu va trebui să configurați un fișier .env local. **Totuși, rețineți că această opțiune funcționează numai dacă folosiți GitHub Codespaces.** Dacă folosiți Docker Desktop, va trebui în continuare să configurați fișierul .env.
 
-## Completează fișierul `.env`
+## Completați `.env` fișierul
 
-Haide să aruncăm o privire rapidă asupra numelor variabilelor pentru a înțelege ce reprezintă:
+Să aruncăm o privire rapidă asupra numelor variabilelor pentru a înțelege la ce se referă:
 
 | Variabilă  | Descriere  |
 | :--- | :--- |
-| HUGGING_FACE_API_KEY | Acesta este token-ul de acces al utilizatorului pe care îl configurezi în profilul tău |
-| OPENAI_API_KEY | Aceasta este cheia de autorizare pentru utilizarea serviciului la endpoint-urile non-Azure OpenAI |
-| AZURE_OPENAI_API_KEY | Aceasta este cheia de autorizare pentru folosirea serviciului Azure OpenAI |
-| AZURE_OPENAI_ENDPOINT | Acesta este endpoint-ul implementat pentru o resursă Azure OpenAI |
-| AZURE_OPENAI_DEPLOYMENT | Acesta este endpoint-ul pentru modelul de _generare text_ implementat |
-| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | Acesta este endpoint-ul pentru modelul de _embedding text_ implementat |
-| AZURE_INFERENCE_ENDPOINT | Acesta este endpoint-ul de bază al resursei Microsoft Foundry (ex. `https://<resource-name>.services.ai.azure.com`), folosit pentru Microsoft Foundry Models. Exemplele adaugă `/openai/v1/` la el |
-| AZURE_INFERENCE_CREDENTIAL | Aceasta este cheia API pentru proiectul tău Microsoft Foundry |
+| HUGGING_FACE_API_KEY | Acesta este tokenul de acces al utilizatorului pe care l-ați configurat în profilul dvs. |
+| OPENAI_API_KEY | Aceasta este cheia de autorizare pentru utilizarea serviciului cu endpointuri OpenAI care nu sunt Azure |
+| AZURE_OPENAI_API_KEY | Aceasta este cheia de autorizare pentru utilizarea serviciului respectiv |
+| AZURE_OPENAI_ENDPOINT | Acesta este endpointul implementat pentru o resursă Azure OpenAI |
+| AZURE_OPENAI_DEPLOYMENT | Acesta este endpointul de implementare al modelului de _generare de text_ Acesta este endpointul de implementare al modelului |
+| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | Acesta este endpointul de implementare al modelului de _vectori de încorporare textuală_ Acesta este endpointul de implementare al modelului |
+| AZURE_INFERENCE_ENDPOINT | Acesta este endpointul de bază al resursei Microsoft Foundry (de ex. `https://<resource-name>.services.ai.azure.com`), utilizat pentru Microsoft Foundry Models. Exemplele adaugă `/openai/v1/` la acesta |
+| AZURE_INFERENCE_CREDENTIAL | Aceasta este cheia API pentru proiectul dvs. Microsoft Foundry |
 | | |
 
-Notă: Ultimele două variabile Azure OpenAI reflectă un model implicit pentru completare în chat (generare text) și căutare vectorială (embedding) respectiv. Instrucțiunile de configurare vor fi definite în temele relevante.
+Notă: Ultimele două variabile Azure OpenAI indică modelul implicit pentru completarea conversațiilor (generarea de text) și căutarea vectorială (vectorii de încorporare) respectiv. Instrucțiunile pentru configurarea lor vor fi incluse în exercițiile relevante.
 
-## Configurarea Azure OpenAI: Din Portal
+## Configurarea Azure OpenAI: din portal
 
-> **Notă:** Serviciul Azure OpenAI face acum parte din [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). Resursele și implementările apar încă în Portalul Azure, dar gestionarea zilnică a modelelor (implementări, playground, monitorizare) se realizează acum în portalul Foundry în locul vechiului „Azure OpenAI Studio” independent.
+> **Notă:** Azure OpenAI Service face acum parte din [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). Resursele și implementările sunt în continuare vizibile în Azure Portal, dar gestionarea de zi cu zi a modelelor (implementările, mediul de testare și monitorizarea) se desfășoară acum în portalul Foundry, în locul vechiului „Azure OpenAI Studio” independent.
 
-Valorile pentru endpoint și cheia Azure OpenAI pot fi găsite în [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst), așa că să începem de acolo.
+Valorile pentru endpointul și cheia Azure OpenAI se găsesc în [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst) așadar, să începem de acolo.
 
 1. Accesați [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst)
-1. Faceți clic pe opțiunea **Keys and Endpoint** în bara laterală (meniul din stânga).
-1. Faceți clic pe **Show Keys** – ar trebui să vedeți următoarele: KEY 1, KEY 2 și Endpoint.
+1. Faceți clic pe opțiunea **Keys and Endpoint** din bara laterală (din meniul din stânga).
+1. Faceți clic pe **Show Keys** — ar trebui să vedeți următoarele: KEY 1, KEY 2 și Endpoint.
 1. Folosiți valoarea KEY 1 pentru AZURE_OPENAI_API_KEY
 1. Folosiți valoarea Endpoint pentru AZURE_OPENAI_ENDPOINT
 
-Următorul pas este să obținem endpoint-urile pentru modelele specifice pe care le-am implementat.
+În continuare, avem nevoie de endpointurile pentru modelele specifice pe care le-am implementat.
 
-1. Faceți clic pe opțiunea **Model deployments** în bara laterală (meniul din stânga) pentru resursa Azure OpenAI.
-1. În pagina de destinație, faceți clic pe **Go to Microsoft Foundry portal** (sau **Manage Deployments**, în funcție de tipul resursei dvs.)
+1. Faceți clic pe opțiunea **Model deployments** din bara laterală (din meniul din stânga) pentru resursa Azure OpenAI.
+1. Pe pagina de destinație, faceți clic pe **Go to Microsoft Foundry portal** (sau **Manage Deployments**, în funcție de tipul resursei dvs.)
 
-Aceasta vă va duce la portalul Microsoft Foundry, unde vom găsi celelalte valori, așa cum este descris mai jos.
+Aceasta vă va duce la portalul Microsoft Foundry, unde vom găsi celelalte valori, conform descrierii de mai jos.
 
-## Configurare Azure OpenAI: Din portalul Microsoft Foundry
+## Configurarea Azure OpenAI: din portalul Microsoft Foundry
 
-1. Navigați către [portalul Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) **din resursa dvs.** așa cum este descris mai sus.
-1. Faceți clic pe fila **Deployments** (bara laterală, stânga) pentru a vedea modelele implementate momentan.
-1. Dacă modelul dorit nu este implementat, folosiți **Deploy model** pentru a-l implementa din [catalogul de modele](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
-1. Veți avea nevoie de un model _text-generation_ – recomandăm: **gpt-5-mini**
-1. Veți avea nevoie de un model _text-embedding_ – recomandăm **text-embedding-3-small**
+1. Navigați la [portalul Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) **din resursa dvs.** conform descrierii de mai sus.
+1. Faceți clic pe fila **Deployments** fila (din bara laterală din stânga) pentru a vedea modelele implementate în prezent.
+1. Dacă modelul dorit nu este implementat, folosiți opțiunea **Deploy model** pentru a-l implementa din [catalogul de modele](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+1. Veți avea nevoie de un model de _generare de text_ — vă recomandăm: **gpt-5-mini**
+1. Veți avea nevoie de un model de _vectori de încorporare textuală_ — vă recomandăm **text-embedding-3-small**
 
-Acum actualizați variabilele de mediu pentru a reflecta _Numele implementării_ folosit. Acesta va fi de obicei același cu numele modelului, dacă nu l-ați schimbat explicit. De exemplu, ați putea avea:
+Acum actualizați variabilele de mediu pentru a reflecta _numele implementării_ utilizate. De obicei, acesta va fi același cu numele modelului, dacă nu l-ați schimbat explicit. De exemplu, este posibil să aveți:
 
 ```bash
 AZURE_OPENAI_DEPLOYMENT='gpt-5-mini'
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='text-embedding-3-small'
 ```
 
-**Nu uitați să salvați fișierul .env după ce terminați**. Acum puteți închide fișierul și reveni la instrucțiunile pentru rularea notebook-ului.
+**Nu uitați să salvați fișierul .env când ați terminat**. Acum puteți închide fișierul și reveni la instrucțiunile pentru rularea notebookului.
 
-## Configurare OpenAI: Din profil
+## Configurarea OpenAI: din profil
 
-Cheia API OpenAI poate fi găsită în contul dvs. [OpenAI](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst). Dacă nu aveți unul, vă puteți înregistra și crea o cheie API. Odată ce aveți cheia, o puteți folosi pentru a completa variabila `OPENAI_API_KEY` în fișierul `.env`.
+Cheia API OpenAI se găsește în contul dvs. [OpenAI](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst). Dacă nu aveți un cont, vă puteți înregistra și crea o cheie API. După ce aveți cheia, o puteți folosi pentru a completa variabila `OPENAI_API_KEY` din fișierul `.env` .
 
-## Configurare Hugging Face: Din profil
+## Configurarea Hugging Face: din profil
 
-Tokenul Hugging Face poate fi găsit în profilul dvs. la secțiunea [Access Tokens](https://huggingface.co/settings/tokens?WT.mc_id=academic-105485-koreyst). Nu postați sau distribuiți aceste informații public. În schimb, creați un token nou pentru utilizarea acestui proiect și copiați-l în fișierul `.env` sub variabila `HUGGING_FACE_API_KEY`. _Notă:_ Tehnic acesta nu este o cheie API, dar este folosit pentru autentificare, așa că păstrăm această convenție de denumire pentru consistență.
+Tokenul Hugging Face se găsește în profilul dvs., la secțiunea [Access Tokens](https://huggingface.co/settings/tokens?WT.mc_id=academic-105485-koreyst). Nu publicați și nu distribuiți aceste tokenuri. În schimb, creați un token nou pentru acest proiect și copiați-l în `.env` fișier, la variabila `HUGGING_FACE_API_KEY` . _Notă:_ Din punct de vedere tehnic, acesta nu este o cheie API, ci este folosit pentru autentificare; păstrăm această denumire pentru consecvență.
 
-## Configurare modele Microsoft Foundry: Din portal
+## Configurarea Microsoft Foundry Models: din portal
 
-> **Notă:** Modelele Microsoft Foundry oferă un catalog de modele de la mai mulți furnizori. Utilizarea nu este neapărat gratuită: verificați abonamentul, tarifele pentru modele și cotele. Exemplele existente de curs folosesc SDK-ul OpenAI standard prin endpoint-ul `/openai/v1/` al unei resurse.
+> **Notă:** Microsoft Foundry Models oferă un catalog de modele de la mai mulți furnizori. Utilizarea nu este neapărat gratuită: verificați facturarea abonamentului, prețurile modelelor și cotele. Exemplele existente din curs folosesc SDK-ul OpenAI standard prin intermediul unui `/openai/v1/` endpoint al resursei.
 
 1. Accesați [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) și creați (sau deschideți) un proiect Foundry.
 1. Răsfoiți [catalogul de modele](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) și implementați un model, de exemplu `gpt-5-mini`.
-1. Pe pagina **Overview** a proiectului, copiați **endpoint-ul** și **cheia API**.
-1. Folosiți valoarea cheii pentru `AZURE_INFERENCE_CREDENTIAL` și URL-ul de bază al resursei pentru `AZURE_INFERENCE_ENDPOINT` în fișierul dvs. `.env` – doar `https://<resource-name>.services.ai.azure.com`, fără niciun sufix `/models` sau `/api/projects/...`. Exemplele adaugă `/openai/v1/` la acesta și folosesc SDK-ul `openai`, astfel încât același endpoint funcționează pentru modelele OpenAI (ex. `gpt-5-mini`) și pentru alte modele din catalog (ex. `Llama-3.3-70B-Instruct`).
+1. Pe pagina **Overview** a proiectului, copiați **endpointul** și **cheia API**.
+1. Folosiți valoarea cheii pentru `AZURE_INFERENCE_CREDENTIAL` și adresa URL de bază a resursei pentru `AZURE_INFERENCE_ENDPOINT` în fișierul `.env` — doar `https://<resource-name>.services.ai.azure.com`, fără niciun sufix `/models` sau `/api/projects/...` . Exemplele adaugă `/openai/v1/` la acesta și folosesc `openai` SDK-ul, astfel încât același endpoint funcționează pentru modelele OpenAI (de ex. `gpt-5-mini`) și pentru alte modele din catalog (de ex. `Llama-3.3-70B-Instruct`).
 
-### Lecția 17: configurarea agentului fără cheie
+### Lecția 17: configurarea unui agent fără cheie
 
-[Lecția 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) folosește **proiectul
-endpoint**, nu URL-ul de bază al resursei de mai sus. Necesită Python 3.11+ (sau SDK-ul .NET 8
-), o implementare a modelului și o identitate Entra cu rolul **Foundry User**
-(anterior **Utilizator Azure AI**) la
-aria adecvată. Crearea resursei / implementării necesită permisiuni suplimentare.
-Urmați [pornirea rapidă a resursei Foundry](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst).
+[Lecția 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) folosește **endpointul proiectului
+endpointul**, nu adresa URL de bază a resursei de mai sus. Necesită Python 3.12+ (sau .NET 8
+SDK), o implementare de model și o identitate Entra cu rolul **Foundry User** rolul
+(denumit anterior **Azure AI User**) la
+nivelul corespunzător. Crearea implementării resursei/necesită permisiuni suplimentare.
+Urmați [ghidul de pornire rapidă pentru resurse Foundry](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst).
 
-Rulează `az login`, selectează abonamentul tău, apoi copiază
-[`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) al Lecției 17 în `.env` în directorul acelei lecții:
+Rulați `az login`, selectați abonamentul, apoi copiați
+[`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) în `.env` din directorul lecției respective:
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
 FOUNDRY_MODEL=<your-gpt-5-mini-deployment-name>
 ```
 
-Instalează cerințele fixate ale lecției în loc să adaugi Agent Framework
-în mediul de curs pe scară largă. Exemplele folosesc `AzureCliCredential` în Python și
-`DefaultAzureCredential` în .NET. Pentru aplicațiile implementate, configurează o identitate
-gestionată în mod explicit. Nu este nevoie de nicio cheie API a modelului sau credential GitHub.
+Instalați cerințele fixate ale lecției în loc să adăugați Agent Framework la mediul
+întregului curs. Exemplele folosesc `AzureCliCredential` în Python și
+`DefaultAzureCredential` în .NET. Pentru aplicațiile implementate, configurați explicit o identitate gestionată. Nu este necesară nicio cheie API de model sau acreditare GitHub.
+identity explicit. Nu este necesară nicio cheie API de model sau acreditare GitHub.
 
-## Furnizori Offline / Locali
+## Offline / Furnizori locali
 
-Dacă preferi să nu folosești deloc un abonament cloud, poți rula modele deschise compatibile direct pe propriul dispozitiv:
+Dacă preferați să nu folosiți deloc un abonament cloud, puteți rula modele deschise compatibile direct pe propriul dispozitiv:
 
-- **[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)** - runtime-ul Microsoft pe dispozitiv. Selectează automat cel mai bun furnizor de execuție (NPU, GPU sau CPU) și expune un endpoint compatibil OpenAI, astfel încât să poți reutiliza majoritatea codului exemplu din acest curs cu modificări minime. Vezi [documentația Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) pentru a începe, sau instalează cu `winget install Microsoft.FoundryLocal` (Windows) / `brew install microsoft/foundrylocal/foundrylocal` (macOS).
-- **[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst)** - o alternativă populară pentru rularea locală a modelelor deschise precum Llama, Phi, Mistral și Gemma.
+- **[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)** — runtime-ul Microsoft pentru dispozitive locale. Selectează automat cel mai bun furnizor de execuție (NPU, GPU sau CPU) și oferă un endpoint compatibil cu OpenAI, astfel încât să puteți reutiliza cea mai mare parte a codului din exemplele acestui curs, cu modificări minime. Consultați [documentația Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) pentru a începe sau instalați folosind `winget install Microsoft.FoundryLocal` (Windows) / `brew install microsoft/foundrylocal/foundrylocal` (macOS).
+- **[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst)** — o alternativă populară pentru rularea locală a modelelor deschise precum Llama, Phi, Mistral și Gemma.
 
-Vezi [Lecția 19: Construind cu SLM-uri](../19-slm/README.md?WT.mc_id=academic-105485-koreyst) pentru exemple practice folosind ambele opțiuni.
+Consultați [Lecția 19: Dezvoltarea cu SLM-uri](../19-slm/README.md?WT.mc_id=academic-105485-koreyst) pentru exemple practice cu ambele opțiuni.
 
 ---
 

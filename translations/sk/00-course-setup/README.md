@@ -1,53 +1,53 @@
 # Začíname s týmto kurzom
 
-Sme veľmi nadšení, že začínate tento kurz a uvidíte, čo vás inšpiruje vytvoriť s generatívnou AI!
+Veľmi sa tešíme, že začínate tento kurz, a sme zvedaví, čo vás inšpiruje vytvoriť pomocou generatívnej AI!
 
-Aby ste mali úspech, táto stránka uvádza kroky nastavenia, technické požiadavky a kde získať pomoc, ak je to potrebné.
+Aby ste kurz úspešne zvládli, na tejto stránke nájdete postup nastavenia, technické požiadavky a informácie o tom, kde v prípade potreby získať pomoc.
 
 ## Kroky nastavenia
 
-Na začatie tohto kurzu budete musieť dokončiť nasledujúce kroky.
+Ak chcete začať s týmto kurzom, musíte vykonať nasledujúce kroky.
 
-### 1. Vytvorte si fork tohto úložiska
+### 1. Vytvorte fork tohto repozitára
 
-[Rozvetviť celý tento repozitár](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) do svojho vlastného GitHub účtu, aby ste mohli meniť akýkoľvek kód a dokončiť výzvy. Môžete tiež [hviezdičkovať (🌟) tento repozitár](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst), aby ste ho a príbuzné repozitáre našli ľahšie.
+[Vytvorte fork celého tohto repozitára](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) do svojho účtu GitHub, aby ste mohli upravovať kód a plniť úlohy. Môžete tiež [označiť hviezdičkou (🌟) tento repozitár](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) a ľahšie tak nájsť tento aj súvisiace repozitáre.
 
 ### 2. Vytvorte codespace
 
-Aby ste sa vyhli akýmkoľvek problémom so závislosťami pri spúšťaní kódu, odporúčame spúšťať tento kurz v [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
+Aby ste sa vyhli problémom so závislosťami pri spúšťaní kódu, odporúčame absolvovať tento kurz v prostredí [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
 
-Vo vašom rozvetvení: **Code -> Codespaces -> New on main**
+Vo svojom forku: **Code –> Codespaces –> New on main**
 
-![Dialóg zobrazujúci tlačidlá na vytvorenie codespace](../../../translated_images/sk/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
+![Dialógové okno zobrazujúce tlačidlá na vytvorenie codespace](../../../translated_images/sk/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-#### 2.1 Pridajte tajný kľúč pre OpenAI príklady
+#### 2.1 Pridajte tajný údaj pre príklady s OpenAI
 
-1. ⚙️ Ikona ozubeného kolieska -> Command Pallete-> Codespaces : Manage user secret -> Add a new secret.
-2. Názov OPENAI_API_KEY, vložte svoj kľúč, Uložiť.
+1. ⚙️ Ikona ozubeného kolieska –> Paleta príkazov –> Codespaces : Spravovať tajné údaje používateľa –> Pridať nový tajný údaj.
+2. Názov OPENAI_API_KEY, vložte svoj kľúč a kliknite na Save.
 
-Pre [Lekciu 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) tento krok s API kľúčom preskočte. Jej príklady v Pythone a .NET používajú prihlasovanie Microsoft Entra ID s projektom Foundry. Dodržujte nastavenie závislostí a prostredia podľa lekcie, vrátane Pythonu 3.11+ alebo .NET 8 SDK alebo novšieho.
+V prípade [lekcie 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)tento krok s kľúčom API preskočte. Jej ukážky v jazykoch Python a .NET používajú na prihlásenie Microsoft Entra ID s projektom Foundry. Postupujte podľa vlastných pokynov lekcie na nastavenie závislostí a prostredia vrátane Pythonu 3.12 alebo novšej verzie (odporúča sa verzia 3.14.11) alebo súpravy SDK .NET 8 či novšej.
 
 ### 3. Čo ďalej?
 
-| Chcem…             | Ísť na…                                                                |
+| Chcem…          | Prejsť na…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Začať Lekciu 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
-| Pracovať offline    | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
-| Nastaviť LLM poskytovateľa | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
-| Spoznajte ostatných študentov | [Pripojte sa k nášmu Discordu](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Začať lekciu 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Pracovať offline        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| Nastaviť poskytovateľa LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| Zoznámiť sa s ostatnými študentmi | [Pridajte sa na náš Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## Riešenie problémov
 
 
-| Symptóm                                  | Riešenie                                                        |
-|-----------------------------------------|-----------------------------------------------------------------|
-| Stavba kontajnera zaseknutá > 10 min    | **Codespaces ➜ „Rebuild Container“**                            |
-| `python: command not found`             | Terminál sa nepripojil; kliknite **+** ➜ *bash*                  |
-| `401 Unauthorized` od OpenAI            | Nesprávny / expirovaný `OPENAI_API_KEY`                        |
-| VS Code zobrazuje „Dev container mounting…“ | Aktualizujte prehliadačovú kartu—Codespaces niekedy stratí spojenie |
-| Chýba jadro notebooku                   | Menu notebooku ➜ **Kernel ▸ Select Kernel ▸ Python 3**          |
+| Príznak                                   | Riešenie                                                             |
+|-------------------------------------------|-----------------------------------------------------------------|
+| Zostavenie kontajnera sa zaseklo > 10 min            | **Codespaces ➜ „Rebuild Container“”**                            |
+| `python: command not found`               | Terminál sa nepripojil; kliknite na **+** ➜ *bash*                    |
+| `401 Unauthorized` z OpenAI            | Nesprávny / platnosť vypršala `OPENAI_API_KEY`                                |
+| Vo VS Code sa zobrazuje „Dev container mounting…“   | Obnovte kartu prehliadača — Codespaces občas stratí pripojenie   |
+| Chýba jadro notebooku                   | Ponuka Notebook ➜ **Kernel ▸ Select Kernel ▸ Python 3**           |
 
-   Unixové systémy:
+   Systémy založené na Unixe:
 
    ```bash
    touch .env
@@ -59,9 +59,9 @@ Pre [Lekciu 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) tent
    echo . > .env
    ```
 
-3. **Upravte `.env` súbor**: Otvorte súbor `.env` v textovom editore (napr. VS Code, Notepad++ alebo inom editore). Pridajte do súboru nasledujúce riadky, pričom nahradíte zástupné symboly vašim aktuálnym koncovým bodom a kľúčom Microsoft Foundry Models (pozrite si [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) ako ich získať):
+3. **Upravte `.env` súbor**: Otvorte `.env` súbor v textovom editore (napríklad vo VS Code, Notepad++ alebo inom editore). Do súboru pridajte nasledujúce riadky a zástupné hodnoty nahraďte skutočným koncovým bodom a kľúčom Microsoft Foundry Models (pozrite si [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) ako ich získať):
 
-   > **Poznámka:** Použite [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) pre hostované modely. [Lekcia 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) používa Microsoft Entra ID namiesto API kľúčov modelov; riaďte sa nastavením v rámci lekcie.
+   > **Poznámka:** Použite [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) pre modely hostované v cloude. [Lekcia 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) používa Microsoft Entra ID namiesto kľúčov API modelu; postupujte podľa pokynov na nastavenie v danej lekcii.
 
    ```env
    AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
@@ -70,13 +70,13 @@ Pre [Lekciu 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) tent
 
 4. **Uložte súbor**: Uložte zmeny a zatvorte textový editor.
 
-5. **Nainštalujte `python-dotenv`**: Ak ste to ešte neurobili, budete musieť nainštalovať balík `python-dotenv` na načítanie premenných prostredia zo súboru `.env` do vašej Python aplikácie. Môžete ho nainštalovať pomocou `pip`:
+5. **Nainštalujte `python-dotenv`**: Ak ste tak ešte neurobili, budete musieť nainštalovať `python-dotenv` balík na načítanie premenných prostredia zo `.env` súboru do svojej aplikácie v Pythone. Môžete ho nainštalovať pomocou `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Načítajte premenné prostredia vo vašom Python skripte**: Vo vašom Python skripte použite balík `python-dotenv` na načítanie premenných prostredia zo súboru `.env`:
+6. **Načítanie premenných prostredia v skripte Pythonu**: V skripte Pythonu použite `python-dotenv` balík na načítanie premenných prostredia zo `.env` súboru:
 
    ```python
    from dotenv import load_dotenv
@@ -92,82 +92,75 @@ Pre [Lekciu 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) tent
    print(endpoint)
    ```
 
-To je všetko! Úspešne ste vytvorili súbor `.env`, pridali svoje prihlasovacie údaje Microsoft Foundry Models a načítali ich do vašej Python aplikácie.
+To je všetko! Úspešne ste vytvorili `.env` súbor, pridali prihlasovacie údaje Microsoft Foundry Models a načítali ich do aplikácie v Pythone.
 
-## Ako spustiť lokálne na vašom počítači
+## Ako spustiť kurz lokálne v počítači
 
-Na spustenie Python príkladov lokálne si [nainštalujte Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) a skontrolujte požiadavky pre vašu lekciu. Lekcia 17 vyžaduje Python 3.11+ a svoje vlastné závislosti; jej alternatíva pre .NET vyžaduje .NET 8 SDK alebo novší.
+Ak chcete lokálne spúšťať ukážky v Pythone, [nainštalujte Python 3.14.11](https://www.python.org/downloads/release/python-31411/) a postupujte podľa [príručky na lokálne nastavenie](./02-setup-local.md?WT.mc_id=academic-105485-koreyst). Minimálnou požadovanou verziou Pythonu pre kurz je 3.12. Lekcia 17 má vlastné závislosti; jej alternatíva v .NET vyžaduje súpravu SDK .NET 8 alebo novšiu.
 
-Na použitie repozitára ho najprv sklonujte:
+Potom budete musieť repozitár naklonovať:
 
 ```shell
 git clone https://github.com/microsoft/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-Keď máte všetko sklonované, môžete začať!
+Keď budete mať všetko stiahnuté, môžete začať!
 
-## Nepovinné kroky
+## Voliteľné kroky
 
-### Inštalácia Miniconda
+### Inštalácia Minicondy
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) je ľahký inštalátor na inštaláciu [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Pythonu a niekoľkých balíkov.
-Conda sama o sebe je správca balíkov, ktorý uľahčuje nastavenie a prepínanie medzi rôznymi Python [**virtuálnymi prostrediami**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) a balíkmi. Tiež sa hodí na inštalovanie balíkov, ktoré nie sú dostupné cez `pip`.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) je odľahčený inštalátor na inštaláciu [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Pythonu a niekoľkých balíkov.
+Conda je správca balíkov, ktorý uľahčuje nastavenie a prepínanie medzi rôznymi prostrediami [**virtuálnymi**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) a balíkmi. Hodí sa aj na inštaláciu balíkov, ktoré nie sú dostupné cez `pip`.
 
-Môžete si nasledovať [návod na inštaláciu MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) a nastaviť ju.
+Môžete postupovať podľa [sprievodcu inštaláciou MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) a nastaviť ju.
 
-Po inštalácii Miniconda je potrebné sklonovať [repozitár](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (ak ste to ešte neurobili)
+Po nainštalovaní Minicondy musíte naklonovať [repozitár](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (ak ste tak ešte neurobili)
 
-Ďalej je potrebné vytvoriť virtuálne prostredie. Na to pomocou Conda vytvorte nový súbor prostredia (_environment.yml_). Ak používate Codespaces, vytvorte ho v priečinku `.devcontainer`, teda `.devcontainer/environment.yml`.
-
-Nahrajte do súboru prostredia nasledovný kód:
+Použite dodaný `.devcontainer/environment.yml` súbor. Vyberá najnovšiu verziu Pythonu
+3.14 dostupnú v kanáli `defaults` Conda:
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
   - defaults
-  - microsoft
 dependencies:
-  - python=<python-version>
-  - openai
-  - python-dotenv
+  - python=3.14
   - pip
-  - pip:
-      - azure-ai-ml
 ```
 
-Ak pri používaní conda dostávate chyby, môžete manuálne nainštalovať Microsoft AI knižnice pomocou nasledujúceho príkazu v termináli.
+Vydania Conda môžu zaostávať za Python.org. Ak chcete použiť presne vydanie Pythonu 3.14.11,
+postupujte podľa možnosti natívneho Pythonu v [príručke na lokálne nastavenie](./02-setup-local.md?WT.mc_id=academic-105485-koreyst).
+Ak má lekcia vlastný súbor požiadaviek, vytvorte samostatné prostredie a
+nainštalujte tieto požiadavky namiesto kombinovania súprav SDK.
 
-```
-conda install -c microsoft azure-ai-ml
-```
-
-Súbor prostredia špecifikuje závislosti, ktoré potrebujeme. `<environment-name>` je názov, ktorý chcete použiť pre svoje Conda prostredie a `<python-version>` je verzia Pythonu, ktorú chcete používať. Pre lekciu 17 vyberte `3.11` alebo novší a nainštalujte jej miestne závislosti namiesto spoliehania sa len na toto všeobecné prostredie.
-
-Potom môžete vytvoriť svoje Conda prostredie spustením príkazov nižšie vo vašom príkazovom riadku/termináli
+Teraz môžete vytvoriť prostredie Conda spustením nasledujúcich príkazov v príkazovom riadku/termináli
 
 ```bash
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Ak narazíte na problémy, pozrite si [návod na Conda prostredia](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst).
+Ak narazíte na problémy, pozrite si [sprievodcu prostrediami Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) .
 
-### Použitie Visual Studio Code s rozšírením pre Python
+### Používanie Visual Studio Code s rozšírením podpory Pythonu
 
-Odporúčame použiť editor [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) s nainštalovaným [rozšírením pre podporu Pythona](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) pre tento kurz. Ide však skôr o odporúčanie a nie o povinnú požiadavku.
+Odporúčame používať editor [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) s nainštalovaným [rozšírením podpory Pythonu](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) pre tento kurz. Ide však skôr o odporúčanie než o povinnú požiadavku
 
-> **Poznámka**: Otvorením repozitára kurzu vo VS Code máte možnosť nastaviť projekt v kontajneri. Je to kvôli [špeciálnemu `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) adresáru, ktorý je v repozitári kurzu. O tom si povieme neskôr viac.
+> **Poznámka**: Keď otvoríte repozitár kurzu vo VS Code, môžete projekt nastaviť v kontajneri. Umožňuje to [špeciálny `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) adresár v repozitári kurzu. Viac sa o tom dozviete neskôr.
 
-> **Poznámka**: Po sklonovaní a otvorení adresára vo VS Code vám automaticky navrhne inštalovať rozšírenie pre podporu Pythona.
+> **Poznámka**: Keď naklonujete a otvoríte adresár vo VS Code, automaticky sa zobrazí návrh na inštaláciu rozšírenia podpory Pythonu.
 
-> **Poznámka**: Ak vám VS Code navrhne opätovne otvoriť repozitár v kontajneri, túto požiadavku odmietnite, aby ste mohli použiť lokálne nainštalovanú verziu Pythonu.
+> **Poznámka**: Ak vám VS Code navrhne opätovné otvorenie repozitára v kontajneri, odmietnite túto požiadavku, aby ste mohli používať lokálne nainštalovanú verziu Pythonu.
 
-### Používanie Jupyter v prehliadači
+### Používanie Jupyteru v prehliadači
 
-Môžete tiež pracovať na projekte pomocou [prostredia Jupyter](https://jupyter.org?WT.mc_id=academic-105485-koreyst) priamo vo svojom prehliadači. Klasický Jupyter aj [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) poskytujú veľmi príjemné vývojové prostredie s funkciami ako automatické dopĺňanie, zvýrazňovanie kódu a pod.
+Na projekte môžete pracovať aj pomocou prostredia [Jupyter](https://jupyter.org?WT.mc_id=academic-105485-koreyst) priamo v prehliadači. Klasický Jupyter aj [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) ponúkajú veľmi príjemné vývojové prostredie s funkciami, ako sú automatické dopĺňanie, zvýrazňovanie kódu a podobne.
 
-Ak chcete spustiť Jupyter lokálne, prejdite do terminálu/príkazového riadku, navigujte do adresára kurzu a zadajte:
+Ak chcete lokálne spustiť Jupyter, otvorte terminál/príkazový riadok, prejdite do adresára kurzu a spustite:
 
 ```bash
 jupyter notebook
@@ -179,58 +172,58 @@ alebo
 jupyterhub
 ```
 
-Týmto sa spustí inštancia Jupyter a URL adresa na jej prístup sa zobrazí v okne príkazového riadku.
+Spustí sa inštancia Jupyteru a v okne príkazového riadka sa zobrazí URL adresa, pomocou ktorej k nej získate prístup.
 
-Po prístupe na URL by ste mali vidieť osnovu kurzu a môcť navigovať na ktorýkoľvek `*.ipynb` súbor. Napríklad `08-building-search-applications/python/oai-solution.ipynb`.
+Po otvorení URL adresy by ste mali vidieť prehľad kurzu a môcť prejsť na ľubovoľný `*.ipynb` súbor. Napríklad, `08-building-search-applications/python/oai-solution.ipynb`.
 
-### Spúšťanie v kontajneri
+### Spustenie v kontajneri
 
-Alternatívou k nastaveniu všetkého na vašom počítači alebo Codespace je použitie [kontajnera](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Špeciálny priečinok `.devcontainer` v repozitári kurzu umožňuje VS Code nastaviť projekt v kontajneri. Mimo Codespaces to bude vyžadovať inštaláciu Dockeru a úprimne povedané, je to trochu náročnejšie, preto to odporúčame len tým, ktorí majú skúsenosti s prácou s kontajnermi.
+Alternatívou k nastavovaniu všetkého v počítači alebo v prostredí Codespace je použitie [kontajnera](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Špeciálny `.devcontainer` priečinok v repozitári kurzu umožňuje VS Code nastaviť projekt v kontajneri. Mimo služby Codespaces si to bude vyžadovať inštaláciu Dockeru a, úprimne povedané, je s tým trochu práce, preto túto možnosť odporúčame len tým, ktorí majú skúsenosti s prácou s kontajnermi.
 
-Jedným z najlepších spôsobov, ako uchovať svoje API kľúče bezpečné pri používaní GitHub Codespaces, je použitie Codespace Secrets. Prosím, riadte sa príručkou [Codespaces secrets management](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) pre viac informácií.
+Jedným z najlepších spôsobov, ako zabezpečiť kľúče API pri používaní GitHub Codespaces, je používať tajné údaje Codespaces. Ďalšie informácie nájdete v [sprievodcovi správou tajných údajov Codespaces](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) .
 
 
 ## Lekcie a technické požiadavky
 
-Kurz obsahuje „Learn“ lekcie, ktoré vysvetľujú koncepty Generatívnej AI, a „Build“ lekcie s praktickými príkladmi kódu v **Pythone** a tam, kde je to možné, aj v **TypeScripte**.
+Kurz obsahuje lekcie „Učiť sa“, ktoré vysvetľujú pojmy generatívnej AI, a lekcie „Tvoriť“ s praktickými ukážkami kódu v jazykoch **Python** a **TypeScript** všade, kde je to možné.
 
-Pre kódovacie lekcie používame Azure OpenAI v Microsoft Foundry. Budete potrebovať predplatné Azure a API kľúč. Prístup je otvorený – nie je potrebná žiadna žiadosť – takže si môžete [vytvoriť zdroj Microsoft Foundry a nasadiť model](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) a získať tak svoj endpoint a kľúč.
+V lekciách s kódovaním používame Azure OpenAI v Microsoft Foundry. Budete potrebovať predplatné Azure a kľúč API. Prístup je otvorený — nie je potrebná žiadna žiadosť — takže môžete [vytvoriť prostriedok Microsoft Foundry a nasadiť model](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) a získať tak koncový bod a kľúč.
 
-Každá kódovacia lekcia obsahuje aj súbor `README.md`, kde si môžete pozrieť kód a výstupy bez potreby čohokoľvek spúšťať.
+Každá lekcia s kódovaním obsahuje aj `README.md` súbor, v ktorom si môžete pozrieť kód a výstupy bez spúšťania čohokoľvek.
 
-## Použitie Azure OpenAI služby po prvýkrát
+## Prvé použitie služby Azure OpenAI
 
-Ak pracujete so službou Azure OpenAI prvýkrát, riaďte sa touto príručkou, ako [vytvoriť a nasadiť zdroj služby Azure OpenAI.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
+Ak so službou Azure OpenAI pracujete prvýkrát, postupujte podľa tohto sprievodcu, ktorý vysvetľuje, ako [vytvoriť a nasadiť prostriedok služby Azure OpenAI.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
 
-## Používanie OpenAI API po prvýkrát
+## Prvé použitie rozhrania API OpenAI
 
-Ak pracujete s OpenAI API prvýkrát, postupujte podľa návodu, ako [vytvoriť a používať rozhranie.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
+Ak rozhranie API OpenAI používate prvýkrát, postupujte podľa sprievodcu, ktorý vysvetľuje, ako [vytvoriť a používať rozhranie.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
 
-## Spoznajte ďalších študentov
+## Zoznámte sa s ostatnými študentmi
 
-Vytvorili sme kanály na našom oficiálnom [AI Community Discord serveri](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst), kde môžete spoznať ďalších študentov. Je to skvelý spôsob, ako nadviazať kontakty s ostatnými podnikateľmi, tvorcami, študentmi a každým, kto chce pokročiť v generatívnej AI.
+V našom oficiálnom serveri [AI Community Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) sme vytvorili kanály, kde sa môžete stretnúť s ostatnými študentmi. Je to skvelý spôsob, ako nadviazať kontakty s podobne zmýšľajúcimi podnikateľmi, tvorcami, študentmi a každým, kto sa chce zdokonaliť v generatívnej AI.
 
-[![Pripojiť sa na discord kanál](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+[![Pridajte sa do kanála Discord](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 
-Projektový tím bude tiež na tomto Discord serveri, aby pomáhal všetkým študentom.
+Tím projektu bude na tomto serveri Discord tiež pomáhať študentom.
 
-## Prispievajte
+## Prispievanie
 
-Tento kurz je open-source iniciatíva. Ak vidíte priestor na zlepšenie alebo chyby, vytvorte prosím [Pull Request](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) alebo nahrajte [GitHub issue](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
+Tento kurz je iniciatívou s otvoreným zdrojovým kódom. Ak nájdete priestor na zlepšenie alebo problém, vytvorte [požiadavku na stiahnutie zmien](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) alebo nahláste [problém na GitHube](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
 
-Projektový tím bude sledovať všetky príspevky. Prispievanie do open source je výborný spôsob, ako rozvíjať svoju kariéru v generatívnej AI.
+Tím projektu bude sledovať všetky príspevky. Prispievanie k projektom s otvoreným zdrojovým kódom je skvelý spôsob, ako budovať kariéru v oblasti generatívnej AI.
 
-Väčšina príspevkov vyžaduje súhlas s Contributor License Agreement (CLA), kde potvrdzujete, že máte právo a skutočne nám udeľujete práva na použitie vášho príspevku. Podrobnosti nájdete na webovej stránke [CLA, Contributor License Agreement](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
+Pri väčšine príspevkov je potrebné súhlasiť s dohodou o licencii prispievateľa (CLA) , v ktorej vyhlasujete, že máte právo udeliť nám práva na použitie svojho príspevku a skutočne nám ich udeľujete. Podrobnosti nájdete na stránke [CLA, webovej stránke dohody o licencii prispievateľa](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
 
-Dôležité: pri preklade textov v tomto repozitári nepoužívajte strojový preklad. Preklady budú overené komunitou, preto sa zapájajte len do prekladov jazykov, ktorým dobre rozumiete.
+Dôležité: pri prekladaní textu v tomto repozitári nepoužívajte strojový preklad. Preklady budeme overovať v komunite, preto sa, prosím, zapájajte len do prekladov v jazykoch, ktoré ovládate.
 
-Po odoslaní pull requestu bot CLA automaticky zistí, či potrebujete poskytnúť CLA, a adekvátne označí PR (napr. štítkom, komentárom). Stačí postupovať podľa pokynov bota. Tento proces budete musieť absolvovať iba raz vo všetkých repozitároch používajúcich náš CLA.
+Po odoslaní požiadavky na stiahnutie zmien bot CLA automaticky určí, či musíte poskytnúť CLA, a príslušne označí požiadavku (napríklad štítkom alebo komentárom). Jednoducho postupujte podľa pokynov bota. Tento postup budete musieť absolvovať iba raz vo všetkých našich repozitároch, na ktoré sa vzťahuje naše CLA.
 
-Tento projekt prijal [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Pre viac informácií si prečítajte FAQ o Code of Conduct alebo kontaktujte [Email opencode](mailto:opencode@microsoft.com) v prípade ďalších otázok alebo pripomienok.
+Tento projekt prijal [Kódex správania pre open source projekty spoločnosti Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Ďalšie informácie nájdete v často kladených otázkach ku Kódexu správania alebo kontaktujte [e-mailom tím opencode](mailto:opencode@microsoft.com) v prípade ďalších otázok alebo pripomienok.
 
-## Poďme začať
+## Začnime
 
-Teraz, keď ste splnili potrebné kroky na dokončenie tohto kurzu, poďme začať s [úvodom do generatívnej AI a LLM](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
+Teraz, keď ste dokončili potrebné kroky na absolvovanie tohto kurzu, môžeme začať a prejsť si [úvod do generatívnej AI a LLM](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
 
 ---
 
