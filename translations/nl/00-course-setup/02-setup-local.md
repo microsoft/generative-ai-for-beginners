@@ -1,34 +1,48 @@
 # Lokale installatie 🖥️
 
 **Gebruik deze handleiding als je alles liever op je eigen laptop uitvoert.**   
-Je hebt twee opties: **(A) native Python + virtual-env** of **(B) VS Code Dev Container met Docker**.  
-Kies wat je het makkelijkst vindt—beide leiden naar dezelfde lessen.
+Je hebt twee mogelijkheden: **(A) native Python + virtuele omgeving** of **(B) VS Code Dev Container met Docker**.  
+Kies wat je het makkelijkst vindt—beide leiden tot dezelfde lessen.
 
-## 1.  Vereisten
+## 1. Vereisten
 
-| Tool               | Versie / opmerkingen                                                                 |
+| Tool               | Versie / Opmerkingen                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
-| **Python**         | 3.10 + (haal het op bij <https://python.org>)                                            |
+| **Python**         | [Python 3.14.11](https://www.python.org/downloads/release/python-31411/) aanbevolen; minimaal Python 3.12 |
 | **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) voor de TypeScript-voorbeelden in lessen 6-9 en 11 |
-| **Git**            | Nieuwste versie (wordt meegeleverd met Xcode / Git voor Windows / pakketbeheerder voor Linux)                   |
+| **Git**            | Nieuwste (wordt meegeleverd met Xcode / Git voor Windows / pakketbeheerder voor Linux)                   |
 | **VS Code**        | Optioneel, maar aanbevolen <https://code.visualstudio.com>                             |
-| **Docker Desktop** | *Alleen* voor optie B. Gratis te installeren: <https://docs.docker.com/desktop/>                |
+| **Docker Desktop** | *Alleen* voor optie B. Gratis installatie: <https://docs.docker.com/desktop/>                |
 
 > 💡 **Tip** – Controleer de tools in een terminal:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-Controleer voor de TypeScript-voorbeelden `node --version` voordat je afhankelijkheden installeert. Voer in elke voorbeeldmap `npm ci`, `npm run build` en `npm start` uit. Behoud de meegeleverde TypeScript 5-compiler: de voorbeelden gebruiken `ts-node`, waarvoor een compiler-API nodig is die TypeScript 7 niet biedt.
+Controleer voor de TypeScript-voorbeelden `node --version` voordat je afhankelijkheden installeert. Voer in elke voorbeeldmap `npm ci`, `npm run build`, en `npm start`. Gebruik de meegeleverde TypeScript 5-compiler: de voorbeelden gebruiken `ts-node`, waarvoor een compiler-API nodig is die TypeScript 7 niet biedt.
 
-## 2.  Optie A – Native Python (snelste optie)
+Python 3.14 ontvangt bug- en beveiligingsupdates van het Python-project. Python
+3.12 en 3.13 blijven beveiligingsupdates ontvangen, maar zijn niet het aanbevolen
+startpunt voor een nieuwe omgeving. Bekijk de [status van Python-versies](https://devguide.python.org/versions/)
+bij het kiezen van een interpreter.
 
-### Stap 1  Kloon deze repo
+Begin met de aanbevolen versie in plaats van ervan uit te gaan dat een nieuwere Python-release
+pakketten heeft voor elke les. De FAISS-bibliotheek die in les 20 wordt gebruikt,
+vereist met name een build voor jouw Python-versie en besturingssysteem.
+
+## 2. Optie A – Native Python (snelste)
+
+### Stap 1 Kloon deze repo
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-### Stap 2 Maak een virtuele omgeving en activeer deze
+### Stap 2 Maak een virtuele omgeving aan en activeer die
+
+Voer eerst `python --version` uit om te controleren welke interpreter je terminal gebruikt.
+Als je een bestaande omgeving bijwerkt, maak dan een nieuwe aan met de nieuwere
+Python-installatie in plaats van de oude omgeving te kopiëren. Een virtuele omgeving
+houdt de pakketten van deze cursus gescheiden van die van andere projecten.
 
 ```bash
 python -m venv .venv          # make one
@@ -36,22 +50,27 @@ source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ De prompt zou nu moeten beginnen met (.venv)—dat betekent dat je in de omgeving zit.
+✅ De prompt begint nu met (.venv)—dat betekent dat je in de omgeving zit.
 
-### Stap 3 Installeer afhankelijkheden
+### Stap 3 Installeer de afhankelijkheden
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Ga verder naar sectie 3 over [API-sleutels](#3-add-your-api-keys)
+Als een les een eigen `requirements.txt`heeft, maak dan een aparte virtuele omgeving aan
+voor die les en installeer dat bestand in plaats daarvan. Zo blijven de SDK-versies bij elkaar;
+les 17 gebruikt bijvoorbeeld een afzonderlijk vastgezette Agent Framework-stack.
+
+Ga verder naar sectie 3 voor [API-sleutels](#3-add-your-api-keys)
 
 ## 2. Optie B – VS Code Dev Container (Docker)
 
-We hebben deze repo en cursus ingericht met een [ontwikkelcontainer](https://containers.dev?WT.mc_id=academic-105485-koreyst) met een universele runtime die Python3-, .NET-, Node.js- en Java-ontwikkeling ondersteunt. De bijbehorende configuratie staat in het bestand `devcontainer.json` in de map `.devcontainer/` in de hoofdmap van deze repo.
+We hebben deze repository en cursus opgezet met een [ontwikkelcontainer](https://containers.dev?WT.mc_id=academic-105485-koreyst) die de .NET-, Node.js- en Java-tools van de Universal-image bevat en Python 3.14.11 selecteert. De configuratie staat in `.devcontainer/devcontainer.json`. Selecteer bij het openen van een notebook de **Python (GenAI-cursus)** kernel.
 
 >**Waarom hiervoor kiezen?**
->Identieke omgeving als Codespaces; geen afwijkingen in afhankelijkheden.
+>Dezelfde omgeving als Codespaces; geen afwijkingen in afhankelijkheden.
 
 ### Stap 0 Installeer de extra's
 
@@ -60,70 +79,68 @@ De VS Code-extensie Remote – Containers (ID: ms-vscode-remote.remote-container
 
 ### Stap 1 Open de repo in VS Code
 
-Bestand ▸ Map openen…  → generative-ai-for-beginners
+Bestand ▸ Map openen… → generative-ai-for-beginners
 
-VS Code detecteert .devcontainer/ en geeft een prompt weer.
+VS Code detecteert .devcontainer/ en toont een prompt.
 
 ### Stap 2 Open opnieuw in de container
 
-Klik op “Opnieuw openen in container”. Docker bouwt de image (≈ 3 min de eerste keer).
+Klik op “Opnieuw openen in container”. De eerste build kan enkele minuten duren terwijl Python en de cursus-pakketten worden geïnstalleerd.
 Wanneer de terminalprompt verschijnt, zit je in de container.
 
-## 2.  Optie C – Miniconda
+## 2. Optie C – Miniconda
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) is een lichtgewicht installatieprogramma voor het installeren van [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python en een paar pakketten.
-Conda zelf is een pakketbeheerder die het eenvoudig maakt om verschillende Python-[**virtuele omgevingen**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) en pakketten in te stellen en ertussen te wisselen. Het is ook handig om pakketten te installeren die niet beschikbaar zijn via `pip`.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) is een lichtgewicht installatieprogramma voor [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python en enkele pakketten.
+Conda zelf is een pakketbeheerder waarmee je eenvoudig verschillende Python-omgevingen kunt instellen en ertussen kunt schakelen [**virtuele omgevingen**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) en pakketten. Het is ook handig voor het installeren van pakketten die niet beschikbaar zijn via `pip`.
 
-### Stap 0  Installeer Miniconda
+### Stap 0 Installeer Miniconda
 
-Volg de [installatiehandleiding voor MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) om het in te stellen.
+Volg de [Miniconda-installatiehandleiding](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) om het in te stellen.
 
 ```bash
 conda --version
 ```
 
-### Stap 1 Maak een virtuele omgeving
+### Stap 1 Maak een virtuele omgeving aan
 
-Maak een nieuw omgevingsbestand (*environment.yml*). Als je de cursus volgt met Codespaces, maak dit bestand dan aan in de map `.devcontainer`, dus `.devcontainer/environment.yml`.
+Gebruik het meegeleverde `.devcontainer/environment.yml` bestand vanuit de hoofdmap van de repository.
 
-### Stap 2  Vul je omgevingsbestand in
+### Stap 2 Vul je omgevingsbestand in
 
-Voeg het volgende fragment toe aan je  `environment.yml`
+Het bestand selecteert de nieuwste beschikbare patchversie van Python 3.14 in het Conda- `defaults`
+kanaal. Conda-pakketten kunnen later beschikbaar komen dan een Python.org-release; gebruik optie A
+als je direct de exacte Python 3.14.11-interpreter nodig hebt.
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
  - defaults
- - microsoft
 dependencies:
-- python=<python-version>
-- openai
-- python-dotenv
+- python=3.14
 - pip
-- pip:
-    - azure-ai-ml
-
 ```
 
 ### Stap 3 Maak je Conda-omgeving aan
 
-Voer de onderstaande opdrachten uit op de opdrachtregel/in de terminal
+Voer de onderstaande opdrachten uit in je/terminal
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 Raadpleeg de [handleiding voor Conda-omgevingen](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) als je problemen ondervindt.
 
-## 2  Optie D – Klassieke Jupyter / Jupyter Lab (in je browser)
+## 2. Optie D – Klassieke Jupyter / Jupyter Lab (in je browser)
 
-> **Voor wie is dit?**  
-> Iedereen die de klassieke Jupyter-interface prettig vindt of notebooks zonder VS Code wil uitvoeren.  
+> **Voor wie is dit bedoeld?**  
+> Voor iedereen die de klassieke Jupyter-interface prettig vindt of notebooks zonder VS Code wil uitvoeren.  
 
-### Stap 1  Zorg ervoor dat Jupyter is geïnstalleerd
+### Stap 1 Controleer of Jupyter is geïnstalleerd
 
-Om Jupyter lokaal te starten, open je de terminal/opdrachtregel, navigeer je naar de cursusmap en voer je het volgende uit:
+Om Jupyter lokaal te starten, open je de/opdrachtregelterminal, navigeer je naar de cursusmap en voer je het volgende uit:
 
 ```bash
 jupyter notebook
@@ -135,26 +152,26 @@ of
 jupyterhub
 ```
 
-Hiermee start je een Jupyter-instantie; de URL om deze te openen wordt weergegeven in het opdrachtregelvenster.
+Hiermee wordt een Jupyter-exemplaar gestart en wordt de URL om toegang te krijgen in het opdrachtregelvenster weergegeven.
 
-Zodra je de URL opent, zou je de cursusinhoud moeten zien en naar elk bestand van het type `*.ipynb` moeten kunnen navigeren. Bijvoorbeeld `08-building-search-applications/python/oai-solution.ipynb`.
+Nadat je de URL hebt geopend, zie je het cursusoverzicht en kun je naar elk `*.ipynb` bestand navigeren. Bijvoorbeeld: `08-building-search-applications/python/oai-solution.ipynb`.
 
-## 3. Je API-sleutels toevoegen
+## 3. Voeg je API-sleutels toe
 
-Het is belangrijk om je API-sleutels veilig te houden wanneer je een applicatie bouwt. We raden aan om API-sleutels niet rechtstreeks in je code op te slaan. Als je deze gegevens vastlegt in een openbare repo, kan dat tot beveiligingsproblemen en zelfs ongewenste kosten leiden als kwaadwillenden ze gebruiken.
-Hier volgt een stapsgewijze handleiding voor het maken van een `.env`-bestand voor Python en het toevoegen van je Microsoft Foundry Models-referenties:
+Je API-sleutels veilig bewaren is belangrijk bij het bouwen van elke soort toepassing. We raden aan om API-sleutels niet rechtstreeks in je code op te slaan. Als je deze gegevens aan een openbare repository toevoegt, kan dat beveiligingsproblemen en zelfs ongewenste kosten veroorzaken als kwaadwillenden ze gebruiken.
+Hier volgt een stapsgewijze handleiding voor het maken van een `.env` bestand voor Python en het toevoegen van je Microsoft Foundry Models-referenties:
 
-> **Opmerking:** Deze handleiding gebruikt [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). Voor [les 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) is Python 3.11+ vereist en wordt Microsoft Entra ID-verificatie gebruikt in plaats van model-API-sleutels; volg de installatie-instructies bij die les. Werk je liever volledig offline? Bekijk dan [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Opmerking:** Deze handleiding gebruikt [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [Les 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) gebruikt dezelfde minimale Python-versie en Microsoft Entra ID-verificatie in plaats van model-API-sleutels; volg de installatie-instructies bij die les. Werk je liever volledig offline? Bekijk dan [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **Navigeer naar je projectmap**: Open je terminal of opdrachtprompt en navigeer naar de hoofdmap van je project waar je het bestand `.env` wilt maken.
+1. **Navigeer naar je projectmap**: Open je terminal of opdrachtprompt en navigeer naar de hoofdmap van je project waarin je het `.env` bestand wilt maken.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **Maak het bestand `.env`**: Gebruik je favoriete teksteditor om een nieuw bestand met de naam `.env` te maken. Als je de opdrachtregel gebruikt, kun je `touch` (op Unix-gebaseerde systemen) of `echo` (op Windows) gebruiken:
+2. **Maak het `.env` bestand aan**: Gebruik je favoriete teksteditor om een nieuw bestand met de naam `.env`te maken. Als je de opdrachtregel gebruikt, kun je `touch` (op Unix-systemen) of `echo` (op Windows gebruiken):
 
-   Unix-gebaseerde systemen:
+   Unix-systemen:
 
    ```bash
    touch .env
@@ -166,7 +183,7 @@ Hier volgt een stapsgewijze handleiding voor het maken van een `.env`-bestand vo
    echo . > .env
    ```
 
-3. **Bewerk het bestand `.env`**: Open het bestand `.env` in een teksteditor (bijvoorbeeld VS Code, Notepad++ of een andere editor). Voeg de volgende regels aan het bestand toe en vervang de tijdelijke aanduidingen door het eindpunt en de API-sleutel van je Microsoft Foundry-project:
+3. **Bewerk het `.env` bestand**: Open het `.env` bestand in een teksteditor (bijvoorbeeld VS Code, Notepad++ of een andere editor). Voeg de volgende regels aan het bestand toe en vervang de tijdelijke aanduidingen door het eindpunt en de API-sleutel van je Microsoft Foundry-project:
 
    ```env
    AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
@@ -175,13 +192,13 @@ Hier volgt een stapsgewijze handleiding voor het maken van een `.env`-bestand vo
 
 4. **Sla het bestand op**: Sla de wijzigingen op en sluit de teksteditor.
 
-5. **Installeer `python-dotenv`**: Als je dat nog niet hebt gedaan, moet je het pakket `python-dotenv` installeren om omgevingsvariabelen uit het bestand `.env` in je Python-applicatie te laden. Je kunt het installeren met `pip`:
+5. **Installeren `python-dotenv`**: Als je dit nog niet hebt gedaan, moet je het `python-dotenv` pakket installeren om omgevingsvariabelen uit het `.env` bestand in je Python-toepassing te laden. Je kunt het installeren met `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Laad omgevingsvariabelen in je Python-script**: Gebruik in je Python-script het pakket `python-dotenv` om de omgevingsvariabelen uit het bestand `.env` te laden:
+6. **Omgevingsvariabelen laden in je Python-script**: Gebruik in je Python-script het `python-dotenv` pakket om de omgevingsvariabelen uit het `.env` bestand te laden:
 
    ```python
    from dotenv import load_dotenv
@@ -197,30 +214,30 @@ Hier volgt een stapsgewijze handleiding voor het maken van een `.env`-bestand vo
    print(endpoint)
    ```
 
-Dat is alles! Je hebt nu een bestand `.env` gemaakt, je Microsoft Foundry Models-referenties toegevoegd en deze in je Python-applicatie geladen.
+Dat is alles! Je hebt met succes een `.env` bestand gemaakt, je Microsoft Foundry Models-referenties toegevoegd en ze in je Python-toepassing geladen.
 
-🔐 Leg .env nooit vast—het staat al in .gitignore.
-Volledige instructies voor providers vind je in [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
+🔐 Commit .env nooit; het staat al in .gitignore.
+De volledige instructies voor providers staan in [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
-## 4. Wat nu?
+## 4. Hoe nu verder?
 
 | Ik wil…          | Ga naar…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Begin met les 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Les 1 starten      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
 | Een LLM-provider instellen | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
 | Andere cursisten ontmoeten | [Word lid van onze Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
-## 5. Probleemoplossing
+## 5. Problemen oplossen
 
-| Probleem                                   | Oplossing                                                             |
+| Symptoom                                   | Oplossing                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
 | `python not found`                        | Voeg Python toe aan PATH of open de terminal opnieuw na de installatie            |
 | `pip` kan geen wheels bouwen (Windows)       | `pip install --upgrade pip setuptools wheel` en probeer het opnieuw.        |
-| `ModuleNotFoundError: dotenv`             | Voer `pip install -r requirements.txt` uit (de omgeving is niet geïnstalleerd).   |
-| Docker-build mislukt *Geen ruimte meer*        | Docker Desktop ▸ *Instellingen* ▸ *Resources* → vergroot de schijfruimte. |
-| VS Code blijft vragen om opnieuw te openen         | Mogelijk zijn beide opties actief; kies er één (venv **of** container)|
-| OpenAI 401 / 429-fouten                   | Controleer de waarde van `OPENAI_API_KEY` / verzoeklimieten.             |
-| Fouten bij gebruik van Conda                        | Installeer Microsoft AI-bibliotheken met `conda install -c microsoft azure-ai-ml`|
+| `ModuleNotFoundError: dotenv`             | Voer `pip install -r requirements.txt` (omgeving is niet geïnstalleerd).   |
+| Docker-build mislukt *Onvoldoende schijfruimte*        | Docker Desktop ▸ *Instellingen* ▸ *Resources* → vergroot de schijfruimte. |
+| VS Code blijft vragen om opnieuw te openen         | Mogelijk zijn beide opties actief; kies één optie (venv **of** container)|
+| OpenAI 401-fouten / 429-fouten                   | Controleer de `OPENAI_API_KEY` waarde / aanvraaglimieten.             |
+| Conda kan de gevraagde Python-versie niet vinden    | Controleer welke versies beschikbaar zijn in het geselecteerde kanaal of gebruik optie A voor de Python.org-release. |
 
 ---
 
