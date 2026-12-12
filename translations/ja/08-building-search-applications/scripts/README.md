@@ -1,27 +1,27 @@
 # 文字起こしデータの準備
 
-文字起こしデータ準備スクリプトは、YouTube動画の文字起こしをダウンロードし、OpenAI EmbeddingsとFunctionsを使用したセマンティック検索のサンプルで利用できるように準備します。
+文字起こしデータ準備スクリプトは、YouTube 動画の文字起こしをダウンロードし、OpenAI Embeddings と Functions を使用したセマンティック検索のサンプルで使えるように準備します。
 
-文字起こしデータ準備スクリプトは、Windows 11、macOS Ventura、Ubuntu 22.04の最新リリースでテストされています (およびそれ以降のバージョン).
+文字起こしデータ準備スクリプトは、最新リリースの Windows 11、macOS Ventura、Ubuntu 22.04 (以降でテストされています).
 
-## 必要なAzure OpenAI Serviceリソースを作成する
+## 必要な Azure OpenAI Service リソースを作成する
 
 > [!IMPORTANT]
-> OpenAIとの互換性を確保するため、Azure CLIを最新バージョンに更新することをお勧めします
-> 参照： [ドキュメント](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> OpenAI との互換性を確保するため、Azure CLI を最新バージョンに更新することをお勧めします
+> こちらを参照してください： [ドキュメント](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. リソースグループを作成する
+1. リソース グループを作成する
 
 > [!NOTE]
-> ここでは、East USにある「semantic-video-search」という名前のリソースグループを使用します。
-> リソースグループの名前は変更できますが、リソースの場所を変更する場合は、 
-> 以下の [モデルの利用可能性テーブル](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> この手順では、East US にある「semantic-video-search」という名前のリソース グループを使用します。
+> リソース グループ名は変更できますが、リソースの場所を変更する場合は、 
+> を確認してください [モデルの利用可能状況の表](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Azure OpenAI Serviceリソースを作成します。
+1. Azure OpenAI Service リソースを作成します。
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
@@ -37,9 +37,9 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. 次のモデルをデプロイします：
-   - `text-embedding-3-small` バージョン `1`、次の名前で `text-embedding-3-small`
-   - `gpt-5-mini` という名前で `gpt-5-mini`
+1. 次のモデルをデプロイします。
+   - `text-embedding-3-small` バージョン `1`、名前は `text-embedding-3-small`
+   - `gpt-5-mini` 名前は `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -62,16 +62,16 @@ az cognitiveservices account deployment create \
 
 ## 必要なソフトウェア
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) 以上
+- [Python 3.12 以降](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst)。新しい環境では Python 3.14.11 をお勧めします。
 
 ## 環境変数
 
-YouTube文字起こしデータ準備スクリプトを実行するには、次の環境変数が必要です。
+YouTube 文字起こしデータ準備スクリプトを実行するには、次の環境変数が必要です。
 
-### Windowsの場合
+### Windows の場合
 
-変数は次の `user` 環境変数に追加することをお勧めします。
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` で [USER] > `New`.
+変数を `user` 環境変数に追加することをお勧めします。
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` 用 [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
@@ -81,9 +81,9 @@ AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-### LinuxおよびmacOSの場合
+### Linux および macOS の場合
 
-次のexport文を `~/.bashrc` または `~/.zshrc` ファイルに追加することをお勧めします。
+次の export 文を `~/.bashrc` または `~/.zshrc` ファイルに追加することをお勧めします。
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -93,11 +93,11 @@ export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
 export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## 必要なPythonライブラリをインストールする
+## 必要な Python ライブラリをインストールする
 
-データ準備スクリプトはこのリポジトリに含まれているため、別のサンプルリポジトリをクローンする必要はありません。リポジトリのルートからscriptsフォルダーに移動し、仮想環境を作成します。
+データ準備スクリプトはこのリポジトリに含まれているため、別のサンプル リポジトリをクローンする必要はありません。リポジトリのルートから scripts フォルダーに移動し、仮想環境を作成します。
 
-Windowsの場合：
+Windows の場合：
 
 ```powershell
 cd .\08-building-search-applications\scripts
@@ -106,7 +106,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-macOSおよびLinuxの場合：
+macOS および Linux の場合：
 
 ```bash
 cd 08-building-search-applications/scripts
@@ -115,23 +115,23 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## YouTube文字起こしデータ準備スクリプトを実行する
+## YouTube 文字起こしデータ準備スクリプトを実行する
 
-ご利用のオペレーティングシステムに応じたコマンドを `08-building-search-applications/scripts` フォルダーから実行します。スクリプトはYouTube Data APIとAzure OpenAIを呼び出すため、料金が発生する場合があります。
+お使いのオペレーティング システムに対応するコマンドを `08-building-search-applications/scripts` フォルダーから実行します。スクリプトは YouTube Data API と Azure OpenAI を呼び出すため、料金が発生する場合があります。
 
-### Windowsの場合
+### Windows の場合
 
 ```powershell
 .\prepare_transcripts_ai_show.ps1
 ```
 
-### macOSおよびLinuxの場合
+### macOS および Linux の場合
 
 ```bash
 ./prepare_transcripts_ai_show.sh
 ```
 
-3分間の検索インデックスは次の場所に書き込まれます `transcripts_the_ai_show/output/embedding_index_3m.json`.
+3 分間の検索インデックスは次の場所に書き込まれます `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
