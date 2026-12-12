@@ -89,7 +89,7 @@ Matemaattisesta näkökulmasta kosinilikeisyys mittaa kahden vektorin välistä 
 
 Seuraavaksi opit rakentamaan hakusovelluksen käyttäen upotuksia. Hakusovellus antaa opiskelijoiden hakea videoita kirjoittamalla kysymyksen. Hakusovellus palauttaa listan videoista, jotka ovat kyselyn kannalta relevantteja. Hakusovellus palauttaa myös linkin kohdalle videota, jossa vastaus kysymykseen sijaitsee.
 
-Tämä ratkaisu on rakennettu ja testattu Windows 11:llä, macOS:llä ja Ubuntu 22.04:llä käyttäen Python 3.10 tai uudempaa. Voit ladata Pythonin osoitteesta [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Käytä tässä ratkaisussa Python 3.12:ta tai uudempaa; uuteen ympäristöön suositellaan Python 3.14.11:tä. Noudata [paikallista asennusopasta](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) Windowsissa, macOS:ssä tai Linuxissa ja asenna tämän oppitunnin vaatimukset erilliseen ympäristöön.
 
 ## Tehtävä – hakusovelluksen rakentaminen opiskelijoiden tueksi
 
