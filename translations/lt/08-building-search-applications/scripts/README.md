@@ -1,21 +1,21 @@
 # Transkripcijos duomenų paruošimas
 
-Transkripcijos duomenų paruošimo scenarijai atsisiunčia „YouTube“ vaizdo įrašų transkriptus ir paruošia juos naudoti pavyzdyje „Semantinė paieška naudojant OpenAI įterptinius vektorius ir funkcijas“.
+Transkripcijos duomenų paruošimo scenarijai atsisiunčia „YouTube“ vaizdo įrašų transkriptus ir paruošia juos naudoti pavyzdyje „Semantinė paieška naudojant OpenAI įterpinius ir funkcijas“.
 
 Transkripcijos duomenų paruošimo scenarijai išbandyti su naujausiomis „Windows 11“, „macOS Ventura“ ir „Ubuntu 22.04“ versijomis (ir naujesnėmis).
 
-## Reikiamų „Azure OpenAI Service“ išteklių kūrimas
+## Sukurkite reikiamus „Azure OpenAI Service“ išteklius
 
 > [!IMPORTANT]
-> Kad būtų užtikrintas suderinamumas su „OpenAI“, rekomenduojame atnaujinti „Azure CLI“ į naujausią versiją
+> Rekomenduojame atnaujinti „Azure CLI“ į naujausią versiją, kad ji būtų suderinama su „OpenAI“.
 > Žr. [dokumentaciją](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Sukurkite išteklių grupę
 
 > [!NOTE]
-> Šiose instrukcijose naudojame išteklių grupę „semantic-video-search“, esančią „East US“ regione.
-> Galite pakeisti išteklių grupės pavadinimą, tačiau keisdami išteklių vietą, 
-> patikrinkite [modelių prieinamumo lentelę](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> Šiose instrukcijose naudojame išteklių grupę „semantic-video-search“, esančią JAV rytų regione.
+> Galite pakeisti išteklių grupės pavadinimą, tačiau jei keičiate išteklių vietą, 
+> patikrinkite [modelių pasiekiamumo lentelę](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Gaukite šioms programoms naudoti skirtą galinį punktą ir raktus
+1. Gaukite šiai programai reikalingą galinį punktą ir raktus
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Įdiekite šiuos modelius:
-   - `text-embedding-3-small` versija `1`, pavadinimu `text-embedding-3-small`
-   - `gpt-5-mini` pavadinimu `gpt-5-mini`
+   - `text-embedding-3-small` versija `1`, pavadintas `text-embedding-3-small`
+   - `gpt-5-mini` pavadintas `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -62,15 +62,15 @@ az cognitiveservices account deployment create \
 
 ## Reikalinga programinė įranga
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) arba naujesnė
+- [Python 3.12 arba naujesnė versija](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); naujai aplinkai rekomenduojama „Python 3.14.11“.
 
 ## Aplinkos kintamieji
 
-Norint vykdyti „YouTube“ transkripcijos duomenų paruošimo scenarijus, būtini šie aplinkos kintamieji.
+Norint paleisti „YouTube“ transkripcijos duomenų paruošimo scenarijus, reikalingi šie aplinkos kintamieji.
 
 ### „Windows“ sistemoje
 
-Rekomenduojame įtraukti kintamuosius į savo `user` aplinkos kintamuosius.
+Rekomenduojame kintamuosius įtraukti į savo `user` aplinkos kintamuosius.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` skirta [USER] > `New`.
 
 ```text
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### „Linux“ ir „macOS“ sistemose
 
-Rekomenduojame įtraukti šias eksportavimo komandas į savo `~/.bashrc` arba `~/.zshrc` failą.
+Rekomenduojame įtraukti šias eksporto komandas į savo `~/.bashrc` arba `~/.zshrc` failą.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Įdiekite reikiamas „Python“ bibliotekas
 
-Duomenų paruošimo scenarijai yra šiame saugyklos kataloge; nereikia klonuoti atskiros pavyzdinės saugyklos. Būdami saugyklos šakniniame kataloge, atidarykite scenarijų aplanką ir sukurkite virtualiąją aplinką.
+Duomenų paruošimo scenarijai yra įtraukti į šią saugyklą, todėl nereikia klonuoti atskiros pavyzdinės saugyklos. Iš saugyklos šakninio katalogo pereikite į scenarijų aplanką ir sukurkite virtualiąją aplinką.
 
 „Windows“ sistemoje:
 
@@ -117,7 +117,7 @@ python -m pip install -r requirements.txt
 
 ## Paleiskite „YouTube“ transkripcijos duomenų paruošimo scenarijus
 
-Aplanke paleiskite savo operacinei sistemai skirtą komandą `08-building-search-applications/scripts` . Scenarijai naudoja „YouTube Data API“ ir „Azure OpenAI“, už kuriuos gali būti taikomi mokesčiai.
+Aplanke paleiskite savo operacinei sistemai skirtą komandą `08-building-search-applications/scripts` . Scenarijai naudoja „YouTube Data API“ ir „Azure OpenAI“, todėl gali būti taikomi mokesčiai.
 
 ### „Windows“ sistemoje
 
