@@ -89,7 +89,7 @@ Da un punto di vista matematico, la similarità coseno misura il coseno dell'ang
 
 Ora impareremo a creare un'applicazione di ricerca usando gli embedding. L'applicazione consentirà agli studenti di cercare un video digitando una domanda. Restituirà un elenco di video pertinenti alla domanda e un link al punto del video in cui si trova la risposta.
 
-Questa soluzione è stata creata e testata su Windows 11, macOS e Ubuntu 22.04 usando Python 3.10 o versioni successive. Puoi scaricare Python da [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Per questa soluzione, usa Python 3.12 o versioni successive; per un nuovo ambiente è consigliato Python 3.14.11. Segui la [guida alla configurazione locale](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) su Windows, macOS o Linux e installa i requisiti di questa lezione in un ambiente separato.
 
 ## Esercizio: creare un'applicazione di ricerca per consentire agli studenti
 

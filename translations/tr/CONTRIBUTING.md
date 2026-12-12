@@ -1,59 +1,59 @@
 # Katkıda Bulunma
 
-Bu proje katkıları ve önerileri memnuniyetle karşılar. Çoğu katkı, katkınızın kullanım haklarına sahip olduğunuzu ve
-bu hakları bize vermeyi kabul ettiğinizi belirten bir Katkıda Bulunan Lisans Sözleşmesini (CLA) imzalamanızı gerektirir.
-Ayrıntılar için şu adresi ziyaret edin:
+Bu proje katkıları ve önerileri memnuniyetle karşılar. Katkıların çoğu,
+Katkıda Bulunan Lisans Sözleşmesi'ni kabul etmenizi (CLA) katkınızı kullanma hakkına sahip olduğunuzu beyan etmenizi
+ve gerçekten de katkınızı kullanma haklarını bize vermenizi gerektirir. Ayrıntılar için şu adresi ziyaret edin
 <https://cla.microsoft.com>.
 
-> Önemli: Bu depodaki metinleri çevirirken lütfen makine çevirisi kullanmadığınızdan emin olun. Çevirileri topluluk aracılığıyla doğrulayacağız; bu nedenle lütfen yalnızca yetkin olduğunuz dillerdeki çeviriler için gönüllü olun.
+> Önemli: Bu depodaki metinleri çevirirken lütfen makine çevirisi kullanmayın. Çevirileri topluluk aracılığıyla doğrulayacağız; bu nedenle lütfen yalnızca yeterli düzeyde bildiğiniz dillere çeviri yapmak için gönüllü olun.
 
-Bir pull request gönderdiğinizde, bir CLA-bot otomatik olarak CLA sağlamanız gerekip gerekmediğini belirler
-ve PR'ı uygun şekilde (ör. etiket, yorum) düzenler. Bot tarafından sağlanan
-talimatları uygulamanız yeterlidir. CLA'mızı kullanan tüm depolarda bunu yalnızca bir kez yapmanız gerekir.
+Bir pull request gönderdiğinizde, CLA botu otomatik olarak
+CLA sağlamanız gerekip gerekmediğini belirler ve PR'ı uygun şekilde işaretler (ör. etiket, yorum). Yalnızca
+botun verdiği talimatları uygulayın. CLA kullanan tüm depolarda bunu yalnızca bir kez yapmanız yeterlidir.
 
 ## Davranış Kuralları
 
-Bu proje [Microsoft Açık Kaynak Davranış Kuralları](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst)'nı benimsemiştir.
-Daha fazla bilgi için [Davranış Kuralları SSS'sini](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) okuyun veya ek sorularınız ya da yorumlarınız için [opencode@microsoft.com](mailto:opencode@microsoft.com) adresiyle iletişime geçin.
+Bu proje, [Microsoft Açık Kaynak Davranış Kuralları'nı](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
+benimsemiştir. Daha fazla bilgi için [Davranış Kuralları SSS'sini](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) okuyun veya [opencode@microsoft.com](mailto:opencode@microsoft.com) adresinden ek soru ya da yorumlarınızı iletin.
 
 ## Sorunuz veya Sorununuz mu Var?
 
-Genel destek soruları için lütfen GitHub sorunları açmayın; GitHub listesi özellik istekleri ve hata raporları için kullanılmalıdır. Böylece koddaki gerçek sorunları veya hataları daha kolay takip edebilir ve genel tartışmayı kodun kendisiyle ilgili tartışmalardan ayrı tutabiliriz.
+Genel destek soruları için lütfen GitHub sorunları açmayın; GitHub listesi özellik istekleri ve hata raporları için kullanılmalıdır. Böylece koddaki gerçek sorunları veya hataları daha kolay izleyebilir ve genel tartışmaları kodla ilgili tartışmalardan ayrı tutabiliriz.
 
 ## Yazım Hataları, Sorunlar, Hatalar ve Katkılar
 
-Generative AI for Beginners deposunda herhangi bir değişiklik gönderirken lütfen bu önerilere uyun.
+Generative AI for Beginners deposunda herhangi bir değişiklik gönderirken lütfen şu önerileri izleyin.
 
-* Değişikliklerinizi yapmadan önce depoyu her zaman kendi hesabınıza fork edin
-* Birden fazla değişikliği tek bir pull request'te birleştirmeyin. Örneğin, hata düzeltmelerini ve belgelere yönelik güncellemeleri ayrı PR'lar kullanarak gönderin
-* Pull request'inizde birleştirme çakışmaları varsa, değişikliklerinizi yapmadan önce yerel main dalınızı ana depodakiyle eşleşecek şekilde güncellediğinizden emin olun
-* Çeviri gönderiyorsanız, içerik için kısmi çevirileri kabul etmediğimizden çevrilen tüm dosyalar için tek bir PR oluşturun
-* Yazım hatası veya belge düzeltmesi gönderiyorsanız, uygun durumlarda değişiklikleri tek bir PR'da birleştirebilirsiniz
+* Değişiklik yapmadan önce depoyu her zaman kendi hesabınıza forklayın
+* Birden fazla değişikliği tek bir pull request'te birleştirmeyin. Örneğin, hata düzeltmelerini ve belge güncellemelerini ayrı PR'lar olarak gönderin
+* Pull request'inizde birleştirme çakışmaları görünüyorsa, değişiklik yapmadan önce yerel main dalınızı ana depodaki main dalıyla eşleşecek şekilde güncellediğinizden emin olun
+* Çeviri gönderiyorsanız, içerik için kısmi çevirileri kabul etmediğimizden çevrilen tüm dosyaları tek bir PR'da gönderin
+* Yazım hatası veya belge düzeltmesi gönderiyorsanız, uygun olduğunda değişiklikleri tek bir PR'da birleştirebilirsiniz
 
-## Editoryal kapsam ve üçüncü taraf ürünleri
+## Editoryal Kapsam ve Üçüncü Taraf Ürünler
 
-Bu müfredat, Microsoft teknolojilerine ve satıcıdan bağımsız açık standartlara odaklanır. Katkılar açık bir eğitim amacına hizmet etmeli ve öncelikli olarak üçüncü taraf ticari bir ürünü, barındırılan hizmeti, model yönlendiricisini, SDK'yı, MCP sunucusunu veya satıcıya özgü başka bir teklifi tanıtmayı ya da öne çıkarmayı amaçlamamalıdır.
+Bu müfredat, Microsoft teknolojilerine ve satıcıdan bağımsız açık standartlara odaklanır. Katkılar açık bir eğitim amacına hizmet etmeli ve öncelikli olarak üçüncü taraf ticari bir ürünü, barındırılan hizmeti, model yönlendiricisini, SDK'yı, MCP sunucusunu veya satıcıya özgü başka bir ürünü tanıtmayı ya da desteklemeyi amaçlamamalıdır.
 
-Açık kaynaklı yazılımlara ve üçüncü taraf bağımlılıklarına; açık bir standardı veya birlikte çalışabilirlik senaryosunu açıklamak için gerekli olduklarında, tarafsız biçimde sunulduklarında ve bir satıcının ürünü ya da barındırılan uç noktası merkez alınmadığında atıfta bulunulabilir. Önerdiğiniz katkı satıcıya özgü bir ürün veya hizmet içeriyorsa, pull request göndermeden önce bir sorun kaydı açın ve bakım sorumlusundan onay alın.
+Açık kaynaklı yazılımlardan ve üçüncü taraf bağımlılıklardan, açık bir standardı veya birlikte çalışabilirlik senaryosunu açıklamak için gerekli olduklarında, tarafsız biçimde sunulduklarında ve bir satıcının ürününe ya da barındırılan uç noktasına odaklanmadıklarında söz edilebilir. Önerdiğiniz katkı satıcıya özgü bir ürün veya hizmet içeriyorsa pull request göndermeden önce bir sorun açın ve bakım sorumlusunun onayını alın.
 
-Katkıda bulunanlar, katkılarında atıfta bulunulan bir ürün veya hizmetle ilgili istihdam, sahiplik, sponsorluk veya diğer bağlantılarını açıklamalıdır. Desteklenmeyen fiyatlandırma, performans, güvenlik, gizlilik veya karşılaştırma iddialarına yer vermeyin. Çalıştırılabilir örnekler varsayılan olarak öğrenci verilerini iletmemeli veya harici bir üçüncü taraf hizmeti üzerinden herkese açık eylemler gerçekleştirmemelidir.
+Katkıda bulunanlar, katkılarında adı geçen bir ürün veya hizmetle ilgili istihdam, mülkiyet, sponsorluk veya diğer bağlantılarını açıklamalıdır. Dayanağı olmayan fiyatlandırma, performans, güvenlik, gizlilik veya karşılaştırma iddialarına yer vermeyin. Çalıştırılabilir örnekler, varsayılan olarak öğrenci verilerini harici bir üçüncü taraf hizmetine göndermemeli veya bu hizmet üzerinden herkese açık işlemler gerçekleştirmemelidir.
 
-## Yazım İçin Genel Rehber
+## Yazım İçin Genel İlkeler
 
-- Tüm URL'lerin fazladan boşluk olmadan köşeli parantez ve ardından parantez içine alındığından emin olun `[]()`.
-- Tüm göreli bağlantıların (yani depodaki diğer dosya ve klasörlere giden bağlantıların) geçerli çalışma dizininde bulunan bir dosya veya klasörü belirten bir `./` ya da üst çalışma dizininde bulunan bir dosya veya klasörü belirten bir `../` ile başladığından emin olun.
-- Tüm göreli bağlantıların (yani depodaki diğer dosya ve klasörlere giden bağlantıların) sonunda bir izleme kimliği (yani `?` veya `&` ardından `wt.mc_id=` veya `WT.mc_id=`) bulunduğundan emin olun.
-- Aşağıdaki etki alanlarından _github.com, microsoft.com, visualstudio.com, aka.ms ve azure.com_ herhangi birine ait tüm URL'lerin sonunda bir izleme kimliği (yani `?` veya `&` ardından `wt.mc_id=` veya `WT.mc_id=`) bulunduğundan emin olun.
-- Bağlantılarınızda ülkeye özgü yerel ayarların bulunmadığından emin olun (yani `/en-us/` veya `/en/`).
-- Tüm görsellerin `./images` klasöründe saklandığından emin olun.
-- Görsellerinize İngilizce karakterler, sayılar ve kısa çizgiler kullanarak açıklayıcı adlar verdiğinizden emin olun.
+- Tüm URL'lerin köşeli parantez içine alındığından ve ardından, çevresinde ya da içinde fazladan boşluk olmadan parantez geldiğinden emin olun `[]()`.
+- Her göreli bağlantının (yani depodaki diğer dosya ve klasörlere verilen bağlantıların) şununla başladığından emin olun: `./` geçerli çalışma dizininde bulunan bir dosyaya veya klasöre başvuran ya da `../` üst çalışma dizininde bulunan bir dosyaya veya klasöre başvuran.
+- Her göreli bağlantının (yani depodaki diğer dosya ve klasörlere verilen bağlantıların) bir izleme kimliği içerdiğinden emin olun (yani `?` veya `&` ardından `wt.mc_id=` ya da `WT.mc_id=`) oluşturulan dizine giden bağlantılar izleme kimliği gerektirmez, ancak yine de mevcut dosyalara yönelmelidir. `translations/` dizini izleme kimliği gerektirmez, ancak yine de mevcut dosyalara yönelmelidir.
+- Aşağıdaki etki alanlarından herhangi birine ait her URL'nin _github.com, microsoft.com, visualstudio.com, aka.ms ve azure.com_ bir izleme kimliği içerdiğinden emin olun (yani `?` veya `&` ardından `wt.mc_id=` ya da `WT.mc_id=`) sonunda bulunmalıdır.
+- Bağlantılarınızda ülkeye özgü yerel ayar bulunmadığından emin olun (yani `/en-us/` veya `/en/`).
+- Tüm görsellerin şu klasörde depolandığından emin olun: `./images` klasör.
+- Görsellerin açıklayıcı adlar taşıdığından ve görsel adlarında İngilizce karakterler, rakamlar ve tireler kullandığından emin olun.
 
 ## GitHub İş Akışları
 
-PDF dışa aktarma kurulumu ve TypeScript bağımlılıklarının bakımı için bkz.
+PDF dışa aktarma kurulumu ve TypeScript bağımlılıklarının bakımı için şu kaynağa bakın:
 [Depo araçları](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-Bir pull request gönderdiğinizde, önceki kuralları doğrulamak için dört farklı iş akışı tetiklenir.
+Bir pull request gönderdiğinizde, önceki kurallara uygunluğu doğrulamak için dört farklı iş akışı tetiklenir.
 İş akışı denetimlerini geçmek için burada listelenen talimatları uygulamanız yeterlidir.
 
 - [Bozuk Göreli Yolları Denetle](#check-broken-relative-paths)
@@ -63,80 +63,80 @@ Bir pull request gönderdiğinizde, önceki kuralları doğrulamak için dört f
 
 ### Bozuk Göreli Yolları Denetle
 
-Bu iş akışı, dosyalarınızdaki tüm göreli yolların çalıştığından emin olur.
-Bu depo GitHub Pages'te yayımlandığından, her şeyi birbirine bağlayan bağlantıları yazarken kimseyi yanlış yere yönlendirmemeye çok dikkat etmeniz gerekir.
+Bu iş akışı, dosyalarınızdaki tüm göreli yolların çalıştığını doğrular.
+Bu depo GitHub Pages'te yayımlanıyor; bu nedenle her şeyi birbirine bağlayan bağlantıları yazarken kimseyi yanlış yere yönlendirmemeye çok dikkat etmelisiniz.
 
-Bağlantılarınızın düzgün çalıştığından emin olmak için VS Code'u kullanarak kontrol etmeniz yeterlidir.
+Bağlantılarınızın düzgün çalıştığından emin olmak için bunu VS Code kullanarak kolayca denetleyebilirsiniz.
 
-Örneğin, dosyalarınızdaki herhangi bir bağlantının üzerine geldiğinizde **ctrl + tıklama** tuşlarına basarak bağlantıyı izleyebileceğiniz belirtilir.
+Örneğin, dosyalarınızdaki herhangi bir bağlantının üzerine geldiğinizde, şu tuşlara basarak bağlantıyı açmanız istenir: **ctrl + tıklama**
 
-![VS Code bağlantıları izleme ekran görüntüsü](../../translated_images/tr/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Bir bağlantının üzerine gelindiğinde bağlantıyı izleme seçeneğini gösteren VS Code isteminin ekran görüntüsü.")
+![Bağlantıları izleme VS Code ekran görüntüsü](../../translated_images/tr/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to follow a link when you hover over a link.")
 
-Bir bağlantıya tıklarsanız ve yerel ortamda çalışmıyorsa, iş akışı kesinlikle tetiklenir ve GitHub'da da çalışmaz.
+Bir bağlantıya tıklayıp bağlantı yerel ortamda çalışmıyorsa, iş akışının da başarısız olacağı ve bağlantının GitHub'da çalışmayacağı kesindir.
 
 Bu sorunu düzeltmek için bağlantıyı VS Code'un yardımıyla yazmayı deneyin.
 
-`./` veya `../` yazdığınızda, VS Code yazdıklarınıza göre kullanılabilir seçenekler arasından seçim yapmanızı ister.
+Yazarken `./` veya `../` VS Code, yazdıklarınıza göre mevcut seçenekler arasından seçim yapmanızı ister.
 
-![VS Code göreli yol seçme ekran görüntüsü](../../translated_images/tr/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Açılır listeden göreli bir yol seçmek için gösterilen VS Code isteminin ekran görüntüsü.")
+![Göreli yolu seçme VS Code ekran görüntüsü](../../translated_images/tr/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to select relative path from a pop up list.")
 
-İstediğiniz dosya veya klasöre tıklayarak yolu izleyin; böylece yolunuzun bozuk olmadığından emin olabilirsiniz.
+İstenen dosya veya klasöre tıklayarak yolu izleyin; böylece yolunuzun bozuk olmadığından emin olabilirsiniz.
 
-Doğru göreli yolu ekleyip değişikliklerinizi kaydedip gönderdikten sonra, değişikliklerinizi doğrulamak için iş akışı yeniden tetiklenir.
-Denetimi geçerseniz işleminiz tamamdır.
+Doğru göreli yolu ekleyip değişikliklerinizi kaydedip gönderdiğinizde, değişikliklerinizi doğrulamak için iş akışı yeniden tetiklenir.
+Denetimi geçerseniz tamamdır.
 
 ### Yollarda İzleme Bilgisi Bulunduğunu Denetle
 
-Bu iş akışı, tüm göreli yollarda izleme bilgisi bulunduğundan emin olur.
-Bu depo GitHub Pages'te yayımlandığından, farklı dosya ve klasörler arasındaki hareketi izlememiz gerekir.
+Bu iş akışı, oluşturulan dizine giden bağlantılar dışında, göreli yolların izleme kimlikleri içerdiğini doğrular `translations/` dizin. Bozuk yol denetimi bu çeviri hedeflerini yine de doğrular.
+Bu depo GitHub Pages'te yayımlanıyor; bu nedenle farklı dosya ve klasörler arasındaki hareketi izlememiz gerekiyor.
 
-Göreli yollarınızda izleme bilgisi bulunduğundan emin olmak için yolun sonunda şu metnin olup olmadığını kontrol etmeniz yeterlidir: `?wt.mc_id=`.
-Göreli yollarınızın sonuna eklenmişse bu denetimi geçersiniz.
+Göreli yollarınızda izleme bilgisi bulunduğundan emin olmak için şu metnin `?wt.mc_id=` yolun sonunda bulunduğunu denetleyin.
+Göreli yollarınıza eklenmişse bu denetimi geçersiniz.
 
-Aksi takdirde aşağıdaki hatayı alabilirsiniz.
+Eklenmemişse aşağıdaki hatayla karşılaşabilirsiniz.
 
-![GitHub yol izleme bilgisi eksik denetimi yorumunun ekran görüntüsü](../../translated_images/tr/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Göreli yollarda izleme bilgisinin eksik olduğunu gösteren GitHub yorumunun ekran görüntüsü")
+![GitHub'da yollarda eksik izleme bilgisi uyarısı yorumunun ekran görüntüsü](../../translated_images/tr/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from relative paths")
 
-Bu sorunu düzeltmek için iş akışının vurguladığı dosya yolunu açıp göreli yolların sonuna izleme kimliğini eklemeyi deneyin.
+Bu sorunu düzeltmek için iş akışının işaretlediği dosya yolunu açıp göreli yolların sonuna izleme kimliğini eklemeyi deneyin.
 
-İzleme kimliğini ekleyip değişikliklerinizi kaydedip gönderdikten sonra, değişikliklerinizi doğrulamak için iş akışı yeniden tetiklenir.
-Denetimi geçerseniz işleminiz tamamdır.
+İzleme kimliğini ekleyip değişikliklerinizi kaydedip gönderdiğinizde, değişikliklerinizi doğrulamak için iş akışı yeniden tetiklenir.
+Denetimi geçerseniz tamamdır.
 
 ### URL'lerde İzleme Bilgisi Bulunduğunu Denetle
 
-Bu iş akışı, tüm web URL'lerinde izleme bilgisi bulunduğundan emin olur.
-Bu depo herkesin erişimine açık olduğundan, trafiğin nereden geldiğini bilmek için erişimi izlediğinizden emin olmanız gerekir.
+Bu iş akışı, tüm web URL'lerinde izleme bilgisi bulunduğunu doğrular.
+Bu depo herkese açıktır; bu nedenle trafiğin nereden geldiğini öğrenmek için erişimi izlediğinizden emin olmanız gerekir.
 
-URL'lerinizde izleme bilgisi bulunduğundan emin olmak için URL'nin sonunda şu metnin olup olmadığını kontrol etmeniz yeterlidir: `?wt.mc_id=`.
-URL'lerinizin sonuna eklenmişse bu denetimi geçersiniz.
+URL'lerinizde izleme bilgisi bulunduğundan emin olmak için şu metnin `?wt.mc_id=` URL'nin sonunda bulunduğunu denetleyin.
+URL'lerinize eklenmişse bu denetimi geçersiniz.
 
-Aksi takdirde aşağıdaki hatayı alabilirsiniz.
+Eklenmemişse aşağıdaki hatayla karşılaşabilirsiniz.
 
-![GitHub URL izleme bilgisi eksik denetimi yorumunun ekran görüntüsü](../../translated_images/tr/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "URL'lerde izleme bilgisinin eksik olduğunu gösteren GitHub yorumunun ekran görüntüsü")
+![GitHub'da URL'lerde eksik izleme bilgisi uyarısı yorumunun ekran görüntüsü](../../translated_images/tr/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from urls")
 
-Bu sorunu düzeltmek için iş akışının vurguladığı dosya yolunu açıp URL'lerin sonuna izleme kimliğini eklemeyi deneyin.
+Bu sorunu düzeltmek için iş akışının işaretlediği dosya yolunu açıp URL'lerin sonuna izleme kimliğini eklemeyi deneyin.
 
-İzleme kimliğini ekleyip değişikliklerinizi kaydedip gönderdikten sonra, değişikliklerinizi doğrulamak için iş akışı yeniden tetiklenir.
-Denetimi geçerseniz işleminiz tamamdır.
+İzleme kimliğini ekleyip değişikliklerinizi kaydedip gönderdiğinizde, değişikliklerinizi doğrulamak için iş akışı yeniden tetiklenir.
+Denetimi geçerseniz tamamdır.
 
 ### URL'lerde Yerel Ayar Bulunmadığını Denetle
 
-Bu iş akışı, web URL'lerinde ülkeye özgü yerel ayarlar bulunmadığından emin olur.
-Bu depo dünyanın her yerindeki herkesin erişimine açık olduğundan, URL'lere ülkenizin yerel ayarını eklemediğinizden emin olmanız gerekir.
+Bu iş akışı, hiçbir web URL'sinde ülkeye özgü yerel ayar bulunmadığını doğrular.
+Bu depo dünyanın her yerinden erişilebilir; bu nedenle URL'lere ülkenizin yerel ayarını eklemediğinizden emin olmanız gerekir.
 
-URL'lerinizde ülke yerel ayarı bulunmadığından emin olmak için URL'nin herhangi bir yerinde şu metinlerin olup olmadığını kontrol etmeniz yeterlidir: `/en-us/` veya `/en/` ya da başka bir dil yerel ayarı.
-URL'lerinizde bulunmuyorsa bu denetimi geçersiniz.
+URL'lerinizde ülke yerel ayarı bulunmadığından emin olmak için şu metinlerin `/en-us/` veya `/en/` ya da URL'nin herhangi bir yerinde başka bir dil yerel ayarının bulunup bulunmadığını denetleyin.
+URL'lerinizde yoksa bu denetimi geçersiniz.
 
-Aksi takdirde aşağıdaki hatayı alabilirsiniz.
+Varsa aşağıdaki hatayla karşılaşabilirsiniz.
 
-![GitHub ülke yerel ayarı denetimi yorumunun ekran görüntüsü](../../translated_images/tr/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "URL'lere ülke yerel ayarının eklendiğini gösteren GitHub yorumunun ekran görüntüsü")
+![GitHub'da URL'lere ülke yerel ayarı eklendiğini gösteren yorumun ekran görüntüsü](../../translated_images/tr/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows added country locale to urls")
 
-Bu sorunu düzeltmek için iş akışının vurguladığı dosya yolunu açıp URL'lerden ülke yerel ayarını kaldırmayı deneyin.
+Bu sorunu düzeltmek için iş akışının işaretlediği dosya yolunu açıp URL'lerden ülke yerel ayarını kaldırmayı deneyin.
 
-Ülke yerel ayarını kaldırıp değişikliklerinizi kaydedip gönderdikten sonra, değişikliklerinizi doğrulamak için iş akışı yeniden tetiklenir.
-Denetimi geçerseniz işleminiz tamamdır.
+Ülke yerel ayarını kaldırıp değişikliklerinizi kaydedip gönderdiğinizde, değişikliklerinizi doğrulamak için iş akışı yeniden tetiklenir.
+Denetimi geçerseniz tamamdır.
 
-Tebrikler! Katkınızla ilgili geri bildirimimizi mümkün olan en kısa sürede size ileteceğiz.
+Tebrikler! Katkınızla ilgili geri bildirimimizi en kısa sürede size ileteceğiz.
 
 ---
 
