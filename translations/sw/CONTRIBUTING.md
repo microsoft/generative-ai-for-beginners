@@ -1,142 +1,142 @@
 # Kuchangia
 
-Mradi huu unakaribisha michango na mapendekezo. Michango mingi inahitaji ukubali
-Mkataba wa Leseni ya Mchangiaji (CLA) unaotangaza kwamba una haki ya,
-na kwa kweli unatutolea, haki za kutumia mchango wako. Kwa maelezo, tembelea
+Mradi huu unakaribisha michango na mapendekezo. Michango mingi inakuhitaji
+ukubali Mkataba wa Leseni ya Wachangiaji (CLA) ukitangaza kwamba una haki ya
+na kwa kweli unatupatia haki za kutumia mchango wako. Kwa maelezo zaidi, tembelea
 <https://cla.microsoft.com>.
 
-> Muhimu: unapotafsiri maandishi katika repo hii, hakikisha hutumii tafsiri ya mashine. Tutathibitisha tafsiri kupitia jumuiya, kwa hivyo jitolee kutafsiri katika lugha ambazo una uelewa wa kutosha tu.
+> Muhimu: unapotafsiri maandishi katika hazina hii, tafadhali hakikisha hutumii tafsiri ya mashine. Tutathibitisha tafsiri kupitia jumuiya, kwa hivyo jitolee tu kutafsiri lugha unazozimudu vizuri.
 
-Unapowasilisha ombi la kuvuta (pull request), roboti ya CLA itabaini kiotomatiki ikiwa unahitaji
-kutoa CLA na itaweka alama ipasavyo kwenye PR (k.m., lebo, maoni). Fuata tu
-maagizo yaliyotolewa na roboti. Utahitaji kufanya hivi mara moja tu katika hazina zote zinazotumia CLA yetu.
+Unapowasilisha ombi la mabadiliko (pull request), roboti ya CLA itabaini kiotomatiki ikiwa unahitaji
+kuwasilisha CLA na itaweka maelezo yanayofaa kwenye ombi hilo (kwa mfano, lebo au maoni). Fuata tu
+maelekezo yaliyotolewa na roboti. Utahitaji kufanya hivi mara moja tu katika hazina zote zinazotumia CLA yetu.
 
 ## Kanuni za Maadili
 
 Mradi huu umepitisha [Kanuni za Maadili za Microsoft Open Source](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
-Kwa maelezo zaidi soma [Maswali Yanayoulizwa Mara kwa Mara kuhusu Kanuni za Maadili](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) au wasiliana na [opencode@microsoft.com](mailto:opencode@microsoft.com) ukiwa na maswali au maoni mengine.
+Kwa maelezo zaidi, soma [Maswali Yanayoulizwa Mara kwa Mara kuhusu Kanuni za Maadili](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) au wasiliana na [opencode@microsoft.com](mailto:opencode@microsoft.com) ikiwa una maswali au maoni zaidi.
 
 ## Swali au Tatizo?
 
-Tafadhali usifungue masuala ya GitHub kwa maswali ya jumla ya usaidizi, kwani orodha ya GitHub inapaswa kutumiwa kwa maombi ya vipengele na ripoti za hitilafu. Hii itaturahisishia kufuatilia masuala au hitilafu halisi katika msimbo na kutenganisha majadiliano ya jumla na msimbo wenyewe.
+Tafadhali usifungue masuala ya GitHub kwa maswali ya jumla ya usaidizi, kwa kuwa orodha ya GitHub inapaswa kutumiwa kwa maombi ya vipengele na ripoti za hitilafu. Hii itatusaidia kufuatilia kwa urahisi zaidi masuala au hitilafu halisi katika msimbo na kutenganisha majadiliano ya jumla na msimbo wenyewe.
 
-## Makosa ya tahajia, Masuala, Hitilafu na michango
+## Makosa ya kuandika, Masuala, Hitilafu na Michango
 
 Unapowasilisha mabadiliko yoyote kwenye hazina ya Generative AI for Beginners, tafadhali fuata mapendekezo haya.
 
-* Daima nakili hazina kwenye akaunti yako kabla ya kufanya marekebisho yako
-* Usijumuishe mabadiliko mengi katika ombi moja la kuvuta. Kwa mfano, wasilisha marekebisho ya hitilafu na masasisho ya nyaraka katika PR tofauti
-* Ikiwa ombi lako la kuvuta lina migogoro ya kuunganisha, hakikisha unasasisha main yako ya ndani ili iakisi kilichopo katika hazina kuu kabla ya kufanya marekebisho yako
-* Ikiwa unawasilisha tafsiri, tafadhali unda PR moja ya faili zote zilizotafsiriwa kwa kuwa hatukubali tafsiri zisizokamilika za maudhui
-* Ikiwa unawasilisha marekebisho ya kosa la tahajia au nyaraka, unaweza kuunganisha marekebisho katika PR moja inapofaa
+* Daima tengeneza nakala ya hazina kwenye akaunti yako kabla ya kufanya marekebisho yako
+* Usiunganishe mabadiliko mengi katika ombi moja la mabadiliko. Kwa mfano, wasilisha marekebisho ya hitilafu na masasisho ya nyaraka katika PR tofauti
+* Ikiwa ombi lako la mabadiliko lina migogoro ya kuunganisha, hakikisha unasasisha main yako ya ndani ili ilingane na main katika hazina kuu kabla ya kufanya marekebisho yako
+* Ikiwa unawasilisha tafsiri, tafadhali unda PR moja yenye faili zote zilizotafsiriwa, kwa kuwa hatukubali tafsiri za sehemu za maudhui
+* Ikiwa unawasilisha marekebisho ya kosa la kuandika au nyaraka, unaweza kuunganisha mabadiliko katika PR moja inapofaa
 
 ## Wigo wa uhariri na bidhaa za wahusika wengine
 
-Mtaala huu unazingatia teknolojia za Microsoft na viwango huria visivyofungamana na muuzaji. Michango inapaswa kuwa na lengo dhahiri la kielimu na isilenge hasa kuanzisha au kutangaza bidhaa ya kibiashara ya mhusika mwingine, huduma inayopangishwa, kipanga njia cha modeli, SDK, seva ya MCP, au bidhaa nyingine maalum ya muuzaji.
+Mtaala huu unazingatia teknolojia za Microsoft na viwango wazi visivyofungamana na mchuuzi. Michango inapaswa kuwa na lengo dhahiri la kielimu na isiwe na lengo kuu la kuanzisha au kutangaza bidhaa ya kibiashara ya mhusika mwingine, huduma inayopangishwa, kipanga njia cha modeli, SDK, seva ya MCP au huduma nyingine mahususi ya mchuuzi.
 
-Programu huria na vitegemezi vya wahusika wengine vinaweza kutajwa pale vinapohitajika kueleza kiwango huria au hali ya utangamano, vinapowasilishwa bila upendeleo, na bila kuangazia bidhaa au sehemu ya mwisho inayopangishwa ya muuzaji. Ikiwa mchango unaopendekeza unajumuisha bidhaa au huduma maalum ya muuzaji, fungua suala na upate idhini ya wasimamizi kabla ya kuwasilisha ombi la kuvuta.
+Programu huria na vitegemezi vya wahusika wengine vinaweza kutajwa ikiwa vinahitajika kueleza kiwango wazi au hali ya ushirikiano, vimewasilishwa bila upendeleo, na havilengi bidhaa au sehemu ya mwisho inayopangishwa na mchuuzi. Ikiwa mchango unaopendekeza unajumuisha bidhaa au huduma mahususi ya mchuuzi, fungua suala na upate idhini ya wasimamizi kabla ya kuwasilisha ombi la mabadiliko.
 
-Wachangiaji lazima wafichue ajira, umiliki, udhamini, au uhusiano mwingine wowote husika na bidhaa au huduma iliyotajwa katika mchango wao. Usijumuishe madai kuhusu bei, utendaji, usalama, faragha, au ulinganisho yasiyoungwa mkono. Mifano inayoweza kuendeshwa haipaswi kusambaza data za wanafunzi au kutekeleza vitendo vinavyoonekana hadharani kupitia huduma ya nje ya mhusika mwingine kwa chaguomsingi.
+Wachangiaji lazima wafichue ajira, umiliki, ufadhili au uhusiano mwingine wowote unaohusika na bidhaa au huduma iliyotajwa katika mchango wao. Usijumuishe madai yasiyothibitishwa kuhusu bei, utendaji, usalama, faragha au ulinganishaji. Mifano inayoweza kutekelezwa haipaswi kusambaza data ya mwanafunzi wala kutekeleza vitendo vya umma kupitia huduma ya nje ya mhusika mwingine kwa chaguomsingi.
 
-## Mwongozo wa Jumla wa uandishi
+## Mwongozo wa Jumla wa Uandishi
 
-- Hakikisha URL zako zote zimefungwa ndani ya mabano ya mraba yanayofuatwa na mabano ya kawaida bila nafasi za ziada kuzunguka au ndani yake `[]()`.
-- Hakikisha kiungo chochote cha njia ya kadri (yaani, viungo vya faili na folda nyingine katika hazina) kinaanza na `./` inayoelekeza kwenye faili au folda iliyo katika saraka ya sasa ya kazi au `../` inayoelekeza kwenye faili au folda iliyo katika saraka ya mzazi ya kazi.
-- Hakikisha kiungo chochote cha njia ya kadri (yaani, viungo vya faili na folda nyingine katika hazina) kina kitambulisho cha ufuatiliaji (yaani `?` au `&` kisha `wt.mc_id=` au `WT.mc_id=`) mwishoni mwake.
-- Hakikisha URL yoyote kutoka kwenye vikoa vifuatavyo _github.com, microsoft.com, visualstudio.com, aka.ms, na azure.com_ ina kitambulisho cha ufuatiliaji (yaani `?` au `&` kisha `wt.mc_id=` au `WT.mc_id=`) mwishoni mwake.
-- Hakikisha viungo vyako havina mipangilio ya lugha inayohusiana na nchi (yaani `/en-us/` au `/en/`).
-- Hakikisha picha zote zimehifadhiwa katika folda ya `./images`.
-- Hakikisha picha zina majina yanayoeleweka yanayotumia herufi za Kiingereza, nambari na vistari.
+- Hakikisha URL zote zimefungwa ndani ya mabano ya mraba yanayofuatwa na mabano ya kawaida, bila nafasi za ziada kati yake au ndani yake `[]()`.
+- Hakikisha kila kiungo cha njia husika (yaani, viungo vya faili na folda nyingine katika hazina) kinaanza kwa `./` inayoashiria faili au folda iliyoko katika saraka ya sasa ya kazi au `../` inayoashiria faili au folda iliyoko katika saraka ya mzazi ya kazi.
+- Hakikisha kila kiungo cha njia husika (yaani, viungo vya faili na folda nyingine katika hazina) kina kitambulisho cha ufuatiliaji (yaani, `?` au `&` kisha `wt.mc_id=` au `WT.mc_id=`) mwishoni mwake. Viungo vinavyoelekea kwenye saraka iliyozalishwa ya `translations/` havihitaji vitambulisho vya ufuatiliaji, lakini lazima bado vielekeze kwenye faili zilizopo.
+- Hakikisha URL yoyote kutoka kwenye vikoa vifuatavyo _github.com, microsoft.com, visualstudio.com, aka.ms, na azure.com_ ina kitambulisho cha ufuatiliaji (yaani, `?` au `&` kisha `wt.mc_id=` au `WT.mc_id=`) mwishoni mwake.
+- Hakikisha viungo vyako havina mipangilio ya lugha na nchi mahususi (yaani, `/en-us/` au `/en/`).
+- Hakikisha picha zote zimehifadhiwa kwenye folda ya `./images` .
+- Hakikisha picha zina majina yanayoeleweka, yanayotumia herufi za Kiingereza, nambari na vistari.
 
 ## Mitiririko ya Kazi ya GitHub
 
-Kwa usanidi wa uhamishaji wa PDF na udumishaji wa vitegemezi vya TypeScript, angalia
+Kwa maelezo kuhusu usanidi wa uhamishaji wa PDF na udumishaji wa vitegemezi vya TypeScript, angalia
 [Zana za hazina](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-Unapowasilisha ombi la kuvuta, mitiririko minne tofauti ya kazi itaanzishwa ili kuthibitisha sheria zilizotangulia.
-Fuata tu maagizo yaliyoorodheshwa hapa ili kufaulu ukaguzi wa mtiririko wa kazi.
+Unapowasilisha ombi la mabadiliko, mitiririko minne tofauti ya kazi itaanzishwa ili kuthibitisha sheria zilizotajwa hapo juu.
+Fuata tu maelekezo yaliyo hapa ili kupitisha ukaguzi wa mitiririko ya kazi.
 
-- [Kagua Njia za Kadri Zilizoharibika](#check-broken-relative-paths)
-- [Kagua Ikiwa Njia Zina Ufuatiliaji](#check-paths-have-tracking)
-- [Kagua Ikiwa URL Zina Ufuatiliaji](#check-urls-have-tracking)
-- [Kagua Ikiwa URL Hazina Mipangilio ya Lugha](#check-urls-dont-have-locale)
+- [Kagua Njia Husika Zilizovunjika](#check-broken-relative-paths)
+- [Kagua Njia Zina Vitambulisho vya Ufuatiliaji](#check-paths-have-tracking)
+- [Kagua URL Zina Vitambulisho vya Ufuatiliaji](#check-urls-have-tracking)
+- [Kagua URL Hazina Mipangilio ya Lugha](#check-urls-dont-have-locale)
 
-### Kagua Njia za Kadri Zilizoharibika
+### Kagua Njia Husika Zilizovunjika
 
-Mtiririko huu wa kazi huhakikisha kwamba njia yoyote ya kadri katika faili zako inafanya kazi.
-Hazina hii inasambazwa kwenye kurasa za GitHub, kwa hivyo unahitaji kuwa mwangalifu sana unapoandika viungo vinavyounganisha kila kitu ili usimwelekeze mtu yeyote mahali pasipofaa.
+Mtiririko huu wa kazi huhakikisha kwamba kila njia husika katika faili zako inafanya kazi.
+Hazina hii imesambazwa kwenye GitHub Pages, kwa hivyo unahitaji kuwa makini sana unapoweka viungo vinavyounganisha kila kitu ili usielekeze mtu mahali pasipofaa.
 
-Ili kuhakikisha viungo vyako vinafanya kazi ipasavyo, tumia tu VS code kukagua hilo.
+Ili kuhakikisha viungo vyako vinafanya kazi ipasavyo, tumia tu VS code kuvikagua.
 
-Kwa mfano, unapoelekeza kishale juu ya kiungo chochote katika faili zako, utaombwa kufuata kiungo hicho kwa kubonyeza **ctrl + click**
+Kwa mfano, unapoelekeza kishale juu ya kiungo chochote kwenye faili zako, utaombwa kukifuata kwa kubonyeza **ctrl + click**
 
-![Picha ya skrini ya kufuata viungo katika VS code](../../translated_images/sw/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Picha ya skrini ya kidokezo cha VS code cha kufuata kiungo unapokielekezea kishale.")
+![Picha ya skrini ya kufuata viungo katika VS code](../../translated_images/sw/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to follow a link when you hover over a link.")
 
-Ukibofya kiungo na kisifanye kazi ndani ya kompyuta yako, hakika kitaanzisha mtiririko wa kazi na hakitafanya kazi kwenye GitHub.
+Ukibofya kiungo na kisifanye kazi kwenye kompyuta yako, bila shaka mtiririko wa kazi utaonyesha hitilafu na kiungo hicho hakitafanya kazi kwenye GitHub.
 
-Ili kurekebisha tatizo hili, jaribu kuandika kiungo kwa usaidizi wa VS code.
+Ili kurekebisha tatizo hili, jaribu kuandika kiungo kwa msaada wa VS code.
 
-Unapoandika `./` au `../` VS code itakuelekeza kuchagua kutoka kwenye chaguo zilizopo kulingana na ulichoandika.
+Unapoandika `./` au `../` VS code itakupa chaguo zinazopatikana kulingana na ulichoandika.
 
-![Picha ya skrini ya kuchagua njia ya kadri katika VS code](../../translated_images/sw/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Picha ya skrini ya kidokezo cha VS code cha kuchagua njia ya kadri kutoka kwenye orodha ibukizi.")
+![Picha ya skrini ya kuchagua njia husika katika VS code](../../translated_images/sw/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to select relative path from a pop up list.")
 
-Fuata njia kwa kubofya faili au folda unayotaka, na utahakikisha kwamba njia yako haijaharibika.
+Fuata njia kwa kubofya faili au folda unayotaka, na utakuwa na uhakika kwamba njia yako haijavunjika.
 
-Mara tu unapoongeza njia sahihi ya kadri, hifadhi na utume mabadiliko yako, mtiririko wa kazi utaanzishwa tena ili kuthibitisha mabadiliko yako.
-Ukifaulu ukaguzi huo basi uko tayari kuendelea.
+Baada ya kuongeza njia sahihi, hifadhi na utume mabadiliko yako; mtiririko wa kazi utaanzishwa tena ili kuyathibitisha.
+Ukipitisha ukaguzi, basi uko tayari kuendelea.
 
-### Kagua Ikiwa Njia Zina Ufuatiliaji
+### Kagua Njia Zina Vitambulisho vya Ufuatiliaji
 
-Mtiririko huu wa kazi huhakikisha kwamba njia yoyote ya kadri ina ufuatiliaji.
-Hazina hii inasambazwa kwenye kurasa za GitHub, kwa hivyo tunahitaji kufuatilia mabadiliko kati ya faili na folda mbalimbali.
+Mtiririko huu wa kazi huhakikisha kwamba njia husika zina vitambulisho vya ufuatiliaji, isipokuwa viungo vinavyoelekea kwenye saraka iliyozalishwa ya `translations/` . Ukaguzi wa njia zilizovunjika bado huthibitisha lengwa hizo za tafsiri.
+Hazina hii imesambazwa kwenye GitHub Pages, kwa hivyo tunahitaji kufuatilia uhamishaji kati ya faili na folda tofauti.
 
-Ili kuhakikisha njia zako za kadri zina ufuatiliaji, kagua tu maandishi yafuatayo `?wt.mc_id=` mwishoni mwa njia.
-Ikiwa yameongezwa kwenye njia zako za kadri, utafaulu ukaguzi huu.
+Ili kuhakikisha njia zako husika zina ufuatiliaji, kagua tu maandishi yafuatayo `?wt.mc_id=` mwishoni mwa njia.
+Ikiwa yameongezwa mwishoni mwa njia zako husika, utapita ukaguzi huu.
 
 La sivyo, unaweza kupata hitilafu ifuatayo.
 
-![Picha ya skrini ya maoni ya ukaguzi wa GitHub yanayoonyesha ufuatiliaji unaokosekana kwenye njia](../../translated_images/sw/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Picha ya skrini ya maoni ya GitHub yanayoonyesha ufuatiliaji unaokosekana kwenye njia za kadri")
+![Picha ya skrini ya maoni ya GitHub kuhusu njia zisizo na ufuatiliaji](../../translated_images/sw/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from relative paths")
 
-Ili kurekebisha tatizo hili, jaribu kufungua njia ya faili iliyoangaziwa na mtiririko wa kazi na uongeze kitambulisho cha ufuatiliaji mwishoni mwa njia za kadri.
+Ili kurekebisha tatizo hili, jaribu kufungua njia ya faili iliyoangaziwa na mtiririko wa kazi na kuongeza kitambulisho cha ufuatiliaji mwishoni mwa njia husika.
 
-Mara tu unapoongeza kitambulisho cha ufuatiliaji, hifadhi na utume mabadiliko yako, mtiririko wa kazi utaanzishwa tena ili kuthibitisha mabadiliko yako.
-Ukifaulu ukaguzi huo basi uko tayari kuendelea.
+Baada ya kuongeza kitambulisho cha ufuatiliaji, hifadhi na utume mabadiliko yako; mtiririko wa kazi utaanzishwa tena ili kuyathibitisha.
+Ukipitisha ukaguzi, basi uko tayari kuendelea.
 
-### Kagua Ikiwa URL Zina Ufuatiliaji
+### Kagua URL Zina Vitambulisho vya Ufuatiliaji
 
-Mtiririko huu wa kazi huhakikisha kwamba URL yoyote ya wavuti ina ufuatiliaji.
-Hazina hii inapatikana kwa kila mtu, kwa hivyo unahitaji kuhakikisha unafuatilia ufikiaji ili kujua trafiki inatoka wapi.
+Mtiririko huu wa kazi huhakikisha kwamba kila URL ya wavuti ina ufuatiliaji.
+Hazina hii inapatikana kwa kila mtu, kwa hivyo unahitaji kuhakikisha kuwa unafuatilia ufikiaji ili kujua trafiki inatoka wapi.
 
 Ili kuhakikisha URL zako zina ufuatiliaji, kagua tu maandishi yafuatayo `?wt.mc_id=` mwishoni mwa URL.
-Ikiwa yameongezwa kwenye URL zako, utafaulu ukaguzi huu.
+Ikiwa yameongezwa mwishoni mwa URL zako, utapita ukaguzi huu.
 
 La sivyo, unaweza kupata hitilafu ifuatayo.
 
-![Picha ya skrini ya maoni ya ukaguzi wa GitHub yanayoonyesha ufuatiliaji unaokosekana kwenye URL](../../translated_images/sw/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Picha ya skrini ya maoni ya GitHub yanayoonyesha ufuatiliaji unaokosekana kwenye URL")
+![Picha ya skrini ya maoni ya GitHub kuhusu URL zisizo na ufuatiliaji](../../translated_images/sw/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from urls")
 
-Ili kurekebisha tatizo hili, jaribu kufungua njia ya faili iliyoangaziwa na mtiririko wa kazi na uongeze kitambulisho cha ufuatiliaji mwishoni mwa URL.
+Ili kurekebisha tatizo hili, jaribu kufungua njia ya faili iliyoangaziwa na mtiririko wa kazi na kuongeza kitambulisho cha ufuatiliaji mwishoni mwa URL.
 
-Mara tu unapoongeza kitambulisho cha ufuatiliaji, hifadhi na utume mabadiliko yako, mtiririko wa kazi utaanzishwa tena ili kuthibitisha mabadiliko yako.
-Ukifaulu ukaguzi huo basi uko tayari kuendelea.
+Baada ya kuongeza kitambulisho cha ufuatiliaji, hifadhi na utume mabadiliko yako; mtiririko wa kazi utaanzishwa tena ili kuyathibitisha.
+Ukipitisha ukaguzi, basi uko tayari kuendelea.
 
-### Kagua Ikiwa URL Hazina Mipangilio ya Lugha
+### Kagua URL Hazina Mipangilio ya Lugha
 
-Mtiririko huu wa kazi huhakikisha kwamba URL yoyote ya wavuti haina mipangilio ya lugha inayohusiana na nchi.
-Hazina hii inapatikana kwa kila mtu duniani kote, kwa hivyo unahitaji kuhakikisha kuwa hujumuishi mipangilio ya lugha ya nchi yako katika URL.
+Mtiririko huu wa kazi huhakikisha kwamba URL za wavuti hazina mipangilio ya lugha na nchi mahususi.
+Hazina hii inapatikana kwa watu kote ulimwenguni, kwa hivyo hakikisha hujumuishi mipangilio ya lugha ya nchi yako kwenye URL.
 
-Ili kuhakikisha URL zako hazina mipangilio ya lugha ya nchi, kagua tu maandishi yafuatayo `/en-us/` au `/en/` au mipangilio mingine yoyote ya lugha katika URL.
-Ikiwa haipo katika URL zako, utafaulu ukaguzi huu.
+Ili kuhakikisha URL zako hazina mipangilio ya lugha ya nchi, kagua tu maandishi yafuatayo `/en-us/` au `/en/` au mipangilio mingine yoyote ya lugha popote kwenye URL.
+Ikiwa haipo kwenye URL zako, utapita ukaguzi huu.
 
 La sivyo, unaweza kupata hitilafu ifuatayo.
 
-![Picha ya skrini ya maoni ya ukaguzi wa GitHub kuhusu mipangilio ya lugha ya nchi](../../translated_images/sw/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Picha ya skrini ya maoni ya GitHub yanayoonyesha mipangilio ya lugha ya nchi iliyoongezwa kwenye URL")
+![Picha ya skrini ya maoni ya GitHub kuhusu mipangilio ya lugha ya nchi](../../translated_images/sw/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows added country locale to urls")
 
-Ili kurekebisha tatizo hili, jaribu kufungua njia ya faili iliyoangaziwa na mtiririko wa kazi na uondoe mipangilio ya lugha ya nchi kwenye URL.
+Ili kurekebisha tatizo hili, jaribu kufungua njia ya faili iliyoangaziwa na mtiririko wa kazi na kuondoa mipangilio ya lugha ya nchi kwenye URL.
 
-Mara tu unapoondoa mipangilio ya lugha ya nchi, hifadhi na utume mabadiliko yako, mtiririko wa kazi utaanzishwa tena ili kuthibitisha mabadiliko yako.
-Ukifaulu ukaguzi huo basi uko tayari kuendelea.
+Baada ya kuondoa mipangilio ya lugha ya nchi, hifadhi na utume mabadiliko yako; mtiririko wa kazi utaanzishwa tena ili kuyathibitisha.
+Ukipitisha ukaguzi, basi uko tayari kuendelea.
 
-Hongera! Tutawasiliana nawe haraka iwezekanavyo ili kukupa maoni kuhusu mchango wako.
+Hongera! Tutakujibu haraka iwezekanavyo na kutoa maoni kuhusu mchango wako.
 
 ---
 

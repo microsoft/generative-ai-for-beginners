@@ -1,140 +1,140 @@
 # Přispívání
 
-Tento projekt vítá příspěvky a návrhy. Většina příspěvků vyžaduje, abyste
-souhlasili se smlouvou Contributor License Agreement (CLA), která potvrzuje, že máte právo nám
-udělit oprávnění k použití svého příspěvku a že nám toto oprávnění skutečně udělujete. Podrobnosti najdete na
+Tento projekt vítá příspěvky a návrhy. U většiny příspěvků je nutné
+souhlasit se smlouvou o licenci přispěvatele (CLA) která potvrzuje, že máte právo
+a skutečně nám udělujete práva k použití vašeho příspěvku. Podrobnosti najdete na
 <https://cla.microsoft.com>.
 
-> Důležité: při překladu textu v tomto repozitáři nepoužívejte strojový překlad. Překlady budeme ověřovat prostřednictvím komunity, proto se prosím hlaste pouze k překladům do jazyků, které dobře ovládáte.
+> Důležité: Při překládání textu v tomto repozitáři nepoužívejte strojový překlad. Překlady ověříme prostřednictvím komunity, proto se prosím hlaste pouze k překladům do jazyků, které dobře ovládáte.
 
-Když odešlete žádost o přijetí změn (pull request), bot CLA automaticky určí, zda potřebujete
-poskytnout CLA, a podle toho označí PR (například štítkem nebo komentářem). Jednoduše postupujte podle
-pokynů od bota. Tento postup stačí absolvovat pouze jednou pro všechna úložiště, která používají naši CLA.
+Když odešlete pull request, CLA-bot automaticky určí, zda potřebujete
+poskytnout CLA, a PR náležitě označí (např. štítkem nebo komentářem). Jednoduše postupujte podle
+pokynů bota. Ve všech repozitářích, které používají naši CLA, to budete muset udělat pouze jednou.
 
 ## Kodex chování
 
-Tento projekt přijal [Kodex chování pro open source projekty Microsoftu](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
-Další informace najdete v [častých otázkách ke kodexu chování](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst), případně se s dalšími otázkami či komentáři obraťte na [opencode@microsoft.com](mailto:opencode@microsoft.com).
+Tento projekt přijal [Kodex chování Microsoft Open Source](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
+Další informace najdete v [často kladených otázkách ke Kodexu chování](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) nebo se obraťte na [opencode@microsoft.com](mailto:opencode@microsoft.com) s dalšími dotazy nebo připomínkami.
 
-## Máte dotaz nebo problém?
+## Dotaz nebo problém?
 
-Nezakládejte prosím na GitHubu problémy s obecnými dotazy na podporu, protože seznam GitHub issues slouží k podávání žádostí o nové funkce a hlášení chyb. Díky tomu můžeme snadněji sledovat skutečné problémy a chyby v kódu a oddělit obecnou diskusi od samotného kódu.
+Nezakládejte prosím na GitHubu žádosti o obecnou podporu. Seznam GitHubu slouží k požadavkům na funkce a hlášení chyb. Díky tomu můžeme snáze sledovat skutečné problémy a chyby v kódu a oddělit obecnou diskuzi od samotného kódu.
 
-## Překlepy, potíže, chyby a příspěvky
+## Překlepy, problémy, chyby a příspěvky
 
-Kdykoli odesíláte změny do repozitáře Generative AI for Beginners, řiďte se prosím těmito doporučeními.
+Při odesílání jakýchkoli změn do repozitáře Generative AI for Beginners se prosím řiďte těmito doporučeními.
 
-* Než provedete úpravy, vždy si repozitář forkněte do svého účtu
-* Neslučujte více změn do jedné žádosti o přijetí změn. Opravu chyby a aktualizace dokumentace například odešlete v samostatných PR
-* Pokud se v žádosti o přijetí změn objeví konflikty při slučování, před provedením úprav aktualizujte svou místní větev main tak, aby odpovídala větvi main v hlavním repozitáři
-* Pokud odesíláte překlad, vytvořte jeden PR se všemi přeloženými soubory, protože nepřijímáme pouze částečné překlady obsahu
-* Pokud odesíláte opravu překlepu nebo dokumentace, můžete vhodné úpravy spojit do jednoho PR
+* Před provedením změn vždy vytvořte fork repozitáře ve svém účtu
+* Neslučujte více změn do jednoho pull requestu. Například opravy chyb a aktualizace dokumentace odesílejte v samostatných PR
+* Pokud se v pull requestu zobrazují konflikty při slučování, před provedením změn aktualizujte místní větev main tak, aby odpovídala větvi main v hlavním repozitáři
+* Pokud odesíláte překlad, vytvořte jeden PR se všemi přeloženými soubory, protože částečné překlady obsahu nepřijímáme
+* Pokud odesíláte opravu překlepu nebo dokumentace, můžete podle potřeby spojit změny do jednoho PR
 
-## Redakční záběr a produkty třetích stran
+## Rozsah redakčních úprav a produkty třetích stran
 
-Tyto studijní materiály se zaměřují na technologie Microsoftu a otevřené standardy nezávislé na dodavatelích. Příspěvky by měly mít jasný vzdělávací účel a nesmí primárně sloužit k představení nebo propagaci komerčního produktu třetí strany, hostované služby, směrovače modelů, sady SDK, serveru MCP ani jiné nabídky konkrétního dodavatele.
+Tento studijní program se zaměřuje na technologie Microsoftu a otevřené standardy nezávislé na dodavateli. Příspěvky by měly mít jasný vzdělávací účel a nesmějí primárně sloužit k představení nebo propagaci komerčního produktu třetí strany, hostované služby, směrovače modelů, SDK, serveru MCP ani jiné nabídky specifické pro dodavatele.
 
-Na software s otevřeným zdrojovým kódem a závislosti třetích stran lze odkazovat, pokud jsou nezbytné k vysvětlení otevřeného standardu nebo scénáře interoperability, jsou prezentovány nezaujatě a nezaměřují se na produkt či hostovaný koncový bod konkrétního dodavatele. Pokud váš navrhovaný příspěvek zahrnuje produkt nebo službu konkrétního dodavatele, založte issue a před odesláním žádosti o přijetí změn si vyžádejte souhlas správců projektu.
+Na open source software a závislosti třetích stran lze odkazovat, pokud jsou nezbytné k vysvětlení otevřeného standardu nebo scénáře interoperability, jsou prezentovány neutrálně a nejsou zaměřeny na produkt či hostovaný koncový bod konkrétního dodavatele. Pokud váš navrhovaný příspěvek zahrnuje produkt nebo službu konkrétního dodavatele, založte problém a před odesláním pull requestu si vyžádejte souhlas správce.
 
-Přispěvatelé musí uvést veškeré relevantní pracovní, vlastnické, sponzorské či jiné vazby na produkt nebo službu, které se jejich příspěvek týká. Neuvádějte nepodložená tvrzení o cenách, výkonu, zabezpečení, ochraně soukromí ani srovnání. Spustitelné příklady nesmí ve výchozím nastavení odesílat údaje účastníků kurzu ani provádět veřejné akce prostřednictvím externí služby třetí strany.
+Přispěvatelé musí uvést veškeré relevantní pracovní, vlastnické, sponzorské nebo jiné vazby na produkt či službu zmíněnou v jejich příspěvku. Neuvádějte nepodložená tvrzení o cenách, výkonu, zabezpečení, ochraně soukromí ani srovnání. Spustitelné příklady nesmějí ve výchozím nastavení odesílat data studentů ani provádět veřejné akce prostřednictvím externí služby třetí strany.
 
-## Obecné pokyny k psaní
+## Obecné pokyny pro psaní
 
-- Ujistěte se, že všechny adresy URL jsou uzavřené v hranatých závorkách, za nimiž následují kulaté závorky, bez mezer navíc kolem nich nebo uvnitř nich `[]()`.
-- Ujistěte se, že každý relativní odkaz (tj. odkaz na jiné soubory a složky v repozitáři) začíná na `./` odkazujícím na soubor nebo složku v aktuálním pracovním adresáři, případně na `../` odkazujícím na soubor nebo složku v nadřazeném pracovním adresáři.
-- Ujistěte se, že každý relativní odkaz (tj. odkaz na jiné soubory a složky v repozitáři) má na konci sledovací ID (tj. `?` nebo `&` a poté `wt.mc_id=` nebo `WT.mc_id=`).
-- Ujistěte se, že každá adresa URL z následujících domén _github.com, microsoft.com, visualstudio.com, aka.ms a azure.com_ má na konci sledovací ID (tj. `?` nebo `&` a poté `wt.mc_id=` nebo `WT.mc_id=`).
-- Ujistěte se, že vaše odkazy neobsahují lokalizaci pro konkrétní zemi (tj. `/en-us/` nebo `/en/`).
-- Ujistěte se, že jsou všechny obrázky uložené ve složce `./images`.
-- Ujistěte se, že mají obrázky popisné názvy, které obsahují anglické znaky, čísla a pomlčky.
+- Ujistěte se, že všechny adresy URL jsou uzavřeny do hranatých závorek následovaných závorkami, a to bez mezer navíc kolem nich ani uvnitř nich `[]()`.
+- Ujistěte se, že každý relativní odkaz (tj. odkazy na jiné soubory a složky v repozitáři) začíná znakem `./` označujícím soubor nebo složku v aktuálním pracovním adresáři, nebo znakem `../` označujícím soubor nebo složku v nadřazeném pracovním adresáři.
+- Ujistěte se, že každý relativní odkaz (tj. odkazy na jiné soubory a složky v repozitáři) obsahuje ID sledování (tj. `?` nebo `&` pak `wt.mc_id=` nebo `WT.mc_id=`) na konci. Odkazy do vygenerovaného `translations/` adresáře ID sledování nepotřebují, ale přesto musí odkazovat na existující soubory.
+- Ujistěte se, že každá adresa URL z následujících domén _github.com, microsoft.com, visualstudio.com, aka.ms a azure.com_ obsahuje ID sledování (tj. `?` nebo `&` pak `wt.mc_id=` nebo `WT.mc_id=`) na konci.
+- Ujistěte se, že odkazy neobsahují lokalizaci pro konkrétní zemi (tj. `/en-us/` nebo `/en/`).
+- Ujistěte se, že všechny obrázky jsou uloženy ve složce `./images` .
+- Ujistěte se, že názvy obrázků jsou výstižné a používají anglické znaky, číslice a pomlčky.
 
 ## Pracovní postupy GitHubu
 
-Informace o nastavení exportu do PDF a údržbě závislostí TypeScriptu najdete v části
+Informace o nastavení exportu do PDF a správě závislostí TypeScriptu najdete v části
 [Nástroje repozitáře](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-Po odeslání žádosti o přijetí změn se spustí čtyři různé pracovní postupy, které ověří dodržení výše uvedených pravidel.
-Chcete-li úspěšně projít kontrolami pracovních postupů, jednoduše postupujte podle zde uvedených pokynů.
+Po odeslání pull requestu se spustí čtyři různé pracovní postupy, které ověří dodržení výše uvedených pravidel.
+Při úspěšném absolvování kontrol pracovních postupů jednoduše postupujte podle zde uvedených pokynů.
 
 - [Kontrola nefunkčních relativních cest](#check-broken-relative-paths)
-- [Kontrola sledovacích ID v cestách](#check-paths-have-tracking)
-- [Kontrola sledovacích ID v adresách URL](#check-urls-have-tracking)
-- [Kontrola lokalizace v adresách URL](#check-urls-dont-have-locale)
+- [Kontrola přítomnosti ID sledování v cestách](#check-paths-have-tracking)
+- [Kontrola přítomnosti ID sledování v adresách URL](#check-urls-have-tracking)
+- [Kontrola, zda adresy URL neobsahují lokalizaci](#check-urls-dont-have-locale)
 
 ### Kontrola nefunkčních relativních cest
 
-Tento pracovní postup ověřuje, že všechny relativní cesty v souborech fungují.
-Tento repozitář je nasazen na GitHub Pages, proto musíte při zadávání odkazů, které vše propojují, dávat velký pozor, abyste nikoho nepřesměrovali na nesprávné místo.
+Tento pracovní postup ověřuje, že všechny relativní cesty ve vašich souborech fungují.
+Tento repozitář je nasazen na GitHub Pages, proto při zadávání odkazů, které vše propojují, dávejte velký pozor, abyste nikoho nepřesměrovali na nesprávné místo.
 
-Správnou funkčnost odkazů snadno ověříte pomocí VS Code.
+Chcete-li ověřit, že odkazy fungují správně, jednoduše je zkontrolujte ve VS Code.
 
-Když například najedete na jakýkoli odkaz v souborech, zobrazí se možnost přejít na něj stisknutím **ctrl + kliknutí**
+Když například najedete kurzorem na libovolný odkaz v souborech, zobrazí se výzva k otevření odkazu stisknutím **ctrl + kliknutí**
 
-![Snímek obrazovky VS Code s možností otevřít odkaz](../../translated_images/cs/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Snímek obrazovky výzvy VS Code k otevření odkazu po najetí na odkaz.")
+![Snímek obrazovky s otevřením odkazu ve VS Code](../../translated_images/cs/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to follow a link when you hover over a link.")
 
-Pokud na odkaz kliknete a místně nefunguje, pracovní postup se určitě spustí a odkaz nebude fungovat ani na GitHubu.
+Pokud na odkaz kliknete a místně nefunguje, pracovní postup se jistě spustí a odkaz nebude fungovat ani na GitHubu.
 
-Tento problém zkuste vyřešit zadáním odkazu pomocí VS Code.
+Opravíte to tak, že odkaz zadáte s pomocí VS Code.
 
-Když zadáte `./` nebo `../`, VS Code vám nabídne dostupné možnosti podle toho, co jste zadali.
+Když zadáte `./` nebo `../` VS Code vám nabídne výběr z dostupných možností podle toho, co jste zadali.
 
-![Snímek obrazovky VS Code s výběrem relativní cesty](../../translated_images/cs/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Snímek obrazovky vyskakovacího seznamu VS Code pro výběr relativní cesty.")
+![Snímek obrazovky s výběrem relativní cesty ve VS Code](../../translated_images/cs/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to select relative path from a pop up list.")
 
-Cestu vyberete kliknutím na požadovaný soubor nebo složku a budete mít jistotu, že není nefunkční.
+Kliknutím na požadovaný soubor nebo složku cestu otevřete a budete mít jistotu, že není nefunkční.
 
-Jakmile přidáte správnou relativní cestu, uložíte změny a odešlete je, pracovní postup se znovu spustí a ověří vaše změny.
-Pokud kontrolou projdete, můžete pokračovat.
+Jakmile přidáte správnou relativní cestu, uložte změny a odešlete je. Pracovní postup se znovu spustí a ověří vaše změny.
+Pokud kontrolou projdete, je vše v pořádku.
 
-### Kontrola sledovacích ID v cestách
+### Kontrola přítomnosti ID sledování v cestách
 
-Tento pracovní postup ověřuje, že každá relativní cesta obsahuje sledovací ID.
-Tento repozitář je nasazen na GitHub Pages, proto musíme sledovat pohyb mezi jednotlivými soubory a složkami.
+Tento pracovní postup ověřuje, zda relativní cesty obsahují ID sledování, s výjimkou odkazů do vygenerovaného `translations/` adresáře. Kontrola nefunkčních cest přesto ověřuje cíle těchto překladů.
+Tento repozitář je nasazen na GitHub Pages, proto musíme sledovat přesuny mezi jednotlivými soubory a složkami.
 
-Sledovací ID v relativních cestách ověříte tak, že na konci cesty vyhledáte následující text `?wt.mc_id=`.
-Pokud je připojený k vašim relativním cestám, kontrolou projdete.
-
-Jinak se může zobrazit následující chyba.
-
-![Snímek obrazovky komentáře GitHubu s upozorněním na chybějící sledovací ID v cestách](../../translated_images/cs/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Snímek obrazovky komentáře GitHubu upozorňujícího na chybějící sledovací ID v relativních cestách")
-
-Tento problém vyřešíte tak, že otevřete cestu k souboru, na kterou upozornil pracovní postup, a na konec relativních cest přidáte sledovací ID.
-
-Jakmile přidáte sledovací ID, uložíte změny a odešlete je, pracovní postup se znovu spustí a ověří vaše změny.
-Pokud kontrolou projdete, můžete pokračovat.
-
-### Kontrola sledovacích ID v adresách URL
-
-Tento pracovní postup ověřuje, že každá webová adresa URL obsahuje sledovací ID.
-Tento repozitář je dostupný všem, proto je potřeba sledovat přístupy, abychom věděli, odkud návštěvnost přichází.
-
-Sledovací ID v adresách URL ověříte tak, že na konci adresy URL vyhledáte následující text `?wt.mc_id=`.
-Pokud je připojený k vašim adresám URL, kontrolou projdete.
+Chcete-li ověřit, že relativní cesty obsahují ID sledování, zkontrolujte, zda na jejich konci najdete následující text `?wt.mc_id=` na konci cesty.
+Pokud je připojen k relativním cestám, touto kontrolou projdete.
 
 Jinak se může zobrazit následující chyba.
 
-![Snímek obrazovky komentáře GitHubu s upozorněním na chybějící sledovací ID v adresách URL](../../translated_images/cs/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Snímek obrazovky komentáře GitHubu upozorňujícího na chybějící sledovací ID v adresách URL")
+![Snímek obrazovky komentáře GitHubu o chybějícím ID sledování v cestách](../../translated_images/cs/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from relative paths")
 
-Tento problém vyřešíte tak, že otevřete cestu k souboru, na kterou upozornil pracovní postup, a na konec adres URL přidáte sledovací ID.
+Problém opravíte tak, že otevřete cestu k souboru označenému pracovním postupem a na konec relativních cest přidáte ID sledování.
 
-Jakmile přidáte sledovací ID, uložíte změny a odešlete je, pracovní postup se znovu spustí a ověří vaše změny.
-Pokud kontrolou projdete, můžete pokračovat.
+Po přidání ID sledování změny uložte a odešlete. Pracovní postup se znovu spustí a vaše změny ověří.
+Pokud kontrolou projdete, je vše v pořádku.
 
-### Kontrola lokalizace v adresách URL
+### Kontrola přítomnosti ID sledování v adresách URL
 
-Tento pracovní postup ověřuje, že webové adresy URL neobsahují lokalizaci pro konkrétní zemi.
-Tento repozitář je dostupný lidem z celého světa, proto do adres URL nezahrnujte lokalizaci své země.
+Tento pracovní postup ověřuje, zda všechny webové adresy URL obsahují ID sledování.
+Tento repozitář je dostupný všem, proto je třeba sledovat přístupy, abyste zjistili, odkud návštěvnost přichází.
 
-Zda adresy URL neobsahují lokalizaci země, ověříte tak, že v nich vyhledáte následující text `/en-us/` nebo `/en/` či lokalizaci pro jakýkoli jiný jazyk.
-Pokud se ve vašich adresách URL nenachází, kontrolou projdete.
+Chcete-li ověřit, že adresy URL obsahují ID sledování, zkontrolujte, zda na jejich konci najdete následující text `?wt.mc_id=` na konci adresy URL.
+Pokud je připojen k adresám URL, touto kontrolou projdete.
 
 Jinak se může zobrazit následující chyba.
 
-![Snímek obrazovky komentáře GitHubu s upozorněním na lokalizaci země](../../translated_images/cs/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Snímek obrazovky komentáře GitHubu upozorňujícího na lokalizaci země v adresách URL")
+![Snímek obrazovky komentáře GitHubu o chybějícím ID sledování v adresách URL](../../translated_images/cs/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from urls")
 
-Tento problém vyřešíte tak, že otevřete cestu k souboru, na kterou upozornil pracovní postup, a z adres URL odstraníte lokalizaci země.
+Problém opravíte tak, že otevřete cestu k souboru označenému pracovním postupem a na konec adres URL přidáte ID sledování.
 
-Jakmile odstraníte lokalizaci země, uložíte změny a odešlete je, pracovní postup se znovu spustí a ověří vaše změny.
-Pokud kontrolou projdete, můžete pokračovat.
+Po přidání ID sledování změny uložte a odešlete. Pracovní postup se znovu spustí a vaše změny ověří.
+Pokud kontrolou projdete, je vše v pořádku.
+
+### Kontrola, zda adresy URL neobsahují lokalizaci
+
+Tento pracovní postup ověřuje, že žádná webová adresa URL neobsahuje lokalizaci pro konkrétní zemi.
+Tento repozitář je dostupný všem lidem na světě, proto do adres URL nezahrnujte lokalizaci své země.
+
+Chcete-li ověřit, že adresy URL neobsahují lokalizaci země, zkontrolujte, zda v nich nenajdete následující text `/en-us/` nebo `/en/` ani jinou lokalizaci jazyka kdekoli v adrese URL.
+Pokud se v adresách URL nevyskytuje, touto kontrolou projdete.
+
+Jinak se může zobrazit následující chyba.
+
+![Snímek obrazovky komentáře GitHubu o lokalizaci země v adrese URL](../../translated_images/cs/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows added country locale to urls")
+
+Problém opravíte tak, že otevřete cestu k souboru označenému pracovním postupem a z adres URL odstraníte lokalizaci země.
+
+Po odstranění lokalizace země změny uložte a odešlete. Pracovní postup se znovu spustí a vaše změny ověří.
+Pokud kontrolou projdete, je vše v pořádku.
 
 Gratulujeme! Co nejdříve se vám ozveme se zpětnou vazbou k vašemu příspěvku.
 
