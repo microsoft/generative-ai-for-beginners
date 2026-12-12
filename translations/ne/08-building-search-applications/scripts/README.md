@@ -1,14 +1,14 @@
 # ट्रान्सक्रिप्सन डेटा तयारी
 
-ट्रान्सक्रिप्सन डेटा तयारीका स्क्रिप्टहरूले YouTube भिडियोका ट्रान्सक्रिप्टहरू डाउनलोड गर्छन् र तिनलाई OpenAI Embeddings and Functions सहितको Semantic Search नमुनामा प्रयोग गर्न तयार पार्छन्।
+ट्रान्सक्रिप्सन डेटा तयारीका स्क्रिप्टहरूले YouTube भिडियोका ट्रान्सक्रिप्टहरू डाउनलोड गरी Semantic Search with OpenAI Embeddings and Functions नमुनामा प्रयोग गर्न तयार पार्छन्।
 
-ट्रान्सक्रिप्सन डेटा तयारीका स्क्रिप्टहरू Windows 11, macOS Ventura र Ubuntu 22.04 का नवीनतम संस्करणहरूमा परीक्षण गरिएका छन् (र त्यसपछिका).
+ट्रान्सक्रिप्सन डेटा तयारीका स्क्रिप्टहरू Windows 11, macOS Ventura र Ubuntu 22.04 का नवीनतम संस्करणहरूमा परीक्षण गरिएका छन् (र त्यसपछिका संस्करणहरूमा).
 
 ## आवश्यक Azure OpenAI Service स्रोतहरू सिर्जना गर्नुहोस्
 
 > [!IMPORTANT]
 > OpenAI सँग अनुकूलता सुनिश्चित गर्न Azure CLI लाई नवीनतम संस्करणमा अद्यावधिक गर्न हामी सुझाव दिन्छौँ
-> हेर्नुहोस् [दस्तावेजीकरण](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> हेर्नुहोस् [कागजात](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. स्रोत समूह सिर्जना गर्नुहोस्
 
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. यस अनुप्रयोगमा प्रयोग गर्नको लागि एन्डपोइन्ट र कुञ्जीहरू प्राप्त गर्नुहोस्
+1. यस अनुप्रयोगमा प्रयोग गर्नका लागि एन्डपोइन्ट र कुञ्जीहरू प्राप्त गर्नुहोस्
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -62,7 +62,7 @@ az cognitiveservices account deployment create \
 
 ## आवश्यक सफ्टवेयर
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) वा सोभन्दा नयाँ
+- [Python 3.12 वा सोभन्दा पछिल्लो संस्करण](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); नयाँ वातावरणका लागि Python 3.14.11 सिफारिस गरिन्छ।
 
 ## वातावरणीय चरहरू
 
@@ -70,7 +70,7 @@ YouTube ट्रान्सक्रिप्सन डेटा तयार�
 
 ### Windows मा
 
-चरहरू आफ्नो `user` वातावरणीय चरहरूमा थप्न सुझाव दिन्छौँ।
+यी चरहरूलाई तपाईंका `user` वातावरणीय चरहरूमा थप्न सिफारिस गरिन्छ।
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` का लागि [USER] > `New`.
 
 ```text
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### Linux र macOS मा
 
-निम्न निर्यात आदेशहरू आफ्नो `~/.bashrc` वा `~/.zshrc` फाइलमा थप्न सुझाव दिन्छौँ।
+निम्न निर्यात आदेशहरू तपाईंको `~/.bashrc` वा `~/.zshrc` फाइलमा थप्न सिफारिस गरिन्छ।
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## आवश्यक Python लाइब्रेरीहरू स्थापना गर्नुहोस्
 
-डेटा तयारीका स्क्रिप्टहरू यस रिपोजिटरीमा समावेश छन्; तपाईंले छुट्टै नमुना रिपोजिटरी क्लोन गर्नुपर्दैन। रिपोजिटरीको मूल डाइरेक्टरीबाट scripts फोल्डरमा जानुहोस् र भर्चुअल वातावरण सिर्जना गर्नुहोस्।
+डेटा तयारीका स्क्रिप्टहरू यस रिपोजिटरीमा समावेश छन्; तपाईंले छुट्टै नमुना रिपोजिटरी क्लोन गर्नुपर्दैन। रिपोजिटरीको मूल फोल्डरबाट scripts फोल्डरमा जानुहोस् र भर्चुअल वातावरण सिर्जना गर्नुहोस्।
 
 Windows मा:
 
@@ -117,7 +117,7 @@ python -m pip install -r requirements.txt
 
 ## YouTube ट्रान्सक्रिप्सन डेटा तयारीका स्क्रिप्टहरू चलाउनुहोस्
 
-आफ्नो अपरेटिङ सिस्टमका लागि आदेश `08-building-search-applications/scripts` फोल्डरबाट चलाउनुहोस्। स्क्रिप्टहरूले YouTube Data API र Azure OpenAI लाई कल गर्छन्, जसमा शुल्क लाग्न सक्छ।
+आफ्नो अपरेटिङ सिस्टमका लागि आदेश `08-building-search-applications/scripts` फोल्डरबाट चलाउनुहोस्। स्क्रिप्टहरूले YouTube Data API र Azure OpenAI प्रयोग गर्छन्, जसमा शुल्क लाग्न सक्छ।
 
 ### Windows मा
 
@@ -131,7 +131,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-तीन मिनेटको खोज सूचक यस स्थानमा लेखिन्छ `transcripts_the_ai_show/output/embedding_index_3m.json`.
+तीन-मिनेटको खोज सूचकाङ्क यहाँ लेखिन्छ `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
