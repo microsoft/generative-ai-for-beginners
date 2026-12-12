@@ -5,12 +5,12 @@
 اس ریپوزٹری میں 21 اسباق کا ایک جامع نصاب ہے جو جنریٹو AI کے بنیادی اصول اور ایپلی کیشن ڈیولپمنٹ سکھاتا ہے۔ یہ کورس مبتدیوں کے لیے بنایا گیا ہے اور بنیادی تصورات سے لے کر پروڈکشن کے لیے تیار ایپلی کیشنز بنانے تک ہر موضوع کا احاطہ کرتا ہے۔
 
 **اہم ٹیکنالوجیز:**
-- لائبریریوں کے ساتھ Python 3.9+؛ `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/لائبریریوں کے ساتھ Node.js میں JavaScript؛ `openai` (Azure OpenAI اور Microsoft Foundry Models، دونوں کے ذریعے `/openai/v1/` اینڈپوائنٹ)
-- بیٹا `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK کو 2026-08-26 کو ریٹائر کر دیا گیا تھا؛ اسے استعمال نہ کریں — اس کے بجائے `openai` SDK کو Foundry `/openai/v1/` اینڈپوائنٹ کے ساتھ استعمال کریں
-- Azure OpenAI Service، OpenAI API، اور Microsoft Foundry Models (GitHub Models کو جولائی 2026 کے آخر میں ریٹائر کر دیا گیا تھا)
-- تعامل پر مبنی تعلیم کے لیے Jupyter Notebooks
-- مستقل ڈیولپمنٹ ماحول کے لیے Dev Containers
+- Python 3.12+ (Python 3.14.11 تجویز کردہ) لائبریریوں کے ساتھ: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/Node.js اور لائبریریوں کے ساتھ JavaScript: `openai` (Azure OpenAI اور Microsoft Foundry Models، دونوں اس کے ذریعے `/openai/v1/` اینڈ پوائنٹ)
+- بیٹا `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK کو 2026-08-26 کو ریٹائر کر دیا گیا؛ اسے استعمال نہ کریں—اس کے بجائے استعمال کریں `openai` Foundry کے لیے SDK `/openai/v1/` اینڈ پوائنٹ کے بجائے
+- Azure OpenAI Service، OpenAI API، اور Microsoft Foundry Models (GitHub Models جولائی 2026 کے آخر میں ریٹائر کر دیا گیا)
+- باہمی تعامل کے ساتھ سیکھنے کے لیے Jupyter Notebooks
+- یکساں ترقیاتی ماحول کے لیے Dev Containers
 
 **ریپوزٹری کی ساخت:**
 - 21 نمبر وار اسباق کی ڈائریکٹریز (00-21) جن میں README، کوڈ کی مثالیں اور اسائنمنٹس شامل ہیں
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Python ماحول کا سیٹ اپ
+
+نئے ماحول کے لیے Python 3.14.11 استعمال کریں۔ Python 3.12 کم از کم معاونت یافتہ ورژن ہے۔
+اسباق کے لیے اپنی requirements فائل کے ساتھ ایک الگ ماحول بنائیں۔
 
 ```bash
 # Create virtual environment
@@ -76,15 +79,15 @@ npm install
 API رسائی درکار رکھنے والے تمام اسباق میں، میں متعین کردہ ماحولیاتی متغیرات استعمال کیے جاتے ہیں `.env`:
 
 - `OPENAI_API_KEY` - OpenAI API کے لیے
-- `AZURE_OPENAI_API_KEY` - Microsoft Foundry میں Azure OpenAI کے لیے (Azure OpenAI Service اب Microsoft Foundry کا حصہ ہے: https://ai.azure.com)
+- `AZURE_OPENAI_API_KEY` - Microsoft Foundry میں Azure OpenAI کے لیے (Azure OpenAI سروس اب Microsoft Foundry کا حصہ ہے: https://ai.azure.com)
 - `AZURE_OPENAI_ENDPOINT` - Azure OpenAI اینڈپوائنٹ URL (Foundry ریسورس اینڈپوائنٹ)
-- `AZURE_OPENAI_DEPLOYMENT` - چیٹ کمپلیشن ماڈل کی ڈیپلائمنٹ کا نام (کورس کی طے شدہ قدر: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - ایمبیڈنگز ماڈل کی ڈیپلائمنٹ کا نام (کورس کی طے شدہ قدر: `text-embedding-3-small`)
+- `AZURE_OPENAI_DEPLOYMENT` - چیٹ تکمیل ماڈل کی تعیناتی کا نام (کورس کی طے شدہ قدر: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - ایمبیڈنگز ماڈل کی تعیناتی کا نام (کورس کی طے شدہ قدر: `text-embedding-3-small`)
 - `AZURE_OPENAI_API_VERSION` - API ورژن (طے شدہ قدر: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Hugging Face ماڈلز کے لیے
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry ریسورس کا بنیادی URL (مثلاً `https://<resource-name>.services.ai.azure.com`، کوئی `/models` سفکس نہیں) ملٹی پرووائیڈر ماڈل کیٹلاگ کے لیے؛ نمونوں میں `/openai/v1/` شامل کیا جاتا ہے اور `openai` SDK استعمال کیا جاتا ہے
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API کی (ریٹائر شدہ API کی جگہ لیتا ہے `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - ایک غیر استدلالی ماڈل (مثلاً `Llama-3.3-70B-Instruct`) جسے `temperature` نمونے استعمال کرتے ہیں، کیونکہ استدلالی ماڈلز سیمپلنگ کنٹرولز کی معاونت نہیں کرتے
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry ریسورس کا بنیادی URL (مثلاً `https://<resource-name>.services.ai.azure.com`، بغیر کسی `/models` لاحقے کے) ملٹی پرووائیڈر ماڈل کیٹلاگ کے لیے؛ نمونے شامل کرتے ہیں `/openai/v1/` اور استعمال کرتے ہیں `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API کلید (متروک کی جگہ لیتا ہے `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - غیر استدلالی ماڈل (مثلاً `Llama-3.3-70B-Instruct`) جسے `temperature` کی مثالوں میں، کیونکہ استدلالی ماڈل سیمپلنگ کنٹرولز کو سپورٹ نہیں کرتے
 
 ### ماڈلز سے متعلق طریقۂ کار (اہم)
 
@@ -145,9 +148,9 @@ jupyter notebook
 ### TypeScript
 
 - استعمال کریں `dotenv` ماحولیاتی متغیرات کے لیے پیکیج
-- ہر ایپ کے لیے TypeScript کی کنفیگریشن `tsconfig.json` میں
-- استعمال کریں `openai` Azure OpenAI اور Microsoft Foundry Models، دونوں کے لیے پیکیج (کلائنٹ کو `/openai/v1/` اینڈپوائنٹ پر بھیجیں)کال کریں `client.responses.create` OpenAI ماڈلز کے لیے، مثلاً `gpt-5-mini`؛ استعمال کریں `client.chat.completions.create` غیر OpenAI ماڈلز کے لیے (مثلاً Llama، Mistral) اور `temperature` ڈیموز کے لیے
-- استعمال کریں `nodemon` خودکار ری لوڈ کے ساتھ ڈیولپمنٹ کے لیے
+- TypeScript کی ترتیب `tsconfig.json` ہر ایپ کے لیے
+- استعمال کریں `openai` Azure OpenAI اور Microsoft Foundry Models دونوں کے لیے پیکیج (کلائنٹ کو `/openai/v1/` اینڈپوائنٹ). کال کریں `client.responses.create` OpenAI ماڈلز کے لیے، جیسے `gpt-5-mini`؛ استعمال کریں `client.chat.completions.create` غیر OpenAI ماڈلز کے لیے (مثلاً Llama، Mistral) اور کے لیے `temperature` ڈیموز
+- استعمال کریں `nodemon` آٹو ری لوڈ کے ساتھ ڈیولپمنٹ کے لیے
 - چلانے سے پہلے بنائیں: `npm run build` پھر `npm start`
 
 ### عمومی اصول
@@ -161,11 +164,12 @@ jupyter notebook
 
 ### Markdown کا انداز
 
-- تمام URLs کو `[text](../../url)` فارمیٹ میں لپیٹیں، اور اضافی خالی جگہیں نہ ہوں
-- نسبتی لنکس کا آغاز `./` یا `../`
-- سے ہونا چاہیے `?WT.mc_id=academic-105485-koreyst`
-- Microsoft ڈومینز کے تمام لنکس میں ٹریکنگ ID شامل ہونی چاہیے: (URLs میں کسی ملک کے مخصوص لوکیل استعمال نہ کریں `/en-us/`)
-- تصاویر `./images` فولڈر میں وضاحتی ناموں کے ساتھ محفوظ کی جاتی ہیں
+- وضاحتی Markdown لنکس استعمال کریں، لنک کا متن مربع قوسین میں اور URL قوسین میں لکھیں
+- نسبتی لنکس کا آغاز لازماً `./` یا `../`
+- Microsoft ڈومینز کے تمام لنکس میں یہ ٹریکنگ ID شامل ہونا لازمی ہے: `?WT.mc_id=academic-105485-koreyst`
+- تیار کردہ `translations/` ڈائریکٹری کے لنکس کو ٹریکنگ IDs کی ضرورت نہیں؛ تاہم ان کی ہدف فائلیں موجود ہونی چاہییں
+- URLs میں ملک کے لحاظ سے مخصوص لوکیلز شامل نہ کریں (سے گریز کریں `/en-us/`)
+- میں محفوظ تصاویر `./images` وضاحتی ناموں والے فولڈر میں
 - فائل ناموں میں انگریزی حروف، اعداد اور ڈیش استعمال کریں
 
 ### ترجمے کی معاونت
@@ -203,12 +207,19 @@ jupyter notebook
    - جہاں لاگو ہو، Azure OpenAI اور OpenAI API دونوں کے ساتھ آزمائیں
    - تصدیق کریں کہ جہاں معاونت موجود ہو وہاں مثالیں Microsoft Foundry Models کے ساتھ کام کرتی ہیں
 
-### خودکار ٹیسٹ موجود نہیں
+### خودکار ٹیسٹ
 
-یہ ایک تعلیمی ریپوزٹری ہے جس کی توجہ ٹیوٹوریلز اور مثالوں پر ہے۔ چلانے کے لیے کوئی یونٹ ٹیسٹ یا انٹیگریشن ٹیسٹ نہیں ہیں۔ توثیق بنیادی طور پر ان طریقوں سے ہوتی ہے:
-- کوڈ کی مثالوں کی دستی جانچ
-- Markdown کی توثیق کے لیے GitHub Actions
-- تعلیمی مواد کا کمیونٹی جائزہ
+ریپوزٹری کی جڑ سے مشترکہ یوٹیلیٹی ٹیسٹ اور سائنسی نمونوں کے ریگریشن چیکس چلائیں:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+سائنسی جانچیں حقیقی عددی لائبریریوں کے ساتھ نوٹ بک کا کوڈ چلاتی ہیں اور مصنوعی
+فراہم کنندہ کے جوابات۔ یہ لائیو ماڈل کی دستیابی، اسناد، یا
+سروس کے رویے کی توثیق نہیں کرتیں۔ لائیو فراہم کنندہ کی جانچ الگ رکھیں اور ان کے راز کبھی commit نہ کریں۔
 
 ## Pull Request کے رہنما اصول
 
@@ -258,10 +269,10 @@ jupyter notebook
 
 ### Dev Containers کے ساتھ کام کرنا
 
-1. ریپوزٹری میں شامل ہے `.devcontainer/devcontainer.json`
-2. پوسٹ کریئٹ اسکرپٹ Python کی ڈیپینڈنسیز خودکار طور پر انسٹال کرتا ہے
-3. Python اور Jupyter کی ایکسٹینشنز پہلے سے کنفیگر ہیں
-4. ماحول کی بنیاد ہے `mcr.microsoft.com/devcontainers/universal:2.11.2`
+1. ریپوزٹری میں شامل ہیں `.devcontainer/devcontainer.json`
+2. پوسٹ کریئیٹ اسکرپٹ Python کی انحصاریاں خودکار طور پر انسٹال کرتی ہے
+3. Python اور Jupyter کی ایکسٹینشنز پہلے سے ترتیب دی گئی ہیں
+4. ماحول اس پر مبنی ہے `mcr.microsoft.com/devcontainers/universal:2.13`، جس میں Python فیچر کے ذریعے Python 3.14.11 منتخب کیا گیا ہے
 
 ## ڈیپلائمنٹ اور اشاعت
 
@@ -284,9 +295,9 @@ npm run convert
 ### عام مسائل
 
 **Python امپورٹ کی خرابیاں**:
-- یقینی بنائیں کہ ورچوئل ماحول فعال ہے
+- یقینی بنائیں کہ ورچوئل انوائرنمنٹ فعال ہے
 - چلائیں `pip install -r requirements.txt`
-- جانچیں کہ Python کا ورژن 3.9 یا اس سے نیا ہے
+- تصدیق کریں کہ Python کا ورژن 3.12 یا اس سے جدید ہے (3.14.11 کی سفارش کی جاتی ہے)
 
 **TypeScript کی تعمیر میں خرابیاں**:
 - چلائیں `npm install` مخصوص ایپ ڈائریکٹری میں
@@ -306,11 +317,11 @@ npm run convert
 ## مزید وسائل
 
 - [کورس سیٹ اپ گائیڈ](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [حصہ لینے کے رہنما اصول](./CONTRIBUTING.md)
-- [ضابطۂ اخلاق](./CODE_OF_CONDUCT.md)
-- [سیکیورٹی پالیسی](./SECURITY.md)
-- [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [اعلیٰ درجے کے کوڈ نمونوں کا مجموعہ](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [تعاون کے رہنما اصول](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [ضابطۂ اخلاق](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [سیکیورٹی پالیسی](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
+- [Azure AI ڈسکارڈ](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+- [جدید کوڈ نمونوں کا مجموعہ](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
 ## پروجیکٹ سے متعلق خصوصی نوٹس
 

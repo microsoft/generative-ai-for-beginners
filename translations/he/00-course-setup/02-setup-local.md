@@ -1,34 +1,48 @@
-# התקנה מקומית 🖥️
+# הגדרה מקומית 🖥️
 
 **השתמשו במדריך הזה אם אתם מעדיפים להריץ הכול במחשב הנייד שלכם.**   
-יש לכם שתי אפשרויות: **(A) Python מקומי + סביבה וירטואלית** או **(B) מכל פיתוח של VS Code עם Docker**.  
-בחרו באפשרות שנראית לכם פשוטה יותר—שתיהן מובילות לאותם שיעורים.
+יש לכם שתי אפשרויות: **(א׳) Python מקורי + סביבה וירטואלית** או **(ב׳) מכל Dev Container של VS Code עם Docker**.  
+בחרו באפשרות שנוחה לכם יותר — שתיהן מובילות לאותם שיעורים.
 
-## 1.  דרישות מקדימות
+## 1. דרישות מקדימות
 
 | כלי               | גרסה / הערות                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
-| **Python**         | 3.10 + (הורידו אותו מ־<https://python.org>)                                            |
-| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) לדוגמאות TypeScript בשיעורים 6-9 ו־11 |
-| **Git**            | העדכנית ביותר (כלולה ב־Xcode / Git for Windows / מנהל החבילות של Linux)                   |
-| **VS Code**        | אופציונלי אך מומלץ <https://code.visualstudio.com>                             |
-| **Docker Desktop** | *רק* עבור אפשרות B. התקנה בחינם: <https://docs.docker.com/desktop/>                |
+| **Python**         | [Python 3.14.11](https://www.python.org/downloads/release/python-31411/) מומלצת; נדרשת לפחות Python 3.12 |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) לדוגמאות TypeScript בשיעורים 6–9 ו-11 |
+| **Git**            | העדכנית ביותר (כלול עם Xcode / Git for Windows / מנהל החבילות של Linux)                   |
+| **VS Code**        | לא חובה, אך מומלץ <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *רק* עבור אפשרות ב׳. התקנה בחינם: <https://docs.docker.com/desktop/>                |
 
-> 💡 **טיפ** – ודאו שהכלים מותקנים בטרמינל:  
+> 💡 **טיפ** – ודאו שהכלים זמינים במסוף:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-עבור דוגמאות TypeScript, בדקו את `node --version` לפני התקנת התלויות. בכל תיקיית דוגמה, הריצו `npm ci`, `npm run build` ו־`npm start`. השאירו את מהדר TypeScript 5 הכלול: הדוגמאות משתמשות ב־`ts-node`, שדורש API של מהדר ש־TypeScript 7 אינו מספק.
+בדוגמאות TypeScript, בדקו `node --version` לפני התקנת התלויות. בכל תיקיית דוגמה הריצו `npm ci`, `npm run build`, וכן `npm start`. השאירו את מהדר TypeScript 5 הכלול: הדוגמאות משתמשות ב- `ts-node`, שדורש API של מהדר שאינו זמין ב-TypeScript 7.
 
-## 2.  אפשרות A – Python מקומי (המהיר ביותר)
+Python 3.14 מקבלת תיקוני באגים ותיקוני אבטחה מפרויקט Python. Python
+3.12 ו-3.13 ממשיכות לקבל תיקוני אבטחה, אך אינן נקודת ההתחלה המומלצת
+לסביבה חדשה. בדקו את [סטטוס הגרסאות של Python](https://devguide.python.org/versions/)
+בעת בחירת מפרש.
 
-### שלב 1  שכפלו את המאגר הזה
+התחילו בגרסה המומלצת במקום להניח שגרסת Python חדשה יותר
+כוללת חבילות לכל השיעורים. בפרט, ספריית FAISS שבה משתמשים בשיעור 20
+דורשת גרסה שנבנתה עבור גרסת Python ומערכת ההפעלה שלכם.
+
+## 2. אפשרות א׳ – Python מקורי (המהירה ביותר)
+
+### שלב 1: שכפלו את המאגר הזה
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-### שלב 2 צרו והפעילו סביבה וירטואלית
+### שלב 2: צרו והפעילו סביבה וירטואלית
+
+תחילה, הריצו `python --version` כדי לבדוק באיזה מפרש משתמש המסוף שלכם.
+אם אתם משדרגים סביבה קיימת, צרו סביבה חדשה עם התקנת
+Python החדשה במקום להעתיק את הסביבה הישנה. סביבה וירטואלית
+מפרידה את החבילות של הקורס הזה מפרויקטים אחרים.
 
 ```bash
 python -m venv .venv          # make one
@@ -36,94 +50,97 @@ source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ כעת שורת הפקודה אמורה להתחיל ב־(.venv)—המשמעות היא שאתם בתוך הסביבה.
+✅ שורת הפקודה אמורה להתחיל כעת ב- (.venv)— פירוש הדבר שאתם בתוך הסביבה.
 
-### שלב 3 התקינו את התלויות
+### שלב 3: התקינו את התלויות
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m pip check
 ```
+
+אם לשיעור יש קובץ `requirements.txt`משלה, צרו עבורו סביבה וירטואלית נפרדת
+והתקינו דווקא את הקובץ הזה. כך נשמרות יחד גרסאות ה-SDK שלו;
+לדוגמה, בשיעור 17 נעשה שימוש בערימה נפרדת של Agent Framework עם גרסאות נעולות.
 
 דלגו לסעיף 3 בנושא [מפתחות API](#3-add-your-api-keys)
 
-## 2. אפשרות B – מכל פיתוח של VS Code (Docker)
+## 2. אפשרות ב׳ – מכל הפיתוח של VS Code (Docker)
 
-הגדרנו את המאגר ואת הקורס הזה עם [מכל פיתוח](https://containers.dev?WT.mc_id=academic-105485-koreyst) הכולל סביבת ריצה אוניברסלית שתומכת בפיתוח ב־Python3, ב־.NET, ב־Node.js וב־Java. התצורה הקשורה לכך מוגדרת בקובץ `devcontainer.json` שנמצא בתיקיית `.devcontainer/` שבשורש המאגר הזה.
+הגדרנו את המאגר ואת הקורס הזה באמצעות [מכל פיתוח](https://containers.dev?WT.mc_id=academic-105485-koreyst) שכולל את כלי .NET, Node.js ו-Java של תמונת Universal ובוחר ב-Python 3.14.11. ההגדרות נמצאות ב- `.devcontainer/devcontainer.json`. בעת פתיחת מחברת, בחרו בליבת **Python (קורס GenAI)** .
 
->**למה לבחור באפשרות הזאת?**
->סביבה זהה ל־Codespaces; אין סטייה בין התלויות.
+>**למה לבחור באפשרות הזו?**
+>סביבה זהה ל-Codespaces; ללא סטייה בתלויות.
 
-### שלב 0 התקינו את התוספות
+### שלב 0: התקינו את הרכיבים הנוספים
 
-Docker Desktop – ודאו ש־```docker --version``` פועל.
-ההרחבה VS Code Remote – Containers (מזהה: ms-vscode-remote.remote-containers).
+Docker Desktop – ודאו שהוא ```docker --version``` עובד.
+ההרחבה Remote – Containers של VS Code (מזהה: ms-vscode-remote.remote-containers).
 
-### שלב 1 פתחו את המאגר ב־VS Code
+### שלב 1: פתחו את המאגר ב-VS Code
 
-קובץ ▸ פתיחת תיקייה…  → generative-ai-for-beginners
+קובץ ▸ פתיחת תיקייה… → generative-ai-for-beginners
 
 VS Code מזהה את .devcontainer/ ומציג בקשה.
 
-### שלב 2 פתחו מחדש בתוך מכל
+### שלב 2: פתחו מחדש בתוך המכל
 
-לחצו על “פתיחה מחדש בתוך מכל”. Docker יבנה את התמונה (≈ 3 דקות בפעם הראשונה).
-כששורת הפקודה של הטרמינל מופיעה, אתם בתוך המכל.
+לחצו על „פתיחה מחדש בתוך המכל”. הבנייה הראשונה עשויה להימשך כמה דקות, בזמן ש-Python וחבילות הקורס מותקנות.
+כשתופיע שורת הפקודה במסוף, תהיו בתוך המכל.
 
-## 2.  אפשרות C – Miniconda
+## 2. אפשרות ג׳ – Miniconda
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) הוא מתקין קל משקל להתקנת [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python וכמה חבילות.
-Conda עצמו הוא מנהל חבילות שמקל על הגדרה ומעבר בין [**סביבות וירטואליות**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) וחבילות שונות של Python. הוא גם שימושי להתקנת חבילות שאינן זמינות דרך `pip`.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) הוא מתקין קל משקל להתקנת [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python וכמה חבילות נוספות.
+Conda עצמה היא מנהלת חבילות שמקלה על הגדרה ומעבר בין סביבות Python [**וירטואליות**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) וחבילות שונות. היא גם שימושית להתקנת חבילות שאינן זמינות דרך `pip`.
 
-### שלב 0  התקינו את Miniconda
+### שלב 0: התקינו את Miniconda
 
-עקבו אחר [מדריך ההתקנה של MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) כדי להגדיר אותו.
+פעלו לפי [מדריך ההתקנה של MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) כדי להגדיר אותה.
 
 ```bash
 conda --version
 ```
 
-### שלב 1 צרו סביבה וירטואלית
+### שלב 1: צרו סביבה וירטואלית
 
-צרו קובץ סביבה חדש (*environment.yml*). אם אתם עובדים עם Codespaces, צרו אותו בתיקיית `.devcontainer`, כלומר `.devcontainer/environment.yml`.
+השתמשו בקובץ `.devcontainer/environment.yml` הכלול במאגר, מתיקיית השורש שלו.
 
-### שלב 2  מלאו את קובץ הסביבה
+### שלב 2: מלאו את קובץ הסביבה
 
-הוסיפו את הקטע הבא ל־`environment.yml`
+הקובץ בוחר בתיקון העדכני ביותר של Python 3.14 הזמין בערוץ `defaults`
+של Conda. חבילות Conda עשויות להתעכב ביחס לגרסה שפורסמה באתר Python.org; השתמשו באפשרות א׳
+אם דרוש לכם באופן מיידי מפרש Python 3.14.11 מדויק.
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
  - defaults
- - microsoft
 dependencies:
-- python=<python-version>
-- openai
-- python-dotenv
+- python=3.14
 - pip
-- pip:
-    - azure-ai-ml
-
 ```
 
-### שלב 3 צרו את סביבת Conda
+### שלב 3: צרו את סביבת Conda
 
-הריצו את הפקודות הבאות בשורת הפקודה/בטרמינל
+הריצו את הפקודות שלהלן בשורת הפקודה/במסוף
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-עיינו ב[מדריך סביבות Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) אם נתקלתם בבעיות.
+עיינו במדריך [לסביבות Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) אם נתקלתם בבעיות.
 
-## 2  אפשרות D – Jupyter הקלאסי / Jupyter Lab (בדפדפן)
+## 2. אפשרות ד׳ – Jupyter הקלאסי / Jupyter Lab (בדפדפן שלכם)
 
-> **למי זה מתאים?**  
-> לכל מי שאוהב את ממשק Jupyter הקלאסי או רוצה להריץ מחברות בלי VS Code.  
+> **למי זה מיועד?**  
+> לכל מי שאוהבים את ממשק Jupyter הקלאסי או רוצים להריץ מחברות בלי VS Code.  
 
-### שלב 1  ודאו ש־Jupyter מותקן
+### שלב 1: ודאו ש-Jupyter מותקן
 
-כדי להפעיל את Jupyter באופן מקומי, עברו לטרמינל/לשורת הפקודה, נווטו לתיקיית הקורס והריצו:
+כדי להפעיל את Jupyter באופן מקומי, פתחו את המסוף/נווטו אל תיקיית הקורס והפעילו:
 
 ```bash
 jupyter notebook
@@ -135,24 +152,24 @@ jupyter notebook
 jupyterhub
 ```
 
-הפעולה תפעיל מופע של Jupyter, וכתובת ה־URL לגישה אליו תוצג בחלון שורת הפקודה.
+פעולה זו תפעיל מופע של Jupyter, וכתובת ה-URL לגישה אליו תוצג בחלון שורת הפקודה.
 
-לאחר שתיכנסו לכתובת ה־URL, תראו את מתווה הקורס ותוכלו לנווט לכל קובץ `*.ipynb`. לדוגמה, `08-building-search-applications/python/oai-solution.ipynb`.
+לאחר שתיכנסו לכתובת ה-URL, תראו את מתווה הקורס ותוכלו לנווט אל כל `*.ipynb` קובץ. לדוגמה, `08-building-search-applications/python/oai-solution.ipynb`.
 
-## 3. הוסיפו את מפתחות ה־API שלכם
+## 3. הוספת מפתחות ה-API שלכם
 
-חשוב לשמור על בטיחות מפתחות ה־API שלכם כשבונים כל סוג של יישום. מומלץ לא לאחסן מפתחות API ישירות בקוד. העלאת הפרטים האלה למאגר ציבורי עלולה ליצור בעיות אבטחה ואף לגרור עלויות לא רצויות אם גורם זדוני ישתמש בהם.
-לפניכם מדריך שלב אחר שלב ליצירת קובץ `.env` עבור Python ולהוספת פרטי הכניסה שלכם ל־Microsoft Foundry Models:
+חשוב לשמור על בטיחותם ואבטחתם של מפתחות ה-API בעת בניית כל סוג של יישום. אנו ממליצים שלא לשמור מפתחות API ישירות בקוד. התחייבות של פרטים אלה למאגר ציבורי עלולה לגרום לבעיות אבטחה ואף לעלויות בלתי רצויות אם גורם זדוני ישתמש בהם.
+הנה מדריך שלב אחר שלב ליצירת קובץ `.env` עבור Python ולהוספת פרטי הכניסה שלכם ל-Microsoft Foundry Models:
 
-> **הערה:** מדריך זה משתמש ב־[Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [שיעור 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) דורש Python 3.11+ ומשתמש באימות Microsoft Entra ID במקום במפתחות API של מודל; פעלו לפי הוראות ההגדרה שבשיעור עצמו. מעדיפים לעבוד באופן מלא במצב לא מקוון? ראו את [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **הערה:** המדריך הזה משתמש ב- [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [בשיעור 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) נעשה שימוש באותה גרסת Python מינימלית ובאימות Microsoft Entra ID במקום במפתחות API של מודל; פעלו לפי הוראות ההגדרה שבשיעור. מעדיפים לעבוד ללא חיבור לרשת? ראו את [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **נווטו לתיקיית הפרויקט שלכם**: פתחו את הטרמינל או את שורת הפקודה ונווטו לתיקיית השורש של הפרויקט, שבה תרצו ליצור את קובץ `.env`.
+1. **נווטו אל תיקיית הפרויקט שלכם**: פתחו את המסוף או את שורת הפקודה ונווטו אל תיקיית השורש של הפרויקט, שבה תרצו ליצור את קובץ `.env` .
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **צרו את קובץ `.env`**: השתמשו בעורך הטקסט המועדף עליכם כדי ליצור קובץ חדש בשם `.env`. אם אתם משתמשים בשורת הפקודה, אפשר להשתמש ב־`touch` (במערכות מבוססות Unix) או ב־`echo` (ב־Windows):
+2. **צרו את `.env` הקובץ**: השתמשו בעורך הטקסט המועדף עליכם כדי ליצור קובץ חדש בשם `.env`. אם אתם משתמשים בשורת הפקודה, תוכלו להשתמש ב- `touch` (במערכות מבוססות Unix) או ב- `echo` (ב-Windows):
 
    מערכות מבוססות Unix:
 
@@ -166,7 +183,7 @@ jupyterhub
    echo . > .env
    ```
 
-3. **ערכו את קובץ `.env`**: פתחו את קובץ `.env` בעורך טקסט (למשל VS Code, Notepad++ או כל עורך אחר). הוסיפו לקובץ את השורות הבאות והחליפו את מצייני המיקום בנקודת הקצה של פרויקט Microsoft Foundry ובמפתח ה־API שלכם:
+3. **ערכו את `.env` הקובץ**: פתחו את קובץ ה- `.env` בעורך טקסט (למשל VS Code, Notepad++ או כל עורך אחר). הוסיפו לקובץ את השורות הבאות והחליפו את מצייני המקום בנקודת הקצה ובמפתח ה-API האמיתיים של פרויקט Microsoft Foundry שלכם:
 
    ```env
    AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
@@ -175,13 +192,13 @@ jupyterhub
 
 4. **שמרו את הקובץ**: שמרו את השינויים וסגרו את עורך הטקסט.
 
-5. **התקינו את `python-dotenv`**: אם עדיין לא עשיתם זאת, תצטרכו להתקין את החבילה `python-dotenv` כדי לטעון משתני סביבה מקובץ `.env` ליישום Python שלכם. אפשר להתקין אותה באמצעות `pip`:
+5. **התקנה `python-dotenv`**: אם עדיין לא עשיתם זאת, תצטרכו להתקין את חבילת `python-dotenv` כדי לטעון משתני סביבה מקובץ ה- `.env` אל יישום Python שלכם. תוכלו להתקין אותה באמצעות `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **טענו משתני סביבה בסקריפט Python שלכם**: בסקריפט Python שלכם, השתמשו בחבילה `python-dotenv` כדי לטעון את משתני הסביבה מקובץ `.env`:
+6. **טעינת משתני סביבה בסקריפט Python שלכם**: בסקריפט Python שלכם, השתמשו בחבילת `python-dotenv` כדי לטעון את משתני הסביבה מקובץ ה- `.env` :
 
    ```python
    from dotenv import load_dotenv
@@ -197,30 +214,30 @@ jupyterhub
    print(endpoint)
    ```
 
-זה הכול! יצרתם בהצלחה קובץ `.env`, הוספתם אליו את פרטי הכניסה שלכם ל־Microsoft Foundry Models וטענתם אותם ליישום Python שלכם.
+זה הכול! יצרתם בהצלחה קובץ `.env` , הוספתם אליו את פרטי הכניסה שלכם ל-Microsoft Foundry Models וטענתם אותם ליישום Python שלכם.
 
-🔐 לעולם אל תעלו את .env למאגר—הוא כבר מופיע ב־.gitignore.
-ההוראות המלאות לכל ספק מופיעות ב־[`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
+🔐 לעולם אל תבצעו commit לקובץ .env — הוא כבר מופיע ב-.gitignore.
+הוראות מלאות לספקים מופיעות ב- [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. מה הלאה?
 
-| אני רוצה…          | עברו אל…                                                                  |
+| אני רוצה…          | מעבר אל…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
 | להתחיל את שיעור 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
 | להגדיר ספק LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
-| לפגוש לומדים אחרים | [הצטרפו ל־Discord שלנו](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| להכיר לומדים אחרים | [להצטרף ל-Discord שלנו](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## 5. פתרון בעיות
 
 | תסמין                                   | פתרון                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
-| `python not found`                        | הוסיפו את Python ל־PATH או פתחו מחדש את הטרמינל לאחר ההתקנה            |
-| `pip` לא מצליח לבנות wheels (Windows)       | `pip install --upgrade pip setuptools wheel` ואז נסו שוב.        |
+| `python not found`                        | הוסיפו את Python ל-PATH או פתחו מחדש את המסוף לאחר ההתקנה            |
+| `pip` בניית wheels נכשלת (Windows)       | `pip install --upgrade pip setuptools wheel` ואז נסו שוב.        |
 | `ModuleNotFoundError: dotenv`             | הריצו `pip install -r requirements.txt` (הסביבה לא הותקנה).   |
-| בניית Docker נכשלת עם *No space left*        | Docker Desktop ▸ *הגדרות* ▸ *משאבים* → הגדילו את שטח הדיסק. |
-| VS Code ממשיך לבקש פתיחה מחדש         | ייתכן ששתי האפשרויות פעילות; בחרו אחת (venv **או** מכל)|
-| שגיאות OpenAI 401 / 429                   | בדקו את הערך של `OPENAI_API_KEY` / מגבלות קצב הבקשות.             |
-| שגיאות בשימוש ב־Conda                        | התקינו את ספריות Microsoft AI באמצעות `conda install -c microsoft azure-ai-ml`|
+| בניית Docker נכשלת *לא נותר מקום*        | Docker Desktop ▸ *הגדרות* ▸ *משאבים* → הגדילו את שטח הדיסק. |
+| VS Code ממשיך לבקש לפתוח מחדש         | ייתכן ששתי האפשרויות פעילות; בחרו באחת מהן (venv **או** מכל)|
+| שגיאת OpenAI 401 / שגיאות 429                   | בדקו את `OPENAI_API_KEY` הערך / ומגבלות קצב הבקשות.             |
+| Conda לא מצליחה למצוא את גרסת Python המבוקשת    | בדקו אילו גרסאות זמינות בערוץ שנבחר, או השתמשו באפשרות א׳ כדי להתקין את הגרסה מ-Python.org. |
 
 ---
 

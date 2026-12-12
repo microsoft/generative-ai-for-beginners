@@ -1,19 +1,19 @@
 # הכנת נתוני תמלול
 
-סקריפטי הכנת נתוני התמלול מורידים תמלילים של סרטוני YouTube ומכינים אותם לשימוש בדוגמה Semantic Search with OpenAI Embeddings and Functions.
+סקריפטי הכנת נתוני התמלול מורידים תמלולים של סרטוני YouTube ומכינים אותם לשימוש בדוגמה Semantic Search with OpenAI Embeddings and Functions.
 
-סקריפטי הכנת נתוני התמלול נבדקו במהדורות העדכניות של Windows 11, macOS Ventura ו-Ubuntu 22.04 (ומעלה).
+סקריפטי הכנת נתוני התמלול נבדקו במהדורות העדכניות ביותר של Windows 11, macOS Ventura ו-Ubuntu 22.04 (ואילך).
 
-## יצירת המשאבים הנדרשים של Azure OpenAI Service
+## יצירת משאבי Azure OpenAI Service הנדרשים
 
 > [!IMPORTANT]
-> מומלץ לעדכן את Azure CLI לגרסה העדכנית ביותר כדי להבטיח תאימות ל-OpenAI
+> אנו ממליצים לעדכן את Azure CLI לגרסה העדכנית ביותר כדי להבטיח תאימות ל-OpenAI
 > עיינו ב [תיעוד](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. יצירת קבוצת משאבים
 
 > [!NOTE]
-> בהוראות האלה נשתמש בקבוצת המשאבים בשם "semantic-video-search" באזור East US.
+> בהוראות אלה אנו משתמשים בקבוצת המשאבים בשם "semantic-video-search" באזור East US.
 > אפשר לשנות את שם קבוצת המשאבים, אך בעת שינוי המיקום של המשאבים, 
 > בדקו את [טבלת זמינות המודלים](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
@@ -21,14 +21,14 @@
 az group create --name semantic-video-search --location eastus
 ```
 
-1. יצירת משאב של Azure OpenAI Service.
+1. יצירת משאב Azure OpenAI Service.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. אחזור נקודת הקצה והמפתחות לשימוש ביישום הזה
+1. קבלת נקודת הקצה והמפתחות לשימוש ביישום זה
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,7 +38,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. פריסת המודלים הבאים:
-   - `text-embedding-3-small` בגרסה `1`, בשם `text-embedding-3-small`
+   - `text-embedding-3-small` גרסה `1`, בשם `text-embedding-3-small`
    - `gpt-5-mini` בשם `gpt-5-mini`
 
 ```console
@@ -62,15 +62,15 @@ az cognitiveservices account deployment create \
 
 ## תוכנות נדרשות
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ומעלה
+- [Python 3.12 ואילך](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); מומלץ להשתמש ב-Python 3.14.11 עבור סביבה חדשה.
 
 ## משתני סביבה
 
-משתני הסביבה הבאים נדרשים להפעלת סקריפטי הכנת נתוני התמלול של YouTube.
+כדי להפעיל את סקריפטי הכנת נתוני תמלול YouTube נדרשים משתני הסביבה הבאים.
 
 ### ב-Windows
 
-מומלץ להוסיף את המשתנים אל `user` משתני סביבה.
+מומלץ להוסיף את המשתנים אל `user` משתני הסביבה.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` עבור [USER] > `New`.
 
 ```text
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### ב-Linux וב-macOS
 
-מומלץ להוסיף את הפקודות הבאות אל `~/.bashrc` או אל `~/.zshrc` קובץ.
+מומלץ להוסיף את פקודות ה-export הבאות אל `~/.bashrc` או `~/.zshrc` קובץ.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## התקנת ספריות Python הנדרשות
 
-סקריפטי הכנת הנתונים כלולים במאגר הזה; אין צורך לשכפל מאגר דוגמה נפרד. מתיקיית השורש של המאגר, היכנסו לתיקיית הסקריפטים וצרו סביבה וירטואלית.
+סקריפטי הכנת הנתונים כלולים במאגר זה; אין צורך לשכפל מאגר דוגמה נפרד. משורש המאגר, היכנסו לתיקיית scripts וצרו סביבה וירטואלית.
 
 ב-Windows:
 
@@ -115,9 +115,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## הפעלת סקריפטי הכנת נתוני התמלול של YouTube
+## הפעלת סקריפטי הכנת נתוני תמלול YouTube
 
-הפעילו את הפקודה המתאימה למערכת ההפעלה שלכם מתוך תיקיית `08-building-search-applications/scripts` . הסקריפטים קוראים ל-YouTube Data API ול-Azure OpenAI, והדבר עשוי להיות כרוך בחיובים.
+הפעילו את הפקודה המתאימה למערכת ההפעלה שלכם מתוך התיקייה `08-building-search-applications/scripts` תיקייה. הסקריפטים קוראים ל-YouTube Data API ול-Azure OpenAI, והדבר עשוי להיות כרוך בחיובים.
 
 ### ב-Windows
 
@@ -131,7 +131,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-אינדקס החיפוש בן שלוש הדקות נכתב אל `transcripts_the_ai_show/output/embedding_index_3m.json`.
+אינדקס החיפוש לשלוש דקות נכתב אל `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

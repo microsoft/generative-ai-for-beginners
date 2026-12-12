@@ -1,8 +1,8 @@
-# Bu kursa başlarken
+# Bu kursa Başlarken
 
-Bu kursa başlayacak ve Üretken Yapay Zeka ile neler üretmekten ilham alacağınızı görecek olmanız bizi çok heyecanlandırıyor!
+Bu kursa başlamanız ve Üretken Yapay Zekâ ile neler geliştirmek için ilham alacağınızı görmeniz bizi çok heyecanlandırıyor!
 
-Başarıya ulaşmanıza yardımcı olmak için bu sayfada kurulum adımları, teknik gereksinimler ve gerektiğinde nereden yardım alabileceğiniz açıklanmaktadır.
+Başarılı olmanızı sağlamak için bu sayfada kurulum adımları, teknik gereksinimler ve ihtiyaç duyduğunuzda yardım alabileceğiniz yerler açıklanmaktadır.
 
 ## Kurulum Adımları
 
@@ -10,42 +10,42 @@ Bu kursa başlamak için aşağıdaki adımları tamamlamanız gerekir.
 
 ### 1. Bu depoyu çatallayın
 
-[Bu deponun tamamını çatallayarak](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) kendi GitHub hesabınıza aktarın; böylece kodları değiştirebilir ve alıştırmaları tamamlayabilirsiniz. Ayrıca [yıldızlayarak (🌟) bu depoyu](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) onu ve ilgili depoları daha kolay bulabilirsiniz.
+[Bu deponun tamamını çatallayın](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) Kodu değiştirebilmek ve alıştırmaları tamamlayabilmek için kendi GitHub hesabınıza. Ayrıca [yıldız verebilir (🌟) bu depoya](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) onu ve ilgili depoları daha kolay bulmak için.
 
-### 2. Bir codespace oluşturun
+### 2. Bir Codespace oluşturun
 
-Kodu çalıştırırken bağımlılık sorunlarını önlemek için bu kursu şu ortamda çalıştırmanızı öneririz: [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
+Kodu çalıştırırken bağımlılık sorunları yaşamamak için bu kursu bir [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
 
-Çatalladığınız depoda: **Code -> Codespaces -> New on main**
+Çatalladığınız depoda: **Kod -> Codespaces -> main üzerinde yeni**
 
-![Codespace oluşturma düğmelerini gösteren iletişim kutusu](../../../translated_images/tr/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
+![Bir codespace oluşturma düğmelerini gösteren iletişim kutusu](../../../translated_images/tr/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
 #### 2.1 OpenAI örnekleri için bir gizli anahtar ekleyin
 
-1. ⚙️ Dişli simgesi -> Command Palette -> Codespaces : Manage user secret -> Add a new secret.
-2. Ad olarak şunu girin: OPENAI_API_KEY, anahtarınızı yapıştırın ve kaydedin.
+1. ⚙️ Dişli simgesi -> Komut paleti-> Codespaces: Kullanıcı gizli anahtarını yönet -> Yeni bir gizli anahtar ekle.
+2. Ad OPENAI_API_KEY, anahtarınızı yapıştırın ve Kaydet'e tıklayın.
 
-Şu ders için: [Ders 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), bu API anahtarı adımını atlayın. Dersin Python ve .NET örnekleri, bir Foundry projesiyle Microsoft Entra ID oturum açma yöntemini kullanır. Python 3.11+ veya .NET 8 SDK ya da daha yeni bir sürüm dahil olmak üzere dersin kendi bağımlılık ve ortam kurulumunu izleyin.
+Şunun için [Ders 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), bu API anahtarı adımını atlayın. Python ve .NET örneklerinde Foundry projesiyle Microsoft Entra ID oturum açma kullanılır. Python 3.12+ dahil olmak üzere dersin kendi bağımlılık ve ortam kurulum adımlarını izleyin (3.14.11 önerilir) veya .NET 8 SDK ya da üzeri.
 
 ### 3. Sırada ne var?
 
-| Şunu yapmak istiyorum…          | Şuraya gidin…                                                                  |
+| Şunu yapmak istiyorum…          | Şuraya git…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Ders 1'e başlamak      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
-| Çevrimdışı çalışmak        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
-| Bir LLM sağlayıcısı kurmak | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
-| Diğer öğrencilerle tanışmak | [Discord sunucumuza katılın](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Ders 1'e Başla      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Çevrimdışı çalış        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| Bir LLM sağlayıcısı kur | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| Diğer öğrencilerle tanış | [Discord'umuza katıl](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
-## Sorun giderme
+## Sorun Giderme
 
 
 | Belirti                                   | Çözüm                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
-| Kapsayıcı derlemesi takıldı > 10 dk            | **Codespaces ➜ “Rebuild Container”**                            |
-| `python: command not found`               | Terminal bağlanmadı; şuna tıklayın: **+** ➜ *bash*                    |
-| `401 Unauthorized` OpenAI'den            | Yanlış / süresi dolmuş `OPENAI_API_KEY`                                |
-| VS Code “Dev container mounting…” gösteriyor   | Tarayıcı sekmesini yenileyin; Codespaces bazen bağlantıyı kaybeder   |
-| Notebook çekirdeği eksik                   | Notebook menüsü ➜ **Kernel ▸ Select Kernel ▸ Python 3**           |
+| Kapsayıcı derlemesi takıldı > 10 dakika            | **Codespaces ➜ “Kapsayıcıyı yeniden oluştur””**                            |
+| `python: command not found`               | Terminal bağlanmadı; tıklayın **+** ➜ *bash*                    |
+| `401 Unauthorized` OpenAI'dan            | Yanlış / süresi dolmuş `OPENAI_API_KEY`                                |
+| VS Code'da “Geliştirme kapsayıcısı bağlanıyor…” görüntüleniyor   | Tarayıcı sekmesini yenileyin—Codespaces bazen bağlantıyı kaybedebilir   |
+| Not defteri çekirdeği eksik                   | Not defteri menüsü ➜ **Çekirdek ▸ Çekirdek Seç ▸ Python 3**           |
 
    Unix tabanlı sistemler:
 
@@ -59,24 +59,24 @@ Kodu çalıştırırken bağımlılık sorunlarını önlemek için bu kursu şu
    echo . > .env
    ```
 
-3. **Şu dosyayı `.env` düzenleyin**: Şu `.env` dosyasını bir metin düzenleyicide açın (ör. VS Code, Notepad++ veya başka bir düzenleyici). Yer tutucuları gerçek Microsoft Foundry Models uç noktanız ve anahtarınızla değiştirerek aşağıdaki satırları dosyaya ekleyin (bkz. [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) bunları nasıl alacağınızı öğrenmek için):
+3. **Dosyayı düzenleyin `.env` Dosya**: Dosyayı açın `.env` bir metin düzenleyicide (ör. VS Code, Notepad++ veya başka bir düzenleyici). Yer tutucuları Microsoft Foundry Models uç noktanız ve anahtarınızla değiştirerek aşağıdaki satırları dosyaya ekleyin (nasıl edinebileceğinizi öğrenmek için bkz. [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) bunları):
 
-   > **Not:** Barındırılan modeller için şunu kullanın: [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) . [Ders 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) model API anahtarları yerine Microsoft Entra ID kullanır; dersin kendi kurulumunu izleyin.
+   > **Not:** Kullanım [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) barındırılan modeller için. [Ders 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) model API anahtarları yerine Microsoft Entra ID kullanır; dersin kendi kurulum adımlarını izleyin.
 
    ```env
    AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Dosyayı kaydedin**: Değişiklikleri kaydedin ve metin düzenleyiciyi kapatın.
+4. **Dosyayı Kaydedin**: Değişiklikleri kaydedin ve metin düzenleyiciyi kapatın.
 
-5. **Şunu yükleyin: `python-dotenv`**: Henüz yapmadıysanız, ortam değişkenlerini şu `python-dotenv` dosyasından Python uygulamanıza yüklemek için şu paketi `.env` yüklemeniz gerekir. Şu komutla yükleyebilirsiniz: `pip`:
+5. **Yükleyin `python-dotenv`**: Henüz yüklemediyseniz, aşağıdakileri yüklemeniz gerekir: `python-dotenv` paketi; ortam değişkenlerini `.env` dosyasından Python uygulamanıza yüklemek için. Aşağıdaki komutu kullanarak yükleyebilirsiniz: `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Python betiğinizde ortam değişkenlerini yükleyin**: Python betiğinizde, ortam değişkenlerini şu `python-dotenv` dosyasından yüklemek için şu paketi `.env` kullanın:
+6. **Python Betiğinizde Ortam Değişkenlerini Yükleyin**: Python betiğinizde, `python-dotenv` paketini kullanarak ortam değişkenlerini `.env` dosyasından yükleyin:
 
    ```python
    from dotenv import load_dotenv
@@ -92,11 +92,11 @@ Kodu çalıştırırken bağımlılık sorunlarını önlemek için bu kursu şu
    print(endpoint)
    ```
 
-İşte bu kadar! Başarıyla bir `.env` dosyası oluşturdunuz, Microsoft Foundry Models kimlik bilgilerinizi eklediniz ve bunları Python uygulamanıza yüklediniz.
+Hepsi bu kadar! Başarıyla bir `.env` dosyası oluşturdunuz, Microsoft Foundry Models kimlik bilgilerinizi eklediniz ve bunları Python uygulamanıza yüklediniz.
 
-## Kendi bilgisayarınızda yerel olarak çalıştırma
+## Bilgisayarınızda Yerel Olarak Çalıştırma
 
-Python örneklerini yerel olarak çalıştırmak için [Python'u yükleyin](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ve dersinizin gereksinimlerini kontrol edin. Ders 17, Python 3.11+ ve kendine özgü bağımlılıklarını gerektirir; .NET alternatifi ise .NET 8 SDK veya daha yeni bir sürüm gerektirir.
+Python örneklerini yerel olarak çalıştırmak için [Python 3.14.11'i yükleyin](https://www.python.org/downloads/release/python-31411/) ve [yerel kurulum kılavuzunu](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)izleyin. Python 3.12, kurs için gereken en düşük sürümdür. Ders 17'nin kendine özgü bağımlılıkları vardır; .NET alternatifi için .NET 8 SDK ya da üzeri gerekir.
 
 Ardından depoyu kullanmak için klonlamanız gerekir:
 
@@ -105,69 +105,62 @@ git clone https://github.com/microsoft/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-Her şeyi aldıktan sonra başlayabilirsiniz!
+Tüm dosyaları aldıktan sonra başlayabilirsiniz!
 
 ## İsteğe Bağlı Adımlar
 
-### Miniconda kurulumu
+### Miniconda'yı yükleme
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) şunları yüklemek için hafif bir yükleyicidir: [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python ve birkaç paket.
-Conda ise farklı Python sanal ortamlarını ve paketlerini kurmayı ve bunlar arasında geçiş yapmayı kolaylaştıran bir paket yöneticisidir. Ayrıca şu yöntemle bulunamayan paketleri yüklemek için de kullanışlıdır: [**sanal ortamlar**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) ve paketler arasında geçiş yapmayı kolaylaştırır. Ayrıca şu yöntemle bulunamayan paketleri yüklemek için de kullanışlıdır: `pip`.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) yükleme amacıyla kullanılan hafif bir yükleyicidir: [Conda'yı](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python'ı ve birkaç paketi.
+Conda'nın kendisi, farklı Python ortamları arasında kurulum yapmayı ve geçiş yapmayı kolaylaştıran bir paket yöneticisidir [**sanal ortamlar**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) ve paketler. Ayrıca, üzerinden edinilemeyen paketleri yüklemek için de kullanışlıdır `pip`.
 
-Kurulum için şu kılavuzu [MiniConda kurulum kılavuzu](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) izleyebilirsiniz.
+Kurulum için [MiniConda kurulum kılavuzunu](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) izleyebilirsiniz.
 
-Miniconda'yı yükledikten sonra şu depoyu klonlamanız gerekir: [depo](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (henüz yapmadıysanız)
+Miniconda yüklendikten sonra, [deposunu](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (henüz yapmadıysanız klonlamanız gerekir)
 
-Ardından bir sanal ortam oluşturmanız gerekir. Bunu Conda ile yapmak için yeni bir ortam dosyası oluşturun (_environment.yml_). Codespaces kullanarak takip ediyorsanız bu dosyayı şu `.devcontainer` dizinde oluşturun, yani `.devcontainer/environment.yml`.
-
-Ortam dosyanızı aşağıdaki kod parçasıyla doldurun:
+Sağlanan `.devcontainer/environment.yml` dosyasını kullanın. Bu dosya, Conda'nın
+kanalında bulunan en yeni Python `defaults` 3.14 yama sürümünü seçer:
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
   - defaults
-  - microsoft
 dependencies:
-  - python=<python-version>
-  - openai
-  - python-dotenv
+  - python=3.14
   - pip
-  - pip:
-      - azure-ai-ml
 ```
 
-Conda kullanırken hatalarla karşılaşırsanız Microsoft AI Libraries paketlerini bir terminalde aşağıdaki komutu kullanarak elle yükleyebilirsiniz.
+Conda sürümleri Python.org'daki sürümlerin gerisinde kalabilir. Tam olarak Python 3.14.11 sürümünü kullanmak için
+yerel kurulum kılavuzundaki yerel Python seçeneğini [izleyin](./02-setup-local.md?WT.mc_id=academic-105485-koreyst).
+Kendine ait gereksinimler dosyası olan bir ders için ayrı bir ortam oluşturun ve
+SDK yığınlarını karıştırmak yerine bu gereksinimleri yükleyin.
 
-```
-conda install -c microsoft azure-ai-ml
-```
-
-Ortam dosyası, ihtiyaç duyduğumuz bağımlılıkları belirtir. `<environment-name>` Conda ortamınız için kullanmak istediğiniz adı ifade eder ve `<python-version>` kullanmak istediğiniz Python sürümüdür. Ders 17 için `3.11` veya daha yeni bir sürüm seçin ve yalnızca bu genel ortama güvenmek yerine dersin kendine özgü gereksinimlerini yükleyin.
-
-Bunu yaptıktan sonra aşağıdaki komutları komut satırınızda/terminalinizde çalıştırarak Conda ortamınızı oluşturabilirsiniz
+Bunları yaptıktan sonra aşağıdaki komutları komut satırınızda çalıştırarak Conda ortamınızı oluşturabilirsiniz/terminalinde
 
 ```bash
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Herhangi bir sorunla karşılaşırsanız şu kılavuza [Conda ortamları kılavuzu](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) başvurun.
+Herhangi bir sorunla karşılaşırsanız [Conda ortamları kılavuzuna](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) başvurun.
 
-### Visual Studio Code'u Python destek uzantısıyla kullanma
+### Python destek uzantısıyla Visual Studio Code kullanımı
 
-Bu kurs için şu düzenleyiciyi [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) şu uzantı yüklü olarak [Python destek uzantısı](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) kullanmanızı öneririz. Ancak bu yalnızca bir öneridir, kesin bir gereklilik değildir
+Bu kursta aşağıdaki uygulamayı kullanmanızı öneririz: [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) düzenleyicisinde [Python destek uzantısı](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) yüklü olmalıdır. Ancak bu bir öneridir; kesin bir gereklilik değildir
 
-> **Not**: Kurs deposunu VS Code'da açtığınızda projeyi bir kapsayıcı içinde kurma seçeneğiniz vardır. Bu, kurs deposunda bulunan [özel `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) dizini sayesinde mümkündür. Bu konuya daha sonra değineceğiz.
+> **Not**: Kurs deposunu VS Code'da açarak projeyi bir kapsayıcı içinde kurabilirsiniz. Bunun nedeni, kurs deposunda bulunan [özel `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) dizindir. Bu konuyla ilgili ayrıntılar ileride.
 
-> **Not**: Dizini klonlayıp VS Code'da açtığınızda, bir Python destek uzantısı yüklemeniz otomatik olarak önerilir.
+> **Not**: Dizini VS Code'da klonlayıp açtıktan sonra Python destek uzantısı yüklemeniz otomatik olarak önerilir.
 
-> **Not**: VS Code depoyu bir kapsayıcıda yeniden açmanızı önerirse, yerel olarak yüklenmiş Python sürümünü kullanmak için bu isteği reddedin.
+> **Not**: VS Code depoyu bir kapsayıcıda yeniden açmanızı önerirse, Python'ın yerel olarak yüklenmiş sürümünü kullanmak için bu isteği reddedin.
 
-### Jupyter'ı tarayıcıda kullanma
+### Tarayıcıda Jupyter kullanımı
 
-Proje üzerinde doğrudan tarayıcınızda şu ortamı kullanarak da çalışabilirsiniz: [Jupyter ortamı](https://jupyter.org?WT.mc_id=academic-105485-koreyst) . Hem klasik Jupyter hem de [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) otomatik tamamlama, kod vurgulama gibi özelliklerle oldukça kullanışlı bir geliştirme ortamı sunar.
+Projede ayrıca [Jupyter ortamını](https://jupyter.org?WT.mc_id=academic-105485-koreyst) doğrudan tarayıcınızda kullanabilirsiniz. Hem klasik Jupyter hem de [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) otomatik tamamlama, kod vurgulama ve benzeri özelliklerle oldukça kullanışlı bir geliştirme ortamı sunar.
 
-Jupyter'ı yerel olarak başlatmak için terminale/komut satırına gidin, kurs dizinine geçin ve şu komutu çalıştırın:
+Jupyter'ı yerel olarak başlatmak için terminale gidin/komut satırını açın, kurs dizinine gidin ve şu komutu çalıştırın:
 
 ```bash
 jupyter notebook
@@ -179,58 +172,58 @@ veya
 jupyterhub
 ```
 
-Bu, bir Jupyter örneği başlatır ve erişim URL'si komut satırı penceresinde gösterilir.
+Bu işlem bir Jupyter örneği başlatır ve erişim URL'si komut satırı penceresinde gösterilir.
 
-URL'ye eriştiğinizde kurs içeriğini görmeli ve herhangi bir `*.ipynb` dosyasına gidebilmelisiniz. Örneğin, `08-building-search-applications/python/oai-solution.ipynb`.
+URL'ye eriştiğinizde kursun içindekiler bölümünü görmeniz ve istediğiniz `*.ipynb` dosyaya gidebilmeniz gerekir. Örneğin, `08-building-search-applications/python/oai-solution.ipynb`.
 
 ### Bir kapsayıcıda çalıştırma
 
-Her şeyi bilgisayarınızda veya Codespace ortamında kurmaya alternatif olarak bir [kapsayıcı](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>)kullanabilirsiniz. Özel `.devcontainer` klasörü, VS Code'un projeyi bir kapsayıcı içinde kurmasını sağlar. Codespaces dışında bu işlem Docker kurulumunu gerektirir ve açıkçası biraz uğraştırıcıdır; bu nedenle yalnızca kapsayıcılarla çalışma deneyimi olanlara öneriyoruz.
+Her şeyi bilgisayarınızda veya Codespace'inizde kurmanın bir alternatifi de [kapsayıcı](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>)kullanmaktır. Kurs deposundaki özel `.devcontainer` klasör, VS Code'un projeyi bir kapsayıcı içinde kurmasını sağlar. Codespaces dışında bu işlem için Docker yüklemeniz gerekir ve açıkçası biraz uğraştırıcıdır; bu nedenle yalnızca kapsayıcılarla çalışma deneyimi olanlara öneriyoruz.
 
-GitHub Codespaces kullanırken API anahtarlarınızı güvende tutmanın en iyi yollarından biri Codespace Secrets kullanmaktır. Daha fazla bilgi için şu kılavuzu [Codespaces gizli anahtar yönetimi](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) izleyin.
+GitHub Codespaces kullanırken API anahtarlarınızı güvende tutmanın en iyi yollarından biri Codespace Secrets kullanmaktır. Daha fazla bilgi edinmek için lütfen [Codespaces gizli anahtar yönetimi](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) kılavuzunu izleyin.
 
 
 ## Dersler ve Teknik Gereksinimler
 
-Kurs, Üretken Yapay Zeka kavramlarını açıklayan “Öğren” dersleri ve mümkün olduğunda hem **Python** hem de **TypeScript** ile uygulamalı kod örnekleri içeren “Oluştur” dersleri içerir.
+Kursta, Üretken Yapay Zekâ kavramlarını açıklayan “Öğren” dersleri ve uygulamalı kod örnekleri içeren “Oluştur” dersleri bulunur. Mümkün olduğunda her iki dilde de örnekler sunulur: **Python** ve **TypeScript** dillerinde.
 
-Kodlama derslerinde Microsoft Foundry içindeki Azure OpenAI'yi kullanıyoruz. Bir Azure aboneliğine ve API anahtarına ihtiyacınız olacak. Erişim herkese açıktır; başvuru gerekmez. Bu nedenle [bir Microsoft Foundry kaynağı oluşturup bir model dağıtabilirsiniz](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) ve böylece uç noktanızı ve anahtarınızı alabilirsiniz.
+Kodlama derslerinde Microsoft Foundry'de Azure OpenAI kullanıyoruz. Bir Azure aboneliğine ve API anahtarına ihtiyacınız olacak. Erişim herkese açıktır; başvuru gerekmez. Böylece [bir Microsoft Foundry kaynağı oluşturup model dağıtabilir](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) ve uç noktanızla anahtarınızı edinebilirsiniz.
 
-Her kodlama dersi ayrıca hiçbir şey çalıştırmadan kodu ve çıktıları görüntüleyebileceğiniz bir `README.md` dosyası içerir.
+Her kodlama dersinde ayrıca bir `README.md` dosya bulunur; burada kodu ve çıktıları herhangi bir şey çalıştırmadan inceleyebilirsiniz.
 
 ## Azure OpenAI Service'i ilk kez kullanma
 
-Azure OpenAI hizmetiyle ilk kez çalışıyorsanız lütfen şu işlemi açıklayan kılavuzu izleyin: [Azure OpenAI Service kaynağı oluşturma ve dağıtma.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
+Azure OpenAI hizmetiyle ilk kez çalışıyorsanız, Azure OpenAI Service kaynağını nasıl [oluşturup dağıtacağınızı öğrenmek için lütfen bu kılavuzu izleyin.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
 
-## OpenAI API'yi ilk kez kullanma
+## OpenAI API'sini ilk kez kullanma
 
-OpenAI API ile ilk kez çalışıyorsanız lütfen şu işlemi açıklayan kılavuzu izleyin: [Arayüz oluşturma ve kullanma.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
+OpenAI API'sini ilk kez kullanıyorsanız, arayüzü nasıl [oluşturup kullanacağınızı öğrenmek için lütfen kılavuzu izleyin.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
 
 ## Diğer Öğrencilerle Tanışın
 
-Diğer öğrencilerle tanışmanız için resmi [AI Community Discord sunucumuzda](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) kanallar oluşturduk. Bu, benzer düşünen diğer girişimciler, üreticiler, öğrenciler ve Üretken Yapay Zeka alanında kendini geliştirmek isteyen herkesle bağlantı kurmanın harika bir yoludur.
+Resmî [AI Community Discord sunucumuzda](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) diğer öğrencilerle tanışabileceğiniz kanallar oluşturduk. Burası, benzer düşünen girişimcilerle, geliştiricilerle, öğrencilerle ve Üretken Yapay Zekâ alanında kendini geliştirmek isteyen herkesle bağlantı kurmak için harika bir yerdir.
 
 [![Discord kanalına katılın](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 
-Proje ekibi de öğrencilere yardımcı olmak için bu Discord sunucusunda bulunacak.
+Proje ekibi de öğrencilere yardımcı olmak için bu Discord sunucusunda olacak.
 
 ## Katkıda Bulunun
 
-Bu kurs açık kaynaklı bir girişimdir. İyileştirilebilecek alanlar veya sorunlar görürseniz lütfen bir [Pull Request](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) oluşturun veya bir [GitHub issue kaydı açın](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
+Bu kurs, açık kaynaklı bir girişimdir. Geliştirilmesi gereken alanlar veya sorunlar görürseniz lütfen bir [Çekme İsteği](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) oluşturun ya da bir [GitHub sorunu](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
 
-Proje ekibi tüm katkıları takip edecektir. Açık kaynağa katkıda bulunmak, Üretken Yapay Zeka alanındaki kariyerinizi geliştirmenin harika bir yoludur.
+bildirin. Proje ekibi tüm katkıları takip edecektir. Açık kaynağa katkıda bulunmak, Üretken Yapay Zekâ alanında kariyerinizi geliştirmek için harika bir yoldur.
 
-Çoğu katkı için, Katkıda Bulunan Lisans Sözleşmesi'ni (CLA) kabul ederek katkınızı kullanma haklarını bize verme yetkisine sahip olduğunuzu ve bu hakları gerçekten verdiğinizi beyan etmeniz gerekir. Ayrıntılar için şu adresi ziyaret edin: [CLA, Katkıda Bulunan Lisans Sözleşmesi web sitesi](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
+Çoğu katkı için Katkıda Bulunan Lisans Sözleşmesi'ni kabul etmeniz gerekir (CLA) ; bu sözleşmede, katkınızı kullanma haklarını bize verme yetkisine sahip olduğunuzu ve bu hakları gerçekten verdiğinizi beyan edersiniz. Ayrıntılar için şu adresi ziyaret edin: [CLA, Katkıda Bulunan Lisans Sözleşmesi web sitesi](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
 
-Önemli: Bu depodaki metinleri çevirirken lütfen makine çevirisi kullanmadığınızdan emin olun. Çevirileri topluluk aracılığıyla doğrulayacağız; bu nedenle lütfen yalnızca yetkin olduğunuz dillere çeviri yapmak için gönüllü olun.
+Önemli: Bu depodaki metinleri çevirirken lütfen makine çevirisi kullanmayın. Çevirileri topluluk aracılığıyla doğrulayacağız; bu nedenle lütfen yalnızca yeterli düzeyde bildiğiniz diller için çeviri gönüllüsü olun.
 
-Bir pull request gönderdiğinizde CLA botu, bir CLA sağlamanız gerekip gerekmediğini otomatik olarak belirler ve PR'yi uygun şekilde işaretler (ör. etiket veya yorum). Botun sağladığı talimatları izlemeniz yeterlidir. CLA'mızı kullanan tüm depolar için bunu yalnızca bir kez yapmanız gerekir.
+Bir çekme isteği gönderdiğinizde CLA-bot, CLA sunmanız gerekip gerekmediğini otomatik olarak belirler ve PR'ı uygun şekilde etiketler (ör. etiket, yorum). Botun verdiği talimatları izleyin. CLA'yı kullanan tüm depolarda bunu yalnızca bir kez yapmanız yeterlidir.
 
-Bu proje, şu davranış kurallarını benimsemiştir: [Microsoft Açık Kaynak Davranış Kuralları](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Daha fazla bilgi için Davranış Kuralları SSS bölümünü okuyun veya [opencode adresine e-posta gönderin](mailto:opencode@microsoft.com) ve diğer sorularınızı ya da yorumlarınızı iletin.
+Bu projede [Microsoft Açık Kaynak Davranış Kuralları](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst)benimsenmiştir. Daha fazla bilgi için Davranış Kuralları SSS'sini okuyun veya şu kişiyle iletişime geçin: [opencode'a e-posta gönderin](mailto:opencode@microsoft.com) ek sorularınız veya yorumlarınız için.
 
-## Haydi Başlayalım
+## Başlayalım
 
-Artık bu kurs için gerekli adımları tamamladığınıza göre, şu konuyla başlayalım: [Üretken Yapay Zeka ve LLM'lere giriş](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
+Bu kursu tamamlamak için gereken adımları tamamladığınıza göre, şimdi [Üretken Yapay Zekâ ve LLM'lere girişle başlayalım.](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
 
 ---
 

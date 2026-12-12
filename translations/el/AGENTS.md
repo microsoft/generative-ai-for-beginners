@@ -5,12 +5,12 @@
 Αυτό το αποθετήριο περιέχει ένα ολοκληρωμένο πρόγραμμα σπουδών 21 μαθημάτων που διδάσκει τα βασικά του Γεννητικού AI και την ανάπτυξη εφαρμογών. Το μάθημα έχει σχεδιαστεί για αρχάριους και καλύπτει από βασικές έννοιες μέχρι την κατασκευή εφαρμογών έτοιμων για παραγωγή.
 
 **Κύριες Τεχνολογίες:**
-- Python 3.9+ με βιβλιοθήκες: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript με Node.js και βιβλιοθήκες: `openai` (Azure OpenAI και Microsoft Foundry Models, και τα δύο μέσω του τελικού σημείου `/openai/v1/`)
-- Το beta SDK `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) αποσύρθηκε στις 2026-08-26· μην το χρησιμοποιείτε - χρησιμοποιήστε αντί αυτού το SDK `openai` με το τελικό σημείο `/openai/v1/` του Foundry
-- Azure OpenAI Service, OpenAI API και Microsoft Foundry Models (το GitHub Models αποσύρθηκε στα τέλη Ιουλίου 2026)
+- Python 3.12+ (συνιστάται η Python 3.14.11) με βιβλιοθήκες: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript με Node.js και βιβλιοθήκες: `openai` (Azure OpenAI και Microsoft Foundry Models, και τα δύο μέσω του `/openai/v1/` τελικού σημείου)
+- Η beta έκδοση του `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK αποσύρθηκε στις 2026-08-26· μην το χρησιμοποιείτε — χρησιμοποιήστε το `openai` SDK με το Foundry `/openai/v1/` τελικό σημείο
+- Azure OpenAI Service, OpenAI API και Microsoft Foundry Models (Το GitHub Models αποσύρθηκε στα τέλη Ιουλίου 2026)
 - Jupyter Notebooks για διαδραστική μάθηση
-- Dev Containers για συνεπές περιβάλλον ανάπτυξης
+- Dev Containers για ένα συνεπές περιβάλλον ανάπτυξης
 
 **Δομή Αποθετηρίου:**
 - 21 αριθμημένοι φάκελοι μαθημάτων (00-21) που περιέχουν README, παραδείγματα κώδικα και ασκήσεις
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Ρύθμιση Περιβάλλοντος Python
+
+Χρησιμοποιήστε την Python 3.14.11 για νέα περιβάλλοντα. Η Python 3.12 είναι η ελάχιστη υποστηριζόμενη έκδοση.
+Δημιουργήστε ξεχωριστό περιβάλλον για τα μαθήματα, με δικό του αρχείο απαιτήσεων.
 
 ```bash
 # Δημιουργία εικονικού περιβάλλοντος
@@ -76,15 +79,15 @@ npm install
 Όλα τα μαθήματα που απαιτούν πρόσβαση API χρησιμοποιούν μεταβλητές περιβάλλοντος ορισμένες στο `.env`:
 
 - `OPENAI_API_KEY` - Για το API της OpenAI
-- `AZURE_OPENAI_API_KEY` - Για το Azure OpenAI στο Microsoft Foundry (το Azure OpenAI Service αποτελεί πλέον μέρος του Microsoft Foundry: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - URL τελικού σημείου Azure OpenAI (τελικό σημείο πόρου Foundry)
-- `AZURE_OPENAI_DEPLOYMENT` - Όνομα ανάπτυξης μοντέλου ολοκλήρωσης συνομιλίας (προεπιλογή μαθήματος: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Όνομα ανάπτυξης μοντέλου ενσωματώσεων (προεπιλογή μαθήματος: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_KEY` - Για το Azure OpenAI στο Microsoft Foundry (Το Azure OpenAI Service αποτελεί πλέον μέρος του Microsoft Foundry: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - URL τελικού σημείου του Azure OpenAI (Τελικό σημείο του πόρου Foundry)
+- `AZURE_OPENAI_DEPLOYMENT` - Όνομα ανάπτυξης μοντέλου ολοκλήρωσης συνομιλίας (προεπιλογή του μαθήματος: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Όνομα ανάπτυξης μοντέλου ενσωματώσεων (προεπιλογή του μαθήματος: `text-embedding-3-small`)
 - `AZURE_OPENAI_API_VERSION` - Έκδοση API (προεπιλογή: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Για μοντέλα Hugging Face
-- `AZURE_INFERENCE_ENDPOINT` - Βασικό URL πόρου Microsoft Foundry (π.χ. `https://<resource-name>.services.ai.azure.com`, χωρίς κατάληξη `/models`) για τον κατάλογο μοντέλων πολλαπλών παρόχων· τα δείγματα προσθέτουν το `/openai/v1/` και χρησιμοποιούν το SDK `openai`
-- `AZURE_INFERENCE_CREDENTIAL` - Κλειδί API Microsoft Foundry Models (αντικαθιστά το αποσυρμένο `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - Ένα μοντέλο χωρίς συλλογισμό (π.χ. `Llama-3.3-70B-Instruct`) που χρησιμοποιείται στα παραδείγματα `temperature`, καθώς τα μοντέλα συλλογισμού δεν υποστηρίζουν στοιχεία ελέγχου δειγματοληψίας
+- `AZURE_INFERENCE_ENDPOINT` - Βασική διεύθυνση URL πόρου του Microsoft Foundry (π.χ. `https://<resource-name>.services.ai.azure.com`, χωρίς `/models` επίθημα) για τον κατάλογο μοντέλων πολλών παρόχων· τα δείγματα προσθέτουν `/openai/v1/` και χρησιμοποιούν το `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Κλειδί API του Microsoft Foundry Models (αντικαθιστά το καταργημένο `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - Ένα μοντέλο χωρίς συλλογισμό (π.χ. `Llama-3.3-70B-Instruct`) που χρησιμοποιείται από τα `temperature` παραδείγματα, καθώς τα μοντέλα συλλογισμού δεν υποστηρίζουν παραμέτρους δειγματοληψίας
 
 ### Συμβάσεις Μοντέλων (σημαντικό)
 
@@ -144,11 +147,11 @@ jupyter notebook
 
 ### TypeScript
 
-- Χρησιμοποιήστε το πακέτο `dotenv` για μεταβλητές περιβάλλοντος
-- Ρύθμιση παραμέτρων TypeScript στο `tsconfig.json` για κάθε εφαρμογή
-- Χρησιμοποιήστε το πακέτο `openai` τόσο για τα Azure OpenAI όσο και για τα Microsoft Foundry Models (ορίστε το endpoint του client σε `/openai/v1/`). Καλέστε το `client.responses.create` για μοντέλα OpenAI όπως το `gpt-5-mini`· χρησιμοποιήστε το `client.chat.completions.create` για μοντέλα που δεν είναι OpenAI (π.χ. Llama, Mistral) και για τα demo του `temperature`
-- Χρησιμοποιήστε το `nodemon` για ανάπτυξη με αυτόματη επαναφόρτωση
-- Κάντε build πριν από την εκτέλεση: `npm run build` και έπειτα `npm start`
+- Χρησιμοποιήστε το `dotenv` πακέτο για μεταβλητές περιβάλλοντος
+- Ρυθμίσεις TypeScript στο `tsconfig.json` για κάθε εφαρμογή
+- Χρησιμοποιήστε το `openai` πακέτο τόσο για το Azure OpenAI όσο και για τα Microsoft Foundry Models (κατευθύνετε τον client στο `/openai/v1/` endpoint). Καλέστε `client.responses.create` για μοντέλα OpenAI όπως `gpt-5-mini`· χρησιμοποιήστε `client.chat.completions.create` για μοντέλα που δεν είναι OpenAI (π.χ. Llama, Mistral) και για τις `temperature` επιδείξεις
+- Χρησιμοποιήστε `nodemon` για ανάπτυξη με αυτόματη επαναφόρτωση
+- Κάντε build πριν από την εκτέλεση: `npm run build` και στη συνέχεια `npm start`
 
 ### Γενικές Συμβάσεις
 
@@ -161,12 +164,13 @@ jupyter notebook
 
 ### Στυλ Markdown
 
-- Όλα τα URLs πρέπει να είναι σε μορφή `[text](../../url)` χωρίς επιπλέον κενά
-- Οι σχετικοί σύνδεσμοι πρέπει να αρχίζουν με `./` ή `../`
-- Όλοι οι σύνδεσμοι προς το Microsoft πρέπει να περιλαμβάνουν tracking ID: `?WT.mc_id=academic-105485-koreyst`
-- Αποφύγετε τοπικές εκδόσεις με ειδική χώρα στα URLs (αποφύγετε `/en-us/`)
-- Οι εικόνες αποθηκεύονται στον φάκελο `./images` με περιγραφικά ονόματα
-- Χρησιμοποιήστε αγγλικούς χαρακτήρες, αριθμούς και παύλες στα ονόματα αρχείων
+- Χρησιμοποιείτε περιγραφικούς συνδέσμους Markdown, με το κείμενο του συνδέσμου μέσα σε αγκύλες και τη διεύθυνση URL μέσα σε παρενθέσεις
+- Οι σχετικοί σύνδεσμοι πρέπει να ξεκινούν με `./` ή `../`
+- Όλοι οι σύνδεσμοι προς τομείς της Microsoft πρέπει να περιλαμβάνουν αναγνωριστικό παρακολούθησης: `?WT.mc_id=academic-105485-koreyst`
+- Οι σύνδεσμοι προς τον παραγόμενο `translations/` κατάλογο δεν χρειάζονται αναγνωριστικά παρακολούθησης· τα αρχεία-στόχοι τους πρέπει, ωστόσο, να υπάρχουν
+- Μην χρησιμοποιείτε τοπικές ρυθμίσεις ανά χώρα στις διευθύνσεις URL (αποφύγετε `/en-us/`)
+- Οι εικόνες που αποθηκεύονται στον `./images` φάκελο να έχουν περιγραφικά ονόματα
+- Χρησιμοποιείτε αγγλικούς χαρακτήρες, αριθμούς και παύλες στα ονόματα αρχείων
 
 ### Υποστήριξη Μεταφράσεων
 
@@ -203,12 +207,19 @@ jupyter notebook
    - Δοκιμάστε με Azure OpenAI και OpenAI API όπου εφαρμόζεται
    - Επιβεβαιώστε ότι τα παραδείγματα λειτουργούν με Microsoft Foundry Models όπου υποστηρίζεται
 
-### Χωρίς Αυτοματοποιημένες Δοκιμές
+### Αυτοματοποιημένες δοκιμές
 
-Πρόκειται για εκπαιδευτικό αποθετήριο εστιασμένο σε μαθήματα και παραδείγματα. Δεν υπάρχουν unit tests ή integration tests. Η επικύρωση βασίζεται κυρίως σε:
-- Χειροκίνητη δοκιμή παραδειγμάτων κώδικα
-- GitHub Actions για επικύρωση Markdown
-- Κοινοτική ανασκόπηση εκπαιδευτικού περιεχομένου
+Εκτελέστε τις δοκιμές των κοινόχρηστων βοηθητικών εργαλείων και τους ελέγχους παλινδρόμησης επιστημονικών δειγμάτων από τον ριζικό κατάλογο του αποθετηρίου:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+Οι επιστημονικοί έλεγχοι εκτελούν κώδικα notebook με πραγματικές αριθμητικές βιβλιοθήκες και συνθετικές
+απαντήσεις παρόχων. Δεν επικυρώνουν τη διαθεσιμότητα ενεργών μοντέλων, τα διαπιστευτήρια ή τη
+συμπεριφορά των υπηρεσιών. Διατηρείτε τους ελέγχους ζωντανών παρόχων ξεχωριστούς και μην υποβάλλετε ποτέ τα μυστικά τους.
 
 ## Οδηγίες Pull Request
 
@@ -259,9 +270,9 @@ jupyter notebook
 ### Εργασία με Dev Containers
 
 1. Το αποθετήριο περιλαμβάνει `.devcontainer/devcontainer.json`
-2. Το script μετά τη δημιουργία εγκαθιστά τις εξαρτήσεις Python αυτόματα
-3. Οι επεκτάσεις για Python και Jupyter είναι προ-διαμορφωμένες
-4. Το περιβάλλον βασίζεται στο `mcr.microsoft.com/devcontainers/universal:2.11.2`
+2. Το σκριπτ μετά τη δημιουργία εγκαθιστά αυτόματα τις εξαρτήσεις της Python
+3. Οι επεκτάσεις για Python και Jupyter είναι προρυθμισμένες
+4. Το περιβάλλον βασίζεται σε `mcr.microsoft.com/devcontainers/universal:2.13`, με την Python 3.14.11 επιλεγμένη από τη λειτουργία Python
 
 ## Ανάπτυξη και Δημοσίευση
 
@@ -284,9 +295,9 @@ npm run convert
 ### Συνηθισμένα Προβλήματα
 
 **Σφάλματα Εισαγωγής Python**:
-- Βεβαιωθείτε ότι έχει ενεργοποιηθεί το virtual environment
-- Τρέξτε `pip install -r requirements.txt`
-- Ελέγξτε ότι η έκδοση Python είναι 3.9+
+- Βεβαιωθείτε ότι το εικονικό περιβάλλον είναι ενεργοποιημένο
+- Εκτελέστε `pip install -r requirements.txt`
+- Ελέγξτε ότι η έκδοση της Python είναι 3.12 ή νεότερη (συνιστάται η 3.14.11)
 
 **Σφάλματα Κατασκευής TypeScript**:
 - Τρέξτε `npm install` στον αντίστοιχο φάκελο εφαρμογής
@@ -305,12 +316,12 @@ npm run convert
 
 ## Επιπλέον Πόροι
 
-- [Οδηγός Ρύθμισης Μαθήματος](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Οδηγίες Συμμετοχής](./CONTRIBUTING.md)
-- [Κώδικας Συμπεριφοράς](./CODE_OF_CONDUCT.md)
-- [Πολιτική Ασφαλείας](./SECURITY.md)
-- [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [Συλλογή Προχωρημένων Παραδειγμάτων Κώδικα](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [Οδηγός ρύθμισης μαθημάτων](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [Οδηγίες συνεισφοράς](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Κώδικας δεοντολογίας](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Πολιτική ασφάλειας](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
+- [Discord του Azure AI](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+- [Συλλογή προηγμένων δειγμάτων κώδικα](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
 ## Σημειώσεις Ειδικές για το Έργο
 

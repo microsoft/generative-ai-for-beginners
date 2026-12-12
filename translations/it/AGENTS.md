@@ -5,12 +5,12 @@
 Questo repository contiene un programma completo di 21 lezioni che insegna i fondamenti dell’IA generativa e lo sviluppo di applicazioni. Il corso è pensato per principianti e copre tutto, dai concetti di base alla creazione di applicazioni pronte per la produzione.
 
 **Tecnologie principali:**
-- Python 3.9+ con librerie: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript con Node.js e librerie: `openai` (Azure OpenAI e Microsoft Foundry Models, entrambi tramite l’endpoint `/openai/v1/`)
-- L’SDK beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) è stato ritirato il 2026-08-26; non usarlo: usa invece l’SDK `openai` con l’endpoint Foundry `/openai/v1/`
+- Python 3.12+ (Python 3.14.11 consigliato) con librerie: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript con Node.js e librerie: `openai` (Azure OpenAI e Microsoft Foundry Models, entrambi tramite l' `/openai/v1/` endpoint)
+- La versione beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK è stato ritirato il 26 agosto 2026; non usarlo: usa l' `openai` SDK con Foundry `/openai/v1/` invece
 - Azure OpenAI Service, OpenAI API e Microsoft Foundry Models (GitHub Models è stato ritirato alla fine di luglio 2026)
-- Notebook Jupyter per l’apprendimento interattivo
-- Dev Container per un ambiente di sviluppo coerente
+- Notebook Jupyter per l'apprendimento interattivo
+- Dev Containers per un ambiente di sviluppo coerente
 
 **Struttura del repository:**
 - 21 directory delle lezioni numerate (00-21) contenenti README, esempi di codice e compiti
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Configurazione dell’ambiente Python
+
+Usa Python 3.14.11 per i nuovi ambienti. Python 3.12 è la versione minima supportata.
+Crea un ambiente separato per le lezioni, con il proprio file dei requisiti.
 
 ```bash
 # Create virtual environment
@@ -75,16 +78,16 @@ Il repository include una configurazione `.devcontainer` per GitHub Codespaces o
 
 Tutte le lezioni che richiedono l’accesso alle API usano le variabili d’ambiente definite in `.env`:
 
-- `OPENAI_API_KEY` - Per l’API OpenAI
+- `OPENAI_API_KEY` - Per l'API OpenAI
 - `AZURE_OPENAI_API_KEY` - Per Azure OpenAI in Microsoft Foundry (Azure OpenAI Service fa ora parte di Microsoft Foundry: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - URL dell’endpoint Azure OpenAI (endpoint della risorsa Foundry)
-- `AZURE_OPENAI_DEPLOYMENT` - Nome della distribuzione del modello di completamento chat (valore predefinito del corso: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Nome della distribuzione del modello di embedding (valore predefinito del corso: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - Versione API (valore predefinito: `2024-10-21`)
+- `AZURE_OPENAI_ENDPOINT` - URL dell'endpoint Azure OpenAI (endpoint della risorsa Foundry)
+- `AZURE_OPENAI_DEPLOYMENT` - Nome della distribuzione del modello di completamento chat (predefinito del corso: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Nome della distribuzione del modello di embedding (predefinito del corso: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - Versione API (predefinita: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Per i modelli Hugging Face
-- `AZURE_INFERENCE_ENDPOINT` - URL di base della risorsa Microsoft Foundry (ad es. `https://<resource-name>.services.ai.azure.com`, senza il suffisso `/models`) per il catalogo di modelli multi-provider; gli esempi aggiungono `/openai/v1/` e usano l’SDK `openai`
-- `AZURE_INFERENCE_CREDENTIAL` - Chiave API di Microsoft Foundry Models (sostituisce la dismessa `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - Un modello non di ragionamento (ad es. `Llama-3.3-70B-Instruct`) usato dagli esempi `temperature`, poiché i modelli di ragionamento non supportano i controlli di campionamento
+- `AZURE_INFERENCE_ENDPOINT` - URL di base della risorsa Microsoft Foundry (ad es. `https://<resource-name>.services.ai.azure.com`senza `/models` suffisso) per il catalogo di modelli multi-provider; gli esempi aggiungono `/openai/v1/` e utilizzano l' `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Chiave API di Microsoft Foundry Models (sostituisce la precedente `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - Un modello non di ragionamento (ad es. `Llama-3.3-70B-Instruct`) utilizzato dagli `temperature` esempi, poiché i modelli di ragionamento non supportano i controlli di campionamento
 
 ### Convenzioni sui modelli (importante)
 
@@ -144,11 +147,11 @@ jupyter notebook
 
 ### TypeScript
 
-- Usare il `dotenv` pacchetto per le variabili d'ambiente
-- Configurare TypeScript in `tsconfig.json` per ogni app
-- Usare il `openai` pacchetto sia per Azure OpenAI sia per Microsoft Foundry Models (indirizzare il client all'endpoint `/openai/v1/` endpoint). Chiamare `client.responses.create` per i modelli OpenAI come `gpt-5-mini`; usare `client.chat.completions.create` per i modelli non OpenAI (ad esempio Llama, Mistral) e per le `temperature` demo
-- Usare `nodemon` per lo sviluppo con ricaricamento automatico
-- Compilare prima di eseguire: `npm run build` poi `npm start`
+- Usa `dotenv` il pacchetto per le variabili d'ambiente
+- Configurazione TypeScript in `tsconfig.json` per ogni app
+- Usa `openai` come pacchetto sia per Azure OpenAI che per Microsoft Foundry Models (indirizza il client all' `/openai/v1/` endpoint). Chiama `client.responses.create` per i modelli OpenAI come `gpt-5-mini`; usa `client.chat.completions.create` per i modelli non OpenAI ((ad es. Llama, Mistral)) e per le `temperature` demo
+- Usa `nodemon` per lo sviluppo con ricaricamento automatico
+- Esegui la build prima dell'avvio: `npm run build` poi `npm start`
 
 ### Convenzioni generali
 
@@ -161,12 +164,13 @@ jupyter notebook
 
 ### Stile Markdown
 
-- Tutti gli URL devono essere racchiusi in `[text](../../url)` formato senza spazi aggiuntivi
+- Usa link Markdown descrittivi, con il testo del link tra parentesi quadre e l’URL tra parentesi tonde
 - I link relativi devono iniziare con `./` oppure `../`
-- Tutti i link ai domini Microsoft devono includere l'ID di tracciamento: `?WT.mc_id=academic-105485-koreyst`
+- Tutti i link ai domini Microsoft devono includere l’ID di tracciamento: `?WT.mc_id=academic-105485-koreyst`
+- I link alla directory generata `translations/` non devono includere ID di tracciamento; i file di destinazione devono comunque esistere
 - Nessuna localizzazione specifica per paese negli URL (evitare `/en-us/`)
-- Immagini archiviate nella cartella `./images` con nomi descrittivi
-- Usare lettere inglesi, numeri e trattini nei nomi dei file
+- Immagini archiviate nella `./images` cartella con nomi descrittivi
+- Usa caratteri inglesi, numeri e trattini nei nomi dei file
 
 ### Supporto alle traduzioni
 
@@ -203,12 +207,19 @@ Questo repository usa GitHub Actions per la convalida. Prima di inviare PR:
    - Testare sia con Azure OpenAI sia con l'API OpenAI, ove applicabile
    - Verificare che gli esempi funzionino con Microsoft Foundry Models, ove supportato
 
-### Nessun test automatizzato
+### Test automatizzati
 
-Questo è un repository didattico incentrato su tutorial ed esempi. Non ci sono test unitari o test di integrazione da eseguire. La convalida consiste principalmente in:
-- Test manuali degli esempi di codice
-- GitHub Actions per la convalida Markdown
-- Revisione dei contenuti didattici da parte della community
+Esegui i test delle utility condivise e i controlli di regressione degli esempi scientifici dalla directory radice del repository:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+I controlli scientifici eseguono il codice dei notebook con librerie numeriche reali e risposte simulate dei
+provider. Non verificano la disponibilità dei modelli live, le credenziali o il
+comportamento del servizio. Mantieni separati i controlli sui provider live e non includere mai i relativi segreti nei commit.
 
 ## Linee guida per le pull request
 
@@ -259,9 +270,9 @@ Questo è un repository didattico incentrato su tutorial ed esempi. Non ci sono 
 ### Lavorare con i Dev Container
 
 1. Il repository include `.devcontainer/devcontainer.json`
-2. Lo script post-create installa automaticamente le dipendenze Python
+2. Lo script post-creazione installa automaticamente le dipendenze di Python
 3. Le estensioni per Python e Jupyter sono preconfigurate
-4. L'ambiente è basato su `mcr.microsoft.com/devcontainers/universal:2.11.2`
+4. L'ambiente è basato su `mcr.microsoft.com/devcontainers/universal:2.13`, con Python 3.14.11 selezionato dalla funzionalità Python
 
 ## Distribuzione e pubblicazione
 
@@ -284,9 +295,9 @@ npm run convert
 ### Problemi comuni
 
 **Errori di importazione Python**:
-- Assicurarsi che l'ambiente virtuale sia attivato
-- Eseguire `pip install -r requirements.txt`
-- Verificare che la versione di Python sia 3.9 o successiva
+- Assicurati che l'ambiente virtuale sia attivato
+- Esegui `pip install -r requirements.txt`
+- Verifica che la versione di Python sia 3.12 o successiva (3.14.11 consigliata)
 
 **Errori di compilazione TypeScript**:
 - Eseguire `npm install` nella directory dell'app specifica
@@ -306,9 +317,9 @@ npm run convert
 ## Risorse aggiuntive
 
 - [Guida alla configurazione del corso](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Linee guida per contribuire](./CONTRIBUTING.md)
-- [Codice di condotta](./CODE_OF_CONDUCT.md)
-- [Politica di sicurezza](./SECURITY.md)
+- [Linee guida per contribuire](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Codice di condotta](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Politica di sicurezza](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Discord di Azure AI](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 - [Raccolta di esempi di codice avanzati](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 

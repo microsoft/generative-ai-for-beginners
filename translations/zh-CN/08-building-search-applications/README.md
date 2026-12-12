@@ -89,7 +89,7 @@ Today we are going to learn about Azure Machine Learning.
 
 接下来，我们将学习如何使用嵌入构建搜索应用程序。该搜索应用程序将允许学生通过输入问题来搜索视频。它会返回与问题相关的视频列表，还会返回视频中包含问题答案的位置链接。
 
-此解决方案使用 Python 3.10 或更高版本，在 Windows 11、macOS 和 Ubuntu 22.04 上构建并测试。你可以从 [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) 下载 Python。
+此解决方案请使用 Python 3.12 或更高版本；新环境推荐使用 Python 3.14.11。请按照 [本地设置指南](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) 在 Windows、macOS 或 Linux 上操作，并在单独的环境中安装本课程所需的依赖项。
 
 ## 作业 - 构建搜索应用程序，帮助学生
 

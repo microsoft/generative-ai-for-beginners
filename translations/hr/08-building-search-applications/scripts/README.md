@@ -1,19 +1,19 @@
 # Priprema podataka za transkripciju
 
-Skripte za pripremu podataka za transkripciju preuzimaju transkripte videozapisa s YouTubea i pripremaju ih za upotrebu s primjerom semantičkog pretraživanja uz OpenAI ugrađivanja i funkcije.
+Skripte za pripremu podataka za transkripciju preuzimaju transkripte YouTube videozapisa i pripremaju ih za upotrebu u primjeru semantičkog pretraživanja s ugradnjama i funkcijama OpenAI-ja.
 
 Skripte za pripremu podataka za transkripciju testirane su na najnovijim izdanjima sustava Windows 11, macOS Ventura i Ubuntu 22.04 (i novijima).
 
-## Stvaranje potrebnih resursa servisa Azure OpenAI
+## Stvaranje potrebnih resursa usluge Azure OpenAI
 
 > [!IMPORTANT]
-> Preporučujemo da Azure CLI ažurirate na najnoviju verziju kako biste osigurali kompatibilnost s OpenAI-jem
+> Preporučujemo da ažurirate Azure CLI na najnoviju verziju kako biste osigurali kompatibilnost s OpenAI-jem
 > Pogledajte [dokumentaciju](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Stvorite grupu resursa
 
 > [!NOTE]
-> U ovim uputama koristimo grupu resursa naziva „semantic-video-search” u regiji East US.
+> U ovim se uputama koristi grupa resursa naziva „semantic-video-search” u regiji East US.
 > Možete promijeniti naziv grupe resursa, no ako mijenjate lokaciju resursa, 
 > provjerite [tablicu dostupnosti modela](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
@@ -21,7 +21,7 @@ Skripte za pripremu podataka za transkripciju testirane su na najnovijim izdanji
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Stvorite resurs servisa Azure OpenAI.
+1. Stvorite resurs usluge Azure OpenAI.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
@@ -62,11 +62,11 @@ az cognitiveservices account deployment create \
 
 ## Potreban softver
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ili noviji
+- [Python 3.12 ili noviji](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); za novo se okruženje preporučuje Python 3.14.11.
 
 ## Varijable okruženja
 
-Za pokretanje skripti za pripremu podataka za transkripciju s YouTubea potrebne su sljedeće varijable okruženja.
+Za pokretanje skripti za pripremu podataka transkripata s YouTubea potrebne su sljedeće varijable okruženja.
 
 ### U sustavu Windows
 
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### U sustavima Linux i macOS
 
-Preporučujemo da sljedeće naredbe export dodate u svoju `~/.bashrc` ili `~/.zshrc` datoteku.
+Preporučujemo da sljedeće naredbe za izvoz dodate u svoju `~/.bashrc` ili `~/.zshrc` datoteku.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -93,9 +93,9 @@ export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
 export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Instalirajte potrebne biblioteke Pythona
+## Instalacija potrebnih biblioteka za Python
 
-Skripte za pripremu podataka nalaze se u ovom repozitoriju; ne morate klonirati zaseban ogledni repozitorij. U korijenskoj mapi repozitorija otvorite mapu skripti i stvorite virtualno okruženje.
+Skripte za pripremu podataka uključene su u ovo spremište; ne morate klonirati zasebno ogledno spremište. U korijenskoj mapi spremišta otvorite mapu scripts i stvorite virtualno okruženje.
 
 U sustavu Windows:
 
@@ -115,7 +115,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Pokrenite skripte za pripremu podataka za transkripciju s YouTubea
+## Pokretanje skripti za pripremu podataka transkripata s YouTubea
 
 Pokrenite naredbu za svoj operacijski sustav iz mape `08-building-search-applications/scripts` . Skripte pozivaju YouTube Data API i Azure OpenAI, što može uzrokovati troškove.
 
@@ -131,7 +131,7 @@ Pokrenite naredbu za svoj operacijski sustav iz mape `08-building-search-applica
 ./prepare_transcripts_ai_show.sh
 ```
 
-Indeks pretraživanja za razdoblje od tri minute zapisuje se u `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Indeks pretraživanja za tri minute zapisuje se u `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

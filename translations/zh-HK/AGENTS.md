@@ -5,12 +5,12 @@
 此儲存庫包含一個完整的 21 課程綱要，教授生成式 AI 的基礎與應用開發。該課程針對初學者設計，涵蓋從基本概念到建立可投入生產的應用程式。
 
 **主要技術：**
-- 使用 Python 3.9+ 及以下程式庫： `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript 搭配 Node.js 及以下程式庫： `openai` (兩者均透過 `/openai/v1/` 端點)
-- Beta 版 `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK 已於 2026-08-26 停用；請勿使用，請改用 `openai` SDK 連接至 Foundry `/openai/v1/` 端點。
-- Azure OpenAI Service、OpenAI API 及 Microsoft Foundry Models (GitHub Models 已於 2026 年 7 月底停用)
+- Python 3.12+ (建議使用 Python 3.14.11) 並使用以下程式庫： `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/使用 Node.js 的 JavaScript 及以下程式庫： `openai` (Azure OpenAI 和 Microsoft Foundry Models，兩者均透過 `/openai/v1/` 端點)
+- 測試版 `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK 已於 2026-08-26 停用；請勿使用，請改用 `openai` 針對 Foundry 的 `/openai/v1/` 端點
+- Azure OpenAI Service、OpenAI API 和 Microsoft Foundry Models (GitHub Models 已於 2026 年 7 月底停用)
 - 用於互動式學習的 Jupyter Notebooks
-- 用於建立一致開發環境的 Dev Containers
+- 提供一致開發環境的 Dev Containers
 
 **儲存庫結構：**
 - 21 個編號課程目錄（00–21），包含 README、程式碼範例及作業
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Python 環境設定
+
+建立新環境時請使用 Python 3.14.11。最低支援版本為 Python 3.12。
+為課程建立獨立環境，並使用專屬的 requirements 檔案。
 
 ```bash
 # 建立虛擬環境
@@ -75,16 +78,16 @@ npm install
 
 所有需 API 存取的課程都使用 `.env` 定義的環境變數：
 
-- `OPENAI_API_KEY` - 用於 OpenAI API
-- `AZURE_OPENAI_API_KEY` - 用於 Microsoft Foundry 中的 Azure OpenAI（Azure OpenAI Service 現已成為 Microsoft Foundry 的一部分：https://ai.azure.com）
-- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI 端點 URL（Foundry 資源端點）
-- `AZURE_OPENAI_DEPLOYMENT` - 聊天完成模型部署名稱（課程預設值：`gpt-5-mini`）
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - 嵌入模型部署名稱（課程預設值：`text-embedding-3-small`）
-- `AZURE_OPENAI_API_VERSION` - API 版本（預設值：`2024-10-21`）
-- `HUGGING_FACE_API_KEY` - 用於 Hugging Face 模型
-- `AZURE_INFERENCE_ENDPOINT` - 用於多供應商模型目錄的 Microsoft Foundry 資源基底 URL（例如 `https://<resource-name>.services.ai.azure.com`，不含 `/models` 後綴）；範例會附加 `/openai/v1/`，並使用 `openai` SDK
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API 金鑰（取代已停用的 `GITHUB_TOKEN`）
-- `AZURE_INFERENCE_CHAT_MODEL` - 非推理模型（例如 `Llama-3.3-70B-Instruct`），供 `temperature` 範例使用，因為推理模型不支援取樣控制
+- `OPENAI_API_KEY` - 適用於 OpenAI API
+- `AZURE_OPENAI_API_KEY` - 適用於 Microsoft Foundry 中的 Azure OpenAI (Azure OpenAI Service 現已成為 Microsoft Foundry 的一部分： https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI 端點 URL (Foundry 資源端點)
+- `AZURE_OPENAI_DEPLOYMENT` - 聊天完成模型部署名稱 (課程預設值： `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - 嵌入模型部署名稱 (課程預設值： `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - API 版本 (預設值： `2024-10-21`)
+- `HUGGING_FACE_API_KEY` - 適用於 Hugging Face 模型
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry 資源基底 URL (例如 `https://<resource-name>.services.ai.azure.com`，不含 `/models` 後綴) 適用於多供應商模型目錄；範例會附加 `/openai/v1/` 並使用 `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API 金鑰 (取代已淘汰的 `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - 非推理模型 (例如 `Llama-3.3-70B-Instruct`) 供 `temperature` 範例使用，因為推理模型不支援取樣控制項
 
 ### 模型慣例（重要）
 
@@ -144,10 +147,10 @@ jupyter notebook
 
 ### TypeScript
 
-- 使用 `dotenv` 套件來處理環境變數
-- TypeScript 設定位於 `tsconfig.json` ，適用於每個應用程式
-- 使用 `openai` 套件來處理 Azure OpenAI 和 Microsoft Foundry Models (將用戶端指向 `/openai/v1/` 端點)。呼叫 `client.responses.create` 以使用 OpenAI 模型，例如 `gpt-5-mini`；使用 `client.chat.completions.create` 以使用非 OpenAI 模型 (例如 Llama、Mistral) 以及用於 `temperature` 示範
-- 使用 `nodemon` 進行支援自動重新載入的開發
+- 使用 `dotenv` 套件以管理環境變數
+- TypeScript 設定位於 `tsconfig.json` 中，並為每個應用程式各自設定
+- 使用 `openai` 套件，同時適用於 Azure OpenAI 和 Microsoft Foundry Models (將用戶端指向 `/openai/v1/` 端點)。呼叫 `client.responses.create` 適用於 OpenAI 模型，例如 `gpt-5-mini`；使用 `client.chat.completions.create` 適用於非 OpenAI 模型 (例如 Llama、Mistral) 以及用於 `temperature` 示範
+- 使用 `nodemon` 以便在開發時自動重新載入
 - 執行前先建置： `npm run build` 然後 `npm start`
 
 ### 一般慣例
@@ -161,12 +164,13 @@ jupyter notebook
 
 ### Markdown 風格
 
-- 所有 URL 必須採用 `[text](../../url)` 格式且無多餘空格
-- 相對連結必須以 `./` 或 `../` 開頭
-- 所有指向 Microsoft 領域的連結必須包含追蹤 ID：`?WT.mc_id=academic-105485-koreyst`
-- URL 中不可包含特定國家語系（避免 `/en-us/`）
-- 圖片存放於 `./images` 資料夾，名稱需具描述性
-- 使用英文字母、數字和連字號做檔名
+- 使用描述性 Markdown 連結，連結文字放在方括號內，URL 放在括號內
+- 相對連結必須以 `./` 或 `../`
+- 所有指向 Microsoft 網域的連結都必須包含追蹤 ID： `?WT.mc_id=academic-105485-koreyst`
+- 指向產生的 `translations/` 目錄的連結不需要追蹤 ID；但其目標檔案仍必須存在
+- URL 中不得使用國家／地區專屬語系 (避免 `/en-us/`)
+- 儲存在 `./images` 資料夾中的圖片應使用描述性名稱
+- 檔案名稱請使用英文字母、數字和連字號
 
 ### 翻譯支援
 
@@ -203,12 +207,19 @@ jupyter notebook
    - 適用時測試 Azure OpenAI 與 OpenAI API
    - 支援時測試 Microsoft Foundry Models 範例
 
-### 無自動測試
+### 自動化測試
 
-這是一個教育用儲存庫，專注於教學與範例。沒有單元測試或整合測試。驗證主要方式為：
-- 手動測試程式碼範例
-- GitHub Actions 做 Markdown 驗證
-- 社群審核教學內容
+在儲存庫根目錄執行共用工具測試及科學範例回歸檢查：
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+科學檢查會執行筆記簿程式碼，並使用真正的數值運算程式庫及合成的
+供應商回應。它們不會驗證即時模型是否可用、憑證或服務行為。將即時供應商檢查分開進行，並且
+絕不要提交其機密資料。
 
 ## 拉取請求準則
 
@@ -259,9 +270,9 @@ jupyter notebook
 ### 使用 Dev Containers
 
 1. 儲存庫包含 `.devcontainer/devcontainer.json`
-2. post-create 腳本自動安裝 Python 相依套件
-3. 預設安裝 Python 和 Jupyter 擴充功能
-4. 環境基於 `mcr.microsoft.com/devcontainers/universal:2.11.2`
+2. 建立後指令碼會自動安裝 Python 相依套件
+3. 已預先設定 Python 和 Jupyter 擴充功能
+4. 環境以 `mcr.microsoft.com/devcontainers/universal:2.13`，並由 Python 功能選取 Python 3.14.11
 
 ## 部署與發佈
 
@@ -284,9 +295,9 @@ npm run convert
 ### 常見問題
 
 **Python 匯入錯誤**：
-- 確認已啟動虛擬環境
+- 確保已啟用虛擬環境
 - 執行 `pip install -r requirements.txt`
-- 確認 Python 版本為 3.9+
+- 檢查 Python 版本是否為 3.12 或以上 (建議使用 3.14.11)
 
 **TypeScript 編譯錯誤**：
 - 在特定應用程式目錄執行 `npm install`
@@ -306,9 +317,9 @@ npm run convert
 ## 其他資源
 
 - [課程設定指南](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [貢獻指南](./CONTRIBUTING.md)
-- [行為守則](./CODE_OF_CONDUCT.md)
-- [安全政策](./SECURITY.md)
+- [貢獻指南](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [行為守則](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [安全政策](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 - [進階程式碼範例集](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 

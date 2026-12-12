@@ -1,209 +1,208 @@
-# Grundlæggende om Prompt Engineering
+# Grundlæggende prompt engineering
 
-[![Grundlæggende om Prompt Engineering](../../../translated_images/da/04-lesson-banner.a2c90deba7fedacd.webp)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
+[![Grundlæggende prompt engineering](../../../translated_images/da/04-lesson-banner.a2c90deba7fedacd.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
 
 ## Introduktion
-Denne modul dækker væsentlige koncepter og teknikker til at skabe effektive prompts i generative AI-modeller. Måden du skriver din prompt til en LLM på, betyder også noget. En omhyggeligt udformet prompt kan opnå en bedre kvalitet af svaret. Men hvad betyder termer som _prompt_ og _prompt engineering_ egentlig? Og hvordan forbedrer jeg det prompt _input_, jeg sender til LLM'en? Det er de spørgsmål, vi vil forsøge at besvare i dette kapitel og det næste.
+Dette modul gennemgår vigtige begreber og teknikker til at skabe effektive prompts til generative AI-modeller. Det har også betydning, hvordan du formulerer din prompt til en LLM. En omhyggeligt udformet prompt kan give et svar af højere kvalitet. Men hvad betyder begreber som _prompt_ og _prompt engineering_ egentlig? Og hvordan forbedrer jeg det _input_ jeg sender til LLM'en? Det er de spørgsmål, vi forsøger at besvare i dette kapitel og det næste.
 
-_Generativ AI_ kan skabe nyt indhold (fx tekst, billeder, lyd, kode osv.) som svar på brugerforespørgsler. Det gør den ved hjælp af _Large Language Models_ som OpenAI’s GPT ("Generative Pre-trained Transformer") serie, der er trænet til at bruge naturligt sprog og kode.
+_Generativ AI_ kan skabe nyt indhold (f.eks. tekst, billeder, lyd, kode osv.) som svar på brugerforespørgsler. Det gør den ved hjælp af _store sprogmodeller_ som OpenAI's GPT ("Generative Pre-trained Transformer") -serien, der er trænet til at bruge naturligt sprog og kode.
 
-Brugere kan nu interagere med disse modeller ved hjælp af velkendte paradigmer som chat, uden at have teknisk ekspertise eller træning. Modellerne er _prompt-baserede_ – brugere sender en tekstinput (prompt) og får AI-svaret (completion) tilbage. De kan derefter "chatte med AI'en" iterativt, i flere runder, og forbedre deres prompt, indtil svaret matcher deres forventninger.
+Brugere kan nu interagere med disse modeller ved hjælp af velkendte metoder som chat, uden at have brug for teknisk ekspertise eller uddannelse. Modellerne er _promptbaserede_ - brugerne sender et tekstinput (prompt) og får AI'ens svar tilbage (fuldførelse). Derefter kan de "chatte med AI'en" i flere omgange og løbende forfine deres prompt, indtil svaret lever op til deres forventninger.
 
-"Prompts" bliver nu det primære _programmeringsinterface_ for generative AI-apps, der fortæller modellerne, hvad de skal gøre, og påvirker kvaliteten af de returnerede svar. "Prompt Engineering" er et hastigt voksende studieområde, der fokuserer på _design og optimering_ af prompts for at levere konsistente og kvalitetsmæssige svar i stor skala.
+"Prompts" bliver nu den primære _programmeringsgrænseflade_ for generative AI-apps, hvor de fortæller modellerne, hvad de skal gøre, og påvirker kvaliteten af de returnerede svar. "Prompt engineering" er et hastigt voksende forskningsfelt, der fokuserer på _udformning og optimering_ af prompts for at levere ensartede svar af høj kvalitet i stor skala.
 
 ## Læringsmål
 
-I denne lektion lærer vi, hvad Prompt Engineering er, hvorfor det betyder noget, og hvordan vi kan udforme mere effektive prompts til en given model og applikationsmål. Vi vil forstå kernekoncepter og bedste praksis for prompt engineering – og lære om et interaktivt Jupyter Notebook "sandbox"-miljø, hvor vi kan se disse koncepter anvendt i virkelige eksempler.
+I denne lektion lærer vi, hvad prompt engineering er, hvorfor det er vigtigt, og hvordan vi kan udforme mere effektive prompts til et givet model- og applikationsmål. Vi gennemgår grundlæggende begreber og bedste praksis inden for prompt engineering og lærer om et interaktivt "sandkassemiljø" med Jupyter Notebooks, hvor vi kan se disse begreber anvendt på virkelige eksempler.
 
-I slutningen af denne lektion vil vi kunne:
+Når lektionen er slut, kan vi:
 
-1. Forklare hvad prompt engineering er og hvorfor det er vigtigt.
-2. Beskrive komponenterne i en prompt og hvordan de bruges.
-3. Lære bedste praksis og teknikker til prompt engineering.
-4. Anvende lærte teknikker på virkelige eksempler ved hjælp af et OpenAI-endpoint.
+1. Forklare, hvad prompt engineering er, og hvorfor det er vigtigt.
+2. Beskrive promptens bestanddele, og hvordan de bruges.
+3. Lære bedste praksis og teknikker inden for prompt engineering.
+4. Anvende de lærte teknikker på virkelige eksempler ved hjælp af et OpenAI-endpoint.
 
-## Centrale termer
+## Vigtige begreber
 
-Prompt Engineering: Praksis med at designe og forfine input for at guide AI-modeller mod at producere ønskede output.
-Tokenisering: Processen med at omdanne tekst til mindre enheder, kaldet tokens, som en model kan forstå og behandle.
-Instruktions-trænede LLM'er: Store sprogmodeller (LLM'er), der er finjusteret med specifikke instruktioner for at forbedre deres svarkvalitet og relevans.
+Prompt engineering: Praksissen med at udforme og forfine input for at lede AI-modeller mod de ønskede output.
+Tokenisering: Processen, hvor tekst omdannes til mindre enheder, kaldet tokens, som en model kan forstå og behandle.
+Instruktionsfinjusterede LLM'er: Store sprogmodeller (LLM'er) der er blevet finjusteret med specifikke instruktioner for at forbedre svarenes nøjagtighed og relevans.
 
-## Læringssandbox
+## Læringssandkasse
 
-Prompt engineering er i øjeblikket mere en kunst end en videnskab. Den bedste måde at forbedre vores intuition på er at _øve mere_ og anvende en trial-and-error tilgang, der kombinerer domæneekspertise med anbefalede teknikker og model-specifikke optimeringer.
+Prompt engineering er i øjeblikket mere en kunst end en videnskab. Den bedste måde at forbedre vores intuition på er at _øve sig mere_ og bruge en tilgang med forsøg og fejl, der kombinerer ekspertise inden for applikationsområdet med anbefalede teknikker og modelspecifikke optimeringer.
 
-Jupyter Notebook'en, der følger med denne lektion, tilbyder et _sandbox_-miljø, hvor du kan prøve det, du lærer – løbende eller som en del af kodeudfordringen til sidst. For at udføre øvelserne skal du bruge:
+Den Jupyter Notebook, der følger med denne lektion, giver et _sandkasse_ miljø, hvor du kan afprøve det, du lærer, undervejs eller som en del af kodeudfordringen til sidst. For at udføre øvelserne skal du bruge:
 
-1. **En Azure OpenAI API-nøgle** – service-endpointet for en udrullet LLM.
-2. **Et Python Runtime** – hvor Notebook kan køres.
-3. **Lokale miljøvariabler** – _fuldfør [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) trin nu for at være klar_.
+1. **En Azure OpenAI API-nøgle** - tjenestens endpoint til en udrullet LLM.
+2. **Et Python-runtime-miljø** - hvor Notebook'en kan køres.
+3. **Lokale miljøvariabler** - _fuldfør [OPSÆTNINGS](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) trinnene nu, så du er klar_.
 
-Notebook'en indeholder _starter_-øvelser – men du opfordres til at tilføje dine egne _Markdown_ (beskrivelse) og _Code_ (prompt-forespørgsler) sektioner for at prøve flere eksempler eller idéer – og opbygge din intuition for prompt-design.
+Notebook'en indeholder _indledende_ øvelser, men du opfordres til at tilføje dine egne _Markdown-_ (beskrivelse) og _kode-_ (promptforespørgsler) sektioner for at afprøve flere eksempler eller idéer og opbygge din intuition for promptdesign.
 
-## Illustreret guide
+## Illustreret vejledning
 
-Vil du have det store overblik over, hvad denne lektion dækker, inden du går i gang? Tjek denne illustrerede guide, som giver dig en fornemmelse af hovedemnerne og nøglepointerne til eftertanke i hver enkelt. Lektionens køreplan tager dig fra forståelse af kernekoncepter og udfordringer til at håndtere dem med relevante prompt-engineering teknikker og bedste praksis. Bemærk at sektionen "Avancerede teknikker" i denne guide henviser til indhold, der dækkes i det _næste_ kapitel i dette kursusforløb.
+Vil du have det store overblik over, hvad denne lektion dækker, inden du går i gang? Se denne illustrerede vejledning, som giver dig en fornemmelse af hovedemnerne og de vigtigste pointer, du kan overveje inden for hvert af dem. Lektionsplanen fører dig fra forståelse af de grundlæggende begreber og udfordringer til håndtering af dem med relevante teknikker og bedste praksis inden for prompt engineering. Bemærk, at afsnittet "Avancerede teknikker" i denne vejledning henviser til indhold, der gennemgås i _næste_ kapitel i dette undervisningsforløb.
 
-![Illustreret guide til Prompt Engineering](../../../translated_images/da/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp)
+![Illustreret vejledning i prompt engineering](../../../translated_images/da/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp?WT.mc_id=academic-105485-koreyst)
 
-## Vores Startup
+## Vores startup
 
-Lad os nu tale om, hvordan _dette emne_ relaterer sig til vores startup-mission om at [bringe AI-innovation til uddannelse](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Vi ønsker at bygge AI-drevne applikationer til _personlig læring_ – så lad os tænke over, hvordan forskellige brugere af vores applikation kunne "designe" prompts:
+Lad os nu tale om, hvordan _dette emne_ hænger sammen med vores startups mission om at [bringe AI-innovation til undervisningen](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Vi vil bygge AI-drevne applikationer til _personlig læring_ - så lad os overveje, hvordan forskellige brugere af vores applikation kan "udforme" prompts:
 
-- **Administratorer** kunne bede AI'en om at _analysere læseplansdata for at identificere huller i dækningen_. AI'en kan opsummere resultater eller visualisere dem med kode.
-- **Undervisere** kunne bede AI om at _generere en lektionsplan for en målgruppe og et emne_. AI'en kan bygge den personlige plan i et specificeret format.
-- **Studerende** kunne bede AI om at _vejlede dem i et svært fag_. AI'en kan nu guide studerende med lektioner, hints og eksempler tilpasset deres niveau.
+- **Administratorer** kan bede AI'en om at _analysere læseplansdata for at identificere mangler i dækningen_. AI'en kan opsummere resultaterne eller visualisere dem med kode.
+- **Undervisere** kan bede AI'en om at _generere en lektionsplan til en bestemt målgruppe og et bestemt emne_. AI'en kan udarbejde den personligt tilpassede plan i et bestemt format.
+- **Elever** kan bede AI'en om at _undervise dem i et svært fag_. AI'en kan nu vejlede eleverne med lektioner, hints og eksempler, der er tilpasset deres niveau.
 
-Det er kun toppen af isbjerget. Tjek [Prompts For Education](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) – et open-source prompts bibliotek kurateret af uddannelseseksperter – for at få et bredere indblik i mulighederne! _Prøv at køre nogle af disse prompts i sandkassen eller brug OpenAI Playground for at se, hvad der sker!_
+Det er kun toppen af isbjerget. Se [Prompts til undervisning](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) - et open source-bibliotek med prompts, kurateret af undervisningseksperter - for at få et bredere indtryk af mulighederne! _Prøv at køre nogle af disse prompts i sandkassen eller brug OpenAI Playground for at se, hvad der sker!_
 
 <!--
 LESSON TEMPLATE:
-Denne enhed skal dække kernekoncept #1.
-Understøt konceptet med eksempler og referencer.
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-KONCEPT #1:
+CONCEPT #1:
 Prompt Engineering.
-Definer det og forklar hvorfor det er nødvendigt.
+Define it and explain why it is needed.
 -->
 
-## Hvad er Prompt Engineering?
+## Hvad er prompt engineering?
 
-Vi startede denne lektion med at definere **Prompt Engineering** som processen med at _designe og optimere_ tekstinput (prompts) for at levere konsistente og kvalitetsmæssige svar (completions) til et givet applikationsmål og model. Vi kan tænke på dette som en 2-trins proces:
+Vi indledte denne lektion med at definere **prompt engineering** som processen med at _udforme og optimere_ tekstinput (prompts) for at levere ensartede svar af høj kvalitet (fuldførelser) til et givet applikationsmål og en given model. Vi kan betragte det som en proces i to trin:
 
-- _designe_ den oprindelige prompt til en given model og målsætning
-- _forfine_ prompten iterativt for at forbedre kvaliteten af svaret
+- _udformning_ af den indledende prompt til en given model og et givet mål
+- _forfining_ af prompten løbende for at forbedre svarenes kvalitet
 
-Dette er nødvendigvis en trial-and-error proces, der kræver brugerintuition og indsats for at opnå optimale resultater. Så hvorfor er det vigtigt? For at besvare det spørgsmål, skal vi først forstå tre koncepter:
+Det er nødvendigvis en proces med forsøg og fejl, som kræver brugerens intuition og indsats for at opnå optimale resultater. Så hvorfor er det vigtigt? For at besvare spørgsmålet skal vi først forstå tre begreber:
 
 - _Tokenisering_ = hvordan modellen "ser" prompten
-- _Basis LLM'er_ = hvordan fundamentmodellen "behandler" en prompt
-- _Instruktions-trænede LLM'er_ = hvordan modellen nu kan "se opgaver"
+- _Grundlæggende LLM'er_ = hvordan grundmodellen "behandler" en prompt
+- _Instruktionsfinjusterede LLM'er_ = hvordan modellen nu kan se "opgaver"
 
 ### Tokenisering
 
-En LLM opfatter prompts som en _sekvens af tokens_, hvor forskellige modeller (eller versioner af en model) kan tokenisere den samme prompt på forskellige måder. Da LLM'er er trænet på tokens (og ikke rå tekst), har måden prompts bliver tokeniseret på en direkte indflydelse på kvaliteten af det genererede svar.
+En LLM ser prompts som en _sekvens af tokens_ hvor forskellige modeller (eller versioner af en model) kan tokenisere den samme prompt på forskellige måder. Da LLM'er trænes på tokens (og ikke på rå tekst), påvirker den måde, prompts tokeniseres på, direkte kvaliteten af det genererede svar.
 
-For at få en intuition for, hvordan tokenisering fungerer, kan du prøve værktøjer som [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst), vist nedenfor. Kopiér din prompt ind – og se hvordan det bliver konverteret til tokens, med opmærksomhed på, hvordan mellemrumstegn og tegnsætning håndteres. Bemærk, at dette eksempel viser en ældre LLM (GPT-3) – så at prøve dette med en nyere model kan give et andet resultat.
+Hvis du vil opbygge en intuition for, hvordan tokenisering fungerer, kan du prøve værktøjer som [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) vist nedenfor. Indsæt din prompt, og se, hvordan den omdannes til tokens. Læg mærke til, hvordan mellemrumstegn og tegnsætning håndteres. Bemærk, at dette eksempel viser en ældre LLM (GPT-3) - så et nyere model kan give et andet resultat.
 
-![Tokenisering](../../../translated_images/da/04-tokenizer-example.e71f0a0f70356c5c.webp)
+![Tokenisering](../../../translated_images/da/04-tokenizer-example.e71f0a0f70356c5c.webp?WT.mc_id=academic-105485-koreyst)
 
-### Koncept: Foundation Models
+### Begreb: grundmodeller
 
-Når en prompt er tokeniseret, er hovedfunktionen for ["Basis LLM"](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (eller Fundamentmodellen) at forudsige det næste token i sekvensen. Da LLM'er er trænet på massive tekstdatasæt, har de en god fornemmelse af de statistiske relationer mellem tokens og kan lave denne forudsigelse med en vis sikkerhed. Bemærk, at de ikke forstår _meningen_ med ordene i prompten eller tokenet; de ser blot et mønster, de kan "fuldføre" med deres næste forudsigelse. De kan fortsætte med at forudsige sekvensen indtil de bliver stoppet af brugerens indgriben eller en forudbestemt betingelse.
+Når en prompt er tokeniseret, er den primære funktion for ["Base LLM"](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (eller grundmodellen) at forudsige det næste token i sekvensen. Da LLM'er trænes på enorme tekstdatasæt, har de en god fornemmelse af de statistiske relationer mellem tokens og kan foretage denne forudsigelse med en vis sikkerhed. Bemærk, at de ikke forstår _betydningen_ af ordene i prompten eller tokenet; de ser blot et mønster, som de kan "fuldføre" med deres næste forudsigelse. De kan fortsætte med at forudsige sekvensen, indtil brugeren griber ind, eller en på forhånd fastlagt betingelse er opfyldt.
 
-Vil du se, hvordan prompt-baseret completion virker? Indtast den ovenstående prompt i [Microsoft Foundry playground](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) med standardindstillingerne. Systemet er konfigureret til at behandle prompts som informationsforespørgsler – så du skulle se et svar, der tilfredsstiller denne kontekst.
+Vil du se, hvordan promptbaseret fuldførelse fungerer? Indtast prompten ovenfor i [Microsoft Foundry Playground](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) med standardindstillingerne. Systemet er konfigureret til at behandle prompts som informationsforespørgsler, så du bør få en fuldførelse, der passer til denne kontekst.
 
-Men hvad hvis brugeren ønskede at se noget specifikt, der opfyldte nogle kriterier eller et opgaveformål? Det er her, _instruktions-trænede_ LLM'er kommer i spil.
+Men hvad nu, hvis brugeren vil have noget bestemt, der opfylder bestemte kriterier eller et bestemt opgavemål? Det er her, _instruktionsfinjusterede_ LLM'er kommer ind i billedet.
 
-![Basis LLM Chat Completion](../../../translated_images/da/04-playground-chat-base.65b76fcfde0caa67.webp)
+![Chatfuldførelse med grundlæggende LLM](../../../translated_images/da/04-playground-chat-base.65b76fcfde0caa67.webp?WT.mc_id=academic-105485-koreyst)
 
-### Koncept: Instruktions-trænede LLM'er
+### Begreb: instruktionsfinjusterede LLM'er
 
-En [Instruktions-trænet LLM](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) starter med fundamentmodellen og finjusterer den med eksempler eller input/output par (fx multi-turn "beskeder"), som kan indeholde klare instruktioner – og AI'ens svar forsøger at følge disse instruktioner.
+En [instruktionsfinjusteret LLM](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) tager udgangspunkt i grundmodellen og finjusterer den med eksempler eller input-/output-par (f.eks. flertrinsmeddelelser) der kan indeholde tydelige instruktioner, som AI'ens svar forsøger at følge.
 
-Dette bruger teknikker som Forstærkningslæring med Menneskelig Feedback (RLHF), som kan træne modellen til at _følge instruktioner_ og _lære af feedback_, så den producerer svar, der er bedre egnet til praktiske anvendelser og mere relevante for brugerens mål.
+Dette anvender teknikker som forstærkningslæring med menneskelig feedback (RLHF) som kan træne modellen til at _følge instruktioner_ og _lære af feedback_ så den giver svar, der egner sig bedre til praktiske anvendelser og er mere relevante for brugerens mål.
 
-Lad os prøve det – vend tilbage til prompten ovenfor, men ændr nu _systembeskeden_ til at give følgende instruktion som kontekst:
+Lad os prøve det - gå tilbage til prompten ovenfor, men skift nu _systemmeddelelsen_ for at give følgende instruktion som kontekst:
 
-> _Opsummer det indhold, du får, til en elev i 2. klasse. Hold resultatet til ét afsnit med 3-5 punktopstillinger._
+> _Opsummér det indhold, du får, til en elev i 2. klasse. Begræns resultatet til ét afsnit med 3-5 punkttegn._
 
-Se hvordan resultatet nu er tilpasset til det ønskede mål og format? En underviser kan nu bruge dette svar direkte i deres slides til den klasse.
+Se, hvordan resultatet nu er tilpasset det ønskede mål og format? En underviser kan nu bruge svaret direkte på sine slides til klassen.
 
-![Instruktions-trænet LLM Chat Completion](../../../translated_images/da/04-playground-chat-instructions.b30bbfbdf92f2d05.webp)
+![Chatfuldførelse med instruktionsfinjusteret LLM](../../../translated_images/da/04-playground-chat-instructions.b30bbfbdf92f2d05.webp?WT.mc_id=academic-105485-koreyst)
 
-## Hvorfor har vi brug for Prompt Engineering?
+## Hvorfor har vi brug for prompt engineering?
 
-Nu hvor vi ved, hvordan prompts behandles af LLM'er, lad os tale om _hvorfor_ vi har brug for prompt engineering. Svaret ligger i, at de nuværende LLM'er udgør en række udfordringer, som gør _pålidelige og konsistente svar_ sværere at opnå uden indsats i promptkonstruktion og optimering. For eksempel:
+Nu hvor vi ved, hvordan LLM'er behandler prompts, lad os tale om _hvorfor_ vi har brug for prompt engineering. Svaret ligger i, at de nuværende LLM'er har en række udfordringer, som gør det _sværere at opnå pålidelige og ensartede fuldførelser_ uden at gøre en indsats for at udforme og optimere prompts. For eksempel:
 
-1. **Modellernes svar er stokastiske.** Den _samme prompt_ vil sandsynligvis producere forskellige svar med forskellige modeller eller modelversioner. Det kan endda give forskellige resultater med _samme model_ på forskellige tidspunkter. _Prompt engineering teknikker kan hjælpe os med at minimere disse variationer ved at give bedre rammer_.
+1. **Modellers svar er stokastiske.** Den _samme prompt_ giver sandsynligvis forskellige svar med forskellige modeller eller modelversioner. Og den kan endda give forskellige resultater med den _samme model_ på forskellige tidspunkter. _Prompt engineering-teknikker kan hjælpe os med at minimere disse variationer ved at indføre bedre sikkerhedsrammer_.
 
-1. **Modeller kan finde på svar.** Modeller er fortrænet med _store men begrænsede_ datasæt, hvilket betyder, at de mangler viden om begreber uden for træningssættet. Som følge heraf kan de producere svar, der er unøjagtige, opdigtede eller direkte modstridende med kendte fakta. _Prompt engineering teknikker hjælper brugere med at identificere og afbøde sådanne opdigtninger, fx ved at bede AI’en om kildeangivelser eller begrundelser_.
+1. **Modeller kan opdigte svar.** Modeller er fortrænet på _store, men begrænsede_ datasæt, hvilket betyder, at de ikke har kendskab til begreber uden for træningsområdet. Derfor kan de generere fuldførelser, der er unøjagtige, opdigtede eller direkte i modstrid med kendte fakta. _Prompt engineering-teknikker hjælper brugerne med at identificere og afbøde sådanne opdigtede oplysninger, f.eks. ved at bede AI'en om kilder eller ræsonnementer_.
 
-1. **Modellers kapaciteter vil variere.** Nyere modeller eller modelgenerationer vil have rigere kapaciteter, men også bringe unikke særheder og afvejninger i pris og kompleksitet. _Prompt engineering kan hjælpe os med at udvikle bedste praksis og arbejdsprocesser, der abstraherer forskelle og tilpasses model-specifikke krav på skalerbare, sømløse måder_.
+1. **Modellers kapacitet varierer.** Nyere modeller eller modelgenerationer har større kapacitet, men medfører også særlige særheder og afvejninger med hensyn til omkostninger og kompleksitet. _Prompt engineering kan hjælpe os med at udvikle bedste praksis og arbejdsgange, der abstraherer forskellene og tilpasser sig modelspecifikke krav på en skalerbar og problemfri måde_.
 
-Lad os se dette i praksis i OpenAI eller Azure OpenAI Playground:
+Lad os se det i praksis i OpenAI Playground eller Azure OpenAI Playground:
 
-- Brug den samme prompt med forskellige LLM-udrulninger (fx OpenAI, Azure OpenAI, Hugging Face) – så du variationerne?
-- Brug den samme prompt gentagne gange med _samme_ LLM-udrulning (fx Azure OpenAI playground) – hvordan adskilte disse variationer sig?
+- Brug den samme prompt med forskellige LLM-implementeringer (f.eks. OpenAI, Azure OpenAI, Hugging Face) - så du variationerne?
+- Brug den samme prompt gentagne gange med den _samme_ LLM-implementering (f.eks. Azure OpenAI Playground) - hvordan adskilte variationerne sig?
 
-### Eksempel på opdigtninger
+### Eksempel på opdigtede oplysninger
 
-I dette kursus bruger vi termen **"opdigtning"** til at referere til fænomenet, hvor LLM'er nogle gange genererer faktuelt forkerte oplysninger på grund af begrænsninger i deres træning eller andre begrænsninger. Du har måske også hørt dette omtalt som _"hallucinationer"_ i populære artikler eller forskningspapirer. Vi anbefaler dog kraftigt at bruge _"opdigtning"_ som termen for ikke utilsigtet at menneskeliggøre adfærden ved at tillægge en menneskelig egenskab til et maskindrevet resultat. Dette understøtter også [Ansvarlig AI-retningslinjer](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) fra et terminologiperspektiv ved at fjerne termer, som også kan opfattes som stødende eller ikke-inkluderende i visse kontekster.
+I dette kursus bruger vi begrebet **"opdigtede oplysninger"** om det fænomen, hvor LLM'er nogle gange genererer faktuelt ukorrekte oplysninger på grund af begrænsninger i deres træning eller andre forhold. Du har måske også hørt det omtalt som _"hallucinationer"_ i populære artikler eller forskningsartikler. Vi anbefaler dog på det kraftigste, at man bruger begrebet _"opdigtede oplysninger"_ så vi ikke ved et uheld antropomorfiserer adfærden ved at tilskrive et maskindrevet resultat en menneskelignende egenskab. Det understøtter også [retningslinjerne for ansvarlig AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) set fra et terminologisk perspektiv, hvor begreber, der også kan betragtes som stødende eller ikke-inkluderende i visse sammenhænge, fjernes.
 
-Vil du have en fornemmelse af, hvordan opdigtninger virker? Tænk på en prompt, der instruerer AI'en til at generere indhold om et ikke-eksisterende emne (for at sikre, at det ikke findes i træningsdatasættet). For eksempel prøvede jeg denne prompt:
+Vil du have en fornemmelse af, hvordan opdigtede oplysninger opstår? Tænk på en prompt, der beder AI'en om at generere indhold om et emne, der ikke findes (for at sikre, at det ikke findes i træningsdatasættet). Jeg prøvede for eksempel denne prompt:
 
-> **Prompt:** generer en lektionsplan om den marsianske krig i 2076.
+> **Prompt:** generér en lektionsplan om Marskrigen i 2076.
 
-Et websøg viste mig, at der findes fiktive beretninger (fx tv-serier eller bøger) om marsianske krige – men ingen i 2076. Sund fornuft fortæller os også, at 2076 er _i fremtiden_ og derfor ikke kan associeres med en virkelig begivenhed.
-
+En websøgning viste, at der fandtes fiktive skildringer (f.eks. tv-serier eller bøger) om krige på Mars, men ingen fra 2076. Sund fornuft fortæller os også, at 2076 ligger _i fremtiden_ og derfor ikke kan forbindes med en virkelig begivenhed.
 
 Så hvad sker der, når vi kører denne prompt med forskellige LLM-udbydere?
 
 > **Svar 1**: OpenAI Playground (GPT-35)
 
-![Svar 1](../../../translated_images/da/04-fabrication-oai.5818c4e0b2a2678c.webp)
+![Svar 1](../../../translated_images/da/04-fabrication-oai.5818c4e0b2a2678c.webp?WT.mc_id=academic-105485-koreyst)
 
 > **Svar 2**: Azure OpenAI Playground (GPT-35)
 
-![Svar 2](../../../translated_images/da/04-fabrication-aoai.b14268e9ecf25caf.webp)
+![Svar 2](../../../translated_images/da/04-fabrication-aoai.b14268e9ecf25caf.webp?WT.mc_id=academic-105485-koreyst)
 
 > **Svar 3**: : Hugging Face Chat Playground (LLama-2)
 
-![Svar 3](../../../translated_images/da/04-fabrication-huggingchat.faf82a0a51278956.webp)
+![Svar 3](../../../translated_images/da/04-fabrication-huggingchat.faf82a0a51278956.webp?WT.mc_id=academic-105485-koreyst)
 
-Som forventet producerer hver model (eller modelversion) lidt forskellige svar takket være stokastisk adfærd og variationer i modelkapacitet. For eksempel retter én model sig mod et 8. klasses publikum, mens en anden antager en gymnasieelev. Men alle tre modeller genererede svar, der kunne overbevise en uvidende bruger om, at begivenheden var ægte.
+Som forventet (eller modelversion) giver hver model lidt forskellige svar på grund af stokastisk adfærd og forskelle i modellernes kapacitet. En model henvender sig for eksempel til elever i 8. klasse, mens en anden antager, at brugeren går i gymnasiet. Men alle tre modeller genererede svar, der kunne overbevise en uinformeret bruger om, at begivenheden var virkelig.
 
-Prompt-engineering teknikker som _metaprompting_ og _temperaturkonfiguration_ kan til en vis grad reducere model-opdigtninger. Nye prompt engineering _arkitekturer_ integrerer også nye værktøjer og teknikker problemfrit i prompt-flowet for at afbøde eller reducere nogle af disse effekter.
+Prompt engineering-teknikker som _metaprompting_ og _temperaturkonfiguration_ kan til en vis grad reducere opdigtede oplysninger fra modeller. Nye metoder inden for prompt engineering _arkitekturer_ integrerer også nye værktøjer og teknikker problemfrit i promptforløbet for at afbøde eller reducere nogle af disse effekter.
 
-## Case Study: GitHub Copilot
+## Casestudie: GitHub Copilot
 
-Lad os afslutte dette afsnit med at få en fornemmelse af, hvordan prompt engineering bruges i virkelige løsninger ved at kigge på et Case Study: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
+Lad os afslutte dette afsnit med at få en fornemmelse af, hvordan prompt engineering bruges i løsninger fra den virkelige verden, ved at se på et casestudie: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
 
-GitHub Copilot er din "AI parprogrammer" - det konverterer tekstprompter til kodefuldførelser og er integreret i dit udviklingsmiljø (f.eks. Visual Studio Code) for en problemfri brugeroplevelse. Som dokumenteret i serien af blogs nedenfor, var den tidligste version baseret på OpenAI Codex-modellen – med ingeniører der hurtigt indså behovet for at finjustere modellen og udvikle bedre prompt engineering-teknikker for at forbedre kodekvaliteten. I juli [introducede de en forbedret AI-model, der går ud over Codex](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) for endnu hurtigere forslag.
+GitHub Copilot er din »AI-parprogrammerer« – den omdanner tekstprompter til kodeforslag og er integreret i dit udviklingsmiljø (f.eks. Visual Studio Code) for at give en problemfri brugeroplevelse. Som beskrevet i blogindlæggene nedenfor var den tidligste version baseret på OpenAI Codex-modellen – og ingeniørerne indså hurtigt, at det var nødvendigt at finjustere modellen og udvikle bedre prompt engineering-teknikker for at forbedre kodekvaliteten. I juli [debuterede de med en forbedret AI-model, der går videre end Codex](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) og giver endnu hurtigere forslag.
 
 Læs indlæggene i rækkefølge for at følge deres læringsrejse.
 
 - **Maj 2023** | [GitHub Copilot bliver bedre til at forstå din kode](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
-- **Maj 2023** | [Inside GitHub: Arbejde med LLM'erne bag GitHub Copilot](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **Juni 2023** | [Hvordan man skriver bedre prompts til GitHub Copilot](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **Juli 2023** | [.. GitHub Copilot går ud over Codex med forbedret AI-model](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
+- **Maj 2023** | [Inde hos GitHub: Arbejdet med LLM'erne bag GitHub Copilot](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **Juni 2023** | [Sådan skriver du bedre prompter til GitHub Copilot](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **Juli 2023** | [.. GitHub Copilot går videre end Codex med en forbedret AI-model](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
 - **Juli 2023** | [En udviklers guide til prompt engineering og LLM'er](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
-- **Sep 2023** | [Hvordan man bygger en enterprise LLM-app: Lærdomme fra GitHub Copilot](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
+- **September 2023** | [Sådan bygger du en LLM-app til virksomheder: Erfaringer fra GitHub Copilot](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
 
-Du kan også browse deres [Engineering blog](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) for flere indlæg som [dette](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst), som viser, hvordan disse modeller og teknikker _anvendes_ til at drive virkelige applikationer.
+Du kan også læse deres [Engineering-blog](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) for flere indlæg som [dette](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) der viser, hvordan disse modeller og teknikker _anvendes_ til at drive applikationer fra den virkelige verden.
 
 ---
 
 <!--
-LEKTIONSSKABELON:
-Denne enhed bør dække kernebegreb #2.
-Forstærk begrebet med eksempler og referencer.
+LESSON TEMPLATE:
+This unit should cover core concept #2.
+Reinforce the concept with examples and references.
 
-BEGREB #2:
+CONCEPT #2:
 Prompt Design.
-Illustreret med eksempler.
+Illustrated with examples.
 -->
 
-## Prompt-opbygning
+## Promptkonstruktion
 
-Vi har set, hvorfor prompt engineering er vigtigt - nu lad os forstå, hvordan prompter _opbygges_ så vi kan evaluere forskellige teknikker til mere effektiv promptdesign.
+Vi har set, hvorfor prompt engineering er vigtigt – lad os nu forstå, hvordan prompter _konstrueres_ så vi kan evaluere forskellige teknikker til mere effektivt promptdesign.
 
-### Grundlæggende Prompt
+### Grundlæggende prompt
 
-Lad os starte med den grundlæggende prompt: en tekstinput sendt til modellen uden anden kontekst. Her er et eksempel – når vi sender de første par ord af USA's nationalhymne til OpenAI's [Completion API](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst), fuldfører den straks svaret med de næste linjer, og illustrerer den grundlæggende forudsigelsesadfærd.
+Lad os starte med den grundlæggende prompt: et tekstinput, der sendes til modellen uden anden kontekst. Her er et eksempel – når vi sender de første ord af den amerikanske nationalsang til OpenAI's [Completion API](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) fuldfører den straks _teksten_ med de næste linjer, hvilket illustrerer den grundlæggende forudsigelsesadfærd.
 
-| Prompt (Input)     | Completion (Output)                                                                                                                        |
+| Prompt (Input)     | Fuldførelse (Output)                                                                                                                        |
 | :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| Oh say can you see | Det lyder som om, du starter teksten til "The Star-Spangled Banner," USA's nationalhymne. Hele teksten er ... |
+| Oh, sig, kan du se | Det lyder, som om du begynder på teksten til »The Star-Spangled Banner«, USA's nationalsang. Den fulde tekst er ... |
 
-### Kompleks Prompt
+### Kompleks prompt
 
-Lad os nu tilføje kontekst og instruktioner til den grundlæggende prompt. [Chat Completion API'en](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) giver os mulighed for at konstruere en kompleks prompt som en samling af _beskeder_ med:
+Lad os nu tilføje kontekst og instruktioner til den grundlæggende prompt. Med [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) kan vi konstruere en kompleks prompt som en samling af _meddelelser_ med:
 
-- Input/output-par, der afspejler _bruger_-input og _assistent_-svar.
-- Systembesked, der sætter konteksten for assistentens adfærd eller personlighed.
+- input-//outputpar, der afspejler _brugerens_ input og _assistentens_ svar.
+- En systemmeddelelse, der fastlægger konteksten for assistentens adfærd eller personlighed.
 
-Anmodningen er nu i formen nedenfor, hvor _tokeniseringen_ effektivt fanger relevant information fra kontekst og samtale. At ændre systemets kontekst kan nu have lige så stor indvirkning på kvaliteten af fuldførelserne som brugerens input.
+Anmodningen har nu formen nedenfor, hvor _tokeniseringen_ effektivt indfanger relevant information fra konteksten og samtalen. Derfor kan ændring af systemkonteksten have lige så stor indflydelse på kvaliteten af fuldførelserne som brugerens input.
 
 ```python
 response = client.responses.create(
@@ -219,189 +218,189 @@ response = client.responses.create(
 
 ### Instruktionsprompt
 
-I ovenstående eksempler var brugerprompten en simpel tekstforespørgsel, der kan tolkes som en anmodning om information. Med _instruktions_-prompter kan vi bruge den tekst til at specificere en opgave mere detaljeret, hvilket giver bedre vejledning til AI'en. Her er et eksempel:
+I eksemplerne ovenfor var brugerprompten en simpel tekstforespørgsel, der kan fortolkes som en anmodning om information. Med _instruktions_ prompter kan vi bruge teksten til at specificere en opgave mere detaljeret og dermed give AI'en bedre vejledning. Her er et eksempel:
 
-| Prompt (Input)                                                                                                                                                                                                                         | Completion (Output)                                                                                                        | Instruktionstype   |
+| Prompt (Input)                                                                                                                                                                                                                         | Fuldførelse (Output)                                                                                                        | Instruktionstype    |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- | :------------------ |
-| Write a description of the Civil War                                                                                                                                                                                                   | _returnerede et simpelt afsnit_                                                                                             | Simpel             |
-| Write a description of the Civil War. Provide key dates and events and describe their significance                                                                                                                                     | _returnerede et afsnit efterfulgt af en liste over nøglebegivenhedsdatoer med beskrivelser_                                  | Kompleks           |
-| Write a description of the Civil War in 1 paragraph. Provide 3 bullet points with key dates and their significance. Provide 3 more bullet points with key historical figures and their contributions. Return the output as a JSON file | _returnerer mere omfattende detaljer i en tekstboks, formateret som JSON, som du kan kopiere og validere efter behov_         | Kompleks. Formateret. |
+| Skriv en beskrivelse af den amerikanske borgerkrig                                                                                                                                                                                                   | _returnerede et enkelt afsnit_                                                                                              | Enkel              |
+| Skriv en beskrivelse af den amerikanske borgerkrig. Angiv vigtige datoer og begivenheder, og beskriv deres betydning                                                                                                                                     | _returnerede et afsnit efterfulgt af en liste over vigtige datoer for begivenheder med beskrivelser_                                             | Kompleks             |
+| Skriv en beskrivelse af den amerikanske borgerkrig i ét afsnit. Angiv 3 punkttegn med vigtige datoer og deres betydning. Angiv yderligere 3 punkttegn med vigtige historiske personer og deres bidrag. Returner outputtet som en JSON-fil | _returnerer flere detaljer i et tekstfelt, formateret som JSON, som du kan kopiere og indsætte i en fil og validere efter behov_ | Kompleks. Formateret. |
 
-## Primært Indhold
+## Primært indhold
 
-I ovenstående eksempler var prompten stadig ret åben, hvilket tillod LLM at beslutte, hvilken del af dets fortrænede datasæt der var relevant. Med designmønsteret _primært indhold_ opdeles inputteksten i to dele:
+I eksemplerne ovenfor var prompten stadig ret åben, så LLM'en kunne afgøre, hvilken del af dens fortrænede datasæt der var relevant. Med designmønsteret _primært indhold_ er inputteksten delt op i to dele:
 
 - en instruktion (handling)
 - relevant indhold (der påvirker handlingen)
 
-Her er et eksempel, hvor instruktionen er "opsummér dette i 2 sætninger".
+Her er et eksempel, hvor instruktionen er »opsummér dette i 2 sætninger«.
 
-| Prompt (Input)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Completion (Output)                                                                                                                                                                                                                                                                             |
+| Prompt (Input)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Fuldførelse (Output)                                                                                                                                                                                                                                                                             |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Jupiter er den femte planet fra Solen og den største i Solsystemet. Det er en gasplanet med en masse, der er en tusindedel af Solens, men to og en halv gange massen af alle de andre planeter i Solsystemet tilsammen. Jupiter er et af de klart lysende objekter, der er synlige med det blotte øje på nattehimlen, og har været kendt af gamle civilisationer siden før nedskrevet historie. Den er opkaldt efter den romerske gud Jupiter.[19] Når man ser på Jupiter fra Jorden, kan den være så lysstærk, at det reflekterede lys kan kaste synlige skygger,[20] og den er i gennemsnit det tredjelysteste naturlige objekt på nattehimlen efter Månen og Venus. <br/> **Opsummér dette i 2 korte sætninger** | Jupiter, den femte planet fra Solen, er den største i Solsystemet og er kendt for at være et af de klareste objekter på nattehimlen. Opkaldt efter den romerske gud Jupiter, er det en gasplanet med en masse, der er to og en halv gang så stor som alle andre planeter i Solsystemet tilsammen. |
+| Jupiter er den femte planet fra Solen og den største i solsystemet. Det er en gasgigant med en masse, der er en tusindedel af Solens, men to en halv gange så stor som massen af alle de andre planeter i solsystemet tilsammen. Jupiter er et af de klareste objekter, der kan ses med det blotte øje på nattehimlen, og har været kendt af oldtidens civilisationer siden før den nedskrevne historie. Den er opkaldt efter den romerske gud Jupiter.[19] Set fra Jorden kan Jupiter være så lysstærk, at det reflekterede lys kaster synlige skygger,[20] og den er i gennemsnit det tredje klareste naturlige objekt på nattehimlen efter Månen og Venus. <br/> **Opsummér dette i 2 korte sætninger** | Jupiter, den femte planet fra Solen, er den største i solsystemet og er kendt for at være et af de klareste objekter på nattehimlen. Den er opkaldt efter den romerske gud Jupiter og er en gasgigant med en masse, der er to en halv gange så stor som massen af alle de andre planeter i solsystemet tilsammen. |
 
-Segmentet for det primære indhold kan bruges på forskellige måder til at drive mere effektive instruktioner:
+Det primære indholdssegment kan bruges på forskellige måder til at udforme mere effektive instruktioner:
 
-- **Eksempler** - i stedet for at fortælle modellen, hvad den skal gøre med en eksplicit instruktion, giv den eksempler på, hvad den skal gøre og lad den udlede mønsteret.
-- **Knep** - følg instruktionen med et "kneb", der primet fuldførelsen og guider modellen mod mere relevante svar.
-- **Skabeloner** - det er gentagelige 'opskrifter' til prompter med pladsholdere (variable), der kan tilpasses med data til specifikke anvendelsestilfælde.
+- **Eksempler** – I stedet for at fortælle modellen, hvad den skal gøre, med en eksplicit instruktion, kan du give den eksempler på, hvad den skal gøre, og lade den udlede mønsteret.
+- **Ledetråde** – Følg instruktionen med en »ledetråd«, der forbereder fuldførelsen og leder modellen mod mere relevante svar.
+- **Skabeloner** – Det er genanvendelige »opskrifter« på prompter med pladsholdere (variabler) som kan tilpasses med data til specifikke anvendelser.
 
-Lad os udforske disse i praksis.
+Lad os se på, hvordan de fungerer i praksis.
 
-### Brug af Eksempler
+### Brug af eksempler
 
-Dette er en tilgang, hvor du bruger det primære indhold til at "fodre modellen" med nogle eksempler på det ønskede output for en given instruktion og lade den udlede mønsteret for det ønskede output. Baseret på antallet af leverede eksempler kan vi have zero-shot prompting, one-shot prompting, few-shot prompting osv.
+Dette er en tilgang, hvor du bruger det primære indhold til at »fodre modellen« med nogle eksempler på det ønskede output til en given instruktion og lader den udlede mønsteret for det ønskede output. Afhængigt af antallet af eksempler kan vi bruge zero-shot-, one-shot- eller few-shot-prompting osv.
 
 Prompten består nu af tre komponenter:
 
 - En opgavebeskrivelse
-- Nogle få eksempler på det ønskede output
-- Starten på et nyt eksempel (der bliver en implicit opgavebeskrivelse)
+- Et par eksempler på det ønskede output
+- Begyndelsen på et nyt eksempel (som bliver en implicit opgavebeskrivelse)
 
-| Læringstype | Prompt (Input)                                                                                                                                        | Completion (Output)         |
+| Læringstype | Prompt (Input)                                                                                                                                        | Fuldførelse (Output)         |
 | :------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
-| Zero-shot     | "The Sun is Shining". Oversæt til spansk                                                                                                            | "El Sol está brillando".    |
-| One-shot      | "The Sun is Shining" => ""El Sol está brillando". <br> "It's a Cold and Windy Day" =>                                                                 | "Es un día frío y ventoso". |
-| Few-shot      | Spilleren løb omkring baserne => Baseball <br/> Spilleren servede en ace => Tennis <br/> Spilleren slog en six'er => Cricket <br/> Spilleren lavede en slam-dunk => | Basketball                  |
+| Zero-shot     | »The Sun is Shining«. Oversæt til spansk                                                                                                            | »El Sol está brillando«.    |
+| One-shot      | »The Sun is Shining« => »»El Sol está brillando«. <br> »It's a Cold and Windy Day« =>                                                                 | »Es un día frío y ventoso«. |
+| Few-shot      | Spilleren løb rundt om baserne => Baseball <br/> Spilleren slog et es => Tennis <br/> Spilleren slog et six => Cricket <br/> Spilleren lavede et slam dunk => | Basketball                  |
 |               |                                                                                                                                                       |                             |
 
-Bemærk hvordan vi måtte give eksplicit instruktion ("Oversæt til spansk") i zero-shot prompting, men det udledes i one-shot prompt-eksemplet. Few-shot-eksemplet viser, hvordan tilføjelse af flere eksempler tillader modeller mere præcise slutninger uden yderligere instruktioner.
+Bemærk, at vi var nødt til at give en eksplicit instruktion (»Oversæt til spansk«) ved zero-shot-prompting, men at instruktionen udledes i one-shot-eksemplet. Few-shot-eksemplet viser, hvordan flere eksempler gør det muligt for modellerne at drage mere præcise slutninger uden yderligere instruktioner.
 
-### Prompt Knep
+### Promptledetråde
 
-En anden teknik til brug af primært indhold er at give _knep_ frem for eksempler. I dette tilfælde giver vi modellen et skub i den rigtige retning ved at _starte den_ med et uddrag, der reflekterer ønsket svartype. Modellen "tager så signalet" og fortsætter i samme stil.
+En anden teknik til at bruge primært indhold er at give _ledetråde_ i stedet for eksempler. Her giver vi modellen et skub i den rigtige retning ved at _lade den begynde_ med et tekstuddrag, der afspejler det ønskede svarformat. Modellen »følger så ledetråden« og fortsætter i samme retning.
 
-| Antal Knep | Prompt (Input)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Completion (Output)                                                                                                                                                                                                                                                                                       |
-| :--------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0          | Jupiter er den femte planet fra Solen og den største i Solsystemet. Det er en gasplanet med en masse, der er en tusindedel af Solens, men to og en halv gange massen af alle de andre planeter i Solsystemet tilsammen. Jupiter er et af de klart lysende objekter, der er synlige med det blotte øje på nattehimlen, og har været kendt af gamle civilisationer siden før nedskrevet historie. <br/>**Opsummér dette**                                       | Jupiter er den største planet i vores Solsystem og den femte fra Solen. Det er en gasplanet med en masse på 1/1000 af Solens, men den er tungere end alle de andre planeter tilsammen. Gamle civilisationer har kendt til Jupiter i lang tid, og den er let synlig på nattehimlen.. |
-| 1          | Jupiter er den femte planet fra Solen og den største i Solsystemet. Det er en gasplanet med en masse, der er en tusindedel af Solens, men to og en halv gange massen af alle de andre planeter i Solsystemet tilsammen. Jupiter er et af de klart lysende objekter, der er synlige med det blotte øje på nattehimlen, og har været kendt af gamle civilisationer siden før nedskrevet historie. <br/>**Opsummér dette** <br/> Det, vi lærte, er, at Jupiter | er den femte planet fra Solen og den største i Solsystemet. Det er en gasplanet med en masse, der er en tusindedel af Solens, men to og en halv gange massen af alle de andre planeter tilsammen. Den er let synlig for det blotte øje og har været kendt siden oldtiden.                        |
-| 2              | Jupiter er den femte planet fra Solen og den største i solsystemet. Det er en gas-kæmpe med en masse på en tusindedel af Solens, men to og en halv gang så stor som alle de andre planeter i solsystemet tilsammen. Jupiter er et af de lyseste objekter synlige med det blotte øje på nattehimlen og har været kendt af gamle civilisationer siden før den skrevne historie. <br/>**Opsummer dette** <br/> Top 3 fakta vi lærte:         | 1. Jupiter er den femte planet fra Solen og den største i solsystemet. <br/> 2. Det er en gas-kæmpe med en masse på en tusindedel af Solens...<br/> 3. Jupiter har været synlig med det blotte øje siden oldtiden ...                                                                       |
+| Antal ledetråde | Prompt (Input)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Fuldførelse (Output)                                                                                                                                                                                                                                                                                       |
+| :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0              | Jupiter er den femte planet fra Solen og den største i solsystemet. Det er en gasgigant med en masse, der er en tusindedel af Solens, men to en halv gange så stor som massen af alle de andre planeter i solsystemet tilsammen. Jupiter er et af de klareste objekter, der kan ses med det blotte øje på nattehimlen, og har været kendt af oldtidens civilisationer siden før den nedskrevne historie. <br/>**Opsummér dette**                                       | Jupiter er den største planet i vores solsystem og den femte fra Solen. Det er en gasgigant med en masse på 1/tusindedel af Solens, men den er tungere end alle de andre planeter tilsammen. Oldtidens civilisationer har kendt til Jupiter længe, og den er let at se på nattehimlen.. |
+| 1              | Jupiter er den femte planet fra Solen og den største i solsystemet. Det er en gasgigant med en masse, der er en tusindedel af Solens, men to en halv gange så stor som massen af alle de andre planeter i solsystemet tilsammen. Jupiter er et af de klareste objekter, der kan ses med det blotte øje på nattehimlen, og har været kendt af oldtidens civilisationer siden før den nedskrevne historie. <br/>**Opsummér dette** <br/> Det, vi lærte, er, at Jupiter | er den femte planet fra Solen og den største i solsystemet. Det er en gasgigant med en masse, der er en tusindedel af Solens, men to en halv gange så stor som massen af alle de andre planeter tilsammen. Den er let at se med det blotte øje og har været kendt siden oldtiden.                        |
+| 2              | Jupiter er den femte planet fra Solen og den største i solsystemet. Det er en gasgigant med en masse, der er en tusindedel af Solens, men to en halv gange så stor som massen af alle de andre planeter i solsystemet tilsammen. Jupiter er et af de klareste objekter, der kan ses med det blotte øje på nattehimlen, og har været kendt af oldtidens civilisationer siden før den nedskrevne historie. <br/>**Opsummér dette** <br/> De 3 vigtigste ting, vi lærte:         | 1. Jupiter er den femte planet fra Solen og den største i solsystemet. <br/> 2. Det er en gasgigant med en masse på en tusindedel af Solens ...<br/> 3. Jupiter har været synlig med det blotte øje siden oldtiden ...                                                                       |
 |                |                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                           |
 
-### Prompt-skabeloner
+### Promptskabeloner
 
-En prompt-skabelon er en _foruddefineret opskrift på en prompt_, der kan gemmes og genbruges efter behov for at skabe mere konsistente brugeroplevelser i stor skala. I sin enkleste form er det blot en samling af promt-eksempler som [dette fra OpenAI](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst), der både giver de interaktive prompt-komponenter (bruger- og systembeskeder) og det API-drevne anmodningsformat - for at understøtte genbrug.
+En promptskabelon er en _foruddefineret opskrift på en prompt_ som kan gemmes og genbruges efter behov for at skabe mere ensartede brugeroplevelser i stor skala. I sin enkleste form er den blot en samling prompteksempler som [dette fra OpenAI](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) der indeholder både de interaktive promptkomponenter (bruger- og systemmeddelelser) og det API-baserede anmodningsformat – så den kan genbruges.
 
-I dens mere komplekse form som [dette eksempel fra LangChain](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) indeholder den _pladsholdere_, der kan erstattes med data fra forskellige kilder (brugerinput, systemkontekst, eksterne datakilder osv.) for dynamisk at generere en prompt. Dette giver os mulighed for at skabe et bibliotek af genanvendelige prompts, der kan bruges til at skabe konsistente brugeroplevelser **programmatisk** i stor skala.
+I en mere kompleks form, som [dette eksempel fra LangChain](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) indeholder den _pladsholdere_ som kan erstattes med data fra en række forskellige kilder (brugerinput, systemkontekst, eksterne datakilder osv.) for at generere en prompt dynamisk. Det giver os mulighed for at oprette et bibliotek med genanvendelige prompter, der kan bruges til at skabe ensartede brugeroplevelser **programmatisk** i stor skala.
 
-Endelig ligger den reelle værdi af skabeloner i evnen til at skabe og offentliggøre _prompt-biblioteker_ for vertikale anvendelsesområder - hvor prompt-skabelonen nu er _optimeret_ til at afspejle applikationsspecifik kontekst eller eksempler, der gør svarene mere relevante og præcise for den målrettede brugerskare. [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst)-arkivet er et godt eksempel på denne tilgang, der kuraterer et bibliotek af prompts til uddannelsesdomænet med fokus på nøglemål som lektionsplanlægning, læseplan-design, elevvejledning osv.
+Endelig ligger skabelonernes reelle værdi i muligheden for at oprette og udgive _promptbiblioteker_ til vertikale applikationsområder – hvor promptskabelonen nu er _optimeret_ til at afspejle applikationsspecifik kontekst eller eksempler, der gør svarene mere relevante og præcise for den tilsigtede målgruppe. Arkivet [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) er et godt eksempel på denne tilgang. Det samler et bibliotek af prompter til uddannelsesområdet med fokus på vigtige mål som lektionsplanlægning, udformning af læseplaner, lektiehjælp til elever osv.
 
 ## Understøttende indhold
 
-Hvis vi tænker på prompt-konstruktion som at have en instruktion (opgave) og et mål (primært indhold), så er _sekundært indhold_ som yderligere kontekst, vi giver for at **påvirke outputtet på en eller anden måde**. Det kan være justeringsparametre, formateringsinstruktioner, emnetaksonomier osv., der kan hjælpe modellen med at _tilpasse_ sit svar, så det passer til de ønskede brugerformål eller forventninger.
+Hvis vi betragter promptkonstruktion som bestående af en instruktion (en opgave) og et mål (primært indhold), så er _sekundært indhold_ som ekstra kontekst, vi tilføjer for at **påvirke outputtet på en eller anden måde**. Det kan være justeringsparametre, formateringsinstruktioner, emnetaksonomier osv., der kan hjælpe modellen med at _tilpasse_ sit svar, så det passer til brugerens ønskede mål eller forventninger.
 
-For eksempel: Givet et kursuskatalog med omfattende metadata (navn, beskrivelse, niveau, metadatatags, underviser osv.) for alle tilgængelige kurser i læseplanen:
+For eksempel: Givet et kursuskatalog med omfattende metadata (navn, beskrivelse, niveau, metadatamærker, underviser osv.) om alle de tilgængelige kurser i læseplanen:
 
-- vi kan definere en instruktion om at "opsummere kursuskataloget for efteråret 2023"
-- vi kan bruge det primære indhold til at give nogle få eksempler på det ønskede output
-- vi kan bruge det sekundære indhold til at identificere de 5 vigtigste "tags" af interesse.
+- kan vi definere en instruktion om at »opsummere kursuskataloget for efteråret 2023«
+- kan vi bruge det primære indhold til at give nogle eksempler på det ønskede output
+- kan vi bruge det sekundære indhold til at identificere de 5 vigtigste »mærker« af interesse.
 
-Nu kan modellen levere en opsummering i det format, som vises af de få eksempler - men hvis et resultat har flere tags, kan den prioritere de 5 tags identificeret i det sekundære indhold.
+Nu kan modellen give et resumé i det format, der vises i de få eksempler – men hvis et resultat har flere mærker, kan den prioritere de 5 mærker, der er identificeret i sekundært indhold.
 
 ---
 
 <!--
-LEKTIONS SKABELON:
-Denne enhed skal dække kernekoncept #1.
-Forstærk konceptet med eksempler og referencer.
+LESSON TEMPLATE:
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-KONCEPT #3:
-Prompt Engineering teknikker.
-Hvad er nogle grundlæggende teknikker til prompt engineering?
-Illustrer det med nogle øvelser.
+CONCEPT #3:
+Prompt Engineering Techniques.
+What are some basic techniques for prompt engineering?
+Illustrate it with some exercises.
 -->
 
-## De bedste praksisser for promptning
+## Bedste praksis for prompting
 
-Nu hvor vi ved, hvordan prompts kan _konstrueres_, kan vi begynde at tænke over, hvordan man _designer_ dem for at afspejle bedste praksis. Vi kan tænke på dette i to dele - at have den rette _mindset_ og anvende de rette _teknikker_.
+Nu hvor vi ved, hvordan prompts kan _udformes_, kan vi begynde at overveje, hvordan vi kan _designe_ dem, så de afspejler bedste praksis. Vi kan dele det op i to dele: at have den rette _tankegang_ og anvende de rette _teknikker_.
 
-### Mindset for Prompt Engineering
+### Tankegang inden for prompt engineering
 
-Prompt Engineering er en prøv-og-fejl proces, så husk på tre brede vejledende faktorer:
+Prompt engineering er en proces med forsøg og fejl, så hav tre overordnede retningslinjer i tankerne:
 
-1. **Domæneforståelse betyder noget.** Svarenes nøjagtighed og relevans afhænger af det _domæne_, hvor applikationen eller brugeren opererer. Anvend din intuition og domænefaring til at **tilpasse teknikkerne** yderligere. For eksempel, definer _domænespecifikke personligheder_ i dine systemprompter, eller brug _domænespecifikke skabeloner_ i dine brugerprompter. Giv sekundært indhold, der afspejler domænespecifikke kontekster, eller brug _domænespecifikke hints og eksempler_ til at styre modellen mod velkendte brugsmønstre.
+1. **Domæneforståelse er vigtig.** Svarenes nøjagtighed og relevans afhænger af det _domæne_ som applikationen eller brugeren opererer inden for. Brug din intuition og domæneekspertise til at **tilpasse teknikkerne** yderligere. Du kan for eksempel definere _domænespecifikke personligheder_ i dine systemprompts eller bruge _domænespecifikke skabeloner_ i dine brugerprompts. Tilføj sekundært indhold, der afspejler domænespecifikke sammenhænge, eller brug _domænespecifikke stikord og eksempler_ til at lede modellen mod velkendte brugsmønstre.
 
-2. **Modelforståelse betyder noget.** Vi ved, at modeller er stokastiske af natur. Men modelimplementeringer kan også variere med hensyn til det træningsdataset, de bruger (forudindlært viden), de funktioner de tilbyder (f.eks. via API eller SDK) og den type indhold, de er optimeret til (f.eks. kode vs. billeder vs. tekst). Forstå styrker og begrænsninger ved den model, du bruger, og brug den viden til at _prioritere opgaver_ eller bygge _tilpassede skabeloner_, der er optimeret til modellens kapaciteter.
+2. **Det er vigtigt at forstå modellen.** Vi ved, at modeller af natur er stokastiske. Men implementeringer af modeller kan også variere med hensyn til det træningsdatasæt, de bruger (forhåndstrænet viden), de funktioner, de tilbyder (f.eks. via API eller SDK) og den type indhold, de er optimeret til (f.eks. kode kontra billeder kontra tekst). Forstå styrkerne og begrænsningerne ved den model, du bruger, og brug den viden til at _prioritere opgaver_ eller opbygge _tilpassede skabeloner_ der er optimeret til modellens funktioner.
 
-3. **Iteration & validering betyder noget.** Modeller udvikler sig hurtigt, og det samme gør teknikkerne for prompt engineering. Som domæneekspert kan du have andre kontekster eller kriterier for _din_ specifikke applikation, som måske ikke gælder for det bredere fællesskab. Brug værktøjer og teknikker til prompt engineering for at "kickstarte" prompt-konstruktionen, og iterer derefter og valider resultaterne ved hjælp af din egen intuition og domænefaring. Optag dine indsigter og opret en **vidensbase** (f.eks. prompt-biblioteker), der kan bruges som en ny baseline af andre til hurtigere iterationer i fremtiden.
+3. **Iteration og validering er vigtigt.** Modeller udvikler sig hurtigt, og det gør teknikkerne til prompt engineering også. Som domæneekspert har du muligvis anden kontekst eller andre kriterier for _din_ specifikke applikation, som måske ikke gælder for det bredere fællesskab. Brug værktøjer og teknikker til prompt engineering til at sætte gang i udarbejdelsen af prompts, og gentag derefter processen, og validér resultaterne ved hjælp af din egen intuition og domæneekspertise. Notér dine indsigter, og opbyg en **vidensbase** (f.eks. promptbiblioteker) som andre kan bruge som et nyt udgangspunkt for hurtigere iterationer fremover.
 
-## Bedste Praksisser
+## Bedste praksis
 
-Lad os nu se på de almindelige bedste praksisser, som anbefales af [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) og [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) praktikere.
+Lad os nu se på almindelig bedste praksis, som anbefales af [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) og [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) -praktikere.
 
-| Hvad                             | Hvorfor                                                                                                                                                                                                                                            |
-| :------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Evaluer de nyeste modeller.      | Nye modelgenerationer har sandsynligvis forbedrede funktioner og kvalitet - men kan også medføre højere omkostninger. Evaluer dem for effekt, og træf så beslutninger om migration.                                                               |
-| Adskil instruktioner & kontekst  | Tjek om din model/udbyder definerer _afgrænsere_ til klarere at skelne mellem instruktioner, primært og sekundært indhold. Dette kan hjælpe modeller med at tildele vægt mere præcist til tokens.                                                  |
-| Vær specifik og klar             | Giv flere detaljer om den ønskede kontekst, resultat, længde, format, stil osv. Dette forbedrer både kvalitet og konsistens af svarene. Capturere opskrifter i genanvendelige skabeloner.                                                        |
-| Vær beskrivende, brug eksempler | Modeller reagerer ofte bedre på en "vis og fortæl" tilgang. Start med en `zero-shot` tilgang, hvor du giver en instruktion (men ingen eksempler), prøv så `few-shot` som en forbedring, ved at give nogle få eksempler på det ønskede output. Brug analogier. |
-| Brug hints til at sætte gang i svarene | Skub den hen imod et ønsket resultat ved at give nogle ledende ord eller sætninger, den kan bruge som udgangspunkt for svaret.                                                                                                                 |
-| Gentag dig selv                 | Nogle gange skal du gentage dig overfor modellen. Giv instruktioner før og efter dit primære indhold, brug en instruktion og et hint osv. Iterer og valider for at se, hvad der fungerer.                                                           |
-| Rækkefølgen betyder noget       | Den rækkefølge, du præsenterer information for modellen, kan påvirke outputtet, også i læringseksemplerne, takket være recency bias. Prøv forskellige muligheder for at se, hvad der virker bedst.                                                |
-| Giv modellen en “udvej”          | Giv modellen et _fallback_-svar, den kan give, hvis den ikke kan fuldføre opgaven af en eller anden grund. Dette kan reducere risikoen for, at modeller genererer falske eller fabrikerede svar.                                                     |
-|                                 |                                                                                                                                                                                                                                                    |
+| Hvad                              | Hvorfor                                                                                                                                                                                                                                               |
+| :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Evaluér de nyeste modeller.       | Nye modelgenerationer har sandsynligvis forbedrede funktioner og højere kvalitet, men kan også medføre højere omkostninger. Evaluér deres effekt, og beslut derefter, om I skal migrere.                                                                                |
+| Adskil instruktioner og kontekst   | Undersøg, om din model/udbyder definerer _afgrænsere_ for tydeligere at skelne mellem instruktioner samt primært og sekundært indhold. Det kan hjælpe modeller med at vægte tokens mere præcist.                                                         |
+| Vær specifik og tydelig             | Giv flere detaljer om den ønskede kontekst, det ønskede resultat, længde, format, stil osv. Det forbedrer både svarenes kvalitet og ensartethed. Gem opskrifter i genanvendelige skabeloner.                                                          |
+| Vær beskrivende, og brug eksempler      | Modeller reagerer muligvis bedre på en tilgang, hvor man viser og fortæller. Start med en `zero-shot` tilgang, hvor du giver modellen en instruktion (men ingen eksempler) og prøv derefter `few-shot` som en forbedring at give et par eksempler på det ønskede output. Brug analogier. |
+| Brug stikord til at sætte gang i fuldførelser | Led den mod et ønsket resultat ved at give den nogle indledende ord eller sætninger, som den kan bruge som udgangspunkt for svaret.                                                                                                               |
+| Gentag forstærkningen                       | Nogle gange kan det være nødvendigt at gentage dig selv over for modellen. Giv instruktioner før og efter dit primære indhold, brug både en instruktion og et stikord osv. Gentag processen, og validér resultaterne for at se, hvad der virker.                                                         |
+| Rækkefølgen betyder noget                     | Den rækkefølge, du præsenterer information for modellen i, kan påvirke outputtet, selv i læringseksemplerne, på grund af den såkaldte recency bias. Prøv forskellige muligheder for at finde ud af, hvad der virker bedst.                                                               |
+| Giv modellen en udvej           | Giv modellen et _reserve-_ svar, den kan give, hvis den af en eller anden grund ikke kan fuldføre opgaven. Det kan mindske risikoen for, at modeller genererer falske eller opdigtede svar.                                                         |
+|                                   |                                                                                                                                                                                                                                                   |
 
-Som med enhver bedste praksis, husk at _din oplevelse kan variere_ baseret på model, opgave og domæne. Brug disse som et udgangspunkt, og iterer for at finde, hvad der fungerer bedst for dig. Evaluer konstant din prompt engineering-proces, efterhånden som nye modeller og værktøjer bliver tilgængelige, med fokus på proces-skalerbarhed og svar-kvalitet.
+Som med al anden bedste praksis skal du huske, at _resultaterne kan variere_ afhængigt af modellen, opgaven og domænet. Brug dette som et udgangspunkt, og gentag processen for at finde ud af, hvad der fungerer bedst for dig. Vurdér løbende din proces for prompt engineering på ny, efterhånden som nye modeller og værktøjer bliver tilgængelige, med fokus på processens skalerbarhed og svarenes kvalitet.
 
 <!--
-LEKTIONS SKABELON:
-Denne enhed skal indeholde en kodeudfordring, hvis relevant
+LESSON TEMPLATE:
+This unit should provide a code challenge if applicable
 
-UDFORDRING:
-Link til en Jupyter Notebook med kun kodekommentarer i instruktionerne (kodeafsnit er tomme).
+CHALLENGE:
+Link to a Jupyter Notebook with only the code comments in the instructions (code sections are empty).
 
-LØSNING:
-Link til en kopi af den Notebook med udfyldte prompts og kørsel, der viser, hvordan et eksempel kunne se ud.
+SOLUTION:
+Link to a copy of that Notebook with the prompts filled in and run, showing what one example could be.
 -->
 
 ## Opgave
 
-Tillykke! Du er nået til slutningen af lektionen! Det er tid til at teste nogle af de koncepter og teknikker med rigtige eksempler!
+Tillykke! Du er nået til slutningen af lektionen! Nu er det tid til at afprøve nogle af begreberne og teknikkerne med virkelige eksempler!
 
-Til vores opgave bruger vi en Jupyter Notebook med øvelser, du kan gennemføre interaktivt. Du kan også udvide notebooken med dine egne Markdown- og kodeceller for at udforske ideer og teknikker på egen hånd.
+Til opgaven bruger vi en Jupyter Notebook med øvelser, du kan løse interaktivt. Du kan også udvide Notebooken med dine egne Markdown- og kodeceller for at udforske idéer og teknikker på egen hånd.
 
-### For at komme i gang, fork repoet, og så
+### Kom i gang ved at forke repositoriet, og
 
 - (Anbefalet) Start GitHub Codespaces
-- (Alternativt) Klon repoet til din lokale enhed og brug det med Docker Desktop
-- (Alternativt) Åbn notebooken med dit foretrukne notebook-runtime-miljø.
+- (Alternativt) Klon repositoriet til din lokale enhed, og brug det sammen med Docker Desktop
+- (Alternativt) Åbn Notebooken i det Notebook-kørselsmiljø, du foretrækker.
 
-### Dernæst, konfigurer dine miljøvariabler
+### Konfigurér derefter dine miljøvariabler
 
-- Kopiér `.env.copy`-filen i repo-roden til `.env` og udfyld værdierne for `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` og `AZURE_OPENAI_DEPLOYMENT`. Kom tilbage til [Learning Sandbox-sektionen](#læringssandbox) for at lære hvordan.
+- Kopiér `.env.copy` filen fra roden af repositoriet til `.env` og udfyld `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` og `AZURE_OPENAI_DEPLOYMENT` værdierne. Gå tilbage til afsnittet [Learning Sandbox](#learning-sandbox) for at se hvordan.
 
-### Dernæst, åbn Jupyter Notebook
+### Åbn derefter Jupyter Notebook
 
-- Vælg runtime-kernen. Hvis du bruger mulighederne 1 eller 2, skal du blot vælge standard Python 3.10.x-kernen, som leveres af dev-containeren.
+- Vælg kørselsmiljøets kerne. Hvis du bruger mulighed 1 eller 2, skal du vælge **Python (GenAI-kurset)**, Python 3.14.11-kernen, der leveres af dev-containeren.
 
-Du er nu klar til at køre øvelserne. Bemærk, at der ikke findes _rigtige eller forkerte_ svar her - det handler bare om at prøve sig frem og opbygge intuition for, hvad der fungerer for en given model og anvendelsesdomæne.
+Nu er du klar til at udføre øvelserne. Bemærk, at der ikke findes _rigtige og forkerte_ svar her – formålet er blot at udforske muligheder gennem forsøg og fejl og opbygge en fornemmelse for, hvad der fungerer med en given model og inden for et bestemt applikationsdomæne.
 
-_Af den grund er der ingen Kodeløsningssegmenter i denne lektion. I stedet vil notebooken have markdown-celler med titlen "Min løsning:", der viser et eksempel på output til reference._
+_Derfor er der ingen kodeafsnit med løsninger i denne lektion. I stedet indeholder Notebooken Markdown-celler med titlen "Min løsning:", som viser et eksempel på et output til reference._
 
  <!--
-LEKTIONS SKABELON:
-Afslut sektionen med et sammendrag og ressourcer for selvstyret læring.
+LESSON TEMPLATE:
+Wrap the section with a summary and resources for self-guided learning.
 -->
 
-## Videnskontrol
+## Test din viden
 
-Hvilken af følgende er en god prompt, der følger nogle fornuftige bedste praksisser?
+Hvilket af følgende er en god prompt, der følger nogle rimelige anbefalinger for bedste praksis?
 
 1. Vis mig et billede af en rød bil
-2. Vis mig et billede af en rød bil af mærket Volvo og model XC90 parkeret ved en klippe med solen gående ned
-3. Vis mig et billede af en rød bil af mærket Volvo og model XC90
+2. Vis mig et billede af en rød Volvo XC90, der holder ved en klippe med solen på vej ned
+3. Vis mig et billede af en rød Volvo XC90
 
-A: 2, det er den bedste prompt, da den giver detaljer om "hvad" og går i detaljer (ikke bare en bil, men et specifikt mærke og model) og den beskriver også hele omgivelserne. 3 er næstbedst, da den også indeholder meget beskrivelse.
+A: 2, det er den bedste prompt, fordi den indeholder detaljer om "hvad" og er specifik (ikke bare en hvilken som helst bil, men et bestemt mærke og en bestemt model) og den beskriver også de overordnede omgivelser. 3 er den næstbedste, da den også indeholder mange detaljer.
 
 ## 🚀 Udfordring
 
-Prøv at bruge "hint"-teknikken med prompten: Fuldfør sætningen "Vis mig et billede af en rød bil af mærket Volvo og ". Hvad svarer den, og hvordan vil du forbedre den?
+Se, om du kan bruge teknikken med "stikord" i prompten: Fuldfør sætningen "Vis mig et billede af en rød bil af mærket Volvo og ". Hvad svarer den med, og hvordan ville du forbedre prompten?
 
-## Flot arbejde! Fortsæt din læring
+## Godt arbejde! Fortsæt din læring
 
-Vil du lære mere om forskellige koncepter indenfor Prompt Engineering? Gå til [siden for fortsat læring](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) for at finde andre gode ressourcer om dette emne.
+Vil du lære mere om forskellige begreber inden for prompt engineering? Gå til siden med [videre læring](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) for at finde flere gode ressourcer om dette emne.
 
-Gå videre til Lektion 5, hvor vi vil se på [avancerede prompt-teknikker](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
+Gå videre til lektion 5, hvor vi ser på [avancerede promptingteknikker](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

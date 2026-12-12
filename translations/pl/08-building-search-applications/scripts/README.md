@@ -1,20 +1,20 @@
 # Przygotowanie danych transkrypcji
 
-Skrypty do przygotowywania danych transkrypcji pobierają transkrypcje filmów z YouTube i przygotowują je do użycia w przykładzie wyszukiwania semantycznego z osadzeniami i funkcjami OpenAI.
+Skrypty do przygotowywania danych transkrypcji pobierają transkrypcje filmów z YouTube i przygotowują je do użycia w przykładzie Semantic Search with OpenAI Embeddings and Functions.
 
-Skrypty do przygotowywania danych transkrypcji przetestowano na najnowszych wydaniach Windows 11, macOS Ventura i Ubuntu 22.04 (i nowszych).
+Skrypty do przygotowywania danych transkrypcji przetestowano w najnowszych wydaniach systemów Windows 11, macOS Ventura i Ubuntu 22.04 (i nowszych).
 
 ## Utwórz wymagane zasoby Azure OpenAI Service
 
 > [!IMPORTANT]
-> Sugerujemy zaktualizowanie Azure CLI do najnowszej wersji, aby zapewnić zgodność z OpenAI
+> Zalecamy zaktualizowanie interfejsu wiersza polecenia platformy Azure do najnowszej wersji, aby zapewnić zgodność z OpenAI
 > Zobacz [dokumentację](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Utwórz grupę zasobów
 
 > [!NOTE]
 > W tych instrukcjach używamy grupy zasobów o nazwie „semantic-video-search” w regionie East US.
-> Możesz zmienić nazwę grupy zasobów, ale zmieniając lokalizację zasobów, 
+> Możesz zmienić nazwę grupy zasobów, ale przy zmianie lokalizacji zasobów 
 > sprawdź [tabelę dostępności modeli](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
@@ -38,7 +38,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Wdróż następujące modele:
-   - `text-embedding-3-small` wersja `1`, o nazwie `text-embedding-3-small`
+   - `text-embedding-3-small` w wersji `1`, o nazwie `text-embedding-3-small`
    - `gpt-5-mini` o nazwie `gpt-5-mini`
 
 ```console
@@ -62,7 +62,7 @@ az cognitiveservices account deployment create \
 
 ## Wymagane oprogramowanie
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) lub nowszy
+- [Python 3.12 lub nowszy](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); w przypadku nowego środowiska zalecamy Python 3.14.11.
 
 ## Zmienne środowiskowe
 
@@ -70,7 +70,7 @@ Do uruchomienia skryptów przygotowujących dane transkrypcji z YouTube wymagane
 
 ### W systemie Windows
 
-Zalecamy dodanie zmiennych do sekcji `user` zmiennych środowiskowych.
+Zalecamy dodanie zmiennych do ustawień `user` zmiennych środowiskowych.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` dla [USER] > `New`.
 
 ```text
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### W systemach Linux i macOS
 
-Zalecamy dodanie następujących poleceń export do `~/.bashrc` lub `~/.zshrc` pliku.
+Zalecamy dodanie poniższych poleceń export do pliku `~/.bashrc` lub `~/.zshrc` plik.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Zainstaluj wymagane biblioteki Python
 
-Skrypty przygotowujące dane są zawarte w tym repozytorium; nie trzeba klonować osobnego przykładowego repozytorium. Z katalogu głównego repozytorium przejdź do folderu scripts i utwórz środowisko wirtualne.
+Skrypty do przygotowywania danych znajdują się w tym repozytorium; nie musisz klonować osobnego repozytorium z przykładem. W katalogu głównym repozytorium przejdź do folderu ze skryptami i utwórz środowisko wirtualne.
 
 W systemie Windows:
 
@@ -115,9 +115,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Uruchom skrypty przygotowujące dane transkrypcji z YouTube
+## Uruchom skrypty do przygotowywania danych transkrypcji z YouTube
 
-Uruchom polecenie odpowiednie dla systemu operacyjnego z folderu `08-building-search-applications/scripts` . Skrypty wywołują interfejs YouTube Data API i Azure OpenAI, co może wiązać się z opłatami.
+Uruchom polecenie odpowiednie dla swojego systemu operacyjnego z folderu `08-building-search-applications/scripts` . Skrypty korzystają z YouTube Data API i Azure OpenAI, co może wiązać się z opłatami.
 
 ### W systemie Windows
 

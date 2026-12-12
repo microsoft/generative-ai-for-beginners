@@ -1,129 +1,146 @@
 # 本機設定 🖥️
 
-**如果你想在自己的筆記型電腦上執行所有內容，請使用本指南。**   
-你有兩種選擇：**(A) 原生 Python + 虛擬環境** 或 **(B) 使用 Docker 的 VS Code 開發容器**。  
-選擇你覺得較簡單的方式—兩者都能達成相同課程內容。
+**如果你偏好在自己的筆記型電腦上執行所有項目，請使用本指南.**   
+你有兩種選擇： **(A) 原生 Python + 虛擬環境** 或 **(B) 搭配 Docker 的 VS Code 開發容器**.  
+選擇你覺得比較簡單的方式即可——兩者都能進入相同的課程內容。
 
-## 1.  前置作業
+## 1. 先備條件
 
 | 工具               | 版本 / 備註                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
-| **Python**         | 3.10 + (可從此處取得 <https://python.org>)                                            |
-| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) 適用於第 6–9 課與第 11 課的 TypeScript 範例 |
-| **Git**            | 最新版 (隨 Xcode 提供 / Git for Windows / Linux 套件管理員)                   |
-| **VS Code**        | 選用，但建議安裝 <https://code.visualstudio.com>                             |
+| **Python**         | [Python 3.14.11](https://www.python.org/downloads/release/python-31411/) 建議使用；最低需求為 Python 3.12 |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) 適用於第 6–9 和第 11 課的 TypeScript 範例 |
+| **Git**            | 最新版本 (隨 Xcode 提供 / Git for Windows / Linux 套件管理員)                   |
+| **VS Code**        | 非必要，但建議安裝 <https://code.visualstudio.com>                             |
 | **Docker Desktop** | <em>僅</em> 適用於選項 B。免費安裝： <https://docs.docker.com/desktop/>                |
 
-> 💡 <strong>小提示</strong> – 在終端機確認工具版本：  
-> `python --version`，`git --version`，`docker --version`，`code --version`  
+> 💡 <strong>提示</strong> – 在終端機中確認工具：  
+> `python --version`, `git --version`, `docker --version`, `code --version`  
 
-關於 TypeScript 範例，請先檢查 `node --version`，再安裝相依套件。在每個範例目錄中，執行 `npm ci`、`npm run build` 和 `npm start`。請保留隨附的 TypeScript 5 編譯器：這些範例使用 `ts-node`，而它需要 TypeScript 7 未提供的編譯器 API。
+對於 TypeScript 範例，請在安裝相依套件前 `node --version` 檢查。請在每個範例目錄中執行 `npm ci`, `npm run build`，以及 `npm start`。保留隨附的 TypeScript 5 編譯器：範例使用了 `ts-node`，需要 TypeScript 7 未提供的編譯器 API。
 
-## 2.  A 方案 – 原生 Python（最快速）
+Python 專案會為 Python 3.14 提供錯誤修正和安全性修正。Python
+3.12 和 3.13 仍會獲得安全性修正，但不建議做為新環境的
+起始版本。選擇直譯器時，請查看 [Python 版本狀態](https://devguide.python.org/versions/)
+。
 
-### 第一步 克隆此倉庫
+請從建議版本開始，而不要假設較新的 Python 版本
+都有適用於每堂課的套件。特別是第 20 課使用的 FAISS 程式庫，
+需要有適用於你的 Python 版本和作業系統的組建版本。
+
+## 2. 選項 A – 原生 Python (最快)
+
+### 步驟 1 複製此存放庫
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-### 第二步 建立並啟動虛擬環境
+### 步驟 2 建立並啟用虛擬環境
+
+首先，執行 `python --version` 以確認終端機使用哪個直譯器。
+如果你要升級現有環境，請使用較新的
+Python 安裝版本建立新環境，而不是複製舊環境。虛擬環境
+可讓本課程的套件與其他專案分開。
 
 ```bash
-python -m venv .venv          # 製作一個
+python -m venv .venv          # make one
 source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ 目前提示字元前應該會出現 (.venv)，表示你已進入虛擬環境。
+✅ 提示字元現在應以 (.venv)開頭——這表示你已進入虛擬環境。
 
-### 第三步 安裝所需套件
+### 步驟 3 安裝相依套件
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-直接跳到第3節 [API 金鑰](#3-新增你的-api-金鑰)
+如果某堂課有自己的 `requirements.txt`，請為該課程建立獨立的虛擬環境
+並改用該檔案安裝。這樣可以讓該課程使用的 SDK 版本保持一致；
+例如，第 17 課使用獨立固定版本的 Agent Framework 堆疊。
 
-## 2. B 方案 – VS Code 開發容器（Docker）
+跳至第 3 節，了解 [API 金鑰](#3-add-your-api-keys)
 
-本倉庫及課程採用[開發容器](https://containers.dev?WT.mc_id=academic-105485-koreyst)設定，內含可支援 Python3、.NET、Node.js 與 Java 開發的通用執行環境。相關配置定義於本倉庫根目錄的 `.devcontainer/` 資料夾中 `devcontainer.json` 檔案內。
+## 2. 選項 B – VS Code 開發容器 (Docker)
 
->**為何選擇此方案？**
->環境與 Codespaces 完全一致，避免依賴相差問題。
+我們已使用 [開發容器](https://containers.dev?WT.mc_id=academic-105485-koreyst) 設定此存放庫和課程，讓它包含 Universal 映像中的 .NET、Node.js 和 Java 工具，並選用 Python 3.14.11。設定檔位於 `.devcontainer/devcontainer.json`。開啟筆記本時，請選取 **Python (GenAI 課程)** 核心。
 
-### 第零步 安裝必備項目
+>**為什麼選擇這個方式?**
+>環境與 Codespaces 相同；相依套件不會產生差異。
 
-Docker Desktop – 確認執行 ```docker --version``` 正常。
-VS Code Remote – Containers 延伸模組（ID：ms-vscode-remote.remote-containers）。
+### 步驟 0 安裝額外項目
 
-### 第一步 在 VS Code 開啟倉庫
+Docker Desktop – 確認 ```docker --version``` 可正常運作。
+VS Code Remote – Containers 擴充功能 (ID：ms-vscode-remote.remote-containers).
+
+### 步驟 1 在 VS Code 中開啟存放庫
 
 檔案 ▸ 開啟資料夾… → generative-ai-for-beginners
 
-VS Code 會偵測 .devcontainer/，並跳出提示。
+VS Code 會偵測到 .devcontainer/ 並顯示提示。
 
-### 第二步 重新在容器中開啟
+### 步驟 2 在容器中重新開啟
 
-點選「Reopen in Container」。Docker 首次會花約 3 分鐘完成映像檔建置。
-當終端機提示字元出現，即表示已在容器內。
+按一下「在容器中重新開啟」。第一次建置可能需要幾分鐘，期間會安裝 Python 和課程套件。
+終端機提示字元出現時，你就已進入容器。
 
-## 2.  C 方案 – Miniconda
+## 2. 選項 C – Miniconda
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) 是用來安裝 [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst)、Python 及部分套件的輕量安裝工具。
-Conda 是一個套件管理器，方便設定和切換不同 Python [<strong>虛擬環境</strong>](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst)與套件。對於無法透過 `pip` 安裝的套件，它也非常有用。
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) 是輕量級安裝程式，可用來安裝 [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst)、Python 以及一些套件。
+Conda 本身是套件管理員，可讓你輕鬆設定並切換不同的 Python [<strong>虛擬環境</strong>](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) 和套件。它也很適合用來安裝無法透過 `pip`.
 
-### 第零步 安裝 Miniconda
+### 步驟 0 安裝 Miniconda
 
-請依循 [Miniconda 安裝指南](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) 進行安裝。
+依照 [MiniConda 安裝指南](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) 完成設定。
 
 ```bash
 conda --version
 ```
 
-### 第一步 建立虛擬環境檔案
+### 步驟 1 建立虛擬環境
 
-建立一個新的環境設定檔 (*environment.yml*)。如果你使用 Codespaces，請將檔案放置於 `.devcontainer` 目錄下，即 `.devcontainer/environment.yml`。
+使用存放庫根目錄中提供的 `.devcontainer/environment.yml` 檔案。
 
-### 第二步 填寫環境檔案內容
+### 步驟 2 填入環境檔案
 
-將以下段落加入你的 `environment.yml`
+此檔案會選取 Conda 的 `defaults`
+通道中可用的最新 Python 3.14 修補版本。Conda 套件可能會比 Python.org 發行版晚推出；如果
+你需要立即使用確切的 Python 3.14.11 直譯器，請使用選項 A。
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
  - defaults
- - microsoft
 dependencies:
-- python=<python-version>
-- openai
-- python-dotenv
+- python=3.14
 - pip
-- pip:
-    - azure-ai-ml
-
 ```
 
-### 第三步 建立 Conda 環境
+### 步驟 3 建立 Conda 環境
 
-在命令列或終端機執行以下指令
+在命令列/終端機
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer 子路徑僅適用於 Codespace 設定
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-若遇問題，請參考[Conda 環境指南](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst)。
+如果遇到任何問題，請參閱 [Conda 環境指南](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) 。
 
-## 2  D 方案 – 傳統 Jupyter / Jupyter Lab（瀏覽器中）
+## 2 選項 D – 傳統 Jupyter / Jupyter Lab (在瀏覽器中)
 
-> **適合誰？**  
-> 喜歡傳統 Jupyter 介面或想在無需 VS Code 情況下執行筆記本者。  
+> **適用對象?**  
+> 任何喜歡傳統 Jupyter 介面，或想在不使用 VS Code 的情況下執行筆記本的人。  
 
-### 第一步 確認已安裝 Jupyter
+### 步驟 1 確認已安裝 Jupyter
 
-想在本機啟動 Jupyter，可開啟終端機/命令列，切換至課程資料夾，執行：
+若要在本機啟動 Jupyter，請開啟終端機/命令列，切換至課程目錄，然後執行：
 
 ```bash
 jupyter notebook
@@ -135,26 +152,26 @@ jupyter notebook
 jupyterhub
 ```
 
-這將啟動 Jupyter 實例，且終端機視窗會顯示存取該服務的 URL。
+這會啟動 Jupyter 執行個體，並在命令列視窗中顯示存取網址。
 
-連結該 URL 後，即可看到課程大綱並瀏覽任意 `*.ipynb` 檔案，例如 `08-building-search-applications/python/oai-solution.ipynb`。
+存取該網址後，你應該會看到課程大綱，並能瀏覽任何 `*.ipynb` 檔案。例如， `08-building-search-applications/python/oai-solution.ipynb`.
 
-## 3. 新增你的 API 金鑰
+## 3. 新增 API 金鑰
 
-建立任何應用程式時，確保你的 API 金鑰安全相當重要。我們建議不要將任何 API 金鑰直接寫入程式碼。將這些資訊公開到公開倉庫可能導致安全漏洞，甚至若被惡意使用者濫用，將造成莫名費用支出。
-以下為如何為 Python 建立 `.env` 檔，並新增你的 Microsoft Foundry 模型認證的分步教學：
+建置任何類型的應用程式時，保護 API 金鑰的安全非常重要。我們建議不要將 API 金鑰直接存放在程式碼中。將這些資訊提交至公開存放庫可能會造成安全性問題；若遭有心人士使用，甚至可能產生非預期費用。
+以下逐步說明如何建立 `.env` 檔案，並新增 Microsoft Foundry Models 認證資訊：
 
-> **Note:** 本指南使用 [Microsoft Foundry 模型](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst)。[課程 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) 需要 Python 3.11 以上版本，並使用 Microsoft Entra ID 驗證，而非模型 API 金鑰；請依照該課程專屬的設定步驟操作。想要完全離線作業嗎？請參閱 [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)。
+> **注意:** 本指南使用 [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [第 17 課](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) 使用相同的 Python 最低版本，並採用 Microsoft Entra ID 驗證，而非模型 API 金鑰；請依照該課程的個別設定方式操作。想要完全離線工作嗎？請參閱 [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. <strong>前往您的專案目錄</strong>: 開啟終端機或命令提示字元，並前往您要建立 `.env` 檔案的專案根目錄。
+1. <strong>前往專案目錄</strong>: 開啟終端機或命令提示字元，並切換至你要建立 `.env` 檔案的專案根目錄。
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **建立 `.env` 檔案**: 使用您慣用的文字編輯器建立一個名為 `.env`。如果您使用命令列，可以使用 `touch` (以 Unix 為基礎的系統) 或 `echo` (在 Windows 上):
+2. **建立 `.env` 檔案**: 使用你偏好的文字編輯器，建立一個名為 `.env`的新檔案。如果你使用命令列，在 `touch` (類 Unix 系統上) 或 `echo` (Windows 上):
 
-   以 Unix 為基礎的系統：
+   可以使用：
 
    ```bash
    touch .env
@@ -166,7 +183,7 @@ jupyterhub
    echo . > .env
    ```
 
-3. **編輯 `.env` 檔案**: 在文字編輯器中開啟 `.env` 檔案 (例如 VS Code、Notepad++ 或任何其他編輯器)。將以下幾行新增至檔案，並以您實際的 Microsoft Foundry 專案端點和 API 金鑰取代佔位符：
+3. **編輯 `.env` 檔案**: 在文字編輯器中開啟 `.env` 檔案 (（例如 VS Code、Notepad++ 或其他編輯器）)。將以下幾行新增至檔案，並將預留位置替換為你實際的 Microsoft Foundry 專案端點和 API 金鑰：
 
    ```env
    AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
@@ -175,13 +192,13 @@ jupyterhub
 
 4. <strong>儲存檔案</strong>: 儲存變更並關閉文字編輯器。
 
-5. **安裝 `python-dotenv`**: 如果您尚未安裝，則需要安裝 `python-dotenv` 套件，以便從 `.env` 檔案將環境變數載入您的 Python 應用程式。您可以使用以下方式安裝： `pip`:
+5. **安裝 `python-dotenv`**: 如果你尚未安裝，請安裝 `python-dotenv` 套件，以便將環境變數從 `.env` 檔案載入 Python 應用程式。你可以使用以下指令安裝： `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **在 Python 指令碼中載入環境變數**: 在您的 Python 指令碼中，使用 `python-dotenv` 套件，從 `.env` 檔案載入環境變數：
+6. **在 Python 指令碼中載入環境變數**: 在 Python 指令碼中，使用 `python-dotenv` 套件，從 `.env` 檔案載入環境變數：
 
    ```python
    from dotenv import load_dotenv
@@ -197,30 +214,30 @@ jupyterhub
    print(endpoint)
    ```
 
-就這樣！你已成功建立 `.env` 檔，新增 Microsoft Foundry 模型憑證，並將其載入 Python 應用程式。
+大功告成! 你已成功建立 `.env` 檔案、新增 Microsoft Foundry Models 認證資訊，並將其載入 Python 應用程式。
 
-🔐 絕對不要提交 .env——它已經列在 .gitignore 中。
-完整的提供者說明請參閱 [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)。
+🔐 絕不要提交 .env——它已列在 .gitignore 中。
+完整的提供者設定說明請參閱 [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
-## 4. 接下來做什麼？
+## 4. 接下來呢？
 
-| 我想要…          | 前往…                                                                  |
+| 我想要……          | 前往……                                                                  |
 |---------------------|-------------------------------------------------------------------------|
 | 開始第 1 課      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
-| 設定 LLM 供應商 | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| 設定 LLM 提供者 | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
 | 認識其他學習者 | [加入我們的 Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## 5. 疑難排解
 
-| 狀況                                       | 解決方法                                                        |
+| 症狀                                   | 修正方法                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
-| 顯示 `python not found`                     | 將 Python 加入 PATH 或安裝後重新開啟終端機                        |
-| Windows 下 `pip` 無法建置 wheels            | 執行 `pip install --upgrade pip setuptools wheel` 後重試         |
-| 顯示 `ModuleNotFoundError: dotenv`          | 執行 `pip install -r requirements.txt`（可能沒安裝環境）           |
-| Docker 建置失敗，提示 *No space left*      | Docker Desktop ▸ *Settings* ▸ *Resources* → 調大磁碟空間            |
-| VS Code 持續提示重啟                        | 可能同時啟用兩種方案；請擇一使用（venv <strong>或</strong> 容器）             |
-| OpenAI 401 / 429 錯誤                       | 檢查 `OPENAI_API_KEY` 值及請求頻率限制                            |
-| Conda 遇到錯誤                             | 使用 `conda install -c microsoft azure-ai-ml` 安裝 Microsoft AI 庫 |
+| `python not found`                        | 將 Python 加入 PATH，或安裝後重新開啟終端機            |
+| `pip` 無法建置 wheels (Windows)       | `pip install --upgrade pip setuptools wheel` 然後重試。        |
+| `ModuleNotFoundError: dotenv`             | 執行 `pip install -r requirements.txt` (未安裝 env).   |
+| Docker 建置失敗 <em>磁碟空間不足</em>        | Docker Desktop ▸ <em>設定</em> ▸ <em>資源</em> → 增加磁碟大小。 |
+| VS Code 不斷提示重新開啟         | 你可能同時啟用了兩種選項；請選擇一種 (venv <strong>或</strong> 容器)|
+| OpenAI 401 / 429 錯誤                   | 檢查 `OPENAI_API_KEY` 值 / 要求速率限制。             |
+| Conda 找不到要求的 Python 版本    | 檢查所選通道中可用的版本，或使用選項 A 安裝 Python.org 發行版。 |
 
 ---
 

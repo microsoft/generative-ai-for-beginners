@@ -1,130 +1,130 @@
-# Vývoj vyhľadávacích aplikácií
+# Vytvorenie vyhľadávacích aplikácií
 
 [![Úvod do generatívnej AI a veľkých jazykových modelov](../../../translated_images/sk/08-lesson-banner.8fff48c566dad08a.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/W0-nzXjOjr0?si=GcsqiTTvd7RKbo7V)
 
-> > _Kliknite na obrázok vyššie pre zobrazenie videa k tejto lekcii_
+> > _Kliknutím na obrázok vyššie si pozriete video tejto lekcie_
 
-Veľké jazykové modely (LLM) nie sú len o chatbotov a generovaní textu. Je tiež možné vytvárať vyhľadávacie aplikácie pomocou Embeddings (vkladov). Embeddings sú numerické reprezentácie údajov, známe aj ako vektory, a môžu sa používať na sémantické vyhľadávanie údajov.
+LLM dokážu viac než len chatovať a generovať text. Pomocou embeddingov je možné vytvárať aj vyhľadávacie aplikácie. Embeddingy sú číselné reprezentácie údajov, známe aj ako vektory, a možno ich použiť na sémantické vyhľadávanie v údajoch.
 
-V tejto lekcii vytvoríte vyhľadávaciu aplikáciu pre náš vzdelávací startup. Náš startup je nezisková organizácia, ktorá poskytuje bezplatné vzdelávanie študentom v rozvojových krajinách. Náš startup má veľké množstvo videí na YouTube, ktoré študenti môžu využiť na učenie o umelej inteligencii. Náš startup chce vytvoriť vyhľadávaciu aplikáciu, ktorá umožní študentom vyhľadávať videá na YouTube zadaním otázky.
+V tejto lekcii vytvoríte vyhľadávaciu aplikáciu pre náš vzdelávací startup. Náš startup je nezisková organizácia, ktorá poskytuje bezplatné vzdelávanie študentom v rozvojových krajinách. Máme veľké množstvo videí na YouTube, pomocou ktorých sa študenti môžu učiť o AI. Chceme vytvoriť vyhľadávaciu aplikáciu, ktorá študentom umožní nájsť video na YouTube zadaním otázky.
 
-Napríklad študent môže zadať otázku 'Čo sú Jupyter Notebooky?' alebo 'Čo je Azure ML' a vyhľadávacia aplikácia vráti zoznam videí na YouTube relevantných k otázke, a ešte lepšie, vyhľadávacia aplikácia vráti odkaz na čas videa, kde je odpoveď na otázku.
+Študent môže napríklad zadať otázku „Čo sú Jupyter Notebooks?“ alebo „Čo je Azure ML?“ a vyhľadávacia aplikácia vráti zoznam videí na YouTube, ktoré sa k otázke vzťahujú. Ešte lepšie je, že aplikácia vráti odkaz na miesto vo videu, kde sa nachádza odpoveď na otázku.
 
 ## Úvod
 
-V tejto lekcii pokryjeme:
+V tejto lekcii sa budeme venovať týmto témam:
 
-- Sémantické vs kľúčové slovo vyhľadávanie.
-- Čo sú Textové embeddings.
-- Vytváranie indexu textových embeddings.
-- Vyhľadávanie v indexe textových embeddings.
+- Sémantické vyhľadávanie a vyhľadávanie podľa kľúčových slov.
+- Čo sú textové embeddingy.
+- Vytvorenie indexu textových embeddingov.
+- Vyhľadávanie v indexe textových embeddingov.
 
-## Ciele učenia
+## Ciele vzdelávania
 
-Po dokončení tejto lekcie budete schopní:
+Po absolvovaní tejto lekcie budete vedieť:
 
-- Rozlíšiť rozdiel medzi sémantickým a kľúčovým slovným vyhľadávaním.
-- Vysvetliť, čo sú textové embeddings.
-- Vytvoriť aplikáciu používajúcu embeddings na vyhľadávanie údajov.
+- Rozlíšiť sémantické vyhľadávanie od vyhľadávania podľa kľúčových slov.
+- Vysvetliť, čo sú textové embeddingy.
+- Vytvoriť aplikáciu, ktorá pomocou embeddingov vyhľadáva údaje.
 
 ## Prečo vytvárať vyhľadávaciu aplikáciu?
 
-Vytvorenie vyhľadávacej aplikácie vám pomôže pochopiť, ako používať embeddings na vyhľadávanie údajov. Naučíte sa tiež, ako vytvoriť vyhľadávaciu aplikáciu, ktorá môže študentom pomôcť rýchlo nájsť informácie.
+Vytvorením vyhľadávacej aplikácie lepšie pochopíte, ako pomocou embeddingov vyhľadávať údaje. Naučíte sa tiež vytvoriť aplikáciu, ktorú môžu študenti používať na rýchle vyhľadávanie informácií.
 
-Lekcia obsahuje embedding index pre prepisy z YouTube kanála Microsoft [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1). AI Show je YouTube kanál, ktorý učí o umelej inteligencii a strojovom učení. Embedding index obsahuje embeddings pre každý prepis videí až do októbra 2023. Použijete embedding index na vytvorenie vyhľadávacej aplikácie pre náš startup. Vyhľadávacia aplikácia vracia odkaz na miesto vo videu, kde sa nachádza odpoveď na otázku. Je to skvelý spôsob, ako študenti môžu rýchlo nájsť potrebné informácie.
+Súčasťou lekcie je index embeddingov s prepismi videí na YouTube z kanála Microsoft [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) . AI Show je kanál na YouTube, ktorý vás učí o AI a strojovom učení. Index embeddingov obsahuje embeddingy všetkých prepisov videí na YouTube až do októbra 2023. Pomocou tohto indexu vytvoríte vyhľadávaciu aplikáciu pre náš startup. Aplikácia vráti odkaz na miesto vo videu, kde sa nachádza odpoveď na otázku. Študenti tak môžu rýchlo nájsť potrebné informácie.
 
-Nasleduje príklad sémantickej otázky 'môžete použiť rstudio s azure ml?'. Pozrite si URL YouTube, obsahuje časovú pečiatku, ktorá vás zavedie priamo na čas vo videu, kde je odpoveď na otázku.
+Nasleduje príklad sémantického vyhľadávania otázky „dá sa používať rstudio s azure ml?“. Pozrite sa na adresu URL YouTube: obsahuje časovú značku, ktorá vás presmeruje na miesto vo videu, kde sa nachádza odpoveď na otázku.
 
-![Sémantická otázka "môžete použiť rstudio s Azure ML"](../../../translated_images/sk/query-results.bb0480ebf025fac6.webp?WT.mc_id=academic-105485-koreyst)
+![Sémantické vyhľadávanie otázky „dá sa používať rstudio s Azure ML“](../../../translated_images/sk/query-results.bb0480ebf025fac6.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Čo je sémantické vyhľadávanie?
 
-Možno sa pýtate, čo je sémantické vyhľadávanie? Sémantické vyhľadávanie je technika vyhľadávania, ktorá využíva sémantiku, teda význam slov v dopyte na získanie relevantných výsledkov.
+Možno sa teraz pýtate, čo je sémantické vyhľadávanie. Sémantické vyhľadávanie je technika vyhľadávania, ktorá na získanie relevantných výsledkov využíva sémantiku, čiže význam slov v dotaze.
 
-Tu je príklad sémantického vyhľadávania. Predstavte si, že hľadáte auto, mohli by ste vyhľadávať 'moje vysnívané auto'. Sémantické vyhľadávanie chápe, že nehľadáte `dreaming` o aute, ale že chcete kúpiť svoje `ideal` auto. Sémantické vyhľadávanie chápe váš zámer a vracia relevantné výsledky. Alternatívou je `keyword search`, ktorý by doslovne vyhľadával sny o autách a často by vracal nerelevantné výsledky.
+Tu je príklad sémantického vyhľadávania. Predstavte si, že si chcete kúpiť auto. Mohli by ste hľadať výraz „moje vysnívané auto“; sémantické vyhľadávanie chápe, že nehľadáte `dreaming` auto, ale skôr si chcete kúpiť svoje `ideal` auto. Sémantické vyhľadávanie rozumie vášmu zámeru a vracia relevantné výsledky. Alternatívou je `keyword search` ktoré by doslova vyhľadávalo sny o autách a často vracalo irelevantné výsledky.
 
-## Čo sú Textové embeddings?
+## Čo sú textové embeddingy?
 
-[Textové embeddings](https://en.wikipedia.org/wiki/Word_embedding?WT.mc_id=academic-105485-koreyst) sú technika reprezentácie textu používaná v [spracovaní prirodzeného jazyka](https://en.wikipedia.org/wiki/Natural_language_processing?WT.mc_id=academic-105485-koreyst). Textové embeddings sú sémantické numerické reprezentácie textu. Embeddings sa používajú na reprezentáciu údajov spôsobom, ktorý je pre stroj ľahko pochopiteľný. Existuje mnoho modelov na tvorbu textových embeddings, v tejto lekcii sa zameriame na generovanie embeddings pomocou OpenAI Embedding Modelu.
+[Textové embeddingy](https://en.wikipedia.org/wiki/Word_embedding?WT.mc_id=academic-105485-koreyst) sú technikou reprezentácie textu, ktorá sa používa pri [spracovaní prirodzeného jazyka](https://en.wikipedia.org/wiki/Natural_language_processing?WT.mc_id=academic-105485-koreyst). Textové embeddingy sú sémantické číselné reprezentácie textu. Pomocou embeddingov možno reprezentovať údaje tak, aby im stroj ľahko porozumel. Existuje mnoho modelov na vytváranie textových embeddingov; v tejto lekcii sa zameriame na generovanie embeddingov pomocou modelu OpenAI Embedding Model.
 
-Tu je príklad, predstavte si, že nasledujúci text je z prepisu jednej epizódy na YouTube kanáli AI Show:
+Predstavte si napríklad, že nasledujúci text je súčasťou prepisu jednej z epizód kanála AI Show na YouTube:
 
 ```text
 Today we are going to learn about Azure Machine Learning.
 ```
 
-Text by sme poslali cez OpenAI Embedding API a dostali by sme nasledujúci embedding pozostávajúci z 1536 čísel, teda vektora. Každé číslo vo vektore predstavuje iný aspekt textu. Pre stručnosť, tu sú prvých 10 čísel vo vektore.
+Text by sme odoslali do rozhrania OpenAI Embedding API, ktoré by vrátilo nasledujúci embedding pozostávajúci z 1536 čísel, čiže vektor. Každé číslo vo vektore predstavuje inú vlastnosť textu. Pre stručnosť uvádzame prvých 10 čísel vektora.
 
 ```python
 [-0.006655829958617687, 0.0026128944009542465, 0.008792596869170666, -0.02446001023054123, -0.008540431968867779, 0.022071078419685364, -0.010703742504119873, 0.003311325330287218, -0.011632772162556648, -0.02187200076878071, ...]
 ```
 
-## Ako sa vytvára embedding index?
+## Ako sa vytvára index embeddingov?
 
-Embedding index pre túto lekciu bol vytvorený pomocou série Python skriptov. Skripty spolu s inštrukciami nájdete v [README](./scripts/README.md?WT.mc_id=academic-105485-koreyst) v priečinku 'scripts' pre túto lekciu. Tieto skripty nemusíte spúšťať, pretože embedding index je vám poskytnutý.
+Index embeddingov pre túto lekciu bol vytvorený pomocou série skriptov v Pythone. Skripty a pokyny nájdete v priečinku [README](./scripts/README.md?WT.mc_id=academic-105485-koreyst) v priečinku „scripts` pre túto lekciu. Na absolvovanie lekcie nemusíte tieto skripty spúšťať, pretože index embeddingov je už pripravený.
 
-Skripty vykonávajú nasledujúce operácie:
+Skripty vykonávajú tieto operácie:
 
-1. Prepis každého YouTube videa v playlistu [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) sa stiahne.
-2. Pomocou [OpenAI Functions](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/function-calling?WT.mc_id=academic-105485-koreyst) sa pokúsi extrahovať meno rečníka z prvých 3 minút prepisu videa. Meno rečníka pre každé video sa uloží v embedding indexe s názvom `embedding_index_3m.json`.
-3. Text prepisu sa potom rozdelí do **3-minútových textových segmentov**. Segment zahŕňa približne 20 slov prekrývajúcich sa s nasledujúcim segmentom, aby sa zabezpečilo, že embedding segmentu nebude prerušený a poskytne sa lepší kontext pre vyhľadávanie.
-4. Každý textový segment sa následne pošle do OpenAI Chat API, ktoré text zhrnie do 60 slov. Zhrnutie sa tiež uloží do embedding indexu `embedding_index_3m.json`.
-5. Na záver sa text segmentu odošle do OpenAI Embedding API. Embedding API vráti vektor zložený z 1536 čísel, ktoré reprezentujú sémantický význam segmentu. Segment spolu s OpenAI embedding vektorom sa uloží do embedding indexu `embedding_index_3m.json`.
+1. Stiahne sa prepis každého videa na YouTube v zozname videí [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) .
+2. Pomocou [OpenAI Functions](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/function-calling?WT.mc_id=academic-105485-koreyst)sa v prvých 3 minútach prepisu videa na YouTube pokúsime zistiť meno rečníka. Meno rečníka každého videa sa uloží do indexu embeddingov s názvom `embedding_index_3m.json`.
+3. Text prepisu sa potom rozdelí na **3-minútové textové úseky**. Každý úsek obsahuje približne 20 slov z nasledujúceho úseku, aby sa embedding daného úseku neprerušil a aby sa zlepšil kontext vyhľadávania.
+4. Každý textový úsek sa potom odošle do OpenAI Chat API, ktoré text zhrnie do 60 slov. Súhrn sa tiež uloží do indexu embeddingov. `embedding_index_3m.json`.
+5. Napokon sa text úseku odošle do OpenAI Embedding API. Rozhranie Embedding API vráti vektor s 1536 číslami, ktoré reprezentujú sémantický význam úseku. Úsek spolu s vektorom embeddingu OpenAI sa uloží do indexu embeddingov. `embedding_index_3m.json`.
 
 ### Vektorové databázy
 
-Pre jednoduchosť lekcie je embedding index uložený v JSON súbore s názvom `embedding_index_3m.json` a načítaný do Pandas DataFrame. Avšak v produkcii by bol embedding index uložený vo vektorovej databáze ako napríklad [Azure Cognitive Search](https://learn.microsoft.com/training/modules/improve-search-results-vector-search?WT.mc_id=academic-105485-koreyst), [Redis](https://cookbook.openai.com/examples/vector_databases/redis/readme?WT.mc_id=academic-105485-koreyst), [Pinecone](https://cookbook.openai.com/examples/vector_databases/pinecone/readme?WT.mc_id=academic-105485-koreyst), [Weaviate](https://cookbook.openai.com/examples/vector_databases/weaviate/readme?WT.mc_id=academic-105485-koreyst) a ďalších.
+Kvôli jednoduchosti je index embeddingov v tejto lekcii uložený v súbore JSON s názvom `embedding_index_3m.json` a načítava sa do dátového rámca Pandas. V produkčnom prostredí by sa však index embeddingov ukladal do vektorovej databázy, napríklad do [Azure Cognitive Search](https://learn.microsoft.com/training/modules/improve-search-results-vector-search?WT.mc_id=academic-105485-koreyst), [Redis](https://cookbook.openai.com/examples/vector_databases/redis/readme?WT.mc_id=academic-105485-koreyst), [Pinecone](https://cookbook.openai.com/examples/vector_databases/pinecone/readme?WT.mc_id=academic-105485-koreyst), [Weaviate](https://cookbook.openai.com/examples/vector_databases/weaviate/readme?WT.mc_id=academic-105485-koreyst), aby sme vymenovali aspoň niektoré.
 
-## Pochopenie kosínovej podobnosti
+## Pochopenie kosínusovej podobnosti
 
-Dozvedeli sme sa o textových embeddings, ďalším krokom je naučiť sa, ako používať textové embeddings na vyhľadávanie údajov a konkrétne nájsť najviac podobné embeddings vzhľadom na dotaz pomocou kosínovej podobnosti.
+Už vieme, čo sú textové embeddingy. Ďalším krokom je naučiť sa, ako pomocou nich vyhľadávať údaje, a najmä ako pomocou kosínusovej podobnosti nájsť embeddingy, ktoré sa najviac podobajú zadanému dotazu.
 
-### Čo je kosínová podobnosť?
+### Čo je kosínusová podobnosť?
 
-Kosínová podobnosť je mierou podobnosti medzi dvoma vektormi, často sa mu tiež hovorí `nearest neighbor search`. Na vykonanie vyhľadávania na základe kosínovej podobnosti je potrebné _vektorovať_ text _dotazu_ pomocou OpenAI Embedding API. Potom vypočítať _kosínovú podobnosť_ medzi vektorom dotazu a každým vektorom v embedding indexe. Nezabudnite, embedding index obsahuje vektor pre každý textový segment z prepisu videa na YouTube. Nakoniec výsledky zoradíme podľa kosínovej podobnosti a textové segmenty s najvyššou kosínovou podobnosťou sú najviac podobné dopytu.
+Kosínusová podobnosť je miera podobnosti dvoch vektorov; stretnete sa aj s označením `nearest neighbor search`. Na vyhľadávanie pomocou kosínusovej podobnosti treba _vektorizovať_ text _dotazu_ pomocou OpenAI Embedding API. Potom vypočítajte _kosínusovú podobnosť_ medzi vektorom dotazu a každým vektorom v indexe embeddingov. Nezabudnite, že index embeddingov obsahuje vektor pre každý textový úsek prepisu videa na YouTube. Nakoniec zoraďte výsledky podľa kosínusovej podobnosti. Textové úseky s najvyššou kosínusovou podobnosťou sa dotazu podobajú najviac.
 
-Z matematického hľadiska kosínová podobnosť meria kosínus uhla medzi dvomi vektormi premietnutými do viacrozmerného priestoru. Toto meranie je výhodné, pretože ak sú dva dokumenty vzdialené veľkou Euklidovskou vzdialenosťou kvôli veľkosti, môžu mať stále menší uhol medzi nimi a teda vyššiu kosínovú podobnosť. Pre viac informácií o rovnicach kosínovej podobnosti pozrite si [Kosínová podobnosť](https://en.wikipedia.org/wiki/Cosine_similarity?WT.mc_id=academic-105485-koreyst).
+Z matematického hľadiska kosínusová podobnosť meria kosínus uhla medzi dvoma vektormi premietnutými do viacrozmerného priestoru. Toto meranie je užitočné, pretože aj keď sú dva dokumenty vzhľadom na svoju veľkosť vzdialené podľa euklidovskej vzdialenosti, stále môžu zvierať menší uhol, a teda mať vyššiu kosínusovú podobnosť. Ďalšie informácie o vzorcoch kosínusovej podobnosti nájdete v článku [Kosínusová podobnosť](https://en.wikipedia.org/wiki/Cosine_similarity?WT.mc_id=academic-105485-koreyst).
 
-## Vytvorenie vašej prvej vyhľadávacej aplikácie
+## Vytvorenie prvej vyhľadávacej aplikácie
 
-Ďalej sa naučíme, ako vytvoriť vyhľadávaciu aplikáciu pomocou embeddings. Vyhľadávacia aplikácia umožní študentom vyhľadávať video zadaním otázky. Aplikácia vráti zoznam videí relevantných k otázke. Aplikácia tiež vráti odkaz na miesto vo videu, kde je odpoveď na otázku.
+Teraz sa naučíme vytvoriť vyhľadávaciu aplikáciu pomocou embeddingov. Študenti budú môcť vyhľadávať videá zadaním otázky. Aplikácia vráti zoznam videí, ktoré sa k otázke vzťahujú. Zároveň vráti odkaz na miesto vo videu, kde sa nachádza odpoveď na otázku.
 
-Toto riešenie bolo vytvorené a testované na Windows 11, macOS a Ubuntu 22.04 s použitím Python 3.10 alebo novšieho. Python si môžete stiahnuť z [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Pre toto riešenie použite Python 3.12 alebo novší; pri vytváraní nového prostredia odporúčame Python 3.14.11. Postupujte podľa pokynov v [príručke na lokálne nastavenie](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) pre Windows, macOS alebo Linux a nainštalujte požiadavky tejto lekcie v samostatnom prostredí.
 
-## Zadanie - vytvorenie vyhľadávacej aplikácie pre študentov
+## Zadanie – vytvorenie vyhľadávacej aplikácie pre študentov
 
-Na začiatku lekcie sme predstavili náš startup. Teraz nastal čas umožniť študentom vytvoriť vyhľadávaciu aplikáciu pre ich hodnotenia.
+Na začiatku tejto lekcie sme predstavili náš startup. Teraz je čas pomôcť študentom vytvoriť vyhľadávaciu aplikáciu na prípravu na hodnotenia.
 
-V tomto zadaní vytvoríte Azure OpenAI služby, ktoré sa použijú na vybudovanie vyhľadávacej aplikácie. Vytvoríte nasledujúce Azure OpenAI služby. Na dokončenie zadania budete potrebovať predplatné Azure.
+V tomto zadaní vytvoríte služby Azure OpenAI, ktoré sa použijú pri vytváraní vyhľadávacej aplikácie. Vytvoríte nasledujúce služby Azure OpenAI. Na splnenie zadania budete potrebovať predplatné Azure.
 
-### Spustenie Azure Cloud Shell
+### Spustenie prostredia Azure Cloud Shell
 
-1. Prihláste sa do [Azure portálu](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst).
-2. Kliknite na ikonu Cloud Shell v pravom hornom rohu Azure portálu.
-3. Vyberte **Bash** ako typ prostredia.
+1. Prihláste sa na [portál Azure](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst).
+2. V pravom hornom rohu portálu Azure vyberte ikonu Cloud Shell.
+3. Ako typ prostredia vyberte **Bash** .
 
 #### Vytvorenie skupiny prostriedkov
 
-> Pre tieto inštrukcie používame skupinu prostriedkov s názvom "semantic-video-search" na východnom USA.
-> Môžete zmeniť názov skupiny prostriedkov, ale pri zmene umiestnenia zdrojov,
+> V tomto návode používame skupinu prostriedkov s názvom „semantic-video-search“ v oblasti East US.
+> Názov skupiny prostriedkov môžete zmeniť, ale pri zmene umiestnenia prostriedkov
 > skontrolujte [tabuľku dostupnosti modelov](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```shell
 az group create --name semantic-video-search --location eastus
 ```
 
-#### Vytvorenie zdroja Azure OpenAI Service
+#### Vytvorenie prostriedku Azure OpenAI Service
 
-V Azure Cloud Shell spustite nasledujúci príkaz na vytvorenie Azure OpenAI služobného zdroja.
+V prostredí Azure Cloud Shell spustite nasledujúci príkaz na vytvorenie prostriedku Azure OpenAI Service.
 
 ```shell
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-#### Získanie endpointu a kľúčov pre použitie v tejto aplikácii
+#### Získanie koncového bodu a kľúčov pre túto aplikáciu
 
-V Azure Cloud Shell spustite nasledujúce príkazy na získanie endpointu a kľúčov pre Azure OpenAI služobný zdroj.
+V prostredí Azure Cloud Shell spustite nasledujúce príkazy na získanie koncového bodu a kľúčov pre prostriedok Azure OpenAI Service.
 
 ```shell
 az cognitiveservices account show --name semantic-video-openai \
@@ -133,9 +133,9 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-#### Nasadenie OpenAI Embedding modelu
+#### Nasadenie modelu OpenAI Embedding
 
-V Azure Cloud Shell spustite nasledujúci príkaz na nasadenie OpenAI Embedding modelu.
+V prostredí Azure Cloud Shell spustite nasledujúci príkaz na nasadenie modelu OpenAI Embedding.
 
 ```shell
 az cognitiveservices account deployment create \
@@ -150,17 +150,17 @@ az cognitiveservices account deployment create \
 
 ## Riešenie
 
-Otvorte [riešenie v notebooku](./python/aoai-solution.ipynb?WT.mc_id=academic-105485-koreyst) v GitHub Codespaces a postupujte podľa pokynov v Jupyter Notebooku.
+Otvorte [zošit s riešením](./python/aoai-solution.ipynb?WT.mc_id=academic-105485-koreyst) v GitHub Codespaces a postupujte podľa pokynov v zošite Jupyter.
 
-Keď spustíte notebook, budete vyzvaní na zadanie dopytu. Vstupné pole bude vyzerať takto:
+Pri spustení zošita sa zobrazí výzva na zadanie dotazu. Vstupné pole bude vyzerať takto:
 
-![Vstupné pole pre zadanie dopytu používateľom](../../../translated_images/sk/notebook-search.1e320b9c7fcbb0bc.webp?WT.mc_id=academic-105485-koreyst)
+![Vstupné pole na zadanie dotazu používateľom](../../../translated_images/sk/notebook-search.1e320b9c7fcbb0bc.webp?WT.mc_id=academic-105485-koreyst)
 
-## Skvelá práca! Pokračujte v učení
+## Výborne! Pokračujte v učení
 
-Po dokončení tejto lekcie si pozrite našu [kolekciu učenia o generatívnej AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), aby ste ďalej zlepšovali svoje znalosti o generatívnej AI!
+Po absolvovaní tejto lekcie si pozrite našu [kolekciu materiálov na učenie sa generatívnej AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a ďalej si rozširujte svoje znalosti generatívnej AI!
 
-Prejdite na Lekciu 9, kde sa pozrieme, ako [vytvárať aplikácie na generovanie obrázkov](../09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Prejdite na lekciu 9, v ktorej sa pozrieme na to, ako [vytvárať aplikácie na generovanie obrázkov](../09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

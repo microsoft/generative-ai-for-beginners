@@ -1,34 +1,48 @@
-# Vietinis nustatymas 🖥️
+# Vietinė sąranka 🖥️
 
-**Naudokite šį vadovą, jei norite viską vykdyti savo nešiojamame kompiuteryje.**  
-Turite du kelius: **(A) natūrali Python + virtual-env** arba **(B) VS Code Dev Container su Docker**.  
-Pasirinkite, kuris jums atrodo paprasčiau — abu veda prie tų pačių pamokų.
+**Naudokite šį vadovą, jei norite viską paleisti savo kompiuteryje.**   
+Galite rinktis vieną iš dviejų būdų: **(A) vietinę Python ir virtualiosios aplinkos sąranką** arba **(B) VS Code kūrimo konteinerį su Docker**.  
+Rinkitės, kuris būdas atrodo paprastesnis – abiem atvejais išmoksite tą patį.
 
-## 1.  Reikalavimai
+## 1. Būtinosios sąlygos
 
-| Įrankis           | Versija / Pastabos                                                               |
-|-------------------|----------------------------------------------------------------------------------|
-| **Python**        | 3.10 + (gaukite iš <https://python.org>)                                     |
-| **Node.js**       | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) TypeScript pavyzdžiams pamokose 6-9 ir 11 |
-| **Git**           | Naujausia (įeina su Xcode / Git for Windows / Linux paketo valdymu)              |
-| **VS Code**       | Nebūtina, bet rekomenduojama <https://code.visualstudio.com>                            |
-| **Docker Desktop**| *Tik* Option B. Nemokama instaliacija: <https://docs.docker.com/desktop/>                   |
+| Įrankis               | Versija / Pastabos                                                                      |
+|--------------------|--------------------------------------------------------------------------------------|
+| **Python**         | [Python 3.14.11](https://www.python.org/downloads/release/python-31411/) rekomenduojama; minimali versija – Python 3.12 |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) TypeScript pavyzdžiams 6–9 ir 11 pamokose |
+| **Git**            | Naujausia (yra su Xcode / Git for Windows / Linux paketų tvarkytuvė)                   |
+| **VS Code**        | Pasirinktinai, bet rekomenduojama <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *Tik* B parinkčiai. Nemokamai atsisiųsti: <https://docs.docker.com/desktop/>                |
 
-> 💡 **Patarimas** – Patikrinkite įrankius terminale:  
+> 💡 **Patarimas** – patikrinkite įrankius terminale:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-TypeScript pavyzdžiams prieš diegiant priklausomybes patikrinkite `node --version`. Kiekviename pavyzdžių kataloge paleiskite `npm ci`, `npm run build` ir `npm start`. Naudokite įtrauktą TypeScript 5 kompiliatorių: pavyzdžiai naudoja `ts-node`, kuriam reikia kompiliatoriaus API, kurios TypeScript 7 neturi.
+TypeScript pavyzdžių atveju prieš diegdami priklausomybes patikrinkite `node --version` Kiekvieno pavyzdžio kataloge paleiskite `npm ci`, `npm run build`, tada `npm start`. Palikite įtrauktą TypeScript 5 kompiliatorių: pavyzdžiuose naudojamas `ts-node`, kuriam reikia kompiliatoriaus API, kurios TypeScript 7 nepateikia.
 
-## 2.  Pasirinkimas A – natūralus Python (greičiausias)
+Python projektas teikia Python 3.14 klaidų ir saugos pataisas. Python
+3.12 ir 3.13 tebepalaikomos teikiant saugos pataisas, tačiau naujai aplinkai kurti jų
+nerekomenduojama rinktis pirmiausia. Rinkdamiesi interpretatorių, patikrinkite [Python versijų palaikymo būseną](https://devguide.python.org/versions/)
+.
 
-### 1 žingsnis  Nuklonuokite šį repozitoriją
+Pradėkite nuo rekomenduojamos versijos, o ne manykite, kad naujesniam Python leidimui
+yra paketų kiekvienai pamokai. Visų pirma, 20-oje pamokoje naudojamai FAISS bibliotekai
+reikia versijos, skirtos jūsų Python versijai ir operacinei sistemai.
+
+## 2. A parinktis – vietinė Python sąranka (greičiausias)
+
+### 1 veiksmas. Klonuokite šią saugyklą
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-### 2 žingsnis Sukurkite ir aktyvuokite virtualią aplinką
+### 2 veiksmas. Sukurkite ir aktyvinkite virtualiąją aplinką
+
+Pirmiausia paleiskite `python --version` ir patikrinkite, kurį interpretatorių naudoja jūsų terminalas.
+Jei atnaujinate esamą aplinką, sukurkite naują naudodami naujesnę
+Python diegimo versiją, užuot kopijavę seną aplinką. Virtualioji aplinka
+leidžia šio kurso paketus laikyti atskirai nuo kitų projektų.
 
 ```bash
 python -m venv .venv          # make one
@@ -36,94 +50,97 @@ source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ Promptas turėtų dabar prasidėti (.venv) — tai reiškia, kad esate aplinkoje.
+✅ Raginimas dabar turėtų prasidėti (.venv)— tai reiškia, kad esate aplinkoje.
 
-### 3 žingsnis Įdiekite priklausomybes
+### 3 veiksmas. Įdiekite priklausomybes
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Praleiskite iki 3 skyriaus [API raktų](#3-add-your-api-keys)
+Jei pamoka turi atskirą `requirements.txt`, sukurkite tai pamokai atskirą virtualiąją aplinką
+ir vietoj jo įdiekite tą failą. Taip kartu išlaikomos jos SDK versijos;
+pavyzdžiui, 17-oje pamokoje naudojama atskirai nurodytų versijų Agent Framework komponentų grupė.
 
-## 2. Pasirinkimas B – VS Code Dev Container (Docker)
+Pereikite į 3 skyrių apie [API raktus](#3-add-your-api-keys)
 
-Šis repozitorijus ir kursas sukonfigūruoti su [plėtros konteineriu](https://containers.dev?WT.mc_id=academic-105485-koreyst), kuriame yra universalus vykdymo laikas, palaikantis Python3, .NET, Node.js ir Java kūrimą. Susijusi konfigūracija apibrėžta faile `devcontainer.json`, esančiame `.devcontainer/` kataloge šio repozitorijaus šaknyje.
+## 2. B parinktis – VS Code kūrimo konteineris (Docker)
 
->**Kodėl verta rinktis tai?**
->Aplinka identiška Codespaces; jokių priklausomybių nukrypimų.
+Šią saugyklą ir kursą paruošėme naudodami [kūrimo konteinerį](https://containers.dev?WT.mc_id=academic-105485-koreyst) su Universal atvaizdu, kuriame yra .NET, Node.js ir Java įrankiai, o Python versija nustatyta į 3.14.11. Konfigūracija pateikta `.devcontainer/devcontainer.json`. Atverdami bloknotą, pasirinkite **Python (GenAI kurso)** branduolį.
 
-### 0 žingsnis Įdiekite papildinius
+>**Kodėl verta rinktis šį būdą?**
+>Aplinka tokia pati kaip Codespaces; priklausomybių versijos nesiskiria.
 
-Docker Desktop – patikrinkite, ar veikia ```docker --version```.
-VS Code Remote – Containers plėtinys (ID: ms-vscode-remote.remote-containers).
+### 0 veiksmas. Įdiekite papildomus komponentus
 
-### 1 žingsnis Atidarykite repozitoriją VS Code
+Docker Desktop – patikrinkite, ar ```docker --version``` veikia.
+VS Code plėtinys Remote – Containers (ID: ms-vscode-remote.remote-containers).
 
-Failas ▸ Atidaryti katalogą… → generative-ai-for-beginners
+### 1 veiksmas. Atverkite saugyklą VS Code
 
-VS Code aptiks .devcontainer/ ir išmes raginimą.
+File ▸ Open Folder… → generative-ai-for-beginners
 
-### 2 žingsnis Atidarykite konteinerį iš naujo
+VS Code aptinka .devcontainer/ ir pateikia raginimą.
 
-Spustelėkite „Reopen in Container“. Docker sukurs atvaizdą (pirmą kartą apie 3 min).
-Kai terminalo promptas pasirodys, esate konteineryje.
+### 2 veiksmas. Atverkite iš naujo konteineryje
 
-## 2.  Pasirinkimas C – Miniconda
+Spustelėkite „Reopen in Container“. Pirmasis komponavimas gali užtrukti kelias minutes, kol įdiegiami Python ir kurso paketai.
+Kai pasirodo terminalo raginimas, esate konteineryje.
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) yra lengvas diegėjas įdiegti [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python ir keletą paketų.
-Conda yra paketų tvarkyklė, leidžianti lengvai kurti ir keisti Python [**virtualias aplinkas**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) bei paketus. Taip pat naudinga diegiant paketus, kurių nėra prieinami per `pip`.
+## 2. C parinktis – Miniconda
 
-### 0 žingsnis  Įdiekite Miniconda
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) yra nedidelė diegimo programa, skirta įdiegti [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python ir kelis paketus.
+Conda yra paketų tvarkytuvė, leidžianti lengvai nustatyti ir perjungti skirtingas Python [**virtualiąsias aplinkas**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) bei paketus. Ji taip pat praverčia diegiant paketus, kurių nėra per `pip`.
 
-Sekite [MiniConda diegimo gidą](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) kaip ją įdiegti.
+### 0 veiksmas. Įdiekite Miniconda
+
+Vadovaukitės [MiniConda diegimo vadovu](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) ir ją nustatykite.
 
 ```bash
 conda --version
 ```
 
-### 1 žingsnis Sukurkite virtualią aplinką
+### 1 veiksmas. Sukurkite virtualiąją aplinką
 
-Sukurkite naują aplinkos failą (*environment.yml*). Jei dirbate pasitelkdami Codespaces, sukurkite jį `.devcontainer` kataloge, taigi `.devcontainer/environment.yml`.
+Naudokite pateiktą `.devcontainer/environment.yml` failą iš saugyklos šakninio katalogo.
 
-### 2 žingsnis Užpildykite aplinkos failą
+### 2 veiksmas. Užpildykite aplinkos failą
 
-Įdėkite šį fragmentą į savo `environment.yml`
+Faile pasirenkamas naujausias Python 3.14 pataisų leidimas, pasiekiamas Conda `defaults`
+kanale. Conda paketai gali pasirodyti vėliau nei Python.org leidimas; jei iškart
+reikia būtent Python 3.14.11 interpretatoriaus, naudokite A parinktį.
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
  - defaults
- - microsoft
 dependencies:
-- python=<python-version>
-- openai
-- python-dotenv
+- python=3.14
 - pip
-- pip:
-    - azure-ai-ml
-
 ```
 
-### 3 žingsnis Sukurkite Conda aplinką
+### 3 veiksmas. Sukurkite Conda aplinką
 
-Paleiskite žemiau nurodytas komandas terminale / komandų eilutėje
+Paleiskite toliau pateiktas komandas komandų eilutės/terminale
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Žr. [Conda aplinkų gidą](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst), jei kyla problemų.
+Jei kyla problemų, žr. [Conda aplinkų vadovą](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) .
 
-## 2  Pasirinkimas D – Klasikinis Jupyter / Jupyter Lab (naršyklėje)
+## 2. D parinktis – klasikinis Jupyter / Jupyter Lab (naršyklėje)
 
 > **Kam tai skirta?**  
-> Kiekvienam, kas mėgsta klasikinę Jupyter sąsają arba nori vykdyti užrašų knygutes be VS Code.  
+> Visiems, mėgstantiems klasikinę Jupyter sąsają arba norintiems paleisti bloknotus nenaudojant VS Code.  
 
-### 1 žingsnis  Įsitikinkite, kad Jupyter įdiegtas
+### 1 veiksmas. Įsitikinkite, kad įdiegtas Jupyter
 
-Norėdami paleisti Jupyter vietoje, eikite į terminalą / komandų eilutę, eikite į kurso katalogą ir vykdykite:
+Norėdami paleisti Jupyter vietiniame kompiuteryje, atverkite terminalą/arba komandų eilutę, pereikite į kurso katalogą ir vykdykite:
 
 ```bash
 jupyter notebook
@@ -135,26 +152,26 @@ arba
 jupyterhub
 ```
 
-Tai paleis Jupyter egzempliorių ir URL jo pasiekti bus parodytas komandų eilutėje.
+Bus paleistas Jupyter egzempliorius, o URL, kuriuo jį pasieksite, bus parodytas komandų eilutės lange.
 
-Kai pasieksite URL, turėtumėte pamatyti kurso planą ir galėsite naršyti bet kurį `*.ipynb` failą, pvz., `08-building-search-applications/python/oai-solution.ipynb`.
+Atvėrę URL, turėtumėte matyti kurso turinį ir galėti pereiti prie bet kurio `*.ipynb` failo. Pavyzdžiui, `08-building-search-applications/python/oai-solution.ipynb`.
 
-## 3. Pridėkite savo API raktus
+## 3. Pridėkite API raktus
 
-API raktų saugumas yra svarbus bet kokiam programos kūrimui. Rekomenduojame nerodyti API raktų tiesiai savo kode. Viešai paskelbus tokią informaciją gali kilti saugumo problemų ir net nepageidaujamų išlaidų, jei juos naudos piktybiniai asmenys.
-Štai žingsnis po žingsnio vadovas, kaip sukurti `.env` failą Python ir pridėti savo Microsoft Foundry Models kredencialus:
+Kuriant bet kokio tipo programas svarbu saugoti API raktus. Rekomenduojame nelaikyti API raktų tiesiogiai kode. Jei šiuos duomenis įkelsite į viešą saugyklą, gali kilti saugos problemų, o piktavaliui juos panaudojus – ir nenumatytų išlaidų.
+Toliau pateikiamas nuoseklus vadovas, kaip sukurti `.env` failą, skirtą Python, ir pridėti Microsoft Foundry Models kredencialus:
 
-> **Pastaba:** Šis vadovas naudoja [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [Pamoka 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) reikalauja Python 3.11+ ir naudoja Microsoft Entra ID autentifikaciją vietoje modelio API raktų; sekite jos vietinį nustatymą. Norite pilnai dirbti be interneto? Žr. [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Pastaba:** Šiame vadove naudojama [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [17-oje pamokoje](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) naudojamas tas pats minimalus Python reikalavimas ir Microsoft Entra ID autentifikavimas, o ne modelio API raktai; vadovaukitės tos pamokos sąrankos instrukcijomis. Norite dirbti visiškai neprisijungę? Žr. [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **Eikite į savo projekto katalogą**: Atidarykite terminalą arba komandų eilutę ir eikite į savo projekto šakninį katalogą, kur norite sukurti `.env` failą.
+1. **Pereikite į projekto katalogą**: Atverkite terminalą arba komandų eilutę ir pereikite į projekto šakninį katalogą, kuriame norite sukurti `.env` failą.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **Sukurkite `.env` failą**: Naudodami pageidaujamą teksto redaktorių sukurkite naują failą pavadinimu `.env`. Jei naudojate komandų eilutę, galite naudoti `touch` (Unix sistemose) arba `echo` (Windows):
+2. **Sukurkite `.env` failą**: Naudodami norimą teksto rengyklę sukurkite naują failą pavadinimu `.env`. Jei naudojate komandų eilutę, galite naudoti `touch` (Unix pagrindu veikiančiose sistemose) arba `echo` (Windows sistemoje):
 
-   Unix sistemos:
+   Unix pagrindu veikiančios sistemos:
 
    ```bash
    touch .env
@@ -166,22 +183,22 @@ API raktų saugumas yra svarbus bet kokiam programos kūrimui. Rekomenduojame ne
    echo . > .env
    ```
 
-3. **Redaguokite `.env` failą**: Atidarykite `.env` failą teksto redaktoriuje (pvz., VS Code, Notepad++, ar kitame). Įrašykite šias eilutes, pakeisdami vietas savo tikru Microsoft Foundry projekto galiniu tašku ir API raktu:
+3. **Redaguokite `.env` failą**: Atverkite `.env` failą teksto rengyklėje ((pvz., VS Code, Notepad++ ar bet kurioje kitoje rengyklėje)). Į failą įtraukite šias eilutes ir vietoj vietaženklių nurodykite tikrą Microsoft Foundry projekto galinį punktą ir API raktą:
 
    ```env
    AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Išsaugokite failą**: Išsaugokite pakeitimus ir uždarykite redaktorių.
+4. **Išsaugokite failą**: Išsaugokite pakeitimus ir užverkite teksto rengyklę.
 
-5. **Įdiekite `python-dotenv`**: Jei dar neįdiegėte, reikės įdiegti paketą `python-dotenv`, kad galėtumėte įkelti aplinkos kintamuosius iš `.env` failo į Python programą. Galite įdiegti per `pip`:
+5. **Įdiekite `python-dotenv`**: Jei dar to nepadarėte, turėsite įdiegti `python-dotenv` paketą, kuris įkelia aplinkos kintamuosius iš `.env` failo į Python programą. Jį galite įdiegti naudodami `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Įkelkite aplinkos kintamuosius į savo Python skriptą**: Naudokite paketą `python-dotenv`, kad įkeltumėte aplinkos kintamuosius iš `.env` failo:
+6. **Įkelkite aplinkos kintamuosius į Python scenarijų**: Python scenarijuje naudokite `python-dotenv` paketą, kad iš `.env` failo įkeltumėte aplinkos kintamuosius:
 
    ```python
    from dotenv import load_dotenv
@@ -197,30 +214,30 @@ API raktų saugumas yra svarbus bet kokiam programos kūrimui. Rekomenduojame ne
    print(endpoint)
    ```
 
-Viskas! Jūs sėkmingai sukūrėte `.env` failą, pridėjote Microsoft Foundry Models kredencialus ir įkrovėte juos į savo Python programą.
+Štai ir viskas! Sėkmingai sukūrėte `.env` failą, įtraukėte Microsoft Foundry Models kredencialus ir įkėlėte juos į Python programą.
 
-🔐 Niekada neįtraukite .env į commit — jis jau įtrauktas į .gitignore.
-Pilni teikėjo nurodymai rasite [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
+🔐 Niekada neįkelkite .env į saugyklą – šis failas jau įtrauktas į .gitignore.
+Išsamias teikėjo instrukcijas rasite [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. Kas toliau?
 
-| Noriu…                 | Eiti į…                                                                |
-|------------------------|------------------------------------------------------------------------|
-| Pradėti pamoką 1       | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)                          |
-| Susikonfigūruoti LLM teikėją | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                      |
-| Susipažinti su kitais mokiniais | [Prisijunkite prie mūsų Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)         |
+| Noriu…          | Pereiti į…                                                                  |
+|---------------------|-------------------------------------------------------------------------|
+| Pradėti 1-ą pamoką      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Nustatyti LLM teikėją | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| Susipažinti su kitais besimokančiaisiais | [Prisijunkite prie mūsų Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## 5. Trikčių šalinimas
 
-| Simptomai                              | Sprendimas                                                            |
-|--------------------------------------|----------------------------------------------------------------------|
-| `python not found`                   | Pridėkite Python į PATH arba perkraukite terminalą po diegimo       |
-| `pip` negali sukurti ratų (Windows) | Įdiekite `pip install --upgrade pip setuptools wheel` ir bandykite dar kartą.    |
-| `ModuleNotFoundError: dotenv`                    | Paleiskite `pip install -r requirements.txt` (aplinka nebuvo įdiegta).             |
-| Docker build nepavyksta *Nėra vietos* | Docker Desktop ▸ *Settings* ▸ *Resources* → padidinkite disko dydį.|
-| VS Code nuolat prašo persidaryti    | Gali būti įjungti abu pasirinkimai; rinkitės vieną (venv **arba** konteinerį)|
-| OpenAI 401 / 429 klaidos             | Patikrinkite `OPENAI_API_KEY` reikšmę / užklausų greičio ribas     |
-| Klaidos naudojant Conda               | Įdiekite Microsoft AI bibliotekas per `conda install -c microsoft azure-ai-ml`             |
+| Požymis                                   | Sprendimas                                                             |
+|-------------------------------------------|-----------------------------------------------------------------|
+| `python not found`                        | Įtraukite Python į PATH arba įdiegę iš naujo atverkite terminalą            |
+| `pip` nepavyksta sukurti dvejetainių paketų (Windows)       | `pip install --upgrade pip setuptools wheel` tada bandykite dar kartą.        |
+| `ModuleNotFoundError: dotenv`             | Paleiskite `pip install -r requirements.txt` (aplinka neįdiegta).   |
+| Docker komponavimas nepavyksta *Nebėra vietos*        | Docker Desktop ▸ *Nustatymai* ▸ *Ištekliai* → padidinkite disko dydį. |
+| VS Code nuolat ragina atverti iš naujo         | Gali būti aktyvios abi parinktys; pasirinkite vieną: (virtualiąją aplinką **arba** konteinerį)|
+| OpenAI klaida 401 / arba 429 klaidos                   | Patikrinkite `OPENAI_API_KEY` reikšmę ir / užklausų spartos apribojimus.             |
+| Conda neranda nurodytos Python versijos    | Patikrinkite, kokios versijos pasiekiamos pasirinktame kanale, arba Python.org leidimui naudokite A parinktį. |
 
 ---
 

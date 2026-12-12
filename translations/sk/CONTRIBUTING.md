@@ -1,142 +1,142 @@
-# Príspevky
+# Prispievanie
 
-Tento projekt vítá príspevky a návrhy. Väčšina príspevkov vyžaduje, aby ste
-súhlasili s Dohodou o licencii prispievateľa (CLA), v ktorej deklarujete, že máte právo,
-a skutočne udeľujete nám práva používať váš príspevok. Pre viac detailov navštívte
+Tento projekt víta príspevky a návrhy. Väčšina príspevkov vyžaduje, aby ste
+súhlasili s licenčnou zmluvou pre prispievateľov (CLA) a vyhlásili, že máte právo
+udeliť nám práva na použitie svojho príspevku a že nám ich skutočne udeľujete. Podrobnosti nájdete na stránke
 <https://cla.microsoft.com>.
 
-> Dôležité: pri preklade textov v tomto repozitári sa prosím uistite, že nepoužívate strojový preklad. Preklady budú overované komunitou, preto prosím prekladajte len do jazykov, v ktorých ste zdatní.
+> Dôležité: Pri preklade textu v tomto repozitári nepoužívajte strojový preklad. Preklady budeme overovať prostredníctvom komunity, preto sa hláste iba k prekladom do jazykov, ktoré dobre ovládate.
 
-Keď odošlete pull request, CLA-bot automaticky určí, či je potrebné poskytnúť CLA a vhodne označí PR (napr. štítkom, komentárom). Stačí, ak dodržíte
-pokyny od bota. Budete to musieť urobiť iba raz pre všetky repozitáre používajúce našu CLA.
-
+Keď odošlete žiadosť o stiahnutie zmien, bot CLA automaticky určí, či musíte
+poskytnúť CLA, a podľa toho žiadosť o stiahnutie zmien označí (napr. štítkom alebo komentárom). Stačí postupovať podľa
+pokynov bota. Tento úkon budete musieť vykonať iba raz pre všetky repozitáre, ktoré používajú našu CLA.
 
 ## Kódex správania
 
-Tento projekt prijal [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
-Pre viac informácií si prečítajte [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) alebo kontaktujte [opencode@microsoft.com](mailto:opencode@microsoft.com) s ďalšími otázkami či pripomienkami.
+Tento projekt prijal [Kódex správania pre open source od spoločnosti Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
+Ďalšie informácie nájdete v [často kladených otázkach ku Kódexu správania](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) alebo sa obráťte na [opencode@microsoft.com](mailto:opencode@microsoft.com) v prípade ďalších otázok alebo pripomienok.
 
 ## Otázka alebo problém?
 
-Prosím, neotvárajte GitHub issues pre všeobecné podporovacie otázky, nakoľko zoznam na GitHub je určený pre požiadavky na funkcie a hlásenia chýb. Takto môžeme jednoduchšie sledovať skutočné problémy alebo chyby v kóde a oddeliť všeobecnú diskusiu od samotného kódu.
+Neotvárajte problémy na GitHube so všeobecnými otázkami týkajúcimi sa podpory. Zoznam GitHubu slúži na požiadavky na nové funkcie a hlásenia chýb. Vďaka tomu môžeme jednoduchšie sledovať skutočné problémy alebo chyby v kóde a oddeliť všeobecnú diskusiu od samotného kódu.
 
 ## Preklepy, problémy, chyby a príspevky
 
-Keď odosielate akékoľvek zmeny do repozitára Generative AI for Beginners, riaďte sa týmito odporúčaniami.
+Pri odosielaní akýchkoľvek zmien do repozitára Generative AI for Beginners dodržiavajte nasledujúce odporúčania.
 
-* Vždy forkujte repozitár do svojho účtu pred tým, než vykonáte úpravy
-* Nekombinujte viaceré zmeny do jedného pull requestu. Napríklad, každú opravu chyby a aktualizácie dokumentácie odosielajte cez samostatné PR
-* Ak váš pull request ukazuje konflikty pri mergovaní, uistite sa, že máte aktualizovaný lokálny branch main, ktorý je zrkadlom hlavného repozitára pred úpravami
-* Ak odosielate preklad, vytvorte jednu PR pre všetky preložené súbory, pretože neakceptujeme čiastočné preklady obsahu
-* Ak pridávate opravu preklepov alebo dokumentácie, môžete vhodne spojiť zmeny do jednej PR
+* Pred vykonaním úprav vždy vytvorte fork repozitára vo svojom účte
+* Nekombinujte viacero zmien v jednej žiadosti o stiahnutie zmien. Napríklad opravy chýb a aktualizácie dokumentácie odosielajte v samostatných žiadostiach o stiahnutie zmien
+* Ak sa v žiadosti o stiahnutie zmien zobrazujú konflikty pri zlučovaní, pred vykonaním úprav aktualizujte svoju lokálnu vetvu main tak, aby zodpovedala vetve main v hlavnom repozitári
+* Ak odosielate preklad, vytvorte jednu žiadosť o stiahnutie zmien so všetkými preloženými súbormi, pretože čiastočné preklady obsahu neprijímame
+* Ak nahlasujete preklep alebo opravu dokumentácie, podľa potreby môžete zmeny spojiť do jednej žiadosti o stiahnutie zmien
 
-## Redakčný zámer a produkty tretích strán
+## Redakčný rozsah a produkty tretích strán
 
-Tento vzdelávací materiál sa zameriava na technológie Microsoft a nezávislé otvorené štandardy. Príspevky by mali mať jasný vzdelávací účel a nesmú primárne slúžiť na zavádzanie alebo propagovanie komerčných produktov tretích strán, hostených služieb, modelových smerovačov, SDK, MCP serverov alebo iných ponúk viazaných na konkrétneho dodávateľa.
+Tento učebný plán sa zameriava na technológie Microsoftu a otvorené štandardy nezávislé od dodávateľov. Príspevky by mali mať jasný vzdelávací účel a ich hlavným zámerom nesmie byť predstavenie ani propagácia komerčného produktu tretej strany, hostovanej služby, smerovača modelov, súpravy SDK, servera MCP ani inej ponuky špecifickej pre konkrétneho dodávateľa.
 
-Open-source softvér a závislosti tretích strán môžu byť uvedené, ak sú potrebné na vysvetlenie otvoreného štandardu alebo scénara interoperabilty, sú prezentované neutrálne a nie sú zamerané na produkt alebo hostený endpoint dodávateľa. Ak váš navrhovaný príspevok obsahuje produkt alebo službu viazanú na dodávateľa, otvorte issue a získajte schválenie udržiavateľa pred odoslaním pull requestu.
+Na softvér s otvoreným zdrojovým kódom a závislosti tretích strán možno odkazovať, ak sú potrebné na vysvetlenie otvoreného štandardu alebo scenára interoperability, sú prezentované neutrálne a nezameriavajú sa na produkt ani hostovaný koncový bod konkrétneho dodávateľa. Ak váš navrhovaný príspevok zahŕňa produkt alebo službu konkrétneho dodávateľa, pred odoslaním žiadosti o stiahnutie zmien otvorte problém a získajte súhlas správcov repozitára.
 
-Prispievatelia musia zverejniť akékoľvek relevantné zamestnanie, vlastníctvo, sponzorstvo alebo iné väzby na produkt alebo službu uvedenú vo svojom príspevku. Neuvádzajte nepodložené tvrdenia o cenách, výkonnosti, bezpečnosti, ochrane súkromia alebo porovnaniach. Spustiteľné príklady nesmú predvolene prenášať údaje používateľov ani vykonávať verejné akcie cez externú službu tretích strán.
+Prispievatelia musia uviesť všetky relevantné pracovné, vlastnícke, sponzorské alebo iné vzťahy s produktom či službou, na ktoré sa v príspevku odkazuje. Neuvádzajte nepodložené tvrdenia o cenách, výkone, zabezpečení, ochrane súkromia ani porovnaní. Spustiteľné príklady nesmú predvolene odosielať údaje študentov ani vykonávať verejné akcie prostredníctvom externej služby tretej strany.
 
-## Všeobecné odporúčania pre písanie
+## Všeobecné pokyny na písanie
 
-- Uistite sa, že všetky vaše URL sú vložené do hranatých zátvoriek, nasledovaných zátvorkou, bez medzier okolo alebo vo vnútri `[]()`.
-- Uistite sa, že akýkoľvek relatívny odkaz (t.j. odkazy na iné súbory a priečinky v repozitári) začína `./` odkazujúcim na súbor alebo priečinok v aktuálnom pracovnom adresári alebo `../` odkazujúcim na súbor alebo priečinok v nadradenom pracovnom adresári.
-- Uistite sa, že akýkoľvek relatívny odkaz (t.j. odkazy na iné súbory a priečinky v repozitári) má sledovací identifikátor (t.j. `?` alebo `&` a potom `wt.mc_id=` alebo `WT.mc_id=`) na jeho konci.
-- Uistite sa, že akýkoľvek URL z nasledujúcich domén _github.com, microsoft.com, visualstudio.com, aka.ms a azure.com_ má sledovací identifikátor (t.j. `?` alebo `&` a potom `wt.mc_id=` alebo `WT.mc_id=`) na konci.
-- Uistite sa, že vaše odkazy neobsahujú lokálnu špecifickú krajinu (t.j. `/en-us/` alebo `/en/`).
-- Uistite sa, že všetky obrázky sú uložené v priečinku `./images`.
-- Uistite sa, že obrázky majú popisné názvy s použitím anglických znakov, čísiel a pomlčiek v názve obrázka.
+- Všetky adresy URL uzatvárajte do hranatých zátvoriek, za ktorými nasledujú okrúhle zátvorky, a nevkladajte okolo nich ani dovnútra medzery `[]()`.
+- Každý relatívny odkaz musí (t. j. odkaz na iné súbory a priečinky v repozitári) začínať na `./` a odkazovať na súbor alebo priečinok v aktuálnom pracovnom adresári, prípadne na `../` a odkazovať na súbor alebo priečinok v nadradenom pracovnom adresári.
+- Každý relatívny odkaz musí (t. j. odkaz na iné súbory a priečinky v repozitári) obsahovať identifikátor sledovania (t. j. `?` alebo `&` potom `wt.mc_id=` alebo `WT.mc_id=`) na svojom konci. Odkazy do generovaného `translations/` adresára sú z požiadavky na identifikátory sledovania vyňaté, stále však musia smerovať na existujúce súbory.
+- Každá adresa URL z nasledujúcich domén _github.com, microsoft.com, visualstudio.com, aka.ms a azure.com_ musí obsahovať identifikátor sledovania (t. j. `?` alebo `&` potom `wt.mc_id=` alebo `WT.mc_id=`) na svojom konci.
+- Zabezpečte, aby odkazy neobsahovali lokalitu špecifickú pre danú krajinu (t. j. `/en-us/` alebo `/en/`).
+- Všetky obrázky ukladajte do priečinka `./images` .
+- Obrázky pomenujte výstižne a v názvoch používajte anglické znaky, čísla a pomlčky.
 
-## GitHub pracovné toky
+## Pracovné postupy GitHubu
 
-Pre nastavenie exportu do PDF a údržbu závislostí TypeScriptu si pozrite
-[Repository tooling](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
+Informácie o nastavení exportu do PDF a údržbe závislostí TypeScriptu nájdete v časti
+[Nástroje repozitára](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-Keď odošlete pull request, spustia sa štyri rôzne pracovné toky na overenie vyššie uvedených pravidiel.
-Stačí dodržiavať pokyny uvedené tu, aby ste prešli kontrolou workflow.
+Po odoslaní žiadosti o stiahnutie zmien sa spustia štyri rôzne pracovné postupy, ktoré overia dodržiavanie predchádzajúcich pravidiel.
+Ak chcete úspešne prejsť kontrolami pracovných postupov, postupujte podľa pokynov uvedených tu.
 
-- [Check Broken Relative Paths](#check-broken-relative-paths)
-- [Check Paths Have Tracking](#check-paths-have-tracking)
-- [Check URLs Have Tracking](#check-urls-have-tracking)
-- [Check URLs Don't Have Locale](#check-urls-dont-have-locale)
+- [Kontrola nefunkčných relatívnych ciest](#check-broken-relative-paths)
+- [Kontrola prítomnosti identifikátorov sledovania v cestách](#check-paths-have-tracking)
+- [Kontrola prítomnosti identifikátorov sledovania v adresách URL](#check-urls-have-tracking)
+- [Kontrola, či adresy URL neobsahujú lokalitu](#check-urls-dont-have-locale)
 
 ### Kontrola nefunkčných relatívnych ciest
 
-Tento pracovný tok zabezpečuje, že akákoľvek relatívna cesta vo vašich súboroch funguje.
-Tento repozitár je nasadený na GitHub pages, takže musíte byť veľmi opatrní pri zadávaní odkazov, ktoré všetko spájajú, aby nikto nebol nasmerovaný na zlé miesto.
+Tento pracovný postup overuje, či všetky relatívne cesty vo vašich súboroch fungujú.
+Tento repozitár je nasadený na stránkach GitHub Pages, preto pri zadávaní odkazov, ktoré všetko prepájajú, postupujte veľmi opatrne, aby ste nikoho neposlali na nesprávne miesto.
 
-Pre istotu, že vaše odkazy fungujú správne, jednoducho použite VS kód na kontrolu.
+Ak sa chcete uistiť, že odkazy fungujú správne, jednoducho ich skontrolujte vo VS Code.
 
-Napríklad, keď nad akýkoľvek odkaz vo vašich súboroch prejdete myšou, budete vyzvaní stlačiť **ctrl + klik** pre nasledovanie odkazu
+Keď napríklad v súboroch podržíte kurzor nad ľubovoľným odkazom, zobrazí sa výzva na jeho otvorenie stlačením **klávesu Ctrl a kliknutím**
 
-![VS code follow links screenshot](../../translated_images/sk/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to follow a link when you hover over a link.")
+![Snímka obrazovky s otvorením odkazu vo VS Code](../../translated_images/sk/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to follow a link when you hover over a link.")
 
-Ak kliknete na odkaz a lokálne nefunguje, určite to spustí workflow a nebude fungovať ani na GitHub.
+Ak na odkaz kliknete a lokálne nefunguje, pracovný postup sa určite spustí a odkaz nebude fungovať ani na GitHube.
 
-Na opravu tohto problému sa skúste spoľahnúť na zadanie odkazu pomocou VS kódu.
+Ak chcete tento problém vyriešiť, skúste cestu zadať pomocou VS Code.
 
-Keď zadáte `./` alebo `../`, VS kód vás vyzve na výber z dostupných možností podľa toho, čo ste napísali.
+Keď zadáte `./` alebo `../` VS Code vám ponúkne možnosti, ktoré zodpovedajú zadanému textu.
 
-![VS code select relative path screenshot](../../translated_images/sk/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to select relative path from a pop up list.")
+![Snímka obrazovky s výberom relatívnej cesty vo VS Code](../../translated_images/sk/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to select relative path from a pop up list.")
 
-Sledujte cestu kliknutím na požadovaný súbor alebo priečinok a budete mať istotu, že cesta nie je prerušená.
+Kliknutím vyberte požadovaný súbor alebo priečinok a budete mať istotu, že cesta je správna.
 
-Keď pridáte správnu relatívnu cestu, uložte a pošlite zmeny, workflow sa spustí znovu, aby overil vaše zmeny.
-Ak kontrolou prejdete, môžete pokračovať ďalej.
+Po pridaní správnej relatívnej cesty uložte a odošlite zmeny. Pracovný postup sa znova spustí a overí ich.
+Ak kontrolou prejdete, všetko je v poriadku.
 
-### Kontrola či majú cesty sledovanie
+### Kontrola prítomnosti identifikátorov sledovania v cestách
 
-Tento pracovný tok zabezpečuje, že každá relatívna cesta obsahuje sledovanie.
-Tento repozitár je nasadený na GitHub pages, takže musíme sledovať pohyb medzi rôznymi súbormi a priečinkami.
+Tento pracovný postup overuje, či relatívne cesty obsahujú identifikátory sledovania, okrem odkazov do generovaného `translations/` adresára. Kontrola nefunkčných ciest aj naďalej overuje tieto ciele prekladov.
+Tento repozitár je nasadený na stránkach GitHub Pages, preto musíme sledovať navigáciu medzi rôznymi súbormi a priečinkami.
 
-Pre istotu, že vaše relatívne cesty majú sledovanie, jednoducho skontrolujte, či na konci cesty je text `?wt.mc_id=`.
-Ak je to pripojené k vašim relatívnym cestám, kontrolu prejdete.
+Ak chcete overiť, či relatívne cesty obsahujú identifikátor sledovania, skontrolujte, či sa na ich konci nachádza `?wt.mc_id=` nasledujúci text.
+Ak je tento text pripojený k vašim relatívnym cestám, kontrolou prejdete.
 
-Ak nie, môžete dostať nasledujúcu chybu.
+V opačnom prípade sa môže zobraziť nasledujúca chyba.
 
-![GitHub check paths missing tracking comment screenshot](../../translated_images/sk/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from relative paths")
+![Snímka obrazovky komentára kontroly GitHubu o chýbajúcich identifikátoroch sledovania v cestách](../../translated_images/sk/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from relative paths")
 
-Na opravu problému otvorte cestu k súboru, ktorú workflow označil a pridajte sledovací identifikátor na koniec relatívnych ciest.
+Ak chcete tento problém vyriešiť, otvorte cestu k súboru, na ktorú upozornil pracovný postup, a pridajte identifikátor sledovania na koniec relatívnych ciest.
 
-Keď pridáte sledovací identifikátor, uložte a pošlite zmeny, workflow sa spustí znovu na overenie zmien.
-Ak kontrolou prejdete, môžete pokračovať ďalej.
+Po pridaní identifikátora sledovania uložte a odošlite zmeny. Pracovný postup sa znova spustí a overí ich.
+Ak kontrolou prejdete, všetko je v poriadku.
 
-### Kontrola či URL majú sledovanie
+### Kontrola prítomnosti identifikátorov sledovania v adresách URL
 
-Tento pracovný tok zabezpečuje, že každá webová URL obsahuje sledovanie.
-Tento repozitár je dostupný pre všetkých, takže musíte zabezpečiť sledovanie prístupov, aby bolo jasné, odkiaľ prichádza návštevnosť.
+Tento pracovný postup overuje, či webové adresy URL obsahujú identifikátor sledovania.
+Tento repozitár je dostupný všetkým, preto je potrebné sledovať prístupy, aby ste zistili, odkiaľ prichádza návštevnosť.
 
-Pre istotu, že vaše URL majú sledovanie, jednoducho skontrolujte, či na konci URL je text `?wt.mc_id=`.
-Ak je to pripojené k vašim URL, kontrolu prejdete.
+Ak chcete overiť, či adresy URL obsahujú identifikátor sledovania, skontrolujte, či sa na ich konci nachádza `?wt.mc_id=` nasledujúci text.
+Ak je tento text pripojený k vašim adresám URL, kontrolou prejdete.
 
-Ak nie, môžete dostať nasledujúcu chybu.
+V opačnom prípade sa môže zobraziť nasledujúca chyba.
 
-![GitHub check urls missing tracking comment screenshot](../../translated_images/sk/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from urls")
+![Snímka obrazovky komentára kontroly GitHubu o chýbajúcich identifikátoroch sledovania v adresách URL](../../translated_images/sk/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from urls")
 
-Na opravu problému otvorte cestu k súboru, ktorú workflow označil, a pridajte sledovací identifikátor na koniec URL.
+Ak chcete tento problém vyriešiť, otvorte cestu k súboru, na ktorú upozornil pracovný postup, a pridajte identifikátor sledovania na koniec adries URL.
 
-Keď pridáte sledovací identifikátor, uložte a pošlite zmeny, workflow sa spustí znovu, aby overil zmeny.
-Ak kontrolou prejdete, môžete pokračovať ďalej.
+Po pridaní identifikátora sledovania uložte a odošlite zmeny. Pracovný postup sa znova spustí a overí ich.
+Ak kontrolou prejdete, všetko je v poriadku.
 
-### Kontrola či URL neobsahujú lokalizáciu
+### Kontrola, či adresy URL neobsahujú lokalitu
 
-Tento pracovný tok zabezpečuje, že žiadna URL neobsahuje lokalizáciu konkrétnej krajiny.
-Tento repozitár je dostupný pre všetkých po celom svete, preto musíte zabezpečiť, že v URL nebude lokalizácia vašej krajiny.
+Tento pracovný postup overuje, či webové adresy URL neobsahujú lokalitu špecifickú pre danú krajinu.
+Tento repozitár je dostupný ľuďom na celom svete, preto do adries URL nezahŕňajte lokalitu svojej krajiny.
 
-Pre istotu, že vaše URL neobsahujú lokalizáciu krajiny, skontrolujte, či URL nikde neobsahuje text `/en-us/` alebo `/en/` alebo akúkoľvek inú jazykovú lokalizáciu.
-Ak v URL nie je táto lokalizácia, kontrolu prejdete.
+Ak chcete overiť, či adresy URL neobsahujú lokalitu vašej krajiny, skontrolujte, či sa v nich nenachádza `/en-us/` ani `/en/` žiadna lokalita iného jazyka.
+Ak sa vo vašich adresách URL nenachádza, kontrolou prejdete.
 
-Ak nie, môžete dostať nasledujúcu chybu.
+V opačnom prípade sa môže zobraziť nasledujúca chyba.
 
-![GitHub check country locale comment screenshot](../../translated_images/sk/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows added country locale to urls")
+![Snímka obrazovky komentára kontroly GitHubu o lokalite krajiny](../../translated_images/sk/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows added country locale to urls")
 
-Na opravu problému otvorte cestu k súboru, ktorú workflow označil, a odstráňte lokalizáciu krajiny z URL.
+Ak chcete tento problém vyriešiť, otvorte cestu k súboru, na ktorú upozornil pracovný postup, a z adries URL odstráňte lokalitu krajiny.
 
-Keď lokalizáciu krajiny odstránite, uložte a pošlite zmeny, workflow sa spustí znovu na overenie zmien.
-Ak kontrolou prejdete, môžete pokračovať ďalej.
+Po odstránení lokality krajiny uložte a odošlite zmeny. Pracovný postup sa znova spustí a overí ich.
+Ak kontrolou prejdete, všetko je v poriadku.
 
-Gratulujeme! Čoskoro sa vám ozveme s spätnou väzbou k vášmu príspevku.
+Blahoželáme! Čo najskôr vám pošleme spätnú väzbu k vášmu príspevku.
 
 ---
 

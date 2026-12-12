@@ -1,21 +1,21 @@
 # Voorbereiding van transcriptiegegevens
 
-De scripts voor de voorbereiding van transcriptiegegevens downloaden transcripties van YouTube-video's en bereiden deze voor op gebruik met het voorbeeld Semantic Search with OpenAI Embeddings and Functions.
+De scripts voor de voorbereiding van transcriptiegegevens downloaden YouTube-videotranscripties en bereiden deze voor op gebruik met het voorbeeld Semantic Search with OpenAI Embeddings and Functions.
 
-De scripts voor de voorbereiding van transcriptiegegevens zijn getest op de nieuwste versies van Windows 11, macOS Ventura en Ubuntu 22.04 (en hoger).
+De scripts voor de voorbereiding van transcriptiegegevens zijn getest op de nieuwste releases van Windows 11, macOS Ventura en Ubuntu 22.04 (en hoger).
 
-## De vereiste Azure OpenAI Service-resources maken
+## Vereiste Azure OpenAI Service-resources maken
 
 > [!IMPORTANT]
-> We raden aan de Azure CLI bij te werken naar de nieuwste versie om compatibiliteit met OpenAI te garanderen
+> We raden u aan de Azure CLI bij te werken naar de nieuwste versie om compatibiliteit met OpenAI te garanderen
 > Zie [de documentatie](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Een resourcegroep maken
 
 > [!NOTE]
 > Voor deze instructies gebruiken we de resourcegroep met de naam "semantic-video-search" in East US.
-> U kunt de naam van de resourcegroep wijzigen, maar controleer bij het wijzigen van de locatie voor de resources 
-> de [tabel met beschikbare modellen](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> U kunt de naam van de resourcegroep wijzigen, maar als u de locatie van de resources wijzigt, 
+> raadpleeg dan de [tabel met modelbeschikbaarheid](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -37,7 +37,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. De volgende modellen implementeren:
+1. Implementeer de volgende modellen:
    - `text-embedding-3-small` versie `1`, met de naam `text-embedding-3-small`
    - `gpt-5-mini` met de naam `gpt-5-mini`
 
@@ -62,13 +62,13 @@ az cognitiveservices account deployment create \
 
 ## Vereiste software
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) of hoger
+- [Python 3.12 of hoger](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); Python 3.14.11 wordt aanbevolen voor een nieuwe omgeving.
 
 ## Omgevingsvariabelen
 
 De volgende omgevingsvariabelen zijn vereist om de scripts voor de voorbereiding van YouTube-transcriptiegegevens uit te voeren.
 
-### In Windows
+### Op Windows
 
 We raden aan de variabelen toe te voegen aan uw `user` omgevingsvariabelen.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` voor [USER] > `New`.
@@ -81,7 +81,7 @@ AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-### In Linux en macOS
+### Op Linux en macOS
 
 We raden aan de volgende exportopdrachten toe te voegen aan uw `~/.bashrc` of `~/.zshrc` bestand.
 
@@ -95,9 +95,9 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## De vereiste Python-bibliotheken installeren
 
-De scripts voor gegevensvoorbereiding zijn opgenomen in deze repository; u hoeft geen afzonderlijke voorbeeldrepository te klonen. Ga vanuit de hoofdmap van de repository naar de map met scripts en maak een virtuele omgeving.
+De scripts voor gegevensvoorbereiding zijn opgenomen in deze repository; u hoeft geen aparte voorbeeldrepository te klonen. Ga vanuit de hoofdmap van de repository naar de map scripts en maak een virtuele omgeving aan.
 
-In Windows:
+Op Windows:
 
 ```powershell
 cd .\08-building-search-applications\scripts
@@ -106,7 +106,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-In macOS en Linux:
+Op macOS en Linux:
 
 ```bash
 cd 08-building-search-applications/scripts
@@ -117,21 +117,21 @@ python -m pip install -r requirements.txt
 
 ## De scripts voor de voorbereiding van YouTube-transcriptiegegevens uitvoeren
 
-Voer de opdracht voor uw besturingssysteem uit vanuit de map `08-building-search-applications/scripts` . De scripts roepen de YouTube Data API en Azure OpenAI aan, waarvoor kosten in rekening kunnen worden gebracht.
+Voer de opdracht voor uw besturingssysteem uit vanuit de map `08-building-search-applications/scripts` . De scripts maken gebruik van de YouTube Data API en Azure OpenAI, waarvoor mogelijk kosten in rekening worden gebracht.
 
-### In Windows
+### Op Windows
 
 ```powershell
 .\prepare_transcripts_ai_show.ps1
 ```
 
-### In macOS en Linux
+### Op macOS en Linux
 
 ```bash
 ./prepare_transcripts_ai_show.sh
 ```
 
-De zoekindex van drie minuten wordt weggeschreven naar `transcripts_the_ai_show/output/embedding_index_3m.json`.
+De zoekindex van drie minuten wordt geschreven naar `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

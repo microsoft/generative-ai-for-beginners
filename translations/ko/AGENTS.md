@@ -5,10 +5,10 @@
 이 저장소에는 생성형 AI의 기초와 애플리케이션 개발을 가르치는 총 21개 강의의 종합 교육과정이 포함되어 있습니다. 초보자를 위한 과정으로, 기본 개념부터 프로덕션에 사용할 수 있는 애플리케이션 구축까지 다룹니다.
 
 **주요 기술:**
-- Python 3.9+ 및 라이브러리: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript, Node.js 및 라이브러리: `openai` (Azure OpenAI와 Microsoft Foundry Models는 모두 다음을 통해 접속: `/openai/v1/` 엔드포인트)
-- 베타 `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK는 2026-08-26에 종료되었으므로 사용하지 마세요. 대신 다음을 사용하세요: `openai` SDK와 Foundry의 `/openai/v1/` 엔드포인트
-- Azure OpenAI Service, OpenAI API 및 Microsoft Foundry Models (GitHub Models는 2026년 7월 말에 종료되었습니다)
+- Python 3.12+ (Python 3.14.11 권장) 다음 라이브러리 포함: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/Node.js 및 라이브러리를 사용하는 JavaScript: `openai` (Azure OpenAI와 Microsoft Foundry Models 모두 다음을 통해 사용: `/openai/v1/` 엔드포인트)
+- 베타 `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK는 2026-08-26에 지원 종료되었습니다. 사용하지 말고 다음을 사용하세요: `openai` Foundry `/openai/v1/` 엔드포인트
+- Azure OpenAI Service, OpenAI API 및 Microsoft Foundry Models (GitHub Models는 2026년 7월 말에 지원 종료되었습니다)
 - 대화형 학습을 위한 Jupyter Notebooks
 - 일관된 개발 환경을 위한 Dev Containers
 
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Python 환경 설정
+
+새 환경에는 Python 3.14.11을 사용하세요. 지원되는 최소 버전은 Python 3.12입니다.
+레슨용으로 별도의 환경을 만들고 자체 requirements 파일을 사용하세요.
 
 ```bash
 # Create virtual environment
@@ -82,9 +85,9 @@ API 접근이 필요한 모든 강의는 다음에 정의된 환경 변수를 �
 - `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - 임베딩 모델 배포 이름 (과정 기본값: `text-embedding-3-small`)
 - `AZURE_OPENAI_API_VERSION` - API 버전 (기본값: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Hugging Face 모델용
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry 리소스 기본 URL (예: `https://<resource-name>.services.ai.azure.com`, 다음 `/models` 접미사는 제외) 다중 공급자 모델 카탈로그용이며, 예제에서는 다음을 덧붙이고 `/openai/v1/` 다음 `openai` SDK를 사용합니다
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API 키 (종료된 다음 항목을 대체: `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - 비추론 모델 (예: `Llama-3.3-70B-Instruct`) 다음 `temperature` 예제에서 사용합니다. 추론 모델은 샘플링 제어를 지원하지 않기 때문입니다
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry 리소스 기본 URL (예: `https://<resource-name>.services.ai.azure.com`, 접미사 없이 `/models` 접미사) 다중 공급자 모델 카탈로그용이며, 샘플에서는 `/openai/v1/` 를 사용하고 `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API 키 ((사용 중단된 `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - 비추론 모델 (예: `Llama-3.3-70B-Instruct`) 에서 사용하는 `temperature` 예제에 사용됩니다. 추론 모델은 샘플링 제어를 지원하지 않기 때문입니다.
 
 ### 모델 관련 규칙 (중요)
 
@@ -144,11 +147,11 @@ jupyter notebook
 
 ### TypeScript
 
-- 다음 사용: `dotenv` 환경 변수용 패키지
-- 각 앱의 TypeScript 구성 위치: `tsconfig.json` 각 앱별 구성 파일
-- 다음 사용: `openai` Azure OpenAI와 Microsoft Foundry Models 모두에 사용하는 패키지 (클라이언트가 다음을 향하도록 설정: `/openai/v1/` 엔드포인트). 다음을 호출하세요: `client.responses.create` 다음과 같은 OpenAI 모델용: `gpt-5-mini`; 다음을 사용하세요: `client.chat.completions.create` OpenAI가 아닌 모델용 (예: Llama, Mistral) 및 다음 `temperature` 데모용
-- 다음 사용: `nodemon` 자동 재시작을 지원하는 개발용
-- 실행 전에 빌드: `npm run build` 그다음 `npm start`
+- 사용하세요 `dotenv` 환경 변수용 패키지
+- 각 앱의 TypeScript 구성은 `tsconfig.json` 에 있습니다
+- 다음 `openai` Azure OpenAI와 Microsoft Foundry Models 모두에 사용할 패키지 (클라이언트를 `/openai/v1/` 엔드포인트로). 호출하세요 `client.responses.create` 은 다음과 같은 OpenAI 모델에 사용합니다 `gpt-5-mini`; 사용하세요 `client.chat.completions.create` 은 비-OpenAI 모델에 (예: Llama, Mistral) 및 `temperature` 데모
+- 사용하세요 `nodemon` 자동 다시 로드 기능을 지원하는 개발용
+- 실행하기 전에 빌드하세요: `npm run build` 그런 다음 `npm start`
 
 ### 일반 규칙
 
@@ -161,12 +164,13 @@ jupyter notebook
 
 ### Markdown 스타일
 
-- 모든 URL은 추가 공백 없이 다음으로 감싸야 합니다: `[text](../../url)` 형식
-- 상대 링크는 다음으로 시작해야 합니다: `./` 또는 `../`
-- Microsoft 도메인으로 연결되는 모든 링크에는 추적 ID가 포함되어야 합니다: `?WT.mc_id=academic-105485-koreyst`
-- URL에 국가별 로캘을 사용하지 않습니다 (사용 금지: `/en-us/`)
-- 이미지는 다음 위치에 저장합니다: `./images` 설명적인 이름으로 저장하는 폴더
-- 파일 이름에는 영문자, 숫자 및 대시를 사용합니다
+- 설명적인 Markdown 링크를 사용하고, 링크 텍스트는 대괄호로, URL은 괄호로 묶으세요
+- 상대 링크는 다음으로 시작해야 합니다 `./` 또는 `../`
+- Microsoft 도메인으로 연결되는 모든 링크에는 추적 ID를 포함해야 합니다: `?WT.mc_id=academic-105485-koreyst`
+- 생성된 디렉터리로 연결되는 링크에는 `translations/` 추적 ID가 필요하지 않습니다. 단, 대상 파일은 실제로 존재해야 합니다
+- URL에 국가별 로캘을 사용하지 마세요 (피하세요 `/en-us/`)
+- 다음 폴더에 저장된 이미지에는 `./images` 설명적인 이름을 사용하세요
+- 파일 이름에는 영문자, 숫자, 하이픈을 사용하세요
 
 ### 번역 지원
 
@@ -203,12 +207,19 @@ jupyter notebook
    - 해당하는 경우 Azure OpenAI와 OpenAI API를 모두 사용하여 테스트합니다
    - 지원되는 경우 예제가 Microsoft Foundry Models에서 작동하는지 확인합니다
 
-### 자동화된 테스트 없음
+### 자동화된 테스트
 
-이 저장소는 튜토리얼과 예제에 중점을 둔 교육용 저장소입니다. 실행할 단위 테스트나 통합 테스트는 없습니다. 검증은 주로 다음과 같이 이루어집니다:
-- 코드 예제 수동 테스트
-- Markdown 검증을 위한 GitHub Actions
-- 교육 콘텐츠에 대한 커뮤니티 검토
+저장소 루트에서 공용 유틸리티 테스트와 과학 샘플 회귀 검사를 실행하세요:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+과학적 검사는 실제 수치 라이브러리와 합성된
+공급자 응답을 사용해 노트북 코드를 실행합니다. 실제 모델의 사용 가능 여부, 자격 증명 또는
+서비스 동작은 검증하지 않습니다. 실제 공급자 검사는 별도로 수행하고 비밀 정보는 절대 커밋하지 마세요.
 
 ## Pull Request 지침
 
@@ -258,10 +269,10 @@ jupyter notebook
 
 ### Dev Containers 사용
 
-1. 저장소에 포함된 항목: `.devcontainer/devcontainer.json`
+1. 저장소에 포함된 항목 `.devcontainer/devcontainer.json`
 2. 생성 후 스크립트가 Python 종속성을 자동으로 설치합니다
-3. Python 및 Jupyter 확장이 미리 구성되어 있습니다
-4. 환경의 기반: `mcr.microsoft.com/devcontainers/universal:2.11.2`
+3. Python 및 Jupyter용 확장 프로그램이 사전 구성되어 있습니다
+4. 환경은 `mcr.microsoft.com/devcontainers/universal:2.13`, Python 기능에서 선택한 Python 3.14.11을 사용합니다
 
 ## 배포 및 게시
 
@@ -284,9 +295,9 @@ npm run convert
 ### 일반적인 문제
 
 **Python 가져오기 오류**:
-- 가상 환경이 활성화되어 있는지 확인합니다
-- 다음을 실행합니다: `pip install -r requirements.txt`
-- Python 버전이 3.9 이상인지 확인합니다
+- 가상 환경이 활성화되어 있는지 확인
+- 실행 `pip install -r requirements.txt`
+- Python 버전이 3.12 이상인지 확인 (3.14.11 권장)
 
 **TypeScript 빌드 오류**:
 - 다음을 실행합니다: `npm install` 해당 앱 디렉터리에서
@@ -305,11 +316,11 @@ npm run convert
 
 ## 추가 자료
 
-- [과정 설정 가이드](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [기여 지침](./CONTRIBUTING.md)
-- [행동 강령](./CODE_OF_CONDUCT.md)
-- [보안 정책](./SECURITY.md)
-- [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+- [코스 설정 가이드](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [기여 가이드라인](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [행동 강령](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [보안 정책](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
+- [Azure AI 디스코드](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 - [고급 코드 샘플 모음](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
 ## 프로젝트별 참고 사항

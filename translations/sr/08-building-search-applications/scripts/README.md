@@ -1,19 +1,19 @@
 # Припрема података за транскрипцију
 
-Скрипте за припрему података за транскрипцију преузимају транскрипте YouTube видео-снимака и припремају их за коришћење у примеру Semantic Search with OpenAI Embeddings and Functions.
+Скрипте за припрему података за транскрипцију преузимају транскрипте YouTube видео-снимака и припремају их за употребу у примеру Semantic Search with OpenAI Embeddings and Functions.
 
 Скрипте за припрему података за транскрипцију тестиране су на најновијим издањима оперативних система Windows 11, macOS Ventura и Ubuntu 22.04 (и новијим).
 
 ## Креирање потребних ресурса Azure OpenAI Service
 
 > [!IMPORTANT]
-> Предлажемо да ажурирате Azure CLI на најновију верзију како бисте обезбедили компатибилност са OpenAI-јем
+> Предлажемо да ажурирате Azure CLI на најновију верзију како бисте осигурали компатибилност са OpenAI-јем
 > Погледајте [документацију](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Креирајте групу ресурса
 
 > [!NOTE]
-> За ова упутства користимо групу ресурса под називом „semantic-video-search“ у региону East US.
+> У овим упутствима користимо групу ресурса под називом „semantic-video-search“ у региону East US.
 > Можете да промените назив групе ресурса, али ако мењате локацију ресурса, 
 > проверите [табелу доступности модела](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Преузмите крајњу тачку и кључеве за коришћење у овој апликацији
+1. Преузмите крајњу тачку и кључеве за употребу у овој апликацији
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -60,17 +60,17 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## Неопходан софтвер
+## Потребан софтвер
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) или новија верзија
+- [Python 3.12 или новији](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); за ново окружење препоручује се Python 3.14.11.
 
 ## Променљиве окружења
 
-За покретање скрипти за припрему података о транскриптима са YouTube-а потребне су следеће променљиве окружења.
+За покретање скрипти за припрему података за транскрипцију YouTube видео-снимака потребне су следеће променљиве окружења.
 
 ### У оперативном систему Windows
 
-Препоручујемо да променљиве додате у своје `user` променљиве окружења.
+Препоручујемо да додате променљиве у `user` променљиве окружења.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` за [USER] > `New`.
 
 ```text
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### У оперативним системима Linux и macOS
 
-Препоручујемо да следеће команде export додате у своју `~/.bashrc` или `~/.zshrc` датотеку.
+Препоручујемо да у датотеку `~/.bashrc` или `~/.zshrc` додате следеће команде export.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -93,9 +93,9 @@ export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
 export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Инсталирајте потребне Python библиотеке
+## Инсталирање потребних Python библиотека
 
-Скрипте за припрему података налазе се у овом репозиторијуму; не морате да клонирате засебан репозиторијум са примером. Уђите у фасциклу scripts из корена репозиторијума и креирајте виртуелно окружење.
+Скрипте за припрему података налазе се у овом спремишту; није потребно да клонирате посебно огледно спремиште. У основном директоријуму спремишта отворите фасциклу scripts и креирајте виртуелно окружење.
 
 У оперативном систему Windows:
 
@@ -115,7 +115,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Покрените скрипте за припрему података о транскриптима са YouTube-а
+## Покретање скрипти за припрему података за транскрипцију YouTube видео-снимака
 
 Покрените команду за свој оперативни систем из фасцикле `08-building-search-applications/scripts` . Скрипте позивају YouTube Data API и Azure OpenAI, што може довести до трошкова.
 
@@ -131,7 +131,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-Индекс претраге за видео-снимак од три минута уписује се у `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Индекс претраге за три минута записује се у `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

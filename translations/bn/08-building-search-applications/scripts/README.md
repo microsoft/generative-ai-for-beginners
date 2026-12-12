@@ -1,8 +1,8 @@
 # ট্রান্সক্রিপশন ডেটা প্রস্তুতি
 
-ট্রান্সক্রিপশন ডেটা প্রস্তুতির স্ক্রিপ্টগুলো YouTube ভিডিওর ট্রান্সক্রিপ্ট ডাউনলোড করে এবং OpenAI Embeddings ও Functions-সহ Semantic Search নমুনায় ব্যবহারের জন্য প্রস্তুত করে।
+ট্রান্সক্রিপশন ডেটা প্রস্তুতির স্ক্রিপ্টগুলো YouTube ভিডিওর ট্রান্সক্রিপ্ট ডাউনলোড করে এবং OpenAI Embeddings ও Functions-সহ Semantic Search নমুনায় ব্যবহারের জন্য সেগুলো প্রস্তুত করে।
 
-ট্রান্সক্রিপশন ডেটা প্রস্তুতির স্ক্রিপ্টগুলো Windows 11, macOS Ventura এবং Ubuntu 22.04-এর সর্বশেষ সংস্করণগুলোতে পরীক্ষা করা হয়েছে (এবং এর পরের সংস্করণগুলোতে).
+ট্রান্সক্রিপশন ডেটা প্রস্তুতির স্ক্রিপ্টগুলো Windows 11, macOS Ventura এবং Ubuntu 22.04-এর সর্বশেষ রিলিজে পরীক্ষা করা হয়েছে (ও পরবর্তী সংস্করণে).
 
 ## প্রয়োজনীয় Azure OpenAI Service রিসোর্স তৈরি করুন
 
@@ -15,7 +15,7 @@
 > [!NOTE]
 > এই নির্দেশনাগুলোর জন্য আমরা East US-এ "semantic-video-search" নামের রিসোর্স গ্রুপটি ব্যবহার করছি।
 > আপনি রিসোর্স গ্রুপের নাম পরিবর্তন করতে পারেন, তবে রিসোর্সগুলোর অবস্থান পরিবর্তন করলে, 
-> দেখে নিন [মডেলের উপলভ্যতার সারণি](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> দেখুন [মডেলের উপলভ্যতার সারণি](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. এই অ্যাপ্লিকেশনে ব্যবহারের জন্য এন্ডপয়েন্ট এবং কী সংগ্রহ করুন
+1. এই অ্যাপ্লিকেশনে ব্যবহারের জন্য এন্ডপয়েন্ট ও কী সংগ্রহ করুন
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. নিচের মডেলগুলো ডিপ্লয় করুন:
-   - `text-embedding-3-small` সংস্করণ `1`, যার নাম `text-embedding-3-small`
-   - `gpt-5-mini` নামক `gpt-5-mini`
+   - `text-embedding-3-small` সংস্করণ `1`নামে `text-embedding-3-small`
+   - `gpt-5-mini` নামে `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -62,15 +62,15 @@ az cognitiveservices account deployment create \
 
 ## প্রয়োজনীয় সফটওয়্যার
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) বা তার পরবর্তী সংস্করণ
+- [Python 3.12 বা তার পরবর্তী সংস্করণ](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); নতুন পরিবেশের জন্য Python 3.14.11 সুপারিশ করা হচ্ছে।
 
 ## পরিবেশ ভেরিয়েবল
 
-YouTube ট্রান্সক্রিপশন ডেটা প্রস্তুতির স্ক্রিপ্টগুলো চালাতে নিচের পরিবেশ ভেরিয়েবলগুলো প্রয়োজন।
+YouTube ট্রান্সক্রিপশন ডেটা প্রস্তুতির স্ক্রিপ্টগুলো চালানোর জন্য নিচের পরিবেশ ভেরিয়েবলগুলো প্রয়োজন।
 
 ### Windows-এ
 
-ভেরিয়েবলগুলো যোগ করার পরামর্শ দেওয়া হচ্ছে আপনার `user` পরিবেশ ভেরিয়েবলগুলোতে।
+ভেরিয়েবলগুলো যোগ করার পরামর্শ দেওয়া হচ্ছে `user` পরিবেশ ভেরিয়েবলগুলোতে।
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` এর জন্য [USER] > `New`.
 
 ```text
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### Linux ও macOS-এ
 
-নিচের export-গুলো যোগ করার পরামর্শ দেওয়া হচ্ছে আপনার `~/.bashrc` অথবা `~/.zshrc` ফাইলে।
+নিচের export-গুলো যোগ করার পরামর্শ দেওয়া হচ্ছে `~/.bashrc` অথবা `~/.zshrc` ফাইলে।
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## প্রয়োজনীয় Python লাইব্রেরিগুলো ইনস্টল করুন
 
-ডেটা প্রস্তুতির স্ক্রিপ্টগুলো এই রিপোজিটরিতে অন্তর্ভুক্ত রয়েছে; আলাদা কোনো নমুনা রিপোজিটরি ক্লোন করার দরকার নেই। রিপোজিটরির মূল ডিরেক্টরি থেকে scripts ফোল্ডারে যান এবং একটি ভার্চুয়াল এনভায়রনমেন্ট তৈরি করুন।
+ডেটা প্রস্তুতির স্ক্রিপ্টগুলো এই রিপোজিটরিতে অন্তর্ভুক্ত রয়েছে; আলাদা কোনো নমুনা রিপোজিটরি ক্লোন করার প্রয়োজন নেই। রিপোজিটরির মূল ফোল্ডার থেকে scripts ফোল্ডারে যান এবং একটি ভার্চুয়াল এনভায়রনমেন্ট তৈরি করুন।
 
 Windows-এ:
 
@@ -117,7 +117,7 @@ python -m pip install -r requirements.txt
 
 ## YouTube ট্রান্সক্রিপশন ডেটা প্রস্তুতির স্ক্রিপ্টগুলো চালান
 
-আপনার অপারেটিং সিস্টেমের জন্য প্রযোজ্য কমান্ডটি চালান `08-building-search-applications/scripts` ফোল্ডার থেকে। স্ক্রিপ্টগুলো YouTube Data API এবং Azure OpenAI ব্যবহার করে, যার জন্য চার্জ প্রযোজ্য হতে পারে।
+আপনার অপারেটিং সিস্টেমের জন্য কমান্ডটি চালান `08-building-search-applications/scripts` ফোল্ডার থেকে। স্ক্রিপ্টগুলো YouTube Data API এবং Azure OpenAI ব্যবহার করে, যার জন্য খরচ হতে পারে।
 
 ### Windows-এ
 
@@ -131,7 +131,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-তিন মিনিটের সার্চ ইনডেক্সটি এখানে লেখা হয় `transcripts_the_ai_show/output/embedding_index_3m.json`.
+তিন মিনিটের সার্চ ইনডেক্সটি লেখা হয় `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

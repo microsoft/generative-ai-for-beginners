@@ -7,28 +7,28 @@ Os scripts de preparação dos dados de transcrição foram testados nas versõe
 ## Criar os recursos necessários do Azure OpenAI Service
 
 > [!IMPORTANT]
-> Sugerimos que atualize o Azure CLI para a versão mais recente, para garantir a compatibilidade com o OpenAI
-> Consulte a [documentação](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Sugerimos que atualize o Azure CLI para a versão mais recente para garantir a compatibilidade com o OpenAI
+> Consulte [Documentação](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Criar um grupo de recursos
 
 > [!NOTE]
-> Nestas instruções, estamos a utilizar o grupo de recursos com o nome "semantic-video-search", na região East US.
-> Pode alterar o nome do grupo de recursos, mas, ao alterar a localização dos recursos, 
-> verifique a [tabela de disponibilidade dos modelos](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> Para estas instruções, estamos a utilizar o grupo de recursos com o nome "semantic-video-search" na região Leste dos EUA.
+> Pode alterar o nome do grupo de recursos, mas, se alterar a localização dos recursos, 
+> consulte a [tabela de disponibilidade dos modelos](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Criar um recurso do Azure OpenAI Service.
+1. Crie um recurso do Azure OpenAI Service.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Obter o ponto de ligação e as chaves para utilizar nesta aplicação
+1. Obtenha o ponto final e as chaves para utilizar nesta aplicação
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -37,9 +37,9 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. Implementar os seguintes modelos:
-   - `text-embedding-3-small` versão `1`com o nome `text-embedding-3-small`
-   - `gpt-5-mini` com o nome `gpt-5-mini`
+1. Implemente os seguintes modelos:
+   - `text-embedding-3-small` versão `1`, denominado `text-embedding-3-small`
+   - `gpt-5-mini` denominado `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -62,7 +62,7 @@ az cognitiveservices account deployment create \
 
 ## Software necessário
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ou superior
+- [Python 3.12 ou posterior](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); recomenda-se Python 3.14.11 para um novo ambiente.
 
 ## Variáveis de ambiente
 
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Instalar as bibliotecas Python necessárias
 
-Os scripts de preparação de dados estão incluídos neste repositório; não precisa de clonar um repositório de exemplo separado. A partir da raiz do repositório, aceda à pasta scripts e crie um ambiente virtual.
+Os scripts de preparação dos dados estão incluídos neste repositório; não precisa de clonar um repositório de exemplo separado. A partir da raiz do repositório, aceda à pasta scripts e crie um ambiente virtual.
 
 No Windows:
 
@@ -117,7 +117,7 @@ python -m pip install -r requirements.txt
 
 ## Executar os scripts de preparação dos dados de transcrição do YouTube
 
-Execute o comando correspondente ao seu sistema operativo a partir da pasta `08-building-search-applications/scripts` . Os scripts chamam a API YouTube Data e o Azure OpenAI, o que poderá implicar custos.
+Execute o comando correspondente ao seu sistema operativo a partir da `08-building-search-applications/scripts` pasta. Os scripts chamam a YouTube Data API e o Azure OpenAI, o que pode implicar custos.
 
 ### No Windows
 
@@ -131,7 +131,7 @@ Execute o comando correspondente ao seu sistema operativo a partir da pasta `08-
 ./prepare_transcripts_ai_show.sh
 ```
 
-O índice de pesquisa de três minutos é gravado em `transcripts_the_ai_show/output/embedding_index_3m.json`.
+O índice de pesquisa de três minutos é escrito em `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

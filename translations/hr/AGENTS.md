@@ -2,25 +2,25 @@
 
 ## Pregled projekta
 
-Ovaj repozitorij sadrži sveobuhvatan kurikulum od 21 lekcije o osnovama generativne umjetne inteligencije i razvoju aplikacija. Tečaj je namijenjen početnicima i obuhvaća sve od osnovnih pojmova do izrade aplikacija spremnih za produkciju.
+Ovo spremište sadrži sveobuhvatan kurikulum od 21 lekcije koji podučava temelje generativne umjetne inteligencije i razvoj aplikacija. Tečaj je osmišljen za početnike i obuhvaća sve, od osnovnih koncepata do izrade aplikacija spremnih za produkciju.
 
 **Ključne tehnologije:**
-- Python 3.9+ s bibliotekama: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript s Node.js-om i bibliotekama: `openai` (Azure OpenAI i Microsoft Foundry Models, oba putem `/openai/v1/` krajnje točke)
-- Beta SDK `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) ukinut je 26. kolovoza 2026.; nemojte ga upotrebljavati – umjesto toga upotrijebite `openai` SDK s krajnjom točkom `/openai/v1/` servisa Foundry
+- Python 3.12+ (preporučuje se Python 3.14.11) s bibliotekama: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript s Node.jsom i bibliotekama: `openai` (Azure OpenAI i Microsoft Foundry Models, oba putem `/openai/v1/` krajnje točke)
+- Beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK ukinut je 2026-08-26; nemojte ga upotrebljavati – umjesto toga upotrijebite `openai` SDK s krajnjom točkom Foundryja `/openai/v1/` umjesto toga
 - Azure OpenAI Service, OpenAI API i Microsoft Foundry Models (GitHub Models ukinut je krajem srpnja 2026.)
 - Jupyter Notebooks za interaktivno učenje
 - Dev Containers za dosljedno razvojno okruženje
 
-**Struktura repozitorija:**
-- 21 numerirani direktorij lekcija (00-21) koji sadrže README datoteke, primjere koda i zadatke
-- Više implementacija: primjeri u Pythonu, TypeScriptu i katkad .NET-u
-- Direktorij s prijevodima na više od 40 jezika
-- Centralizirana konfiguracija putem `.env` datoteke (upotrijebite `.env.copy` kao predložak)
+**Struktura spremišta:**
+- 21 numerirani direktorij lekcija (00-21) koji sadrže datoteke README, primjere koda i zadatke
+- Više implementacija: primjeri za Python, TypeScript i ponekad .NET
+- Direktorij prijevoda s više od 40 jezičnih inačica
+- Centralizirana konfiguracija putem datoteke `.env` datoteke (upotrijebite `.env.copy` kao predložak)
 
 ## Naredbe za postavljanje
 
-### Početno postavljanje repozitorija
+### Početno postavljanje spremišta
 
 ```bash
 # Clone the repository
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Postavljanje Python okruženja
+
+Za nova okruženja upotrijebite Python 3.14.11. Minimalna podržana verzija je Python 3.12.
+Za lekcije s vlastitom datotekom zahtjeva izradite zasebno okruženje.
 
 ```bash
 # Create virtual environment
@@ -61,40 +64,40 @@ npm install
 
 ### Postavljanje Dev Containera (Preporučeno)
 
-Repozitorij sadrži `.devcontainer` konfiguraciju za GitHub Codespaces ili VS Code Dev Containers:
+Spremište sadrži `.devcontainer` konfiguraciju za GitHub Codespaces ili VS Code Dev Containers:
 
-1. Otvorite repozitorij u GitHub Codespacesu ili VS Codeu s proširenjem Dev Containers
+1. Otvorite spremište u GitHub Codespacesu ili VS Codeu s proširenjem Dev Containers
 2. Dev Container automatski će:
-   - Instalirati Python ovisnosti iz `requirements.txt`
+   - Instalirati ovisnosti za Python iz `requirements.txt`
    - Pokrenuti skriptu nakon stvaranja (`.devcontainer/post-create.sh`)
-   - Postaviti Jupyter jezgru
+   - Postaviti Jupyter kernel
 
-## Razvojni tijek rada
+## Tijek rada razvoja
 
 ### Varijable okruženja
 
-Sve lekcije koje zahtijevaju pristup API-ju upotrebljavaju varijable okruženja definirane u `.env`:
+Sve lekcije kojima je potreban pristup API-ju upotrebljavaju varijable okruženja definirane u `.env`:
 
 - `OPENAI_API_KEY` - Za OpenAI API
 - `AZURE_OPENAI_API_KEY` - Za Azure OpenAI u Microsoft Foundryju (Azure OpenAI Service sada je dio Microsoft Foundryja: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - URL krajnje točke za Azure OpenAI (krajnja točka resursa Foundry)
-- `AZURE_OPENAI_DEPLOYMENT` - Naziv implementacije modela za dovršavanje razgovora (zadana vrijednost tečaja: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Naziv implementacije modela za vektorske prikaze (zadana vrijednost tečaja: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - Verzija API-ja (zadana vrijednost: `2024-10-21`)
+- `AZURE_OPENAI_ENDPOINT` - URL krajnje točke Azure OpenAI (Krajnja točka resursa Foundryja)
+- `AZURE_OPENAI_DEPLOYMENT` - Naziv implementacije modela za dovršavanje čavrljanja (zadana vrijednost tečaja: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Naziv implementacije modela za ugradnje (zadana vrijednost tečaja: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - Verzija API-ja (zadano: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Za modele Hugging Face
-- `AZURE_INFERENCE_ENDPOINT` - Osnovni URL resursa Microsoft Foundry (npr. `https://<resource-name>.services.ai.azure.com`, bez sufiksa `/models` na kraju) za katalog modela više pružatelja usluga; primjeri dodaju `/openai/v1/` i upotrebljavaju `openai` SDK
+- `AZURE_INFERENCE_ENDPOINT` - Osnovni URL resursa Microsoft Foundry (npr. `https://<resource-name>.services.ai.azure.com`, bez `/models` sufiksa) za katalog modela s više pružatelja; primjeri dodaju `/openai/v1/` i upotrebljavaju `openai` SDK
 - `AZURE_INFERENCE_CREDENTIAL` - API ključ za Microsoft Foundry Models (zamjenjuje ukinuti `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - Model bez zaključivanja (npr. `Llama-3.3-70B-Instruct`) koji upotrebljavaju primjeri `temperature` jer modeli sa zaključivanjem ne podržavaju kontrole uzorkovanja
+- `AZURE_INFERENCE_CHAT_MODEL` - Model bez zaključivanja (npr. `Llama-3.3-70B-Instruct`) koji upotrebljavaju primjeri `temperature` jer modeli za zaključivanje ne podržavaju kontrole uzorkovanja
 
-### Konvencije za modele (važno)
+### Pravila za modele (važno)
 
-- **Zadani model za razgovor je `gpt-5-mini`** - aktualan, još uvijek podržan model **sa zaključivanjem** . Od 2026. stariji modeli "mini" koji podržavaju temperaturu (`gpt-4o-mini`, `gpt-4.1-mini`) postupno se *ukidaju*, pa se kurikulum standardizira na obitelj GPT-5.
-- **Modeli sa zaključivanjem odbijaju `temperature` i `top_p`**, te upotrebljavaju `max_output_tokens` (Responses API) / `max_completion_tokens` (dovršavanje razgovora) umjesto `max_tokens`. **Nemojte** dodavati `temperature`/`top_p`/`max_tokens` u primjere koji pozivaju `gpt-5-mini`.
-- **Za demonstraciju `temperature`**, primjeri upotrebljavaju **Llama** model (`Llama-3.3-70B-Instruct`) putem krajnje točke za Microsoft Foundry Models (`AZURE_INFERENCE_CHAT_MODEL`). Modelima sa zaključivanjem upravljajte oblikovanjem upita i kontrolama zaključivanja umjesto postavkama uzorkovanja.
-- **Dodatno prilagođavanje (lekcija 18)** zadržava `gpt-4.1-mini`: GPT-5 podržava samo dodatno prilagođavanje potkrepljivanjem (RFT), a ne nadzirano dodatno prilagođavanje (SFT) koje je tamo prikazano.
-- Lekcije 20 (Mistral) i 21 (Meta) zadržavaju `temperature`/`max_tokens` jer su namijenjene modelima Mistral/Llama, koji ih podržavaju.
+- **Zadani model za čavrljanje je `gpt-5-mini`** - aktualni, neukinut **model za zaključivanje** model. Od 2026. stariji modeli „mini” koji podržavaju temperaturu (`gpt-4o-mini`, `gpt-4.1-mini`) se *ukidaju*, stoga se u kurikulumu kao standard upotrebljava obitelj GPT-5.
+- **Modeli za zaključivanje odbacuju `temperature` i `top_p`**, te upotrebljavaju `max_output_tokens` (Responses API) / `max_completion_tokens` (chat completions) umjesto `max_tokens`. Nemojte **dodavati** parametar `temperature`/`top_p`/`max_tokens` u primjere koji pozivaju `gpt-5-mini`.
+- **Za prikaz `temperature`**, primjeri upotrebljavaju model **Llama** putem krajnje točke Microsoft Foundry Models (`Llama-3.3-70B-Instruct`) . Upravljajte modelima za zaključivanje prompt engineeringom i kontrolama zaključivanja umjesto postavkama uzorkovanja. (`AZURE_INFERENCE_CHAT_MODEL`)Fino podešavanje
+- **lekcija 18 (zadržava)** : GPT-5 podržava samo fino podešavanje uz potkrepljivanje `gpt-4.1-mini`RFT (, a ne nadzirano fino podešavanje)SFT (koje je ondje prikazano.) Lekcije 20
+- Mistral (i 21) Meta (zadržavaju) jer su namijenjene modelima Mistral `temperature`/`max_tokens` i/Llama, koji ih podržavaju.
 
-### Pokretanje Python primjera
+### Pokretanje primjera za Python
 
 ```bash
 # Navigate to lesson directory
@@ -104,7 +107,7 @@ cd 06-text-generation-apps/python
 python aoai-app.py
 ```
 
-### Pokretanje TypeScript primjera
+### Pokretanje primjera za TypeScript
 
 ```bash
 # Navigate to TypeScript app directory
@@ -117,7 +120,7 @@ npm run build
 npm start
 ```
 
-### Pokretanje Jupyter bilježnica
+### Pokretanje Jupyter Notebooks bilježnica
 
 ```bash
 # Start Jupyter in the repository root
@@ -128,59 +131,60 @@ jupyter notebook
 
 ### Rad s različitim vrstama lekcija
 
-- **"Lekcije „Učenje”**: Usredotočene su na dokumentaciju README.md i koncepte
-- **"Lekcije „Izrada”**: Sadrže funkcionalne primjere koda u Pythonu i TypeScriptu
-- Svaka lekcija ima README.md s teorijom, objašnjenjima koda i poveznicama na videosadržaj
+- **"Naučite” lekcije**: Usredotočite se na dokumentaciju README.md i koncepte
+- **"Izradite” lekcije**: Uključite funkcionalne primjere koda za Python i TypeScript
+- Svaka lekcija sadrži datoteku README.md s teorijom, objašnjenjem koda i poveznicama na videozapise
 
 ## Smjernice za stil koda
 
 ### Python
 
 - Upotrijebite `python-dotenv` za upravljanje varijablama okruženja
-- Uvezite `openai` biblioteku za rad s API-jem
-- Upotrijebite `pylint` za analizu koda (neki primjeri uključuju `# pylint: disable=all` radi jednostavnosti)
-- Slijedite konvencije imenovanja PEP 8
-- Pohranite API vjerodajnice u `.env` datoteku, nikada u kod
+- Uvezite `openai` biblioteku za interakciju s API-jem
+- Upotrijebite `pylint` za lintanje (neki primjeri uključuju `# pylint: disable=all` radi jednostavnosti)
+- Slijedite pravila imenovanja iz PEP-a 8
+- Pohranite vjerodajnice API-ja u datoteku `.env` , nikad u kod
 
 ### TypeScript
 
 - Upotrijebite `dotenv` paket za varijable okruženja
-- TypeScript konfiguracija nalazi se u `tsconfig.json` za svaku aplikaciju
-- Upotrijebite `openai` paket i za Azure OpenAI i za Microsoft Foundry Models (usmjerite klijent na `/openai/v1/` krajnju točku). Pozovite `client.responses.create` za OpenAI modele kao što je `gpt-5-mini`; upotrijebite `client.chat.completions.create` za modele koji nisu OpenAI-jevi (npr. Llama, Mistral) i za demonstracije `temperature` modela
-- Upotrijebite `nodemon` za razvoj s automatskim ponovnim učitavanjem
+- Konfiguracija TypeScripta u `tsconfig.json` za svaku aplikaciju
+- Upotrijebite paket `openai` za Azure OpenAI i Microsoft Foundry Models (usmjerite klijent na krajnju točku `/openai/v1/` endpoint). Pozovite `client.responses.create` za modele OpenAI, kao što je `gpt-5-mini`; upotrijebite `client.chat.completions.create` za modele koji nisu OpenAIjevi (npr. Llama, Mistral) i za `temperature` demonstracije
+- Upotrijebite `nodemon` za razvoj uz automatsko ponovno učitavanje
 - Izgradite prije pokretanja: `npm run build` zatim `npm start`
 
-### Opće konvencije
+### Opća pravila
 
-- Primjeri koda trebaju biti jednostavni i edukativni
+- Neka primjeri koda budu jednostavni i poučni
 - Uključite komentare koji objašnjavaju ključne koncepte
-- Kod svake lekcije treba biti samostalan i izvršiv
-- Dosljedno imenujte: prefiks `aoai-` za Azure OpenAI, `oai-` za OpenAI API, `githubmodels-` za Microsoft Foundry Models (zadržan je stari prefiks iz razdoblja GitHub Modelsa)
+- Kod svake lekcije treba biti samostalan i pokretati se
+- Upotrebljavajte dosljedne nazive: `aoai-` prefiks za Azure OpenAI, `oai-` za OpenAI API, `githubmodels-` za Microsoft Foundry Models (naslijeđeni prefiks zadržan iz razdoblja GitHub Modelsa)
 
 ## Smjernice za dokumentaciju
 
-### Markdown stil
+### Stil Markdowna
 
-- Svi URL-ovi moraju biti zapisani u `[text](../../url)` formatu bez dodatnih razmaka
+- Upotrebljavajte opisne Markdown poveznice, s tekstom poveznice u uglatim zagradama, a URL-om u zagradama
 - Relativne poveznice moraju počinjati s `./` ili `../`
-- Sve poveznice na Microsoftove domene moraju sadržavati ID za praćenje: `?WT.mc_id=academic-105485-koreyst`
-- U URL-ovima ne smije biti regionalnih oznaka specifičnih za državu (izbjegavajte `/en-us/`)
-- Slike se pohranjuju u `./images` mapu s opisnim nazivima
-- U nazivima datoteka upotrebljavajte engleske znakove, brojeve i crtice
+- Sve poveznice na Microsoftove domene moraju sadržavati ID praćenja: `?WT.mc_id=academic-105485-koreyst`
+- Poveznice na generirani direktorij `translations/` ne trebaju ID-jeve praćenja; ciljane datoteke ipak moraju postojati
+- U URL-ovima nemojte upotrebljavati lokalizacije za pojedine države (izbjegavajte `/en-us/`)
+- Slike pohranite u mapu `./images` s opisnim nazivima
+- U nazivima datoteka upotrebljavajte engleska slova, brojke i crtice
 
 ### Podrška za prijevode
 
-- Repozitorij podržava više od 40 jezika putem automatiziranih GitHub Actions tijekova rada
-- Prijevodi se pohranjuju u `translations/` direktorij
+- Spremište podržava više od 40 jezika putem automatiziranih GitHub Actions tijekova rada
+- Prijevodi su pohranjeni u direktoriju `translations/` direktorij
 - Nemojte slati djelomične prijevode
-- Strojni prijevodi nisu prihvaćeni
-- Prevedene slike pohranjuju se u `translated_images/` direktorij
+- Strojni prijevodi nisu prihvatljivi
+- Prevedene slike pohranjene su u direktoriju `translated_images/` direktorij
 
 ## Testiranje i provjera
 
 ### Provjere prije slanja
 
-Ovaj repozitorij upotrebljava GitHub Actions za provjeru. Prije slanja PR-ova:
+Ovo spremište upotrebljava GitHub Actions za provjeru valjanosti. Prije slanja PR-ova:
 
 1. **Provjerite Markdown poveznice**:
    ```bash
@@ -193,133 +197,140 @@ Ovaj repozitorij upotrebljava GitHub Actions za provjeru. Prije slanja PR-ova:
    ```
 
 2. **Ručno testiranje**:
-   - Testirajte Python primjere: aktivirajte venv i pokrenite skripte
-   - Testirajte TypeScript primjere: `npm install`, `npm run build`, `npm start`
+   - Testirajte primjere za Python: aktivirajte venv i pokrenite skripte
+   - Testirajte primjere za TypeScript: `npm install`, `npm run build`, `npm start`
    - Provjerite jesu li varijable okruženja ispravno konfigurirane
    - Provjerite rade li API ključevi s primjerima koda
 
 3. **Primjeri koda**:
-   - Provjerite izvodi li se sav kod bez pogrešaka
-   - Prema potrebi testirajte i s Azure OpenAI-jem i s OpenAI API-jem
-   - Provjerite rade li primjeri s Microsoft Foundry Models ondje gdje je to podržano
+   - Provjerite pokreće li se sav kod bez pogrešaka
+   - Kad je primjenjivo, testirajte i s Azure OpenAI i s OpenAI API-jem
+   - Provjerite rade li primjeri s Microsoft Foundry Models ako su podržani
 
-### Nema automatiziranih testova
+### Automatizirani testovi
 
-Ovo je edukativni repozitorij usredotočen na vodiče i primjere. Nema jediničnih ni integracijskih testova za pokretanje. Provjera se prvenstveno sastoji od:
-- Ručnog testiranja primjera koda
-- GitHub Actions provjere Markdowna
-- Pregleda edukativnog sadržaja u zajednici
+Pokrenite testove zajedničkih pomoćnih alata i regresijske provjere znanstvenih primjera iz korijena spremišta:
 
-## Smjernice za zahtjeve za spajanje
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+Znanstvene provjere pokreću kod bilježnica sa stvarnim numeričkim bibliotekama i sintetičkim
+odgovorima pružatelja. Ne provjeravaju dostupnost modela uživo, vjerodajnice ni
+ponašanje usluge. Provjere pružatelja uživo držite odvojenima i nikad nemojte pohraniti njihove tajne.
+
+## Smjernice za zahtjeve za povlačenje
 
 ### Prije slanja
 
-1. Prema potrebi testirajte izmjene koda i u Pythonu i u TypeScriptu
-2. Pokrenite provjeru Markdowna (automatski se pokreće pri slanju PR-a)
-3. Provjerite jesu li ID-ovi za praćenje prisutni u svim Microsoftovim URL-ovima
+1. Kad je primjenjivo, testirajte promjene koda i u Pythonu i u TypeScriptu
+2. Pokrenite provjeru valjanosti Markdowna (pokreće se automatski pri otvaranju PR-a)
+3. Provjerite jesu li ID-jevi praćenja prisutni u svim Microsoftovim URL-ovima
 4. Provjerite jesu li relativne poveznice valjane
-5. Provjerite jesu li reference na slike ispravne
+5. Provjerite jesu li slike ispravno navedene
 
 ### Format naslova PR-a
 
-- Upotrijebite opisne naslove: `[Lesson 06] Fix Python example typo` ili `Update README for lesson 08`
-- Prema potrebi navedite brojeve prijavljenih problema: `Fixes #123`
+- Upotrebljavajte opisne naslove: `[Lesson 06] Fix Python example typo` ili `Update README for lesson 08`
+- Kad je primjenjivo, navedite brojeve povezanih problema: `Fixes #123`
 
 ### Opis PR-a
 
 - Objasnite što je promijenjeno i zašto
-- Povežite povezane prijavljene probleme
-- Za izmjene koda navedite koji su primjeri testirani
-- Za PR-ove s prijevodima uključite sve datoteke potrebne za potpun prijevod
+- Dodajte poveznice na povezane probleme
+- Za promjene koda navedite koji su primjeri testirani
+- Za PR-ove s prijevodima uključite sve datoteke potrebne za cjelovit prijevod
 
-### Zahtjevi za doprinos
+### Preduvjeti za doprinos
 
 - Potpišite Microsoft CLA (automatski pri prvom PR-u)
-- Prije izmjena izradite vlastitu kopiju repozitorija na svojem računu
-- Jedan PR po logičkoj promjeni (nemojte kombinirati nepovezane ispravke)
-- Kad god je moguće, neka PR-ovi budu usredotočeni i mali
+- Prije izmjena izradite račvanje spremišta na svojem računu
+- Jedan PR po logičkoj promjeni (nemojte spajati nepovezane popravke)
+- Kad god je moguće, neka PR-ovi budu usmjereni na određenu temu i malog opsega
 
 ## Uobičajeni tijekovi rada
 
 ### Dodavanje novog primjera koda
 
-1. Idite u direktorij odgovarajuće lekcije
-2. Izradite primjer u `python/` ili `typescript/` poddirektoriju
-3. Slijedite konvenciju imenovanja: `{provider}-{example-name}.{py|ts|js}`
-4. Testirajte sa stvarnim API vjerodajnicama
-5. Dokumentirajte sve nove varijable okruženja u README datoteci lekcije
+1. Otvorite odgovarajući direktorij lekcije
+2. Izradite primjer u poddirektoriju `python/` ili `typescript/` poddirektorij
+3. Slijedite pravila imenovanja: `{provider}-{example-name}.{py|ts|js}`
+4. Testirajte s valjanim API vjerodajnicama
+5. Dokumentirajte sve nove varijable okruženja u datoteci README lekcije
 
 ### Ažuriranje dokumentacije
 
 1. Uredite README.md u direktoriju lekcije
-2. Slijedite Markdown smjernice (ID-ovi za praćenje, relativne poveznice)
-3. Ažuriranje prijevoda obavlja GitHub Actions (nemojte ih ručno uređivati)
+2. Slijedite smjernice za Markdown (ID-jevi praćenja, relativne poveznice)
+3. Ažuriranje prijevoda obrađuje GitHub Actions (nemojte ih uređivati ručno)
 4. Provjerite jesu li sve poveznice valjane
 
-### Rad s Dev Containerima
+### Rad s Dev Containers
 
-1. Repozitorij sadrži `.devcontainer/devcontainer.json`
-2. Skripta nakon stvaranja automatski instalira Python ovisnosti
+1. Spremište uključuje `.devcontainer/devcontainer.json`
+2. Skripta nakon stvaranja automatski instalira ovisnosti za Python
 3. Proširenja za Python i Jupyter unaprijed su konfigurirana
-4. Okruženje se temelji na `mcr.microsoft.com/devcontainers/universal:2.11.2`
+4. Okruženje se temelji na `mcr.microsoft.com/devcontainers/universal:2.13`, a značajka Python odabrala je Python 3.14.11
 
-## Uvođenje i objavljivanje
+## Implementacija i objavljivanje
 
-Ovo je repozitorij za učenje – nema procesa uvođenja. Kurikulumu se pristupa putem:
+Ovo je obrazovno spremište – ne postoji postupak implementacije. Kurikulum se upotrebljava putem:
 
-1. **GitHub repozitorija**: Izravan pristup kodu i dokumentaciji
-2. **GitHub Codespacesa**: Trenutačno dostupno razvojno okruženje s unaprijed određenim postavkama
-3. **Microsoft Learna**: Sadržaj se može objaviti na službenoj platformi za učenje
-4. **docsifyja**: Stranica dokumentacije izrađena iz Markdowna (pogledajte `docsifytopdf.js` i `package.json`)
+1. **GitHub spremište**: Izravan pristup kodu i dokumentaciji
+2. **GitHub Codespaces**: Trenutačno razvojno okruženje s unaprijed konfiguriranim postavkama
+3. **Microsoft Learn**: Sadržaj se može objaviti na službenoj platformi za učenje
+4. **docsify**: Stranica dokumentacije izrađena iz Markdowna (pogledajte `docsifytopdf.js` i `package.json`)
 
-### Izgradnja stranice dokumentacije
+### Izrada stranice dokumentacije
 
 ```bash
 # Generate PDF from documentation (if needed)
 npm run convert
 ```
 
-## Rješavanje problema
+## Otklanjanje poteškoća
 
 ### Uobičajeni problemi
 
 **Pogreške pri uvozu u Pythonu**:
 - Provjerite je li virtualno okruženje aktivirano
 - Pokrenite `pip install -r requirements.txt`
-- Provjerite je li verzija Pythona 3.9 ili novija
+- Provjerite je li verzija Pythona 3.12 ili novija (preporučuje se 3.14.11)
 
 **Pogreške pri izgradnji TypeScripta**:
-- Pokrenite `npm install` u direktoriju određene aplikacije
-- Provjerite je li verzija Node.js-a kompatibilna
+- Pokrenite `npm install` u određenom direktoriju aplikacije
+- Provjerite je li verzija Node.js kompatibilna
 - Očistite `node_modules` i po potrebi ponovno instalirajte
 
-**Pogreške pri autentifikaciji API-ja**:
-- Provjerite postoji li `.env` datoteka i sadrži li ispravne vrijednosti
+**Pogreške pri provjeri autentičnosti API-ja**:
+- Provjerite postoji li datoteka `.env` i sadrži li ispravne vrijednosti
 - Provjerite jesu li API ključevi valjani i nisu li istekli
 - Provjerite jesu li URL-ovi krajnjih točaka ispravni za vašu regiju
 
-**Nedostajuće varijable okruženja**:
+**Nedostaju varijable okruženja**:
 - Kopirajte `.env.copy` u `.env`
-- Unesite sve potrebne vrijednosti za lekciju na kojoj radite
-- Ponovno pokrenite aplikaciju nakon ažuriranja `.env`
+- Ispunite sve obavezne vrijednosti za lekciju na kojoj radite
+- Nakon ažuriranja ponovno pokrenite aplikaciju `.env`
 
 ## Dodatni resursi
 
 - [Vodič za postavljanje tečaja](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Smjernice za doprinos](./CONTRIBUTING.md)
-- [Kodeks ponašanja](./CODE_OF_CONDUCT.md)
-- [Sigurnosna politika](./SECURITY.md)
+- [Smjernice za doprinošenje](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Kodeks ponašanja](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Sigurnosna pravila](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 - [Zbirka naprednih primjera koda](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
 ## Napomene specifične za projekt
 
-- Ovo je **edukativni repozitorij** usredotočen na učenje, a ne na produkcijski kod
-- Primjeri su namjerno jednostavni i usredotočeni na poučavanje koncepata
-- Kvaliteta koda uravnotežena je s jasnoćom za potrebe učenja
-- Svaka je lekcija samostalna i može se dovršiti neovisno o ostalima
-- Repozitorij podržava više pružatelja API-ja: Azure OpenAI, OpenAI, Microsoft Foundry Models i izvanmrežne pružatelje kao što su Foundry Local i Ollama
-- Sadržaj je višejezičan, s automatiziranim tijekovima rada za prevođenje
+- Ovo je **obrazovno spremište** usmjereno na učenje, a ne na produkcijski kod
+- Primjeri su namjerno jednostavni i usmjereni na poučavanje koncepata
+- Kvaliteta koda uravnotežena je s jasnoćom u obrazovne svrhe
+- Svaka je lekcija samostalna i može se dovršiti neovisno
+- Spremište podržava više pružatelja API-ja: Azure OpenAI, OpenAI, Microsoft Foundry Models te izvanmrežne pružatelje kao što su Foundry Local i Ollama
+- Sadržaj je višejezičan uz automatizirane tijekove rada za prevođenje
 - Aktivna zajednica na Discordu za pitanja i podršku
 
 ---

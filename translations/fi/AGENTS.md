@@ -5,12 +5,12 @@
 Tämä arkisto sisältää kattavan 21 oppitunnin opetussuunnitelman, joka opettaa generatiivisen tekoälyn perusteet ja sovelluskehityksen. Kurssi on suunniteltu aloittelijoille ja kattaa kaiken peruskäsitteistä tuotantovalmiiden sovellusten rakentamiseen.
 
 **Keskeiset teknologiat:**
-- Python 3.9+ ja kirjastot: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript ja Node.js sekä kirjastot: `openai` (Azure OpenAI ja Microsoft Foundry Models, molemmat `/openai/v1/`-päätepisteen kautta)
-- Beeta-`azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) -SDK poistettiin käytöstä 2026-08-26; älä käytä sitä – käytä sen sijaan `openai`-SDK:ta Foundry-`/openai/v1/`-päätepisteen kanssa
+- Python 3.12+ (suosituksena Python 3.14.11) kirjastoilla: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript Node.js:n ja kirjastojen kanssa: `openai` (molemmat `/openai/v1/` päätepisteen kautta)
+- Beta- `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK poistettiin käytöstä 26.8.2026; älä käytä sitä – käytä `openai` SDK:ta Foundryn `/openai/v1/` päätepistettä sen sijaan
 - Azure OpenAI Service, OpenAI API ja Microsoft Foundry Models (GitHub Models poistettiin käytöstä heinäkuun 2026 lopussa)
-- Jupyter-muistikirjat vuorovaikutteiseen oppimiseen
-- Dev Containers yhtenäistä kehitysympäristöä varten
+- Jupyter Notebooks vuorovaikutteiseen oppimiseen
+- Dev Containers yhdenmukaisen kehitysympäristön luomiseen
 
 **Arkiston rakenne:**
 - 21 numeroitua oppituntihakemistoa (00-21), jotka sisältävät README:t, koodiesimerkit ja tehtävät
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Python-ympäristön asennus
+
+Käytä uusissa ympäristöissä Python 3.14.11 -versiota. Python 3.12 on tuettu vähimmäisversio.
+Luo oppitunneille erillinen ympäristö, jolla on oma requirements-tiedosto.
 
 ```bash
 # Luo virtuaaliympäristö
@@ -75,16 +78,16 @@ Arkisto sisältää `.devcontainer`-konfiguraation GitHub Codespacesille tai VS 
 
 Kaikki oppitunnit, jotka tarvitsevat API-käyttöoikeuden, käyttävät `.env`-tiedostossa määriteltyjä ympäristömuuttujia:
 
-- `OPENAI_API_KEY` - OpenAI API:lle
-- `AZURE_OPENAI_API_KEY` - Azure OpenAI:lle Microsoft Foundryssa (Azure OpenAI Service on nyt osa Microsoft Foundrya: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI -päätepisteen URL-osoite (Foundry-resurssin päätepiste)
+- `OPENAI_API_KEY` - OpenAI API:a varten
+- `AZURE_OPENAI_API_KEY` - Azure OpenAIta Microsoft Foundryssa varten (Azure OpenAI Service kuuluu nyt Microsoft Foundryyn: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI -päätepisteen URL (Foundry-resurssin päätepiste)
 - `AZURE_OPENAI_DEPLOYMENT` - Chat completion -mallin käyttöönoton nimi (kurssin oletusarvo: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Upotusten mallin käyttöönoton nimi (kurssin oletusarvo: `text-embedding-3-small`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Embeddings-mallin käyttöönoton nimi (kurssin oletusarvo: `text-embedding-3-small`)
 - `AZURE_OPENAI_API_VERSION` - API-versio (oletusarvo: `2024-10-21`)
-- `HUGGING_FACE_API_KEY` - Hugging Face -malleille
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry -resurssin perus-URL-osoite (esim. `https://<resource-name>.services.ai.azure.com`, ilman `/models`-päätettä) usean palveluntarjoajan malliluetteloa varten; esimerkeissä lisätään `/openai/v1/` ja käytetään `openai`-SDK:ta
+- `HUGGING_FACE_API_KEY` - Hugging Face -malleja varten
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry -resurssin perus-URL (esim. `https://<resource-name>.services.ai.azure.com`, ei `/models` päätettä) monipalveluntarjoajaisen malliluettelon tapauksessa; esimerkeissä lisätään `/openai/v1/` ja käytetään `openai` SDK:ta
 - `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API -avain (korvaa käytöstä poistetun `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - Malli, joka ei käytä päättelyä (esim. `Llama-3.3-70B-Instruct`) ja jota käytetään `temperature`-esimerkeissä, sillä päättelymallit eivät tue otantaohjaimia
+- `AZURE_INFERENCE_CHAT_MODEL` - Ei-päättelymalli (esim. `Llama-3.3-70B-Instruct`) jota käyttävät `temperature` esimerkit, sillä päättelymallit eivät tue näytteenoton säätimiä
 
 ### Mallikäytännöt (tärkeää)
 
@@ -144,11 +147,11 @@ jupyter notebook
 
 ### TypeScript
 
-- Käytä `dotenv`-pakettia ympäristömuuttujille
-- TypeScript-määritys tiedostossa `tsconfig.json` jokaiselle sovellukselle
-- Käytä `openai`-pakettia sekä Azure OpenAI- että Microsoft Foundry Models -malleille (ohjaa asiakas `/openai/v1/`-päätepisteeseen). Kutsu `client.responses.create` OpenAI-malleille, kuten `gpt-5-mini`; käytä `client.chat.completions.create` ei-OpenAI-malleille (esim. Llama, Mistral) ja `temperature`-demoihin
-- Käytä `nodemon` kehitykseen automaattisella uudelleenlatauksella
-- Käännä ennen suorittamista: `npm run build` ja sitten `npm start`
+- Käytä `dotenv` pakettia ympäristömuuttujille
+- TypeScript-määritys tiedostossa `tsconfig.json` kullekin sovellukselle
+- Käytä `openai` pakettia sekä Azure OpenAI- että Microsoft Foundry Models -mallien käyttämiseen (ohjaa asiakas käyttämään `/openai/v1/` päätepistettä). Kutsu `client.responses.create` OpenAI-malleille, kuten `gpt-5-mini`; käytä `client.chat.completions.create` muille kuin OpenAI-malleille (esim. Llama, Mistral) ja `temperature` demoihin
+- Käytä `nodemon` kehitykseen automaattisen uudelleenlatauksen kanssa
+- Rakenna ennen suorittamista: `npm run build` sitten `npm start`
 
 ### Yleiset käytännöt
 
@@ -161,12 +164,13 @@ jupyter notebook
 
 ### Markdown-tyyli
 
-- Kaikki URL-osoitteet tulee kääriä muotoon `[teksti](../../url)` ilman ylimääräisiä välilyöntejä
-- Relatiivisten linkkien tulee alkaa `./` tai `../`
-- Kaikkien Microsoftin verkkotunnusten linkkien tulee sisältää seuranta-ID: `?WT.mc_id=academic-105485-koreyst`
-- Älä käytä maakohtaisia paikallisia polkuja URL-osoitteissa (vältä `/en-us/`)
-- Kuvat tallennetaan `./images`-kansioon kuvaavilla nimillä
-- Käytä tiedostonimissä englanninkielisiä merkkejä, numeroita ja viivoja
+- Käytä kuvaavia Markdown-linkkejä: linkkiteksti hakasulkeisiin ja URL-osoite sulkeisiin
+- Suhteellisten linkkien on alettava merkillä `./` tai `../`
+- Kaikissa Microsoftin verkkotunnuksiin osoittavissa linkeissä on oltava seurannan tunniste: `?WT.mc_id=academic-105485-koreyst`
+- Linkit luotuun `translations/` hakemistoon eivät tarvitse seurannan tunnisteita; kohdetiedostojen on silti oltava olemassa
+- URL-osoitteissa ei saa käyttää maakohtaisia kieliasetuksia (vältä `/en-us/`)
+- Kuvat `./images` -kansioon kuvaavin nimin
+- Käytä tiedostonimissä englannin aakkosia, numeroita ja yhdysmerkkejä
 
 ### Käännöksen tuki
 
@@ -203,12 +207,19 @@ Tämä arkisto käyttää GitHub Actions -palvelua validointiin. Ennen PR:n läh
    - Testaa sekä Azure OpenAI että OpenAI API, kun sovellettavissa
    - Varmista, että esimerkit toimivat Microsoft Foundry Models -malleilla, kun niitä tuetaan
 
-### Automatisoituja testejä ei ole
+### Automaattiset testit
 
-Tämä on oppimiseen keskittyvä arkisto, joka sisältää tutoriaaleja ja esimerkkejä. Yksikkö- tai integraatiotestejä ei ole suorittaa. Validointi perustuu pääasiassa:
-- Manuaaliseen koodiesimerkkien testaamiseen
-- GitHub Actions -työkaluun Markdownin tarkistamiseen
-- Yhteisön arvioon opetusmateriaalista
+Suorita yhteiset apuohjelmatestit ja tieteellisten esimerkkien regressiotarkistukset repositorion juuresta:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+Tieteelliset tarkistukset suorittavat muistikirjakoodia oikeilla numeerisilla kirjastoilla ja synteettisillä
+palveluntarjoajan vastauksilla. Ne eivät varmista live-mallien saatavuutta, tunnistetietoja tai
+palvelun toimintaa. Pidä live-palveluntarjoajien tarkistukset erillään äläkä koskaan tallenna niiden salaisuuksia versionhallintaan.
 
 ## Pull Request -ohjeet
 
@@ -258,10 +269,10 @@ Tämä on oppimiseen keskittyvä arkisto, joka sisältää tutoriaaleja ja esime
 
 ### Työskentely Dev Containereiden kanssa
 
-1. Arkistossa on `.devcontainer/devcontainer.json`
-2. Post-create-skripti asentaa Python-riippuvuudet automaattisesti
-3. Python- ja Jupyter-laajennukset on esikonfiguroitu
-4. Ympäristö perustuu `mcr.microsoft.com/devcontainers/universal:2.11.2`
+1. Tietovarasto sisältää `.devcontainer/devcontainer.json`
+2. Luonnin jälkeinen komentosarja asentaa Python-riippuvuudet automaattisesti
+3. Python- ja Jupyter-laajennukset on esimääritetty
+4. Ympäristö perustuu `mcr.microsoft.com/devcontainers/universal:2.13`, jossa Python 3.14.11 on valittuna Python-ominaisuuden kautta
 
 ## Julkaisu ja käyttöönotto
 
@@ -286,7 +297,7 @@ npm run convert
 **Pythonin tuontivirheet**:
 - Varmista, että virtuaaliympäristö on aktivoitu
 - Suorita `pip install -r requirements.txt`
-- Tarkista, että Python-versio on 3.9 tai uudempi
+- Tarkista, että Python-versio on 3.12 tai uudempi (3.14.11 on suositeltu)
 
 **TypeScriptin käännösvirheet**:
 - Suorita `npm install` sovelluskohtaisessa hakemistossa
@@ -305,10 +316,10 @@ npm run convert
 
 ## Lisäresurssit
 
-- [Kurssin asennusopas](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Osallistumisohjeet](./CONTRIBUTING.md)
-- [Käyttäytymissäännöt](./CODE_OF_CONDUCT.md)
-- [Tietoturvapolitiikka](./SECURITY.md)
+- [Kurssin aloitusopas](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [Osallistumisohjeet](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Käytössäännöt](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Tietoturvakäytäntö](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 - [Kokoelma edistyneitä koodiesimerkkejä](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 

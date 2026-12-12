@@ -1,14 +1,14 @@
 # Priprava podatkov za transkripcijo
 
-Skripte za pripravo podatkov za transkripcijo prenesejo prepise videoposnetkov YouTube in jih pripravijo za uporabo z vzorcem Semantic Search with OpenAI Embeddings and Functions.
+Skripti za pripravo podatkov za transkripcijo prenesejo prepise videoposnetkov YouTube in jih pripravijo za uporabo z vzorcem semantičnega iskanja z vdelavami in funkcijami OpenAI.
 
-Skripte za pripravo podatkov za transkripcijo so bile preizkušene v najnovejših izdajah sistemov Windows 11, macOS Ventura in Ubuntu 22.04 (in novejših različicah).
+Skripti za pripravo podatkov za transkripcijo so bili preizkušeni v najnovejših izdajah sistemov Windows 11, macOS Ventura in Ubuntu 22.04 (in novejših).
 
 ## Ustvarjanje zahtevanih virov Azure OpenAI Service
 
 > [!IMPORTANT]
-> Priporočamo, da Azure CLI posodobite na najnovejšo različico, da zagotovite združljivost z OpenAI
-> Oglejte si [dokumentacijo](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Priporočamo, da Azure CLI posodobite na najnovejšo različico, da zagotovite združljivost z OpenAI.
+> Glejte [dokumentacijo](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Ustvarite skupino virov
 
@@ -38,7 +38,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Namestite te modele:
-   - `text-embedding-3-small` različice `1`, z imenom `text-embedding-3-small`
+   - `text-embedding-3-small` različica `1`, z imenom `text-embedding-3-small`
    - `gpt-5-mini` z imenom `gpt-5-mini`
 
 ```console
@@ -62,11 +62,11 @@ az cognitiveservices account deployment create \
 
 ## Zahtevana programska oprema
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ali novejši
+- [Python 3.12 ali novejši](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); za novo okolje priporočamo Python 3.14.11.
 
 ## Spremenljivke okolja
 
-Za zagon skriptov za pripravo podatkov za transkripcijo videoposnetkov YouTube so potrebne te spremenljivke okolja.
+Za izvajanje skriptov za pripravo podatkov za prepise videoposnetkov YouTube so potrebne te spremenljivke okolja.
 
 ### V sistemu Windows
 
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### V sistemih Linux in macOS
 
-Priporočamo, da naslednje ukaze za izvoz dodate v `~/.bashrc` ali `~/.zshrc` datoteko.
+Priporočamo, da v svojo datoteko dodate naslednje ukaze za izvoz `~/.bashrc` ali `~/.zshrc` datoteko.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -93,9 +93,9 @@ export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
 export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Namestitev zahtevanih knjižnic Python
+## Namestite zahtevane knjižnice Python
 
-Skripte za pripravo podatkov najdete v tem skladišču; ločenega vzorčnega skladišča vam ni treba klonirati. V korenski mapi skladišča odprite mapo scripts in ustvarite navidezno okolje.
+Skripti za pripravo podatkov so vključeni v to skladišče, zato vam ni treba klonirati ločenega vzorčnega skladišča. V korenski mapi skladišča odprite mapo scripts in ustvarite navidezno okolje.
 
 V sistemu Windows:
 
@@ -115,9 +115,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Zagon skriptov za pripravo podatkov za transkripcijo videoposnetkov YouTube
+## Zaženite skripte za pripravo podatkov za prepise videoposnetkov YouTube
 
-Zaženite ukaz za svoj operacijski sistem iz mape `08-building-search-applications/scripts` Skripti uporabljajo YouTube Data API in Azure OpenAI, kar lahko povzroči stroške.
+Zaženite ukaz za svoj operacijski sistem iz mape `08-building-search-applications/scripts` . Skripti kličejo YouTube Data API in Azure OpenAI, kar lahko povzroči stroške.
 
 ### V sistemu Windows
 
@@ -131,7 +131,7 @@ Zaženite ukaz za svoj operacijski sistem iz mape `08-building-search-applicatio
 ./prepare_transcripts_ai_show.sh
 ```
 
-Indeks iskanja za triminutni posnetek se zapiše v `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Iskalni indeks za triminutni posnetek se zapiše v `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

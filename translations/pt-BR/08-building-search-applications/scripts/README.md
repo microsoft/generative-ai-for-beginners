@@ -1,19 +1,19 @@
-# Preparação dos dados de transcrição
+# Preparação de dados de transcrição
 
-Os scripts de preparação dos dados de transcrição baixam transcrições de vídeos do YouTube e as preparam para uso com o exemplo de pesquisa semântica com incorporações e funções do OpenAI.
+Os scripts de preparação de dados de transcrição baixam transcrições de vídeos do YouTube e as preparam para uso com o exemplo de pesquisa semântica com embeddings e funções da OpenAI.
 
-Os scripts de preparação dos dados de transcrição foram testados nas versões mais recentes do Windows 11, macOS Ventura e Ubuntu 22.04 (e posteriores).
+Os scripts de preparação de dados de transcrição foram testados nas versões mais recentes do Windows 11, macOS Ventura e Ubuntu 22.04 (e posteriores).
 
 ## Criar os recursos necessários do Azure OpenAI Service
 
 > [!IMPORTANT]
-> Sugerimos atualizar a CLI do Azure para a versão mais recente para garantir a compatibilidade com o OpenAI
+> Recomendamos atualizar a CLI do Azure para a versão mais recente para garantir a compatibilidade com o OpenAI
 > Consulte a [documentação](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Crie um grupo de recursos
+1. Criar um grupo de recursos
 
 > [!NOTE]
-> Nestas instruções, usamos o grupo de recursos chamado "semantic-video-search" na região East US.
+> Nestas instruções, usamos o grupo de recursos chamado "semantic-video-search" na região Leste dos EUA.
 > Você pode alterar o nome do grupo de recursos, mas, ao alterar a localização dos recursos, 
 > consulte a [tabela de disponibilidade de modelos](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
@@ -62,11 +62,11 @@ az cognitiveservices account deployment create \
 
 ## Software necessário
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ou superior
+- [Python 3.12 ou posterior](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); recomenda-se o Python 3.14.11 para um novo ambiente.
 
 ## Variáveis de ambiente
 
-As seguintes variáveis de ambiente são necessárias para executar os scripts de preparação dos dados de transcrição do YouTube.
+As seguintes variáveis de ambiente são necessárias para executar os scripts de preparação de dados de transcrição do YouTube.
 
 ### No Windows
 
@@ -81,7 +81,7 @@ AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-### No Linux e no macOS
+### No Linux e macOS
 
 Recomendamos adicionar as seguintes exportações ao seu `~/.bashrc` ou `~/.zshrc` arquivo.
 
@@ -106,7 +106,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-No macOS e no Linux:
+No macOS e Linux:
 
 ```bash
 cd 08-building-search-applications/scripts
@@ -115,9 +115,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Executar os scripts de preparação dos dados de transcrição do YouTube
+## Executar os scripts de preparação de dados de transcrição do YouTube
 
-Execute o comando correspondente ao seu sistema operacional na pasta `08-building-search-applications/scripts` Os scripts chamam a API de dados do YouTube e o Azure OpenAI, o que pode gerar cobranças.
+Execute o comando correspondente ao seu sistema operacional a partir da `08-building-search-applications/scripts` pasta. Os scripts chamam a API de Dados do YouTube e o Azure OpenAI, o que pode gerar cobranças.
 
 ### No Windows
 
@@ -125,7 +125,7 @@ Execute o comando correspondente ao seu sistema operacional na pasta `08-buildin
 .\prepare_transcripts_ai_show.ps1
 ```
 
-### No macOS e no Linux
+### No macOS e Linux
 
 ```bash
 ./prepare_transcripts_ai_show.sh

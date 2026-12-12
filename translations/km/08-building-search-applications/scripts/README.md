@@ -1,21 +1,21 @@
-# ការរៀបចំទិន្នន័យប្រតិចារឹក
+# ការរៀបចំទិន្នន័យសម្រាប់ការបម្លែងសំឡេងជាអត្ថបទ
 
-ស្គ្រីបរៀបចំទិន្នន័យប្រតិចារឹកទាញយកប្រតិចារឹកវីដេអូ YouTube ហើយរៀបចំវាសម្រាប់ប្រើជាមួយគំរូ Semantic Search with OpenAI Embeddings and Functions។
+ស្គ្រីបរៀបចំទិន្នន័យសម្រាប់ការបម្លែងសំឡេងជាអត្ថបទ ទាញយកប្រតិចារឹកវីដេអូ YouTube និងរៀបចំពួកវាសម្រាប់ប្រើជាមួយគំរូ Semantic Search with OpenAI Embeddings and Functions។
 
-ស្គ្រីបរៀបចំទិន្នន័យប្រតិចារឹកត្រូវបានសាកល្បងជាមួយកំណែចេញផ្សាយចុងក្រោយបំផុតនៃ Windows 11, macOS Ventura និង Ubuntu 22.04 (និងកំណែខ្ពស់ជាងនេះ).
+ស្គ្រីបរៀបចំទិន្នន័យសម្រាប់ការបម្លែងសំឡេងជាអត្ថបទ ត្រូវបានសាកល្បងជាមួយកំណែចេញផ្សាយចុងក្រោយនៃ Windows 11, macOS Ventura និង Ubuntu 22.04 (និងកំណែក្រោយៗទៀត).
 
 ## បង្កើតធនធាន Azure OpenAI Service ដែលត្រូវការ
 
 > [!IMPORTANT]
 > យើងសូមណែនាំឱ្យធ្វើបច្ចុប្បន្នភាព Azure CLI ទៅកំណែចុងក្រោយបំផុត ដើម្បីធានាភាពឆបគ្នាជាមួយ OpenAI
-> សូមមើល [ឯកសារ](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> សូមមើល [ឯកសារណែនាំ](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. បង្កើតក្រុមធនធាន
 
 > [!NOTE]
-> សម្រាប់ការណែនាំទាំងនេះ យើងប្រើក្រុមធនធានដែលមានឈ្មោះ "semantic-video-search" នៅ East US។
+> សម្រាប់ការណែនាំទាំងនេះ យើងកំពុងប្រើក្រុមធនធានដែលមានឈ្មោះថា "semantic-video-search" នៅ East US។
 > អ្នកអាចប្តូរឈ្មោះក្រុមធនធានបាន ប៉ុន្តែនៅពេលប្តូរទីតាំងសម្រាប់ធនធាន 
-> សូមពិនិត្យមើល [តារាងភាពអាចរកបានរបស់ម៉ូដែល](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> សូមពិនិត្យមើល [តារាងភាពអាចរកបាននៃម៉ូដែល](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. ទាញយក endpoint និង keys សម្រាប់ប្រើក្នុងកម្មវិធីនេះ
+1. ទទួល endpoint និង keys សម្រាប់ប្រើក្នុងកម្មវិធីនេះ
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -37,9 +37,9 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. ដាក់ពង្រាយម៉ូដែលដូចខាងក្រោម៖
-   - `text-embedding-3-small` កំណែ `1`, ដែលមានឈ្មោះ `text-embedding-3-small`
-   - `gpt-5-mini` ដែលមានឈ្មោះ `gpt-5-mini`
+1. ដាក់ពង្រាយម៉ូដែលខាងក្រោម៖
+   - `text-embedding-3-small` កំណែ `1`ដែលមានឈ្មោះថា `text-embedding-3-small`
+   - `gpt-5-mini` ដែលមានឈ្មោះថា `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -62,15 +62,15 @@ az cognitiveservices account deployment create \
 
 ## កម្មវិធីដែលត្រូវការ
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ឬខ្ពស់ជាងនេះ
+- [Python 3.12 ឬថ្មីជាងនេះ](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); យើងណែនាំឱ្យប្រើ Python 3.14.11 សម្រាប់បរិស្ថានថ្មី។
 
 ## អថេរបរិស្ថាន
 
-អថេរបរិស្ថានខាងក្រោមត្រូវការដើម្បីដំណើរការស្គ្រីបរៀបចំទិន្នន័យប្រតិចារឹក YouTube។
+ត្រូវការអថេរបរិស្ថានខាងក្រោម ដើម្បីដំណើរការស្គ្រីបរៀបចំទិន្នន័យសម្រាប់ការបម្លែងសំឡេងជាអត្ថបទពី YouTube។
 
 ### នៅលើ Windows
 
-សូមណែនាំឱ្យបន្ថែមអថេរទៅក្នុង `user` អថេរបរិស្ថាន។
+សូមណែនាំឱ្យបន្ថែមអថេរទាំងនេះទៅក្នុង `user` អថេរបរិស្ថាន។
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` សម្រាប់ [USER] > `New`.
 
 ```text
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## ដំឡើងបណ្ណាល័យ Python ដែលត្រូវការ
 
-ស្គ្រីបរៀបចំទិន្នន័យត្រូវបានរួមបញ្ចូលក្នុងឃ្លាំងនេះ ដូច្នេះអ្នកមិនចាំបាច់ក្លូនឃ្លាំងគំរូដាច់ដោយឡែកទេ។ ពីថត root នៃឃ្លាំង សូមចូលទៅកាន់ថត scripts ហើយបង្កើត virtual environment។
+ស្គ្រីបរៀបចំទិន្នន័យមានរួចជាស្រេចក្នុងឃ្លាំងកូដនេះ ដូច្នេះអ្នកមិនចាំបាច់ក្លូនឃ្លាំងកូដគំរូដាច់ដោយឡែកទេ។ ពីថតឫសរបស់ឃ្លាំងកូដ សូមចូលទៅកាន់ថត scripts ហើយបង្កើតបរិស្ថាននិម្មិត។
 
 នៅលើ Windows៖
 
@@ -115,9 +115,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## ដំណើរការស្គ្រីបរៀបចំទិន្នន័យប្រតិចារឹក YouTube
+## ដំណើរការស្គ្រីបរៀបចំទិន្នន័យសម្រាប់ការបម្លែងសំឡេងជាអត្ថបទពី YouTube
 
-ដំណើរការពាក្យបញ្ជាសម្រាប់ប្រព័ន្ធប្រតិបត្តិការរបស់អ្នកពីថត `08-building-search-applications/scripts` ។ ស្គ្រីបហៅ YouTube Data API និង Azure OpenAI ដែលអាចបង្កើតការគិតថ្លៃ។
+ដំណើរការពាក្យបញ្ជាសម្រាប់ប្រព័ន្ធប្រតិបត្តិការរបស់អ្នកពីថត `08-building-search-applications/scripts` ។ ស្គ្រីបទាំងនេះហៅ YouTube Data API និង Azure OpenAI ដែលអាចនឹងមានការគិតថ្លៃ។
 
 ### នៅលើ Windows
 
@@ -131,7 +131,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-លិបិក្រមស្វែងរករយៈពេលបីនាទីត្រូវបានសរសេរទៅ `transcripts_the_ai_show/output/embedding_index_3m.json`.
+លិបិក្រមស្វែងរករយៈពេលបីនាទីត្រូវបានសរសេរទៅក្នុង `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
