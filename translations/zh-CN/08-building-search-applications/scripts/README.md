@@ -1,20 +1,20 @@
 # 转录数据准备
 
-转录数据准备脚本会下载 YouTube 视频字幕，并进行处理，以便在“使用 OpenAI 嵌入和函数的语义搜索”示例中使用。
+转录数据准备脚本会下载 YouTube 视频字幕，并为 Semantic Search with OpenAI Embeddings and Functions 示例准备数据。
 
-转录数据准备脚本已在最新版本的 Windows 11、macOS Ventura 和 Ubuntu 22.04 (及更高版本上测试).
+转录数据准备脚本已在最新版本的 Windows 11、macOS Ventura 和 Ubuntu 22.04 (及更高版本上进行测试).
 
 ## 创建所需的 Azure OpenAI Service 资源
 
 > [!IMPORTANT]
-> 建议将 Azure CLI 更新到最新版本，以确保与 OpenAI 兼容
+> 我们建议将 Azure CLI 更新到最新版本，以确保与 OpenAI 兼容
 > 请参阅 [文档](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. 创建资源组
 
 > [!NOTE]
-> 本说明使用位于美国东部、名为“semantic-video-search”的资源组。
-> 你可以更改资源组的名称，但更改资源的位置时， 
+> 本说明使用的是位于美国东部的名为“semantic-video-search”的资源组。
+> 你可以更改资源组的名称，但如果更改资源的位置， 
 > 请查看 [模型可用性表](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. 获取此应用程序使用的终结点和密钥
+1. 获取此应用程序所需的终结点和密钥
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -60,9 +60,9 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## 必需的软件
+## 所需软件
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) 或更高版本
+- [Python 3.12 或更高版本](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst)；建议在新环境中使用 Python 3.14.11。
 
 ## 环境变量
 
@@ -71,7 +71,7 @@ az cognitiveservices account deployment create \
 ### 在 Windows 上
 
 建议将变量添加到你的 `user` 环境变量中。
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` 用于 [USER] > `New`.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` 对于 [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## 安装所需的 Python 库
 
-数据准备脚本已包含在此存储库中；无需克隆单独的示例存储库。在存储库根目录中，进入 scripts 文件夹并创建虚拟环境。
+数据准备脚本已包含在此存储库中；无需克隆单独的示例存储库。从存储库根目录进入 scripts 文件夹并创建虚拟环境。
 
 在 Windows 上：
 
@@ -117,7 +117,7 @@ python -m pip install -r requirements.txt
 
 ## 运行 YouTube 转录数据准备脚本
 
-在 `08-building-search-applications/scripts` 文件夹中运行适用于你操作系统的命令。这些脚本会调用 YouTube Data API 和 Azure OpenAI，可能会产生费用。
+在 `08-building-search-applications/scripts` 文件夹中运行适用于你的操作系统的命令。这些脚本会调用 YouTube Data API 和 Azure OpenAI，可能会产生费用。
 
 ### 在 Windows 上
 
@@ -131,7 +131,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-三分钟搜索索引写入到 `transcripts_the_ai_show/output/embedding_index_3m.json`.
+三分钟搜索索引会写入到 `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
