@@ -1,20 +1,20 @@
 # Προετοιμασία δεδομένων απομαγνητοφώνησης
 
-Τα σκριπτ προετοιμασίας δεδομένων απομαγνητοφώνησης κατεβάζουν απομαγνητοφωνήσεις βίντεο από το YouTube και τις προετοιμάζουν για χρήση με το δείγμα Semantic Search with OpenAI Embeddings and Functions.
+Τα σκριπτ προετοιμασίας δεδομένων απομαγνητοφώνησης κατεβάζουν απομαγνητοφωνήσεις βίντεο YouTube και τις προετοιμάζουν για χρήση με το δείγμα Semantic Search with OpenAI Embeddings and Functions.
 
-Τα σκριπτ προετοιμασίας δεδομένων απομαγνητοφώνησης έχουν δοκιμαστεί στις πιο πρόσφατες εκδόσεις των Windows 11, του macOS Ventura και του Ubuntu 22.04 (και νεότερες).
+Τα σκριπτ προετοιμασίας δεδομένων απομαγνητοφώνησης έχουν δοκιμαστεί στις πιο πρόσφατες εκδόσεις των Windows 11, macOS Ventura και Ubuntu 22.04 (και νεότερες).
 
-## Δημιουργία των απαιτούμενων πόρων Azure OpenAI Service
+## Δημιουργία απαιτούμενων πόρων Azure OpenAI Service
 
 > [!IMPORTANT]
-> Συνιστούμε να ενημερώσετε το Azure CLI στην πιο πρόσφατη έκδοση, ώστε να διασφαλίσετε τη συμβατότητα με το OpenAI
+> Σας προτείνουμε να ενημερώσετε το Azure CLI στην πιο πρόσφατη έκδοση, για να διασφαλίσετε τη συμβατότητα με το OpenAI
 > Δείτε [την τεκμηρίωση](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Δημιουργήστε μια ομάδα πόρων
 
 > [!NOTE]
-> Για αυτές τις οδηγίες χρησιμοποιούμε την ομάδα πόρων με όνομα «semantic-video-search» στην περιοχή East US.
-> Μπορείτε να αλλάξετε το όνομα της ομάδας πόρων, αλλά αν αλλάξετε την τοποθεσία των πόρων, 
+> Για αυτές τις οδηγίες χρησιμοποιούμε την ομάδα πόρων με όνομα «semantic-video-search» στις Ανατολικές ΗΠΑ.
+> Μπορείτε να αλλάξετε το όνομα της ομάδας πόρων, αλλά όταν αλλάζετε την τοποθεσία των πόρων, 
 > ελέγξτε τον [πίνακα διαθεσιμότητας μοντέλων](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Λάβετε το endpoint και τα κλειδιά για χρήση σε αυτήν την εφαρμογή
+1. Λάβετε το τελικό σημείο και τα κλειδιά για χρήση σε αυτήν την εφαρμογή
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -62,11 +62,11 @@ az cognitiveservices account deployment create \
 
 ## Απαιτούμενο λογισμικό
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ή νεότερη έκδοση
+- [Python 3.12 ή νεότερη έκδοση](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst)· Συνιστάται η Python 3.14.11 για ένα νέο περιβάλλον.
 
 ## Μεταβλητές περιβάλλοντος
 
-Για την εκτέλεση των σκριπτ προετοιμασίας δεδομένων απομαγνητοφώνησης από το YouTube απαιτούνται οι ακόλουθες μεταβλητές περιβάλλοντος.
+Για την εκτέλεση των σκριπτ προετοιμασίας δεδομένων απομαγνητοφώνησης YouTube απαιτούνται οι ακόλουθες μεταβλητές περιβάλλοντος.
 
 ### Στα Windows
 
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### Σε Linux και macOS
 
-Συνιστάται να προσθέσετε τις ακόλουθες εντολές εξαγωγής στο `~/.bashrc` ή στο `~/.zshrc` αρχείο.
+Συνιστάται να προσθέσετε τις ακόλουθες εντολές export στο `~/.bashrc` ή `~/.zshrc` αρχείο.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,9 +95,9 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Εγκατάσταση των απαιτούμενων βιβλιοθηκών Python
 
-Τα σκριπτ προετοιμασίας δεδομένων περιλαμβάνονται σε αυτό το αποθετήριο· δεν χρειάζεται να κλωνοποιήσετε ξεχωριστό δείγμα αποθετηρίου. Από τη ρίζα του αποθετηρίου, μεταβείτε στον φάκελο scripts και δημιουργήστε ένα εικονικό περιβάλλον.
+Τα σκριπτ προετοιμασίας δεδομένων περιλαμβάνονται σε αυτό το αποθετήριο· δεν χρειάζεται να κλωνοποιήσετε ξεχωριστό αποθετήριο δείγματος. Από τη ρίζα του αποθετηρίου, μεταβείτε στον φάκελο scripts και δημιουργήστε ένα εικονικό περιβάλλον.
 
-Στα Windows:
+Σε Windows:
 
 ```powershell
 cd .\08-building-search-applications\scripts
@@ -115,11 +115,11 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Εκτέλεση των σκριπτ προετοιμασίας δεδομένων απομαγνητοφώνησης από το YouTube
+## Εκτέλεση των σκριπτ προετοιμασίας δεδομένων απομαγνητοφώνησης YouTube
 
-Εκτελέστε την εντολή για το λειτουργικό σας σύστημα από τον φάκελο `08-building-search-applications/scripts` . Τα σκριπτ καλούν το YouTube Data API και το Azure OpenAI, κάτι που ενδέχεται να επιφέρει χρεώσεις.
+Εκτελέστε την εντολή για το λειτουργικό σας σύστημα από τον `08-building-search-applications/scripts` φάκελο. Τα σκριπτ καλούν το YouTube Data API και το Azure OpenAI, κάτι που ενδέχεται να επιφέρει χρεώσεις.
 
-### Στα Windows
+### Σε Windows
 
 ```powershell
 .\prepare_transcripts_ai_show.ps1
@@ -131,7 +131,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-Το ευρετήριο αναζήτησης των τριών λεπτών αποθηκεύεται στο `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Ο δείκτης αναζήτησης τριών λεπτών αποθηκεύεται στο `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

@@ -89,7 +89,7 @@ Ur ett matematiskt perspektiv mäter cosinuslikhet cosinus av vinkeln mellan tv�
 
 Nästa steg är att lära sig bygga en sökapplikation med Embeddings. Sökapplikationen låter studenter söka efter en video genom att skriva en fråga. Applikationen returnerar en lista med videor som är relevanta för frågan. Den returnerar även en länk till platsen i videon där svaret finns.
 
-Den här lösningen byggdes och testades på Windows 11, macOS och Ubuntu 22.04 med Python 3.10 eller senare. Du kan ladda ner Python från [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Använd Python 3.12 eller senare för den här lösningen; Python 3.14.11 rekommenderas för en ny miljö. Följ [guiden för lokal installation](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) på Windows, macOS eller Linux och installera den här lektionens beroenden i en separat miljö.
 
 ## Uppgift - bygga en sökapplikation för att hjälpa studenter
 
