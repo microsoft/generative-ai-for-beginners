@@ -5,12 +5,12 @@
 ഈ ശേഖരത്തിൽ ജനറേറ്റീവ് AI അടിസ്ഥാനകാര്യങ്ങളും ആപ്ലിക്കേഷൻ വികസനവും പഠിപ്പിക്കുന്ന 21 പാഠങ്ങളുള്ള സമഗ്ര പാഠ്യപദ്ധതി ഉൾപ്പെടുന്നു. തുടക്കക്കാർക്കായി രൂപകൽപ്പന ചെയ്ത ഈ കോഴ്‌സിൽ അടിസ്ഥാന ആശയങ്ങൾ മുതൽ ഉൽപ്പാദനത്തിന് തയ്യാറായ ആപ്ലിക്കേഷനുകൾ നിർമ്മിക്കുന്നതുവരെ ഉൾപ്പെടുന്നു.
 
 **പ്രധാന സാങ്കേതികവിദ്യകൾ:**
-- ലൈബ്രറികളോടുകൂടിയ Python 3.9+: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/Node.js-ഉം ലൈബ്രറികളുമുള്ള JavaScript: `openai` (Azure OpenAI-യും Microsoft Foundry Models-ഉം, രണ്ടും `/openai/v1/` എൻഡ്‌പോയിന്റ് വഴി)
-- ബീറ്റ `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK 2026-08-26-ന് വിരമിച്ചു; ഇത് ഉപയോഗിക്കരുത് — പകരം `openai` Foundry `/openai/v1/` എൻഡ്‌പോയിന്റിനെതിരെ SDK ഉപയോഗിക്കുക
-- Azure OpenAI Service, OpenAI API, Microsoft Foundry Models (GitHub Models 2026 ജൂലൈ അവസാനത്തോടെ വിരമിച്ചു)
+- Python 3.12+ (Python 3.14.11 ശുപാർശ ചെയ്യുന്നു) ലൈബ്രറികളോടൊപ്പം: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/ലൈബ്രറികളോടുകൂടിയ Node.js ഉള്ള JavaScript: `openai` (Azure OpenAI-യും Microsoft Foundry Models-ും രണ്ടും `/openai/v1/` വഴി)
+- ബീറ്റ `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK 2026-08-26-ന് വിരമിപ്പിച്ചു; അത് ഉപയോഗിക്കരുത്—ഇതിനുപകരം `openai` Foundry-യുടെ `/openai/v1/` ഉപയോഗിക്കുക
+- Azure OpenAI Service, OpenAI API, കൂടാതെ Microsoft Foundry Models (GitHub Models 2026 ജൂലൈ അവസാനത്തോടെ വിരമിപ്പിച്ചു)
 - സംവേദനാത്മക പഠനത്തിനുള്ള Jupyter Notebooks
-- ഏകീകൃത വികസന പരിതസ്ഥിതിക്കുള്ള Dev Containers
+- സ്ഥിരതയുള്ള വികസന പരിതസ്ഥിതിക്കുള്ള Dev Containers
 
 **ശേഖരത്തിന്റെ ഘടന:**
 - നമ്പറിട്ട 21 പാഠ ഡയറക്ടറികൾ (00-21) README-കൾ, കോഡ് ഉദാഹരണങ്ങൾ, അസൈൻമെന്റുകൾ എന്നിവ അടങ്ങുന്ന
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Python പരിതസ്ഥിതി സജ്ജീകരണം
+
+പുതിയ എൻവയോൺമെന്റുകൾക്കായി Python 3.14.11 ഉപയോഗിക്കുക. പിന്തുണയ്ക്കുന്ന ഏറ്റവും കുറഞ്ഞ പതിപ്പ് Python 3.12 ആണ്.
+പാഠങ്ങൾക്കായി അവയുടേതായ requirements ഫയലുള്ള ഒരു പ്രത്യേക എൻവയോൺമെന്റ് സൃഷ്ടിക്കുക.
 
 ```bash
 # Create virtual environment
@@ -75,16 +78,16 @@ npm install
 
 API ആക്സസ് ആവശ്യമുള്ള എല്ലാ പാഠങ്ങളും നിർവചിച്ചിരിക്കുന്ന പരിസ്ഥിതി വേരിയബിളുകൾ ഉപയോഗിക്കുന്നു `.env`:
 
-- `OPENAI_API_KEY` - OpenAI API-ക്കായി
-- `AZURE_OPENAI_API_KEY` - Microsoft Foundry-യിലെ Azure OpenAI-ക്കായി (Azure OpenAI Service ഇപ്പോൾ Microsoft Foundry-യുടെ ഭാഗമാണ്: https://ai.azure.com)
+- `OPENAI_API_KEY` - OpenAI API-യ്ക്ക്
+- `AZURE_OPENAI_API_KEY` - Azure OpenAI in Microsoft Foundry-യ്ക്ക് (Azure OpenAI Service ഇപ്പോൾ Microsoft Foundry-യുടെ ഭാഗമാണ്: https://ai.azure.com)
 - `AZURE_OPENAI_ENDPOINT` - Azure OpenAI എൻഡ്‌പോയിന്റ് URL (Foundry റിസോഴ്‌സ് എൻഡ്‌പോയിന്റ്)
-- `AZURE_OPENAI_DEPLOYMENT` - ചാറ്റ് പൂർത്തീകരണ മോഡൽ ഡിപ്ലോയ്‌മെന്റ് പേര് (കോഴ്‌സിലെ ഡിഫോൾട്ട്: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - എംബെഡ്ഡിങ്‌സ് മോഡൽ ഡിപ്ലോയ്‌മെന്റ് പേര് (കോഴ്‌സിലെ ഡിഫോൾട്ട്: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - API പതിപ്പ് (ഡിഫോൾട്ട്: `2024-10-21`)
-- `HUGGING_FACE_API_KEY` - Hugging Face മോഡലുകൾക്കായി
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry റിസോഴ്‌സിന്റെ അടിസ്ഥാന URL (ഉദാ. `https://<resource-name>.services.ai.azure.com`സഫിക്സ് ഇല്ലാതെ `/models` സഫിക്സ്) മൾട്ടി-പ്രൊവൈഡർ മോഡൽ കാറ്റലോഗിനായി; സാമ്പിളുകൾ ചേർക്കുന്നത് `/openai/v1/` കൂടാതെ ഉപയോഗിക്കുന്നത് `openai` SDK
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API കീ (വിരമിച്ച ഇതിന് പകരമാണ് `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - റീസണിങ് ചെയ്യാത്ത ഒരു മോഡൽ (ഉദാ. `Llama-3.3-70B-Instruct`) ഉപയോഗിക്കുന്ന `temperature` സാമ്പിളുകൾ; റീസണിങ് മോഡലുകൾ സാംപ്ലിങ് നിയന്ത്രണങ്ങളെ പിന്തുണയ്ക്കുന്നില്ല
+- `AZURE_OPENAI_DEPLOYMENT` - ചാറ്റ് പൂർത്തീകരണ മോഡൽ ഡിപ്ലോയ്‌മെന്റ് പേര് (കോഴ്‌സിന്റെ സ്ഥിരസ്ഥിതി: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - എംബെഡ്ഡിങ്‌സ് മോഡൽ ഡിപ്ലോയ്‌മെന്റ് പേര് (കോഴ്‌സിന്റെ സ്ഥിരസ്ഥിതി: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - API പതിപ്പ് (സ്ഥിരസ്ഥിതി: `2024-10-21`)
+- `HUGGING_FACE_API_KEY` - Hugging Face മോഡലുകൾക്ക്
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry റിസോഴ്‌സിന്റെ അടിസ്ഥാന URL (ഉദാ. `https://<resource-name>.services.ai.azure.com`, ഇല്ലാത്ത `/models` സഫിക്‌സ്) മൾട്ടി-പ്രൊവൈഡർ മോഡൽ കാറ്റലോഗിനായി; സാമ്പിളുകൾ ചേർക്കുന്നത് `/openai/v1/` കൂടാതെ ഉപയോഗിക്കുന്നത് `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API കീ (കാലഹരണപ്പെടുത്തിയതിനു പകരമായി `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - റീസണിങ് ചെയ്യാത്ത ഒരു മോഡൽ (ഉദാ. `Llama-3.3-70B-Instruct`) ഉപയോഗിക്കുന്ന `temperature` സാമ്പിളുകൾ; കാരണം റീസണിങ് മോഡലുകൾ സാമ്പ്ലിങ് നിയന്ത്രണങ്ങളെ പിന്തുണയ്ക്കുന്നില്ല
 
 ### മോഡൽ കൺവെൻഷനുകൾ (പ്രധാനപ്പെട്ടത്)
 
@@ -144,10 +147,10 @@ jupyter notebook
 
 ### TypeScript
 
-- ഉപയോഗിക്കുക `dotenv` പരിസ്ഥിതി വേരിയബിളുകൾക്കുള്ള പാക്കേജ്
-- TypeScript കോൺഫിഗറേഷൻ `tsconfig.json` ഓരോ ആപ്പിനും
-- ഉപയോഗിക്കുക `openai` Azure OpenAI-ക്കും Microsoft Foundry Models-ക്കും വേണ്ട പാക്കേജ് (ക്ലയന്റിനെ `/openai/v1/` എൻഡ്‌പോയിന്റിലേക്ക് ചൂണ്ടിക്കാണിക്കുക)വിളിക്കുക `client.responses.create` പോലുള്ള OpenAI മോഡലുകൾക്കായി `gpt-5-mini`; OpenAI അല്ലാത്ത മോഡലുകൾക്കായി ഉപയോഗിക്കുക `client.chat.completions.create` ഉദാ. (Llama, Mistral) കൂടാതെ `temperature` ഡെമോകൾക്കായി
-- ഉപയോഗിക്കുക `nodemon` ഓട്ടോ-റീലോഡോടുകൂടിയ വികസനത്തിന്
+- ഉപയോഗിക്കുക `dotenv` പരിസ്ഥിതി വേരിയബിളുകൾക്കായുള്ള പാക്കേജ്
+- ഇതിൽ TypeScript കോൺഫിഗറേഷൻ `tsconfig.json` ഓരോ ആപ്പിനും
+- ഉപയോഗിക്കുക `openai` Azure OpenAI-ക്കും Microsoft Foundry Models-നും വേണ്ട പാക്കേജ് (ക്ലയന്റിനെ ലക്ഷ്യമിടാൻ സജ്ജമാക്കുക `/openai/v1/` എൻഡ്‌പോയിന്റ്). വിളിക്കുക `client.responses.create` OpenAI മോഡലുകൾക്കായി, ഉദാഹരണത്തിന് `gpt-5-mini`; ഉപയോഗിക്കുക `client.chat.completions.create` OpenAI അല്ലാത്ത മോഡലുകൾക്കായി (ഉദാ. Llama, Mistral) കൂടാതെ `temperature` ഡെമോകൾ
+- ഉപയോഗിക്കുക `nodemon` ഓട്ടോ-റീലോഡോടെ വികസനത്തിനായി
 - പ്രവർത്തിപ്പിക്കുന്നതിന് മുമ്പ് ബിൽഡ് ചെയ്യുക: `npm run build` തുടർന്ന് `npm start`
 
 ### പൊതുവായ കൺവെൻഷനുകൾ
@@ -161,12 +164,13 @@ jupyter notebook
 
 ### Markdown ശൈലി
 
-- എല്ലാ URL-കളും പൊതിയണം `[text](../../url)` ഫോർമാറ്റിൽ; അധിക ഇടമില്ലാതെ
+- വിവരണാത്മക Markdown ലിങ്കുകൾ ഉപയോഗിക്കുക; ലിങ്ക് ടെക്സ്റ്റ് ചതുരക്കൊളുത്തുകളിലും URL പരാന്തസീസുകളിലും നൽകുക
 - ആപേക്ഷിക ലിങ്കുകൾ തുടങ്ങേണ്ടത് `./` അല്ലെങ്കിൽ `../`
-- Microsoft ഡൊമെയ്‌നുകളിലേക്കുള്ള എല്ലാ ലിങ്കുകളിലും ട്രാക്കിങ് ID ഉണ്ടായിരിക്കണം: `?WT.mc_id=academic-105485-koreyst`
+- Microsoft ഡൊമെയ്‌നുകളിലേക്കുള്ള എല്ലാ ലിങ്കുകളിലും ഈ ട്രാക്കിംഗ് ID ഉൾപ്പെടുത്തണം: `?WT.mc_id=academic-105485-koreyst`
+- സൃഷ്ടിച്ച `translations/` ഡയറക്ടറിയിലേക്കുള്ള ലിങ്കുകൾക്ക് ട്രാക്കിംഗ് ID ആവശ്യമില്ല; അവ ലക്ഷ്യമിടുന്ന ഫയലുകൾ നിലവിലുണ്ടായിരിക്കണം
 - URL-കളിൽ രാജ്യ-നിർദ്ദിഷ്ട ലോക്കേലുകൾ ഉപയോഗിക്കരുത് (ഒഴിവാക്കുക `/en-us/`)
-- ചിത്രങ്ങൾ സൂക്ഷിക്കുന്നത് `./images` വിവരണാത്മക പേരുകളുള്ള ഫോൾഡറിൽ
-- ഫയൽപേരുകളിൽ ഇംഗ്ലീഷ് അക്ഷരങ്ങൾ, അക്കങ്ങൾ, ഡാഷുകൾ എന്നിവ ഉപയോഗിക്കുക
+- ചിത്രങ്ങൾ സൂക്ഷിക്കേണ്ടത് `./images` വിവരണാത്മക പേരുകളുള്ള ഫോൾഡറിൽ
+- ഫയൽനാമങ്ങളിൽ ഇംഗ്ലീഷ് അക്ഷരങ്ങളും അക്കങ്ങളും ഡാഷുകളും ഉപയോഗിക്കുക
 
 ### വിവർത്തന പിന്തുണ
 
@@ -203,12 +207,19 @@ jupyter notebook
    - ബാധകമായിടത്ത് Azure OpenAI, OpenAI API എന്നിവ ഉപയോഗിച്ച് പരിശോധിക്കുക
    - പിന്തുണയുള്ളിടത്ത് Microsoft Foundry Models-നൊപ്പം ഉദാഹരണങ്ങൾ പ്രവർത്തിക്കുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക
 
-### ഓട്ടോമേറ്റഡ് ടെസ്റ്റുകളില്ല
+### ഓട്ടോമേറ്റഡ് ടെസ്റ്റുകൾ
 
-ട്യൂട്ടോറിയലുകളിലും ഉദാഹരണങ്ങളിലും ശ്രദ്ധ കേന്ദ്രീകരിക്കുന്ന വിദ്യാഭ്യാസ ശേഖരമാണിത്. പ്രവർത്തിപ്പിക്കേണ്ട യൂണിറ്റ് ടെസ്റ്റുകളോ ഇന്റഗ്രേഷൻ ടെസ്റ്റുകളോ ഇല്ല. പ്രധാനമായും സാധൂകരിക്കുന്നത്:
-- കോഡ് ഉദാഹരണങ്ങളുടെ മാനുവൽ പരിശോധന
-- Markdown സാധൂകരണത്തിനുള്ള GitHub Actions
-- വിദ്യാഭ്യാസ ഉള്ളടക്കത്തിന്റെ കമ്മ്യൂണിറ്റി അവലോകനം
+പങ്കിട്ട യൂട്ടിലിറ്റി ടെസ്റ്റുകളും ശാസ്ത്രീയ സാമ്പിൾ റിഗ്രഷൻ പരിശോധനകളും റിപ്പോസിറ്ററിയുടെ റൂട്ട് ഡയറക്ടറിയിൽ നിന്ന് പ്രവർത്തിപ്പിക്കുക:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+ശാസ്ത്രീയ പരിശോധനകൾ യഥാർത്ഥ സംഖ്യാത്മക ലൈബ്രറികളും കൃത്രിമമായ
+പ്രൊവൈഡർ പ്രതികരണങ്ങളും ഉപയോഗിച്ച് നോട്ട്ബുക്ക് കോഡ് പ്രവർത്തിപ്പിക്കുന്നു. അവ തത്സമയ മോഡലുകളുടെ ലഭ്യതയോ ക്രെഡൻഷ്യലുകളോ സേവനത്തിന്റെ പെരുമാറ്റമോ സാധൂകരിക്കുന്നില്ല.
+തത്സമയ പ്രൊവൈഡർ പരിശോധനകൾ വേർതിരിച്ച് സൂക്ഷിക്കുകയും അവയുടെ രഹസ്യങ്ങൾ ഒരിക്കലും കമ്മിറ്റ് ചെയ്യാതിരിക്കുകയും ചെയ്യുക.
 
 ## Pull Request മാർഗ്ഗനിർദ്ദേശങ്ങൾ
 
@@ -258,10 +269,10 @@ jupyter notebook
 
 ### Dev Containers-നൊപ്പം പ്രവർത്തിക്കൽ
 
-1. ശേഖരത്തിൽ ഉൾപ്പെടുന്നത് `.devcontainer/devcontainer.json`
-2. പോസ്റ്റ്-ക്രിയേറ്റ് സ്ക്രിപ്റ്റ് Python ഡിപെൻഡൻസികൾ സ്വയം ഇൻസ്റ്റാൾ ചെയ്യുന്നു
-3. Python, Jupyter എന്നിവയ്ക്കുള്ള എക്സ്റ്റൻഷനുകൾ മുൻകൂട്ടി കോൺഫിഗർ ചെയ്തിട്ടുണ്ട്
-4. പരിസ്ഥിതി അടിസ്ഥാനമാക്കിയിരിക്കുന്നത് `mcr.microsoft.com/devcontainers/universal:2.11.2`
+1. ശേഖരത്തിൽ ഉൾപ്പെടുന്നു `.devcontainer/devcontainer.json`
+2. പോസ്റ്റ്-ക്രിയേറ്റ് സ്ക്രിപ്റ്റ് Python ഡിപെൻഡൻസികൾ സ്വയമേവ ഇൻസ്റ്റാൾ ചെയ്യുന്നു
+3. Python, Jupyter എക്സ്റ്റൻഷനുകൾ മുൻകൂട്ടി കോൺഫിഗർ ചെയ്തിരിക്കുന്നു
+4. പരിസ്ഥിതി അടിസ്ഥാനമാക്കിയിരിക്കുന്നത് `mcr.microsoft.com/devcontainers/universal:2.13`, Python ഫീച്ചർ തിരഞ്ഞെടുത്ത Python 3.14.11-നൊപ്പം
 
 ## ഡിപ്ലോയ്‌മെന്റും പ്രസിദ്ധീകരണവും
 
@@ -284,9 +295,9 @@ npm run convert
 ### സാധാരണ പ്രശ്നങ്ങൾ
 
 **Python ഇറക്കുമതി പിശകുകൾ**:
-- വെർച്വൽ പരിതസ്ഥിതി സജീവമാണെന്ന് ഉറപ്പാക്കുക
+- വെർച്വൽ എൻവയോൺമെന്റ് സജീവമാണെന്ന് ഉറപ്പാക്കുക
 - പ്രവർത്തിപ്പിക്കുക `pip install -r requirements.txt`
-- Python പതിപ്പ് 3.9+ ആണെന്ന് പരിശോധിക്കുക
+- Python പതിപ്പ് 3.12 അല്ലെങ്കിൽ അതിന് ശേഷമുള്ളതാണെന്ന് പരിശോധിക്കുക (3.14.11 ശുപാർശ ചെയ്യുന്നു)
 
 **TypeScript ബിൽഡ് പിശകുകൾ**:
 - പ്രവർത്തിപ്പിക്കുക `npm install` നിർദ്ദിഷ്ട ആപ്പ് ഡയറക്ടറിയിൽ
@@ -306,11 +317,11 @@ npm run convert
 ## കൂടുതൽ വിഭവങ്ങൾ
 
 - [കോഴ്‌സ് സജ്ജീകരണ ഗൈഡ്](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [സംഭാവന മാർഗ്ഗനിർദ്ദേശങ്ങൾ](./CONTRIBUTING.md)
-- [പെരുമാറ്റച്ചട്ടം](./CODE_OF_CONDUCT.md)
-- [സുരക്ഷാ നയം](./SECURITY.md)
+- [സംഭാവനാ മാർഗ്ഗനിർദ്ദേശങ്ങൾ](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [പെരുമാറ്റച്ചട്ടം](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [സുരക്ഷാ നയം](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [വിപുലമായ കോഡ് സാമ്പിളുകളുടെ ശേഖരം](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [നൂതന കോഡ് ഉദാഹരണങ്ങളുടെ ശേഖരം](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
 ## പ്രോജക്റ്റ്-നിർദ്ദിഷ്ട കുറിപ്പുകൾ
 

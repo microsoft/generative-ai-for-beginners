@@ -5,12 +5,12 @@
 ಈ ರೆಪೊಸಿಟರಿಯಲ್ಲಿ Generative AI ಮೂಲತತ್ತ್ವಗಳು ಮತ್ತು ಅಪ್ಲಿಕೇಶನ್ ಅಭಿವೃದ್ಧಿಯನ್ನು ಕಲಿಸುವ 21 ಪಾಠಗಳ ಸಮಗ್ರ ಪಠ್ಯಕ್ರಮವಿದೆ. ಆರಂಭಿಕರಿಗಾಗಿ ರೂಪಿಸಲಾದ ಈ ಕೋರ್ಸ್ ಮೂಲಭೂತ ಪರಿಕಲ್ಪನೆಗಳಿಂದ ಹಿಡಿದು ಉತ್ಪಾದನೆಗೆ ಸಿದ್ಧವಾದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ನಿರ್ಮಿಸುವವರೆಗೆ ಎಲ್ಲವನ್ನೂ ಒಳಗೊಂಡಿದೆ.
 
 **ಪ್ರಮುಖ ತಂತ್ರಜ್ಞಾನಗಳು:**
-- ಲೈಬ್ರರಿಗಳೊಂದಿಗೆ Python 3.9+: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/Node.js ಮತ್ತು ಲೈಬ್ರರಿಗಳೊಂದಿಗೆ JavaScript: `openai` (Azure OpenAI ಮತ್ತು Microsoft Foundry Models, ಎರಡನ್ನೂ ಇದರ ಮೂಲಕ ಬಳಸಲಾಗುತ್ತದೆ `/openai/v1/` ಎಂಡ್‌ಪಾಯಿಂಟ್)
-- ಬೀಟಾ `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK ಅನ್ನು 2026-08-26ರಂದು ಸ್ಥಗಿತಗೊಳಿಸಲಾಗಿದೆ; ಇದನ್ನು ಬಳಸಬೇಡಿ — ಬದಲಿಗೆ ಬಳಸಿ `openai` Foundry ವಿರುದ್ಧದ SDK `/openai/v1/` ಎಂಡ್‌ಪಾಯಿಂಟ್ ಬಳಸಿ
-- Azure OpenAI Service, OpenAI API ಮತ್ತು Microsoft Foundry Models (GitHub Models ಅನ್ನು 2026ರ ಜುಲೈ ಅಂತ್ಯದಲ್ಲಿ ಸ್ಥಗಿತಗೊಳಿಸಲಾಗಿದೆ)
+- Python 3.12+ (Python 3.14.11 ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ) ಲೈಬ್ರರಿಗಳೊಂದಿಗೆ: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/Node.js ಮತ್ತು ಲೈಬ್ರರಿಗಳೊಂದಿಗೆ JavaScript: `openai` (Azure OpenAI ಮತ್ತು Microsoft Foundry Models, ಎರಡನ್ನೂ ಈ ಮೂಲಕ `/openai/v1/` ಎಂಡ್‌ಪಾಯಿಂಟ್)
+- ಬೀಟಾ `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK ಅನ್ನು 2026-08-26 ರಂದು ನಿವೃತ್ತಿಗೊಳಿಸಲಾಗಿದೆ; ಇದನ್ನು ಬಳಸಬೇಡಿ - ಇದರ ಬದಲಿಗೆ `openai` Foundry SDK ಅನ್ನು ಬಳಸಿ `/openai/v1/` ಎಂಡ್‌ಪಾಯಿಂಟ್
+- Azure OpenAI Service, OpenAI API, ಮತ್ತು Microsoft Foundry Models (GitHub Models ಅನ್ನು 2026ರ ಜುಲೈ ಅಂತ್ಯದಲ್ಲಿ ನಿವೃತ್ತಿಗೊಳಿಸಲಾಯಿತು)
 - ಸಂವಾದಾತ್ಮಕ ಕಲಿಕೆಗಾಗಿ Jupyter Notebooks
-- ಏಕರೂಪದ ಅಭಿವೃದ್ಧಿ ಪರಿಸರಕ್ಕಾಗಿ Dev Containers
+- ಸ್ಥಿರವಾದ ಅಭಿವೃದ್ಧಿ ಪರಿಸರಕ್ಕಾಗಿ Dev Containers
 
 **ರೆಪೊಸಿಟರಿಯ ರಚನೆ:**
 - ಸಂಖ್ಯೆ ನೀಡಿರುವ 21 ಪಾಠಗಳ ಡೈರೆಕ್ಟರಿಗಳು (00-21) READMEಗಳು, ಕೋಡ್ ಉದಾಹರಣೆಗಳು ಮತ್ತು ಕಾರ್ಯಯೋಜನೆಗಳನ್ನು ಒಳಗೊಂಡಿವೆ
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Python ಪರಿಸರದ ಸೆಟಪ್
+
+ಹೊಸ ಪರಿಸರಗಳಿಗಾಗಿ Python 3.14.11 ಬಳಸಿ. Python 3.12 ಕನಿಷ್ಠ ಬೆಂಬಲಿತ ಆವೃತ್ತಿಯಾಗಿದೆ.
+ಪಾಠಗಳಿಗಾಗಿ ತಮ್ಮದೇ ಆದ requirements ಫೈಲ್ ಹೊಂದಿರುವ ಪ್ರತ್ಯೇಕ ಪರಿಸರವನ್ನು ರಚಿಸಿ.
 
 ```bash
 # Create virtual environment
@@ -76,15 +79,15 @@ npm install
 API ಪ್ರವೇಶ ಅಗತ್ಯವಿರುವ ಎಲ್ಲಾ ಪಾಠಗಳು ಇಲ್ಲಿ ವ್ಯಾಖ್ಯಾನಿಸಿರುವ ಪರಿಸರ ಚರಗಳನ್ನು ಬಳಸುತ್ತವೆ `.env`:
 
 - `OPENAI_API_KEY` - OpenAI API ಗಾಗಿ
-- `AZURE_OPENAI_API_KEY` - Microsoft Foundryಯಲ್ಲಿ Azure OpenAI ಗಾಗಿ (Azure OpenAI Service ಈಗ Microsoft Foundryಯ ಭಾಗವಾಗಿದೆ: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI ಎಂಡ್‌ಪಾಯಿಂಟ್ URL (Foundry ಸಂಪನ್ಮೂಲದ ಎಂಡ್‌ಪಾಯಿಂಟ್)
-- `AZURE_OPENAI_DEPLOYMENT` - Chat completion ಮಾದರಿ ನಿಯೋಜನೆಯ ಹೆಸರು (ಕೋರ್ಸ್‌ನ ಡೀಫಾಲ್ಟ್: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Embeddings ಮಾದರಿ ನಿಯೋಜನೆಯ ಹೆಸರು (ಕೋರ್ಸ್‌ನ ಡೀಫಾಲ್ಟ್: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_KEY` - Microsoft Foundry ನಲ್ಲಿನ Azure OpenAI ಗಾಗಿ (Azure OpenAI Service ಈಗ Microsoft Foundry ನ ಭಾಗವಾಗಿದೆ: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI ಎಂಡ್‌ಪಾಯಿಂಟ್ URL (Foundry ಸಂಪನ್ಮೂಲ ಎಂಡ್‌ಪಾಯಿಂಟ್)
+- `AZURE_OPENAI_DEPLOYMENT` - ಚಾಟ್ ಪೂರ್ಣಗೊಳಿಸುವಿಕೆ ಮಾದರಿ ನಿಯೋಜನೆಯ ಹೆಸರು (ಕೋರ್ಸ್‌ನ ಡೀಫಾಲ್ಟ್: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - ಎಂಬೆಡಿಂಗ್‌ಗಳ ಮಾದರಿ ನಿಯೋಜನೆಯ ಹೆಸರು (ಕೋರ್ಸ್‌ನ ಡೀಫಾಲ್ಟ್: `text-embedding-3-small`)
 - `AZURE_OPENAI_API_VERSION` - API ಆವೃತ್ತಿ (ಡೀಫಾಲ್ಟ್: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Hugging Face ಮಾದರಿಗಳಿಗಾಗಿ
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry ಸಂಪನ್ಮೂಲದ ಮೂಲ URL (ಉದಾ. `https://<resource-name>.services.ai.azure.com`, ಪ್ರತ್ಯಯವಿಲ್ಲದೆ `/models` ಪ್ರತ್ಯಯ) ಬಹು-ಪೂರೈಕೆದಾರ ಮಾದರಿ ಕ್ಯಾಟಲಾಗ್‌ಗಾಗಿ; ಉದಾಹರಣೆಗಳು ಇದನ್ನು ಸೇರಿಸುತ್ತವೆ `/openai/v1/` ಮತ್ತು ಬಳಸುತ್ತವೆ `openai` SDK
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API ಕೀ (ಸ್ಥಗಿತಗೊಂಡಿದ್ದ ಇದಕ್ಕೆ ಬದಲಾಗಿ ಬಳಸಲಾಗುತ್ತದೆ `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - reasoning ಮಾಡದ ಮಾದರಿ (ಉದಾ. `Llama-3.3-70B-Instruct`) ಇದರಿಂದ ಬಳಸಲ್ಪಡುವ `temperature` ಉದಾಹರಣೆಗಳು, ಏಕೆಂದರೆ reasoning ಮಾದರಿಗಳು sampling ನಿಯಂತ್ರಣಗಳನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry ಸಂಪನ್ಮೂಲದ ಮೂಲ URL (ಉದಾ. `https://<resource-name>.services.ai.azure.com`ಇಲ್ಲದ `/models` ಪ್ರತ್ಯಯ) ಬಹು-ಪೂರೈಕೆದಾರರ ಮಾದರಿ ಕ್ಯಾಟಲಾಗ್‌ಗಾಗಿ; ಮಾದರಿಗಳು ಸೇರಿಸುತ್ತವೆ `/openai/v1/` ಮತ್ತು ಬಳಸುತ್ತವೆ `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API ಕೀ (ನಿವೃತ್ತಿಗೊಳಿಸಲಾದದನ್ನು ಬದಲಿಸುತ್ತದೆ `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - ತಾರ್ಕಿಕ ಚಿಂತನೆ ಮಾಡದ ಮಾದರಿ (ಉದಾ. `Llama-3.3-70B-Instruct`) ಬಳಸುವ `temperature` ಉದಾಹರಣೆಗಳು, ಏಕೆಂದರೆ ತಾರ್ಕಿಕ ಚಿಂತನೆಯ ಮಾದರಿಗಳು ಸ್ಯಾಂಪ್ಲಿಂಗ್ ನಿಯಂತ್ರಣಗಳನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ
 
 ### ಮಾದರಿಗಳ ಬಳಕೆಯ ನಿಯಮಗಳು (ಮುಖ್ಯ)
 
@@ -144,11 +147,11 @@ jupyter notebook
 
 ### TypeScript
 
-- ಬಳಸಿ `dotenv` ಪರಿಸರ ಚರಗಳಿಗಾಗಿ ಪ್ಯಾಕೇಜ್
-- ಇಲ್ಲಿ TypeScript ಸಂರಚನೆ `tsconfig.json` ಪ್ರತಿ ಅಪ್ಲಿಕೇಶನ್‌ಗಾಗಿ
-- ಇದನ್ನು ಬಳಸಿ `openai` Azure OpenAI ಮತ್ತು Microsoft Foundry Models ಎರಡಕ್ಕೂ ಪ್ಯಾಕೇಜ್ (ಕ್ಲೈಂಟ್ ಅನ್ನು ಇದಕ್ಕೆ ಸೂಚಿಸಿ `/openai/v1/` ಎಂಡ್‌ಪಾಯಿಂಟ್). ಕರೆ ಮಾಡಿ `client.responses.create` ಇಂತಹ OpenAI ಮಾದರಿಗಳಿಗಾಗಿ `gpt-5-mini`; OpenAI ಅಲ್ಲದ ಮಾದರಿಗಳಿಗಾಗಿ ಬಳಸಿ `client.chat.completions.create` ಇದನ್ನು (ಉದಾ. Llama, Mistral) ಮತ್ತು ಇದಕ್ಕಾಗಿ `temperature` ಡೆಮೊಗಳು
-- ಬಳಸಿ `nodemon` ಸ್ವಯಂಚಾಲಿತ ಮರುಲೋಡ್‌ನೊಂದಿಗೆ ಅಭಿವೃದ್ಧಿಗಾಗಿ
-- ಚಲಾಯಿಸುವ ಮೊದಲು ಬಿಲ್ಡ್ ಮಾಡಿ: `npm run build` ನಂತರ `npm start`
+- ಬಳಸಿ `dotenv` ಪರಿಸರ ಚರಗಳಿಗಾಗಿ
+- ಇದರಲ್ಲಿನ TypeScript ಸಂರಚನೆ `tsconfig.json` ಪ್ರತಿ ಅಪ್ಲಿಕೇಶನ್‌ಗೆ
+- ಬಳಸಿ `openai` Azure OpenAI ಮತ್ತು Microsoft Foundry Models ಎರಡಕ್ಕೂ (ಕ್ಲೈಂಟ್ ಅನ್ನು `/openai/v1/` ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗೆ ಹೊಂದಿಸಿ). ಕರೆ ಮಾಡಿ `client.responses.create` OpenAI ಮಾದರಿಗಳಿಗೆ, ಉದಾಹರಣೆಗೆ `gpt-5-mini`; ಬಳಸಿ `client.chat.completions.create` OpenAI ಅಲ್ಲದ ಮಾದರಿಗಳಿಗೆ (ಉದಾ. Llama, Mistral) ಮತ್ತು `temperature` ಡೆಮೊಗಳಿಗಾಗಿ
+- ಬಳಸಿ `nodemon` ಸ್ವಯಂ ಮರುಲೋಡ್‌ನೊಂದಿಗೆ ಅಭಿವೃದ್ಧಿಗಾಗಿ
+- ಚಲಾಯಿಸುವ ಮೊದಲು ನಿರ್ಮಿಸಿ: `npm run build` ನಂತರ `npm start`
 
 ### ಸಾಮಾನ್ಯ ಸಂಪ್ರದಾಯಗಳು
 
@@ -161,11 +164,12 @@ jupyter notebook
 
 ### Markdown ಶೈಲಿ
 
-- ಎಲ್ಲಾ URLಗಳನ್ನು ಇದರೊಳಗೆ ಸುತ್ತುವರಿಯಬೇಕು `[text](../../url)` ಹೆಚ್ಚುವರಿ ಖಾಲಿ ಜಾಗವಿಲ್ಲದ ಸ್ವರೂಪ
+- ವಿವರಣಾತ್ಮಕ Markdown ಲಿಂಕ್‌ಗಳನ್ನು ಬಳಸಿ; ಲಿಂಕ್ ಪಠ್ಯವನ್ನು ಚೌಕ ಆವರಣಗಳಲ್ಲಿ ಮತ್ತು URL ಅನ್ನು ಆವರಣಗಳಲ್ಲಿ ಬರೆಯಿರಿ
 - ಸಾಪೇಕ್ಷ ಲಿಂಕ್‌ಗಳು ಇದರಿಂದ ಆರಂಭವಾಗಬೇಕು `./` ಅಥವಾ `../`
-- Microsoft ಡೊಮೇನ್‌ಗಳ ಎಲ್ಲಾ ಲಿಂಕ್‌ಗಳಲ್ಲಿ ಟ್ರ್ಯಾಕಿಂಗ್ ID ಇರಬೇಕು: `?WT.mc_id=academic-105485-koreyst`
+- Microsoft ಡೊಮೇನ್‌ಗಳಿಗೆ ಇರುವ ಎಲ್ಲಾ ಲಿಂಕ್‌ಗಳಲ್ಲಿ ಈ ಟ್ರ್ಯಾಕಿಂಗ್ ID ಇರಬೇಕು: `?WT.mc_id=academic-105485-koreyst`
+- ರಚಿಸಲಾದ `translations/` ಡೈರೆಕ್ಟರಿಗೆ ಇರುವ ಲಿಂಕ್‌ಗಳಿಗೆ ಟ್ರ್ಯಾಕಿಂಗ್ IDಗಳ ಅಗತ್ಯವಿಲ್ಲ; ಅವುಗಳ ಗುರಿ ಫೈಲ್‌ಗಳು ಇನ್ನೂ ಅಸ್ತಿತ್ವದಲ್ಲಿರಬೇಕು
 - URLಗಳಲ್ಲಿ ದೇಶ-ನಿರ್ದಿಷ್ಟ ಲೊಕೇಲ್‌ಗಳನ್ನು ಬಳಸಬೇಡಿ (ತಪ್ಪಿಸಿ `/en-us/`)
-- ಚಿತ್ರಗಳನ್ನು ಇಲ್ಲಿ ಸಂಗ್ರಹಿಸಿ `./images` ಡೈರೆಕ್ಟರಿಯಲ್ಲಿ, ವಿವರಣಾತ್ಮಕ ಹೆಸರುಗಳೊಂದಿಗೆ
+- ಚಿತ್ರಗಳನ್ನು `./images` ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ವಿವರಣಾತ್ಮಕ ಹೆಸರುಗಳೊಂದಿಗೆ ಸಂಗ್ರಹಿಸಿ
 - ಫೈಲ್ ಹೆಸರುಗಳಲ್ಲಿ ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರಗಳು, ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಹೈಫನ್‌ಗಳನ್ನು ಬಳಸಿ
 
 ### ಅನುವಾದ ಬೆಂಬಲ
@@ -203,12 +207,19 @@ jupyter notebook
    - ಅನ್ವಯಿಸುವಲ್ಲಿ Azure OpenAI ಮತ್ತು OpenAI API ಎರಡರಲ್ಲೂ ಪರೀಕ್ಷಿಸಿ
    - ಬೆಂಬಲವಿರುವಲ್ಲಿ ಉದಾಹರಣೆಗಳು Microsoft Foundry Models ಜೊತೆಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ
 
-### ಸ್ವಯಂಚಾಲಿತ ಪರೀಕ್ಷೆಗಳಿಲ್ಲ
+### ಸ್ವಯಂಚಾಲಿತ ಪರೀಕ್ಷೆಗಳು
 
-ಇದು ಟ್ಯುಟೋರಿಯಲ್‌ಗಳು ಮತ್ತು ಉದಾಹರಣೆಗಳ ಮೇಲೆ ಗಮನಹರಿಸಿರುವ ಶೈಕ್ಷಣಿಕ ರೆಪೊಸಿಟರಿಯಾಗಿದೆ. ಚಲಾಯಿಸಲು ಯೂನಿಟ್ ಪರೀಕ್ಷೆಗಳಾಗಲಿ ಇಂಟಿಗ್ರೇಷನ್ ಪರೀಕ್ಷೆಗಳಾಗಲಿ ಇಲ್ಲ. ಪರಿಶೀಲನೆ ಮುಖ್ಯವಾಗಿ ಇವುಗಳನ್ನು ಒಳಗೊಂಡಿದೆ:
-- ಕೋಡ್ ಉದಾಹರಣೆಗಳ ಹಸ್ತಚಾಲಿತ ಪರೀಕ್ಷೆ
-- Markdown ಪರಿಶೀಲನೆಗಾಗಿ GitHub Actions
-- ಶೈಕ್ಷಣಿಕ ವಿಷಯದ ಸಮುದಾಯ ಪರಿಶೀಲನೆ
+ರೆಪೊಸಿಟರಿಯ ಮೂಲ ಡೈರೆಕ್ಟರಿಯಿಂದ ಹಂಚಿಕೆಯ ಯುಟಿಲಿಟಿ ಪರೀಕ್ಷೆಗಳು ಮತ್ತು ವೈಜ್ಞಾನಿಕ ಮಾದರಿ ರಿಗ್ರೆಶನ್ ಪರಿಶೀಲನೆಗಳನ್ನು ನಡೆಸಿ:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+ವೈಜ್ಞಾನಿಕ ಪರಿಶೀಲನೆಗಳು ನೈಜ ಸಂಖ್ಯಾತ್ಮಕ ಲೈಬ್ರರಿಗಳು ಮತ್ತು ಕೃತಕ
+ಪೂರೈಕೆದಾರರ ಪ್ರತಿಕ್ರಿಯೆಗಳೊಂದಿಗೆ ನೋಟ್‌ಬುಕ್ ಕೋಡ್ ಅನ್ನು ಚಲಾಯಿಸುತ್ತವೆ. ಅವು ಲೈವ್ ಮಾದರಿಗಳ ಲಭ್ಯತೆ, ರುಜುವಾತುಗಳು ಅಥವಾ
+ಸೇವೆಯ ವರ್ತನೆಯನ್ನು ಪರಿಶೀಲಿಸುವುದಿಲ್ಲ. ಲೈವ್ ಪೂರೈಕೆದಾರರ ಪರಿಶೀಲನೆಗಳನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಇರಿಸಿ ಮತ್ತು ಅವುಗಳ ರಹಸ್ಯಗಳನ್ನು ಎಂದಿಗೂ ಕಮಿಟ್ ಮಾಡಬೇಡಿ.
 
 ## Pull Request ಮಾರ್ಗಸೂಚಿಗಳು
 
@@ -258,10 +269,10 @@ jupyter notebook
 
 ### Dev Containers ಜೊತೆಗೆ ಕೆಲಸ ಮಾಡುವುದು
 
-1. ರೆಪೊಸಿಟರಿಯಲ್ಲಿ ಇವೆ `.devcontainer/devcontainer.json`
-2. ಪೋಸ್ಟ್-ಕ್ರಿಯೇಟ್ ಸ್ಕ್ರಿಪ್ಟ್ Python ಅವಲಂಬನೆಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸ್ಥಾಪಿಸುತ್ತದೆ
-3. Python ಮತ್ತು Jupyter ವಿಸ್ತರಣೆಗಳನ್ನು ಮುಂಚಿತವಾಗಿಯೇ ಸಂರಚಿಸಲಾಗಿದೆ
-4. ಪರಿಸರವು ಇದನ್ನು ಆಧರಿಸಿದೆ `mcr.microsoft.com/devcontainers/universal:2.11.2`
+1. ರೆಪೊಸಿಟರಿಯಲ್ಲಿ ಇವು ಸೇರಿವೆ `.devcontainer/devcontainer.json`
+2. ರಚನೆಯ ನಂತರದ ಸ್ಕ್ರಿಪ್ಟ್ Python ಅವಲಂಬನೆಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸ್ಥಾಪಿಸುತ್ತದೆ
+3. Python ಮತ್ತು Jupyter ವಿಸ್ತರಣೆಗಳನ್ನು ಪೂರ್ವ-ಸಂರಚಿಸಲಾಗಿದೆ
+4. ಪರಿಸರವು ಇದನ್ನು ಆಧರಿಸಿದೆ `mcr.microsoft.com/devcontainers/universal:2.13`, Python ವೈಶಿಷ್ಟ್ಯದಿಂದ ಆಯ್ಕೆಮಾಡಲಾದ Python 3.14.11 ಜೊತೆಗೆ
 
 ## ನಿಯೋಜನೆ ಮತ್ತು ಪ್ರಕಟಣೆ
 
@@ -284,9 +295,9 @@ npm run convert
 ### ಸಾಮಾನ್ಯ ಸಮಸ್ಯೆಗಳು
 
 **Python ಆಮದು ದೋಷಗಳು**:
-- ವರ್ಚುವಲ್ ಪರಿಸರ ಸಕ್ರಿಯವಾಗಿರುವುದನ್ನು ಖಚಿತಪಡಿಸಿ
+- ವರ್ಚುವಲ್ ಪರಿಸರವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿರುವುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ
 - ಚಲಾಯಿಸಿ `pip install -r requirements.txt`
-- Python ಆವೃತ್ತಿ 3.9 ಅಥವಾ ಅದಕ್ಕಿಂತ ಮೇಲಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ
+- Python ಆವೃತ್ತಿ 3.12 ಅಥವಾ ನಂತರದದ್ದೇ ಎಂದು ಪರಿಶೀಲಿಸಿ (3.14.11 ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ)
 
 **TypeScript ಬಿಲ್ಡ್ ದೋಷಗಳು**:
 - ಚಲಾಯಿಸಿ `npm install` ನಿರ್ದಿಷ್ಟ ಅಪ್ಲಿಕೇಶನ್ ಡೈರೆಕ್ಟರಿಯಲ್ಲಿ
@@ -306,9 +317,9 @@ npm run convert
 ## ಹೆಚ್ಚುವರಿ ಸಂಪನ್ಮೂಲಗಳು
 
 - [ಕೋರ್ಸ್ ಸೆಟಪ್ ಮಾರ್ಗದರ್ಶಿ](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [ಕೊಡುಗೆ ಮಾರ್ಗಸೂಚಿಗಳು](./CONTRIBUTING.md)
-- [ನಡವಳಿಕೆಯ ಸಂಹಿತೆ](./CODE_OF_CONDUCT.md)
-- [ಭದ್ರತಾ ನೀತಿ](./SECURITY.md)
+- [ಕೊಡುಗೆ ನೀಡುವ ಮಾರ್ಗಸೂಚಿಗಳು](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [ನಡವಳಿಕೆ ಸಂಹಿತೆ](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [ಭದ್ರತಾ ನೀತಿ](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 - [ಸುಧಾರಿತ ಕೋಡ್ ಮಾದರಿಗಳ ಸಂಗ್ರಹ](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
