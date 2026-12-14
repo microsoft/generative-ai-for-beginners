@@ -164,9 +164,9 @@ with open("images/edited-image.png", "wb") as f:
 ```
 
 <div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0;">
-  <img src="./images/sunlit_lounge.png" style="width: 30%; max-width: 200px; height: auto;">
-  <img src="./images/mask.png" style="width: 30%; max-width: 200px; height: auto;">
-  <img src="./images/sunlit_lounge_result.png" style="width: 30%; max-width: 200px; height: auto;">
+  <img src="./images/sunlit_lounge.png" alt="Original image: a sunlit indoor lounge with sofas, plants and a wooden floor" style="width: 30%; max-width: 200px; height: auto;">
+  <img src="./images/mask.png" alt="Mask: the top half is opaque and kept, the transparent bottom half marks the floor as the area to edit" style="width: 30%; max-width: 200px; height: auto;">
+  <img src="./images/sunlit_lounge_result.png" alt="Edited result: the floor replaced with an indoor pool and a flamingo standing in it" style="width: 30%; max-width: 200px; height: auto;">
 </div>
 
 ## Setting boundaries with metaprompts
