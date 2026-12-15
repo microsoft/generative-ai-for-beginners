@@ -171,13 +171,14 @@ We recommend using the [Visual Studio Code (VS Code)](https://code.visualstudio.
 
 You can also work on the project using the [Jupyter environment](https://jupyter.org?WT.mc_id=academic-105485-koreyst) right within your browser. Both classic Jupyter and [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) provide quite a pleasant development environment with features such as auto-completion, code highlighting, etc.
 
-To start Jupyter locally, head over to the terminal/command line, navigate to the course directory, and execute:
+To start Jupyter locally, head over to the terminal/command line, activate your course environment, navigate to the course directory, and execute:
 
 ```bash
+python -m pip install notebook
 jupyter notebook
 ```
 
-or
+or, if you already have JupyterHub set up:
 
 ```bash
 jupyterhub
@@ -185,7 +186,7 @@ jupyterhub
 
 This will start a Jupyter instance and the URL to access it will be shown within the command line window.
 
-Once you access the URL, you should see the course outline and be able to navigate to any `*.ipynb` file. For example, `08-building-search-applications/python/oai-solution.ipynb`.
+Once you access the URL, you should see the course files and be able to navigate to any `*.ipynb` file. For example, `08-building-search-applications/python/oai-solution.ipynb`.
 
 ### Running in a container
 
