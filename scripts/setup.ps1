@@ -18,14 +18,14 @@ if (-not $pythonWorks) {
         $python = 'py'
         $pythonArgs = @('-3')
     } else {
-        throw 'Python 3.10 or newer is required. Install Python and try again.'
+        throw 'Python 3.11 or newer is required. Install Python and try again.'
     }
 } else {
     $python = 'python'
     $pythonArgs = @()
 }
 
-& $python @pythonArgs -c "import sys; print(f'Using Python {sys.version.split()[0]}'); assert sys.version_info >= (3, 10), 'Python 3.10 or newer is required.'"
+& $python @pythonArgs -c "import sys; print(f'Using Python {sys.version.split()[0]}'); assert sys.version_info >= (3, 11), 'Python 3.11 or newer is required.'"
 if ($LASTEXITCODE -ne 0) { throw 'Python version check failed.' }
 
 $venvPython = Join-Path $root '.venv\Scripts\python.exe'
