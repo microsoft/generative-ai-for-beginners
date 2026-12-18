@@ -92,3 +92,10 @@ class TestCreateAzureOpenAIClient:
         monkeypatch.delenv("AZURE_OPENAI_API_KEY", raising=False)
         with pytest.raises(ValueError, match="API key"):
             create_azure_openai_client()
+
+
+@pytest.mark.parametrize("suffix", ["", "/", "/openai/v1", "/openai/v1/"])
+def test_azure_client_has_one_v1_suffix(suffix):
+    root = "https://example.openai.azure.com"
+    with create_azure_openai_client(endpoint=root + suffix, api_key="test") as client:
+        assert str(client.base_url) == root + "/openai/v1/"
