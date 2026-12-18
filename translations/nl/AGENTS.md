@@ -2,25 +2,25 @@
 
 ## Projectoverzicht
 
-Deze repository bevat een uitgebreide lesreeks van 21 lessen over de grondbeginselen van generatieve AI en de ontwikkeling van toepassingen. De cursus is bedoeld voor beginners en behandelt alles van basisconcepten tot het bouwen van productieklare toepassingen.
+Deze repository bevat een uitgebreid curriculum van 21 lessen over de basisprincipes van generatieve AI en de ontwikkeling van toepassingen. De cursus is bedoeld voor beginners en behandelt alles, van basisconcepten tot het bouwen van productieklaar toepassingen.
 
-**Belangrijkste technologieën:**
-- Python 3.9+ met bibliotheken: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+**Belangrijke technologieën:**
+- Python 3.12+ (Python 3.14.11 aanbevolen) met bibliotheken: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
 - TypeScript/JavaScript met Node.js en bibliotheken: `openai` (Azure OpenAI en Microsoft Foundry Models, beide via het `/openai/v1/` eindpunt)
-- De bèta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK is op 2026-08-26 buiten gebruik gesteld; gebruik deze niet — gebruik in plaats daarvan de `openai` SDK met het Foundry- `/openai/v1/` eindpunt
-- Azure OpenAI Service, OpenAI API en Microsoft Foundry Models (GitHub Models is eind juli 2026 buiten gebruik gesteld)
+- De bèta- `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK is op 2026-08-26 uitgefaseerd; gebruik deze niet - gebruik de `openai` SDK met het Foundry `/openai/v1/` eindpunt in plaats daarvan
+- Azure OpenAI Service, OpenAI API en Microsoft Foundry Models (GitHub Models is eind juli 2026 uitgefaseerd)
 - Jupyter Notebooks voor interactief leren
 - Dev Containers voor een consistente ontwikkelomgeving
 
 **Repositorystructuur:**
-- 21 genummerde lesmappen (00-21) met README's, codevoorbeelden en opdrachten
+- 21 genummerde lessendirectories (00-21) met README's, codevoorbeelden en opdrachten
 - Meerdere implementaties: voorbeelden in Python, TypeScript en soms .NET
-- Map Translations met meer dan 40 taalversies
+- Directory met vertalingen in meer dan 40 talen
 - Gecentraliseerde configuratie via het `.env` bestand (gebruik `.env.copy` als sjabloon)
 
 ## Installatieopdrachten
 
-### Eerste configuratie van de repository
+### Initiële installatie van de repository
 
 ```bash
 # Clone the repository
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Python-omgevingsconfiguratie
+
+Gebruik Python 3.14.11 voor nieuwe omgevingen. Python 3.12 is de minimaal ondersteunde versie.
+Maak een aparte omgeving voor lessen met een eigen requirements-bestand.
 
 ```bash
 # Create virtual environment
@@ -59,15 +62,15 @@ cd 06-text-generation-apps/typescript/recipe-app
 npm install
 ```
 
-### Dev Container configureren (Aanbevolen)
+### Dev Container-configuratie (Aanbevolen)
 
 De repository bevat een `.devcontainer` configuratie voor GitHub Codespaces of VS Code Dev Containers:
 
 1. Open de repository in GitHub Codespaces of VS Code met de Dev Containers-extensie
 2. Dev Container voert automatisch de volgende handelingen uit:
    - Python-afhankelijkheden installeren vanuit `requirements.txt`
-   - Het script voor na het aanmaken uitvoeren (`.devcontainer/post-create.sh`)
-   - De Jupyter-kernel configureren
+   - Het script na het aanmaken uitvoeren (`.devcontainer/post-create.sh`)
+   - Jupyter-kernel instellen
 
 ## Ontwikkelworkflow
 
@@ -78,21 +81,21 @@ Alle lessen waarvoor API-toegang nodig is, gebruiken omgevingsvariabelen die zij
 - `OPENAI_API_KEY` - Voor de OpenAI API
 - `AZURE_OPENAI_API_KEY` - Voor Azure OpenAI in Microsoft Foundry (Azure OpenAI Service maakt nu deel uit van Microsoft Foundry: https://ai.azure.com)
 - `AZURE_OPENAI_ENDPOINT` - URL van het Azure OpenAI-eindpunt (Eindpunt van de Foundry-resource)
-- `AZURE_OPENAI_DEPLOYMENT` - Implementatienaam van het chatcompletionmodel (standaard voor de cursus: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Implementatienaam van het embeddingsmodel (standaard voor de cursus: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - API-versie (standaard: `2024-10-21`)
+- `AZURE_OPENAI_DEPLOYMENT` - Implementatienaam van het chat completion-model (standaardwaarde voor de cursus: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Implementatienaam van het embeddings-model (standaardwaarde voor de cursus: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - API-versie (standaardwaarde: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Voor Hugging Face-modellen
-- `AZURE_INFERENCE_ENDPOINT` - Basis-URL van de Microsoft Foundry-resource (bijv. `https://<resource-name>.services.ai.azure.com`, zonder `/models` achtervoegsel) voor de modelcatalogus met meerdere providers; voorbeelden voegen `/openai/v1/` toe en gebruiken de `openai` SDK
-- `AZURE_INFERENCE_CREDENTIAL` - API-sleutel voor Microsoft Foundry Models (vervangt de buiten gebruik gestelde `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - Een model zonder redeneervermogen (bijv. `Llama-3.3-70B-Instruct`) gebruikt door de `temperature` voorbeelden, omdat redeneermodellen geen samplingbesturing ondersteunen
+- `AZURE_INFERENCE_ENDPOINT` - Basis-URL van de Microsoft Foundry-resource (bijv. `https://<resource-name>.services.ai.azure.com`, geen `/models` achtervoegsel) voor de catalogus met modellen van meerdere providers; voorbeelden voegen `/openai/v1/` toe en gebruiken de `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - API-sleutel voor Microsoft Foundry Models (vervangt de uitgefaseerde `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - Een model zonder redeneervermogen (bijv. `Llama-3.3-70B-Instruct`) gebruikt door de `temperature` voorbeelden, omdat redeneermodellen geen samplinginstellingen ondersteunen
 
 ### Modelconventies (belangrijk)
 
-- **Het standaard-chatmodel is `gpt-5-mini`** - een actueel, niet-verouderd **redeneer-** model. Vanaf 2026 zijn de oudere temperatuurinstelbare modellen uit de categorie ‘mini’ (`gpt-4o-mini`, `gpt-4.1-mini`) bezig met *uitfaseren*, daarom gebruikt het lesmateriaal standaard de GPT-5-familie.
-- **Redeneermodellen accepteren geen `temperature` en `top_p`**, en gebruiken `max_output_tokens` (Responses API) / `max_completion_tokens` (chat completions) in plaats van `max_tokens`. Voeg **geen** toe `temperature`/`top_p`/`max_tokens` aan voorbeelden die `gpt-5-mini`.
-- **gebruiken. Om `temperature`**, te demonstreren, gebruiken de voorbeelden een **Llama-** model (`Llama-3.3-70B-Instruct`) via het Microsoft Foundry Models-eindpunt (`AZURE_INFERENCE_CHAT_MODEL`). Stuur redeneermodellen aan met prompt-engineering en redeneerinstellingen, niet met samplinginstellingen.
-- **Fijn afstemmen (les 18)** behandelt `gpt-4.1-mini`: GPT-5 ondersteunt alleen fijn afstemmen met versterkend leren (RFT), niet fijn afstemmen onder toezicht (SFT) dat daar wordt getoond.
-- Lessen 20 (Mistral) en 21 (Meta) behouden `temperature`/`max_tokens` omdat ze gericht zijn op Mistral-/en Llama-modellen, die dit ondersteunen.
+- **Het standaard chatmodel is een `gpt-5-mini`** - actueel, niet-verouderd **redeneer-** model. In 2026 worden de oudere temperatuurgestuurde "mini"-modellen (`gpt-4o-mini`, `gpt-4.1-mini`) uitgefaseerd *-*, daarom standaardiseert het curriculum op de GPT-5-familie.
+- **Redeneermodellen accepteren geen `temperature` en `top_p`**, en gebruiken `max_output_tokens` (Responses API) / `max_completion_tokens` (chat completions) in plaats van `max_tokens`. Voeg **geen** toe `temperature`/`top_p`/`max_tokens` aan voorbeelden die de `gpt-5-mini`.
+- **Om `temperature`**, te demonstreren, gebruiken voorbeelden een **Llama** -model (`Llama-3.3-70B-Instruct`) via het Microsoft Foundry Models-eindpunt (`AZURE_INFERENCE_CHAT_MODEL`). Stuur redeneermodellen aan met prompt engineering en redeneerinstellingen in plaats van samplinginstellingen.
+- **Fine-tuning (les 18)** behoudt `gpt-4.1-mini`: GPT-5 ondersteunt alleen reinforcement fine-tuning (RFT), niet de supervised fine-tuning (SFT) die daar wordt getoond.
+- Lessen 20 (Mistral) en 21 (Meta) behouden `temperature`/`max_tokens` omdat ze gericht zijn op Mistral-/en Llama-modellen, die deze ondersteunen.
 
 ### Python-voorbeelden uitvoeren
 
@@ -128,59 +131,60 @@ jupyter notebook
 
 ### Werken met verschillende soorten lessen
 
-- **"‘Learn’-lessen**: Richten zich op documentatie en concepten in README.md
-- **"‘Build’-lessen**: Bevatten werkende codevoorbeelden in Python en TypeScript
-- Elke les bevat een README.md met theorie, uitleg van de code en links naar video-inhoud
+- **"Leer**: Richt je op de documentatie en concepten in README.md
+- **"Bouw**: Bevatten werkende codevoorbeelden in Python en TypeScript
+- Elke les heeft een README.md met theorie, uitleg van de code en links naar videomateriaal
 
 ## Richtlijnen voor codestijl
 
 ### Python
 
 - Gebruik `python-dotenv` voor het beheren van omgevingsvariabelen
-- Importeer de `openai` bibliotheek voor API-interacties
-- Gebruik `pylint` voor linting (enkele voorbeelden bevatten `# pylint: disable=all` voor de eenvoud)
+- Importeer de `openai` -bibliotheek voor API-interacties
+- Gebruik `pylint` voor linting (sommige voorbeelden bevatten `# pylint: disable=all` voor de eenvoud)
 - Volg de naamgevingsconventies van PEP 8
-- Sla API-referenties op in het `.env` bestand, nooit in code
+- Bewaar API-inloggegevens in het `.env` bestand, nooit in code
 
 ### TypeScript
 
-- Gebruik het `dotenv` pakket voor omgevingsvariabelen
+- Gebruik het `dotenv` -pakket voor omgevingsvariabelen
 - TypeScript-configuratie in `tsconfig.json` voor elke app
-- Gebruik het `openai` pakket voor zowel Azure OpenAI als Microsoft Foundry Models (stel de client in op het `/openai/v1/` eindpunt). Gebruik `client.responses.create` voor OpenAI-modellen zoals `gpt-5-mini`; gebruik `client.chat.completions.create` voor niet-OpenAI-modellen (bijv. Llama, Mistral) en voor de `temperature` demo's
+- Gebruik het `openai` -pakket voor zowel Azure OpenAI als Microsoft Foundry Models (richt de client op het `/openai/v1/` eindpunt). Gebruik `client.responses.create` voor OpenAI-modellen zoals `gpt-5-mini`; gebruik `client.chat.completions.create` voor niet-OpenAI-modellen (bijv. Llama, Mistral) en voor de `temperature` demo's
 - Gebruik `nodemon` voor ontwikkeling met automatisch opnieuw laden
-- Bouw vóór het uitvoeren: `npm run build` daarna `npm start`
+- Bouw de toepassing vóór het uitvoeren: `npm run build` daarna `npm start`
 
 ### Algemene conventies
 
-- Houd codevoorbeelden eenvoudig en educatief
-- Voeg opmerkingen toe waarin belangrijke concepten worden uitgelegd
-- De code van elke les moet op zichzelf staan en uitvoerbaar zijn
-- Gebruik consistente naamgeving: `aoai-` voorvoegsel voor Azure OpenAI, `oai-` voor de OpenAI API, `githubmodels-` voor Microsoft Foundry Models (verouderd voorvoegsel uit de periode van GitHub Models)
+- Houd codevoorbeelden eenvoudig en leerzaam
+- Voeg opmerkingen toe die belangrijke concepten uitleggen
+- De code van elke les moet zelfstandig zijn en uitvoerbaar
+- Gebruik consistente naamgeving: `aoai-` voorvoegsel voor Azure OpenAI, `oai-` voor de OpenAI API, `githubmodels-` voor Microsoft Foundry Models (verouderd voorvoegsel uit de tijd van GitHub Models)
 
 ## Richtlijnen voor documentatie
 
 ### Markdown-stijl
 
-- Alle URL's moeten worden omsloten door `[text](../../url)` indeling zonder extra spaties
+- Gebruik beschrijvende Markdown-links, met de linktekst tussen vierkante haken en de URL tussen haakjes
 - Relatieve links moeten beginnen met `./` of `../`
 - Alle links naar Microsoft-domeinen moeten de tracking-ID bevatten: `?WT.mc_id=academic-105485-koreyst`
-- Gebruik geen URL's met landspecifieke landinstellingen (vermijd `/en-us/`)
-- Afbeeldingen staan in de map `./images` met beschrijvende namen
+- Links naar de gegenereerde `translations/` directory hebben geen tracking-ID nodig; de doelbestanden moeten wel bestaan
+- Gebruik geen landspecifieke landinstellingen in URL's (vermijd `/en-us/`)
+- Afbeeldingen staan in de `./images` map en hebben beschrijvende namen
 - Gebruik Engelse letters, cijfers en streepjes in bestandsnamen
 
-### Vertalingsondersteuning
+### Ondersteuning voor vertalingen
 
 - De repository ondersteunt meer dan 40 talen via geautomatiseerde GitHub Actions
-- Vertalingen staan in de map `translations/` directory
+- Vertalingen staan in de `translations/` directory
 - Dien geen gedeeltelijke vertalingen in
 - Machinevertalingen worden niet geaccepteerd
-- Vertaalde afbeeldingen staan in de map `translated_images/` directory
+- Vertaalde afbeeldingen staan in de `translated_images/` directory
 
 ## Testen en valideren
 
 ### Controles vóór indiening
 
-Deze repository gebruikt GitHub Actions voor validatie. Voer het volgende uit voordat je een PR indient:
+Deze repository gebruikt GitHub Actions voor validatie. Voordat je PR's indient:
 
 1. **Markdown-links controleren**:
    ```bash
@@ -193,39 +197,46 @@ Deze repository gebruikt GitHub Actions voor validatie. Voer het volgende uit vo
    ```
 
 2. **Handmatig testen**:
-   - Python-voorbeelden testen: activeer de venv en voer scripts uit
-   - TypeScript-voorbeelden testen: `npm install`, `npm run build`, `npm start`
-   - Controleren of omgevingsvariabelen correct zijn geconfigureerd
-   - Controleren of API-sleutels werken met de codevoorbeelden
+   - Test Python-voorbeelden: activeer de venv en voer scripts uit
+   - Test TypeScript-voorbeelden: `npm install`, `npm run build`, `npm start`
+   - Controleer of omgevingsvariabelen correct zijn ingesteld
+   - Controleer of API-sleutels werken met de codevoorbeelden
 
 3. **Codevoorbeelden**:
-   - Controleren of alle code zonder fouten wordt uitgevoerd
-   - Testen met zowel Azure OpenAI als de OpenAI API, indien van toepassing
-   - Controleren of voorbeelden werken met Microsoft Foundry Models, indien ondersteund
+   - Zorg ervoor dat alle code zonder fouten wordt uitgevoerd
+   - Test waar van toepassing met zowel Azure OpenAI als de OpenAI API
+   - Controleer of voorbeelden werken met Microsoft Foundry Models, indien ondersteund
 
-### Geen geautomatiseerde tests
+### Geautomatiseerde tests
 
-Dit is een educatieve repository met de nadruk op zelfstudies en voorbeelden. Er zijn geen unit- of integratietests om uit te voeren. Validatie bestaat voornamelijk uit:
-- Codevoorbeelden handmatig testen
-- GitHub Actions voor Markdown-validatie
-- Beoordeling van educatieve inhoud door de community
+Voer vanuit de hoofdmap van de repository de gedeelde tests voor hulpprogramma's en de regressiecontroles voor wetenschappelijke voorbeelden uit:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+Bij de wetenschappelijke controles wordt notebookcode uitgevoerd met echte numerieke bibliotheken en synthetische
+reacties van providers. Ze controleren niet of modellen live beschikbaar zijn, of inloggegevens kloppen, of
+hoe de service zich gedraagt. Houd controles met live providers gescheiden en commit nooit hun geheimen.
 
 ## Richtlijnen voor pull requests
 
 ### Voordat je een PR indient
 
-1. Test codewijzigingen waar van toepassing in zowel Python als TypeScript
+1. Test codewijzigingen, waar van toepassing, in zowel Python als TypeScript
 2. Voer Markdown-validatie uit (wordt automatisch gestart bij een PR)
-3. Controleer of alle Microsoft-URL's tracking-ID's bevatten
+3. Zorg ervoor dat alle Microsoft-URL's tracking-ID's bevatten
 4. Controleer of relatieve links geldig zijn
-5. Controleer of afbeeldingen correct zijn gekoppeld
+5. Controleer of afbeeldingen correct zijn opgenomen
 
-### Indeling van de PR-titel
+### Indeling van PR-titels
 
 - Gebruik beschrijvende titels: `[Lesson 06] Fix Python example typo` of `Update README for lesson 08`
-- Verwijs indien van toepassing naar issu enummers: `Fixes #123`
+- Verwijs waar van toepassing naar issue-nummers: `Fixes #123`
 
-### Beschrijving van de PR
+### PR-beschrijving
 
 - Leg uit wat er is gewijzigd en waarom
 - Link naar gerelateerde issues
@@ -236,36 +247,36 @@ Dit is een educatieve repository met de nadruk op zelfstudies en voorbeelden. Er
 
 - Onderteken de Microsoft CLA (automatisch bij de eerste PR)
 - Fork de repository naar je account voordat je wijzigingen aanbrengt
-- Eén PR per afzonderlijke wijziging (combineer geen niet-gerelateerde oplossingen)
+- Eén PR per logische wijziging (combineer geen niet-gerelateerde oplossingen)
 - Houd PR's waar mogelijk gericht en klein
 
 ## Veelvoorkomende workflows
 
 ### Een nieuw codevoorbeeld toevoegen
 
-1. Ga naar de juiste lesmap
-2. Maak een voorbeeld in de `python/` of `typescript/` submap
+1. Ga naar de juiste lessendirectory
+2. Maak een voorbeeld in de `python/` of `typescript/` subdirectory
 3. Volg de naamgevingsconventie: `{provider}-{example-name}.{py|ts|js}`
-4. Test met echte API-referenties
-5. Vermeld nieuwe omgevingsvariabelen in de README van de les
+4. Test met daadwerkelijke API-inloggegevens
+5. Documenteer nieuwe omgevingsvariabelen in de README van de les
 
 ### Documentatie bijwerken
 
-1. Bewerk README.md in de lesmap
+1. Bewerk README.md in de lessendirectory
 2. Volg de Markdown-richtlijnen (tracking-ID's, relatieve links)
-3. Het bijwerken van vertalingen wordt afgehandeld door GitHub Actions (bewerk deze niet handmatig)
+3. Het bijwerken van vertalingen wordt afgehandeld door GitHub Actions (bewerk ze niet handmatig)
 4. Controleer of alle links geldig zijn
 
 ### Werken met Dev Containers
 
 1. De repository bevat `.devcontainer/devcontainer.json`
-2. Het script voor na het aanmaken installeert Python-afhankelijkheden automatisch
+2. Het script na het aanmaken installeert automatisch Python-afhankelijkheden
 3. Extensies voor Python en Jupyter zijn vooraf geconfigureerd
-4. De omgeving is gebaseerd op `mcr.microsoft.com/devcontainers/universal:2.11.2`
+4. De omgeving is gebaseerd op `mcr.microsoft.com/devcontainers/universal:2.13`, met Python 3.14.11 geselecteerd door de Python-functie
 
 ## Implementatie en publicatie
 
-Dit is een leerrepository — er is geen implementatieproces. Het lesmateriaal wordt gebruikt via:
+Dit is een leerrepository - er is geen implementatieproces. Het curriculum wordt gebruikt via:
 
 1. **GitHub-repository**: Directe toegang tot code en documentatie
 2. **GitHub Codespaces**: Direct beschikbare ontwikkelomgeving met vooraf geconfigureerde instellingen
@@ -283,20 +294,20 @@ npm run convert
 
 ### Veelvoorkomende problemen
 
-**Python-importfouten**:
+**Importfouten in Python**:
 - Controleer of de virtuele omgeving is geactiveerd
-- Voer uit `pip install -r requirements.txt`
-- Controleer of de Python-versie 3.9 of hoger is
+- Voer `pip install -r requirements.txt`
+- Controleer of de Python-versie 3.12 of hoger is (3.14.11 aanbevolen)
 
 **TypeScript-buildfouten**:
-- Voer uit `npm install` in de map van de betreffende app
+- Voer `npm install` uit in de specifieke app-directory
 - Controleer of de Node.js-versie compatibel is
-- Wis `node_modules` en installeer indien nodig opnieuw
+- Wis `node_modules` en installeer opnieuw indien nodig
 
-**API-verificatiefouten**:
+**Fouten bij API-verificatie**:
 - Controleer of het `.env` bestand bestaat en de juiste waarden bevat
 - Controleer of API-sleutels geldig en niet verlopen zijn
-- Controleer of de URL's van eindpunten correct zijn voor je regio
+- Controleer of de URL's van de eindpunten juist zijn voor je regio
 
 **Ontbrekende omgevingsvariabelen**:
 - Kopieer `.env.copy` naar `.env`
@@ -305,10 +316,10 @@ npm run convert
 
 ## Aanvullende bronnen
 
-- [Handleiding voor de cursusconfiguratie](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Richtlijnen voor bijdragen](./CONTRIBUTING.md)
-- [Gedragscode](./CODE_OF_CONDUCT.md)
-- [Beveiligingsbeleid](./SECURITY.md)
+- [Handleiding voor het instellen van de cursus](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [Richtlijnen voor bijdragen](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Gedragscode](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Beveiligingsbeleid](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 - [Verzameling geavanceerde codevoorbeelden](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
@@ -316,10 +327,10 @@ npm run convert
 
 - Dit is een **educatieve repository** gericht op leren, niet op productiecode
 - Voorbeelden zijn bewust eenvoudig gehouden en gericht op het uitleggen van concepten
-- De codekwaliteit is afgestemd op educatieve duidelijkheid
-- Elke les staat op zichzelf en kan afzonderlijk worden gevolgd
+- De codekwaliteit wordt afgewogen tegen educatieve duidelijkheid
+- Elke les staat op zichzelf en kan onafhankelijk worden gevolgd
 - De repository ondersteunt meerdere API-providers: Azure OpenAI, OpenAI, Microsoft Foundry Models en offlineproviders zoals Foundry Local en Ollama
-- De inhoud is meertalig en gebruikt geautomatiseerde vertaalworkflows
+- De inhoud is meertalig, met geautomatiseerde vertaalprocessen
 - Actieve community op Discord voor vragen en ondersteuning
 
 ---

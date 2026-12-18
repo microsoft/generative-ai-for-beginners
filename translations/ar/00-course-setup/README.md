@@ -1,82 +1,82 @@
-# البدء في هذه الدورة
+# البدء بهذه الدورة
 
-نحن متحمسون جدًا لبدء هذه الدورة ورؤية ما ستستلهم لبنائه باستخدام الذكاء الاصطناعي التوليدي!
+يسعدنا جدًا أن تبدأ هذه الدورة ونرى ما الذي ستلهمك لتبنيه باستخدام الذكاء الاصطناعي التوليدي!
 
-لضمان نجاحك، توضح هذه الصفحة خطوات الإعداد والمتطلبات التقنية وأين يمكنك الحصول على المساعدة إذا لزم الأمر.
+لضمان نجاحك، توضح هذه الصفحة خطوات الإعداد والمتطلبات التقنية ومكان الحصول على المساعدة عند الحاجة.
 
 ## خطوات الإعداد
 
-لبدء أخذ هذه الدورة، ستحتاج إلى إكمال الخطوات التالية.
+لبدء هذه الدورة، ستحتاج إلى إكمال الخطوات التالية.
 
-### 1. تفرع هذا المستودع
+### 1. أنشئ نسخة متفرعة من هذا المستودع
 
-[انشئ تفرعًا لهذا المستودع بأكمله](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) إلى حسابك على GitHub لتتمكن من تغيير أي كود وإكمال التحديات. يمكنك أيضًا [تمييز (⭐) هذا المستودع](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) لتجده بسهولة مع المستودعات ذات الصلة.
+[أنشئ نسخة متفرعة من المستودع بالكامل](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) إلى حسابك على GitHub لتتمكن من تغيير أي شيفرة وإكمال التحديات. ويمكنك أيضًا [إضافة نجمة إلى (🌟) هذا المستودع](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) لتسهيل العثور عليه وعلى المستودعات المرتبطة به.
 
-### 2. إنشاء مساحة أكواد (codespace)
+### 2. أنشئ مساحة Codespace
 
-لتجنب أي مشاكل اعتماد عند تشغيل الكود، نوصي بتشغيل هذه الدورة في [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
+لتجنب أي مشكلات في التبعيات عند تشغيل الشيفرة، نوصي بتشغيل هذه الدورة في [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
 
-في التفرع الخاص بك: **Code -> Codespaces -> جديد على main**
+في نسختك المتفرعة: **Code -> Codespaces -> New on main**
 
-![Dialog showing buttons to create a codespace](../../../translated_images/ar/who-will-pay.4c0609b1c7780f44.webp)
+![مربع حوار يعرض أزرارًا لإنشاء مساحة Codespace](../../../translated_images/ar/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
 #### 2.1 أضف سرًا لأمثلة OpenAI
 
-1. ⚙️ أيقونة الترس -> لوحة الأوامر -> Codespaces: إدارة سر المستخدم -> أضف سرًا جديدًا.
-2. اسم OPENAI_API_KEY، الصق مفتاحك، ثم احفظ.
+1. ⚙️ أيقونة الترس -> Command Pallete-> Codespaces : Manage user secret -> أضف سرًا جديدًا.
+2. الاسم OPENAI_API_KEY، ثم الصق مفتاحك واضغط على Save.
 
-بالنسبة إلى [الدرس 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)، تخطَّ هذه الخطوة الخاصة بمفتاح API. تستخدم عينتا Python و.NET فيه تسجيل الدخول باستخدام Microsoft Entra ID مع مشروع Foundry. اتبع إعداد التبعيات والبيئة الخاص بالدرس، بما في ذلك Python 3.11+ أو .NET 8 SDK أو إصدار أحدث.
+بالنسبة إلى [الدرس 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)تخطَّ خطوة مفتاح API هذه. تستخدم عينتا Python و.NET فيه تسجيل الدخول باستخدام Microsoft Entra ID مع مشروع Foundry. اتبع إعداد التبعيات والبيئة الخاص بالدرس، بما في ذلك Python 3.12 أو إصدار أحدث (يُوصى بالإصدار 3.14.11) أو حزمة تطوير .NET 8 SDK أو إصدار أحدث.
 
-### 3. ما التالي؟
+### 3. ما الخطوة التالية؟
 
 | أريد أن…          | انتقل إلى…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
 | ابدأ الدرس 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
-| العمل دون اتصال        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
-| إعداد مزوّد LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| اعمل دون اتصال        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| إعداد موفّر LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
 | تعرّف على متعلمين آخرين | [انضم إلى Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
-## استكشاف المشاكل وإصلاحها
+## استكشاف الأخطاء وإصلاحها
 
 
-| العرض                                    | الإصلاح                                                             |
+| العَرَض                                   | الحل                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
-| توقف بناء الحاوية لأكثر من 10 دقائق            | **Codespaces ➜ “إعادة بناء الحاوية”**                            |
-| `python: command not found`               | الطرفية لم تُربط؛ انقر **+** ➜ *bash*                    |
-| `401 Unauthorized` من OpenAI            | مفتاح `OPENAI_API_KEY` خاطئ أو منتهي الصلاحية                                |
-| VS Code يعرض “Dev container mounting…”   | حدث تحديث صفحة المتصفح—أحيانًا تفقد Codespaces الاتصال   |
-| فقدان نواة المفكرة                   | قائمة المفكرة ➜ **Kernel ▸ اختيار النواة ▸ Python 3**           |
+| تعطّل إنشاء الحاوية > 10 دقائق            | **Codespaces ➜ “Rebuild Container””**                            |
+| `python: command not found`               | لم تُرفق نافذة Terminal؛ انقر على **+** ➜ *bash*                    |
+| `401 Unauthorized` من OpenAI            | خطأ / منتهي الصلاحية `OPENAI_API_KEY`                                |
+| يعرض VS Code الرسالة “Dev container mounting…”   | حدّث علامة تبويب المتصفح—فقد يفقد Codespaces الاتصال أحيانًا   |
+| نواة Notebook غير موجودة                   | قائمة Notebook ➜ **Kernel ▸ Select Kernel ▸ Python 3**           |
 
-   أنظمة تشغيل يونكس:
+   الأنظمة المستندة إلى Unix:
 
    ```bash
    touch .env
    ```
 
-   ويندوز:
+   Windows:
 
    ```cmd
    echo . > .env
    ```
 
-3. **تحرير ملف `.env`**: افتح ملف `.env` في محرر نصوص (مثل VS Code أو Notepad++ أو أي محرر آخر). أضف الأسطر التالية إلى الملف، واستبدل العناصر النائبة بنقطة نهاية Microsoft Foundry Models ومفتاحها الفعليين (راجع [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) لمعرفة كيفية الحصول عليهما):
+3. **حرّر `.env` الملف**: افتح `.env` الملف في محرر نصوص (مثل VS Code أو Notepad++ أو أي محرر آخر). أضف الأسطر التالية إلى الملف، واستبدل العناصر النائبة بعنوان نقطة النهاية ومفتاح Microsoft Foundry Models الفعليين (اطّلع على [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) لمعرفة كيفية الحصول عليها):
 
-   > **ملاحظة:** استخدم [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) للنماذج المستضافة. يستخدم [الدرس 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) Microsoft Entra ID بدلاً من مفاتيح واجهة برمجة التطبيقات للنماذج؛ اتبع إعدادات ذلك الدرس.
+   > **ملاحظة:** استخدم [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) للنماذج المستضافة. [الدرس 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) يستخدم Microsoft Entra ID بدلًا من مفاتيح API الخاصة بالنماذج؛ اتبع تعليمات الإعداد الخاصة بالدرس.
 
    ```env
    AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **حفظ الملف**: احفظ التغييرات وأغلق محرر النصوص.
+4. **احفظ الملف**: احفظ التغييرات وأغلق محرر النصوص.
 
-5. **تثبيت `python-dotenv`**: إذا لم تكن قد ثبّتّه بالفعل، فستحتاج إلى تثبيت حزمة `python-dotenv` لتحميل متغيرات البيئة من ملف `.env` إلى تطبيق Python. يمكنك تثبيتها باستخدام `pip`:
+5. **ثبّت `python-dotenv`**: إذا لم تكن قد ثبّتَّه بعد، فستحتاج إلى تثبيت حزمة `python-dotenv` لتحميل متغيرات البيئة من الملف `.env` في تطبيق Python. يمكنك تثبيتها باستخدام `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **تحميل متغيرات البيئة في برنامج Python النصي**: في برنامج Python النصي، استخدم حزمة `python-dotenv` لتحميل متغيرات البيئة من ملف `.env`:
+6. **حمّل متغيرات البيئة في نص Python البرمجي**: في نص Python البرمجي، استخدم الحزمة `python-dotenv` لتحميل متغيرات البيئة من الملف `.env` :
 
    ```python
    from dotenv import load_dotenv
@@ -92,82 +92,75 @@
    print(endpoint)
    ```
 
-هذا كل شيء! لقد أنشأت بنجاح ملف `.env`، وأضفت بيانات اعتماد Microsoft Foundry Models، وقمت بتحميلها في تطبيق Python الخاص بك.
+هذا كل شيء! لقد أنشأت بنجاح ملف `.env` ، وأضفت بيانات اعتماد Microsoft Foundry Models، وحمّلتها إلى تطبيق Python.
 
-## كيفية التشغيل محليًا على جهاز الكمبيوتر الخاص بك
+## كيفية التشغيل محليًا على جهاز الكمبيوتر
 
-لتشغيل أمثلة Python محليًا، [ثبّت Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) وتحقّق من متطلبات الدرس. يتطلب الدرس 17 الإصدار Python 3.11+ وتبعياته الخاصة؛ ويتطلب بديله .NET حزمة SDK لـ .NET 8 أو إصدارًا أحدث.
+لتشغيل أمثلة Python محليًا، [ثبّت Python 3.14.11](https://www.python.org/downloads/release/python-31411/) واتبع [دليل الإعداد المحلي](./02-setup-local.md?WT.mc_id=academic-105485-koreyst). الحد الأدنى المطلوب للدورة هو Python 3.12. للدرس 17 تبعياته الخاصة؛ ويتطلب بديله باستخدام .NET حزمة تطوير .NET 8 SDK أو إصدارًا أحدث.
 
-لاستخدام المستودع، تحتاج إلى نسخه (استنساخه):
+ثم لاستخدام المستودع، عليك استنساخه:
 
 ```shell
 git clone https://github.com/microsoft/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-بمجرد أن تتحقق من كل شيء، يمكنك البدء!
+بعد تنزيل كل شيء، يمكنك البدء!
 
 ## خطوات اختيارية
 
 ### تثبيت Miniconda
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) هو مثبت خفيف لتثبيت [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst)، وPython، وبعض الحزم الإضافية.
-Conda هو مدير حزم يسهل عليك إعداد والتبديل بين بيئات Python [الافتراضية](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) والحزم. كما أنه مفيد لتثبيت الحزم غير المتوفرة عبر `pip`.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) مثبّت خفيف لتثبيت [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst)وPython وبعض الحزم الأخرى.
+Conda هو مدير حزم يسهّل إعداد بيئات Python مختلفة والتبديل بينها [**الافتراضية**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) والحزم. كما أنه مفيد لتثبيت الحزم غير المتاحة عبر `pip`.
 
 يمكنك اتباع [دليل تثبيت MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) لإعداده.
 
-بعد تثبيت Miniconda، تحتاج إلى نسخ [المستودع](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (إذا لم تكن قد فعلت ذلك بالفعل)
+بعد تثبيت Miniconda، عليك استنساخ المستودع [المستودع](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (إذا لم تكن قد فعلت ذلك بالفعل)
 
-بعد ذلك، تحتاج إلى إنشاء بيئة افتراضية. للقيام بذلك باستخدام Conda، قم بإنشاء ملف بيئة جديد (environment.yml). إذا كنت تستخدم Codespaces، أنشئ الملف داخل دليل `.devcontainer`، أي `.devcontainer/environment.yml`.
-
-ابدأ بملء ملف البيئة بالمقتطف أدناه:
+استخدم الملف `.devcontainer/environment.yml` المرفق. فهو يحدد أحدث إصدار من Python
+3.14 متاح في قناة `defaults` Conda:
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
   - defaults
-  - microsoft
 dependencies:
-  - python=<python-version>
-  - openai
-  - python-dotenv
+  - python=3.14
   - pip
-  - pip:
-      - azure-ai-ml
 ```
 
-إذا واجهت أخطاء عند استخدام conda، يمكنك تثبيت مكتبات Microsoft AI يدويًا باستخدام الأمر التالي في الطرفية.
+قد تتأخر إصدارات Conda عن Python.org. لاستخدام إصدار Python 3.14.11 المحدد،
+اتبع خيار Python الأصلي في [دليل الإعداد المحلي](./02-setup-local.md?WT.mc_id=academic-105485-koreyst).
+بالنسبة إلى درس له ملف متطلبات خاص به، أنشئ بيئة منفصلة و
+ثبّت تلك المتطلبات بدلًا من خلط حزم SDK.
 
-```
-conda install -c microsoft azure-ai-ml
-```
-
-يحدد ملف البيئة التبعيات التي نحتاج إليها. يشير `<environment-name>` إلى الاسم الذي ترغب في استخدامه لبيئة Conda، ويشير `<python-version>` إلى إصدار Python الذي ترغب في استخدامه. بالنسبة إلى الدرس 17، اختر `3.11` أو إصدارًا أحدث وثبّت متطلباته الخاصة بالدرس بدلًا من الاعتماد على هذه البيئة العامة وحدها.
-
-بعد ذلك، يمكنك متابعة إنشاء بيئة Conda بتنفيذ الأوامر التالية في سطر الأوامر/الطرفية
+بعد إتمام ذلك، يمكنك إنشاء بيئة Conda بتشغيل الأوامر أدناه في سطر الأوامر/الطرفية
 
 ```bash
-conda env create --name ai4beg --file .devcontainer/environment.yml # ينطبق مسار .devcontainer الفرعي فقط على إعدادات Codespace
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-راجع [دليل بيئات Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) إذا واجهت أي مشاكل.
+ارجع إلى [دليل بيئات Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) إذا واجهت أي مشكلات.
 
-### استخدام Visual Studio Code مع امتداد دعم Python
+### استخدام Visual Studio Code مع ملحق دعم Python
 
-نوصي باستخدام محرر [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) مع مثبت امتداد [دعم Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) لهذه الدورة. هذا مجرد توصية وليس شرطًا حتميًا.
+نوصي باستخدام محرر [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) مع تثبيت ملحق [دعم Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) لهذه الدورة. لكن هذه توصية وليست متطلبًا إلزاميًا
 
-> **ملاحظة**: بفتح مستودع الدورة في VS Code، لديك خيار إعداد المشروع ضمن حاوية. هذا بسبب وجود دليل [خاص `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) داخل مستودع الدورة. المزيد عن هذا لاحقًا.
+> **ملاحظة**: عند فتح مستودع الدورة في VS Code، سيظهر لك خيار إعداد المشروع داخل حاوية. ويرجع ذلك إلى [المجلد الخاص `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) الموجود ضمن مستودع الدورة. سنتناول ذلك لاحقًا.
 
-> **ملاحظة**: بمجرد نسخ المستودع وفتحه في VS Code، سيقترح تلقائيًا تثبيت امتداد دعم Python.
+> **ملاحظة**: بعد استنساخ المجلد وفتحه في VS Code، سيقترح تلقائيًا تثبيت ملحق دعم Python.
 
-> **ملاحظة**: إذا اقترح VS Code إعادة فتح المستودع داخل حاوية، رفض هذا الطلب لاستخدام نسخة Python المثبتة محليًا.
+> **ملاحظة**: إذا اقترح VS Code إعادة فتح المستودع في حاوية، فارفض هذا الطلب لاستخدام إصدار Python المثبّت محليًا.
 
 ### استخدام Jupyter في المتصفح
 
-يمكنك أيضًا العمل على المشروع باستخدام بيئة [Jupyter](https://jupyter.org?WT.mc_id=academic-105485-koreyst) مباشرة من المتصفح. توفر كل من Jupyter الكلاسيكي و[Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) بيئة تطوير ممتعة مع ميزات مثل الإكمال التلقائي، تمييز الكود، وغيرها.
+يمكنك أيضًا العمل على المشروع باستخدام بيئة [Jupyter](https://jupyter.org?WT.mc_id=academic-105485-koreyst) مباشرةً في متصفحك. ويوفر كل من Jupyter التقليدي و [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) بيئة تطوير مريحة للغاية، بميزات مثل الإكمال التلقائي وتمييز الشيفرة وغيرها.
 
-لتشغيل Jupyter محليًا، توجه إلى الطرفية/سطر الأوامر، انتقل إلى دليل الدورة، ونفذ:
+لبدء Jupyter محليًا، انتقل إلى الطرفية/وسطر الأوامر، وانتقل إلى مجلد الدورة، ثم نفّذ:
 
 ```bash
 jupyter notebook
@@ -179,59 +172,58 @@ jupyter notebook
 jupyterhub
 ```
 
-هذا سيشغل مثيل Jupyter وسيتم عرض عنوان URL للوصول إليه ضمن نافذة سطر الأوامر.
+سيؤدي هذا إلى بدء نسخة من Jupyter، وسيظهر عنوان URL للوصول إليها في نافذة سطر الأوامر.
 
-بمجرد الوصول إلى العنوان، ستشاهد مسار الدورة ويمكنك التنقل إلى أي ملف `*.ipynb`، مثل `08-building-search-applications/python/oai-solution.ipynb`.
+بعد فتح عنوان URL، ينبغي أن ترى مخطط الدورة وتتمكن من الانتقال إلى أي `*.ipynb` ملف. على سبيل المثال، `08-building-search-applications/python/oai-solution.ipynb`.
 
-### التشغيل داخل حاوية
+### التشغيل في حاوية
 
-بديل لإعداد كل شيء على جهاز الكمبيوتر الخاص بك أو في Codespace هو استخدام [الحاويات](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). يسمح دليل `.devcontainer` الخاص في مستودع الدورة لـ VS Code بإعداد المشروع ضمن حاوية. خارج Codespaces، هذا يتطلب تثبيت Docker، وبصراحة، يتطلب بعض العمل، لذا نوصي به فقط لمن لديهم خبرة في العمل مع الحاويات.
+بديلًا عن إعداد كل شيء على جهاز الكمبيوتر أو في Codespace، يمكنك استخدام [حاوية](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). يتيح المجلد الخاص `.devcontainer` ضمن مستودع الدورة لـ VS Code إعداد المشروع داخل حاوية. ويتطلب ذلك، خارج Codespaces، تثبيت Docker، وبصراحة يتطلب الأمر بعض العمل؛ لذا نوصي به فقط لمن لديهم خبرة في العمل مع الحاويات.
 
-إحدى أفضل الطرق للحفاظ على أمان مفاتيح API عند استخدام GitHub Codespaces هي باستخدام أسرار Codespace. يرجى متابعة دليل [إدارة أسرار Codespaces](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) لمعرفة المزيد عن هذا.
+من أفضل الطرق للحفاظ على أمان مفاتيح API عند استخدام GitHub Codespaces الاستعانة بأسرار Codespace. يُرجى اتباع [دليل إدارة أسرار Codespaces](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) لمعرفة المزيد.
 
 
 ## الدروس والمتطلبات التقنية
 
-تحتوي الدورة على دروس "تعلم" تشرح مفاهيم الذكاء الاصطناعي التوليدي ودروس "بناء" مع أمثلة عملية بالكود باستخدام **Python** و**TypeScript** حيث أمكن.
+تتضمن الدورة دروس «تعلّم» تشرح مفاهيم الذكاء الاصطناعي التوليدي، ودروس «أنشئ» تتضمن أمثلة برمجية عملية بكل من **Python** و **TypeScript** حيثما أمكن.
 
-للدروس البرمجية، نستخدم Azure OpenAI في Microsoft Foundry. ستحتاج إلى اشتراك Azure ومفتاح API. الوصول مفتوح - لا يتطلب تقديم طلب - لذا يمكنك [إنشاء مورد Microsoft Foundry ونشر نموذج](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) للحصول على نقطة النهاية والمفتاح.
+في دروس البرمجة، نستخدم Azure OpenAI في Microsoft Foundry. ستحتاج إلى اشتراك Azure ومفتاح API. الوصول متاح للجميع دون الحاجة إلى تقديم طلب، لذا يمكنك [إنشاء مورد Microsoft Foundry ونشر نموذج](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) للحصول على نقطة النهاية والمفتاح.
 
-كل درس برمجي يتضمن أيضًا ملف `README.md` حيث يمكنك عرض الكود والنتائج دون تشغيل أي شيء.
+يتضمن كل درس برمجي أيضًا ملفًا `README.md` يمكنك من خلاله الاطلاع على الشيفرة والمخرجات دون تشغيل أي شيء.
 
-## استخدام خدمة Azure OpenAI لأول مرة
+## استخدام خدمة Azure OpenAI للمرة الأولى
 
-إذا كانت هذه هي المرة الأولى التي تعمل فيها مع خدمة Azure OpenAI، يرجى اتباع هذا الدليل حول كيفية [إنشاء ونشر مورد خدمة Azure OpenAI.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
+إذا كانت هذه هي المرة الأولى التي تستخدم فيها خدمة Azure OpenAI، فيُرجى اتباع هذا الدليل لمعرفة كيفية [إنشاء مورد Azure OpenAI Service ونشره.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
 
-## استخدام واجهة برمجة تطبيقات OpenAI لأول مرة
+## استخدام OpenAI API للمرة الأولى
 
-إذا كانت هذه هي المرة الأولى التي تعمل فيها مع واجهة برمجة تطبيقات OpenAI، يرجى اتباع الدليل حول كيفية [إنشاء واستخدام الواجهة.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
+إذا كانت هذه هي المرة الأولى التي تستخدم فيها OpenAI API، فيُرجى اتباع الدليل لمعرفة كيفية [إنشاء الواجهة واستخدامها.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
 
-## لقاء متعلمين آخرين
+## تعرّف على متعلمين آخرين
 
-أنشأنا قنوات في خادمنا الرسمي [AI Community Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) للقاء متعلمين آخرين. هذه طريقة رائعة للتواصل مع رواد أعمال وبناة وطلاب يشاركونك الاهتمام ويريدون التقدم في مجال الذكاء الاصطناعي التوليدي.
+أنشأنا قنوات في خادم Discord الرسمي الخاص بـ [مجتمع الذكاء الاصطناعي](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) للتواصل مع متعلمين آخرين. وهذه طريقة رائعة للتواصل مع رواد الأعمال والمطورين والطلاب وغيرهم ممن يسعون إلى تطوير مهاراتهم في الذكاء الاصطناعي التوليدي.
 
-[![Join discord channel](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+[![انضم إلى قناة Discord](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 
-سيكون فريق المشروع أيضًا على هذا الخادم لمساعدة أي متعلمين.
+وسيكون فريق المشروع موجودًا أيضًا على خادم Discord هذا لمساعدة المتعلمين.
 
 ## المساهمة
 
-هذه الدورة هي مبادرة مفتوحة المصدر. إذا لاحظت مجالات للتحسين أو مشاكل، يرجى إنشاء [طلب سحب](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) أو تسجيل [مشكلة في GitHub](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
+هذه الدورة مبادرة مفتوحة المصدر. إذا لاحظت جوانب تحتاج إلى تحسين أو مشكلات، فيُرجى إنشاء [طلب سحب](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) أو الإبلاغ عن [مشكلة على GitHub](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
 
-سيتابع فريق المشروع كل المساهمات. المساهمة في المصادر المفتوحة طريقة رائعة لبناء مسيرتك في الذكاء الاصطناعي التوليدي.
+سيتابع فريق المشروع جميع المساهمات. وتُعد المساهمة في المشاريع مفتوحة المصدر طريقة رائعة لبناء مسيرتك المهنية في مجال الذكاء الاصطناعي التوليدي.
 
-معظم المساهمات تتطلب موافقتك على اتفاقية ترخيص المساهم (CLA) التي تصرح فيها بأن لديك الحق وأنك تمنحنا حقوق استخدام مساهمتك. للتفاصيل، زر [موقع اتفاقية ترخيص المساهم (CLA)](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
+تتطلب معظم المساهمات موافقتك على اتفاقية ترخيص المساهم (CLA) التي تقرّ فيها بأن لديك الحق في منحنا حقوق استخدام مساهمتك، وأنك تمنحنا هذه الحقوق بالفعل. للتفاصيل، تفضل بزيارة [موقع اتفاقية ترخيص المساهم CLA](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
 
-هام: عند ترجمة النص في هذا المستودع، يرجى التأكد من عدم استخدام الترجمة الآلية. سنقوم بالتحقق من الترجمات عبر المجتمع، لذا يرجى التطوع فقط لترجمات اللغات التي تجيدها.
+مهم: عند ترجمة نصوص هذا المستودع، يُرجى التأكد من عدم استخدام الترجمة الآلية. سنتحقق من الترجمات بمساعدة المجتمع، لذا يُرجى التطوع للترجمة إلى اللغات التي تتقنها فقط.
 
+عند تقديم طلب سحب، سيحدد روبوت CLA تلقائيًا ما إذا كان عليك تقديم اتفاقية CLA، وسيضيف العلامات المناسبة إلى طلب السحب (مثل تسمية أو تعليق). ما عليك سوى اتباع التعليمات التي يقدمها الروبوت. لن تحتاج إلى القيام بذلك إلا مرة واحدة في جميع المستودعات التي تستخدم اتفاقية CLA الخاصة بنا.
 
-عند تقديم طلب سحب، سيقوم روبوت CLA تلقائيًا بتحديد ما إذا كنت بحاجة إلى تقديم اتفاقية CLA وتزيين طلب السحب بشكل مناسب (مثل التسمية أو التعليق). ما عليك سوى اتباع التعليمات التي يقدمها الروبوت. ستحتاج إلى القيام بذلك مرة واحدة فقط عبر جميع المستودعات التي تستخدم CLA الخاص بنا.
+اعتمد هذا المشروع [مدونة قواعد السلوك للمصدر المفتوح من Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). لمزيد من المعلومات، اقرأ الأسئلة الشائعة حول مدونة قواعد السلوك أو تواصل مع [راسل opencode](mailto:opencode@microsoft.com) إذا كانت لديك أسئلة أو تعليقات إضافية.
 
-اعتمد هذا المشروع [مدونة قواعد السلوك للمصدر المفتوح من Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). لمزيد من المعلومات، اقرأ الأسئلة الشائعة حول مدونة قواعد السلوك أو تواصل مع [راسل opencode](mailto:opencode@microsoft.com) إذا كانت لديك أي أسئلة أو تعليقات إضافية.
+## هيا بنا نبدأ
 
-## لنبدأ
-
-بعد أن أكملت الخطوات اللازمة لإتمام هذه الدورة، دعنا نبدأ بالحصول على [مقدمة في الذكاء الاصطناعي التوليدي ونماذج اللغة الكبيرة](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
+بعد إكمال الخطوات اللازمة لهذه الدورة، لنبدأ بالتعرّف على [الذكاء الاصطناعي التوليدي ونماذج اللغة الكبيرة LLMs](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
 
 ---
 

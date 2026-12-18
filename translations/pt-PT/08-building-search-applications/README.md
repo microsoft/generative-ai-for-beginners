@@ -89,7 +89,7 @@ Do ponto de vista matemático, a similaridade do cosseno mede o cosseno do ângu
 
 De seguida, vamos aprender como construir uma aplicação de pesquisa usando Embeddings. A aplicação de pesquisa permitirá que os estudantes pesquisem por um vídeo digitando uma pergunta. A aplicação de pesquisa devolverá uma lista de vídeos que são relevantes para a pergunta. A aplicação de pesquisa também devolverá um link para o local no vídeo onde a resposta à pergunta está localizada.
 
-Esta solução foi construída e testada no Windows 11, macOS, e Ubuntu 22.04 usando Python 3.10 ou superior. Pode descarregar o Python a partir de [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Utilize Python 3.12 ou posterior para esta solução; recomenda-se Python 3.14.11 para um novo ambiente. Consulte o [guia de configuração local](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) no Windows, macOS ou Linux e instale os requisitos desta lição num ambiente separado.
 
 ## Exercício - construir uma aplicação de pesquisa para capacitar os estudantes
 

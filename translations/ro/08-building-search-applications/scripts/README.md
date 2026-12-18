@@ -1,10 +1,10 @@
 # Pregătirea datelor de transcriere
 
-Scripturile de pregătire a datelor de transcriere descarcă transcrierile videoclipurilor YouTube și le pregătesc pentru a fi utilizate cu exemplul Semantic Search with OpenAI Embeddings and Functions.
+Scripturile de pregătire a datelor de transcriere descarcă transcrierile videoclipurilor de pe YouTube și le pregătesc pentru a fi utilizate cu exemplul Semantic Search with OpenAI Embeddings and Functions.
 
 Scripturile de pregătire a datelor de transcriere au fost testate pe cele mai recente versiuni de Windows 11, macOS Ventura și Ubuntu 22.04 (și versiunile ulterioare).
 
-## Creați resursele Azure OpenAI Service necesare
+## Creați resursele necesare pentru Azure OpenAI Service
 
 > [!IMPORTANT]
 > Vă recomandăm să actualizați Azure CLI la cea mai recentă versiune pentru a asigura compatibilitatea cu OpenAI
@@ -14,7 +14,7 @@ Scripturile de pregătire a datelor de transcriere au fost testate pe cele mai r
 
 > [!NOTE]
 > Pentru aceste instrucțiuni, folosim grupul de resurse numit „semantic-video-search” din East US.
-> Puteți schimba numele grupului de resurse, dar dacă schimbați locația resurselor, 
+> Puteți schimba numele grupului de resurse, dar, când schimbați locația resurselor, 
 > consultați [tabelul disponibilității modelelor](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Obțineți punctul final și cheile pentru utilizarea în această aplicație
+1. Obțineți punctul final și cheile pentru a le utiliza în această aplicație
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -39,7 +39,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 
 1. Implementați următoarele modele:
    - `text-embedding-3-small` versiunea `1`, cu numele `text-embedding-3-small`
-   - `gpt-5-mini` cu numele `gpt-5-mini`
+   - `gpt-5-mini` numit `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -62,13 +62,13 @@ az cognitiveservices account deployment create \
 
 ## Software necesar
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) sau o versiune ulterioară
+- [Python 3.12 sau o versiune ulterioară](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); Python 3.14.11 este recomandat pentru un mediu nou.
 
 ## Variabile de mediu
 
-Pentru a rula scripturile de pregătire a datelor de transcriere YouTube, sunt necesare următoarele variabile de mediu.
+Următoarele variabile de mediu sunt necesare pentru a rula scripturile de pregătire a datelor pentru transcrierile de pe YouTube.
 
-### În Windows
+### Pe Windows
 
 Se recomandă să adăugați variabilele la `user` variabilele de mediu.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` pentru [USER] > `New`.
@@ -81,9 +81,9 @@ AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-### În Linux și macOS
+### Pe Linux și macOS
 
-Se recomandă să adăugați următoarele exporturi în `~/.bashrc` sau `~/.zshrc` fișier.
+Se recomandă să adăugați următoarele comenzi export la `~/.bashrc` sau `~/.zshrc` fișier.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,9 +95,9 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Instalați bibliotecile Python necesare
 
-Scripturile de pregătire a datelor sunt incluse în acest depozit; nu este necesar să clonați un depozit separat cu exemplul. Din rădăcina depozitului, accesați folderul scripts și creați un mediu virtual.
+Scripturile de pregătire a datelor sunt incluse în acest depozit; nu este nevoie să clonați un depozit separat pentru exemplu. Din directorul rădăcină al depozitului, accesați folderul scripts și creați un mediu virtual.
 
-În Windows:
+Pe Windows:
 
 ```powershell
 cd .\08-building-search-applications\scripts
@@ -106,7 +106,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-În macOS și Linux:
+Pe macOS și Linux:
 
 ```bash
 cd 08-building-search-applications/scripts
@@ -115,23 +115,23 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Rulați scripturile de pregătire a datelor de transcriere YouTube
+## Rulați scripturile de pregătire a datelor pentru transcrierile de pe YouTube
 
-Rulați comanda corespunzătoare sistemului dvs. de operare din folderul `08-building-search-applications/scripts` . Scripturile apelează API-ul YouTube Data și Azure OpenAI, ceea ce poate genera costuri.
+Rulați comanda pentru sistemul dvs. de operare din `08-building-search-applications/scripts` folder. Scripturile apelează API-ul YouTube Data și Azure OpenAI, ceea ce poate genera costuri.
 
-### În Windows
+### Pe Windows
 
 ```powershell
 .\prepare_transcripts_ai_show.ps1
 ```
 
-### În macOS și Linux
+### Pe macOS și Linux
 
 ```bash
 ./prepare_transcripts_ai_show.sh
 ```
 
-Indexul de căutare pentru trei minute este scris în `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Indexul de căutare de trei minute este scris în `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

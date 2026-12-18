@@ -1,21 +1,21 @@
 # Preparazione dei dati di trascrizione
 
-Gli script di preparazione dei dati di trascrizione scaricano le trascrizioni dei video di YouTube e le preparano per l'uso con l'esempio Semantic Search with OpenAI Embeddings and Functions.
+Gli script di preparazione dei dati di trascrizione scaricano le trascrizioni dei video di YouTube e le preparano per l'uso con l'esempio Ricerca semantica con incorporamenti e funzioni di OpenAI.
 
-Gli script di preparazione dei dati di trascrizione sono stati testati sulle versioni più recenti di Windows 11, macOS Ventura e Ubuntu 22.04 (e successive).
+Gli script di preparazione dei dati di trascrizione sono stati testati con le versioni più recenti di Windows 11, macOS Ventura e Ubuntu 22.04 (e versioni successive).
 
 ## Creare le risorse necessarie di Azure OpenAI Service
 
 > [!IMPORTANT]
-> Ti consigliamo di aggiornare Azure CLI alla versione più recente per garantire la compatibilità con OpenAI
-> Vedi [la documentazione](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Ti consigliamo di aggiornare Azure CLI all'ultima versione per garantire la compatibilità con OpenAI
+> Consulta la [documentazione](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Creare un gruppo di risorse
 
 > [!NOTE]
-> Per queste istruzioni, usiamo il gruppo di risorse denominato "semantic-video-search" in Stati Uniti orientali.
-> Puoi modificare il nome del gruppo di risorse, ma se modifichi la località delle risorse, 
-> controlla la [tabella della disponibilità dei modelli](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> Per queste istruzioni usiamo il gruppo di risorse denominato "semantic-video-search" in Stati Uniti orientali.
+> Puoi modificare il nome del gruppo di risorse, ma se cambi la località delle risorse, 
+> consulta la [tabella di disponibilità dei modelli](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Recuperare l'endpoint e le chiavi da usare in questa applicazione
+1. Ottenere l'endpoint e le chiavi da usare in questa applicazione
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -62,11 +62,11 @@ az cognitiveservices account deployment create \
 
 ## Software necessario
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) o versioni successive
+- [Python 3.12 o versione successiva](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); si consiglia Python 3.14.11 per un nuovo ambiente.
 
 ## Variabili di ambiente
 
-Per eseguire gli script di preparazione dei dati di trascrizione di YouTube, sono necessarie le seguenti variabili di ambiente.
+Per eseguire gli script di preparazione dei dati di trascrizione di YouTube sono necessarie le seguenti variabili di ambiente.
 
 ### In Windows
 
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### In Linux e macOS
 
-Si consiglia di aggiungere le seguenti istruzioni export al `~/.bashrc` oppure al `~/.zshrc` file.
+Si consiglia di aggiungere le seguenti istruzioni export al `~/.bashrc` o `~/.zshrc` file.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Installare le librerie Python necessarie
 
-Gli script di preparazione dei dati sono inclusi in questo repository; non è necessario clonare un repository di esempio separato. Dalla radice del repository, accedi alla cartella degli script e crea un ambiente virtuale.
+Gli script di preparazione dei dati sono inclusi in questo repository; non è necessario clonare un repository di esempio separato. Dalla directory principale del repository, accedi alla cartella degli script e crea un ambiente virtuale.
 
 In Windows:
 
@@ -117,7 +117,7 @@ python -m pip install -r requirements.txt
 
 ## Eseguire gli script di preparazione dei dati di trascrizione di YouTube
 
-Esegui il comando relativo al tuo sistema operativo dalla cartella `08-building-search-applications/scripts` . Gli script chiamano YouTube Data API e Azure OpenAI, il cui utilizzo può comportare dei costi.
+Esegui il comando corrispondente al tuo sistema operativo dalla cartella `08-building-search-applications/scripts` . Gli script chiamano l'API YouTube Data e Azure OpenAI, e potrebbero comportare dei costi.
 
 ### In Windows
 

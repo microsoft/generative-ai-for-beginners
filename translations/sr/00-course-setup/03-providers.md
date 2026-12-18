@@ -1,40 +1,40 @@
 # Избор и конфигурисање LLM провајдера 🔑
 
-Задаци се **могу** подесити и тако да раде са једном или више имплементација великих језичких модела (LLM) преко подржаног провајдера услуге као што су OpenAI, Azure или Hugging Face. Они обезбеђују _хостовану крајњу тачку_ (API) којој можемо програмски да приступимо уз одговарајуће акредитиве (API кључ или токен). У овом курсу разматрамо следеће провајдере:
+Задаци **могу** такође да се подесе за рад са једним или више великих језичких модела (LLM) преко подржаног добављача услуга као што су OpenAI, Azure или Hugging Face. Они обезбеђују _хостовану крајњу тачку_ (API) којој програмски можемо да приступимо уз одговарајуће акредитиве (API кључ или токен). У овом курсу разматрамо следеће провајдере:
 
- - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) са различитим моделима, укључујући основну GPT серију.
+ - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) са разноврсним моделима, укључујући основну GPT серију.
  - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) за OpenAI моделе, са фокусом на спремност за предузећа
- - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) за моделе компанија OpenAI, Meta, Mistral, Cohere, Microsoft и других, са аутентификацијом помоћу Microsoft Entra ID-а или API кључа ресурса, у зависности од подршке крајње тачке
- - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) за моделе отвореног кода и сервер за инференцију
- - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) или [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) ако бисте радије покретали моделе потпуно ван мреже на свом уређају, без потребе за претплатом на услугу у облаку
+ - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) за моделе компанија OpenAI, Meta, Mistral, Cohere, Microsoft и других, уз Microsoft Entra ID или аутентификацију помоћу кључа API-ја ресурса, у зависности од подршке крајње тачке
+ - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) за моделе отвореног кода и сервер за закључивање
+ - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) или [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) ако бисте радије покретали моделе потпуно ван мреже на сопственом уређају, без потребе за претплатом на услугу у облаку
 
-**За ове вежбе мораћете да користите сопствене налоге**. Задаци су изборни, па можете да изаберете да подесите једног, све — или ниједног — провајдера, у зависности од својих интересовања. Неколико упутстава за регистрацију:
+**За ове вежбе мораћете да користите сопствене налоге**. Задаци нису обавезни, па можете да изаберете да подесите једног, све или ниједног провајдера, у зависности од својих интересовања. Неколико смерница за регистрацију:
 
-| Регистрација | Цена | API кључ | Окружење за испробавање | Коментари |
+| Регистрација | Цена | API кључ | Окружење за експериментисање | Напомене |
 |:---|:---|:---|:---|:---|
-| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [Цене](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [На нивоу пројекта](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [Без кода, веб](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | Доступно је више модела |
-| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [Цене](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [Брзи почетак за SDK](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [Брзи почетак за Studio](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [Потребно је унапред поднети захтев за приступ](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
-| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [Цене](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [Подешавање пројекта](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [Foundry окружење за испробавање](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | Потребна је Azure претплата; проверите накнаде за моделе и алате, испуњеност услова за пробни период и квоте |
-| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [Цене](https://huggingface.co/pricing) | [Токени за приступ](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chat има ограничен број модела](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
-| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | Бесплатно (ради на вашем уређају) | Није потребан | [Локални CLI/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | Потпуно ван мреже, крајња тачка компатибилна са OpenAI-јем |
+| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [Цене](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [Засновано на пројекту](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [Без кода, веб](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | Доступно је више модела |
+| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [Цене](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [Брзи почетак за SDK](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [Брзи почетак за Studio](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [Приступ треба затражити унапред](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
+| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [Цене](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [Подешавање пројекта](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [Foundry окружење за експериментисање](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | Потребна је Azure претплата; проверите трошкове/коришћења алата, испуњавање услова за пробни период и квоте |
+| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [Цене](https://huggingface.co/pricing) | [Токени за приступ](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chat има ограничен избор модела](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
+| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | Бесплатно (покреће се на вашем уређају) | Није потребно | [Локални CLI/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | Потпуно ван мреже, крајња тачка компатибилна са OpenAI-јем |
 | | | | | |
 
-Пратите упутства у наставку да бисте _конфигурисали_ ово спремиште за коришћење са различитим провајдерима. Задаци за које је потребан одређени провајдер садржаће једну од ових ознака у називу датотеке:
+Пратите упутства у наставку да бисте _конфигурисали_ ово спремиште за коришћење са различитим провајдерима. Задаци за које је потребан одређени провајдер имаће једну од ових ознака у имену датотеке:
 
-- `aoai` - потребна је Azure OpenAI крајња тачка и кључ
-- `oai` - потребна је OpenAI крајња тачка и кључ
-- `hf` - потребан је Hugging Face токен
-- `githubmodels` - застарели префикс назива датотеке; за ове мигриране примере потребна је крајња тачка и кључ за Microsoft Foundry Models
+- `aoai` - захтева Azure OpenAI крајњу тачку и кључ
+- `oai` - захтева OpenAI крајњу тачку и кључ
+- `hf` - захтева Hugging Face токен
+- `githubmodels` - застарели префикс имена датотеке; ови мигрирани примери захтевају крајњу тачку и кључ за Microsoft Foundry Models
 
 Можете да конфигуришете једног, ниједног или све провајдере. Повезани задаци ће једноставно пријавити грешку ако недостају акредитиви.
 
-## Креирање датотеке `.env`
+## Креирање `.env` датотеке
 
-Претпостављамо да сте већ прочитали горња упутства, регистровали се код одговарајућег провајдера и добили потребне акредитиве за потврду идентитета (API_KEY или токен). За Azure OpenAI претпостављамо и да имате важећу имплементацију услуге Azure OpenAI (крајњу тачку) са најмање једним GPT моделом имплементираним за довршавање ћаскања.
+Претпостављамо да сте већ прочитали горенаведене смернице, регистровали се код одговарајућег провајдера и прибавили потребне акредитиве за аутентификацију (API_KEY или токен). За Azure OpenAI претпостављамо и да имате важећу инстанцу Azure OpenAI Service-а (крајњу тачку) са најмање једним GPT моделом распоређеним за довршавање ћаскања.
 
-Следећи корак је конфигурисање **променљивих локалног окружења** на следећи начин:
+Следећи корак је конфигурисање **локалних променљивих окружења** на следећи начин:
 
-1. Потражите у основној фасцикли датотеку `.env.copy` која би требало да садржи нешто попут овога:
+1. У основној фасцикли потражите `.env.copy` датотеку која би требало да има садржај попут овог:
 
    ```bash
    # OpenAI Provider
@@ -56,62 +56,62 @@
    HUGGING_FACE_API_KEY='<add your HuggingFace API or token here>'
    ```
 
-2. Копирајте ту датотеку у `.env` помоћу доње команде. Ова датотека је _изузета из праћења у Git-у_, чиме се тајне чувају на сигурном.
+2. Копирајте ту датотеку у `.env` помоћу наредбе у наставку. Ова датотека је _искључена из праћења помоћу gitignore-а_, како би тајне остале безбедне.
 
    ```bash
    cp .env.copy .env
    ```
 
-3. Унесите вредности (замените чуваре места на десној страни од `=`) као што је описано у следећем одељку.
+3. Попуните вредности (замените резервна места на десној страни датотеке `=`) као што је описано у следећем одељку.
 
-4. (Опционо) Ако користите GitHub Codespaces, можете да сачувате променљиве окружења као _Codespaces тајне_ повезане са овим спремиштем. У том случају нећете морати да подешавате локалну .env датотеку. **Међутим, имајте на уму да ова опција функционише само ако користите GitHub Codespaces.** И даље ћете морати да подесите .env датотеку ако уместо тога користите Docker Desktop.
+4. (Опција) Ако користите GitHub Codespaces, можете да сачувате променљиве окружења као _Codespaces тајне_ повезане са овим спремиштем. У том случају нећете морати да подешавате локалну .env датотеку. **Међутим, имајте на уму да ова опција функционише само ако користите GitHub Codespaces.** И даље ћете морати да подесите .env датотеку ако уместо тога користите Docker Desktop.
 
-## Попуњавање датотеке `.env`
+## Попуњавање `.env` датотеке
 
-Хајде да укратко погледамо називе променљивих како бисмо разумели шта представљају:
+Хајде да укратко погледамо називе променљивих да бисмо разумели шта представљају:
 
 | Променљива  | Опис  |
 | :--- | :--- |
-| HUGGING_FACE_API_KEY | Ово је кориснички токен за приступ који сте подесили у свом профилу |
-| OPENAI_API_KEY | Ово је кључ за овлашћивање коришћења услуге за крајње тачке OpenAI-ја које нису Azure |
-| AZURE_OPENAI_API_KEY | Ово је кључ за овлашћивање коришћења те услуге |
-| AZURE_OPENAI_ENDPOINT | Ово је имплементирана крајња тачка за Azure OpenAI ресурс |
-| AZURE_OPENAI_DEPLOYMENT | Ово је крајња тачка имплементације модела за _генерисање текста_ |
-| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | Ово је крајња тачка имплементације модела за _угнежђивање текста_ |
-| AZURE_INFERENCE_ENDPOINT | Ово је основна крајња тачка вашег Microsoft Foundry ресурса (нпр. `https://<resource-name>.services.ai.azure.com`), која се користи за Microsoft Foundry Models. Примери јој додају `/openai/v1/` |
+| HUGGING_FACE_API_KEY | Ово је кориснички приступни токен који сте подесили у свом профилу |
+| OPENAI_API_KEY | Ово је ауторизациони кључ за коришћење услуге за OpenAI крајње тачке које нису Azure |
+| AZURE_OPENAI_API_KEY | Ово је ауторизациони кључ за коришћење те услуге |
+| AZURE_OPENAI_ENDPOINT | Ово је распоређена крајња тачка Azure OpenAI ресурса |
+| AZURE_OPENAI_DEPLOYMENT | Ово је крајња тачка распоређивања _модела за генерисање текста_ модела |
+| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | Ово је крајња тачка распоређивања _модела за уграђивање текста_ модела |
+| AZURE_INFERENCE_ENDPOINT | Ово је основна крајња тачка вашег Microsoft Foundry ресурса (нпр. `https://<resource-name>.services.ai.azure.com`), која се користи за Microsoft Foundry Models. Примери јој додају `/openai/v1/` на крај |
 | AZURE_INFERENCE_CREDENTIAL | Ово је API кључ за ваш Microsoft Foundry пројекат |
 | | |
 
-Напомена: Последње две Azure OpenAI променљиве представљају подразумевани модел за довршавање ћаскања (генерисање текста) и векторску претрагу (угнежђивање), тим редоследом. Упутства за њихово подешавање биће наведена у одговарајућим задацима.
+Напомена: Последње две Azure OpenAI променљиве означавају подразумевани модел за довршавање ћаскања (генерисање текста) и претрагу вектора (уграђивања) редом. Упутства за њихово подешавање биће наведена у одговарајућим задацима.
 
-## Конфигурисање Azure OpenAI-ја: са портала
+## Конфигурисање Azure OpenAI-ја: преко портала
 
-> **Напомена:** Azure OpenAI Service је сада део услуге [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). Ресурси и имплементације су и даље приказани на Azure порталу, али се свакодневно управљање моделима (имплементације, окружење за испробавање, надгледање) сада обавља на порталу Foundry, уместо у старом самосталном „Azure OpenAI Studio“ окружењу.
+> **Напомена:** Azure OpenAI Service је сада део услуге [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). Ресурси и распоређивања су и даље приказани на Azure порталу, али се свакодневно управљање моделима (распоређивање, окружење за експериментисање, надгледање) сада обавља на порталу Foundry уместо у старом самосталном окружењу „Azure OpenAI Studio“.
 
-Вредности крајње тачке и кључа за Azure OpenAI налазе се на [Azure порталу](https://portal.azure.com?WT.mc_id=academic-105485-koreyst), па хајде да почнемо одатле.
+Вредности крајње тачке и кључа за Azure OpenAI пронаћи ћете на [Azure порталу](https://portal.azure.com?WT.mc_id=academic-105485-koreyst) па почнимо одатле.
 
 1. Идите на [Azure портал](https://portal.azure.com?WT.mc_id=academic-105485-koreyst)
-1. Кликните на опцију **Keys and Endpoint** у бочној траци (мени са леве стране).
-1. Кликните на **Show Keys** — требало би да видите следеће: KEY 1, KEY 2 и Endpoint.
-1. За AZURE_OPENAI_API_KEY користите вредност KEY 1
-1. За AZURE_OPENAI_ENDPOINT користите вредност Endpoint
+1. Кликните на **Кључеви и крајња тачка** опцију на бочној траци (са леве стране).
+1. Кликните на **Прикажи кључеве** — требало би да видите следеће: KEY 1, KEY 2 и Endpoint.
+1. Користите вредност KEY 1 за AZURE_OPENAI_API_KEY
+1. Користите вредност Endpoint за AZURE_OPENAI_ENDPOINT
 
-Затим су нам потребне крајње тачке за одређене моделе које смо имплементирали.
+Затим су нам потребне крајње тачке за конкретне моделе које смо распоредили.
 
-1. Кликните на опцију **Model deployments** у бочној траци (мени са леве стране) за Azure OpenAI ресурс.
-1. На одредишној страници кликните на **Go to Microsoft Foundry portal** (или **Manage Deployments**, у зависности од типа вашег ресурса)
+1. Кликните на **Распоређивања модела** опцију на бочној траци (менија са леве стране) за Azure OpenAI ресурс.
+1. На одредишној страници кликните на **Иди на портал Microsoft Foundry** (или **Управљај распоређивањима**, у зависности од типа ресурса)
 
-То ће вас одвести на портал Microsoft Foundry, где ћемо пронаћи остале вредности, као што је описано у наставку.
+Тако ћете отићи на портал Microsoft Foundry, где ћемо пронаћи остале вредности описане у наставку.
 
-## Конфигурисање Azure OpenAI-ја: са портала Microsoft Foundry
+## Конфигурисање Azure OpenAI-ја: преко портала Microsoft Foundry
 
-1. Идите на [портал Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) **из свог ресурса**, као што је претходно описано.
-1. Кликните на картицу **Deployments** (бочна трака са леве стране) да бисте видели тренутно имплементиране моделе.
-1. Ако жељени модел није имплементиран, употребите опцију **Deploy model** да бисте га имплементирали из [каталога модела](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+1. Идите на [портал Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) **из свог ресурса** као што је описано изнад.
+1. Кликните на картицу **Распоређивања** на бочној траци (са леве стране) да бисте видели тренутно распоређене моделе.
+1. Ако жељени модел није распоређен, користите опцију **Распореди модел** да бисте га распоредили из [каталога модела](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 1. Биће вам потребан модел за _генерисање текста_ — препоручујемо: **gpt-5-mini**
-1. Биће вам потребан модел за _угнежђивање текста_ — препоручујемо **text-embedding-3-small**
+1. Биће вам потребан модел за _уграђивање текста_ — препоручујемо **text-embedding-3-small**
 
-Сада ажурирајте променљиве окружења тако да одражавају коришћени _назив имплементације_. То је обично исто што и назив модела, осим ако га нисте изричито променили. На пример, могли бисте да имате:
+Сада ажурирајте променљиве окружења тако да одговарају коришћеном _називу распоређивања_ . То ће обично бити исти назив као назив модела, осим ако га нисте изричито променили. На пример, могли бисте да имате:
 
 ```bash
 AZURE_OPENAI_DEPLOYMENT='gpt-5-mini'
@@ -120,53 +120,53 @@ AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='text-embedding-3-small'
 
 **Не заборавите да сачувате .env датотеку када завршите**. Сада можете да затворите датотеку и вратите се на упутства за покретање бележнице.
 
-## Конфигурисање OpenAI-ја: из профила
+## Конфигурисање OpenAI-ја: преко профила
 
-Ваш OpenAI API кључ можете пронаћи на свом [OpenAI налогу](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst). Ако га немате, можете да отворите налог и направите API кључ. Када добијете кључ, можете да га употребите за попуњавање променљиве `OPENAI_API_KEY` у датотеци `.env`.
+Свој OpenAI API кључ можете да пронађете на свом [OpenAI налогу](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst). Ако га немате, можете да отворите налог и направите API кључ. Када добијете кључ, можете да га унесете у променљиву `OPENAI_API_KEY` у `.env` датотеци.
 
-## Конфигурисање Hugging Face-а: из профила
+## Конфигурисање Hugging Face-а: преко профила
 
-Hugging Face токен можете пронаћи у свом профилу, у одељку [Access Tokens](https://huggingface.co/settings/tokens?WT.mc_id=academic-105485-koreyst). Немојте га јавно објављивати нити делити. Уместо тога, направите нови токен за коришћење у овом пројекту и копирајте га у датотеку `.env`, у променљиву `HUGGING_FACE_API_KEY`. _Напомена:_ Технички, ово није API кључ, али се користи за потврду идентитета, па задржавамо ту конвенцију именовања ради доследности.
+Свој Hugging Face токен можете да пронађете у профилу, у одељку [Токени за приступ](https://huggingface.co/settings/tokens?WT.mc_id=academic-105485-koreyst). Немојте их јавно објављивати нити делити. Уместо тога, направите нови токен за овај пројекат и копирајте га у `.env` датотеку, у променљиву `HUGGING_FACE_API_KEY` . _Напомена:_ Технички гледано, ово није API кључ, али се користи за аутентификацију, па ради доследности задржавамо тај назив.
 
-## Конфигурисање Microsoft Foundry Models-а: са портала
+## Конфигурисање Microsoft Foundry Models-а: преко портала
 
-> **Напомена:** Microsoft Foundry Models нуди каталог модела више провајдера. Коришћење није нужно бесплатно: проверите обрачун претплате, цене модела и квоте. Постојећи примери за курс користе стандардни OpenAI SDK преко крајње тачке ресурса `/openai/v1/`.
+> **Напомена:** Microsoft Foundry Models нуди каталог модела више провајдера. Коришћење није нужно бесплатно: проверите обрачун претплате, цене модела и квоте. Постојећи примери из курса користе стандардни OpenAI SDK преко крајње тачке ресурса `/openai/v1/` .
 
 1. Идите на [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) и направите (или отворите) Foundry пројекат.
-1. Прегледајте [каталог модела](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) и имплементирајте модел, на пример `gpt-5-mini`.
-1. На страници пројекта **Overview** копирајте **endpoint** и **API key**.
-1. Употребите вредност кључа за `AZURE_INFERENCE_CREDENTIAL`, а основну URL адресу ресурса за `AZURE_INFERENCE_ENDPOINT` у својој датотеци `.env` — само `https://<resource-name>.services.ai.azure.com`, без суфикса `/models` или `/api/projects/...`. Примери јој додају `/openai/v1/` и користе SDK `openai`, па иста крајња тачка функционише за OpenAI моделе (нпр. `gpt-5-mini`) и друге моделе из каталога (нпр. `Llama-3.3-70B-Instruct`).
+1. Прегледајте [каталог модела](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) и распоредите модел, на пример `gpt-5-mini`.
+1. На страници **Преглед** пројекта копирајте **крајњу тачку** и **API кључ**.
+1. Користите вредност кључа за `AZURE_INFERENCE_CREDENTIAL` а основни URL ресурса за `AZURE_INFERENCE_ENDPOINT` у својој `.env` датотеци — само `https://<resource-name>.services.ai.azure.com`, без наставка `/models` или `/api/projects/...` . Примери јој додају `/openai/v1/` и користе `openai` SDK, па иста крајња тачка функционише за OpenAI моделе (нпр. `gpt-5-mini`) и друге моделе из каталога (нпр. `Llama-3.3-70B-Instruct`).
 
 ### Лекција 17: подешавање агента без кључа
 
-[Лекција 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) користи **крајњу тачку пројекта
-**, а не горњу основну URL адресу ресурса. Потребан је Python 3.11+ (или .NET 8
-SDK), имплементација модела и Entra идентитет са улогом **Foundry User**
-(раније **Azure AI User**) у
-одговарајућем опсегу. За креирање ресурса/имплементације потребне су додатне дозволе.
-Пратите [брзи почетак за Foundry ресурс](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst).
+[Лекција 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) користи **пројектну
+крајњу тачку**, уместо горенаведене основне URL адресе ресурса. Потребан је Python 3.12+ (или .NET 8
+SDK), распоређени модел и Entra идентитет са улогом **Foundry User** на одговарајућем опсегу
+(раније названа **Azure AI User**) на
+одговарајућем опсегу. Креирање распоређивања ресурса/захтева додатне дозволе.
+Пратите упутства у [брзом почетку за Foundry ресурс](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst).
 
-Покрените `az login`, изаберите своју претплату, а затим копирајте
-[`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) за Лекцију 17 у `.env` у директоријуму те лекције:
+Покрените `az login`, изаберите своју претплату, а затим копирајте крајњу тачку из лекције 17
+[`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) у `.env` у фасцикли те лекције:
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
 FOUNDRY_MODEL=<your-gpt-5-mini-deployment-name>
 ```
 
-Инсталирајте захтеване пакете наведене за лекцију, уместо да додајете Agent Framework
-у окружење за цео курс. Примери користе `AzureCliCredential` у Python-у и
-`DefaultAzureCredential` у .NET-у. За имплементиране апликације изричито конфигуришите
-управљани идентитет. API кључ за модел нити GitHub акредитиви нису потребни.
+Инсталирајте закачене зависности лекције уместо да додајете Agent Framework у
+окружење за цео курс. Примери користе `AzureCliCredential` у Python-у и
+`DefaultAzureCredential` у .NET-у. За распоређене апликације изричито конфигуришите управљани
+идентитет. Није потребан API кључ модела нити GitHub акредитив.
 
-## Провајдери ван мреже / локални провајдери
+## Ван мреже / Локални провајдери
 
-Ако уопште не желите да користите претплату на услугу у облаку, компатибилне отворене моделе можете да покрећете директно на свом уређају:
+Ако бисте радије уопште избегли претплату на услугу у облаку, компатибилне отворене моделе можете да покрећете директно на сопственом уређају:
 
-- **[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)** — Microsoft-ово окружење за извршавање на уређају. Аутоматски бира најбољег провајдера за извршавање (NPU, GPU или CPU) и излаже крајњу тачку компатибилну са OpenAI-јем, па већину примера кода из овог курса можете поново да користите уз минималне измене. Погледајте [документацију за Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) да бисте започели или инсталирајте помоћу `winget install Microsoft.FoundryLocal` (Windows) / `brew install microsoft/foundrylocal/foundrylocal` (macOS).
+- **[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)** — Microsoft-ово локално окружење за извршавање. Оно аутоматски бира најбољи добављач извршавања (NPU, GPU или CPU) и обезбеђује крајњу тачку компатибилну са OpenAI-јем, па већину примера кода из овог курса можете поново да користите уз минималне измене. Погледајте [документацију за Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) за почетак, или инсталирајте помоћу `winget install Microsoft.FoundryLocal` (Windows-а) / `brew install microsoft/foundrylocal/foundrylocal` (macOS-а).
 - **[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst)** — популарна алтернатива за локално покретање отворених модела као што су Llama, Phi, Mistral и Gemma.
 
-Погледајте [Лекцију 19: Израда помоћу SLM-ова](../19-slm/README.md?WT.mc_id=academic-105485-koreyst) за практичне примере који користе обе опције.
+Погледајте [Лекцију 19: Израда решења помоћу SLM-ова](../19-slm/README.md?WT.mc_id=academic-105485-koreyst) за практичне примере коришћења обе опције.
 
 ---
 

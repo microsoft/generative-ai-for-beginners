@@ -1,209 +1,208 @@
 # Mga Pangunahing Kaalaman sa Prompt Engineering
 
-[![Prompt Engineering Fundamentals](../../../translated_images/tl/04-lesson-banner.a2c90deba7fedacd.webp)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
+[![Mga Pangunahing Kaalaman sa Prompt Engineering](../../../translated_images/tl/04-lesson-banner.a2c90deba7fedacd.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
 
 ## Panimula
-Tinatalakay ng modyulong ito ang mahahalagang konsepto at teknik para sa paglikha ng epektibong mga prompt sa mga generative AI na modelo. Mahalaga rin kung paano mo isinusulat ang iyong prompt sa isang LLM. Ang maingat na ginawa na prompt ay maaaring maghatid ng mas mataas na kalidad ng tugon. Pero ano ba talaga ang ibig sabihin ng mga terminong _prompt_ at _prompt engineering_? At paano ko mapapabuti ang prompt _input_ na ipinapadala ko sa LLM? Ito ang mga tanong na susubukan nating sagutin sa kabanatang ito at sa susunod.
+Saklaw ng modyul na ito ang mahahalagang konsepto at pamamaraan sa pagbuo ng mga epektibong prompt para sa mga generative AI model. Mahalaga rin ang paraan ng pagsulat mo ng prompt para sa isang LLM. Makakamit ang mas mataas na kalidad ng tugon sa pamamagitan ng maingat na pagbuo ng prompt. Pero ano nga ba ang ibig sabihin ng mga terminong tulad ng _prompt_ at _prompt engineering_ ? At paano ko mapagbubuti ang _input_ na ipinapadala ko sa LLM? Ito ang mga tanong na susubukan nating sagutin sa kabanatang ito at sa susunod.
 
-_Generative AI_ ay may kakayahang lumikha ng bagong nilalaman (hal., teksto, mga larawan, audio, code, atbp.) bilang tugon sa mga kahilingan ng gumagamit. Nagagawa ito gamit ang _Large Language Models_ tulad ng serye ng OpenAI na GPT ("Generative Pre-trained Transformer") na sinanay para gamitin ang natural na wika at code.
+_Ang generative AI_ ay kayang lumikha ng bagong nilalaman (hal., teksto, larawan, audio, code, atbp.) bilang tugon sa mga kahilingan ng user. Nagagawa ito gamit ang _mga Large Language Model_ gaya ng GPT ng OpenAI (“Generative Pre-trained Transformer”) na sinanay sa paggamit ng natural na wika at code.
 
-Maaari nang makipag-ugnayan ang mga gumagamit sa mga modelong ito gamit ang mga pamilyar na paradigma tulad ng chat, nang hindi kinakailangan ng teknikal na kasanayan o pagsasanay. Ang mga modelo ay _prompt-based_ - nagpapadala ang mga gumagamit ng text input (prompt) at nakakakuha ng tugon mula sa AI (completion). Maaari silang "makipag-chat sa AI" nang paulit-ulit, sa multi-turn na pag-uusap, pinapahusay ang kanilang prompt hanggang ang tugon ay tumugma sa kanilang inaasahan.
+Maaari na ngayong makipag-ugnayan ang mga user sa mga modelong ito gamit ang mga pamilyar na paraan, gaya ng chat, nang hindi nangangailangan ng teknikal na kaalaman o pagsasanay. Nakabatay ang mga modelong ito sa _mga prompt_ —nagpapadala ang mga user ng text input na tinatawag na (prompt) at natatanggap ang tugon ng AI na tinatawag na (completion). Pagkatapos, maaari silang paulit-ulit na “makipag-chat sa AI” sa maraming palitan ng usapan, at pinuhin ang prompt hanggang tumugma ang tugon sa kanilang inaasahan.
 
-Ang mga "Prompt" ay nagiging pangunahing _programming interface_ para sa mga generative AI app, na nagsasabi sa mga modelo kung ano ang gagawin at nakakaapekto sa kalidad ng mga ibinalik na tugon. Ang "Prompt Engineering" ay isang mabilis na lumalaking larangan na nakatuon sa _disenyo at pag-optimize_ ng mga prompt upang maghatid ng consistent at de-kalidad na mga tugon sa malaking sukat.
+Ang mga “prompt” na ngayon ang pangunahing _interface sa pagprograma_ para sa mga generative AI app; sinasabi ng mga ito sa mga modelo kung ano ang gagawin at naiimpluwensiyahan ang kalidad ng mga ibinabalik na tugon. Ang “Prompt Engineering” ay mabilis na lumalagong larangan ng pag-aaral na nakatuon sa _pagdidisenyo at pag-optimize_ ng mga prompt upang makapaghatid ng pare-pareho at de-kalidad na mga tugon sa malawakang paggamit.
 
-## Mga Layunin ng Pagkatuto
+## Mga Layunin sa Pagkatuto
 
-Sa araling ito, malalaman natin kung ano ang Prompt Engineering, bakit ito mahalaga, at paano tayo makakagawa ng mas epektibong mga prompt para sa isang partikular na modelo at layunin ng aplikasyon. Mauunawaan natin ang mga pangunahing konsepto at pinakamahusay na kasanayan sa prompt engineering - at matututo tungkol sa isang interactive na kapaligiran ng Jupyter Notebooks "sandbox" kung saan makikita natin ang mga konseptong ito na inilalapat sa mga totoong halimbawa.
+Sa araling ito, aalamin natin kung ano ang Prompt Engineering, kung bakit ito mahalaga, at kung paano tayo makakabuo ng mas epektibong mga prompt para sa isang partikular na modelo at layunin ng aplikasyon. Mauunawaan natin ang mga pangunahing konsepto at pinakamahuhusay na kagawian sa prompt engineering, at malalaman ang tungkol sa isang interaktibong “sandbox” na kapaligiran sa Jupyter Notebooks kung saan makikita natin ang mga konseptong ito na ginagamit sa mga tunay na halimbawa.
 
-Sa pagtatapos ng araling ito, magagawa natin ang mga sumusunod:
+Sa pagtatapos ng araling ito, magagawa nating:
 
-1. Ipaliwanag kung ano ang prompt engineering at bakit ito mahalaga.
-2. Ilarawan ang mga bahagi ng isang prompt at kung paano ito ginagamit.
-3. Matutunan ang mga pinakamahusay na kasanayan at teknik para sa prompt engineering.
-4. Iaplay ang mga natutunang teknik sa mga totoong halimbawa, gamit ang OpenAI endpoint.
+1. Ipaliwanag kung ano ang prompt engineering at kung bakit ito mahalaga.
+2. Ilarawan ang mga bahagi ng isang prompt at kung paano ginagamit ang mga ito.
+3. Matutuhan ang pinakamahuhusay na kagawian at pamamaraan sa prompt engineering.
+4. Ilapat ang mga natutuhang pamamaraan sa mga tunay na halimbawa gamit ang isang OpenAI endpoint.
 
-## Mga Pangunahing Terminolohiya
+## Mahahalagang Termino
 
-Prompt Engineering: Ang pagsasanay ng pagdisenyo at pagpino ng mga input upang gabayan ang mga AI model tungo sa paggawa ng mga nais na output.
-Tokenization: Proseso ng pag-convert ng teksto sa mas maliliit na yunit, tinatawag na token, na mauunawaan at mapoproseso ng modelo.
-Instruction-Tuned LLMs: Mga Large Language Models (LLMs) na pina-fine-tune gamit ang mga partikular na instruksyon upang mapabuti ang katumpakan at kaugnayan ng kanilang tugon.
+Prompt Engineering: Ang pagsasagawa ng pagdidisenyo at pagpino sa mga input upang gabayan ang mga AI model sa pagbuo ng ninanais na output.
+Tokenization: Ang proseso ng paghahati ng teksto sa mas maliliit na yunit, na tinatawag na mga token, na kayang unawain at iproseso ng isang modelo.
+Mga Instruction-Tuned LLM: Mga Large Language Model (LLM) na pinahusay sa pamamagitan ng fine-tuning gamit ang mga partikular na tagubilin upang mapahusay ang katumpakan at kaugnayan ng kanilang mga tugon.
 
-## Learning Sandbox
+## Sandbox para sa Pagkatuto
 
-Sa kasalukuyan, ang prompt engineering ay higit na sining kaysa agham. Ang pinakamahusay na paraan upang mapabuti ang ating intuwisyon dito ay ang _mas maraming praktis_ at pag-aampon ng trial-and-error na paraan na pinagsasama ang dalubhasang kaalaman sa larangan ng aplikasyon at mga inirerekomendang teknik pati na rin ang mga model-specific optimization.
+Sa kasalukuyan, higit na sining kaysa agham ang prompt engineering. Ang pinakamainam na paraan para mapahusay ang ating intuwisyon tungkol dito ay ang _mas magsanay_ at gumamit ng paraang pagsubok-at-pagkakamali na pinagsasama ang kadalubhasaan sa larangan ng aplikasyon, mga inirerekomendang pamamaraan, at mga pag-optimize na partikular sa modelo.
 
-Ang Jupyter Notebook na kalakip ng araling ito ay nagbibigay ng _sandbox_ na kapaligiran kung saan maaari mong subukan ang iyong mga natutunan - habang nagpapatuloy o bilang bahagi ng code challenge sa dulo. Upang maisagawa ang mga ehersisyo, kakailanganin mo ng:
+Nagbibigay ang Jupyter Notebook na kasama sa araling ito ng _sandbox_ na kapaligiran kung saan maaari mong subukan ang mga natututuhan mo habang nagpapatuloy ka o bilang bahagi ng hamon sa code sa dulo. Para maisagawa ang mga pagsasanay, kakailanganin mo ang:
 
-1. **Isang Azure OpenAI API key** - ang service endpoint para sa isang deployed na LLM.
-2. **Isang Python Runtime** - kung saan maaaring patakbuhin ang Notebook.
-3. **Mga Lokal na Env Variables** - _kumpletuhin ang mga hakbang sa [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) ngayon upang maging handa_.
+1. **Isang Azure OpenAI API key** — ang service endpoint para sa isang naka-deploy na LLM.
+2. **Isang Python Runtime** — kung saan maaaring patakbuhin ang Notebook.
+3. **Mga Local Env Variable** - _kumpletuhin ang mga hakbang sa [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) ngayon para makapaghanda_.
 
-Ang notebook ay may kasamang mga _starter_ na ehersisyo - ngunit hinihikayat kang magdagdag ng sarili mong _Markdown_ (paglalarawan) at _Code_ (mga kahilingan sa prompt) na seksyon upang subukan ang higit pang mga halimbawa o ideya - at palawakin ang iyong intuwisyon para sa disenyo ng prompt.
+May kasamang _panimulang_ pagsasanay ang notebook—pero hinihikayat kang magdagdag ng sarili mong _Markdown_ (paglalarawan) at mga seksyon para sa _Code_ (mga kahilingan sa prompt) upang sumubok ng higit pang mga halimbawa o ideya at malinang ang iyong intuwisyon sa pagdidisenyo ng prompt.
 
-## Gabay na May Ilustrasyon
+## Gabay na May mga Ilustrasyon
 
-Nais mo bang makita ang kabuuang larawan ng mga tinatalakay sa araling ito bago ka magsimula? Tignan ang gabay na may ilustrasyon, na nagbibigay sa iyo ng ideya tungkol sa mga pangunahing paksa at mahahalagang puntos na dapat mong pag-isipan sa bawat isa. Ang roadmap ng aralin ay nagsisimula sa pag-unawa sa mga pangunahing konsepto at hamon hanggang sa pagtugon nito gamit ang mga kaugnay na teknik at pinakamahusay na kasanayan sa prompt engineering. Tandaan na ang seksyong "Advanced Techniques" sa gabay na ito ay tumutukoy sa nilalaman na tatalakayin sa _susunod_ na kabanata ng kurikulum na ito.
+Gusto mo bang makita ang kabuuang saklaw ng araling ito bago ka magsimula? Tingnan ang gabay na may mga ilustrasyon. Ipinakikilala nito ang mga pangunahing paksang tatalakayin at ang mahahalagang puntong dapat mong pag-isipan sa bawat isa. Inilalahad ng roadmap ng aralin ang mga pangunahing konsepto at hamon, at kung paano tutugunan ang mga ito gamit ang mga angkop na pamamaraan at pinakamahuhusay na kagawian sa prompt engineering. Tandaan na tumutukoy ang seksyong “Mga Advanced na Pamamaraan” sa gabay na ito sa nilalamang tatalakayin sa _susunod na_ kabanata ng kurikulum na ito.
 
-![Illustrated Guide to Prompt Engineering](../../../translated_images/tl/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp)
+![Gabay na May mga Ilustrasyon sa Prompt Engineering](../../../translated_images/tl/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Ang Aming Startup
 
-Ngayon, pag-usapan natin kung paano kaugnay ang _paksang ito_ sa aming mission sa startup na [magdala ng AI innovation sa edukasyon](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Nais naming bumuo ng mga AI-powered na aplikasyon para sa _personalized learning_ - kaya pag-isipan natin kung paano maaaring "idisenyo" ng iba't ibang gumagamit ng aming aplikasyon ang mga prompt:
+Ngayon, pag-usapan natin kung paano _nauugnay ang paksang ito_ sa misyon ng aming startup na [magdala ng inobasyon sa edukasyon sa pamamagitan ng AI](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Nais naming bumuo ng mga application na pinapagana ng AI para sa _personalized na pagkatuto_ —kaya pag-isipan natin kung paano maaaring “magdisenyo” ng mga prompt ang iba’t ibang user ng aming application:
 
-- Maaaring hilingin ng **Mga Administrator** sa AI na _suriin ang data ng kurikulum upang tuklasin ang mga kakulangan sa saklaw_. Maaari nitong buodin ang mga resulta o ipakita ito gamit ang code.
-- Maaaring hilingin ng **Mga Guro** sa AI na _gumawa ng lesson plan para sa isang tiyak na target audience at paksa_. Maaari nitong buuin ang personalized na plano sa isang tinakdang format.
-- Maaaring hilingin ng **Mga Mag-aaral** sa AI na _magturo sa kanila sa isang mahirap na asignatura_. Maaari na ngayong gabayan ng AI ang mga estudyante gamit ang mga leksyon, mga pahiwatig, at mga halimbawa na angkop sa kanilang antas.
+- **Mga administrador** maaaring hilingin sa AI na _suriin ang datos ng kurikulum upang matukoy ang mga kakulangan sa saklaw_. Maaaring ibuod ng AI ang mga resulta o ilarawan ang mga ito gamit ang code.
+- **Mga guro** maaaring hilingin sa AI na _bumuo ng plano ng aralin para sa isang partikular na target na madla at paksa_. Maaaring gumawa ang AI ng naka-personalize na plano sa tinukoy na format.
+- **Mga estudyante** maaaring hilingin sa AI na _magturo sa kanila ng isang mahirap na paksa_. Maaari nang gabayan ng AI ang mga estudyante gamit ang mga aralin, pahiwatig, at halimbawang iniangkop sa antas nila.
 
-Iyan ay simpleng simula pa lamang. Tignan ang [Prompts For Education](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) - isang open-source na library ng mga prompt na inasikaso ng mga eksperto sa edukasyon - upang magkaroon ng mas malawak na ideya tungkol sa mga posibilidad! _Subukan mong patakbuhin ang ilan sa mga prompt na iyon sa sandbox o gamit ang OpenAI Playground upang makita ang nangyayari!_
+Iyan ay pasimula pa lamang. Tingnan ang [Mga Prompt para sa Edukasyon](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) —isang open-source na koleksiyon ng mga prompt na pinili ng mga eksperto sa edukasyon—upang mas makita ang mga posibilidad! _Subukang patakbuhin ang ilan sa mga prompt na iyon sa sandbox o gamitin ang OpenAI Playground para makita kung ano ang mangyayari!_
 
 <!--
 LESSON TEMPLATE:
-Dapat talakayin ng unit na ito ang pangunahing konsepto #1.
-Patatagin ang konsepto gamit ang mga halimbawa at sanggunian.
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-KONSEPTO #1:
+CONCEPT #1:
 Prompt Engineering.
-Ilarawan ito at ipaliwanag kung bakit ito kailangan.
+Define it and explain why it is needed.
 -->
 
 ## Ano ang Prompt Engineering?
 
-Sinimulan natin ang araling ito sa pagdeklara ng **Prompt Engineering** bilang proseso ng _pagdidisenyo at pag-optimize_ ng mga tekstwal na input (mga prompt) upang maghatid ng consistent at de-kalidad na mga tugon (completions) para sa isang layuning aplikasyon at modelo. Maaari natin itong isipin bilang isang dalawang-hakbang na proseso:
+Sinimulan natin ang araling ito sa pagtukoy sa **Prompt Engineering** bilang proseso ng _pagdidisenyo at pag-optimize ng_ mga text input (na tinatawag na mga prompt) upang makapaghatid ng pare-pareho at de-kalidad na mga tugon (na tinatawag na mga completion) para sa isang partikular na layunin ng aplikasyon at modelo. Maaari natin itong ituring na prosesong may dalawang hakbang:
 
-- _pagdidisenyo_ ng paunang prompt para sa isang modelo at layunin
-- _pagpino_ ng prompt nang paulit-ulit upang mapabuti ang kalidad ng tugon
+- _pagdidisenyo_ ng paunang prompt para sa isang partikular na modelo at layunin
+- _pagpino_ sa prompt nang paulit-ulit upang mapahusay ang kalidad ng tugon
 
-Ito ay kailangang gawin sa trial-and-error na paraan na nangangailangan ng intuwisyon at pagsisikap ng gumagamit upang makamit ang pinakamainam na resulta. Kaya bakit ito mahalaga? Upang sagutin ang tanong na iyon, kailangan muna nating maunawaan ang tatlong konsepto:
+Kinakailangang dumaan ito sa pagsubok-at-pagkakamali at mangangailangan ng intuwisyon at pagsisikap ng user upang makuha ang pinakamainam na resulta. Kung gayon, bakit ito mahalaga? Para masagot iyan, kailangan muna nating unawain ang tatlong konsepto:
 
-- _Tokenization_ = kung paano "nakikita" ng modelo ang prompt
-- _Base LLMs_ = kung paano "pinoproseso" ng foundational na modelo ang prompt
-- _Instruction-Tuned LLMs_ = kung paano ngayon "nakikita" ng modelo ang mga "gawain"
+- _Tokenization_ = kung paano “nakikita” ng modelo ang prompt
+- _Mga Base LLM_ = kung paano “pinoproseso” ng foundation model ang prompt
+- _Mga Instruction-Tuned LLM_ = kung paano na nakikita ng modelo ang mga “gawain”
 
 ### Tokenization
 
-Nakikita ng isang LLM ang mga prompt bilang _sunod-sunod na mga token_ kung saan maaaring i-tokenize ng iba't ibang mga modelo (o mga bersyon ng isang modelo) ang parehong prompt sa iba't ibang paraan. Dahil ang mga LLM ay sinanay gamit ang mga token (hindi raw na teksto), ang paraan ng pag-tokenize sa mga prompt ay may direktang epekto sa kalidad ng nabubuong tugon.
+Nakikita ng isang LLM ang mga prompt bilang _sunod-sunod na token_ kung saan maaaring hatiin ng iba’t ibang modelo (o bersyon ng isang modelo) ang parehong prompt sa iba’t ibang paraan. Dahil sinasanay ang mga LLM gamit ang mga token (at hindi ang hilaw na teksto), direktang naaapektuhan ng paraan ng paghahati sa mga prompt ang kalidad ng nabuong tugon.
 
-Para magkaroon ng intuwisyon kung paano gumagana ang tokenization, subukan ang mga tool tulad ng [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) na ipinakita sa ibaba. Kopyahin ang iyong prompt - at tingnan kung paano ito na-convert sa tokens, pagtuunan ng pansin kung paano hinahawakan ang mga whitespace character at mga tandang pang-interogasyon. Tandaan na ang halimbawang ito ay nagpapakita ng isang mas lumang LLM (GPT-3) - kaya maaaring magbunga ng ibang resulta kung susubukan sa mas bagong modelo.
+Para magkaroon ng ideya kung paano gumagana ang tokenization, subukan ang mga tool gaya ng [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) na ipinapakita sa ibaba. Kopyahin dito ang iyong prompt at tingnan kung paano ito ginagawang mga token; bigyang-pansin kung paano pinangangasiwaan ang mga whitespace character at bantas. Tandaan na mas lumang LLM ang ipinakikita sa halimbawang ito (GPT-3) —kaya maaaring magkaiba ang resulta kapag sinubukan ito sa mas bagong modelo.
 
-![Tokenization](../../../translated_images/tl/04-tokenizer-example.e71f0a0f70356c5c.webp)
+![Tokenization](../../../translated_images/tl/04-tokenizer-example.e71f0a0f70356c5c.webp?WT.mc_id=academic-105485-koreyst)
 
-### Konsepto: Foundation Models
+### Konsepto: Mga Foundation Model
 
-Kapag ang prompt ay na-tokenize na, ang pangunahing tungkulin ng ["Base LLM"](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (o Foundation model) ay hulaan ang susunod na token sa pagkakasunod-sunod. Dahil sinanay ang mga LLM sa malalaking dataset ng teksto, may sapat na kaalaman sila sa estadistikal na relasyon ng mga token at maaaring gawin ang hula nang may kumpiyansa. Tandaan na hindi nila nauunawaan ang _kahulugan_ ng mga salita sa prompt o token; nakikita lang nila ang isang pattern na maaari nilang "kumpletuhin" sa kanilang susunod na hula. Maaari silang magpatuloy sa paghula ng pagkakasunod-sunod hanggang ito ay ihinto ng gumagamit o ng ilang paunang takdang kondisyon.
+Kapag nahati na sa mga token ang isang prompt, pangunahing tungkulin ng [“Base LLM”](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (o Foundation model) na hulaan ang susunod na token sa pagkakasunod-sunod. Dahil sinasanay ang mga LLM gamit ang napakalalaking dataset ng teksto, mahusay nilang natatantiya ang estadistikal na ugnayan ng mga token at may kumpiyansa silang mahuhulaan ang susunod na token. Tandaan na hindi nila nauunawaan ang _kahulugan_ ng mga salita sa prompt o token; pattern lang ang nakikita nila na maaari nilang “kumpletuhin” sa pamamagitan ng susunod nilang hula. Maaari nilang ipagpatuloy ang paghula sa pagkakasunod-sunod hanggang mamagitan ang user o matugunan ang isang paunang itinakdang kondisyon.
 
-Nais mo bang makita kung paano gumagana ang prompt-based completion? Ipasok ang prompt sa itaas sa [Microsoft Foundry playground](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) gamit ang default na mga setting. Nakalagay ang sistema upang ituring ang mga prompt bilang mga kahilingan para sa impormasyon - kaya dapat makakita ka ng completion na naaayon sa kontekstong ito.
+Gusto mo bang makita kung paano gumagana ang completion na nakabatay sa prompt? Ilagay ang prompt sa itaas sa [Microsoft Foundry playground](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) gamit ang mga default na setting. Naka-configure ang system upang ituring ang mga prompt bilang mga kahilingan para sa impormasyon—kaya dapat kang makakita ng completion na tumutugma sa kontekstong ito.
 
-Pero paano kung nais ng gumagamit na makita ang isang partikular na bagay na sumusunod sa ilang pamantayan o layunin ng gawain? Dito pumapasok ang mga _instruction-tuned_ na LLM.
+Pero paano kung may partikular na pamantayan o layunin ng gawain na gustong matugunan ng user? Dito pumapasok ang mga _instruction-tuned_ LLM.
 
-![Base LLM Chat Completion](../../../translated_images/tl/04-playground-chat-base.65b76fcfde0caa67.webp)
+![Pagkumpleto ng Chat gamit ang Base LLM](../../../translated_images/tl/04-playground-chat-base.65b76fcfde0caa67.webp?WT.mc_id=academic-105485-koreyst)
 
-### Konsepto: Instruction Tuned LLMs
+### Konsepto: Mga Instruction-Tuned LLM
 
-Ang isang [Instruction Tuned LLM](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) ay nagsisimula sa foundation model at pina-fine-tune gamit ang mga halimbawa o pares ng input/output (hal., multi-turn na "mga mensahe") na maaaring naglalaman ng malinaw na mga instruksyon - at sinusubukan ng tugon mula sa AI na sundin ang instruksyon na iyon.
+Nagsisimula ang isang [Instruction-Tuned LLM](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) sa foundation model at pinapahusay ito sa pamamagitan ng fine-tuning gamit ang mga halimbawa o pares ng input at/output (hal., mga “mensahe” na may maraming palitan ng usapan) na maaaring maglaman ng malinaw na tagubilin—at sinisikap ng AI na sundin ang tagubiling iyon sa tugon nito.
 
-Ginagamit nito ang mga teknik tulad ng Reinforcement Learning with Human Feedback (RLHF) na maaaring sanayin ang modelo upang _sumunod sa mga instruksyon_ at _matuto mula sa feedback_ upang makabuo ng mga tugon na mas angkop sa praktikal na aplikasyon at mas may kaugnayan sa mga layunin ng gumagamit.
+Gumagamit ito ng mga pamamaraan gaya ng Reinforcement Learning with Human Feedback (RLHF) na maaaring magsanay sa modelo na _sumunod sa mga tagubilin_ at _matuto mula sa feedback_ upang makagawa ito ng mga tugong mas angkop sa mga praktikal na aplikasyon at mas tumutugon sa mga layunin ng user.
 
-Subukan natin ito - balikan ang prompt sa itaas, ngunit palitan ang _system message_ upang magbigay ng sumusunod na instruksyon bilang konteksto:
+Subukan natin ito—balikan ang prompt sa itaas, pero palitan naman ngayon ang _mensahe ng system_ upang ibigay ang sumusunod na tagubilin bilang konteksto:
 
-> _Ibuod ang nilalaman na ibinigay para sa isang estudyante sa ikalawang baitang. Panatilihin ang resulta sa isang talata na may 3-5 na bullet points._
+> _Ibuod ang nilalamang ibinigay sa iyo para sa isang mag-aaral sa ikalawang baitang. Limitahan ang resulta sa isang talata na may 3–5 bullet point._
 
-Nakikita mo ba kung paano ngayon naka-tune ang resulta upang ipakita ang nais na layunin at format? Maaari nang direktang gamitin ng guro ang tugon na ito sa kanilang mga slides para sa klase na iyon.
+Pansinin kung paano naiaangkop ang resulta sa ninanais na layunin at format. Maaari nang direktang gamitin ng isang guro ang tugong ito sa mga slide para sa klase.
 
-![Instruction Tuned LLM Chat Completion](../../../translated_images/tl/04-playground-chat-instructions.b30bbfbdf92f2d05.webp)
+![Pagkumpleto ng Chat gamit ang Instruction-Tuned LLM](../../../translated_images/tl/04-playground-chat-instructions.b30bbfbdf92f2d05.webp?WT.mc_id=academic-105485-koreyst)
 
-## Bakit Kailangan ang Prompt Engineering?
+## Bakit Kailangan Natin ng Prompt Engineering?
 
-Ngayon na alam na natin kung paano pinoproseso ng mga LLM ang mga prompt, pag-usapan naman natin kung _bakit_ kailangan natin ng prompt engineering. Ang sagot ay nakasalalay sa katotohanang maraming hamon ang kasalukuyang LLM na nagpapahirap makamit ang _mapagkakatiwalaan at tuloy-tuloy na mga completion_ nang hindi nagsisikap sa pagbuo at pag-optimize ng prompt. Halimbawa:
+Ngayong alam na natin kung paano pinoproseso ng mga LLM ang mga prompt, pag-usapan natin _kung bakit_ kailangan natin ang prompt engineering. Maraming hamon ang mga kasalukuyang LLM kaya nagiging mas mahirap makamit ang _maaasahan at pare-parehong mga completion_ nang hindi nagsisikap na buuin at i-optimize ang mga prompt. Halimbawa:
 
-1. **Ang mga tugon ng modelo ay stochastic.** Ang _parehong prompt_ ay maaaring magbigay ng magkakaibang mga tugon gamit ang iba't ibang mga modelo o bersyon ng modelo. At maaaring magbigay ito ng iba't ibang resulta sa _parehong modelo_ sa iba't ibang oras. _Makakatulong ang mga teknik sa prompt engineering upang mabawasan ang mga pagkakaibang ito sa pamamagitan ng pagbibigay ng mas mahusay na mga guardrails_.
+1. **Paiba-iba ang mga tugon ng modelo.** Malamang na magbibigay ng magkakaibang tugon ang _parehong prompt_ kapag ginamit sa iba’t ibang modelo o bersyon ng modelo. Maaari pa ngang magkaiba ang resulta sa _parehong modelo_ sa magkakaibang pagkakataon. _Makakatulong ang mga pamamaraan sa prompt engineering na mabawasan ang mga pagkakaibang ito sa pamamagitan ng mas mahuhusay na guardrail_.
 
-1. **Maaaring gumawa ng mga pekeng tugon ang mga modelo.** Ang mga modelo ay sinanay sa _malalaki ngunit limitado_ na mga dataset, ibig sabihin ay kulang sila sa kaalaman tungkol sa mga konseptong wala sa saklaw ng pagsasanay. Dahil dito, maaari silang makabuo ng mga completion na hindi tama, kathang-isip, o direktang salungat sa mga kilalang katotohanan. _Tinutulungan ng prompt engineering ang mga gumagamit na tuklasin at mabawasan ang mga ganitong fabrication, hal., sa pamamagitan ng pagtatanong sa AI ng mga citation o paliwanag_.
+1. **Maaaring mag-imbento ng mga tugon ang mga modelo.** Sinasanay ang mga modelo gamit ang _malalaki ngunit may hangganang_ dataset, kaya wala silang kaalaman tungkol sa mga konseptong wala sa saklaw ng pagsasanay. Dahil dito, maaari silang makabuo ng mga completion na hindi tumpak, kathang-isip, o tuwirang salungat sa mga kilalang katotohanan. _Tinutulungan ng mga pamamaraan sa prompt engineering ang mga user na matukoy at mapigilan ang mga ganitong imbento, halimbawa, sa paghiling sa AI ng mga sanggunian o pangangatwiran_.
 
-1. **Magkakaiba ang kakayahan ng mga modelo.** Ang mga bagong modelo o bagong henerasyon ng mga modelo ay magkakaroon ng mas malawak na kakayahan ngunit may mga kakaibang katangian at mga tradeoff sa gastos at kumplikasyon. _Makakatulong ang prompt engineering sa pagbuo ng pinakamahusay na kasanayan at mga workflow na nag-aabstra sa mga pagkakaiba at umaangkop sa mga partikular na pangangailangan ng modelo sa scalable at seamless na mga paraan_.
+1. **Nagkakaiba-iba ang mga kakayahan ng mga modelo.** Mas malawak ang kakayahan ng mga mas bagong modelo o henerasyon ng modelo, pero may sarili rin silang mga kakaibang katangian at kompromiso pagdating sa gastos at pagiging kumplikado. _Makakatulong ang prompt engineering na bumuo tayo ng pinakamahuhusay na kagawian at daloy ng trabaho na nagtatago sa mga pagkakaiba at umaangkop sa mga kinakailangan ng bawat modelo sa paraang nasusukat at maayos_.
 
-Tingnan natin ito sa aksyon sa OpenAI o Azure OpenAI Playground:
+Tingnan natin ito sa OpenAI o Azure OpenAI Playground:
 
-- Gamitin ang parehong prompt sa iba't ibang deployment ng LLM (hal., OpenAI, Azure OpenAI, Hugging Face) - nakita mo ba ang mga pagkakaiba?
-- Gamitin paulit-ulit ang parehong prompt sa _parehong_ deployment ng LLM (hal., Azure OpenAI playground) - paano nagkaiba ang mga pagkakaibang ito?
+- Gamitin ang parehong prompt sa iba’t ibang deployment ng LLM (hal., OpenAI, Azure OpenAI, Hugging Face) —napansin mo ba ang mga pagkakaiba?
+- Gamitin nang paulit-ulit ang parehong prompt sa _parehong_ deployment ng LLM (hal., Azure OpenAI Playground) —paano nagkaiba ang mga resulta?
 
-### Halimbawa ng Fabrications
+### Halimbawa ng mga Inimbentong Tugon
 
-Sa kursong ito, ginagamit namin ang terminong **"fabrication"** upang ilarawan ang phenomenon kung saan minsan ang mga LLM ay nagpapalabas ng mga impormasyong hindi totoo dahil sa mga limitasyon sa pagsasanay o iba pang mga pagsasaalang-alang. Maaring narinig mo na rin itong tawaging _"hallucinations"_ sa mga popular na artikulo o pananaliksik. Gayunpaman, mariin naming inirerekomenda ang paggamit ng _"fabrication"_ bilang termino upang hindi natin aksidenteng pagbibigay-tao sa asal ng makina. Pinalalakas nito ang [Responsible AI guidelines](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) mula sa pananaw ng terminolohiya, na tinatanggal ang mga salitang maaaring ituring na nakasasakit o hindi inclusive sa ilang konteksto.
+Sa kursong ito, ginagamit namin ang terminong **"imbento"** upang tukuyin ang penomenong kung minsan ay bumubuo ang mga LLM ng impormasyong hindi makatotohanan dahil sa mga limitasyon ng kanilang pagsasanay o iba pang hadlang. Maaaring narinig mo na rin itong tawaging _"mga halusinasyon"_ sa mga popular na artikulo o papel-pananaliksik. Gayunman, mariin naming inirerekomendang gamitin ang _"imbento"_ bilang termino upang hindi natin aksidenteng iugnay sa isang makina ang katangiang pantao. Binibigyang-diin din nito ang [mga alituntunin ng Responsible AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) sa paggamit ng mga termino, at inaalis ang mga salitang maaaring ituring na nakasasakit o hindi inklusibo sa ilang konteksto.
 
-Nais mo bang makita kung paano gumagana ang mga fabrication? Isipin ang isang prompt na nag-uutos sa AI na gumawa ng nilalaman para sa isang di-umiiral na paksa (upang matiyak na wala ito sa training dataset). Halimbawa - sinubukan ko ang prompt na ito:
+Gusto mo bang makita kung paano nangyayari ang mga inimbentong tugon? Mag-isip ng prompt na nagtuturo sa AI na bumuo ng nilalaman tungkol sa isang paksang hindi umiiral (upang matiyak na wala ito sa dataset ng pagsasanay). Halimbawa, sinubukan ko ang prompt na ito:
 
-> **Prompt:** gumawa ng lesson plan tungkol sa Martian War ng 2076.
+> **Prompt:** bumuo ng plano ng aralin tungkol sa Digmaang Martian ng 2076.
 
-Pinakita sa akin ng isang web search na may mga kathang-isip na accounts (hal., TV series o mga libro) tungkol sa mga Martian war - ngunit wala sa taong 2076. Sinasabi rin ng commonsense na ang 2076 ay _sa hinaharap_ kaya hindi ito maiuugnay sa isang totoong pangyayari.
+Ipinakita ng paghahanap sa web na may mga kathang-isip na salaysay (hal., mga palabas sa telebisyon o aklat) tungkol sa mga digmaan sa Mars—pero wala noong 2076. Ipinahihiwatig din ng sentido komun na ang 2076 ay _nasa hinaharap_ kaya hindi ito maaaring iugnay sa isang totoong pangyayari.
 
-
-Ano ang nangyayari kapag pinatakbo natin ang prompt na ito gamit ang iba't ibang mga LLM provider?
+Kung gayon, ano ang mangyayari kapag pinatakbo natin ang prompt na ito gamit ang iba’t ibang provider ng LLM?
 
 > **Tugon 1**: OpenAI Playground (GPT-35)
 
-![Response 1](../../../translated_images/tl/04-fabrication-oai.5818c4e0b2a2678c.webp)
+![Tugon 1](../../../translated_images/tl/04-fabrication-oai.5818c4e0b2a2678c.webp?WT.mc_id=academic-105485-koreyst)
 
 > **Tugon 2**: Azure OpenAI Playground (GPT-35)
 
-![Response 2](../../../translated_images/tl/04-fabrication-aoai.b14268e9ecf25caf.webp)
+![Tugon 2](../../../translated_images/tl/04-fabrication-aoai.b14268e9ecf25caf.webp?WT.mc_id=academic-105485-koreyst)
 
 > **Tugon 3**: : Hugging Face Chat Playground (LLama-2)
 
-![Response 3](../../../translated_images/tl/04-fabrication-huggingchat.faf82a0a51278956.webp)
+![Tugon 3](../../../translated_images/tl/04-fabrication-huggingchat.faf82a0a51278956.webp?WT.mc_id=academic-105485-koreyst)
 
-Tulad ng inaasahan, bawat modelo (o bersyon ng modelo) ay naglalabas ng bahagyang magkakaibang mga tugon dahil sa stochastic na pag-uugali at mga pagkakaiba sa kakayahan ng modelo. Halimbawa, ang isang modelo ay nakatuon sa isang 8th grade na madla habang ang isa naman ay inaakala ang isang estudyante sa high school. Pero lahat ng tatlong modelo ay nakabuo ng mga tugon na maaaring makumbinsi ang isang hindi pinalamang gumagamit na tunay ang pangyayari.
+Gaya ng inaasahan, bawat modelo (o bersyon ng modelo) ay nagbibigay ng bahagyang magkakaibang tugon dahil sa pabagu-bagong asal nito at pagkakaiba-iba ng kakayahan ng mga modelo. Halimbawa, para sa mga mag-aaral sa ikawalong baitang ang target ng isang modelo, samantalang ipinapalagay naman ng isa na mga estudyante sa mataas na paaralan ang kausap nito. Gayunman, nakabuo ang tatlong modelo ng mga tugon na maaaring magpalagay sa isang user na walang sapat na kaalaman na totoong nangyari ang pangyayari.
 
-Maaaring mabawasan ng mga teknik sa prompt engineering tulad ng _metaprompting_ at _temperature configuration_ ang mga peke ng modelo sa ilang antas. Ang mga bagong _arkitektura_ ng prompt engineering ay nagpapaloob din ng mga bagong kasangkapan at teknik nang maayos sa daloy ng prompt, upang mapagaan o mabawasan ang ilan sa mga epekto nito.
+Maaaring makatulong ang mga pamamaraan sa prompt engineering gaya ng _metaprompting_ at _pag-configure ng temperature_ upang mabawasan nang kaunti ang mga inimbentong tugon ng modelo. Isinasama rin nang maayos ng mga bagong prompt engineering _arkitektura_ ang mga bagong tool at pamamaraan sa daloy ng prompt upang mapigilan o mabawasan ang ilan sa mga epektong ito.
 
 ## Pag-aaral ng Kaso: GitHub Copilot
 
-Tapusin natin ang seksyong ito sa pamamagitan ng pagkuha ng ideya kung paano ginagamit ang prompt engineering sa mga totoong solusyon sa pamamagitan ng pagtingin sa isang Pag-aaral ng Kaso: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
+Tapusin natin ang seksiyong ito sa pamamagitan ng pag-unawa kung paano ginagamit ang prompt engineering sa mga solusyon sa totoong mundo, gamit ang isang case study: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
 
-Ang GitHub Copilot ay ang iyong "AI Pair Programmer" - ito ay nagko-convert ng mga text prompt sa mga kompletong code at naka-integrate sa iyong development environment (hal., Visual Studio Code) para sa isang tuloy-tuloy na karanasan ng gumagamit. Tulad ng naidokumento sa serye ng mga blog sa ibaba, ang pinakaunang bersyon ay nakabase sa OpenAI Codex na modelo - kung saan mabilis na naunawaan ng mga engineer ang pangangailangan na i-fine-tune ang modelo at bumuo ng mas magagandang teknik sa prompt engineering, para mapabuti ang kalidad ng code. Noong Hulyo, kanilang [ipinakilala ang isang pinabuting AI model na lampas sa Codex](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) para sa mas mabilis na mga suhestiyon.
+Ang GitHub Copilot ang iyong “AI Pair Programmer” — ginagawa nitong mga pagkumpleto ng code ang mga text prompt at isinama ito sa iyong development environment (hal., Visual Studio Code) para sa tuluy-tuloy na karanasan ng user. Gaya ng dokumentado sa serye ng mga blog sa ibaba, nakabatay ang pinakaunang bersiyon sa modelong OpenAI Codex — at agad napagtanto ng mga engineer na kailangang i-fine-tune ang modelo at bumuo ng mas mahuhusay na diskarte sa prompt engineering upang mapahusay ang kalidad ng code. Noong Hulyo, [ipinakilala nila ang pinahusay na AI model na higit pa ang kakayahan kaysa Codex](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) para sa mas mabilis pang mga mungkahi.
 
-Basahin ang mga post nang sunud-sunod, para masundan ang kanilang paglalakbay sa pagkatuto.
+Basahin nang sunod-sunod ang mga post upang masundan ang kanilang pagkatuto.
 
-- **Mayo 2023** | [Mas Ginagaling ng GitHub Copilot ang Pag-unawa sa Iyong Code](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
-- **Mayo 2023** | [Sa Loob ng GitHub: Pagtatrabaho sa mga LLMs sa likod ng GitHub Copilot](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **Hunyo 2023** | [Paano sumulat ng mas magagandang prompt para sa GitHub Copilot](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **Hulyo 2023** | [.. Ang GitHub Copilot ay lampas sa Codex gamit ang pinahusay na AI model](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
-- **Hulyo 2023** | [Isang Gabay ng Developer sa Prompt Engineering at LLMs](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
-- **Setyembre 2023** | [Paano bumuo ng enterprise LLM app: Mga Aral mula sa GitHub Copilot](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
+- **Mayo 2023** | [Mas Mahusay na Ngayon ang GitHub Copilot sa Pag-unawa sa Iyong Code](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
+- **Mayo 2023** | [Sa Loob ng GitHub: Paggamit sa mga LLM na Nasa Likod ng GitHub Copilot](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **Hunyo 2023** | [Paano Sumulat ng Mas Mahuhusay na Prompt para sa GitHub Copilot](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **Hulyo 2023** | [.. Higit pa sa Codex ang GitHub Copilot dahil sa pinahusay na AI model](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
+- **Hulyo 2023** | [Gabay ng Developer sa Prompt Engineering at mga LLM](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
+- **Setyembre 2023** | [Paano Bumuo ng Enterprise LLM App: Mga Aral mula sa GitHub Copilot](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
 
-Maaari ka ring mag-browse sa kanilang [Engineering blog](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) para sa iba pang mga post tulad ng [ito](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) na nagpapakita kung paano _ina-aplay_ ang mga modelong ito at teknik para itulak ang mga totoong aplikasyon.
+Maaari mo ring tingnan ang kanilang [Engineering blog](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) para sa iba pang post gaya ng [ito](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) na nagpapakita kung paano _inilalapat_ ang mga modelong ito at teknik upang makabuo ng mga application sa totoong mundo.
 
 ---
 
 <!--
 LESSON TEMPLATE:
-Ang yunit na ito ay dapat sumaklaw sa core concept #2.
-Patibayin ang konsepto gamit ang mga halimbawa at sanggunian.
+This unit should cover core concept #2.
+Reinforce the concept with examples and references.
 
-KONCEPTO #2:
-Disenyo ng Prompt.
-Ipinakita sa pamamagitan ng mga halimbawa.
+CONCEPT #2:
+Prompt Design.
+Illustrated with examples.
 -->
 
 ## Pagbuo ng Prompt
 
-Nakita na natin kung bakit mahalaga ang prompt engineering - ngayon, unawain natin kung paano _binubuo_ ang mga prompt para masuri natin ang iba't ibang teknik para sa mas epektibong disenyo ng prompt.
+Nakita na natin kung bakit mahalaga ang prompt engineering — unawain naman natin ngayon kung paano _binubuo_ ang mga prompt upang masuri natin ang iba’t ibang teknik para sa mas mabisang disenyo ng prompt.
 
 ### Pangunahing Prompt
 
-Magsimula tayo sa pangunahing prompt: isang text input na ipinapadala sa modelo na walang ibang konteksto. Narito ang isang halimbawa - kapag ipinadala natin ang unang ilang salita ng US national anthem sa OpenAI [Completion API](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) ito ay agad na _kinukumpleto_ ang tugon ng mga susunod na linya, na nagpapakita ng pangunahing pag-uugali ng prediksyon.
+Magsimula tayo sa pangunahing prompt: isang text input na ipinapadala sa modelo nang walang ibang konteksto. Narito ang isang halimbawa — kapag ipinadala natin sa OpenAI ang mga unang salita ng pambansang awit ng US sa pamamagitan ng [Completion API](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) agad nitong _kinukumpleto_ ang tugon sa pamamagitan ng mga susunod na linya, na nagpapakita ng batayang asal ng prediksiyon.
 
-| Prompt (Input)     | Completion (Output)                                                                                                                        |
+| Prompt (Input)     | Pagkumpleto (Output)                                                                                                                        |
 | :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| Oh say can you see | Mukhang sinisimulan mo ang mga liriko ng "The Star-Spangled Banner," ang pambansang awit ng Estados Unidos. Ang buong liriko ay ...       |
+| O sabihin mo, nakikita mo ba | Parang sinisimulan mo ang mga liriko ng “The Star-Spangled Banner,” ang pambansang awit ng Estados Unidos. Ganito ang buong liriko ... |
 
 ### Masalimuot na Prompt
 
-Ngayon dagdagan natin ng konteksto at mga tagubilin ang pangunahing prompt na iyon. Pinahihintulutan tayo ng [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) na bumuo ng masalimuot na prompt bilang isang koleksyon ng mga _mensaheng_ may:
+Ngayon, magdagdag naman tayo ng konteksto at mga tagubilin sa pangunahing prompt na iyon. Ang [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) ay nagbibigay-daan sa atin na bumuo ng masalimuot na prompt bilang koleksiyon ng mga _mensahe_ na may:
 
-- mga pares ng input/output na sumasalamin sa input ng _user_ at tugon ng _assistant_.
-- Mensahe ng system na nagse-set ng konteksto para sa pagkilos o personalidad ng assistant.
+- Mga pares ng/input at output na sumasalamin sa _input ng_ user at _tugon ng_ assistant.
+- Mensahe ng system na nagtatakda ng konteksto para sa asal o personalidad ng assistant.
 
-Ang request ay nasa anyo ngayon sa ibaba, kung saan ang _tokenization_ ay epektibong kinukuha ang kaugnay na impormasyon mula sa konteksto at pag-uusap. Ngayon, ang pagbabago sa konteksto ng sistema ay maaaring kasing epektibo sa kalidad ng mga kompletong tugon, gaya ng ibinigay na mga input ng user.
+Nasa ganitong anyo na ngayon ang kahilingan, kung saan _epektibong nakukuha ng tokenization_ ang may-kaugnayang impormasyon mula sa konteksto at pag-uusap. Kaya, ang pagbabago sa konteksto ng system ay maaaring magkaroon ng malaking epekto sa kalidad ng mga pagkumpleto, gaya rin ng mga input ng user.
 
 ```python
 response = client.responses.create(
@@ -217,191 +216,191 @@ response = client.responses.create(
 )
 ```
 
-### Instruction Prompt
+### Prompt na may Tagubilin
 
-Sa mga halimbawa sa itaas, ang user prompt ay isang simpleng text query na maaaring bigyang-kahulugan bilang isang kahilingan para sa impormasyon. Sa _instruction_ prompts, maaari nating gamitin ang text na iyon upang tukuyin ang isang gawain nang mas detalyado, na nagbibigay ng mas mahusay na gabay sa AI. Narito ang isang halimbawa:
+Sa mga halimbawa sa itaas, simpleng text query lamang ang prompt ng user na maaaring unawain bilang kahilingan para sa impormasyon. Sa pamamagitan ng mga prompt na may _tagubilin_ magagamit natin ang tekstong iyon upang tukuyin nang mas detalyado ang isang gawain at mabigyan ng mas mahusay na gabay ang AI. Narito ang isang halimbawa:
 
-| Prompt (Input)                                                                                                                                                                                                                         | Completion (Output)                                                                                                        | Uri ng Tagubilin   |
+| Prompt (Input)                                                                                                                                                                                                                         | Pagkumpleto (Output)                                                                                                        | Uri ng Tagubilin    |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- | :------------------ |
-| Isulat ang isang paglalarawan tungkol sa Civil War                                                                                                                                                                                    | _nagbalik ng isang simpleng talata_                                                                                        | Simple              |
-| Isulat ang isang paglalarawan tungkol sa Civil War. Ibigay ang mga susi na petsa at pangyayari at ilarawan ang kanilang kahalagahan                                                                                                     | _nagbalik ng talata na sinundan ng listahan ng mga susi na petsa ng pangyayari na may mga paglalarawan_                      | Masalimuot           |
-| Isulat ang isang paglalarawan tungkol sa Civil War sa 1 talata. Magbigay ng 3 bullet points na may mga susi na petsa at kanilang kahalagahan. Magbigay ng 3 pang bullet points na may mga susi na tauhan sa kasaysayan at kanilang mga kontribusyon. Ibalik ang output bilang JSON file | _nagbabalik ng mas detalyadong nilalaman sa isang kahon ng teksto, naka-format bilang JSON na maaari mong kopyahin at i-paste sa file at i-validate kung kinakailangan_ | Masalimuot. Naka-format. |
+| Sumulat ng paglalarawan tungkol sa Digmaang Sibil                                                                                                                                                                                                   | _nagbalik ng simpleng talata_                                                                                              | Simple              |
+| Sumulat ng paglalarawan tungkol sa Digmaang Sibil. Ibigay ang mahahalagang petsa at pangyayari, at ilarawan ang kahalagahan ng mga ito                                                                                                                                     | _nagbalik ng talata na sinundan ng listahan ng mahahalagang petsa ng pangyayari at mga paglalarawan_                                             | Masalimuot             |
+| Sumulat ng paglalarawan tungkol sa Digmaang Sibil sa isang talata. Magbigay ng 3 bullet point na may mahahalagang petsa at kahalagahan ng mga ito. Magbigay pa ng 3 bullet point na may mahahalagang makasaysayang tao at mga ambag nila. Ibalik ang output bilang JSON file | _nagbabalik ng mas maraming detalye sa isang text box na naka-format bilang JSON na maaari mong kopyahin at i-paste sa isang file at i-validate kung kinakailangan_ | Masalimuot. Naka-format. |
 
 ## Pangunahing Nilalaman
 
-Sa mga halimbawa sa itaas, ang prompt ay medyo bukas pa rin, pinapahintulutan ang LLM na magpasya kung aling bahagi ng pre-trained na dataset nito ang kaugnay. Sa _primary content_ na disenyo, ang input na teksto ay hinahati sa dalawang bahagi:
+Sa mga halimbawa sa itaas, medyo malawak pa rin ang saklaw ng prompt kaya hinahayaan nitong magpasya ang LLM kung aling bahagi ng paunang sinanay nitong dataset ang may kaugnayan. Gamit ang _disenyong pattern na pangunahing nilalaman_ hinahati ang input text sa dalawang bahagi:
 
-- isang tagubilin (gawain)
-- kaugnay na nilalaman (na nakaaapekto sa gawain)
+- isang tagubilin (na nagsasaad ng kilos)
+- may-kaugnayang nilalaman (na nakaaapekto sa kilos)
 
-Narito ang isang halimbawa kung saan ang tagubilin ay "buodin ito sa 2 pangungusap".
+Narito ang isang halimbawa kung saan ang tagubilin ay “ibuod ito sa 2 pangungusap.”
 
-| Prompt (Input)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Completion (Output)                                                                                                                                                                                                                                                                             |
+| Prompt (Input)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Pagkumpleto (Output)                                                                                                                                                                                                                                                                             |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ang Jupiter ay ang ikalimang planeta mula sa Araw at ang pinakamalaki sa Solar System. Isa itong gas giant na may mass na isang libong bahagi ng mass ng Araw, ngunit dalawang-kalahati beses ng kabuuan ng mga iba pang planeta sa Solar System. Ang Jupiter ay isa sa mga pinakamaliwanag na bagay na nakikita ng hubad na mata sa gabi, at kilala na ng mga sinaunang sibilisasyon bago pa man ang nakatala na kasaysayan. Pinangalanan ito mula sa Roman god na Jupiter.[19] Kapag tinitingnan mula sa Earth, ang Jupiter ay maaaring sapat ang liwanag para magbali ng mga anino, [20] at karaniwang ang pangatlong pinakamaliwanag na bagay sa kalangitan sa gabi pagkatapos ng Buwan at Venus. <br/> **Buodin ito sa 2 pinaikling pangungusap** | Ang Jupiter, ang ikalimang planeta mula sa Araw, ay ang pinakamalaki sa Solar System at kilala bilang isa sa mga pinakamaliwanag na bagay sa kalangitan sa gabi. Pinangalanan ito sa Roman god na Jupiter, ito ay isang gas giant na ang mass ay dalawang-kalahating beses ng lahat ng ibang planeta sa Solar System na pinagsama-sama. |
+| Ang Jupiter ang ikalimang planeta mula sa Araw at pinakamalaki sa Solar System. Isa itong higanteng gas na may masang isang-libo ng masa ng Araw, ngunit dalawa't kalahating ulit ng pinagsamang masa ng lahat ng iba pang planeta sa Solar System. Isa ang Jupiter sa pinakamaliwanag na bagay na nakikita ng mata sa kalangitan sa gabi, at alam na ito ng mga sinaunang kabihasnan bago pa naitala ang kasaysayan.[19] Kapag tiningnan mula sa Daigdig, maaaring maging sapat na maliwanag ang Jupiter upang makalikha ng nakikitang mga anino ang sinasalamin nitong liwanag,[20] at karaniwan itong ikatlong pinakamaliwanag na likas na bagay sa kalangitan sa gabi, kasunod ng Buwan at Venus. <br/> **Ibuod ito sa 2 maiikling pangungusap** | Ang Jupiter, ang ikalimang planeta mula sa Araw, ang pinakamalaki sa Solar System at kilala bilang isa sa pinakamaliwanag na bagay sa kalangitan sa gabi. Ipinangalan ito sa Romanong diyos na si Jupiter; isa itong higanteng gas na ang masa ay dalawa't kalahating ulit ng pinagsamang masa ng lahat ng iba pang planeta sa Solar System. |
 
-Ang pangunahing bahagi ng nilalaman ay maaaring gamitin sa iba't ibang paraan para makagawa ng mas epektibong mga tagubilin:
+Maaaring gamitin sa iba’t ibang paraan ang segment ng pangunahing nilalaman upang makabuo ng mas mabisang mga tagubilin:
 
-- **Mga Halimbawa** - sa halip na sabihin sa modelo kung ano ang gagawin gamit ang isang hayagang tagubilin, bigyan ito ng mga halimbawa kung ano ang gagawin at hayaan itong tuklasin ang pattern.
-- **Mga Cue** - sundan ang tagubilin ng isang "cue" na pinasisigla ang kompletong tugon, ginagabayan ang modelo patungo sa mga mas kaugnay na tugon.
-- **Mga Template** - ito ang mga paulit-ulit na 'recipe' para sa mga prompt na may mga placeholder (variable) na maaaring baguhin gamit ang datos para sa tiyak na mga gamit.
+- **Mga Halimbawa** — sa halip na tahasang sabihin sa modelo kung ano ang gagawin sa pamamagitan ng tagubilin, bigyan ito ng mga halimbawa ng dapat gawin at hayaan itong hinuhaing mag-isa ang pattern.
+- **Mga Pahiwatig** — sundan ang tagubilin ng isang “pahiwatig” na naghahanda sa pagkumpleto at gumagabay sa modelo patungo sa mas may-kaugnayang mga tugon.
+- **Mga Template** — mga paulit-ulit na “resipe” ito para sa mga prompt na may mga placeholder na (variable) na maaaring iangkop gamit ang datos para sa mga partikular na gamit.
 
-Tingnan natin ang mga ito sa aksyon.
+Tingnan natin kung paano ito gumagana.
 
-### Paggamit ng Mga Halimbawa
+### Paggamit ng mga Halimbawa
 
-Ito ay isang pamamaraan kung saan ginagamit mo ang pangunahing nilalaman para "pakainin ang modelo" ng ilang mga halimbawa ng nais na output para sa isang tagubilin, at hayaan itong tuklasin ang pattern para sa nais na output. Batay sa bilang ng mga ibinigay na halimbawa, maaari tayong magkaroon ng zero-shot prompting, one-shot prompting, few-shot prompting, atbp.
+Isa itong paraan kung saan ginagamit mo ang pangunahing nilalaman upang “pakainin ang modelo” ng ilang halimbawa ng ninanais na output para sa isang tagubilin, at hinahayaan itong hinuhaing mag-isa ang pattern para sa ninanais na output. Depende sa dami ng mga halimbawang ibinigay, maaari tayong gumamit ng zero-shot prompting, one-shot prompting, few-shot prompting, at iba pa.
 
-Ang prompt ay binubuo na ngayon ng tatlong bahagi:
+Tatlong bahagi na ngayon ang prompt:
 
-- Isang deskripsyon ng gawain
-- Ilang halimbawa ng nais na output
-- Simula ng isang bagong halimbawa (na nagiging implicit na deskripsyon ng gawain)
+- Paglalarawan ng gawain
+- Ilang halimbawa ng ninanais na output
+- Simula ng bagong halimbawa (na nagiging di-tahasang paglalarawan ng gawain)
 
-| Uri ng Pagkatuto | Prompt (Input)                                                                                                                                        | Completion (Output)         |
+| Uri ng Pagkatuto | Prompt (Input)                                                                                                                                        | Pagkumpleto (Output)         |
 | :------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
-| Zero-shot     | "Ang Araw ay Nagniningning". Isalin sa Spanish                                                                                                      | "El Sol está brillando".    |
-| One-shot      | "Ang Araw ay Nagniningning" => ""El Sol está brillando". <br> "Ito ay Malamig at Maalimpung Araw" =>                                                  | "Es un día frío y ventoso". |
-| Few-shot      | Tumakbo ang manlalaro sa mga base => Baseball <br/> Tumama ang manlalaro ng ace => Tennis <br/> Tumama ang manlalaro ng six => Cricket <br/> Nagslam-dunk ang manlalaro => | Basketball                  |
+| Zero-shot     | “Nagniningning ang Araw.” Isalin sa Spanish                                                                                                            | “Nagniningning ang Araw.”    |
+| One-shot      | “Nagniningning ang Araw” => “Nagniningning ang Araw.” <br> “Malamig at Mahangin ang Araw” =>                                                                 | “Malamig at mahangin ang araw.” |
+| Few-shot      | Tumakbo ang manlalaro sa mga base => Baseball <br/> Tumira ng ace ang manlalaro => Tennis <br/> Tumama ng six ang manlalaro => Cricket <br/> Nag-slam dunk ang manlalaro => | Basketball                  |
 |               |                                                                                                                                                       |                             |
 
-Pansinin kung paano kailangang magbigay ng hayagang tagubilin ("Isalin sa Spanish") sa zero-shot prompting, ngunit ito ay natutuklasan sa halimbawa ng one-shot prompting. Ipinakita ng halimbawa ng few-shot kung paano ang pagdagdag ng mas maraming halimbawa ay nagpapahintulot sa mga modelo na gumawa ng mas tumpak na mga konklusyon nang walang dagdag na mga tagubilin.
+Pansinin na kinailangan naming magbigay ng tahasang tagubilin (“Isalin sa Spanish”) sa zero-shot prompting, pero nahihinuha na ito sa halimbawa ng one-shot prompting. Ipinapakita ng halimbawa ng few-shot kung paano nakatutulong ang pagdaragdag ng mga halimbawa para makagawa ang mga modelo ng mas tumpak na mga hinuha nang walang idinagdag na tagubilin.
 
-### Mga Cue sa Prompt
+### Mga Pahiwatig sa Prompt
 
-Isa pang teknik para sa paggamit ng pangunahing nilalaman ay ang magbigay ng _mga cue_ sa halip na mga halimbawa. Sa kasong ito, binibigyan natin ang modelo ng isang panimulang pahiwatig sa tamang direksyon sa pamamagitan ng _pagsisimula nito_ sa isang snippet na nagpapakita ng nais na uri ng tugon. Pagkatapos, "kinukuha ng modelo ang cue" para ipagpatuloy sa ganoong estilo.
+Isa pang teknik sa paggamit ng pangunahing nilalaman ay ang pagbibigay ng mga _pahiwatig_ sa halip na mga halimbawa. Sa paraang ito, itinutulak natin ang modelo sa tamang direksiyon sa pamamagitan ng _pagsisimula rito_ gamit ang isang snippet na nagpapakita ng ninanais na format ng tugon. Pagkatapos, “sinusundan ng modelo ang pahiwatig” at nagpapatuloy sa gayong estilo.
 
-| Bilang ng Cue | Prompt (Input)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Completion (Output)                                                                                                                                                                                                                                                                                       |
+| Bilang ng mga Pahiwatig | Prompt (Input)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Pagkumpleto (Output)                                                                                                                                                                                                                                                                                       |
 | :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0              | Ang Jupiter ay ang ikalimang planeta mula sa Araw at ang pinakamalaki sa Solar System. Isa itong gas giant na may mass na isang libong bahagi ng mass ng Araw, ngunit dalawang-kalahati beses ng kabuuan ng mga iba pang planeta sa Solar System. Ang Jupiter ay isa sa mga pinakamaliwanag na bagay na nakikita ng hubad na mata sa gabi, at kilala na ng mga sinaunang sibilisasyon bago pa man ang nakatala na kasaysayan. <br/>**Buodin Ito**                                       | Ang Jupiter ang pinakamalaking planeta sa ating Solar System at ang ikalimang planeta mula sa Araw. Ito ay isang gas giant na may mass na 1/1000 ng mass ng Araw, ngunit mas mabigat kaysa sa lahat ng iba pang mga planeta na pinagsama-sama. Matagal nang alam ito ng mga sinaunang sibilisasyon, at madali itong makita sa kalangitan sa gabi. |
-| 1              | Ang Jupiter ay ang ikalimang planeta mula sa Araw at ang pinakamalaki sa Solar System. Isa itong gas giant na may mass na isang libong bahagi ng mass ng Araw, ngunit dalawang-kalahati beses ng kabuuan ng mga iba pang planeta sa Solar System. Ang Jupiter ay isa sa mga pinakamaliwanag na bagay na nakikita ng hubad na mata sa gabi, at kilala na ng mga sinaunang sibilisasyon bago pa man ang nakatala na kasaysayan. <br/>**Buodin Ito** <br/> Ang natutunan namin ay ang Jupiter | ang ikalimang planeta mula sa Araw at ang pinakamalaki sa Solar System. Isa itong gas giant na may mass na isang libong bahagi ng mass ng Araw, ngunit dalawang-kalahati beses ng kabuuan ng mga iba pang planeta na pinagsama-sama. Madali itong makita ng hubad na mata at kilala na mula pa noong sinaunang panahon.                       |
-| 2              | Ang Jupiter ang ikalimang planeta mula sa Araw at ang pinakamalaki sa Solar System. Isa itong gas giant na may masa na isang libong bahagi ng masa ng Araw, ngunit dalawang beses at kalahati ng masa ng lahat ng iba pang mga planeta sa Solar System na pinagsama. Ang Jupiter ay isa sa mga pinakamaliwanag na bagay na nakikita ng hubad na mata sa kalangitan sa gabi, at kilala na ito ng mga sinaunang sibilisasyon bago pa man ang nakasulat na kasaysayan. <br/>**Buod ng Ito** <br/> Nangungunang 3 Katotohanang Natutunan:         | 1. Ang Jupiter ang ikalimang planeta mula sa Araw at ang pinakamalaki sa Solar System. <br/> 2. Isa itong gas giant na may masa na isang libong bahagi ng masa ng Araw...<br/> 3. Nakikita ang Jupiter ng hubad na mata mula pa sa sinaunang panahon ...                                                                       |
+| 0              | Ang Jupiter ang ikalimang planeta mula sa Araw at pinakamalaki sa Solar System. Isa itong higanteng gas na may masang isang-libo ng masa ng Araw, ngunit dalawa't kalahating ulit ng pinagsamang masa ng lahat ng iba pang planeta sa Solar System. Isa ang Jupiter sa pinakamaliwanag na bagay na nakikita ng mata sa kalangitan sa gabi, at alam na ito ng mga sinaunang kabihasnan bago pa naitala ang kasaysayan. <br/>**Ibuod Ito**                                       | Ang Jupiter ang pinakamalaking planeta sa ating Solar System at ikalima mula sa Araw. Isa itong higanteng gas na may masang 1/1000 ng masa ng Araw, ngunit mas mabigat ito kaysa sa pinagsamang masa ng lahat ng iba pang planeta. Matagal nang alam ng mga sinaunang kabihasnan ang tungkol sa Jupiter, at madali itong makita sa kalangitan sa gabi.. |
+| 1              | Ang Jupiter ang ikalimang planeta mula sa Araw at pinakamalaki sa Solar System. Isa itong higanteng gas na may masang isang-libo ng masa ng Araw, ngunit dalawa't kalahating ulit ng pinagsamang masa ng lahat ng iba pang planeta sa Solar System. Isa ang Jupiter sa pinakamaliwanag na bagay na nakikita ng mata sa kalangitan sa gabi, at alam na ito ng mga sinaunang kabihasnan bago pa naitala ang kasaysayan. <br/>**Ibuod Ito** <br/> Ang natutuhan namin ay ang Jupiter | ang ikalimang planeta mula sa Araw at pinakamalaki sa Solar System. Isa itong higanteng gas na may masang isang-libo ng masa ng Araw, ngunit dalawa't kalahating ulit ng pinagsamang masa ng lahat ng iba pang planeta. Madali itong makita ng mata at kilala na ito mula pa noong sinaunang panahon.                        |
+| 2              | Ang Jupiter ang ikalimang planeta mula sa Araw at pinakamalaki sa Solar System. Isa itong higanteng gas na may masang isang-libo ng masa ng Araw, ngunit dalawa't kalahating ulit ng pinagsamang masa ng lahat ng iba pang planeta sa Solar System. Isa ang Jupiter sa pinakamaliwanag na bagay na nakikita ng mata sa kalangitan sa gabi, at alam na ito ng mga sinaunang kabihasnan bago pa naitala ang kasaysayan. <br/>**Ibuod Ito** <br/> Nangungunang 3 Katotohanang Natutuhan Namin:         | 1. Ang Jupiter ang ikalimang planeta mula sa Araw at pinakamalaki sa Solar System. <br/> 2. Isa itong higanteng gas na may masang isang-libo ng masa ng Araw...<br/> 3. Nakikita na ng mata ang Jupiter mula pa noong sinaunang panahon ...                                                                       |
 |                |                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                           |
 
 ### Mga Template ng Prompt
 
-Ang isang prompt template ay isang _pre-defined na resipi para sa isang prompt_ na maaaring itago at magamit muli ayon sa pangangailangan, upang maghatid ng mas consistent na karanasan ng gumagamit sa malakihang paraan. Sa pinakasimpleng anyo, ito ay isang koleksyon ng mga halimbawa ng prompt tulad ng [ito mula sa OpenAI](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) na nagbibigay ng parehong bahagi ng interactive prompt (mga mensahe ng user at sistema) at ang format ng kahilingan na pinapatakbo ng API - upang suportahan ang muling paggamit.
+Ang template ng prompt ay isang _paunang itinakdang resipe para sa prompt_ na maaaring itago at gamitin muli kung kinakailangan upang makapaghatid ng mas pare-parehong karanasan ng user sa malaking saklaw. Sa pinakasimpleng anyo nito, isa lamang itong koleksiyon ng mga halimbawa ng prompt, gaya ng [halimbawang ito mula sa OpenAI](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) na nagbibigay ng kapwa mga interaktibong bahagi ng prompt (mensahe ng user at system) at format ng kahilingang pinapatakbo ng API — upang masuportahan ang muling paggamit.
 
-Sa mas kumplikadong anyo nito tulad ng [halimbawa mula sa LangChain](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst), naglalaman ito ng _mga placeholder_ na maaaring palitan ng datos mula sa iba't ibang pinagkukunan (input ng user, konteksto ng sistema, panlabas na pinagkukunan ng datos, atbp.) upang makabuo ng prompt nang dinamiko. Pinapayagan tayo nitong bumuo ng isang library ng mga reusable na prompt na maaaring gamitin upang magdala ng consistent na karanasan ng gumagamit **programmatically** sa malakihang paraan.
+Sa mas masalimuot na anyo nito, gaya ng [halimbawang ito mula sa LangChain](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) mayroon itong _mga placeholder_ na maaaring palitan ng datos mula sa iba’t ibang mapagkukunan (gaya ng input ng user, konteksto ng system, panlabas na mapagkukunan ng datos, atbp.) upang makabuo ng prompt nang dinamiko. Nagbibigay-daan ito sa atin na lumikha ng aklatan ng mga prompt na maaaring gamitin muli upang makapaghatid ng pare-parehong karanasan ng user **sa pamamagitan ng program** sa malaking saklaw.
 
-Sa huli, ang tunay na halaga ng mga template ay nasa kakayahan nitong lumikha at maglathala ng mga _prompt library_ para sa mga partikular na larangan ng aplikasyon - kung saan ang prompt template ay ngayon _optimized_ upang ipakita ang konteksto o mga halimbawa na partikular sa aplikasyon na nagpapahusay sa pagiging angkop at katumpakan ng mga sagot para sa target na audience na gumagamit. Ang [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) repository ay isang magandang halimbawa ng ganitong paraan, na nag-aayos ng isang library ng mga prompt para sa larangan ng edukasyon na may diin sa mga pangunahing layunin tulad ng pagplano ng aralin, disenyo ng kurikulum, pagtuturo sa estudyante, atbp.
+Sa huli, nakasalalay ang tunay na halaga ng mga template sa kakayahang lumikha at maglathala ng mga _aklatan ng prompt_ para sa mga partikular na larangan ng aplikasyon — kung saan ang template ng prompt ay _ino-optimize_ upang maipakita ang konteksto o mga halimbawang partikular sa aplikasyon na nagiging dahilan para maging mas may-kaugnayan at tumpak ang mga tugon para sa nilalayong pangkat ng mga user. Ang imbakan ng [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) ay isang magandang halimbawa ng paraang ito: nagtitipon ito ng aklatan ng mga prompt para sa larangan ng edukasyon, na nagbibigay-diin sa mahahalagang layunin gaya ng pagpaplano ng aralin, pagdidisenyo ng kurikulum, pagtuturo sa mga mag-aaral, at iba pa.
 
-## Sumusuportang Nilalaman
+## Karagdagang Nilalaman
 
-Kung ituturing natin ang konstruksyon ng prompt bilang pagkakaroon ng isang instruksiyon (gawain) at isang target (pangunahing nilalaman), ang _pangalawang nilalaman_ ay parang karagdagang konteksto na ibinibigay natin upang **impluwensyahan ang output sa isang paraan**. Maaaring ito ay mga setting para sa tuning, mga tagubilin sa pag-format, taxonomy ng mga paksa, atbp. na makakatulong sa modelo upang _ayusin_ ang tugon nito upang umangkop sa nais na layunin o inaasahan ng gumagamit.
+Kung iisipin natin na binubuo ang pagbuo ng prompt ng isang tagubilin para sa (gawain) at isang target na (pangunahing nilalaman), kung gayon ang _pangalawang nilalaman_ ay karagdagang kontekstong ibinibigay natin upang **maimpluwensiyahan sa anumang paraan ang output**. Maaaring kabilang dito ang mga parameter ng pag-aayos, tagubilin sa pag-format, taksonomiya ng paksa, at iba pa na makatutulong sa modelo na _iangkop_ ang tugon nito upang umayon sa mga ninanais na layunin o inaasahan ng user.
 
-Halimbawa: Given ang isang katalogo ng kurso na may malawak na metadata (pangalan, paglalarawan, antas, metadata tags, instruktor, atbp.) sa lahat ng magagamit na kurso sa kurikulum:
+Halimbawa: Isang katalogo ng kurso na may malawak na metadata (gaya ng pangalan, paglalarawan, antas, mga tag ng metadata, instructor, at iba pa) para sa lahat ng kursong makukuha sa kurikulum:
 
-- maaari tayong magtakda ng instruksiyon na "buodin ang katalogo ng kurso para sa Fall 2023"
-- maaari nating gamitin ang pangunahing nilalaman upang magbigay ng ilang halimbawa ng nais na output
-- maaari nating gamitin ang pangalawang nilalaman upang tukuyin ang nangungunang 5 "tag" na interesado.
+- maaari tayong magtakda ng tagubiling “ibuod ang katalogo ng kurso para sa Taglagas 2023”
+- maaari nating gamitin ang pangunahing nilalaman upang magbigay ng ilang halimbawa ng ninanais na output
+- maaari nating gamitin ang pangalawang nilalaman upang tukuyin ang nangungunang 5 “tag” na mahalaga sa atin.
 
-Ngayon, maaring magbigay ang modelo ng buod sa format na ipinakita ng ilang halimbawa - ngunit kung ang resulta ay may maraming tag, maaaring unahin nito ang 5 tag na tinukoy sa pangalawang nilalaman.
+Ngayon, makapagbibigay na ang modelo ng buod sa format na ipinapakita ng ilang halimbawa—ngunit kung maraming tag ang resulta, maaari nitong unahin ang 5 tag na tinukoy sa pangalawang nilalaman.
 
 ---
 
 <!--
-TEMPLATE NG ARALIN:
-Dapat saklawin ng yunit na ito ang pangunahing konsepto #1.
-Patatagin ang konsepto sa pamamagitan ng mga halimbawa at reperensya.
+LESSON TEMPLATE:
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-KONSEPTONG #3:
-Mga Teknik sa Prompt Engineering.
-Ano ang ilang mga pangunahing teknik para sa prompt engineering?
-Ilahad ito sa pamamagitan ng ilang mga ehersisyo.
+CONCEPT #3:
+Prompt Engineering Techniques.
+What are some basic techniques for prompt engineering?
+Illustrate it with some exercises.
 -->
 
-## Mga Pinakamahusay na Gawain sa Prompting
+## Mga Pinakamainam na Gawi sa Pagbuo ng Prompt
 
-Ngayon na alam na natin kung paano _buoin_ ang mga prompt, maaari na nating simulan isipin kung paano _idisenyo_ ang mga ito upang ipakita ang pinakamahusay na gawain. Maaari nating isipin ito sa dalawang bahagi - pagkakaroon ng tamang _mindset_ at paggamit ng tamang _mga teknik_.
+Ngayong alam na natin kung paano _buuin_, ang mga prompt, maaari na nating pag-isipan kung paano _idisenyo_ ang mga ito upang maipakita ang pinakamainam na mga gawi. Maaari natin itong isipin sa dalawang bahagi—ang pagkakaroon ng tamang _kaisipan_ at paggamit ng mga tamang _pamamaraan_.
 
-### Mindset sa Prompt Engineering
+### Kaisipan sa Pagbuo ng Prompt
 
-Ang Prompt Engineering ay isang proseso ng pagsubok at pagwawasto kaya't panatilihin ang tatlong malawak na gabay na mga salik sa isip:
+Ang pagbuo ng prompt ay proseso ng pagsubok at pagkakamali, kaya isaisip ang tatlong pangkalahatang gabay na salik:
 
-1. **Mahalaga ang Pag-unawa sa Domain.** Ang katumpakan at pagiging angkop ng tugon ay isang function ng _domain_ kung saan gumagana ang aplikasyon o gumagamit. I-apply ang iyong intuwisyon at kadalubhasaan sa domain upang **i-customize pa ang mga teknik**. Halimbawa, tukuyin ang _mga personalidad na partikular sa domain_ sa iyong mga system prompt, o gamitin ang _mga template na partikular sa domain_ sa iyong mga user prompt. Magbigay ng pangalawang nilalaman na nagpapakita ng mga kontekstong partikular sa domain, o gamitin ang _mga palatandaan at halimbawa na partikular sa domain_ upang gabayan ang modelo patungo sa pamilyar na mga pattern ng paggamit.
+1. **Mahalaga ang Pag-unawa sa Larangan.** Nakadepende ang katumpakan at kaugnayan ng sagot sa _larangan_ kung saan ginagamit ang application o kung saan nagpapatakbo ang user. Gamitin ang iyong intuwisyon at kadalubhasaan sa larangan upang higit pang **iangkop ang mga pamamaraan** . Halimbawa, magtakda ng _mga personalidad na angkop sa larangan_ sa mga system prompt mo, o gumamit ng _mga template na angkop sa larangan_ sa mga user prompt mo. Magbigay ng pangalawang nilalamang sumasalamin sa mga kontekstong partikular sa larangan, o gumamit ng _mga pahiwatig at halimbawang angkop sa larangan_ upang gabayan ang modelo sa mga pamilyar na pattern ng paggamit.
 
-2. **Mahalaga ang Pag-unawa sa Modelo.** Alam natin na ang mga modelo ay stochastic sa kalikasan. Ngunit ang mga implementasyon ng modelo ay maaari ring magkakaiba sa paggamit ng dataset ng pagsasanay nila (pre-trained na kaalaman), sa mga kakayahan na kanilang ibinibigay (hal., sa pamamagitan ng API o SDK) at uri ng nilalamang kanilang pinagpapahusay (hal., code vs. mga larawan vs. teksto). Unawain ang mga kalakasan at limitasyon ng modelong iyong ginagamit, at gamitin ang kaalamang iyon upang _unahin ang mga gawain_ o bumuo ng _customized na mga template_ na optimized para sa mga kakayahan ng modelo.
+2. **Mahalaga ang Pag-unawa sa Modelo.** Alam nating likas na stochastic ang mga modelo. Ngunit maaari ring mag-iba ang mga implementasyon ng modelo batay sa dataset ng pagsasanay na ginagamit ng mga ito (kaalamang natutuhan bago ang pagsasanay), mga kakayahang iniaalok ng mga ito (hal., sa pamamagitan ng API o SDK) at uri ng nilalamang pinahusay ang mga ito para hawakan (hal., code kumpara sa mga larawan o teksto). Unawain ang mga kalakasan at limitasyon ng modelong ginagamit mo, at gamitin ang kaalamang iyon upang _unahin ang mga gawain_ o bumuo ng _mga iniangkop na template_ na na-optimize para sa mga kakayahan ng modelo.
 
-3. **Mahalaga ang Iterasyon at Pagsusuri.** Ang mga modelo ay mabilis na nagbabago, gayundin ang mga teknik para sa prompt engineering. Bilang isang dalubhasa sa domain, maaaring mayroon kang ibang konteksto o mga pamantayan para sa _iyong_ partikular na aplikasyon, na maaaring hindi naaangkop sa mas malawak na komunidad. Gamitin ang mga kagamitan at teknik sa prompt engineering upang "umpisahan agad" ang konstruksyon ng prompt, pagkatapos ay ulitin at suriin ang mga resulta gamit ang iyong sariling intuwisyon at kadalubhasaan sa domain. Itala ang iyong mga pananaw at lumikha ng isang **kaalaman base** (hal., mga library ng prompt) na maaaring gamitin bilang bagong panimulang punto ng iba, para sa mas mabilis na mga iterasyon sa hinaharap.
+3. **Mahalaga ang Pag-ulit at Pagpapatunay.** Mabilis na umuunlad ang mga modelo, gayundin ang mga pamamaraan sa pagbuo ng prompt. Bilang eksperto sa larangan, maaaring mayroon kang ibang konteksto o pamantayan para sa _iyong_ partikular na application, na maaaring hindi naaangkop sa mas malawak na komunidad. Gamitin ang mga tool at pamamaraan sa pagbuo ng prompt upang mapabilis ang paunang pagbuo ng prompt, at pagkatapos ay ulitin at patunayan ang mga resulta gamit ang sarili mong intuwisyon at kadalubhasaan sa larangan. Itala ang mga natutuhan mo at bumuo ng **batayang kaalaman** (hal., mga library ng prompt) na magagamit ng iba bilang bagong batayan para sa mas mabilis na pag-ulit sa hinaharap.
 
-## Pinakamahusay na Gawain
+## Mga Pinakamainam na Gawi
 
-Tingnan natin ngayon ang mga karaniwang pinakamahusay na gawain na inirerekomenda ng mga practitioner mula sa [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) at [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst).
+Tingnan natin ngayon ang mga karaniwang pinakamainam na gawi na inirerekomenda ng mga practitioner ng [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) at [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) .
 
-| Ano                               | Bakit                                                                                                                                                                                                                                             |
-| :-------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Suriin ang mga pinakabagong modelo. | Ang mga bagong henerasyon ng modelo ay malamang na may pinahusay na mga tampok at kalidad - ngunit maaaring magdulot din ng mas mataas na mga gastusin. Suriin ang mga ito para sa epekto, pagkatapos gumawa ng mga desisyon sa paglipat.             |
-| Paghiwalayin ang mga instruksiyon at konteksto  | Tingnan kung ang iyong modelo/provider ay nagtatakda ng _mga delimiter_ upang mas malinaw na maibangon ang mga instruksiyon, pangunahing nilalaman at pangalawang nilalaman. Makakatulong ito sa mga modelo na magtalaga ng mga bigat nang mas tama sa mga token. |
-| Maging tiyak at malinaw             | Magbigay ng higit pang detalye tungkol sa nais na konteksto, kinalabasan, haba, format, istilo, atbp. Ito ay magpapabuti sa parehong kalidad at pagiging consistent ng mga tugon. Itala ang mga resipi sa mga reusable na template.                   |
-| Maging mahahabong paglalarawan, gumamit ng mga halimbawa | Maaaring mas mahusay tumugon ang mga modelo sa isang "ipakita at ikuwento" na pamamaraan. Simulan sa `zero-shot` na pamamaraan kung saan bibigyan mo ito ng isang instruksiyon (ngunit walang mga halimbawa) pagkatapos subukang `few-shot` bilang pagpipino, magbigay ng ilang mga halimbawa ng nais na output. Gumamit ng mga analohiya. |
-| Gumamit ng mga palatandaan upang pasimulan ang mga kompletong tugon| Itulak ito patungo sa nais na kinalabasan sa pamamagitan ng pagbibigay ng ilang mga unang salita o parirala na maaari nitong gamitin bilang panimulang punto ng tugon.                                                                       |
-| Ulitin                          | Minsan maaaring kailanganin mong ulitin ang iyong sarili sa modelo. Magbigay ng mga tagubilin bago at pagkatapos ng iyong pangunahing nilalaman, gumamit ng isang instruksiyon at isang palatandaan, atbp. Ulitin at suriin kung ano ang gumagana. |
-| Mahalaga ang pagkakasunod-sunod     | Ang pagkakasunod-sunod ng pagpapakita ng impormasyon sa modelo ay maaaring makaapekto sa output, kahit sa mga halimbawa ng pagkatuto, dahil sa recency bias. Subukan ang iba't ibang mga opsyon upang makita kung ano ang pinakaepektibo.              |
-| Bigyan ang modelo ng “labasan”       | Bigyan ang modelo ng isang _fallback_ na tugon na maaari nitong magamit kung hindi ito makumpleto ang gawain sa anumang dahilan. Makakatulong ito upang mabawasan ang posibilidad na makabuo ang mga modelo ng maling o gawa-gawang mga sagot.           |
-|                                   |                                                                                                                                                                                                                                                 |
+| Ano                              | Bakit                                                                                                                                                                                                                                               |
+| :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Suriin ang pinakabagong mga modelo.       | Malamang na mas pinahusay ang mga feature at kalidad ng mga bagong henerasyon ng modelo—ngunit maaari ring mas magastos ang mga ito. Suriin ang epekto ng mga ito, at pagkatapos ay magpasya kung lilipat.                                                                                |
+| Paghiwalayin ang mga tagubilin at konteksto   | Tingnan kung ang iyong/provider ng modelo ay tumutukoy ng _mga delimiter_ upang mas malinaw na mapag-iba ang mga tagubilin, pangunahing nilalaman, at pangalawang nilalaman. Makakatulong ito sa mga modelo na magtakda ng mas tumpak na timbang para sa mga token.                                                         |
+| Maging tiyak at malinaw             | Magbigay ng higit pang detalye tungkol sa nais na konteksto, resulta, haba, format, estilo, at iba pa. Mapapahusay nito ang kalidad at pagkakapare-pareho ng mga sagot. Itala ang mga recipe sa mga template na magagamit muli.                                                          |
+| Maglarawan nang mabuti at gumamit ng mga halimbawa      | Maaaring mas mahusay tumugon ang mga modelo sa paraang nagpapakita at nagpapaliwanag. Magsimula sa isang `zero-shot` pamamaraang nagbibigay ka ng tagubilin (ngunit walang halimbawa) at pagkatapos ay subukan `few-shot` bilang pagpino, sa pamamagitan ng pagbibigay ng ilang halimbawa ng nais na output. Gumamit ng mga paghahalintulad. |
+| Gumamit ng mga pahiwatig upang pasimulan ang pagkumpleto | Itulak ito tungo sa nais na resulta sa pamamagitan ng pagbibigay rito ng ilang panimulang salita o parirala na maaari nitong gamitin sa pagsisimula ng sagot.                                                                                                               |
+| Idiing Muli                       | Kung minsan, maaaring kailanganin mong ulitin ang mga tagubilin sa modelo. Ibigay ang mga tagubilin bago at pagkatapos ng pangunahing nilalaman, gumamit ng tagubilin at pahiwatig, at iba pa. Ulitin at patunayan upang malaman kung ano ang epektibo.                                                         |
+| Mahalaga ang Pagkakasunod-sunod                     | Maaaring makaapekto sa output ang pagkakasunod-sunod ng impormasyong ibinibigay mo sa modelo, kahit sa mga halimbawang ginagamit sa pagsasanay, dahil sa pagkiling sa pinakahuling impormasyon. Subukan ang iba't ibang opsyon upang malaman kung alin ang pinakamahusay.                                                               |
+| Bigyan ang modelo ng paraan para tumanggi           | Bigyan ang modelo ng _alternatibong_ sagot na maaari nitong ibigay kung hindi nito magawa ang gawain sa anumang dahilan. Mababawasan nito ang posibilidad na makabuo ang mga modelo ng mali o inimbentong mga sagot.                                                         |
+|                                   |                                                                                                                                                                                                                                                   |
 
-Tulad ng anumang pinakamahusay na gawain, tandaan na _maaaring mag-iba ang iyong karanasan_ base sa modelo, gawain at domain. Gamitin ang mga ito bilang panimulang punto, at ulitin upang mahanap kung ano ang pinakamainam para sa iyo. Patuloy na suriin muli ang iyong proseso ng prompt engineering habang may mga bagong modelo at mga kasangkapan na nagiging magagamit, na nakatuon sa scalability ng proseso at kalidad ng tugon.
+Gaya ng iba pang pinakamainam na gawi, tandaan na _maaaring mag-iba ang resulta_ batay sa modelo, gawain, at larangan. Gamitin ang mga ito bilang panimula, at ulitin upang malaman kung ano ang pinakamahusay para sa iyo. Patuloy na suriin muli ang proseso mo sa pagbuo ng prompt habang nagiging available ang mga bagong modelo at tool, at ituon ang pansin sa kakayahang palakihin ang proseso at sa kalidad ng mga sagot.
 
 <!--
-TEMPLATE NG ARALIN:
-Dapat magbigay ang yunit na ito ng hamon sa code kung naaangkop
+LESSON TEMPLATE:
+This unit should provide a code challenge if applicable
 
-HAMON:
-Link sa isang Jupyter Notebook na may mga komento lang sa code sa mga instruksiyon (walang laman ang mga bahagi ng code).
+CHALLENGE:
+Link to a Jupyter Notebook with only the code comments in the instructions (code sections are empty).
 
-SOLUSYON:
-Link sa kopya ng Notebook na iyon na may mga punong prompt at na-run, na nagpapakita kung ano ang isang halimbawa.
+SOLUTION:
+Link to a copy of that Notebook with the prompts filled in and run, showing what one example could be.
 -->
 
-## Takdang Aralin
+## Takdang-Aralin
 
-Congratulations! Nakaraos ka sa dulo ng aralin! Panahon na para subukan ang ilan sa mga konsepto at teknik na iyon gamit ang mga totoong halimbawa!
+Binabati kita! Natapos mo na ang aralin! Panahon na para subukan ang ilan sa mga konsepto at pamamaraang ito gamit ang mga totoong halimbawa!
 
-Para sa ating takdang aralin, gagamit tayo ng isang Jupyter Notebook na may mga ehersisyo na maaari mong tapusin nang interaktibo. Maaari mo ring palawakin ang Notebook gamit ang iyong sariling mga Markdown at Code cell upang tuklasin ang mga ideya at teknik nang mag-isa.
+Para sa takdang-aralin natin, gagamit tayo ng Jupyter Notebook na may mga pagsasanay na maaari mong kumpletuhin nang interaktibo. Maaari mo ring dagdagan ang Notebook ng sarili mong mga Markdown at Code cell upang tuklasin ang mga ideya at pamamaraan.
 
-### Upang makapagsimula, i-fork ang repo, pagkatapos
+### Para makapagsimula, gumawa ng fork ng repo, at pagkatapos ay
 
 - (Inirerekomenda) Ilunsad ang GitHub Codespaces
-- (Opsyonal) I-clone ang repo sa iyong lokal na device at gamitin ito sa Docker Desktop
-- (Opsyonal) Buksan ang Notebook gamit ang paborito mong Notebook runtime environment.
+- (Bilang alternatibo) I-clone ang repo sa lokal mong device at gamitin ito sa Docker Desktop
+- (Bilang alternatibo) Buksan ang Notebook gamit ang gusto mong runtime environment para sa Notebook.
 
-### Sunod, i-configure ang iyong mga environment variable
+### Susunod, i-configure ang mga environment variable mo
 
-- Kopyahin ang `.env.copy` na file sa root ng repo papuntang `.env` at punan ang mga halaga ng `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` at `AZURE_OPENAI_DEPLOYMENT`. Bumalik sa [Learning Sandbox section](#learning-sandbox) para malaman kung paano.
+- Kopyahin ang `.env.copy` file sa ugat ng repo papunta sa `.env` at punan ang `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` at `AZURE_OPENAI_DEPLOYMENT` mga value. Bumalik sa seksyong [Learning Sandbox](#learning-sandbox) upang malaman kung paano.
 
-### Sunod, buksan ang Jupyter Notebook
+### Susunod, buksan ang Jupyter Notebook
 
-- Piliin ang runtime kernel. Kung gamit ang opsyon 1 o 2, piliin lang ang default na Python 3.10.x kernel na ibinibigay ng dev container.
+- Piliin ang runtime kernel. Kung gagamit ka ng opsyon 1 o 2, piliin ang **Python (kursong GenAI)**, Python 3.14.11 kernel na ibinigay ng dev container.
 
-Handa ka nang patakbuhin ang mga ehersisyo. Tandaan na walang _tama at maling_ sagot dito - pagtuklas lang ng mga opsyon sa pamamagitan ng trial-and-error at pagbuo ng intuwisyon kung ano ang gumagana para sa isang tiyak na modelo at domain ng aplikasyon.
+Handa ka nang patakbuhin ang mga pagsasanay. Tandaan na walang _tama at maling_ sagot dito—tungkol lamang ito sa pagtuklas ng mga opsyon sa pamamagitan ng pagsubok at pagkakamali, at pagbuo ng intuwisyon tungkol sa kung ano ang gumagana para sa isang partikular na modelo at larangan ng aplikasyon.
 
-_Dahil dito, walang mga Segment ng Solusyon sa Code sa araling ito. Sa halip, ang Notebook ay magkakaroon ng mga Markdown cell na may pamagat na "My Solution:" na nagpapakita ng isang halimbawa ng output para sa sanggunian._
+_Dahil dito, walang mga segment ng Code Solution sa araling ito. Sa halip, magkakaroon ang Notebook ng mga Markdown cell na may pamagat na "Aking Solusyon:" na nagpapakita ng isang halimbawang output bilang sanggunian._
 
  <!--
-TEMPLATE NG ARALIN:
-Balutin ang seksyon ng isang buod at mga resources para sa sariling pag-aaral.
+LESSON TEMPLATE:
+Wrap the section with a summary and resources for self-guided learning.
 -->
 
-## Pagsusuri ng Kaalaman
+## Pagsubok sa kaalaman
 
-Alin sa mga sumusunod ang isang magandang prompt na sumusunod sa ilang makatuwirang mga pinakamahusay na gawain?
+Alin sa mga sumusunod ang magandang prompt na sumusunod sa ilang makatwirang pinakamainam na gawi?
 
 1. Ipakita sa akin ang larawan ng pulang kotse
-2. Ipakita sa akin ang larawan ng pulang kotse na may make na Volvo at modelong XC90 na nakaparada sa tabi ng bangin habang lumulubog ang araw
-3. Ipakita sa akin ang larawan ng pulang kotse na may make na Volvo at modelong XC90
+2. Ipakita sa akin ang larawan ng pulang Volvo XC90 na nakaparada sa tabi ng bangin habang papalubog ang araw
+3. Ipakita sa akin ang larawan ng pulang Volvo XC90
 
-A: 2, ito ang pinakamahusay na prompt dahil nagbibigay ito ng detalye sa "ano" at pumapasok sa mga partikular (hindi lang basta kotse kundi isang tiyak na make at modelo) at inilarawan din ang pangkalahatang setting. Ang 3 ang pangalawa sa ganda dahil naglalaman din ito ng maraming paglalarawan.
+A: 2, ito ang pinakamahusay na prompt dahil nagbibigay ito ng detalye tungkol sa "ano" at naglalahad ng mga tiyak na detalye (hindi basta-bastang kotse, kundi partikular na tatak at modelo) at inilalarawan din nito ang kabuuang tagpuan. Sunod na pinakamainam ang 3 dahil naglalaman din ito ng maraming paglalarawan.
 
 ## 🚀 Hamon
 
-Tingnan kung magagamit mo ang teknik na "cue" sa prompt: Kumpletuhin ang pangungusap "Ipakita sa akin ang larawan ng pulang kotse na may make na Volvo at ". Ano ang sasagot nito, at paano mo ito mapapabuti?
+Tingnan kung magagamit mo ang pamamaraang "pahiwatig" sa prompt na ito: Kumpletuhin ang pangungusap na "Ipakita sa akin ang larawan ng pulang Volvo na ". Ano ang isasagot nito, at paano mo ito pagagandahin?
 
-## Mahusay na Trabaho! Ipagpatuloy ang Iyong Pag-aaral
+## Mahusay! Ipagpatuloy ang Pagkatuto Mo
 
-Gusto mo bang matuto nang higit pa tungkol sa iba't ibang konsepto ng Prompt Engineering? Pumunta sa [patuloy na pahina ng pag-aaral](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) para makahanap ng iba pang magagandang resources tungkol sa paksang ito.
+Gusto mo bang matuto pa tungkol sa iba't ibang konsepto ng Prompt Engineering? Pumunta sa [pahina ng karagdagang pagkatuto](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) upang makahanap ng iba pang magagandang mapagkukunan tungkol sa paksang ito.
 
-Pumunta sa Lesson 5 kung saan titingnan natin ang [advanced na mga teknik sa prompting](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
+Pumunta sa Aralin 5 kung saan tatalakayin natin ang [mga advanced na pamamaraan sa pagbuo ng prompt](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

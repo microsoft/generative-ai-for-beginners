@@ -1,20 +1,20 @@
 # Transkriptiotietojen valmistelu
 
-Transkriptiotietojen valmisteluun tarkoitetut komentosarjat lataavat YouTube-videoiden transkriptiot ja valmistelevat ne käytettäviksi Semantic Search with OpenAI Embeddings and Functions -esimerkin kanssa.
+Transkriptiotietojen valmisteluskriptit lataavat YouTube-videoiden transkriptiot ja valmistelevat ne käytettäviksi Semantic Search with OpenAI Embeddings and Functions -esimerkissä.
 
-Transkriptiotietojen valmisteluun tarkoitetut komentosarjat on testattu uusimmissa julkaisuissa: Windows 11:ssä, macOS Venturassa ja Ubuntu 22.04:ssä (ja sitä uudemmissa versioissa).
+Transkriptiotietojen valmisteluskriptejä on testattu uusimmissa Windows 11-, macOS Ventura- ja Ubuntu 22.04 -julkaisuissa (ja niitä uudemmissa).
 
-## Tarvittavien Azure OpenAI Service -resurssien luominen
+## Vaadittujen Azure OpenAI Service -resurssien luominen
 
 > [!IMPORTANT]
-> Suosittelemme päivittämään Azure CLI:n uusimpaan versioon yhteensopivuuden varmistamiseksi OpenAI:n kanssa
+> Suosittelemme päivittämään Azure CLI:n uusimpaan versioon OpenAI-yhteensopivuuden varmistamiseksi.
 > Katso [dokumentaatio](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Luo resurssiryhmä
 
 > [!NOTE]
-> Näissä ohjeissa käytämme resurssiryhmää nimeltä "semantic-video-search" alueella East US.
-> Voit vaihtaa resurssiryhmän nimeä, mutta jos muutat resurssien sijaintia, 
+> Näissä ohjeissa käytämme East US -alueella sijaitsevaa resurssiryhmää nimeltä "semantic-video-search".
+> Voit vaihtaa resurssiryhmän nimen, mutta jos vaihdat resurssien sijaintia, 
 > tarkista [mallien saatavuustaulukko](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Hae tämän sovelluksen käyttöön tarvittava päätepiste ja avaimet
+1. Hae tässä sovelluksessa käytettävä päätepiste ja avaimet
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -60,18 +60,18 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## Vaaditut ohjelmistot
+## Vaadittavat ohjelmistot
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) tai uudempi
+- [Python 3.12 tai uudempi](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); uuteen ympäristöön suositellaan Python 3.14.11:tä.
 
 ## Ympäristömuuttujat
 
-YouTube-transkriptiotietojen valmisteluun tarkoitettujen komentosarjojen suorittaminen edellyttää seuraavia ympäristömuuttujia.
+YouTube-transkriptiotietojen valmisteluskriptien suorittamiseen tarvitaan seuraavat ympäristömuuttujat.
 
 ### Windowsissa
 
-Suosittelemme lisäämään muuttujat `user` ympäristömuuttujiin.
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` käyttäjälle [USER] > `New`.
+Suosittelemme lisäämään muuttujat tiedostoon `user` ympäristömuuttujat.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` käyttöön [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### Linuxissa ja macOS:ssä
 
-Suosittelemme lisäämään seuraavat export-komennot `~/.bashrc` tai `~/.zshrc` tiedostoon.
+Suosittelemme lisäämään seuraavat vientikomennot tiedostoon `~/.bashrc` tai `~/.zshrc` tiedostoon.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -93,9 +93,9 @@ export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
 export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Asenna tarvittavat Python-kirjastot
+## Vaadittujen Python-kirjastojen asentaminen
 
-Tietojen valmisteluun tarkoitetut komentosarjat sisältyvät tähän tietovarastoon, joten sinun ei tarvitse kloonata erillistä esimerkkitietovarastoa. Siirry tietovaraston juuresta scripts-kansioon ja luo virtuaaliympäristö.
+Tietojen valmisteluskriptit sisältyvät tähän repositorioon, joten erillistä esimerkkirepositoriota ei tarvitse kloonata. Siirry repositorion juuresta scripts-kansioon ja luo virtuaaliympäristö.
 
 Windowsissa:
 
@@ -115,9 +115,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Suorita YouTube-transkriptiotietojen valmisteluun tarkoitetut komentosarjat
+## YouTube-transkriptiotietojen valmisteluskriptien suorittaminen
 
-Suorita käyttöjärjestelmääsi vastaava komento kansiosta `08-building-search-applications/scripts` . Komentosarjat kutsuvat YouTube Data API:a ja Azure OpenAIta, mistä voi aiheutua kustannuksia.
+Suorita käyttöjärjestelmällesi sopiva komento `08-building-search-applications/scripts` -kansiosta. Skriptit kutsuvat YouTube Data API:a ja Azure OpenAI:ta, mistä voi aiheutua kuluja.
 
 ### Windowsissa
 
@@ -131,7 +131,7 @@ Suorita käyttöjärjestelmääsi vastaava komento kansiosta `08-building-search
 ./prepare_transcripts_ai_show.sh
 ```
 
-Kolmen minuutin hakuindeksi tallennetaan kohteeseen `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Kolmen minuutin hakuhakemisto kirjoitetaan kohteeseen `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

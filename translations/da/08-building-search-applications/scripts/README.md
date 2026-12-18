@@ -1,10 +1,10 @@
-# Klargøring af transskriptionsdata
+# Forberedelse af transskriptionsdata
 
-Scripts til klargøring af transskriptionsdata downloader YouTube-videotransskriptioner og klargør dem til brug med eksemplet Semantisk søgning med OpenAI-indlejringer og funktioner.
+Scripts til forberedelse af transskriptionsdata downloader transskriptioner af YouTube-videoer og klargør dem til brug med eksemplet Semantic Search with OpenAI Embeddings and Functions.
 
-Scripts til klargøring af transskriptionsdata er blevet testet på de nyeste versioner af Windows 11, macOS Ventura og Ubuntu 22.04 (og nyere).
+Scripts til forberedelse af transskriptionsdata er blevet testet på de seneste udgivelser af Windows 11, macOS Ventura og Ubuntu 22.04 (og nyere).
 
-## Opret nødvendige Azure OpenAI Service-ressourcer
+## Opret de nødvendige Azure OpenAI Service-ressourcer
 
 > [!IMPORTANT]
 > Vi anbefaler, at du opdaterer Azure CLI til den nyeste version for at sikre kompatibilitet med OpenAI
@@ -13,8 +13,8 @@ Scripts til klargøring af transskriptionsdata er blevet testet på de nyeste ve
 1. Opret en ressourcegruppe
 
 > [!NOTE]
-> I disse instruktioner bruger vi ressourcegruppen med navnet "semantic-video-search" i East US.
-> Du kan ændre navnet på ressourcegruppen, men hvis du ændrer placeringen for ressourcerne, 
+> I denne vejledning bruger vi ressourcegruppen med navnet "semantic-video-search" i East US.
+> Du kan ændre navnet på ressourcegruppen, men hvis du ændrer placeringen af ressourcerne, 
 > skal du kontrollere [tabellen over modeltilgængelighed](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
@@ -37,7 +37,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. Implementer følgende modeller:
+1. Udrul følgende modeller:
    - `text-embedding-3-small` version `1`, med navnet `text-embedding-3-small`
    - `gpt-5-mini` med navnet `gpt-5-mini`
 
@@ -60,17 +60,17 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## Nødvendig software
+## Påkrævet software
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) eller nyere
+- [Python 3.12 eller nyere](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); Python 3.14.11 anbefales til et nyt miljø.
 
 ## Miljøvariabler
 
-Følgende miljøvariabler er nødvendige for at køre scripts til klargøring af YouTube-transskriptionsdata.
+Følgende miljøvariabler er nødvendige for at køre scripts til forberedelse af YouTube-transskriptionsdata.
 
 ### På Windows
 
-Det anbefales at føje variablerne til dine `user` miljøvariabler.
+Vi anbefaler, at du føjer variablerne til dine `user` miljøvariabler.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` for [USER] > `New`.
 
 ```text
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### På Linux og macOS
 
-Det anbefales at føje følgende eksportkommandoer til din `~/.bashrc` eller `~/.zshrc` fil.
+Vi anbefaler, at du føjer følgende eksportkommandoer til din `~/.bashrc` eller `~/.zshrc` fil.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Installer de nødvendige Python-biblioteker
 
-Scripts til klargøring af data er inkluderet i dette repository; du behøver ikke at klone et separat eksempelrepository. Gå til scripts-mappen fra roden af repository'et, og opret et virtuelt miljø.
+Scripts til dataforberedelse er inkluderet i dette lager; du behøver ikke klone et separat eksempellager. Gå til scripts-mappen fra lagerets rodmappe, og opret et virtuelt miljø.
 
 På Windows:
 
@@ -115,9 +115,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Kør scripts til klargøring af YouTube-transskriptionsdata
+## Kør scripts til forberedelse af YouTube-transskriptionsdata
 
-Kør kommandoen for dit operativsystem fra `08-building-search-applications/scripts` mappen. Scripts kalder YouTube Data API og Azure OpenAI, hvilket kan medføre omkostninger.
+Kør kommandoen for dit operativsystem fra mappen `08-building-search-applications/scripts` . Scriptsene kalder YouTube Data API og Azure OpenAI, hvilket kan medføre omkostninger.
 
 ### På Windows
 

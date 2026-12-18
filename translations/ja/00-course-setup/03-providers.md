@@ -1,40 +1,40 @@
 # LLMプロバイダーの選択と設定 🔑
 
-課題は <strong>必要に応じて</strong> 1つ以上の大規模言語モデル (LLM) のデプロイを、OpenAI、Azure、Hugging Faceなどの対応するサービスプロバイダー経由で利用するように設定できます。これらのプロバイダーは _ホスト型エンドポイント_ (API) を提供しており、適切な認証情報 (APIキーまたはトークン)があればプログラムからアクセスできます。このコースでは次のプロバイダーを扱います。
+課題 <strong>は</strong> 1つ以上の大規模言語モデルに接続して動作するよう設定することも (LLM) デプロイメントを、OpenAI、Azure、Hugging Faceなどの対応サービスプロバイダー経由で利用できます。これらは _ホスト型エンドポイント_ (API) 適切な認証情報を使ってプログラムからアクセスできる (APIキーまたはトークン)です。このコースでは、以下のプロバイダーを扱います。
 
- - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) 主要なGPTシリーズを含む多様なモデルを提供します。
- - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) エンタープライズ対応を重視したOpenAIモデルを提供します。
- - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) OpenAI、Meta、Mistral、Cohere、Microsoftなどのモデルを提供し、エンドポイントの対応状況に応じてMicrosoft Entra IDまたはリソースAPIキーによる認証を使用します。
- - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) オープンソースモデルと推論サーバーを提供します。
- - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) または [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) クラウドのサブスクリプションを使わず、自分のデバイス上でモデルを完全にオフラインで実行したい場合に利用できます。
+ - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) 中核となるGPTシリーズを含む多様なモデルを提供
+ - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) エンタープライズ向けの対応に重点を置いたOpenAIモデル
+ - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) OpenAI、Meta、Mistral、Cohere、Microsoftなどのモデルに対応。エンドポイントがサポートする場合は、Microsoft Entra IDまたはリソースAPIキーで認証
+ - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) オープンソースモデルと推論サーバー向け
+ - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) または [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) クラウドサブスクリプションなしで、自分のデバイス上で完全にオフラインでモデルを実行したい場合
 
-<strong>これらの演習には自分のアカウントを使用する必要があります</strong>. 課題は任意なので、関心に応じてプロバイダーを1つ、すべて、またはまったく設定しないことも選べます。登録に関するガイドは次のとおりです。
+**これらの演習では、ご自身のアカウントを使用する必要があります**. 課題は任意です。興味に応じて、プロバイダーを1つ、すべて、またはどれも設定しないことを選べます。登録に関する参考情報：
 
-| 登録 | 料金 | APIキー | プレイグラウンド | 備考 |
+| 登録 | 料金 | APIキー | プレイグラウンド | コメント |
 |:---|:---|:---|:---|:---|
-| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [料金](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [プロジェクト単位](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [ノーコード、Web](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | 複数のモデルを利用可能 |
-| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [料金](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [SDKクイックスタート](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [Studioクイックスタート](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [アクセスには事前申請が必要](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
-| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [料金](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [プロジェクトの設定](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [Foundryプレイグラウンド](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | Azureサブスクリプションが必要。モデルの/ツール料金、試用資格、クォータを確認 |
-| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [料金](https://huggingface.co/pricing) | [アクセストークン](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chatのモデルは限定的](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
-| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | 無料 (自分のデバイスで実行) | 不要 | [ローカルCLI/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | 完全オフライン、OpenAI互換エンドポイント |
+| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [料金](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [プロジェクトベース](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [ノーコード、Web](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | 複数のモデルを利用可能 |
+| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [料金](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [SDKクイックスタート](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [Studioクイックスタート](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [事前にアクセスを申請する必要があります](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
+| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [料金](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [プロジェクトのセットアップ](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [Foundryプレイグラウンド](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | Azureサブスクリプションが必要です。モデル/ツールの料金、トライアルの適用条件、クォータを確認してください |
+| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [料金](https://huggingface.co/pricing) | [アクセストークン](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chatで利用できるモデルは限られています](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
+| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | 無料 (デバイス上で実行) | 不要 | [ローカルCLI/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | 完全オフライン、OpenAI互換エンドポイント |
 | | | | | |
 
-以下の手順に従って、このリポジトリをさまざまなプロバイダーで使用できるように _設定_ してください。特定のプロバイダーを必要とする課題のファイル名には、次のいずれかのタグが含まれます。
+以下の手順に従って、この _リポジトリを_ さまざまなプロバイダーで使えるように設定してください。特定のプロバイダーが必要な課題には、ファイル名に次のタグのいずれかが含まれます。
 
 - `aoai` - Azure OpenAIのエンドポイントとキーが必要
 - `oai` - OpenAIのエンドポイントとキーが必要
-- `hf` - Hugging Faceトークンが必要
-- `githubmodels` - 従来のファイル名プレフィックス。移行済みのこれらのサンプルにはMicrosoft Foundry Modelsのエンドポイントとキーが必要
+- `hf` - Hugging Faceのトークンが必要
+- `githubmodels` - 以前のファイル名プレフィックス。この移行済みサンプルにはMicrosoft Foundry Modelsのエンドポイントとキーが必要
 
-プロバイダーは1つ、すべて、またはまったく設定しなくてもかまいません。認証情報がない場合、関連する課題はエラーになります。
+プロバイダーは1つ、なし、またはすべて設定できます。認証情報がない場合、関連する課題を実行するとエラーになります。
 
-## 次のファイルを作成： `.env` ファイル
+## 作成する `.env` ファイル
 
-上記のガイドをすでに読み、該当するプロバイダーに登録して、必要な認証情報 (API_KEY またはトークン)を取得済みであることを前提とします。Azure OpenAIの場合は、有効なAzure OpenAI Serviceのデプロイ (エンドポイント) があり、チャット補完用に少なくとも1つのGPTモデルがデプロイされていることも前提とします。
+上記の案内をすでに読み、該当するプロバイダーに登録して必要な認証情報を取得済みであることを前提とします (API_KEY またはトークン)。Azure OpenAIの場合は、有効なAzure OpenAI Serviceのデプロイメントもあるものとします (エンドポイント) 少なくとも1つのGPTモデルがチャット補完用にデプロイされていることが条件です。
 
-次に、 <strong>ローカル環境変数</strong> を以下のように設定します。
+次に、以下のように <strong>ローカル環境変数</strong> を設定します。
 
-1. ルートフォルダーで次のファイルを探します： `.env.copy` このファイルの内容は次のようになっているはずです。
+1. ルートフォルダーにある `.env.copy` ファイルを探してください。内容は次のようになります。
 
    ```bash
    # OpenAI Provider
@@ -56,117 +56,117 @@
    HUGGING_FACE_API_KEY='<add your HuggingFace API or token here>'
    ```
 
-2. 以下のコマンドでファイルを次の場所にコピーします： `.env` このファイルは _gitignoreの対象_, となるため、秘密情報を安全に保てます。
+2. そのファイルを次の場所にコピーします `.env` 以下のコマンドを使用してください。このファイルは _gitignoreの対象になっているため_, シークレットを安全に保てます。
 
    ```bash
    cp .env.copy .env
    ```
 
-3. 値を入力します (次の記号の右側にあるプレースホルダーを置き換えます： `=`) 詳細は次のセクションを参照してください。
+3. 値を入力します (右側のプレースホルダーを置き換えて `=`) 次のセクションの説明に従ってください。
 
-4. (オプション) GitHub Codespacesを使用する場合、環境変数をこのリポジトリに関連付けられた _Codespacesシークレット_ として保存することもできます。その場合、ローカルの.envファイルを設定する必要はありません。 **ただし、この方法はGitHub Codespacesを使用する場合にのみ機能します.** 代わりにDocker Desktopを使用する場合は、.envファイルを設定する必要があります。
+4. (選択肢) GitHub Codespacesを使う場合、環境変数を _Codespacesシークレットとして_ このリポジトリに関連付けて保存できます。その場合、ローカルの.envファイルを設定する必要はありません。 **ただし、この方法が使えるのはGitHub Codespacesを使用する場合のみです.** 代わりにDocker Desktopを使用する場合は、引き続き.envファイルを設定する必要があります。
 
-## 次のファイルに値を入力： `.env` ファイル
+## 入力する `.env` ファイル
 
-変数名が何を表すか、簡単に確認しましょう。
+変数名が何を表すのか、簡単に確認しましょう。
 
 | 変数  | 説明  |
 | :--- | :--- |
-| HUGGING_FACE_API_KEY | プロフィールで設定したユーザーアクセストークン |
-| OPENAI_API_KEY | Azure以外のOpenAIエンドポイントでサービスを使用するための認証キー |
-| AZURE_OPENAI_API_KEY | このサービスを使用するための認証キー |
-| AZURE_OPENAI_ENDPOINT | Azure OpenAIリソースにデプロイされたエンドポイント |
-| AZURE_OPENAI_DEPLOYMENT | これは _テキスト生成_ モデルのデプロイエンドポイントです。 |
-| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | これは _テキスト埋め込み_ モデルのデプロイエンドポイントです。 |
-| AZURE_INFERENCE_ENDPOINT | Microsoft Foundryリソースのベースエンドポイント (例： `https://<resource-name>.services.ai.azure.com`)。Microsoft Foundry Modelsで使用します。サンプルでは末尾に `/openai/v1/` を追加します。 |
-| AZURE_INFERENCE_CREDENTIAL | Microsoft FoundryプロジェクトのAPIキー |
+| HUGGING_FACE_API_KEY | プロフィールで設定したユーザーアクセストークンです |
+| OPENAI_API_KEY | Azure以外のOpenAIエンドポイントでサービスを利用するための認証キーです |
+| AZURE_OPENAI_API_KEY | そのサービスを利用するための認証キーです |
+| AZURE_OPENAI_ENDPOINT | Azure OpenAIリソースにデプロイされたエンドポイントです |
+| AZURE_OPENAI_DEPLOYMENT | これは _テキスト生成_ モデルのデプロイメントエンドポイントです |
+| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | これは _テキスト埋め込み_ モデルのデプロイメントエンドポイントです |
+| AZURE_INFERENCE_ENDPOINT | Microsoft Foundryリソースのベースエンドポイントです (例： `https://<resource-name>.services.ai.azure.com`)Microsoft Foundry Modelsで使用します。サンプルではこれに `/openai/v1/` を追加します |
+| AZURE_INFERENCE_CREDENTIAL | Microsoft FoundryプロジェクトのAPIキーです |
 | | |
 
-注：最後の2つのAzure OpenAI変数は、それぞれチャット補完 (テキスト生成) とベクトル検索 (埋め込み) のデフォルトモデルを表します。設定手順は関連する課題で説明します。
+注：Azure OpenAIの最後の2つの変数は、チャット補完用の既定モデルを示します (テキスト生成) およびベクトル検索用の (埋め込み) です。それぞれの設定方法は、該当する課題で説明します。
 
 ## Azure OpenAIの設定：ポータルから
 
-> **注:** Azure OpenAI Serviceは現在、 [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)の一部です。リソースとデプロイは引き続きAzure Portalに表示されますが、日常的なモデル管理 (デプロイ、プレイグラウンド、監視) は、従来の独立した「Azure OpenAI Studio」ではなくFoundryポータルで行います。
+> **注:** Azure OpenAI Serviceは現在、 [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)の一部です。リソースとデプロイメントは引き続きAzure Portalに表示されますが、日常的なモデル管理、 (デプロイメント、プレイグラウンド、監視は) 以前の単独の「Azure OpenAI Studio」ではなく、Foundryポータルで行います。
 
-Azure OpenAIのエンドポイントとキーの値は [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst) にあるので、そこから始めましょう。
+Azure OpenAIのエンドポイントとキーの値は [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst) で確認できます。まずはそこから始めましょう。
 
-1. 次のポータルにアクセスします： [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst)
-1. サイドバーの **Keys and Endpoint** をクリックします (左側のメニュー).
-1. 次をクリックします： **Show Keys** すると、KEY 1、KEY 2、Endpointが表示されます。
-1. KEY 1の値を次に使用します： AZURE_OPENAI_API_KEY
-1. Endpointの値を次に使用します： AZURE_OPENAI_ENDPOINT
+1. 移動先： [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst)
+1. 左側のサイドバーにある **「キーとエンドポイント」** オプションをクリックします (左側のメニュー).
+1. 「キーの表示」を <strong>クリックします</strong> - 次の値が表示されます：KEY 1、KEY 2、Endpoint。
+1. KEY 1の値を次に使用します AZURE_OPENAI_API_KEY
+1. Endpointの値を次に使用します AZURE_OPENAI_ENDPOINT
 
-次に、デプロイした各モデルのエンドポイントが必要です。
+次に、デプロイした個々のモデルのエンドポイントが必要です。
 
-1. Azure OpenAIリソースのサイドバーにある **Model deployments** をクリックします (左側のメニュー) 。
-1. 移動先のページで次をクリックします： **Go to Microsoft Foundry portal** (または **Manage Deployments**, リソースの種類によって異なります)
+1. 左側のサイドバーにある **「モデルのデプロイメント」** オプションをクリックします (左側のメニューから) Azure OpenAIリソースを開きます。
+1. 移動先のページで、 **「Microsoft Foundryポータルに移動」** (または **「デプロイメントの管理」**, をクリックします。リソースの種類によって異なります。)
 
-Microsoft Foundryポータルに移動し、以下の手順で残りの値を確認します。
+Microsoft Foundryポータルに移動します。そこで、以下の説明に従って他の値を確認します。
 
 ## Azure OpenAIの設定：Microsoft Foundryポータルから
 
-1. 上記の手順に従って、 [Microsoft Foundryポータル](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) <strong>にリソースから</strong> 移動します。
-1. 現在デプロイされているモデルを確認するには、 **Deployments** タブ (左側のサイドバー) をクリックします。
-1. 目的のモデルがデプロイされていない場合は、 **Deploy model** を使って次の場所からデプロイします： [モデルカタログ](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
-1. 次の種類のモデルが必要です： _テキスト生成_ 推奨モデル： **gpt-5-mini**
-1. 次の種類のモデルが必要です： _テキスト埋め込み_ 推奨モデル： **text-embedding-3-small**
+1. 次の場所に移動します： [Microsoft Foundryポータル](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) <strong>ご自身のリソースから</strong> 上記の説明に従ってください。
+1. 「デプロイメント」 <strong>をクリックします</strong> タブ (左側のサイドバーにある) 現在デプロイされているモデルを表示します。
+1. 使用したいモデルがデプロイされていない場合は、 **「モデルのデプロイ」** を使って [モデルカタログ](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+1. からデプロイしてください。 _テキスト生成_ モデルが必要です。次をおすすめします： **gpt-5-mini**
+1. テキスト埋め込み _モデルが必要です。おすすめは_ です： **text-embedding-3-small**
 
-次に、使用する _デプロイ名_ を環境変数に設定します。明示的に変更していなければ、通常はモデル名と同じです。たとえば、次のようになります。
+次に環境変数を更新し、使用する _デプロイ名_ を反映します。通常、明示的に変更していなければモデル名と同じです。たとえば、次のようになります。
 
 ```bash
 AZURE_OPENAI_DEPLOYMENT='gpt-5-mini'
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='text-embedding-3-small'
 ```
 
-**完了したら.envファイルを忘れずに保存してください**. これでファイルを閉じ、ノートブックの実行手順に戻ることができます。
+**.envファイルを編集したら、忘れずに保存してください**. これでファイルを閉じ、ノートブックの実行手順に戻れます。
 
 ## OpenAIの設定：プロフィールから
 
-OpenAI APIキーは、 [OpenAIアカウント](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst)で確認できます。アカウントがない場合は、登録してAPIキーを作成できます。キーを取得したら、次の変数に設定します： `OPENAI_API_KEY` 変数。対象ファイル： `.env` ファイル。
+OpenAIのAPIキーは、 [OpenAIアカウント](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst)で確認できます。アカウントをお持ちでない場合は、登録してAPIキーを作成してください。キーを取得したら、それを使って `OPENAI_API_KEY` 変数に値を設定し、 `.env` ファイルに記入します。
 
 ## Hugging Faceの設定：プロフィールから
 
-Hugging Faceトークンはプロフィールの次の場所で確認できます： [Access Tokens](https://huggingface.co/settings/tokens?WT.mc_id=academic-105485-koreyst)。トークンを公開したり共有したりしないでください。代わりに、このプロジェクト用に新しいトークンを作成し、次のファイルにコピーします： `.env` ファイル。設定する変数： `HUGGING_FACE_API_KEY` 変数。 _注：:_ これは厳密にはAPIキーではありませんが、認証に使用するため、一貫性を保つ目的で同じ命名規則を使用しています。
+Hugging Faceのトークンは、プロフィールの [アクセストークン](https://huggingface.co/settings/tokens?WT.mc_id=academic-105485-koreyst)にあります。公開したり共有したりしないでください。このプロジェクト用に新しいトークンを作成し、それをコピーして `.env` ファイルの `HUGGING_FACE_API_KEY` 変数に設定してください。 _注:_ 厳密にはAPIキーではありませんが、認証に使用するため、一貫性を保つ目的でこの命名規則を使用しています。
 
 ## Microsoft Foundry Modelsの設定：ポータルから
 
-> **注:** Microsoft Foundry Modelsは、複数のプロバイダーのモデルカタログを提供します。利用は必ずしも無料ではありません。サブスクリプションの課金、モデルの料金、クォータを確認してください。既存のコースサンプルは、リソースの次のエンドポイントを通じて標準のOpenAI SDKを使用します： `/openai/v1/` エンドポイント。
+> **注:** Microsoft Foundry Modelsは、複数のプロバイダーのモデルカタログを提供します。必ずしも無料ではありません。サブスクリプションの請求、モデル料金、クォータを確認してください。既存のコースサンプルでは、リソースの `/openai/v1/` エンドポイントを通じて標準のOpenAI SDKを使用します。
 
-1. 次にアクセスします： [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) Foundryプロジェクトを作成 (または開く) します。
-1. 次を参照し、 [モデルカタログ](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) モデルをデプロイします。例： `gpt-5-mini`.
-1. プロジェクトの **Overview** ページで、 <strong>エンドポイント</strong> と **APIキーをコピーします**.
-1. キーの値を次に使用します： `AZURE_INFERENCE_CREDENTIAL` リソースのベースURLを次に使用します： `AZURE_INFERENCE_ENDPOINT` 設定先ファイル： `.env` ファイル。値は次の形式のみとし、 `https://<resource-name>.services.ai.azure.com`、末尾に `/models` や `/api/projects/...` を付けないでください。サンプルは末尾に `/openai/v1/` を追加し、次のSDKを使用します： `openai` SDK。そのため、同じエンドポイントをOpenAIモデル (例： `gpt-5-mini`) と、その他のカタログモデル (例： `Llama-3.3-70B-Instruct`).
+1. 次の場所に移動します： [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) プロジェクトを作成する (または開く) Foundryプロジェクト。
+1. 「モデルカタログ」を [参照し](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) モデルをデプロイします。例： `gpt-5-mini`.
+1. プロジェクトの **「概要」** ページで、 <strong>エンドポイント</strong> と **APIキー**.
+1. の値を次に使用し `AZURE_INFERENCE_CREDENTIAL` リソースのベースURLを次に使用します `AZURE_INFERENCE_ENDPOINT` を `.env` ファイルに設定します。ただし、 `https://<resource-name>.services.ai.azure.com`を含めず、 `/models` も付けないでください。サンプルでは `/api/projects/...` を追加し、 `/openai/v1/` を使用するため、OpenAIモデルでも同じエンドポイントが使えます `openai` SDK (など `gpt-5-mini`) 他のカタログモデルでも同様です (例： `Llama-3.3-70B-Instruct`).
 
-### レッスン17：キーレスエージェントの設定
+### レッスン17：キー不要のエージェント設定
 
-[レッスン17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) では、上記のリソースのベースURLではなく、 **プロジェクトの
-エンドポイント**, を使用します。Python 3.11以降 (または.NET 8の
-SDK)、モデルのデプロイ、および **Foundry User** ロール
-(旧称： **Azure AI User**) が
-適切なスコープで付与されたEntra IDが必要です。リソース/デプロイの作成には追加の権限が必要です。
+[レッスン17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) では、 **プロジェクトの
+エンドポイントを使用します**, 上記のリソースベースURLではありません。Python 3.12以降、 (または.NET 8の
+SDK)と、モデルのデプロイメント、および **Foundryユーザー** ロールが割り当てられたEntra IDのIDが必要です
+(以前の名称は **Azure AIユーザー**) で、適切なスコープの
+リソースまたは/デプロイメントの作成には追加のアクセス許可が必要です。
 次の手順に従ってください： [Foundryリソースのクイックスタート](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst).
 
-次を実行し、 `az login`サブスクリプションを選択してから、レッスン17の次のファイルを
-[`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) 次の場所にコピーします： `.env` レッスンのディレクトリ内：
+を実行し `az login`サブスクリプションを選択してから、レッスン17の
+[`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) を `.env` そのレッスンのディレクトリに設定します。
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
 FOUNDRY_MODEL=<your-gpt-5-mini-deployment-name>
 ```
 
-コース全体の環境にAgent Frameworkを追加するのではなく、レッスンでバージョンが固定された依存パッケージをインストールしてください。
-サンプルではPythonで `AzureCliCredential` を使用し、
-`DefaultAzureCredential` .NETで使用します。デプロイ済みのアプリケーションでは、マネージド
-IDを明示的に設定してください。モデルのAPIキーやGitHubの認証情報は不要です。
+コース全体の環境にAgent Frameworkを追加するのではなく、レッスンで指定されたバージョンの要件をインストールしてください。サンプルでは
+Pythonで `AzureCliCredential` を、.NETで
+`DefaultAzureCredential` を使用します。デプロイ済みアプリケーションでは、マネージド
+IDを明示的に設定してください。モデルAPIキーもGitHub認証情報も必要ありません。
 
 ## オフライン / ローカルプロバイダー
 
-クラウドのサブスクリプションをまったく使用したくない場合は、互換性のあるオープンモデルを自分のデバイス上で直接実行できます。
+クラウドサブスクリプションをまったく使わずに、互換性のあるオープンモデルを自分のデバイス上で直接実行することもできます。
 
-- **[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)** - Microsoftのオンデバイスランタイムです。最適な実行プロバイダー (NPU、GPU、CPU) を自動的に選択し、OpenAI互換エンドポイントを公開するため、このコースのサンプルコードの大部分を最小限の変更で再利用できます。使用を開始するには、次を参照してください： [Foundry Localのドキュメント](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) または次のコマンドでインストールします： `winget install Microsoft.FoundryLocal` (Windows) / `brew install microsoft/foundrylocal/foundrylocal` (macOS).
-- **[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst)** - Llama、Phi、Mistral、Gemmaなどのオープンモデルをローカルで実行するための人気のある代替手段です。
+- **[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)** - Microsoftのオンデバイスランタイムです。最適な実行プロバイダーを自動的に選択します (NPU、GPU、またはCPU) さらにOpenAI互換エンドポイントを公開するため、変更を最小限に抑えて、このコースのサンプルコードの大部分を再利用できます。使い始めるには、 [Foundry Localのドキュメント](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) を参照するか、次の方法でインストールしてください： `winget install Microsoft.FoundryLocal` (Windows) / `brew install microsoft/foundrylocal/foundrylocal` (macOS).
+- **[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst)** - Llama、Phi、Mistral、Gemmaなどのオープンモデルをローカルで実行するための、広く使われている代替手段です。
 
-両方の方法を使った実践的な例については、 [レッスン19：SLMを使った構築](../19-slm/README.md?WT.mc_id=academic-105485-koreyst) を参照してください。
+詳細は [レッスン19：SLMを使った構築](../19-slm/README.md?WT.mc_id=academic-105485-koreyst) をご覧ください。両方のオプションを使った実践例を紹介しています。
 
 ---
 

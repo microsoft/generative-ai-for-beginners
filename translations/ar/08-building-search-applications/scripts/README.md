@@ -1,27 +1,27 @@
 # إعداد بيانات التفريغ النصي
 
-تنزّل نصوص الفيديوهات من YouTube وتُعِدّها للاستخدام مع عيّنة البحث الدلالي باستخدام تضمينات OpenAI والدوال.
+تنزّل نصوص الفيديوهات من YouTube، وتجهّزها للاستخدام مع عينة البحث الدلالي باستخدام تضمينات OpenAI والوظائف.
 
-اختُبرت نصوص إعداد بيانات التفريغ على أحدث إصدارات Windows 11 وmacOS Ventura وUbuntu 22.04 (والإصدارات الأحدث).
+اختُبرت نصوص إعداد بيانات التفريغ على أحدث إصدارات Windows 11 وmacOS Ventura وUbuntu 22.04 (وما بعدها).
 
 ## إنشاء موارد Azure OpenAI Service المطلوبة
 
 > [!IMPORTANT]
 > نوصي بتحديث Azure CLI إلى أحدث إصدار لضمان التوافق مع OpenAI
-> راجع [الوثائق](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> اطّلع على [الوثائق](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. أنشئ مجموعة موارد
 
 > [!NOTE]
-> تستخدم هذه التعليمات مجموعة الموارد المسماة "semantic-video-search" في شرق الولايات المتحدة.
+> نستخدم في هذه التعليمات مجموعة الموارد المسماة "semantic-video-search" في شرق الولايات المتحدة.
 > يمكنك تغيير اسم مجموعة الموارد، ولكن عند تغيير موقع الموارد، 
-> تحقّق من [جدول توفّر النماذج](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> تحقق من [جدول توفر النماذج](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. أنشئ مورداً في Azure OpenAI Service.
+1. أنشئ مورداً لـ Azure OpenAI Service.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. انشر النماذج التالية:
-   - `text-embedding-3-small` الإصدار `1`، باسم `text-embedding-3-small`
-   - `gpt-5-mini` باسم `gpt-5-mini`
+   - `text-embedding-3-small` الإصدار `1`، بالاسم `text-embedding-3-small`
+   - `gpt-5-mini` بالاسم `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -62,13 +62,13 @@ az cognitiveservices account deployment create \
 
 ## البرامج المطلوبة
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) أو أحدث
+- [Python 3.12 أو إصدار أحدث](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst)؛ ويوصى باستخدام Python 3.14.11 لبيئة جديدة.
 
 ## متغيرات البيئة
 
-متغيرات البيئة التالية مطلوبة لتشغيل نصوص إعداد بيانات التفريغ النصي من YouTube.
+متغيرات البيئة التالية مطلوبة لتشغيل نصوص إعداد بيانات تفريغ فيديوهات YouTube.
 
-### في Windows
+### على Windows
 
 نوصي بإضافة المتغيرات إلى `user` متغيرات البيئة.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` لـ [USER] > `New`.
@@ -81,7 +81,7 @@ AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-### في Linux وmacOS
+### على Linux وmacOS
 
 نوصي بإضافة أوامر التصدير التالية إلى `~/.bashrc` أو `~/.zshrc` ملف.
 
@@ -95,9 +95,9 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## تثبيت مكتبات Python المطلوبة
 
-تتضمن هذه المستودعات نصوص إعداد البيانات؛ ولا تحتاج إلى استنساخ مستودع عيّنة منفصل. من جذر المستودع، انتقل إلى مجلد scripts وأنشئ بيئة افتراضية.
+تتضمن هذه المستودعات النصوص البرمجية لإعداد البيانات؛ ولا تحتاج إلى استنساخ مستودع عينات منفصل. من جذر المستودع، انتقل إلى مجلد scripts وأنشئ بيئة افتراضية.
 
-في Windows:
+على Windows:
 
 ```powershell
 cd .\08-building-search-applications\scripts
@@ -106,7 +106,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-في macOS وLinux:
+على macOS وLinux:
 
 ```bash
 cd 08-building-search-applications/scripts
@@ -115,23 +115,23 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## تشغيل نصوص إعداد بيانات التفريغ النصي من YouTube
+## تشغيل نصوص إعداد بيانات تفريغ فيديوهات YouTube
 
-شغّل الأمر الخاص بنظام التشغيل لديك من مجلد `08-building-search-applications/scripts` تستدعي النصوص واجهة YouTube Data API وAzure OpenAI، وقد تترتب على ذلك رسوم.
+شغّل الأمر الخاص بنظام التشغيل لديك من مجلد `08-building-search-applications/scripts` . تستدعي النصوص البرمجية YouTube Data API وAzure OpenAI، وقد تترتب على ذلك رسوم.
 
-### في Windows
+### على Windows
 
 ```powershell
 .\prepare_transcripts_ai_show.ps1
 ```
 
-### في macOS وLinux
+### على macOS وLinux
 
 ```bash
 ./prepare_transcripts_ai_show.sh
 ```
 
-يُكتب فهرس البحث ذي الدقائق الثلاث في `transcripts_the_ai_show/output/embedding_index_3m.json`.
+يُكتب فهرس البحث لمدة ثلاث دقائق إلى `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

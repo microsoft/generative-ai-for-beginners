@@ -1,8 +1,8 @@
 # 轉錄資料準備
 
-轉錄資料準備指令碼會下載 YouTube 影片的轉錄稿，並為配合「使用 OpenAI Embeddings 和 Functions 的語意搜尋」範例作好準備。
+轉錄資料準備指令碼會下載 YouTube 影片的逐字稿，並為 Semantic Search with OpenAI Embeddings and Functions 範例做好準備。
 
-轉錄資料準備指令碼已在最新版本的 Windows 11、macOS Ventura 和 Ubuntu 22.04 (及以上版本).
+轉錄資料準備指令碼已在最新版本的 Windows 11、macOS Ventura 和 Ubuntu 22.04 (及以上版本上測試).
 
 ## 建立所需的 Azure OpenAI Service 資源
 
@@ -13,9 +13,9 @@
 1. 建立資源群組
 
 > [!NOTE]
-> 在以下指示中，我們使用位於美國東部、名為「semantic-video-search」的資源群組。
-> 你可以更改資源群組的名稱，但如要更改資源的位置， 
-> 請查看 [模型可用性表](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> 在以下指示中，我們會使用位於美國東部的「semantic-video-search」資源群組。
+> 你可以更改資源群組的名稱，但若要更改資源的位置， 
+> 請查看 [模型可用性表格](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -62,16 +62,16 @@ az cognitiveservices account deployment create \
 
 ## 所需軟件
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) 或以上版本
+- [Python 3.12 或更新版本](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst)；建議在新環境中使用 Python 3.14.11。
 
 ## 環境變數
 
 執行 YouTube 轉錄資料準備指令碼需要以下環境變數。
 
-### Windows
+### 在 Windows 上
 
 建議將變數新增至你的 `user` 環境變數。
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` 用於 [USER] > `New`.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` 供 [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
@@ -81,9 +81,9 @@ AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-### Linux 和 macOS
+### 在 Linux 和 macOS 上
 
-建議將以下 exports 新增至你的 `~/.bashrc` 或 `~/.zshrc` 檔案。
+建議將以下匯出指令新增至你的 `~/.bashrc` 或 `~/.zshrc` 檔案。
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,9 +95,9 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## 安裝所需的 Python 程式庫
 
-資料準備指令碼已包含在此存放庫中；你無需複製另一個範例存放庫。請在存放庫根目錄進入 scripts 資料夾，並建立虛擬環境。
+資料準備指令碼已包含在此存放庫中；你無需複製另一個範例存放庫。在存放庫根目錄中，進入 scripts 資料夾並建立虛擬環境。
 
-Windows：
+在 Windows 上：
 
 ```powershell
 cd .\08-building-search-applications\scripts
@@ -106,7 +106,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-macOS 和 Linux：
+在 macOS 和 Linux 上：
 
 ```bash
 cd 08-building-search-applications/scripts
@@ -117,15 +117,15 @@ python -m pip install -r requirements.txt
 
 ## 執行 YouTube 轉錄資料準備指令碼
 
-在 `08-building-search-applications/scripts` 資料夾中執行適用於你作業系統的命令。這些指令碼會呼叫 YouTube Data API 和 Azure OpenAI，可能會產生費用。
+在 `08-building-search-applications/scripts` 資料夾中，執行適用於你作業系統的指令。指令碼會呼叫 YouTube Data API 和 Azure OpenAI，可能會產生費用。
 
-### Windows
+### 在 Windows 上
 
 ```powershell
 .\prepare_transcripts_ai_show.ps1
 ```
 
-### macOS 和 Linux
+### 在 macOS 和 Linux 上
 
 ```bash
 ./prepare_transcripts_ai_show.sh

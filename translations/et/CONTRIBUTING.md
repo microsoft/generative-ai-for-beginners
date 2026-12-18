@@ -1,142 +1,142 @@
-# Panustamine
+# Kaastöö tegemine
 
-See projekt ootab panuseid ja ettepanekuid. Enamik panustest nõuab, et nõustuksite
-panustaja litsentsilepinguga (CLA), milles kinnitate, et teil on õigus
-ja te tegelikult annate meile õiguse kasutada teie panust. Lisateabe saamiseks külastage
+See projekt ootab kaastöid ja ettepanekuid. Enamiku kaastööde puhul tuleb teil
+nõustuda kaastöö litsentsilepinguga (CLA) millega kinnitate, et teil on õigus
+ja annate meile tegelikult õiguse oma kaastööd kasutada. Üksikasju vaadake siit
 <https://cla.microsoft.com>.
 
-> Tähtis: kui tõlgite selle hoidla teksti, palun veenduge, et te ei kasutaks masintõlget. Me kontrollime tõlkeid kogukonna kaudu, nii et palun kandideerige tõlkimiseks ainult neis keeltes, mida valdate.
+> Tähtis! Selles repos olevate tekstide tõlkimisel ärge kasutage masintõlget. Kontrollime tõlkeid kogukonna abiga, seega pakkuge tõlkimiseks abi ainult keeltes, mida valdate.
 
-Kui esitate tõmbepäringu, otsustab CLA-bot automaatselt, kas peate
-esitamaks CLA ja kaunistab PR-i vastavalt (nt silt, kommentaar). Lihtsalt järgige
-boti antud juhiseid. Seda peate tegema ainult üks kord kõigi meie CLA-d kasutavate hoidlate puhul.
+Kui esitate pull request'i, teeb CLA-bot automaatselt kindlaks, kas peate
+esitama CLA ja märgib PR-i asjakohaselt (nt sildi või kommentaariga). Järgige lihtsalt
+boti antud juhiseid. Peate seda tegema ainult ühe korra kõigis meie CLA-d kasutavates hoidlates.
 
 ## Käitumisjuhend
 
-See projekt on võtnud kasutusele [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
-Lisateabe saamiseks lugege [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) või võtke ühendust [opencode@microsoft.com](mailto:opencode@microsoft.com), kui teil on lisaküsimusi või kommentaare.
+Selles projektis järgitakse [Microsofti avatud lähtekoodi käitumisjuhendit](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
+Lisateavet leiate [käitumisjuhendi KKK-st](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) või võtke ühendust aadressil [opencode@microsoft.com](mailto:opencode@microsoft.com) kui teil on lisaküsimusi või kommentaare.
 
 ## Küsimus või probleem?
 
-Palun ärge avage GitHubi teemasid üldiste toetus küsimuste jaoks, kuna GitHubi nimekirja tuleks kasutada uute funktsioonide soovituste ja vigade teatamise tarbeks. Sel moel saame lihtsamini jälgida tõelisi koodist tingitud probleeme või vigu ja hoida üldise arutelu eraldi tegelikust koodist.
+Ärge esitage GitHubi üldiste tugiküsimuste jaoks probleeme (issues), sest GitHubi loendit tuleks kasutada funktsioonisoovide ja veateadete jaoks. Nii saame hõlpsamalt jälgida koodiga seotud tegelikke probleeme või vigu ning hoida üldise arutelu koodist eraldi.
 
-## Trükivead, probleemid, vead ja panused
+## Kirjavead, probleemid, vead ja kaastööd
 
-Kui esitate muudatusi Generative AI for Beginners hoidlas, järgige palun neid soovitusi.
+Kui esitate Generative AI for Beginnersi hoidlasse muudatusi, järgige neid soovitusi.
 
-* Alati tehke hoidla fork oma kontole enne muudatuste tegemist
-* Ärge kombineerige mitut muudatust ühte tõmbepäringusse. Näiteks esitage vigade parandused ja dokumentatsiooni uuendused eraldi PR-ides
-* Kui teie tõmbepäring näitab ühendamis konflikte, värskendage kindlasti oma kohalikku maini, et see peegeldaks peamist hoidlat enne muudatuste tegemist
-* Kui esitate tõlkeid, tehke palun üks PR kõigi tõlgitud failide jaoks, kuna me ei aktsepteeri osalisi tõlkeid sisu kohta
-* Kui esitate trükivea või dokumentatsiooni paranduse, võite sobivuse korral kombineerida muudatused üheks PR-iks
+* Enne muudatuste tegemist tehke hoidlast alati enda kontole fork
+* Ärge ühendage ühte pull request'i mitut muudatust. Näiteks esitage veaparandused ja dokumentatsiooni uuendused eraldi PR-idena
+* Kui pull request'is ilmnevad ühendamiskonfliktid, värskendage enne muudatuste tegemist oma kohalikku main-haru, et see vastaks põhihoidla sisule
+* Kui esitate tõlke, looge kõigi tõlgitud failide jaoks üks PR, sest me ei aktsepteeri sisu osalisi tõlkeid
+* Kui esitate kirjavea paranduse või muudate dokumentatsiooni, võite vajaduse korral koondada muudatused ühte PR-i
 
 ## Toimetuslik ulatus ja kolmandate osapoolte tooted
 
-See õppekava keskendub Microsofti tehnoloogiatele ja tarnijast sõltumatutele avatud standarditele. Panused peaksid teenima selget hariduslikku eesmärki ega tohi olla peamiselt mõeldud kolmanda osapoole ärilise toote, majutatud teenuse, mudeliruuteri, SDK, MCP serveri või muu tarnijapõhise pakkumise tutvustamiseks või reklaamimiseks.
+See õppekava keskendub Microsofti tehnoloogiatele ja tarnijast sõltumatutele avatud standarditele. Kaastööl peab olema selge hariduslik eesmärk ning selle peamine eesmärk ei tohi olla kolmanda osapoole kommertstoote, majutatud teenuse, mudelisuunaja, SDK, MCP-serveri või muu kindla tarnija pakkumise tutvustamine või reklaamimine.
 
-Avatud lähtekoodiga tarkvara ja kolmandate osapoolte sõltuvusi võib mainida juhul, kui need on vajalikud avatud standardi või ühilduvusstsenaariumi selgitamiseks, esitatakse objektiivselt ega keskendu tarnija tootele või majutatud lõpp-punktile. Kui teie ettepanek sisaldab tarnijapõhist toodet või teenust, avage teema ja hankige hooldaja heakskiit enne tõmbepäringu esitamist.
+Avatud lähtekoodiga tarkvarale ja kolmandate osapoolte sõltuvustele võib viidata, kui need on vajalikud avatud standardi või koostalitlusvõime näite selgitamiseks, neid esitatakse neutraalselt ning käsitluse keskmes ei ole tarnija toode ega majutatud lõpp-punkt. Kui teie kavandatav kaastöö hõlmab konkreetse tarnija toodet või teenust, avage enne pull request'i esitamist probleem (issue) ja hankige haldaja heakskiit.
 
-Panustajad peavad avalikustama kõik asjakohased töösuhted, omandiõiguse, sponsorluse või muu seose toodete või teenustega, mida nende panus puudutab. Ärge lisage toetamatuid hinnakujunduse, jõudluse, turvalisuse, privaatsuse ega võrdlevaid väiteid. Käivitatavad näited ei tohi vaikimisi edastada õppurite andmeid ega teha avalikke toiminguid läbi välist kolmanda osapoole teenust.
+Kaastöölised peavad avalikustama asjakohase töösuhte, omandi, sponsorluse või muu seose kaastöös mainitud toote või teenusega. Ärge esitage põhjendamata väiteid hinna, jõudluse, turvalisuse, privaatsuse ega võrdluste kohta. Käivitatavad näited ei tohi vaikimisi edastada õppijate andmeid ega teha välise kolmanda osapoole teenuse kaudu avalikke toiminguid.
 
 ## Üldised kirjutamisjuhised
 
-- Veenduge, et kõik teie URL-id on ümbritsetud nurksulgudega, mida järgneb sulgude paar ilma lisatühikuteta nende ümber või sees `[]()`.
-- Veenduge, et iga suhteline link (st lingid teistele failidele ja kaustadele hoidlas) algaks `./`-ga, mis viitab faili või kaustale, mis asub praeguses töökataloogis, või `../`-ga, mis viitab failile või kaustale, mis asub ülemises töökataloogis.
-- Veenduge, et igal suhtelisel lingil (st linkid teistele failidele ja kaustadele hoidlas) oleks selle lõpus jälgimise ID (st `?` või `&` ja seejärel `wt.mc_id=` või `WT.mc_id=`).
-- Veenduge, et igal URL-il järgmistest domeenidest _github.com, microsoft.com, visualstudio.com, aka.ms ja azure.com_ oleks selle lõpus jälgimise ID (st `?` või `&` ja seejärel `wt.mc_id=` või `WT.mc_id=`).
-- Veenduge, et teie linkides ei oleks riigipõhist lokaali (st `/en-us/` või `/en/`).
-- Veenduge, et kõik pildid oleksid salvestatud kausta `./images`.
-- Veenduge, et piltidel oleksid kirjeldavad nimed, kasutades pildi nimes inglise tähti, numbreid ja sidekriipse.
+- Veenduge, et kõik teie URL-id oleksid nurksulgudes, millele järgneb sulgudes sihtkoht; nurksulgude ja sulgude ümber ega sees ei tohi olla tühikuid `[]()`.
+- Veenduge, et iga suhteline link (st lingid hoidla teistele failidele ja kaustadele) algaks märgiga `./` mis viitab praeguses töökataloogis asuvale failile või kaustale, või märgiga `../` mis viitab ülemises töökataloogis asuvale failile või kaustale.
+- Veenduge, et iga suhteline link (st lingid hoidla teistele failidele ja kaustadele) sisaldaks jälgimistunnust (st `?` või `&` seejärel `wt.mc_id=` või `WT.mc_id=`) selle lõpus. Genereeritud kataloogi suunduvatel linkidel `translations/` ei ole jälgimistunnuseid vaja, kuid need peavad siiski viitama olemasolevatele failidele.
+- Veenduge, et URL-id järgmistest domeenidest _github.com, microsoft.com, visualstudio.com, aka.ms ja azure.com_ sisaldaksid jälgimistunnust (st `?` või `&` seejärel `wt.mc_id=` või `WT.mc_id=`) nende lõpus.
+- Veenduge, et teie linkides poleks riigipõhist lokaatät (st `/en-us/` või `/en/`).
+- Veenduge, et kõik pildid oleksid salvestatud kausta `./images` .
+- Veenduge, et piltide nimed oleksid kirjeldavad ning koosneksid ingliskeelsetest tähtedest, numbritest ja sidekriipsudest.
 
 ## GitHubi töövood
 
-PDF-eksportimise seadistuse ja TypeScripti sõltuvuste hoolduse kohta vt
-[Repository tooling](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
+PDF-i ekspordi seadistamise ja TypeScripti sõltuvuste hooldamise kohta lugege
+[hoidla tööriistade dokumentatsioonist](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-Kui esitate tõmbepäringu, käivitatakse neli erinevat töövoogu, et kontrollida eelnevaid reegleid.
-Järgige lihtsalt siin loetletud juhiseid, et töövoo kontrollid läbida.
+Pull request'i esitamisel käivitub nelja eri töövoogu, et kontrollida eespool toodud reeglite järgimist.
+Töövoo kontrollide läbimiseks järgige lihtsalt siin toodud juhiseid.
 
-- [Kontrolli katkiseid suhteid](#check-broken-relative-paths)
-- [Kontrolli, et radadel oleks jälgimine](#check-paths-have-tracking)
-- [Kontrolli, et URL-idel oleks jälgimine](#check-urls-have-tracking)
-- [Kontrolli, et URL-idel ei oleks lokaali](#check-urls-dont-have-locale)
+- [Suhteliste linkide kehtivuse kontrollimine](#check-broken-relative-paths)
+- [Linkide jälgimistunnuste kontrollimine](#check-paths-have-tracking)
+- [URL-ide jälgimistunnuste kontrollimine](#check-urls-have-tracking)
+- [URL-ide lokaatide kontrollimine](#check-urls-dont-have-locale)
 
-### Kontrolli katkiseid suhteid
+### Suhteliste linkide kehtivuse kontrollimine
 
-See töövoog tagab, et kõik teie failides olevad suhtelised rajad töötavad.
-Hoidla on paigaldatud GitHubi lehtedele, seega peate linkide sisestamisel olema väga ettevaatlik, et mitte suunata kedagi valesse kohta.
+See töövoog kontrollib, kas failides olevad suhtelised teed toimivad.
+See hoidla on avaldatud GitHub Pagesis, seega peate linkide sisestamisel olema väga tähelepanelik, et mitte suunata kedagi valesse kohta.
 
-Selleks, et veenduda, et teie lingid töötavad korralikult, kasutage lihtsalt VS koodi kontrollimiseks.
+Linkide toimimise kontrollimiseks kasutage lihtsalt VS Code'i.
 
-Näiteks kui hõljutate hiirt mis tahes lingil oma failides, kuvatakse teile võimalus linki järgida, klõpsates **ctrl + klõps**.
+Näiteks kui viite kursoriga mõne failis oleva lingi kohale, kuvatakse viiba, mis palub lingi avada klahvikombinatsiooniga **Ctrl + klõps**
 
-![VS code follow links screenshot](../../translated_images/et/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Kuvapilt VS koodi üleskutsest lingi jälgimiseks, kui lingil hõljutate.")
+![VS Code'i kuvatõmmis lingi avamise viibast](../../translated_images/et/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to follow a link when you hover over a link.")
 
-Kui klõpsate lingil ja see ei tööta lokaalselt, siis kindlasti käivitab see töövoo ja ei tööta ka GitHubis.
+Kui klõpsate lingil ja see kohapeal ei tööta, käivitub kindlasti töövoog ning link ei tööta ka GitHubis.
 
-Selle probleemi lahendamiseks proovige lingi sisestamisel abi saada VS koodist.
+Probleemi lahendamiseks proovige link sisestada VS Code'i abil.
 
-Kui kirjutate `./` või `../`, pakub VS kood teile saadaolevate valikute põhjal valikut vastavalt sellele, mida te kirjutasite.
+Kui sisestate `./` või `../` pakub VS Code sisestatu põhjal valikute loendist sobivaid võimalusi.
 
-![VS code select relative path screenshot](../../translated_images/et/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Kuvapilt VS koodist, mis palub hüpikmenüüst valida suhtelise tee.")
+![VS Code'i kuvatõmmis suhtelise tee valimisest](../../translated_images/et/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to select relative path from a pop up list.")
 
-Järgige teed, klõpsates soovitud failil või kaustal, ja olete kindel, et teie rada ei ole katkine.
+Valige soovitud fail või kaust ja klõpsake sellel; nii võite olla kindel, et tee on kehtiv.
 
-Kui lisate õige suhtelise tee, salvestate ja lükkate oma muudatused, siis töövoog käivitub uuesti, et teie muudatusi kontrollida.
-Kui kontroll läbitakse, olete valmis.
+Kui olete lisanud õige suhtelise tee, salvestanud muudatused ja need üles lükanud, käivitub töövoog muudatuste kontrollimiseks uuesti.
+Kui kontroll läbitakse, on kõik korras.
 
-### Kontrolli, et radadel oleks jälgimine
+### Teede jälgimistunnuste kontrollimine
 
-See töövoog tagab, et igal suhtelisel teel oleks jälgimine sees.
-Hoidla on paigaldatud GitHubi lehtedele, seega tuleb jälgida liikumist erinevate failide ja kaustade vahel.
+See töövoog tagab, et suhtelised teed sisaldavad jälgimistunnuseid, välja arvatud lingid genereeritud kataloogi. Katkiste teede kontroll valideerib ka need tõlgete sihtkohad. `translations/` Katkiste teede kontroll valideerib siiski need tõlgete sihtkohad.
+See hoidla on avaldatud GitHub Pagesis, seega peame jälgima liikumist eri failide ja kaustade vahel.
 
-Et olla kindel, et teie suhtelistel teedel on jälgimine, kontrollige tee lõpus teksti `?wt.mc_id=`.
-Kui see on teie suhtelistel teedel lisatud, läbite selle kontrolli.
+Suhteliste teede jälgimistunnuste olemasolu kontrollimiseks otsige järgmist teksti `?wt.mc_id=` tee lõpust.
+Kui see on suhtelistele teedele lisatud, läbite selle kontrolli.
 
-Kui ei, võib ilmneda järgmine viga.
+Vastasel juhul võidakse kuvada järgmine tõrge.
 
-![GitHub check paths missing tracking comment screenshot](../../translated_images/et/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Kuvapilt GitHubi kommentaarist, mis näitab suhteliste teede jälgimise puudumist")
+![GitHubi kuvatõmmis kommentaarist, mis näitab teede puuduvaid jälgimistunnuseid](../../translated_images/et/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from relative paths")
 
-Selle probleemi parandamiseks avage töövoo poolt esile tõstetud failitee ja lisage suhteliste teede lõppu jälgimise ID.
+Probleemi lahendamiseks avage töövoos esile tõstetud failitee ja lisage suhteliste teede lõppu jälgimistunnus.
 
-Kui olete lisatud jälgimise ID, salvestage ja lükkake oma muudatused, töövoog käivitub uuesti teie muudatusi kontrollima.
-Kui kontroll läbitakse, olete valmis.
+Kui olete jälgimistunnuse lisanud, muudatused salvestanud ja üles lükanud, käivitub töövoog muudatuste kontrollimiseks uuesti.
+Kui kontroll läbitakse, on kõik korras.
 
-### Kontrolli, et URL-idel oleks jälgimine
+### URL-ide jälgimistunnuste kontrollimine
 
-See töövoog tagab, et igal veebiaadressil oleks jälgimine sees.
-Hoidla on kõigile kättesaadav, seega peate jälgima ligipääsu, et teada saada, kust liiklus tuleb.
+See töövoog tagab, et kõik veebiaadressid sisaldavad jälgimistunnuseid.
+See hoidla on kõigile kättesaadav, seega peate jälgima külastusi, et teada saada, kust liiklus tuleb.
 
-Et olla kindel, et teie URL-idel on jälgimine, kontrollige URL-i lõpus teksti `?wt.mc_id=`.
-Kui see on teie URL-ide lõpus, läbite selle kontrolli.
+URL-ide jälgimistunnuste olemasolu kontrollimiseks otsige järgmist teksti `?wt.mc_id=` URL-i lõpust.
+Kui see on URL-idele lisatud, läbite selle kontrolli.
 
-Kui ei, võib ilmneda järgmine viga.
+Vastasel juhul võidakse kuvada järgmine tõrge.
 
-![GitHub check urls missing tracking comment screenshot](../../translated_images/et/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Kuvapilt GitHubi kommentaarist, mis näitab URL-ide jälgimise puudumist")
+![GitHubi kuvatõmmis kommentaarist, mis näitab URL-ide puuduvaid jälgimistunnuseid](../../translated_images/et/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from urls")
 
-Selle probleemi parandamiseks avage töövoo poolt esile tõstetud failitee ja lisage URL-ide lõppu jälgimise ID.
+Probleemi lahendamiseks avage töövoos esile tõstetud failitee ja lisage URL-ide lõppu jälgimistunnus.
 
-Kui olete lisatud jälgimise ID, salvestage ja lükkake oma muudatused, töövoog käivitub uuesti teie muudatusi kontrollima.
-Kui kontroll läbitakse, olete valmis.
+Kui olete jälgimistunnuse lisanud, muudatused salvestanud ja üles lükanud, käivitub töövoog muudatuste kontrollimiseks uuesti.
+Kui kontroll läbitakse, on kõik korras.
 
-### Kontrolli, et URL-idel ei oleks lokaali
+### URL-ide lokaatide kontrollimine
 
-See töövoog tagab, et URL-del ei oleks riigipõhist lokaali.
-Hoidla on kättesaadav kõigile maailma rahvastele, seega tuleb veenduda, et te ei lisaks oma riigi lokaali URL-idesse.
+See töövoog tagab, et ükski veebiaadress ei sisaldaks riigipõhist lokaatät.
+See hoidla on kättesaadav kogu maailmas, seega veenduge, et URL-id ei sisaldaks teie riigi lokaatät.
 
-Et veenduda, et teie URL-idel ei ole riigipõhist lokaali, kontrollige URL-i kogu ulatuses teksti `/en-us/` või `/en/` või mingit muud keelelikku lokaali.
-Kui seda teie URL-ides pole, läbite selle kontrolli.
+URL-ide riigilokaadi puudumise kontrollimiseks otsige järgmist teksti `/en-us/` või `/en/` või mõnda muud keelelokaati URL-i mis tahes osas.
+Kui seda URL-ides pole, läbite selle kontrolli.
 
-Kui on, võib ilmneda järgmine viga.
+Vastasel juhul võidakse kuvada järgmine tõrge.
 
-![GitHub check country locale comment screenshot](../../translated_images/et/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Kuvapilt GitHubi kommentaarist, mis näitab riigipõhise lokaali lisamist URL-idele")
+![GitHubi kuvatõmmis kommentaarist, mis näitab URL-idele lisatud riigilokaati](../../translated_images/et/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows added country locale to urls")
 
-Selle probleemi lahendamiseks avage töövoo poolt esile tõstetud failitee ja eemaldage URL-idest riigipõhine lokaal.
+Probleemi lahendamiseks avage töövoos esile tõstetud failitee ja eemaldage URL-idest riigilokaat.
 
-Kui olete riigipõhise lokaali eemaldanud, salvestage ja lükkake oma muudatused, töövoog käivitub uuesti muutusi kontrollima.
-Kui kontroll läbitakse, olete valmis.
+Kui olete riigilokaadi eemaldanud, muudatused salvestanud ja üles lükanud, käivitub töövoog muudatuste kontrollimiseks uuesti.
+Kui kontroll läbitakse, on kõik korras.
 
-Õnnitleme! Anname teile panuse kohta tagasisidet esimesel võimalusel.
+Palju õnne! Anname teile esimesel võimalusel teada, mida teie kaastööst arvame.
 
 ---
 

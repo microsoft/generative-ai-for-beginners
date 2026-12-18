@@ -5,12 +5,12 @@
 Dette repository indeholder et omfattende kursus med 21 lektioner, der underviser i grundlæggende generativ AI og applikationsudvikling. Kurset er designet til begyndere og dækker alt fra grundlæggende koncepter til opbygning af produktionsklare applikationer.
 
 **Nøgle-teknologier:**
-- Python 3.9+ med biblioteker: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript med Node.js og biblioteker: `openai` (Azure OpenAI og Microsoft Foundry Models, begge via `/openai/v1/`-slutpunktet)
-- Beta-`azure-ai-inference`-SDK'et (Python) / `@azure-rest/ai-inference` (JS) blev udfaset den 2026-08-26; brug det ikke - brug i stedet `openai`-SDK'et mod Foundry-`/openai/v1/`-slutpunktet
+- Python 3.12+ (Python 3.14.11 anbefales) med biblioteker: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript med Node.js og biblioteker: `openai` (Azure OpenAI og Microsoft Foundry Models, begge via `/openai/v1/` endepunktet)
+- Betaversionen `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK'et blev udfaset den 26. august 2026; brug det ikke – brug `openai` SDK'et mod Foundry `/openai/v1/` endepunktet i stedet
 - Azure OpenAI Service, OpenAI API og Microsoft Foundry Models (GitHub Models blev udfaset i slutningen af juli 2026)
 - Jupyter Notebooks til interaktiv læring
-- Dev Containers for et ensartet udviklingsmiljø
+- Dev Containers til et ensartet udviklingsmiljø
 
 **Repository struktur:**
 - 21 nummererede lektionsmapper (00-21) indeholdende README-filer, kodeeksempler og opgaver
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Python miljøopsætning
+
+Brug Python 3.14.11 til nye miljøer. Python 3.12 er den mindste understøttede version.
+Opret et separat miljø til lektionerne med deres egen requirements-fil.
 
 ```bash
 # Opret virtuel miljø
@@ -77,14 +80,14 @@ Alle lektioner der kræver API-adgang bruger miljøvariabler defineret i `.env`:
 
 - `OPENAI_API_KEY` - Til OpenAI API
 - `AZURE_OPENAI_API_KEY` - Til Azure OpenAI i Microsoft Foundry (Azure OpenAI Service er nu en del af Microsoft Foundry: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI-endpoint-URL (Foundry-ressourceendpoint)
-- `AZURE_OPENAI_DEPLOYMENT` - Implementeringsnavn for chat completion-modellen (standard for kurset: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Implementeringsnavn for embeddings-modellen (standard for kurset: `text-embedding-3-small`)
+- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI-slutpunktets URL (Foundry-ressourceslutpunkt)
+- `AZURE_OPENAI_DEPLOYMENT` - Navn på udrulning af chat completion-model (standard i kurset: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Navn på udrulning af embeddings-model (standard i kurset: `text-embedding-3-small`)
 - `AZURE_OPENAI_API_VERSION` - API-version (standard: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Til Hugging Face-modeller
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry-ressourcens basis-URL (f.eks. `https://<resource-name>.services.ai.azure.com`, uden suffikset `/models`) til modelkataloget med flere udbydere; eksemplerne tilføjer `/openai/v1/` og bruger SDK'et `openai`
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry-ressourcens basis-URL (f.eks. `https://<resource-name>.services.ai.azure.com`, uden `/models` suffiks) for kataloget over modeller fra flere udbydere; eksemplerne tilføjer `/openai/v1/` og bruger `openai` SDK'et
 - `AZURE_INFERENCE_CREDENTIAL` - API-nøgle til Microsoft Foundry Models (erstatter den udfasede `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - En model uden ræsonnering (f.eks. `Llama-3.3-70B-Instruct`), der bruges af eksemplerne i `temperature`, da ræsonneringsmodeller ikke understøtter samplingkontroller
+- `AZURE_INFERENCE_CHAT_MODEL` - En model uden ræsonnering (f.eks. `Llama-3.3-70B-Instruct`) brugt af `temperature` eksemplerne, da ræsonneringsmodeller ikke understøtter samplingkontroller
 
 ### Modelkonventioner (vigtige)
 
@@ -144,11 +147,11 @@ jupyter notebook
 
 ### TypeScript
 
-- Brug pakken `dotenv` til miljøvariabler
+- Brug `dotenv` pakke til miljøvariabler
 - TypeScript-konfiguration i `tsconfig.json` for hver app
-- Brug pakken `openai` til både Azure OpenAI og Microsoft Foundry Models (peg klienten på endpointet `/openai/v1/`). Kald `client.responses.create` for OpenAI-modeller som `gpt-5-mini`; brug `client.chat.completions.create` til ikke-OpenAI-modeller (f.eks. Llama, Mistral) og til demoerne `temperature`
+- Brug `openai` pakke til både Azure OpenAI og Microsoft Foundry Models (peg klienten på `/openai/v1/` endpointet). Kald `client.responses.create` til OpenAI-modeller som `gpt-5-mini`; brug `client.chat.completions.create` til ikke-OpenAI-modeller (f.eks. Llama, Mistral) og til `temperature` demoerne
 - Brug `nodemon` til udvikling med automatisk genindlæsning
-- Byg før kørsel: `npm run build` og derefter `npm start`
+- Byg før kørsel: `npm run build` derefter `npm start`
 
 ### Generelle konventioner
 
@@ -161,11 +164,12 @@ jupyter notebook
 
 ### Markdown stil
 
-- Alle URL'er skal være pakket ind i `[text](../../url)` format uden ekstra mellemrum
-- Relative links skal starte med `./` eller `../`
-- Alle links til Microsoft-domæner skal inkludere tracking ID: `?WT.mc_id=academic-105485-koreyst`
-- Ingen landespecifikke lokaliteter i URL'er (undgå `/en-us/`)
-- Billeder gemmes i `./images` mappen med beskrivende navne
+- Brug beskrivende Markdown-links med linktekst i kantede parenteser og URL'en i parenteser
+- Relative links skal begynde med `./` eller `../`
+- Alle links til Microsoft-domæner skal indeholde sporings-id'et: `?WT.mc_id=academic-105485-koreyst`
+- Links til den genererede `translations/` mappe behøver ikke sporings-id'er; målfilernes eksistens er dog stadig påkrævet
+- Ingen landespecifikke sprogvarianter i URL'er (undgå `/en-us/`)
+- Billeder, der er gemt i `./images` mappen med beskrivende navne
 - Brug engelske tegn, tal og bindestreger i filnavne
 
 ### Oversættelsesstøtte
@@ -203,12 +207,19 @@ Dette repository bruger GitHub Actions til validering. Før PR'er indsendes:
    - Test med både Azure OpenAI og OpenAI API hvor relevant
    - Bekræft at eksempler fungerer med Microsoft Foundry Models hvor understøttet
 
-### Ingen automatiserede tests
+### Automatiserede tests
 
-Dette er et undervisnings-repository fokuseret på tutorials og eksempler. Der findes ingen unit-tests eller integrationstests at køre. Validering foregår primært via:
-- Manuel test af kodeeksempler
-- GitHub Actions til Markdown validering
-- Fællesskabsgennemgang af undervisningsindhold
+Kør de fælles hjælpefunktionstests og regressionstjek af videnskabelige eksempler fra repository-roden:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+De videnskabelige kontroller afvikler notebook-kode med reelle numeriske biblioteker og syntetiske
+udbydersvar. De validerer ikke tilgængeligheden af live-modeller, adgangsoplysninger eller
+tjenesteadfærd. Hold kontroller af live-udbydere adskilt, og commit aldrig deres hemmeligheder.
 
 ## Retningslinjer for Pull Requests
 
@@ -258,10 +269,10 @@ Dette er et undervisnings-repository fokuseret på tutorials og eksempler. Der f
 
 ### Arbejde med Dev Containers
 
-1. Repository inkluderer `.devcontainer/devcontainer.json`
-2. Post-create script installerer Python-afhængigheder automatisk
-3. Udvidelser til Python og Jupyter er forudkonfigurerede
-4. Miljøet er baseret på `mcr.microsoft.com/devcontainers/universal:2.11.2`
+1. Repositoryet indeholder `.devcontainer/devcontainer.json`
+2. Post-create-scriptet installerer automatisk Python-afhængigheder
+3. Udvidelser til Python og Jupyter er forudkonfigureret
+4. Miljøet er baseret på `mcr.microsoft.com/devcontainers/universal:2.13`, hvor Python 3.14.11 er valgt via Python-funktionen
 
 ## Udrulning og publicering
 
@@ -284,9 +295,9 @@ npm run convert
 ### Almindelige problemer
 
 **Python importfejl**:
-- Sørg for at virtuelt miljø er aktiveret
+- Sørg for, at det virtuelle miljø er aktiveret
 - Kør `pip install -r requirements.txt`
-- Tjek at Python version er 3.9+
+- Kontrollér, at Python-versionen er 3.12 eller nyere (3.14.11 anbefales)
 
 **TypeScript byggefejl**:
 - Kør `npm install` i den specifikke app-mappe
@@ -305,10 +316,10 @@ npm run convert
 
 ## Yderligere ressourcer
 
-- [Kursusopsætningsguide](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Retningslinjer for bidrag](./CONTRIBUTING.md)
-- [Adfærdskodeks](./CODE_OF_CONDUCT.md)
-- [Sikkerhedspolitik](./SECURITY.md)
+- [Vejledning til kursusopsætning](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [Retningslinjer for bidrag](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Adfærdskodeks](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Sikkerhedspolitik](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 - [Samling af avancerede kodeeksempler](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 

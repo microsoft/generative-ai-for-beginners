@@ -1,21 +1,21 @@
-# படியெடுத்தல் தரவுத் தயாரிப்பு
+# உரைமாற்றத் தரவைத் தயாரித்தல்
 
-படியெடுத்தல் தரவுத் தயாரிப்பு ஸ்கிரிப்டுகள், YouTube வீடியோங்களின் படியெடுத்தல்களைப் பதிவிறக்கி, OpenAI உட்பொதிவுகள் மற்றும் செயல்பாடுகளுடன் கூடிய சொற்பொருள் தேடல் மாதிரியில் பயன்படுத்துவதற்காக அவற்றைத் தயாரிக்கின்றன.
+உரைமாற்றத் தரவைத் தயாரிக்கும் ஸ்கிரிப்டுகள், YouTube வீடியோ உரைமாற்றங்களைப் பதிவிறக்கி, OpenAI உட்பொதிப்புகள் மற்றும் செயல்பாடுகளுடன் கூடிய சொற்பொருள் தேடல் மாதிரியுடன் பயன்படுத்துவதற்காக அவற்றைத் தயாரிக்கின்றன.
 
-படியெடுத்தல் தரவுத் தயாரிப்பு ஸ்கிரிப்டுகள், Windows 11, macOS Ventura மற்றும் Ubuntu 22.04 ஆகியவற்றின் சமீபத்திய வெளியீடுகளிலும் (அதற்குப் பிந்தைய பதிப்புகளிலும்).
+உரைமாற்றத் தரவைத் தயாரிக்கும் ஸ்கிரிப்டுகள், Windows 11, macOS Ventura மற்றும் Ubuntu 22.04 ஆகியவற்றின் சமீபத்திய வெளியீடுகளில் சோதிக்கப்பட்டுள்ளன (மற்றும் அதற்குப் பிந்தைய பதிப்புகள்).
 
 ## தேவையான Azure OpenAI Service வளங்களை உருவாக்குதல்
 
 > [!IMPORTANT]
-> OpenAI உடன் இணக்கத்தன்மையை உறுதிசெய்ய, Azure CLI-ஐ சமீபத்திய பதிப்புக்குப் புதுப்பிக்குமாறு பரிந்துரைக்கிறோம்.
+> OpenAI உடன் இணக்கத்தன்மையை உறுதிசெய்ய, Azure CLI-ஐ சமீபத்திய பதிப்புக்குப் புதுப்பிக்குமாறு பரிந்துரைக்கிறோம்
 > பார்க்கவும் [ஆவணங்கள்](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. வளக் குழுவை உருவாக்கவும்
+1. ஒரு வளக் குழுவை உருவாக்கவும்
 
 > [!NOTE]
-> இந்த வழிமுறைகளுக்கு, East US-இல் உள்ள "semantic-video-search" என்ற வளக் குழுவைப் பயன்படுத்துகிறோம்.
+> இந்த வழிமுறைகளுக்கு, East US பகுதியில் உள்ள "semantic-video-search" என்ற வளக் குழுவைப் பயன்படுத்துகிறோம்.
 > வளக் குழுவின் பெயரை மாற்றலாம்; ஆனால் வளங்களுக்கான இருப்பிடத்தை மாற்றும்போது, 
-> சரிபார்க்கவும் [மாதிரி கிடைக்கும் தன்மை அட்டவணையை](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> சரிபார்க்கவும் [மாதிரி கிடைக்கும் அட்டவணையை](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. இந்தப் பயன்பாட்டில் பயன்படுத்துவதற்கான endpoint மற்றும் விசைகளைப் பெறவும்
+1. இந்தப் பயன்பாட்டில் பயன்படுத்துவதற்கான முனைப்புள்ளி மற்றும் விசைகளைப் பெறவும்
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,7 +38,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. பின்வரும் மாதிரிகளைப் பயன்படுத்தவும்:
-   - `text-embedding-3-small` பதிப்பு `1`எனப் பெயரிடப்பட்ட `text-embedding-3-small`
+   - `text-embedding-3-small` பதிப்பு `1`, எனப் பெயரிடப்பட்ட `text-embedding-3-small`
    - `gpt-5-mini` எனப் பெயரிடப்பட்ட `gpt-5-mini`
 
 ```console
@@ -62,15 +62,15 @@ az cognitiveservices account deployment create \
 
 ## தேவையான மென்பொருள்
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) அல்லது அதற்குப் பிந்தைய பதிப்பு
+- [Python 3.12 அல்லது அதற்குப் பிந்தைய பதிப்பு](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); புதிய சூழலுக்கு Python 3.14.11 பரிந்துரைக்கப்படுகிறது.
 
 ## சூழல் மாறிகள்
 
-YouTube படியெடுத்தல் தரவுத் தயாரிப்பு ஸ்கிரிப்டுகளை இயக்க, பின்வரும் சூழல் மாறிகள் தேவை.
+YouTube உரைமாற்றத் தரவைத் தயாரிக்கும் ஸ்கிரிப்டுகளை இயக்க, பின்வரும் சூழல் மாறிகள் தேவை.
 
 ### Windows-இல்
 
-மாறிகளை உங்கள் `user` சூழல் மாறிகளில் சேர்க்குமாறு பரிந்துரைக்கிறோம்.
+மாறிகளை உங்கள் `user` சூழல் மாறிகளில் சேர்க்குமாறு பரிந்துரைக்கப்படுகிறது.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` க்காக [USER] > `New`.
 
 ```text
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### Linux மற்றும் macOS-இல்
 
-பின்வரும் ஏற்றுமதி கட்டளைகளை உங்கள் `~/.bashrc` அல்லது `~/.zshrc` கோப்பில் சேர்க்குமாறு பரிந்துரைக்கிறோம்.
+பின்வரும் ஏற்றுமதி கட்டளைகளை உங்கள் `~/.bashrc` அல்லது `~/.zshrc` கோப்பில் சேர்க்குமாறு பரிந்துரைக்கப்படுகிறது.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## தேவையான Python நூலகங்களை நிறுவுதல்
 
-தரவுத் தயாரிப்பு ஸ்கிரிப்டுகள் இந்தக் களஞ்சியத்திலேயே உள்ளன; தனியாக ஒரு மாதிரிக் களஞ்சியத்தை குளோன் செய்யத் தேவையில்லை. களஞ்சியத்தின் ரூட் கோப்பகத்திலிருந்து, scripts கோப்புறைக்குச் சென்று மெய்நிகர் சூழலை உருவாக்கவும்.
+தரவைத் தயாரிக்கும் ஸ்கிரிப்டுகள் இந்தக் களஞ்சியத்திலேயே உள்ளன; தனி மாதிரிக் களஞ்சியத்தை நகலெடுக்கத் தேவையில்லை. களஞ்சியத்தின் மூலக் கோப்பகத்திலிருந்து, scripts கோப்புறைக்குச் சென்று மெய்நிகர் சூழலை உருவாக்கவும்.
 
 Windows-இல்:
 
@@ -115,9 +115,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## YouTube படியெடுத்தல் தரவுத் தயாரிப்பு ஸ்கிரிப்டுகளை இயக்குதல்
+## YouTube உரைமாற்றத் தரவைத் தயாரிக்கும் ஸ்கிரிப்டுகளை இயக்குதல்
 
-உங்கள் இயக்க முறைமைக்கான கட்டளையை `08-building-search-applications/scripts` கோப்புறையிலிருந்து இயக்கவும். இந்த ஸ்கிரிப்டுகள் YouTube Data API மற்றும் Azure OpenAI-ஐ அழைக்கின்றன; இதற்குக் கட்டணங்கள் விதிக்கப்படலாம்.
+உங்கள் இயக்க முறைமைக்கான கட்டளையை, `08-building-search-applications/scripts` கோப்புறையிலிருந்து இயக்கவும். ஸ்கிரிப்டுகள் YouTube Data API மற்றும் Azure OpenAI-ஐ அழைக்கின்றன; இதற்குக் கட்டணம் விதிக்கப்படலாம்.
 
 ### Windows-இல்
 
@@ -131,7 +131,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-மூன்று நிமிடத் தேடல் குறியீடு எழுதப்படும் இடம் `transcripts_the_ai_show/output/embedding_index_3m.json`.
+மூன்று நிமிடத் தேடல் குறியீடு எழுதப்படும் இடம்: `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

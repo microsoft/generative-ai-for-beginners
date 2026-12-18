@@ -1,209 +1,208 @@
-# Pagrindai apie užklausų (promptų) kūrimą
+# Užklausų projektavimo pagrindai
 
-[![Pagrindai apie užklausų (promptų) kūrimą](../../../translated_images/lt/04-lesson-banner.a2c90deba7fedacd.webp)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
+[![Užklausų projektavimo pagrindai](../../../translated_images/lt/04-lesson-banner.a2c90deba7fedacd.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
 
 ## Įvadas
-Šis modulis apima svarbias sąvokas ir metodus, kaip kurti veiksmingas užklausas (promptus) generatyviuose DI modeliuose. Svarbu, kaip rašote savo užklausą LLM modeliui. Kruopščiai sukurta užklausa gali užtikrinti geresnės kokybės atsakymą. Bet ką tiksliai reiškia terminai _užklausa_ ir _užklausų inžinerija_? Ir kaip patobulinti užklausos _įvestį_, kurią siunčiu LLM? Tai klausimai, į kuriuos bandysime atsakyti šiame ir kitame skyriuje.
+Šiame modulyje aptariamos pagrindinės sąvokos ir metodai, kaip kurti veiksmingas generatyvinio DI modelių užklausas. Svarbu ir tai, kaip suformuluojate užklausą LLM. Kruopščiai parengta užklausa gali padėti gauti kokybiškesnį atsakymą. Tačiau ką tiksliai reiškia tokie terminai kaip _užklausa_ ir _užklausų projektavimas_ ? O kaip patobulinti užklausos _įvestį_ , kurią siunčiu LLM? Į šiuos klausimus bandysime atsakyti šiame ir kitame skyriuje.
 
-_Generatyvus DI_ gali kurti naują turinį (pvz., tekstą, paveikslėlius, garsą, kodą ir pan.) pagal vartotojo užklausas. Tai pasiekiama naudojant _didelius kalbos modelius_ (LLM), tokius kaip OpenAI GPT (“Generatyvus iš anksto apmokytas transformerių modelis”), kurie yra apmokyti naudotis natūralia kalba ir kodu.
+_Generatyvinis DI_ gali kurti naują turinį (pvz., tekstą, vaizdus, garsą, kodą ir kt.) reaguodamas į naudotojų užklausas. Tam jis naudoja _didžiuosius kalbos modelius_ tokius kaip OpenAI GPT („Generative Pre-trained Transformer“) serijos modeliai, apmokyti naudoti natūraliąją kalbą ir kodą.
 
-Vartotojai dabar gali bendrauti su šiais modeliais naudodami pažįstamas paradigmas, tokias kaip pokalbis, nereikalaujant techninių žinių ar mokymų. Modeliai yra _užklausomis valdomi_ – vartotojai siunčia teksto įvestį (užklausą) ir gauna DI atsakymą (užbaigimą). Jie gali tada „kalbėtis su DI“ iteratyviai, daugiausiai kartų, tobulindami užklausą, kol atsakymas atitinka jų lūkesčius.
+Dabar naudotojai gali sąveikauti su šiais modeliais naudodami įprastus būdus, pavyzdžiui, pokalbius, ir jiems nereikia jokių techninių žinių ar mokymų. Šie modeliai veikia pagal _užklausas_ – naudotojai pateikia tekstinę įvestį (užklausą) ir gauna DI atsakymą (užbaigimą). Tada jie gali nuosekliai „kalbėtis su DI“ kelių ėjimų pokalbiuose ir tikslinti užklausą, kol atsakymas atitiks jų lūkesčius.
 
-„Užklausos“ dabar tampa pagrindine _programavimo sąsaja_ generatyvioms DI programėlėms, nurodančioms modeliams, ką daryti, ir įtakojančioms gaunamų atsakymų kokybę. „Užklausų inžinerija“ yra sparčiai plečiamas mokslinių tyrimų laukas, kuris orientuojasi į užklausų _dizainą ir optimizavimą_, siekiant užtikrinti nuoseklius ir kokybiškus atsakymus mastu.
+„Užklausos“ dabar tampa pagrindine _programavimo sąsaja_ generatyvinio DI programoms: jos nurodo modeliams, ką daryti, ir daro įtaką gaunamų atsakymų kokybei. „Užklausų projektavimas“ yra sparčiai auganti studijų sritis, kurioje daugiausia dėmesio skiriama užklausų _kūrimui ir optimizavimui_ , kad būtų galima nuosekliai ir dideliu mastu gauti kokybiškus atsakymus.
 
 ## Mokymosi tikslai
 
-Šioje pamokoje sužinosime, kas yra užklausų inžinerija, kodėl ji svarbi ir kaip galime sukurti efektyvesnes užklausas konkrečiam modeliui ir programos tikslui. Susipažinsime su pagrindinėmis sąvokomis ir geriausiomis praktikomis užklausų inžinerijoje – taip pat atrasime interaktyvią Jupyter Notebooks „smėlio dėžės“ aplinką, kur galime matyti šių sąvokų pritaikymą realiems pavyzdžiams.
+Šioje pamokoje sužinosime, kas yra užklausų projektavimas, kodėl jis svarbus ir kaip kurti veiksmingesnes užklausas konkrečiam modeliui ir programos tikslui. Aptarsime pagrindines sąvokas ir geriausią užklausų projektavimo praktiką, taip pat susipažinsime su interaktyvia „Jupyter Notebooks“ smėlio dėže, kurioje šias sąvokas galėsime pritaikyti praktiškai.
 
-Pamokos pabaigoje galėsime:
+Baigę šią pamoką gebėsime:
 
-1. Paaiškinti, kas yra užklausų inžinerija ir kodėl ji svarbi.
-2. Apibūdinti užklausos sudedamąsias dalis ir jų panaudojimą.
-3. Išmokti geriausias praktikas ir technikas užklausų inžinerijai.
-4. Pritaikyti įgytas technikas realiems pavyzdžiams su OpenAI prieigos tašku.
+1. Paaiškinti, kas yra užklausų projektavimas ir kodėl jis svarbus.
+2. Apibūdinti užklausos sudedamąsias dalis ir paaiškinti, kaip jos naudojamos.
+3. Susipažinti su geriausia užklausų projektavimo praktika ir metodais.
+4. Pritaikyti išmoktus metodus praktiniams pavyzdžiams naudojant OpenAI galinį punktą.
 
-## Svarbios sąvokos
+## Pagrindiniai terminai
 
-Užklausų Inžinerija: Praktika, skirta kurti ir tobulinti įvestis, kad DI modeliai generuotų pageidaujamus rezultatus.
-Tokenizacija: Teksto paverčiama mažesniais vienetais, vadinamais žetonais, kuriuos modelis supranta ir apdoroja.
-Instrukcijomis Patobulinti LLM: Dideli kalbos modeliai (LLM), kurie yra specifiniai patobulinti naudojant instrukcijas, kad pagerintų atsakymų tikslumą ir aktualumą.
+Užklausų projektavimas: įvesčių kūrimas ir tikslinimas, siekiant nukreipti DI modelius į norimų rezultatų generavimą.
+Tokenizavimas: teksto skaidymo į mažesnius vienetus, vadinamus tokenais, kuriuos modelis gali suprasti ir apdoroti, procesas.
+Instrukcijomis suderinti LLM: didieji kalbos modeliai (LLM) , tikslinant jų mokymą pagal konkrečias instrukcijas, kad atsakymai būtų tikslesni ir aktualesni.
 
-## Mokymosi Smėlio Dėžė
+## Mokymosi smėlio dėžė
 
-Užklausų inžinerija šiuo metu labiau menas nei mokslas. Geriausias būdas tobulinti intuiciją – _praktikuoti daugiau_ ir taikyti bandymų ir klaidų metodą, kuris sujungia taikomosios srities žinias su rekomenduojamomis technikomis ir modelio specifinėmis optimizacijomis.
+Šiuo metu užklausų projektavimas yra veikiau menas nei mokslas. Geriausias būdas išsiugdyti intuiciją šioje srityje – _daugiau praktikuotis_ ir vadovautis bandymų bei klaidų metodu, derinant dalykinės srities žinias su rekomenduojamais metodais ir konkrečiam modeliui pritaikytomis optimizacijomis.
 
-Šiai pamokai pridedamas Jupyter Notebook suteikia _smėlio dėžės_ aplinką, kurioje galite išbandyti įgytas žinias – vykdant užduotis pamokos metu arba kaip užbaigiamąjį kodo iššūkį. Norint vykdyti pratimus, reikės:
+Prie šios pamokos pateikiamoje „Jupyter Notebook“ rasite _smėlio dėžės_ aplinką, kurioje galėsite išbandyti tai, ką išmokote – mokydamiesi arba atlikdami pabaigoje pateiktą kodo užduotį. Norint atlikti pratimus, reikės:
 
-1. **Azure OpenAI API raktas** – paslaugos galinis taškas išdiegti LLM modeliui.
-2. **Python vykdymo aplinka** – kurioje galima vykdyti Notebook.
-3. **Vietinės aplinkos kintamieji** – _užbaikite [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) žingsnius dabar, kad pasiruoštumėte_.
+1. **„Azure OpenAI“ API rakto** – įdiegtos LLM tarnybos galinio punkto.
+2. **„Python“ vykdymo aplinkos** – kad būtų galima vykdyti „Notebook“.
+3. **Vietinės aplinkos kintamųjų** - _dabar atlikite [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) veiksmus ir pasiruoškite_.
 
-Notebook pateikia pradines užduotis – bet skatiname papildyti savo _Markdown_ (aprašymo) ir _Code_ (užklausų) skyrius, kad išbandytumėte daugiau pavyzdžių ar idėjų ir vystytumėte intuiciją užklausų dizainui.
+Užrašinėje pateikiami _pradiniai_ pratimai, tačiau raginame pridėti ir savo _Markdown_ (aprašą) bei _kodo_ (užklausų) skyrius, kuriuose galėsite išbandyti daugiau pavyzdžių ar idėjų ir ugdyti užklausų kūrimo intuiciją.
 
 ## Iliustruotas vadovas
 
-Norite gauti bendrą vaizdą, ką ši pamoka apima prieš pradedant? Patikrinkite šį iliustruotą vadovą, kuris suteiks supratimą apie pagrindines aptariamas temas ir svarbiausius išmokimus kiekvienai jų. Pamokos planas veda nuo pagrindinių sąvokų ir iššūkių supratimo iki sprendimų taikant tinkamas užklausų inžinerijos technikas ir geriausias praktikas. Atkreipkite dėmesį, kad „Pažangių Technikų“ skyrius šiame vadove apima medžiagą, aptariamą _kitoje_ šio kurso dalyje.
+Norite susidaryti bendrą vaizdą apie šioje pamokoje nagrinėjamas temas prieš pradėdami ją? Peržiūrėkite šį iliustruotą vadovą – jame apžvelgiamos pagrindinės temos ir svarbiausios mintys, apie kurias verta pagalvoti. Pamokos plane nuosekliai pereinama nuo pagrindinių sąvokų ir iššūkių supratimo prie jų sprendimo taikant aktualius užklausų projektavimo metodus ir geriausią praktiką. Atkreipkite dėmesį, kad šiame vadove pateiktas skyrius „Pažangūs metodai“ apima medžiagą, nagrinėjamą _kitame_ šios mokymo programos skyriuje.
 
-![Iliustruotas Užklausų Inžinerijos Vadovas](../../../translated_images/lt/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp)
+![Iliustruotas užklausų projektavimo vadovas](../../../translated_images/lt/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp?WT.mc_id=academic-105485-koreyst)
 
-## Mūsų Startuolis
+## Mūsų startuolis
 
-Dabar pakalbėkime, kaip _ši tema_ susijusi su mūsų startuolio misija [atnešti DI inovacijas į švietimą](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Norime kurti DI pagrįstas programas _personalizuotam mokymuisi_ – todėl pagalvokime, kaip skirtingi mūsų programos naudotojai gali „kūrti“ užklausas:
+O dabar aptarkime, kaip _ši tema_ siejasi su mūsų startuolio misija [diegti DI inovacijas švietime](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Norime kurti DI pagrįstas _personalizuoto mokymosi_ programas, todėl pagalvokime, kaip skirtingi mūsų programos naudotojai galėtų „kurti“ užklausas:
 
-- **Administratoriai** gali paprašyti DI _analizuoti mokymo programos duomenis ieškant spragų apimtimi_. DI gali suvesti rezultatus arba juos vizualizuoti su kodu.
-- **Mokytojai** gali paprašyti DI _sukurti pamokos planą tiksliniam auditorijai ir temai_. DI gali paruošti asmeninį planą nurodytu formatu.
-- **Mokiniai** gali paprašyti DI _mokyti juos sudėtingoje srityje_. DI dabar gali nukreipti mokinius su pamokomis, patarimais ir pavyzdžiais, pritaikytais jų lygiui.
+- **Administratoriai** galėtų paprašyti DI _išanalizuoti mokymo programos duomenis ir nustatyti spragas_. DI galėtų apibendrinti rezultatus arba juos pavaizduoti kodu.
+- **Pedagogai** galėtų paprašyti DI _parengti pamokos planą konkrečiai auditorijai ir temai_. DI galėtų parengti personalizuotą planą nurodytu formatu.
+- **Mokiniai** galėtų paprašyti DI _padėti jiems mokytis sudėtingo dalyko_. DI galėtų padėti mokiniams mokytis pateikdamas jų lygiui pritaikytas pamokas, užuominas ir pavyzdžius.
 
-Tai tik viršūnėlė. Pažiūrėkite [Prompts For Education](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) – atviro kodo užklausų biblioteką, kuruojamą švietimo ekspertų, kad gautumėte platesnį galimybių suvokimą! _Išbandykite keletą užklausų smėlio dėžėje arba naudodamiesi OpenAI Playground, kad pamatytumėte, kas nutinka!_
+Tai tik ledkalnio viršūnė. Peržiūrėkite [Užklausos švietimui](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) – atvirojo kodo užklausų biblioteką, kurią sudarė švietimo ekspertai, – ir susipažinkite su platesnėmis galimybėmis! _Pabandykite paleisti kai kurias iš šių užklausų smėlio dėžėje arba naudodami „OpenAI Playground“ ir pažiūrėkite, kas nutiks!_
 
 <!--
-PAMOKOS ŠABLONAS:
-Ši dalis turėtų apimti pagrindinę sąvoką #1.
-Palaikykite sąvoką pavyzdžiais ir nuorodomis.
+LESSON TEMPLATE:
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-SĄVOKA #1:
-Užklausų inžinerija.
-Apibrėžkite ją ir paaiškinkite, kodėl ji reikalinga.
+CONCEPT #1:
+Prompt Engineering.
+Define it and explain why it is needed.
 -->
 
-## Kas yra užklausų inžinerija?
+## Kas yra užklausų projektavimas?
 
-Šią pamoką pradėjome apibrėždami **užklausų inžineriją** kaip procesą, kuriame _kuriamos ir optimizuojamos_ teksto įvestys (užklausos), siekiant pateikti nuoseklius ir kokybiškus atsakymus (užbaigimus) pagal konkretų taikymo tikslą ir modelį. Galime tai laikyti dviejų žingsnių procesu:
+Šią pamoką pradėjome apibrėždami **užklausų projektavimą** kaip procesą, kurio metu _kuriamos ir optimizuojamos_ tekstinės įvestys (užklausos) , kad būtų nuosekliai gaunami kokybiški atsakymai (užbaigimai) pagal konkrečios programos tikslą ir modelį. Šį procesą galima laikyti dviejų etapų procesu:
 
-- _sukurti_ pradinę užklausą konkrečiam modeliui ir tikslui
-- _toliau tobulinti_ užklausą iteratyviai gerinant atsako kokybę
+- _kuriame_ pradinę užklausą konkrečiam modeliui ir tikslui
+- _tiksliname_ užklausą iteratyviai, kad pagerintume atsakymo kokybę
 
-Tai būtinai yra bandymų ir klaidų procesas, reikalaujantis naudotojo intuicijos ir pastangų, norint gauti optimalius rezultatus. Kodėl tai svarbu? Norėdami atsakyti, pirmiausia turime suprasti tris sąvokas:
+Tai neišvengiamai yra bandymų ir klaidų procesas, reikalaujantis naudotojo intuicijos ir pastangų, kad būtų pasiekti optimalūs rezultatai. Kodėl tai svarbu? Norėdami atsakyti į šį klausimą, pirmiausia turime suprasti tris sąvokas:
 
-- _Tokenizacija_ = kaip modelis „matuoja“ užklausą
-- _Pagrindiniai LLM_ = kaip pagrindinis modelis „apdoroja“ užklausą
-- _Instrukcijomis patobulinti LLM_ = kaip modelis dabar mato „užduotis“
+- _Tokenizavimas_ = kaip modelis „mato“ užklausą
+- _Pagrindiniai LLM_ = kaip bazinis modelis „apdoroja“ užklausą
+- _Instrukcijomis suderinti LLM_ = kaip modelis gali „matyti“ užduotis
 
-### Tokenizacija
+### Tokenizavimas
 
-LLM mato užklausas kaip _žetonų seką_, kur skirtingi modeliai (ar jų versijos) gali tą pačią užklausą tokenizuoti skirtingais būdais. Kadangi LLM yra apmokyti su žetonais (o ne žaliu tekstu), užklausų tokenizacijos būdas tiesiogiai veikia sugeneruoto atsakymo kokybę.
+LLM užklausas mato kaip _tokenų seką_ o skirtingi modeliai (arba modelio versijos) tą pačią užklausą gali suskaidyti į tokenus skirtingai. Kadangi LLM mokomi naudojant tokenus, (o ne neapdorotą tekstą), užklausų tokenizavimo būdas tiesiogiai veikia sugeneruoto atsakymo kokybę.
 
-Norėdami suprasti tokenizacijos veikimą, išbandykite įrankius, tokius kaip [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst), parodytą žemiau. Įterpkite savo užklausą ir pažiūrėkite, kaip ji paverčiama žetonais, atkreipdami dėmesį į tarpų ir skyrybos ženklų elgesį. Atkreipkite dėmesį, kad šiame pavyzdyje parodytas senesnis LLM (GPT-3), todėl bandymas su naujesniu modeliu gali duoti kitokį rezultatą.
+Norėdami suprasti, kaip veikia tokenizavimas, išbandykite tokias priemones kaip [„OpenAI Tokenizer“](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) (žr. toliau). Įklijuokite savo užklausą ir pažiūrėkite, kaip ji paverčiama tokenais; atkreipkite dėmesį į tai, kaip apdorojami tarpo simboliai ir skyrybos ženklai. Atkreipkite dėmesį, kad šiame pavyzdyje naudojamas senesnis LLM (GPT-3) – išbandžius naujesnį modelį, rezultatas gali skirtis.
 
-![Tokenizacija](../../../translated_images/lt/04-tokenizer-example.e71f0a0f70356c5c.webp)
+![Tokenizavimas](../../../translated_images/lt/04-tokenizer-example.e71f0a0f70356c5c.webp?WT.mc_id=academic-105485-koreyst)
 
-### Sąvoka: Pagrindiniai (skaidymo) modeliai
+### Sąvoka: pamatiniai modeliai
 
-Kai užklausa tokenizuojama, pagrindinė funkcija, kurią atlieka ["Pagrindinis LLM"](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (arba Pagrindinis modelis) yra numatyti kitą tokeną šioje sekoje. Kadangi LLM apmokyti didžiuliais teksto duomenų rinkiniais, jie gerai supranta statistinius ryšius tarp žetonų ir gali tą prognozę atlikti gana užtikrintai. Jie nesupranta užklausos ar žodžių _prasmės_; jie tiesiog mato šabloną, kurį gali „užbaigti“ kitą žetoną prognozuodami. Jie gali tęsti prognozavimą tol, kol naudotojas nutraukia pokalbį arba įvyksta iš anksto nustatyta sąlyga.
+Tokenizavus užklausą, pagrindinė [„bazinio LLM“](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (arba pamatinio modelio) funkcija – nuspėti sekos tokeną. Kadangi LLM mokomi naudojant didžiulius tekstinių duomenų rinkinius, jie gerai atpažįsta statistinius ryšius tarp tokenų ir gali gana užtikrintai nuspėti tolesnį tokeną. Tačiau jie nesupranta užklausos žodžių ar tokeno _reikšmės_ – jie tik atpažįsta šabloną, kurį gali „užbaigti“ nuspėdami kitą tokeną. Jie gali toliau prognozuoti seką, kol įsikiš naudotojas arba bus įvykdyta iš anksto nustatyta sąlyga.
 
-Norite pamatyti, kaip veikia užklausomis pagrįstas užbaigimas? Įveskite aukščiau pateiktą užklausą į [Microsoft Foundry playground](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) su numatytosiomis parametrais. Sistema sukonfigūruota traktuoti užklausas kaip informacijos užklausas – todėl turėtumėte matyti atsakymą, atitinkantį šį kontekstą.
+Norite pamatyti, kaip veikia užklausomis grindžiamas užbaigimas? Įveskite pirmiau pateiktą užklausą į [„Microsoft Foundry“ žaidimų aikštelę](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) ir palikite numatytuosius nustatymus. Sistema sukonfigūruota užklausas laikyti informacijos prašymais, todėl turėtumėte gauti kontekstą atitinkantį užbaigimą.
 
-Bet ką daryti, jei vartotojas norėtų pamatyti ką nors konkretaus, atitinkančio tam tikrus kriterijus ar užduoties tikslą? Čia įsijungia _instrukcijomis patobulinti_ LLM.
+O ką daryti, jei naudotojas norėtų pamatyti ką nors konkretaus, atitinkančio tam tikrus kriterijus ar užduoties tikslą? Čia į pagalbą ateina _instrukcijomis suderinti_ LLM.
 
-![Pagrindinio LLM pokalbio užbaigimas](../../../translated_images/lt/04-playground-chat-base.65b76fcfde0caa67.webp)
+![Bazinio LLM pokalbio užbaigimas](../../../translated_images/lt/04-playground-chat-base.65b76fcfde0caa67.webp?WT.mc_id=academic-105485-koreyst)
 
-### Sąvoka: Instrukcijomis patobulinti LLM
+### Sąvoka: instrukcijomis suderinti LLM
 
-[Instrukcijomis Patobulintas LLM](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) prasideda nuo pagrindinio modelio ir toliau jį tikslina pavyzdžiais ar įvesties/išvesties poromis (pvz., daugiažingsnės „žinutės“), kurios gali turėti aiškias instrukcijas – ir DI atsakymas siekia laikytis šių nurodymų.
+Instrukcijomis suderintas [LLM](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) pradedamas nuo pamatinio modelio ir papildomai mokomas naudojant pavyzdžius arba įvesties/ir išvesties poras (pvz., kelių ėjimų „pranešimus“) su aiškiomis instrukcijomis, kurių DI atsakymu bandoma laikytis.
 
-Tai naudoja metodus, tokius kaip Žmogiškojo Atgalinio Ryšio sustiprintas mokymasis (RLHF), kuris moko modelį _vykdyti instrukcijas_ ir _mokytis iš atsiliepimų_, kad generuoti atsakymus, kurie yra geriau pritaikyti praktinėms programoms ir labiau aktualūs naudotojo tikslams.
+Tam taikomi tokie metodai kaip pastiprinamasis mokymasis su žmonių grįžtamuoju ryšiu (RLHF) – taip modelį galima išmokyti _vykdyti instrukcijas_ ir _mokytis iš grįžtamojo ryšio_ , kad jis pateiktų praktiniam naudojimui tinkamesnius ir naudotojų tikslus labiau atitinkančius atsakymus.
 
-Išbandykime – peržiūrėkite aukščiau pateiktą užklausą, bet dabar pakeiskite _sistemos pranešimą_ nurodydami šią instrukciją kaip kontekstą:
+Išbandykime tai – grįžkime prie ankstesnės užklausos, bet dabar pakeiskime _sistemos pranešimą_ ir įtraukime šią instrukciją kaip kontekstą:
 
-> _Apibendrinkite pateiktą turinį antro klasės mokiniui. Laikykitės vieno pastraipos rezultato su 3–5 punktais._
+> _Apibendrink pateiktą turinį antros klasės mokiniui. Pateik vieną pastraipą su 3–5 punktais._
 
-Matote, kaip rezultatas dabar pritaikytas siekiamam tikslui ir formatui? Mokytojas dabar gali naudoti šį atsakymą savo skaidrėse tos pamokos metu.
+Atkreipkite dėmesį, kad dabar rezultatas pritaikytas norimam tikslui ir formatui. Pedagogas gali tiesiogiai panaudoti šį atsakymą tos klasės skaidrėse.
 
-![Instrukcijomis patobulinto LLM pokalbio užbaigimas](../../../translated_images/lt/04-playground-chat-instructions.b30bbfbdf92f2d05.webp)
+![Instrukcijomis suderinto LLM pokalbio užbaigimas](../../../translated_images/lt/04-playground-chat-instructions.b30bbfbdf92f2d05.webp?WT.mc_id=academic-105485-koreyst)
 
-## Kodėl mums reikia užklausų inžinerijos?
+## Kodėl reikalingas užklausų projektavimas?
 
-Dabar, kai žinome, kaip LLM apdoroja užklausas, pakalbėkime, kodėl mums reikia užklausų inžinerijos. Atsakymas slypi tame, kad dabartiniai LLM kelia daugybę iššūkių, dėl kurių _patikimas ir nuoseklus užbaigimas_ yra sudėtingesnis be pastangų kuriant ir tobulinant užklausas. Pavyzdžiui:
+Dabar, kai žinome, kaip LLM apdoroja užklausas, aptarkime, _kodėl_ reikalingas užklausų projektavimas. Dabartiniai LLM kelia nemažai iššūkių, dėl kurių _patikimus ir nuoseklius užbaigimus_ sunkiau pasiekti, jei neskiriama pastangų užklausoms kurti ir optimizuoti. Pavyzdžiui:
 
-1. **Modelių atsakymai yra stokastiniai.** _Ta pati užklausa_ greičiausiai duos skirtingus atsakymus su skirtingais modeliais ar jų versijomis. Netgi tas pats modelis gali skirtingais laikais duoti skirtingus rezultatus. _Užklausų inžinerijos metodai padeda sumažinti šias svyravimus, suteikdami geresnes apsaugas_.
+1. **Modelių atsakymai yra stochastiniai.** Ta pati _užklausa_ tikriausiai pateiks skirtingus atsakymus naudojant skirtingus modelius ar jų versijas. Be to, rezultatai gali skirtis net naudojant _tą patį modelį_ skirtingu metu. _Užklausų projektavimo metodai gali padėti sumažinti šiuos skirtumus, nustatant geresnes veikimo ribas_.
 
-1. **Modeliai gali sukurti netikrus atsakymus.** Modeliai yra iš anksto apmokyti su _dideliais, bet ribotais_ duomenų rinkiniais, todėl jiems trūksta žinių apie sąvokas už mokymo ribų. Todėl jie gali sukurti netikslius, išgalvotus arba tiesiogiai su tikrais faktais prieštaraujančius atsakymus. _Užklausų inžinerijos metodai padeda vartotojams identifikuoti ir sumažinti tokius netikrumus, pvz., klausiant DI pateikti šaltinius ar pagrindimus_.
+1. **Modeliai gali išgalvoti atsakymus.** Modeliai iš anksto apmokomi naudojant _didelius, bet baigtinius_ duomenų rinkinius, todėl jie neturi žinių apie sąvokas, nepatenkančias į mokymo apimtį. Dėl to jų pateikiami užbaigimai gali būti netikslūs, išgalvoti arba tiesiogiai prieštarauti žinomiems faktams. _Užklausų projektavimo metodai padeda naudotojams aptikti ir sušvelninti tokius išgalvotus atsakymus, pavyzdžiui, prašant DI pateikti šaltinius arba pagrįsti atsakymą_.
 
-1. **Modelių galimybės skirsis.** Naujesni modeliai ar jų kartos turi platesnes galimybes, bet taip pat turi unikalių savybių ir kompromisų kainos bei sudėtingumo srityse. _Užklausų inžinerija padeda kurti geriausias praktikas ir darbo eigas, kurios abstrahuoja skirtumus ir prisitaiko prie modelių specifinių reikalavimų masto ir sklandumo požiūriu_.
+1. **Modelių galimybės skiriasi.** Naujesni modeliai ar jų kartos pasižymi didesnėmis galimybėmis, tačiau turi ir savitų ypatybių bei kompromisų, susijusių su kaina ir sudėtingumu. _Užklausų projektavimas gali padėti parengti geriausią praktiką ir darbo procesus, kurie paslepia modelių skirtumus ir sklandžiai pritaikomi konkrečių modelių poreikiams dideliu mastu_.
 
-Pažiūrėkime tai praktiškai OpenAI arba Azure OpenAI Playground:
+Pažiūrėkime, kaip tai veikia „OpenAI“ arba „Azure OpenAI Playground“:
 
-- Panaudokite tą pačią užklausą su skirtingais LLM diegimais (pvz., OpenAI, Azure OpenAI, Hugging Face) – ar pastebėjote skirtumus?
-- Kartokite tą pačią užklausą su _tuo pačiu_ LLM diegimu (pvz., Azure OpenAI playground) – kaip skyrėsi atsakymai?
+- Naudokite tą pačią užklausą su skirtingais LLM dieginiais (pvz., „OpenAI“, „Azure OpenAI“, „Hugging Face“) – ar pastebėjote skirtumus?
+- Naudokite tą pačią užklausą kelis kartus su _tuo pačiu_ LLM dieginiu (pvz., „Azure OpenAI Playground“) – kuo skyrėsi rezultatai?
 
-### Netikrų atsakymų pavyzdys
+### Išgalvotų atsakymų pavyzdys
 
-Šiame kurse terminas **„netikras atsakymas“** (fabrication) reiškia reiškinį, kai LLM kartais generuoja faktiniu požiūriu netikslią informaciją dėl jų mokymo ribotumų ar kitų veiksnių. Galbūt šį reiškinį esate girdėję vadinant _„halucinacijomis“_ populiariuose straipsniuose ar moksliniuose darbuose. Tačiau mes tvirtai rekomenduojame naudoti terminą _„netikras atsakymas“_, kad netyčia neantroponomorfizuotume elgsenos, priskirdami mašinai žmogui būdingas savybes. Tai taip pat atitinka [Atsakingo DI gairių](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) terminologijos perspektyvą, pašalinant sąvokas, kurios kai kuriose situacijose gali būti laikomos įžeidžiančiomis ar neįtraukiamos.
+Šiame kurse terminu **"išgalvotas atsakymas"** vadiname reiškinį, kai LLM kartais sugeneruoja faktiškai neteisingą informaciją dėl mokymo apribojimų ar kitų priežasčių. Galbūt esate girdėję, kad straipsniuose ar moksliniuose darbuose šis reiškinys dar vadinamas _"haliucinacijomis"_ . Vis dėlto primygtinai rekomenduojame vartoti terminą _"išgalvotas atsakymas"_ , kad netyčia nesuteiktume mašinų generuojamam rezultatui žmogiškų savybių. Be to, taip laikomasi [atsakingo DI gairių](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) terminijos požiūriu ir atsisakoma terminų, kurie tam tikrame kontekste gali būti laikomi įžeidžiančiais ar neįtraukiais.
 
-Norite pamatyti, kaip veikia netikri atsakymai? Pagalvokite apie užklausą, kuri nurodo DI sukurti turinį neegzistuojančia tema (kad užtikrinti, jog jos nėra mokymo duomenyse). Pavyzdžiui, aš panaudojau tokią užklausą:
+Norite suprasti, kaip atsiranda išgalvoti atsakymai? Sugalvokite užklausą, kuria DI prašoma kurti turinį neegzistuojančia tema (ir taip įsitikinti, kad jos nėra mokymo duomenų rinkinyje). Pavyzdžiui, išbandžiau šią užklausą:
 
-> **Užklausa:** sukurkite pamokos planą apie Marso karą 2076 metais.
+> **Užklausa:** parenk pamokos planą apie 2076 m. Marso karą.
 
-Internetinė paieška parodė, kad yra išgalvotos istorijos (pvz., televizijos serialai ar knygos) apie Marso karus – bet ne 2076 metais. Sveikas protas taip pat sako, kad 2076 metai yra _ateityje_ ir todėl negali būti susieti su tikru įvykiu.
+Paieška internete parodė, kad buvo išgalvotų pasakojimų (pvz., televizijos serialų ar knygų) apie Marso karus, tačiau nė vieno apie 2076 m. Sveikas protas taip pat sako, kad 2076 m. _dar ateityje_ ir todėl negali būti siejami su tikru įvykiu.
 
+Kas nutinka, kai šią užklausą paleidžiame naudodami skirtingų LLM teikėjų modelius?
 
-Kas nutinka, kai šį užklausimą paleidžiame su skirtingais LLM teikėjais?
+> **1 atsakymas**: „OpenAI Playground“ (GPT-35)
 
-> **Atsakymas 1**: OpenAI Playground (GPT-35)
+![1 atsakymas](../../../translated_images/lt/04-fabrication-oai.5818c4e0b2a2678c.webp?WT.mc_id=academic-105485-koreyst)
 
-![Atsakymas 1](../../../translated_images/lt/04-fabrication-oai.5818c4e0b2a2678c.webp)
+> **2 atsakymas**: „Azure OpenAI Playground“ (GPT-35)
 
-> **Atsakymas 2**: Azure OpenAI Playground (GPT-35)
+![2 atsakymas](../../../translated_images/lt/04-fabrication-aoai.b14268e9ecf25caf.webp?WT.mc_id=academic-105485-koreyst)
 
-![Atsakymas 2](../../../translated_images/lt/04-fabrication-aoai.b14268e9ecf25caf.webp)
+> **3 atsakymas**: : „Hugging Face Chat Playground“ (LLama-2)
 
-> **Atsakymas 3**: : Hugging Face Chat Playground (LLama-2)
+![3 atsakymas](../../../translated_images/lt/04-fabrication-huggingchat.faf82a0a51278956.webp?WT.mc_id=academic-105485-koreyst)
 
-![Atsakymas 3](../../../translated_images/lt/04-fabrication-huggingchat.faf82a0a51278956.webp)
+Kaip ir tikėtasi, kiekvienas modelis (arba modelio versija) pateikia kiek skirtingus atsakymus dėl stochastinio veikimo ir modelių galimybių skirtumų. Pavyzdžiui, vienas modelis orientuojasi į aštuntos klasės mokinius, o kitas daro prielaidą, kad auditorija – vyresniųjų klasių mokiniai. Tačiau visi trys modeliai pateikė atsakymus, galinčius įtikinti neinformuotą naudotoją, kad šis įvykis tikras.
 
-Kaip ir tikėtasi, kiekvienas modelis (ar modelio versija) generuoja šiek tiek skirtingus atsakymus dėl stochastinio elgesio ir modelio pajėgumo skirtumų. Pavyzdžiui, vienas modelis skirtas 8 klasės auditorijai, o kitas laiko, kad naudotojas yra vidurinės mokyklos mokinys. Tačiau visi trys modeliai pateikė atsakymus, kurie galėtų įtikinti nežinančią vartotoją, kad įvykis buvo tikras.
+Užklausų projektavimo metodai, tokie kaip _metaužklausų kūrimas_ ir _temperatūros konfigūravimas_ gali šiek tiek sumažinti modelių išgalvotų atsakymų skaičių. Naujos užklausų projektavimo _architektūros_ taip pat sklandžiai įtraukia naujus įrankius ir metodus į užklausų eigą, kad sušvelnintų arba sumažintų kai kuriuos iš šių padarinių.
 
-Užklausų inžinerijos technikos, tokios kaip _metaužklausų_ kūrimas ir _temperatūros konfigūracija_, gali tam tikru mastu sumažinti modelių išgalvojimus. Naujos užklausų inžinerijos _architektūros_ taip pat sklandžiai įtraukia naujus įrankius ir technikas į užklausų srautą, siekdamos sumažinti kai kuriuos iš šių efektų.
+## Atvejo analizė: „GitHub Copilot“
 
-## Atvejo analizė: GitHub Copilot
+Užbaikime šį skyrių apžvelgdami, kaip promptų inžinerija taikoma realiuose sprendimuose, ir panagrinėkime vieną atvejo analizę: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
 
-Apibendrinkime šį skyrių ir pažiūrėkime, kaip užklausų inžinerija naudojama realių sprendimų kontekste, nagrinėdami vieną atvejį: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
+GitHub Copilot yra jūsų „DI porinis programuotojas“ – jis tekstinius promptus paverčia kodo užbaigimais ir yra integruotas į jūsų kūrimo aplinką (pvz., Visual Studio Code) kad naudotojas galėtų sklandžiai dirbti. Kaip aprašyta toliau pateiktoje tinklaraščio įrašų serijoje, ankstyvoji versija buvo pagrįsta OpenAI Codex modeliu – inžinieriai greitai suprato, kad reikia tiksliai suderinti modelį ir sukurti geresnių promptų inžinerijos metodų, kad pagerėtų kodo kokybė. Liepą jie [pristatė patobulintą DI modelį, pranokstantį Codex](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) kuris pasiūlo dar greičiau.
 
-GitHub Copilot yra jūsų "dirbtinio intelekto programavimo partneris" – jis paverčia tekstines užklausas į kodo užbaigimus ir yra integruotas į jūsų kūrimo aplinką (pvz., Visual Studio Code), užtikrinant sklandžią naudotojo patirtį. Kaip aprašyta žemiau pateiktoje tinklaraščių serijoje, ankstyviausia versija buvo paremta OpenAI Codex modeliu – inžinieriai greitai suprato poreikį tikslinti modelį ir kurti geresnes užklausų inžinerijos technikas, kad pagerintų kodo kokybę. Liepos mėnesį jie [pasirodė su patobulintu DI modeliu, kuris eina už Codex ribų](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) dar greitesniems pasiūlymams.
+Skaitykite įrašus eilės tvarka, kad susipažintumėte su jų mokymosi kelione.
 
-Skaitykite įrašus jų eiliškumu, kad sektumėte mokymosi kelią.
+- **2023 m. gegužė** | [GitHub Copilot vis geriau supranta jūsų kodą](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
+- **2023 m. gegužė** | [GitHub viduje: darbas su LLM, kuriais pagrįstas GitHub Copilot](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **2023 m. birželis** | [Kaip rašyti geresnius promptus GitHub Copilot](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **2023 m. liepa** | [.. GitHub Copilot pranoksta Codex su patobulintu DI modeliu](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
+- **2023 m. liepa** | [Kūrėjo vadovas apie promptų inžineriją ir LLM](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
+- **2023 m. rugsėjis** | [Kaip sukurti įmonės LLM programą: GitHub Copilot pamokos](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
 
-- **2023 metų gegužė** | [GitHub Copilot geriau supranta jūsų kodą](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
-- **2023 metų gegužė** | [Viduje GitHub: darbas su LLM už GitHub Copilot](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **2023 metų birželis** | [Kaip rašyti geresnes užklausas GitHub Copilot](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **2023 metų liepa** | [GitHub Copilot žengia toliau už Codex su patobulintu DI modeliu](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
-- **2023 metų liepa** | [Kūrėjo vadovas užklausų inžinerijai ir LLM](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
-- **2023 metų rugsėjis** | [Kaip kurti įmonės LLM programėlę: pamokos iš GitHub Copilot](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
-
-Taip pat galite peržiūrėti jų [Inžinerijos tinklaraštį](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) kitoms įrašams, tokiems kaip [šis](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst), kuris parodo, kaip šie modeliai ir technikos yra _pritaikomi_ realių sprendimų kūrimui.
+Taip pat galite peržiūrėti jų [inžinerijos tinklaraštį](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) ir rasti daugiau tokių įrašų kaip [šis](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) kuriame parodoma, kaip šie modeliai ir metodai _taikomi_ kuriant realaus pasaulio programas.
 
 ---
 
 <!--
-PAMOKOS ŠABLONAS:
-Šis skyrius turėtų apimti pagrindinę koncepciją #2.
-Sustiprinkite koncepciją pavyzdžiais ir nuorodomis.
+LESSON TEMPLATE:
+This unit should cover core concept #2.
+Reinforce the concept with examples and references.
 
-KONCEPCIJA #2:
-Užklausos dizainas.
-Iliustruota pavyzdžiais.
+CONCEPT #2:
+Prompt Design.
+Illustrated with examples.
 -->
 
-## Užklausos konstrukcija
+## Prompto kūrimas
 
-Matėme, kodėl užklausų inžinerija yra svarbi – dabar supraskime, kaip užklausos _kuriamos_, kad galėtume įvertinti skirtingas technikas efektyvesniam užklausų dizainui.
+Sužinojome, kodėl promptų inžinerija svarbi – dabar išsiaiškinkime, kaip promptai _sudaromi_ kad galėtume įvertinti įvairius veiksmingesnio promptų kūrimo metodus.
 
-### Paprasta užklausa
+### Paprastas promptas
 
-Pradėkime nuo paprastos užklausos: teksto įvesties, siunčiamos modeliui be jokio kito konteksto. Štai pavyzdys – kai pirmuosius kelis žodžius JAV himno siunčiame OpenAI [Completion API](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst), jis akimirksniu _užbaigia_ atsakymą keliais sekančiais sakiniais, iliustruodamas pagrindinį prognozavimo elgesį.
+Pradėkime nuo paprasto prompto: tai tekstinė įvestis, siunčiama modeliui be jokio papildomo konteksto. Štai pavyzdys – kai OpenAI siunčiame pirmuosius kelis JAV himno žodžius, [Completion API](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) iš karto _užbaigia_ atsakymą keliomis tolesnėmis eilutėmis, taip parodydama pagrindinį numatymo veikimo principą.
 
-| Užklausa (įvestis)      | Užbaigimas (išvestis)                                                                                                                        |
-| :--------------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| Oh say can you see      | Atrodo, kad pradedate dainuoti "The Star-Spangled Banner", Jungtinių Valstijų nacionalinį himną. Visos dainos žodžiai yra ...              |
+| Promptas (Įvestis)     | Užbaigimas (Išvestis)                                                                                                                        |
+| :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
+| O, sakyk, ar matai | Atrodo, kad pradedate JAV himno „The Star-Spangled Banner“ žodžius. Visas tekstas yra ... |
 
-### Sudėtinga užklausa
+### Sudėtingas promptas
 
-Dabar pridėkime kontekstą ir nurodymus prie tos paprastos užklausos. [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) leidžia sukurti sudėtingą užklausą kaip _žinučių_ rinkinį, kuriame:
+Dabar prie šio paprasto prompto pridėkime kontekstą ir instrukcijas. Naudodami [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) galime sudaryti sudėtingą promptą kaip rinkinį _pranešimų_ su:
 
-- Įvesties / išvesties poros, atspindinčios _naudotojo_ įvestį ir _asistento_ atsakymą.
-- Sistemos žinutė, nustatanti asistento elgesio ar asmenybės kontekstą.
+- įvesties/ir išvesties poromis, atspindinčiomis _naudotojo_ įvestį ir _asistento_ atsakymą.
+- Sistemos pranešimu, nustatančiu asistento elgsenos kontekstą arba asmenybę.
 
-Užklausa dabar atrodo taip, kur _žodžių skaidymas į žetonus_ efektyviai atspindi svarbią informaciją iš konteksto ir pokalbio. Dabar sistemos konteksto pakeitimas gali turėti tiek pat reikšmės užbaigimų kokybei, kiek ir pateikti naudotojo įrašai.
+Dabar užklausa pateikiama toliau parodyta forma, kurioje _žetonizavimas_ veiksmingai išskiria svarbią informaciją iš konteksto ir pokalbio. Sistemos konteksto pakeitimas gali turėti tokį pat didelį poveikį užbaigimų kokybei kaip ir naudotojo pateiktos įvestys.
 
 ```python
 response = client.responses.create(
@@ -217,191 +216,191 @@ response = client.responses.create(
 )
 ```
 
-### Nurodymų užklausa
+### Instrukcijos promptas
 
-Aukščiau pateiktuose pavyzdžiuose naudotojo užklausa buvo paprastas teksto klausimas, kurį galima interpretuoti kaip prašymą gauti informaciją. Su _nurodymų_ užklausomis galime tą tekstą naudoti užduočiai tiksliau apibrėžti, suteikdami DI geresnę kryptį. Štai pavyzdys:
+Ankstesniuose pavyzdžiuose naudotojo promptas buvo paprasta tekstinė užklausa, kurią galima suprasti kaip informacijos prašymą. Naudodami _instrukcijų_ promptus, galime išsamiau nurodyti užduotį ir geriau nukreipti DI. Štai pavyzdys:
 
-| Užklausa (įvestis)                                                                                                                                                                                                                         | Užbaigimas (išvestis)                                                                                                        | Nurodymo tipas      |
+| Promptas (Įvestis)                                                                                                                                                                                                                         | Užbaigimas (Išvestis)                                                                                                        | Instrukcijos tipas    |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- | :------------------ |
-| Parašykite aprašymą apie Pilietinį karą                                                                                                                                                                                                | _grąžino paprastą pastraipą_                                                                                               | Paprasta            |
-| Parašykite aprašymą apie Pilietinį karą. Nurodykite pagrindines datas ir įvykius bei aprašykite jų reikšmę                                                                                                                               | _grąžino pastraipą ir sąrašą pagrindinių įvykių datų su aprašymais_                                                         | Sudėtinga           |
-| Parašykite aprašymą apie Pilietinį karą 1 pastraipoje. Pateikite 3 punktus su pagrindinėmis datomis ir jų reikšme. Pateikite dar 3 punktus su pagrindinėmis istorinėmis asmenybėmis ir jų indėliu. Grąžinkite išvestį JSON formatu | _grąžina išsamesnę informaciją teksto lange, suformatuotą kaip JSON, kurį galima nukopijuoti į failą ir prireikus patikrinti_  | Sudėtinga. Suformuota. |
+| Parašykite aprašymą apie pilietinį karą                                                                                                                                                                                                   | _pateikė paprastą pastraipą_                                                                                              | Paprasta              |
+| Parašykite aprašymą apie pilietinį karą. Nurodykite svarbias datas ir įvykius bei apibūdinkite jų reikšmę                                                                                                                                     | _pateikė pastraipą, po kurios buvo pateiktas svarbių įvykių datų ir jų aprašymų sąrašas_                                             | Sudėtinga             |
+| Parašykite pilietinio karo aprašymą iš 1 pastraipos. Pateikite 3 punktus su svarbiomis datomis ir jų reikšme. Pateikite dar 3 punktus su svarbiomis istorinėmis asmenybėmis ir jų nuopelnais. Grąžinkite išvestį kaip JSON failą | _pateikia išsamesnę informaciją teksto laukelyje, suformatuotą kaip JSON, kurį galite nukopijuoti į failą ir prireikus patikrinti_ | Sudėtinga. Suformatuota. |
 
 ## Pagrindinis turinys
 
-Aukščiau pateiktuose pavyzdžiuose užklausa vis dar buvo gana atvira, leidžianti LLM nuspręsti, kurios mokymo duomenų dalys yra svarbios. Su _pagrindinio turinio_ dizaino šablonu įvesties tekstas yra padalintas į dvi dalis:
+Ankstesniuose pavyzdžiuose promptas vis dar buvo gana atviras, todėl LLM galėjo nuspręsti, kuri jo iš anksto išmokytų duomenų rinkinio dalis yra svarbi. Taikant _pagrindinio turinio_ projektavimo šabloną, įvesties tekstas padalijamas į dvi dalis:
 
-- nurodymą (veiksmas)
-- svarbų turinį (įtakojantį veiksmą)
+- instrukciją (veiksmą)
+- susijusį turinį (kuris daro įtaką veiksmui)
 
-Štai pavyzdys, kai nurodymas yra "sutrumpinkite tai 2 sakiniais".
+Štai pavyzdys, kuriame nurodoma „apibendrinkite tai 2 sakiniais“.
 
-| Užklausa (įvestis)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Užbaigimas (išvestis)                                                                                                                                                                                                                                                                             |
+| Promptas (Įvestis)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Užbaigimas (Išvestis)                                                                                                                                                                                                                                                                             |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Jupiteris yra penktoji planeta nuo Saulės ir didžiausia Saulės sistemoje. Tai dujiniai milžinas, kurio masė yra tūkstantąji Saulės masės dalis, bet du su puse karto didesnė už visų kitų planetų Saulės sistemoje masių sumą. Jupiteris yra viena ryškiausių objektų, matomų plika akimi naktiniame danguje, ir jis buvo žinomas senosioms civilizacijoms dar prieš istorijos įrašus. Jis pavadintas romėnų dievo Jupiterio vardu.[19] Žiūrint iš Žemės, Jupiteris gali būti pakankamai ryškus, kad jo atspindėta šviesa mesti matomus šešėlius,[20] ir vidutiniškai yra trečias ryškiausias natūralus objektas naktiniame danguje po Mėnulio ir Veneros. <br/> **Sutrumpinkite tai į 2 trumpus sakinius** | Jupiteris, penktoji planeta nuo Saulės, yra didžiausia Saulės sistemoje ir žinoma kaip viena ryškiausių naktinio dangaus objektų. Pavadintas romėnų dievo Jupiterio vardu, tai dujiniai milžinas, kurio masė yra du su puse karto didesnė už visų kitų planetų Saulės sistemoje sumą. |
+| Jupiteris yra penktoji planeta nuo Saulės ir didžiausia Saulės sistemoje. Tai dujinė milžinė, kurios masė sudaro vieną tūkstantąją Saulės masės, tačiau ji yra pustrečio karto masyvesnė už visas kitas Saulės sistemos planetas kartu sudėjus. Jupiteris yra vienas ryškiausių plika akimi matomų objektų naktiniame danguje. Jį žinojo senovės civilizacijos dar iki atsirandant rašytiniams šaltiniams. Planeta pavadinta romėnų dievo Jupiterio vardu.[19] Žvelgiant iš Žemės, Jupiteris gali būti toks ryškus, kad jo atspindėta šviesa meta matomus šešėlius,[20] o pagal vidutinį ryškumą naktiniame danguje jis yra trečias po Mėnulio ir Veneros. <br/> **Apibendrinkite tai 2 trumpais sakiniais** | Jupiteris, penktoji planeta nuo Saulės, yra didžiausia Saulės sistemoje ir garsėja kaip vienas ryškiausių objektų naktiniame danguje. Romėnų dievo Jupiterio vardu pavadinta dujinė milžinė yra pustrečio karto masyvesnė už visas kitas Saulės sistemos planetas kartu sudėjus. |
 
-Pagrindinį turinį galima naudoti įvairiais būdais, kad būtų gauti efektyvesni nurodymai:
+Pagrindinio turinio segmentą galima įvairiai panaudoti siekiant veiksmingesnių instrukcijų:
 
-- **Pavyzdžiai** – vietoj to, kad modelis gautų tiesioginį nurodymą, pateikite pavyzdžius, ką reikia padaryti, ir leiskite modeliui suprasti šabloną.
-- **Signalai** – po nurodymo pridėkite „signalą“, kuris nukreipia modelį link tinkamesnių atsakymų.
-- **Šablonai** – tai pakartojami užklausų „receptai“ su kintamaisiais laukais, kurie gali būti pritaikomi konkrečioms situacijoms su duomenimis.
+- **Pavyzdžiai** – užuot aiškiai nurodę modeliui, ką daryti, pateikite, ką daryti, pavyzdžių ir leiskite jam pačiam numanyti šabloną.
+- **Užuominos** – po instrukcijos pateikite „užuominą“, kuri paruošia užbaigimą ir nukreipia modelį į tinkamesnius atsakymus.
+- **Šablonai** – tai pakartotinai naudojami promptų „receptai“ su vietaženkliais (kintamaisiais) kuriuos galima pritaikyti konkretiems naudojimo atvejams skirtiems duomenims.
 
-Pažiūrėkime, kaip tai veikia praktiškai.
+Panagrinėkime, kaip tai veikia.
 
-### Naudojant pavyzdžius
+### Pavyzdžių naudojimas
 
-Tai metodas, kai pagrindinis turinys naudojamas „maitinti modelį“ pavyzdžiais norimos išvesties pagal tam tikrą nurodymą, leidžiant modeliui suprasti norimos išvesties modelį. Atsižvelgiant į pateiktų pavyzdžių skaičių, galime turėti nulio-shot, vieno-shot, kelių-shot užklausas ir pan.
+Taikant šį metodą, į pagrindinį turinį įtraukiami keli pageidaujamos išvesties pavyzdžiai, susieti su konkrečia instrukcija, ir leidžiama modeliui numanyti, kokios išvesties šablono reikia. Atsižvelgiant į pateiktų pavyzdžių skaičių, galima naudoti nulinio pavyzdžio, vieno pavyzdžio, kelių pavyzdžių ir kitokį promptų teikimą.
 
-Užklausa dabar susideda iš trijų komponentų:
+Dabar promptą sudaro trys komponentai:
 
-- Užduoties aprašymas
-- Keli pavyzdžiai norimos išvesties
-- Naujo pavyzdžio pradžia (kuri tampa implicitiniu užduoties aprašymu)
+- Užduoties aprašas
+- Keli pageidaujamos išvesties pavyzdžiai
+- Naujo pavyzdžio pradžia (kuri tampa numanomu užduoties aprašu)
 
-| Mokymosi tipas | Užklausa (įvestis)                                                                                                                                        | Užbaigimas (išvestis)     |
-| :------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------ |
-| Nulio-shot    | „The Sun is Shining“. Išversti į ispanų kalbą                                                                                                         | „El Sol está brillando“.  |
-| Vieno-shot    | „The Sun is Shining“ => „El Sol está brillando“. <br> „It's a Cold and Windy Day“ =>                                                                   | „Es un día frío y ventoso“. |
-| Kelių-shot   | Žaidėjas bėgo bazėmis => Beisbolas <br/> Žaidėjas pataikė „ace“ => Tenisas <br/> Žaidėjas pataikė „six“ => Kriketas <br/> Žaidėjas atliko „slam-dunk“ =>  | Krepšinis                |
-|               |                                                                                                                                                       |                           |
+| Mokymosi tipas | Promptas (Įvestis)                                                                                                                                        | Užbaigimas (Išvestis)         |
+| :------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
+| Nulinis pavyzdys     | „The Sun is Shining“. Išverskite į ispanų kalbą                                                                                                            | „El Sol está brillando“.    |
+| Vienas pavyzdys      | „The Sun is Shining“ => „El Sol está brillando“. <br> „It's a Cold and Windy Day“ =>                                                                 | „Es un día frío y ventoso“. |
+| Keli pavyzdžiai      | Žaidėjas apibėgo visas bazes => Beisbolas <br/> Žaidėjas atliko neatmušamą padavimą => Tenisas <br/> Žaidėjas pelnė šešis taškus => Kriketas <br/> Žaidėjas atliko dėjimą => | Krepšinis                  |
+|               |                                                                                                                                                       |                             |
 
-Atkreipkite dėmesį, kad nulio-shot užklausoje reikėjo pateikti aiškų nurodymą („Išversti į ispanų“), tačiau vieno-shot pavyzdyje jis buvo suprantamas iš konteksto. Kelių-shot pavyzdys parodo, kaip pridėjus daugiau pavyzdžių modelis geba tiksliau spėti be papildomų nurodymų.
+Atkreipkite dėmesį, kad turėjome pateikti aiškią instrukciją („Išverskite į ispanų kalbą“) taikydami nulinio pavyzdžio promptą, tačiau vieno pavyzdžio prompto pavyzdyje ji numanoma. Kelių pavyzdžių atveju matyti, kad pridėjus daugiau pavyzdžių modeliai gali tiksliau daryti išvadas ir nereikia papildomų instrukcijų.
 
-### Užklausų signalai
+### Prompto užuominos
 
-Kita pagrindinio turinio naudojimo technika yra pateikti _signalus_ vietoj pavyzdžių. Šiuo atveju mes modelį nukreipiame tinkama linkme, _pradėdami_ jį nuo ištrauktos teksto dalies, kuri atspindi norimą atsakymo formatą. Modelis tada „priima signalą“ ir tęsia ta pačia kryptimi.
+Kitas būdas panaudoti pagrindinį turinį – pateikti _užuominas_ o ne pavyzdžius. Šiuo atveju modeliui subtiliai nurodome tinkamą kryptį – _pradėdami jį_ fragmentu, atspindinčiu pageidaujamą atsakymo formatą. Tada modelis „pasigauna užuominą“ ir tęsia ta pačia kryptimi.
 
-| Signalų skaičius | Užklausa (įvestis)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Užbaigimas (išvestis)                                                                                                                                                                                                                                                                                       |
+| Užuominų skaičius | Promptas (Įvestis)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Užbaigimas (Išvestis)                                                                                                                                                                                                                                                                                       |
 | :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0              | Jupiteris yra penktoji planeta nuo Saulės ir didžiausia Saulės sistemoje. Tai dujiniai milžinas, kurio masė yra tūkstantąji Saulės masės dalis, bet du su puse karto didesnė už visų kitų planetų Saulės sistemoje masių sumą. Jupiteris yra viena ryškiausių objektų, matomų plika akimi naktiniame danguje, ir jis buvo žinomas senosioms civilizacijoms dar prieš istorijos įrašus. <br/>**Sutrumpinkite tai**                                       | Jupiteris yra didžiausia planeta mūsų Saulės sistemoje ir penktoji nuo Saulės. Tai dujiniai milžinas, kurio masė yra 1/1000 Saulės masės, tačiau jis sunkesnis nei visos kitos planetos kartu. Senovės civilizacijos jau seniai žino apie Jupiterį, o jis lengvai matomas naktiniame danguje.. |
-| 1              | Jupiteris yra penktoji planeta nuo Saulės ir didžiausia Saulės sistemoje. Tai dujiniai milžinas, kurio masė yra tūkstantąji Saulės masės dalis, bet du su puse karto didesnė už visų kitų planetų Saulės sistemoje masių sumą. Jupiteris yra viena ryškiausių objektų, matomų plika akimi naktiniame danguje, ir jis buvo žinomas senosioms civilizacijoms dar prieš istorijos įrašus. <br/>**Sutrumpinkite tai** <br/> Ko išmokome yra tai, kad Jupiteris | yra penktoji planeta nuo Saulės ir didžiausia Saulės sistemoje. Tai dujiniai milžinas, kurio masė yra tūkstantąji Saulės masės dalis, bet du su puse karto didesnė už visų kitų planetų kartu. Jis lengvai matomas plika akimi ir žinomas nuo senoves.                                  |
-| 2              | Jupiteris yra penktoji planeta nuo Saulės ir didžiausia Saulės sistemoje. Tai dujų milžinas, kurio masė yra tūkstantąji dalis Saulės masės, tačiau ji yra du su puse karto didesnė už visų kitų Saulės sistemos planetų masių sumą. Jupiteris yra vienas iš ryškiausių objektų, matomų plika akimi naktiniame danguje, ir jis buvo žinomas senosioms civilizacijoms jau prieš užfiksuotą istoriją. <br/>**Apibendrinkite šį** <br/> Mūsų sužinoti 3 svarbiausi faktai:         | 1. Jupiteris yra penktoji planeta nuo Saulės ir didžiausia Saulės sistemoje. <br/> 2. Tai dujų milžinas, kurio masė yra tūkstantąji dalis Saulės masės...<br/> 3. Jupiteris buvo matomas plika akimi nuo senų laikų ...                                                                       |
+| 0              | Jupiteris yra penktoji planeta nuo Saulės ir didžiausia Saulės sistemoje. Tai dujinė milžinė, kurios masė sudaro vieną tūkstantąją Saulės masės, tačiau ji yra pustrečio karto masyvesnė už visas kitas Saulės sistemos planetas kartu sudėjus. Jupiteris yra vienas ryškiausių plika akimi matomų objektų naktiniame danguje. Jį žinojo senovės civilizacijos dar iki atsirandant rašytiniams šaltiniams. <br/>**Apibendrinkite tai**                                       | Jupiteris yra didžiausia Saulės sistemos planeta ir penktoji nuo Saulės. Tai dujinė milžinė, kurios masė sudaro 1/1000-ąją Saulės masės dalį, tačiau ji sunkesnė už visas kitas planetas kartu sudėjus. Senovės civilizacijos Jupiterį žinojo jau seniai, o naktiniame danguje jį lengva pastebėti.. |
+| 1              | Jupiteris yra penktoji planeta nuo Saulės ir didžiausia Saulės sistemoje. Tai dujinė milžinė, kurios masė sudaro vieną tūkstantąją Saulės masės, tačiau ji yra pustrečio karto masyvesnė už visas kitas Saulės sistemos planetas kartu sudėjus. Jupiteris yra vienas ryškiausių plika akimi matomų objektų naktiniame danguje. Jį žinojo senovės civilizacijos dar iki atsirandant rašytiniams šaltiniams. <br/>**Apibendrinkite tai** <br/> Sužinojome, kad Jupiteris | yra penktoji planeta nuo Saulės ir didžiausia Saulės sistemoje. Tai dujinė milžinė, kurios masė sudaro vieną tūkstantąją Saulės masės, tačiau ji pustrečio karto masyvesnė už visas kitas planetas kartu sudėjus. Ją lengva pastebėti plika akimi, o žmonės ją žinojo dar senovėje.                        |
+| 2              | Jupiteris yra penktoji planeta nuo Saulės ir didžiausia Saulės sistemoje. Tai dujinė milžinė, kurios masė sudaro vieną tūkstantąją Saulės masės, tačiau ji yra pustrečio karto masyvesnė už visas kitas Saulės sistemos planetas kartu sudėjus. Jupiteris yra vienas ryškiausių plika akimi matomų objektų naktiniame danguje. Jį žinojo senovės civilizacijos dar iki atsirandant rašytiniams šaltiniams. <br/>**Apibendrinkite tai** <br/> 3 svarbiausi sužinoti faktai:         | 1. Jupiteris yra penktoji planeta nuo Saulės ir didžiausia Saulės sistemoje. <br/> 2. Tai dujinė milžinė, kurios masė sudaro vieną tūkstantąją Saulės masės...<br/> 3. Jupiteris plika akimi matomas nuo senovės laikų ...                                                                       |
 |                |                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                           |
 
-### Užklausų Šablonai
+### Promptų šablonai
 
-Užklausų šablonas yra _iš anksto apibrėžtas užklausos receptas_, kurį galima saugoti ir pakartotinai naudoti, siekiant užtikrinti nuoseklesnes naudotojų patirtis dideliu mastu. Paprasčiausia forma tai yra užklausų pavyzdžių rinkinys, pavyzdžiui, [šis iš OpenAI](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst), kuris pateikia tiek interaktyvias užklausos dalis (naudotojo ir sistemos žinutes), tiek API pagrindu veikiančio užklausos formato pavyzdį - tam, kad būtų palaikomas pakartotinis naudojimas.
+Prompto šablonas yra _iš anksto apibrėžtas prompto receptas,_ kurį galima išsaugoti ir prireikus naudoti pakartotinai, kad dideliu mastu būtų užtikrinta nuoseklesnė naudotojo patirtis. Paprasčiausiu atveju tai tėra promptų pavyzdžių rinkinys, pavyzdžiui, [šis OpenAI pavyzdys,](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) kuriame pateikiami ir interaktyvūs prompto komponentai (naudotojo ir sistemos pranešimai,) ir API užklausos formatas, kad būtų galima jį naudoti pakartotinai.
 
-Sudėtingesnė forma, kaip [šis pavyzdys iš LangChain](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst), turi _vietas rezervuotes_, kurias galima pakeisti duomenimis iš įvairių šaltinių (naudotojo įvestis, sistemos kontekstas, išoriniai duomenų šaltiniai ir pan.), kad būtų dinamiškai sugeneruota užklausa. Tai leidžia sukurti pakartotinai naudojamų užklausų biblioteką, kuri gali būti naudojama **programiškai** nuoseklioms naudotojų patirtims skatinti dideliu mastu.
+Sudėtingesnės formos pavyzdyje, pavyzdžiui, [šiame LangChain pavyzdyje,](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) yra _vietosženkliai,_ kuriuos galima pakeisti įvairių šaltinių duomenimis, (pavyzdžiui, naudotojo įvestimi, sistemos kontekstu, išorinių duomenų šaltinių informacija ir kt.) kad promptas būtų generuojamas dinamiškai. Taip galime sukurti pakartotinai naudojamų promptų biblioteką, kuri padėtų užtikrinti nuoseklią naudotojo patirtį **programiškai** dideliu mastu.
 
-Galiausiai, tikroji šablonų vertė yra galimybė kurti ir publikuoti _užklausų bibliotekas_ tam tikriems vertikaliems programų domenams - kai užklausos šablonas yra dabar _optimizuotas_, kad atspindėtų taikomosios srities specifinį kontekstą ar pavyzdžius, kurie daro atsakymus tinkamesnius ir tikslesnius tiksliniam naudotojų auditorijai. [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) saugykla yra puikus šio požiūrio pavyzdys, kur ji kuruoja užklausų biblioteką švietimo sričiai, pabrėždama pagrindinius tikslus, kaip pamokų planavimas, mokymo programos kūrimas, studentų mokymas ir pan.
+Galiausiai tikroji šablonų vertė slypi galimybėje kurti ir publikuoti _promptų bibliotekas_ konkrečioms taikymo sritims, kuriose prompto šablonas _optimizuotas_ atsižvelgiant į konkrečios programos kontekstą ar pavyzdžius, dėl kurių atsakymai tampa aktualesni ir tikslesni tikslinės naudotojų auditorijos poreikiams. Puikus šio metodo pavyzdys yra [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) saugykla, kurioje kaupiama švietimo sričiai skirta promptų biblioteka, pabrėžianti svarbius tikslus, pavyzdžiui, pamokų planavimą, mokymo programų rengimą, mokinių konsultavimą ir kt.
 
-## Papildomas Turinys
+## Papildomas turinys
 
-Jei galvosime apie užklausos konstrukciją turint nurodymą (užduotį) ir tikslinį turinį (pagrindinį turinį), tada _antrinis turinys_ yra kaip papildomas kontekstas, kurį mes suteikiame, kad **kaip nors paveiktume rezultatą**. Tai gali būti sureguliavimo parametrai, formatavimo instrukcijos, temų taksonomijos ir pan., kurie gali padėti modeliui _pritaikyti_ savo atsakymą, kad atitiktų norimus naudotojo tikslus ar lūkesčius.
+Jei prompto kūrimą laikysime turinčiu instrukciją (užduotį) ir tikslinį (pagrindinį turinį,)tuomet _papildomas turinys_ yra tarsi papildomas kontekstas, kurį pateikiame norėdami **kaip nors paveikti išvestį.**. Tai gali būti derinimo parametrai, formatavimo instrukcijos, temų taksonomijos ir kt., padedantys modeliui _pritaikyti_ atsakymą taip, kad jis atitiktų pageidaujamus naudotojo tikslus ar lūkesčius.
 
-Pavyzdžiui: turint kursų katalogą su išsamiais metaduomenimis (pavadinimas, aprašymas, lygis, metaduomenų žymos, dėstytojas ir pan.) apie visus turimus kursus mokymo programoje:
+Pavyzdžiui, turime kursų katalogą su išsamiais metaduomenimis (pavadinimu, aprašymu, lygiu, metaduomenų žymomis, dėstytoju ir kt.) apie visus mokymo programoje siūlomus kursus:
 
-- galime apibrėžti nurodymą „apibendrinti 2023 m. rudens kursų katalogą“
-- galime naudoti pagrindinį turinį, kad pateiktume keletą norimo rezultato pavyzdžių
-- galime naudoti antrinį turinį, kad išskirtume 5 svarbiausias „žymas“
+- galime nurodyti apibendrinti 2023 m. rudens kursų katalogą
+- galime naudoti pagrindinį turinį ir pateikti kelis pageidaujamos išvesties pavyzdžius
+- galime naudoti papildomą turinį ir nurodyti 5 svarbiausias „žymas“.
 
-Dabar modelis gali pateikti santrauką formatu, kuris parodytas keliuose pavyzdžiuose - tačiau jei rezultatas turi kelias žymas, jis gali prioritetizuoti antriniame turinyje nurodytas 5 žymas.
+Dabar modelis gali pateikti santrauką tokiu formatu, kokį rodo keli pavyzdžiai, tačiau jei rezultate yra kelios žymos, jis gali teikti pirmenybę 5 žymoms, nurodytoms antriniame turinyje.
 
 ---
 
 <!--
-PAMOKOS ŠABLONAS:
-Šis skyrius turėtų apimti pagrindinę sąvoką Nr. 1.
-Paryškinkite sąvoką pavyzdžiais ir nuorodomis.
+LESSON TEMPLATE:
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-SĄVOKA NR. 3:
-Užklausų inžinerijos metodai.
-Kokie yra pagrindiniai užklausų inžinerijos metodai?
-Iliustruokite tai su keletu pratimų.
+CONCEPT #3:
+Prompt Engineering Techniques.
+What are some basic techniques for prompt engineering?
+Illustrate it with some exercises.
 -->
 
-## Geriausios Užklausų Praktikos
+## Geriausia raginimų kūrimo praktika
 
-Dabar, kai žinome, kaip užklausos gali būti _sukuriamos_, galime pradėti galvoti apie jų _projektavimą_, siekiant atspindėti geriausias praktikas. Galime tai svarstyti dviem aspektais – turėti tinkamą _požiūrį_ ir taikyti tinkamus _metodus_.
+Dabar, kai žinome, kaip raginimus galima _sukurti_, galime pradėti galvoti, kaip juos _kurti_ laikantis geriausios praktikos. Apie tai galime galvoti dviem aspektais: turėti tinkamą _mąstyseną_ ir taikyti tinkamus _metodus_.
 
-### Užklausų Inžinerijos Požiūris
+### Raginimų kūrimo mąstysena
 
-Užklausų inžinerija yra bandymų ir klaidų procesas, tad prisiminkite tris plačius pagrindinius veiksnius:
+Raginimų kūrimas yra bandymų ir klaidų procesas, todėl turėkite omenyje tris bendrus orientyrus:
 
-1. **Srities supratimas svarbus.** Atsakymo tikslumas ir aktualumas priklauso nuo to, kokioje _srityje_ ta programa ar naudotojas veikia. Naudokite savo intuiciją ir srities ekspertizę, kad **dar labiau pritaikytumėte metodus**. Pavyzdžiui, apibrėžkite _srities specifines asmenybes_ savo sistemos užklausose arba naudokite _srities specifinius šablonus_ savo naudotojo užklausose. Pateikite antrinį turinį, atspindintį srities specifinius kontekstus, arba naudokite _srities specifinius signalus ir pavyzdžius_, kad nukreiptumėte modelį pažįstamais naudojimo pavyzdžiais.
+1. **Svarbu išmanyti sritį.** Atsakymo tikslumas ir aktualumas priklauso nuo _srities_ kurioje veikia ta programa arba naudotojas. Pasitelkite savo nuojautą ir srities žinias, kad galėtumėte toliau **pritaikyti metodus** Pavyzdžiui, sistemos raginimuose apibrėžkite _konkrečiai sričiai būdingas asmenybes_ arba naudokite _konkrečiai sričiai pritaikytus šablonus_ naudotojo raginimuose. Pateikite antrinį turinį, atspindintį konkrečiai sričiai būdingą kontekstą, arba naudokite _konkrečiai sričiai būdingas užuominas ir pavyzdžius_ kad nukreiptumėte modelį į įprastus naudojimo būdus.
 
-2. **Modelio supratimas svarbus.** Žinome, kad modeliai yra atsitiktiniai savo prigimtimi. Tačiau modelių įgyvendinimai gali skirtis pagal naudojamus mokymo duomenų rinkinius (iš anksto išmoktas žinias), jų teikiamas galimybes (pvz., per API ar SDK) ir turinio tipą, kuriam jie yra optimizuoti (pvz., kodas, vaizdai, tekstas). Supraskite stipriąsias ir silpnąsias modelio puses, kurį naudojate, ir naudokite šias žinias _užduočių prioritetui_ nustatyti arba _kurti pritaikytus šablonus_, optimizuotus pagal modelio galimybes.
+2. **Svarbu išmanyti modelį.** Žinome, kad modeliai iš prigimties yra stochastiniai. Tačiau modelių įgyvendinimai taip pat gali skirtis pagal naudojamą mokymo duomenų rinkinį (išankstines žinias)teikiamas galimybes (pvz., per API arba SDK) ir turinio, kuriam jie optimizuoti, tipą (pvz., kodo, vaizdų ar teksto). Išsiaiškinkite naudojamo modelio stipriąsias ir silpnąsias puses, o šias žinias panaudokite, kad galėtumėte _teikti pirmenybę užduotims_ arba kurti _pritaikytus šablonus_ optimizuotus pagal modelio galimybes.
 
-3. **Iteracija ir patikra svarbi.** Modeliai greitai tobulėja, kaip ir užklausų inžinerijos metodai. Kaip srities ekspertas, galite turėti kitą kontekstą ar kriterijus _savo_ specifinei programai, kurie gali būti neaktualūs platesnei bendruomenei. Naudokite užklausų inžinerijos įrankius ir metodus, kad „greitai pradėtumėte“ užklausų kūrimą, tada iteruokite ir tikrinkite rezultatus naudodami savo intuiciją ir srities žinias. Fiksuokite savo įžvalgas ir kurkite **žinių bazę** (pvz., užklausų bibliotekas), kuri galėtų būti naudojama kaip naujas pagrindas kitiems, siekiant greitesnių iteracijų ateityje.
+3. **Svarbu iteruoti ir patvirtinti rezultatus.** Modeliai sparčiai tobulėja, kaip ir raginimų kūrimo metodai. Kaip srities ekspertas, galite turėti papildomo konteksto ar kriterijų, susijusių su _jūsų_ konkrečia programa, kurie gali būti neaktualūs platesnei bendruomenei. Naudokite raginimų kūrimo įrankius ir metodus, kad paspartintumėte raginimų rengimą, o tada iteruokite ir patvirtinkite rezultatus pasitelkdami savo nuojautą ir srities žinias. Užfiksuokite savo įžvalgas ir sukurkite **žinių bazę** (pvz., raginimų bibliotekas) kuria kiti galės remtis kaip nauju pradiniu pagrindu, kad ateityje galėtų greičiau atlikti iteracijas.
 
-## Geriausios Praktikos
+## Geriausia praktika
 
-Dabar pažvelkime į dažniausiai rekomenduojamas geriausias praktikas, kurias siūlo [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) ir [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) praktikų komandos.
+Dabar aptarkime įprastą geriausią praktiką, kurią rekomenduoja [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) ir [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) specialistai.
 
 | Kas                              | Kodėl                                                                                                                                                                                                                                               |
 | :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Įvertinkite naujausius modelius.       | Naujos modelių kartos tikėtina turi patobulintas savybes ir kokybę - bet gali sukelti ir didesnes sąnaudas. Įvertinkite jų poveikį ir priimkite migravimo sprendimus.                                                                                |
-| Atskirkite nurodymus ir kontekstą   | Patikrinkite, ar jūsų modelis/teikėjas apibrėžia _ribas_, kad aiškiau atskirtų nurodymus, pagrindinį ir antrinį turinį. Tai gali padėti modeliams tiksliau priskirti svorius žodžių vienetams.                                                         |
-| Būkite konkretūs ir aiškūs             | Pateikite daugiau detalių apie norimą kontekstą, rezultatą, ilgį, formatą, stilių ir pan. Tai pagerins tiek atsakymų kokybę, tiek nuoseklumą. Užfiksuokite receptus pakartotinai naudojamuose šablonuose.                                                          |
-| Būkite aprašomieji, naudokite pavyzdžius      | Modeliai gali geriau reaguoti į „rodyti ir pasakoti“ metodą. Pradėkite nuo „nulinio šūvio“ metodo, kai duodate nurodymą (bet be pavyzdžių), tada pabandykite „keleto šūvių“ metodą, pateikdami keletą norimo rezultato pavyzdžių. Naudokite analogas. |
-| Naudokite signalus užbaigimams paskatinti | Nukreipkite link norimo rezultato, pateikdami pradinius žodžius ar frazes, kuriuos modelis gali naudoti kaip atsakymo pradžią.                                                                                                               |
-| Dvigubinkite                       | Kartais gali tekti modelio pakartoti nurodymus. Pateikite nurodymus prieš ir po pagrindinio turinio, naudokite nurodymą ir signalą ir pan. Iteruokite ir tikrinkite, kas veikia geriausiai.                                                         |
-| Tvarka svarbi                     | Informacijos pateikimo modeliui tvarka gali paveikti rezultatą, net ir mokymosi pavyzdžiuose, dėl naujausio įspūdžio šališkumo. Išbandykite skirtingas galimybes, kad pamatytumėte, kas veikia geriausiai.                                                               |
-| Suteikite modeliui „išeitį“           | Suteikite modeliui _atsarginį_ atsakymo variantą, kurį jis gali pateikti, jei dėl kokios nors priežasties negali užbaigti užduoties. Tai gali sumažinti klaidingų ar sugalvotų atsakymų riziką.                                                         |
+| Įvertinkite naujausius modelius.       | Naujos modelių kartos tikriausiai pasižymi patobulintomis funkcijomis ir geresne kokybe, tačiau jų naudojimas taip pat gali kainuoti brangiau. Įvertinkite jų poveikį, tada nuspręskite, ar pereiti prie jų.                                                                                |
+| Atskirkite instrukcijas ir kontekstą   | Patikrinkite, ar jūsų modelio/teikėjas apibrėžia _skyriklius_ kad būtų aiškiau atskirtos instrukcijos, pirminis ir antrinis turinys. Tai gali padėti modeliams tiksliau nustatyti žetonų svarbą.                                                         |
+| Būkite konkretūs ir aiškūs             | Pateikite daugiau informacijos apie pageidaujamą kontekstą, rezultatą, ilgį, formatą, stilių ir pan. Taip pagerės atsakymų kokybė ir nuoseklumas. Užfiksuokite veiksmingus būdus pakartotinai naudojamuose šablonuose.                                                          |
+| Vaizdžiai aprašykite, naudokite pavyzdžius      | Modeliai gali geriau reaguoti į principą „parodyk ir paaiškink“. Pradėkite nuo `zero-shot` metodo, kai pateikiate jam instrukciją (bet nepateikiate pavyzdžių) tada pabandykite `few-shot` patobulinti ją pateikdami kelis pageidaujamo rezultato pavyzdžius. Naudokite analogijas. |
+| Naudokite užuominas atsakymui paskatinti | Nukreipkite modelį į pageidaujamą rezultatą pateikdami keletą įžanginių žodžių ar frazių, nuo kurių jis galėtų pradėti atsakymą.                                                                                                               |
+| Pabrėžkite dar kartą                       | Kartais gali tekti tą patį modelio paprašyti kelis kartus. Pateikite instrukcijas prieš pagrindinį turinį ir po jo, naudokite instrukciją kartu su užuomina ir pan. Iteruokite ir tikrinkite, kas veikia.                                                         |
+| Eiliškumas svarbus                     | Informacijos pateikimo modeliui eiliškumas gali turėti įtakos rezultatui, net ir mokymo pavyzdžiuose, dėl naujausios informacijos šališkumo. Išbandykite įvairius variantus ir pažiūrėkite, kuris veikia geriausiai.                                                               |
+| Suteikite modeliui galimybę atsisakyti           | Pateikite modeliui _atsarginį_ atsakymą, kurį jis galėtų pateikti, jei dėl kokios nors priežasties negalėtų atlikti užduoties. Tai gali sumažinti tikimybę, kad modeliai pateiks klaidingus ar išgalvotus atsakymus.                                                         |
 |                                   |                                                                                                                                                                                                                                                   |
 
-Kaip ir su bet kuria gerąja praktika, prisiminkite, kad _jūsų patirtis gali skirtis_ priklausomai nuo modelio, užduoties ir srities. Naudokite tai kaip pradinį tašką ir iteruokite, kad rastumėte, kas jums geriausiai tinka. Nuolat peržiūrėkite savo užklausų inžinerijos procesą, kai atsiranda nauji modeliai ir įrankiai, orientuodamiesi į proceso skalę ir atsakymų kokybę.
+Kaip ir taikant bet kokią geriausią praktiką, atminkite, kad _jūsų rezultatai gali skirtis_ priklausomai nuo modelio, užduoties ir srities. Naudokite šias rekomendacijas kaip pradinį pagrindą ir atlikite iteracijas, kad rastumėte jums tinkamiausią sprendimą. Nuolat iš naujo vertinkite savo raginimų kūrimo procesą, kai pasirodo naujų modelių ir įrankių, daugiausia dėmesio skirdami proceso mastelio keitimui ir atsakymų kokybei.
 
 <!--
-PAMOKOS ŠABLONAS:
-Šis skyrius turėtų pateikti kodavimo užduotį, jei taikoma
+LESSON TEMPLATE:
+This unit should provide a code challenge if applicable
 
-UŽDUOTIS:
-Nuoroda į Jupyter Notebook, kuriame instrukcijose yra tik kodo komentarai (kodo dalys tuščios).
+CHALLENGE:
+Link to a Jupyter Notebook with only the code comments in the instructions (code sections are empty).
 
-SPRENDIMAS:
-Nuoroda į tą patį Notebook su užpildytomis užklausomis ir vykdytą, rodančią vieną pavyzdinį rezultatą.
+SOLUTION:
+Link to a copy of that Notebook with the prompts filled in and run, showing what one example could be.
 -->
 
 ## Užduotis
 
-Sveikiname! Jūs pasiekėte pamokos pabaigą! Atėjo laikas išbandyti kai kurias šias sąvokas ir metodus su realiais pavyzdžiais!
+Sveikiname! Pasiekėte pamokos pabaigą! Metas išbandyti kai kurias iš šių sąvokų ir metodų su tikrais pavyzdžiais!
 
-Mūsų užduočiai naudosime Jupyter Notebook su pratimais, kuriuos galite atlikti interaktyviai. Taip pat galite išplėsti Notebook pridėdami savo Markdown ir kodo langelius, kad patys tyrinėtumėte idėjas ir metodus.
+Atlikdami užduotį naudosime Jupyter Notebook su interaktyviai atliekamais pratimais. Taip pat galite papildyti Notebook savo Markdown ir Code langeliais ir savarankiškai tyrinėti idėjas bei metodus.
 
-### Norėdami pradėti, klonuokite repozitoriją, tada
+### Norėdami pradėti, sukurkite saugyklos šaką, tada
 
 - (Rekomenduojama) Paleiskite GitHub Codespaces
-- (Alternatyviai) Nuklonuokite repozitoriją į savo vietinį įrenginį ir naudokite ją su Docker Desktop
-- (Alternatyviai) Atidarykite Notebook su savo pageidaujama aplinka.
+- (Arba) Nukopijuokite saugyklą į savo įrenginį ir naudokite ją su Docker Desktop
+- (Arba) Atidarykite Notebook pasirinktoje Notebook vykdymo aplinkoje.
 
-### Toliau sukonfigūruokite aplinkos kintamuosius
+### Tada sukonfigūruokite aplinkos kintamuosius
 
-- Nukopijuokite `.env.copy` failą iš repozitorijos šaknies į `.env` ir užpildykite `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` ir `AZURE_OPENAI_DEPLOYMENT` reikšmes. Grįžkite prie [Learning Sandbox skyriaus](#mokymosi-smėlio-dėžė), kad sužinotumėte, kaip tai padaryti.
+- Nukopijuokite `.env.copy` failą iš saugyklos šakninio katalogo į `.env` ir užpildykite `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` ir `AZURE_OPENAI_DEPLOYMENT` reikšmes. Grįžkite į [„Learning Sandbox“ skiltį](#learning-sandbox) ir sužinokite, kaip tai padaryti.
 
 ### Tada atidarykite Jupyter Notebook
 
-- Pasirinkite vykdymo branduolį. Jei naudojate 1 ar 2 parinktis, tiesiog pasirinkite numatytąjį Python 3.10.x branduolį, suteiktą kūrimo konteineryje.
+- Pasirinkite vykdymo branduolį. Jei naudojate 1 arba 2 parinktį, pasirinkite **Python („GenAI“ kursas)**, dev konteinerio pateiktą Python 3.14.11 branduolį.
 
-Jūs esate pasiruošę vykdyti pratimus. Atkreipkite dėmesį, kad čia nėra _teisingų ar neteisingų_ atsakymų – tiesiog tyrinėkite galimybes bandymų ir klaidų būdu ir formuokite intuityvumą, kas tinka konkrečiam modeliui ir programos sričiai.
+Dabar galite atlikti pratimus. Atkreipkite dėmesį, kad čia nėra _teisingų ir neteisingų_ atsakymų – tik galimybių tyrinėjimas bandymų ir klaidų būdu bei intuicijos apie tai, kas veikia su konkrečiu modeliu ir taikymo sritimi, ugdymas.
 
-_Dėl šios priežasties šioje pamokoje nėra Kodo sprendimų segmentų. Vietoje to, Notebook turės Markdown langelius pavadinimu „Mano sprendimas:“, kuriuose pateikiamas vienas pavyzdinis atsakymas kaip nuoroda._
+_Todėl šioje pamokoje nėra „Code Solution“ skilčių. Vietoj jų Notebook bus Markdown langeliai su pavadinimu „My Solution:“, kuriuose pateikiamas vienas galimo rezultato pavyzdys.._
 
  <!--
-PAMOKOS ŠABLONAS:
-Apibendrinkite skyrių su santrauka ir savarankiško mokymosi ištekliais.
+LESSON TEMPLATE:
+Wrap the section with a summary and resources for self-guided learning.
 -->
 
 ## Žinių patikrinimas
 
-Kuris iš šių užklausų yra geras ir laikosi pagrįstų geriausių praktikų?
+Kuris iš šių raginimų yra geras ir atitinka pagrįstą geriausią praktiką?
 
-1. Parodyk man raudonos mašinos paveikslėlį
-2. Parodyk man raudonos mašinos, markės Volvo ir modelio XC90, stovinčios prie uolos saulėlydžio metu, paveikslėlį
-3. Parodyk man raudonos mašinos, markės Volvo ir modelio XC90, paveikslėlį
+1. Parodyk man raudono automobilio vaizdą
+2. Parodyk man raudono „Volvo“ XC90 automobilio vaizdą, kuriame automobilis stovi prie uolos saulei leidžiantis
+3. Parodyk man raudono „Volvo“ XC90 automobilio vaizdą
 
-A: 2 yra geriausia užklausa, nes ji pateikia detales apie "ką" ir eina į specifiką (ne bet kokia mašina, o specifinė markė ir modelis) bei aprašo bendrą aplinką. 3 yra antra geriausia, nes taip pat turi daug aprašymų.
+A: 2 – tai geriausias raginimas, nes jame pateikiama informacija apie „ką“ ir nurodomos konkrečios detalės (ne bet koks automobilis, o konkretus gamintojas ir modelis) taip pat aprašoma aplinka. 3 variantas yra kitas geriausias, nes jame taip pat daug aprašomųjų detalių.
 
 ## 🚀 Iššūkis
 
-Pažiūrėkite, ar galite pasinaudoti „signalo“ technika su užklausa: Užbaikite sakinį „Parodyk man raudonos mašinos, markės Volvo ir „. Koks bus atsakymas ir kaip jį patobulintumėte?
+Pabandykite panaudoti „užuominos“ metodą su raginimu: užbaikite sakinį „Parodyk man raudono „Volvo“ automobilio vaizdą ir “. Ką jis atsako ir kaip patobulintumėte raginimą?
 
 ## Puikiai padirbėta! Tęskite mokymąsi
 
-Norite sužinoti daugiau apie skirtingas užklausų inžinerijos sąvokas? Eikite į [tolimesnio mokymosi puslapį](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), kur rasite kitų puikių išteklių šia tema.
+Norite sužinoti daugiau apie įvairias raginimų kūrimo sąvokas? Apsilankykite [tolesnio mokymosi puslapyje](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ir raskite kitų puikių šios temos išteklių.
 
-Keliu ateiti prie 5 pamokos, kur apžvelgsime [pažangias užklausų technikas](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
+Pereikite prie 5 pamokos, kurioje aptarsime [pažangius raginimų kūrimo metodus](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

@@ -89,7 +89,7 @@ Today we are going to learn about Azure Machine Learning.
 
 接下來我們將學習如何使用 Embeddings 建立搜尋應用程式。該應用程式允許學生輸入問題搜尋影片，並回傳與問題相關的影片清單，還會提供影片中答案的連結位置。
 
-此方案已在 Windows 11、macOS 和 Ubuntu 22.04 上以 Python 3.10 或以上版本開發測試。您可從 [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) 下載 Python。
+本方案請使用 Python 3.12 或更新版本；新環境建議使用 Python 3.14.11。請按照 [本機設定指南](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) ，在 Windows、macOS 或 Linux 上操作，並在獨立環境中安裝本課程所需套件。
 
 ## 作業 - 建立搜尋應用程式，方便學生使用
 

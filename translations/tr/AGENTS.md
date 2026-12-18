@@ -5,12 +5,12 @@
 Bu depo, Üretken Yapay Zekâ temellerini ve uygulama geliştirmeyi öğreten kapsamlı, 21 derslik bir müfredat içerir&#46; Yeni başlayanlar için tasarlanan kurs, temel kavramlardan üretime hazır uygulamalar oluşturmaya kadar her şeyi kapsar&#46;
 
 **Temel Teknolojiler:**
-- Kitaplıklarla birlikte Python 3&#46;9&#43;&#58; `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/Node&#46;js ve kitaplıklarla birlikte JavaScript&#58; `openai` (Azure OpenAI ve Microsoft Foundry Models, her ikisi de şu uç nokta üzerinden&#58; `/openai/v1/` uç noktası)
-- Beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK&#39;sı 2026&#45;08&#45;26 tarihinde kullanımdan kaldırıldı; onu kullanmayın&#46; Bunun yerine şu SDK&#39;yı kullanın&#58; `openai` SDK&#39;sını Foundry&#39;nin şu uç noktasına karşı kullanın&#58; `/openai/v1/` uç noktası
-- Azure OpenAI Service, OpenAI API ve Microsoft Foundry Models (GitHub Models, Temmuz 2026 sonunda kullanımdan kaldırıldı)
-- Etkileşimli öğrenme için Jupyter Notebook&#39;ları
-- Tutarlı bir geliştirme ortamı için Dev Container&#39;lar
+- Python 3.12+ (Python 3.14.11 önerilir) şu kütüphanelerle: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/Node.js ve kütüphanelerle JavaScript: `openai` (Azure OpenAI ve Microsoft Foundry Models, her ikisi de `/openai/v1/` uç noktası)
+- Beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK, 2026-08-26 tarihinde kullanımdan kaldırıldı; kullanmayın — bunun yerine `openai` Foundry'ye yönelik SDK `/openai/v1/` uç noktası yerine
+- Azure OpenAI Service, OpenAI API ve Microsoft Foundry Models (GitHub Models, Temmuz 2026'nın sonunda kullanımdan kaldırıldı)
+- Etkileşimli öğrenme için Jupyter Notebooks
+- Tutarlı bir geliştirme ortamı için Dev Containers
 
 **Depo Yapısı:**
 - Numaralandırılmış 21 ders dizini (00-21) README dosyaları, kod örnekleri ve ödevler içerir
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Python Ortamı Kurulumu
+
+Yeni ortamlar için Python 3.14.11 kullanın. Desteklenen en düşük sürüm Python 3.12'dir.
+Dersler için kendi requirements dosyaları olan ayrı bir ortam oluşturun.
 
 ```bash
 # Create virtual environment
@@ -75,16 +78,16 @@ Depo, şu yapılandırmayı içerir&#58; `.devcontainer` GitHub Codespaces veya 
 
 API erişimi gerektiren tüm dersler, şu dosyada tanımlanan ortam değişkenlerini kullanır&#58; `.env`:
 
-- `OPENAI_API_KEY` &#45; OpenAI API için
-- `AZURE_OPENAI_API_KEY` &#45; Microsoft Foundry&#39;deki Azure OpenAI için (Azure OpenAI Service artık Microsoft Foundry&#39;nin bir parçasıdır&#58; https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` &#45; Azure OpenAI uç nokta URL&#39;si (Foundry kaynağının uç noktası)
-- `AZURE_OPENAI_DEPLOYMENT` &#45; Sohbet tamamlama modeli dağıtım adı (kursun varsayılanı&#58; `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` &#45; Gömme modeli dağıtım adı (kursun varsayılanı&#58; `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` &#45; API sürümü (varsayılan&#58; `2024-10-21`)
-- `HUGGING_FACE_API_KEY` &#45; Hugging Face modelleri için
-- `AZURE_INFERENCE_ENDPOINT` &#45; Microsoft Foundry kaynağının temel URL&#39;si (ör&#46; `https://<resource-name>.services.ai.azure.com`, şu olmadan&#58; `/models` son eki) çok sağlayıcılı model kataloğu için; örnekler şunu ekler&#58; `/openai/v1/` ve şu SDK&#39;yı kullanır&#58; `openai` SDK&#39;sı
-- `AZURE_INFERENCE_CREDENTIAL` &#45; Microsoft Foundry Models API anahtarı (kullanımdan kaldırılan şunun yerini alır&#58; `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` &#45; Akıl yürütme yapmayan bir model (ör&#46; `Llama-3.3-70B-Instruct`) şu örneklerde kullanılır&#58; `temperature` örnekleri; çünkü akıl yürütme modelleri örnekleme denetimlerini desteklemez
+- `OPENAI_API_KEY` - OpenAI API için
+- `AZURE_OPENAI_API_KEY` - Microsoft Foundry'de Azure OpenAI için (Azure OpenAI Service artık Microsoft Foundry'nin bir parçası: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI uç nokta URL'si (Foundry kaynak uç noktası)
+- `AZURE_OPENAI_DEPLOYMENT` - Sohbet tamamlama modeli dağıtım adı (kursun varsayılanı: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Embedding modeli dağıtım adı (kursun varsayılanı: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - API sürümü (varsayılan: `2024-10-21`)
+- `HUGGING_FACE_API_KEY` - Hugging Face modelleri için
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry kaynak temel URL'si (ör. `https://<resource-name>.services.ai.azure.com`, kullanılmayan `/models` soneki) çok sağlayıcılı model kataloğu için; örnekler ekler `/openai/v1/` ve `openai` SDK'sini kullanır
+- `AZURE_INFERENCE_CREDENTIAL` - Akıl yürütme yapmayan bir model (kullanımdan kaldırılanın yerini alır `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - Akıl yürütme yapmayan bir model (ör. `Llama-3.3-70B-Instruct`) tarafından kullanılan `temperature` örneklerde, çünkü akıl yürütme modelleri örnekleme denetimlerini desteklemez
 
 ### Model kuralları (önemli)
 
@@ -144,11 +147,11 @@ jupyter notebook
 
 ### TypeScript
 
-- Şunu kullanın&#58; `dotenv` ortam değişkenleri için paketi
-- TypeScript yapılandırması şurada bulunur&#58; `tsconfig.json` her uygulama için
-- Şunu kullanın&#58; `openai` hem Azure OpenAI hem de Microsoft Foundry Models için paketi (istemciyi şu uç noktaya yönlendirin&#58; `/openai/v1/` uç noktası)&#46; Şunu çağırın&#58; `client.responses.create` şunun gibi OpenAI modelleri için&#58; `gpt-5-mini`; şunu kullanın&#58; `client.chat.completions.create` OpenAI dışındaki modeller için (ör&#46; Llama, Mistral) ve şu demolar için&#58; `temperature` demolar
-- Şunu kullanın&#58; `nodemon` otomatik yeniden yüklemeyle geliştirme için
-- Çalıştırmadan önce derleyin&#58; `npm run build` ardından `npm start`
+- Kullanın `dotenv` ortam değişkenleri için paketi
+- TypeScript yapılandırması `tsconfig.json` her uygulama için
+- Şunu `openai` hem Azure OpenAI hem de Microsoft Foundry Models için paket olarak kullanın (istemciyi `/openai/v1/` uç noktasına yönlendirin). `client.responses.create` çağrısını OpenAI modellerinde, örneğin `gpt-5-mini`; `client.chat.completions.create` OpenAI dışı modeller için kullanın (örn. Llama, Mistral) ve `temperature` demoları için
+- Geliştirme sırasında `nodemon` otomatik yeniden yüklemeyle kullanın
+- Çalıştırmadan önce derleyin: `npm run build` ardından `npm start`
 
 ### Genel Kurallar
 
@@ -161,12 +164,13 @@ jupyter notebook
 
 ### Markdown Stili
 
-- Tüm URL&#39;ler şu biçimde olmalıdır&#58; `[text](../../url)` fazladan boşluk içermeyen biçim
-- Göreli bağlantılar şununla başlamalıdır&#58; `./` veya `../`
-- Microsoft etki alanlarına verilen tüm bağlantılar izleme kimliği içermelidir&#58; `?WT.mc_id=academic-105485-koreyst`
-- URL&#39;lerde ülkeye özgü yerel ayarlar kullanmayın (şundan kaçının&#58; `/en-us/`)
-- Görseller şurada saklanır&#58; `./images` açıklayıcı adlarla klasörde
-- Dosya adlarında İngilizce karakterler, rakamlar ve kısa çizgiler kullanın
+- Açıklayıcı Markdown bağlantıları kullanın; bağlantı metnini köşeli parantezlere, URL'yi parantezlere alın
+- Göreli bağlantılar şu ifadeyle başlamalıdır `./` veya `../`
+- Microsoft etki alanlarına verilen tüm bağlantılar şu izleme kimliğini içermelidir: `?WT.mc_id=academic-105485-koreyst`
+- Oluşturulan `translations/` dizinine yönlendiren bağlantıların izleme kimliği içermesi gerekmez; hedef dosyalarının yine de mevcut olması gerekir
+- URL'lerde ülkeye özgü yerel ayarlar bulunmamalıdır (kaçının `/en-us/`)
+- Şurada depolanan görseller `./images` klasöründe açıklayıcı adlar taşımalıdır
+- Dosya adlarında İngilizce karakterler, rakamlar ve tireler kullanın
 
 ### Çeviri Desteği
 
@@ -203,12 +207,19 @@ Bu depo, doğrulama için GitHub Actions kullanır&#46; PR göndermeden önce&#5
    - Uygun olduğunda hem Azure OpenAI hem de OpenAI API ile test edin
    - Desteklenen durumlarda örneklerin Microsoft Foundry Models ile çalıştığını doğrulayın
 
-### Otomatik Test Yok
+### Otomatik Testler
 
-Bu, eğitimlere ve örneklere odaklanan bir eğitim deposudur&#46; Çalıştırılacak birim veya entegrasyon testleri yoktur&#46; Doğrulama öncelikle şunlardan oluşur&#58;
-- Kod örneklerinin elle test edilmesi
-- Markdown doğrulaması için GitHub Actions
-- Eğitim içeriğinin topluluk tarafından incelenmesi
+Depo kök dizininden paylaşılan yardımcı program testlerini ve bilimsel örnek regresyon kontrollerini çalıştırın:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+Bilimsel kontroller, not defteri kodunu gerçek sayısal kitaplıklarla ve sentetik
+sağlayıcı yanıtlarıyla çalıştırır. Canlı model kullanılabilirliğini, kimlik bilgilerini veya
+hizmet davranışını doğrulamazlar. Canlı sağlayıcı kontrollerini ayrı tutun ve sırlarını asla commit etmeyin.
 
 ## Pull Request Yönergeleri
 
@@ -258,10 +269,10 @@ Bu, eğitimlere ve örneklere odaklanan bir eğitim deposudur&#46; Çalıştır�
 
 ### Dev Container&#39;larla Çalışma
 
-1. Depo şunu içerir&#58; `.devcontainer/devcontainer.json`
-2. Oluşturma sonrası betiği Python bağımlılıklarını otomatik olarak yükler
+1. Depo şunları içerir `.devcontainer/devcontainer.json`
+2. Oluşturma sonrası betik Python bağımlılıklarını otomatik olarak yükler
 3. Python ve Jupyter uzantıları önceden yapılandırılmıştır
-4. Ortam şuna dayanır&#58; `mcr.microsoft.com/devcontainers/universal:2.11.2`
+4. Ortam ... üzerine kuruludur `mcr.microsoft.com/devcontainers/universal:2.13`, Python özelliği tarafından seçilen Python 3.14.11 sürümüyle
 
 ## Dağıtım ve Yayımlama
 
@@ -285,8 +296,8 @@ npm run convert
 
 **Python İçe Aktarma Hataları**:
 - Sanal ortamın etkinleştirildiğinden emin olun
-- Şunu çalıştırın&#58; `pip install -r requirements.txt`
-- Python sürümünün 3&#46;9&#43; olduğunu kontrol edin
+- Çalıştır `pip install -r requirements.txt`
+- Python sürümünün 3.12 veya üzeri olduğunu kontrol edin (3.14.11 önerilir)
 
 **TypeScript Derleme Hataları**:
 - Şunu çalıştırın&#58; `npm install` ilgili uygulama dizininde
@@ -306,9 +317,9 @@ npm run convert
 ## Ek Kaynaklar
 
 - [Kurs Kurulum Kılavuzu](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Katkıda Bulunma Yönergeleri](./CONTRIBUTING.md)
-- [Davranış Kuralları](./CODE_OF_CONDUCT.md)
-- [Güvenlik Politikası](./SECURITY.md)
+- [Katkıda Bulunma Yönergeleri](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Davranış Kuralları](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Güvenlik Politikası](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 - [Gelişmiş Kod Örnekleri Koleksiyonu](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 

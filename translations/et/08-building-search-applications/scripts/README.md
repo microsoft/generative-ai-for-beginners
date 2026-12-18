@@ -1,19 +1,19 @@
 # Transkriptsiooniandmete ettevalmistamine
 
-Transkriptsiooniandmete ettevalmistamise skriptid laadivad alla YouTube’i videote transkriptsioonid ja valmistavad need ette kasutamiseks näites „Semantiline otsing OpenAI manuste ja funktsioonidega“.
+Transkriptsiooniandmete ettevalmistamise skriptid laadivad alla YouTube’i videote transkriptsioonid ja valmistavad need ette kasutamiseks näites „Semantiline otsing OpenAI manustega ja funktsioonidega“.
 
-Transkriptsiooniandmete ettevalmistamise skripte on testitud uusimates versioonides: Windows 11, macOS Ventura ja Ubuntu 22.04 (ja uuemates).
+Transkriptsiooniandmete ettevalmistamise skripte on testitud Windows 11, macOS Ventura ja Ubuntu 22.04 uusimate versioonidega (ja uuematega).
 
 ## Vajalike Azure OpenAI Service’i ressursside loomine
 
 > [!IMPORTANT]
-> Ühilduvuse tagamiseks OpenAI-ga soovitame Azure CLI uusimale versioonile uuendada
-> Vt [dokumentatsiooni](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Ühilduvuse tagamiseks OpenAI-ga soovitame Azure CLI värskendada uusimale versioonile
+> Vaadake [dokumentatsiooni](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Ressursirühma loomine
+1. Looge ressursirühm
 
 > [!NOTE]
-> Selles juhendis kasutame USA idaosa piirkonnas asuvat ressursirühma nimega "semantic-video-search".
+> Nendes juhistes kasutame Ida-USA piirkonnas asuvat ressursirühma nimega „semantic-video-search“.
 > Ressursirühma nime saate muuta, kuid ressursside asukoha muutmisel 
 > kontrollige [mudelite saadavuse tabelit](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
@@ -21,14 +21,14 @@ Transkriptsiooniandmete ettevalmistamise skripte on testitud uusimates versiooni
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Azure OpenAI Service’i ressursi loomine.
+1. Looge Azure OpenAI Service’i ressurss.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Selle rakenduse kasutamiseks lõpp-punkti ja võtmete hankimine
+1. Hankige selles rakenduses kasutamiseks lõpp-punkt ja võtmed
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -62,7 +62,7 @@ az cognitiveservices account deployment create \
 
 ## Vajalik tarkvara
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) või uuem
+- [Python 3.12 või uuem](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); uue keskkonna jaoks soovitame Python 3.14.11.
 
 ## Keskkonnamuutujad
 
@@ -70,7 +70,7 @@ YouTube’i transkriptsiooniandmete ettevalmistamise skriptide käitamiseks on v
 
 ### Windowsis
 
-Soovitame lisada muutujad oma `user` keskkonnamuutujatesse.
+Soovitame lisada muutujad oma `user` keskkonnamuutujate hulka.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` jaoks [USER] > `New`.
 
 ```text
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Vajalike Pythoni teekide installimine
 
-Andmete ettevalmistamise skriptid on selles hoidlas olemas; eraldi näidisrepositooriumi kloonima ei pea. Liikuge hoidla juurkaustast skriptide kausta ja looge virtuaalkeskkond.
+Andmete ettevalmistamise skriptid sisalduvad selles hoidlas, seega pole vaja eraldi näidishoidlat kloonida. Avage hoidla juurkaustas skriptide kaust ja looge virtuaalkeskkond.
 
 Windowsis:
 
@@ -115,9 +115,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## YouTube’i transkriptsiooniandmete ettevalmistamise skriptide käitamine
+## YouTube’i transkriptsiooniandmete ettevalmistamise skriptide käivitamine
 
-Käivitage oma operatsioonisüsteemi jaoks mõeldud käsk kaustast `08-building-search-applications/scripts` . Skriptid kasutavad YouTube Data API-t ja Azure OpenAI-d, millega võivad kaasneda tasud.
+Käivitage oma operatsioonisüsteemile vastav käsk kaustas `08-building-search-applications/scripts` . Skriptid kasutavad YouTube Data API-t ja Azure OpenAI-d, mille kasutamisega võivad kaasneda tasud.
 
 ### Windowsis
 
@@ -131,7 +131,7 @@ Käivitage oma operatsioonisüsteemi jaoks mõeldud käsk kaustast `08-building-
 ./prepare_transcripts_ai_show.sh
 ```
 
-Kolme minuti otsinguindeks salvestatakse asukohta `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Kolmeminutiline otsinguindeks kirjutatakse asukohta `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

@@ -1,21 +1,21 @@
 # آماده‌سازی داده‌های رونویسی
 
-اسکریپت‌های آماده‌سازی داده‌های رونویسی، متن رونویسی ویدیوهای YouTube را دانلود می‌کنند و آن‌ها را برای استفاده در نمونهٔ جست‌وجوی معنایی با جاسازی‌ها و توابع OpenAI آماده می‌سازند.
+اسکریپت‌های آماده‌سازی داده‌های رونویسی، رونویسی ویدئوهای YouTube را دانلود می‌کنند و آن‌ها را برای استفاده با نمونهٔ جست‌وجوی معنایی با جاسازی‌ها و توابع OpenAI آماده می‌کنند.
 
-اسکریپت‌های آماده‌سازی داده‌های رونویسی روی جدیدترین نسخه‌های Windows 11، macOS Ventura و Ubuntu 22.04 (و نسخه‌های بالاتر آزمایش شده‌اند).
+اسکریپت‌های آماده‌سازی داده‌های رونویسی روی جدیدترین نسخه‌های Windows 11، macOS Ventura و Ubuntu 22.04 آزمایش شده‌اند (و بالاتر).
 
 ## ایجاد منابع موردنیاز Azure OpenAI Service
 
 > [!IMPORTANT]
-> پیشنهاد می‌کنیم Azure CLI را به جدیدترین نسخه به‌روزرسانی کنید تا از سازگاری با OpenAI مطمئن شوید
-> به [مستندات](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> برای اطمینان از سازگاری با OpenAI، پیشنهاد می‌کنیم Azure CLI را به آخرین نسخه به‌روزرسانی کنید
+> به [مستندات مراجعه کنید](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. ایجاد یک گروه منابع
+1. یک گروه منابع ایجاد کنید
 
 > [!NOTE]
-> در این دستورالعمل‌ها، از گروه منابعی با نام «semantic-video-search» در East US استفاده می‌کنیم.
-> می‌توانید نام گروه منابع را تغییر دهید، اما اگر مکان منابع را تغییر می‌دهید، 
-> جدول در دسترس بودن [مدل‌ها را بررسی کنید](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> در این دستورالعمل‌ها از گروه منابعی با نام «semantic-video-search» در East US استفاده می‌کنیم.
+> می‌توانید نام گروه منابع را تغییر دهید، اما هنگام تغییر مکان منابع، 
+> جدولِ [دسترس‌پذیری مدل‌ها را بررسی کنید](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. نقطه پایانی و کلیدها را برای استفاده در این برنامه دریافت کنید
+1. نقطهٔ پایانی و کلیدها را برای استفاده در این برنامه دریافت کنید
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. مدل‌های زیر را مستقر کنید:
-   - `text-embedding-3-small` نسخه `1`، با نام `text-embedding-3-small`
-   - `gpt-5-mini` با نام `gpt-5-mini`
+   - `text-embedding-3-small` نسخهٔ `1`، با نامِ `text-embedding-3-small`
+   - `gpt-5-mini` با نامِ `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -62,7 +62,7 @@ az cognitiveservices account deployment create \
 
 ## نرم‌افزارهای موردنیاز
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) یا بالاتر
+- [Python 3.12 یا بالاتر](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst)؛ برای محیطی جدید، Python 3.14.11 پیشنهاد می‌شود.
 
 ## متغیرهای محیطی
 
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## نصب کتابخانه‌های Python موردنیاز
 
-اسکریپت‌های آماده‌سازی داده‌ها در این مخزن قرار دارند؛ نیازی به کلون‌کردن یک مخزن نمونهٔ جداگانه ندارید. از ریشهٔ مخزن، وارد پوشهٔ scripts شوید و یک محیط مجازی ایجاد کنید.
+اسکریپت‌های آماده‌سازی داده در این مخزن قرار دارند؛ نیازی نیست مخزن نمونهٔ جداگانه‌ای را کلون کنید. از ریشهٔ مخزن، وارد پوشهٔ scripts شوید و یک محیط مجازی ایجاد کنید.
 
 در Windows:
 
@@ -117,7 +117,7 @@ python -m pip install -r requirements.txt
 
 ## اجرای اسکریپت‌های آماده‌سازی داده‌های رونویسی YouTube
 
-دستور مربوط به سیستم‌عامل خود را از پوشهٔ `08-building-search-applications/scripts` اجرا کنید. اسکریپت‌ها از YouTube Data API و Azure OpenAI استفاده می‌کنند که ممکن است هزینه‌هایی در پی داشته باشد.
+دستور مربوط به سیستم‌عامل خود را از پوشهٔ `08-building-search-applications/scripts` اجرا کنید. اسکریپت‌ها از YouTube Data API و Azure OpenAI استفاده می‌کنند که ممکن است هزینه داشته باشد.
 
 ### در Windows
 
@@ -131,7 +131,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-نمایهٔ جست‌وجوی سه‌دقیقه‌ای در `transcripts_the_ai_show/output/embedding_index_3m.json`.
+شاخص جست‌وجوی سه‌دقیقه‌ای در `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

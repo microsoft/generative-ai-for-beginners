@@ -1,25 +1,34 @@
-# Paikallinen asennus 🖥️
+# Paikallinen käyttöönotto 🖥️
 
-**Käytä tätä opasta, jos haluat ajaa kaiken omalla kannettavallasi.**  
-Sinulla on kaksi vaihtoehtoa: **(A) natiivi Python + virtual-env** tai **(B) VS Code Dev Container Dockerilla**.  
-Valitse se, mikä tuntuu helpommalta—molemmat johtavat samoihin oppitunteihin.
+**Käytä tätä opasta, jos haluat suorittaa kaiken omalla kannettavallasi.**   
+Voit valita kahdesta vaihtoehdosta: **(A) natiivi Python + virtuaaliympäristö** tai **(B) VS Code -kehityssäilö Dockerilla**.  
+Valitse kumpi tahansa tuntuu helpommalta – molemmat vievät samoihin oppitunteihin.
 
-## 1. Esivaatimukset
+## 1.  Edellytykset
 
-| Työkalu            | Versio / huomautukset                                                                  |
+| Työkalu               | Versio / Huomautuksia                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
-| **Python**         | 3.10 + (hanki osoitteesta <https://python.org>)                                            |
-| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) TypeScript-esimerkeille oppitunneilla 6-9 ja 11 |
-| **Git**            | Uusin (sisältyy Xcodeen / Git for Windowsiin / Linuxin paketinhallintaan)                   |
-| **VS Code**        | Valinnainen mutta suositeltu <https://code.visualstudio.com>                             |
-| **Docker Desktop** | *Vain* vaihtoehdolle B. Maksuton asennus: <https://docs.docker.com/desktop/>                |
+| **Python**         | [Python 3.14.11](https://www.python.org/downloads/release/python-31411/) suositus; vähintään Python 3.12 |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) oppituntien 6–9 ja 11 TypeScript-esimerkkejä varten |
+| **Git**            | Uusin (sisältyy Xcodeen / Git for Windows / Linuxin paketinhallinta)                   |
+| **VS Code**        | Valinnainen, mutta suositeltava <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *Vain* vaihtoehtoa B varten. Maksuton asennus: <https://docs.docker.com/desktop/>                |
 
-> 💡 **Vinkki** – Varmista työkalut terminaalissa:  
+> 💡 **Vinkki** – Tarkista työkalut päätteessä:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-TypeScript-esimerkeissä tarkista `node --version` ennen riippuvuuksien asentamista. Suorita kussakin esimerkkihakemistossa `npm ci`, `npm run build` ja `npm start`. Säilytä mukana toimitettu TypeScript 5 -kääntäjä: esimerkeissä käytetään `ts-node`, joka tarvitsee kääntäjän ohjelmointirajapinnan, jota TypeScript 7 ei tarjoa.
+Tarkista TypeScript-esimerkkejä varten `node --version` ennen riippuvuuksien asentamista. Suorita kunkin esimerkkihakemiston sisällä `npm ci`, `npm run build`, ja `npm start`. Säilytä mukana toimitettu TypeScript 5 -kääntäjä: esimerkit käyttävät `ts-node`, joka tarvitsee kääntäjän rajapinnan, jota TypeScript 7 ei tarjoa.
 
-## 2. Vaihtoehto A – natiiv Python (nopein)
+Python 3.14 saa Python-projektilta virhe- ja tietoturvakorjauksia. Python
+3.12 ja 3.13 saavat edelleen tietoturvakorjauksia, mutta niitä ei suositella
+uuden ympäristön lähtökohdaksi. Tarkista [Python-versioiden tila](https://devguide.python.org/versions/)
+tulkkia valitessasi.
+
+Aloita suositellusta versiosta sen sijaan, että olettaisit uudemman Python-version
+pakettien olevan saatavilla joka oppitunnille. Erityisesti oppitunnilla 20 käytetty FAISS-kirjasto
+edellyttää Python-versiollesi ja käyttöjärjestelmällesi sopivaa koontiversiota.
+
+## 2.  Vaihtoehto A – Natiivi Python (nopein)
 
 ### Vaihe 1  Kloonaa tämä repositorio
 
@@ -28,55 +37,65 @@ git clone https://github.com/<your-github>/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-### Vaihe 2 Luo ja aktivoi virtuaaliympäristö
+### Vaihe 2 Luo virtuaaliympäristö ja aktivoi se
+
+Suorita ensin `python --version` tarkistaaksesi, mitä tulkkia pääte käyttää.
+Jos päivität olemassa olevaa ympäristöä, luo uusi uudemmalla
+Python-asennuksella sen sijaan, että kopioisit vanhan ympäristön. Virtuaaliympäristö
+pitää tämän kurssin paketit erillään muista projekteista.
 
 ```bash
-python -m venv .venv          # tee yksi
+python -m venv .venv          # make one
 source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ Kehote alkaa nyt (.venv)—se tarkoittaa, että olet ympäristössä.
+✅ Kehotteen pitäisi nyt alkaa merkkijonolla (.venv)— se tarkoittaa, että olet ympäristön sisällä.
 
 ### Vaihe 3 Asenna riippuvuudet
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Ohita suoraan kohtaan 3 [API-avaimet](#3-lisää-api-avaimesi)
+Jos oppitunnilla on oma `requirements.txt`, luo kyseistä oppituntia varten erillinen virtuaaliympäristö
+ja asenna sen sijaan kyseinen tiedosto. Näin sen SDK-versiot pysyvät yhdessä;
+esimerkiksi oppitunnilla 17 käytetään erikseen lukittua Agent Framework -pakettikokonaisuutta.
 
-## 2. Vaihtoehto B – VS Code Dev Container (Docker)
+Siirry osioon 3, jossa käsitellään [API-avaimia](#3-add-your-api-keys)
 
-Olemme määrittäneet tämän repositorion ja kurssin [kehityssäiliöllä](https://containers.dev?WT.mc_id=academic-105485-koreyst), jolla on Universal runtime tuki Python3:lle, .NET:lle, Node.js:lle ja Java-kehitykselle. Tätä liittyvä määrittely on tiedostossa `devcontainer.json`, joka sijaitsee `.devcontainer/`-kansiossa tämän repositorion juurihakemistossa.
+## 2. Vaihtoehto B – VS Code -kehityssäilö (Docker)
+
+Tämä repositorio ja kurssi on määritetty käyttämään [kehityssäilöä](https://containers.dev?WT.mc_id=academic-105485-koreyst) joka sisältää Universal-kuvan .NET-, Node.js- ja Java-työkalut ja valitsee Python 3.14.11:n. Määritys on tiedostossa `.devcontainer/devcontainer.json`. Kun avaat muistikirjan, valitse **Python (GenAI course)** ydin.
 
 >**Miksi valita tämä?**
->Ympäristö on identtinen Codespacesin kanssa; ei riippuvuuksien hajontaa.
+>Sama ympäristö kuin Codespacesissa; riippuvuudet eivät pääse muuttumaan.
 
 ### Vaihe 0 Asenna lisäosat
 
-Docker Desktop – varmista, että ```docker --version``` toimii.
-VS Code Remote – Containers -laajennus (ID: ms-vscode-remote.remote-containers).
+Varmista, että Docker Desktop ```docker --version``` toimii.
+VS Code Remote – Containers -laajennus (Tunnus: ms-vscode-remote.remote-containers).
 
-### Vaihe 1 Avaa repo VS Codessa
+### Vaihe 1 Avaa repositorio VS Codessa
 
-Tiedosto ▸ Avaa kansio…  → generative-ai-for-beginners
+Tiedosto ▸ Avaa kansio… → generative-ai-for-beginners
 
-VS Code havaitsee .devcontainer/-kansion ja näyttää kehotteen.
+VS Code tunnistaa .devcontainer-kansion/ ja näyttää kehotteen.
 
-### Vaihe 2 Avaa uudelleen säiliössä
+### Vaihe 2 Avaa uudelleen säilössä
 
-Napsauta ”Reopen in Container”. Docker rakentaa kuvan (≈ 3 min ensimmäisellä kerralla).
-Kun terminaalin kehotte näyttää, olet säiliön sisällä.
+Valitse ”Avaa uudelleen säilössä”. Ensimmäinen koonti voi kestää useita minuutteja, kun Python ja kurssipaketit asennetaan.
+Kun päätteen kehote tulee näkyviin, olet säilön sisällä.
 
-## 2. Vaihtoehto C – Miniconda
+## 2.  Vaihtoehto C – Miniconda
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) on kevyt asennustyökalu asentamaan [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Pythonin sekä muutamia paketteja.
-Conda itsessään on paketinhallintaohjelma, joka helpottaa erilaisten Python [**virtuaaliympäristöjen**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) ja pakettien käyttöönottoa ja vaihtamista. Se on myös hyödyllinen asentamaan paketteja, joita ei ole saatavilla `pip`:illä.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) on kevyt asennusohjelma, jolla voi asentaa [Condan](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst)ja Pythonin sekä muutamia paketteja.
+Conda on itsessään paketinhallintaohjelma, jonka avulla eri Python-ympäristöjen määrittäminen ja niiden välillä vaihtaminen on helppoa [**virtuaaliympäristöjen**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) ja pakettien osalta. Se on kätevä myös sellaisten pakettien asentamiseen, joita ei ole saatavilla `pip`.
 
 ### Vaihe 0  Asenna Miniconda
 
-Noudata [MiniConda asennusopasta](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) asentaaksesi sen.
+Noudata [MiniCondan asennusopasta](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) sen määrittämiseksi.
 
 ```bash
 conda --version
@@ -84,46 +103,44 @@ conda --version
 
 ### Vaihe 1 Luo virtuaaliympäristö
 
-Luo uusi ympäristötiedosto (*environment.yml*). Jos seuraat mukana Codespacesin kautta, luo tämä `.devcontainer`-kansioon, eli `.devcontainer/environment.yml`.
+Käytä repositorion juurihakemistossa olevaa `.devcontainer/environment.yml` tiedostoa.
 
-### Vaihe 2 Täytä ympäristötiedosto
+### Vaihe 2  Täydennä ympäristötiedosto
 
-Lisää seuraava koodinpätkä tiedostoon `environment.yml`
+Tiedosto valitsee Condan `defaults`
+kanavasta saatavilla olevan uusimman Python 3.14 -päivitysversion. Conda-paketit voivat ilmestyä myöhemmin kuin Python.org-julkaisu; käytä vaihtoehtoa A,
+jos tarvitset heti täsmälleen Python 3.14.11 -tulkin.
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
  - defaults
- - microsoft
 dependencies:
-- python=<python-version>
-- openai
-- python-dotenv
+- python=3.14
 - pip
-- pip:
-    - azure-ai-ml
-
 ```
 
 ### Vaihe 3 Luo Conda-ympäristö
 
-Suorita alla olevat komennot komentorivillä/terminaalissa
+Suorita alla olevat komennot komentorivin/päätteessä
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer-alipolku koskee vain Codespace-asetuksia
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Katso [Conda ympäristöjen käyttöopas](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst), jos kohtaat ongelmia.
+Katso [Conda-ympäristöjen opas](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) jos kohtaat ongelmia.
 
-## 2  Vaihtoehto D – Klassinen Jupyter / Jupyter Lab (selaimessasi)
+## 2  Vaihtoehto D – Perinteinen Jupyter / Jupyter Lab (selaimessasi)
 
 > **Kenelle tämä sopii?**  
-> Kenelle tahansa, joka rakastaa klassista Jupyter-käyttöliittymää tai haluaa ajaa muistiinpanoja ilman VS Codea.  
+> Kaikille, jotka pitävät perinteisestä Jupyter-käyttöliittymästä tai haluavat suorittaa muistikirjoja ilman VS Codea.  
 
 ### Vaihe 1  Varmista, että Jupyter on asennettu
 
-Jupyterin käynnistämiseksi paikallisesti mene terminaaliin/komentoriville, siirry kurssihakemistoon ja suorita:
+Käynnistä Jupyter paikallisesti avaamalla pääte/komentoriviltä, siirtymällä kurssihakemistoon ja suorittamalla:
 
 ```bash
 jupyter notebook
@@ -135,24 +152,24 @@ tai
 jupyterhub
 ```
 
-Tämä käynnistää Jupyter-instanssin ja URL näkyy komentorivillä.
+Tämä käynnistää Jupyter-instanssin, ja sen käyttöosoite näytetään komentorivi-ikkunassa.
 
-Kun avaat URL:n, näet kurssin rungon ja voit siirtyä mihin tahansa `*.ipynb`-tiedostoon. Esimerkiksi `08-building-search-applications/python/oai-solution.ipynb`.
+Kun avaat osoitteen, näet kurssin sisällysluettelon ja voit siirtyä mihin tahansa `*.ipynb` tiedostoon. Esimerkiksi `08-building-search-applications/python/oai-solution.ipynb`.
 
 ## 3. Lisää API-avaimesi
 
-API-avainten pitäminen turvassa on tärkeää missä tahansa sovelluksen rakentamisessa. Suosittelemme, ettei API-avaimia tallenneta suoraan koodiin. Näiden tietojen tallentaminen julkiseen repositorioon voi aiheuttaa tietoturvaongelmia ja jopa ei-toivottuja kustannuksia, jos niitä käyttää väärinkäyttäjä.
-Tässä on yksityiskohtainen opas siitä, miten luot `.env`-tiedoston Pythonille ja lisäät Microsoft Foundry Models -tunnistautumistiedot:
+API-avainten pitäminen turvassa on tärkeää kaikenlaisten sovellusten rakentamisessa. Suosittelemme, ettei API-avaimia tallenneta suoraan koodiin. Näiden tietojen lisääminen julkiseen repositorioon voi aiheuttaa tietoturvaongelmia ja jopa ei-toivottuja kustannuksia, jos pahantahtoinen toimija käyttää niitä.
+Tässä on vaiheittainen opas siihen, miten luot `.env` Pythonia varten ja lisäät siihen Microsoft Foundry Models -tunnistetietosi:
 
-> **Huomautus:** Tässä oppaassa käytetään [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [Oppitunti 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) vaatii Python 3.11+:n ja käyttää Microsoft Entra ID -todennusta mallin API-avainten sijaan; noudata oppitunnin omia asennusohjeita. Haluatko työskennellä täysin offline-tilassa? Katso [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Huomautus:** Tässä oppaassa käytetään [Microsoft Foundry Modelsia](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [Oppitunnilla 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) käytetään samoja Pythonin vähimmäisvaatimuksia ja Microsoft Entra ID -todennusta mallin API-avainten sijaan; noudata oppituntikohtaisia käyttöönotto-ohjeita. Haluatko työskennellä kokonaan offline-tilassa? Katso [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **Siirry projektihakemistoosi**: Avaa pääte tai komentokehote ja siirry projektisi juurihakemistoon, johon haluat luoda `.env`-tiedoston.
+1. **Siirry projektihakemistoosi**: Avaa pääte tai komentokehote ja siirry projektin juurihakemistoon, johon haluat luoda `.env` tiedoston.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **Luo `.env`-tiedosto**: Luo uusi tiedosto nimeltä `.env` haluamallasi tekstieditorilla. Jos käytät komentoriviä, voit käyttää komentoa `touch` (Unix-pohjaisissa järjestelmissä) tai `echo` (Windowsissa):
+2. **Luo `.env` tiedosto**: Luo haluamallasi tekstieditorilla uusi tiedosto nimeltä `.env`. Jos käytät komentoriviä, voit käyttää komentoa `touch` (Unix-pohjaisissa järjestelmissä) tai `echo` (Windowsissa):
 
    Unix-pohjaiset järjestelmät:
 
@@ -166,7 +183,7 @@ Tässä on yksityiskohtainen opas siitä, miten luot `.env`-tiedoston Pythonille
    echo . > .env
    ```
 
-3. **Muokkaa `.env`-tiedostoa**: Avaa `.env`-tiedosto tekstieditorissa (esim. VS Codessa, Notepad++:ssa tai jossakin muussa editorissa). Lisää tiedostoon seuraavat rivit ja korvaa paikkamerkit Microsoft Foundry -projektisi päätepisteellä ja API-avaimella:
+3. **Muokkaa `.env` tiedostoa**: Avaa `.env` tiedosto tekstieditorissa (esimerkiksi VS Codessa, Notepad++:ssa tai muussa editorissa). Lisää tiedostoon seuraavat rivit ja korvaa paikkamerkit omalla Microsoft Foundry -projektisi päätepisteellä ja API-avaimella:
 
    ```env
    AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
@@ -175,13 +192,13 @@ Tässä on yksityiskohtainen opas siitä, miten luot `.env`-tiedoston Pythonille
 
 4. **Tallenna tiedosto**: Tallenna muutokset ja sulje tekstieditori.
 
-5. **Asenna `python-dotenv`**: Jos et ole vielä tehnyt niin, sinun on asennettava `python-dotenv`-paketti, jotta voit ladata ympäristömuuttujat `.env`-tiedostosta Python-sovellukseesi. Voit asentaa sen komennolla `pip`:
+5. **Asenna `python-dotenv`**: Jos et ole vielä tehnyt niin, sinun on asennettava `python-dotenv` paketti, jolla ympäristömuuttujat ladataan `.env` tiedostosta Python-sovellukseen. Voit asentaa sen komennolla `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Lataa ympäristömuuttujat Python-skriptissäsi**: Käytä Python-skriptissäsi `python-dotenv`-pakettia ympäristömuuttujien lataamiseen `.env`-tiedostosta:
+6. **Lataa ympäristömuuttujat Python-skriptiin**: Käytä Python-skriptissäsi `python-dotenv` pakettia, jolla ympäristömuuttujat ladataan `.env` tiedostosta:
 
    ```python
    from dotenv import load_dotenv
@@ -197,10 +214,10 @@ Tässä on yksityiskohtainen opas siitä, miten luot `.env`-tiedoston Pythonille
    print(endpoint)
    ```
 
-Siinä kaikki! Olet onnistuneesti luonut `.env`-tiedoston, lisännyt Microsoft Foundry Models -tunnistautumistietosi ja ladannut ne Python-sovellukseen.
+Valmista! Olet luonut onnistuneesti `.env` tiedoston, lisännyt siihen Microsoft Foundry Models -tunnistetietosi ja ladannut ne Python-sovellukseesi.
 
-🔐 Älä koskaan commitoi .env-tiedostoa – se on jo .gitignoressa.
-Palveluntarjoajakohtaiset täydelliset ohjeet löytyvät kohdasta [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
+🔐 Älä koskaan lisää .env-tiedostoa repositorioon – se on jo .gitignoressa.
+Palveluntarjoajakohtaiset täydelliset ohjeet ovat osoitteessa [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. Mitä seuraavaksi?
 
@@ -208,19 +225,19 @@ Palveluntarjoajakohtaiset täydelliset ohjeet löytyvät kohdasta [`providers.md
 |---------------------|-------------------------------------------------------------------------|
 | Aloita oppitunti 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
 | Määritä LLM-palveluntarjoaja | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
-| Tutustu muihin oppijoihin | [Liity Discord-palvelimellemme](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Tutustu muihin oppijoihin | [Liity Discordiin](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
-## 5. Vianetsintä
+## 5. Vianmääritys
 
-| Oire                                    | Korjaus                                                      |
-|----------------------------------------|-------------------------------------------------------------|
-| `python not found`                      | Lisää Python PATHiin tai avaa terminaali uudelleen asennuksen jälkeen      |
-| `pip` ei pysty rakentamaan whel-gemmiä (Windows) | `pip install --upgrade pip setuptools wheel` ja kokeile uudelleen.        |
-| `ModuleNotFoundError: dotenv`           | Suorita `pip install -r requirements.txt` (ympäristöä ei asennettu).      |
-| Docker build epäonnistuu *Ei tilaa jäljellä* | Docker Desktop ▸ *Asetukset* ▸ *Resurssit* → kasvata levykokoa.           |
-| VS Code kehottaa jatkuvasti avaamaan uudelleen | Saatat olla käynnistänyt molemmat vaihtoehdot; valitse toinen (venv **tai** container)|
-| OpenAI 401 / 429 virheitä               | Tarkista `OPENAI_API_KEY` -arvo / pyynnön nopeusrajoitukset.            |
-| Virheitä Condaa käyttäessä              | Asenna Microsoft AI -kirjastot komennolla `conda install -c microsoft azure-ai-ml`|
+| Oire                                   | Korjaus                                                             |
+|-------------------------------------------|-----------------------------------------------------------------|
+| `python not found`                        | Lisää Python PATH-muuttujaan tai avaa pääte uudelleen asennuksen jälkeen            |
+| `pip` wheel-pakettien koonti epäonnistuu (Windows)       | `pip install --upgrade pip setuptools wheel` ja yritä uudelleen.        |
+| `ModuleNotFoundError: dotenv`             | Suorita `pip install -r requirements.txt` (ympäristöä ei asennettu).   |
+| Docker-koonti epäonnistuu *Levytila lopussa*        | Docker Desktop ▸ *Asetukset* ▸ *Resurssit* → suurenna levyn kokoa. |
+| VS Code kehottaa jatkuvasti avaamaan uudelleen         | Sinulla voi olla molemmat vaihtoehdot käytössä; valitse joko (venv **tai** säilö)|
+| OpenAI 401 / 429-virheet                   | Tarkista `OPENAI_API_KEY` arvo ja / pyyntöjen nopeusrajoitukset.             |
+| Conda ei löydä pyydettyä Python-versiota    | Tarkista valitun kanavan saatavilla olevat versiot tai käytä Python.org-julkaisua varten vaihtoehtoa A. |
 
 ---
 

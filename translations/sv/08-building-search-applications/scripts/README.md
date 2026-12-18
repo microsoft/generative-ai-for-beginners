@@ -1,8 +1,8 @@
 # Förberedelse av transkriptionsdata
 
-Skripten för förberedelse av transkriptionsdata hämtar transkriptioner av YouTube-videor och förbereder dem för användning med exemplet Semantic Search with OpenAI Embeddings and Functions.
+Skripten för förberedelse av transkriptionsdata hämtar videotranskriptioner från YouTube och förbereder dem för användning med exemplet Semantic Search with OpenAI Embeddings and Functions.
 
-Skripten för förberedelse av transkriptionsdata har testats på de senaste versionerna av Windows 11, macOS Ventura och Ubuntu 22.04 (och senare).
+Skripten för förberedelse av transkriptionsdata har testats med de senaste versionerna av Windows 11, macOS Ventura och Ubuntu 22.04 (och senare).
 
 ## Skapa nödvändiga Azure OpenAI Service-resurser
 
@@ -14,8 +14,8 @@ Skripten för förberedelse av transkriptionsdata har testats på de senaste ver
 
 > [!NOTE]
 > I de här instruktionerna använder vi resursgruppen med namnet "semantic-video-search" i East US.
-> Du kan ändra namnet på resursgruppen, men om du ändrar resursens plats 
-> kontrollerar du [tabellen över modelltillgänglighet](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> Du kan ändra resursgruppens namn, men om du ändrar resursens plats 
+> kontrollerar du [tabellen över modellernas tillgänglighet](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -60,13 +60,13 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## Programvara som krävs
+## Nödvändig programvara
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) eller senare
+- [Python 3.12 eller senare](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); Python 3.14.11 rekommenderas för en ny miljö.
 
 ## Miljövariabler
 
-Följande miljövariabler krävs för att köra skripten för förberedelse av YouTube-transkriptionsdata.
+Följande miljövariabler krävs för att köra skripten för förberedelse av transkriptionsdata från YouTube.
 
 ### I Windows
 
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Installera de Python-bibliotek som krävs
 
-Skripten för dataförberedelse ingår i det här lagringsplatsen. Du behöver inte klona en separat exempellagringsplats. Gå till skriptmappen från lagringsplatsens rot och skapa en virtuell miljö.
+Skripten för dataförberedelse ingår i det här kodarkivet; du behöver inte klona ett separat exempelarkiv. Gå till mappen scripts från kodarkivets rot och skapa en virtuell miljö.
 
 I Windows:
 
@@ -115,9 +115,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Kör skripten för förberedelse av YouTube-transkriptionsdata
+## Kör skripten för förberedelse av transkriptionsdata från YouTube
 
-Kör kommandot för ditt operativsystem från `08-building-search-applications/scripts` mappen. Skripten anropar YouTube Data API och Azure OpenAI, vilket kan medföra kostnader.
+Kör kommandot för ditt operativsystem från mappen `08-building-search-applications/scripts` . Skripten anropar YouTube Data API och Azure OpenAI, vilket kan medföra kostnader.
 
 ### I Windows
 

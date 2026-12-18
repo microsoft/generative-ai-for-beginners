@@ -1,34 +1,48 @@
 # Helyi beállítás 🖥️
 
-**Használd ezt az útmutatót, ha inkább mindent a saját laptopodon futtatnál.**   
-Két lehetőséged van: **(A) natív Python + virtuális környezet** vagy **(B) VS Code Dev Container Dockerrel**.  
-Válaszd azt, amelyik egyszerűbbnek tűnik—mindkettő ugyanazokhoz a leckékhez vezet.
+**Ezt az útmutatót kövesd, ha inkább mindent a saját laptopodon futtatnál.**   
+Két lehetőség közül választhatsz: **(A) natív Python + virtuális környezet** vagy **(B) VS Code fejlesztői konténer Dockerrel**.  
+Válaszd azt, amelyik egyszerűbbnek tűnik – mindkettő ugyanazokhoz a leckékhez vezet.
 
-## 1.  Előfeltételek
+## 1. Előfeltételek
 
-| Eszköz             | Verzió / Megjegyzések                                                                |
+| Eszköz               | Verzió / Megjegyzések                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
-| **Python**         | 3.10 + (szerezd be innen: <https://python.org>)                                            |
-| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) a 6–9. és 11. leckék TypeScript-példáihoz |
-| **Git**            | Legújabb (az Xcode / Git for Windows / Linux csomagkezelő része)                   |
-| **VS Code**        | Opcionális, de ajánlott <https://code.visualstudio.com>                             |
-| **Docker Desktop** | *Csak* a B lehetőséghez. Ingyenesen telepíthető: <https://docs.docker.com/desktop/>                |
+| **Python**         | [Python 3.14.11](https://www.python.org/downloads/release/python-31411/) ajánlott; legalább Python 3.12 szükséges |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) a 6–9. és a 11. lecke TypeScript-példáihoz |
+| **Git**            | Legújabb (az Xcode része / Git for Windows / Linux csomagkezelője)                   |
+| **VS Code**        | Nem kötelező, de ajánlott <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *Kizárólag* a B lehetőséghez. Ingyenesen telepíthető: <https://docs.docker.com/desktop/>                |
 
 > 💡 **Tipp** – Ellenőrizd az eszközöket egy terminálban:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-A TypeScript-példák esetében a függőségek telepítése előtt ellenőrizd a `node --version` értékét. Minden példakönyvtárban futtasd a következőt: `npm ci`, `npm run build` és `npm start`. Tartsd meg a mellékelt TypeScript 5 fordítót: a példák a `ts-node` elemet használják, amelyhez olyan fordító-API szükséges, amelyet a TypeScript 7 nem biztosít.
+A TypeScript-példákhoz ellenőrizd a `node --version` függőségek telepítése előtt. Minden mintakönyvtárban futtasd a következőt `npm ci`, `npm run build`, majd a következőt `npm start`. Használd a mellékelt TypeScript 5 fordítót: a példák a `ts-node`használják, amelyhez olyan fordító-API szükséges, amelyet a TypeScript 7 nem biztosít.
 
-## 2.  A lehetőség – Natív Python (leggyorsabb)
+A Python-projekt hibajavításokat és biztonsági frissítéseket biztosít a Python 3.14-hez. A Python
+3.12 és 3.13 továbbra is kap biztonsági frissítéseket, de új környezethez
+nem ezeket ajánljuk kiindulásként. A megfelelő értelmező kiválasztásakor nézd meg a [Python-verziók támogatási állapotát](https://devguide.python.org/versions/)
+.
 
-### 1. lépés  A tároló klónozása
+A javasolt verzióval kezdj, és ne feltételezd, hogy egy újabb Python-kiadáshoz már
+minden leckéhez rendelkezésre állnak a csomagok. A 20. leckében használt FAISS-könyvtárhoz
+külön, a Python-verziódhoz és az operációs rendszeredhez készült verzió szükséges.
+
+## 2. A lehetőség – Natív Python (leggyorsabb)
+
+### 1. lépés: A tárház klónozása
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-### 2. lépés Virtuális környezet létrehozása és aktiválása
+### 2. lépés: Virtuális környezet létrehozása és aktiválása
+
+Először futtasd a következőt `python --version` hogy ellenőrizd, melyik értelmezőt használja a terminálod.
+Ha egy meglévő környezetet frissítesz, hozz létre újat az újabb
+Python-telepítéssel a régi környezet másolása helyett. A virtuális környezet
+elkülöníti ennek a kurzusnak a csomagjait más projektekétől.
 
 ```bash
 python -m venv .venv          # make one
@@ -36,94 +50,97 @@ source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ A parancssornak most a (.venv) résszel kell kezdődnie—ez azt jelenti, hogy a környezeten belül vagy.
+✅ A parancssor elején most ennek kell megjelennie: (.venv)– ez azt jelenti, hogy a környezetben vagy.
 
-### 3. lépés Függőségek telepítése
+### 3. lépés: Függőségek telepítése
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Ugrás a 3. szakaszhoz: [API-kulcsok](#3-add-your-api-keys)
+Ha egy leckének saját `requirements.txt`fájlja van, hozz létre külön virtuális környezetet
+ahhoz a leckéhez, és inkább ezt a fájlt telepítsd. Így az SDK-verziók együtt maradnak;
+például a 17. lecke külön rögzített Agent Framework-veremcsomagot használ.
 
-## 2. B lehetőség – VS Code Dev Container (Docker)
+Ugorj a 3. szakaszhoz: [API-kulcsok](#3-add-your-api-keys)
 
-Ezt a tárolót és kurzust egy [fejlesztői konténerrel](https://containers.dev?WT.mc_id=academic-105485-koreyst) állítottuk be, amely univerzális futtatókörnyezetet biztosít a Python-, .NET-, Node.js- és Java-fejlesztéshez. A kapcsolódó konfigurációt a `devcontainer.json` fájl határozza meg, amely a tároló gyökérkönyvtárában lévő `.devcontainer/` mappában található.
+## 2. B lehetőség – VS Code fejlesztői konténer (Docker)
+
+Ezt a tárházat és kurzust egy [fejlesztői konténerrel](https://containers.dev?WT.mc_id=academic-105485-koreyst) állítottuk be, amely tartalmazza az Universal-lemezkép .NET-, Node.js- és Java-eszközeit, és a Python 3.14.11-et választja. A konfiguráció itt található: `.devcontainer/devcontainer.json`. Jegyzetfüzet megnyitásakor válaszd ki a **Python (GenAI-kurzus)** kernelét.
 
 >**Miért ezt válaszd?**
->A Codespacesével azonos környezet; nincsenek függőségek közötti eltérések.
+>A Codespaces-szel azonos környezet; nincsenek eltérő függőségverziók.
 
-### 0. lépés A kiegészítők telepítése
+### 0. lépés: Kiegészítők telepítése
 
-Docker Desktop – ellenőrizd, hogy a ```docker --version``` működik.
-VS Code Remote – Containers bővítmény (ID: ms-vscode-remote.remote-containers).
+Docker Desktop – ellenőrizd, hogy ```docker --version``` működik-e.
+VS Code Remote – Containers bővítmény (Azonosító: ms-vscode-remote.remote-containers).
 
-### 1. lépés A tároló megnyitása a VS Code-ban
+### 1. lépés: A tárház megnyitása a VS Code-ban
 
-Fájl ▸ Mappa megnyitása…  → generative-ai-for-beginners
+Fájl ▸ Mappa megnyitása… → generative-ai-for-beginners
 
-A VS Code felismeri a .devcontainer/ mappát, és megjelenít egy kérdést.
+A VS Code felismeri a .devcontainer mappát,/ és megjeleníti a felugró kérdést.
 
-### 2. lépés Újranyitás a konténerben
+### 2. lépés: Újranyitás a konténerben
 
-Kattints az „Újranyitás a konténerben” lehetőségre. A Docker elkészíti a lemezképet (első alkalommal ≈ 3 perc).
-Amikor megjelenik a terminál parancssora, már a konténeren belül vagy.
+Kattints az „Újranyitás a konténerben” lehetőségre. Az első összeállítás több percig is eltarthat, amíg települ a Python és a kurzus csomagjai.
+Amikor megjelenik a terminál parancssora, már a konténerben vagy.
 
-## 2.  C lehetőség – Miniconda
+## 2. C lehetőség – Miniconda
 
-A [Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) egy könnyű telepítő a [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), a Python és néhány csomag telepítéséhez.
-Maga a Conda egy csomagkezelő, amellyel egyszerűen beállíthatók és válthatók a különböző Python-[**virtuális környezetek**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) és csomagok. Olyan csomagok telepítéséhez is hasznos, amelyek nem érhetők el a `pip` használatával.
+[A Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) egy kis méretű telepítő, amellyel telepíthető a [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), a Python, valamint néhány csomag.
+Maga a Conda egy csomagkezelő, amellyel egyszerűen beállíthatók és válthatók a különböző Python- [**virtuális környezetek**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) és csomagok. Olyan csomagok telepítéséhez is hasznos, amelyek nem érhetők el a következőn keresztül: `pip`.
 
-### 0. lépés  A Miniconda telepítése
+### 0. lépés: A Miniconda telepítése
 
-A beállításhoz kövesd a [MiniConda telepítési útmutatót](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst).
+Kövesd a [MiniConda telepítési útmutatót](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) a beállításhoz.
 
 ```bash
 conda --version
 ```
 
-### 1. lépés Virtuális környezet létrehozása
+### 1. lépés: Virtuális környezet létrehozása
 
-Hozz létre egy új környezetfájlt (*environment.yml*). Ha a Codespacesben követed az útmutatót, ezt a `.devcontainer` könyvtáron belül hozd létre, tehát `.devcontainer/environment.yml`.
+Használd a tárház gyökérkönyvtárában található `.devcontainer/environment.yml` fájlt.
 
-### 2. lépés  A környezetfájl feltöltése
+### 2. lépés: A környezetfájl kitöltése
 
-Add hozzá a következő részletet a `environment.yml` fájlhoz
+A fájl a Conda `defaults`
+csatornáján elérhető legújabb Python 3.14-es javítóverziót választja. A Conda-csomagok később jelenhetnek meg, mint a Python.org kiadása; használd az A lehetőséget,
+ha azonnal a pontos Python 3.14.11-es értelmezőre van szükséged.
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
  - defaults
- - microsoft
 dependencies:
-- python=<python-version>
-- openai
-- python-dotenv
+- python=3.14
 - pip
-- pip:
-    - azure-ai-ml
-
 ```
 
-### 3. lépés A Conda-környezet létrehozása
+### 3. lépés: Conda-környezet létrehozása
 
-Futtasd az alábbi parancsokat a parancssorban/terminálban
+Futtasd az alábbi parancsokat a parancssori/terminálban
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Ha problémába ütközöl, olvasd el a [Conda-környezetek útmutatóját](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst).
+Ha problémába ütközöl, tekintsd meg a [Conda-környezetek útmutatóját](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) .
 
-## 2  D lehetőség – Klasszikus Jupyter / Jupyter Lab (a böngésződben)
+## 2. D lehetőség – Hagyományos Jupyter / Jupyter Lab (a böngésződben)
 
-> **Kinek szól?**  
-> Bárkinek, aki szereti a klasszikus Jupyter felületet, vagy VS Code nélkül szeretné futtatni a notebookokat.  
+> **Kinek szól??**  
+> Bárkinek, aki szereti a klasszikus Jupyter felületet, vagy VS Code nélkül szeretne jegyzetfüzeteket futtatni.  
 
-### 1. lépés  Ellenőrizd, hogy a Jupyter telepítve van-e
+### 1. lépés: Ellenőrizd, hogy telepítve van-e a Jupyter
 
-A Jupyter helyi indításához nyisd meg a terminált/parancssort, navigálj a kurzus könyvtárába, majd futtasd a következőt:
+A Jupyter helyi indításához nyisd meg a/parancssort, lépj a kurzus könyvtárába, majd futtasd a következőt:
 
 ```bash
 jupyter notebook
@@ -137,22 +154,22 @@ jupyterhub
 
 Ez elindít egy Jupyter-példányt, és a hozzáférési URL megjelenik a parancssori ablakban.
 
-Az URL megnyitása után látnod kell a kurzus vázlatát, és bármelyik `*.ipynb` fájlhoz el kell tudnod navigálni. Például: `08-building-search-applications/python/oai-solution.ipynb`.
+Az URL megnyitása után meg kell jelennie a kurzus áttekintésének, ahonnan bármelyik `*.ipynb` fájlhoz elnavigálhatsz. Például: `08-building-search-applications/python/oai-solution.ipynb`.
 
 ## 3. API-kulcsok hozzáadása
 
-Fontos, hogy API-kulcsaidat biztonságban tartsd bármilyen alkalmazás fejlesztésekor. Azt javasoljuk, hogy ne tárold közvetlenül a kódban az API-kulcsokat. Ha ezeket az adatokat nyilvános tárolóba véglegesíted, az biztonsági problémákat okozhat, sőt, nem kívánt költségekkel is járhat, ha rosszindulatú szereplő használja fel őket.
-Íme egy lépésenkénti útmutató arról, hogyan hozhatsz létre egy `.env` fájlt a Pythonhoz, és hogyan adhatod hozzá a Microsoft Foundry Models hitelesítő adatait:
+Bármilyen alkalmazás készítésekor fontos az API-kulcsok biztonságos tárolása. Javasoljuk, hogy ne tárolj API-kulcsokat közvetlenül a kódban. Ezeknek az adatoknak egy nyilvános tárházba történő feltöltése biztonsági problémákhoz, sőt akár nem kívánt költségekhez is vezethet, ha illetéktelenek használják fel őket.
+Az alábbiakban lépésről lépésre bemutatjuk, hogyan hozhatsz létre egy `.env` fájlt Pythonhoz, és hogyan adhatod hozzá a Microsoft Foundry Models hitelesítő adatait:
 
-> **Megjegyzés:** Ez az útmutató a [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) szolgáltatást használja. A [17. leckéhez](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) Python 3.11+ szükséges, és modell-API-kulcsok helyett Microsoft Entra ID-hitelesítést használ; kövesd a leckében található beállítási útmutatót. Inkább teljesen offline dolgoznál? Lásd a [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) oldalt.
+> **Megjegyzés:** Ez az útmutató a következőt használja: [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [A 17. lecke](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) ugyanazt a minimális Python-verziót használja, de modell-API-kulcsok helyett Microsoft Entra ID-hitelesítést; kövesd a lecke saját beállítási útmutatóját. Teljesen offline szeretnél dolgozni? Lásd: [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **Navigálj a projektkönyvtáradba**: Nyisd meg a terminált vagy a parancssort, és navigálj a projekt gyökérkönyvtárába, ahol létre szeretnéd hozni a `.env` fájlt.
+1. **Lépj a projekt könyvtárába**: Nyisd meg a terminált vagy a parancssort, és lépj a projekt gyökérkönyvtárába, ahol létre szeretnéd hozni a `.env` fájlt.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **A `.env` fájl létrehozása**: Hozz létre egy új, `.env` nevű fájlt a választott szövegszerkesztővel. Ha parancssort használsz, a következőt használhatod: `touch` (Unix-alapú rendszereken) vagy `echo` (Windowson):
+2. **Hozd létre a `.env` fájlt**: A választott szövegszerkesztővel hozz létre egy új, ilyen nevű fájlt: `.env`. Parancssor használata esetén az alábbi paranccsal hozhatod létre `touch` (Unix-alapú rendszereken) vagy a következővel `echo` (Windowson):
 
    Unix-alapú rendszerek:
 
@@ -166,7 +183,7 @@ Fontos, hogy API-kulcsaidat biztonságban tartsd bármilyen alkalmazás fejleszt
    echo . > .env
    ```
 
-3. **A `.env` fájl szerkesztése**: Nyisd meg a `.env` fájlt egy szövegszerkesztőben (például VS Code-ban, Notepad++-ban vagy más szerkesztőben). Add hozzá a következő sorokat a fájlhoz, a helyőrzőket a saját Microsoft Foundry-projekted végpontjára és API-kulcsára cserélve:
+3. **Szerkeszd a `.env` fájlt**: Nyisd meg a `.env` fájlt egy szövegszerkesztőben (például VS Code-ban, Notepad++-ban vagy bármely más szerkesztőben). Add hozzá az alábbi sorokat, és cseréld le a helyőrzőket a Microsoft Foundry-projekted tényleges végpontjára és API-kulcsára:
 
    ```env
    AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
@@ -175,13 +192,13 @@ Fontos, hogy API-kulcsaidat biztonságban tartsd bármilyen alkalmazás fejleszt
 
 4. **A fájl mentése**: Mentsd a módosításokat, majd zárd be a szövegszerkesztőt.
 
-5. **A `python-dotenv` telepítése**: Ha még nem tetted meg, telepítened kell a `python-dotenv` csomagot, hogy a környezeti változókat betölthesd a `.env` fájlból a Python-alkalmazásodba. A telepítéshez használd a következőt: `pip`:
+5. **Telepítsd a `python-dotenv`**: Ha még nem tetted meg, telepítened kell a `python-dotenv` csomagot, hogy a környezeti változókat betölthesd a `.env` fájlból a Python-alkalmazásodba. A következő paranccsal telepítheted: `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Környezeti változók betöltése a Python-szkriptbe**: A Python-szkriptedben használd a `python-dotenv` csomagot a környezeti változók `.env` fájlból való betöltéséhez:
+6. **Környezeti változók betöltése a Python-szkriptbe**: A Python-szkriptedben használd a `python-dotenv` csomagot a környezeti változók `.env` fájlból történő betöltéséhez:
 
    ```python
    from dotenv import load_dotenv
@@ -197,30 +214,30 @@ Fontos, hogy API-kulcsaidat biztonságban tartsd bármilyen alkalmazás fejleszt
    print(endpoint)
    ```
 
-Ennyi! Sikeresen létrehoztál egy `.env` fájlt, hozzáadtad a Microsoft Foundry Models hitelesítő adatait, és betöltötted azokat a Python-alkalmazásodba.
+Ennyi az egész! Sikeresen létrehoztál egy `.env` fájlt, hozzáadtad a Microsoft Foundry Models hitelesítő adatait, és betöltötted őket a Python-alkalmazásodba.
 
-🔐 Soha ne véglegesítsd a .env fájlt—már szerepel a .gitignore fájlban.
-A szolgáltatókra vonatkozó teljes útmutatót itt találod: [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
+🔐 Soha ne töltsd fel a .env fájlt – már szerepel a .gitignore fájlban.
+A szolgáltatók teljes útmutatói itt találhatók: [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. Mi következik?
 
-| Ezt szeretném…       | Ide menj…                                                               |
+| Ezt szeretném…          | Ugrás ide…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Az 1. lecke elkezdése | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Az 1. lecke elkezdése      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
 | LLM-szolgáltató beállítása | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
-| Ismerkedés más tanulókkal | [Csatlakozz a Discordunkhoz](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Találkozás más tanulókkal | [Csatlakozz a Discordhoz](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## 5. Hibaelhárítás
 
-| Tünet                                     | Megoldás                                                        |
+| Jelenség                                   | Megoldás                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
-| `python not found`                        | Add hozzá a Pythont a PATH-hoz, vagy telepítés után nyisd meg újra a terminált            |
-| `pip` nem tud wheel-csomagokat készíteni (Windows)       | `pip install --upgrade pip setuptools wheel`, majd próbáld újra.        |
-| `ModuleNotFoundError: dotenv`             | Futtasd a következőt: `pip install -r requirements.txt` (a környezet nem lett telepítve).   |
-| A Docker build meghiúsul: *Nincs több szabad hely*        | Docker Desktop ▸ *Beállítások* ▸ *Erőforrások* → növeld a lemez méretét. |
-| A VS Code folyamatosan az újranyitást kéri         | Lehet, hogy mindkét lehetőség aktív; válassz egyet (venv **vagy** konténer)|
-| OpenAI 401 / 429 hibák                   | Ellenőrizd a `OPENAI_API_KEY` értékét / a kérések gyakorisági korlátait.             |
-| Hibák a Conda használatakor                        | Telepítsd a Microsoft AI-könyvtárakat a következővel: `conda install -c microsoft azure-ai-ml`|
+| `python not found`                        | Add hozzá a Pythont a PATH-hoz, vagy a telepítés után nyisd meg újra a terminált            |
+| `pip` nem sikerül a wheel-fájlok összeállítása (Windows)       | `pip install --upgrade pip setuptools wheel` majd próbáld újra.        |
+| `ModuleNotFoundError: dotenv`             | Futtasd a következőt `pip install -r requirements.txt` (a környezet nincs telepítve).   |
+| A Docker-összeállítás nem sikerül *Nincs több szabad hely*        | Docker Desktop ▸ *Beállítások* ▸ *Erőforrások* → növeld a lemez méretét. |
+| A VS Code folyton az újranyitást kéri         | Lehet, hogy mindkét lehetőség aktív; válaszd az egyiket: (virtuális környezet **vagy** konténer)|
+| OpenAI 401-es / 429-es hibák                   | Ellenőrizd az `OPENAI_API_KEY` értékét és a / kérések sebességkorlátait.             |
+| A Conda nem találja a kért Python-verziót    | Ellenőrizd, hogy a kiválasztott csatornán mely verziók érhetők el, vagy használd az A lehetőséget a Python.org-kiadáshoz. |
 
 ---
 

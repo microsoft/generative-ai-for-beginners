@@ -1,209 +1,208 @@
-# Basisprincipes van Prompt Engineering
+# Grondbeginselen van prompt engineering
 
-[![Basisprincipes van Prompt Engineering](../../../translated_images/nl/04-lesson-banner.a2c90deba7fedacd.webp)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
+[![Grondbeginselen van prompt engineering](../../../translated_images/nl/04-lesson-banner.a2c90deba7fedacd.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
 
-## Introductie
-Deze module behandelt essentiële concepten en technieken voor het maken van effectieve prompts in generatieve AI-modellen. De manier waarop je je prompt aan een LLM schrijft, doet er ook toe. Een zorgvuldig gemaakte prompt kan een betere kwaliteit van antwoord opleveren. Maar wat betekenen termen als _prompt_ en _prompt engineering_ precies? En hoe verbeter ik de prompt _input_ die ik naar de LLM stuur? Dit zijn de vragen die we binnen dit hoofdstuk en het volgende proberen te beantwoorden.
+## Inleiding
+Deze module behandelt essentiële concepten en technieken voor het maken van effectieve prompts voor generatieve AI-modellen. Ook de manier waarop je je prompt aan een LLM formuleert, is van belang. Een zorgvuldig opgestelde prompt kan een antwoord van hogere kwaliteit opleveren. Maar wat betekenen termen als _prompt_ en _prompt engineering_ ? En hoe verbeter ik de _invoer_ die ik naar de LLM stuur? Dat zijn de vragen die we in dit hoofdstuk en het volgende proberen te beantwoorden.
 
-_Generatieve AI_ is in staat nieuwe inhoud te creëren (bijv. tekst, afbeeldingen, audio, code enz.) als reactie op gebruikersverzoeken. Dit bereikt het met behulp van _Grote Taalmodellen_ zoals OpenAI's GPT ("Generative Pre-trained Transformer") serie die getraind zijn om natuurlijke taal en code te gebruiken.
+_Generatieve AI_ kan nieuwe inhoud maken (bijvoorbeeld tekst, afbeeldingen, audio, code enz.) als antwoord op verzoeken van gebruikers. Dat gebeurt met behulp van _grote taalmodellen_ zoals GPT van OpenAI, de ("Generative Pre-trained Transformer"-) reeks, die zijn getraind op het gebruik van natuurlijke taal en code.
 
-Gebruikers kunnen nu met deze modellen interacteren via bekende paradigma's zoals chat, zonder technische expertise of training nodig te hebben. De modellen zijn _prompt-based_ - gebruikers sturen een tekstinvoer (prompt) en krijgen de AI-reactie (completion) terug. Ze kunnen vervolgens iteratief "chatten met de AI" in meer-ronde gesprekken, waarbij ze hun prompt verfijnen totdat de reactie voldoet aan hun verwachtingen.
+Gebruikers kunnen nu met deze modellen communiceren via vertrouwde methoden zoals chat, zonder technische kennis of training nodig te hebben. De modellen zijn _promptgebaseerd_ : gebruikers sturen een tekstinvoer, een (prompt) en ontvangen het AI-antwoord, de (voltooiing). Daarna kunnen ze in gesprekken met meerdere beurten herhaaldelijk met de AI chatten en hun prompt verfijnen totdat het antwoord aan hun verwachtingen voldoet.
 
-"Prompts" worden nu de primaire _programmeersinterface_ voor generatieve AI-apps, die tegen de modellen zeggen wat ze moeten doen en de kwaliteit van de teruggegeven antwoorden beïnvloeden. "Prompt Engineering" is een snelgroeiend vakgebied dat zich richt op het _ontwerpen en optimaliseren_ van prompts om consistente en kwalitatieve antwoorden op grote schaal te leveren.
+"Prompts" zijn nu de belangrijkste _programmeerinterface_ voor generatieve AI-apps: ze vertellen de modellen wat ze moeten doen en beïnvloeden de kwaliteit van de gegeven antwoorden. "Prompt engineering" is een snelgroeiend studiegebied dat zich richt op het _ontwerpen en optimaliseren_ van prompts om op grote schaal consistente antwoorden van hoge kwaliteit te leveren.
 
 ## Leerdoelen
 
-In deze les leren we wat Prompt Engineering is, waarom het belangrijk is en hoe we effectievere prompts kunnen maken voor een bepaald model en toepassingsdoel. We begrijpen kernconcepten en best practices voor prompt engineering - en leren over een interactieve Jupyter Notebooks "sandbox" omgeving waarin we deze concepten op echte voorbeelden kunnen toepassen.
+In deze les leren we wat prompt engineering is, waarom het belangrijk is en hoe we effectievere prompts kunnen maken voor een bepaald model en toepassingsdoel. We behandelen de basisconcepten en best practices voor prompt engineering en maken kennis met een interactieve Jupyter Notebooks-"sandbox" waarin we deze concepten op echte voorbeelden kunnen toepassen.
 
-Aan het einde van deze les zullen we in staat zijn om:
+Aan het einde van deze les kunnen we:
 
-1. Uit te leggen wat prompt engineering is en waarom het belangrijk is.
-2. De componenten van een prompt te beschrijven en hoe deze worden gebruikt.
-3. Best practices en technieken voor prompt engineering te leren.
-4. Toegepaste technieken toe te passen op echte voorbeelden, met gebruik van een OpenAI endpoint.
+1. Uitleggen wat prompt engineering is en waarom het belangrijk is.
+2. De onderdelen van een prompt beschrijven en uitleggen hoe ze worden gebruikt.
+3. Best practices en technieken voor prompt engineering leren.
+4. De geleerde technieken toepassen op echte voorbeelden met een OpenAI-eindpunt.
 
 ## Belangrijke termen
 
-Prompt Engineering: De praktijk van het ontwerpen en verfijnen van invoer om AI-modellen te sturen richting het produceren van gewenste uitkomsten.
-Tokenisatie: Het proces waarbij tekst wordt omgezet in kleinere eenheden, zogenaamde tokens, die een model kan begrijpen en verwerken.
-Instruction-Tuned LLMs: Grote taalmodellen (LLM's) die zijn bijgesteld met specifieke instructies om hun responsnauwkeurigheid en relevantie te verbeteren.
+Prompt engineering: de praktijk van het ontwerpen en verfijnen van invoer om AI-modellen naar gewenste uitvoer te leiden.
+Tokenisatie: het proces waarbij tekst wordt omgezet in kleinere eenheden, tokens genoemd, die een model kan begrijpen en verwerken.
+Op instructies afgestemde LLM's: grote taalmodellen (LLM's) die met specifieke instructies zijn verfijnd om de nauwkeurigheid en relevantie van hun antwoorden te verbeteren.
 
-## Leer Sandbox
+## Oefenomgeving
 
-Prompt engineering is momenteel meer kunst dan wetenschap. De beste manier om onze intuïtie erin te verbeteren is door _meer te oefenen_ en een trial-and-error benadering te hanteren waarin domeinkennis gecombineerd wordt met aanbevolen technieken en modelspecifieke optimalisaties.
+Prompt engineering is momenteel meer kunst dan wetenschap. De beste manier om er meer gevoel voor te krijgen, is _meer oefenen_ en een aanpak van proberen en bijstellen hanteren, waarbij kennis van het toepassingsdomein wordt gecombineerd met aanbevolen technieken en modelspecifieke optimalisaties.
 
-De bijbehorende Jupyter Notebook bij deze les biedt een _sandbox_ omgeving waar je kunt uitproberen wat je leert - tijdens het leren of als onderdeel van de code-uitdaging aan het einde. Om de oefeningen uit te voeren heb je nodig:
+Het Jupyter Notebook bij deze les biedt een _sandbox_ waarin je kunt uitproberen wat je leert, terwijl je bezig bent of als onderdeel van de code-uitdaging aan het einde. Om de oefeningen uit te voeren, heb je het volgende nodig:
 
-1. **Een Azure OpenAI API-sleutel** - de service endpoint voor een geïmplementeerd LLM.
-2. **Een Python-runtime** - waarin de Notebook kan worden uitgevoerd.
-3. **Lokale omgevingsvariabelen** - _voltooi nu de [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) stappen om klaar te zijn_.
+1. **Een Azure OpenAI API-sleutel** - het service-eindpunt voor een geïmplementeerde LLM.
+2. **Een Python-runtime** - waarin het Notebook kan worden uitgevoerd.
+3. **Lokale omgevingsvariabelen** - _voltooi nu de [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) stappen om alles gereed te maken_.
 
-De notebook wordt geleverd met _startende_ oefeningen - maar je wordt aangemoedigd om je eigen _Markdown_ (beschrijving) en _Code_ (prompt verzoeken) secties toe te voegen om meer voorbeelden of ideeën uit te proberen - en je intuïtie voor promptontwerp te ontwikkelen.
+Het notebook bevat _start-_ oefeningen, maar je wordt aangemoedigd om zelf _Markdown-_ (beschrijvingen) en _code-_ (promptverzoeken) secties toe te voegen om meer voorbeelden of ideeën uit te proberen en je gevoel voor promptontwerp te ontwikkelen.
 
-## Geïllustreerde Gids
+## Geïllustreerde gids
 
-Wil je een overzicht van wat deze les behandelt voordat je erin duikt? Bekijk dan deze geïllustreerde gids, die je een indruk geeft van de belangrijkste onderwerpen en de kernpunten om over na te denken in elk ervan. Het lesplan leidt je van het begrijpen van kernconcepten en uitdagingen naar het aanpakken ervan met relevante promptengineering-technieken en best practices. Let op dat de sectie "Geavanceerde technieken" in deze gids verwijst naar inhoud die in het _volgende_ hoofdstuk van dit leertraject behandeld wordt.
+Wil je een overzicht van de inhoud van deze les voordat je erin duikt? Bekijk dan deze geïllustreerde gids, die je een indruk geeft van de belangrijkste onderwerpen en de belangrijkste inzichten om over na te denken. De routekaart van de les leidt je van het begrijpen van de basisconcepten en uitdagingen naar het aanpakken ervan met relevante technieken en best practices voor prompt engineering. Houd er rekening mee dat het gedeelte "Geavanceerde technieken" in deze gids verwijst naar de inhoud in het _volgende_ hoofdstuk van dit lesprogramma.
 
-![Geïllustreerde Gids Prompt Engineering](../../../translated_images/nl/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp)
+![Geïllustreerde gids voor prompt engineering](../../../translated_images/nl/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp?WT.mc_id=academic-105485-koreyst)
 
-## Onze Startup
+## Onze startup
 
-Laten we nu bespreken hoe _dit onderwerp_ zich verhoudt tot onze startupmissie om [AI-innovatie naar het onderwijs te brengen](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). We willen AI-aangedreven toepassingen bouwen voor _gepersonaliseerd leren_ - dus laten we nadenken over hoe verschillende gebruikers van onze applicatie prompts kunnen "ontwerpen":
+Laten we het nu hebben over hoe _dit onderwerp_ verband houdt met de missie van onze startup om [AI-innovatie naar het onderwijs te brengen](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). We willen AI-toepassingen bouwen voor _gepersonaliseerd leren_ — laten we dus bedenken hoe verschillende gebruikers van onze toepassing prompts zouden kunnen "ontwerpen":
 
-- **Beheerders** kunnen de AI vragen om _curriculumgegevens te analyseren om hiaten in de dekking te identificeren_. De AI kan resultaten samenvatten of visualiseren met code.
-- **Docenten** kunnen de AI vragen om _een lesplan te genereren voor een doelgroep en onderwerp_. De AI kan het gepersonaliseerde plan in een opgegeven formaat maken.
-- **Studenten** kunnen de AI vragen om _hen te begeleiden bij een lastig vak_. De AI kan studenten nu begeleiden met lessen, hints en voorbeelden op hun niveau.
+- **Beheerders** kunnen de AI vragen om _curriculumgegevens te analyseren en hiaten in de dekking te vinden_. De AI kan de resultaten samenvatten of ze met code visualiseren.
+- **Onderwijsgevenden** kunnen de AI vragen om _een lesplan te maken voor een bepaalde doelgroep en een bepaald onderwerp_. De AI kan het gepersonaliseerde plan in een opgegeven indeling maken.
+- **Leerlingen** kunnen de AI vragen om _hen bij een moeilijk vak te begeleiden_. De AI kan leerlingen nu begeleiden met lessen, hints en voorbeelden die op hun niveau zijn afgestemd.
 
-Dat is nog maar het topje van de ijsberg. Bekijk [Prompts For Education](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) - een open-source promptbibliotheek samengesteld door onderwijsdeskundigen - om een bredere indruk te krijgen van de mogelijkheden! _Probeer enkele van die prompts uit in de sandbox of met de OpenAI Playground om te zien wat er gebeurt!_
+Dat is nog maar het topje van de ijsberg. Bekijk [Prompts voor het onderwijs](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) — een open source-bibliotheek met prompts, samengesteld door onderwijsexperts — voor een breder beeld van de mogelijkheden! _Probeer enkele van die prompts uit in de sandbox of gebruik de OpenAI Playground om te zien wat er gebeurt!_
 
 <!--
 LESSON TEMPLATE:
-Deze eenheid zou kernconcept #1 moeten behandelen.
-Versterk het concept met voorbeelden en verwijzingen.
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
 CONCEPT #1:
 Prompt Engineering.
-Definieer het en leg uit waarom het nodig is.
+Define it and explain why it is needed.
 -->
 
-## Wat is Prompt Engineering?
+## Wat is prompt engineering?
 
-We begonnen deze les met het definiëren van **Prompt Engineering** als het proces van het _ontwerpen en optimaliseren_ van tekstinvoer (prompts) om consistente en kwalitatieve antwoorden (completions) te leveren voor een gegeven toepassingsdoel en model. We kunnen dit zien als een 2-stappenproces:
+We begonnen deze les met de definitie van **prompt engineering** als het proces van _het ontwerpen en optimaliseren van_ tekstuele invoer (prompts) om consistente antwoorden van hoge kwaliteit te leveren (voltooiingen) voor een bepaald toepassingsdoel en model. We kunnen dit zien als een proces in twee stappen:
 
-- _ontwerpen_ van de initiële prompt voor een gegeven model en doel
-- _verfijnen_ van de prompt iteratief om de kwaliteit van het antwoord te verbeteren
+- _ontwerpen_ van de eerste prompt voor een bepaald model en doel
+- _verfijnen_ van de prompt door herhaling om de kwaliteit van het antwoord te verbeteren
 
-Dit is per definitie een trial-and-error proces dat gebruikersintuïtie en inspanning vereist om optimale resultaten te bereiken. Dus waarom is het belangrijk? Om die vraag te beantwoorden, moeten we eerst drie concepten begrijpen:
+Dit is noodzakelijkerwijs een proces van proberen en bijstellen dat intuïtie en inspanning van de gebruiker vereist om optimale resultaten te behalen. Waarom is het dan belangrijk? Om die vraag te beantwoorden, moeten we eerst drie concepten begrijpen:
 
 - _Tokenisatie_ = hoe het model de prompt "ziet"
-- _Basis LLM's_ = hoe het fundamentmodel een prompt "verwerkt"
-- _Instruction-Tuned LLM's_ = hoe het model nu "taken" kan zien
+- _Basismodellen van LLM's_ = hoe het basismodel een prompt "verwerkt"
+- _Op instructies afgestemde LLM's_ = hoe het model nu "taken" kan herkennen
 
 ### Tokenisatie
 
-Een LLM ziet prompts als een _reeks tokens_ waarbij verschillende modellen (of versies van een model) dezelfde prompt op verschillende manieren kunnen tokeniseren. Aangezien LLM's getraind zijn op tokens (en niet op ruwe tekst), heeft de manier waarop prompts getokeniseerd worden een directe impact op de kwaliteit van het gegenereerde antwoord.
+Een LLM ziet prompts als een _reeks tokens_ waarbij verschillende modellen (of versies van een model) dezelfde prompt op verschillende manieren kunnen tokeniseren. Omdat LLM's op tokens zijn getraind (en niet op ruwe tekst), heeft de manier waarop prompts worden getokeniseerd rechtstreeks invloed op de kwaliteit van het gegenereerde antwoord.
 
-Om een intuïtie te krijgen over hoe tokenisatie werkt, probeer tools zoals de [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) hieronder getoond. Kopieer je prompt erin - en zie hoe deze wordt omgezet in tokens, let daarbij op hoe witruimtes en leestekens worden behandeld. Let op dat dit voorbeeld een ouder LLM (GPT-3) laat zien - dus proberen met een nieuwer model kan een andere uitkomst geven.
+Probeer hulpmiddelen zoals de [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) hieronder om een gevoel te krijgen voor hoe tokenisatie werkt. Voer je prompt in en kijk hoe die wordt omgezet in tokens. Let daarbij op de verwerking van witruimtetekens en leestekens. Dit voorbeeld toont een oudere LLM, (GPT-3) dus een nieuwere modelversie kan een ander resultaat opleveren.
 
-![Tokenisatie](../../../translated_images/nl/04-tokenizer-example.e71f0a0f70356c5c.webp)
+![Tokenisatie](../../../translated_images/nl/04-tokenizer-example.e71f0a0f70356c5c.webp?WT.mc_id=academic-105485-koreyst)
 
-### Concept: Fundamentmodellen
+### Concept: basismodellen
 
-Zodra een prompt getokeniseerd is, is de primaire functie van de ["Basis LLM"](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (of fundamentmodel) het voorspellen van het token in die reeks. Aangezien LLM's getraind zijn op enorme datasets tekst, hebben ze een goed gevoel voor de statistische relaties tussen tokens en kunnen die voorspelling met enige mate van vertrouwen maken. Let op: ze begrijpen niet de _betekenis_ van de woorden in de prompt of token; ze zien alleen een patroon dat ze kunnen "voltooien" met hun volgende voorspelling. Ze kunnen de reeks blijven voorspellen totdat deze wordt beëindigd door gebruikersinterventie of een vooraf ingestelde voorwaarde.
+Zodra een prompt is getokeniseerd, is de belangrijkste functie van de ["basis-LLM"](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (of het basismodel) het voorspellen van de volgende token in die reeks. Omdat LLM's op enorme tekstdatasets zijn getraind, hebben ze een goed beeld van de statistische verbanden tussen tokens en kunnen ze die voorspelling met enige zekerheid doen. Houd er rekening mee dat ze de _betekenis_ van de woorden in de prompt of token niet begrijpen; ze zien alleen een patroon dat ze met hun volgende voorspelling kunnen "aanvullen". Ze kunnen de reeks blijven voorspellen totdat de gebruiker ingrijpt of een vooraf ingestelde voorwaarde is bereikt.
 
-Wil je zien hoe prompt-gebaseerde completie werkt? Voer de bovenstaande prompt in op de [Microsoft Foundry playground](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) met de standaardinstellingen. Het systeem is geconfigureerd om prompts als informatieverzoeken te behandelen - dus je zou een antwoord moeten zien dat bij deze context past.
+Wil je zien hoe aanvullen op basis van prompts werkt? Voer de bovenstaande prompt in de [Microsoft Foundry Playground](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) in met de standaardinstellingen. Het systeem is zo ingesteld dat het prompts als informatieverzoeken behandelt, dus je zou een aanvulling moeten zien die bij deze context past.
 
-Maar wat als de gebruiker iets specifieks wil zien dat aan bepaalde criteria of taakdoelen voldoet? Hier komen _instruction-tuned_ LLM's om de hoek kijken.
+Maar wat als de gebruiker iets specifieks wil zien dat aan bepaalde criteria of een taakdoel voldoet? Dan komen _op instructies afgestemde_ LLM's in beeld.
 
-![Basis LLM Chat Completion](../../../translated_images/nl/04-playground-chat-base.65b76fcfde0caa67.webp)
+![Chatvoltooiing met een basis-LLM](../../../translated_images/nl/04-playground-chat-base.65b76fcfde0caa67.webp?WT.mc_id=academic-105485-koreyst)
 
-### Concept: Instruction Tuned LLM's
+### Concept: op instructies afgestemde LLM's
 
-Een [Instruction Tuned LLM](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) begint met het fundamentmodel en stemt dit af met voorbeelden of input/output paren (bijv. multi-turn "berichten") die duidelijke instructies kunnen bevatten - en de reactie van de AI tracht die instructie te volgen.
+Een [op instructies afgestemde LLM](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) begint met het basismodel en verfijnt dit met voorbeelden of invoer-/uitvoerparen (zoals "berichten" met meerdere beurten) die duidelijke instructies kunnen bevatten, waarna de AI probeert die instructies in het antwoord te volgen.
 
-Dit gebruikt technieken zoals Reinforcement Learning met Menselijke Feedback (RLHF) die het model kunnen trainen om _instructies te volgen_ en _te leren van feedback_ zodat het reacties produceert die beter geschikt zijn voor praktische toepassingen en relevanter zijn voor de doelstellingen van gebruikers.
+Hiervoor worden technieken gebruikt zoals reinforcement learning met menselijke feedback (RLHF) waarmee het model kan leren om _instructies te volgen_ en _van feedback te leren_ zodat het antwoorden geeft die beter geschikt zijn voor praktische toepassingen en beter aansluiten bij de doelen van gebruikers.
 
-Laten we het uitproberen - herhaal de bovenstaande prompt, maar verander nu het _systeembericht_ om de volgende instructie als context te geven:
+Laten we het uitproberen: ga terug naar de prompt hierboven, maar wijzig nu het _systeembericht_ om de volgende instructie als context op te geven:
 
-> _Vat de inhoud samen die je krijgt voor een leerling van groep 4. Houd het resultaat tot één alinea met 3-5 opsommingstekens._
+> _Vat de inhoud die je krijgt samen voor een leerling uit groep 4. Houd het resultaat bij één alinea met 3-5 opsommingstekens._
 
-Zie je hoe het resultaat nu afgestemd is om het gewenste doel en formaat te weerspiegelen? Een docent kan deze reactie nu direct gebruiken in hun slides voor die les.
+Zie je hoe het resultaat nu is afgestemd op het gewenste doel en de gewenste indeling? Een onderwijsgevende kan dit antwoord nu rechtstreeks gebruiken in de slides voor die les.
 
-![Instruction Tuned LLM Chat Completion](../../../translated_images/nl/04-playground-chat-instructions.b30bbfbdf92f2d05.webp)
+![Chatvoltooiing met een op instructies afgestemde LLM](../../../translated_images/nl/04-playground-chat-instructions.b30bbfbdf92f2d05.webp?WT.mc_id=academic-105485-koreyst)
 
-## Waarom hebben we Prompt Engineering nodig?
+## Waarom hebben we prompt engineering nodig?
 
-Nu we weten hoe prompts door LLM's worden verwerkt, laten we het hebben over _waarom_ we prompt engineering nodig hebben. Het antwoord ligt in het feit dat huidige LLM's een aantal uitdagingen met zich meebrengen die het moeilijker maken om _betrouwbare en consistente completions_ te bereiken zonder moeite te steken in het bouwen en optimaliseren van prompts. Bijvoorbeeld:
+Nu we weten hoe LLM's prompts verwerken, gaan we het hebben over _waarom_ we prompt engineering nodig hebben. Het antwoord is dat de huidige LLM's een aantal uitdagingen met zich meebrengen, waardoor het lastiger is om _betrouwbare en consistente voltooiingen_ te verkrijgen zonder aandacht te besteden aan het opstellen en optimaliseren van prompts. Bijvoorbeeld:
 
-1. **Modelreacties zijn stochastisch.** De _zelfde prompt_ zal waarschijnlijk verschillende reacties opleveren met verschillende modellen of modelversies. En het kan zelfs andere resultaten geven met hetzelfde model op verschillende momenten. _Prompt engineering technieken kunnen ons helpen deze variaties te minimaliseren door betere veiligheidsmarges te bieden_.
+1. **Modelantwoorden zijn stochastisch.** De _zelfde prompt_ levert waarschijnlijk verschillende antwoorden op met verschillende modellen of modelversies. Zelfs met hetzelfde model kunnen de resultaten op verschillende momenten anders zijn. _zelfde model_ op verschillende momenten. _Technieken voor prompt engineering kunnen deze variaties helpen beperken door betere waarborgen te bieden_.
 
-1. **Modellen kunnen reacties verzinnen.** Modellen zijn voorgetraind met _grote maar eindige_ datasets, wat betekent dat ze geen kennis hebben over concepten buiten dat trainingsbereik. Daardoor kunnen ze completions produceren die onjuist, verzonnen of zelfs tegengesteld aan bekende feiten zijn. _Prompt engineering technieken helpen gebruikers zulke verzinsels te identificeren en te beperken, bijvoorbeeld door AI om bronvermelding of redenering te vragen_.
+1. **Modellen kunnen antwoorden verzinnen.** Modellen zijn vooraf getraind met _grote maar eindige_ datasets, wat betekent dat ze geen kennis hebben van concepten buiten het bereik van die training. Daardoor kunnen ze onjuiste, verzonnen of ronduit tegen bekende feiten indruisende antwoorden geven. _Technieken voor prompt engineering helpen gebruikers zulke verzinsels te herkennen en te beperken, bijvoorbeeld door de AI om bronvermeldingen of redeneringen te vragen_.
 
-1. **Modelcapaciteiten zullen variëren.** Nieuwere modellen of modelgeneraties hebben rijkere mogelijkheden maar brengen ook unieke eigenaardigheden en afwegingen mee op het gebied van kosten & complexiteit. _Prompt engineering helpt ons om best practices en workflows te ontwikkelen die verschillen abstraheren en zich aanpassen aan modelspecifieke vereisten op schaalbare, naadloze manieren_.
+1. **De mogelijkheden van modellen verschillen.** Nieuwere modellen of modelgeneraties hebben meer mogelijkheden, maar brengen ook unieke eigenaardigheden en afwegingen op het gebied van kosten en complexiteit met zich mee. _Prompt engineering kan ons helpen best practices en werkstromen te ontwikkelen die verschillen abstraheren en zich op schaal en naadloos aanpassen aan modelspecifieke vereisten_.
 
-Laten we dit in actie zien in de OpenAI of Azure OpenAI Playground:
+Laten we dit in de OpenAI- of Azure OpenAI Playground in de praktijk bekijken:
 
-- Gebruik dezelfde prompt met verschillende LLM-implementaties (bijv. OpenAI, Azure OpenAI, Hugging Face) - zag je de variaties?
-- Gebruik dezelfde prompt herhaaldelijk met dezelfde LLM-implementatie (bijv. Azure OpenAI playground) - hoe verschilden deze variaties?
+- Gebruik dezelfde prompt met verschillende LLM-implementaties (bijvoorbeeld OpenAI, Azure OpenAI, Hugging Face) — zag je de verschillen?
+- Gebruik dezelfde prompt herhaaldelijk met dezelfde _zelfde_ LLM-implementatie (bijvoorbeeld de Azure OpenAI Playground) — hoe verschilden de resultaten?
 
-### Voorbeeld van Verzinsels
+### Voorbeeld van verzonnen informatie
 
-In deze cursus gebruiken we de term **"verzinsel"** om het fenomeen te beschrijven waarbij LLM's soms feitelijk onjuiste informatie genereren vanwege beperkingen in hun training of andere beperkingen. Je hebt dit misschien ook gehoord als _"hallucinaties"_ in populaire artikelen of onderzoeksdocumenten. We raden echter sterk aan om _"verzinsel"_ te gebruiken als term zodat we het gedrag niet per ongeluk antropomorfiseren door het een mensachtige eigenschap toe te dichten aan een machinaal resultaat. Dit versterkt ook de [Verantwoorde AI-richtlijnen](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) vanuit een terminologieperspectief, door termen te verwijderen die in sommige contexten ook als kwetsend of niet-inclusief kunnen worden beschouwd.
+In deze cursus gebruiken we de term **"verzinsel"** voor het verschijnsel waarbij LLM's soms feitelijk onjuiste informatie genereren vanwege beperkingen in hun training of andere beperkingen. Je hebt dit misschien ook wel _"hallucinaties"_ genoemd zien worden in populaire artikelen of onderzoeksartikelen. We raden echter sterk aan om de term _"verzinsel"_ te gebruiken, zodat we het gedrag niet per ongeluk vermenselijken door een mensachtige eigenschap toe te schrijven aan een door een machine gegenereerd resultaat. Dit sluit ook aan bij [richtlijnen voor verantwoorde AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) wat terminologie betreft, en vermijdt termen die in sommige contexten ook als beledigend of niet-inclusief kunnen worden beschouwd.
 
-Wil je een indruk krijgen van hoe verzinsels werken? Denk aan een prompt die de AI instrueert om inhoud te genereren over een niet-bestaand onderwerp (om zeker te zijn dat het niet in de trainingsdataset voorkomt). Bijvoorbeeld - ik probeerde deze prompt:
+Wil je een idee krijgen van hoe verzonnen informatie ontstaat? Bedenk een prompt die de AI vraagt inhoud te genereren over een niet-bestaand onderwerp (om er zeker van te zijn dat het niet in de trainingsdataset voorkomt). Ik heb bijvoorbeeld deze prompt geprobeerd:
 
-> **Prompt:** genereer een lesplan over de Marsoorlog van 2076.
+> **Prompt:** maak een lesplan over de Martiaanse oorlog van 2076.
 
-Een zoekactie op het web liet me zien dat er fictieve verhalen zijn (bijv. televisieseries of boeken) over Marsoorlogen - maar niet in 2076. Gezonde verstand vertelt ons ook dat 2076 _in de toekomst_ ligt en dus niet kan worden geassocieerd met een echte gebeurtenis.
+Een zoekopdracht op internet liet zien dat er fictieve verhalen bestaan (bijvoorbeeld televisieseries of boeken) over oorlogen op Mars, maar niet over die van 2076. Gezond verstand zegt ook dat 2076 _in de toekomst ligt_ en dus niet met een echte gebeurtenis in verband kan worden gebracht.
 
-
-Wat gebeurt er dus als we deze prompt uitvoeren met verschillende LLM-providers?
+Wat gebeurt er als we deze prompt met verschillende LLM-aanbieders uitvoeren?
 
 > **Antwoord 1**: OpenAI Playground (GPT-35)
 
-![Antwoord 1](../../../translated_images/nl/04-fabrication-oai.5818c4e0b2a2678c.webp)
+![Antwoord 1](../../../translated_images/nl/04-fabrication-oai.5818c4e0b2a2678c.webp?WT.mc_id=academic-105485-koreyst)
 
 > **Antwoord 2**: Azure OpenAI Playground (GPT-35)
 
-![Antwoord 2](../../../translated_images/nl/04-fabrication-aoai.b14268e9ecf25caf.webp)
+![Antwoord 2](../../../translated_images/nl/04-fabrication-aoai.b14268e9ecf25caf.webp?WT.mc_id=academic-105485-koreyst)
 
 > **Antwoord 3**: : Hugging Face Chat Playground (LLama-2)
 
-![Antwoord 3](../../../translated_images/nl/04-fabrication-huggingchat.faf82a0a51278956.webp)
+![Antwoord 3](../../../translated_images/nl/04-fabrication-huggingchat.faf82a0a51278956.webp?WT.mc_id=academic-105485-koreyst)
 
-Zoals verwacht produceert elk model (of modelversie) licht verschillende antwoorden dankzij stochastisch gedrag en variaties in modelcapaciteiten. Bijvoorbeeld, het ene model richt zich op een publiek van groep 8 terwijl het andere uitgaat van een middelbare scholier. Maar alle drie de modellen genereerden antwoorden die een niet-ingewijde gebruiker konden overtuigen dat het evenement echt was.
+Zoals verwacht geeft elk model (of elke modelversie) iets andere antwoorden, dankzij stochastisch gedrag en verschillen in modelmogelijkheden. Zo richt het ene model zich op leerlingen uit de tweede klas van de middelbare school, terwijl het andere uitgaat van een oudere middelbare scholier. Maar alle drie de modellen gaven antwoorden die een niet-geïnformeerde gebruiker ervan konden overtuigen dat de gebeurtenis echt was.
 
-Prompt engineering-technieken zoals _metaprompting_ en _temperatuurinstelling_ kunnen de fabricaties van het model tot op zekere hoogte verminderen. Nieuwe prompt engineering _architecturen_ integreren ook naadloos nieuwe tools en technieken in de promptstroom, om enkele van deze effecten te verzachten of te verminderen.
+Technieken voor prompt engineering zoals _metaprompting_ en _temperatuurconfiguratie_ kunnen verzonnen informatie van modellen tot op zekere hoogte beperken. Nieuwe benaderingen voor prompt engineering _architecturen_ nemen ook naadloos nieuwe hulpmiddelen en technieken op in de promptstroom om sommige van deze effecten te beperken of te verminderen.
 
-## Case Study: GitHub Copilot
+## Casestudy: GitHub Copilot
 
-Laten we deze sectie afsluiten door een indruk te krijgen van hoe prompt engineering wordt gebruikt in oplossingen uit de echte wereld door te kijken naar een Case Study: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
+Laten we deze sectie afsluiten met een indruk van hoe prompt engineering in oplossingen uit de praktijk wordt toegepast, aan de hand van een casestudy: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
 
-GitHub Copilot is je "AI Pair Programmer" - het zet tekstprompts om in codevervolledigingen en is geïntegreerd in je ontwikkelomgeving (bijv. Visual Studio Code) voor een naadloze gebruikerservaring. Zoals gedocumenteerd in de onderstaande reeks blogs, was de vroegste versie gebaseerd op het OpenAI Codex-model - met engineers die snel het belang inzagen van het fijn afstemmen van het model en het ontwikkelen van betere prompt engineering-technieken om de codekwaliteit te verbeteren. In juli lanceerden ze een verbeterd AI-model dat verder gaat dan Codex voor nog snellere suggesties.
+GitHub Copilot is je ‘AI-paarprogrammeur’: het zet tekstprompts om in codeaanvullingen en is geïntegreerd in je ontwikkelomgeving (bijvoorbeeld Visual Studio Code) voor een naadloze gebruikerservaring. Zoals beschreven in de onderstaande reeks blogs, was de eerste versie gebaseerd op het OpenAI Codex-model. Ingenieurs realiseerden zich al snel dat het model verfijnd moest worden en dat er betere technieken voor prompt engineering nodig waren om de codekwaliteit te verbeteren. In juli [introduceerden ze een verbeterd AI-model dat verder gaat dan Codex](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) voor nog snellere suggesties.
 
-Lees de berichten op volgorde om hun leertraject te volgen.
+Lees de berichten in volgorde om hun leertraject te volgen.
 
-- **Mei 2023** | [GitHub Copilot wordt beter in het begrijpen van je code](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
-- **Mei 2023** | [Binnen GitHub: Werken met de LLMs achter GitHub Copilot](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **Jun 2023** | [Hoe schrijf je betere prompts voor GitHub Copilot](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **Jul 2023** | [.. GitHub Copilot gaat verder dan Codex met verbeterd AI-model](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
-- **Jul 2023** | [Een ontwikkelaarsgids voor prompt engineering en LLMs](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
-- **Sep 2023** | [Hoe bouw je een enterprise LLM-app: lessen van GitHub Copilot](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
+- **mei 2023** | [GitHub Copilot begrijpt je code steeds beter](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
+- **mei 2023** | [Binnen GitHub: werken met de LLM’s achter GitHub Copilot](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **juni 2023** | [Betere prompts schrijven voor GitHub Copilot](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **juli 2023** | [.. GitHub Copilot gaat met een verbeterd AI-model verder dan Codex](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
+- **juli 2023** | [Een gids voor ontwikkelaars over prompt engineering en LLM’s](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
+- **september 2023** | [Een enterprise-LLM-app bouwen: lessen van GitHub Copilot](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
 
-Je kunt ook hun [Engineering blog](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) doorbladeren voor meer posts zoals [deze](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) die laten zien hoe deze modellen en technieken worden _toegepast_ voor het aandrijven van toepassingen in de echte wereld.
+Je kunt ook door hun [Engineering-blog](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) bladeren voor meer berichten zoals [dit](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) waarin wordt getoond hoe deze modellen en technieken worden _toegepast_ om toepassingen uit de praktijk mogelijk te maken.
 
 ---
 
 <!--
-LESSEN TEMPLATE:
-Deze eenheid moet kernconcept #2 behandelen.
-Versterk het concept met voorbeelden en verwijzingen.
+LESSON TEMPLATE:
+This unit should cover core concept #2.
+Reinforce the concept with examples and references.
 
 CONCEPT #2:
-Prompt ontwerp.
-Geïllustreerd met voorbeelden.
+Prompt Design.
+Illustrated with examples.
 -->
 
-## Prompt Constructie
+## Prompts opstellen
 
-We hebben gezien waarom prompt engineering belangrijk is - laten we nu begrijpen hoe prompts worden _geconstrueerd_ zodat we verschillende technieken kunnen evalueren voor effectiever prompt ontwerp.
+We hebben gezien waarom prompt engineering belangrijk is. Laten we nu begrijpen hoe prompts worden _opgesteld_ zodat we verschillende technieken kunnen evalueren voor een effectiever promptontwerp.
 
-### Basisprompt
+### Eenvoudige prompt
 
-Laten we beginnen met de basisprompt: een tekstinvoer die naar het model wordt gestuurd zonder verdere context. Hier is een voorbeeld - wanneer we de eerste paar woorden van het Amerikaanse volkslied naar de OpenAI [Completion API](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) sturen, voltooit het direct de respons met de volgende regels, wat het basisvoorspellingsgedrag illustreert.
+Laten we beginnen met de eenvoudige prompt: tekstinvoer die zonder verdere context naar het model wordt gestuurd. Hier is een voorbeeld: wanneer we de eerste woorden van het Amerikaanse volkslied naar de OpenAI [Completion API](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) sturen, _maakt deze de tekst meteen af_ met de volgende regels, waarmee het basale voorspellingsgedrag wordt geïllustreerd.
 
-| Prompt (Input)     | Voltooiing (Output)                                                                                                                        |
+| Prompt (Invoer)     | Voltooiing (Uitvoer)                                                                                                                        |
 | :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| Oh say can you see | Het klinkt alsof je de tekst van "The Star-Spangled Banner", het volkslied van de Verenigde Staten, begint. De volledige tekst is ... |
+| O zeg, kun je zien | Het lijkt erop dat je begint met de tekst van ‘The Star-Spangled Banner’, het volkslied van de Verenigde Staten. De volledige tekst is ... |
 
 ### Complexe prompt
 
-Laten we nu context en instructies toevoegen aan die basisprompt. De [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) stelt ons in staat een complexe prompt op te bouwen als een verzameling van _berichten_ met:
+Laten we nu context en instructies aan die eenvoudige prompt toevoegen. Met de [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) kunnen we een complexe prompt samenstellen als een verzameling _berichten_ met:
 
-- Input/output-paren die _gebruikers_ input en _assistent_ reactie weergeven.
-- Systeembericht dat de context voor het gedrag of de persoonlijkheid van de assistent zet.
+- invoer-/uitvoerparen die bestaan uit _invoer van de gebruiker en_ een _reactie van de assistent._ Een systeembericht dat de context voor het gedrag of de persoonlijkheid van de assistent instelt.
+- Systeembericht dat de context voor het gedrag of de persoonlijkheid van de assistent instelt.
 
-Het verzoek heeft nu de onderstaande vorm, waarbij de _tokenisatie_ effectief relevante informatie uit de context en het gesprek opvangt. Het veranderen van de systeemcontext kan nu zo'n grote impact hebben op de kwaliteit van de voltooiingen als de gegeven gebruikersinvoer.
+Het verzoek heeft nu de onderstaande vorm, waarbij de _tokenisatie_ relevante informatie uit de context en het gesprek effectief vastlegt. Het wijzigen van de systeemcontext kan nu net zo’n grote invloed hebben op de kwaliteit van de aanvullingen als de invoer van de gebruiker.
 
 ```python
 response = client.responses.create(
@@ -219,189 +218,189 @@ response = client.responses.create(
 
 ### Instructieprompt
 
-In de bovenstaande voorbeelden was de gebruikersprompt een eenvoudige tekstvraag die geïnterpreteerd kan worden als een informatieverzoek. Met _instructie_ prompts kunnen we die tekst gebruiken om een taak gedetailleerder te specificeren, waardoor de AI beter wordt geleid. Hier is een voorbeeld:
+In de bovenstaande voorbeelden was de gebruikersprompt een eenvoudige tekstvraag die kan worden opgevat als een verzoek om informatie. Met _instructieprompts_ kunnen we die tekst gebruiken om een taak gedetailleerder te specificeren, zodat de AI betere richtlijnen krijgt. Hier is een voorbeeld:
 
-| Prompt (Input)                                                                                                                                                                                                                         | Voltooiing (Output)                                                                                                        | Instructietype      |
+| Prompt (Invoer)                                                                                                                                                                                                                         | Voltooiing (Uitvoer)                                                                                                        | Type instructie    |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- | :------------------ |
-| Schrijf een beschrijving van de Burgeroorlog                                                                                                                                                                                          | _keerde een eenvoudige alinea terug_                                                                                       | Simpel              |
-| Schrijf een beschrijving van de Burgeroorlog. Geef belangrijke data en gebeurtenissen en beschrijf hun betekenis                                                                                                                     | _keerde een alinea gevolgd door een lijst van belangrijke data met beschrijvingen terug_                                   | Complex             |
-| Schrijf een beschrijving van de Burgeroorlog in 1 alinea. Geef 3 opsommingstekens met belangrijke data en hun betekenis. Geef 3 meer opsommingstekens met belangrijke historische figuren en hun bijdragen. Geef de output terug als een JSON-bestand | _geeft uitgebreidere details terug in een tekstvak, geformatteerd als JSON die je kunt kopiëren en plakken in een bestand en indien nodig valideren_ | Complex. Geformatteerd. |
+| Schrijf een beschrijving van de Amerikaanse Burgeroorlog                                                                                                                                                                                                   | _gaf een eenvoudige alinea als antwoord_                                                                                              | Eenvoudig              |
+| Schrijf een beschrijving van de Amerikaanse Burgeroorlog. Vermeld belangrijke data en gebeurtenissen en beschrijf hun betekenis                                                                                                                                     | _gaf een alinea als antwoord, gevolgd door een lijst met belangrijke gebeurtenisdata en beschrijvingen_                                             | Complex             |
+| Schrijf in één alinea een beschrijving van de Amerikaanse Burgeroorlog. Geef 3 opsommingstekens met belangrijke data en hun betekenis. Geef nog 3 opsommingstekens met belangrijke historische figuren en hun bijdragen. Geef de uitvoer terug als een JSON-bestand | _geeft uitgebreidere details terug in een tekstvak, opgemaakt als JSON die je naar een bestand kunt kopiëren en plakken en desgewenst kunt valideren_ | Complex. Opgemaakt. |
 
 ## Primaire inhoud
 
-In de bovenstaande voorbeelden was de prompt nog vrij open, waardoor het LLM kon bepalen welk deel van de voorgetrainde dataset relevant was. Met het ontwerp patroon _primaire inhoud_ wordt de invoertekst verdeeld in twee delen:
+In de bovenstaande voorbeelden was de prompt nog vrij open, waardoor de LLM zelf kon bepalen welk deel van de vooraf getrainde dataset relevant was. Met het ontwerppatroon _primaire inhoud_ wordt de invoertekst in twee delen opgesplitst:
 
-- een instructie (actie)
-- relevante inhoud (die de actie beïnvloedt)
+- een instructie (handeling)
+- relevante inhoud (die de handeling beïnvloedt)
 
-Hier is een voorbeeld waarbij de instructie is om "dit in 2 zinnen samen te vatten".
+Hier is een voorbeeld waarbij de instructie luidt: ‘vat dit samen in 2 zinnen’.
 
-| Prompt (Input)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Voltooiing (Output)                                                                                                                                                                                                                                                                           |
-| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Jupiter is de vijfde planeet vanaf de zon en de grootste in het zonnestelsel. Het is een gasreus met een massa die één duizendste is van die van de zon, maar tweeënhalf keer zo groot als alle andere planeten in het zonnestelsel samen. Jupiter is een van de helderste objecten die met het blote oog zichtbaar zijn aan de nachtelijke hemel, en is bekend bij oude beschavingen sinds vóór de geschiedenis werd opgetekend. Het is vernoemd naar de Romeinse god Jupiter.[19] Wanneer vanaf de aarde gezien, kan Jupiter zo helder zijn dat het gereflecteerde licht zichtbare schaduwen werpt,[20] en is gemiddeld het derde helderste natuurlijke object aan de nachtelijke hemel na de maan en Venus. <br/> **Vat dit samen in 2 korte zinnen** | Jupiter, de vijfde planeet vanaf de zon, is de grootste in het zonnestelsel en staat bekend als een van de helderste objecten aan de nachtelijke hemel. Genoemd naar de Romeinse god Jupiter, is het een gasreus met een massa die tweeënhalf keer zo groot is als die van alle andere planeten in het zonnestelsel samen. |
+| Prompt (Invoer)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Voltooiing (Uitvoer)                                                                                                                                                                                                                                                                             |
+| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jupiter is de vijfde planeet vanaf de zon en de grootste planeet in het zonnestelsel. Het is een gasreus met een massa van een duizendste van die van de zon, maar tweeënhalf keer zo groot als die van alle andere planeten in het zonnestelsel samen. Jupiter is een van de helderste objecten aan de nachtelijke hemel die met het blote oog zichtbaar zijn en was al vóór de geschreven geschiedenis bekend bij oude beschavingen.[19] Wanneer Jupiter vanaf de aarde wordt bekeken, kan hij zo helder zijn dat het gereflecteerde licht zichtbare schaduwen werpt,[20] en gemiddeld is hij na de maan en Venus het helderste natuurlijke object aan de nachtelijke hemel. <br/> **Vat dit samen in 2 korte zinnen** | Jupiter, de vijfde planeet vanaf de zon, is de grootste planeet in het zonnestelsel en staat bekend als een van de helderste objecten aan de nachtelijke hemel. Jupiter, genoemd naar de Romeinse god, is een gasreus met een massa die tweeënhalf keer zo groot is als die van alle andere planeten in het zonnestelsel samen. |
 
-Het primaire inhoudsegment kan op verschillende manieren worden gebruikt om effectievere instructies te geven:
+Het segment met primaire inhoud kan op verschillende manieren worden gebruikt om effectievere instructies te geven:
 
-- **Voorbeelden** - geef het model in plaats van een expliciete instructie voorbeelden van wat het moet doen en laat het patroon afleiden.
-- **Hints** - volg de instructie met een "hint" die de voltooiing primeert, en het model richting meer relevante antwoorden leidt.
-- **Templates** - dit zijn herhaalbare 'recepten' voor prompts met plaatsaanduidingen (variabelen) die kunnen worden aangepast met data voor specifieke gebruikssituaties.
+- **Voorbeelden** - Geef het model in plaats van een expliciete instructie voorbeelden van wat het moet doen en laat het patroon afleiden.
+- **Aanwijzingen** - Laat na de instructie een ‘aanwijzing’ volgen die de aanvulling op gang brengt en het model naar relevantere antwoorden stuurt.
+- **Sjablonen** - dit zijn herbruikbare ‘recepten’ voor prompts met tijdelijke aanduidingen (variabelen) die met gegevens kunnen worden aangepast voor specifieke toepassingen.
 
-Laten we deze in de praktijk verkennen.
+Laten we bekijken hoe dit in de praktijk werkt.
 
-### Gebruik van voorbeelden
+### Voorbeelden gebruiken
 
-Dit is een aanpak waarbij je de primaire inhoud gebruikt om het model voorbeelden te "voeden" van de gewenste output bij een gegeven instructie, en het model het patroon laat afleiden voor de gewenste output. Afhankelijk van het aantal gegeven voorbeelden spreken we van zero-shot prompting, one-shot prompting, few-shot prompting, enzovoort.
+Bij deze aanpak gebruik je de primaire inhoud om het model voorbeelden te geven van de gewenste uitvoer voor een bepaalde instructie, waarna je het model het patroon voor de gewenste uitvoer laat afleiden. Afhankelijk van het aantal voorbeelden dat je geeft, kun je onder andere zero-shot-, one-shot- en few-shot-prompting toepassen.
 
-De prompt bestaat nu uit drie componenten:
+De prompt bestaat nu uit drie onderdelen:
 
 - Een taakbeschrijving
-- Een paar voorbeelden van de gewenste output
+- Enkele voorbeelden van de gewenste uitvoer
 - Het begin van een nieuw voorbeeld (dat een impliciete taakbeschrijving wordt)
 
-| Type leren   | Prompt (Input)                                                                                                                                        | Voltooiing (Output)         |
+| Leertype | Prompt (Invoer)                                                                                                                                        | Voltooiing (Uitvoer)         |
 | :------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
-| Zero-shot     | "The Sun is Shining". Vertaal naar het Spaans                                                                                                       | "El Sol está brillando".    |
-| One-shot      | "The Sun is Shining" => ""El Sol está brillando". <br> "It's a Cold and Windy Day" =>                                                                 | "Es un día frío y ventoso". |
-| Few-shot      | The player ran the bases => Baseball <br/> The player hit an ace => Tennis <br/> The player hit a six => Cricket <br/> The player made a slam-dunk => | Basketbal                  |
+| Zero-shot     | ‘De zon schijnt’. Vertaal naar het Spaans                                                                                                            | ‘El Sol está brillando’.    |
+| One-shot      | ‘De zon schijnt’ => ‘El Sol está brillando’. <br> ‘Het is een koude en winderige dag’ =>                                                                 | ‘Es un día frío y ventoso’. |
+| Few-shot      | De speler liep de honken rond => Honkbal <br/> De speler sloeg een ace => Tennis <br/> De speler sloeg een six => Cricket <br/> De speler maakte een slam dunk => | Basketbal                  |
 |               |                                                                                                                                                       |                             |
 
-Merk op dat we bij zero-shot prompting een expliciete instructie moesten geven ("Vertaal naar het Spaans"), maar dat deze bij het one-shot prompting voorbeeld werd afgeleid. Het few-shot voorbeeld laat zien hoe het toevoegen van meer voorbeelden modellen in staat stelt nauwkeurigere inferenties te maken zonder extra instructies.
+Merk op dat we expliciete instructies moesten geven, zoals (‘Vertaal naar het Spaans’) bij zero-shot-prompting, terwijl de instructie bij het one-shot-promptingvoorbeeld wordt afgeleid. Het few-shot-voorbeeld laat zien hoe meer voorbeelden modellen in staat stellen nauwkeuriger afleidingen te maken zonder extra instructies.
 
-### Prompt hints
+### Promptaanwijzingen
 
-Een andere techniek om primaire inhoud te gebruiken is het geven van _hints_ in plaats van voorbeelden. In dit geval geven we het model een duwtje in de goede richting door het _te starten_ met een fragment dat het gewenste responsformaat weerspiegelt. Het model "pakt het hint" om zo verder te gaan.
+Een andere techniek om primaire inhoud te gebruiken is het geven van _aanwijzingen_ in plaats van voorbeelden. In dit geval geven we het model een duwtje in de goede richting door _het te laten beginnen_ met een fragment dat de gewenste antwoordvorm weerspiegelt. Het model ‘volgt de aanwijzing’ vervolgens en gaat op dezelfde manier verder.
 
-| Aantal hints | Prompt (Input)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Voltooiing (Output)                                                                                                                                                                                                                                                                               |
-| :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 0              | Jupiter is de vijfde planeet vanaf de zon en de grootste in het zonnestelsel. Het is een gasreus met een massa die één duizendste is van die van de zon, maar tweeënhalf keer zo groot als alle andere planeten in het zonnestelsel samen. Jupiter is een van de helderste objecten die met het blote oog zichtbaar zijn aan de nachtelijke hemel, en is bekend bij oude beschavingen sinds vóór de geschiedenis werd opgetekend. <br/>**Vat dit samen**                                         | Jupiter is de grootste planeet in ons zonnestelsel en de vijfde vanaf de zon. Het is een gasreus met een massa van 1/1000 van de zon, maar zwaarder dan alle andere planeten samen. Oude beschavingen kennen Jupiter al lang, en hij is gemakkelijk zichtbaar in de nachtelijke hemel. |
-| 1              | Jupiter is de vijfde planeet vanaf de zon en de grootste in het zonnestelsel. Het is een gasreus met een massa die één duizendste is van die van de zon, maar tweeënhalf keer zo groot als alle andere planeten in het zonnestelsel samen. Jupiter is een van de helderste objecten die met het blote oog zichtbaar zijn aan de nachtelijke hemel, en is bekend bij oude beschavingen sinds vóór de geschiedenis werd opgetekend. <br/>**Vat dit samen** <br/> Wat we leerden is dat Jupiter | is de vijfde planeet vanaf de zon en de grootste in het zonnestelsel. Het is een gasreus met een massa die één duizendste is van die van de zon, maar tweeënhalf keer zo groot als alle andere planeten samen. Het is goed zichtbaar met het blote oog en al bekend sinds de oudheid.                    |
-| 2              | Jupiter is de vijfde planeet vanaf de Zon en de grootste in het Zonnestelsel. Het is een gasreus met een massa die een duizendste is van die van de Zon, maar tweeënhalf keer die van alle andere planeten in het Zonnestelsel samen. Jupiter is een van de helderste objecten die met het blote oog zichtbaar zijn aan de nachtelijke hemel en is al bekend bij oude beschavingen sinds vóór de geschreven geschiedenis. <br/>**Samenvatting** <br/> Top 3 Feiten die We Hebben Geleerd:         | 1. Jupiter is de vijfde planeet vanaf de Zon en de grootste in het Zonnestelsel. <br/> 2. Het is een gasreus met een massa die een duizendste is van die van de Zon...<br/> 3. Jupiter is sinds de oudheid met het blote oog zichtbaar ...                                                                       |
+| Aantal aanwijzingen | Prompt (Invoer)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Voltooiing (Uitvoer)                                                                                                                                                                                                                                                                                       |
+| :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0              | Jupiter is de vijfde planeet vanaf de zon en de grootste planeet in het zonnestelsel. Het is een gasreus met een massa van een duizendste van die van de zon, maar tweeënhalf keer zo groot als die van alle andere planeten in het zonnestelsel samen. Jupiter is een van de helderste objecten aan de nachtelijke hemel die met het blote oog zichtbaar zijn en was al vóór de geschreven geschiedenis bekend bij oude beschavingen. <br/>**Vat dit samen**                                       | Jupiter is de grootste planeet in ons zonnestelsel en de vijfde vanaf de zon. Het is een gasreus met een massa van 1/duizendste van die van de zon, maar hij is zwaarder dan alle andere planeten samen. Oude beschavingen kenden Jupiter al heel lang en hij is gemakkelijk zichtbaar aan de nachtelijke hemel.. |
+| 1              | Jupiter is de vijfde planeet vanaf de zon en de grootste planeet in het zonnestelsel. Het is een gasreus met een massa van een duizendste van die van de zon, maar tweeënhalf keer zo groot als die van alle andere planeten in het zonnestelsel samen. Jupiter is een van de helderste objecten aan de nachtelijke hemel die met het blote oog zichtbaar zijn en was al vóór de geschreven geschiedenis bekend bij oude beschavingen. <br/>**Vat dit samen** <br/> Wat we hebben geleerd, is dat Jupiter | de vijfde planeet vanaf de zon en de grootste planeet in het zonnestelsel is. Het is een gasreus met een massa van een duizendste van die van de zon, maar tweeënhalf keer zo groot als die van alle andere planeten samen. Hij is gemakkelijk met het blote oog zichtbaar en is al sinds de oudheid bekend.                        |
+| 2              | Jupiter is de vijfde planeet vanaf de zon en de grootste planeet in het zonnestelsel. Het is een gasreus met een massa van een duizendste van die van de zon, maar tweeënhalf keer zo groot als die van alle andere planeten in het zonnestelsel samen. Jupiter is een van de helderste objecten aan de nachtelijke hemel die met het blote oog zichtbaar zijn en was al vóór de geschreven geschiedenis bekend bij oude beschavingen. <br/>**Vat dit samen** <br/> De 3 belangrijkste feiten die we hebben geleerd:         | 1. Jupiter is de vijfde planeet vanaf de zon en de grootste planeet in het zonnestelsel. <br/> 2. Het is een gasreus met een massa van een duizendste van die van de zon...<br/> 3. Jupiter is al sinds de oudheid met het blote oog zichtbaar ...                                                                       |
 |                |                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                           |
 
-### Prompt-sjablonen
+### Promptsjablonen
 
-Een prompt-sjabloon is een _vooraf gedefinieerd recept voor een prompt_ dat kan worden opgeslagen en hergebruikt indien nodig, om meer consistente gebruikerservaringen op schaal te creëren. In de eenvoudigste vorm is het simpelweg een verzameling promptvoorbeelden zoals [dit van OpenAI](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) die zowel de interactieve promptcomponenten (gebruikers- en systeemberichten) als het API-gestuurde aanvraagformaat biedt - ter ondersteuning van hergebruik.
+Een promptsjabloon is een _vooraf gedefinieerd recept voor een prompt_ dat kan worden opgeslagen en hergebruikt wanneer dat nodig is, om op grote schaal consistentere gebruikerservaringen te bieden. In de eenvoudigste vorm is het gewoon een verzameling promptvoorbeelden, zoals [dit voorbeeld van OpenAI](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) dat zowel de interactieve promptonderdelen (gebruikers- en systeemberichten) als het door de API aangestuurde verzoekformaat bevat, zodat hergebruik mogelijk is.
 
-In een complexere vorm zoals [dit voorbeeld van LangChain](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) bevat het _plaatsaanduiders_ die kunnen worden vervangen door gegevens uit diverse bronnen (gebruikersinvoer, systeemcontext, externe databronnen, enz.) om een prompt dynamisch te genereren. Dit stelt ons in staat een bibliotheek te creëren van herbruikbare prompts die **programmeerbaar** op schaal kunnen worden ingezet om consistente gebruikerservaringen te sturen.
+In een complexere vorm, zoals [dit voorbeeld van LangChain,](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) bevat het _tijdelijke aanduidingen_ die kunnen worden vervangen door gegevens uit verschillende bronnen, zoals (gebruikersinvoer, systeemcontext, externe gegevensbronnen enzovoort,) om dynamisch een prompt te genereren. Zo kunnen we een bibliotheek met herbruikbare prompts maken waarmee we op grote schaal consistente gebruikerservaringen kunnen bieden **programmatisch** .
 
-Ten slotte ligt de echte waarde van sjablonen in het vermogen om _promptbibliotheken_ te creëren en publiceren voor verticale toepassingsdomeinen - waarbij het prompt-sjabloon nu _geoptimaliseerd_ is om toepassingsspecifieke context of voorbeelden weer te geven die de reacties relevanter en nauwkeuriger maken voor de doelgroep. De [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) repository is een uitstekend voorbeeld van deze aanpak, met een bibliotheek van prompts voor het onderwijsdomein gericht op belangrijke doelen zoals lesplanning, curriculumontwerp, studentbegeleiding, enz.
+Uiteindelijk zit de echte waarde van sjablonen in de mogelijkheid om _promptbibliotheken_ voor verticale toepassingsdomeinen te maken en te publiceren. De promptsjabloon wordt dan _geoptimaliseerd_ om toepassingsspecifieke context of voorbeelden weer te geven, zodat de antwoorden relevanter en nauwkeuriger zijn voor de beoogde doelgroep. De [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) repository is een uitstekend voorbeeld van deze aanpak: hierin wordt een bibliotheek met prompts voor het onderwijsdomein samengesteld, met nadruk op belangrijke doelen zoals lesplanning, curriculumontwerp en begeleiding van studenten.
 
-## Ondersteunende Inhoud
+## Ondersteunende inhoud
 
-Als we promptconstructie zien als het hebben van een instructie (taak) en een doel (primaire inhoud), dan is _secundaire inhoud_ als extra context die we toevoegen om de output op een bepaalde manier te **beïnvloeden**. Dat kunnen afstemmingsparameters, opmaakinstructies, onderwerpentaxonomieën, enz. zijn die het model helpen zijn reactie af te stemmen op de gewenste gebruikersdoelen of verwachtingen.
+Als we promptconstructie zien als een combinatie van een (taak) en een (primaire inhoud,)dan is _secundaire inhoud_ aanvullende context die we geven om **de uitvoer op een bepaalde manier te beïnvloeden.**. Dat kunnen parameters zijn voor het afstemmen, opmaakinstructies, onderwerpstaxonomieën enzovoort, die het model kunnen helpen _afstemmen_ op de gewenste doelstellingen of verwachtingen van de gebruiker.
 
-Bijvoorbeeld: Gegeven een cursuscatalogus met uitgebreide metadata (naam, beschrijving, niveau, metadata-tags, docent, enz.) over alle beschikbare cursussen in het curriculum:
+Bijvoorbeeld: gegeven een cursuscatalogus met uitgebreide metadata (zoals naam, beschrijving, niveau, metadatatags, docent enzovoort) over alle beschikbare cursussen in het curriculum:
 
-- kunnen we een instructie definiëren om "de cursuscatalogus voor Herfst 2023 samen te vatten"
-- kunnen we de primaire inhoud gebruiken om een paar voorbeelden van de gewenste output te geven
-- kunnen we de secundaire inhoud gebruiken om de top 5 "tags" van belang te identificeren.
+- kunnen we een instructie opstellen om ‘de cursuscatalogus voor het najaar van 2023 samen te vatten’
+- kunnen we de primaire inhoud gebruiken om enkele voorbeelden van de gewenste uitvoer te geven
+- kunnen we de secundaire inhoud gebruiken om de 5 belangrijkste interessante ‘tags’ te identificeren.
 
-Nu kan het model een samenvatting geven in het formaat dat de voorbeelden tonen - maar als een resultaat meerdere tags heeft, kan het prioriteit geven aan de 5 tags die in de secundaire inhoud zijn aangegeven.
+Nu kan het model een samenvatting geven in de indeling die in de paar voorbeelden wordt getoond — maar als een resultaat meerdere tags heeft, kan het prioriteit geven aan de 5 tags die in secundaire inhoud zijn geïdentificeerd.
 
 ---
 
 <!--
 LESSON TEMPLATE:
-Deze eenheid moet kernconcept #1 behandelen.
-Versterk het concept met voorbeelden en verwijzingen.
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
 CONCEPT #3:
-Prompt Engineering Technieken.
-Wat zijn enkele basistechnieken voor prompt engineering?
-Illustreer dit met wat oefeningen.
+Prompt Engineering Techniques.
+What are some basic techniques for prompt engineering?
+Illustrate it with some exercises.
 -->
 
-## Beste praktijken voor prompten
+## Best practices voor prompting
 
-Nu we weten hoe prompts kunnen worden _geconstrueerd_, kunnen we gaan nadenken over hoe ze te _ontwerpen_ om de beste praktijken te weerspiegelen. We kunnen dit in twee delen denken - de juiste _mindset_ hebben en de juiste _technieken_ toepassen.
+Nu we weten hoe prompts kunnen worden _opgesteld_, kunnen we gaan nadenken over hoe we ze kunnen _ontwerpen_ volgens best practices. We kunnen dit in twee delen bekijken: de juiste _mindset_ en de juiste _technieken_.
 
-### Mindset voor Prompt Engineering
+### Mindset voor prompt engineering
 
-Prompt Engineering is een trial-and-error proces, houd drie brede leidende factoren in gedachten:
+Prompt engineering is een proces van proberen en bijstellen, dus houd drie algemene richtlijnen in gedachten:
 
-1. **Domeinbegrip is belangrijk.** De nauwkeurigheid en relevantie van de respons is een functie van het _domein_ waarin die toepassing of gebruiker opereert. Pas je intuïtie en domeinkennis toe om de technieken verder te **customizen**. Definieer bijvoorbeeld _domeinspecifieke persoonlijkheden_ in je systeem prompts, of gebruik _domeinspecifieke sjablonen_ in je gebruikersprompts. Lever secundaire inhoud die domeinspecifieke contexten reflecteert, of gebruik _domeinspecifieke aanwijzingen en voorbeelden_ om het model te sturen naar bekende gebruikspatronen.
+1. **Domeinkennis is belangrijk.** De nauwkeurigheid en relevantie van reacties zijn afhankelijk van het _domein_ waarin de toepassing of gebruiker actief is. Pas je intuïtie en domeinexpertise toe om technieken verder te **personaliseren** . Definieer bijvoorbeeld _domeinspecifieke persoonlijkheden_ in je systeemprompts, of gebruik _domeinspecifieke sjablonen_ in je gebruikersprompts. Bied secundaire inhoud die domeinspecifieke context weerspiegelt, of gebruik _domeinspecifieke aanwijzingen en voorbeelden_ om het model naar vertrouwde gebruikspatronen te leiden.
 
-2. **Modelbegrip is belangrijk.** We weten dat modellen van nature stochastisch zijn. Maar modelimplementaties kunnen ook verschillen in de trainingsdataset die ze gebruiken (vooraf getrainde kennis), de mogelijkheden die ze bieden (bijv. via API of SDK) en het type inhoud waarvoor ze geoptimaliseerd zijn (bijv. code vs. afbeeldingen vs. tekst). Begrijp de sterke en zwakke punten van het model dat je gebruikt, en gebruik die kennis om taken te _prioriteren_ of _aangepaste sjablonen_ te bouwen die geoptimaliseerd zijn voor de mogelijkheden van het model.
+2. **Kennis van het model is belangrijk.** We weten dat modellen van nature stochastisch zijn. Maar modelimplementaties kunnen ook verschillen wat betreft de trainingsdataset die ze gebruiken (vooraf getrainde kennis), de mogelijkheden die ze bieden (bijv. via API of SDK) en het soort inhoud waarvoor ze zijn geoptimaliseerd (bijv. code versus afbeeldingen versus tekst). Begrijp de sterke punten en beperkingen van het model dat je gebruikt en gebruik die kennis om _taken prioriteit te geven_ of _aangepaste sjablonen_ te maken die zijn geoptimaliseerd voor de mogelijkheden van het model.
 
-3. **Iteratie & Validatie is belangrijk.** Modellen ontwikkelen zich snel en dat geldt ook voor de technieken voor prompt engineering. Als domeinexpert heb je misschien een andere context of criteria voor *jouw* specifieke toepassing die niet gelden voor de bredere gemeenschap. Gebruik prompt engineering gereedschappen & technieken om promptconstructie "kickstart" te geven, en iterereer en valideer de resultaten met je eigen intuïtie en domeinkennis. Leg je inzichten vast en creëer een **kennisbasis** (bijv. promptbibliotheken) die door anderen als nieuwe basislijn kan worden gebruikt, voor snellere iteraties in de toekomst.
+3. **Iteratie en validatie zijn belangrijk.** Modellen ontwikkelen zich snel, net als technieken voor prompt engineering. Als domeinexpert heb je mogelijk aanvullende context of criteria voor _jouw_ specifieke toepassing die niet gelden voor de bredere gemeenschap. Gebruik tools en technieken voor prompt engineering om een eerste aanzet te geven tot het opstellen van prompts en itereer en valideer de resultaten vervolgens met je eigen intuïtie en domeinexpertise. Leg je inzichten vast en maak een **kennisbank** (bijv. promptbibliotheken) die anderen als nieuwe basis kunnen gebruiken, zodat ze in de toekomst sneller kunnen itereren.
 
-## Beste praktijken
+## Best practices
 
-Laten we nu kijken naar gangbare beste praktijken die worden aanbevolen door [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) en [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) professionals.
+Laten we nu kijken naar algemene best practices die worden aanbevolen door [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) en [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) beoefenaars.
 
 | Wat                              | Waarom                                                                                                                                                                                                                                               |
 | :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Beoordeel de nieuwste modellen.       | Nieuwe modelgeneraties hebben waarschijnlijk verbeterde functies en kwaliteit - maar kunnen ook hogere kosten met zich meebrengen. Beoordeel hun impact, en neem dan migratiebeslissingen.                                                                                |
-| Scheid instructies & context   | Controleer of jouw model/provider _afbakeningstekens_ definieert om instructies, primaire en secundaire inhoud duidelijker te onderscheiden. Dit kan modellen helpen om tokens nauwkeuriger te wegen.                                                         |
-| Wees specifiek en duidelijk             | Geef meer details over de gewenste context, uitkomst, lengte, formaat, stijl, enz. Dit verbetert zowel de kwaliteit als de consistentie van reacties. Leg recepten vast in herbruikbare sjablonen.                                                          |
-| Wees beschrijvend, gebruik voorbeelden      | Modellen reageren mogelijk beter op een "show en vertel" benadering. Begin met een `zero-shot` aanpak waarbij je een instructie geeft (maar geen voorbeelden), en probeer dan `few-shot` als verfijning, waarbij je een paar voorbeelden van de gewenste output geeft. Gebruik analogieën. |
-| Gebruik aanwijzingen om de afhandeling te starten | Zet het model aan tot een gewenste uitkomst door het een paar leidende woorden of zinnen te geven die het als startpunt voor de reactie kan gebruiken.                                                                                                               |
-| Herhaal indien nodig                       | Soms moet je jezelf herhalen aan het model. Geef instructies voor en na je primaire inhoud, gebruik een instructie en een aanwijzing, enz. Itereer & valideer om te zien wat werkt.                                                         |
-| Volgorde is belangrijk                     | De volgorde waarin je informatie aan het model presenteert kan de output beïnvloeden, ook in de leervoorbeelden, vanwege recency bias. Probeer verschillende opties om te zien wat het beste werkt.                                                               |
-| Geef het model een “uitweg”           | Geef het model een _fallback_ completion response die het kan geven als het om een of andere reden de taak niet kan voltooien. Dit kan de kans verkleinen dat modellen onjuiste of gefabriceerde antwoorden genereren.                                                         |
+| Evalueer de nieuwste modellen.       | Nieuwere modelgeneraties hebben waarschijnlijk betere functies en kwaliteit, maar kunnen ook duurder zijn. Evalueer de impact ervan en neem vervolgens beslissingen over migratie.                                                                                |
+| Instructies en context scheiden   | Controleer of je model/aanbieder _scheidingstekens definieert_ om instructies, primaire en secundaire inhoud duidelijker van elkaar te onderscheiden. Dit kan modellen helpen tokens nauwkeuriger te wegen.                                                         |
+| Wees specifiek en duidelijk             | Geef meer details over de gewenste context, uitkomst, lengte, indeling, stijl enzovoort. Dit verbetert zowel de kwaliteit als de consistentie van de reacties. Leg recepten vast in herbruikbare sjablonen.                                                          |
+| Wees beschrijvend en gebruik voorbeelden      | Modellen reageren mogelijk beter op een aanpak waarbij je iets laat zien én uitlegt. Begin met een `zero-shot` aanpak waarbij je een instructie geeft (maar geen voorbeelden) en probeer daarna `few-shot` als verfijning enkele voorbeelden van de gewenste uitvoer te geven. Gebruik analogieën. |
+| Gebruik aanwijzingen om het aanvullen op gang te brengen | Stuur het in de richting van de gewenste uitkomst door enkele beginwoorden of -zinnen te geven die het als startpunt voor de reactie kan gebruiken.                                                                                                               |
+| Benadruk het nogmaals                       | Soms moet je jezelf tegenover het model herhalen. Geef instructies vóór en na de primaire inhoud, gebruik een instructie en een aanwijzing, enzovoort. Itereer en valideer om te zien wat werkt.                                                         |
+| De volgorde is belangrijk                     | De volgorde waarin je informatie aan het model presenteert, kan invloed hebben op de uitvoer, zelfs bij voorbeelden in de context, vanwege de recentheidsbias. Probeer verschillende opties om te zien wat het beste werkt.                                                               |
+| Geef het model een uitweg           | Geef het model een _terugval_ reactie die het kan geven als het de taak om wat voor reden dan ook niet kan uitvoeren. Dit kan de kans verkleinen dat modellen onjuiste of verzonnen reacties genereren.                                                         |
 |                                   |                                                                                                                                                                                                                                                   |
 
-Zoals bij elke beste praktijk geldt, dat _jouw ervaring kan variëren_ afhankelijk van het model, de taak en het domein. Gebruik deze als startpunt en iterereer om te vinden wat het beste voor jou werkt. Evalueer je prompt engineering proces voortdurend opnieuw naarmate nieuwe modellen en tools beschikbaar komen, met focus op schaalbaarheid van het proces en kwaliteit van reacties.
+Zoals bij elke best practice geldt ook hier: onthoud dat _je resultaten kunnen variëren_ afhankelijk van het model, de taak en het domein. Gebruik dit als uitgangspunt en itereer om te ontdekken wat voor jou het beste werkt. Evalueer je promptengineeringproces voortdurend opnieuw wanneer er nieuwe modellen en tools beschikbaar komen, met aandacht voor de schaalbaarheid van het proces en de kwaliteit van de reacties.
 
 <!--
 LESSON TEMPLATE:
-Deze eenheid moet een code uitdaging bevatten indien van toepassing
+This unit should provide a code challenge if applicable
 
-UITDAGING:
-Link naar een Jupyter Notebook met alleen de codecommentaar in de instructies (code-delen zijn leeg).
+CHALLENGE:
+Link to a Jupyter Notebook with only the code comments in the instructions (code sections are empty).
 
-OPLOSSING:
-Link naar een kopie van dat Notebook met de prompts ingevuld en uitgevoerd, ter illustratie van een voorbeeld.
+SOLUTION:
+Link to a copy of that Notebook with the prompts filled in and run, showing what one example could be.
 -->
 
 ## Opdracht
 
-Gefeliciteerd! Je hebt het einde van de les bereikt! Het is tijd om enkele van die concepten en technieken te testen met echte voorbeelden!
+Gefeliciteerd! Je hebt het einde van de les bereikt! Het is tijd om een aantal van deze concepten en technieken met echte voorbeelden uit te proberen!
 
-Voor onze opdracht gebruiken we een Jupyter Notebook met oefeningen die je interactief kunt voltooien. Je kunt het Notebook ook uitbreiden met je eigen Markdown- en Code-cellen om zelfstandig ideeën en technieken te verkennen.
+Voor onze opdracht gebruiken we een Jupyter Notebook met oefeningen die je interactief kunt uitvoeren. Je kunt de Notebook ook uitbreiden met je eigen Markdown- en Code-cellen om ideeën en technieken zelfstandig te verkennen.
 
-### Om te beginnen, fork de repo, daarna
+### Om aan de slag te gaan, fork je de repo en
 
-- (Aanbevolen) Start GitHub Codespaces
-- (Alternatief) Clone de repo naar je lokale apparaat en gebruik het met Docker Desktop
-- (Alternatief) Open het Notebook met je favoriete Notebook-runtimeomgeving.
+- (Aanbevolen) start je GitHub Codespaces
+- (Je kunt ook) de repo naar je lokale apparaat klonen en deze met Docker Desktop gebruiken
+- (Je kunt ook) de Notebook openen met de Notebook-runtimeomgeving van je voorkeur.
 
 ### Configureer vervolgens je omgevingsvariabelen
 
-- Kopieer het `.env.copy` bestand in de root van de repo naar `.env` en vul de waarden `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` en `AZURE_OPENAI_DEPLOYMENT` in. Ga terug naar de [Learning Sandbox sectie](#leer-sandbox) om te leren hoe.
+- Kopieer het `.env.copy` bestand in de hoofdmap van de repo naar `.env` en vul de `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` en `AZURE_OPENAI_DEPLOYMENT` waarden in. Ga terug naar het onderdeel [Learning Sandbox](#learning-sandbox) om te lezen hoe.
 
-### Open daarna het Jupyter Notebook
+### Open vervolgens de Jupyter Notebook
 
-- Selecteer de runtime kernel. Als je optie 1 of 2 gebruikt, selecteer dan simpelweg de standaard Python 3.10.x kernel die wordt geleverd door de dev container.
+- Selecteer de runtimekernel. Als je optie 1 of 2 gebruikt, selecteer je **Python (GenAI-cursus)**, de Python 3.14.11-kernel die door de dev-container wordt geleverd.
 
-Je bent klaar om de oefeningen uit te voeren. Merk op dat er hier geen _goede en foute_ antwoorden zijn - alleen het verkennen van mogelijkheden door middel van trial-and-error om intuïtie op te bouwen voor wat werkt voor een gegeven model en toepassingsdomein.
+Je kunt nu de oefeningen uitvoeren. Houd er rekening mee dat er geen _goed of fout_ is: het gaat erom opties te verkennen door dingen uit te proberen en intuïtie op te bouwen over wat werkt voor een bepaald model en toepassingsdomein.
 
-_Daarom zijn er in deze les geen Code Oplossing segmenten. In plaats daarvan heeft het Notebook Markdown-cellen met de titel "Mijn Oplossing:" die één voorbeeldoutput tonen ter referentie._
+_Daarom staan er in deze les geen Code Solution-segmenten. In plaats daarvan bevat de Notebook Markdown-cellen met de titel "My Solution:" die ter referentie een voorbeeld van een uitvoer tonen._
 
  <!--
 LESSON TEMPLATE:
-Sluit de sectie af met een samenvatting en bronnen voor zelfgestuurd leren.
+Wrap the section with a summary and resources for self-guided learning.
 -->
 
-## Kennischeck
+## Kenniscontrole
 
-Welke van de volgende is een goede prompt die redelijke beste praktijken volgt?
+Welke van de volgende prompts volgt enkele redelijke best practices?
 
-1. Laat me een afbeelding zien van een rode auto
-2. Laat me een afbeelding zien van een rode auto van het merk Volvo en model XC90 geparkeerd bij een klif met de zonsondergang
-3. Laat me een afbeelding zien van een rode auto van het merk Volvo en model XC90
+1. Laat me een afbeelding van een rode auto zien
+2. Laat me een afbeelding zien van een rode Volvo XC90 die bij zonsondergang bij een klif geparkeerd staat
+3. Laat me een afbeelding zien van een rode Volvo XC90
 
-A: 2, het is de beste prompt omdat het details geeft over "wat" en ingang geeft in specifics (niet zomaar een auto maar een specifiek merk en model) en beschrijft ook de algehele situatie. 3 is de volgende beste omdat het ook veel beschrijving bevat.
+A: 2; dit is de beste prompt, omdat die details geeft over "wat" en specifiek is (niet zomaar een auto, maar een specifiek merk en model) en ook de omgeving beschrijft. 3 is de op één na beste, omdat die ook veel beschrijving bevat.
 
 ## 🚀 Uitdaging
 
-Kijk of je de "aanwijzing" techniek kunt gebruiken met de prompt: Voltooi de zin "Laat me een afbeelding zien van een rode auto van het merk Volvo en ". Wat antwoordt het, en hoe zou jij het verbeteren?
+Kijk of je de techniek met de "aanwijzing" kunt toepassen op de prompt: Maak de zin af: "Laat me een afbeelding zien van een rode Volvo en ". Wat antwoordt het model en hoe zou je de prompt verbeteren?
 
-## Geweldig werk! Ga door met leren
+## Goed gedaan! Leer verder
 
-Wil je meer leren over verschillende Prompt Engineering concepten? Ga naar de [pagina voor verder leren](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) om andere geweldige bronnen over dit onderwerp te vinden.
+Wil je meer leren over verschillende concepten van prompt engineering? Ga naar de [pagina voor verder leren](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) voor meer goede bronnen over dit onderwerp.
 
-Ga naar Les 5 waar we kijken naar [geavanceerde prompting technieken](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
+Ga naar les 5, waarin we kijken naar [geavanceerde promptingtechnieken](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

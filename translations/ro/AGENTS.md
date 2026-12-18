@@ -2,21 +2,21 @@
 
 ## Prezentarea proiectului
 
-Acest depozit conține un curriculum cuprinzător de 21 de lecții despre fundamentele inteligenței artificiale generative și dezvoltarea aplicațiilor. Cursul este conceput pentru începători și acoperă totul, de la conceptele de bază până la construirea aplicațiilor pregătite pentru producție.
+Acest depozit conține un curriculum cuprinzător de 21 de lecții, care predă noțiunile fundamentale despre IA generativă și dezvoltarea de aplicații. Cursul este conceput pentru începători și acoperă totul, de la concepte de bază până la crearea de aplicații pregătite pentru producție.
 
-**Tehnologii principale:**
-- Python 3.9+ cu bibliotecile: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript cu Node.js și bibliotecile: `openai` (Azure OpenAI și Microsoft Foundry Models, ambele prin punctul de acces `/openai/v1/` corespunzător)
-- SDK-ul beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) a fost retras la 2026-08-26; nu îl utilizați - folosiți în schimb SDK-ul `openai` cu punctul de acces Foundry `/openai/v1/` corespunzător
+**Tehnologii cheie:**
+- Python 3.12+ (Se recomandă Python 3.14.11) cu biblioteci: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript cu Node.js și biblioteci: `openai` (Azure OpenAI și Microsoft Foundry Models, ambele prin intermediul `/openai/v1/` punctului final)
+- Versiunea beta a `azure-ai-inference` (pentru Python) / `@azure-rest/ai-inference` (pentru JS) SDK-ului a fost retrasă la 2026-08-26; nu îl utilizați — folosiți în schimb `openai` SDK-ul cu punctul final Foundry `/openai/v1/` în schimb
 - Azure OpenAI Service, OpenAI API și Microsoft Foundry Models (GitHub Models a fost retras la sfârșitul lunii iulie 2026)
 - Jupyter Notebooks pentru învățare interactivă
 - Dev Containers pentru un mediu de dezvoltare consecvent
 
 **Structura depozitului:**
-- 21 de directoare de lecții numerotate (00-21) care conțin fișiere README, exemple de cod și exerciții
-- Implementări multiple: exemple în Python, TypeScript și uneori .NET
-- Director de traduceri cu versiuni în peste 40 de limbi
-- Configurare centralizată prin fișierul `.env` corespunzător (utilizați `.env.copy` ca șablon)
+- Directoare de lecții numerotate, în total 21 (00-21) care conțin fișiere README, exemple de cod și exerciții
+- Implementări multiple: exemple în Python, TypeScript și, uneori, .NET
+- Directorul Translations, cu versiuni în peste 40 de limbi
+- Configurare centralizată prin intermediul fișierului `.env` fișier (utilizați `.env.copy` ca șablon)
 
 ## Comenzi de configurare
 
@@ -34,6 +34,9 @@ cp .env.copy .env
 
 ### Configurarea mediului Python
 
+Folosiți Python 3.14.11 pentru medii noi. Python 3.12 este versiunea minimă acceptată.
+Creați un mediu separat pentru lecțiile care au propriul fișier de cerințe.
+
 ```bash
 # Create virtual environment
 python3 -m venv venv
@@ -48,7 +51,7 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### Node.js/Configurare TypeScript
+### Node.js/Configurarea TypeScript
 
 ```bash
 # Install root-level dependencies (for documentation tooling)
@@ -61,15 +64,15 @@ npm install
 
 ### Configurarea Dev Container (Recomandat)
 
-Depozitul include o configurație `.devcontainer` pentru GitHub Codespaces sau VS Code Dev Containers:
+Depozitul include o `.devcontainer` configurare pentru GitHub Codespaces sau VS Code Dev Containers:
 
-1. Deschideți depozitul în GitHub Codespaces sau VS Code cu extensia Dev Containers
+1. Deschideți depozitul în GitHub Codespaces sau în VS Code cu extensia Dev Containers
 2. Dev Container va efectua automat următoarele:
    - Instalarea dependențelor Python din `requirements.txt`
    - Rularea scriptului post-creare (`.devcontainer/post-create.sh`)
    - Configurarea kernelului Jupyter
 
-## Fluxul de dezvoltare
+## Flux de dezvoltare
 
 ### Variabile de mediu
 
@@ -77,22 +80,22 @@ Toate lecțiile care necesită acces la API folosesc variabile de mediu definite
 
 - `OPENAI_API_KEY` - Pentru OpenAI API
 - `AZURE_OPENAI_API_KEY` - Pentru Azure OpenAI în Microsoft Foundry (Azure OpenAI Service face acum parte din Microsoft Foundry: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - URL-ul punctului de acces Azure OpenAI (punctul de acces al resursei Foundry)
-- `AZURE_OPENAI_DEPLOYMENT` - Numele implementării modelului pentru completări de chat (valoarea implicită a cursului: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Numele implementării modelului de embeddings (valoarea implicită a cursului: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - Versiunea API (valoare implicită: `2024-10-21`)
+- `AZURE_OPENAI_ENDPOINT` - URL-ul punctului final Azure OpenAI (Punctul final al resursei Foundry)
+- `AZURE_OPENAI_DEPLOYMENT` - Numele implementării modelului de completare a conversației (valoare implicită pentru curs: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Numele implementării modelului de încorporări (valoare implicită pentru curs: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - Versiunea API (implicită: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Pentru modelele Hugging Face
-- `AZURE_INFERENCE_ENDPOINT` - URL-ul de bază al resursei Microsoft Foundry (de exemplu `https://<resource-name>.services.ai.azure.com`, fără sufixul `/models` corespunzător) pentru catalogul de modele de la mai mulți furnizori; exemplele adaugă `/openai/v1/` și folosesc SDK-ul `openai` corespunzător
-- `AZURE_INFERENCE_CREDENTIAL` - Cheia API pentru Microsoft Foundry Models (înlocuiește variabila retrasă `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - Un model fără raționament (de exemplu `Llama-3.3-70B-Instruct`) folosit de exemplele `temperature` , deoarece modelele cu raționament nu acceptă controale de eșantionare
+- `AZURE_INFERENCE_ENDPOINT` - URL-ul de bază al resursei Microsoft Foundry (de exemplu, `https://<resource-name>.services.ai.azure.com`, fără sufix `/models` sufix) pentru catalogul de modele cu furnizori multipli; exemplele adaugă `/openai/v1/` și folosesc SDK-ul `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Cheia API Microsoft Foundry Models (înlocuiește `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - Un model care nu folosește raționament (de exemplu, `Llama-3.3-70B-Instruct`) utilizat de exemplele `temperature` deoarece modelele de raționament nu acceptă controale de eșantionare
 
-### Convenții pentru modele (important)
+### Convenții privind modelele (important)
 
-- **Modelul de chat implicit este `gpt-5-mini`** - un model actual, nedepreciat, **cu raționament** . În 2026, modelele mai vechi „mini” care permit setarea temperaturii (`gpt-4o-mini`, `gpt-4.1-mini`) sunt *în curs de depreciere*, așadar curriculumul standardizează utilizarea familiei GPT-5.
-- **Modelele cu raționament resping `temperature` și `top_p`**, și folosesc `max_output_tokens` (Responses API) / `max_completion_tokens` (completări de chat) în loc de `max_tokens`. **Nu** adăugați `temperature`/`top_p`/`max_tokens` în exemplele care apelează `gpt-5-mini`.
-- **Pentru a demonstra `temperature`**, exemplele folosesc un model **Llama** corespunzător (`Llama-3.3-70B-Instruct`) prin punctul de acces Microsoft Foundry Models (`AZURE_INFERENCE_CHAT_MODEL`). Dirijați modelele cu raționament prin ingineria prompturilor și controale de raționament, în locul parametrilor de eșantionare.
-- **Ajustarea fină (lecția 18)** păstrează `gpt-4.1-mini`: GPT-5 acceptă doar ajustarea fină prin învățare prin recompensă (RFT), nu ajustarea fină supervizată (SFT) prezentată acolo.
-- Lecțiile 20 (Mistral) și 21 (Meta) păstrează `temperature`/`max_tokens` deoarece vizează modelele Mistral/Llama, care le acceptă.
+- **Modelul de chat implicit este `gpt-5-mini`** - un model actual, care nu este depreciat și nu folosește **raționament** modelele mai vechi „mini”, compatibile cu parametrul temperature. Începând din 2026, acestea (`gpt-4o-mini`, `gpt-4.1-mini`) sunt *în curs de depreciere*, așa că programa se standardizează pe familia GPT-5.
+- **Modelele de raționament resping `temperature` și `top_p`**, și folosesc `max_output_tokens` (Responses API) / `max_completion_tokens` (completările de chat) în loc de `max_tokens`. Nu **adăugați** parametrul `temperature`/`top_p`/`max_tokens` în exemplele care apelează `gpt-5-mini`.
+- **Pentru a demonstra `temperature`**, exemplele folosesc un model **Llama** prin intermediul punctului final Microsoft Foundry Models (`Llama-3.3-70B-Instruct`) model (`AZURE_INFERENCE_CHAT_MODEL`). Dirijați modelele de raționament prin ingineria prompturilor și controalele de raționament, nu prin parametrii de eșantionare.
+- **Ajustare fină (Lecția 18)** păstrează `gpt-4.1-mini`: GPT-5 acceptă doar ajustarea fină prin consolidare (RFT), nu ajustarea fină supravegheată (SFT) prezentată acolo.
+- Lecțiile 20 (Mistral) și 21 (Meta) păstrează `temperature`/`max_tokens` deoarece vizează modelele Mistral/și Llama, care le acceptă.
 
 ### Rularea exemplelor Python
 
@@ -128,59 +131,60 @@ jupyter notebook
 
 ### Lucrul cu diferite tipuri de lecții
 
-- **"Learn”**: Se concentrează pe documentația README.md și pe concepte
-- **"Build”**: Includ exemple de cod funcționale în Python și TypeScript
-- Fiecare lecție are un fișier README.md cu teorie, explicații ale codului și linkuri către conținut video
+- **"Lecțiile „Learn”**: Concentrați-vă pe documentația și conceptele din README.md
+- **"Lecțiile „Build”**: Includ exemple de cod funcționale în Python și TypeScript
+- Fiecare lecție are un fișier README.md cu teoria, explicații despre cod și linkuri către conținut video
 
 ## Ghid de stil pentru cod
 
 ### Python
 
-- Folosiți `python-dotenv` pentru gestionarea variabilelor de mediu
+- Utilizați `python-dotenv` pentru gestionarea variabilelor de mediu
 - Importați biblioteca `openai` pentru interacțiunile cu API-ul
-- Folosiți `pylint` pentru verificarea statică a codului (unele exemple includ `# pylint: disable=all` pentru simplitate)
+- Utilizați `pylint` pentru verificarea stilului de cod (unele exemple includ `# pylint: disable=all` pentru simplitate)
 - Respectați convențiile de denumire PEP 8
 - Stocați acreditările API în fișierul `.env` , niciodată în cod
 
 ### TypeScript
 
-- Folosiți pachetul `dotenv` pentru variabilele de mediu
-- Configurația TypeScript se află în `tsconfig.json` pentru fiecare aplicație
-- Folosiți pachetul `openai` atât pentru Azure OpenAI, cât și pentru Microsoft Foundry Models (configurați clientul să folosească punctul de acces `/openai/v1/` corespunzător). Apelați `client.responses.create` pentru modele OpenAI precum `gpt-5-mini`; folosiți `client.chat.completions.create` pentru modele care nu sunt OpenAI (de exemplu Llama, Mistral) și pentru demonstrațiile `temperature` corespunzătoare
-- Folosiți `nodemon` pentru dezvoltare cu reîncărcare automată
+- Utilizați `dotenv` pachetul pentru variabilele de mediu
+- Configurarea TypeScript în `tsconfig.json` pentru fiecare aplicație
+- Utilizați pachetul `openai` atât pentru Azure OpenAI, cât și pentru Microsoft Foundry Models (direcționați clientul către punctul final `/openai/v1/` punct final). Apelați `client.responses.create` pentru modele OpenAI, precum `gpt-5-mini`; utilizați `client.chat.completions.create` pentru modelele care nu sunt OpenAI (de exemplu, Llama, Mistral) și pentru demonstrațiile `temperature` demonstrații
+- Utilizați `nodemon` pentru dezvoltare cu reîncărcare automată
 - Compilați înainte de rulare: `npm run build` apoi `npm start`
 
 ### Convenții generale
 
-- Păstrați exemplele de cod simple și educative
-- Includeți comentarii care explică conceptele principale
+- Păstrați exemplele de cod simple și instructive
+- Includeți comentarii care explică conceptele-cheie
 - Codul fiecărei lecții trebuie să fie autonom și executabil
-- Folosiți denumiri consecvente: prefixul `aoai-` pentru Azure OpenAI, `oai-` pentru OpenAI API, `githubmodels-` pentru Microsoft Foundry Models (prefix vechi păstrat din perioada GitHub Models)
+- Folosiți o denumire consecventă: `aoai-` prefix pentru Azure OpenAI, `oai-` pentru OpenAI API, `githubmodels-` pentru Microsoft Foundry Models (prefix vechi păstrat din perioada GitHub Models)
 
 ## Ghid de documentare
 
 ### Stil Markdown
 
-- Toate URL-urile trebuie încadrate în formatul `[text](../../url)` fără spații suplimentare
+- Folosiți linkuri Markdown descriptive, cu textul linkului între paranteze drepte și URL-ul între paranteze rotunde
 - Linkurile relative trebuie să înceapă cu `./` sau `../`
 - Toate linkurile către domenii Microsoft trebuie să includă ID-ul de urmărire: `?WT.mc_id=academic-105485-koreyst`
-- Fără setări regionale specifice unei țări în URL-uri (evitați `/en-us/`)
+- Linkurile către directorul `translations/` generat nu au nevoie de ID-uri de urmărire; fișierele țintă trebuie totuși să existe
+- Nu folosiți în URL-uri variante localizate specifice unei țări (evitați `/en-us/`)
 - Imaginile sunt stocate în folderul `./images` cu nume descriptive
-- Folosiți caractere englezești, cifre și cratime în numele fișierelor
+- Folosiți în numele fișierelor caractere englezești, cifre și cratime
 
 ### Suport pentru traduceri
 
-- Depozitul acceptă peste 40 de limbi prin GitHub Actions automatizate
-- Traducerile sunt stocate în directorul `translations/` corespunzător
+- Depozitul acceptă peste 40 de limbi prin fluxuri GitHub Actions automatizate
+- Traducerile sunt stocate în directorul `translations/` director
 - Nu trimiteți traduceri parțiale
 - Traducerile automate nu sunt acceptate
-- Imaginile traduse sunt stocate în directorul `translated_images/` corespunzător
+- Imaginile traduse sunt stocate în directorul `translated_images/` director
 
 ## Testare și validare
 
 ### Verificări înainte de trimitere
 
-Acest depozit folosește GitHub Actions pentru validare. Înainte de a trimite PR-uri:
+Acest depozit folosește GitHub Actions pentru validare. Înainte de a trimite cereri PR:
 
 1. **Verificați linkurile Markdown**:
    ```bash
@@ -193,86 +197,93 @@ Acest depozit folosește GitHub Actions pentru validare. Înainte de a trimite P
    ```
 
 2. **Testare manuală**:
-   - Testați exemplele Python: activați venv și rulați scripturile
+   - Testați exemplele Python: activați mediul virtual și rulați scripturile
    - Testați exemplele TypeScript: `npm install`, `npm run build`, `npm start`
-   - Verificați configurarea corectă a variabilelor de mediu
+   - Verificați dacă variabilele de mediu sunt configurate corect
    - Verificați dacă cheile API funcționează cu exemplele de cod
 
 3. **Exemple de cod**:
    - Asigurați-vă că tot codul rulează fără erori
    - Testați atât cu Azure OpenAI, cât și cu OpenAI API, acolo unde este cazul
-   - Verificați dacă exemplele funcționează cu Microsoft Foundry Models acolo unde există suport
+   - Verificați dacă exemplele funcționează cu Microsoft Foundry Models, acolo unde este acceptat
 
-### Fără teste automate
+### Teste automatizate
 
-Acesta este un depozit educațional axat pe tutoriale și exemple. Nu există teste unitare sau de integrare de rulat. Validarea constă în principal în:
-- Testarea manuală a exemplelor de cod
-- GitHub Actions pentru validarea Markdown
-- Revizuirea conținutului educațional de către comunitate
+Rulați testele utilitare comune și verificările de regresie pentru exemplele științifice din rădăcina depozitului:
 
-## Ghid pentru pull request-uri
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+Verificările științifice rulează codul notebook-urilor folosind biblioteci numerice reale și răspunsuri sintetice ale
+furnizorului. Ele nu validează disponibilitatea modelelor active, acreditările sau
+comportamentul serviciului. Separați verificările furnizorilor activi și nu includeți niciodată secretele acestora în commit-uri.
+
+## Ghid pentru cererile PR
 
 ### Înainte de trimitere
 
-1. Testați modificările de cod atât în Python, cât și în TypeScript, acolo unde este cazul
-2. Rulați validarea Markdown (declanșată automat la PR)
-3. Asigurați-vă că toate URL-urile Microsoft conțin ID-uri de urmărire
-4. Verificați dacă linkurile relative sunt valide
-5. Verificați dacă imaginile sunt referite corect
+1. Testați modificările de cod atât în Python, cât și în TypeScript, dacă este cazul
+2. Rulați validarea Markdown (se declanșează automat la crearea unei cereri PR)
+3. Asigurați-vă că toate URL-urile Microsoft au ID-uri de urmărire
+4. Verificați validitatea linkurilor relative
+5. Verificați dacă referințele la imagini sunt corecte
 
-### Formatul titlului PR-ului
+### Formatul titlului PR
 
 - Folosiți titluri descriptive: `[Lesson 06] Fix Python example typo` sau `Update README for lesson 08`
-- Menționați numerele issue-urilor, acolo unde este cazul: `Fixes #123`
+- Adăugați numerele problemelor, dacă este cazul: `Fixes #123`
 
-### Descrierea PR-ului
+### Descrierea PR
 
 - Explicați ce s-a modificat și de ce
-- Adăugați linkuri către issue-urile asociate
+- Adăugați linkuri către problemele asociate
 - Pentru modificările de cod, precizați ce exemple au fost testate
-- Pentru PR-urile de traducere, includeți toate fișierele necesare unei traduceri complete
+- Pentru cererile PR de traducere, includeți toate fișierele necesare unei traduceri complete
 
 ### Cerințe pentru contribuții
 
-- Semnați Microsoft CLA (automat la primul PR)
-- Creați un fork al depozitului în contul propriu înainte de a face modificări
-- Un PR pentru fiecare modificare logică (nu combinați remedieri fără legătură)
-- Mențineți PR-urile concentrate și de mici dimensiuni, când este posibil
+- Semnați Microsoft CLA (automat la prima cerere PR)
+- Forkați depozitul în contul dumneavoastră înainte de a face modificări
+- O singură cerere PR pentru fiecare modificare logică (nu combinați remedieri fără legătură între ele)
+- Păstrați cererile PR concentrate și mici, dacă este posibil
 
 ## Fluxuri de lucru uzuale
 
-### Adăugarea unui nou exemplu de cod
+### Adăugarea unui exemplu de cod nou
 
-1. Navigați la directorul lecției corespunzătoare
-2. Creați exemplul în subdirectorul `python/` sau `typescript/` corespunzător
+1. Accesați directorul lecției corespunzătoare
+2. Creați exemplul în subdirectorul `python/` sau `typescript/` subdirector
 3. Respectați convenția de denumire: `{provider}-{example-name}.{py|ts|js}`
 4. Testați cu acreditări API reale
-5. Documentați orice variabile de mediu noi în README-ul lecției
+5. Documentați toate variabilele de mediu noi în README-ul lecției
 
 ### Actualizarea documentației
 
 1. Editați README.md în directorul lecției
-2. Respectați regulile Markdown (ID-uri de urmărire, linkuri relative)
+2. Respectați ghidul Markdown (ID-uri de urmărire, linkuri relative)
 3. Actualizarea traducerilor este gestionată de GitHub Actions (nu le editați manual)
-4. Testați dacă toate linkurile sunt valide
+4. Testați validitatea tuturor linkurilor
 
 ### Lucrul cu Dev Containers
 
 1. Depozitul include `.devcontainer/devcontainer.json`
 2. Scriptul post-creare instalează automat dependențele Python
 3. Extensiile pentru Python și Jupyter sunt preconfigurate
-4. Mediul este bazat pe `mcr.microsoft.com/devcontainers/universal:2.11.2`
+4. Mediul se bazează pe `mcr.microsoft.com/devcontainers/universal:2.13`, cu Python 3.14.11 selectat de caracteristica Python
 
 ## Implementare și publicare
 
-Acesta este un depozit pentru învățare - nu există un proces de implementare. Curriculumul este accesat prin:
+Acesta este un depozit educațional — nu există un proces de implementare. Curriculumul este utilizat prin intermediul:
 
-1. **Depozitul GitHub**: Acces direct la cod și documentație
-2. **GitHub Codespaces**: Mediu de dezvoltare disponibil imediat, cu setări preconfigurate
+1. **Depozitului GitHub**: Acces direct la cod și documentație
+2. **GitHub Codespaces**: Mediu de dezvoltare instantaneu, cu configurare predefinită
 3. **Microsoft Learn**: Conținutul poate fi republicat pe platforma oficială de învățare
-4. **docsify**: Site de documentație construit din Markdown (consultați `docsifytopdf.js` și `package.json`)
+4. **docsify**: Site de documentație generat din Markdown (consultați `docsifytopdf.js` și `package.json`)
 
-### Construirea site-ului de documentație
+### Crearea site-ului de documentație
 
 ```bash
 # Generate PDF from documentation (if needed)
@@ -283,12 +294,12 @@ npm run convert
 
 ### Probleme frecvente
 
-**Erori de import Python**:
+**Erori la importul Python**:
 - Asigurați-vă că mediul virtual este activat
 - Rulați `pip install -r requirements.txt`
-- Verificați dacă versiunea Python este 3.9 sau mai recentă
+- Verificați dacă versiunea Python este 3.12 sau ulterioară (Se recomandă versiunea 3.14.11)
 
-**Erori de compilare TypeScript**:
+**Erori la compilarea TypeScript**:
 - Rulați `npm install` în directorul aplicației respective
 - Verificați dacă versiunea Node.js este compatibilă
 - Ștergeți `node_modules` și reinstalați dacă este necesar
@@ -296,7 +307,7 @@ npm run convert
 **Erori de autentificare API**:
 - Verificați dacă fișierul `.env` există și conține valorile corecte
 - Verificați dacă cheile API sunt valide și nu au expirat
-- Asigurați-vă că URL-urile punctelor de acces sunt corecte pentru regiunea dumneavoastră
+- Asigurați-vă că URL-urile punctelor finale sunt corecte pentru regiunea dumneavoastră
 
 **Variabile de mediu lipsă**:
 - Copiați `.env.copy` în `.env`
@@ -305,21 +316,21 @@ npm run convert
 
 ## Resurse suplimentare
 
-- [Ghidul de configurare a cursului](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Ghidul pentru contribuții](./CONTRIBUTING.md)
-- [Codul de conduită](./CODE_OF_CONDUCT.md)
-- [Politica de securitate](./SECURITY.md)
+- [Ghid de configurare a cursului](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [Ghid de contribuție](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Cod de conduită](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Politică de securitate](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Discord Azure AI](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 - [Colecție de exemple avansate de cod](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
 ## Note specifice proiectului
 
-- Acesta este un **depozit educațional** axat pe învățare, nu pe cod de producție
+- Acesta este un depozit **educațional** axat pe învățare, nu pe cod pentru producție
 - Exemplele sunt intenționat simple și axate pe predarea conceptelor
-- Calitatea codului este echilibrată cu claritatea pedagogică
+- Calitatea codului este echilibrată cu claritatea didactică
 - Fiecare lecție este autonomă și poate fi parcursă independent
-- Depozitul acceptă mai mulți furnizori de API: Azure OpenAI, OpenAI, Microsoft Foundry Models și furnizori offline precum Foundry Local și Ollama
-- Conținutul este multilingv, cu fluxuri de traducere automatizate
+- Depozitul acceptă mai mulți furnizori API: Azure OpenAI, OpenAI, Microsoft Foundry Models și furnizori offline precum Foundry Local și Ollama
+- Conținut multilingv cu fluxuri de lucru de traducere automatizate
 - Comunitate activă pe Discord pentru întrebări și asistență
 
 ---

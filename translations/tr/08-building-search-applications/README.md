@@ -89,7 +89,7 @@ Matematiksel açıdan kosinüs benzerliği, çok boyutlu bir uzaya yansıtılmı
 
 Şimdi, gömme vektörlerini kullanarak bir arama uygulamasının nasıl oluşturulacağını öğreneceğiz. Arama uygulaması, öğrencilerin bir soru yazarak video aramasına olanak tanıyacak. Uygulama, soruyla ilgili videoların bir listesini döndürecek. Ayrıca videoda sorunun yanıtının bulunduğu yere bir bağlantı da verecek.
 
-Bu çözüm, Python 3.10 veya üzeri sürümlerle Windows 11, macOS ve Ubuntu 22.04 üzerinde oluşturulup test edilmiştir. Python'ı [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) adresinden indirebilirsiniz.
+Bu çözüm için Python 3.12 veya üzerini kullanın; yeni bir ortam için Python 3.14.11 önerilir. [yerel kurulum kılavuzunu](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) Windows, macOS veya Linux'ta izleyin ve bu dersin gereksinimlerini ayrı bir ortama yükleyin.
 
 ## Ödev - öğrencilerin arama uygulaması oluşturmasını sağlama
 

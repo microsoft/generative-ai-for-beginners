@@ -1,20 +1,20 @@
-# Persediaan data transkripsi
+# Penyediaan data transkripsi
 
-Skrip persediaan data transkripsi memuat turun transkrip video YouTube dan menyediakannya untuk digunakan dengan sampel Carian Semantik dengan Embedding dan Fungsi OpenAI.
+Skrip penyediaan data transkripsi memuat turun transkrip video YouTube dan menyediakannya untuk digunakan dengan sampel Semantic Search with OpenAI Embeddings and Functions.
 
-Skrip persediaan data transkripsi telah diuji pada keluaran terkini Windows 11, macOS Ventura dan Ubuntu 22.04 (dan ke atas).
+Skrip penyediaan data transkripsi telah diuji pada keluaran terkini Windows 11, macOS Ventura dan Ubuntu 22.04 (dan ke atas).
 
 ## Cipta sumber Azure OpenAI Service yang diperlukan
 
 > [!IMPORTANT]
-> Kami mengesyorkan agar anda mengemas kini Azure CLI kepada versi terkini bagi memastikan keserasian dengan OpenAI
+> Kami mengesyorkan agar anda mengemas kini Azure CLI kepada versi terkini untuk memastikan keserasian dengan OpenAI
 > Lihat [Dokumentasi](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Cipta kumpulan sumber
 
 > [!NOTE]
 > Untuk arahan ini, kami menggunakan kumpulan sumber bernama "semantic-video-search" di East US.
-> Anda boleh menukar nama kumpulan sumber, tetapi jika menukar lokasi sumber, 
+> Anda boleh menukar nama kumpulan sumber, tetapi apabila menukar lokasi sumber, 
 > semak [jadual ketersediaan model](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
@@ -62,11 +62,11 @@ az cognitiveservices account deployment create \
 
 ## Perisian yang diperlukan
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) atau lebih baharu
+- [Python 3.12 atau lebih baharu](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); Python 3.14.11 disyorkan untuk persekitaran baharu.
 
 ## Pemboleh ubah persekitaran
 
-Pemboleh ubah persekitaran berikut diperlukan untuk menjalankan skrip persediaan data transkripsi YouTube.
+Pemboleh ubah persekitaran berikut diperlukan untuk menjalankan skrip penyediaan data transkripsi YouTube.
 
 ### Pada Windows
 
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### Pada Linux dan macOS
 
-Anda disyorkan untuk menambahkan arahan eksport berikut pada `~/.bashrc` atau `~/.zshrc` fail.
+Anda disyorkan untuk menambahkan pernyataan export berikut pada `~/.bashrc` atau `~/.zshrc` fail.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Pasang pustaka Python yang diperlukan
 
-Skrip penyediaan data disertakan dalam repositori ini; anda tidak perlu mengklon repositori sampel yang berasingan. Dari akar repositori, masukkan folder skrip dan cipta persekitaran maya.
+Skrip penyediaan data disertakan dalam repositori ini; anda tidak perlu mengklon repositori sampel yang berasingan. Dari direktori akar repositori, masuk ke folder scripts dan cipta persekitaran maya.
 
 Pada Windows:
 
@@ -115,9 +115,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Jalankan skrip persediaan data transkripsi YouTube
+## Jalankan skrip penyediaan data transkripsi YouTube
 
-Jalankan arahan untuk sistem pengendalian anda dari folder `08-building-search-applications/scripts` . Skrip ini memanggil YouTube Data API dan Azure OpenAI, yang mungkin dikenakan caj.
+Jalankan arahan untuk sistem pengendalian anda daripada `08-building-search-applications/scripts` folder. Skrip ini memanggil YouTube Data API dan Azure OpenAI, yang mungkin dikenakan caj.
 
 ### Pada Windows
 

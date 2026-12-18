@@ -5,12 +5,12 @@
 このリポジトリには、生成AIの基礎とアプリケーション開発を教える、全21レッスンの包括的なカリキュラムが含まれています。初心者向けに設計されており、基本概念から本番環境対応のアプリケーション構築までを扱います。
 
 **主な技術:**
-- ライブラリを含むPython 3.9以降： `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/Node.jsとライブラリを含むJavaScript： `openai` (Azure OpenAIとMicrosoft Foundry Models。どちらも `/openai/v1/` エンドポイントを使用)
-- ベータ版 `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDKは2026-08-26に廃止されました。使用せず、Foundry `openai` エンドポイントに対して `/openai/v1/` SDKを使用してください
+- Python 3.12以降 (Python 3.14.11を推奨) 使用するライブラリ: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/Node.jsとライブラリを使用したJavaScript: `openai` (Azure OpenAIとMicrosoft Foundry Modelsの両方で、次の `/openai/v1/` エンドポイントを使用)
+- ベータ版 `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDKは2026年8月26日に廃止されました。使用せず、代わりに `openai` SDKをFoundryの `/openai/v1/` エンドポイントに対して使用してください
 - Azure OpenAI Service、OpenAI API、Microsoft Foundry Models (GitHub Modelsは2026年7月末に廃止されました)
-- 対話型学習用のJupyter Notebook
-- 一貫した開発環境を実現するDev Container
+- 対話型学習向けのJupyter Notebooks
+- 一貫した開発環境を実現するDev Containers
 
 **リポジトリ構成:**
 - 番号付きの21個のレッスンディレクトリ (00-21) README、コード例、課題を収録
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Python環境のセットアップ
+
+新しい環境では Python 3.14.11 を使用してください。サポートされる最小バージョンは Python 3.12 です。
+独自の requirements ファイルを持つレッスン用に、別の環境を作成してください。
 
 ```bash
 # Create virtual environment
@@ -75,16 +78,16 @@ npm install
 
 APIアクセスが必要なすべてのレッスンでは、 `.env`:
 
-- `OPENAI_API_KEY` で定義された環境変数を使用します
-- `AZURE_OPENAI_API_KEY` OpenAI APIの場合 (Microsoft FoundryのAzure OpenAIの場合。 https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` Azure OpenAI Serviceは現在Microsoft Foundryの一部です： (Azure OpenAIのエンドポイントURL)
-- `AZURE_OPENAI_DEPLOYMENT` Foundryリソースのエンドポイント (チャット補完モデルのデプロイ名 `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` コースの既定値： (埋め込みモデルのデプロイ名 `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` コースの既定値： (APIバージョン `2024-10-21`)
-- `HUGGING_FACE_API_KEY` 既定値：
-- `AZURE_INFERENCE_ENDPOINT` Hugging Faceモデルの場合 (Microsoft FoundryリソースのベースURL `https://<resource-name>.services.ai.azure.com`例： `/models` サフィックスなし) 複数プロバイダー対応のモデルカタログ用。サンプルでは `/openai/v1/` を追加し、 `openai` SDKを使用します
-- `AZURE_INFERENCE_CREDENTIAL` Microsoft Foundry Models APIキー (廃止された `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` 非推論モデル (例： `Llama-3.3-70B-Instruct`) サンプリング制御に対応していない推論モデルではなく、 `temperature` の例で使用
+- `OPENAI_API_KEY` - OpenAI API 用
+- `AZURE_OPENAI_API_KEY` - Microsoft Foundry の Azure OpenAI 用 (Azure OpenAI Service は現在 Microsoft Foundry の一部です: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI エンドポイント URL (Foundry リソースのエンドポイント)
+- `AZURE_OPENAI_DEPLOYMENT` - チャット補完モデルのデプロイ名 (コースの既定値: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - 埋め込みモデルのデプロイ名 (コースの既定値: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - API バージョン (既定値: `2024-10-21`)
+- `HUGGING_FACE_API_KEY` - Hugging Face モデル用
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry リソースのベース URL (例: `https://<resource-name>.services.ai.azure.com`、末尾の `/models` サフィックスなし) マルチプロバイダー モデル カタログの場合。サンプルでは末尾に `/openai/v1/` を追加し、 `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API キー (廃止されたものに代わる `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - 非推論モデル (例: `Llama-3.3-70B-Instruct`) で使用される `temperature` サンプリング制御に対応していない推論モデルではなく、サンプルで使用されています
 
 ### モデルに関する規則 (重要)
 
@@ -144,11 +147,11 @@ jupyter notebook
 
 ### TypeScript
 
-- 環境変数には `dotenv` パッケージを使用
-- 各アプリの `tsconfig.json` でTypeScriptを設定
-- Azure OpenAIとMicrosoft Foundry Modelsの両方に `openai` パッケージを使用 (クライアントの接続先を `/openai/v1/` エンドポイントに設定)OpenAIモデル（例： `client.responses.create` など）には `gpt-5-mini`を呼び出し、OpenAI以外のモデル（例： `client.chat.completions.create` など）には (Llama、Mistral) をデモで `temperature` 使用
-- 自動再読み込みを使った開発には `nodemon` を使用
-- 実行前にビルド： `npm run build` その後、 `npm start`
+- 使用する `dotenv` 環境変数用パッケージ
+- 各アプリの TypeScript 設定を `tsconfig.json` に
+- 使用する `openai` Azure OpenAI と Microsoft Foundry Models の両方に対応したパッケージ (クライアントの接続先を `/openai/v1/` エンドポイントに設定する)呼び出す `client.responses.create` OpenAI モデル向けには、たとえば `gpt-5-mini`には `client.chat.completions.create` OpenAI 以外のモデル向け (例: Llama、Mistral) および `temperature` デモ
+- 使用する `nodemon` 自動リロードを有効にした開発用
+- 実行前にビルドする: `npm run build` 次に `npm start`
 
 ### 一般的な規則
 
@@ -161,12 +164,13 @@ jupyter notebook
 
 ### Markdownのスタイル
 
-- すべてのURLを `[text](../../url)` 形式で囲み、余分なスペースを入れない
-- 相対リンクは `./` または `../`
-- で始める `?WT.mc_id=academic-105485-koreyst`
-- MicrosoftドメインへのリンクにはすべてトラッキングIDを含める： (URLに国別ロケールを含めない `/en-us/`)
-- を避ける `./images` 画像は
-- フォルダーにわかりやすい名前で保存
+- リンクテキストを角括弧で囲み、URLを丸括弧で囲んだ、内容がわかるMarkdownリンクを使用する
+- 相対リンクは次で始める必要があります `./` または `../`
+- Microsoft ドメインへのすべてのリンクには、トラッキング ID を含める必要があります： `?WT.mc_id=academic-105485-koreyst`
+- 生成された `translations/` ディレクトリへのリンクにはトラッキング ID は不要ですが、リンク先のファイルは引き続き存在している必要があります
+- URL では国別ロケールを使用しない (使用を避ける： `/en-us/`)
+- 画像は `./images` という、説明的な名前のフォルダーに保存する
+- ファイル名には英字、数字、ハイフンを使用する
 
 ### ファイル名には英字、数字、ハイフンを使用
 
@@ -203,12 +207,19 @@ jupyter notebook
    - すべてのコードがエラーなく実行されることを確認
    - 該当する場合はAzure OpenAIとOpenAI APIの両方でテスト
 
-### 対応している場合、Microsoft Foundry Modelsで例が動作することを確認
+### 自動テスト
 
-自動テストなし
-- このリポジトリはチュートリアルと例を中心とした教育用リポジトリです。実行する単体テストや統合テストはありません。検証は主に次の方法で行います：
-- コード例の手動テスト
-- Markdown検証のためのGitHub Actions
+リポジトリのルートから、共有ユーティリティのテストと科学サンプルの回帰チェックを実行します:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+科学的なチェックでは、実際の数値ライブラリと合成された
+プロバイダー応答を使ってノートブックのコードを実行します。ライブモデルの利用可否、認証情報、または
+サービスの動作は検証しません。ライブプロバイダーのチェックは分けて行い、その秘密情報を決してコミットしないでください。
 
 ## 教育コンテンツに対するコミュニティレビュー
 
@@ -258,10 +269,10 @@ jupyter notebook
 
 ### すべてのリンクが有効であることをテスト
 
-1. Dev Containerを使用する `.devcontainer/devcontainer.json`
-2. リポジトリには
-3. が含まれています
-4. 作成後スクリプトがPythonの依存関係を自動インストール `mcr.microsoft.com/devcontainers/universal:2.11.2`
+1. リポジトリには以下が含まれています `.devcontainer/devcontainer.json`
+2. 作成後スクリプトがPythonの依存関係を自動的にインストールします
+3. PythonおよびJupyter用の拡張機能は事前設定済みです
+4. 環境は次をベースとしており `mcr.microsoft.com/devcontainers/universal:2.13`で、Python featureによってPython 3.14.11が選択されています
 
 ## PythonとJupyterの拡張機能は事前設定済み
 
@@ -284,9 +295,9 @@ npm run convert
 ### トラブルシューティング
 
 <strong>よくある問題</strong>:
-- Pythonのインポートエラー
-- 仮想環境が有効になっていることを確認 `pip install -r requirements.txt`
-- を実行
+- 仮想環境が有効になっていることを確認する
+- 実行 `pip install -r requirements.txt`
+- Pythonのバージョンが3.12以降であることを確認する (3.14.11を推奨)
 
 **Pythonのバージョンが3.9以降であることを確認**:
 - TypeScriptのビルドエラー `npm install` を実行
@@ -305,10 +316,10 @@ npm run convert
 
 ## 追加リソース
 
-- [コースのセットアップガイド](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [コントリビューションガイドライン](./CONTRIBUTING.md)
-- [行動規範](./CODE_OF_CONDUCT.md)
-- [セキュリティポリシー](./SECURITY.md)
+- [コース設定ガイド](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [コントリビューションガイドライン](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [行動規範](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [セキュリティポリシー](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 - [高度なコードサンプル集](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 

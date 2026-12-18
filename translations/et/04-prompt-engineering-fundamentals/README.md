@@ -1,209 +1,208 @@
-# Päringu Insenertehnika Alused
+# Viipade kujundamise alused
 
-[![Päringu Insenertehnika Alused](../../../translated_images/et/04-lesson-banner.a2c90deba7fedacd.webp)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
+[![Viipade kujundamise alused](../../../translated_images/et/04-lesson-banner.a2c90deba7fedacd.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
 
 ## Sissejuhatus
-See moodul käsitleb olulisi mõisteid ja tehnikaid tõhusate päringute loomisel generatiivsete tehisintellekti mudelite jaoks. Kuidas sa kirjutad oma päringu LLM-ile on samuti oluline. Hoolikalt koostatud päring võib saavutada parema vastuste kvaliteedi. Kuid mida täpselt tähendavad mõisted nagu _päring_ ja _päringu insenertehnika_? Ja kuidas ma saan parandada päringu _sisendit_, mida ma LLM-ile saadan? Need on küsimused, millele püüame vastata käesolevas ja järgnevates peatükkides.
+Selles moodulis käsitleme põhimõisteid ja võtteid, mille abil luua generatiivse tehisintellekti mudelitele tõhusaid viipasid. Tähtis on ka see, kuidas sõnastate oma viipa LLM-ile. Hoolikalt koostatud viip võib anda kvaliteetsema vastuse. Aga mida täpselt tähendavad sellised mõisted nagu _viip_ ja _viipade kujundamine_ ? Ja kuidas täiustada LLM-ile saadetavat viiba _sisendit_ ? Püüame neile küsimustele vastata selles ja järgmises peatükis.
 
-_Generatiivne tehisintellekt_ suudab luua uut sisu (nt tekst, pildid, heli, kood jms) kasutajate päringutele vastuses. Seda saavutatakse kasutades _suurte keelemudelite_ nagu OpenAI GPT ("Generative Pre-trained Transformer") seeria, mida on treenitud kasutama loomulikku keelt ja koodi.
+_Generatiivne tehisintellekt_ suudab luua uut sisu (nt teksti, pilte, heli, koodi jne) vastuseks kasutajate päringutele. Selleks kasutab see _suuri keelemudeleid_ nagu OpenAI GPT ((„Generative Pre-trained Transformer“ ehk generatiivne eeltreenitud transformer)) seeria mudeleid, mis on treenitud kasutama loomulikku keelt ja koodi.
 
-Kasutajad saavad nüüd nendega suhelda tuttavate paradigmade kaudu nagu vestlus, ilma et oleks vaja tehnilisi teadmisi või koolitust. Mudelid töötavad _päringupõhiselt_ – kasutajad saadavad tekstisisendi (päringu) ja saavad tagasi tehisintellekti vastuse (täienduse). Nad saavad seejärel AI-ga "vestelda" järjepidevalt, mitme vooruga, täiendades oma päringut, kuni vastus vastab nende ootustele.
+Kasutajad saavad nüüd nende mudelitega suhelda tuttaval viisil, näiteks vestluse kaudu, ilma et neil oleks vaja tehnilisi teadmisi või väljaõpet. Mudelid on _viibapõhised_ – kasutajad saadavad tekstisisendi ehk (viiba) ja saavad vastuseks tehisintellekti loodud väljundi ehk (täienduse). Seejärel saavad nad tehisintellektiga vestelda mitme vooruga vestluses, täiustades viipa seni, kuni vastus vastab nende ootustele.
 
-"Päringud" muutuvad nüüd generatiivsete AI rakenduste peamiseks _programmeermisliideseks_, mis ütlevad mudelitele, mida teha ja mõjutavad tagastatud vastuste kvaliteeti. "Päringu insenertehnika" on kiiresti kasvav uurimisvaldkond, mis keskendub päringute _disainile ja optimeerimisele_, eesmärgiga tagada järjepidevad ja kvaliteetsed vastused suures mahus.
+Viipadest on saanud generatiivse tehisintellekti rakenduste peamine _programmeerimisliides_ : nende abil antakse mudelitele juhiseid ja mõjutatakse saadud vastuste kvaliteeti. „Viipade kujundamine“ on kiiresti arenev uurimisvaldkond, mis keskendub viipade _kavandamisele ja optimeerimisele_ eesmärgiga tagada järjepidevad ja kvaliteetsed vastused suures mahus.
 
 ## Õpieesmärgid
 
-Selles õppetükis õpime, mis on päringu insenertehnika, miks see on tähtis ja kuidas saame koostada tõhusamaid päringuid antud mudeli ja rakenduse eesmärgi jaoks. Mõistame põhikontseptsioone ja parimaid tavasid päringute insenertehnikas – ning tutvume interaktiivse Jupyteri märkmiku "liivakastiga", kus saame neid kontseptsioone reaalses näites rakendada.
+Selles õppetunnis saame teada, mis on viipade kujundamine, miks see on oluline ning kuidas koostada tõhusamaid viipasid konkreetse mudeli ja rakenduse eesmärgi jaoks. Õpime tundma viipade kujundamise põhimõisteid ja häid tavasid ning interaktiivset Jupyter Notebooks „liivakastikeskkonda“, kus saame näha nende rakendamist päris näidete põhjal.
 
-Selle õppetüki lõpuks oskame:
+Õppetunni lõpuks oskame:
 
-1. Selgitada, mis on päringu insenertehnika ja miks see oluline on.
-2. Kirjeldada päringu komponente ja nende kasutust.
-3. Õppida päringu insenertehnika parimaid tavasid ja tehnikaid.
-4. Rakendada õpitud tehnikaid reaalsetes näidetes, kasutades OpenAI lõpp-punkti.
+1. selgitada, mis on viipade kujundamine ja miks see on oluline;
+2. kirjeldada viiba osi ja nende kasutusviise;
+3. tunda viipade kujundamise häid tavasid ja võtteid;
+4. rakendada õpitud võtteid päris näidete puhul, kasutades OpenAI lõpp-punkti.
 
-## Peamised mõisted
+## Põhimõisted
 
-Päringu insenertehnika: Tehisintellekti mudelite juhendamiseks soovitud väljundite tootmiseks sisendite kujundamise ja täiustamise praktika.
-Tokeniseerimine: Teksti teisendamise protsess väiksemateks üksusteks, mida nimetatakse tokeniteks, mida mudel suudab mõista ja töödelda.
-Juhendusega treenitud LLM-id: Suured keelemudelid, mida on peenhäälestatud konkreetsete juhistega, et parandada nende vastuste täpsust ja asjakohasust.
+Viipade kujundamine: viipade kavandamine ja täiustamine, et suunata tehisintellekti mudeleid soovitud väljundeid looma.
+Tokeniseerimine: teksti teisendamine väiksemateks üksusteks ehk tokeniteks, mida mudel suudab mõista ja töödelda.
+Juhistega häälestatud LLM-id: suured keelemudelid (LLM-id) mida on vastuste täpsuse ja asjakohasuse parandamiseks konkreetsete juhiste põhjal täiendavalt treenitud.
 
 ## Õppimise liivakast
 
-Päringu insenertehnika on praegu rohkem kunst kui teadus. Parim viis oma intuitsiooni parandamiseks on _rohkem harjutada_ ja rakendada katse-eksituse meetodit, mis ühendab rakendusvaldkonna ekspertiisi soovitatud tehnikate ja mudelispetsiifiliste optimeerimistega.
+Viipade kujundamine on praegu pigem kunst kui teadus. Parim viis sellekohase vaistu arendamiseks on _rohkem harjutada_ ning kasutada katse-eksituse meetodit, ühendades valdkonnateadmised soovitatud võtete ja mudelipõhiste optimeerimistega.
 
-Selle õppetüki Jupyteri märkmik pakub _liivakasti_ keskkonna, kus saad testiida õpitut – kas jooksvalt või koodiülesande osana õppetüki lõpus. Harjutuste täitmiseks vajad:
+Selle õppetunniga kaasas olev Jupyter Notebook pakub _liivakasti_ keskkonda, kus saate õpitut proovida jooksvalt või õppetunni lõpus oleva koodiülesande raames. Harjutuste käivitamiseks vajate järgmist:
 
-1. **Azure OpenAI API võtit** – teenuse lõpp-punkti väljaantud LLM-ile.
-2. **Python'i jooksutamiskeskkonda** – kus märkmikku saab täita.
-3. **Kohalikke keskkonnamuutujaid** – _täida nüüd [SEADISTUS](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) sammud, et valmis saada_.
+1. **Azure OpenAI API võtit** – juurutatud LLM-i teenuse lõpp-punkti.
+2. **Pythoni käituskeskkonda** – milles saab Notebooki käivitada.
+3. **Kohalikke keskkonnamuutujaid** - _tehke nüüd [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) juhised läbi, et valmistuda_.
 
-Märkmik sisaldab _algus_ harjutusi – kuid sind julgustatakse lisama ka oma _Markdown_ (kirjeldus) ja _Koodi_ (päringu taotluste) sektsioone, et proovida rohkem näiteid või ideid – ning arendada oma intuitsiooni päringu disainis.
+Notebook sisaldab _alustavaid_ harjutusi, kuid soovitame lisada ka enda omi _Markdowni_ (kirjeldus) ja _koodi_ (viibapäringute) jaotisi, et proovida rohkem näiteid või ideid ning arendada viipade kavandamise vaistu.
 
 ## Illustreeritud juhend
 
-Kas soovid saada suuremat ülevaadet sellest, mida see õppetükk katab, enne sukeldumist? Vaata seda illustreeritud juhendit, mis annab sulle aimu peamistest käsitletavatest teemadest ja võtmevõttest, mille üle mõelda igas neist. Õppetüki teejuht viib sind põhikontseptsioonide ja väljakutsete mõistmisest nende lahendamise juurde asjakohaste päringu insenertehnika tehnikate ja parimate tavadega. Pane tähele, et selle juhendi jaotis "Täpsemad tehnikad" viitab järgmises õppekava peatükis käsitletavale sisule.
+Kas soovite enne süvenemist saada ülevaadet sellest, mida see õppetund käsitleb? Vaadake illustreeritud juhendit, mis tutvustab põhiteemasid ja peamisi mõtteid, millele iga teema juures mõelda. Õppetunni tegevuskava viib teid põhimõistete ja probleemide mõistmisest nende lahendamiseni asjakohaste viipade kujundamise võtete ja heade tavade abil. Pange tähele, et juhendi jaotis „Täiustatud võtted“ viitab selle õppekava _järgmises_ peatükis käsitletavale sisule.
 
-![Illustreeritud juhend päringu insenertehnikasse](../../../translated_images/et/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp)
+![Illustreeritud juhend viipade kujundamise kohta](../../../translated_images/et/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Meie idufirma
 
-Nüüd räägime, kuidas _see teema_ seostub meie idufirma missiooniga [tuua AI innovatsiooni haridusse](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Me tahame luua AI-jõulisi rakendusi _isikliku õppe_ toetamiseks – mõtleme siis, kuidas erinevad kasutajad meie rakendust kasutades päringuid "kujundavad":
+Räägime nüüd sellest, kuidas _see teema_ seostub meie idufirma missiooniga [tuua haridusse tehisintellekti uuendusi](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Soovime luua tehisintellektil põhinevaid rakendusi _isikupärastatud õppe jaoks_ – mõelgem, kuidas meie rakenduse eri kasutajad võiksid viipasid „kujundada“:
 
-- **Administraatorid** võivad paluda AI-l _analüüsida õppekava andmeid, et tuvastada kaetud teemade lüngad_. AI saab tulemusi kokku võtta või neid koodiga visualiseerida.
-- **Õpetajad** võivad paluda AI-l _luua õppetunni plaan sihtrühma ja teema jaoks_. AI saab koostada personaalse plaani määratud vormingus.
-- **Õpilased** võivad paluda AI-l _õpetada neid keerulises aines_. AI saab juhendada õpilasi nende tasemele kohandatud tundide, vihjete ja näidetega.
+- **Haldurid** võivad paluda tehisintellektil _analüüsida õppekava andmeid, et tuvastada teemade käsitluses lünki_. Tehisintellekt saab tulemused kokku võtta või neid koodi abil visualiseerida.
+- **Õpetajad** võivad paluda tehisintellektil _koostada tunnikava kindlale sihtrühmale ja teemale_. Tehisintellekt saab koostada isikupärastatud kava määratud vormingus.
+- **Õpilased** võivad paluda tehisintellektil _juhendada neid keerulises õppeaines_. Tehisintellekt saab nüüd õpilasi juhendada nende tasemele kohandatud õppetundide, vihjete ja näidetega.
 
-See on alles jäämäe tipp. Vaata [Prompts For Education](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) – avatud lähtekoodiga päringute kogu, mida kureerivad hariduseksperdid – et saada laiem arusaam võimalustest! _Proovi mõnda neist päringutest liivakastis või OpenAI mänguväljal, et näha, mis juhtub!_
+See on alles jäämäe tipp. Tutvuge teabega [Hariduse viibad](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) – haridusvaldkonna ekspertide koostatud avatud lähtekoodiga viipade koguga –, et saada võimalustest laiem ülevaade! _Proovige mõnda neist viipadest liivakastis või OpenAI Playgroundis, et näha, mis juhtub!_
 
 <!--
-ÕPPETÜKI MALL:
-See üksus peaks käsitlema põhikontseptsiooni #1.
-Kinnista kontseptsiooni näidete ja viidetega.
+LESSON TEMPLATE:
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-KONTSPTSIOON #1:
-Päringu insenertehnika.
-Määra see ja selgita, miks see vajalik on.
+CONCEPT #1:
+Prompt Engineering.
+Define it and explain why it is needed.
 -->
 
-## Mis on päringu insenertehnika?
+## Mis on viipade kujundamine?
 
-Alustasime seda õppetükki, määratledes **päringu insenertehnikat** kui protsessi päringutekstide (päringute) kujundamiseks ja optimeerimiseks, et pakkuda järjepidevaid ja kvaliteetseid vastuseid (täiendusi) antud rakenduse eesmärgi ja mudeli jaoks. Seda võib vaadelda ka kaheastmelise protsessina:
+Alustasime seda õppetundi, määratledes **viipade kujundamise** kui protsessi, mille käigus _kavandatakse ja optimeeritakse_ tekstisisendeid (ehk viipasid) järjepidevate ja kvaliteetsete vastuste (ehk täienduste) saamiseks konkreetse rakenduse eesmärgi ja mudeli puhul. Seda võib käsitleda kaheetapilise protsessina:
 
-- _kujundamine_ algse päringu jaoks antud mudelis ja eesmärgil
-- _täiustamine_ päringu iteratiivseks parandamiseks vastuse kvaliteedis
+- _kavandame_ konkreetse mudeli ja eesmärgi jaoks esmase viiba
+- _täiustame_ viipa järk-järgult, et vastuse kvaliteeti parandada
 
-See on tingimata katse-eksituse protsess, mis nõuab kasutaja intuitsiooni ja pingutust optimaalse tulemuse saavutamiseks. Miks see siis oluline on? Selle küsimuse vastamiseks peame esmalt mõistma kolme mõistet:
+See on paratamatult katse-eksituse protsess, mis nõuab kasutajalt vaistu ja pingutust, et saavutada parimad tulemused. Miks on see siis oluline? Sellele küsimusele vastamiseks peame esmalt mõistma kolme mõistet:
 
-- _Tokeniseerimine_ = kuidas mudel "näeb" päringut
-- _Põhimudelitena LLM-id_ = kuidas põhimudel "töötab" päringuga
-- _Juhendusega treenitud LLM-id_ = kuidas mudel näeb nüüd "ülesandeid"
+- _Tokeniseerimine_ = kuidas mudel viipa „näeb“
+- _Baasmudelid ehk LLM-id_ = kuidas baasmudel viipa „töötleb“
+- _Juhistega häälestatud LLM-id_ = kuidas mudel suudab nüüd „ülesandeid“ ära tunda
 
 ### Tokeniseerimine
 
-LLM näeb päringuid kui _tokenite jada_, kus erinevad mudelid (või sama mudeli versioonid) võivad sama päringu tokeniseerida erinevalt. Kuna LLM-e on treenitud tokenitel (mitte toortekstil), mõjutab päringute tokeniseerimine otseselt genereeritud vastuse kvaliteeti.
+LLM näeb viipasid kui _tokenite jada_ ning eri mudelid (või mudeli versioonid) võivad sama viipa tokeniseerida erinevalt. Kuna LLM-e treenitakse tokenitel (mitte toortekstil), mõjutab viipade tokeniseerimise viis otseselt loodud vastuse kvaliteeti.
 
-Intuitsiooni saamiseks tokeniseerimisest proovi näiteks tööriista [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) allpool toodud näidet. Kopeeri oma päring ja vaata, kuidas seda tokeniteks teisendatakse, pöörates tähelepanu tühikute ja punktuatsiooni käsitsemisele. Pane tähele, et see näide kasutab vanemat LLM-i (GPT-3) – nii et uuema mudeliga katsetamisel võib tulemus olla erinev.
+Tokeniseerimise toimimisest parema ettekujutuse saamiseks proovige selliseid tööriistu nagu [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) (vt allpool). Kopeerige sinna oma viip ja vaadake, kuidas see tokeniteks teisendatakse, pöörates tähelepanu tühimärkide ja kirjavahemärkide käsitlemisele. Pange tähele, et see näide kasutab vanemat LLM-i (GPT-3) – uuema mudeli puhul võib tulemus olla teistsugune.
 
-![Tokeniseerimine](../../../translated_images/et/04-tokenizer-example.e71f0a0f70356c5c.webp)
+![Tokeniseerimine](../../../translated_images/et/04-tokenizer-example.e71f0a0f70356c5c.webp?WT.mc_id=academic-105485-koreyst)
 
-### Kontseptsioon: Põhimudelid
+### Mõiste: baasmudelid
 
-Kui päring on tokeniseeritud, siis ["Põhimudeli" (Base LLM)](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) põhifunktsiooniks on selle tokenite jadat prognoosida. Kuna LLM-e on treenitud ulatuslike tekstikogumitega, tunnevad nad hästi tokenite statistilisi seoseid ning saavad seda prognoosi õige kindlusega teha. Tuleb märkida, et nad ei mõista päringus kasutatud sõnade _tähendust_; nad näevad mustrit, mida saavad järgmise prognoosiga "täita". Nad saavad prognoosida jadat edasi, kuni kasutaja sekkumine või mõni eelnevalt määratletud tingimus selle lõpetab.
+Kui viip on tokeniseeritud, on [baas-LLM-i](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (ehk baasmudeli) põhiülesanne ennustada jadas järgmist tokenit. Kuna LLM-e treenitakse tohututel tekstiandmestikel, tunnevad need hästi tokenite statistilisi seoseid ja suudavad järgmist tokenit üsna kindlalt ennustada. Pange tähele, et nad ei mõista viibas või tokenis olevate sõnade _tähendust_ ; nad näevad vaid mustrit, mida saab järgmise ennustusega „jätkata“. Nad võivad jada ennustamist jätkata, kuni kasutaja sekkub või täitub mõni eelnevalt määratud tingimus.
 
-Kas soovid näha, kuidas päringul põhinev täiendamine töötab? Sisesta ülaltoodud päring [Microsoft Foundry mänguväljakule](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) vaikeseadetega. Süsteem on konfigureeritud võtma päringuid informatsiooni päringutena – nii et peaksid nägema vastust, mis vastab sellele kontekstile.
+Kas soovite näha, kuidas viibapõhine täiendamine toimib? Sisestage ülaltoodud viip [Microsoft Foundry Playgroundi](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) vaikesätetega. Süsteem on seadistatud käsitlema viipasid teabenõuetena, seega peaksite saama seda konteksti arvestava täienduse.
 
-Ent mis siis, kui kasutaja tahaks näha midagi konkreetset, mis vastab mõnele kriteeriumile või ülesande eesmärgile? Siin tulevad mängu _juhendusega treenitud_ LLM-id.
+Aga mis siis, kui kasutaja soovib midagi konkreetset, mis vastaks teatud kriteeriumidele või ülesande eesmärgile? Siin tulevad mängu _juhistega häälestatud_ LLM-id.
 
-![Põhimudeli LLM vestluse täiendamine](../../../translated_images/et/04-playground-chat-base.65b76fcfde0caa67.webp)
+![Baasmudeli vestluse täiendus](../../../translated_images/et/04-playground-chat-base.65b76fcfde0caa67.webp?WT.mc_id=academic-105485-koreyst)
 
-### Kontseptsioon: Juhendusega treenitud LLM-id
+### Mõiste: juhistega häälestatud LLM-id
 
-[Juhendusega treenitud LLM](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) algab põhimudelist ja täiustab seda näidete või sisend/väljund paaride (näiteks mitme vooruga "sõnumite") abil, mis võivad sisaldada selgeid juhiseid – ning tehisintellekti vastus püüab neid juhiseid järgida.
+Juhistega häälestatud LLM [algab baasmudelist ning seda täiendavalt treenitakse näidete või sisendi](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) ja väljundi paaridega/(näiteks mitme vooruga sõnumitega) (mis võivad sisaldada selgeid juhiseid; tehisintellekti vastus püüab neid juhiseid järgida.) Selleks kasutatakse näiteks inimtagasisidega tugevdatud õppimist
 
-See kasutab tehnikaid nagu inimtagasisidega tugevdamisõpe (RLHF), mis suudab mudelit õpetada _juhiseid järgima_ ja _tagasisidest õppima_, nii et see toodab vastuseid, mis sobivad paremini praktiliste rakenduste jaoks ja on kasutaja eesmärkide suhtes asjakohasemad.
+(RLHF) (mille abil saab mudelit treenida) juhiseid järgima _ning_ tagasisidest õppima _et see annaks praktiliste rakenduste jaoks sobivamaid ja kasutaja eesmärkidega paremini kooskõlas olevaid vastuseid._ Proovime seda: vaadake ülaltoodud viip uuesti üle, kuid muutke nüüd
 
-Proovime järele – külasta eelmise päringu kontekstit vastav _süsteemi sõnum_ ja muuda see järgmise juhisega:
+süsteemiteadet _nii, et see annaks kontekstiks järgmise juhise:_ Võta esitatud sisu kokku teise klassi õpilase jaoks. Esita tulemus ühe lõiguna, milles on 3–5 punktloendi punkti
 
-> _Kokkuvõtle sulle antud sisu teise klassi õpilase jaoks. Hoia tulemus ühe lõigu pikkune, 3–5 punktiga._
+> _Vaadake, kuidas tulemus on nüüd kohandatud soovitud eesmärgi ja vorminguga. Õpetaja saab seda vastust nüüd otse oma klassi esitlusslaididel kasutada.._
 
-Näed, kuidas tulemus on nüüd häälestatud peegeldama soovitud eesmärki ja vormingut? Õpetaja saab selle vastuse nüüd otse oma tunnis slaididel kasutada.
+Juhistega häälestatud LLM-i vestluse täiendus
 
-![Juhendusega treenitud LLM vestluse täiendamine](../../../translated_images/et/04-playground-chat-instructions.b30bbfbdf92f2d05.webp)
+![Miks on viipade kujundamine vajalik?](../../../translated_images/et/04-playground-chat-instructions.b30bbfbdf92f2d05.webp?WT.mc_id=academic-105485-koreyst)
 
-## Miks meil on vaja päringu insenertehnikat?
+## Nüüd, kui teame, kuidas LLM-id viipasid töötlevad, räägime sellest,
 
-Nüüd, kui teame, kuidas LLM-id päringuid töötlevad, räägime, _miks_ meil on päringu insenertehnika vaja. Vastus peitub selles, et praegustel LLM-idel on omajagu väljakutseid, mis muudavad _usaldusväärsete ja järjepidevate täienduste_ saamise keeruliseks ilma pingutusteta päringu koostamisel ja optimeerimisel. Näiteks:
+miks _meil viipade kujundamist vaja on. Põhjus peitub selles, et praeguste LLM-idega kaasneb mitu probleemi, mille tõttu on_ usaldusväärsete ja järjepidevate täienduste _saamine keerulisem, kui viipade koostamisse ja optimeerimisse ei panustata. Näiteks:_ Mudelite vastused on juhuslikud
 
-1. **Mudeli vastused on stokastilised.** _Sama päring_ tõenäoliselt toodab erinevate mudelite või mudeli versioonidega erinevaid vastuseid. Ja see võib anda erinevaid tulemusi ka _sama mudeli_ kasutamisel erinevatel kordadel. _Päringu insenertehnika tehnikad aitavad meil neid varieerumisi minimaliseerida, pakkudes paremaid kontrollmehhanisme_.
+1. **Sama.** viip _annab eri mudelite või mudeliversioonide puhul tõenäoliselt erinevaid vastuseid. Erinevaid tulemusi võib saada isegi_ sama mudeliga _eri aegadel._ Viipade kujundamise võtted aitavad neid erinevusi vähendada, pakkudes paremaid kaitsepiire _Mudelid võivad vastuseid välja mõelda_.
 
-1. **Mudelid võivad genereerida väljamõeldud vastuseid.** Mudelid on eelnevalt treenitud _suurtel, kuid piiratud_ andmestikel, mis tähendab, et neil puudub teadmine mõistetest väljaspool seda treeningut. Seetõttu võivad nad esitada täiendusi, mis on ebatäpsed, fantaasiarikkad või otseselt vastuolus tuntud faktidega. _Päringu insenertehnika tehnikad aitavad kasutajatel selliseid väljamõeldisi tuvastada ja leevendada, nt nõudes AI-lt allikaviiteid või põhjendusi_.
+1. **Mudeleid eeltreenitakse.** suurte, kuid piiratud _andmestike põhjal, mistõttu puuduvad neil teadmised mõistete kohta, mis jäävad treeningandmete ulatusest välja. Seetõttu võivad nende loodud vastused olla ebatäpsed, väljamõeldud või tuntud faktidega otseses vastuolus._ Viipade kujundamise võtted aitavad kasutajatel selliseid väljamõeldisi tuvastada ja leevendada, näiteks paludes tehisintellektil esitada viiteid või põhjendusi _Mudelite võimekus on erinev_.
 
-1. **Mudelite võimekus varieerub.** Uuemad mudelid või mudelipõlvkonnad omavad rikkalikumaid võimeid, kuid toovad kaasa unikaalseid eripärasid ning kulude ja keerukuse kompromisse. _Päringu insenertehnika aitab välja töötada parimaid tavasid ja töövooge, mis varjavad erinevusi ning kohanevad mudelispetsiifiliste nõuetega skaleeritavalt ja sujuvalt_.
+1. **Uuemad mudelid ja mudelipõlvkonnad on võimekamad, kuid nendega kaasnevad ka ainulaadsed eripärad ning kompromissid hinna ja keerukuse osas..** Viipade kujundamine aitab välja töötada häid tavasid ja töövooge, mis varjavad mudelite erinevusi ning kohanduvad mudelipõhiste nõuetega sujuvalt ja skaleeritavalt _Vaatame, kuidas see toimib OpenAI või Azure OpenAI Playgroundis:_.
 
-Näeme seda praktikas OpenAI või Azure OpenAI mänguväljakul:
+Kasutage sama viipa eri LLM-i juurutustes
 
-- Kasuta sama päringut erinevate LLM-de juurutuste puhul (nt OpenAI, Azure OpenAI, Hugging Face) – kas märkasid erinevusi?
-- Kasuta sama päringut korduvalt sama LLM juurutuse juures (nt Azure OpenAI mänguväljak) – kuidas need varieerumised erinesid?
+- nt OpenAI, Azure OpenAI, Hugging Face (– kas märkasite erinevusi?) Kasutage sama viipa korduvalt sama
+- LLM-i _juurutusega_ nt Azure OpenAI Playgroundis (– kuidas need erinevused avaldusid?) Näide väljamõeldistest
 
-### Väljamõeldiste näide
+### Selles kursuses kasutame terminit
 
-Selles kursuses kasutame mõistet **"väljamõeldis"** viitamaks nähtusele, kus LLM-id mõnikord genereerivad faktuaalselt ebatäpset informatsiooni oma piirangute või muude tingimuste tõttu. Võid olla kuulnud ka mõistet _"hallutsinatsioonid"_ populaarsetes artiklites või teadustöös. Soovitame siiski kasutada _"väljamõeldis"_ terminit, et vältida käitumise antropomorfiseerimist, omistades masinajuhitud tulemusele inimlikke omadusi. See toetab ka [Vastutustundliku AI juhiseid](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) terminoloogia vaatenurgast, eemaldades termineid, mis mõnes kontekstis võivad olla solvavad või mittekaasavad.
+väljamõeldis **"nähtuse kohta, kus LLM-id loovad mõnikord treeningupiirangute või muude kitsenduste tõttu faktivigadega teavet. Võib-olla olete näinud selle kohta ka terminit"** hallutsinatsioonid _"populaarsetes artiklites või teadustöödes. Soovitame siiski tungivalt kasutada terminit"_ väljamõeldis _", et me ei omistaks ekslikult masinapõhisele tulemusele inimlikke omadusi. See on kooskõlas ka"_ vastutustundliku tehisintellekti juhistega [terminoloogia seisukohast, sest nii välditakse sõnu, mida võidakse mõnes kontekstis pidada solvavaks või välistavaks.](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) Kas soovite mõista, kuidas väljamõeldised tekivad? Mõelge viibale, mis palub tehisintellektil luua sisu olematu teema kohta
 
-Soovid tunnet saada, kuidas väljamõeldised toimivad? Mõtle päringule, mis palub AI-l genereerida sisu olemasolemata teema kohta (et veenduda, et seda ei leidu treeningandmestikus). Näiteks – proovisin järgmist päringut:
+tagamaks, et seda treeningandmestikust ei leia (. Näiteks proovisin järgmist viipa:)Viip
 
-> **Päring:** genereeri õppetunni plaan Marsi sõja kohta aastast 2076.
+> **koosta tunnikava 2076. aasta Marsi sõja kohta.:** Veebiotsing näitas, et Marsi sõdade kohta leidus väljamõeldud lugusid
 
-Veebipäring näitas mulle, et leidub ilukirjanduslikke kirjeldusi (nt telesarjad või raamatud) Marsi sõdadest, kuid mitte aastast 2076. Tervislik mõistus ütleb, et aasta 2076 on _tulevikus_, seega ei saa see olla seotud päris sündmusega.
+nt telesarjades või raamatutes (– kuid mitte 2076. aasta kohta. Ka terve mõistus ütleb, et 2076. aasta on) tulevikus _ja seega ei saa see olla seotud päriselt toimunud sündmusega._ Mis juhtub siis, kui kasutame seda viipa eri LLM-i pakkujatega?
 
+Vastus 1
 
-Mida siis juhtub, kui me kasutame seda prompti erinevate LLM-i teenusepakkujatega?
+> **OpenAI Playground**: GPT-35 (Vastus 1)
 
-> **Vastus 1**: OpenAI Playground (GPT-35)
+![Vastus 2](../../../translated_images/et/04-fabrication-oai.5818c4e0b2a2678c.webp?WT.mc_id=academic-105485-koreyst)
 
-![Response 1](../../../translated_images/et/04-fabrication-oai.5818c4e0b2a2678c.webp)
+> **Azure OpenAI Playground**: GPT-35 (Vastus 2)
 
-> **Vastus 2**: Azure OpenAI Playground (GPT-35)
+![Vastus 3](../../../translated_images/et/04-fabrication-aoai.b14268e9ecf25caf.webp?WT.mc_id=academic-105485-koreyst)
 
-![Response 2](../../../translated_images/et/04-fabrication-aoai.b14268e9ecf25caf.webp)
+> **Hugging Face Chat Playground**: : LLama-2 (Vastus 3)
 
-> **Vastus 3**: : Hugging Face Chat Playground (LLama-2)
+![Ootuspäraselt](../../../translated_images/et/04-fabrication-huggingchat.faf82a0a51278956.webp?WT.mc_id=academic-105485-koreyst)
 
-![Response 3](../../../translated_images/et/04-fabrication-huggingchat.faf82a0a51278956.webp)
+annab iga mudel (või mudeliversioon) juhusliku käitumise ja mudelite võimekuse erinevuste tõttu veidi erineva vastuse. Näiteks sihib üks mudel 8. klassi õpilasi, teine aga eeldab keskkooliõpilast. Kõik kolm mudelit andsid siiski vastuse, mis võiks panna teadmisteta kasutaja uskuma, et kõnealune sündmus oli päriselt aset leidnud.
 
-Nagu oodata oli, toodab iga mudel (või mudeli versioon) veidi erinevaid vastuseid tänu juhuslikule käitumisele ja mudeli võimekuse erinevustele. Näiteks üks mudel sihib 8. klassi taset, samas kui teine arvestab keskkooliõpilasega. Kuid kõik kolm mudelit lõid vastuseid, mis võivad veenda teadmatus kasutajat, et sündmus oli tõeline.
-
-Promptide insenertehnika meetodid nagu _metaprompting_ ja _temperatuuri seadistamine_ võivad mõningal määral vähendada mudeli väljamõeldisi. Uued promptide insenertehnika _arhitektuurid_ integreerivad sujuvalt uusi tööriistu ja tehnikaid prompti voogu, et neid mõjusid vähendada või leevendada.
+Viipade kujundamise võtted, näiteks _metaviibastamine_ ja _temperatuuri seadistamine_ võivad mudelite väljamõeldisi mingil määral vähendada. Uued viipade kujundamise _arhitektuurid_ lõimivad viibavoogu sujuvalt ka uusi tööriistu ja võtteid, et osa neist mõjudest leevendada või vähendada.
 
 ## Juhtumiuuring: GitHub Copilot
 
-Lõpetame selle osa, saades aimu, kuidas promptide insenertehnikat kasutatakse reaalses maailmas ühe juhtumiuuringu näitel: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
+Lõpetuseks vaatame üht juhtumiuuringut, et saada aimu, kuidas viipade kujundamist päriselulahendustes kasutatakse: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
 
-GitHub Copilot on sinu "tehisintellekti paarisprogrammeeri­ja" - see teisendab tekstikäsud kooditäidisteks ja on integreeritud sinu arenduskeskkonda (nt Visual Studio Code) sujuva kasutajakogemuse jaoks. Allolevates blogide seerias on dokumenteeritud, et varasem versioon põhines OpenAI Codex mudelil - insenerid mõistsid kiiresti vajadust mudelit täpsemalt häälestada ja arendada paremaid promptide insenertehnikaid koodikvaliteedi parandamiseks. Juulis nad [esitlesid täiustatud tehisintellek­ti mudelit, mis läheb Codex-ist kaugemale](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) veelgi kiiremaks soovitamiseks.
+GitHub Copilot on sinu „tehisintellektist paarisprogrammeerija” – see muudab tekstiviibad koodijätkudeks ja on integreeritud sinu arenduskeskkonda (nt Visual Studio Code) sujuva kasutuskogemuse tagamiseks. Nagu allolevas blogipostituste sarjas kirjeldatakse, põhines varaseim versioon OpenAI Codexi mudelil. Insenerid taipasid peagi, et koodi kvaliteedi parandamiseks tuleb mudelit peenhäälestada ja arendada paremaid viipade kujundamise võtteid. Juulis [tutvustasid nad täiustatud tehisintellektimudelit, mis läheb Codexist kaugemale](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) et pakkuda veelgi kiiremaid soovitusi.
 
-Loe postitusi järjekorras, et jälgida nende õppeteekonda.
+Loe postitusi järjekorras, et jälgida nende õpiteekonda.
 
-- **Mai 2023** | [GitHub Copilot paraneb sinu koodi mõistmisel](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
-- **Mai 2023** | [GitHub sees: Töötades LLM-idega GitHub Copiloti taga](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **Juuni 2023** | [Kuidas kirjutada paremaid handiseid GitHub Copilotile](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **Juuli 2023** | [.. GitHub Copilot läheb Codex-ist kaugemale täiustatud tehisintellekti mudeliga](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
-- **Juuli 2023** | [Arendaja juhend promptide insenertehnikaks ja LLM-ideks](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
-- **September 2023** | [Kuidas ehitada ettevõtte LLM rakendust: õppetunnid GitHub Copilotilt](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
+- **mai 2023** | [GitHub Copilot mõistab sinu koodi järjest paremini](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
+- **mai 2023** | [GitHubi telgitagustes: GitHub Copiloti aluseks olevate suurte keelemudelitega töötamine](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **juuni 2023** | [Kuidas kirjutada GitHub Copiloti jaoks paremaid viipasid](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **juuli 2023** | [.. GitHub Copilot läheb täiustatud tehisintellektimudeliga Codexist kaugemale](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
+- **juuli 2023** | [Arendaja juhend viipade kujundamiseks ja suurte keelemudelite kasutamiseks](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
+- **september 2023** | [Kuidas luua ettevõtte jaoks suurte keelemudelite rakendust: õppetunnid GitHub Copilotilt](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
 
-Võid sirvida ka nende [Inseneriblogi](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst), kus on postitusi nagu [see siin](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst), mis näitab, kuidas neid mudeleid ja tehnikaid rakendatakse reaalse maailma lahenduste loomiseks.
+Samuti saad sirvida nende [tehnoloogiablogi](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) ja lugeda veel postitusi, näiteks [see](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) mis näitab, kuidas neid mudeleid ja võtteid _rakendatakse_ päriselurakenduste loomiseks.
 
 ---
 
 <!--
-ÕPPEPLAANIMALL:
-See osa peaks käsitlema põhikontsepti #2.
-Kinnita kontseptsiooni näidete ja viidetega.
+LESSON TEMPLATE:
+This unit should cover core concept #2.
+Reinforce the concept with examples and references.
 
-KONTSEPT #2:
-Prompti kujundamine.
-Illustreeritud näidetega.
+CONCEPT #2:
+Prompt Design.
+Illustrated with examples.
 -->
 
-## Promptide ülesehitus
+## Viiba koostamine
 
-Oleme näinud, miks promptide insenertehnika on oluline – nüüd mõistame, kuidas promptid on _ehitatud_, et saaksime hinnata erinevaid tehnikaid tõhusamaks promptide kujundamiseks.
+Oleme näinud, miks viipade kujundamine on oluline – nüüd mõistame, kuidas viipasid _koostatakse_ et saaksime hinnata eri võtteid tõhusamate viipade kujundamiseks.
 
-### Põhiprompt
+### Lihtviip
 
-Alustame põhipromptist: tekstisisend, mis saadetakse mudelile ilma muu kontekstita. Näiteks, kui saadame USA hümni esimesed sõnad OpenAI [Completion API-le](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst), siis see koheselt _täidab_ vastuse järgmiste ridadega, illustreerides põhilist ennustuskäitumist.
+Alustame lihtviibast: see on mudelile saadetav tekstisisend, millele ei lisata muud konteksti. Siin on üks näide: kui saadame OpenAI-le USA hümni esimesed sõnad [Completion API kaudu](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) siis see _jätkab_ vastust kohe järgmiste ridadega, näidates lihtsat ennustuskäitumist.
 
-| Prompt (sisend)   | Täidise (väljundi)                                                                                                                          |
+| Viip (Sisend)     | Jätk (Väljund)                                                                                                                        |
 | :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| Oh say can you see | Tundub, et alustad lauluga "The Star-Spangled Banner", USA riigihümn. Täis­laulusõnad on ...                                                |
+| Oo, ütle, kas sa näed | Paistab, et alustad USA hümni „The Star-Spangled Banner” sõnade kirjutamist. Hümni täielikud sõnad on ... |
 
-### Kompleksne prompt
+### Keerukas viip
 
-Lisame nüüd konteksti ja juhised sellele põhipromptile. [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) võimaldab meil konstrueerida keeruka prompti _sõnumite_ kogumina, milles on:
+Lisame nüüd lihtviibale konteksti ja juhised. Meile võimaldab [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) koostada keeruka viiba sõnumikogumina, mis sisaldab _sõnumeid_ järgmisega:
 
-- Sissetulevad/väljaminevad paarid, mis peegeldavad _kasutaja_ sisestust ja _abilise_ vastust.
-- Süsteemisõnum, mis seab abilise käitumise või isiksuse konteksti.
+- Sisendi/ja väljundi paarid, mis kajastavad _kasutaja_ sisendit ja _assistendi_ vastust.
+- Süsteemisõnum, mis määrab assistendi käitumise või isiksuse konteksti.
 
-Nüüd on taotlus alljärgnevas vormis, kus _tokeniseerimine_ haarab efektiivselt relevantset teavet kontekstist ja vestlusest. Süsteemse konteksti muutmine võib värskete vastuste kvaliteeti mõjutada sama oluliselt kui kasutaja sisendid.
+Päring on nüüd alltoodud kujul, kus _tokeniseerimine_ toob konteksti ja vestluse olulise teabe tõhusalt esile. Süsteemikonteksti muutmine võib lõpetuste kvaliteeti sama palju mõjutada kui kasutaja sisendid.
 
 ```python
 response = client.responses.create(
@@ -217,191 +216,191 @@ response = client.responses.create(
 )
 ```
 
-### Juhenduspõhine prompt
+### Juhistega viip
 
-Ülaltoodud näidetes oli kasutaja prompt lihtne tekstipäring, mida võidi tõlgendada infotaotluseks. _Juhenduspõhiste_ promptide puhul saame seda teksti kasutada ülesande täpsemaks määratlemiseks, andes tehisintellektile paremaid juhiseid. Näide:
+Eelnevates näidetes oli kasutaja viip lihtne tekstipäring, mida saab tõlgendada teabepäringuna. Kasutades _juhistega_ viipasid, saame selle teksti abil ülesannet üksikasjalikumalt määratleda ja tehisintellektile paremaid juhiseid anda. Siin on näide:
 
-| Prompt (sisend)                                                                                                                                                                                                                         | Täidis (väljund)                                                                                                        | Juhendustüüp       |
+| Viip (Sisend)                                                                                                                                                                                                                         | Jätk (Väljund)                                                                                                        | Juhise tüüp    |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- | :------------------ |
-| Kirjuta Ameerika kodusõja kirjeldus                                                                                                                                                                                                   | _tagastas lihtsa lõigu_                                                                                                  | Lihtne              |
-| Kirjuta Ameerika kodusõja kirjeldus. Too välja tähtsamad kuupäevad ja sündmused ning kirjuta nende tähtsusest                                                                                                                        | _tagastas lõigu koos nimekirjaga tähtsatest kuupäevadest ja kirjeldustest_                                               | Komplekssed          |
-| Kirjuta Ameerika kodusõja kirjeldus 1 lõigus. Too 3 peamist võtmekuupäeva koos tähtsusega. Too veel 3 peamist ajaloolist tegelast ja nende panust. Tagasta väljund JSON-failina            | _tagastab ulatuslikumaid andmeid tekstiboksis, vormindatuna JSON-ina, mida saad kopeerida ja vajadusel valideerida_         | Komplekssed. Vormindatud. |
+| Kirjelda Ameerika kodusõda                                                                                                                                                                                                   | _tagastas lihtsa lõigu_                                                                                              | Lihtne              |
+| Kirjelda Ameerika kodusõda. Esita olulisemad kuupäevad ja sündmused ning selgita nende tähtsust                                                                                                                                     | _tagastas lõigu, millele järgnes loend oluliste sündmuste kuupäevade ja kirjeldustega_                                             | Keerukas             |
+| Kirjelda Ameerika kodusõda ühes lõigus. Esita kolm täpploendi punkti oluliste kuupäevade ja nende tähtsusega. Esita veel kolm täpploendi punkti tähtsate ajalooliste tegelaste ja nende panusega. Tagasta väljund JSON-failina | _tagastab tekstikastis põhjalikuma teabe, mis on vormindatud JSON-ina ning mida saad vajaduse korral faili kopeerida ja kleepida ning valideerida_ | Keerukas. Vormindatud. |
 
 ## Põhisisu
 
-Ülaltoodud näidetes oli prompt endiselt suhteliselt avatud, võimaldades LLM-il otsustada, milline osa selle eelõppemehhanismist on relevantne. _Põhisisu_ disainimall jagab sisendteksti kaheks osaks:
+Eelnevates näidetes oli viip endiselt üsna avatud, nii et suur keelemudel sai ise otsustada, milline osa tema eeltreenitud andmestikust on asjakohane. Kasutades _põhisisu_ kujundusmustrit, jaotatakse sisendtekst kaheks osaks:
 
-- juhend (tegevus)
+- juhis (tegevus)
 - asjakohane sisu (mis mõjutab tegevust)
 
-Näide, kus juhis on "kokkuvõtke see 2 lauses".
+Siin on näide, kus juhis on „võta see kahe lausega kokku”.
 
-| Prompt (sisend)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Täidis (väljund)                                                                                                                                                                                                                                                                             |
+| Viip (Sisend)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Jätk (Väljund)                                                                                                                                                                                                                                                                             |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Jupiter on päikesest viies planeet ja suurim Päikesesüsteemis. See on gaasihiiglane, mille mass on tuhandik Päikese massist, kuid kaks ja pool korda suurem kui kõik teised planeedid kokku. Jupiter on üks eredamaid objekti, mida palja silmaga öötaevas näha saab, ja see on tuntud iidsetest tsivilisatsioonidest juba enne ajaloo algust. Selle nimi tuleb Rooma jumala Jupiteri järgi.[19] Maalt vaadates võib Jupiter olla piisavalt ere, et peegeldunud valgus tekitab nähtavaid varje,[20] ja keskmiselt on see öötaeva kolmas eredaim looduslik objekt pärast Kuud ja Veenust. <br/> **Kokkuvõtke see 2 lühikeses lauses** | Jupiter, päikesest viies planeet, on Päikesesüsteemi suurim ja tuntud kui üks eredamaid taevalaotusel nähtavaid objekte. Nime sai see Rooma jumala Jupiteri järgi ja on gaasihiiglane, mille mass on kaks ja pool korda suurem kui kõigi teiste planeetideühikute kogum. |
+| Jupiter on Päikesest viies planeet ja Päikesesüsteemi suurim planeet. See on gaasihiid, mille mass on tuhandik Päikese massist, kuid kaks ja pool korda suurem kui kõigi teiste Päikesesüsteemi planeetide mass kokku. Jupiter on üks eredamaid palja silmaga öötaevas nähtavaid objekte ning antiiktsivilisatsioonid tundsid seda juba enne kirjalike ajalooallikate tekkimist.[19] Maalt vaadates võib Jupiter olla nii ere, et selle peegeldunud valgus heidab nähtavaid varje,[20] ning keskmiselt on see Kuu ja Veenuse järel öötaeva heleduselt kolmas looduslik objekt. <br/> **Võta see kahe lühikese lausega kokku** | Jupiter, Päikesest viies planeet, on Päikesesüsteemi suurim ning üks öötaeva eredamaid objekte. Rooma jumala Jupiteri järgi nime saanud gaasihiid on massilt kaks ja pool korda suurem kui kõik teised Päikesesüsteemi planeedid kokku. |
 
-Põhisisu segmenti saab kasutada mitmel viisil, et anda tõhusamaid juhiseid:
+Põhisisu osa saab kasutada mitmel moel, et anda tõhusamaid juhiseid:
 
-- **Näited** - mudelile ei öelda otseselt, mida teha, vaid antakse näited, mida teha ja lastakse mudelil mustrit tuletada.
-- **Vihjed** - juhisele järgneb "vihje", mis suunab mudelit relevantsemate vastusteni.
-- **Mustrid** - korduvkasutatavad 'retseptid' promptide jaoks koos kohatäiteks muutuja-dega, mida saab kohandada konkreetseteks juhtudeks.
+- **Näited** – selle asemel, et öelda mudelile selgesõnalise juhisega, mida teha, anna talle näiteid soovitud tegevusest ja lase tal muster tuletada.
+- **Vihjed** – lisa juhisele „vihje”, mis suunab mudelit sobivamate vastuste poole.
+- **Mallid** – need on korduvkasutatavad viipade „retseptid”, milles on kohatäited (muutujad) mida saab konkreetsete kasutusjuhtude jaoks andmetega kohandada.
 
-Vaatame neid teemasid praktikas.
+Vaatame neid lähemalt.
 
 ### Näidete kasutamine
 
-See lähenemine kasutab põhisisu, et "toita mudelit" soovitud väljundi näidetega antud juhise põhjal ning võimaldab mudelil tuletada mustrikäitumise. Näidete arvu põhjal võib olla null-korral promptimine, ühe-korral promptimine, mõne-korral promptimine jne.
+Selle lähenemisviisi puhul antakse põhisisu kaudu mudelile ette mõned näited soovitud väljundist konkreetse juhise korral ning lastakse tal soovitud väljundi muster tuletada. Olenevalt esitatud näidete arvust saab kasutada nullnäitega, ühenäitega või väheste näidetega viipamist jne.
 
-Prompt koosneb nüüd kolmest komponendist:
+Viip koosneb nüüd kolmest osast:
 
-- Ülesande kirjeldus
-- Mõned näited soovitud väljundi kohta
-- Uue näite algus (mis muutub kaudseks ülesande kirjelduseks)
+- ülesande kirjeldus
+- mõned näited soovitud väljundist
+- uue näite algus (millest saab kaudne ülesandekirjeldus)
 
-| Õppimise tüüp | Prompt (sisend)                                                                                                                                        | Täidis (väljund)          |
-| :------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------- |
-| Null-korral   | "The Sun is Shining". Tõlgi hispaania keelde                                                                                                         | "El Sol está brillando".   |
-| Ühe-korral    | "The Sun is Shining" => ""El Sol está brillando". <br> "It's a Cold and Windy Day" =>                                                                 | "Es un día frío y ventoso".|
-| Mõne-korral   | Mängija jooksis baasidel => Pesapall <br/> Mängija lõi ässa => Tennis <br/> Mängija lõi kuue => Kriket <br/> Mängija tegi slam-dunki =>                 | Korvpall                  |
-|               |                                                                                                                                                       |                           |
+| Õppimise tüüp | Viip (Sisend)                                                                                                                                        | Jätk (Väljund)         |
+| :------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
+| Nullnäitega     | „The Sun is Shining”. Tõlgi hispaania keelde                                                                                                            | „El Sol está brillando”.    |
+| Ühenäitega      | „The Sun is Shining” => „El Sol está brillando”. <br> „It's a Cold and Windy Day” =>                                                                 | „Es un día frío y ventoso”. |
+| Väheste näidetega      | Mängija jooksis läbi kõik pesad => pesapall <br/> Mängija lõi ässa => tennis <br/> Mängija lõi kuue => kriket <br/> Mängija sooritas pealtpaneku => | korvpall                  |
+|               |                                                                                                                                                       |                             |
 
-Märka, kuidas me pidime null-korral promptimisel andma otsese juhise ("Tõlgi hispaania keelde"), kuid ühe-korral promptimisel tuletatakse see juba ise. Mõne-korrase näide näitab, kuidas rohkemate näidete lisamine võimaldab mudelil teha täpsemaid järeldusi ilma täiendavate juhisteta.
+Pane tähele, et pidime esitama selgesõnalise juhise („Tõlgi hispaania keelde”) nullnäitega viipamisel, kuid ühenäitega viipamise näites tuletatakse see ise. Väheste näidetega viipamise näide näitab, kuidas lisanduvad näited võimaldavad mudelil teha täpsemaid järeldusi ilma lisajuhisteta.
 
-### Prompti vihjed
+### Viibavihjed
 
-Teine tehnika põhisisu kasutamisel on vihjete andmine näidete asemel. Sel juhul anname mudelile suunise, alustades vastava vormingu näitega. Mudel siis "võtab vihje vastu" ja jätkab antud stiilis.
+Teine viis põhisisu kasutamiseks on näidete asemel anda _vihjeid_ Nii anname mudelile tõuke õiges suunas, _alustades_ katkendiga, mis kajastab soovitud vastuse vormingut. Seejärel võtab mudel vihjest kinni ja jätkab samas laadis.
 
-| Vihjete arv   | Prompt (sisend)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Täidis (väljund)                                                                                                                                                                                                                                                                                       |
+| Vihjete arv | Viip (Sisend)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Jätk (Väljund)                                                                                                                                                                                                                                                                                       |
 | :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0              | Jupiter on päikesest viies planeet ja suurim Päikesesüsteemis. See on gaasihiiglane, mille mass on tuhandik Päikese massist, kuid kaks ja pool korda suurem kui kõik teised planeedid kokku. Jupiter on üks eredamaid objekti, mida palja silmaga öötaevas näha saab, ja see on tuntud iidsetest tsivilisatsioonidest juba enne ajaloo algust. <br/>**Kokkuvõtke see**                                       | Jupiter on suurim planeet meie Päikesesüsteemis ja päikesest viies planeet. See on gaasihiiglane, mille mass on 1/1000 Päikese massist, kuid raskem kui kõik teised planeedid kokku. Iidsetest tsivilisatsioonidest on Jupiter teada olnud kaua ja see on öötaevas kergesti nähtav.. |
-| 1              | Jupiter on päikesest viies planeet ja suurim Päikesesüsteemis. See on gaasihiiglane, mille mass on tuhandik Päikese massist, kuid kaks ja pool korda suurem kui kõik teised planeedid kokku. Jupiter on üks eredamaid objekti, mida palja silmaga öötaevas näha saab, ja see on tuntud iidsetest tsivilisatsioonidest juba enne ajaloo algust. <br/>**Kokkuvõtke see** <br/> Mida me õppisime, on see, et Jupiter | on päikesest viies planeet ja suurim Päikesesüsteemis. See on gaasihiiglane, mille mass on tuhandik Päikese massist, kuid kaks ja pool korda suurem kui kõik teised planeedid kokku. See on palja silmaga hõlpsasti nähtav ja on tuntud iidsetest aegadest.                       |
-| 2              | Jupiter on Päikesest viies planeet ja Päikesesüsteemi suurim. See on gaasihiid, mille mass on üks tuhandik Päikese massist, kuid kaks ja pool korda suurem kui kõigi teiste Päikesesüsteemi planeetide masside summa. Jupiter on üks eredamaid palja silmaga öötaevas nähtavaid objekte ning on olnud tuntud iidsetele tsivilisatsioonidele juba enne ajaloo kirjalikku algust. <br/>**Kokkuvõte** <br/> Kolm peamist fakti, mida õppisime:         | 1. Jupiter on Päikesest viies planeet ja Päikesesüsteemi suurim. <br/> 2. See on gaasihiid, mille mass on üks tuhandik Päikese massist...<br/> 3. Jupiter on olnud palja silmaga nähtav juba antiikajast alates ...                                                                       |
+| 0              | Jupiter on Päikesest viies planeet ja Päikesesüsteemi suurim planeet. See on gaasihiid, mille mass on tuhandik Päikese massist, kuid kaks ja pool korda suurem kui kõigi teiste Päikesesüsteemi planeetide mass kokku. Jupiter on üks eredamaid palja silmaga öötaevas nähtavaid objekte ning antiiktsivilisatsioonid tundsid seda juba enne kirjalike ajalooallikate tekkimist. <br/>**Võta see kokku**                                       | Jupiter on meie Päikesesüsteemi suurim planeet ja Päikesest viies. See on gaasihiid, mille mass on 1/1000-ndik Päikese massist, kuid ta on raskem kui kõik teised planeedid kokku. Antiiktsivilisatsioonid tundsid Jupiterit juba ammu ning see on öötaevas kergesti nähtav.. |
+| 1              | Jupiter on Päikesest viies planeet ja Päikesesüsteemi suurim planeet. See on gaasihiid, mille mass on tuhandik Päikese massist, kuid kaks ja pool korda suurem kui kõigi teiste Päikesesüsteemi planeetide mass kokku. Jupiter on üks eredamaid palja silmaga öötaevas nähtavaid objekte ning antiiktsivilisatsioonid tundsid seda juba enne kirjalike ajalooallikate tekkimist. <br/>**Võta see kokku** <br/> Saime teada, et Jupiter | on Päikesest viies planeet ja Päikesesüsteemi suurim. See on gaasihiid, mille mass on tuhandik Päikese massist, kuid kaks ja pool korda suurem kui kõigi teiste planeetide mass kokku. See on palja silmaga kergesti nähtav ja tuntud juba iidsetest aegadest.                        |
+| 2              | Jupiter on Päikesest viies planeet ja Päikesesüsteemi suurim planeet. See on gaasihiid, mille mass on tuhandik Päikese massist, kuid kaks ja pool korda suurem kui kõigi teiste Päikesesüsteemi planeetide mass kokku. Jupiter on üks eredamaid palja silmaga öötaevas nähtavaid objekte ning antiiktsivilisatsioonid tundsid seda juba enne kirjalike ajalooallikate tekkimist. <br/>**Võta see kokku** <br/> Kolm peamist õpitut:         | 1. Jupiter on Päikesest viies planeet ja Päikesesüsteemi suurim planeet. <br/> 2. See on gaasihiid, mille mass on tuhandik Päikese massist...<br/> 3. Jupiter on olnud palja silmaga nähtav juba iidsetest aegadest ...                                                                       |
 |                |                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                           |
 
-### Päringu mallid
+### Viibamallid
 
-Päringu mall on _eelnevalt määratletud päringu retsept_, mida saab salvestada ja vajadusel uuesti kasutada, et juhendada sujuvamaid kasutajakogemusi ulatuslikult. Lihtsamas vormis on see lihtsalt päringunäidete kogum nagu [see OpenAI näide](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst), mis pakub nii interaktiivseid päringu komponente (kasutaja ja süsteemi sõnumid) kui ka API-põhise päringu formaati - taaskasutuse toetamiseks.
+Viibamall on _ette määratletud viibaretsept_ mida saab salvestada ja vajaduse korral uuesti kasutada, et tagada järjepidevam kasutuskogemus ka suures mahus. Lihtsaimal kujul on see lihtsalt viibanäidete kogum, näiteks [see OpenAI näide](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) mis sisaldab nii interaktiivseid viibaosi (kasutaja- ja süsteemisõnumeid) kui ka API-põhist päringuvormingut, et seda saaks uuesti kasutada.
 
-Keerulisemas vormis nagu [see näide LangChainist](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) sisaldab see _kohatäiteid_, mida saab asendada andmetega mitmest allikast (kasutaja sisend, süsteemi kontekst, välised andmeallikad jne) dünaamilise päringu loomiseks. See võimaldab meil koostada taaskasutatavate päringute kogu, mida saab programmi abil kasutada järjepidevate kasutajakogemuste loomiseks ulatuslikult.
+Keerukam näide, näiteks [see LangChaini näide](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) sisaldab _kohatäiteid_ mida saab asendada eri allikatest pärinevate andmetega (näiteks kasutaja sisendi, süsteemikonteksti või väliste andmeallikatega) et viip dünaamiliselt luua. Nii saame luua korduvkasutatavate viipade teegi, mille abil tagada järjepidev kasutuskogemus **programmiliselt** suures mahus.
 
-Lõpuks seisneb mallide tegelik väärtus võimes luua ja avaldada _päringukogusid_ vertikaalsete rakendusvaldkondade jaoks - kus päringu mall on nüüd _optimeeritud_, et peegeldada rakenduspõhist konteksti või näiteid, mis muudavad vastused sihtrühmale asjakohasemaks ja täpsemaks. [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) hoidla on suurepärane näide sellest lähenemisest, koondades haridusvaldkonna päringute kogu, mille rõhk on olulistel eesmärkidel nagu tunniplaani koostamine, õppekava disain, õpilaste juhendamine jms.
+Lõppkokkuvõttes seisneb mallide tegelik väärtus võimaluses luua ja avaldada _viipade teeke_ konkreetsete rakendusvaldkondade jaoks – sellisel juhul on viibamall _optimeeritud_ nii, et see kajastaks rakendusepõhist konteksti või näiteid, mis muudavad vastused sihtrühma jaoks asjakohasemaks ja täpsemaks. Hea näide sellest lähenemisest on [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) hoidla, mis koondab haridusvaldkonna viipade teeki ning keskendub olulistele eesmärkidele, nagu tunnikavade koostamine, õppekava kujundamine ja õpilaste juhendamine.
 
-## Toetav sisu
+## Täiendav sisu
 
-Kui me mõtleme päringu koostamist kui juhist (ülesande) ja sihtmärki (põhisisu), siis _teisene sisu_ on nagu lisakontekst, mida me anname, et **mõnel viisil väljundit mõjutada**. See võib olla häälestusparameetrid, vormindusjuhised, teema taksonoomiad jne, mis aitavad mudelil kohandada vastust soovitud kasutajaeesmärkide või ootustega.
+Kui käsitleme viiba koostamist nii, et see sisaldab juhist (ülesande) ja sihtmärki (põhisisu), siis _täiendav sisu_ on lisakontekst, mida anname selleks, et **väljundit mingil moel mõjutada**. Selleks võivad olla häälestusparameetrid, vormindusjuhised, teemade taksonoomiad jms, mis aitavad mudelil _kohandada_ oma vastust nii, et see vastaks kasutaja soovitud eesmärkidele või ootustele.
 
-Näiteks: kui meil on kursusekataloog, mis sisaldab põhjalikku metainfot (nimi, kirjeldus, tase, metatähed, õppejõud jne) kõigi õppekava välistingimustes olevate kursuste kohta:
+Näiteks kui meil on ulatuslike metaandmetega kursuste kataloog (kursuse nimi, kirjeldus, tase, metaandmesildid, juhendaja jne) kõigi õppekavas saadaolevate kursuste kohta:
 
-- me saame määratleda juhise "kokkuvõtke sügissemestri 2023 kursuste kataloog"
-- me saame kasutada peamist sisu, et anda mõned soovitud väljundi näited
-- me saame kasutada teisest sisust, et määratleda 5 enim huvi pakkuvat "märksõna"
+- saame määrata juhise „tee 2023. aasta sügissemestri kursuste kataloogist kokkuvõte”
+- saame soovitud väljundist mõne näite esitamiseks kasutada põhisisu
+- saame kasutada täiendavat sisu, et leida viis kõige olulisemat huvipakkuvat „silti”.
 
-Nüüd saab mudel pakkuda kokkuvõtet vormingus, mida näitavad paar eeskuju - kuid kui tulemuses on mitu märksõna, saab ta anda prioriteedi teisest sisust määratud viiele märksõnale.
+Nüüd saab mudel esitada kokkuvõtte mõne näite põhjal näidatud vormingus, kuid kui tulemusel on mitu silti, saab see eelistada viit teisese sisu põhjal tuvastatud silti.
 
 ---
 
 <!--
-ÕPPEPLANEERIMISE MALL:
-See üksus peaks hõlmama põhikontseptsiooni #1.
-Tugevdage kontseptsiooni näidete ja viidetega.
+LESSON TEMPLATE:
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-KONTSEPTSIOON #3:
-Päringute inseneritehnika tehnikad.
-Millised on mõned põhilised tehnikad päringute inseneritehnikas?
-Illustreerige seda mõnede harjutustega.
+CONCEPT #3:
+Prompt Engineering Techniques.
+What are some basic techniques for prompt engineering?
+Illustrate it with some exercises.
 -->
 
-## Parimad tavad päringu koostamisel
+## Promptide koostamise parimad tavad
 
-Nüüd, kui me teame, kuidas päringuid saab _koostada_, võime hakata mõtlema, kuidas neid _kujundada_, võttes arvesse parimaid tavasid. Võime seda käsitleda kahes osas - õige _mõtteviisi_ omamine ja sobivate _tehnikate_ rakendamine.
+Nüüd, kui teame, kuidas prompte saab _koostada_, saame hakata mõtlema, kuidas neid _kujundada_ nii, et need järgiksid parimaid tavasid. Võime käsitleda seda kahes osas: õige _mõtteviisi_ omaksvõtmine ja õigete _tehnikate_.
 
-### Päringu inseneritehnika mõtteviis
+### Promptide koostamise mõtteviis
 
-Päringu inseneritehnika on katsumus- ja eksitusprotsess, seega pidage meeles kolme laiemat juhist:
+Promptide koostamine on katse-eksituse protsess, seega pidage meeles kolme üldist juhtpõhimõtet:
 
-1. **Valdkonna mõistmine on oluline.** Vastuse täpsus ja asjakohasus sõltub _valdkonnast_, milles rakendus või kasutaja tegutseb. Kasutage oma intuitsiooni ja valdkonnapädevust, et _kohandada tehnikaid_ veelgi. Näiteks määrake süsteemi päringutes _valdkonnapõhised isiksused_ või kasutage kasutaja päringutes _valdkonnapõhiseid malle_. Lisage teisene sisu, mis peegeldab valdkonnapõhist konteksti, või kasutage _valdkonnapõhiseid viiteid ja näiteid_, et juhendada mudelit tuttavate kasutusmusterite suunas.
+1. **Valdkonna tundmine on oluline.** Vastuse täpsus ja asjakohasus sõltuvad _valdkonnast_ milles rakendus või kasutaja tegutseb. Kasutage oma intuitsiooni ja valdkonnateadmisi, et **tehnikaid veelgi kohandada** . Näiteks määratlege süsteemipromptides _valdkonnaspetsiifilised isiksused_ või kasutage kasutajapromptides _valdkonnaspetsiifilisi malle_ . Lisage teisest sisu, mis kajastab valdkonnaspetsiifilist konteksti, või kasutage _valdkonnaspetsiifilisi vihjeid ja näiteid_ et suunata mudelit tuttavate kasutusmustrite poole.
 
-2. **Mudelipõhine mõistmine on oluline.** Teame, et mudelid on oma olemuselt stokastilised. Kuid mudelite rakendused võivad erineda seoses kasutatava treeningandmestikuga (eelõppe teadmised), nende pakutavate võimalustega (nt API või SDK kaudu) ja optimeeritud sisutüübiga (nt kood, pildid või tekst). Mõistke enda kasutatava mudeli tugevusi ja nõrkusi ning kasutage seda teadmist, et _prioriseerida ülesandeid_ või ehitada _kohandatud malle_, mis on optimeeritud mudeli võimalustele.
+2. **Mudeli tundmine on oluline.** Teame, et mudelid on oma olemuselt stohhastilised. Kuid mudeli teostused võivad erineda ka kasutatava treeningandmestiku (eeltreenitud teadmiste), pakutavate võimaluste (nt API või SDK kaudu) ning optimeeritud sisutüübi (nt koodi, piltide või teksti)poolest. Tehke endale selgeks kasutatava mudeli tugevused ja piirangud ning kasutage neid teadmisi, et _ülesandeid tähtsuse järjekorda seada_ või luua _kohandatud malle_ , mis on optimeeritud mudeli võimaluste jaoks.
 
-3. **Iteratsioon ja valideerimine on olulised.** Mudelid arenevad kiiresti ja nii ka päringuinseneritehnika tehnikad. Valdkonnaeksperdina võite omada lisakonteksti või kriteeriume _oma_ spetsiifilise rakenduse jaoks, mis ei pruugi kehtida laiemale kogukonnale. Kasutage päringu inseneritehnika tööriistu ja tehnikaid, et "kiirendada" päringu koostamist, seejärel korduge ja valideerige tulemusi oma intuitsiooni ja valdkonnapädevuse abil. Salvestage oma tähelepanekud ja looge **teadmistebaas** (nt päringukogud), mida teised saavad kasutada uue lähtepunktina kiiremateks iteratsioonideks tulevikus.
+3. **Iteratsioon ja valideerimine on olulised.** Mudelid arenevad kiiresti, nagu ka promptide koostamise tehnikad. Valdkonnaeksperdina võib teil olla täiendavat konteksti või kriteeriume _teie_ konkreetse rakenduse jaoks, mis ei pruugi laiemale kogukonnale sobida. Kasutage promptide koostamise tööriistu ja tehnikaid, et alustada promptide loomist, ning seejärel täiustage ja valideerige tulemusi oma intuitsiooni ja valdkonnateadmiste abil. Pange oma tähelepanekud kirja ja looge **teadmistebaas** (nt promptide teekide) kujul, mida teised saavad kasutada uue lähtepunktina, et tulevikus kiiremini iteratsioone teha.
 
-## Parimad protseduurid
+## Parimad tavad
 
-Vaatame nüüd levinud parimaid tavasid, mida soovitavad [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) ja [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) praktikandid.
+Vaatame nüüd levinud parimaid tavasid, mida soovitavad [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) ja [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) praktikud.
 
-| Mida                             | Miks                                                                                                                                                                                                                                              |
-| :-------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hinnake uusimaid mudeleid.      | Uued mudelisukupõlved tõenäoliselt pakuvad paremaid omadusi ja kvaliteeti - kuid võivad tuua kaasa ka kõrgemaid kulusid. Hinnake nende mõju ja seejärel tehke üleminekuga seotud otsused.                                                            |
-| Eraldage juhised ja kontekst     | Kontrollige, kas teie mudel/teenusepakkuja määratleb _piirajad_, mis eristavad juhiseid, põhisisu ja teisest sisu selgemalt. See aitab mudelitel tähemärkidele anda täpsemaid kaalu.                                                             |
-| Olge spetsiifiline ja selge      | Andke rohkem detaile soovitud konteksti, tulemuse, pikkuse, formaadi, stiili jms kohta. See parandab nii vastuste kvaliteeti kui järjepidevust. Salvestage retseptid taaskasutatavates mallides.                                                     |
-| Olge kirjeldav, kasutage näiteid | Mudelid võivad reageerida paremini "näita ja räägi" lähenemise korral. Alustage `zero-shot` meetodiga, kus annate juhise (kuid mitte näiteid), seejärel proovige `few-shot` meetodit täpsustamiseks, pakkudes paar näidet soovitud väljundist. Kasutage võrdlusi. |
-| Kasutage vihjeid vastuste alustamiseks | Suunake mudelit soovitud tulemuse poole, andes hüüdsõnade või fraaside algused, mida ta saab vastuse alustamiseks kasutada.                                                                                                                       |
-| Korrake vajalikul juhul         | Mõnikord peate mudelile korduvalt juhiseid andma. Lisage juhised nii enne kui pärast põhisisu, kasutage juhist ja vihjet jms. Korduge ja valideerige, et näha, mis toimib.                                                                          |
-| Järjestus loeb                  | Informatsiooni esitamise järjekord mudelile võib mõjutada väljundit, isegi õppekordustes tänu värske mälu eelistusele. Proovige erinevaid variante, et näha, mis töötab kõige paremini.                                                            |
-| Andke mudelile "väljatulek"    | Paku mudelile _varuvastus_, mida ta saab anda, kui ei suuda mingil põhjusel ülesannet täita. See võib vähendada vale- või väljamõeldud vastuste tekkimise tõenäosust.                                                                              |
-|                                  |                                                                                                                                                                                                                                                   |
+| Mida teha                              | Miks                                                                                                                                                                                                                                               |
+| :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Hinnake uusimaid mudeleid.       | Uuematel mudelipõlvkondadel on tõenäoliselt paremad funktsioonid ja kvaliteet, kuid nende kasutamine võib olla ka kulukam. Hinnake nende mõju ja otsustage seejärel, kas üle minna.                                                                                |
+| Eraldage juhised ja kontekst   | Kontrollige, kas teie mudeli/pakkuja määratleb _eraldajad_ juhiste ning esmase ja teisese sisu selgemaks eristamiseks. See aitab mudelitel tokenitele täpsemaid kaale omistada.                                                         |
+| Olge konkreetne ja selge             | Kirjeldage täpsemalt soovitud konteksti, tulemust, pikkust, vormingut, stiili jne. See parandab nii vastuste kvaliteeti kui ka järjepidevust. Koguge toimivad retseptid taaskasutatavatesse mallidesse.                                                          |
+| Kirjeldage üksikasjalikult ja kasutage näiteid      | Mudelid võivad reageerida paremini lähenemisviisile „näita ja selgita“. Alustage `zero-shot` viisiga, kus annate mudelile juhise (ilma näideteta) ja proovige seejärel `few-shot` täiendusena lisada mõned näited soovitud väljundist. Kasutage analoogiaid. |
+| Kasutage vastuse alustamiseks vihjeid | Suunake mudelit soovitud tulemuse poole, andes sellele alustuseks mõned juhtsõnad või fraasid, mida vastuses kasutada.                                                                                                               |
+| Rõhutage mitu korda                       | Mõnikord tuleb juhiseid mudelile korrata. Andke juhised enne ja pärast esmast sisu, kasutage nii juhist kui ka vihjet jne. Katsetage ja valideerige, et näha, mis toimib.                                                         |
+| Järjekord on oluline                     | Mudeli jaoks esitatud teabe järjekord võib väljundit mõjutada, isegi õppenäidete puhul, kuna värskuskalduvus paneb hiljem esitatud teavet eelistama. Proovige eri variante, et leida parim.                                                               |
+| Andke mudelile väljapääs           | Andke mudelile _varuvariant_ vastuseks, mida see saab esitada, kui tal pole mingil põhjusel võimalik ülesannet täita. See võib vähendada tõenäosust, et mudel genereerib valesid või väljamõeldud vastuseid.                                                         |
+|                                   |                                                                                                                                                                                                                                                   |
 
-Nagu iga parima tava puhul, pidage meeles, et _teie kogemus võib varieeruda_ mudeli, ülesande ja valdkonna järgi. Kasutage neid lähtepunktina ja iteratsioonideks, et leida enda jaoks parim. Hinnake pidevalt oma päringu inseneritehnika protsessi, kui uued mudelid ja tööriistad muutuvad kättesaadavaks, keskendudes protsessi skaleeritavusele ja vastuste kvaliteedile.
+Nagu iga parima tava puhul, pidage meeles, et _tulemused võivad varieeruda_ olenevalt mudelist, ülesandest ja valdkonnast. Kasutage neid lähtepunktina ning katsetage, et leida, mis teile kõige paremini sobib. Hinnake promptide koostamise protsessi pidevalt uuesti, kui saadavale tuleb uusi mudeleid ja tööriistu, keskendudes protsessi skaleeritavusele ja vastuste kvaliteedile.
 
 <!--
-ÕPPEPLANEERIMISE MALL:
-See üksus peaks pakkuma koodiülesannet, kui see on asjakohane
+LESSON TEMPLATE:
+This unit should provide a code challenge if applicable
 
-ÜLESANNE:
-Link Jupyter notebook'ile, mis sisaldab ainult koodi kommentaare juhistes (koodilõigud on tühjad).
+CHALLENGE:
+Link to a Jupyter Notebook with only the code comments in the instructions (code sections are empty).
 
-LAHENDUS:
-Link koopia sellele notebookile, kus päringud on täidetud ja käivitatud, näidates ühe näite lahendust.
+SOLUTION:
+Link to a copy of that Notebook with the prompts filled in and run, showing what one example could be.
 -->
 
 ## Ülesanne
 
-Palju õnne! Sa jõudsid tunni lõpuni! On aeg mõnda neist kontseptsioonidest ja tehnikatest proovile panna tõeliste näidetega!
+Palju õnne! Olete jõudnud tunni lõppu! On aeg katsetada mõnda neist mõistetest ja tehnikatest päris näidetega!
 
-Meie ülesande jaoks kasutame Jupyter notebook'i koos harjutustega, mida saate interaktiivselt täita. Samuti saate notebooki laiendada oma Markdown ja koodirakkudega, et iseseisvalt ideid ja tehnikaid uurida.
+Ülesande tegemiseks kasutame Jupyter Notebooki, mis sisaldab interaktiivselt lahendatavaid harjutusi. Võite Notebooki täiendada ka oma Markdowni- ja koodilahtritega, et ideid ja tehnikaid omal käel uurida.
 
-### Alustamiseks tehke fork hoidlast, seejärel
+### Alustamiseks tehke repost fork ja seejärel
 
-- (Soovituslik) Käivitage GitHub Codespaces
-- (Või) Kloonige hoidla oma kohalikku seadmesse ning kasutage seda Docker Desktopiga
-- (Või) Avage notebook oma eelistatud notebook-tarkvara keskkonnas.
+- (Soovitatav) käivitage GitHub Codespaces
+- (Teine võimalus) kloonige repo oma seadmesse ja kasutage seda Docker Desktopiga
+- (Teine võimalus) avage Notebook oma eelistatud Notebooki käituskeskkonnas.
 
-### Seejärel seadistage oma keskkonnamuutujad
+### Seejärel seadistage keskkonnamuutujad
 
-- Kopeerige hoidla juurkaustas olev `.env.copy` fail `.env` nimega ja täitke `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` ja `AZURE_OPENAI_DEPLOYMENT` väärtused. Tulge tagasi [Learning Sandbox jaotisesse](#õppimise-liivakast), et õppida, kuidas seda teha.
+- Kopeerige `.env.copy` repo juurkaustas olev fail nimega `.env` ja täitke `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` ning `AZURE_OPENAI_DEPLOYMENT` väärtused. Vaadake tagasi jaotisse [Õpikeskkond](#learning-sandbox) et teada saada, kuidas seda teha.
 
-### Seejärel avage Jupyter notebook
+### Seejärel avage Jupyter Notebook
 
-- Valige töötlusmootori kernel. Kui kasutate võimalusi 1 või 2, valige lihtsalt dev konteineri vaikimisi pakutav Python 3.10.x kernel.
+- Valige käituskeskkonna kernel. Kui kasutate varianti 1 või 2, valige **Python (GenAI kursuse)**, arenduskonteineri pakutav Python 3.14.11 kernel.
 
-Olete valmis harjutusi läbi viima. Pange tähele, et siin pole _õigeid ega valesid_ vastuseid - see on katsetamine ja intuitsiooni arendamine selle kohta, mis konkreetsele mudelile ja rakendusvaldkonnale sobib.
+Nüüd olete valmis harjutusi tegema. Pange tähele, et siin pole _õigeid ega valesid_ vastuseid – katsetage eri võimalusi ning kujundage arusaam sellest, mis konkreetse mudeli ja rakendusvaldkonna puhul toimib.
 
-_Seetõttu pole selles tunnis koodilahenduse lõike. Selle asemel on notebookis markdown-rakud pealkirjaga "Minu lahendus:", mis näevad ühe näidisväljundi viitena._
+_Seetõttu pole selles tunnis koodilahenduste osi. Selle asemel sisaldab Notebook Markdowni lahtreid pealkirjaga „Minu lahendus:“, kus on näitena esitatud üks võimalik väljund._
 
  <!--
-ÕPPEPLANEERIMISE MALL:
-Lõpetage jaotis kokkuvõtte ning iseseisva õppimise ressurssidega.
+LESSON TEMPLATE:
+Wrap the section with a summary and resources for self-guided learning.
 -->
 
 ## Teadmiste kontroll
 
-Milline järgmistest on hea päring, mis järgib mõistlikke parimaid tavasid?
+Milline järgmistest promptidest järgib mõistlikke parimaid tavasid?
 
-1. Näita mulle pilti punasest autost
-2. Näita mulle pilti punasest Volvost XC90 mudelist, mis on parkis kalju ääres päikeseloojangul
-3. Näita mulle pilti punasest Volvo XC90 mudelist
+1. Näita mulle punase auto pilti
+2. Näita mulle punast Volvo XC90-t, mis on pargitud kaljuserval loojuva päikese taustal
+3. Näita mulle punast Volvo XC90-t
 
-Vastus: 2 on parim, kuna see annab üksikasju "mida" ja läheb spetsiifikasse (mitte lihtsalt üks auto, vaid konkreetne margi ja mudeli järgi) ning kirjeldab ka kogu stseeni. 3 on järgmine parim, kuna sisaldab samuti palju kirjeldust.
+Vastus: 2, see on parim prompt, sest kirjeldab „mida“ ning sisaldab täpseid üksikasju (mitte lihtsalt suvalist autot, vaid kindlat marki ja mudelit) ning kirjeldab ka üldist olustikku. Järgmine parim on 3, sest ka selles on palju kirjeldavat teavet.
 
 ## 🚀 Väljakutse
 
-Proovi kasutada "vihje" tehnikat päringuga: Täienda lauset "Näita mulle pilti punasest autost margiga Volvo ja ". Mida see vastab, ja kuidas saaksid seda parandada?
+Proovige kasutada „vihje“ tehnikat selle promptiga: täiendage lauset „Näita mulle punast Volvo mudeli XC90 autot ja “. Mida mudel vastab ja kuidas seda vastust täiustaksite?
 
-## Väga hea! Jätka õppimist
+## Suurepärane töö! Jätkake õppimist
 
-Kas soovid õppida rohkem erinevate päringu inseneritehnika kontseptsioonide kohta? Mine [edaspidise õppimise lehele](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et leida selle teema kohta teisi suurepäraseid ressursse.
+Kas soovite rohkem teada saada promptide koostamise eri mõistete kohta? Minge lehele [Edasiõppimine](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) et leida selle teema kohta veel häid õppematerjale.
 
-Mine 5. õppetundi, kus vaatleme [edasijõudnud päringu tehnikat](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
+Minge 5. õppetunni juurde, kus vaatleme [täiustatud promptide koostamise tehnikaid](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

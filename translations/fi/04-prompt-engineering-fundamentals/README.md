@@ -1,209 +1,208 @@
-# Promptin suunnittelun perusteet
+# Prompt engineeringin perusteet
 
-[![Promptin suunnittelun perusteet](../../../translated_images/fi/04-lesson-banner.a2c90deba7fedacd.webp)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
+[![Prompt engineeringin perusteet](../../../translated_images/fi/04-lesson-banner.a2c90deba7fedacd.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
 
 ## Johdanto
-Tämä moduuli kattaa olennaiset käsitteet ja tekniikat tehokkaiden kehotteiden luomiseksi generatiivisille tekoälymalleille. Tapa, jolla kirjoitat kehotteen LLM:lle, on myös tärkeä. Huolellisesti laadittu kehotte voi saavuttaa paremman vastauksen laadun. Mutta mitä tarkalleen ottaen termit _prompt_ ja _prompt engineering_ tarkoittavat? Ja miten voin parantaa kehotteen _syötettä_, jonka lähetän LLM:lle? Näihin kysymyksiin yritämme vastata tässä ja seuraavassa luvussa.
+Tässä moduulissa käsitellään generatiivisen tekoälyn mallien tehokkaiden kehotteiden luomisen keskeisiä käsitteitä ja tekniikoita. Myös sillä on merkitystä, miten kirjoitat kehotteesi LLM:lle. Huolellisesti laaditulla kehotteella voi saada laadukkaamman vastauksen. Mutta mitä oikeastaan tarkoittavat esimerkiksi termit _kehote_ ja _prompt engineering_ ? Ja miten parannan kehotteen _syötettä_ , jonka lähetän LLM:lle? Näihin kysymyksiin yritämme vastata tässä ja seuraavassa luvussa.
 
-_Generatiivinen tekoäly_ kykenee luomaan uutta sisältöä (esim. tekstiä, kuvia, ääntä, koodia jne.) käyttäjän pyynnön perusteella. Se saavuttaa tämän käyttämällä _suuria kielimalleja_ kuten OpenAI:n GPT ("Generative Pre-trained Transformer") -sarjaa, jotka on koulutettu käsittelemään luonnollista kieltä ja koodia.
+_Generatiivinen tekoäly_ pystyy luomaan uutta sisältöä (esimerkiksi tekstiä, kuvia, ääntä, koodia jne.) käyttäjien pyyntöihin. Se onnistuu tämän avulla: _suuret kielimallit_ kuten OpenAI:n GPT ((”Generative Pre-trained Transformer”)) -sarja, jotka on koulutettu käyttämään luonnollista kieltä ja koodia.
 
-Käyttäjät voivat nyt olla vuorovaikutuksessa näiden mallien kanssa tutuilla paradigmoilla kuten keskustelu, ilman teknistä asiantuntemusta tai koulutusta. Mallit ovat _kehotteisiin perustuvia_ - käyttäjät lähettävät tekstisyötteen (kehotteen) ja saavat vastauksena tekoälyn tuottaman lopputuloksen (completion). He voivat sitten "keskustella tekoälyn kanssa" iteratiivisesti, monikertaisissa vuorovaikutuksissa, hienosäätäen kehotettaan, kunnes vastaus vastaa odotuksia.
+Käyttäjät voivat nyt olla vuorovaikutuksessa näiden mallien kanssa tuttujen käyttötapojen, kuten keskustelun, avulla ilman teknistä osaamista tai koulutusta. Mallit perustuvat _kehotteisiin_ – käyttäjät lähettävät tekstimuotoisen syötteen, eli (kehotteen,) ja saavat tekoälyn vastauksen eli (täydennyksen.)Sen jälkeen he voivat keskustella tekoälyn kanssa monivaiheisesti ja muokata kehotettaan, kunnes vastaus vastaa heidän odotuksiaan.
 
-"Kehotteista" tulee nyt generatiivisten tekoälysovellusten ensisijainen _ohjelmointirajapinta_, joka kertoo malleille, mitä tehdä, ja vaikuttaa palautettujen vastausten laatuun. "Prompt engineering" on nopeasti kasvava tutkimusala, joka keskittyy _kehotteiden suunnitteluun ja optimointiin_ tuottaakseen johdonmukaisia ja laadukkaita vastauksia laajassa mittakaavassa.
+Kehotteista on nyt tullut generatiivisten tekoälysovellusten ensisijainen _ohjelmointirajapinta,_ jonka avulla malleille kerrotaan, mitä niiden tulee tehdä, ja vaikutetaan saatujen vastausten laatuun. Prompt engineering on nopeasti kasvava tutkimusala, joka keskittyy kehotteiden _suunnitteluun ja optimointiin_ jotta vastaukset olisivat yhdenmukaisia ja laadukkaita suuressa mittakaavassa.
 
 ## Oppimistavoitteet
 
-Tässä oppitunnissa opimme, mitä prompt engineering on, miksi se on tärkeää ja miten voimme laadukkaasti laatia kehotteita tietylle mallille ja sovelluksen tavoitteelle. Ymmärrämme ydinkäsitteet ja parhaat käytännöt promptin suunnittelussa - sekä tutustumme interaktiiviseen Jupyter Notebooksin "hiekkalaatikko"-ympäristöön, jossa voimme nähdä näitä käsitteitä käytännössä.
+Tässä oppitunnissa opimme, mitä prompt engineering tarkoittaa, miksi se on tärkeää ja miten voimme laatia tehokkaampia kehotteita tiettyä mallia ja sovelluksen tavoitetta varten. Perehdymme prompt engineeringin keskeisiin käsitteisiin ja parhaisiin käytäntöihin sekä tutustumme vuorovaikutteiseen Jupyter Notebooks -hiekkalaatikkoympäristöön, jossa näemme käsitteiden soveltamista käytännön esimerkkeihin.
 
-Oppitunnin lopussa osaamme:
+Oppitunnin päätteeksi osaamme:
 
-1. Selittää, mitä prompt engineering on ja miksi se on tärkeää.
-2. Kuvata kehotteen osat ja niiden käyttötavat.
-3. Oppia parhaat käytännöt ja tekniikat promptin suunnitteluun.
-4. Soveltaa opittuja tekniikoita käytännön esimerkkeihin OpenAI-päätepisteen avulla.
+1. selittää, mitä prompt engineering on ja miksi se on tärkeää.
+2. kuvailla kehotteen osia ja niiden käyttötapoja.
+3. oppia prompt engineeringin parhaat käytännöt ja tekniikat.
+4. soveltaa opittuja tekniikoita käytännön esimerkkeihin OpenAI-päätepisteen avulla.
 
 ## Keskeiset termit
 
-Prompt engineering: Käytännössä tarkoittaa syötteiden suunnittelua ja hiomista, jotta tekoälymallit tuottaisivat haluttuja lopputuloksia.
-Tokenisointi: Prosessi, jossa teksti muunnetaan pienemmiksi yksiköiksi, nimeltään tokeneiksi, jotka malli ymmärtää ja käsittelee.
-Ohjeistettu LLM: Suuret kielimallit, joita on hienosäädetty erityisillä ohjeistuksilla parantamaan vastausten tarkkuutta ja merkityksellisyyttä.
+Prompt engineering: syötteiden suunnittelua ja hienosäätöä, jotta tekoälymalleja ohjataan tuottamaan haluttuja tuloksia.
+Tokenisointi: tekstin muuntaminen pienemmiksi yksiköiksi eli tokeneiksi, joita malli pystyy ymmärtämään ja käsittelemään.
+Ohjeistuksella hienosäädetyt LLM:t: suuret kielimallit ((LLM:t),) joita on hienosäädetty erityisillä ohjeilla vastausten tarkkuuden ja osuvuuden parantamiseksi.
 
 ## Oppimishiekkalaatikko
 
-Prompt engineering on tällä hetkellä enemmänkin taidetta kuin tiedettä. Paras tapa kehittää tuntumaa siihen on _harjoitella lisää_ ja omaksua kokeileva lähestymistapa, joka yhdistää sovellusalueen asiantuntemuksen suositeltuihin tekniikoihin ja mallikohtaisiin optimointeihin.
+Prompt engineering on tällä hetkellä enemmän taidetta kuin tiedettä. Paras tapa kehittää tuntumaa siihen on _harjoitella enemmän_ ja kokeilla erilaisia vaihtoehtoja yhdistämällä sovellusalueen asiantuntemus suositeltuihin tekniikoihin ja mallikohtaisiin optimointeihin.
 
-Tämän oppitunnin mukana tuleva Jupyter Notebook tarjoaa _hiekkalaatikko_-ympäristön, jossa voit kokeilla oppimaasi sitä mukaa tai osana lopun kooditehtävää. Harjoitusten suorittamiseen tarvitset:
+Tähän oppituntiin liittyvä Jupyter Notebook tarjoaa _hiekkalaatikko-_ ympäristön, jossa voit kokeilla oppimaasi sitä mukaa kuin etenet tai oppitunnin lopun koodaushaasteen yhteydessä. Harjoitusten suorittamiseen tarvitset seuraavat:
 
-1. **Azure OpenAI -API-avaimen** - palvelun päätepisteen käyttöön otetulle LLM:lle.
-2. **Pythonin suoritusympäristön** - jossa Notebookia voidaan ajaa.
-3. **Paikalliset ympäristömuuttujat** - _suorita [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) -vaiheet nyt valmiiksi_.
+1. **Azure OpenAI -ohjelmointirajapinnan avaimen** – käyttöönotetun LLM:n palvelupäätepisteen.
+2. **Python-ajoympäristön** – jossa Notebook voidaan suorittaa.
+3. **Paikalliset ympäristömuuttujat** - _suorita nyt [SETUP-](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) vaiheet valmistautuaksesi_.
 
-Notebookissa on _aloitus_ harjoituksia, mutta sinua kehotetaan lisäämään omia _Markdown_- (kuvaus) ja _Code_-osioita (kehotepyyntöjä) kokeillaksesi lisää esimerkkejä tai ideoita - ja kehittääksesi tuntumaa promptin suunnitteluun.
+Notebook sisältää _aloitus-_ harjoituksia, mutta kannustamme sinua lisäämään omia _Markdown-_ (kuvauksia) ja _koodi-_ (kehotepyyntöjä) sisältäviä osioita, jotta voit kokeilla lisää esimerkkejä ja ideoita sekä kehittää tuntumaasi kehotteiden suunnitteluun.
 
 ## Kuvitettu opas
 
-Haluatko saada kokonaiskuvan siitä, mitä oppitunti käsittelee, ennen syventymistä? Tutustu tähän kuvitettuun oppaaseen, joka antaa sinulle kuvan pääaiheista ja keskeisistä oivalluksista, joita pohtia. Oppitunnin tiekartta vie sinut ytimekkäiden käsitteiden ja haasteiden ymmärtämisestä niiden käsittelyyn sopivilla promptin suunnittelutekniikoilla ja parhailla käytännöillä. Huomaa, että tämän oppaan "Edistyneet tekniikat" -osio viittaa ensi luvussa käsiteltävään sisältöön.
+Haluatko saada kokonaiskuvan tämän oppitunnin sisällöstä ennen kuin aloitat? Tutustu tähän kuvitettuun oppaaseen, joka esittelee käsiteltävät pääaiheet ja kunkin aiheen keskeiset opit. Oppitunnin etenemissuunnitelma johdattaa sinut keskeisten käsitteiden ja haasteiden ymmärtämisestä niiden ratkaisemiseen sopivilla prompt engineering -tekniikoilla ja parhailla käytännöillä. Huomaa, että oppaan ”Edistyneet tekniikat” -osio viittaa tämän opetuskokonaisuuden _seuraavassa_ luvussa käsiteltävään sisältöön.
 
-![Kuvitettu opas promptin suunnitteluun](../../../translated_images/fi/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp)
+![Kuvitettu opas prompt engineeringiin](../../../translated_images/fi/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Startupimme
 
-Nyt puhutaan, miten _tämä aihe_ liittyy startupimme tehtävään [tuoda tekoälyinnovaatioita koulutukseen](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Haluamme rakentaa tekoälypohjaisia sovelluksia _personoidulle oppimiselle_ - joten mietitään, miten eri käyttäjäryhmät sovelluksessamme voisivat "suunnitella" kehotteita:
+Puhutaan nyt siitä, miten _tämä aihe_ liittyy startupimme tavoitteeseen [tuoda tekoälyinnovaatioita koulutukseen](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Haluamme rakentaa tekoälypohjaisia sovelluksia, jotka tukevat _yksilöllistä oppimista_ – pohditaan siis, miten sovelluksemme eri käyttäjät voisivat ”suunnitella” kehotteita:
 
-- **Ylläpitäjät** saattavat pyytää tekoälyä _analysoimaan opetussuunnitelman tietoja löytääkseen aukkoja sisällöstä_. Tekoäly voi tiivistää tuloksia tai visualisoida ne koodilla.
-- **Opettajat** voivat pyytää tekoälyä _luomaan opetussuunnitelman kohdeyleisölle ja aiheelle_. Tekoäly voi rakentaa henkilökohtaisen suunnitelman määritellyssä muodossa.
-- **Oppilaat** voivat pyytää tekoälyä _ohjaamaan vaikeassa oppiaineessa_. Tekoäly voi nyt opastaa oppilaita tunteihin, vinkkeihin ja esimerkkeihin heidän tasolleen sopivasti.
+- **Ylläpitäjät** voisivat pyytää tekoälyä _analysoimaan opetussuunnitelman tietoja ja tunnistamaan puutteita_. Tekoäly voi tiivistää tulokset tai havainnollistaa niitä koodilla.
+- **Opettajat** voisivat pyytää tekoälyä _laatimaan oppituntisuunnitelman tietylle kohderyhmälle ja aiheesta_. Tekoäly voi laatia yksilöllisen suunnitelman määritetyssä muodossa.
+- **Opiskelijat** voisivat pyytää tekoälyä _opastamaan heitä vaikeassa oppiaineessa_. Tekoäly voi nyt ohjata opiskelijoita heidän tasolleen mukautetuilla oppitunneilla, vihjeillä ja esimerkeillä.
 
-Tämä on vasta jäävuoren huippu. Tutustu [Prompts For Education](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) - avoimen lähdekoodin kehotekirjastoon, jonka koulutusasiantuntijat ovat koonneet - saadaksesi laajemman kuvan mahdollisuuksista! _Kokeile ajaa joitain noista kehotteista hiekkalaatikossa tai OpenAI Playgroundissa nähdäksesi, mitä tapahtuu!_
+Tämä on vasta jäävuoren huippu. Tutustu [koulutukseen tarkoitettuihin kehotteisiin](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) – koulutusalan asiantuntijoiden kuratoimaan avoimen lähdekoodin kehotevalikoimaan – niin saat paremman käsityksen mahdollisuuksista! _Kokeile joitakin kehotteita hiekkalaatikossa tai OpenAI Playgroundissa ja katso, mitä tapahtuu!_
 
 <!--
-OPPITUNNIN MALLI:
-Tämä yksikkö käsittelee ydinkäsitettä #1.
-Vahvista käsitettä esimerkkien ja viitteiden avulla.
+LESSON TEMPLATE:
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-KÄSITTEEN #1:
+CONCEPT #1:
 Prompt Engineering.
-Määrittele se ja selitä, miksi sitä tarvitaan.
+Define it and explain why it is needed.
 -->
 
-## Mitä prompt engineering on?
+## Mitä prompt engineering tarkoittaa?
 
-Aloitimme tämän oppitunnin määrittelemällä **prompt engineeringin** prosessiksi, jossa _suunnitellaan ja optimoidaan_ tekstisyötteitä (kehotteita) tarjoamaan johdonmukaisia ja laadukkaita vastauksia (lopputuloksia) tietyn sovelluksen tavoitteen ja mallin tarpeisiin. Tätä voidaan ajatella kahden vaiheen prosessina:
+Aloitimme tämän oppitunnin määrittelemällä **prompt engineeringin** prosessiksi, jossa _suunnitellaan ja optimoidaan_ tekstisyötteitä eli (kehotteita,) jotta vastaukset olisivat yhdenmukaisia ja laadukkaita (eli täydennyksiä) tiettyä sovelluksen tavoitetta ja mallia varten. Prosessi voidaan nähdä kaksivaiheisena:
 
-- _suunnitellaan_ alkuperäinen kehotte tietylle mallille ja tavoitteelle
-- _hiotaan_ kehotetta iteratiivisesti vastauksen laadun parantamiseksi
+- _suunnitellaan_ alustava kehote tiettyä mallia ja tavoitetta varten
+- _hiotaan_ kehotetta vaiheittain vastauksen laadun parantamiseksi
 
-Tämä vaatii luonnollisesti kokeilu- ja erehdysmenetelmää, joka edellyttää käyttäjän intuitiota ja ponnisteluja optimaalisia tuloksia varten. Miksi se sitten on tärkeää? Vastataksemme, meidän on ensin ymmärrettävä kolme käsitettä:
+Kyseessä on väistämättä kokeiluun perustuva prosessi, joka vaatii käyttäjältä tuntumaa ja työtä optimaalisten tulosten saavuttamiseksi. Miksi se sitten on tärkeää? Vastataksemme tähän meidän on ensin ymmärrettävä kolme käsitettä:
 
-- _Tokenisointi_ = miten malli "näkee" kehotteen
-- _Perus-LLM:t_ = miten perustamalli "käsittelee" kehotteen
-- _Ohjeistettu LLM_ = miten malli voi nyt nähdä "tehtävät"
+- _Tokenisointi_ = miten malli ”näkee” kehotteen
+- _Perus-LLM:t_ = miten perusmalli ”käsittelee” kehotetta
+- _Ohjeistuksella hienosäädetyt LLM:t_ = miten malli pystyy nyt tunnistamaan ”tehtäviä”
 
 ### Tokenisointi
 
-LLM näkee kehotteet _tokenien sarjana_, ja eri mallit (tai malliversiot) voivat tokenisoida saman kehotteen eri tavoin. Koska LLM:ia koulutetaan tokeneilla (ei raakatekstillä), kehotteiden tokenisoinnilla on suora vaikutus tuotetun vastauksen laatuun.
+LLM näkee kehotteet _tokenien jonoina,_ ja eri mallit (tai saman mallin eri versiot) voivat tokenisoida saman kehotteen eri tavoin. Koska LLM:t koulutetaan tokeneilla (eikä raakatekstillä,)kehotteiden tokenisointitapa vaikuttaa suoraan luodun vastauksen laatuun.
 
-Saadaksesi intuitiota tokenisoinnista, kokeile esimerkiksi [OpenAI Tokenizeria](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst), joka on esitetty alla. Kopioi kehotteesi siihen ja katso, miten se muuttuu tokeneiksi, kiinnittäen huomiota välilyöntien ja välimerkkien käsittelyyn. Huomaa, että tämä esimerkki käyttää vanhempaa LLM:ää (GPT-3) - joten uudemmalla mallilla kokeilu saattaa antaa erilaisen tuloksen.
+Saat paremman käsityksen tokenisoinnin toiminnasta kokeilemalla esimerkiksi työkalua [OpenAI Tokenizer,](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) joka näkyy alla. Kopioi kehote työkaluun ja katso, miten se muunnetaan tokeneiksi. Kiinnitä huomiota välilyöntien ja välimerkkien käsittelyyn. Huomaa, että tämä esimerkki käyttää vanhempaa LLM:ää (GPT-3:a) – uudemmalla mallilla kokeiltaessa tulos voi olla erilainen.
 
-![Tokenisointi](../../../translated_images/fi/04-tokenizer-example.e71f0a0f70356c5c.webp)
+![Tokenisointi](../../../translated_images/fi/04-tokenizer-example.e71f0a0f70356c5c.webp?WT.mc_id=academic-105485-koreyst)
 
-### Käsite: Perusmallit
+### Käsite: perusmallit
 
-Kun kehotteesta on tehty tokenisointi, ["perus-LLM:n"](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (tai Foundation-mallin) ensisijainen tehtävä on ennustaa seuraava token sekvenssissä. Koska LLM:ia on koulutettu valtavilla tekstiaineistoilla, niillä on hyvä käsitys tokenien tilastollisista suhteista ja ne pystyvät tekemään ennusteen varsin luotettavasti. On huomattava, etteivät ne kuitenkaan ymmärrä _sanoman merkitystä_ kehotteessa tai tokenissa; ne vain näkevät mallin, jonka voivat "täydentää" seuraavalla ennusteellaan. Ne voivat jatkaa ennustamista, kunnes käyttäjä lopettaa tai jokin ennalta määritelty ehto täyttyy.
+Kun kehote on tokenisoitu, [”perus-LLM:n”](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (eli perusmallin) ensisijainen tehtävä on ennustaa jonon seuraava token. Koska LLM:t on koulutettu valtavilla tekstiaineistoilla, ne tuntevat tokenien tilastolliset suhteet hyvin ja pystyvät tekemään ennusteen melko varmasti. Huomaa, etteivät ne ymmärrä kehotteen sanojen tai tokenien _merkitystä;_ ne näkevät vain kuvion, jonka ne voivat ”täydentää” seuraavalla ennusteellaan. Ne voivat jatkaa jonon ennustamista, kunnes käyttäjä keskeyttää tai jokin ennalta määritetty ehto täyttyy.
 
-Haluatko nähdä, miten kehotteeseen perustuva täydennys toimii? Syötä yllä oleva kehotte [Microsoft Foundryn leikkikenttään](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) oletusasetuksilla. Järjestelmä on konfiguroitu käsittelemään kehotteet tiedonpyyntöinä, joten sinun pitäisi saada vastaus, joka vastaa tätä kontekstia.
+Haluatko nähdä, miten kehotteeseen perustuva täydennys toimii? Syötä yllä oleva kehote [Microsoft Foundry -leikkikenttään](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) oletusasetuksilla. Järjestelmä on määritetty käsittelemään kehotteita tietopyyntöinä, joten sen pitäisi tuottaa tätä asiayhteyttä vastaava täydennys.
 
-Mutta entä jos käyttäjä haluaa nähdä jotain tiettyä, joka täyttää jonkin kriteerin tai tehtävän tavoitteen? Tällöin kuvaan astuvat _ohjeistuksella hienosäädetyt_ LLM:t.
+Entä jos käyttäjä haluaisikin jotakin tiettyä, tiettyjen kriteerien tai tehtävän tavoitteen mukaista? Silloin mukaan tulevat _ohjeistuksella hienosäädetyt_ LLM:t.
 
-![Perus-LLM:n keskustelu täydennys](../../../translated_images/fi/04-playground-chat-base.65b76fcfde0caa67.webp)
+![Perus-LLM:n keskustelutäydennys](../../../translated_images/fi/04-playground-chat-base.65b76fcfde0caa67.webp?WT.mc_id=academic-105485-koreyst)
 
-### Käsite: Ohjeistuksella hienosäädetyt LLM:t
+### Käsite: ohjeistuksella hienosäädetyt LLM:t
 
-[Ohjeistuksella hienosäädetty LLM](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) alkaa perusmallista ja hienosäätää sitä esimerkkien tai syöte-/tulospareilla (esim. monivuorokeskustelu "viestit"), jotka sisältävät selkeitä ohjeita - ja tekoälyn vastaus yrittää noudattaa näitä ohjeita.
+Ohjeistuksella hienosäädetty [LLM](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) perustuu perusmalliin, jota hienosäädetään esimerkeillä tai syöte-/tulospareilla, (kuten monivaiheisilla ”viesteillä”,) jotka voivat sisältää selkeitä ohjeita, joita tekoäly pyrkii noudattamaan vastauksessaan.
 
-Tätä käytetään tekniikoilla kuten ihmisen palautteella vahvistettu vahvistusoppiminen (RLHF), jonka avulla malli oppii _noudattamaan ohjeita_ ja _oppimaan palautteesta_, jotta se tuottaa vastauksia, jotka soveltuvat paremmin käytännön sovelluksiin ja ovat relevantimpia käyttäjän tavoitteille.
+Tässä käytetään esimerkiksi tekniikoita, kuten vahvistusoppimista ihmispalautteen avulla ((RLHF),) joilla malli voidaan kouluttaa _noudattamaan ohjeita_ ja _oppimaan palautteesta,_ jotta se tuottaa vastauksia, jotka soveltuvat paremmin käytännön sovelluksiin ja vastaavat paremmin käyttäjien tavoitteita.
 
-Kokeillaan tätä - palaa yllä olevaan kehotteeseen, mutta vaihda nyt _järjestelmäviesti_ antamaan seuraava ohje kontekstina:
+Kokeillaan sitä – palataan yllä olevaan kehotteeseen, mutta muutetaan nyt _järjestelmäviestiä_ niin, että asiayhteyteen lisätään seuraava ohje:
 
-> _Tiivistä sinulle annettu sisältö toisen luokan oppilaalle. Pidä tulos yhdessä kappaleessa, sisältäen 3-5 bullettikohtaa._
+> _Tiivistä saamasi sisältö toisluokkalaiselle. Kirjoita tulos yhteen kappaleeseen, jossa on 3–5 luetelmakohtaa.._
 
-Näetkö, kuinka tulos on nyt säädetty vastaamaan toivottua tavoitetta ja muotoa? Opettaja voi nyt käyttää tätä vastausta suoraan luentodiapeissaan.
+Huomaatko, miten tulos on nyt mukautettu haluttuun tavoitteeseen ja muotoon? Opettaja voi nyt käyttää vastausta suoraan kyseisen luokan esitysmateriaalissa.
 
-![Ohjeistuksella hienosäädetyllä LLM:n keskustelu täydennys](../../../translated_images/fi/04-playground-chat-instructions.b30bbfbdf92f2d05.webp)
+![Ohjeistuksella hienosäädetyn LLM:n keskustelutäydennys](../../../translated_images/fi/04-playground-chat-instructions.b30bbfbdf92f2d05.webp?WT.mc_id=academic-105485-koreyst)
 
-## Miksi tarvitsemme prompt engineeringin?
+## Miksi tarvitsemme prompt engineeringiä?
 
-Kun tiedämme, miten LLM:t käsittelevät kehotteita, puhutaanpa siitä, miksi prompt engineering on välttämätöntä. Vastaus löytyy siitä, että nykyisillä LLM:illä on useita haasteita, jotka tekevät _luotettavien ja johdonmukaisten vastauksien_ saavuttamisesta vaikeampaa ilman ponnisteluja kehotteiden rakentamisessa ja optimoinnissa. Esimerkiksi:
+Nyt kun tiedämme, miten LLM:t käsittelevät kehotteita, puhutaan siitä, _miksi_ tarvitsemme prompt engineeringiä. Syynä ovat nykyisten LLM:ien monet haasteet, joiden vuoksi _luotettavien ja yhdenmukaisten täydennysten_ saavuttaminen on vaikeampaa, ellei kehotteiden laatimiseen ja optimointiin panosteta. Esimerkiksi:
 
-1. **Mallien vastaukset ovat stokastisia.** _Sama kehotte_ tuottaa todennäköisesti erilaisia vastauksia eri malleilla tai malliversioilla. Se voi jopa tuottaa erilaisia tuloksia _saman mallin_ kanssa eri aikoina. _Prompt engineering -tekniikat voivat auttaa minimoimaan näitä vaihteluita tarjoamalla parempia suojakeinoja_.
+1. **Mallien vastaukset ovat stokastisia.** Sama _kehote_ tuottaa todennäköisesti erilaisia vastauksia eri malleilla tai malliversioilla. Tulokset voivat vaihdella jopa _samalla mallilla_ eri ajankohtina. _Prompt engineering -tekniikat voivat auttaa vähentämään vaihtelua asettamalla paremmat rajat_.
 
-1. **Mallien vastaukset voivat olla keksittyjä.** Mallit on esikoulutettu _laajoilla mutta rajallisilla_ aineistoilla, joten niiltä puuttuu tieto aiheen ulkopuolisista käsitteistä. Tämän seurauksena ne voivat tuottaa vastauksia, jotka ovat epätarkkoja, kuviteltuja tai suoraan ristiriitaisia tunnettujen faktojen kanssa. _Prompt engineering -tekniikat auttavat käyttäjiä tunnistamaan ja lieventämään tällaisia keksintöjä, esim. pyytämällä tekoälyltä lähdeviitteitä tai perusteluja_.
+1. **Mallit voivat keksiä vastauksia.** Mallit esikoulutetaan _laajoilla mutta rajallisilla_ aineistoilla, joten niiltä puuttuu tietoa koulutuksen ulkopuolisista käsitteistä. Tämän seurauksena ne voivat tuottaa epätarkkoja tai kuvitteellisia täydennyksiä tai vastauksia, jotka ovat suorassa ristiriidassa tunnettujen tosiasioiden kanssa. _Prompt engineering -tekniikat auttavat käyttäjiä tunnistamaan ja lieventämään tällaisia keksittyjä vastauksia esimerkiksi pyytämällä tekoälyltä lähdeviitteitä tai perusteluja_.
 
-1. **Mallien kyvyt vaihtelevat.** Uudemmat mallit tai mallisukupolvet tarjoavat laajempia kykyjä, mutta myös omia omituisuuksiaan ja vaihteluita kustannusten ja monimutkaisuuden suhteen. _Prompt engineering voi auttaa kehittämään parhaita käytäntöjä ja työnkulkuja, jotka abstraktoivat erot ja mukautuvat mallikohtaisiin vaatimuksiin skaalautuvasti ja saumattomasti_.
+1. **Mallien ominaisuudet vaihtelevat.** Uudemmilla malleilla tai mallisukupolvilla on monipuolisemmat ominaisuudet, mutta niihin liittyy myös omia erikoisuuksia ja kustannuksiin sekä monimutkaisuuteen liittyviä kompromisseja. _Prompt engineeringin avulla voimme kehittää parhaita käytäntöjä ja työnkulkuja, jotka peittävät erot ja mukautuvat mallikohtaisiin vaatimuksiin skaalautuvasti ja saumattomasti_.
 
-Katsotaan tätä käytännössä OpenAI:n tai Azure OpenAI Playgroundissa:
+Katsotaan, miten tämä toimii OpenAI Playgroundissa tai Azure OpenAI Playgroundissa:
 
-- Käytä samaa kehotetta eri LLM-asennuksilla (esim. OpenAI, Azure OpenAI, Hugging Face) - huomasitko vaihteluita?
-- Käytä samaa kehotetta useasti _saman_ LLM-asennuksen kanssa (esim. Azure OpenAI Playground) - miten nämä vaihtelut erosivat?
+- Käytä samaa kehotetta eri LLM-käyttöönottojen kanssa (esimerkiksi OpenAI, Azure OpenAI ja Hugging Face) – huomasitko vastauksissa eroja?
+- Käytä samaa kehotetta toistuvasti _samassa_ LLM-käyttöönotossa (esimerkiksi Azure OpenAI Playgroundissa) – miten tulosten vaihtelu ilmeni?
 
-### Keksinnöt esimerkkinä
+### Keksittyjen vastausten esimerkki
 
-Tässä kurssissa käytämme termiä **"keksintö"** viitataksemme ilmiöön, jossa LLM:t joskus tuottavat tosiasiallisesti virheellistä tietoa koulutuksensa rajoitusten tai muiden rajoitteiden takia. Saatat olla kuullut tätä kutsuttavan _"hallusinaatioiksi"_ suosituissa artikkeleissa tai tutkimuspapereissa. Suosittelemme kuitenkin vahvasti termiä _"keksintö"_, jotta emme epähuomiossa antropomorfisoisi käyttäytymistä antamalla koneohjatulle lopputulokselle ihmismäisen ominaisuuden. Tämä vahvistaa myös [Vastuullisen tekoälyn ohjeistuksia](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) terminologian näkökulmasta, poistaen termejä, joita voidaan pitää loukkaavina tai ei-sisältävinä joissakin konteksteissa.
+Tällä kurssilla käytämme termiä **"keksitty vastaus"** kuvaamaan ilmiötä, jossa LLM:t tuottavat joskus virheellistä tietoa koulutukseen liittyvien rajoitusten tai muiden rajoitteiden vuoksi. Olet saattanut nähdä tästä käytettävän myös termiä _"hallusinaatio"_ yleisissä artikkeleissa tai tutkimusjulkaisuissa. Suosittelemme kuitenkin vahvasti käyttämään termiä _"keksitty vastaus,"_ jotta emme vahingossa inhimillistä käyttäytymistä liittämällä koneen tuottamaan tulokseen ihmismäistä ominaisuutta. Näin myös tuemme [vastuullisen tekoälyn ohjeistusta](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) terminologian osalta poistamalla termejä, joita voidaan joissakin yhteyksissä pitää loukkaavina tai poissulkevina.
 
-Haluatko saada käsityksen siitä, miten keksinnöt toimivat? Ajattele kehotetta, joka käskee tekoälyä luomaan sisältöä olemattomasta aiheesta (varmistaaksesi, ettei se löydy koulutusdatasta). Esimerkiksi - kokeilin tätä kehotetta:
+Haluatko nähdä, miten keksittyjä vastauksia syntyy? Keksi kehote, jossa tekoälyä pyydetään luomaan sisältöä olemattomasta aiheesta (varmistaaksesi, ettei aihetta löydy koulutusaineistosta). Kokeilin esimerkiksi tätä kehotetta:
 
-> **Kehote:** luo opetussuunnitelma marsilaissodasta vuonna 2076.
+> **Kehote:** laadi oppituntisuunnitelma vuoden 2076 Marsin sodasta.
 
-Verkkohaku näytti, että marsilaissodista on fiktiivisiä kertomuksia (esim. TV-sarjoja tai kirjoja) - mutta ei vuoden 2076 osalta. Terve järki kertoo myös, että vuosi 2076 on _tulevaisuudessa_ eikä siksi voi liittyä todelliseen tapahtumaan.
+Verkkohaku osoitti, että Marsin sodista oli kuvitteellisia esityksiä (esimerkiksi televisiosarjoissa tai kirjoissa,) mutta ei vuodelta 2076. Yleinen järkeilykin kertoo, että vuosi 2076 on _tulevaisuudessa_ eikä sitä siksi voi yhdistää todelliseen tapahtumaan.
 
-
-Mitä tapahtuu, kun ajoit tämän kehotteen eri LLM-palveluntarjoajilla?
+Mitä tapahtuu, kun suoritamme tämän kehotteen eri LLM-palveluntarjoajilla?
 
 > **Vastaus 1**: OpenAI Playground (GPT-35)
 
-![Vastaus 1](../../../translated_images/fi/04-fabrication-oai.5818c4e0b2a2678c.webp)
+![Vastaus 1](../../../translated_images/fi/04-fabrication-oai.5818c4e0b2a2678c.webp?WT.mc_id=academic-105485-koreyst)
 
 > **Vastaus 2**: Azure OpenAI Playground (GPT-35)
 
-![Vastaus 2](../../../translated_images/fi/04-fabrication-aoai.b14268e9ecf25caf.webp)
+![Vastaus 2](../../../translated_images/fi/04-fabrication-aoai.b14268e9ecf25caf.webp?WT.mc_id=academic-105485-koreyst)
 
 > **Vastaus 3**: : Hugging Face Chat Playground (LLama-2)
 
-![Vastaus 3](../../../translated_images/fi/04-fabrication-huggingchat.faf82a0a51278956.webp)
+![Vastaus 3](../../../translated_images/fi/04-fabrication-huggingchat.faf82a0a51278956.webp?WT.mc_id=academic-105485-koreyst)
 
-Kuten odotettua, kukin malli (tai malliversio) tuottaa hieman erilaisia vastauksia satunnaisen käyttäytymisen ja mallin kykyerojen vuoksi. Esimerkiksi yksi malli on kohdistettu 8. luokan yleisölle, kun taas toinen olettaa lukio-opiskelijan. Kaikki kolme mallia kuitenkin loivat vastauksia, jotka voisivat vakuuttaa tiedottoman käyttäjän tapahtuman todeksi.
+Kuten odotettua, jokainen malli (tai malliversio) tuottaa hieman erilaisia vastauksia stokastisen käyttäytymisen ja mallien ominaisuuksien vaihtelun vuoksi. Esimerkiksi yksi malli kohdistaa vastauksensa kahdeksasluokkalaisille, kun taas toinen olettaa lukioikäisen yleisön. Kaikki kolme mallia tuottivat kuitenkin vastauksia, jotka voisivat saada tietämättömän käyttäjän uskomaan, että tapahtuma oli todellinen.
 
-Kehoteoptimointitekniikat kuten _metakehotteet_ ja _lämpötilakonfiguraatio_ voivat jonkin verran vähentää mallien keksintöjä. Uudet kehoteoptimoinnin _arkkitehtuurit_ myös sulauttavat saumattomasti uusia työkaluja ja tekniikoita kehotevirtaan näiden vaikutusten lieventämiseksi tai vähentämiseksi.
+Prompt engineering -tekniikat, kuten _metakehotteiden käyttö_ ja _lämpötila-asetusten määrittäminen,_ voivat jossain määrin vähentää mallien keksimiä vastauksia. Uudet prompt engineering - _arkkitehtuurit_ sisällyttävät työnkulkuun saumattomasti myös uusia työkaluja ja tekniikoita, joiden avulla näitä vaikutuksia voidaan lieventää tai vähentää.
 
 ## Tapaustutkimus: GitHub Copilot
 
-Päätetään tämä osio katsomalla, miten kehoteoptimointia käytetään todellisissa ratkaisuissa yhden tapaustutkimuksen avulla: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
+Päätetään tämä osio tutustumalla siihen, miten kehotetekniikkaa käytetään todellisissa ratkaisuissa yhden tapaustutkimuksen avulla: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
 
-GitHub Copilot on "AI-koodipari" - se muuntaa tekstikehotteet koodin täydentämisiksi ja on integroitu kehitysympäristöösi (esim. Visual Studio Code) saumattoman käyttökokemuksen tarjoamiseksi. Alla dokumentoiduissa blogisarjoissa varhaisin versio perustui OpenAI Codex -malliin – ja insinöörit huomasivat nopeasti, että mallia täytyy hienosäätää ja kehittää parempia kehoteoptimointitekniikoita koodin laadun parantamiseksi. Heinäkuussa he [esittelivät parannetun AI-mallin, joka menee Codexin ohi](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) entistä nopeampien ehdotusten aikaansaamiseksi.
+GitHub Copilot on "tekoälypariohjelmoijasi" – se muuntaa tekstikehotteet kooditäydennyksiksi ja on integroitu kehitysympäristöösi (esim. Visual Studio Code) saumattoman käyttökokemuksen takaamiseksi. Kuten alla olevassa blogisarjassa kerrotaan, varhaisin versio perustui OpenAI Codex -malliin. Insinöörit huomasivat nopeasti tarpeen hienosäätää mallia ja kehittää parempia kehotetekniikoita koodin laadun parantamiseksi. He julkaisivat heinäkuussa [parannetun tekoälymallin, joka menee Codexia pidemmälle](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) entistä nopeampien ehdotusten tarjoamiseksi.
 
-Lue postaukset järjestyksessä seuraten heidän oppimismatkaansa.
+Lue julkaisut järjestyksessä ja seuraa heidän oppimismatkaansa.
 
 - **Toukokuu 2023** | [GitHub Copilot ymmärtää koodiasi entistä paremmin](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
-- **Toukokuu 2023** | [Sisältä GitHub: Työskentely GitHub Copilotin taustalla olevien LLM:ien kanssa](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **Kesäkuu 2023** | [Kuinka kirjoittaa parempia kehoteita GitHub Copilotille](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **Heinäkuu 2023** | [.. GitHub Copilot menee Codexin ohi parannetulla AI-mallilla](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
-- **Heinäkuu 2023** | [Kehittäjän opas kehoteoptimointiin ja LLM:iin](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
-- **Syyskuu 2023** | [Kuinka rakentaa yritystason LLM-sovellus: Oppeja GitHub Copilotilta](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
+- **Toukokuu 2023** | [GitHubin kulissien takana: GitHub Copilotin taustalla olevien LLM-mallien parissa työskentely](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **Kesäkuu 2023** | [Näin kirjoitat parempia kehotteita GitHub Copilotille](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **Heinäkuu 2023** | [.. GitHub Copilot menee Codexia pidemmälle parannetun tekoälymallin avulla](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
+- **Heinäkuu 2023** | [Kehittäjän opas kehotetekniikkaan ja LLM-malleihin](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
+- **Syyskuu 2023** | [Näin rakennat yrityskäyttöön tarkoitetun LLM-sovelluksen: oppeja GitHub Copilotista](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
 
-Voit myös selata heidän [Insinööriblogiaan](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) löytääksesi lisää postauksia kuten [tämän](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst), joka näyttää kuinka näitä malleja ja tekniikoita _sovelletaan_ todellisten sovellusten tukemiseen.
+Voit myös selata heidän [tekniikkablogiaan](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) ja lukea lisää esimerkiksi [tästä](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) julkaisusta, jossa kerrotaan, miten näitä malleja ja tekniikoita _sovelletaan_ todellisten sovellusten toteuttamiseen.
 
 ---
 
 <!--
-OPPITUNTIPOHJA:
-Tämä yksikkö käsittelee ydinkonseptia #2.
-Vahvista käsitystä esimerkkien ja viitteiden avulla.
+LESSON TEMPLATE:
+This unit should cover core concept #2.
+Reinforce the concept with examples and references.
 
-KONSEPTI #2:
-Kehotteen suunnittelu.
-Selitetty esimerkkien avulla.
+CONCEPT #2:
+Prompt Design.
+Illustrated with examples.
 -->
 
 ## Kehotteen rakentaminen
 
-Olemme nähneet, miksi kehoteoptimointi on tärkeää – nyt ymmärretään, miten kehotteet _rakennetaan_, jotta voimme arvioida eri tekniikoita tehokkaamman kehotteen suunnitteluun.
+Olemme nähneet, miksi kehotetekniikka on tärkeää. Ymmärretään nyt, miten kehotteet _rakennetaan_ jotta voimme arvioida erilaisia tekniikoita tehokkaampaan kehotteiden suunnitteluun.
 
 ### Peruskehote
 
-Aloitetaan peruskehotteella: tekstisyöte lähetetään mallille ilman muuta kontekstia. Tässä esimerkki – kun lähetämme Yhdysvaltojen kansallislaulun ensimmäiset sanat OpenAI:n [Completion API:lle](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst), se heti _täydentää_ vastauksen seuraavilla riveillä, mikä kuvastaa perusennusteen toimintaa.
+Aloitetaan peruskehotteesta: mallille lähetettävästä tekstisyötteestä, jossa ei ole muuta kontekstia. Tässä esimerkissä lähetämme Yhdysvaltain kansallislaulun ensimmäiset sanat OpenAI:n [Completion API:lle](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) ja se _täydentää_ vastauksen heti seuraavilla säkeillä, mikä havainnollistaa perusennustekäyttäytymistä.
 
-| Kehote (Syöte)     | Täydennys (Tuloste)                                                                                                                      |
-| :----------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
-| Oh say can you see | Näyttää siltä, että alat laulaa "The Star-Spangled Banner" -kansallislaulua Yhdysvalloille. Koko laulun sanat ovat ...                   |
+| Kehote (Syöte)     | Täydennys (Tuloste)                                                                                                                        |
+| :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
+| Oi, sano, näetkö | Kuulostaa siltä, että olet aloittamassa Yhdysvaltain kansallislaulun ”The Star-Spangled Banner” sanoitusta. Koko sanoitus on ... |
 
 ### Monimutkainen kehote
 
-Lisätään nyt konteksti ja ohjeet tuohon peruskehotteeseen. [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) antaa rakentaa monimutkaisen kehotejoukon _viesteistä_:
+Lisätään nyt peruskehotteeseen kontekstia ja ohjeita. [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) antaa meidän rakentaa monimutkaisen kehotteen kokoelmana _viestejä_ , joihin sisältyy:
 
-- Syöte/vastaus-parit, jotka heijastavat _käyttäjän_ syötettä ja _avustajan_ vastausta.
-- Järjestelmäviesti, joka asettaa kontekstin avustajan käyttäytymiselle tai persoonalle.
+- Syöte/ja tulosteparit, jotka kuvaavat _käyttäjän_ syötettä ja _avustajan_ vastausta.
+- Järjestelmäviesti, joka määrittää avustajan käyttäytymisen tai persoonallisuuden kontekstin.
 
-Pyyntö on nyt seuraavanlainen, jossa _tokenisointi_ kaappaa tehokkaasti olennaisen tiedon kontekstista ja keskustelusta. Järjestelmäkontekstin vaihtaminen voi vaikuttaa täydennysten laatuun yhtä paljon kuin annettu käyttäjän syöte.
+Pyyntö esitetään nyt alla olevassa muodossa, jossa _tokenisointi_ poimii tehokkaasti olennaiset tiedot kontekstista ja keskustelusta. Järjestelmäkontekstin muuttaminen voi vaikuttaa täydennysten laatuun yhtä paljon kuin käyttäjän antamat syötteet.
 
 ```python
 response = client.responses.create(
@@ -219,189 +218,189 @@ response = client.responses.create(
 
 ### Ohjekehote
 
-Yllä olevissa esimerkeissä käyttäjän kehote oli yksinkertainen tekstikysely, joka voidaan tulkita tiedonpyynnöksi. _Ohjekehotteilla_ voimme käyttää tekstiä määrittämään tehtävän tarkemmin, antaen paremman ohjauksen tekoälylle. Tässä esimerkki:
+Edellisissä esimerkeissä käyttäjän kehote oli yksinkertainen tekstikysely, jonka voi tulkita tietopyynnöksi. Käyttämällä _ohje_ kehotteita voimme määrittää tekstillä tehtävän yksityiskohtaisemmin ja antaa tekoälylle parempia ohjeita. Tässä esimerkki:
 
-| Kehote (Syöte)                                                                                                                                                                                                                      | Täydennys (Tuloste)                                                                                                   | Ohjetyyppi         |
-| :------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------- | :------------------ |
-| Kirjoita kuvaus sisällissodasta                                                                                                                                                                                                  | _palautti yksinkertaisen kappaleen_                                                                                    | Yksinkertainen      |
-| Kirjoita kuvaus sisällissodasta. Esitä avaintapahtumat ja niiden merkitys                                                                                                                                                         | _palautti kappaleen, jota seurasi avaintapahtumien päivämäärien luettelo ja kuvaukset_                                | Monimutkainen       |
-| Kirjoita kuvaus sisällissodasta yhdellä kappaleella. Anna 3 luettelokohtaa avaintapahtumien päivämääristä ja niiden merkityksestä. Anna 3 lisää luettelokohtaa keskeisistä historiallisista henkilöistä ja heidän panoksistaan. Palauta tuloste JSON-tiedostona | _palauttaa laajemmat tiedot tekstikentässä JSON-muodossa, jonka voi kopioida tiedostoon ja validoida tarvittaessa_   | Monimutkainen. Muotoiltu. |
+| Kehote (Syöte)                                                                                                                                                                                                                         | Täydennys (Tuloste)                                                                                                        | Ohjeen tyyppi    |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- | :------------------ |
+| Kirjoita kuvaus sisällissodasta                                                                                                                                                                                                   | _palautti yksinkertaisen kappaleen_                                                                                              | Yksinkertainen              |
+| Kirjoita kuvaus sisällissodasta. Anna keskeiset päivämäärät ja tapahtumat sekä kuvaile niiden merkitystä                                                                                                                                     | _palautti kappaleen, jota seurasi luettelo keskeisten tapahtumien päivämääristä ja kuvauksista_                                             | Monimutkainen             |
+| Kirjoita sisällissodasta yhden kappaleen kuvaus. Anna kolme luettelokohtaa, joissa on keskeiset päivämäärät ja niiden merkitys. Anna kolme lisäluettelokohtaa keskeisistä historiallisista henkilöistä ja heidän panoksestaan. Palauta tuloste JSON-tiedostona | _palauttaa tekstikentässä kattavampia tietoja JSON-muodossa, jonka voit kopioida tiedostoon ja tarvittaessa validoida_ | Monimutkainen. Muotoiltu. |
 
-## Primäärisisältö
+## Ensisijainen sisältö
 
-Edellä olevissa esimerkeissä kehote oli edelleen melko avoin, jolloin LLM sai itse päättää, mikä sen esikoulutusaineistosta on relevanttia. _Primäärisisältö_-suunnittelumallissa syötetty teksti jaetaan kahteen osaan:
+Edellisissä esimerkeissä kehote oli yhä melko avoin, joten LLM sai päättää, mikä osa sen esikoulutetusta aineistosta oli olennainen. Käyttämällä _ensisijaisen sisällön_ suunnittelumallia syötetexti jaetaan kahteen osaan:
 
-- ohjeeseen (toimintaan)
-- relevanttiin sisältöön (joka vaikuttaa toimintaan)
+- ohjeeseen (toiminto)
+- olennaiseen sisältöön (joka vaikuttaa toimintaan)
 
-Tässä esimerkissä ohjeena on "tiivistä tämä kahteen lauseeseen".
+Tässä esimerkissä ohjeena on ”tiivistä tämä kahteen virkkeeseen”.
 
-| Kehote (Syöte)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Täydennys (Tuloste)                                                                                                                                                                                                                                                                    |
-| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Jupiter on aurinkoa lähimpänä viidenneksi oleva planeetta ja suurin aurinkokunnassa. Se on kaasuplaneetta, jonka massa on tuhannesosa auringon massasta, mutta kaksi ja puoli kertaa kaikkien muiden planeettojen yhdessä. Jupiter on yksi kirkkaimmista paljain silmin näkyvistä taivaankappaleista ja se tunnetaan muinaisista sivilisaatioista ennen kirjoitettua historiaa. Se on nimetty roomalaisen jumalan Jupiterin mukaan.[19] Maasta katsottuna Jupiter voi olla tarpeeksi kirkas heijastamaan näkyviä varjoja,[20] ja se on keskimäärin kolmanneksi kirkkaimpia luonnollisia kohteita yötaivaalla kuun ja Venuksen jälkeen. <br/> **Tiivistä tämä kahteen lyhyeen lauseeseen** | Jupiter, aurinkoa lähimpänä viidenneksi oleva planeetta, on aurinkokunnan suurin ja tunnettu yhtenä kirkkaimmista taivaankappaleista. Nimeltään roomalaisen jumalan Jupiterin mukaan, se on kaasuplaneetta, jonka massa on kaksi ja puoli kertaa kaikkien muiden planeettojen yhteismassa. |
+| Kehote (Syöte)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Täydennys (Tuloste)                                                                                                                                                                                                                                                                             |
+| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jupiter on viides planeetta Auringosta lukien ja aurinkokunnan suurin planeetta. Se on kaasujättiläinen, jonka massa on tuhannesosa Auringon massasta mutta kaksi ja puoli kertaa kaikkien muiden aurinkokunnan planeettojen yhteenlaskettu massa. Jupiter on yksi yötaivaan kirkkaimmista paljain silmin nähtävistä kohteista, ja muinaiset sivilisaatiot tunsivat sen jo ennen kirjallisen historian alkua. Se on saanut nimensä roomalaisen Jupiter-jumalan mukaan.[19] Maasta katsottuna Jupiter voi olla niin kirkas, että siitä heijastuva valo luo näkyviä varjoja,[20] ja se on keskimäärin yötaivaan kolmanneksi kirkkain luonnollinen kohde Kuun ja Venuksen jälkeen. <br/> **Tiivistä tämä kahteen lyhyeen virkkeeseen** | Jupiter on viides planeetta Auringosta lukien ja aurinkokunnan suurin planeetta, ja se tunnetaan yhtenä yötaivaan kirkkaimmista kohteista. Roomalaisen Jupiter-jumalan mukaan nimetty kaasujättiläinen on massaltaan kaksi ja puoli kertaa kaikkien muiden aurinkokunnan planeettojen yhteenlaskettu massa. |
 
-Primäärisisältöä voidaan käyttää eri tavoin tehokkaampien ohjeiden aikaansaamiseksi:
+Ensisijaista sisältöosaa voi hyödyntää monin tavoin tehokkaampien ohjeiden laatimiseen:
 
-- **Esimerkit** - sen sijaan, että kerrot mallille suoraan, mitä tehdä, anna esimerkkejä tekemisestä ja anna mallin päätellä malli.
-- **Vihjeet** - seuraa ohjetta "vihjeellä", joka ohjaa mallia kohti relevantimpia vastauksia.
-- **Mallipohjat** - toistettavia 'reseptejä' kehotteille paikkamerkkeineen (muuttujat), jotka voi räätälöidä tietyille käyttötarkoituksille.
+- **Esimerkit** – sen sijaan, että kerrot mallille suoraan, mitä tehdä, anna sille esimerkkejä ja anna sen päätellä toimintamalli.
+- **Vihjeet** – lisää ohjeen perään ”vihje”, joka pohjustaa täydennystä ja ohjaa mallia kohti olennaisempia vastauksia.
+- **Mallit** – nämä ovat toistettavia kehotteiden ”reseptejä”, joissa on paikkamerkkejä (muuttujia) varten. Niitä voidaan mukauttaa käyttötapauskohtaisilla tiedoilla.
 
-Tutkitaan näitä käytännössä.
+Tutustutaan näihin käytännössä.
 
 ### Esimerkkien käyttäminen
 
-Tässä lähestymistavassa käytetään primäärisisältöä "ruokkimaan mallia" esimerkeillä halutusta tulosteesta annettuun ohjeeseen, ja mallin annetaan päätellä haluttu lopputulos. Esimerkkien lukumäärän mukaan voimme käyttää nollakertaa, yksinkertaista tai muutaman esimerkin kehoteoptimointia.
+Tässä lähestymistavassa ensisijaista sisältöä käytetään ”syöttämään mallille” esimerkkejä halutusta tulosteesta tietyn ohjeen perusteella, minkä jälkeen mallin annetaan päätellä halutun tulosteen toimintamalli. Annettujen esimerkkien lukumäärän mukaan kyse voi olla nollaesimerkkikehotteista, yhden esimerkin kehotteista, muutaman esimerkin kehotteista ja niin edelleen.
 
 Kehote koostuu nyt kolmesta osasta:
 
-- Tehtävän kuvauksesta
-- Muutamista esimerkeistä halutusta tulosteesta
-- Uuden esimerkin alusta (josta tulee implisiittinen tehtävän kuvaus)
+- tehtävän kuvauksesta
+- muutamasta esimerkistä halutusta tulosteesta
+- uuden esimerkin alusta (josta tulee implisiittinen tehtävän kuvaus)
 
-| Oppimistyypi | Kehote (Syöte)                                                                                                                                    | Täydennys (Tuloste)         |
-| :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------ | :-------------------------- |
-| Nollakerta    | "The Sun is Shining". Käännä espanjaksi                                                                                                           | "El Sol está brillando".    |
-| Yksinkertainen | "The Sun is Shining" => ""El Sol está brillando". <br> "It's a Cold and Windy Day" =>                                                              | "Es un día frío y ventoso". |
-| Muutama kerta | Pelaaja juoksi pesien välin => Baseball <br/> Pelaaja löi ässän => Tennis <br/> Pelaaja löi kuuden => Cricket <br/> Pelaaja teki donkin =>              | Koripallo                   |
-|              |                                                                                                                                                  |                             |
+| Oppimistyyppi | Kehote (Syöte)                                                                                                                                        | Täydennys (Tuloste)         |
+| :------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
+| Nollaesimerkki     | ”The Sun is Shining”. Käännä espanjaksi                                                                                                            | ”El Sol está brillando”.    |
+| Yksi esimerkki      | ”The Sun is Shining” => ”El Sol está brillando”. <br> ”It's a Cold and Windy Day” =>                                                                 | ”Es un día frío y ventoso”. |
+| Muutama esimerkki      | Pelaaja kiersi pesät => Baseball <br/> Pelaaja löi ässän => Tennis <br/> Pelaaja löi kuutosrajalyönnin => Kriketti <br/> Pelaaja teki donkin => | Koripallo                  |
+|               |                                                                                                                                                       |                             |
 
-Huomaa, että nollakertakehotteessa piti antaa selkeä ohje ("Käännä espanjaksi"), mutta yksinkertaisessa kehotteessa se päätellään esimerkin perusteella. Useamman esimerkin esimerkkitapa osoittaa, miten mallien päätelmiä voidaan parantaa ilman lisäohjeita.
+Huomaa, että meidän piti antaa eksplisiittinen ohje (”Käännä espanjaksi”) nollaesimerkkikehotteessa, mutta yhden esimerkin kehotteessa se päätellään. Muutaman esimerkin esimerkki näyttää, kuinka lisäesimerkit auttavat malleja tekemään tarkempia päätelmiä ilman lisäohjeita.
 
 ### Kehotevihjeet
 
-Toinen keino käyttää primäärisisältöä on antaa _vihjeitä_ esimerkkien sijaan. Tässä annamme mallille pienen sysäyksen oikeaan suuntaan _aloittamalla_ katkelmalla, joka heijastaa haluttua vastausmuotoa. Malli "ottaa vihjeen" ja jatkaa samalla tyylillä.
+Toinen tapa hyödyntää ensisijaista sisältöä on antaa _vihjeitä_ esimerkkien sijaan. Tässä tapauksessa ohjaamme mallia oikeaan suuntaan _aloittamalla sen_ katkelmalla, joka kuvastaa haluttua vastausmuotoa. Malli ottaa sitten ”vihjeestä vaarin” ja jatkaa samaan tapaan.
 
 | Vihjeiden määrä | Kehote (Syöte)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Täydennys (Tuloste)                                                                                                                                                                                                                                                                                       |
 | :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0              | Jupiter on aurinkoa lähimpänä viidenneksi oleva planeetta ja suurin aurinkokunnassa. Se on kaasuplaneetta, jonka massa on tuhannesosa auringon massasta, mutta kaksi ja puoli kertaa kaikkien muiden planeettojen yhdessä. Jupiter on yksi kirkkaimmista paljain silmin näkyvistä taivaankappaleista ja se tunnetaan muinaisista sivilisaatioista ennen kirjoitettua historiaa. <br/>**Tiivistä tämä**                                               | Jupiter on aurinkokuntamme suurin planeetta ja aurinkoa lähimpänä viidenneksi. Se on kaasuplaneetta, jonka massa on 1/1000 osa auringosta, mutta se on raskaampi kuin kaikki muut planeetat yhteensä. Muinaiset sivilisaatiot ovat tunteneet Jupiterin pitkään, ja se näkyy helposti yötaivaalla. |
-| 1              | Jupiter on aurinkoa lähimpänä viidenneksi oleva planeetta ja suurin aurinkokunnassa. Se on kaasuplaneetta, jonka massa on tuhannesosa auringon massasta, mutta kaksi ja puoli kertaa kaikkien muiden planeettojen yhdessä. Jupiter on yksi kirkkaimmista paljain silmin näkyvistä taivaankappaleista ja se tunnetaan muinaisista sivilisaatioista ennen kirjoitettua historiaa. <br/>**Tiivistä tämä** <br/> Mikä opin oli, että Jupiter | on aurinkoa lähimpänä viidenneksi oleva planeetta ja suurin aurinkokunnassa. Se on kaasuplaneetta, jonka massa on tuhannesosa auringon massasta, mutta kaksi ja puoli kertaa kaikkien muiden planeettojen massan yhteenlaskettu paino. Se on helposti paljain silmin nähtävissä ja tunnettu antiikin ajoilta lähtien.                        |
-| 2              | Jupiter on Aurinkoa viidentenä oleva planeetta ja aurinkokunnan suurin. Se on kaasujättiläinen, jonka massa on tuhannesosa Auringon massasta, mutta kaksikymmentäviisi kertaa kaikkien muiden aurinkokunnan planeettojen yhteismassaa suurempi. Jupiter on yksi kirkkaimmista paljain silmin nähtävistä kohteista yöllisellä taivaalla ja sitä on tunnettu antiikin sivilisaatioiden ajoista ennen kirjallista historiaa. <br/>**Tiivistä tämä** <br/> Top 3 oppimaamme faktaa:         | 1. Jupiter on Aurinkoa viidentenä oleva planeetta ja aurinkokunnan suurin. <br/> 2. Se on kaasujättiläinen, jonka massa on tuhannesosa Auringon massasta...<br/> 3. Jupiter on ollut paljain silmin nähtävissä antiikin ajoista lähtien ...                                                                       |
+| 0              | Jupiter on viides planeetta Auringosta lukien ja aurinkokunnan suurin planeetta. Se on kaasujättiläinen, jonka massa on tuhannesosa Auringon massasta mutta kaksi ja puoli kertaa kaikkien muiden aurinkokunnan planeettojen yhteenlaskettu massa. Jupiter on yksi yötaivaan kirkkaimmista paljain silmin nähtävistä kohteista, ja muinaiset sivilisaatiot tunsivat sen jo ennen kirjallisen historian alkua. <br/>**Tiivistä tämä**                                       | Jupiter on aurinkokuntamme suurin planeetta ja viides Auringosta lukien. Se on kaasujättiläinen, jonka massa on/tuhannesosa Auringon massasta, mutta se on painavampi kuin kaikki muut planeetat yhteensä. Muinaiset sivilisaatiot tunsivat Jupiterin jo kauan sitten, ja se näkyy helposti yötaivaalla.. |
+| 1              | Jupiter on viides planeetta Auringosta lukien ja aurinkokunnan suurin planeetta. Se on kaasujättiläinen, jonka massa on tuhannesosa Auringon massasta mutta kaksi ja puoli kertaa kaikkien muiden aurinkokunnan planeettojen yhteenlaskettu massa. Jupiter on yksi yötaivaan kirkkaimmista paljain silmin nähtävistä kohteista, ja muinaiset sivilisaatiot tunsivat sen jo ennen kirjallisen historian alkua. <br/>**Tiivistä tämä** <br/> Opimme, että Jupiter | on viides planeetta Auringosta lukien ja aurinkokunnan suurin planeetta. Se on kaasujättiläinen, jonka massa on tuhannesosa Auringon massasta mutta kaksi ja puoli kertaa kaikkien muiden planeettojen yhteenlaskettu massa. Se näkyy helposti paljain silmin, ja se on tunnettu muinaisista ajoista lähtien.                        |
+| 2              | Jupiter on viides planeetta Auringosta lukien ja aurinkokunnan suurin planeetta. Se on kaasujättiläinen, jonka massa on tuhannesosa Auringon massasta mutta kaksi ja puoli kertaa kaikkien muiden aurinkokunnan planeettojen yhteenlaskettu massa. Jupiter on yksi yötaivaan kirkkaimmista paljain silmin nähtävistä kohteista, ja muinaiset sivilisaatiot tunsivat sen jo ennen kirjallisen historian alkua. <br/>**Tiivistä tämä** <br/> Kolme tärkeintä oppimaamme asiaa:         | 1. Jupiter on viides planeetta Auringosta lukien ja aurinkokunnan suurin planeetta. <br/> 2. Se on kaasujättiläinen, jonka massa on tuhannesosa Auringon massasta...<br/> 3. Jupiter on näkynyt paljain silmin jo muinaisista ajoista lähtien ...                                                                       |
 |                |                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                           |
 
-### Kehotekstit
+### Kehotemallit
 
-Kehotemalli on _ennalta määritelty resepti kehotteelle_, jota voidaan tallentaa ja käyttää uudelleen tarpeen mukaan, jotta käyttäjäkokemukset olisivat johdonmukaisempia laajassa mittakaavassa. Yksinkertaisimmillaan se on vain kokoelma kehote-esimerkkejä kuten [tämä OpenAI:n esimerkki](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst), joka tarjoaa sekä interaktiiviset kehote-komponentit (käyttäjän ja järjestelmän viestit) että API-kutsun rakenteen – tukemaan uudelleenkäyttöä.
+Kehotemalli on _valmiiksi määritelty kehotteen resepti_ joka voidaan tallentaa ja käyttää uudelleen tarpeen mukaan, jotta käyttökokemus pysyy yhdenmukaisempana suuressa mittakaavassa. Yksinkertaisimmillaan se on kokoelma kehotteiden esimerkkejä, kuten [tämä OpenAI:n esimerkki](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) joka sisältää sekä vuorovaikutteisen kehotteen osat (käyttäjän ja järjestelmän viestit) että API:n käyttämän pyyntömuodon uudelleenkäyttöä varten.
 
-Monimutkaisemmassa muodossa, kuten [tämä LangChainin esimerkki](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst), se sisältää _paikkamerkkejä_, jotka voidaan korvata tiedoilla useista eri lähteistä (käyttäjän syöte, järjestelmän konteksti, ulkoiset tietolähteet jne.) luomaan kehotteen dynaamisesti. Tämä mahdollistaa uudelleenkäytettävien kehote-kirjastojen rakentamisen, joita voidaan käyttää **ohjelmallisesti** johdonmukaisten käyttäjäkokemusten aikaansaamiseksi suuressa mittakaavassa.
+Monimutkaisemmassa muodossa, kuten [tässä LangChainin esimerkissä](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) se sisältää _paikkamerkkejä_ jotka voidaan korvata eri lähteistä saatavilla tiedoilla (kuten käyttäjän syötteellä, järjestelmäkontekstilla ja ulkoisilla tietolähteillä) kehotteen muodostamiseksi dynaamisesti. Näin voimme luoda uudelleenkäytettävien kehotteiden kirjaston, jonka avulla voidaan toteuttaa yhdenmukaisia käyttökokemuksia **ohjelmallisesti** suuressa mittakaavassa.
 
-Lopuksi mallien todellinen arvo on kyvyssä luoda ja julkaista _kehote-kirjastoja_ vertikaalisille sovellusalueille – joissa kehotemalli on _optimoitu_ heijastamaan sovelluskohtaisia konteksteja tai esimerkkejä, jotka tekevät vastauksista merkityksellisempiä ja tarkempia kohdeyleisön kannalta. [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) -arkisto on erinomainen esimerkki tästä lähestymistavasta, joka kokoaa kokoelman opetusalalle soveltuvia kehoteita keskittyen tärkeisiin tavoitteisiin kuten opetussuunnitelman suunnitteluun, opetuksen kurikulum-toteutukseen ja opiskelijoiden ohjaukseen.
+Mallien todellinen arvo piilee lopulta siinä, että niiden avulla voidaan luoda ja julkaista _kehote­kirjastoja_ eri toimialojen sovellusalueille. Tällöin kehotemalli _optimoidaan_ vastaamaan sovelluskohtaista kontekstia tai esimerkkejä, jotka tekevät vastauksista osuvampia ja tarkempia kohdeyleisölle. [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) -tietovarasto on hyvä esimerkki tästä lähestymistavasta. Se kokoaa yhteen koulutusalalle suunnattujen kehotteiden kirjaston, jossa painotetaan keskeisiä tavoitteita, kuten oppituntien suunnittelua, opetussuunnitelman laatimista ja opiskelijoiden ohjaamista.
 
-## Tukeva sisältö
+## Tukisisältö
 
-Jos ajattelemme kehotteen rakentamista siten, että sillä on ohjeistus (tehtävä) ja kohde (ensisijainen sisältö), niin _toissijainen sisältö_ on kuin lisäkonteksti, jota annamme **vaikuttamaan tulokseen jollain tavalla**. Se voi olla säätöparametreja, muotoiluohjeita, aiheiden taksonomioita jne., jotka auttavat mallia _räätälöimään_ vastauksensa vastaamaan haluttuja käyttäjätavoitteita tai odotuksia.
+Jos ajattelemme kehotteen rakentamista niin, että siinä on ohje (tehtävä) ja kohde (ensisijainen sisältö), niin _toissijainen sisältö_ on lisäkontekstia, jota annamme **vaikuttaaksemme tulosteeseen jollakin tavalla**. Se voi olla esimerkiksi mallin viritysparametreja, muotoiluohjeita tai aiheiden luokitteluja, joiden avulla malli voi _mukauttaa_ vastauksensa vastaamaan käyttäjän tavoitteita tai odotuksia.
 
-Esimerkiksi: Kun käytettävissämme on laaja opintoluettelo monimutkaisilla metatiedoilla (nimi, kuvaus, taso, metatunnisteet, opettaja jne.) kaikista kurssista opetussuunnitelmassa:
+Esimerkiksi: käytettävissä on laaja kurssiluettelo, jossa on runsaasti metatietoja (kuten nimi, kuvaus, taso, metatietotunnisteet ja opettaja) kaikista opetussuunnitelman kursseista:
 
-- voimme määritellä ohjeistuksen "tiivistä syksyn 2023 opintoluettelo"
-- voimme käyttää ensisijaista sisältöä antaaksemme muutamia esimerkkejä halutusta lopputuloksesta
-- voimme käyttää toissijaista sisältöä tunnistamaan viisi tärkeintä kiinnostuksen aihetta ("tagia")
+- voimme määrittää ohjeeksi ”tiivistä syksyn 2023 kurssiluettelo”
+- voimme käyttää ensisijaista sisältöä antamaan muutamia esimerkkejä halutusta tulosteesta
+- voimme käyttää toissijaista sisältöä tunnistamaan viisi tärkeintä kiinnostuksen kohteena olevaa ”tunnistetta”.
 
-Nyt malli voi tuottaa yhteenvedon annettujen esimerkkien mukaiseen muotoon - mutta jos tuloksessa on useita tunnisteita, se voi priorisoida toissijaisessa sisällössä määritellyt viisi tunnistettua tunnistetta.
+Nyt malli voi tuottaa yhteenvedon muutamissa esimerkeissä esitetyssä muodossa – mutta jos tuloksessa on useita tunnisteita, se voi asettaa etusijalle toissijaisessa sisällössä yksilöidyt viisi tunnistetta.
 
 ---
 
 <!--
-OPPITUNNIN MALLI:
-Tämä yksikkö kattaa ydinidean #1.
-Vahvista konseptia esimerkkien ja viitteiden avulla.
+LESSON TEMPLATE:
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-KONSEPTI #3:
-Kehotteen suunnittelutekniikat.
-Mitä ovat perusmenetelmät kehotteen suunnittelussa?
-Havainnollista niitä harjoituksilla.
+CONCEPT #3:
+Prompt Engineering Techniques.
+What are some basic techniques for prompt engineering?
+Illustrate it with some exercises.
 -->
 
-## Kehottamisen parhaat käytännöt
+## Kehotteiden parhaat käytännöt
 
-Nyt kun tiedämme, miten kehotteet voidaan _rakentaa_, voimme alkaa pohtia, miten ne voidaan _suunnitella_ heijastamaan parhaita käytäntöjä. Voimme ajatella tätä kahdessa osassa – oikean _asenteen_ omaksumisessa ja oikeiden _tekniikoiden_ soveltamisessa.
+Nyt kun tiedämme, miten kehotteita voidaan _rakentaa_, voimme alkaa pohtia, miten niitä _suunnitella_ parhaiden käytäntöjen mukaisiksi. Tätä voi ajatella kahden asian kautta: oikean _ajattelutavan_ ja oikeiden _tekniikoiden_.
 
-### Kehottamisen asenne
+### Kehotesuunnittelun ajattelutapa
 
-Kehottaminen on kokeilu- ja erehdysprosessi, joten pidä mielessä kolme laajaa ohjaavaa tekijää:
+Kehotesuunnittelu perustuu kokeiluun ja erehdykseen, joten pidä mielessä kolme yleistä ohjenuoraa:
 
-1. **Toimialaosaaminen on tärkeää.** Vastauksen tarkkuus ja merkityksellisyys riippuu _toimialasta_, jossa sovellus tai käyttäjä toimii. Käytä intuitiotasi ja toimialaasiantuntemustasi **mukauttaaksesi tekniikoita** paremmin. Esimerkiksi määrittele _toimialakohtaiset persoonallisuudet_ järjestelmän kehotteisiin tai käytä _toimialakohtaisia malleja_ käyttäjäkehotteissa. Tarjoa toissijaista sisältöä, joka heijastaa toimialakohtaisia konteksteja, tai käytä _toimialakohtaisia vihjeitä ja esimerkkejä_ ohjaamaan mallia tutumpiin käyttömalleihin.
+1. **Toimialan tuntemuksella on merkitystä.** Vastausten tarkkuus ja osuvuus riippuvat siitä, millä _toimialalla_ sovellus tai käyttäjä toimii. Hyödynnä omaa intuitiotasi ja toimialaosaamistasi, jotta voit **mukauttaa tekniikoita** entisestään. Määrittele esimerkiksi järjestelmäkehotteisiin _toimialakohtaisia persoonallisuuksia_ tai käytä käyttäjäkehotteissa _toimialakohtaisia malleja_ . Tarjoa toissijaista sisältöä, joka heijastaa toimialakohtaista kontekstia, tai käytä _toimialakohtaisia vihjeitä ja esimerkkejä_ ohjataksesi mallia tuttuihin käyttötapoihin.
 
-2. **Mallin ymmärtäminen on tärkeää.** Tiedämme, että mallit ovat stokastisia luonteeltaan. Mutta mallien toteutukset voivat vaihdella käytetyn koulutusdatan (ennalta opetettu tieto), niiden tarjoamien ominaisuuksien (esim. API tai SDK kautta) ja niiden optimoiman sisältötyypin (koodi vs. kuvat vs. teksti) suhteen. Ymmärrä käyttämäsi mallin vahvuudet ja rajoitukset ja käytä tätä tietoa _priorisoidaksesi tehtäviä_ tai rakentaaksesi _mukautettuja malleja_, jotka on optimoitu mallin kyvykkyyksille.
+2. **Mallin tuntemuksella on merkitystä.** Tiedämme, että mallit ovat luonteeltaan stokastisia. Mallien toteutukset voivat kuitenkin vaihdella myös niiden käyttämän koulutusaineiston suhteen (ennalta opittu tieto), niiden tarjoamien ominaisuuksien suhteen (esim. API:n tai SDK:n kautta) sekä sen mukaan, minkä tyyppiselle sisällölle ne on optimoitu (esim. koodille, kuville tai tekstille). Selvitä käyttämäsi mallin vahvuudet ja rajoitukset ja hyödynnä tätä tietoa, kun _asetat tehtäviä tärkeysjärjestykseen_ tai laadit _mukautettuja malleja_ , jotka on optimoitu mallin ominaisuuksille.
 
-3. **Iterointi ja validointi on tärkeää.** Mallit kehittyvät nopeasti, samoin kehotustekniikat. Toimiala-asiantuntijana sinulla saattaa olla muita konteksteja tai kriteereitä _sinun_ erityissovelluksellesi, jotka eivät välttämättä koske laajempaa yhteisöä. Käytä kehotteen suunnittelun työkaluja ja menetelmiä "aloittaaksesi" kehotteen rakentamisen, sitten tee iterointi ja validoi tulokset oman intuitiosi ja toimialaosaamisesi perusteella. Tallenna oivalluksesi ja luo **tietopankki** (esim. kehotteiden kirjastot), joita muut voivat käyttää uutena perustana nopeampaan kehitykseen tulevaisuudessa.
+3. **Iteroinnilla ja validoinnilla on merkitystä.** Mallit kehittyvät nopeasti, samoin kehotetekniikat. Toimialan asiantuntijana sinulla voi olla muuta kontekstia tai kriteerejä _omaan_ sovellukseesi liittyen, jotka eivät välttämättä päde laajemmalle yhteisölle. Käytä kehotesuunnittelun työkaluja ja tekniikoita kehotteiden luonnin käynnistämiseen ja iteroi sitten tuloksia sekä validoi ne oman intuitiosi ja toimialaosaamisesi avulla. Kirjaa havaintosi muistiin ja luo **tietämyskanta** (esim. kehotevalikoimia) , joita muut voivat käyttää uutena lähtökohtana nopeampiin iteraatioihin tulevaisuudessa.
 
 ## Parhaat käytännöt
 
-Tarkastellaanpa yleisiä parhaita käytäntöjä, joita suosittelevat [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) ja [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) asiantuntijat.
+Tarkastellaan nyt yleisiä parhaita käytäntöjä, joita suosittelevat [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) ja [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) -asiantuntijat.
 
-| Mikä                              | Miksi                                                                                                                                                                                                                                               |
+| Mitä                              | Miksi                                                                                                                                                                                                                                               |
 | :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Arvioi uusimmat mallit.           | Uudet mallisukupolvet todennäköisesti tarjoavat parannettuja ominaisuuksia ja laatua – mutta voivat myös aiheuttaa korkeampia kustannuksia. Arvioi vaikutuksia ja tee sitten siirtymispäätökset.                                                    |
-| Erottele ohjeet ja konteksti       | Tarkista, määrittääkö mallisi/palveluntarjoajasi _rajoittimia_ ohjeiden, ensisijaisen ja toissijaisen sisällön selkeämpään erotteluun. Tämä voi auttaa malleja antamaan tarkemman painoarvon tokeneille.                                              |
-| Ole täsmällinen ja selkeä          | Anna enemmän yksityiskohtia halutusta kontekstista, lopputuloksesta, pituudesta, muodosta, tyylistä jne. Tämä parantaa sekä vastauksen laatua että johdonmukaisuutta. Tallenna reseptit uudelleenkäytettäviin malleihin.                             |
-| Ole kuvaileva, käytä esimerkkejä | Mallit voivat reagoida paremmin "näytä ja kerro" -lähestymistapaan. Aloita `zero-shot`-menetelmällä, jossa annat ohjeen (mutta et esimerkkejä), ja kokeile sitten `few-shot`-lähestymistapaa tarjoamalla muutama esimerkki halutusta tuloksesta. Käytä vertauksia. |
-| Käytä vihjeitä käynnistämiseen    | Rohkaise mallia haluttuun lopputulokseen antamalla sille johdantasanat tai fraasit, joita se voi käyttää vastauksen lähtökohtana.                                                                                                                  |
-| Korosta                        | Joskus saatat joutua toistamaan itsesi mallille. Anna ohjeet ennen ja jälkeen ensisijaisen sisällön, käytä sekä ohjetta että vihjettä jne. Iteroi ja validoi nähdäksesi, mikä toimii parhaiten.                                                     |
-| Järjestyksellä on väliä           | Tiedon esitysjärjestys mallille voi vaikuttaa lopputulokseen, jopa oppimisesimerkeissä, johtuen tuoreuden vinoumasta. Kokeile erilaisia järjestyksiä nähdäksesi, mikä toimii parhaiten.                                                        |
-| Anna mallille "uloskäynti"        | Anna mallille _varavaihtoehto_, jonka se voi palauttaa, jos se ei jostain syystä pysty suorittamaan tehtävää. Tämä voi vähentää väärien tai keksittyjen vastausten riskiä.                                                                         |
+| Arvioi uusimmat mallit.       | Uusissa malliversioissa on todennäköisesti paremmat ominaisuudet ja laatu, mutta ne voivat myös aiheuttaa suurempia kustannuksia. Arvioi niiden vaikutukset ja tee sen jälkeen päätökset siirtymisestä.                                                                                |
+| Erota ohjeet ja konteksti   | Tarkista, määritteleekö mallisi/tarjoaja _erottimia_ ohjeiden sekä ensisijaisen ja toissijaisen sisällön selkeämpään erottamiseen. Tämä voi auttaa malleja painottamaan tokeneita tarkemmin.                                                         |
+| Ole täsmällinen ja selkeä             | Kuvaile tarkemmin haluttua kontekstia, lopputulosta, pituutta, muotoa, tyyliä jne. Tämä parantaa vastausten laatua ja yhdenmukaisuutta. Tallenna toimivat ohjeet uudelleenkäytettäviin malleihin.                                                          |
+| Kuvaile ja käytä esimerkkejä      | Mallit saattavat vastata paremmin ”näytä ja kerro” -lähestymistapaan. Aloita `zero-shot` lähestymistavalla, jossa annat sille ohjeen (mutta et esimerkkejä) ja kokeile sitten `few-shot` tarkennuksena antaa muutamia esimerkkejä toivotusta tulosteesta. Käytä vertauksia. |
+| Käytä vihjeitä vastausten käynnistämiseen | Ohjaa mallia kohti haluttua lopputulosta antamalla sille aluksi sanoja tai ilmauksia, joita se voi käyttää vastauksensa lähtökohtana.                                                                                                               |
+| Toista tarvittaessa                       | Joskus ohjeet on ehkä toistettava mallille. Anna ohjeet ennen ensisijaista sisältöä ja sen jälkeen, käytä ohjetta ja vihjettä jne. Iteroi ja validoi, jotta näet, mikä toimii.                                                         |
+| Järjestyksellä on merkitystä                     | Tietojen esitysjärjestys voi vaikuttaa mallin tulosteeseen jopa esimerkeistä oppimisessa tuoreusvaikutuksen vuoksi. Kokeile eri vaihtoehtoja selvittääksesi, mikä toimii parhaiten.                                                               |
+| Anna mallille mahdollisuus kieltäytyä           | Anna mallille _varavastaus_ , jonka se voi antaa, jos se ei jostain syystä pysty suorittamaan tehtävää. Tämä voi vähentää virheellisten tai keksittyjen vastausten tuottamisen todennäköisyyttä.                                                         |
 |                                   |                                                                                                                                                                                                                                                   |
 
-Kuten missä tahansa parhaassa käytännössä, muista, että _kokemuksesi voi vaihdella_ mallista, tehtävästä ja toimialasta riippuen. Käytä näitä lähtökohtina ja iteroi löytääksesi sinulle parhaiten toimivat ratkaisut. Arvioi kehotteen suunnitteluprosessiasi jatkuvasti uusien mallien ja työkalujen tullessa saataville, keskittyen prosessin skaalautuvuuteen ja vastausten laatuun.
+Muista, että kuten kaikkien parhaiden käytäntöjen kohdalla, _tulokset voivat vaihdella_ mallin, tehtävän ja toimialan mukaan. Käytä näitä lähtökohtana ja iteroi löytääksesi itsellesi parhaiten toimivan ratkaisun. Arvioi kehotesuunnitteluprosessiasi jatkuvasti uudelleen uusien mallien ja työkalujen tullessa saataville ja keskity prosessin skaalautuvuuteen sekä vastausten laatuun.
 
 <!--
-OPPITUNNIN MALLI:
-Tämä yksikkö tarjoaa kooditehtävän, jos soveltuu.
+LESSON TEMPLATE:
+This unit should provide a code challenge if applicable
 
-TEHTÄVÄ:
-Linkki Jupyter-muistikirjaan, jossa ohjeissa on vain koodikommentteja (koodiosiot ovat tyhjiä).
+CHALLENGE:
+Link to a Jupyter Notebook with only the code comments in the instructions (code sections are empty).
 
-RATKAISU:
-Linkki kopioon kyseisestä muistikirjasta, jossa kehotteet on täytetty ja suoritettu, esitellen yhden esimerkin.
+SOLUTION:
+Link to a copy of that Notebook with the prompts filled in and run, showing what one example could be.
 -->
 
 ## Tehtävä
 
-Onnittelut! Pääsit oppitunnin loppuun! Nyt on aika laittaa osa näistä käsitteistä ja tekniikoista testiin oikeiden esimerkkien avulla!
+Onnittelut! pääsit oppitunnin loppuun! Nyt on aika kokeilla joitakin näistä käsitteistä ja tekniikoista käytännössä!
 
-Tehtävää varten käytämme Jupyter-muistikirjaa, jossa harjoitukset voi suorittaa interaktiivisesti. Voit myös laajentaa muistikirjaa omilla Markdown- ja koodisolillasi tutkiaksesi ideoita ja tekniikoita itse.
+Tehtävässä käytämme Jupyter Notebookia, joka sisältää vuorovaikutteisesti suoritettavia harjoituksia. Voit myös laajentaa Notebookia omilla Markdown- ja koodisoluillasi ja tutkia itsenäisesti erilaisia ideoita ja tekniikoita.
 
-### Aloita näin: tee forkki reposta, sitten
+### Aloita haarauttamalla repo ja sitten
 
-- (Suositus) Käynnistä GitHub Codespaces
-- (Vaihtoehtoisesti) Kloonaa repo paikalliselle laitteelle ja käytä sitä Docker Desktopin kanssa
-- (Vaihtoehtoisesti) Avaa muistikirja mieluisalla muistikirja-ympäristöllä.
+- (Suositus) käynnistämällä GitHub Codespaces
+- (Vaihtoehtoisesti) kloonaa repo paikalliselle laitteellesi ja käytä sitä Docker Desktopin kanssa
+- (Vaihtoehtoisesti) avaa Notebook haluamassasi Notebook-ympäristössä.
 
-### Konfiguroi seuraavaksi ympäristömuuttujat
+### Määritä seuraavaksi ympäristömuuttujat
 
-- Kopioi repossa juurikansiossa oleva `.env.copy` -tiedosto nimellä `.env` ja täytä arvot `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` ja `AZURE_OPENAI_DEPLOYMENT`. Palaa sitten [Learning Sandbox -osioon](#oppimishiekkalaatikko) oppiaksesi miten.
+- Kopioi `.env.copy` repon juurihakemistossa oleva tiedosto tiedostoksi `.env` ja täytä `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` - ja `AZURE_OPENAI_DEPLOYMENT` arvot. Palaa kohtaan [Learning Sandbox](#learning-sandbox) saadaksesi lisätietoja.
 
-### Avaa seuraavaksi Jupyter-muistikirja
+### Avaa seuraavaksi Jupyter Notebook
 
-- Valitse suoritinydin. Jos käytät vaihtoehtoja 1 tai 2, valitse kehityssäiliön tarjoama oletus Python 3.10.x -ydin.
+- Valitse ajonaikainen ydin. Jos käytät vaihtoehtoa 1 tai 2, valitse **Python (GenAI-kurssi)**, kehityssäiliön tarjoama Python 3.14.11 -ydin.
 
-Olet valmis suorittamaan harjoitukset. Huomaa, että tässä ei ole olemassa _oikeita tai vääriä_ vastauksia – pelkästään vaihtoehtojen kokeilemista ja intuitiotasi siitä, mikä toimii tietyssä mallissa ja sovellusalueessa.
+Nyt voit suorittaa harjoitukset. Huomaa, ettei tässä ole _oikeita eikä vääriä_ vastauksia – tarkoituksena on vain tutkia vaihtoehtoja kokeilemalla ja erehtymällä sekä kehittää intuitiota siitä, mikä toimii tietyllä mallilla ja sovellusalueella.
 
-_Tästä syystä tässä oppitunnissa ei ole Koodiratkaisu-osioita. Sen sijaan muistikirjassa on Markdown-soluja otsikolla "Minun ratkaisu:", joissa näytetään yksi esimerkkivastaus vertailuksi._
+_Siksi tällä oppitunnilla ei ole koodiratkaisuosioita. Sen sijaan Notebookissa on Markdown-soluja, joiden otsikkona on ”Oma ratkaisuni:” ja joissa näytetään esimerkki tulosteesta.._
 
  <!--
-OPPITUNNIN MALLI:
-Päätä osio yhteenvedolla ja itsenäisen oppimisen materiaaleilla.
+LESSON TEMPLATE:
+Wrap the section with a summary and resources for self-guided learning.
 -->
 
-## Tietovisa
+## Tietotesti
 
-Mikä seuraavista on hyvä kehotus kohtuullisten parhaiden käytäntöjen mukaisesti?
+Mikä seuraavista kehotteista noudattaa hyvin kohtuullisia parhaita käytäntöjä?
 
 1. Näytä minulle kuva punaisesta autosta
-2. Näytä minulle kuva punaisesta autosta, merkki Volvo ja malli XC90, parkkeerattuna kallion reunalle auringon laskiessa
-3. Näytä minulle kuva punaisesta autosta, merkki Volvo ja malli XC90
+2. Näytä minulle kuva punaisesta Volvo XC90 -autosta, joka on pysäköity jyrkänteen reunalle auringonlaskun aikaan
+3. Näytä minulle kuva punaisesta Volvo XC90 -autosta
 
-Vastaus: 2, se on paras kehotus, koska se antaa tietoa "mitä" ja on tarkka (ei mikä tahansa auto, vaan tietty merkki ja malli) ja kuvaa myös kokonaistilanteen. 3 on seuraavaksi paras, sillä sekin sisältää paljon kuvausta.
+Vastaus: 2, se on paras kehote, koska siinä kerrotaan yksityiskohtaisesti, mitä halutaan (ei mikä tahansa auto, vaan tietynmerkkinen ja -mallinen auto) ja kuvataan myös ympäristö. Seuraavaksi paras on 3, sillä siinäkin annetaan paljon kuvailua.
 
 ## 🚀 Haaste
 
-Kokeile käyttää "vihje"-tekniikkaa kehotteessa: Täydennä lause "Näytä minulle kuva punaisesta autosta, merkki Volvo ja ". Miten malli vastaa, ja miten parantaisit sitä?
+Kokeile, pystytkö hyödyntämään ”vihje”-tekniikkaa kehotteella: Täydennä lause ”Näytä minulle kuva punaisesta Volvo-autosta ja ”. Mitä malli vastaa, ja miten parantaisit kehotetta?
 
 ## Hienoa työtä! Jatka oppimista
 
-Haluatko oppia lisää erilaisista kehotteen suunnittelun käsitteistä? Mene [jatko-oppimisen sivulle](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) löytääksesi muita erinomaisia lähteitä tästä aiheesta.
+Haluatko oppia lisää erilaisista kehotesuunnittelun käsitteistä? Siirry [lisäoppimissivulle](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) löytääksesi muita hyviä aiheeseen liittyviä resursseja.
 
-Siirry seuraavaksi oppitunnille 5, jossa tarkastelemme [edistyneitä kehotustekniikoita](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
+Siirry oppitunnille 5, jossa käsittelemme [edistyneitä kehotetekniikoita](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

@@ -2,33 +2,33 @@
 
 Die Skripte zur Vorbereitung der Transkriptionsdaten laden YouTube-Videotranskripte herunter und bereiten sie für die Verwendung mit dem Beispiel „Semantische Suche mit OpenAI-Embeddings und -Funktionen“ vor.
 
-Die Skripte zur Vorbereitung der Transkriptionsdaten wurden mit den neuesten Versionen von Windows 11, macOS Ventura und Ubuntu 22.04 (und höher getestet).
+Die Skripte zur Vorbereitung der Transkriptionsdaten wurden mit den neuesten Versionen von Windows 11, macOS Ventura und Ubuntu 22.04 getestet (und höher).
 
 ## Erforderliche Azure OpenAI Service-Ressourcen erstellen
 
 > [!IMPORTANT]
-> Wir empfehlen, die Azure CLI auf die neueste Version zu aktualisieren, um die Kompatibilität mit OpenAI sicherzustellen.
-> Weitere Informationen finden Sie in der [Dokumentation](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Wir empfehlen, die Azure CLI auf die neueste Version zu aktualisieren, um die Kompatibilität mit OpenAI sicherzustellen
+> Siehe [Dokumentation](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Eine Ressourcengruppe erstellen
+1. Erstellen Sie eine Ressourcengruppe
 
 > [!NOTE]
 > Für diese Anleitung verwenden wir die Ressourcengruppe „semantic-video-search“ in East US.
 > Sie können den Namen der Ressourcengruppe ändern. Wenn Sie jedoch den Standort der Ressourcen ändern, 
-> prüfen Sie die [Tabelle zur Modellverfügbarkeit](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> überprüfen Sie die [Modellverfügbarkeitstabelle](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Eine Azure OpenAI Service-Ressource erstellen.
+1. Erstellen Sie eine Azure OpenAI Service-Ressource.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Endpunkt und Schlüssel für die Verwendung in dieser Anwendung abrufen
+1. Rufen Sie den Endpunkt und die Schlüssel für die Verwendung in dieser Anwendung ab
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -62,11 +62,11 @@ az cognitiveservices account deployment create \
 
 ## Erforderliche Software
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) oder höher
+- [Python 3.12 oder höher](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); Python 3.14.11 wird für eine neue Umgebung empfohlen.
 
 ## Umgebungsvariablen
 
-Die folgenden Umgebungsvariablen sind erforderlich, um die Skripte zur Vorbereitung der YouTube-Transkriptionsdaten auszuführen.
+Zum Ausführen der Skripte zur Vorbereitung der YouTube-Transkriptionsdaten sind die folgenden Umgebungsvariablen erforderlich.
 
 ### Unter Windows
 
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### Unter Linux und macOS
 
-Es wird empfohlen, die folgenden Export-Anweisungen zu Ihrer `~/.bashrc` oder `~/.zshrc` Datei hinzuzufügen.
+Es wird empfohlen, die folgenden Exporte zu Ihrer `~/.bashrc` oder `~/.zshrc` Datei hinzuzufügen.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Erforderliche Python-Bibliotheken installieren
 
-Die Skripte zur Datenvorbereitung sind in diesem Repository enthalten; Sie müssen kein separates Beispiel-Repository klonen. Wechseln Sie vom Stammverzeichnis des Repositorys in den Ordner „scripts“ und erstellen Sie eine virtuelle Umgebung.
+Die Skripte zur Datenvorbereitung sind in diesem Repository enthalten; Sie müssen kein separates Beispielrepository klonen. Wechseln Sie vom Stammverzeichnis des Repositorys in den Skriptordner und erstellen Sie eine virtuelle Umgebung.
 
 Unter Windows:
 
@@ -115,9 +115,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Die Skripte zur Vorbereitung der YouTube-Transkriptionsdaten ausführen
+## Skripte zur Vorbereitung der YouTube-Transkriptionsdaten ausführen
 
-Führen Sie den Befehl für Ihr Betriebssystem aus dem `08-building-search-applications/scripts` Ordner aus. Die Skripte rufen die YouTube Data API und Azure OpenAI auf, wodurch Kosten entstehen können.
+Führen Sie den Befehl für Ihr Betriebssystem im `08-building-search-applications/scripts` Ordner aus. Die Skripte rufen die YouTube Data API und Azure OpenAI auf, wodurch Kosten entstehen können.
 
 ### Unter Windows
 
@@ -131,7 +131,7 @@ Führen Sie den Befehl für Ihr Betriebssystem aus dem `08-building-search-appli
 ./prepare_transcripts_ai_show.sh
 ```
 
-Der Suchindex für die dreiminütige Suche wird geschrieben nach `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Der Suchindex für den dreiminütigen Ausschnitt wird gespeichert unter `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

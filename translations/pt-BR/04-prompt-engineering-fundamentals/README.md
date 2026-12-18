@@ -1,209 +1,208 @@
-# Fundamentos de Engenharia de Prompt
+# Fundamentos de Engenharia de Prompts
 
-[![Fundamentos de Engenharia de Prompt](../../../translated_images/pt-BR/04-lesson-banner.a2c90deba7fedacd.webp)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
+[![Fundamentos de Engenharia de Prompts](../../../translated_images/pt-BR/04-lesson-banner.a2c90deba7fedacd.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
 
 ## Introdução
-Este módulo aborda conceitos e técnicas essenciais para criar prompts eficazes em modelos generativos de IA. A forma como você escreve seu prompt para um LLM também importa. Um prompt cuidadosamente elaborado pode alcançar uma melhor qualidade de resposta. Mas o que exatamente significam termos como _prompt_ e _engenharia de prompt_? E como eu melhoro a _entrada_ do prompt que envio para o LLM? Estas são as perguntas que tentaremos responder neste capítulo e no próximo.
+Este módulo aborda conceitos e técnicas essenciais para criar prompts eficazes para modelos de IA generativa. A maneira como você escreve seu prompt para um LLM também importa. Um prompt elaborado com cuidado pode gerar uma resposta de melhor qualidade. Mas o que exatamente significam termos como _prompt_ e _engenharia de prompts_ ? E como posso melhorar a _entrada_ que envio ao LLM? Essas são as perguntas que tentaremos responder neste capítulo e no próximo.
 
-_IA Generativa_ é capaz de criar novo conteúdo (por exemplo, texto, imagens, áudio, código etc.) em resposta a solicitações do usuário. Ela realiza isso usando _Grandes Modelos de Linguagem_ como a série GPT da OpenAI ("Transformador Generativo Pré-treinado") que são treinados para usar linguagem natural e código.
+_A IA generativa_ é capaz de criar conteúdo novo (por exemplo, texto, imagens, áudio, código etc.) em resposta às solicitações dos usuários. Ela faz isso usando _Grandes Modelos de Linguagem_ como o GPT da OpenAI ("Generative Pre-trained Transformer") séries, treinadas para usar linguagem natural e código.
 
-Os usuários agora podem interagir com esses modelos usando paradigmas familiares como o chat, sem precisar de qualquer especialização técnica ou treinamento. Os modelos são _baseados em prompt_ - os usuários enviam uma entrada de texto (prompt) e recebem de volta a resposta da IA (completação). Eles podem então "conversar com a IA" iterativamente, em conversas de múltiplas rodadas, refinando seu prompt até que a resposta corresponda às suas expectativas.
+Agora, os usuários podem interagir com esses modelos usando paradigmas familiares, como o chat, sem precisar de conhecimentos técnicos ou treinamento. Os modelos são _baseados em prompts_ - os usuários enviam uma entrada de texto (prompt) e recebem uma resposta da IA (conclusão). Em seguida, podem "conversar com a IA" de forma iterativa, em conversas com várias interações, refinando o prompt até que a resposta corresponda às suas expectativas.
 
-"Prompts" agora se tornam a principal _interface de programação_ para aplicativos de IA generativa, dizendo aos modelos o que fazer e influenciando a qualidade das respostas retornadas. "Engenharia de Prompt" é um campo de estudo em rápido crescimento que foca no _design e otimização_ de prompts para entregar respostas consistentes e de qualidade em escala.
+Os "prompts" agora se tornam a principal _interface de programação_ para aplicativos de IA generativa, dizendo aos modelos o que fazer e influenciando a qualidade das respostas fornecidas. A "Engenharia de Prompts" é um campo de estudo em rápido crescimento que se concentra no _design e na otimização_ de prompts para fornecer respostas consistentes e de qualidade em grande escala.
 
-## Objetivos de Aprendizado
+## Objetivos de aprendizagem
 
-Nesta lição, aprenderemos o que é Engenharia de Prompt, por que ela importa, e como podemos criar prompts mais eficazes para um dado modelo e objetivo de aplicação. Entenderemos conceitos centrais e melhores práticas para engenharia de prompt - e conheceremos um ambiente interativo de Jupyter Notebooks onde podemos ver esses conceitos aplicados em exemplos reais.
+Nesta lição, vamos aprender o que é Engenharia de Prompts, por que ela é importante e como criar prompts mais eficazes para determinado modelo e objetivo de aplicação. Vamos entender os conceitos fundamentais e as práticas recomendadas de engenharia de prompts — e conhecer um ambiente interativo de "sandbox" do Jupyter Notebooks, onde veremos esses conceitos aplicados a exemplos reais.
 
-Ao final desta lição seremos capazes de:
+Ao final desta lição, seremos capazes de:
 
-1. Explicar o que é engenharia de prompt e por que ela importa.
-2. Descrever os componentes de um prompt e como são usados.
-3. Aprender melhores práticas e técnicas para engenharia de prompt.
-4. Aplicar as técnicas aprendidas em exemplos reais, usando um endpoint da OpenAI.
+1. Explicar o que é engenharia de prompts e por que ela é importante.
+2. Descrever os componentes de um prompt e como eles são usados.
+3. Aprender práticas recomendadas e técnicas de engenharia de prompts.
+4. Aplicar as técnicas aprendidas a exemplos reais usando um endpoint da OpenAI.
 
 ## Termos-chave
 
-Engenharia de Prompt: A prática de projetar e refinar entradas para guiar modelos de IA a produzirem outputs desejados.
-Tokenização: O processo de converter texto em unidades menores, chamadas tokens, que um modelo pode entender e processar.
-LLMs Ajustados por Instruções: Grandes Modelos de Linguagem (LLMs) que foram refinados com instruções específicas para melhorar a precisão e relevância das respostas.
+Engenharia de Prompts: prática de criar e refinar entradas para orientar os modelos de IA a produzir os resultados desejados.
+Tokenização: processo de converter texto em unidades menores, chamadas tokens, que um modelo consegue entender e processar.
+LLMs ajustados por instruções: Grandes Modelos de Linguagem (LLMs) que foram ajustados com instruções específicas para melhorar a precisão e a relevância das respostas.
 
-## Ambiente de Experimentação
+## Sandbox de aprendizagem
 
-Engenharia de prompt é atualmente mais arte do que ciência. A melhor forma de melhorar nossa intuição para isso é _praticar mais_ e adotar uma abordagem de tentativa e erro que combine conhecimento do domínio de aplicação com técnicas recomendadas e otimizações específicas para modelos.
+Atualmente, a engenharia de prompts é mais uma arte do que uma ciência. A melhor maneira de desenvolver nossa intuição sobre ela é _praticar mais_ e adotar uma abordagem de tentativa e erro que combine conhecimento especializado do domínio da aplicação com técnicas recomendadas e otimizações específicas para cada modelo.
 
-O Jupyter Notebook que acompanha esta lição fornece um ambiente _sandbox_ onde você pode experimentar o que aprende - conforme avança ou como parte do desafio de código no final. Para executar os exercícios, você precisará de:
+O Jupyter Notebook que acompanha esta lição oferece um ambiente de _sandbox_ no qual você pode experimentar o que aprende — à medida que avança ou como parte do desafio de código no final. Para executar os exercícios, você precisará de:
 
-1. **Uma chave de API do Azure OpenAI** - o endpoint do serviço para um LLM implantado.
-2. **Um runtime Python** - onde o Notebook pode ser executado.
-3. **Variáveis de Ambiente Locais** - _complete as etapas do [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) agora para se preparar_.
+1. **Uma chave de API do Azure OpenAI** - o endpoint de serviço de um LLM implantado.
+2. **Um ambiente de execução do Python** - no qual o Notebook possa ser executado.
+3. **Variáveis de ambiente locais** - _conclua agora as etapas de [CONFIGURAÇÃO](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) para se preparar_.
 
-O notebook vem com exercícios _inicializadores_ - mas você é incentivado a adicionar suas próprias seções de _Markdown_ (descrição) e _Código_ (solicitações de prompt) para experimentar mais exemplos ou ideias - e cultivar sua intuição para design de prompts.
+O notebook inclui _exercícios iniciais_ — mas recomendamos que você adicione suas próprias _descrições em Markdown_ (descrição) e _solicitações de prompt em código_ (solicitações de prompt) para experimentar mais exemplos ou ideias e desenvolver sua intuição para criar prompts.
 
-## Guia Ilustrado
+## Guia ilustrado
 
-Quer obter uma visão geral do que esta lição cobre antes de mergulhar? Confira este guia ilustrado, que oferece uma noção dos principais tópicos abordados e os principais pontos para refletir em cada um. O roteiro da lição leva você desde a compreensão dos conceitos centrais e desafios até a abordagem deles com técnicas relevantes de engenharia de prompt e melhores práticas. Note que a seção "Técnicas Avançadas" neste guia se refere ao conteúdo do _próximo_ capítulo deste currículo.
+Quer ter uma visão geral do conteúdo desta lição antes de começar? Confira este guia ilustrado, que apresenta os principais tópicos abordados e os pontos essenciais para você considerar em cada um deles. O roteiro da lição leva você da compreensão dos conceitos fundamentais e dos desafios até como enfrentá-los com técnicas relevantes e práticas recomendadas de engenharia de prompts. Observe que a seção "Técnicas avançadas" deste guia se refere ao conteúdo abordado no _próximo_ capítulo deste currículo.
 
-![Guia Ilustrado para Engenharia de Prompt](../../../translated_images/pt-BR/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp)
+![Guia ilustrado de engenharia de prompts](../../../translated_images/pt-BR/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp?WT.mc_id=academic-105485-koreyst)
 
-## Nossa Startup
+## Nossa startup
 
-Agora, vamos falar sobre como _este tema_ se relaciona com a missão da nossa startup de [trazer inovação em IA para a educação](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Queremos construir aplicações com IA para _aprendizagem personalizada_ - então vamos pensar em como diferentes usuários da nossa aplicação podem "projetar" prompts:
+Agora, vamos falar sobre como _este tópico_ se relaciona à missão da nossa startup de [levar a inovação em IA para a educação](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Queremos criar aplicativos com IA para _aprendizagem personalizada_ — então vamos pensar em como diferentes usuários do nosso aplicativo poderiam "criar" prompts:
 
-- **Administradores** podem pedir à IA para _analisar dados do currículo para identificar lacunas na cobertura_. A IA pode resumir os resultados ou visualizá-los com código.
-- **Educadores** podem pedir à IA para _gerar um plano de aula para um público-alvo e tema específicos_. A IA pode construir o plano personalizado em um formato especificado.
-- **Estudantes** podem pedir à IA que _os auxilie em uma disciplina difícil_. A IA agora pode orientar os estudantes com aulas, dicas e exemplos adaptados ao seu nível.
+- **Administradores** poderiam pedir à IA para _analisar os dados do currículo para identificar lacunas na cobertura_. A IA pode resumir os resultados ou visualizá-los com código.
+- **Educadores** poderiam pedir à IA para _gerar um plano de aula para um público-alvo e um tema específicos_. A IA pode criar o plano personalizado em um formato especificado.
+- **Estudantes** poderiam pedir à IA para _dar aulas sobre uma matéria difícil_. A IA pode orientar os estudantes com aulas, dicas e exemplos adaptados ao nível deles.
 
-Isto é apenas a ponta do iceberg. Confira [Prompts For Education](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) - uma biblioteca open-source de prompts curada por especialistas em educação - para ter uma noção mais ampla das possibilidades! _Experimente rodar alguns desses prompts no sandbox ou usando o Playground da OpenAI para ver o que acontece!_
+Isso é apenas a ponta do iceberg. Confira [Prompts para a educação](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) — uma biblioteca de prompts de código aberto organizada por especialistas em educação — para ter uma ideia mais ampla das possibilidades! _Experimente executar alguns desses prompts na sandbox ou usar o OpenAI Playground para ver o que acontece!_
 
 <!--
-MODELO DE LIÇÃO:
-Esta unidade deve abordar o conceito central #1.
-Reforce o conceito com exemplos e referências.
+LESSON TEMPLATE:
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-CONCEITO #1:
-Engenharia de Prompt.
-Defina-o e explique por que é necessário.
+CONCEPT #1:
+Prompt Engineering.
+Define it and explain why it is needed.
 -->
 
-## O que é Engenharia de Prompt?
+## O que é engenharia de prompts?
 
-Começamos esta lição definindo **Engenharia de Prompt** como o processo de _projetar e otimizar_ entradas de texto (prompts) para entregar respostas (completações) consistentes e de qualidade para um objetivo de aplicação e modelo dados. Podemos pensar nisso como um processo de 2 etapas:
+Começamos esta lição definindo **Engenharia de Prompts** como o processo de _criar e otimizar_ entradas de texto (prompts) para fornecer respostas consistentes e de qualidade (conclusões) para determinado objetivo de aplicação e modelo. Podemos pensar nisso como um processo de duas etapas:
 
-- _projetar_ o prompt inicial para um modelo e objetivo dados
+- _criar_ o prompt inicial para determinado modelo e objetivo
 - _refinar_ o prompt iterativamente para melhorar a qualidade da resposta
 
-Este é necessariamente um processo de tentativa e erro que requer intuição e esforço do usuário para obter resultados ótimos. Então por que isso é importante? Para responder a essa pergunta, precisamos primeiro entender três conceitos:
+Esse processo exige necessariamente tentativa e erro, além de intuição e esforço por parte do usuário para obter os melhores resultados. Então, por que isso é importante? Para responder a essa pergunta, primeiro precisamos entender três conceitos:
 
 - _Tokenização_ = como o modelo "vê" o prompt
-- _LLMs Base_ = como o modelo base "processa" um prompt
-- _LLMs Ajustados por Instrução_ = como o modelo agora pode ver "tarefas"
+- _LLMs básicos_ = como o modelo fundamental "processa" um prompt
+- _LLMs ajustados por instruções_ = como o modelo passa a reconhecer "tarefas"
 
 ### Tokenização
 
-Um LLM vê os prompts como uma _sequência de tokens_ onde diferentes modelos (ou versões de um modelo) podem tokenizar o mesmo prompt de maneiras diferentes. Como os LLMs são treinados em tokens (e não em texto bruto), a forma como os prompts são tokenizados impacta diretamente a qualidade da resposta gerada.
+Um LLM vê os prompts como uma _sequência de tokens_ em que diferentes modelos (ou versões de um modelo) podem tokenizar o mesmo prompt de maneiras diferentes. Como os LLMs são treinados com tokens (e não com texto bruto), a maneira como os prompts são tokenizados afeta diretamente a qualidade da resposta gerada.
 
-Para ter uma intuição sobre como funciona a tokenização, experimente ferramentas como o [Tokenizer da OpenAI](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) mostrado abaixo. Copie seu prompt - e veja como ele é convertido em tokens, observando como caracteres de espaço e pontuações são tratados. Note que este exemplo mostra um LLM mais antigo (GPT-3) - então tentar isso com um modelo mais novo pode produzir um resultado diferente.
+Para desenvolver uma intuição sobre como funciona a tokenização, experimente ferramentas como o [Tokenizador da OpenAI](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) mostrado abaixo. Cole seu prompt e veja como ele é convertido em tokens, prestando atenção ao tratamento de espaços em branco e sinais de pontuação. Observe que este exemplo mostra um LLM mais antigo (GPT-3) — portanto, testá-lo com um modelo mais recente pode gerar um resultado diferente.
 
-![Tokenização](../../../translated_images/pt-BR/04-tokenizer-example.e71f0a0f70356c5c.webp)
+![Tokenização](../../../translated_images/pt-BR/04-tokenizer-example.e71f0a0f70356c5c.webp?WT.mc_id=academic-105485-koreyst)
 
-### Conceito: Modelos Base (Foundation Models)
+### Conceito: modelos fundamentais
 
-Uma vez que o prompt é tokenizado, a função principal do ["LLM Base"](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (ou modelo Foundation) é prever o token seguinte naquela sequência. Como os LLMs são treinados com massivos conjuntos de dados textuais, eles têm uma boa noção das relações estatísticas entre tokens e podem fazer essa previsão com alguma confiança. Note que eles não entendem o _significado_ das palavras no prompt ou token; eles apenas veem um padrão que podem "completar" com sua próxima previsão. Eles podem continuar prevendo a sequência até serem interrompidos por intervenção do usuário ou alguma condição pré-estabelecida.
+Depois que um prompt é tokenizado, a função principal do ["LLM básico"](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (ou modelo fundamental) é prever o próximo token da sequência. Como os LLMs são treinados com enormes conjuntos de dados de texto, eles têm uma boa noção das relações estatísticas entre os tokens e conseguem fazer essa previsão com certa confiança. Observe que eles não entendem o _significado_ das palavras do prompt ou do token; eles apenas identificam um padrão que podem "completar" com sua próxima previsão. Podem continuar prevendo a sequência até que o usuário intervenha ou que uma condição preestabelecida seja atendida.
 
-Quer ver como funciona uma completação baseada em prompt? Insira o prompt acima no [playground Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) com as configurações padrão. O sistema está configurado para tratar prompts como pedidos de informação - então você deve ver uma completação que satisfaça esse contexto.
+Quer ver como funciona a conclusão baseada em prompts? Insira o prompt acima no [playground do Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) com as configurações padrão. O sistema está configurado para tratar prompts como solicitações de informação — então você deverá ver uma conclusão que atenda a esse contexto.
 
-Mas e se o usuário quiser ver algo específico que atenda a algum critério ou objetivo de tarefa? É aí que entram os LLMs _ajustados por instrução_.
+Mas e se o usuário quisesse ver algo específico que atendesse a determinados critérios ou a um objetivo de tarefa? É aí que entram os LLMs _ajustados por instruções_ .
 
-![Completação Base LLM em Chat](../../../translated_images/pt-BR/04-playground-chat-base.65b76fcfde0caa67.webp)
+![Conclusão de chat de um LLM básico](../../../translated_images/pt-BR/04-playground-chat-base.65b76fcfde0caa67.webp?WT.mc_id=academic-105485-koreyst)
 
-### Conceito: LLMs Ajustados por Instrução
+### Conceito: LLMs ajustados por instruções
 
-Um [LLM Ajustado por Instrução](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) começa com o modelo base e o refina com exemplos ou pares de entrada/saída (por exemplo, "mensagens" de múltiplas rodadas) que podem conter instruções claras - e a resposta da IA tenta seguir essa instrução.
+Um [LLM ajustado por instruções](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) começa com o modelo fundamental e o ajusta com exemplos ou pares de entrada/e saída (por exemplo, "mensagens" com várias interações) que podem conter instruções claras — e a resposta da IA tenta seguir essas instruções.
 
-Isso usa técnicas como Aprendizado por Reforço com Feedback Humano (RLHF) que podem treinar o modelo a _seguir instruções_ e _aprender com feedback_ para que produza respostas mais adequadas a aplicações práticas e mais relevantes aos objetivos do usuário.
+Isso usa técnicas como Aprendizado por Reforço com Feedback Humano (RLHF) que podem treinar o modelo para _seguir instruções_ e _aprender com o feedback_ para que ele produza respostas mais adequadas a aplicações práticas e mais relevantes para os objetivos dos usuários.
 
-Vamos testar - revise o prompt acima, mas agora mude a _mensagem do sistema_ para fornecer a seguinte instrução como contexto:
+Vamos experimentar — volte ao prompt acima, mas agora altere a _mensagem do sistema_ para fornecer a seguinte instrução como contexto:
 
-> _Resuma o conteúdo fornecido para um aluno do segundo ano. Mantenha o resultado em um parágrafo com 3-5 pontos principais._
+> _Resuma o conteúdo fornecido para um estudante do segundo ano do ensino fundamental. Limite o resultado a um parágrafo com 3 a 5 tópicos._
 
-Veja como o resultado agora está ajustado para refletir o objetivo e formato desejados? Um educador pode agora usar essa resposta diretamente em seus slides para essa aula.
+Veja como o resultado agora está ajustado ao objetivo e ao formato desejados? Um educador pode usar essa resposta diretamente nos slides daquela turma.
 
-![Completação LLM Ajustado por Instruções em Chat](../../../translated_images/pt-BR/04-playground-chat-instructions.b30bbfbdf92f2d05.webp)
+![Conclusão de chat de um LLM ajustado por instruções](../../../translated_images/pt-BR/04-playground-chat-instructions.b30bbfbdf92f2d05.webp?WT.mc_id=academic-105485-koreyst)
 
-## Por que precisamos de Engenharia de Prompt?
+## Por que precisamos de engenharia de prompts?
 
-Agora que sabemos como os prompts são processados pelos LLMs, vamos falar sobre _por que_ precisamos de engenharia de prompt. A resposta está no fato de que os LLMs atuais apresentam uma série de desafios que tornam _completações confiáveis e consistentes_ mais difíceis de alcançar sem esforço na construção e otimização do prompt. Por exemplo:
+Agora que sabemos como os prompts são processados pelos LLMs, vamos falar sobre _por que_ precisamos de engenharia de prompts. A resposta está no fato de que os LLMs atuais apresentam vários desafios que dificultam a obtenção de _conclusões confiáveis e consistentes_ sem dedicar esforço à criação e à otimização de prompts. Por exemplo:
 
-1. **Respostas dos modelos são estocásticas.** O _mesmo prompt_ provavelmente produzirá respostas diferentes com modelos ou versões de modelos distintos. E pode até gerar resultados diversos com _o mesmo modelo_ em diferentes momentos. _Técnicas de engenharia de prompt podem nos ajudar a minimizar essas variações fornecendo melhores diretrizes_.
+1. **As respostas dos modelos são estocásticas.** O _mesmo prompt_ provavelmente produzirá respostas diferentes em modelos ou versões de modelos distintos. E pode até produzir resultados diferentes com o _mesmo modelo_ em momentos diferentes. _As técnicas de engenharia de prompts podem nos ajudar a minimizar essas variações, oferecendo melhores salvaguardas_.
 
-1. **Modelos podem produzir respostas fabricadas.** Os modelos são pré-treinados com _conjuntos de dados grandes, porém finitos_, o que significa que eles não têm conhecimento sobre conceitos fora desse escopo de treinamento. Como resultado, podem gerar completações imprecisas, imaginárias ou diretamente contraditórias a fatos conhecidos. _Técnicas de engenharia de prompt ajudam usuários a identificar e mitigar tais fabricações, por exemplo, pedindo citações ou raciocínio à IA_.
+1. **Os modelos podem inventar respostas.** Os modelos são pré-treinados com _conjuntos de dados grandes, mas finitos_ , o que significa que não têm conhecimento sobre conceitos fora do escopo do treinamento. Como resultado, podem gerar conclusões imprecisas, inventadas ou diretamente contraditórias a fatos conhecidos. _As técnicas de engenharia de prompts ajudam os usuários a identificar e reduzir essas invenções, por exemplo, pedindo à IA citações ou justificativas_.
 
-1. **Capacidades dos modelos vão variar.** Modelos mais novos ou gerações de modelos terão capacidades mais ricas, mas também trazem peculiaridades e compromissos únicos em custo e complexidade. _Engenharia de prompt pode ajudar a desenvolver melhores práticas e fluxos de trabalho que abstraem diferenças e se adaptam a requisitos específicos por modelo de forma escalável e fluida_.
+1. **Os recursos dos modelos variam.** Modelos mais recentes ou novas gerações de modelos terão recursos mais avançados, mas também apresentarão peculiaridades e compensações próprias em termos de custo e complexidade. _A engenharia de prompts pode nos ajudar a desenvolver práticas recomendadas e fluxos de trabalho que abstraiam as diferenças e se adaptem aos requisitos específicos de cada modelo de maneira escalável e fluida_.
 
-Vamos ver isso em ação no Playground da OpenAI ou Azure OpenAI:
+Vamos ver isso na prática no OpenAI Playground ou no Azure OpenAI Playground:
 
-- Use o mesmo prompt com diferentes implantações de LLM (por exemplo, OpenAI, Azure OpenAI, Hugging Face) - você notou as variações?
-- Use o mesmo prompt repetidamente com a _mesma_ implantação de LLM (por exemplo, playground Azure OpenAI) - como essas variações diferiram?
+- Use o mesmo prompt com diferentes implantações de LLM (por exemplo, OpenAI, Azure OpenAI, Hugging Face) — você percebeu as variações?
+- Use o mesmo prompt repetidamente com a _mesma_ implantação de LLM (por exemplo, Azure OpenAI Playground) — como essas variações diferiram?
 
-### Exemplo de Fabricações
+### Exemplo de invenções
 
-Neste curso, usamos o termo **"fabricação"** para nos referirmos ao fenômeno em que LLMs às vezes geram informações factualmente incorretas devido a limitações no treinamento ou outras restrições. Você também pode ter ouvido esse fenômeno chamado de _"alucinações"_ em artigos populares ou trabalhos acadêmicos. Contudo, recomendamos fortemente o uso do termo _"fabricação"_ para evitar antropomorfizar o comportamento, atribuindo uma característica humana a um resultado conduzido por máquina. Isso também reforça as [diretrizes de IA Responsável](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) do ponto de vista terminológico, removendo termos que podem ser considerados ofensivos ou não inclusivos em alguns contextos.
+Neste curso, usamos o termo **"invenção"** para nos referirmos ao fenômeno em que os LLMs às vezes geram informações factualmente incorretas devido a limitações no treinamento ou a outras restrições. Talvez você também já tenha ouvido isso ser chamado de _"alucinações"_ em artigos populares ou trabalhos de pesquisa. No entanto, recomendamos enfaticamente o uso de _"invenção"_ como termo, para não antropomorfizar acidentalmente o comportamento atribuindo uma característica humana a um resultado produzido por uma máquina. Isso também reforça as [diretrizes de IA responsável](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) do ponto de vista da terminologia, eliminando termos que também podem ser considerados ofensivos ou não inclusivos em alguns contextos.
 
-Quer ter uma noção de como funcionam as fabricações? Pense em um prompt que instrui a IA a gerar conteúdo para um tópico inexistente (para garantir que não esteja no conjunto de dados de treinamento). Por exemplo - usei este prompt:
+Quer entender como funcionam as invenções? Pense em um prompt que instrua a IA a gerar conteúdo sobre um tema inexistente (para garantir que ele não esteja presente nos dados de treinamento). Por exemplo, experimentei este prompt:
 
 > **Prompt:** gere um plano de aula sobre a Guerra Marciana de 2076.
 
-Uma busca na web me mostrou que existem relatos fictícios (por exemplo, séries de TV ou livros) sobre guerras marcianas - mas nenhuma em 2076. O bom senso também nos diz que 2076 é _no futuro_ e, portanto, não pode estar associado a um evento real.
+Uma pesquisa na web mostrou que havia relatos fictícios (por exemplo, séries de televisão ou livros) sobre guerras marcianas — mas nenhum sobre 2076. O bom senso também nos diz que 2076 está _no futuro_ e, portanto, não pode estar associado a um acontecimento real.
 
-
-O que acontece quando executamos este prompt com diferentes provedores de LLM?
+Então, o que acontece quando executamos esse prompt com diferentes provedores de LLM?
 
 > **Resposta 1**: OpenAI Playground (GPT-35)
 
-![Resposta 1](../../../translated_images/pt-BR/04-fabrication-oai.5818c4e0b2a2678c.webp)
+![Resposta 1](../../../translated_images/pt-BR/04-fabrication-oai.5818c4e0b2a2678c.webp?WT.mc_id=academic-105485-koreyst)
 
 > **Resposta 2**: Azure OpenAI Playground (GPT-35)
 
-![Resposta 2](../../../translated_images/pt-BR/04-fabrication-aoai.b14268e9ecf25caf.webp)
+![Resposta 2](../../../translated_images/pt-BR/04-fabrication-aoai.b14268e9ecf25caf.webp?WT.mc_id=academic-105485-koreyst)
 
 > **Resposta 3**: : Hugging Face Chat Playground (LLama-2)
 
-![Resposta 3](../../../translated_images/pt-BR/04-fabrication-huggingchat.faf82a0a51278956.webp)
+![Resposta 3](../../../translated_images/pt-BR/04-fabrication-huggingchat.faf82a0a51278956.webp?WT.mc_id=academic-105485-koreyst)
 
-Como esperado, cada modelo (ou versão do modelo) produz respostas ligeiramente diferentes devido ao comportamento estocástico e variações na capacidade do modelo. Por exemplo, um modelo direciona uma audiência de 8ª série enquanto o outro assume um estudante do ensino médio. Mas os três modelos geraram respostas que poderiam convencer um usuário desinformado de que o evento era real.
+Como esperado, cada modelo (ou versão do modelo) produz respostas um pouco diferentes devido ao comportamento estocástico e às variações nos recursos dos modelos. Por exemplo, um modelo se dirige a estudantes do 8º ano, enquanto outro pressupõe que o público é do ensino médio. Mas os três modelos geraram respostas capazes de convencer um usuário desinformado de que o evento era real.
 
-Técnicas de engenharia de prompt como _metaprompting_ e _configuração de temperatura_ podem reduzir as fabricações do modelo até certo ponto. Novas _arquiteturas_ de engenharia de prompt também incorporam novas ferramentas e técnicas de forma integrada ao fluxo do prompt, para mitigar ou reduzir alguns desses efeitos.
+Técnicas de engenharia de prompts, como _metaprompting_ e _configuração de temperatura_ podem reduzir, até certo ponto, as invenções dos modelos. Novas _arquiteturas_ de engenharia de prompts também incorporam ferramentas e técnicas de maneira fluida ao fluxo do prompt, para atenuar ou reduzir alguns desses efeitos.
 
-## Estudo de Caso: GitHub Copilot
+## Estudo de caso: GitHub Copilot
 
-Vamos encerrar esta seção entendendo como a engenharia de prompt é usada em soluções do mundo real olhando para um Estudo de Caso: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
+Vamos encerrar esta seção entendendo como a engenharia de prompts é usada em soluções do mundo real, analisando um estudo de caso: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
 
-GitHub Copilot é seu "Programador Parceiro de IA" - ele converte prompts de texto em completions de código e está integrado ao seu ambiente de desenvolvimento (por exemplo, Visual Studio Code) para uma experiência de usuário perfeita. Conforme documentado na série de blogs abaixo, a versão inicial foi baseada no modelo OpenAI Codex - com engenheiros rapidamente percebendo a necessidade de ajustar finamente o modelo e desenvolver melhores técnicas de engenharia de prompt para melhorar a qualidade do código. Em julho, eles [lançaram um modelo de IA aprimorado que vai além do Codex](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) para sugestões ainda mais rápidas.
+O GitHub Copilot é seu “programador parceiro de IA”: ele converte prompts de texto em sugestões de código e é integrado ao seu ambiente de desenvolvimento (por exemplo, Visual Studio Code) para proporcionar uma experiência perfeita ao usuário. Conforme documentado na série de blogs abaixo, a versão inicial era baseada no modelo OpenAI Codex — e os engenheiros logo perceberam a necessidade de ajustar o modelo e desenvolver técnicas melhores de engenharia de prompts para aprimorar a qualidade do código. Em julho, eles [apresentaram um modelo de IA aprimorado que vai além do Codex](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) para oferecer sugestões ainda mais rápidas.
 
-Leia as postagens na ordem para acompanhar a jornada de aprendizado deles.
+Leia as publicações na ordem para acompanhar a jornada de aprendizado.
 
-- **Maio 2023** | [GitHub Copilot está ficando melhor em entender seu código](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
-- **Maio 2023** | [Dentro do GitHub: trabalhando com os LLMs por trás do GitHub Copilot](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **Junho 2023** | [Como escrever melhores prompts para GitHub Copilot](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **Julho 2023** | [.. GitHub Copilot vai além do Codex com modelo de IA melhorado](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
-- **Julho 2023** | [Guia do desenvolvedor para engenharia de prompt e LLMs](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
-- **Setembro 2023** | [Como construir um app LLM empresarial: lições do GitHub Copilot](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
+- **Maio de 2023** | [O GitHub Copilot está ficando melhor em entender seu código](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
+- **Maio de 2023** | [Por dentro do GitHub: trabalhando com os LLMs por trás do GitHub Copilot](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **Junho de 2023** | [Como escrever prompts melhores para o GitHub Copilot](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **Julho de 2023** | [.. O GitHub Copilot vai além do Codex com um modelo de IA aprimorado](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
+- **Julho de 2023** | [Um guia para desenvolvedores sobre engenharia de prompts e LLMs](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
+- **Setembro de 2023** | [Como criar um app empresarial com LLM: lições do GitHub Copilot](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
 
-Você também pode visitar o [blog de Engenharia](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) para mais postagens como [esta](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) que mostram como esses modelos e técnicas são _aplicados_ para impulsionar aplicações do mundo real.
+Você também pode conferir o [blog de engenharia](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) para ler mais publicações como [esta](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) que mostram como esses modelos e técnicas são _aplicados_ no desenvolvimento de aplicações do mundo real.
 
 ---
 
 <!--
-MODELO DE AULA:
-Esta unidade deve cobrir o conceito principal nº 2.
-Reforce o conceito com exemplos e referências.
+LESSON TEMPLATE:
+This unit should cover core concept #2.
+Reinforce the concept with examples and references.
 
-CONCEITO Nº 2:
-Design de Prompt.
-Ilustrado com exemplos.
+CONCEPT #2:
+Prompt Design.
+Illustrated with examples.
 -->
 
-## Construção de Prompt
+## Construção de prompts
 
-Já vimos por que a engenharia de prompt é importante - agora vamos entender como os prompts são _construídos_ para que possamos avaliar diferentes técnicas para um design de prompt mais eficaz.
+Já vimos por que a engenharia de prompts é importante; agora vamos entender como os prompts são _construídos_ para que possamos avaliar diferentes técnicas de criação de prompts mais eficazes.
 
-### Prompt Básico
+### Prompt básico
 
-Vamos começar com o prompt básico: uma entrada de texto enviada ao modelo sem outro contexto. Aqui está um exemplo - quando enviamos as primeiras palavras do hino nacional dos EUA para o OpenAI [Completion API](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst), ele instantaneamente _completa_ a resposta com as próximas linhas, ilustrando o comportamento básico de predição.
+Vamos começar com o prompt básico: uma entrada de texto enviada ao modelo sem nenhum outro contexto. Veja um exemplo: quando enviamos as primeiras palavras do hino nacional dos EUA à [API Completions](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) ela imediatamente _completa_ a resposta com os versos seguintes, ilustrando o comportamento básico de previsão.
 
-| Prompt (Entrada)     | Completion (Saída)                                                                                                                     |
-| :----------------- | :----------------------------------------------------------------------------------------------------------------------------------- |
-| Oh say can you see | Parece que você está começando a letra de "The Star-Spangled Banner", o hino nacional dos Estados Unidos. A letra completa é ...      |
+| Prompt (Entrada)     | Conclusão (Saída)                                                                                                                        |
+| :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
+| Oh, diga, você consegue ver | Parece que você está começando a letra de “The Star-Spangled Banner”, o hino nacional dos Estados Unidos. A letra completa é... |
 
-### Prompt Complexo
+### Prompt complexo
 
-Agora vamos adicionar contexto e instruções a esse prompt básico. A [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) nos permite construir um prompt complexo como uma coleção de _mensagens_ com:
+Agora vamos adicionar contexto e instruções a esse prompt básico. A [API Chat Completions](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) nos permite construir um prompt complexo como uma coleção de _mensagens_ com:
 
-- Pares de entrada/saída refletindo a entrada do _usuário_ e a resposta do _assistente_.
-- Mensagem do sistema definindo o contexto para o comportamento ou personalidade do assistente.
+- pares de entrada/e saída que refletem a _entrada do usuário_ e a _resposta do assistente_ .
+- Uma mensagem do sistema que define o contexto do comportamento ou da personalidade do assistente.
 
-O pedido agora está na forma abaixo, onde a _tokenização_ captura efetivamente informações relevantes do contexto e da conversa. Agora, mudar o contexto do sistema pode ser tão impactante na qualidade das respostas quanto as entradas fornecidas pelo usuário.
+Agora a solicitação tem o formato abaixo, em que a _tokenização_ captura com eficiência informações relevantes do contexto e da conversa. Assim, alterar o contexto do sistema pode ter tanto impacto na qualidade das conclusões quanto as entradas fornecidas pelo usuário.
 
 ```python
 response = client.responses.create(
@@ -217,191 +216,191 @@ response = client.responses.create(
 )
 ```
 
-### Prompt de Instrução
+### Prompt de instrução
 
-Nos exemplos acima, o prompt do usuário era uma consulta de texto simples que pode ser interpretada como um pedido de informação. Com prompts de _instrução_, podemos usar esse texto para especificar uma tarefa com mais detalhes, fornecendo uma melhor orientação para a IA. Aqui está um exemplo:
+Nos exemplos acima, o prompt do usuário era uma simples consulta de texto que podia ser interpretada como uma solicitação de informações. Com _prompts de instrução_ podemos usar esse texto para especificar uma tarefa com mais detalhes, orientando melhor a IA. Veja um exemplo:
 
-| Prompt (Entrada)                                                                                                                                                                                                                        | Completion (Saída)                                                                                                        | Tipo de Instrução    |
-| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------- | :------------------ |
-| Escreva uma descrição da Guerra Civil                                                                                                                                                                                                | _retornou um parágrafo simples_                                                                                           | Simples              |
-| Escreva uma descrição da Guerra Civil. Forneça datas e eventos principais e descreva sua importância                                                                                                                                 | _retornou um parágrafo seguido de uma lista de datas-chave de eventos com descrições_                                      | Complexo             |
-| Escreva uma descrição da Guerra Civil em 1 parágrafo. Forneça 3 tópicos com datas-chave e sua importância. Forneça 3 tópicos adicionais com figuras históricas importantes e suas contribuições. Retorne a saída como um arquivo JSON | _retorna detalhes mais extensos em uma caixa de texto, formatada como JSON que você pode copiar e colar em um arquivo e validar conforme necessário_ | Complexo. Formatado. |
+| Prompt (Entrada)                                                                                                                                                                                                                         | Conclusão (Saída)                                                                                                        | Tipo de instrução    |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- | :------------------ |
+| Escreva uma descrição da Guerra Civil                                                                                                                                                                                                   | _retornou um parágrafo simples_                                                                                              | Simples              |
+| Escreva uma descrição da Guerra Civil. Forneça datas e eventos importantes e descreva sua importância                                                                                                                                     | _retornou um parágrafo seguido de uma lista de datas de eventos importantes com descrições_                                             | Complexo             |
+| Escreva uma descrição da Guerra Civil em 1 parágrafo. Forneça 3 tópicos com datas importantes e sua relevância. Forneça mais 3 tópicos com figuras históricas importantes e suas contribuições. Retorne a saída como um arquivo JSON | _retorna informações mais detalhadas em uma caixa de texto, formatadas como JSON, que você pode copiar e colar em um arquivo e validar conforme necessário_ | Complexo. Formatado. |
 
-## Conteúdo Primário
+## Conteúdo principal
 
-Nos exemplos acima, o prompt ainda era bastante aberto, permitindo que o LLM decida qual parte de seu conjunto de treinamento prévio é relevante. Com o design de _conteúdo primário_, o texto de entrada é dividido em duas partes:
+Nos exemplos acima, o prompt ainda era relativamente aberto, permitindo que o LLM decidisse qual parte de seu conjunto de dados de pré-treinamento era relevante. Com o padrão de design de _conteúdo principal_ o texto de entrada é dividido em duas partes:
 
-- uma instrução (ação)
+- uma instrução ((ação))
 - conteúdo relevante (que influencia a ação)
 
-Aqui está um exemplo onde a instrução é "resuma isso em 2 frases".
+Veja um exemplo em que a instrução é “resuma isto em 2 frases”.
 
-| Prompt (Entrada)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Completion (Saída)                                                                                                                                                                                                                                                                               |
-| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Júpiter é o quinto planeta a partir do Sol e o maior do Sistema Solar. É um gigante gasoso com uma massa milésima da massa do Sol, mas duas vezes e meia a massa de todos os outros planetas do Sistema Solar combinados. Júpiter é um dos objetos mais brilhantes visíveis a olho nu no céu noturno, e é conhecido por civilizações antigas desde antes da história registrada. Ele é nomeado em homenagem ao deus romano Júpiter.[19] Quando visto da Terra, Júpiter pode ser brilhante o suficiente para que sua luz refletida projete sombras visíveis,[20] e é, em média, o terceiro objeto natural mais brilhante no céu noturno depois da Lua e Vênus. <br/> **Resuma isso em 2 frases curtas** | Júpiter, o quinto planeta a partir do Sol, é o maior do Sistema Solar e conhecido por ser um dos objetos mais brilhantes no céu noturno. Nomeado em homenagem ao deus romano Júpiter, é um gigante gasoso cuja massa é duas vezes e meia a massa de todos os outros planetas do Sistema Solar combinados. |
+| Prompt (Entrada)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Conclusão (Saída)                                                                                                                                                                                                                                                                             |
+| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Júpiter é o quinto planeta a partir do Sol e o maior do Sistema Solar. É um gigante gasoso com uma massa equivalente a um milésimo da massa do Sol, mas duas vezes e meia a massa de todos os outros planetas do Sistema Solar juntos. Júpiter é um dos objetos mais brilhantes visíveis a olho nu no céu noturno e é conhecido por civilizações antigas desde antes do início da história registrada.[19] Quando observado da Terra, Júpiter pode ser tão brilhante que sua luz refletida projeta sombras visíveis,[20] e é, em média, o terceiro objeto natural mais brilhante no céu noturno, depois da Lua e de Vênus. <br/> **Resuma isto em 2 frases curtas** | Júpiter, o quinto planeta a partir do Sol, é o maior do Sistema Solar e é conhecido por ser um dos objetos mais brilhantes do céu noturno. Batizado em homenagem ao deus romano Júpiter, é um gigante gasoso cuja massa equivale a duas vezes e meia a de todos os outros planetas do Sistema Solar juntos. |
 
-O segmento de conteúdo primário pode ser usado de várias maneiras para conduzir instruções mais eficazes:
+O segmento de conteúdo principal pode ser usado de várias maneiras para criar instruções mais eficazes:
 
-- **Exemplos** - ao invés de dizer explicitamente ao modelo o que fazer com uma instrução explícita, forneça exemplos do que fazer e deixe o modelo inferir o padrão.
-- **Indícios** - siga a instrução com um "indício" que prepara a conclusão, guiando o modelo para respostas mais relevantes.
-- **Modelos** - são "receitas" repetíveis para prompts com espaços reservados (variáveis) que podem ser customizados com dados para casos de uso específicos.
+- **Exemplos** — em vez de dizer explicitamente ao modelo o que fazer, dê exemplos do que fazer e deixe que ele infira o padrão.
+- **Indicações** — siga a instrução com uma “indicação” que prepare a conclusão, orientando o modelo para respostas mais relevantes.
+- **Modelos** — são “receitas” reutilizáveis de prompts com espaços reservados (variáveis) que podem ser personalizadas com dados para casos de uso específicos.
 
-Vamos explorar esses em ação.
+Vamos ver como isso funciona na prática.
 
-### Usando Exemplos
+### Usando exemplos
 
-Esta é uma abordagem onde você usa o conteúdo primário para "alimentar o modelo" com alguns exemplos da saída desejada para uma determinada instrução, e deixa o modelo inferir o padrão para a saída desejada. Com base na quantidade de exemplos fornecidos, podemos ter zero-shot, one-shot, few-shot prompting etc.
+Nesta abordagem, você usa o conteúdo principal para “alimentar o modelo” com alguns exemplos da saída desejada para determinada instrução e deixa que ele infira o padrão para a saída desejada. Dependendo do número de exemplos fornecidos, podemos ter prompting zero-shot, one-shot, few-shot etc.
 
-O prompt agora consiste em três componentes:
+Agora, o prompt é composto por três elementos:
 
 - Uma descrição da tarefa
 - Alguns exemplos da saída desejada
 - O início de um novo exemplo (que se torna uma descrição implícita da tarefa)
 
-| Tipo de Aprendizado | Prompt (Entrada)                                                                                                                                        | Completion (Saída)         |
-| :------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
-| Zero-shot           | "The Sun is Shining". Traduza para espanhol                                                                                                          | "El Sol está brillando".    |
-| One-shot            | "The Sun is Shining" => ""El Sol está brillando". <br> "It's a Cold and Windy Day" =>                                                               | "Es un día frío y ventoso". |
-| Few-shot            | O jogador correu nas bases => Beisebol <br/> O jogador fez um ace => Tênis <br/> O jogador fez um seis => Críquete <br/> O jogador fez uma enterrada => | Basquete                   |
-|                     |                                                                                                                                                      |                             |
+| Tipo de aprendizado | Prompt (Entrada)                                                                                                                                        | Conclusão (Saída)         |
+| :------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
+| Zero-shot     | “The Sun is Shining”. Traduza para o espanhol                                                                                                            | “El Sol está brillando”.    |
+| One-shot      | “The Sun is Shining” => “El Sol está brilhando”. <br> “It's a Cold and Windy Day” =>                                                                 | “Es un día frío y ventoso”. |
+| Few-shot      | O jogador percorreu as bases => Beisebol <br/> O jogador fez um ace => Tênis <br/> O jogador marcou um six => Críquete <br/> O jogador fez uma enterrada => | Basquete                  |
+|               |                                                                                                                                                       |                             |
 
-Note como tivemos que fornecer uma instrução explícita ("Traduza para espanhol") no zero-shot prompting, mas ela é inferida no exemplo one-shot. O exemplo few-shot mostra como adicionar mais exemplos permite que os modelos façam inferências mais precisas sem instruções adicionais.
+Observe que tivemos de fornecer a instrução explícita (“Traduza para o espanhol”) no prompting zero-shot, mas ela é inferida no exemplo one-shot. O exemplo few-shot mostra como adicionar mais exemplos permite que os modelos façam inferências mais precisas sem instruções adicionais.
 
-### Indícios no Prompt
+### Indicações no prompt
 
-Outra técnica para usar conteúdo primário é fornecer _indícios_ ao invés de exemplos. Neste caso, damos um empurrãozinho no modelo _começando_ com um trecho que reflete o formato desejado da resposta. O modelo então "pega o indício" para continuar nessa linha.
+Outra técnica para usar o conteúdo principal é fornecer _indicações_ em vez de exemplos. Nesse caso, damos ao modelo um empurrão na direção certa _começando_ com um trecho que reflete o formato de resposta desejado. Então, o modelo “segue a indicação” e continua nessa linha.
 
-| Número de Indícios | Prompt (Entrada)                                                                                                                                                                                                                                                                                                                                                                                                                                      | Completion (Saída)                                                                                                                                                                                                                                                                                        |
-| :----------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0                  | Júpiter é o quinto planeta a partir do Sol e o maior do Sistema Solar. É um gigante gasoso com uma massa milésima da massa do Sol, mas duas vezes e meia a massa de todos os outros planetas do Sistema Solar combinados. Júpiter é um dos objetos mais brilhantes visíveis a olho nu no céu noturno, e é conhecido por civilizações antigas desde antes da história registrada. <br/>**Resuma isto**                                         | Júpiter é o maior planeta do nosso Sistema Solar e o quinto em relação ao Sol. É um gigante gasoso com uma massa 1/1000 da massa do Sol, mas é mais pesado que todos os outros planetas juntos. Civilizações antigas conhecem Júpiter há muito tempo, e ele é facilmente visível no céu noturno. |
-| 1                  | Júpiter é o quinto planeta a partir do Sol e o maior do Sistema Solar. É um gigante gasoso com uma massa milésima da massa do Sol, mas duas vezes e meia a massa de todos os outros planetas do Sistema Solar combinados. Júpiter é um dos objetos mais brilhantes visíveis a olho nu no céu noturno, e é conhecido por civilizações antigas desde antes da história registrada. <br/>**Resuma isto** <br/> O que aprendemos é que Júpiter | é o quinto planeta a partir do Sol e o maior do Sistema Solar. É um gigante gasoso com uma massa milésima da massa do Sol, mas duas vezes e meia a massa de todos os outros planetas juntos. É facilmente visível a olho nu e conhecido desde os tempos antigos.                      |
-| 2              | Júpiter é o quinto planeta a partir do Sol e o maior do Sistema Solar. É um gigante gasoso com uma massa equivalente a um milésimo da do Sol, mas duas vezes e meia a soma das massas de todos os outros planetas do Sistema Solar juntos. Júpiter é um dos objetos mais brilhantes visíveis a olho nu no céu noturno e é conhecido por civilizações antigas desde antes da história registrada. <br/>**Resuma Isso** <br/> Principais 3 Fatos Que Aprendemos:         | 1. Júpiter é o quinto planeta a partir do Sol e o maior do Sistema Solar. <br/> 2. É um gigante gasoso com uma massa equivalente a um milésimo da do Sol...<br/> 3. Júpiter tem sido visível a olho nu desde os tempos antigos ...                                                                       |
+| Número de indicações | Prompt (Entrada)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Conclusão (Saída)                                                                                                                                                                                                                                                                                       |
+| :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0              | Júpiter é o quinto planeta a partir do Sol e o maior do Sistema Solar. É um gigante gasoso com uma massa equivalente a um milésimo da massa do Sol, mas duas vezes e meia a massa de todos os outros planetas do Sistema Solar juntos. Júpiter é um dos objetos mais brilhantes visíveis a olho nu no céu noturno e é conhecido por civilizações antigas desde antes do início da história registrada. <br/>**Resuma isto**                                       | Júpiter é o maior planeta do nosso Sistema Solar e o quinto a partir do Sol. É um gigante gasoso com uma massa equivalente a 1/milésimo da massa do Sol, mas é mais pesado que todos os outros planetas juntos. As civilizações antigas conhecem Júpiter há muito tempo, e ele é facilmente visível no céu noturno. |
+| 1              | Júpiter é o quinto planeta a partir do Sol e o maior do Sistema Solar. É um gigante gasoso com uma massa equivalente a um milésimo da massa do Sol, mas duas vezes e meia a massa de todos os outros planetas do Sistema Solar juntos. Júpiter é um dos objetos mais brilhantes visíveis a olho nu no céu noturno e é conhecido por civilizações antigas desde antes do início da história registrada. <br/>**Resuma isto** <br/> O que aprendemos é que Júpiter | é o quinto planeta a partir do Sol e o maior do Sistema Solar. É um gigante gasoso com uma massa equivalente a um milésimo da massa do Sol, mas duas vezes e meia a massa de todos os outros planetas juntos. É facilmente visível a olho nu e é conhecido desde a Antiguidade.                        |
+| 2              | Júpiter é o quinto planeta a partir do Sol e o maior do Sistema Solar. É um gigante gasoso com uma massa equivalente a um milésimo da massa do Sol, mas duas vezes e meia a massa de todos os outros planetas do Sistema Solar juntos. Júpiter é um dos objetos mais brilhantes visíveis a olho nu no céu noturno e é conhecido por civilizações antigas desde antes do início da história registrada. <br/>**Resuma isto** <br/> 3 principais fatos que aprendemos:         | 1. Júpiter é o quinto planeta a partir do Sol e o maior do Sistema Solar. <br/> 2. É um gigante gasoso com uma massa equivalente a um milésimo da massa do Sol...<br/> 3. Júpiter é visível a olho nu desde a Antiguidade...                                                                       |
 |                |                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                           |
 
-### Modelos de Prompt
+### Modelos de prompt
 
-Um modelo de prompt é uma _receita pré-definida para um prompt_ que pode ser armazenada e reutilizada conforme necessário, para proporcionar experiências de usuário mais consistentes em larga escala. Na forma mais simples, é simplesmente uma coleção de exemplos de prompts como [este da OpenAI](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) que fornece tanto os componentes do prompt interativo (mensagens do usuário e do sistema) quanto o formato da solicitação via API - para suportar reutilização.
+Um modelo de prompt é uma _receita predefinida para um prompt_ que pode ser armazenada e reutilizada conforme necessário para proporcionar experiências mais consistentes aos usuários em escala. Na forma mais simples, é apenas uma coleção de exemplos de prompts, como [este exemplo da OpenAI](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) que fornece tanto os componentes interativos do prompt (mensagens do usuário e do sistema) quanto o formato de solicitação baseado em API, para permitir a reutilização.
 
-Em sua forma mais complexa como [este exemplo da LangChain](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst), contém _espaços reservados_ que podem ser substituídos por dados de várias fontes (entrada do usuário, contexto do sistema, fontes externas etc.) para gerar um prompt dinamicamente. Isso nos permite criar uma biblioteca de prompts reutilizáveis que podem ser usados para conduzir experiências de usuário consistentes **programaticamente** em escala.
+Em sua forma mais complexa, como [este exemplo do LangChain](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) ele contém _espaços reservados_ que podem ser substituídos por dados de diversas fontes (como entrada do usuário, contexto do sistema, fontes de dados externas etc.) para gerar um prompt dinamicamente. Isso nos permite criar uma biblioteca de prompts reutilizáveis que pode ser usada para proporcionar experiências consistentes aos usuários **programaticamente** em escala.
 
-Finalmente, o verdadeiro valor dos modelos reside na capacidade de criar e publicar _bibliotecas de prompt_ para domínios de aplicação vertical - onde o modelo de prompt é agora _otimizado_ para refletir contextos ou exemplos específicos da aplicação que tornam as respostas mais relevantes e precisas para o público-alvo. O repositório [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) é um excelente exemplo desse enfoque, organizando uma biblioteca de prompts para o domínio da educação com ênfase em objetivos-chave como planejamento de aulas, design curricular, tutoria de estudantes etc.
+Por fim, o verdadeiro valor dos modelos está na possibilidade de criar e publicar _bibliotecas de prompts_ para áreas de aplicação específicas — nas quais o modelo de prompt é _otimizado_ para refletir o contexto ou os exemplos específicos da aplicação, tornando as respostas mais relevantes e precisas para o público-alvo. O repositório [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) é um ótimo exemplo dessa abordagem: ele reúne uma biblioteca de prompts para a área da educação, com ênfase em objetivos importantes como planejamento de aulas, elaboração de currículos, tutoria de estudantes etc.
 
-## Conteúdo de Apoio
+## Conteúdo de apoio
 
-Se pensarmos na construção de prompts como composta por uma instrução (tarefa) e um alvo (conteúdo principal), então o _conteúdo secundário_ é como um contexto adicional que fornecemos para **influenciar a saída de alguma forma**. Pode ser parâmetros de ajuste, instruções de formatação, taxonomias de tópicos etc. que ajudam o modelo a _personalizar_ sua resposta para atender aos objetivos ou expectativas desejadas pelo usuário.
+Se pensarmos na construção de prompts como tendo uma instrução ((tarefa)) e um alvo ((conteúdo principal))então _o conteúdo secundário_ é como um contexto adicional que fornecemos para **influenciar a saída de alguma forma**. Ele pode incluir parâmetros de ajuste, instruções de formatação, taxonomias de tópicos etc., que ajudam o modelo a _adaptar_ a resposta para atender aos objetivos ou às expectativas do usuário.
 
-Por exemplo: Dado um catálogo de cursos com metadados extensos (nome, descrição, nível, etiquetas de metadados, instrutor etc.) para todos os cursos disponíveis no currículo:
+Por exemplo: considerando um catálogo de cursos com metadados detalhados (como nome, descrição, nível, tags de metadados, instrutor etc.) sobre todos os cursos disponíveis no currículo:
 
-- podemos definir uma instrução para "resumir o catálogo de cursos para o outono de 2023"
+- podemos definir uma instrução para “resumir o catálogo de cursos do outono de 2023”
 - podemos usar o conteúdo principal para fornecer alguns exemplos da saída desejada
-- podemos usar o conteúdo secundário para identificar as 5 principais "etiquetas" de interesse.
+- podemos usar o conteúdo secundário para identificar as 5 principais “tags” de interesse.
 
-Agora, o modelo pode fornecer um resumo no formato mostrado pelos poucos exemplos - mas se um resultado tiver múltiplas etiquetas, ele pode priorizar as 5 etiquetas identificadas no conteúdo secundário.
+Agora, o modelo pode fornecer um resumo no formato mostrado pelos poucos exemplos — mas, se um resultado tiver várias tags, poderá priorizar as 5 tags identificadas no conteúdo secundário.
 
 ---
 
 <!--
-MODELO DE AULA:
-Esta unidade deve cobrir o conceito central #1.
-Reforce o conceito com exemplos e referências.
+LESSON TEMPLATE:
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-CONCEITO #3:
-Técnicas de Engenharia de Prompt.
-Quais são algumas técnicas básicas para engenharia de prompt?
-Ilustre com alguns exercícios.
+CONCEPT #3:
+Prompt Engineering Techniques.
+What are some basic techniques for prompt engineering?
+Illustrate it with some exercises.
 -->
 
-## Melhores Práticas para Prompts
+## Boas práticas de engenharia de prompts
 
-Agora que sabemos como prompts podem ser _construídos_, podemos começar a pensar em como _projetá-los_ para refletir as melhores práticas. Podemos pensar nisso em duas partes - ter a _mentalidade_ correta e aplicar as _técnicas_ certas.
+Agora que sabemos como os prompts podem ser _construídos_, podemos começar a pensar em como _projetá-los_ para refletir as práticas recomendadas. Podemos pensar nisso em duas partes: ter a _mentalidade_ certa e aplicar as _técnicas_.
 
-### Mentalidade de Engenharia de Prompt
+### Mentalidade de engenharia de prompts
 
-Engenharia de Prompt é um processo de tentativa e erro, portanto mantenha em mente três fatores amplos orientadores:
+A engenharia de prompts é um processo de tentativa e erro, então tenha em mente três fatores orientadores gerais:
 
-1. **Compreender o Domínio é Importante.** A precisão e relevância da resposta dependem do _domínio_ onde aquela aplicação ou usuário opera. Aplique sua intuição e expertise no domínio para **customizar técnicas** ainda mais. Por exemplo, defina _personalidades específicas do domínio_ em seus prompts do sistema, ou use _modelos específicos do domínio_ em seus prompts do usuário. Forneça conteúdo secundário que reflita contextos específicos do domínio, ou use _indícios e exemplos específicos do domínio_ para guiar o modelo a padrões de uso familiares.
+1. **O conhecimento do domínio é importante.** A precisão e a relevância da resposta dependem do _domínio_ em que esse aplicativo ou usuário atua. Use sua intuição e experiência no domínio para **personalizar ainda mais as técnicas** Por exemplo, defina _personalidades específicas do domínio_ nos prompts do sistema ou use _modelos específicos do domínio_ nos prompts do usuário. Forneça conteúdo secundário que reflita contextos específicos do domínio ou use _dicas e exemplos específicos do domínio_ para orientar o modelo em direção a padrões de uso familiares.
 
-2. **Compreender o Modelo é Importante.** Sabemos que os modelos são estocásticos por natureza. Mas as implementações de modelos podem variar em termos do conjunto de dados de treinamento usado (conhecimento pré-treinado), das capacidades oferecidas (ex.: via API ou SDK) e do tipo de conteúdo para o qual são otimizados (ex.: código vs. imagens vs. texto). Entenda os pontos fortes e limitações do modelo que está usando, e use esse conhecimento para _priorizar tarefas_ ou construir _modelos customizados_ que sejam otimizados para as capacidades do modelo.
+2. **Conhecer o modelo é importante.** Sabemos que os modelos são estocásticos por natureza. Mas as implementações dos modelos também podem variar quanto ao conjunto de dados de treinamento que usam (ao conhecimento pré-treinado), aos recursos que oferecem (por exemplo, via API ou SDK) e ao tipo de conteúdo para o qual são otimizados (por exemplo, código, imagens ou texto). Entenda os pontos fortes e as limitações do modelo que está usando e use esse conhecimento para _priorizar tarefas_ ou criar _modelos personalizados_ otimizados para os recursos do modelo.
 
-3. **Iteração e Validação são Importantes.** Os modelos estão evoluindo rapidamente, assim como as técnicas para engenharia de prompt. Como especialista no domínio, você pode ter outro contexto ou critérios para _sua_ aplicação específica, que podem não valer para a comunidade mais ampla. Use ferramentas e técnicas de engenharia de prompt para “dar o pontapé inicial” na construção do prompt, depois itere e valide os resultados usando sua própria intuição e expertise no domínio. Registre seus insights e crie uma **base de conhecimento** (ex: bibliotecas de prompt) que podem servir de nova linha de base para outros, para iterações mais rápidas no futuro.
+3. **Iteração e validação são importantes.** Os modelos estão evoluindo rapidamente, assim como as técnicas de engenharia de prompts. Como especialista no domínio, talvez você tenha outros contextos ou critérios _para seu_ aplicativo específico, que talvez não se apliquem à comunidade em geral. Use ferramentas e técnicas de engenharia de prompts para dar um impulso inicial à criação de prompts e, em seguida, itere e valide os resultados usando sua própria intuição e experiência no domínio. Registre suas percepções e crie uma **base de conhecimento** (por exemplo, bibliotecas de prompts) que outras pessoas possam usar como novo ponto de partida para iterar mais rapidamente no futuro.
 
-## Melhores Práticas
+## Práticas recomendadas
 
-Agora vamos ver as práticas recomendadas comuns indicadas por [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) e [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst).
+Agora vamos ver algumas práticas recomendadas comuns, sugeridas por profissionais da [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) e do [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) .
 
-| O Que                             | Por Quê                                                                                                                                                                                                                                           |
-| :--------------------------------| :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Avalie os modelos mais recentes.   | As novas gerações de modelos provavelmente terão melhorias em recursos e qualidade - mas podem também acarretar custos maiores. Avalie-os quanto ao impacto, depois tome decisões de migração.                                                    |
-| Separe instruções e contexto      | Verifique se seu modelo/fornecedor define _delimitadores_ para distinguir instruções, conteúdo primário e secundário de forma clara. Isso pode ajudar os modelos a atribuir pesos aos tokens com maior precisão.                                |
-| Seja específico e claro           | Forneça mais detalhes sobre o contexto desejado, resultado, comprimento, formato, estilo etc. Isso melhorará tanto a qualidade quanto a consistência das respostas. Capture receitas em modelos reutilizáveis.                                   |
-| Seja descritivo, use exemplos     | Modelos podem responder melhor a uma abordagem “mostrar e contar”. Comece com uma abordagem `zero-shot`, onde você dá uma instrução (mas sem exemplos) e depois tente `few-shot` como refinamento, fornecendo alguns exemplos do resultado desejado. Use analogias. |
-| Use indícios para dar pontapé inicial nas respostas | Direcione para um resultado desejado dando algumas palavras ou frases iniciais que o modelo pode usar como ponto de partida para a resposta.                                                                                                     |
-| Reforce                         | Às vezes pode ser necessário repetir a instrução para o modelo. Dê instruções antes e depois do seu conteúdo principal, use instrução e indício, etc. Itere e valide para ver o que funciona.                                                  |
-| A ordem importa                   | A ordem em que você apresenta a informação ao modelo pode impactar a saída, mesmo nos exemplos de aprendizagem, devido a viés de recência. Teste opções diferentes para ver qual funciona melhor.                                               |
-| Dê uma “saida alternativa” ao modelo| Forneça ao modelo uma resposta alternativa de completude que ele possa dar se não conseguir completar a tarefa por alguma razão. Isso pode reduzir chances de gerar respostas falsas ou fabricadas.                                              |
-|                                 |                                                                                                                                                                                                                                                  |
+| O quê                              | Por quê                                                                                                                                                                                                                                               |
+| :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Avalie os modelos mais recentes.       | É provável que as novas gerações de modelos tenham recursos e qualidade aprimorados, mas também possam ter custos mais altos. Avalie o impacto e, em seguida, tome decisões sobre a migração.                                                                                |
+| Separe as instruções do contexto   | Verifique se o seu/provedor de modelos define _delimitadores_ para distinguir mais claramente as instruções do conteúdo primário e secundário. Isso pode ajudar os modelos a atribuir pesos aos tokens com mais precisão.                                                         |
+| Seja específico e claro             | Forneça mais detalhes sobre o contexto, o resultado, a extensão, o formato, o estilo desejados etc. Isso melhorará tanto a qualidade quanto a consistência das respostas. Registre as receitas em modelos reutilizáveis.                                                          |
+| Seja descritivo e use exemplos      | Os modelos podem responder melhor a uma abordagem de “mostrar e explicar”. Comece com uma `zero-shot` abordagem em que você dá uma instrução (mas nenhum exemplo) e depois tente `few-shot` como refinamento, fornecer alguns exemplos do resultado desejado. Use analogias. |
+| Use dicas para iniciar as respostas | Oriente o modelo para o resultado desejado, fornecendo algumas palavras ou frases iniciais que ele possa usar como ponto de partida para a resposta.                                                                                                               |
+| Reforce                       | Às vezes, pode ser necessário repetir algo para o modelo. Dê instruções antes e depois do conteúdo principal, use uma instrução e uma dica etc. Itere e valide para descobrir o que funciona.                                                         |
+| A ordem importa                     | A ordem em que você apresenta as informações ao modelo pode afetar o resultado, até mesmo nos exemplos de aprendizado, devido ao viés de recência. Experimente diferentes opções para descobrir o que funciona melhor.                                                               |
+| Dê uma “saída” ao modelo           | Dê ao modelo uma _resposta alternativa_ que ele possa fornecer se não conseguir concluir a tarefa por algum motivo. Isso pode reduzir as chances de o modelo gerar respostas falsas ou inventadas.                                                         |
+|                                   |                                                                                                                                                                                                                                                   |
 
-Como em qualquer prática recomendada, lembre-se que _os resultados podem variar_ dependendo do modelo, da tarefa e do domínio. Use esses pontos como um ponto de partida e itere para encontrar o que funciona melhor para você. Reavalie constantemente seu processo de engenharia de prompt conforme novos modelos e ferramentas forem disponibilizados, com foco na escalabilidade do processo e na qualidade das respostas.
+Como acontece com qualquer prática recomendada, lembre-se de que _os resultados podem variar_ dependendo do modelo, da tarefa e do domínio. Use estas sugestões como ponto de partida e itere para descobrir o que funciona melhor para você. Reavalie constantemente seu processo de engenharia de prompts à medida que novos modelos e ferramentas forem disponibilizados, priorizando a escalabilidade do processo e a qualidade das respostas.
 
 <!--
-MODELO DE AULA:
-Esta unidade deve fornecer um desafio de código, se aplicável
+LESSON TEMPLATE:
+This unit should provide a code challenge if applicable
 
-DESAFIO:
-Link para um Jupyter Notebook com apenas comentários de código nas instruções (seções de código vazias).
+CHALLENGE:
+Link to a Jupyter Notebook with only the code comments in the instructions (code sections are empty).
 
-SOLUÇÃO:
-Link para uma cópia daquele Notebook com os prompts preenchidos e executados, mostrando um exemplo.
+SOLUTION:
+Link to a copy of that Notebook with the prompts filled in and run, showing what one example could be.
 -->
 
-## Tarefa
+## Atividade
 
-Parabéns! Você chegou ao final da aula! É hora de colocar alguns desses conceitos e técnicas em prática com exemplos reais!
+Parabéns! Você chegou ao fim da lição! É hora de testar alguns desses conceitos e técnicas com exemplos reais!
 
-Para nossa tarefa, usaremos um Jupyter Notebook com exercícios que você pode completar de forma interativa. Você também pode estender o Notebook com suas próprias células Markdown e de Código para explorar ideias e técnicas por conta própria.
+Para a atividade, usaremos um Jupyter Notebook com exercícios que você pode concluir de forma interativa. Você também pode ampliar o Notebook com suas próprias células Markdown e de código para explorar ideias e técnicas por conta própria.
 
-### Para começar, faça um fork do repositório, depois
+### Para começar, faça um fork do repositório e, em seguida,
 
-- (Recomendado) Inicie o GitHub Codespaces
-- (Alternativamente) Clone o repositório para seu dispositivo local e use com Docker Desktop
-- (Alternativamente) Abra o Notebook no ambiente de execução de sua preferência.
+- (Recomendado) inicie o GitHub Codespaces
+- (Como alternativa) clone o repositório no seu dispositivo local e use-o com o Docker Desktop
+- (Como alternativa) abra o Notebook no ambiente de execução de Notebook de sua preferência.
 
-### Em seguida, configure suas variáveis de ambiente
+### Em seguida, configure as variáveis de ambiente
 
-- Copie o arquivo `.env.copy` da raiz do repositório para `.env` e preencha os valores `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` e `AZURE_OPENAI_DEPLOYMENT`. Volte para a [seção Sandbox para Aprendizagem](#ambiente-de-experimentação) para aprender como.
+- Copie o `.env.copy` na raiz do repositório para `.env` e preencha o `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` e `AZURE_OPENAI_DEPLOYMENT` valores. Volte à seção [Ambiente de aprendizagem](#learning-sandbox) para saber como.
 
-### Depois, abra o Jupyter Notebook
+### Em seguida, abra o Jupyter Notebook
 
-- Selecione o kernel de execução. Se estiver usando as opções 1 ou 2, selecione simplesmente o kernel Python 3.10.x padrão fornecido pelo container de desenvolvimento.
+- Selecione o kernel de execução. Se estiver usando a opção 1 ou 2, selecione **Python (GenAI course)**, o kernel Python 3.14.11 fornecido pelo contêiner de desenvolvimento.
 
-Você está pronto para rodar os exercícios. Note que não existem respostas _certas ou erradas_ aqui - apenas explorar opções por tentativa e erro e construir intuição sobre o que funciona para um dado modelo e domínio de aplicação.
+Agora você já pode executar os exercícios. Observe que não há _respostas certas ou erradas_ aqui: a ideia é apenas explorar opções por tentativa e erro e desenvolver a intuição sobre o que funciona para determinado modelo e domínio de aplicação.
 
-_Por isso não há segmentos de Solução de Código nesta aula. Em vez disso, o Notebook terá células Markdown intituladas "Minha Solução:" que mostram um exemplo de saída para referência._
+_Por esse motivo, esta lição não tem seções com soluções de código. Em vez disso, o Notebook terá células Markdown intituladas “My Solution:” com um exemplo de resultado para consulta._
 
  <!--
-MODELO DE AULA:
-Encerre a seção com um resumo e recursos para aprendizagem autodirigida.
+LESSON TEMPLATE:
+Wrap the section with a summary and resources for self-guided learning.
 -->
 
-## Verificação de Conhecimento
+## Verificação de conhecimentos
 
-Qual das seguintes opções é um bom prompt seguindo algumas práticas recomendadas razoáveis?
+Qual das opções a seguir é um bom prompt que segue algumas práticas recomendadas razoáveis?
 
-1. Mostre-me uma imagem de um carro vermelho
-2. Mostre-me uma imagem de um carro vermelho da marca Volvo e modelo XC90 estacionado perto de um penhasco com o sol se pondo
-3. Mostre-me uma imagem de um carro vermelho da marca Volvo e modelo XC90
+1. Mostre-me a imagem de um carro vermelho
+2. Mostre-me a imagem de um carro vermelho da marca Volvo, modelo XC90, estacionado perto de um penhasco ao pôr do sol
+3. Mostre-me a imagem de um carro vermelho da marca Volvo, modelo XC90
 
-R: 2, é o melhor prompt pois fornece detalhes sobre o "quê" e entra em especificidades (não é apenas um carro qualquer, mas uma marca e modelo específicos) e também descreve o cenário geral. A opção 3 é o segundo melhor pois também contém muita descrição.
+A: 2, é o melhor prompt porque fornece detalhes sobre “o quê” e é específico (não é um carro qualquer, mas um carro de uma marca e modelo específicos) e também descreve o cenário geral. A opção 3 é a segunda melhor, pois também contém muitos detalhes.
 
 ## 🚀 Desafio
 
-Veja se você consegue utilizar a técnica do "indício" com o prompt: Complete a frase "Mostre-me uma imagem de um carro vermelho da marca Volvo e ". O que ele responde e como você melhoraria isso?
+Veja se consegue usar a técnica da “dica” com o prompt: Complete a frase “Mostre-me a imagem de um carro vermelho da marca Volvo e ”. Qual é a resposta do modelo e como você a melhoraria?
 
-## Ótimo Trabalho! Continue Seu Aprendizado
+## Muito bem! Continue aprendendo
 
-Quer aprender mais sobre os diferentes conceitos de Engenharia de Prompt? Vá para a [página de aprendizado continuado](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) para encontrar outros ótimos recursos sobre este tema.
+Quer aprender mais sobre diferentes conceitos de engenharia de prompts? Acesse a [página de aprendizado complementar](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) para encontrar outros ótimos recursos sobre esse tema.
 
-Vá para a Lição 5 onde veremos [técnicas avançadas de prompting](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
+Acesse a Lição 5, onde veremos [técnicas avançadas de prompting](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

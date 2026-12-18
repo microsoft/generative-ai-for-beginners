@@ -1,40 +1,40 @@
 # Выбор и настройка поставщика LLM 🔑
 
-Задания **могут** также быть настроены для работы с одним или несколькими развертываниями Больших Языковых Моделей (LLM) через поддерживаемого поставщика услуг, такого как OpenAI, Azure или Hugging Face. Они предоставляют _хостинг-эндпоинт_ (API), к которому мы можем программно обращаться, имея правильные учетные данные (API-ключ или токен). В этом курсе мы рассматриваем следующих поставщиков:
+Задания **также можно** настроить для работы с одним или несколькими развертываниями больших языковых моделей (LLM) через поддерживаемого поставщика услуг, например OpenAI, Azure или Hugging Face. Они предоставляют _размещенную конечную точку_ (API) к которой можно программно обращаться при наличии соответствующих учетных данных (ключа или токена API). В этом курсе мы рассмотрим следующих поставщиков:
 
- - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) с разнообразными моделями, включая основную серию GPT.
- - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) для моделей OpenAI с акцентом на готовность к использованию в корпоративной среде
- - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) для моделей от OpenAI, Meta, Mistral, Cohere, Microsoft и других компаний с аутентификацией через Microsoft Entra ID или ключ API ресурса, если она поддерживается конечной точкой
+ - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) с широким выбором моделей, включая основную серию GPT.
+ - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) для моделей OpenAI с упором на готовность к корпоративному использованию
+ - [Модели Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) для моделей OpenAI, Meta, Mistral, Cohere, Microsoft и других, с аутентификацией через Microsoft Entra ID или ключ API ресурса, если это поддерживается конечной точкой
  - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) для моделей с открытым исходным кодом и сервера инференса
- - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) или [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst), если вы предпочитаете запускать модели полностью офлайн на собственном устройстве без необходимости в облачной подписке
+ - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) или [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) если вы предпочитаете запускать модели полностью автономно на своем устройстве, без необходимости в облачной подписке
 
-**Вам потребуется использовать свои собственные аккаунты для этих упражнений**. Задания являются необязательными, поэтому вы можете настроить одного, всех или ни одного из поставщиков в зависимости от ваших интересов. Некоторые рекомендации по регистрации:
+**Для выполнения этих упражнений вам понадобятся собственные учетные записи**. Задания необязательны, поэтому в зависимости от ваших интересов вы можете настроить одного, всех или ни одного из поставщиков. Рекомендации по регистрации:
 
 | Регистрация | Стоимость | Ключ API | Песочница | Комментарии |
 |:---|:---|:---|:---|:---|
-| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [Цены](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [На основе проекта](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [Без кода, веб](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | Доступно несколько моделей |
-| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [Цены](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [Краткое руководство по SDK](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [Краткое руководство по Studio](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [Для доступа необходимо подать заявку заранее](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
-| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [Цены](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [Настройка проекта](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [Песочница Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | Требуется подписка Azure; проверьте стоимость моделей и инструментов, право на пробный доступ и квоты |
-| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [Цены](https://huggingface.co/pricing) | [Токены доступа](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [В Hugging Chat доступно ограниченное количество моделей](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
-| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | Бесплатно (работает на вашем устройстве) | Не требуется | [Локальный CLI/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | Полностью автономная работа, совместимая с OpenAI конечная точка |
+| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [Цены](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [На основе проектов](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [Без кода, веб](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | Доступно несколько моделей |
+| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [Цены](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [Краткое руководство по SDK](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [Краткое руководство по Studio](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [Для доступа нужно заранее подать заявку](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
+| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [Цены](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [Настройка проекта](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [Песочница Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | Требуется подписка Azure; проверьте стоимость использования модели/инструментов, соответствие условиям пробного периода и квоты |
+| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [Цены](https://huggingface.co/pricing) | [Токены доступа](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [В Hugging Chat доступно ограниченное число моделей](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
+| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | Бесплатно (работает на вашем устройстве) | Не требуется | [Локальный CLI/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | Полностью автономно, конечная точка совместима с OpenAI |
 | | | | | |
 
-Следуйте инструкциям ниже, чтобы _настроить_ этот репозиторий для использования с разными поставщиками. Задания, требующие конкретного поставщика, будут содержать один из этих тегов в имени файла:
+Следуйте приведенным ниже инструкциям, чтобы _настроить_ этот репозиторий для работы с разными поставщиками. В заданиях, для которых требуется определенный поставщик, в имени файла будет указан один из следующих тегов:
 
-- `aoai` - требуется конечная точка Azure OpenAI и ключ
-- `oai` - требуется конечная точка OpenAI и ключ
+- `aoai` - требуется конечная точка и ключ Azure OpenAI
+- `oai` - требуется конечная точка и ключ OpenAI
 - `hf` - требуется токен Hugging Face
-- `githubmodels` - префикс устаревшего имени файла; для этих перенесённых примеров требуются конечная точка Microsoft Foundry Models и ключ
+- `githubmodels` - префикс устаревшего имени файла; для этих перенесенных примеров нужны конечная точка и ключ Microsoft Foundry Models
 
-Вы можете настроить одного, никого или всех поставщиков. Соответствующие задания просто выдадут ошибку при отсутствии учетных данных.
+Можно настроить одного, нескольких или ни одного поставщика. При отсутствии учетных данных соответствующие задания просто завершатся с ошибкой.
 
-## Создание файла `.env`
+## Создание `.env` файла
 
-Предполагается, что вы уже прочитали приведенные выше инструкции, зарегистрировались у нужного поставщика и получили необходимые аутентификационные данные (API_KEY или токен). В случае Azure OpenAI предполагается, что у вас также есть действующее развертывание Azure OpenAI Service (эндпоинт) с по крайней мере одной GPT-моделью, развернутой для чат-комплитов.
+Предполагается, что вы уже ознакомились с приведенными выше рекомендациями, зарегистрировались у нужного поставщика и получили необходимые учетные данные для аутентификации (API_KEY или токен). Для Azure OpenAI также предполагается наличие действующего развертывания Azure OpenAI Service (конечной точки) как минимум с одной развернутой моделью GPT для генерации ответов в чате.
 
-Следующий шаг — настроить ваши **локальные переменные окружения** следующим образом:
+Следующий шаг — настроить **переменные локального окружения** следующим образом:
 
-1. Найдите в корневой папке файл `.env.copy`, который должен содержать примерно следующее:
+1. Найдите в корневой папке `.env.copy` файл, содержимое которого должно выглядеть примерно так:
 
    ```bash
    # OpenAI Provider
@@ -56,118 +56,117 @@
    HUGGING_FACE_API_KEY='<add your HuggingFace API or token here>'
    ```
 
-2. Скопируйте этот файл в `.env` с помощью приведённой ниже команды. Этот файл _добавлен в .gitignore_, что позволяет защитить секреты.
+2. Скопируйте этот файл в `.env` с помощью приведенной ниже команды. Этот файл _добавлен в gitignore_, для защиты секретов.
 
    ```bash
    cp .env.copy .env
    ```
 
-3. Заполните значения (замените заполнители справа от `=`), как описано в следующем разделе.
+3. Заполните значения (заменив заполнители в правой части `=`) согласно описанию в следующем разделе.
 
-4. (По желанию) Если вы используете GitHub Codespaces, вы можете сохранить переменные среды как _секреты Codespaces_, связанные с этим репозиторием. В этом случае вам не потребуется настраивать локальный файл .env. **Однако обратите внимание: этот вариант работает, только если вы используете GitHub Codespaces.** Если вместо этого вы используете Docker Desktop, файл .env всё равно потребуется настроить.
+4. (Вариант) Если вы используете GitHub Codespaces, можно сохранить переменные окружения как _секреты Codespaces_ для этого репозитория. В таком случае настраивать локальный файл .env не потребуется. **Однако учтите, что этот вариант работает только при использовании GitHub Codespaces.** Если вместо этого вы используете Docker Desktop, файл .env все равно потребуется.
 
-## Заполнение файла `.env`
+## Заполнение `.env` файла
 
-Давайте быстро рассмотрим названия переменных, чтобы понять, что они означают:
+Кратко рассмотрим имена переменных, чтобы понять, что они означают:
 
 | Переменная  | Описание  |
 | :--- | :--- |
-| HUGGING_FACE_API_KEY | Это токен доступа пользователя, который вы настроили в своём профиле |
-| OPENAI_API_KEY | Это ключ авторизации для использования сервиса с конечными точками OpenAI, не относящимися к Azure |
-| AZURE_OPENAI_API_KEY | Это ключ авторизации для использования этого сервиса |
-| AZURE_OPENAI_ENDPOINT | Это конечная точка развернутого ресурса Azure OpenAI |
-| AZURE_OPENAI_DEPLOYMENT | Это конечная точка развертывания модели _генерации текста_ |
-| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | Это конечная точка развертывания модели _векторных представлений текста_ |
-| AZURE_INFERENCE_ENDPOINT | Это базовая конечная точка вашего ресурса Microsoft Foundry (например, `https://<resource-name>.services.ai.azure.com`), используемая для моделей Microsoft Foundry. В примерах к ней добавляется `/openai/v1/` |
-| AZURE_INFERENCE_CREDENTIAL | Это ключ API для вашего проекта Microsoft Foundry |
+| HUGGING_FACE_API_KEY | Это токен доступа пользователя, настроенный в вашем профиле |
+| OPENAI_API_KEY | Это ключ авторизации для использования службы с конечными точками OpenAI, не относящимися к Azure |
+| AZURE_OPENAI_API_KEY | Это ключ авторизации для использования данной службы |
+| AZURE_OPENAI_ENDPOINT | Это развернутая конечная точка ресурса Azure OpenAI |
+| AZURE_OPENAI_DEPLOYMENT | Это _генерация текста_ развернутая конечная точка модели |
+| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | Это _текстовые эмбеддинги_ развернутая конечная точка модели |
+| AZURE_INFERENCE_ENDPOINT | Это базовая конечная точка ресурса Microsoft Foundry (например `https://<resource-name>.services.ai.azure.com`), используемая для Microsoft Foundry Models. Примеры добавляют к ней `/openai/v1/` это значение |
+| AZURE_INFERENCE_CREDENTIAL | Это ключ API для проекта Microsoft Foundry |
 | | |
 
-Примечание: Последние две переменные Azure OpenAI соответствуют модели по умолчанию для чат-комплита (генерации текста) и векторного поиска (эмбеддингов) соответственно. Инструкции по их настройке будут приведены в соответствующих заданиях.
+Примечание. Последние две переменные Azure OpenAI задают модель по умолчанию для генерации ответов в чате (генерации текста) и векторного поиска (эмбеддингов) соответственно. Инструкции по их настройке будут приведены в соответствующих заданиях.
 
 ## Настройка Azure OpenAI: через портал
 
-> **Примечание:** Azure OpenAI Service теперь входит в состав [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). Ресурсы и развертывания по-прежнему отображаются в Azure Portal, но повседневное управление моделями (развертывания, песочница, мониторинг) теперь осуществляется через портал Foundry вместо прежней отдельной "Azure OpenAI Studio".
+> **Примечание:** Azure OpenAI Service теперь входит в состав [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). Ресурсы и развертывания по-прежнему отображаются на портале Azure, но повседневное управление моделями (развертываниями, песочницей и мониторингом) теперь выполняется на портале Foundry, а не в прежней отдельной среде «Azure OpenAI Studio».
 
-Значения эндпоинта и ключа Azure OpenAI вы найдете в [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst), поэтому начнем оттуда.
+Значения конечной точки и ключа Azure OpenAI можно найти на [портале Azure](https://portal.azure.com?WT.mc_id=academic-105485-koreyst) — давайте начнем с него.
 
-1. Перейдите в [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst).
-1. Нажмите опцию **Ключи и эндпоинт** в боковой панели (меню слева).
-1. Нажмите **Показать ключи** — вы увидите: КЛЮЧ 1, КЛЮЧ 2 и Эндпоинт.
-1. Используйте значение КЛЮЧ 1 для AZURE_OPENAI_API_KEY.
-1. Используйте значение Эндпоинт для AZURE_OPENAI_ENDPOINT.
+1. Перейдите на [портал Azure](https://portal.azure.com?WT.mc_id=academic-105485-koreyst)
+1. Нажмите **Ключи и конечная точка** на боковой панели (в меню слева).
+1. Нажмите **Показать ключи** — должны отобразиться следующие значения: KEY 1, KEY 2 и Endpoint.
+1. Используйте значение KEY 1 для AZURE_OPENAI_API_KEY
+1. Используйте значение Endpoint для AZURE_OPENAI_ENDPOINT
 
-Далее нам понадобятся эндпоинты для конкретных развернутых моделей.
+Далее нам нужны конечные точки для конкретных развернутых моделей.
 
-1. Нажмите опцию **Развертывания моделей** в боковой панели (левое меню) для ресурса Azure OpenAI.
-1. На открывшейся странице нажмите **Перейти в портал Microsoft Foundry** (или **Управление развертываниями**, в зависимости от типа ресурса).
+1. Нажмите **Развертывания моделей** на боковой панели (в меню слева) для ресурса Azure OpenAI.
+1. На открывшейся странице нажмите **Перейти на портал Microsoft Foundry** (или **Управление развертываниями**, в зависимости от типа ресурса)
 
-Вы попадете в портал Microsoft Foundry, где можно будет найти остальные значения, как описано ниже.
+Откроется портал Microsoft Foundry, где можно найти остальные значения, описанные ниже.
 
 ## Настройка Azure OpenAI: через портал Microsoft Foundry
 
-1. Перейдите в [портал Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) **через ваш ресурс**, как описано выше.
-1. Нажмите вкладку **Развертывания** (боковая панель слева), чтобы увидеть текущие развернутые модели.
-1. Если нужная модель не развернута, используйте **Развернуть модель** для ее развертывания из [каталога моделей](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
-1. Вам потребуется модель _генерации текста_ — мы рекомендуем: **gpt-5-mini**.
-1. Вам потребуется модель _векторных представлений текста_ — мы рекомендуем **text-embedding-3-small**.
+1. Перейдите на [портал Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) **из вашего ресурса** как описано выше.
+1. Нажмите вкладку **Развертывания** на (левой боковой панели) чтобы просмотреть развернутые модели.
+1. Если нужная вам модель не развернута, воспользуйтесь пунктом **Развернуть модель** и разверните ее из [каталога моделей](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+1. Вам понадобится _модель генерации текста_ — рекомендуем: **gpt-5-mini**
+1. Вам понадобится _модель создания текстовых эмбеддингов_ — рекомендуем **text-embedding-3-small**
 
-Теперь обновите переменные окружения, чтобы отражать используемое имя _развертывания_. Обычно оно совпадает с названием модели, если вы не меняли его явно. Например, у вас может быть:
+Теперь обновите переменные окружения, указав используемое _имя развертывания_ . Обычно оно совпадает с именем модели, если вы не задали его отдельно. Например, значения могут выглядеть так:
 
 ```bash
 AZURE_OPENAI_DEPLOYMENT='gpt-5-mini'
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='text-embedding-3-small'
 ```
 
-**Не забудьте сохранить файл .env после заполнения**. Теперь вы можете закрыть файл и вернуться к инструкциям для запуска ноутбука.
+**Не забудьте сохранить файл .env по завершении**. Теперь можно закрыть файл и вернуться к инструкциям по запуску записной книжки.
 
-## Настройка OpenAI: Из профиля
+## Настройка OpenAI: через профиль
 
-Ваш API-ключ OpenAI можно найти в вашем [аккаунте OpenAI](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst). Если у вас его нет, зарегистрируйтесь и создайте API-ключ. После получения ключа используйте его для заполнения переменной `OPENAI_API_KEY` в файле `.env`.
+Ключ API OpenAI можно найти в своей [учетной записи OpenAI](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst). Если у вас ее нет, зарегистрируйтесь и создайте ключ API. Получив ключ, укажите его в переменной `OPENAI_API_KEY` в `.env` файле.
 
-## Настройка Hugging Face: Из профиля
+## Настройка Hugging Face: через профиль
 
-Ваш токен Hugging Face можно найти в настройках профиля на странице [Access Tokens](https://huggingface.co/settings/tokens?WT.mc_id=academic-105485-koreyst). Не публикуйте и не делитесь токенами публично. Вместо этого создайте новый токен для использования в этом проекте и скопируйте его в файл `.env` под переменную `HUGGING_FACE_API_KEY`. _Примечание:_ технически это не API-ключ, но используется для аутентификации, поэтому мы сохраняем данное имя переменной для согласованности.
+Токен Hugging Face можно найти в профиле в разделе [Токены доступа](https://huggingface.co/settings/tokens?WT.mc_id=academic-105485-koreyst). Не публикуйте и не передавайте эти данные другим. Вместо этого создайте новый токен для данного проекта и скопируйте его в `.env` файл, в переменную `HUGGING_FACE_API_KEY` . _Примечание:_ Технически это не ключ API, а средство аутентификации; мы сохраняем такое название для единообразия.
 
-## Настройка Microsoft Foundry Models: Через портал
+## Настройка Microsoft Foundry Models: через портал
 
-> **Примечание:** Каталог моделей Microsoft Foundry Models включает модели от нескольких поставщиков. Использование не обязательно бесплатно: проверьте выставление счетов по подписке, цены на модели и квоты. В существующих примерах курса используется стандартный SDK OpenAI через конечную точку `/openai/v1/` ресурса.
+> **Примечание:** В Microsoft Foundry Models представлен каталог моделей от разных поставщиков. Использование не обязательно бесплатно: проверьте тарификацию подписки, цены на модели и квоты. В существующих примерах курса используется стандартный пакет SDK OpenAI через конечную точку `/openai/v1/` ресурса.
 
-1. Перейдите в [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) и создайте проект Foundry (или откройте существующий).
+1. Перейдите на [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) и создайте (или откройте) проект Foundry.
 1. Просмотрите [каталог моделей](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) и разверните модель, например `gpt-5-mini`.
-1. На странице проекта **Обзор** скопируйте **конечную точку** и **ключ API**.
-1. Используйте значение ключа для `AZURE_INFERENCE_CREDENTIAL`, а базовый URL-адрес ресурса — для `AZURE_INFERENCE_ENDPOINT` в файле `.env` — только `https://<resource-name>.services.ai.azure.com`, без суффикса `/models` или `/api/projects/...`. Примеры добавляют к нему `/openai/v1/` и используют SDK `openai`, поэтому одна и та же конечная точка работает с моделями OpenAI (например, `gpt-5-mini`) и другими моделями из каталога (например, `Llama-3.3-70B-Instruct`).
+1. На странице **Обзор** проекта скопируйте **конечную точку** и **ключ API**.
+1. Используйте значение ключа для `AZURE_INFERENCE_CREDENTIAL` а базовый URL ресурса — для `AZURE_INFERENCE_ENDPOINT` в вашем `.env` файле — только `https://<resource-name>.services.ai.azure.com`, без суффикса `/models` или `/api/projects/...` . Примеры добавляют к ней `/openai/v1/` и используют `openai` SDK, поэтому одна и та же конечная точка подходит для моделей OpenAI (например `gpt-5-mini`) и других моделей из каталога (например `Llama-3.3-70B-Instruct`).
 
-### Урок 17: настройка агента без ключа
+### Урок 17: настройка агента без ключей
 
 [Урок 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) использует **конечную точку
-проекта**, а не указанный выше базовый URL ресурса. Для этого требуется Python 3.11+ (или .NET 8
-SDK), развертывание модели и удостоверение Entra с ролью **Foundry User**
-(ранее **Azure AI User**) в
-соответствующей области действия. Для создания ресурсов и развертываний требуются дополнительные разрешения.
-Следуйте [краткому руководству по ресурсу Foundry](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst).
+проекта**, , а не указанную выше базовую конечную точку ресурса. Требуется Python 3.12+ (или .NET 8
+SDK), развернутая модель и удостоверение Entra с ролью **Пользователь Foundry** в области
+(ранее называвшейся **Пользователь Azure AI**) с
+соответствующей областью действия. Для создания ресурса и развертывания/требуются дополнительные разрешения.
+Следуйте инструкциям [краткого руководства по ресурсам Foundry](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst).
 
-Выполните `az login`, выберите свою подписку, затем скопируйте из урока 17
-[`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) в `.env` в каталог этого урока:
+Запустите `az login`, выберите подписку и скопируйте конечную точку урока 17
+[`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) в `.env` каталог этого урока:
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
 FOUNDRY_MODEL=<your-gpt-5-mini-deployment-name>
 ```
 
-Установите закреплённые зависимости урока, а не добавляйте Agent Framework в
-общую среду курса. В примерах используется `AzureCliCredential` в Python и
-`DefaultAzureCredential` в .NET. Для развернутых приложений явно настройте управляемую
-учётную запись. Ключ API модели или учётные данные GitHub не нужны.
+Установите закрепленные зависимости для этого урока, а не добавляйте Agent Framework в общую среду
+курса. В примерах используются `AzureCliCredential` в Python и
+`DefaultAzureCredential` в .NET. Для развернутых приложений явно настройте управляемое удостоверение. Ключ API модели и учетные данные GitHub не требуются.
+Управляемое удостоверение необходимо настроить явно. Ключ API модели и учетные данные GitHub не требуются.
 
-## Оффлайн / локальные провайдеры
+## Автономная работа / Локальные поставщики
 
-Если вы вовсе не хотите использовать облачную подписку, вы можете запускать совместимые открытые модели напрямую на своем устройстве:
+Если вы предпочитаете вовсе не пользоваться облачной подпиской, можно запускать совместимые модели с открытым исходным кодом непосредственно на своем устройстве:
 
-- **[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)** - локальное решение от Microsoft. Оно автоматически выбирает лучший доступный провайдер исполнения (NPU, GPU или CPU) и предоставляет совместимый с OpenAI эндпоинт, так что вы можете использовать большую часть примеров из этого курса с минимальными изменениями. См. [документацию Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) для начала или установите с помощью `winget install Microsoft.FoundryLocal` (Windows) / `brew install microsoft/foundrylocal/foundrylocal` (macOS).
-- **[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst)** - популярная альтернатива для запуска открытых моделей, таких как Llama, Phi, Mistral и Gemma локально.
+- **[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)** — среда выполнения Microsoft на устройстве. Она автоматически выбирает оптимальный поставщик вычислений (NPU, GPU или CPU) и предоставляет конечную точку, совместимую с OpenAI, поэтому большую часть примеров кода курса можно использовать практически без изменений. Инструкции по началу работы см. в [документации Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) или установите программу с помощью `winget install Microsoft.FoundryLocal` (Windows) / `brew install microsoft/foundrylocal/foundrylocal` (macOS).
+- **[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst)** — популярная альтернатива для локального запуска таких моделей с открытым исходным кодом, как Llama, Phi, Mistral и Gemma.
 
-
-См. [Урок 19: Создание с помощью SLM](../19-slm/README.md?WT.mc_id=academic-105485-koreyst) для практических примеров с использованием обоих вариантов.
+См. [урок 19: работа с малыми языковыми моделями](../19-slm/README.md?WT.mc_id=academic-105485-koreyst) где приведены практические примеры использования обоих вариантов.
 
 ---
 

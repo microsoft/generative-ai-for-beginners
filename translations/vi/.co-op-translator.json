@@ -6,22 +6,22 @@
     "translation_date": "2026-07-14T09:23:44+00:00"
   },
   "00-course-setup/02-setup-local.md": {
-    "language_code": "vi",
-    "original_hash": "58b966ae289552bed60053ea11ca14a1",
+    "original_hash": "cc9831a3ad04374e02ec14ee6d17db91",
+    "translation_date": "2026-12-12T03:34:58+00:00",
     "source_file": "00-course-setup/02-setup-local.md",
-    "translation_date": "2026-12-07T00:56:34+00:00"
+    "language_code": "vi"
   },
   "00-course-setup/03-providers.md": {
-    "language_code": "vi",
-    "original_hash": "affa0fe14b84ca0be9343b932c34e999",
+    "original_hash": "19947b77a7c27eb3a9d8404b08179d66",
+    "translation_date": "2026-12-12T03:35:27+00:00",
     "source_file": "00-course-setup/03-providers.md",
-    "translation_date": "2026-12-07T00:57:06+00:00"
+    "language_code": "vi"
   },
   "00-course-setup/README.md": {
-    "language_code": "vi",
-    "original_hash": "18be6af43912a55f5aedb27dab517d13",
+    "original_hash": "a47b05653930e9c21d809ea324c323c4",
+    "translation_date": "2026-12-12T03:34:16+00:00",
     "source_file": "00-course-setup/README.md",
-    "translation_date": "2026-12-07T00:56:10+00:00"
+    "language_code": "vi"
   },
   "01-introduction-to-genai/README.md": {
     "language_code": "vi",
@@ -42,10 +42,10 @@
     "translation_date": "2025-10-17T20:33:23+00:00"
   },
   "04-prompt-engineering-fundamentals/README.md": {
-    "language_code": "vi",
-    "original_hash": "aa6b9b2fbd3bffa792be8d836a92008a",
+    "original_hash": "ef91e319a5f00ceb9ec2335cd1b3f633",
+    "translation_date": "2026-12-12T03:38:48+00:00",
     "source_file": "04-prompt-engineering-fundamentals/README.md",
-    "translation_date": "2026-07-16T18:43:27+00:00"
+    "language_code": "vi"
   },
   "04-prompt-engineering-fundamentals/python/aoai-assignment.ipynb": {
     "language_code": "vi",
@@ -138,10 +138,10 @@
     "translation_date": "2026-12-07T00:13:29+00:00"
   },
   "08-building-search-applications/README.md": {
-    "language_code": "vi",
-    "original_hash": "74ac65015aa35aefff455c2228fbc81e",
+    "original_hash": "58cfce57c94ddca9bb16c44c24273758",
+    "translation_date": "2026-12-12T03:39:16+00:00",
     "source_file": "08-building-search-applications/README.md",
-    "translation_date": "2026-12-07T00:58:22+00:00"
+    "language_code": "vi"
   },
   "08-building-search-applications/python/aoai-assignment.ipynb": {
     "language_code": "vi",
@@ -168,8 +168,8 @@
     "translation_date": "2026-12-07T00:16:32+00:00"
   },
   "08-building-search-applications/scripts/README.md": {
-    "original_hash": "717e720833ad22d435e6759fa91713b2",
-    "translation_date": "2026-12-11T18:37:22+00:00",
+    "original_hash": "ba8b2b4124562f4aae520081c76c7b2f",
+    "translation_date": "2026-12-12T03:39:26+00:00",
     "source_file": "08-building-search-applications/scripts/README.md",
     "language_code": "vi"
   },
@@ -276,10 +276,10 @@
     "translation_date": "2026-07-14T09:09:40+00:00"
   },
   "17-ai-agents/README.md": {
-    "language_code": "vi",
-    "original_hash": "91558e7ec96553d691fad7f8b187dfc3",
+    "original_hash": "be440756995e53a15dc2caf8a540f465",
+    "translation_date": "2026-12-12T03:33:47+00:00",
     "source_file": "17-ai-agents/README.md",
-    "translation_date": "2026-12-07T00:54:06+00:00"
+    "language_code": "vi"
   },
   "18-fine-tuning/README.md": {
     "language_code": "vi",
@@ -330,10 +330,10 @@
     "translation_date": "2026-12-07T00:12:05+00:00"
   },
   "AGENTS.md": {
-    "language_code": "vi",
-    "original_hash": "df7ec46bcf75a1f6b656af5c4b993902",
+    "original_hash": "2e88f94b46f4dfcdc990e6efd2e42d67",
+    "translation_date": "2026-12-12T03:32:03+00:00",
     "source_file": "AGENTS.md",
-    "translation_date": "2026-12-07T00:48:48+00:00"
+    "language_code": "vi"
   },
   "CHANGELOG.md": {
     "language_code": "vi",
@@ -348,16 +348,16 @@
     "translation_date": "2025-07-09T05:45:56+00:00"
   },
   "CONTRIBUTING.md": {
-    "language_code": "vi",
-    "original_hash": "942743463711c19590ab30691db19e14",
+    "original_hash": "ded9803f0b7d6bb64ca82c6b0970bfbf",
+    "translation_date": "2026-12-12T03:32:30+00:00",
     "source_file": "CONTRIBUTING.md",
-    "translation_date": "2026-12-07T00:49:14+00:00"
+    "language_code": "vi"
   },
   "README.md": {
-    "language_code": "vi",
-    "original_hash": "87899fa13f5be10c01bbe32606845ede",
+    "original_hash": "c3e1308d2e9166c3bba87765deb7d8da",
+    "translation_date": "2026-12-12T03:31:26+00:00",
     "source_file": "README.md",
-    "translation_date": "2026-12-07T00:47:26+00:00"
+    "language_code": "vi"
   },
   "SECURITY.md": {
     "language_code": "vi",

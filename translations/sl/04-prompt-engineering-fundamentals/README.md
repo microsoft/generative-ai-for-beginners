@@ -1,209 +1,208 @@
-# Osnove oblikovanja pozivov
+# Osnove inženiringa pozivov
 
-[![Osnove oblikovanja pozivov](../../../translated_images/sl/04-lesson-banner.a2c90deba7fedacd.webp)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
+[![Osnove inženiringa pozivov](../../../translated_images/sl/04-lesson-banner.a2c90deba7fedacd.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
 
 ## Uvod
-Ta modul pokriva osnovne pojme in tehnike za ustvarjanje učinkovitih pozivov v generativnih modelih AI. Pomemben je tudi način, kako napišete svoj poziv za LLM. Dobro oblikovan poziv lahko doseže boljšo kakovost odgovora. Kaj pa pravzaprav pomenita izraza _poziv_ in _oblikovanje pozivov_? In kako izboljšati vhodni poziv, ki ga pošljem LLM? Na ta vprašanja bomo poskušali odgovoriti v tem in naslednjem poglavju.
+Ta modul obravnava bistvene koncepte in tehnike za ustvarjanje učinkovitih pozivov za generativne modele UI. Pomembno je tudi, kako oblikujete poziv za LLM. Skrbno oblikovan poziv lahko zagotovi kakovostnejši odgovor. Toda kaj točno pomenijo izrazi, kot sta _poziv_ in _inženiring pozivov_ ? In kako lahko izboljšam _vhod_ , ki ga pošljem LLM-ju? Na ta vprašanja bomo poskušali odgovoriti v tem in naslednjem poglavju.
 
-_Generativna AI_ je sposobna ustvarjati novo vsebino (npr. besedilo, slike, zvok, kodo itd.) kot odziv na uporabniške zahteve. To doseže z uporabo _velikih jezikovnih modelov_ (LLM), kot je serija GPT podjetja OpenAI ("Generative Pre-trained Transformer"), ki so usposobljeni za uporabo naravnega jezika in kode.
+_Generativna UI_ lahko ustvarja novo vsebino (npr. besedilo, slike, zvok, kodo itd.) kot odgovor na zahteve uporabnikov. To dosega z uporabo _velikih jezikovnih modelov_ kot je OpenAI GPT (»Generative Pre-trained Transformer«) serije, ki so bili naučeni uporabljati naravni jezik in kodo.
 
-Uporabniki lahko zdaj z modeli komunicirajo z uporabo znanih paradigm, kot je klepet, brez potrebe po kakršnemkoli tehničnem znanju ali usposabljanju. Modeli so _pozivno temelječi_ - uporabniki pošljejo besedilni vhod (poziv) in dobijo AI odgovor (dokončanje). Nato lahko iterativno "klepetajo z AI" v večkrogovnih pogovorih, izboljšujejo svoj poziv, dokler odgovor ne ustreza njihovim pričakovanjem.
+Uporabniki lahko zdaj s temi modeli komunicirajo na znane načine, na primer prek klepeta, ne da bi potrebovali tehnično znanje ali usposabljanje. Modeli temeljijo na _pozivih_ – uporabniki pošljejo besedilni vhod (poziv) in prejmejo odgovor UI (izhod). Nato lahko z UI klepetajo v večkrožnih pogovorih in sproti izboljšujejo poziv, dokler odgovor ne ustreza njihovim pričakovanjem.
 
-"Pozivi" postanejo primarni _programski vmesnik_ za generativne AI aplikacije, saj modelom povedo, kaj naj naredijo, in vplivajo na kakovost vrnjenih odgovorov. "Oblikovanje pozivov" je hitro rastoče področje, ki se osredotoča na _načrtovanje in optimizacijo_ pozivov za zagotavljanje doslednih in kakovostnih odgovorov v obsegu.
+»Pozivi« zdaj postajajo glavni _programski vmesnik_ za aplikacije generativne UI, saj modelom povedo, kaj naj naredijo, in vplivajo na kakovost prejetih odgovorov. »Inženiring pozivov« je hitro rastoče področje, ki se osredotoča na _oblikovanje in optimizacijo_ pozivov za dosledne in kakovostne odgovore v velikem obsegu.
 
-## Cilji učenja
+## Učni cilji
 
-V tej lekciji se bomo naučili, kaj je oblikovanje pozivov, zakaj je pomembno in kako lahko ustvarimo učinkovitejše pozive za določen model in namen aplikacije. Spoznali bomo osnovne pojme in dobre prakse oblikovanja pozivov ter spoznali interaktivno okolje Jupyter zvezkov "peskovnik", kjer lahko vidimo to znanje uporabljeno na dejanskih primerih.
+V tej lekciji bomo spoznali, kaj je inženiring pozivov, zakaj je pomemben in kako lahko oblikujemo učinkovitejše pozive za določen model in cilj aplikacije. Razumeli bomo ključne koncepte in najboljše prakse inženiringa pozivov ter spoznali interaktivno okolje »peskovnika« Jupyter Notebooks, v katerem si bomo te koncepte ogledali na praktičnih primerih.
 
-Do konca te lekcije bomo znali:
+Ob koncu te lekcije bomo znali:
 
-1. Razložiti, kaj je oblikovanje pozivov in zakaj je pomembno.
-2. Opisati sestavine poziva in kako se uporabljajo.
-3. Spoznati najboljše prakse in tehnike oblikovanja pozivov.
-4. Uporabiti naučene tehnike na resničnih primerih z uporabo OpenAI končne točke.
+1. Pojasniti, kaj je inženiring pozivov in zakaj je pomemben.
+2. Opisati sestavne dele poziva in njihovo uporabo.
+3. Spoznati najboljše prakse in tehnike inženiringa pozivov.
+4. Uporabiti pridobljene tehnike na praktičnih primerih z uporabo končne točke OpenAI.
 
 ## Ključni izrazi
 
-Oblikovanje pozivov: Postopek načrtovanja in izboljševanja vhodov, ki usmerjajo AI modele k ustvarjanju želenih izhodov.
-Tokenizacija: Postopek pretvarjanja besedila v manjše enote, imenovane tokeni, ki jih model lahko razume in obdela.
-Modeli LLM s prilagojenimi navodili: Veliki jezikovni modeli (LLM), ki so dodatno prilagojeni z določenimi navodili za izboljšanje natančnosti in relevantnosti odgovorov.
+Inženiring pozivov: praksa oblikovanja in izboljševanja vhodov, ki usmerjajo modele UI k želenim izhodom.
+Tokenizacija: postopek pretvorbe besedila v manjše enote, imenovane tokeni, ki jih model lahko razume in obdela.
+Z navodili prilagojeni LLM-ji: veliki jezikovni modeli (LLM-ji) ki so bili dodatno prilagojeni s posebnimi navodili, da bi izboljšali točnost in ustreznost svojih odgovorov.
 
-## Okolje za učenje
+## Učni peskovnik
 
-Oblikovanje pozivov je trenutno bolj umetnost kot znanost. Najboljši način za izboljšanje intuicije je _več vaje_ in sprejetje pristopa poskusov in napak, ki združuje strokovno znanje domene uporabe s priporočenimi tehnikami in optimizacijami, specifičnimi za model.
+Inženiring pozivov je trenutno bolj umetnost kot znanost. Najboljši način, da izboljšamo svojo intuicijo na tem področju, je, da _več vadimo_ in uporabimo pristop poskusov in napak, ki združuje strokovno znanje s področja uporabe s priporočenimi tehnikami in optimizacijami za posamezne modele.
 
-Jupyter zvezek, ki spremlja to lekcijo, ponuja _peskovnik_, kjer lahko preizkusite, kar se naučite - sproti ali kot del kodnega izziva na koncu. Za izvajanje vaj boste potrebovali:
+Jupyter Notebook, ki je priložen tej lekciji, ponuja _peskovniško_ okolje, v katerem lahko sproti preizkušate naučeno ali pa to storite v okviru izziva s kodo na koncu. Za izvedbo vaj boste potrebovali:
 
-1. **Azure OpenAI API ključ** - končno točko storitve za nameščeni LLM.
-2. **Python izvajalno okolje** - v katerem lahko zaženete zvezek.
-3. **Lokalne okoljske spremenljivke** - _zaključite [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) korake zdaj, da boste pripravljeni_.
+1. **Ključ API-ja Azure OpenAI** – končno točko storitve za nameščeni LLM.
+2. **Okolje izvajanja Python** – v katerem je mogoče zagnati Notebook.
+3. **Lokalne okoljske spremenljivke** - _zdaj dokončajte korake [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) za pripravo_.
 
-Zvezek vsebuje _začetne_ vaje - a spodbujamo vas, da dodate lastne _Markdown_ (opisne) in _Kode_ (pozivne zahtevke) razdelke za preizkušanje več primerov ali idej - in si tako zgradite intuicijo za oblikovanje pozivov.
+Notebook vsebuje _začetne_ vaje, vendar vas spodbujamo, da dodate svoje _opise v Markdownu_ (in) ter _zahteve za pozive s kodo_ (v razdelkih) ter preizkusite več primerov ali zamisli in poglobite svojo intuicijo za oblikovanje pozivov.
 
-## Ilustriran vodnik
+## Ilustrirani vodnik
 
-Želite pred začetkom lekcije dobiti velik pregled tem, ki jih ta zajema? Oglejte si ta ilustriran vodnik, ki vam poda občutek glavnih tem in ključnih spoznanj, o katerih razmislite pri vsaki od njih. Načrt lekcije vas vodi od razumevanja osnovnih pojmov in izzivov do njihove obravnave z relevantnimi tehnikami oblikovanja pozivov in najboljšimi praksami. Upoštevajte, da se razdelek "Napredne tehnike" v tem vodniku nanaša na vsebino, zajeto v _naslednjem_ poglavju tega kurikuluma.
+Želite pred začetkom dobiti splošen pregled vsebine te lekcije? Oglejte si ta ilustrirani vodnik, ki predstavi glavne obravnavane teme in ključne ugotovitve, o katerih velja razmisliti pri vsaki od njih. Načrt lekcije vas vodi od razumevanja ključnih konceptov in izzivov do njihovega obravnavanja z ustreznimi tehnikami inženiringa pozivov in najboljšimi praksami. Upoštevajte, da se razdelek »Napredne tehnike« v tem vodniku nanaša na vsebino, obravnavano v _naslednjem_ poglavju tega učnega načrta.
 
-![Ilustriran vodnik po oblikovanju pozivov](../../../translated_images/sl/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp)
+![Ilustrirani vodnik po inženiringu pozivov](../../../translated_images/sl/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp?WT.mc_id=academic-105485-koreyst)
 
-## Naš startup
+## Naše zagonsko podjetje
 
-Pogovorimo se zdaj, kako se _ta tema_ povezuje z našim poslanstvom startup podjetja, da [prinesemo AI inovacije v izobraževanje](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Želimo ustvarjati AI-podprte aplikacije za _personalizirano učenje_ - razmislimo torej, kako bi različni uporabniki naše aplikacije lahko "načrtovali" pozive:
+Zdaj pa poglejmo, kako se _ta tema_ povezuje s poslanstvom našega zagonskega podjetja, da [v izobraževanje vpeljemo inovacije UI](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Želimo razvijati aplikacije, ki jih poganja UI, za _personalizirano učenje_ – zato razmislimo, kako bi lahko različni uporabniki naše aplikacije »oblikovali« pozive:
 
-- **Administratorji** lahko AI prosijo, naj _analizira podatke učnih načrtov za ugotavljanje vrzeli v pokritosti_. AI lahko povzame rezultate ali jih prikaže s kodo.
-- **Učitelji** lahko AI prosijo, naj _ustvari učni načrt za ciljno skupino in temo_. AI lahko zgradi personaliziran načrt v določenem formatu.
-- **Učenci** lahko AI prosijo, naj jih _poučuje v zahtevni snovi_. AI zdaj lahko vodi učence z lekcijami, namigi in primeri, prilagojenimi njihovi ravni.
+- **Skrbniki** bi lahko prosili UI, naj _analizira podatke o učnem načrtu in prepozna vrzeli v obravnavi_. UI lahko povzame rezultate ali jih prikaže s kodo.
+- **Izobraževalci** bi lahko prosili UI, naj _pripravi učni načrt za ciljno skupino in temo_. UI lahko izdela prilagojen načrt v določeni obliki.
+- **Učenci** bi lahko prosili UI, naj _jih vodi pri zahtevnem predmetu_. UI lahko zdaj učence vodi z lekcijami, namigi in primeri, prilagojenimi njihovi ravni.
 
-To je šele vrh ledene gore. Oglejte si [Pozive za izobraževanje](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) - odprtokodno knjižnico pozivov, ki jo urejajo strokovnjaki za izobraževanje - da dobite širši vpogled v možnosti! _Poskusite zagnati nekaj teh pozivov v peskovniku ali uporabite OpenAI Playground, da vidite, kaj se zgodi!_
+To je le vrh ledene gore. Oglejte si [Pozive za izobraževanje](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) – odprtokodno knjižnico pozivov, ki so jo pripravili strokovnjaki za izobraževanje – in odkrijte širše možnosti! _Poskusite zagnati nekaj teh pozivov v peskovniku ali uporabiti OpenAI Playground ter preverite, kaj se zgodi!_
 
 <!--
-PREDLOGA LEKCIJE:
-Ta enota naj pokriva osnovni pojem #1.
-Pojem okrepite s primeri in referencami.
+LESSON TEMPLATE:
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-POJEM #1:
-Oblikovanje pozivov.
-Opredelite in razložite, zakaj je potrebno.
+CONCEPT #1:
+Prompt Engineering.
+Define it and explain why it is needed.
 -->
 
-## Kaj je oblikovanje pozivov?
+## Kaj je inženiring pozivov?
 
-Lekcijo smo začeli z definicijo **oblikovanja pozivov** kot procesa _načrtovanja in optimizacije_ besedilnih vhodov (pozivov) za zagotavljanje doslednih in kakovostnih odgovorov (dokončanj) za določen namen aplikacije in model. Ta postopek lahko razdelimo na 2 koraka:
+To lekcijo smo začeli z opredelitvijo **inženiringa pozivov** kot postopka _oblikovanja in optimizacije_ besedilnih vhodov ((pozivov)) za zagotavljanje doslednih in kakovostnih odgovorov ((izhodov)) za določen cilj aplikacije in model. To lahko razumemo kot dvostopenjski postopek:
 
-- _načrtovanje_ začetnega poziva za določen model in namen
-- _izboljšave_ poziva iterativno, da se izboljša kakovost odgovora
+- _oblikovanje_ začetnega poziva za določen model in cilj
+- _izboljševanje_ poziva v več korakih za izboljšanje kakovosti odgovora
 
-Gre za proces poskusov in napak, ki zahteva uporabniško intuicijo in trud za dosego optimalnih rezultatov. Zakaj je torej pomembno? Za odgovor najprej moramo razumeti tri pojme:
+To je nujno postopek poskusov in napak, ki za doseganje optimalnih rezultatov zahteva uporabnikovo intuicijo in trud. Zakaj je torej pomemben? Za odgovor na to vprašanje moramo najprej razumeti tri koncepte:
 
-- _Tokenizacija_ = kako model "vidi" poziv
-- _Osnovni LLM_ = kako temeljni model "obdeluje" poziv
-- _LLM s prilagojenimi navodili_ = kako model zdaj vidi "naloge"
+- _Tokenizacija_ = kako model »vidi« poziv
+- _Osnovni LLM-ji_ = kako temeljni model »obdela« poziv
+- _Z navodili prilagojeni LLM-ji_ = kako lahko model zdaj prepozna »naloge«
 
 ### Tokenizacija
 
-LLM pozive vidi kot _sekvenco tokenov_, kjer različni modeli (ali različice modela) iste pozive razdelijo na tokene različno. Ker so LLM usposobljeni na tokenih (ne na surovem besedilu), način tokenizacije pozivov neposredno vpliva na kakovost ustvarjenega odgovora.
+LLM vidi pozive kot _zaporedje tokenov_ pri čemer lahko različni modeli (ali različice modela) isti poziv tokenizirajo na različne načine. Ker se LLM-ji učijo na tokenih (in ne na neobdelanem besedilu), način tokenizacije pozivov neposredno vpliva na kakovost ustvarjenega odgovora.
 
-Za intuitivno razumevanje tokenizacije preizkusite orodja, kot je [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) prikazan spodaj. Vnesite svoj poziv in opazujte, kako se pretvori v tokene, pri tem bodite pozorni na obravnavo presledkov in ločil. Upoštevajte, da ta primer prikazuje starejši LLM (GPT-3) - zato lahko uporaba novejšega modela da drugačen rezultat.
+Če želite dobiti občutek za delovanje tokenizacije, preizkusite orodja, kot je [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) spodaj. Vnesite svoj poziv in preverite, kako se pretvori v tokene; bodite pozorni na obravnavo presledkov in ločil. Upoštevajte, da je v tem primeru prikazan starejši LLM (GPT-3) – če poskusite z novejšim modelom, se lahko rezultat razlikuje.
 
-![Tokenizacija](../../../translated_images/sl/04-tokenizer-example.e71f0a0f70356c5c.webp)
+![Tokenizacija](../../../translated_images/sl/04-tokenizer-example.e71f0a0f70356c5c.webp?WT.mc_id=academic-105485-koreyst)
 
-### Pojem: Temeljni modeli
+### Koncept: temeljni modeli
 
-Ko je poziv razdeljen na tokene, je glavna funkcija ["Osnovnega LLM"](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (temeljnega modela) napovedovanje naslednjega tokena v zaporedju. Ker so LLM trenirani na obsežnih besedilnih podatkih, razumejo statistične zveze med tokeni in lahko napovedujejo z določeno gotovostjo. Opomba: ne razumejo _pomena_ besed v pozivu ali tokenu; vidijo le vzorec, ki ga lahko "dokončajo" z naslednjo napovedjo. Napoved lahko nadaljujejo, dokler jih uporabnik ne prekine ali ne nastopi vnaprej določen pogoj.
+Ko je poziv tokeniziran, je glavna naloga [»osnovnega LLM-ja«](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (oziroma temeljnega modela) napovedati naslednji token v zaporedju. Ker se LLM-ji učijo na ogromnih besedilnih zbirkah podatkov, dobro zaznavajo statistične povezave med tokeni in lahko napovedujejo z določeno mero zaupanja. Upoštevajte, da ne razumejo _pomena_ besed v pozivu ali tokenu; vidijo le vzorec, ki ga lahko »dopolnijo« z naslednjo napovedjo. Zaporedje lahko nadaljujejo, dokler ga uporabnik ne prekine ali dokler ni izpolnjen vnaprej določen pogoj.
 
-Želite videti, kako deluje dokončanje na podlagi poziva? Vnesite zgornji poziv v [Microsoft Foundry playground](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) z privzetimi nastavitvami. Sistem obravnava pozive kot zahteve po informacijah - zato boste dobili odgovor, ki ustreza temu kontekstu.
+Želite videti, kako deluje dopolnjevanje na podlagi pozivov? Zgornji poziv vnesite v [igrišče Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) s privzetimi nastavitvami. Sistem je nastavljen tako, da pozive obravnava kot zahteve po informacijah, zato bi moral ustvariti odgovor, ki ustreza temu kontekstu.
 
-Kaj pa, če bi uporabnik želel videti nekaj specifičnega, kar ustreza določenim kriterijem ali cilju naloge? Takrat vstopijo na sceno modeli LLM s prilagojenimi navodili.
+Kaj pa, če želi uporabnik nekaj konkretnega, kar ustreza določenim merilom ali cilju naloge? Tu pridejo na vrsto _z navodili prilagojeni_ LLM-ji.
 
-![Dokončanje klepeta z osnovnim LLM](../../../translated_images/sl/04-playground-chat-base.65b76fcfde0caa67.webp)
+![Dopolnjevanje klepeta z osnovnim LLM-jem](../../../translated_images/sl/04-playground-chat-base.65b76fcfde0caa67.webp?WT.mc_id=academic-105485-koreyst)
 
-### Pojem: LLM s prilagojenimi navodili
+### Koncept: LLM-ji, prilagojeni z navodili
 
-[LLM s prilagojenimi navodili](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) začne z osnovnim modelom in ga dodatno prilagodi z uporabo primerov ali vhodno/izhodnih parov (npr. večkrogovnih "sporočil"), ki vsebujejo jasna navodila - in AI skuša slediti temu navodilu.
+LLM, [prilagojen z navodili,](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) začne s temeljnim modelom in ga dodatno prilagodi s primeri ali pari vhodnih/in izhodnih podatkov (npr. večkrožnimi »sporočili«) ki lahko vsebujejo jasna navodila, odgovor UI pa jim poskuša slediti.
 
-Uporablja tehnike, kot je okrepljeno učenje z človekovim povratnim informacijam (RLHF), ki model nauči _sledenja navodilom_ in _učenja iz povratnih informacij_, da so odgovori bolje prilagojeni praktičnim aplikacijam in bolj relevantni za uporabniške cilje.
+Pri tem se uporabljajo tehnike, kot je učenje s spodbujevanjem na podlagi povratnih informacij ljudi ((RLHF),) s katerimi lahko model naučimo _slediti navodilom_ in _se učiti iz povratnih informacij,_ da ustvarja odgovore, primernejše za praktično uporabo in bolj skladne s cilji uporabnikov.
 
-Preizkusimo to - vrnite se k zgornjemu pozivu, a spremenite _sistemsko sporočilo_ in kot kontekst dodajte naslednje navodilo:
+Preizkusimo to – vrnimo se k zgornjemu pozivu, vendar zdaj spremenimo _sistemsko sporočilo,_ da bo vsebovalo naslednja navodila:
 
-> _Povzemite vsebino, ki vam je dana, za učenca drugega razreda. Rezultat naj bo en odstavek s 3-5 ključnimi točkami._
+> _Povzemi vsebino, ki ti je bila posredovana, za učenca 2. razreda. Odgovor naj bo en odstavek s 3–5 alinejami.._
 
-Vidite, kako je rezultat zdaj usklajen z željenim ciljem in formatom? Učitelj lahko ta odgovor neposredno uporabi v svojih diapozitivih za tisti razred.
+Opazite, kako je rezultat zdaj prilagojen želenemu cilju in obliki? Izobraževalec lahko ta odgovor zdaj neposredno uporabi na prosojnicah za ta razred.
 
-![Dokončanje klepeta z LLM s prilagojenimi navodili](../../../translated_images/sl/04-playground-chat-instructions.b30bbfbdf92f2d05.webp)
+![Dopolnjevanje klepeta z LLM-jem, prilagojenim z navodili](../../../translated_images/sl/04-playground-chat-instructions.b30bbfbdf92f2d05.webp?WT.mc_id=academic-105485-koreyst)
 
-## Zakaj potrebujemo oblikovanje pozivov?
+## Zakaj potrebujemo inženiring pozivov?
 
-Ko razumemo, kako LLM obdelujejo pozive, se pogovorimo, _zakaj_ potrebujemo oblikovanje pozivov. Odgovor je v tem, da trenutni LLM postavljajo več izzivov, ki otežujejo doseganje _zanesljivih in doslednih dokončanj_ brez truda pri ustvarjanju in optimizaciji pozivov. Na primer:
+Zdaj, ko vemo, kako LLM-ji obdelujejo pozive, se pogovorimo o tem, _zakaj_ potrebujemo inženiring pozivov. Odgovor je v tem, da današnji LLM-ji prinašajo več izzivov, zaradi katerih je _zanesljive in dosledne odgovore_ težje doseči, če ne vložimo truda v oblikovanje in optimizacijo pozivov. Na primer:
 
-1. **Odgovori modela so stohastični.** _Isti poziv_ bo verjetno z različnimi modeli ali različicami modela ustvaril različne odgovore. Lahko se zgodi celo, da isti model ob različnih časih poda različne rezultate. _Tehnike oblikovanja pozivov nam lahko pomagajo zmanjšati te variacije z boljšimi varovali_.
+1. **Odzivi modelov so stohastični.** Isti _poziv_ bo pri različnih modelih ali različicah modela verjetno ustvaril različne odgovore. Rezultati se lahko razlikujejo celo pri _istem modelu_ v različnih trenutkih. _Tehnike inženiringa pozivov lahko pomagajo zmanjšati ta odstopanja z boljšimi varovalkami._.
 
-1. **Modeli lahko izmišljajo odgovore.** Modeli so predhodno usposobljeni na _velikih, a omejenih_ naborih podatkov, zato nimajo znanja o pojmih zunaj tega obsega usposabljanja. Posledično lahko ustvarijo odgovore, ki so netočni, izmišljeni ali direktno nasprotujoči se znanim dejstvom. _Tehnike oblikovanja pozivov uporabnikom pomagajo prepoznati in blažiti takšne izmišljotine, npr. z zahtevo po navedbah virov ali razlogovanju_.
+1. **Modeli si lahko izmislijo odgovore.** Modeli so vnaprej naučeni na _obsežnih, a končnih_ zbirkah podatkov, kar pomeni, da ne poznajo konceptov zunaj obsega teh podatkov. Zato lahko ustvarijo netočne, izmišljene ali znanim dejstvom neposredno nasprotujoče si odgovore. _Tehnike inženiringa pozivov uporabnikom pomagajo prepoznati in ublažiti takšne izmišljotine, na primer tako, da UI prosijo za vire ali utemeljitev._.
 
-1. **Zmožnosti modelov se razlikujejo.** Novejši modeli ali generacije modelov imajo bogatejše zmogljivosti, a prinesejo tudi edinstvene posebnosti in kompromis med stroški in kompleksnostjo. _Oblikovanje pozivov nam lahko pomaga razviti najboljše prakse in delovne tokove, ki abstraktno premagujejo razlike in se prilagajajo posebnim zahtevam modelov na načine, ki so razširljivi in nemoteči_.
+1. **Zmogljivosti modelov se razlikujejo.** Novejši modeli oziroma generacije modelov bodo zmogljivejši, vendar prinašajo tudi posebnosti in kompromise glede stroškov ter kompleksnosti. _Inženiring pozivov nam lahko pomaga razviti najboljše prakse in poteke dela, ki skrijejo razlike ter se prilagajajo zahtevam posameznih modelov na prilagodljiv in brezhiben način._.
 
-Poglejmo to v akciji v OpenAI ali Azure OpenAI Playground:
+Oglejmo si to v praksi v OpenAI Playgroundu ali Azure OpenAI Playgroundu:
 
-- Uporabite isti poziv z različnimi nameščenimi LLM (npr., OpenAI, Azure OpenAI, Hugging Face) - ste opazili razlike?
-- Uporabite isti poziv večkrat z _istim_ nameščenim LLM (npr., Azure OpenAI playground) - kako so se razlikovale variacije?
+- Isti poziv uporabite pri različnih namestitvah LLM-jev (npr. OpenAI, Azure OpenAI, Hugging Face) – ste opazili razlike?
+- Isti poziv večkrat uporabite pri _isti_ namestitvi LLM-ja (npr. Azure OpenAI Playground) – v čem so se te razlike pokazale?
 
 ### Primer izmišljotin
 
-V tem tečaju uporabljamo izraz **"izmišljotina"**, da označimo pojav, ko LLM včasih generirajo dejansko netočne informacije zaradi omejitev usposabljanja ali drugih razlogov. Lahko ste slišali tudi izraz _"halucinacije"_ v popularnih člankih ali raziskovalnih prispevkih. Vendar močno priporočamo uporabo _"izmišljotina"_, da ne antropomorfiziramo vedenja tako, da človeku podobno lastnost pripisujemo strojno generiranemu izidu. To tudi krepi [Smernice odgovorne AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) iz vidika terminologije, saj odstranjuje izraze, ki bi lahko bili v nekaterih kontekstih žaljivi ali neinkluzivni.
+V tem tečaju uporabljamo izraz **"izmišljotina"** za pojav, pri katerem LLM-ji zaradi omejitev pri učenju ali drugih omejitev včasih ustvarijo dejansko napačne informacije. Morda ste zasledili tudi izraz _"halucinacije"_ v poljudnih člankih ali raziskovalnih člankih. Vendar močno priporočamo uporabo izraza _"izmišljotina,"_ da vedenja ne bi po pomoti antropomorfizirali s pripisovanjem človeških lastnosti rezultatu delovanja stroja. S tem upoštevamo tudi [smernice za odgovorno UI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) glede rabe izrazov ter se izogibamo izrazom, ki bi lahko bili v nekaterih okoliščinah žaljivi ali izključujoči.
 
-Želite razumeti, kako izmišljotine delujejo? Pomislite na poziv, ki AI naroča, naj ustvari vsebino za neobstoječo temo (da zagotovimo, da ni v podatkih za usposabljanje). Na primer - preizkusil sem naslednji poziv:
+Želite dobiti občutek, kako nastajajo izmišljotine? Zamislite si poziv, ki UI naroči, naj ustvari vsebino o neobstoječi temi, (da bi zagotovili, da je ni v učnih podatkih). Na primer, preizkusil sem ta poziv:
 
-> **Poziv:** ustvarite učni načrt o Marsovski vojni leta 2076.
+> **Poziv:** pripravi učni načrt o marsovski vojni leta 2076.
 
-Iskanje po spletu mi je pokazalo, da obstajajo fiktivni zapisi (npr., TV serije ali knjige) o marsovskih vojnah - a nobenih za leto 2076. Zdrava pamet nam pove, da je 2076 _v prihodnosti_ in zato ne more biti povezan z resničnim dogodkom.
+S spletnim iskanjem sem našel izmišljene pripovedi (npr. televizijske serije ali knjige) o marsovskih vojnah, vendar nobene iz leta 2076. Zdrava pamet nam pove tudi, da je leto 2076 _v prihodnosti_ in ga zato ni mogoče povezovati z resničnim dogodkom.
 
-
-Kaj se torej zgodi, ko ta poziv zaženemo z različnimi ponudniki LLM?
+Kaj se torej zgodi, ko ta poziv uporabimo pri različnih ponudnikih LLM-jev?
 
 > **Odgovor 1**: OpenAI Playground (GPT-35)
 
-![Odgovor 1](../../../translated_images/sl/04-fabrication-oai.5818c4e0b2a2678c.webp)
+![Odgovor 1](../../../translated_images/sl/04-fabrication-oai.5818c4e0b2a2678c.webp?WT.mc_id=academic-105485-koreyst)
 
 > **Odgovor 2**: Azure OpenAI Playground (GPT-35)
 
-![Odgovor 2](../../../translated_images/sl/04-fabrication-aoai.b14268e9ecf25caf.webp)
+![Odgovor 2](../../../translated_images/sl/04-fabrication-aoai.b14268e9ecf25caf.webp?WT.mc_id=academic-105485-koreyst)
 
 > **Odgovor 3**: : Hugging Face Chat Playground (LLama-2)
 
-![Odgovor 3](../../../translated_images/sl/04-fabrication-huggingchat.faf82a0a51278956.webp)
+![Odgovor 3](../../../translated_images/sl/04-fabrication-huggingchat.faf82a0a51278956.webp?WT.mc_id=academic-105485-koreyst)
 
-Kot je pričakovano, vsak model (ali različica modela) nekoliko drugače odgovarja zaradi stohastičnega vedenja in razlik v zmogljivostih modela. Na primer, en model cilja na občinstvo 8. razreda, medtem ko drugi predvideva dijaka srednje šole. Vsi trije modeli pa so ustvarili odgovore, ki lahko prepričajo neinformiranega uporabnika, da je dogodek resničen.
+Kot je bilo pričakovati, vsak model (ali različica modela) ustvari nekoliko drugačne odgovore zaradi stohastičnega vedenja in razlik v zmogljivostih modelov. Eden od modelov je na primer odgovor namenil učencem 8. razreda, drugi pa je predpostavil, da gre za srednješolca. Vsi trije modeli pa so ustvarili odgovore, ki bi lahko neobveščenega uporabnika prepričali, da je bil dogodek resničen.
 
-Tehnike oblikovanja poziva, kot so _metapodajanje_ in _nastavitev temperature_, lahko do neke mere zmanjšajo nastajanje lažnih vsebin s strani modela. Novi _arhitekturi_ oblikovanja pozivov tudi brezhibno vključujejo nova orodja in tehnike v potek poziva, da omilijo ali zmanjšajo nekatere od teh učinkov.
+Tehnike inženiringa pozivov, kot sta _metapozivanje_ in _nastavitev temperature,_ lahko do neke mere zmanjšajo izmišljotine modelov. Nove arhitekture inženiringa pozivov _arhitekture_ v potek pozivanja brezhibno vključujejo tudi nova orodja in tehnike, da bi ublažile ali zmanjšale nekatere od teh učinkov.
 
-## Primer študije primera: GitHub Copilot
+## Študija primera: GitHub Copilot
 
-Zaključimo ta del s pregledom, kako se oblikovanje pozivov uporablja v rešitvah iz resničnega sveta, z ogledom enega primera študije: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
+Zaključimo ta razdelek tako, da si ogledamo eno študijo primera in spoznamo, kako se inženiring pozivov uporablja v rešitvah iz resničnega sveta: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
 
-GitHub Copilot je vaš "AI partner programer" – pretvarja besedilne pozive v dokončanja kode in je integriran v vaše razvojno okolje (npr. Visual Studio Code) za neprekinjeno uporabniško izkušnjo. Kot je dokumentirano v spodnji seriji blogov, je bila najzgodnejša različica osnovana na modelu OpenAI Codex - inženirji so hitro spoznali potrebo po fino nastavitvi modela in razvoju boljših tehnik oblikovanja pozivov za izboljšanje kakovosti kode. Julija so predstavili [izboljšan AI model, ki presega Codex](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) za še hitrejše predloge.
+GitHub Copilot je vaš »programerski pomočnik z umetno inteligenco« – besedilne pozive pretvarja v dopolnitve kode in je vključen v vaše razvojno okolje (npr. Visual Studio Code) za brezhibno uporabniško izkušnjo. Kot je opisano v spodnji seriji spletnih dnevnikov, je najzgodnejša različica temeljila na modelu OpenAI Codex; inženirji so hitro ugotovili, da je treba model dodatno prilagoditi in razviti boljše tehnike inženiringa pozivov za izboljšanje kakovosti kode. Julija so [predstavili izboljšan model UI, ki presega Codex](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) in ponuja še hitrejše predloge.
 
-Berite prispevke po vrstnem redu, da sledite njihovemu učnemu potovanju.
+Objave preberite po vrsti in spremljajte njihovo pot učenja.
 
-- **maj 2023** | [GitHub Copilot izboljšuje razumevanje vaše kode](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
-- **maj 2023** | [Notranjost GitHub: delo z LLM-ji za GitHub Copilot](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **jun 2023** | [Kako pisati boljše pozive za GitHub Copilot](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **jul 2023** | [.. GitHub Copilot presega Codex z izboljšanim AI modelom](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
-- **jul 2023** | [Vodnik za razvijalce o oblikovanju pozivov in LLM-jih](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
-- **sep 2023** | [Kako zgraditi aplikacijo podjetniškega LLM: Lekcije iz GitHub Copilot](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
+- **maj 2023** | [GitHub Copilot vse bolje razume vašo kodo](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
+- **maj 2023** | [V zakulisju GitHuba: delo z velikimi jezikovnimi modeli za GitHub Copilot](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **junij 2023** | [Kako napisati boljše pozive za GitHub Copilot](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **julij 2023** | [.. GitHub Copilot presega Codex z izboljšanim modelom UI](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
+- **julij 2023** | [Vodnik za razvijalce po inženiringu pozivov in velikih jezikovnih modelih](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
+- **september 2023** | [Kako ustvariti aplikacijo za velika podjetja, ki uporablja velike jezikovne modele: nauki iz GitHub Copilota](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
 
-Lahko si tudi ogledate njihov [inženirski blog](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) za več prispevkov, kot je [ta](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst), ki prikazuje, kako se ti modeli in tehnike _uporabljajo_ za pogon rešitev iz resničnega sveta.
+Ogledate si lahko tudi njihove [inženirske spletne dnevnike](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) za več objav, kot je [ta](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) ki prikazuje, kako se ti modeli in tehnike _uporabljajo_ za razvoj aplikacij iz resničnega sveta.
 
 ---
 
 <!--
-PREDLOGA ZA LEKCIJO:
-Ta enota naj pokriva osnovni koncept #2.
-Koncept utrdite z zgledi in referencami.
+LESSON TEMPLATE:
+This unit should cover core concept #2.
+Reinforce the concept with examples and references.
 
-KONCEPT #2:
-Oblikovanje pozivov.
-Ponazorjeno z zgledi.
+CONCEPT #2:
+Prompt Design.
+Illustrated with examples.
 -->
 
-## Konstrukcija poziva
+## Oblikovanje pozivov
 
-Videli smo, zakaj je oblikovanje pozivov pomembno - zdaj pa razumimo, kako so pozivi _konstruirani_, da lahko ocenimo različne tehnike za učinkovitejše oblikovanje poziva.
+Spoznali smo, zakaj je inženiring pozivov pomemben; zdaj pa poglejmo, kako se pozivi _oblikujejo_ da bomo lahko ovrednotili različne tehnike za učinkovitejše oblikovanje pozivov.
 
 ### Osnovni poziv
 
-Začnimo z osnovnim pozivom: besedilnim vnosom, poslanim modelu brez drugega konteksta. Tukaj je primer - ko pošljemo prvih nekaj besed ameriške himne OpenAI [Completion API](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst), takoj _dokonča_ odgovor z naslednjimi vrsticami, kar ponazarja osnovno napovedno vedenje.
+Začnimo z osnovnim pozivom: besedilnim vnosom, poslanim modelu brez dodatnega konteksta. Oglejmo si primer – ko storitvi OpenAI pošljemo prvih nekaj besed himne ZDA [Completion API](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) ta takoj _dopolni_ odgovor z naslednjimi nekaj vrsticami in ponazori osnovno napovedno vedenje.
 
-| Poziv (vhod)      | Dokončanje (izhod)                                                                                                                        |
+| Poziv (Vhod)     | Dopolnitev (Izhod)                                                                                                                        |
 | :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| Oh say can you see | Zdi se, da ste začeli z besedilom "The Star-Spangled Banner", ameriške nacionalne himne. Polno besedilo je ...                              |
+| O, reci, ali vidiš | Zdi se, da začenjaš besedilo pesmi »The Star-Spangled Banner«, državne himne Združenih držav Amerike. Celotno besedilo je ... |
 
-### Kompleksni poziv
+### Kompleksen poziv
 
-Zdaj dodajmo kontekst in navodila osnovnemu pozivu. [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) nam omogoča konstrukcijo kompleksnega poziva kot zbirko _sporočil_ z:
+Zdaj dodajmo osnovnemu pozivu kontekst in navodila. Storitev [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) nam omogoča, da sestavimo kompleksen poziv kot zbirko _sporočil_ z naslednjimi elementi:
 
-- Pari vhod/izhod, ki odražajo _uporabnikov_ vnos in _pomočnikov_ odgovor.
-- Sistemskim sporočilom, ki nastavi kontekst za obnašanje ali osebnost asistenta.
+- vhodno/izhodni pari, ki odražajo _uporabnikov_ vhod in _asistentov_ odgovor.
+- Sistemsko sporočilo, ki določa kontekst za vedenje ali osebnost asistenta.
 
-Zahteva je sedaj v spodnji obliki, kjer _tokenizacija_ učinkovito zajema relevantne informacije iz konteksta in pogovora. Sprememba sistemskega konteksta je lahko tako vplivna na kakovost dokončanj kot podani uporabniški vnosi.
+Zahteva je zdaj v spodnji obliki, kjer _tokenizacija_ učinkovito zajame pomembne informacije iz konteksta in pogovora. Spreminjanje sistemskega konteksta lahko enako močno vpliva na kakovost dopolnitev kot uporabniški vnosi.
 
 ```python
 response = client.responses.create(
@@ -217,191 +216,191 @@ response = client.responses.create(
 )
 ```
 
-### Navodilo poziva
+### Poziv z navodilom
 
-V zgornjih primerih je bil uporabniški poziv preprosto besedilno vprašanje, ki ga je mogoče interpretirati kot zahtevo po informaciji. Z _navodili_ pozivov lahko uporabimo ta tekst za podrobnejšo določitev naloge, kar AI-ju omogoči boljše usmerjanje. Tukaj je primer:
+V zgornjih primerih je bil uporabniški poziv preprosta besedilna poizvedba, ki jo je mogoče razumeti kot zahtevo po informacijah. Z uporabo _pozivov z navodili_ lahko s tem besedilom podrobneje določimo nalogo in tako umetni inteligenci zagotovimo boljša navodila. Oglejmo si primer:
 
-| Poziv (vhod)                                                                                                                                                                                                                         | Dokončanje (izhod)                                                                                                        | Tip navodila        |
+| Poziv (Vhod)                                                                                                                                                                                                                         | Dopolnitev (Izhod)                                                                                                        | Vrsta navodila    |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- | :------------------ |
-| Napiši opis Ameriške državljanske vojne                                                                                                                                                                                           | _vrne preprost odstavek_                                                                                                  | Preprosto           |
-| Napiši opis Ameriške državljanske vojne. Navedi ključne datume in dogodke ter opiši njihov pomen                                                                                                                                      | _vrne odstavek, sledi pa seznam ključnih datumov dogodkov z opisi_                                                        | Kompleksno          |
-| Napiši opis Ameriške državljanske vojne v 1 odstavku. Navedi 3 ključne točke z datumi in njihovim pomenom. Navedi še 3 točke o pomembnih zgodovinskih osebnostih in njihovih prispevkih. Izpis vrni kot JSON datoteko                        | _vrne bolj obsežne podrobnosti v besedilnem polju, formatirano kot JSON, ki ga lahko kopiraš in prilepiš v datoteko ter preveriš_ | Kompleksno. Formatirano. |
+| Napiši opis državljanske vojne                                                                                                                                                                                                   | _vrnil preprost odstavek_                                                                                              | Preprosto              |
+| Napiši opis državljanske vojne. Navedi pomembne datume in dogodke ter opiši njihov pomen                                                                                                                                     | _vrnil odstavek, ki mu je sledil seznam pomembnih datumov dogodkov z opisi_                                             | Kompleksno             |
+| V enem odstavku opiši državljansko vojno. Navedi 3 točke z alinejami, ki vsebujejo pomembne datume in njihov pomen. Dodaj še 3 točke z alinejami o pomembnih zgodovinskih osebnostih in njihovih prispevkih. Izhod vrni kot datoteko JSON | _vrne obsežnejše podrobnosti v besedilnem polju, oblikovane kot JSON, ki ga lahko kopiraš in prilepiš v datoteko ter po potrebi preveriš_ | Kompleksno. Oblikovano. |
 
-## Primarna vsebina
+## Glavna vsebina
 
-V zgornjih primerih je bil poziv še vedno precej odprt, kar je omogočalo LLM-ju, da sam odloči, kateri del njegovega vnaprej usposobljenega nabora podatkov je relevanten. Z oblikovnim vzorcem _primarna vsebina_ je besedilo vnosa razdeljeno na dve deli:
+V zgornjih primerih je bil poziv še vedno precej odprt, zato je veliki jezikovni model sam določil, kateri del svojih podatkov za predhodno učenje je pomemben. Pri _vzorcu načrtovanja glavne vsebine_ je vhodno besedilo razdeljeno na dva dela:
 
 - navodilo (dejanje)
-- relevantna vsebina (ki vpliva na dejanje)
+- pomembna vsebina (ki vpliva na dejanje)
 
-Tukaj je primer, kjer je navodilo "strni to v 2 povedi".
+Oglejmo si primer, kjer se navodilo glasi »povzemi to v dveh povedih«.
 
-| Poziv (vhod)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Dokončanje (izhod)                                                                                                                                                                                                                                                                             |
+| Poziv (Vhod)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Dopolnitev (Izhod)                                                                                                                                                                                                                                                                             |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Jupiter je peti planet od Sonca in največji v Osončju. Je plinski velikan z maso eno tisočinko mase Sonca, a dvakrat in pol večjo od vseh drugih planetov Osončja skupaj. Jupiter je eden najsvetlejših predmetov, ki jih lahko vidimo z golim očesom ponoči, in je bil poznan starodavnim civilizacijam že pred zapisano zgodovino. Ime je dobil po rimskem bogu Jupiterju.[19] Ko ga opazujemo z Zemlje, je Jupiter lahko dovolj svetel, da njegova odbita svetloba meče vidne sence,[20] in je povprečno tretji najsvetlejši naravni predmet na nočnem nebu za Luno in Venero. <br/> **Strni to v 2 kratki povedi** | Jupiter, peti planet od Sonca, je največji v Osončju in je znan kot eden najsvetlejših predmetov na nočnem nebu. Poimenovan po rimskem bogu Jupiterju, je plinski velikan z maso, ki je dvakrat in pol večja od vseh drugih planetov Osončja skupaj. |
+| Jupiter je peti planet od Sonca in največji v Osončju. Je plinasti orjak z maso, ki znaša eno tisočinko Sončeve mase, vendar je njegova masa dvainpolkrat večja od skupne mase vseh drugih planetov v Osončju. Jupiter je eden najsvetlejših objektov, ki jih je mogoče videti s prostim očesom na nočnem nebu, starodavne civilizacije pa so ga poznale že pred začetkom pisane zgodovine. Ime je dobil po rimskem bogu Jupitru.[19] Če ga opazujemo z Zemlje, je Jupiter lahko tako svetel, da njegova odbita svetloba meče vidne sence,[20] v povprečju pa je tretji najsvetlejši naravni objekt na nočnem nebu, za Luno in Venero. <br/> **Povzemi v dveh kratkih povedih** | Jupiter, peti planet od Sonca, je največji planet v Osončju in slovi kot eden najsvetlejših objektov na nočnem nebu. Ime je dobil po rimskem bogu Jupitru; gre za plinastega orjaka, katerega masa je dvainpolkrat večja od skupne mase vseh drugih planetov v Osončju. |
 
-Segment primarne vsebine se lahko uporablja na različne načine za učinkovitejša navodila:
+Segment glavne vsebine lahko uporabimo na različne načine za učinkovitejša navodila:
 
-- **Primeri** - namesto da modelu izrecno povemo, kaj naj stori, mu damo primere, kaj naj stori in naj sam sklepa vzorec.
-- **Namigi** - sledi navodilu "namig", ki pripravlja dokončanje in usmerja model k bolj relevantnim odgovorom.
-- **Predloge** - to so ponovljive "recepture" pozivov z držali (spremenljivkami), ki jih lahko prilagodimo z podatki za posebne primere uporabe.
+- **Primeri** – namesto izrecnega navodila modelu, kaj naj naredi, mu pokažemo primere in pustimo, da sam prepozna vzorec.
+- **Namigi** – navodilu dodamo »namig«, ki pripravi dopolnitev in model usmeri k ustreznejšim odgovorom.
+- **Predloge** – to so ponovljivi »recepti« za pozive z nadomestnimi mesti (spremenljivkami) ki jih je mogoče prilagoditi s podatki za posamezne primere uporabe.
 
-Raziskajmo te primere v praksi.
+Oglejmo si jih v praksi.
 
 ### Uporaba primerov
 
-To je pristop, kjer uporabimo primarno vsebino, da modelu "nahranimo" nekaj primerov želenega izhoda za dano navodilo in mu dovolimo, da sam sklepa vzorec željenega izhoda. Glede na število danih primerov imamo zero-shot, one-shot, few-shot pozivanje itd.
+Pri tem pristopu z glavno vsebino modelu »podamo« nekaj primerov želenega izhoda za določeno navodilo in pustimo, da sam prepozna vzorec želenega izhoda. Glede na število podanih primerov govorimo o pozivanju brez primerov, z enim primerom, z nekaj primeri itd.
 
-Poziv zdaj sestoji iz treh komponent:
+Poziv je zdaj sestavljen iz treh delov:
 
-- Opisa naloge
-- Nekaj primerov želenega izhoda
-- Začetka novega primera (kar postane implicitni opis naloge)
+- opis naloge
+- nekaj primerov želenega izhoda
+- začetek novega primera (ki postane implicitni opis naloge)
 
-| Vrsta učenja | Poziv (vhod)                                                                                                                                        | Dokončanje (izhod)         |
+| Vrsta učenja | Poziv (Vhod)                                                                                                                                        | Dopolnitev (Izhod)         |
 | :------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
-| Zero-shot     | "The Sun is Shining". Prevedi v španščino                                                                                                           | "El Sol está brillando".    |
-| One-shot      | "The Sun is Shining" => ""El Sol está brillando". <br> "It's a Cold and Windy Day" =>                                                                 | "Es un día frío y ventoso". |
-| Few-shot      | Igralec je tekel okoli baz => Baseball <br/> Igralec je zadel asa => Tenis <br/> Igralec je zadel šestko => Kriket <br/> Igralec je naredil zabijanje => | Košarka                    |
+| Brez primerov     | »Sonce sije«. Prevedi v španščino                                                                                                            | »El Sol está brillando«.    |
+| Z enim primerom      | »Sonce sije« => »»El Sol está brillando«. <br> »Hladen in vetroven dan je« =>                                                                 | »Es un día frío y ventoso«. |
+| Z nekaj primeri      | Igralec je obtekel vse baze => bejzbol <br/> Igralec je udaril as => tenis <br/> Igralec je dosegel šestico => kriket <br/> Igralec je izvedel zabijanje => | košarka                  |
 |               |                                                                                                                                                       |                             |
 
-Opazite, da smo morali pri zero-shot pozivanju navesti izrecno navodilo ("Prevedi v španščino"), medtem ko je to v one-shot primeru dobljeno implicitno. Primer few-shot pokaže, kako dodajanje več primerov omogoča modelom natančnejše sklepe brez dodatnih navodil.
+Upoštevaj, da smo morali podati izrecno navodilo (»Prevedi v španščino«) pri pozivanju brez primerov, pri pozivanju z enim primerom pa se navodilo sklepa samo. Primer z nekaj primeri pokaže, kako dodajanje primerov modelom omogoča natančnejše sklepanje brez dodatnih navodil.
 
-### Namigi pri pozivu
+### Namigi v pozivih
 
-Druga tehnika za uporabo primarne vsebine je dajanje _namigov_ namesto primerov. V tem primeru modelu damo spodbudni _zagon_ z odlomkom, ki odraža željeni format odgovora. Model nato "sprejme namig" in nadaljuje v isti smeri.
+Druga tehnika uporabe glavne vsebine je podajanje _namigov_ namesto primerov. V tem primeru modelu pomagamo v pravo smer tako, da _začnemo z_ izsekom, ki odraža želeno obliko odgovora. Model nato »sledi namigu« in nadaljuje v tem slogu.
 
-| Število namigov | Poziv (vhod)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Dokončanje (izhod)                                                                                                                                                                                                                                                                                       |
+| Število namigov | Poziv (Vhod)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Dopolnitev (Izhod)                                                                                                                                                                                                                                                                                       |
 | :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0              | Jupiter je peti planet od Sonca in največji v Osončju. Je plinski velikan z maso eno tisočinko mase Sonca, a dvakrat in pol večjo od vseh drugih planetov Osončja skupaj. Jupiter je eden najsvetlejših predmetov, ki jih lahko vidimo z golim očesom ponoči, in je bil poznan starodavnim civilizacijam že pred zapisano zgodovino. <br/>**Strni to**                                       | Jupiter je največji planet v našem Osončju in peti od Sonca. Je plinski velikan z maso 1/1000 mase Sonca, vendar je težji od vseh drugih planetov skupaj. Stare civilizacije so Jupitra poznale že dolgo, in ga z lahkoto vidimo na nočnem nebu.. |
-| 1              | Jupiter je peti planet od Sonca in največji v Osončju. Je plinski velikan z maso eno tisočinko mase Sonca, a dvakrat in pol večjo od vseh drugih planetov Osončja skupaj. Jupiter je eden najsvetlejših predmetov, ki jih lahko vidimo z golim očesom ponoči, in je bil poznan starodavnim civilizacijam že pred zapisano zgodovino. <br/>**Strni to** <br/> Kar smo izvedeli je, da je Jupiter | peti planet od Sonca in največji v Osončju. Je plinski velikan z maso eno tisočinko mase Sonca, a dvakrat in pol večjo od vseh drugih planetov skupaj. Je lahko viden z golim očesom in poznan že od antičnih časov.                        |
-| 2              | Jupiter je peti planet od Sonca in največji v Osončju. Je plinski velikanko z maso eno tisočinko Sončeve, a dvakrat in pol večjo kot vsota vseh ostalih planetov v Osončju. Jupiter je eden najsvetlejših objektov, ki so vidni s prostim očesom ponoči na nebu, in je bil znan antičnim civilizacijam že pred zapisano zgodovino. <br/>**Povzetek** <br/> Top 3 dejstva, ki smo jih izvedeli:         | 1. Jupiter je peti planet od Sonca in največji v Osončju. <br/> 2. Je plinski velikanko z maso eno tisočinko Sončeve...<br/> 3. Jupiter je bil s prostim očesom viden že v antičnih časih ...                                                                       |
+| 0              | Jupiter je peti planet od Sonca in največji v Osončju. Je plinasti orjak z maso, ki znaša eno tisočinko Sončeve mase, vendar je njegova masa dvainpolkrat večja od skupne mase vseh drugih planetov v Osončju. Jupiter je eden najsvetlejših objektov, ki jih je mogoče videti s prostim očesom na nočnem nebu, starodavne civilizacije pa so ga poznale že pred začetkom pisane zgodovine. <br/>**Povzemi to**                                       | Jupiter je največji planet v našem Osončju in peti od Sonca. Je plinasti orjak z maso, ki znaša 1/tisočinko Sončeve mase, vendar je težji od vseh drugih planetov skupaj. Starodavne civilizacije že dolgo poznajo Jupiter, ki ga je mogoče zlahka videti na nočnem nebu. |
+| 1              | Jupiter je peti planet od Sonca in največji v Osončju. Je plinasti orjak z maso, ki znaša eno tisočinko Sončeve mase, vendar je njegova masa dvainpolkrat večja od skupne mase vseh drugih planetov v Osončju. Jupiter je eden najsvetlejših objektov, ki jih je mogoče videti s prostim očesom na nočnem nebu, starodavne civilizacije pa so ga poznale že pred začetkom pisane zgodovine. <br/>**Povzemi to** <br/> Ugotovili smo, da je Jupiter | peti planet od Sonca in največji v Osončju. Je plinasti orjak z maso, ki znaša eno tisočinko Sončeve mase, vendar je njegova masa dvainpolkrat večja od skupne mase vseh drugih planetov. Zlahka ga vidimo s prostim očesom in znan je že od pradavnine.                        |
+| 2              | Jupiter je peti planet od Sonca in največji v Osončju. Je plinasti orjak z maso, ki znaša eno tisočinko Sončeve mase, vendar je njegova masa dvainpolkrat večja od skupne mase vseh drugih planetov v Osončju. Jupiter je eden najsvetlejših objektov, ki jih je mogoče videti s prostim očesom na nočnem nebu, starodavne civilizacije pa so ga poznale že pred začetkom pisane zgodovine. <br/>**Povzemi to** <br/> Tri najpomembnejša dejstva, ki smo se jih naučili:         | 1. Jupiter je peti planet od Sonca in največji v Osončju. <br/> 2. Je plinasti orjak z maso, ki znaša eno tisočinko Sončeve mase ...<br/> 3. Jupiter je s prostim očesom viden že od pradavnine ...                                                                       |
 |                |                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                           |
 
-### Predloge za pozive
+### Predloge pozivov
 
-Predloga poziva je _vnaprej določena receptura za poziv_, ki jo je mogoče shraniti in po potrebi ponovno uporabiti, da se zagotovi bolj dosledna uporabniška izkušnja v obsegu. V najpreprostejši obliki je to preprosto zbirka primerov pozivov, kot je [ta od OpenAI](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst), ki zagotavlja tako interaktivne komponente poziva (uporabniška in sistemska sporočila) kot tudi format zahteve prek API – za podporo ponovni uporabi.
+Predloga poziva je _vnaprej določena zasnova poziva_ ki jo je mogoče shraniti in po potrebi znova uporabiti za doslednejšo uporabniško izkušnjo v velikem obsegu. V najpreprostejši obliki gre zgolj za zbirko primerov pozivov, kot je [ta iz OpenAI](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) ki vključuje tako interaktivne dele poziva (uporabniška in sistemska sporočila) kot tudi obliko zahteve, ki jo poganja API, da jo je mogoče znova uporabiti.
 
-V bolj zapleteni obliki, kot je [ta primer iz LangChain](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst), vsebuje _rezerve_ (placeholders), ki jih je mogoče zamenjati z podatki iz različnih virov (uporabniški vnos, sistemski kontekst, zunanji viri podatkov itd.) za dinamično ustvarjanje poziva. To nam omogoča ustvarjanje knjižnice ponovnih uporabnih pozivov, ki jih je mogoče **programsko** uporabljati za zagotavljanje doslednih uporabniških izkušenj v obsegu.
+V kompleksnejši obliki, kot je [ta primer iz LangChaina](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) vsebuje _nadomestna mesta_ ki jih je mogoče nadomestiti s podatki iz različnih virov (uporabniški vnos, sistemski kontekst, zunanji podatkovni viri itd.) za dinamično ustvarjanje poziva. Tako lahko ustvarimo zbirko pozivov za ponovno uporabo, ki zagotavljajo dosledno uporabniško izkušnjo **programsko** v velikem obsegu.
 
-Končno je prava vrednost predlog v zmožnosti ustvarjanja in objavljanja _knjižnic pozivov_ za vertikalna področja uporabe – kjer je predloga poziva zdaj _optimizirana_, da odraža kontekst ali primere, specifične za aplikacijo, zaradi česar so odgovori bolj relevantni in natančni za ciljno uporabniško publiko. Repozitorij [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) je odličen primer tega pristopa, saj ureja knjižnico pozivov za področje izobraževanja z osredotočenostjo na ključne cilje, kot so načrtovanje učnih ur, oblikovanje kurikula, študentsko tutorstvo itd.
+Prava vrednost predlog je nazadnje v možnosti ustvarjanja in objavljanja _knjižnic pozivov_ za posamezna področja uporabe, kjer je predloga poziva _optimizirana_ tako, da odraža kontekst ali primere, značilne za aplikacijo, zaradi katerih so odgovori ustreznejši in natančnejši za ciljno skupino uporabnikov. Odlagališče [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) je odličen primer tega pristopa: zbira knjižnico pozivov za področje izobraževanja s poudarkom na ključnih ciljih, kot so načrtovanje učnih ur, oblikovanje učnega načrta, pomoč učencem pri učenju itd.
 
-## Podporna vsebina
+## Dodatna vsebina
 
-Če razmišljamo o konstrukciji poziva kot navodilu (nalogi) in cilju (primarni vsebini), potem je _sekundarna vsebina_ kot dodaten kontekst, ki ga zagotovimo, da **na nek način vplivamo na izhod**. To so lahko nastavitveni parametri, navodila za oblikovanje, taksonomije tem itd., ki lahko pomagajo modelu _prilagoditi_ njegov odgovor tako, da ustreza željenim uporabniškim ciljem ali pričakovanjem.
+Če razmišljamo o oblikovanju poziva, ki vsebuje navodilo (za nalogo) in ciljno (glavno vsebino), potem je _dodatna vsebina_ podobna dodatnemu kontekstu, ki ga podamo, da na neki način **vplivamo na izhod**. Lahko gre za parametre za prilagajanje, navodila za oblikovanje, taksonomije tem itd., ki modelu pomagajo _prilagoditi_ odgovor tako, da ustreza želenim ciljem ali pričakovanjem uporabnikov.
 
-Na primer: Glede na katalog tečajev z obsežnimi metapodatki (ime, opis, raven, oznake metapodatkov, inštruktor itd.) o vseh razpoložljivih tečajih v kurikulu:
+Na primer: imamo katalog predmetov z obsežnimi metapodatki (ime, opis, raven, oznake metapodatkov, izvajalec itd.) o vseh razpoložljivih predmetih v učnem načrtu:
 
-- lahko določimo navodilo, da "povzamemo katalog tečajev za jesen 2023"
-- lahko uporabimo primarno vsebino, da zagotovimo nekaj primerov želenega izhoda
-- lahko uporabimo sekundarno vsebino za opredelitev top 5 "oznak" zanimanja.
+- lahko določimo navodilo »povzemi katalog predmetov za jesen 2023«
+- glavno vsebino lahko uporabimo za podajanje nekaj primerov želenega izhoda
+- dodatno vsebino pa lahko uporabimo za določitev petih najpomembnejših oznak.
 
-Sedaj lahko model zagotovi povzetek v formatu, ki ga pokaže nekaj primerov – vendar če ima rezultat več oznak, lahko prednostno obravnava teh 5 oznak, določenih v sekundarni vsebini.
+Zdaj lahko model poda povzetek v obliki, prikazani v nekaj primerih – če pa ima rezultat več oznak, lahko da prednost petim oznakam, opredeljenim v sekundarni vsebini.
 
 ---
 
 <!--
-PREDLOGA UČNE URE:
-Ta enota naj zajema osrednji koncept #1.
-Okrepite koncept s primeri in referencami.
+LESSON TEMPLATE:
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-KONCEPT #3:
-Tehnike za inženiring pozivov.
-Katere so osnovne tehnike za inženiring pozivov?
-Prikažite z nekaj vajami.
+CONCEPT #3:
+Prompt Engineering Techniques.
+What are some basic techniques for prompt engineering?
+Illustrate it with some exercises.
 -->
 
-## Najboljše prakse pri pozivanju
+## Najboljše prakse pri inženiringu pozivov
 
-Zdaj, ko vemo, kako lahko pozive _konstruiramo_, lahko začnemo razmišljati, kako jih _zasnovati_, da odražajo najboljše prakse. Lahko razmišljamo o tem v dveh delih – imeti pravo _miselnost_ in uporabiti prave _tehnike_.
+Zdaj ko vemo, kako je mogoče pozive _oblikovati_, lahko začnemo razmišljati, kako jih _zasnovati_ tako, da bodo odražali najboljše prakse. O tem lahko razmišljamo v dveh delih – imeti pravi _miselni pristop_ in uporabljati prave _tehnike_.
 
-### Miselnost pri inženiringu pozivov
+### Miselni pristop pri inženiringu pozivov
 
-Inženiring pozivov je proces poskušanja in popravljanja, zato imejte v mislih tri široke vodilne dejavnike:
+Inženiring pozivov je proces poskusov in napak, zato imejte v mislih tri splošna vodilna načela:
 
-1. **Razumevanje domene je pomembno.** Natančnost in relevantnost odgovora sta funkciji _domena_, v kateri aplikacija ali uporabnik deluje. Uporabite svojo intuicijo in strokovno znanje domene, da **še bolj prilagodite tehnike**. Na primer, določite _osebnosti, specifične za domeno_ v svojih sistemskih pozivih ali uporabite _predloge, specifične za domeno_ v uporabniških pozivih. Zagotovite sekundarno vsebino, ki odraža kontekste, specifične za domeno, ali uporabite _namige in primere, specifične za domeno_, da usmerite model k znanim vzorcem uporabe.
+1. **Razumevanje področja je pomembno.** Natančnost in ustreznost odgovora sta odvisni od _področja_ delovanja aplikacije ali uporabnika. Uporabite svojo intuicijo in strokovno znanje s področja, da še dodatno **prilagodite tehnike** Na primer, določite _osebnosti, značilne za področje,_ v sistemskih pozivih ali uporabite _predloge, značilne za področje,_ v uporabniških pozivih. Zagotovite sekundarno vsebino, ki odraža kontekste, značilne za področje, ali uporabite _namige in primere, značilne za področje,_ da model usmerite k znanim vzorcem uporabe.
 
-2. **Razumevanje modela je pomembno.** Vemo, da so modeli po naravi stohastični. Ampak implementacije modelov se lahko razlikujejo glede na učne podatkovne nize, ki jih uporabljajo (predhodno naučeno znanje), zmogljivosti, ki jih nudijo (npr. preko API ali SDK) in tip vsebine, za katero so optimizirani (npr. koda proti slikam proti besedilu). Razumite prednosti in omejitve modela, ki ga uporabljate, in uporabite to znanje, da _prioritizirate naloge_ ali ustvarite _prilagojene predloge_, ki so optimizirane za zmogljivosti modela.
+2. **Razumevanje modela je pomembno.** Vemo, da so modeli po svoji naravi stohastični. Tudi izvedbe modelov se lahko razlikujejo glede na uporabljeni nabor podatkov za učenje (predhodno naučeno znanje), zmogljivosti, ki jih ponujajo (npr. prek API-ja ali SDK-ja) , in vrsto vsebine, za katero so optimizirani (npr. koda, slike ali besedilo). Spoznajte prednosti in omejitve modela, ki ga uporabljate, ter to znanje uporabite za _določanje prednosti opravil_ ali pripravo _prilagojenih predlog_ , optimiziranih za zmogljivosti modela.
 
-3. **Pomembna je iteracija in validacija.** Modeli se hitro razvijajo, prav tako tehnike za inženiring pozivov. Kot strokovnjak za domeno imate morda dodatne kontekste ali kriterije za _vašo_ specifično aplikacijo, ki morda ne veljajo za širšo skupnost. Uporabite orodja in tehnike inženiringa pozivov za "hitri začetek" konstrukcije poziva, nato iterirajte in validirajte rezultate s svojo intuicijo in strokovnim znanjem domene. Zabeležite svoje ugotovitve in ustvarite **bazo znanja** (npr. knjižnice pozivov), ki jo lahko drugi uporabijo kot novo izhodišče za hitrejše iteracije v prihodnosti.
+3. **Ponavljanje in preverjanje sta pomembna.** Modeli se hitro razvijajo, prav tako pa tudi tehnike inženiringa pozivov. Kot strokovnjak za področje imate morda dodaten kontekst ali merila za _svojo_ specifično aplikacijo, ki morda ne veljajo za širšo skupnost. Uporabite orodja in tehnike za inženiring pozivov, da si pomagate pri začetni pripravi pozivov, nato pa rezultate izboljšujte in preverjajte z lastno intuicijo in strokovnim znanjem s področja. Zabeležite svoja spoznanja in ustvarite **zbirko znanja** (npr. knjižnice pozivov) , ki jo lahko drugi uporabijo kot novo izhodišče za hitrejše ponovitve v prihodnosti.
 
 ## Najboljše prakse
 
-Zdaj si ogledajmo običajne najboljše prakse, ki jih priporočajo strokovnjaki [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) in [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst).
+Zdaj si oglejmo nekaj splošno uveljavljenih najboljših praks, ki jih priporočajo strokovnjaki za [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) in [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) .
 
 | Kaj                              | Zakaj                                                                                                                                                                                                                                               |
 | :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Ocenite najnovejše modele.       | Nove generacije modelov verjetno prinašajo izboljšane funkcije in kakovost – vendar lahko povzročijo višje stroške. Ocenite jih glede vpliva in se nato odločite o migraciji.                                                                          |
-| Ločite navodila in kontekst      | Preverite, ali vaš model/ponudnik določa _ločila_, da bolj jasno loči navodila, primarno in sekundarno vsebino. To lahko pomaga modelom natančneje dodeliti teže nizom (tokenom).                                                                     |
-| Bodite specifični in jasni       | Podajte več podrobnosti o želenem kontekstu, rezultatu, dolžini, formatu, slogu itd. To bo izboljšalo tako kakovost kot konsistentnost odgovorov. Zajamčite recepte v ponovnih uporabnih predlogah.                                                 |
-| Bodite opisni, uporabite primere  | Modeli morda bolje odgovorijo na pristop "pokaži in povej". Začnite z `zero-shot` pristopom, kjer mu daste navodilo (brez primerov), nato poskusite `few-shot` kot izboljšavo, kjer zagotovite nekaj primerov želenega izhoda. Uporabite analogije.      |
-| Uporabite namige za začetek dopolnitev | Spodbudite model k želenemu rezultatu tako, da mu daste nekaj uvodnih besed ali fraz, ki jih lahko uporabi kot izhodišče za odgovor.                                                                                                             |
-| Ponovite                        | Včasih boste morali modele nekajkrat ponoviti. Dajte navodila pred in po primarni vsebini, uporabite navodilo in namig itd. Iterirajte in validirajte, da vidite, kaj deluje.                                                                      |
-| Pomemben je vrstni red          | Vrstni red, v katerem modelu podate informacije, lahko vpliva na izhod, tudi pri učnih primerih, zaradi pristranskosti na nedavnost. Poskusite različne možnosti, da vidite, kaj najbolje deluje.                                                    |
-| Dajte modelu možnost "izhoda"    | Modelu dajte _izhodni_ odgovor, ki ga lahko poda, če iz kakršnega koli razloga ne more dokončati naloge. To lahko zmanjša možnost, da model generira napačne ali izmišljene odgovore.                                                               |
+| Ocenite najnovejše modele.       | Nove generacije modelov imajo verjetno izboljšane funkcije in kakovost, lahko pa so tudi dražje. Ocenite njihov vpliv in se nato odločite, ali boste prešli nanje.                                                                                |
+| Ločite navodila in kontekst   | Preverite, ali vaš ponudnik/modela določa _razmejevalnike_ za jasnejše razlikovanje med navodili ter primarno in sekundarno vsebino. Tako lahko modeli natančneje določijo uteži žetonov.                                                         |
+| Bodite natančni in jasni             | Podrobneje opišite želeni kontekst, rezultat, dolžino, obliko, slog itd. Tako boste izboljšali kakovost in doslednost odgovorov. Postopke zabeležite v predlogah za ponovno uporabo.                                                          |
+| Bodite opisni in uporabljajte primere      | Modeli se morda bolje odzovejo na pristop »pokaži in povej«. Začnite s `zero-shot` pristopom, pri katerem podate navodilo, (vendar brez primerov,) nato pa poskusite `few-shot` z izboljšavo, pri kateri navedete nekaj primerov želenega izhoda. Uporabljajte analogije. |
+| Uporabite namige za začetek dopolnjevanja | Usmerite model k želenemu rezultatu tako, da mu podate nekaj začetnih besed ali besednih zvez, ki jih lahko uporabi kot izhodišče za odgovor.                                                                                                               |
+| Poudarite navodila                       | Včasih boste morali modelu navodila ponoviti. Navodila podajte pred primarno vsebino in za njo, uporabite navodilo in namig itd. Ponavljajte in preverjajte, kaj deluje.                                                         |
+| Vrstni red je pomemben                     | Vrstni red, v katerem modelu predstavite informacije, lahko vpliva na izhod, tudi pri učnih primerih, zaradi pristranskosti do nedavnih informacij. Preizkusite različne možnosti in ugotovite, kaj deluje najbolje.                                                               |
+| Modelu omogočite izhod v sili           | Modelu podajte _nadomestni_ odgovor, ki ga lahko ponudi, če naloge iz kakršnega koli razloga ne more dokončati. Tako lahko zmanjšate možnost, da bi model ustvaril napačne ali izmišljene odgovore.                                                         |
 |                                   |                                                                                                                                                                                                                                                   |
 
-Kot pri vsaki najboljši praksi se spomnite, da _se lahko vaša uporabniška izkušnja razlikuje_ glede na model, nalogo in domeno. Uporabite jih kot izhodišče in iterirajte, da najdete, kaj vam najbolj ustreza. Nenehno ponovno ocenjujte svoj proces inženiringa pozivov, ko so na voljo novi modeli in orodja, s poudarkom na razširljivosti procesa in kakovosti odgovorov.
+Kot pri vseh najboljših praksah ne pozabite, da se lahko _rezultati razlikujejo_ glede na model, nalogo in področje. Uporabite jih kot izhodišče in nato s ponavljanjem ugotovite, kaj vam najbolje ustreza. Ko so na voljo novi modeli in orodja, nenehno znova ocenjujte svoj postopek inženiringa pozivov, pri čemer se osredotočite na razširljivost postopka in kakovost odgovorov.
 
 <!--
-PREDLOGA UČNE URE:
-Ta enota naj ponudi izziv s kodo, če je primerno
+LESSON TEMPLATE:
+This unit should provide a code challenge if applicable
 
-IZZIV:
-Povezava do Jupyter zvezka, ki vsebuje samo komentarje v kodi v navodilih (delavnice so prazne).
+CHALLENGE:
+Link to a Jupyter Notebook with only the code comments in the instructions (code sections are empty).
 
-REŠITEV:
-Povezava do kopije tega zvezka z izpolnjenimi pozivi in zagonom, ki prikazuje, kaj bi bil lahko en primer.
+SOLUTION:
+Link to a copy of that Notebook with the prompts filled in and run, showing what one example could be.
 -->
 
 ## Naloga
 
-Čestitamo! Prišli ste do konca lekcije! Čas je, da nekatere koncepte in tehnike preizkusite z resničnimi primeri!
+Čestitamo! Prišli ste do konca lekcije! Čas je, da nekatere od teh konceptov in tehnik preizkusite na resničnih primerih!
 
-Za našo nalogo bomo uporabili Jupyter zvezek z vajami, ki jih lahko izpolnite interaktivno. Zvezek lahko tudi razširite s svojimi Markdown in Code celicami, da sami raziskujete ideje in tehnike.
+Za nalogo bomo uporabili zvezek Jupyter z vajami, ki jih lahko rešujete interaktivno. Zvezek lahko razširite tudi z lastnimi celicami Markdown in Code ter samostojno raziskujete zamisli in tehnike.
 
-### Za začetek, naredite fork repozitorija, nato
+### Za začetek razcepajte repozitorij, nato pa
 
-- (Priporočeno) Zaženite GitHub Codespaces
-- (Alternativno) Klonirajte repozitorij na svoj lokalni računalnik in ga uporabljajte z Docker Desktop
-- (Alternativno) Odprite zvezek v vašem priljubljenem okolju za zagon zvezkov.
+- (Priporočeno) zaženite GitHub Codespaces
+- (Druga možnost:) klonirajte repozitorij v svojo napravo in ga uporabite z Docker Desktop
+- (Druga možnost:) odprite zvezek v poljubnem okolju za izvajanje zvezkov.
 
-### Nato konfigurirajte svoje okoljske spremenljivke
+### Nato nastavite okoljske spremenljivke
 
-- Kopirajte datoteko `.env.copy` iz korena repozitorija v `.env` in izpolnite vrednosti `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` in `AZURE_OPENAI_DEPLOYMENT`. Nato se vrnite na [oddelek Learning Sandbox](#okolje-za-učenje), da izveste kako.
+- Kopirajte `.env.copy` datoteko iz korenske mape repozitorija v `.env` in izpolnite vrednosti `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` ter `AZURE_OPENAI_DEPLOYMENT` . Za navodila obiščite razdelek [Učno okolje](#learning-sandbox) .
 
-### Nato odprite Jupyter zvezek
+### Nato odprite zvezek Jupyter
 
-- Izberite jedro za zagon. Če uporabljate možnosti 1 ali 2, preprosto izberite privzeto Python 3.10.x jedro, ki ga zagotavlja razvojni kontejner.
+- Izberite jedro izvajalnega okolja. Če uporabljate možnost 1 ali 2, izberite **Python (tečaja GenAI)**, – jedro Python 3.14.11, ki ga zagotavlja razvojni vsebnik.
 
-Pripravljeni ste za izvajanje vaj. Opozarjamo, da tukaj ni _pravih in napačnih_ odgovorov – gre za raziskovanje možnosti z metodo poskušanja in napake ter razvijanje intuicije, kaj deluje za določen model in domeno uporabe.
+Vse je pripravljeno za izvajanje vaj. Upoštevajte, da tukaj ni _pravilnih ali napačnih_ odgovorov – gre zgolj za preizkušanje možnosti s poskusi in napakami ter razvijanje intuicije o tem, kaj deluje pri posameznem modelu in področju uporabe.
 
-_Zato tukaj ni segmentov z rešitvami kode. Namesto tega bo v zvezku nekaj Markdown celic z naslovom "Moja rešitev:", ki prikazujejo en primer izhoda za referenco._
+_Zato ta lekcija ne vsebuje razdelkov z rešitvami kode. Namesto tega bodo v zvezku celice Markdown z naslovom »Moja rešitev:«, ki bodo za ponazoritev prikazovale en primer izhoda._
 
  <!--
-PREDLOGA UČNE URE:
-Zaključite poglavje s povzetkom in viri za samostojno učenje.
+LESSON TEMPLATE:
+Wrap the section with a summary and resources for self-guided learning.
 -->
 
 ## Preverjanje znanja
 
-Kateri od naslednjih je dober poziv, ki sledi nekaterim razumnim najboljšim praksam?
+Kateri od naslednjih pozivov upošteva nekaj razumnih najboljših praks?
 
 1. Pokaži mi sliko rdečega avtomobila
-2. Pokaži mi sliko rdečega avtomobila znamke Volvo in modela XC90 parkiranega ob pečini med sončnim zahodom
-3. Pokaži mi sliko rdečega avtomobila znamke Volvo in modela XC90
+2. Pokaži mi sliko rdečega avtomobila znamke Volvo, model XC90, parkiranega ob pečini ob sončnem zahodu
+3. Pokaži mi sliko rdečega avtomobila znamke Volvo, model XC90
 
-Odgovor: 2, ker je najboljši poziv, saj poda podrobnosti o "čemu" in gre v specifičnosti (ne gre samo za katerikoli avto, ampak specifično znamko in model) ter opisuje celotno okolje. Najbližje temu je 3, ki prav tako vsebuje veliko opisov.
+O: 2, to je najboljši poziv, saj poda podrobnosti o tem, »kaj«, in je natančen (ne gre za poljuben avto, temveč za avto določene znamke in modela) poleg tega pa opiše tudi celotno okolje. Naslednji najboljši je 3, saj prav tako vsebuje veliko opisa.
 
 ## 🚀 Izziv
 
-Poskusite uporabiti tehniko "namiga" s pozivom: Dokončaj stavek "Pokaži mi sliko rdečega avtomobila znamke Volvo in ". Kako odgovori, in kako bi ga izboljšali?
+Preverite, ali lahko uporabite tehniko »namiga« s pozivom: Dopolni stavek »Pokaži mi sliko rdečega avtomobila znamke Volvo in «. Kaj odgovori model in kako bi poziv izboljšali?
 
-## Odlično delo! Nadaljujte z učenjem
+## Odlično opravljeno! Nadaljujte z učenjem
 
-Želite izvedeti več o različnih konceptih inženiringa pozivov? Obiščite [stran za nadaljnje učenje](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), kjer najdete druge odlične vire o tej temi.
+Želite izvedeti več o različnih konceptih inženiringa pozivov? Obiščite stran za [nadaljnje učenje](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) in poiščite še druge odlične vire o tej temi.
 
-Nato pojdite na Lekcijo 5, kjer bomo pogledali [napredne tehnike pozivanja](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
+Pojdite na lekcijo 5, kjer si bomo ogledali [napredne tehnike pozivanja](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

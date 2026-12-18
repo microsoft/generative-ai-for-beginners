@@ -1,14 +1,14 @@
-# प्रतिलेखन डेटा पूर्वतयारी
+# ट्रान्सक्रिप्शन डेटा तयार करणे
 
-प्रतिलेखन डेटा पूर्वतयारी स्क्रिप्ट YouTube व्हिडिओंचे प्रतिलेख डाउनलोड करतात आणि OpenAI एम्बेडिंग्ज आणि फंक्शन्ससह सिमँटिक सर्च नमुन्यात वापरण्यासाठी ते तयार करतात.
+ट्रान्सक्रिप्शन डेटा तयार करण्याच्या स्क्रिप्ट YouTube व्हिडिओंचे ट्रान्सक्रिप्ट डाउनलोड करतात आणि OpenAI एम्बेडिंग्ज व फंक्शन्ससह सिमँटिक सर्च या नमुन्यात वापरण्यासाठी ते तयार करतात.
 
-प्रतिलेखन डेटा पूर्वतयारी स्क्रिप्टची Windows 11, macOS Ventura आणि Ubuntu 22.04 च्या नवीनतम आवृत्त्यांवर चाचणी घेण्यात आली आहे (आणि त्यावरील आवृत्त्यांवर).
+ट्रान्सक्रिप्शन डेटा तयार करण्याच्या स्क्रिप्टची Windows 11, macOS Ventura आणि Ubuntu 22.04 च्या नवीनतम आवृत्त्यांवर चाचणी घेण्यात आली आहे (आणि त्यावरील आवृत्त्यांवर).
 
 ## आवश्यक Azure OpenAI Service संसाधने तयार करा
 
 > [!IMPORTANT]
-> OpenAI सोबत सुसंगतता सुनिश्चित करण्यासाठी Azure CLI नवीनतम आवृत्तीवर अपडेट करण्याची आम्ही शिफारस करतो
-> पाहा [दस्तऐवजीकरण](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> OpenAI शी सुसंगतता सुनिश्चित करण्यासाठी Azure CLI नवीनतम आवृत्तीवर अद्ययावत करण्याची आम्ही शिफारस करतो
+> पहा [दस्तऐवजीकरण](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. संसाधन गट तयार करा
 
@@ -37,9 +37,9 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. खालील मॉडेल्स तैनात करा:
-   - `text-embedding-3-small` आवृत्ती `1`, नावाने `text-embedding-3-small`
-   - `gpt-5-mini` नावाने `gpt-5-mini`
+1. पुढील मॉडेल्स तैनात करा:
+   - `text-embedding-3-small` आवृत्ती `1`, नावाचे `text-embedding-3-small`
+   - `gpt-5-mini` नावाचे `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -62,15 +62,15 @@ az cognitiveservices account deployment create \
 
 ## आवश्यक सॉफ्टवेअर
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) किंवा त्यावरील आवृत्ती
+- [Python 3.12 किंवा त्यानंतरची आवृत्ती](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); नवीन वातावरणासाठी Python 3.14.11 ची शिफारस केली जाते.
 
-## पर्यावरणीय चल
+## पर्यावरण व्हेरिएबल्स
 
-YouTube प्रतिलेखन डेटा पूर्वतयारी स्क्रिप्ट चालवण्यासाठी खालील पर्यावरणीय चल आवश्यक आहेत.
+YouTube ट्रान्सक्रिप्शन डेटा तयार करण्याच्या स्क्रिप्ट चालवण्यासाठी पुढील पर्यावरण व्हेरिएबल्स आवश्यक आहेत.
 
 ### Windows वर
 
-चल तुमच्या `user` पर्यावरणीय चलांमध्ये जोडण्याची शिफारस आहे.
+व्हेरिएबल्स तुमच्या `user` पर्यावरण व्हेरिएबल्समध्ये जोडण्याची शिफारस आहे.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` साठी [USER] > `New`.
 
 ```text
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### Linux आणि macOS वर
 
-खालील exports तुमच्या `~/.bashrc` किंवा `~/.zshrc` फाइलमध्ये जोडण्याची शिफारस आहे.
+पुढील exports तुमच्या `~/.bashrc` किंवा `~/.zshrc` फाइलमध्ये जोडण्याची शिफारस आहे.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -93,9 +93,9 @@ export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
 export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## आवश्यक Python लायब्ररी इन्स्टॉल करा
+## आवश्यक Python लायब्ररी इंस्टॉल करा
 
-डेटा-पूर्वतयारी स्क्रिप्ट या रिपॉझिटरीमध्ये समाविष्ट आहेत; तुम्हाला वेगळी नमुना रिपॉझिटरी क्लोन करण्याची गरज नाही. रिपॉझिटरीच्या मूळ फोल्डरमधून scripts फोल्डरमध्ये जा आणि व्हर्च्युअल एन्व्हायर्नमेंट तयार करा.
+डेटा तयार करण्याच्या स्क्रिप्ट्स या रिपॉझिटरीमध्ये समाविष्ट आहेत; तुम्हाला वेगळी नमुना रिपॉझिटरी क्लोन करण्याची गरज नाही. रिपॉझिटरीच्या रूटमधून scripts फोल्डरमध्ये जा आणि व्हर्च्युअल एन्व्हायर्नमेंट तयार करा.
 
 Windows वर:
 
@@ -115,9 +115,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## YouTube प्रतिलेखन डेटा पूर्वतयारी स्क्रिप्ट चालवा
+## YouTube ट्रान्सक्रिप्शन डेटा तयार करण्याच्या स्क्रिप्ट चालवा
 
-तुमच्या ऑपरेटिंग सिस्टमसाठीची कमांड `08-building-search-applications/scripts` फोल्डरमधून चालवा. या स्क्रिप्ट YouTube Data API आणि Azure OpenAI कॉल करतात, ज्यासाठी शुल्क लागू शकते.
+तुमच्या ऑपरेटिंग सिस्टिमसाठीची कमांड `08-building-search-applications/scripts` फोल्डरमधून चालवा. या स्क्रिप्ट YouTube Data API आणि Azure OpenAI ला कॉल करतात, ज्यासाठी शुल्क लागू शकते.
 
 ### Windows वर
 

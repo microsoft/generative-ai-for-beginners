@@ -5,12 +5,12 @@
 يحتوي هذا الريبو على منهج شامل مكون من 21 درسًا يشمل تعليم أساسيات الذكاء الاصطناعي التوليدي وتطوير التطبيقات. الدورة مُصممة للمبتدئين وتغطي كل شيء من المفاهيم الأساسية إلى بناء تطبيقات جاهزة للإنتاج.
 
 **التقنيات الرئيسية:**
-- Python 3.9+ مع المكتبات: `openai`، `python-dotenv`، `tiktoken`، `pandas`، `numpy`، `matplotlib`
-- TypeScript/JavaScript مع Node.js والمكتبات: `openai` (Azure OpenAI وMicrosoft Foundry Models، وكلاهما عبر نقطة النهاية `/openai/v1/`)
-- أُوقف SDK التجريبي `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) في 2026-08-26؛ لا تستخدمه - استخدم SDK `openai` مع نقطة النهاية Foundry `/openai/v1/` بدلاً منه
-- Azure OpenAI Service وOpenAI API وMicrosoft Foundry Models (أُوقف GitHub Models في نهاية يوليو 2026)
-- دفاتر Jupyter للتعلّم التفاعلي
-- حاويات التطوير لتوفير بيئة تطوير متسقة
+- Python 3.12+ (يوصى باستخدام Python 3.14.11) مع المكتبات: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript باستخدام Node.js والمكتبات: `openai` (Azure OpenAI ونماذج Microsoft Foundry، وكلاهما عبر `/openai/v1/` نقطة النهاية)
+- الإصدار التجريبي من `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) تم إيقافه في 2026-08-26؛ لا تستخدمه، بل استخدم `openai` SDK مع Foundry `/openai/v1/` بدلاً من ذلك عبر نقطة النهاية
+- Azure OpenAI Service وOpenAI API ونماذج Microsoft Foundry (تم إيقاف GitHub Models في نهاية يوليو 2026)
+- دفاتر Jupyter للتعلم التفاعلي
+- حاويات Dev Containers لبيئة تطوير متسقة
 
 **هيكل المستودع:**
 - 21 مجلد دروس مرقمة (00-21) تحتوي على README، أمثلة كود، وواجبات
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### إعداد بيئة بايثون
+
+استخدم Python 3.14.11 للبيئات الجديدة. الإصدار الأدنى المدعوم هو Python 3.12.
+أنشئ بيئة منفصلة للدروس، مع ملف المتطلبات الخاص بها.
 
 ```bash
 # إنشاء بيئة افتراضية
@@ -75,16 +78,16 @@ npm install
 
 تستخدم جميع الدروس التي تحتاج وصول API متغيرات البيئة المعرفة في `.env`:
 
-- `OPENAI_API_KEY` - لواجهة برمجة تطبيقات OpenAI
+- `OPENAI_API_KEY` - لواجهة OpenAI API
 - `AZURE_OPENAI_API_KEY` - لـ Azure OpenAI في Microsoft Foundry (أصبحت Azure OpenAI Service الآن جزءًا من Microsoft Foundry: https://ai.azure.com)
 - `AZURE_OPENAI_ENDPOINT` - عنوان URL لنقطة نهاية Azure OpenAI (نقطة نهاية مورد Foundry)
-- `AZURE_OPENAI_DEPLOYMENT` - اسم نشر نموذج إكمال المحادثة (الافتراضي للدورة: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - اسم نشر نموذج التضمينات (الافتراضي للدورة: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - إصدار واجهة برمجة التطبيقات (الافتراضي: `2024-10-21`)
+- `AZURE_OPENAI_DEPLOYMENT` - اسم نشر نموذج إكمال المحادثة (الافتراضي في الدورة التدريبية: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - اسم نشر نموذج التضمينات (الافتراضي في الدورة التدريبية: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - إصدار API (الافتراضي: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - لنماذج Hugging Face
-- `AZURE_INFERENCE_ENDPOINT` - عنوان URL الأساسي لمورد Microsoft Foundry (مثل `https://<resource-name>.services.ai.azure.com`، دون اللاحقة `/models`) لفهرس النماذج متعدد المزوّدين؛ تضيف العينات `/openai/v1/` وتستخدم SDK ‏`openai`
-- `AZURE_INFERENCE_CREDENTIAL` - مفتاح واجهة برمجة تطبيقات Microsoft Foundry Models (يحل محل `GITHUB_TOKEN` المتوقف)
-- `AZURE_INFERENCE_CHAT_MODEL` - نموذج لا يستخدم الاستدلال (مثل `Llama-3.3-70B-Instruct`) تستخدمه أمثلة `temperature`، لأن نماذج الاستدلال لا تدعم عناصر التحكم في أخذ العينات
+- `AZURE_INFERENCE_ENDPOINT` - عنوان URL الأساسي لمورد Microsoft Foundry (مثل `https://<resource-name>.services.ai.azure.com`، بلا `/models` لاحقة) لفهرس النماذج متعدد الموفّرين؛ وتضيف الأمثلة `/openai/v1/` وتستخدم `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - مفتاح API لنماذج Microsoft Foundry (يحل محل المفتاح المتقاعد `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - نموذج غير استدلالي (مثل `Llama-3.3-70B-Instruct`) المستخدم في `temperature` الأمثلة، لأن نماذج الاستدلال لا تدعم عناصر التحكم في أخذ العينات
 
 ### اتفاقيات النماذج (هام)
 
@@ -144,11 +147,11 @@ jupyter notebook
 
 ### تايبسكريبت
 
-- استخدم الحزمة `dotenv` لمتغيرات البيئة
+- استخدم `dotenv` حزمة لإدارة متغيرات البيئة
 - إعداد TypeScript في `tsconfig.json` لكل تطبيق
-- استخدم الحزمة `openai` لكل من Azure OpenAI وMicrosoft Foundry Models (وجّه العميل إلى نقطة النهاية `/openai/v1/`). استدعِ `client.responses.create` لنماذج OpenAI مثل `gpt-5-mini`؛ واستخدم `client.chat.completions.create` للنماذج غير التابعة لـ OpenAI (مثل Llama وMistral) وللعروض التوضيحية `temperature`
+- استخدم حزمة `openai` لكلٍّ من Azure OpenAI وMicrosoft Foundry Models (وجّه العميل إلى `/openai/v1/` نقطة النهاية). استدعِ `client.responses.create` لنماذج OpenAI مثل `gpt-5-mini`؛ استخدم `client.chat.completions.create` للنماذج غير التابعة لـ OpenAI (مثل Llama وMistral) وكذلك في `temperature` العروض التوضيحية
 - استخدم `nodemon` للتطوير مع إعادة التحميل التلقائي
-- أنشئ البناء قبل التشغيل: `npm run build` ثم `npm start`
+- أنشئ المشروع قبل تشغيله: `npm run build` ثم `npm start`
 
 ### الاتفاقيات العامة
 
@@ -161,12 +164,13 @@ jupyter notebook
 
 ### أسلوب Markdown
 
-- يجب أن تكون كل الروابط محاطة بالتنسيق `[text](../../url)` بدون فراغات إضافية
+- استخدم روابط Markdown وصفية، مع نص الرابط بين أقواس مربعة وعنوان URL بين قوسين
 - يجب أن تبدأ الروابط النسبية بـ `./` أو `../`
-- كل الروابط لمجالات Microsoft يجب أن تتضمن معرف التتبع: `?WT.mc_id=academic-105485-koreyst`
-- لا تستخدم مواقع محددة للبلدان في الروابط (تجنب `/en-us/`)
-- تُخزن الصور في مجلد `./images` مع أسماء وصفية
-- استخدم أحرف إنجليزية وأرقام وواصلات في أسماء الملفات
+- يجب أن تتضمن جميع الروابط إلى نطاقات Microsoft معرّف التتبع: `?WT.mc_id=academic-105485-koreyst`
+- الروابط إلى `translations/` الدليل المُنشأ لا تحتاج إلى معرّفات تتبع؛ لكن يجب أن تظل الملفات المستهدفة موجودة
+- لا تستخدم إعدادات محلية خاصة بدولة في عناوين URL (تجنّب `/en-us/`)
+- الصور المخزنة في `./images` مجلد بأسماء وصفية
+- استخدم الأحرف الإنجليزية والأرقام والشرطات في أسماء الملفات
 
 ### دعم الترجمة
 
@@ -203,12 +207,19 @@ jupyter notebook
    - اختبار مع كل من Azure OpenAI وOpenAI API حيثما ينطبق
    - تحقق من أن الأمثلة تعمل مع نماذج Microsoft Foundry حيثما تدعم
 
-### لا اختبارات مؤتمتة
+### الاختبارات الآلية
 
-هذا مستودع تعليمي يركز على الدروس والأمثلة. لا توجد اختبارات وحدة أو تكامل يجب تشغيلها. التحقق الأساسي هو:
-- اختبار يدوي لأمثلة الكود
-- GitHub Actions للتحقق من Markdown
-- مراجعة المجتمع للمحتوى التعليمي
+شغّل اختبارات الأدوات المشتركة وفحوصات الانحدار للعينات العلمية من جذر المستودع:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+تُشغِّل الفحوص العلمية شيفرة دفاتر الملاحظات باستخدام مكتبات عددية حقيقية واستجابات اصطناعية من
+موفّري الخدمات. وهي لا تتحقق من توافر النماذج المباشر أو بيانات الاعتماد أو
+سلوك الخدمة. أبقِ فحوص الموفّرين المباشرة منفصلة، ولا تُضمِّن أسرارها مطلقًا في المستودع.
 
 ## إرشادات طلب السحب
 
@@ -258,10 +269,10 @@ jupyter notebook
 
 ### العمل مع حاويات التطوير
 
-1. يحتوي المستودع على `.devcontainer/devcontainer.json`
-2. سكريبت ما بعد الإنشاء يثبت تبعيات بايثون تلقائيًا
-3. ملحقات بايثون وJupyter مُعدة مسبقًا
-4. البيئة مبنية على `mcr.microsoft.com/devcontainers/universal:2.11.2`
+1. يتضمن المستودع `.devcontainer/devcontainer.json`
+2. يثبّت البرنامج النصي لما بعد الإنشاء تبعيات Python تلقائيًا
+3. إضافات Python وJupyter مُعدّة مسبقًا
+4. تعتمد البيئة على `mcr.microsoft.com/devcontainers/universal:2.13`، مع تحديد Python 3.14.11 بواسطة ميزة Python
 
 ## النشر والنشر
 
@@ -284,9 +295,9 @@ npm run convert
 ### المشاكل الشائعة
 
 **أخطاء استيراد بايثون**:
-- تأكد من تفعيل البيئة الافتراضية
+- تأكد من تنشيط البيئة الافتراضية
 - شغّل `pip install -r requirements.txt`
-- تحقق من أن نسخة بايثون 3.9+
+- تحقق من أن إصدار Python هو 3.12 أو أحدث (يوصى بالإصدار 3.14.11)
 
 **أخطاء بناء تايبسكريبت**:
 - شغّل `npm install` في مجلد التطبيق المحدد
@@ -305,12 +316,12 @@ npm run convert
 
 ## الموارد الإضافية
 
-- [دليل إعداد الدورة](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [إرشادات المساهمة](./CONTRIBUTING.md)
-- [مدونة السلوك](./CODE_OF_CONDUCT.md)
-- [سياسة الأمان](./SECURITY.md)
-- [Discord الخاص بـ Azure AI](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [مجموعة من عينات الكود المتقدمة](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [دليل إعداد الدورة التدريبية](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [إرشادات المساهمة](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [مدونة قواعد السلوك](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [سياسة الأمان](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
+- [مجتمع Azure AI على Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+- [مجموعة من نماذج التعليمات البرمجية المتقدمة](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
 ## ملاحظات خاصة بالمشروع
 

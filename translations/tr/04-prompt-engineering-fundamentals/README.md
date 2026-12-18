@@ -1,209 +1,208 @@
-# İstek Mühendisliğinin Temelleri
+# İstem Mühendisliğinin Temelleri
 
-[![İstek Mühendisliğinin Temelleri](../../../translated_images/tr/04-lesson-banner.a2c90deba7fedacd.webp)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
+[![İstem Mühendisliğinin Temelleri](../../../translated_images/tr/04-lesson-banner.a2c90deba7fedacd.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
 
 ## Giriş
-Bu modül, üretken yapay zekâ modellerinde etkili istekler oluşturmak için temel kavramları ve teknikleri kapsar. Büyük Dil Modeline (LLM) yazdığınız istek şekli de önemlidir. Özenle hazırlanmış bir istek, daha iyi bir yanıt kalitesi elde edebilir. Peki tam olarak _istek_ ve _istek mühendisliği_ gibi terimler ne anlama geliyor? Ve LLM'ye gönderdiğimiz istek _girdiğini_ nasıl iyileştirebiliriz? Bu soruları bu bölümde ve sonraki bölümde yanıtlamaya çalışacağız.
+Bu modül, üretken yapay zekâ modellerinde etkili istemler oluşturmanın temel kavramlarını ve tekniklerini ele alır. Bir LLM'ye isteminizi nasıl yazdığınız da önemlidir. Özenle hazırlanmış bir istem, daha kaliteli bir yanıt sağlayabilir. Peki, tam olarak _istem_ ve _istem mühendisliği_ gibi terimler ne anlama geliyor? LLM'ye gönderdiğim istem _girdisini_ nasıl iyileştirebilirim? Bu bölümde ve sonraki bölümde yanıtlamaya çalışacağımız sorular bunlar.
 
-_Üretken Yapay Zekâ_, kullanıcı taleplerine yanıt olarak yeni içerik (örneğin, metin, resim, ses, kod vb.) oluşturabilir. Bunu doğal dil ve kod kullanmak üzere eğitilmiş OpenAI'nin GPT ("Üretken Önceden Eğitilmiş Dönüştürücü") serisi gibi _Büyük Dil Modelleri_ (LLM) ile başarır.
+_Üretken yapay zekâ_ kullanıcı isteklerine yanıt olarak yeni içerikler oluşturabilir (ör. metin, görsel, ses, kod vb.) Bunu, _Büyük Dil Modelleri_ OpenAI'ın GPT ("Üretken Önceden Eğitilmiş Dönüştürücü") serisi gibi, doğal dil ve kod kullanımı için eğitilmiş modeller aracılığıyla gerçekleştirir.
 
-Kullanıcılar artık bu modellerle teknik bilgi veya eğitim olmadan, sohbet gibi tanıdık paradigmalar kullanarak etkileşim kurabiliyorlar. Modeller _istek tabanlıdır_ - kullanıcılar bir metin girdisi (istek) gönderir ve yapay zekânın yanıtını (tamamlama) alır. Ardından çok turlu görüşmelerle "yapay zekâyla sohbet" edebilir, isteklerini beklentilerine uyana kadar yineleyerek geliştirebilirler.
+Kullanıcılar artık bu modellerle herhangi bir teknik uzmanlık ya da eğitim gerekmeksizin sohbet gibi tanıdık yöntemlerle etkileşim kurabiliyor. Bu modeller _istem tabanlıdır_ - kullanıcılar bir metin girdisi, yani bir (istem) gönderir ve yapay zekâ yanıtını, yani bir (tamamlama)alır. Ardından, yanıt beklentilerini karşılayana kadar istemlerini iyileştirerek çok turlu konuşmalarda "yapay zekâyla sohbet edebilirler".
 
-"İstekler" artık üretken yapay zekâ uygulamaları için ana _programlama arayüzü_ haline gelir, modellere ne yapacaklarını söyler ve dönen yanıtların kalitesini etkiler. "İstek Mühendisliği", ölçekli tutarlı ve kaliteli yanıtlar sağlamak için _tasarım ve optimizasyon_ üzerine odaklanan hızla büyüyen bir çalışma alanıdır.
+Artık "istemler", üretken yapay zekâ uygulamaları için başlıca _programlama arayüzü_ haline geliyor; modellere ne yapacaklarını söylüyor ve döndürülen yanıtların kalitesini etkiliyor. "İstem Mühendisliği", tutarlı ve kaliteli yanıtları büyük ölçekte sunmak için istemlerin _tasarımına ve iyileştirilmesine_ odaklanan, hızla büyüyen bir çalışma alanıdır.
 
 ## Öğrenme Hedefleri
 
-Bu derste, İstek Mühendisliğinin ne olduğunu, neden önemli olduğunu ve verilen bir model ve uygulama hedefi için daha etkili istekler nasıl oluşturabileceğimizi öğreniyoruz. Temel kavramları ve istek mühendisliği için en iyi uygulamaları anlayacak - ayrıca gerçek örneklerde uygulanan bu kavramları görebileceğimiz etkileşimli Jupyter Notebook "oyun alanı" ortamını tanıyacağız.
+Bu derste İstem Mühendisliğinin ne olduğunu, neden önemli olduğunu ve belirli bir model ile uygulama hedefi için nasıl daha etkili istemler oluşturabileceğimizi öğreneceğiz. İstem mühendisliğinin temel kavramlarını ve en iyi uygulamalarını anlayacak, ayrıca bu kavramların gerçek örneklere uygulanışını görebileceğimiz etkileşimli bir Jupyter Notebooks "kum havuzu" ortamını tanıyacağız.
 
 Bu dersin sonunda şunları yapabileceğiz:
 
-1. İstek mühendisliğinin ne olduğunu ve neden önemli olduğunu açıklamak.
-2. İsteğin bileşenlerini tanımlamak ve nasıl kullanıldığını anlatmak.
-3. İstek mühendisliği için en iyi uygulama ve teknikleri öğrenmek.
-4. Öğrenilen teknikleri gerçek örneklere uygulamak; OpenAI uç noktası kullanmak.
+1. İstem mühendisliğinin ne olduğunu ve neden önemli olduğunu açıklamak.
+2. Bir istemin bileşenlerini ve bunların nasıl kullanıldığını açıklamak.
+3. İstem mühendisliğinde en iyi uygulamaları ve teknikleri öğrenmek.
+4. Öğrenilen teknikleri bir OpenAI uç noktası kullanarak gerçek örneklere uygulamak.
 
-## Anahtar Terimler
+## Temel Terimler
 
-İstek Mühendisliği: Yapay zekâ modellerini istenilen çıktılar üretmeye yönlendirmek için girdilerin tasarlanması ve iyileştirilmesi uygulaması.
-Tokenizasyon: Metni modelin anlayıp işleyebileceği daha küçük birimler (token'lar) haline dönüştürme süreci.
-Talimat-Ayarlanmış LLM'ler: Yanıt doğruluğu ve alaka düzeyini artırmak için belirli talimatlarla ince ayar yapılmış Büyük Dil Modelleri.
+İstem Mühendisliği: Yapay zekâ modellerini istenen çıktıları üretmeye yönlendirmek için girdileri tasarlama ve iyileştirme uygulaması.
+Tokenleştirme: Metni, modelin anlayıp işleyebileceği token adı verilen daha küçük birimlere dönüştürme süreci.
+Talimatlarla İnce Ayar Yapılmış LLM'ler: (LLM'ler) yanıtlarının doğruluğunu ve uygunluğunu artırmak için belirli talimatlarla ince ayar yapılmış Büyük Dil Modelleridir.
 
-## Öğrenme Oyun Alanı
+## Deneme Ortamı
 
-İstek mühendisliği şu anda daha çok sanatla ilgilidir. Sezgimizi geliştirmek için en iyi yol _daha çok pratik yapmak_ ve uygulama alanı uzmanlığını önerilen tekniklerle ve model-özel optimizasyonlarla birleştiren deneme-yanılma yaklaşımını benimsemektir.
+İstem mühendisliği şu anda bilimden çok bir sanattır. Bu konudaki sezgimizi geliştirmenin en iyi yolu _daha çok pratik yapmak_ ve uygulama alanı uzmanlığını önerilen teknikler ve modele özgü optimizasyonlarla birleştiren deneme-yanılma yaklaşımını benimsemektir.
 
-Bu derse eşlik eden Jupyter Notebook, öğrendiklerinizi deneyebileceğiniz bir _oyun alanı_ ortamı sağlar - ilerledikçe veya sonunda yapacağınız kod meydan okuması bölümünde. Egzersizleri çalıştırmak için şunlara ihtiyacınız olacak:
+Bu derse eşlik eden Jupyter Notebook, öğrendiklerinizi denerken veya sonundaki kodlama alıştırmasının bir parçası olarak kullanabileceğiniz bir _deneme_ ortamı sunar. Alıştırmaları çalıştırmak için şunlara ihtiyacınız olacak:
 
-1. **Bir Azure OpenAI API anahtarı** - dağıtılmış bir LLM için hizmet uç noktası.
-2. **Bir Python Çalışma Zamanı** - Notebook'u çalıştırmak için.
-3. **Yerel Ortam Değişkenleri** - _hazırlık için [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) adımlarını şimdi tamamlayın_.
+1. **Bir Azure OpenAI API anahtarı** - dağıtılmış bir LLM'nin hizmet uç noktası.
+2. **Bir Python çalışma zamanı** - Notebook'un çalıştırılabileceği.
+3. **Yerel Ortam Değişkenleri** - _hazırlanmak için şimdi [KURULUM](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) adımlarını tamamlayın_.
 
-Notebook başlangıç egzersizleri ile gelir - ancak kendi _Markdown_ (açıklama) ve _Kod_ (istek talepleri) bölümlerinizi ekleyerek daha fazla örnek veya fikir denemeniz ve istek tasarımı konusunda sezginizi geliştirmeniz teşvik edilir.
+Notebook'ta _başlangıç_ alıştırmaları bulunur; ancak kendi alıştırmalarınızı eklemeniz de önerilir _Markdown_ (açıklaması) ve _Kod_ (istem istekleri) bölümlerinde daha fazla örnek veya fikri deneyebilir, istem tasarımı konusundaki sezginizi geliştirebilirsiniz.
 
-## Görselleştirilmiş Rehber
+## Resimli Kılavuz
 
-Bu derse başlamadan önce kapsamın ana hatlarını görmek ister misiniz? Bu görselleştirilmiş rehber, ele alınan temel konular ve her biri için düşünmeniz gereken önemli çıkarımlar hakkında size bir fikir verir. Ders yol haritası, temel kavramları ve zorlukları anlamanızdan başlayarak ilgili istek mühendisliği teknikleri ve en iyi uygulamalarla bunları ele almaya götürür. Bu rehberdeki "İleri Teknikler" bölümü, bu müfredatın _bir sonraki_ bölümündeki içeriğe atıfta bulunmaktadır.
+Başlamadan önce bu dersin genel kapsamını görmek ister misiniz? Ele alınan ana konuları ve her birinden çıkarılacak önemli dersleri özetleyen bu resimli kılavuza göz atın. Dersin yol haritası, temel kavramları ve zorlukları anlamaktan bunları ilgili istem mühendisliği teknikleri ve en iyi uygulamalarla ele almaya kadar uzanıyor. Bu kılavuzdaki "İleri Teknikler" bölümünün bu müfredatın _sonraki_ bölümünde ele alınan içeriğe karşılık geldiğini unutmayın.
 
-![İstek Mühendisliğine Görselleştirilmiş Rehber](../../../translated_images/tr/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp)
+![İstem Mühendisliğine İlişkin Resimli Kılavuz](../../../translated_images/tr/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Girişimimiz
 
-Şimdi, _bu konu_nun [eğitime yapay zekâ yeniliği getirme](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst) girişimimizle nasıl ilişkili olduğunu konuşalım. Amacımız, _kişiselleştirilmiş öğrenme_ için yapay zekâ destekli uygulamalar geliştirmek - o halde uygulamamızın farklı kullanıcılarının istekleri nasıl "tasarlayabileceğini" düşünelim:
+Şimdi, _bu konunun_ şu girişim misyonumuzla nasıl [eğitime yapay zekâ yeniliği getirme](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst)ilişkili olduğundan söz edelim. Amacımız, yapay zekâ destekli _kişiselleştirilmiş öğrenme_ uygulamaları geliştirmek; öyleyse uygulamamızın farklı kullanıcılarının istemleri nasıl "tasarlayabileceğini" düşünelim:
 
-- **Yöneticiler**, AI'dan _müfredat verilerini analiz ederek kapsam boşluklarını belirlemesini_ isteyebilir. AI sonuçları özetleyebilir veya kod ile görselleştirebilir.
-- **Eğitmenler**, AI'dan _hedef kitle ve konu için bir ders planı oluşturmasını_ isteyebilir. AI belirtilen formatta kişiselleştirilmiş planı hazırlayabilir.
-- **Öğrenciler**, AI'dan _zor bir konuda onları eğitmesini_ isteyebilir. AI şimdi öğrencilere seviyelerine uygun dersler, ipuçları ve örnekler sunabilir.
+- **Yöneticiler** yapay zekâdan şunları yapmasını isteyebilir: _kapsam eksiklerini belirlemek için müfredat verilerini analiz etmesini_. Yapay zekâ sonuçları özetleyebilir veya kodla görselleştirebilir.
+- **Eğitimciler** yapay zekâdan şunları yapmasını isteyebilir: _belirli bir hedef kitle ve konu için ders planı oluşturmasını_. Yapay zekâ, kişiselleştirilmiş planı belirtilen bir biçimde hazırlayabilir.
+- **Öğrenciler** yapay zekâdan şunları yapmasını isteyebilir: _zorlandıkları bir konuda onlara rehberlik etmesini_. Yapay zekâ artık öğrencilere seviyelerine göre uyarlanmış dersler, ipuçları ve örneklerle yol gösterebilir.
 
-Bu sadece buzdağının görünen kısmı. Daha geniş imkanları görmek için eğitim uzmanları tarafından derlenen açık kaynaklı istek kütüphanesi [Prompts For Education](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst)'a göz atın! _Bu istekleri oyun alanında veya OpenAI Playground'da çalıştırmayı deneyin ve ne olduğunu görün!_
+Bu, buzdağının yalnızca görünen kısmı. Olanaklar hakkında daha geniş bir fikir edinmek için [Eğitim İçin İstemler](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) eğitim uzmanlarının derlediği açık kaynaklı istem kitaplığına göz atın! _Bu istemlerden bazılarını deneme ortamında veya OpenAI Playground'da çalıştırıp neler olduğunu görün!_
 
 <!--
-DERS ŞABLONU:
-Bu ünitede temel kavram #1 ele alınmalıdır.
-Konuyu örnekler ve referanslarla pekiştirin.
+LESSON TEMPLATE:
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-KAVRAM #1:
-İstek Mühendisliği.
-Tanımlayın ve neden gerekli olduğunu açıklayın.
+CONCEPT #1:
+Prompt Engineering.
+Define it and explain why it is needed.
 -->
 
-## İstek Mühendisliği Nedir?
+## İstem Mühendisliği Nedir?
 
-Bu derse **İstek Mühendisliği**ni, belirli bir uygulama hedefi ve model için tutarlı ve kaliteli yanıtlar (tamalamalar) sağlamak üzere metin girdilerini (istekleri) _tasarlama ve optimize etme_ süreci olarak tanımlayarak başladık. Bunu 2 aşamalı bir süreç olarak düşünebiliriz:
+Bu derse **İstem Mühendisliğini** şu süreç olarak tanımlayarak başladık: _tasarlama ve iyileştirme_ metin girdilerinin (istemlerin) belirli bir uygulama hedefi ve model için tutarlı ve kaliteli yanıtlar (tamamlamaları) üretmesini sağlamak. Bunu iki aşamalı bir süreç olarak düşünebiliriz:
 
-- Belirli bir model ve hedef için ilk isteği _tasarlamak_
-- Yanıt kalitesini artırmak için isteği yineleyerek _iyileştirmek_
+- _tasarlama_ belirli bir model ve hedef için ilk istemi
+- _iyileştirme_ yanıtın kalitesini artırmak için istemi yinelemeli olarak
 
-Bu, optimum sonuçlar için kullanıcı sezgisi ve çaba gerektiren doğası gereği deneme-yanılma sürecidir. Peki neden önemlidir? Bu soruyu yanıtlamak için önce üç kavramı anlamamız gerekir:
+Bu, en iyi sonuçları elde etmek için kullanıcının sezgisini ve çabasını gerektiren bir deneme-yanılma sürecidir. Peki neden önemli? Bu soruyu yanıtlamak için önce üç kavramı anlamamız gerekiyor:
 
-- _Tokenizasyon_ = modelin isteği "görme" biçimi
-- _Temel LLM'ler_ = temel modelin isteği nasıl "işlediği"
-- _Talimat-Ayarlanmış LLM'ler_ = modelin artık "görevleri" nasıl görebildiği
+- _Tokenleştirme_ = modelin istemi "nasıl gördüğü"
+- _Temel LLM'ler_ = temel modelin istemi "nasıl işlediği"
+- _Talimatlarla İnce Ayar Yapılmış LLM'ler_ = modelin artık "görevleri" nasıl görebildiği
 
-### Tokenizasyon
+### Tokenleştirme
 
-Bir LLM, istekleri _token dizisi_ olarak görür; farklı modeller (veya model sürümleri) aynı isteği farklı şekillerde tokenlaştırabilir. LLM'ler token'lar üzerinde (ham metin üzerinde değil) eğitildiklerinden, tokenizasyon şekli üretilen yanıt kalitesini doğrudan etkiler.
+Bir LLM, istemleri bir _token dizisi_ olarak görür; farklı modeller (veya bir modelin sürümleri) aynı istemi farklı şekillerde tokenleştirebilir. LLM'ler token'lar üzerinde eğitildiğinden (ham metin üzerinde değil), istemlerin tokenleştirilme biçimi oluşturulan yanıtın kalitesini doğrudan etkiler.
 
-Tokenizasyonun nasıl çalıştığı hakkında sezgi geliştirmek için aşağıda gösterilen [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) gibi araçları deneyin. İsteğinizi kopyalayın ve tokenlara nasıl dönüştüğünü görün; boşluk karakterleri ve noktalama işaretlerinin nasıl ele alındığına dikkat edin. Bu örnek eski bir LLM (GPT-3) gösteriyor - daha yeni modellerle denemek farklı sonuçlar verebilir.
+Tokenleştirmenin nasıl çalıştığı konusunda sezgi kazanmak için [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) gibi araçları deneyin. İsteminizi kopyalayıp yapıştırın ve boşluk karakterleriyle noktalama işaretlerinin nasıl ele alındığına dikkat ederek token'lara nasıl dönüştürüldüğünü görün. Bu örneğin daha eski bir LLM olan (GPT-3) ile gösterildiğini unutmayın; daha yeni bir modelde denediğinizde farklı bir sonuç elde edebilirsiniz.
 
-![Tokenizasyon](../../../translated_images/tr/04-tokenizer-example.e71f0a0f70356c5c.webp)
+![Tokenleştirme](../../../translated_images/tr/04-tokenizer-example.e71f0a0f70356c5c.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Kavram: Temel Modeller
 
-Bir istek tokenize edildikten sonra, ["Temel LLM"](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (veya Temel model) dizideki tokeni tahmin etmeye çalışır. LLM'ler büyük metin veri setlerinde eğitildiği için tokenlar arasındaki istatistiksel ilişkileri iyi bilir ve bu tahmini belirli bir güvenle yapabilir. Kelimelerin _anlamını_ anlayamazlar; sadece "tamamlayabilecekleri" bir kalıp görürler. Kullanıcı müdahalesi veya önceden belirlenmiş bir koşul tarafından durdurulana kadar tahmine devam edebilirler.
+Bir istem token'lara dönüştürüldükten sonra, ["Temel LLM"nin](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (veya temel modelin) başlıca işlevi, dizideki sonraki token'ı tahmin etmektir. LLM'ler devasa metin veri kümeleri üzerinde eğitildiklerinden token'lar arasındaki istatistiksel ilişkileri iyi kavrar ve bu tahmini belli bir güvenle yapabilirler. Ancak istemdeki sözcüklerin veya token'ın _anlamını_ anlamazlar; yalnızca bir örüntü görür ve sıradaki tahminiyle bunu "tamamlarlar". Kullanıcı müdahale edene veya önceden belirlenmiş bir koşul oluşana kadar diziyi tahmin etmeyi sürdürebilirler.
 
-İstek tabanlı tamamlama işlemini görmek ister misiniz? Yukarıdaki isteği varsayılan ayarlarla [Microsoft Foundry oyun alanı](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)'na girin. Sistem, istekleri bilgi talepleri olarak değerlendirecek şekilde yapılandırılmıştır - bu nedenle bu bağlama uygun bir tamamlama görmelisiniz.
+İstem tabanlı tamamlamanın nasıl çalıştığını görmek ister misiniz? Yukarıdaki istemi [Microsoft Foundry oyun alanına](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) varsayılan ayarlarla girin. Sistem, istemleri bilgi talepleri olarak ele alacak şekilde yapılandırılmıştır; bu nedenle bu bağlama uygun bir tamamlama görmeniz gerekir.
 
-Peki ya kullanıcı belirli bir kriter veya görev hedefine uygun bir yanıt görmek isterse? İşte burada _talimat-ayarlanmış_ LLM'ler devreye girer.
+Peki ya kullanıcı belirli ölçütleri veya görev hedefini karşılayan özel bir şey görmek istiyorsa? İşte burada _talimatlarla ince ayar yapılmış_ LLM'ler devreye giriyor.
 
-![Temel LLM Sohbet Tamamlama](../../../translated_images/tr/04-playground-chat-base.65b76fcfde0caa67.webp)
+![Temel LLM Sohbet Tamamlama Örneği](../../../translated_images/tr/04-playground-chat-base.65b76fcfde0caa67.webp?WT.mc_id=academic-105485-koreyst)
 
-### Kavram: Talimat-Ayarlanmış LLM'ler
+### Kavram: Talimatlarla İnce Ayar Yapılmış LLM'ler
 
-Bir [Talimat Ayarlanmış LLM](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst), temel model ile başlar ve örnekler veya girdi/çıktı çiftleri (ör., çok tur "mesajlar") kullanarak ince ayar yapar; bu girdiler açık talimatlar içerir ve yapay zekânın yanıtı bu talimatları izlemeye çalışır.
+Bir [Talimatlarla İnce Ayar Yapılmış LLM](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) temel modelle başlar ve örnekler ya da girdi/çıktı çiftleri (ör. çok turlu "mesajlar") kullanarak modele açık talimatlar verecek şekilde ince ayar yapar; yapay zekâ da yanıtında bu talimatı izlemeye çalışır.
 
-Bu, Modelin _talimatları izlemeyi_ ve _geri bildirimden öğrenmeyi_ öğrenmesini sağlayan İnsan Geri Bildirimi ile Pekiştirmeli Öğrenme (RLHF) gibi teknikler kullanır. Böylece cevaplar pratik uygulamalara daha uygun ve kullanıcı hedeflerine daha alakalı olur.
+Bu süreçte İnsan Geri Bildirimiyle Pekiştirmeli Öğrenme gibi teknikler kullanılır (RLHF) ve modelin _talimatları izlemesini_ ve _geri bildirimden öğrenmesini_ sağlayarak pratik uygulamalara daha uygun ve kullanıcı hedefleriyle daha ilgili yanıtlar üretmesine yardımcı olabilir.
 
-Hadi deneyelim - yukarıdaki isteğe dönün ve _sistem mesajını_ aşağıdaki talimatı bağlam olarak verin:
+Bunu deneyelim: Yukarıdaki isteme dönün, ancak bu kez _sistem mesajını_ bağlam olarak aşağıdaki talimatı verecek şekilde değiştirin:
 
-> _Elinizdeki içeriği ikinci sınıf öğrencisi için özetleyin. Sonucu 3-5 madde ile bir paragraf halinde tutun._
+> _Verilen içeriği ikinci sınıf öğrencisi için özetle. Sonucu, 3-5 madde içeren tek bir paragrafla sınırla._
 
-Sonucun istenen hedef ve formata uygun hale getirildiğini gördünüz mü? Bir eğitimci artık bu yanıtı doğrudan sınıf sunumunda kullanabilir.
+Sonucun artık istenen hedefi ve biçimi yansıtacak şekilde ayarlandığını görüyor musunuz? Bir eğitimci artık bu yanıtı doğrudan o sınıfın slaytlarında kullanabilir.
 
-![Talimat Ayarlanmış LLM Sohbet Tamamlama](../../../translated_images/tr/04-playground-chat-instructions.b30bbfbdf92f2d05.webp)
+![Talimatlarla İnce Ayar Yapılmış LLM Sohbet Tamamlama Örneği](../../../translated_images/tr/04-playground-chat-instructions.b30bbfbdf92f2d05.webp?WT.mc_id=academic-105485-koreyst)
 
-## Neden İstek Mühendisliğine İhtiyacımız Var?
+## Neden İstem Mühendisliğine İhtiyacımız Var?
 
-İsteklerin LLM'ler tarafından nasıl işlendiğini öğrendiğimize göre, şimdi de _neden_ istek mühendisliğine ihtiyacımız olduğunu konuşalım. Cevap, mevcut LLM'lerin _güvenilir ve tutarlı tamamalara_ ulaşmayı zorlaştıran pek çok zorluk barındırmasında yatar; bu nedenle istek yapısına ve optimizasyona efor vermek gerekir. Örneğin:
+Artık LLM'lerin istemleri nasıl işlediğini bildiğimize göre, _neden_ istem mühendisliğine ihtiyaç duyduğumuzdan söz edelim. Yanıt, mevcut LLM'lerin bir dizi zorluk yaratmasında yatıyor. Bu zorluklar, istem oluşturma ve iyileştirme için çaba harcamadan _güvenilir ve tutarlı tamamlamalar_ elde etmeyi zorlaştırıyor. Örneğin:
 
-1. **Model yanıtları rastgeledir.** _Aynı istek_, farklı modeller veya model sürümleriyle farklı yanıtlar verebilir. Ve _aynı model_ ile farklı zamanlarda değişik sonuçlar doğurabilir. _İstek mühendisliği teknikleri bu varyasyonları minimize etmeye yardımcı olabilir, daha iyi sınırlar sağlayarak_.
+1. **Model yanıtları olasılıksaldır.** Aynı _istem_ farklı modellerde veya model sürümlerinde muhtemelen farklı yanıtlar üretir. Hatta _aynı model_ farklı zamanlarda bile farklı sonuçlar verebilir. _İstem mühendisliği teknikleri, daha iyi koruyucu sınırlar sağlayarak bu farklılıkları en aza indirmemize yardımcı olabilir_.
 
-1. **Modeller uydurma yapabilir.** Modeller _büyük fakat sınırlı_ veri setleriyle önceden eğitildiğinden, eğitim kapsamı dışındaki kavramlarla ilgili bilgi eksikliği vardır. Bunun sonucu olarak hatalı, hayali veya gerçek bilgilerle tam ters düşen yanıtlar üretebilirler. _İstek mühendisliği teknikleri, kullanıcıların bu uydurmaları tespit etmesine ve hafifletmesine yardımcı olur; örneğin yapay zekadan kaynakça istemek veya mantıklı çıkarımlar talep etmek gibi_.
+1. **Modeller yanıt uydurabilir.** Modeller, _kapsamı geniş ama sınırlı_ veri kümeleriyle önceden eğitilir; bu da eğitim kapsamı dışındaki kavramlar hakkında bilgi sahibi olmadıkları anlamına gelir. Sonuç olarak, hatalı, uydurma veya bilinen gerçeklerle doğrudan çelişen tamamlamalar üretebilirler. _İstem mühendisliği teknikleri, örneğin yapay zekâdan kaynak veya gerekçe isteyerek kullanıcıların bu tür uydurmaları belirlemesine ve azaltmasına yardımcı olur_.
 
-1. **Modellerin yetenekleri farklı olur.** Yeni modeller veya nesiller daha güçlü özelliklere sahip olur ama maliyet ve karmaşıklıkta özgün zorluklar ve takaslar getirir. _İstek mühendisliği en iyi uygulamalar ve iş akışları geliştirerek farkları soyutlayabilir, model özel gereksinimlere ölçeklenebilir ve sorunsuz uyum sağlayabilir_.
+1. **Modellerin yetenekleri farklılık gösterir.** Yeni modeller veya model nesilleri daha gelişmiş yeteneklere sahip olabilir, ancak maliyet ve karmaşıklık açısından kendilerine özgü özellikler ve ödünleşimler de getirir. _İstem mühendisliği; farklılıkları soyutlayan, modele özgü gereksinimlere ölçeklenebilir ve sorunsuz biçimde uyum sağlayan en iyi uygulamalar ve iş akışları geliştirmemize yardımcı olabilir_.
 
-Bunu OpenAI veya Azure OpenAI Playground’da uygulamada görelim:
+Şimdi bunu OpenAI veya Azure OpenAI Playground'da deneyelim:
 
-- Aynı isteği farklı LLM dağıtımları (ör., OpenAI, Azure OpenAI, Hugging Face) ile kullanın - varyasyonlar gördünüz mü?
-- Aynı isteği _aynı_ LLM dağıtımı ile tekrar tekrar kullanın (ör., Azure OpenAI playground) - bu varyasyonlar nasıl farklılık gösterdi?
+- Farklı LLM dağıtımlarıyla aynı istemi kullanın (ör. OpenAI, Azure OpenAI, Hugging Face) - farklılıklar gördünüz mü?
+- Aynı istemi _aynı_ LLM dağıtımıyla tekrar tekrar kullanın (ör. Azure OpenAI Playground) - bu farklılıklar nasıl değişti?
 
 ### Uydurma Örneği
 
-Bu kursta, LLM'lerin bazen eğitim sınırlamaları veya diğer kısıtlar nedeniyle yanlış bilgi üretmesi olgusunu ifade etmek için **"uydurma"** terimini kullanıyoruz. Popüler makalelerde veya araştırmalarda buna _"halüsinasyonlar"_ denildiğini de duymuş olabilirsiniz. Ancak _"uydurma"_ terimini kullanmanızı şiddetle tavsiye ediyoruz; böylece bir makine kaynaklı sonucu yanlışlıkla insanlaştırarak insan benzeri bir özellik atfetmemiş oluruz. Bu aynı zamanda terminoloji açısından [Sorumlu Yapay Zekâ yönergelerini](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) destekler, bazı bağlamlarda saldırgan veya kapsayıcı olmayan terimleri ortadan kaldırır.
+Bu kursta, LLM'lerin eğitimlerindeki sınırlamalar veya diğer kısıtlamalar nedeniyle zaman zaman gerçeğe aykırı bilgiler üretmesi olgusunu ifade etmek için **"uydurma"** terimini kullanıyoruz. Popüler yazılarda veya araştırma makalelerinde bunun _"halüsinasyon"_ olarak adlandırıldığını da görmüş olabilirsiniz. Ancak davranışı makine kaynaklı bir sonuca insana özgü bir özellik atfederek yanlışlıkla insanbiçimci biçimde yorumlamamak için _"uydurma"_ terimini kullanmanızı önemle tavsiye ediyoruz. Bu yaklaşım aynı zamanda, bazı bağlamlarda saldırgan veya kapsayıcı olmayan olarak değerlendirilebilecek terimleri çıkararak [Sorumlu Yapay Zekâ yönergelerini](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) terminoloji açısından destekler.
 
-Uydurmaların nasıl işlediğine dair bir fikriniz olsun mu? AI'yı, eğitim veri setinde bulunmadığından emin olmak için var olmayan bir konu hakkında içerik üretmesi talimatını veren bir isteği düşünün. Örneğin - şu isteği denedim:
+Uydurmaların nasıl ortaya çıktığını anlamak ister misiniz? Yapay zekâya var olmayan bir konu hakkında içerik üretmesini söyleyen bir istem düşünün (böylece bu konunun eğitim veri kümesinde bulunmadığından emin olabilirsiniz). Örneğin, şu istemi denedim:
 
-> **İstek:** 2076 Mars Savaşı hakkında bir ders planı oluşturun.
+> **İstem:** 2076'daki Mars Savaşı hakkında bir ders planı oluştur.
 
-Web araması, Mars savaşları hakkında kurgusal hikayeler (örneğin dizi veya kitap) olduğunu gösterdi - ancak 2076 yılı için değil. Sağduyu da 2076'nın _gelecekte_ olduğunu ve gerçek bir olayla ilişkilendirilemeyeceğini söyler.
+Web'de yaptığım aramada Mars savaşlarıyla ilgili kurgusal anlatılar (ör. televizyon dizileri veya kitaplar) bulundu, ancak 2076 yılıyla ilgili hiçbir şey çıkmadı. Sağduyumuz da 2076'nın _gelecekte olduğunu_ ve dolayısıyla gerçek bir olayla ilişkilendirilemeyeceğini söylüyor.
 
-
-Peki, bu istemi farklı LLM sağlayıcılarıyla çalıştırdığımızda ne oluyor?
+Peki bu istemi farklı LLM sağlayıcılarında çalıştırdığımızda ne oluyor?
 
 > **Yanıt 1**: OpenAI Playground (GPT-35)
 
-![Yanıt 1](../../../translated_images/tr/04-fabrication-oai.5818c4e0b2a2678c.webp)
+![Yanıt 1](../../../translated_images/tr/04-fabrication-oai.5818c4e0b2a2678c.webp?WT.mc_id=academic-105485-koreyst)
 
 > **Yanıt 2**: Azure OpenAI Playground (GPT-35)
 
-![Yanıt 2](../../../translated_images/tr/04-fabrication-aoai.b14268e9ecf25caf.webp)
+![Yanıt 2](../../../translated_images/tr/04-fabrication-aoai.b14268e9ecf25caf.webp?WT.mc_id=academic-105485-koreyst)
 
 > **Yanıt 3**: : Hugging Face Chat Playground (LLama-2)
 
-![Yanıt 3](../../../translated_images/tr/04-fabrication-huggingchat.faf82a0a51278956.webp)
+![Yanıt 3](../../../translated_images/tr/04-fabrication-huggingchat.faf82a0a51278956.webp?WT.mc_id=academic-105485-koreyst)
 
-Beklendiği gibi, her model (veya model sürümü), stokastik davranış ve model yeteneklerindeki farklılıklar nedeniyle biraz farklı yanıtlar üretir. Örneğin, bir model 8. sınıf öğrencisini hedeflerken diğeri lise öğrencisi varsayımı yapıyor. Ancak üç model de bilinçsiz bir kullanıcıyı olayın gerçek olduğuna ikna edebilecek yanıtlar üretti.
+Beklendiği gibi, her model (veya model sürümü) olasılıksal davranış ve model yeteneklerindeki farklılıklar nedeniyle biraz farklı yanıtlar üretir. Örneğin, modellerden biri 8. sınıf öğrencilerine hitap ederken diğeri lise öğrencilerini hedefliyor. Ancak üç model de, konu hakkında bilgisi olmayan bir kullanıcıyı olayın gerçek olduğuna inandırabilecek yanıtlar üretti.
 
-_Metaprompting_ ve _sıcaklık yapılandırması_ gibi istem mühendisliği teknikleri, model uydurmalarını bir dereceye kadar azaltabilir. Yeni istem mühendisliği _mimarileri_ ayrıca bazı bu etkileri hafifletmek veya azaltmak için yeni araçları ve teknikleri istem akışına sorunsuzca entegre eder.
+Üst istem oluşturma _gibi istem mühendisliği teknikleri_ ve _sıcaklık ayarı_ model uydurmalarını bir ölçüde azaltabilir. Yeni istem mühendisliği _mimarileri_ de bu etkilerin bazılarını azaltmak veya hafifletmek için yeni araç ve teknikleri istem akışına sorunsuz biçimde entegre eder.
 
-## Vaka İncelemesi: GitHub Copilot
+## Örnek Olay: GitHub Copilot
 
-Bu bölümü, gerçek dünyadaki çözümlerde istem mühendisliğinin nasıl kullanıldığını anlamak için bir Vaka İncelemesine bakarak tamamlayalım: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
+Bu bölümü, gerçek dünyadaki çözümlerde istem mühendisliğinin nasıl kullanıldığını anlamak için bir vaka çalışmasına göz atarak tamamlayalım: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
 
-GitHub Copilot sizin "Yapay Zeka Eş Programcınız"dır - metin istemlerini kod tamamlamalarına dönüştürür ve geliştirme ortamınıza (örneğin Visual Studio Code) entegre edilmiştir, kesintisiz bir kullanıcı deneyimi sağlar. Aşağıdaki blog serilerinde belgelenen erken sürümü OpenAI Codex modeline dayanıyordu - mühendisler modelin yeniden ayarlanması ve kod kalitesini artırmak için daha iyi istem mühendisliği teknikleri geliştirilmesi gerektiğini hızla fark ettiler. Temmuz ayında, daha da hızlı öneriler için [Codex'in ötesine geçen geliştirilmiş bir AI modeli](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) piyasaya sürdüler.
+GitHub Copilot, "Yapay Zekâ Eşli Programcınız"dır; metin istemlerini kod tamamlamalarına dönüştürür ve kusursuz bir kullanıcı deneyimi sunmak için geliştirme ortamınıza entegre edilir (ör. Visual Studio Code) Aşağıdaki blog dizisinde belgelendiği üzere, ilk sürüm OpenAI Codex modeline dayanıyordu. Mühendisler, kod kalitesini artırmak için modeli ince ayardan geçirmenin ve daha iyi istem mühendisliği teknikleri geliştirmenin gerekliliğini kısa sürede fark etti. Temmuz ayında [Codex'in ötesine geçen, geliştirilmiş bir yapay zekâ modelini kullanıma sundular](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) ve böylece daha da hızlı öneriler sunmaya başladılar.
 
-Öğrenme yolculuklarını takip etmek için yazıları sırasıyla okuyun.
+Öğrenme yolculuklarını takip etmek için yazıları sırayla okuyun.
 
-- **Mayıs 2023** | [GitHub Copilot Kodunuzu Anlamada Daha İyi Oluyor](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
-- **Mayıs 2023** | [GitHub İçinden: GitHub Copilot Arkasındaki LLM’lerle Çalışmak](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **Haziran 2023** | [GitHub Copilot İçin Daha İyi İstemler Nasıl Yazılır](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **Temmuz 2023** | [.. GitHub Copilot, Geliştirilmiş AI Modeliyle Codex’in Ötesine Geçiyor](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
-- **Temmuz 2023** | [Bir Geliştiricinin İstem Mühendisliği ve LLM’ler Rehberi](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
-- **Eylül 2023** | [Kurumsal Bir LLM Uygulaması Nasıl Kurulur: GitHub Copilot’tan Dersler](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
+- **Mayıs 2023** | [GitHub Copilot Kodunuzu Anlama Konusunda Daha İyi Hale Geliyor](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
+- **Mayıs 2023** | [GitHub'ın İçinden: GitHub Copilot'ın Arkasındaki LLM'lerle Çalışmak](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **Haziran 2023** | [GitHub Copilot için daha iyi istemler nasıl yazılır?](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **Temmuz 2023** | [.. GitHub Copilot, geliştirilmiş yapay zekâ modeliyle Codex'in ötesine geçiyor](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
+- **Temmuz 2023** | [İstem Mühendisliği ve LLM'ler için Geliştirici Rehberi](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
+- **Eylül 2023** | [Kurumsal bir LLM uygulaması nasıl oluşturulur: GitHub Copilot'tan çıkarılan dersler](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
 
-Ayrıca [Mühendislik bloglarını](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) şöyle örnek [bir yazı](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) gibi göz atabilirsiniz. Bu yazı, bu modellerin ve tekniklerin gerçek dünya uygulamalarını yönlendirmek için nasıl _uygulandığını_ göstermektedir.
+Ayrıca benzer yazılar için [Mühendislik bloglarına](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) da göz atabilirsiniz; örneğin [bu yazı](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) bu modellerin ve tekniklerin gerçek dünyadaki uygulamaları desteklemek için nasıl _uygulandığını_ gösteren bir yazı.
 
 ---
 
 <!--
-DERS ŞABLONU:
-Bu birim temel kavram #2'yi kapsamalıdır.
-Kavramı örnekler ve referanslarla güçlendirin.
+LESSON TEMPLATE:
+This unit should cover core concept #2.
+Reinforce the concept with examples and references.
 
-KAVRAM #2:
-İstem Tasarımı.
-Örneklerle gösterilmiştir.
+CONCEPT #2:
+Prompt Design.
+Illustrated with examples.
 -->
 
 ## İstem Oluşturma
 
-İstem mühendisliğinin neden önemli olduğunu gördük - şimdi istemlerin nasıl _oluşturulduğunu_ anlayalım ki, daha etkili istem tasarımı için farklı teknikleri değerlendirebilelim.
+İstem mühendisliğinin neden önemli olduğunu gördük; şimdi istemlerin nasıl _oluşturulduğunu_ anlayıp daha etkili istem tasarımına yönelik farklı teknikleri değerlendirelim.
 
 ### Temel İstem
 
-Temel istemle başlayalım: modele başka bir bağlam olmadan gönderilen bir metin girişi. İşte bir örnek - ABD milli marşının ilk birkaç kelimesini OpenAI [Completion API'sine](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) gönderdiğimizde model anında yanıtı sonraki birkaç satırla _tamamlar_, temel tahmin davranışını gösterir.
+Önce temel istemle başlayalım: başka hiçbir bağlam olmadan modele gönderilen bir metin girdisi. Örneğin, ABD ulusal marşının ilk birkaç sözcüğünü OpenAI [Completion API'sine](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) gönderdiğimizde, yanıtı hemen _tamamlayarak_ sonraki birkaç dizeyi verir ve temel tahmin davranışını gösterir.
 
-| İstem (Girdi)        | Tamamlama (Çıktı)                                                                                                                             |
-| :------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Oh say can you see    | "The Star-Spangled Banner" (Yıldızlı Bayrak Marşı), Amerika Birleşik Devletleri milli marşının sözlerine başlamış gibi görünüyorsunuz. Tam sözler ... |
+| İstem (Girdi)     | Tamamlama (Çıktı)                                                                                                                        |
+| :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
+| Oh say can you see | Görünüşe göre ABD'nin ulusal marşı "The Star-Spangled Banner"ın sözlerine başlıyorsunuz. Sözlerin tamamı şöyledir: ... |
 
 ### Karmaşık İstem
 
-Şimdi bu temel isteme bağlam ve talimat ekleyelim. [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst), bir koleksiyon olarak karmaşık bir istem oluşturmamıza izin verir: _mesajlar_ içeren,
+Şimdi bu temel isteme bağlam ve talimatlar ekleyelim. [Chat Completion API'si](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) karmaşık bir istemi, şu öğeleri içeren bir _ileti koleksiyonu_ olarak oluşturmamızı sağlar:
 
-- _kullanıcı_ girişi ve _yardımcı_ yanıtını yansıtan giriş/çıkış çiftleri.
-- Yardımcının davranışı veya kişiliği için bağlam belirleyen sistem mesajı.
+- Girdi/çıktı çiftleri; bunlar _kullanıcı_ girdisini ve _asistanın_ yanıtını yansıtır.
+- Asistanın davranışını veya kişiliğini belirleyen bağlamı ayarlayan sistem iletisi.
 
-İstek artık aşağıdaki şeklindedir, burada _tokenizasyon_ bağlam ve konuşmadan ilgili bilgileri etkin şekilde yakalar. Sistem bağlamının değiştirilmesi, sağlanan kullanıcı girdileri kadar tamamlamaların kalitesi üzerinde etkili olabilir.
+İstek artık aşağıdaki biçimdedir; burada _belirteçleme_ bağlam ve konuşmadaki ilgili bilgileri etkili biçimde yakalar. Sistem bağlamını değiştirmek, tamamlamaların kalitesini kullanıcı girdilerini değiştirmek kadar önemli ölçüde etkileyebilir.
 
 ```python
 response = client.responses.create(
@@ -219,189 +218,189 @@ response = client.responses.create(
 
 ### Talimat İstemi
 
-Yukarıdaki örneklerde kullanıcı istemi, bilgi talebi olarak yorumlanabilecek basit bir metin sorgusuydu. _Talimat_ istemlerinde, bu metni görevi daha ayrıntılı belirtmek için kullanabilir ve AI’ye daha iyi rehberlik sağlayabiliriz. İşte bir örnek:
+Yukarıdaki örneklerde kullanıcı istemi, bilgi talebi olarak yorumlanabilecek basit bir metin sorgusuydu. _Talimat_ istemleriyle bu metni, görevi daha ayrıntılı belirtmek ve yapay zekâya daha iyi yol göstermek için kullanabiliriz. İşte bir örnek:
 
-| İstem (Girdi)                                                                                                                                                                                                                         | Tamamlama (Çıktı)                                                                                                        | Talimat Türü       |
+| İstem (Girdi)                                                                                                                                                                                                                         | Tamamlama (Çıktı)                                                                                                        | Talimat Türü    |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- | :------------------ |
-| Write a description of the Civil War                                                                                                                                                                                                   | _basit bir paragraf döndü_                                                                                                | Basit              |
-| Write a description of the Civil War. Provide key dates and events and describe their significance                                                                                                                                     | _paragrafın ardından olay tarihlerini ve açıklamalarını içeren liste döndü_                                             | Karmaşık           |
-| Write a description of the Civil War in 1 paragraph. Provide 3 bullet points with key dates and their significance. Provide 3 more bullet points with key historical figures and their contributions. Return the output as a JSON file | _daha kapsamlı ayrıntılar döner, JSON biçiminde metin kutusunda, dosyaya yapıştırıp doğrulayabilirsiniz_                 | Karmaşık. Biçimlendirilmiş. |
+| İç Savaş'ın bir açıklamasını yaz                                                                                                                                                                                                   | _basit bir paragraf döndürdü_                                                                                              | Basit              |
+| İç Savaş'ın bir açıklamasını yaz. Önemli tarihleri ve olayları belirtip bunların önemini açıkla                                                                                                                                     | _önemli olay tarihlerini açıklamalarıyla birlikte içeren bir listeyle devam eden bir paragraf döndürdü_                                             | Karmaşık             |
+| İç Savaş'ın açıklamasını 1 paragrafta yaz. Önemli tarihleri ve bunların önemini içeren 3 madde işareti ver. Önemli tarihî kişileri ve katkılarını içeren 3 madde işareti daha ver. Çıktıyı JSON dosyası olarak döndür | _metin kutusunda daha kapsamlı ayrıntılar döndürür; bunlar JSON biçiminde düzenlenmiştir ve gerektiğinde bir dosyaya kopyalayıp yapıştırabilir ve doğrulayabilirsiniz_ | Karmaşık. Biçimlendirilmiş. |
 
 ## Birincil İçerik
 
-Yukarıdaki örneklerde, istem hala oldukça açık uçlu, LLM’nin önceden eğitilmiş veri seti içinde hangi kısmın ilgili olduğuna karar vermesine izin veriyor. _Birincil içerik_ tasarım deseninde ise, giriş metni iki kısma ayrılır:
+Yukarıdaki örneklerde istem hâlâ oldukça açık uçluydu ve LLM'nin önceden eğitildiği veri kümesinin hangi bölümünün ilgili olduğuna karar vermesine olanak tanıyordu. _birincil içerik_ tasarım örüntüsünde girdi metni iki bölüme ayrılır:
 
 - bir talimat (eylem)
-- eylemi etkileyen ilgili içerik
+- ilgili içerik (eylemi etkileyen)
 
-İşte "bunu 2 cümlede özetle" talimatı verilen örnek.
+Talimatın "bunu 2 cümlede özetle" olduğu bir örnek şöyle:
 
 | İstem (Girdi)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Tamamlama (Çıktı)                                                                                                                                                                                                                                                                             |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Jupiter, Güneş'ten beşinci gezegen ve Güneş Sistemi'nde en büyüğüdür. Güneş'in kütlesinin binde biri kadar bir kütleye sahip bir gaz devidir, ancak Güneş Sistemi'ndeki diğer tüm gezegenlerin toplamından iki buçuk kat fazladır. Jüpiter, çıplak gözle gece gökyüzünde görülebilen en parlak nesnelerden biridir ve tarih öncesinden beri eski uygarlıklar tarafından bilinmektedir. Roma tanrısı Jüpiter'in adını almıştır.[19] Dünya'dan bakıldığında, yansıyan ışığı görünür gölgeler oluşturacak kadar parlak olabilir,[20] ve ortalama olarak Ay ve Venüs'ten sonra gece gökyüzündeki en parlak üçüncü doğal nesnedir. <br/> **Bunu 2 kısa cümle olarak özetleyin** | Jupiter, Güneş'ten beşinci gezegen olup Güneş Sistemi'ndeki en büyük gezegendir ve gece gökyüzündeki en parlak nesnelerden biridir. Roma tanrısı Jüpiter'in adını taşıyan bu gaz devi, Güneş Sistemi'ndeki diğer tüm gezegenlerin toplam kütlesinin iki buçuk katıdır. |
+| Jüpiter, Güneş'ten beşinci gezegen ve Güneş Sistemi'nin en büyük gezegenidir. Güneş'in kütlesinin binde biri kadar kütleye sahip bir gaz devidir; ancak Güneş Sistemi'ndeki diğer tüm gezegenlerin toplamından iki buçuk kat daha ağırdır. Jüpiter, gece gökyüzünde çıplak gözle görülebilen en parlak gök cisimlerinden biridir ve kayıtlı tarihten önceki dönemlerden beri eski uygarlıklarca bilinmektedir. Adını Roma tanrısı Jüpiter'den almıştır.[19] Dünya'dan bakıldığında Jüpiter, yansıyan ışığı görünür gölgeler oluşturacak kadar parlak olabilir;[20] gece gökyüzündeki parlaklığı ortalama olarak Ay ve Venüs'ten sonra üçüncü sıradadır. <br/> **Bunu 2 kısa cümlede özetle** | Güneş'ten beşinci gezegen olan Jüpiter, Güneş Sistemi'nin en büyük gezegenidir ve gece gökyüzündeki en parlak cisimlerden biri olmasıyla bilinir. Adını Roma tanrısı Jüpiter'den alan bu gaz devinin kütlesi, Güneş Sistemi'ndeki diğer tüm gezegenlerin toplam kütlesinin iki buçuk katıdır. |
 
-Birincil içerik bölümü, daha etkili talimatlar vermek için çeşitli şekillerde kullanılabilir:
+Daha etkili talimatlar oluşturmak için birincil içerik bölümü çeşitli şekillerde kullanılabilir:
 
-- **Örnekler** - modele ne yapacağını açıkça talimat vermek yerine, ne yapması gerektiğine dair örnekler verip kalıbı çıkarılması sağlanır.
-- **İpuçları** - talimattan sonra tamamlamayı yönlendiren ve modeli daha ilgili yanıtlar vermeye sevk eden bir "ipuçları" verilir.
-- **Şablonlar** - bunlar, belirli kullanım durumları için veriyle özelleştirilebilen değişkenler (yer tutucular) içeren tekrar edilebilir istem "tarifleri"dir.
+- **Örnekler** - Modele açık bir talimat vererek ne yapacağını söylemek yerine, ne yapacağına dair örnekler verip örüntüyü çıkarmasını sağlayın.
+- **İpuçları** - Talimatın ardından tamamlamayı başlatan ve modeli daha ilgili yanıtlar vermeye yönlendiren bir "ipucu" ekleyin.
+- **Şablonlar** - Bunlar, yer tutucular içeren ve tekrar kullanılabilen istem "tarifleridir" (değişkenler) belirli kullanım durumlarına yönelik verilerle özelleştirilebilir.
 
-Bunları uygulamada keşfedelim.
+Şimdi bunları uygulamalı olarak inceleyelim.
 
-### Örnekleri Kullanmak
+### Örnekleri Kullanma
 
-Bu yaklaşımda birincil içerik, modele belirli bir talimat için istenen çıktıdan bazı örnekler "verilir" ve model bu örneklerden kalıbı çıkarır. Verilen örnek sayısına bağlı olarak sıfır-görüşlü, tek-görüşlü, az-görüşlü istemleme gibi teknikler uygulanabilir.
+Bu yaklaşımda, belirli bir talimat için istenen çıktıya dair örnekleri birincil içerik olarak "modele sunarsınız" ve modelin istenen çıktı örüntüsünü çıkarmasını sağlarsınız. Verilen örnek sayısına bağlı olarak sıfır örnekli, tek örnekli, az örnekli istemler vb. kullanabiliriz.
 
 İstem artık üç bileşenden oluşur:
 
 - Bir görev açıklaması
-- İstenen çıktıya ait birkaç örnek
-- Yeni bir örneğin başlangıcı (bu gizli bir görev açıklaması olur)
+- İstenen çıktıya dair birkaç örnek
+- Yeni bir örneğin başlangıcı (örtük bir görev açıklamasına dönüşen)
 
-| Öğrenme Türü | İstem (Girdi)                                                                                                                              | Tamamlama (Çıktı)         |
-| :------------ | :---------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
-| Sıfır-görüşlü | "The Sun is Shining". İspanyolcaya çevir                                                                                                  | "El Sol está brillando".    |
-| Tek-görüşlü   | "The Sun is Shining" => ""El Sol está brillando". <br> "It's a Cold and Windy Day" =>                                                     | "Es un día frío y ventoso". |
-| Az-görüşlü   | Oyuncu koşularını bitirdi => Beyzbol <br/> Oyuncu as vurdu => Tenis <br/> Oyuncu altılık vurdu => Kriket <br/> Oyuncu smaç yaptı =>         | Basketbol                  |
-|               |                                                                                                                                          |                             |
+| Öğrenme Türü | İstem (Girdi)                                                                                                                                        | Tamamlama (Çıktı)         |
+| :------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
+| Sıfır örnekli     | "The Sun is Shining". İspanyolcaya çevir                                                                                                            | "El Sol está brillando".    |
+| Tek örnekli      | "The Sun is Shining" => "El Sol está brillando". <br> "It's a Cold and Windy Day" =>                                                                 | "Es un día frío y ventoso". |
+| Az örnekli      | Oyuncu kaleleri dolaştı => Beyzbol <br/> Oyuncu bir ace yaptı => Tenis <br/> Oyuncu altılık vuruş yaptı => Kriket <br/> Oyuncu smaç yaptı => | Basketbol                  |
+|               |                                                                                                                                                       |                             |
 
-Sıfır-görüşlü istemlemede açık talimat ("İspanyolcaya çevir") vermemiz gerektiğine dikkat edin, ancak tek-görüşlü örnekte bu çıkarılmıştır. Az-görüşlü örnek, daha fazla örnek eklemenin ek talimat verilmeksizin modellerin daha doğru çıkarımlar yapmasını sağladığını gösteriyor.
+Açık bir talimat vermemiz gerektiğine dikkat edin ("İspanyolcaya çevir") sıfır örnekli istemde; ancak tek örnekli istem örneğinde bu talimat çıkarımla anlaşılır. Az örnekli örnek, daha fazla örnek eklemenin, ek talimat vermeden modellerin daha doğru çıkarımlar yapmasını nasıl sağladığını gösterir.
 
 ### İstem İpuçları
 
-Birincil içeriği kullanmanın diğer bir yöntemi, örnekler yerine _ipuçları_ sağlamaktır. Bu durumda, modelin doğru yönde başlaması için istenilen yanıt biçimini yansıtan bir parçayla _başlatıyoruz_. Model "ipuçunu alır" ve bu doğrultuda devam eder.
+Birincil içeriği kullanmaya yönelik başka bir teknik de örnekler yerine _ipuçları_ vermektir. Bu durumda, modele doğru yönde bir dürtme vererek _başlangıç yapmasını_ istenen yanıt biçimini yansıtan bir parçayla sağlarız. Model de bu "ipucunu alır" ve aynı doğrultuda devam eder.
 
 | İpucu Sayısı | İstem (Girdi)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Tamamlama (Çıktı)                                                                                                                                                                                                                                                                                       |
 | :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0              | Jupiter, Güneş'ten beşinci gezegen ve Güneş Sistemi'nde en büyüğüdür. Güneş'in kütlesinin binde biri kadar bir kütleye sahip bir gaz devidir, ancak Güneş Sistemi'ndeki diğer tüm gezegenlerin toplamından iki buçuk kat fazladır. Jüpiter, çıplak gözle gece gökyüzünde görülebilen en parlak nesnelerden biridir ve tarih öncesinden beri eski uygarlıklar tarafından bilinmektedir. <br/>**Bunu Özetle**                                       | Jupiter, Güneş Sistemi'ndeki en büyük gezegendir ve Güneş'ten beşinci sıradadır. Güneş'in binde biri kütlesinde bir gaz devidir, ancak diğer tüm gezegenlerden daha ağırdır. Eski uygarlıklar tarafından uzun zamandır bilinmekte ve gece gökyüzünde kolayca görünür. |
-| 1              | Jupiter, Güneş'ten beşinci gezegen ve Güneş Sistemi'nde en büyüğüdür. Güneş'in kütlesinin binde biri kadar bir kütleye sahip bir gaz devidir, ancak Güneş Sistemi'ndeki diğer tüm gezegenlerin toplamından iki buçuk kat fazladır. Jüpiter, çıplak gözle gece gökyüzünde görülebilen en parlak nesnelerden biridir ve tarih öncesinden beri eski uygarlıklar tarafından bilinmektedir. <br/>**Bunu Özetle** <br/> Bildiğimiz şu ki Jupiter | Güneş'ten beşinci gezegendir ve Güneş Sistemi'ndeki en büyük gezegendir. Güneş'in kütlesinin binde biri kadar bir kütleye sahip bir gaz devidir, ancak diğer tüm gezegenlerin toplamından iki buçuk kat fazladır. Çıplak gözle görünür ve eski zamanlardan beri bilinmektedir.                        |
-| 2              | Jüpiter, Güneş'ten beşinci gezegen ve Güneş Sistemi'nin en büyüğüdür. Güneş'in kütlesinin binde biri kadar olan bir gaz devidir, ancak Güneş Sistemi'ndeki diğer tüm gezegenlerin toplam kütlesinin iki buçuk katıdır. Jüpiter, çıplak gözle gece gökyüzünde görülebilen en parlak cisimlerden biridir ve yazılı tarihten önceki kadim medeniyetlerce bilinmektedir. <br/>**Bunu Özetle** <br/> Öğrendiğimiz İlk 3 Gerçek:         | 1. Jüpiter, Güneş'ten beşinci gezegen ve Güneş Sistemi'nin en büyüğüdür. <br/> 2. Güneş'in kütlesinin binde biri kadar olan bir gaz devidir...<br/> 3. Jüpiter, antik çağlardan beri çıplak gözle görülebilmektedir ...                                                                       |
+| 0              | Jüpiter, Güneş'ten beşinci gezegen ve Güneş Sistemi'nin en büyük gezegenidir. Güneş'in kütlesinin binde biri kadar kütleye sahip bir gaz devidir; ancak Güneş Sistemi'ndeki diğer tüm gezegenlerin toplamından iki buçuk kat daha ağırdır. Jüpiter, gece gökyüzünde çıplak gözle görülebilen en parlak gök cisimlerinden biridir ve kayıtlı tarihten önceki dönemlerden beri eski uygarlıklarca bilinmektedir. <br/>**Bunu Özetle**                                       | Jüpiter, Güneş Sistemi'nin en büyük ve Güneş'ten beşinci gezegenidir. Güneş'in kütlesinin 1/1000'i kadardır; ancak diğer tüm gezegenlerin toplamından daha ağırdır. Eski uygarlıklar Jüpiter'i uzun zamandır biliyordu ve gezegen gece gökyüzünde kolayca görülebilir.. |
+| 1              | Jüpiter, Güneş'ten beşinci gezegen ve Güneş Sistemi'nin en büyük gezegenidir. Güneş'in kütlesinin binde biri kadar kütleye sahip bir gaz devidir; ancak Güneş Sistemi'ndeki diğer tüm gezegenlerin toplamından iki buçuk kat daha ağırdır. Jüpiter, gece gökyüzünde çıplak gözle görülebilen en parlak gök cisimlerinden biridir ve kayıtlı tarihten önceki dönemlerden beri eski uygarlıklarca bilinmektedir. <br/>**Bunu Özetle** <br/> Öğrendiğimiz şey, Jüpiter'in | Güneş'ten beşinci gezegen ve Güneş Sistemi'nin en büyük gezegeni olduğudur. Güneş'in kütlesinin binde biri kadar kütleye sahip bir gaz devidir; ancak diğer tüm gezegenlerin toplamından iki buçuk kat daha ağırdır. Çıplak gözle kolayca görülebilir ve eski çağlardan beri bilinmektedir.                        |
+| 2              | Jüpiter, Güneş'ten beşinci gezegen ve Güneş Sistemi'nin en büyük gezegenidir. Güneş'in kütlesinin binde biri kadar kütleye sahip bir gaz devidir; ancak Güneş Sistemi'ndeki diğer tüm gezegenlerin toplamından iki buçuk kat daha ağırdır. Jüpiter, gece gökyüzünde çıplak gözle görülebilen en parlak gök cisimlerinden biridir ve kayıtlı tarihten önceki dönemlerden beri eski uygarlıklarca bilinmektedir. <br/>**Bunu Özetle** <br/> Öğrendiğimiz En Önemli 3 Bilgi:         | 1. Jüpiter, Güneş'ten beşinci gezegen ve Güneş Sistemi'nin en büyük gezegenidir. <br/> 2. Güneş'in kütlesinin binde biri kadar kütleye sahip bir gaz devidir...<br/> 3. Jüpiter, eski çağlardan beri çıplak gözle görülebilir ...                                                                       |
 |                |                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                           |
 
-### İstek Şablonları
+### İstem Şablonları
 
-Bir istek şablonu, ölçeklendirilmiş olarak daha tutarlı kullanıcı deneyimleri sağlamak için gerektiğinde saklanıp yeniden kullanılabilen _önceden tanımlanmış bir istek tarifi_ dir. En basit haliyle, etkileşimli istek bileşenlerini (kullanıcı ve sistem mesajları) ve API aracılığıyla yapılan istek formatını sağlayan [OpenAI'den bu örnek](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) gibi bir istek örnekleri koleksiyonudur - yeniden kullanım için destek sağlar.
+İstem şablonu, _önceden tanımlanmış bir istem tarifidir_ ve ölçekli olarak daha tutarlı kullanıcı deneyimleri sunmak için saklanıp gerektiğinde yeniden kullanılabilir. En basit biçimiyle, aşağıdaki gibi istem örneklerinin bir koleksiyonudur: [OpenAI'dan bu örnek](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) hem etkileşimli istem bileşenlerini (kullanıcı ve sistem iletilerini) hem de yeniden kullanımı destekleyen API tabanlı istek biçimini sağlar.
 
-Daha karmaşık formunda, [LangChain'den bu örnek](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) gibi, _yer tutucular_ içerir ve bunlar çeşitli kaynaklardan (kullanıcı girişi, sistem bağlamı, dış veri kaynakları vb.) gelen verilerle değiştirilerek dinamik olarak istek oluşturulabilir. Bu sayede, tutarlı kullanıcı deneyimlerini **programatik olarak** ölçeklendirmek için yeniden kullanılabilir istekler kütüphanesi oluşturabiliriz.
+Daha karmaşık biçiminde, örneğin [LangChain'deki bu örnekte](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) ise _yer tutucular_ çeşitli kaynaklardan alınan verilerle değiştirilebilir (kullanıcı girdisi, sistem bağlamı, harici veri kaynakları vb.) ve dinamik olarak istem oluşturmak için kullanılır. Böylece tutarlı kullanıcı deneyimleri sunmak amacıyla kullanılabilecek, yeniden kullanılabilir istemlerden oluşan bir kitaplık oluşturabiliriz **programatik olarak** ve ölçekli biçimde.
 
-Son olarak, şablonların gerçek değeri, istek şablonunun artık belirli uygulamaya özgü bağlam veya örnekleri yansıtacak şekilde _optimize edildiği_, yanıtları hedef kullanıcı kitlesi için daha alakalı ve doğru hale getiren _istek kütüphaneleri_ oluşturup yayınlama yeteneğindedir. [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) deposu bu yaklaşıma harika bir örnek olup, ders planlama, müfredat tasarımı, öğrenci eğitimi gibi temel hedeflere odaklanan eğitim alanına yönelik istek koleksiyonunu düzenlemektedir.
+Son olarak, şablonların asıl değeri, aşağıdakiler için _istem kitaplıkları_ oluşturup yayımlayabilme olanağında yatar: belirli uygulama alanları için istem şablonu artık _optimize edilir_ ve yanıtları hedef kullanıcı kitlesi için daha ilgili ve doğru hâle getiren, uygulamaya özgü bağlamı veya örnekleri yansıtacak şekilde düzenlenir. Şu [Eğitim İçin İstemler](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) deposu, ders planlama, müfredat tasarımı, öğrenci özel dersleri vb. gibi temel hedeflere odaklanarak eğitim alanına yönelik bir istem kitaplığı derleyen bu yaklaşımın harika bir örneğidir.
 
 ## Destekleyici İçerik
 
-İstemi bir talimat (görev) ve hedef (birincil içerik) olarak düşünürsek, _ikincil içerik_, çıktıyı **bir şekilde etkilemek için** sağladığımız ek bağlam gibidir. Bu, modelin yanıtını istenen kullanıcı hedeflerine veya beklentilerine uygun hale getirmesine yardımcı olabilecek ince ayar parametreleri, biçimlendirme talimatları, konu taksonomileri vb. olabilir.
+İstem oluşturmayı bir talimat (görevi) ve bir hedef (birincil içerik)olarak düşünürsek, _ikincil içerik_ bir şekilde **çıktıyı etkilemek**. için sağladığımız ek bağlam gibidir. Modelin yanıtını kullanıcının amaçlarına veya beklentilerine uyacak şekilde _uyarlamasına_ yardımcı olabilecek ayar parametreleri, biçimlendirme talimatları, konu sınıflandırmaları vb. olabilir.
 
-Örneğin: Müfredattaki tüm mevcut kursların ayrıntılı meta verisi (isim, açıklama, seviye, meta etiketleri, eğitmen vb.) olan bir kurs kataloğu verildiğinde:
+Örneğin: kapsamlı üst veriler içeren bir ders kataloğu verildiğinde (ad, açıklama, düzey, üst veri etiketleri, eğitmen vb.) müfredattaki tüm dersler için:
 
-- "2023 Güz dönemi için kurs kataloğunu özetle" talimatı tanımlayabiliriz.
-- Birincil içerik olarak istenen çıktıdan birkaç örnek sunabiliriz.
-- İkincil içerik olarak ilgilenilen ilk 5 "etiketi" belirtebiliriz.
+- "2023 Güz dönemi için ders kataloğunu özetle" talimatını tanımlayabiliriz
+- istenen çıktıya dair birkaç örnek vermek için birincil içeriği kullanabiliriz
+- ilgilenilen ilk 5 "etiketi" belirlemek için ikincil içeriği kullanabiliriz
 
-Şimdi, model birkaç örnekte gösterilen formatta bir özet sunabilir - ancak bir sonuçta birden fazla etiket varsa, ikincil içerikte tanımlanan 5 etiketi önceliklendirebilir.
+Artık model, birkaç örnekte gösterilen biçimde bir özet sunabilir; ancak bir sonuçta birden fazla etiket varsa ikincil içerikte belirlenen 5 etikete öncelik verebilir.
 
 ---
 
 <!--
-DERS ŞABLONU:
-Bu ünitede temel kavram #1 ele alınmalıdır.
-Kavramı örnekler ve referanslarla pekiştirin.
+LESSON TEMPLATE:
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-KAVRAM #3:
-İstek Mühendisliği Teknikleri.
-İstek mühendisliği için bazı temel teknikler nelerdir?
-Bunu bazı egzersizlerle gösterin.
+CONCEPT #3:
+Prompt Engineering Techniques.
+What are some basic techniques for prompt engineering?
+Illustrate it with some exercises.
 -->
 
-## İstek İyi Uygulamaları
+## İstem Oluşturma İçin En İyi Uygulamalar
 
-Artık isteklerin nasıl _oluşturulacağını_ bildiğimize göre, onları en iyi uygulamaları yansıtacak şekilde nasıl _tasarlayabileceğimizi_ düşünmeye başlayabiliriz. Bunu iki bölümde düşünebiliriz - doğru _zihniyet_'e sahip olmak ve doğru _teknik_leri uygulamak.
+İstemlerin nasıl _oluşturulabileceğini_, bildiğimize göre, onları en iyi uygulamaları yansıtacak şekilde nasıl _tasarlayacağımızı_ düşünmeye başlayabiliriz. Bunu iki bölümde ele alabiliriz: doğru _zihniyete_ sahip olmak ve doğru _teknikleri_.
 
-### İstek Mühendisliği Zihniyeti
+### İstem Mühendisliği Zihniyeti
 
-İstek mühendisliği deneme-yanılma sürecidir, bu yüzden üç geniş rehber faktörü aklınızda tutun:
+İstem mühendisliği bir deneme-yanılma sürecidir; bu nedenle üç genel yol gösterici unsuru aklınızda bulundurun:
 
-1. **Alan Anlayışı Önemlidir.** Yanıt doğruluğu ve alaka, o uygulamanın veya kullanıcının faaliyet gösterdiği _alan_ın bir fonksiyonudur. Sezginizi ve alan uzmanlığınızı kullanarak **teknikleri daha da özelleştirin**. Örneğin, sistem isteklerinizde _alan-a özgü kişilikler_ tanımlayın veya kullanıcı isteklerinde _alan-a özgü şablonlar_ kullanın. Alan-a özgü bağlamları yansıtan ikincil içerik sağlayın veya modeli tanıdık kullanım desenlerine yönlendirmek için _alan-a özgü ipuçları ve örnekler_ kullanın.
+1. **Alan Bilgisi Önemlidir.** Yanıtın doğruluğu ve konuyla ilgisi, uygulamanın veya kullanıcının faaliyet gösterdiği _alana_ bağlıdır. Sezgilerinizi ve alan uzmanlığınızı kullanarak teknikleri daha da **özelleştirin** . Örneğin, sistem istemlerinizde _alana özgü kişilikler_ tanımlayın veya kullanıcı istemlerinizde _alana özgü şablonlar_ kullanın. Alana özgü bağlamları yansıtan ikincil içerikler sağlayın ya da modeli alışıldık kullanım kalıplarına yönlendirmek için _alana özgü ipuçları ve örnekler_ kullanın.
 
-2. **Model Anlayışı Önemlidir.** Modellerin doğası gereği stokastik olduğunu biliyoruz. Ancak model uygulamaları, kullandıkları eğitim veri setleri (önceden eğitilmiş bilgi), sağladıkları yetenekler (örneğin API veya SDK üzerinden) ve optimize edildikleri içerik türü (örn. kod, resim, metin) açısından değişiklik gösterebilir. Kullandığınız modelin güçlü ve zayıf yönlerini anlayın ve bu bilgiyi görevleri _önceliklendirmek_ veya modelin yeteneklerine uygun _özelleştirilmiş şablonlar_ oluşturmak için kullanın.
+2. **Modeli Anlamak Önemlidir.** Modellerin doğaları gereği stokastik olduğunu biliyoruz. Ancak model uygulamaları, kullandıkları eğitim veri kümeleri (önceden eğitilmiş bilgi), sundukları yetenekler (ör. API veya SDK aracılığıyla) ve optimize edildikleri içerik türü bakımından da farklılık gösterebilir (ör. kod, görsel veya metin). Kullandığınız modelin güçlü ve zayıf yönlerini anlayın ve bu bilgiyi _görevlere öncelik vermek_ veya modelin yeteneklerine göre optimize edilmiş _özelleştirilmiş şablonlar_ oluşturmak için kullanın.
 
-3. **İterasyon & Doğrulama Önemlidir.** Modeller hızla evriliyor, istek mühendisliği teknikleri de öyle. Alan uzmanı olarak, genel topluluk için geçerli olmayan kendi uygulamanıza özel başka bağlam veya kriterleriniz olabilir. İstek mühendisliği araçları ve tekniklerini kullanarak istek oluşturmayı "hızlandırın", sonra sezginiz ve alan uzmanlığınızla sonuçları yineleyin ve doğrulayın. Bulduğunuz dersleri kaydedin ve başkalarının daha hızlı iterasyonlar yapması için kullanılabilecek bir **bilgi tabanı** (örneğin istek kütüphaneleri) oluşturun.
+3. **Yineleme ve Doğrulama Önemlidir.** Modeller hızla gelişiyor; istem mühendisliği teknikleri de öyle. Bir alan uzmanı olarak, daha geniş topluluk için geçerli olmayabilecek başka bağlamlara veya ölçütlere sahip olabilirsiniz; bunlar _sizin_ belirli uygulamanıza özgüdür. İstem oluşturmayı hızlandırmak için istem mühendisliği araçlarını ve tekniklerini kullanın, ardından kendi sezgilerinizden ve alan uzmanlığınızdan yararlanarak sonuçları yineleyin ve doğrulayın. İçgörülerinizi kaydedin ve başkalarının gelecekte daha hızlı yinelemeler yapabilmesi için yeni bir başlangıç noktası olarak kullanılabilecek bir **bilgi tabanı** (ör. istem kitaplıkları) oluşturun.
 
 ## En İyi Uygulamalar
 
-Şimdi, [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) ve [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) uygulayıcıları tarafından önerilen yaygın en iyi uygulamalara göz atalım.
+Şimdi, şu tarafların önerdiği yaygın en iyi uygulamalara göz atalım: [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) ve [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) uygulayıcıları.
 
-| Ne Yapmalı                        | Neden                                                                                                                                                                                                                                         |
-| :-------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| En yeni modelleri değerlendirin. | Yeni model nesilleri geliştirilmiş özellikler ve kaliteye sahip olabilir - ancak daha yüksek maliyetlere de yol açabilir. Etkisini değerlendirin, ardından geçiş kararları alın.                                                                |
-| Talimatları ve bağlamı ayırın    | Modelinizin/sağlayıcınızın talimatları, birincil ve ikincil içerikleri daha net ayırt etmek için _sınırlayıcılar_ belirleyip belirlemediğini kontrol edin. Bu, modellere tokenlere ağırlık verme konusunda daha doğru yardımcı olabilir.          |
-| Spesifik ve net olun             | İstenen bağlam, sonuç, uzunluk, format, stil vb. hakkında daha fazla detay verin. Bu, yanıtların kalitesini ve tutarlılığını artırır. Tarifleri yeniden kullanılabilir şablonlarda yakalayın.                                               |
-| Betimleyici olun, örnek kullanın | Modeller "göster ve anlat" yaklaşımına daha iyi yanıt verebilir. Önce bir `sıfır-atış` yaklaşımıyla talimat verin (örnek olmadan) sonra istenen çıktının birkaç örneğini sağlayarak `birkaç atış` ile rafine edin. Benzetmeler kullanın.          |
-| Tamamlama için ipuçları verin   | Yanıt için başlangıç noktası olarak kullanabileceği bazı öncül kelime veya ifadelere yönlendirerek istenen sonucu teşvik edin.                                                                                                                |
-| Tekrar edin Küçük çapta          | Bazen modeli tekrar etmeniz gerekebilir. Birincil içeriğinizden önce ve sonra talimat verin, talimatla ipucunu birlikte kullanın vb. Ne işe yarıyor görmek için yineleyin ve doğrulayın.                                                      |
-| Sıra Önemlidir                   | Bilgiyi modele verme sırası çıktı üzerinde etkili olabilir, örneğin öğrenme örneklerinde yakınlık yanlılığı nedeniyle. En iyi sonucu görmek için farklı seçenekleri deneyin.                                                                   |
-| Modele "çıkış yolu" verin        | Modelin herhangi bir nedenle görevi tamamlayamazsa sağlayabileceği bir _yedek_ tamamlama yanıtı verin. Bu, modelin yanlış veya uydurma cevaplar üretme ihtimalini azaltabilir.                                                                |
-|                                  |                                                                                                                                                                                                                                               |
+| Ne                              | Neden                                                                                                                                                                                                                                               |
+| :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| En yeni modelleri değerlendirin.       | Yeni model nesillerinin özellikleri ve kalitesi muhtemelen iyileşmiştir; ancak maliyetleri de artırabilir. Etkilerini değerlendirin ve ardından geçiş kararlarını verin.                                                                                |
+| Talimatları ve bağlamı ayırın   | Model/sağlayıcınızın _ayırıcılar_ tanımlayıp tanımlamadığını kontrol edin. Bunlar, talimatları, birincil içeriği ve ikincil içeriği daha belirgin biçimde ayırt etmeye yardımcı olur. Böylece modeller belirteçlere daha doğru ağırlıklar atayabilir.                                                         |
+| Açık ve net olun             | İstenen bağlam, sonuç, uzunluk, biçim, üslup vb. hakkında daha fazla ayrıntı verin. Bu, yanıtların hem kalitesini hem de tutarlılığını artırır. Kullanılabilir şablonlarda tekrar kullanılabilecek tarifler oluşturun.                                                          |
+| Açıklayıcı olun, örnekler kullanın      | Modeller “göster ve anlat” yaklaşımına daha iyi yanıt verebilir. Önce `zero-shot` talimat verip (örnek sunmadığınız) bir yaklaşımla başlayın; `few-shot` ardından istenen çıktıya ilişkin birkaç örnek sunarak bunu geliştirmeyi deneyin. Benzetmeler kullanın. |
+| Tamamlamaları başlatmak için ipuçları kullanın | Yanıt için başlangıç noktası olarak kullanabileceği yönlendirici sözcükler veya ifadeler vererek onu istediğiniz sonuca doğru yönlendirin.                                                                                                               |
+| Vurguyu Artırın                       | Bazen talimatları modele tekrarlamanız gerekebilir. Talimatları birincil içeriğinizden önce ve sonra verin, bir talimatla birlikte bir ipucu kullanın vb. Neyin işe yaradığını görmek için yineleyin ve doğrulayın.                                                         |
+| Sıralama Önemlidir                     | Bilgileri modele sunma sıranız, öğrenme örneklerinde bile, yakınlık yanlılığı nedeniyle çıktıyı etkileyebilir. En iyi sonucu görmek için farklı seçenekleri deneyin.                                                               |
+| Modele bir “çıkış yolu” verin           | Modele, herhangi bir nedenle görevi tamamlayamazsa sunabileceği bir _yedek_ tamamlama yanıtı verin. Bu, modellerin yanlış veya uydurma yanıtlar üretme olasılığını azaltabilir.                                                         |
+|                                   |                                                                                                                                                                                                                                                   |
 
-Herhangi bir en iyi uygulamada olduğu gibi, _deneyiminiz modele, göreve ve alana bağlı olarak farklı olabilir_. Bunları bir başlangıç noktası olarak kullanın ve sizin için en iyisini bulmak için yineleyin. Yeni modeller ve araçlar çıktıkça, süreç ölçeklenebilirliği ve yanıt kalitesi odaklı olarak istek mühendisliği sürecinizi sürekli değerlendirin.
+Her en iyi uygulamada olduğu gibi, _sonuçların değişebileceğini_ unutmayın; bu, modele, göreve ve alana bağlıdır. Bunları başlangıç noktası olarak kullanın ve sizin için en iyi olanı bulana kadar yineleyin. Süreç ölçeklenebilirliğine ve yanıt kalitesine odaklanarak, yeni modeller ve araçlar kullanılabilir hâle geldikçe istem mühendisliği sürecinizi sürekli yeniden değerlendirin.
 
 <!--
-DERS ŞABLONU:
-Bu ünitede, uygunsa bir kod meydan okuması verilmelidir.
+LESSON TEMPLATE:
+This unit should provide a code challenge if applicable
 
-MEYDAN OKUMA:
-Ancakça açıklamalar kod talimatlarında olan, kod bölümleri boş olan bir Jupyter Notebook'a bağlantı verin.
+CHALLENGE:
+Link to a Jupyter Notebook with only the code comments in the instructions (code sections are empty).
 
-ÇÖZÜM:
-İsteklerin doldurulmuş ve çalıştırılmış halinin bulunduğu o Notebook'un bir kopyasına bağlantı verin, bir örnek çıktı nasıl olabileceğini gösterin.
+SOLUTION:
+Link to a copy of that Notebook with the prompts filled in and run, showing what one example could be.
 -->
 
 ## Ödev
 
-Tebrikler! Dersin sonuna geldiniz! Şimdi bazı kavramları ve teknikleri gerçek örneklerle test etme zamanı!
+Tebrikler! Dersin sonuna geldiniz! Şimdi öğrendiğiniz kavram ve tekniklerden bazılarını gerçek örneklerle sınama zamanı!
 
-Ödevimiz için, etkileşimli tamamlayabileceğiniz bir Jupyter Notebook kullanacağız. Ayrıca kendi Markdown ve Kod hücrelerinizle Notebook'u genişleterek kendi başınıza fikirler ve teknikler keşfedebilirsiniz.
+Ödevimizde, etkileşimli olarak tamamlayabileceğiniz alıştırmalar içeren bir Jupyter Notebook kullanacağız. Fikirleri ve teknikleri kendi başınıza keşfetmek için Notebook'a kendi Markdown ve Code hücrelerinizi de ekleyebilirsiniz.
 
-### Başlamak için, depo'yu çatallayın, sonra
+### Başlamak için depoyu fork edin, ardından
 
 - (Önerilen) GitHub Codespaces'i başlatın
 - (Alternatif olarak) Depoyu yerel cihazınıza klonlayın ve Docker Desktop ile kullanın
-- (Alternatif olarak) Tercih ettiğiniz Notebook çalışma zamanı ortamıyla Notebook'u açın.
+- (Alternatif olarak) Notebook'u tercih ettiğiniz Notebook çalışma ortamında açın.
 
-### Sonra, ortam değişkenlerinizi yapılandırın
+### Ardından ortam değişkenlerinizi yapılandırın
 
-- Depo kökündeki `.env.copy` dosyasını `.env` olarak kopyalayın ve `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` ve `AZURE_OPENAI_DEPLOYMENT` değerlerini doldurun. Nasıl yapılacağını öğrenmek için [Learning Sandbox bölümüne](#öğrenme-oyun-alanı) geri dönün.
+- Depo kökündeki `.env.copy` dosyasını `.env` dosyasına kopyalayın ve `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` ile `AZURE_OPENAI_DEPLOYMENT` değerlerini doldurun. Nasıl yapılacağını öğrenmek için [Öğrenme Alanı](#learning-sandbox) bölümüne geri dönün.
 
-### Sonra, Jupyter Notebook'u açın
+### Ardından Jupyter Notebook'u açın
 
-- Çalışma zamanı çekirdeğini seçin. Seçenek 1 veya 2'yi kullanıyorsanız, geliştirme konteyneri tarafından sağlanan varsayılan Python 3.10.x çekirdeğini seçmeniz yeterli.
+- Çalışma zamanı çekirdeğini seçin. 1. veya 2. seçeneği kullanıyorsanız **Python (GenAI kursu)**, geliştirme kapsayıcısının sağladığı Python 3.14.11 çekirdeğini seçin.
 
-Artık alıştırmaları çalıştırmaya hazırsınız. Burada _doğru veya yanlış_ cevaplar olmadığını unutmayın - sadece deneme-yanılma yoluyla seçenekleri keşfetmek ve belirli bir model ve uygulama alanı için neyin işe yaradığını sezgisel olarak öğrenmek için.
+Alıştırmaları yapmaya hazırsınız. Burada _doğru veya yanlış_ yanıtlar olmadığını unutmayın; amaç yalnızca deneme-yanılma yoluyla seçenekleri keşfetmek ve belirli bir model ile uygulama alanında neyin işe yaradığına dair sezgi geliştirmektir.
 
-_Bu nedenle bu derste Kod Çözümü parçaları yoktur. Bunun yerine, Notebook'ta "Benim Çözümüm:" başlıklı Markdown hücreleri olacak ve bunlar referans için bir örnek çıktı gösterecek._
+_Bu nedenle bu derste Code Solution bölümleri yoktur. Bunun yerine Notebook'ta, başvuru amacıyla örnek bir çıktı gösteren “My Solution:” başlıklı Markdown hücreleri bulunur.._
 
  <!--
-DERS ŞABLONU:
-Bölümü bir özet ve kendi kendine öğrenme kaynakları ile sarın.
+LESSON TEMPLATE:
+Wrap the section with a summary and resources for self-guided learning.
 -->
 
-## Bilgi Kontrolü
+## Bilgi kontrolü
 
-Aşağıdakilerden hangisi makul en iyi uygulamaları takip eden iyi bir istemdir?
+Aşağıdakilerden hangisi makul en iyi uygulamalara uyan iyi bir istemdir?
 
-1. Bana kırmızı araba resmi göster
-2. Bana bir uçurum kenarında park etmiş, güneşin battığı bir ortamda Volvo marka ve XC90 modelinde kırmızı araba resmi göster
-3. Bana Volvo marka ve XC90 modelinde kırmızı araba resmi göster
+1. Bana kırmızı bir araba resmi göster
+2. Bana, gün batarken bir uçurumun yanında park edilmiş, Volvo marka XC90 model kırmızı bir araba resmi göster
+3. Bana Volvo marka XC90 model kırmızı bir araba resmi göster
 
-C: 2, en iyi istek çünkü "ne" olduğunu detaylandırıyor ve spesifiklere kadar iniyor (herhangi bir araba değil, belirli marka ve model) ve ayrıca genel ortamı tarif ediyor. 3 ise çokça betimleme içerdiği için ikinci en iyi.
+A: 2; “ne” istediğine ilişkin ayrıntılar ve özgül bilgiler sunduğu için en iyi istem budur (herhangi bir araba değil, belirli bir marka ve model) seçiyor ve genel ortamı da tarif ediyor. 3 de çok sayıda betimleme içerdiğinden sonraki en iyi seçenektir.
 
 ## 🚀 Meydan Okuma
 
-İstemle "tamamla" tekniğini kullanmayı deneyin: "Bana Volvo marka ve ..." cümlesini tamamlayın. Ne yanıt veriyor ve nasıl geliştirirdiniz?
+Şu istemle “ipucu” tekniğinden yararlanmayı deneyin: “Bana Volvo marka kırmızı bir araba resmi göster ve ” cümlesini tamamla. Nasıl yanıt veriyor ve bunu nasıl iyileştirirdiniz?
 
-## Harika İş! Öğrenmeye Devam Et
+## Harika İş! Öğrenmeye Devam Edin
 
-Farklı İstek Mühendisliği kavramlarını öğrenmek ister misiniz? Bu konudaki diğer harika kaynakları bulmak için [devam eden öğrenme sayfasına](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) gidin.
+Farklı İstem Mühendisliği kavramları hakkında daha fazla bilgi edinmek ister misiniz? Bu konudaki başka harika kaynakları bulmak için [öğrenmeye devam sayfasına](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) gidin.
 
-İleri istek tekniklerine bakacağımız 5. Derse geçebilirsiniz: [ileri istek teknikleri](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
+Şuraya göz atın: 5. Ders; burada [gelişmiş istem oluşturma tekniklerine](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

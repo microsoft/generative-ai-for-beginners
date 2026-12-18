@@ -1,14 +1,14 @@
-# Підготовка даних транскрипції
+# Підготовка даних транскрибування
 
-Скрипти підготовки даних транскрипції завантажують транскрипти відео з YouTube і готують їх до використання зі зразком Semantic Search with OpenAI Embeddings and Functions.
+Скрипти підготовки даних транскрибування завантажують транскрипти відео з YouTube і готують їх до використання зі зразком семантичного пошуку з вбудовуваннями та функціями OpenAI.
 
-Скрипти підготовки даних транскрипції протестовано на останніх випусках Windows 11, macOS Ventura та Ubuntu 22.04 (і новіших).
+Скрипти підготовки даних транскрибування перевірено на найновіших версіях Windows 11, macOS Ventura та Ubuntu 22.04 (і новіших).
 
 ## Створення необхідних ресурсів Azure OpenAI Service
 
 > [!IMPORTANT]
 > Рекомендуємо оновити Azure CLI до останньої версії, щоб забезпечити сумісність з OpenAI
-> Див. [документацію](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Див. [Документація](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Створіть групу ресурсів
 
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Розгорніть такі моделі:
-   - `text-embedding-3-small` версії `1`, з назвою `text-embedding-3-small`
-   - `gpt-5-mini` з назвою `gpt-5-mini`
+   - `text-embedding-3-small` версії `1`, під назвою `text-embedding-3-small`
+   - `gpt-5-mini` під назвою `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -62,11 +62,11 @@ az cognitiveservices account deployment create \
 
 ## Необхідне програмне забезпечення
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) або новішої версії
+- [Python 3.12 або новішої версії](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); для нового середовища рекомендується Python 3.14.11.
 
 ## Змінні середовища
 
-Для запуску скриптів підготовки даних транскрипції YouTube потрібні такі змінні середовища.
+Для запуску скриптів підготовки даних транскрибування з YouTube потрібні такі змінні середовища.
 
 ### У Windows
 
@@ -83,7 +83,7 @@ GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 
 ### У Linux і macOS
 
-Рекомендуємо додати наведені нижче команди export до `~/.bashrc` або `~/.zshrc` файлу.
+Рекомендуємо додати такі команди export до вашого `~/.bashrc` або `~/.zshrc` файлу.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -93,9 +93,9 @@ export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
 export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Встановлення необхідних бібліотек Python
+## Установлення необхідних бібліотек Python
 
-Скрипти підготовки даних містяться в цьому репозиторії; клонувати окремий репозиторій зі зразком не потрібно. У кореневій папці репозиторію перейдіть до папки scripts і створіть віртуальне середовище.
+Скрипти підготовки даних містяться в цьому репозиторії; клонувати окремий репозиторій зі зразком не потрібно. Перейдіть із кореневої папки репозиторію до папки зі скриптами та створіть віртуальне середовище.
 
 У Windows:
 
@@ -115,9 +115,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Запуск скриптів підготовки даних транскрипції YouTube
+## Запуск скриптів підготовки даних транскрибування з YouTube
 
-Виконайте команду для вашої операційної системи з `08-building-search-applications/scripts` папки. Скрипти звертаються до YouTube Data API та Azure OpenAI, за використання яких може стягуватися плата.
+Виконайте команду для вашої операційної системи з папки `08-building-search-applications/scripts` . Скрипти викликають YouTube Data API та Azure OpenAI, за використання яких може стягуватися плата.
 
 ### У Windows
 

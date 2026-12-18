@@ -5,12 +5,12 @@
 या रिपॉझिटरीमध्ये Generative AI ची मूलतत्त्वे आणि अनुप्रयोग विकास शिकवणारा २१ धड्यांचा सर्वसमावेशक अभ्यासक्रम आहे. हा अभ्यासक्रम नवशिक्यांसाठी तयार केला असून मूलभूत संकल्पनांपासून उत्पादनासाठी सज्ज अनुप्रयोग तयार करण्यापर्यंतचे सर्व विषय यात समाविष्ट आहेत.
 
 **मुख्य तंत्रज्ञान:**
-- लायब्ररींसह Python 3.9+: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/Node.js आणि लायब्ररींसह JavaScript: `openai` (दोन्ही Microsoft Foundry Models, द्वारे `/openai/v1/` एंडपॉइंट)
-- बीटा `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK 2026-08-26 रोजी बंद करण्यात आले; ते वापरू नका - त्याऐवजी `openai` Foundry `/openai/v1/` एंडपॉइंटसाठी SDK वापरा
-- Azure OpenAI Service, OpenAI API आणि Microsoft Foundry Models (GitHub Models जुलै २०२६ च्या अखेरीस बंद करण्यात आले)
+- Python 3.12+ (Python 3.14.11 ची शिफारस केली जाते) लायब्ररींसह: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/Node.js आणि लायब्ररींसह JavaScript: `openai` (Azure OpenAI आणि Microsoft Foundry Models, दोन्ही `/openai/v1/` एंडपॉइंटद्वारे)
+- बीटा `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK 2026-08-26 रोजी बंद करण्यात आले; ते वापरू नका - त्याऐवजी वापरा `openai` Foundry एंडपॉइंटसाठीचे SDK `/openai/v1/` एंडपॉइंटऐवजी
+- Azure OpenAI Service, OpenAI API आणि Microsoft Foundry Models (GitHub Models जुलै 2026 च्या अखेरीस बंद करण्यात आले)
 - परस्परसंवादी शिक्षणासाठी Jupyter Notebooks
-- सुसंगत विकास वातावरणासाठी Dev Containers
+- एकसमान विकास वातावरणासाठी Dev Containers
 
 **रिपॉजिटरीची रचना:**
 - क्रमांकित २१ धड्यांच्या डिरेक्टरी (00-21) यांमध्ये README, कोडची उदाहरणे आणि असाइनमेंट्स आहेत
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Python वातावरणाचा सेटअप
+
+नवीन वातावरणांसाठी Python 3.14.11 वापरा. Python 3.12 ही किमान समर्थित आवृत्ती आहे.
+स्वतःची requirements फाइल असलेल्या धड्यांसाठी स्वतंत्र वातावरण तयार करा.
 
 ```bash
 # Create virtual environment
@@ -77,14 +80,14 @@ API प्रवेशाची आवश्यकता असलेले स�
 
 - `OPENAI_API_KEY` - OpenAI API साठी
 - `AZURE_OPENAI_API_KEY` - Microsoft Foundry मधील Azure OpenAI साठी (Azure OpenAI Service आता Microsoft Foundry चा भाग आहे: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI एंडपॉइंट URL (Foundry संसाधनाचा एंडपॉइंट)
-- `AZURE_OPENAI_DEPLOYMENT` - Chat completion मॉडेल डिप्लॉयमेंटचे नाव (अभ्यासक्रमातील डीफॉल्ट: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Embeddings मॉडेल डिप्लॉयमेंटचे नाव (अभ्यासक्रमातील डीफॉल्ट: `text-embedding-3-small`)
+- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI एंडपॉइंट URL (Foundry संसाधन एंडपॉइंट)
+- `AZURE_OPENAI_DEPLOYMENT` - चॅट पूर्णता मॉडेल डिप्लॉयमेंटचे नाव (कोर्सचे डीफॉल्ट: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - एम्बेडिंग्ज मॉडेल डिप्लॉयमेंटचे नाव (कोर्सचे डीफॉल्ट: `text-embedding-3-small`)
 - `AZURE_OPENAI_API_VERSION` - API आवृत्ती (डीफॉल्ट: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Hugging Face मॉडेल्ससाठी
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry संसाधनाचा बेस URL (उदा. `https://<resource-name>.services.ai.azure.com`, नाही `/models` प्रत्यय) मल्टी-प्रोव्हायडर मॉडेल कॅटलॉगसाठी; नमुन्यांमध्ये शेवटी जोडले जाते `/openai/v1/` आणि वापरतात `openai` SDK
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API की (बंद केलेल्या याची जागा घेते `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - तर्क न करणारे मॉडेल (उदा. `Llama-3.3-70B-Instruct`) द्वारे वापरलेले `temperature` उदाहरणांमध्ये, कारण reasoning मॉडेल्स sampling controls ला समर्थन देत नाहीत
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry संसाधनाचा बेस URL (उदा. `https://<resource-name>.services.ai.azure.com`, प्रत्यय नाही `/models` प्रत्यय) बहु-प्रदाता मॉडेल कॅटलॉगसाठी; नमुने जोडतात `/openai/v1/` आणि वापरतात `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API की (निवृत्त झालेल्या `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - तर्क-विचार न करणारे मॉडेल (उदा. `Llama-3.3-70B-Instruct`) यांनी वापरलेले `temperature` उदाहरणे, कारण तर्क-विचार करणारी मॉडेल्स सॅम्पलिंग नियंत्रणांना समर्थन देत नाहीत
 
 ### मॉडेल वापरण्याच्या पद्धती (महत्त्वाचे)
 
@@ -144,11 +147,11 @@ jupyter notebook
 
 ### TypeScript
 
-- वापरा `dotenv` पर्यावरण चलांसाठीचे पॅकेज
-- यामध्ये TypeScript कॉन्फिगरेशन `tsconfig.json` प्रत्येक अॅपसाठी
-- वापरा `openai` Azure OpenAI आणि Microsoft Foundry Models या दोहोंसाठीचे पॅकेज (क्लायंटचा पत्ता `/openai/v1/` एंडपॉइंटकडे ठेवा). कॉल करा `client.responses.create` यांसारख्या OpenAI मॉडेल्ससाठी `gpt-5-mini`; वापरा `client.chat.completions.create` OpenAI नसलेल्या मॉडेल्ससाठी (उदा. Llama, Mistral) आणि यासाठी `temperature` डेमो
-- वापरा `nodemon` ऑटो-रीलोडसह विकासासाठी
-- चालवण्यापूर्वी बिल्ड करा: `npm run build` त्यानंतर `npm start`
+- वापरा `dotenv` पर्यावरणीय चलांसाठीचे पॅकेज
+- TypeScript कॉन्फिगरेशन `tsconfig.json` प्रत्येक अॅपसाठी
+- वापरा `openai` Azure OpenAI आणि Microsoft Foundry Models या दोन्हींसाठीचे पॅकेज (क्लायंटला `/openai/v1/` एंडपॉइंटकडे निर्देशित करा)). कॉल करा `client.responses.create` OpenAI मॉडेलसाठी, जसे की `gpt-5-mini`; वापरा `client.chat.completions.create` non-OpenAI मॉडेलसाठी (उदा. Llama, Mistral) आणि `temperature` डेमोसाठी
+- वापरा `nodemon` auto-reload सह विकासासाठी
+- चालवण्यापूर्वी बिल्ड करा: `npm run build` नंतर `npm start`
 
 ### सामान्य पद्धती
 
@@ -161,12 +164,13 @@ jupyter notebook
 
 ### Markdown शैली
 
-- सर्व URL यामध्ये गुंडाळलेले असावेत `[text](../../url)` अतिरिक्त मोकळ्या जागेशिवाय स्वरूप
-- सापेक्ष दुवे यापासून सुरू झाले पाहिजेत `./` किंवा `../`
-- Microsoft डोमेनवरील सर्व दुव्यांमध्ये ट्रॅकिंग ID असणे आवश्यक आहे: `?WT.mc_id=academic-105485-koreyst`
-- URL मध्ये देशविशिष्ट लोकेल वापरू नका (टाळा `/en-us/`)
-- प्रतिमा येथे साठवल्या आहेत `./images` वर्णनात्मक नावांच्या फोल्डरमध्ये
-- फाइल नावांमध्ये इंग्रजी अक्षरे, अंक आणि डॅश वापरा
+- वर्णनात्मक Markdown लिंक वापरा; लिंकचा मजकूर चौकोनी कंसात आणि URL गोल कंसात लिहा
+- सापेक्ष लिंकची सुरुवात `./` किंवा `../`
+- Microsoft डोमेनवरील सर्व लिंक्समध्ये ट्रॅकिंग ID असणे आवश्यक आहे: `?WT.mc_id=academic-105485-koreyst`
+- तयार केलेल्या `translations/` डिरेक्टरीतील लिंक्सना ट्रॅकिंग ID ची गरज नाही; त्यांच्या लक्ष्य फाइल्स तरीही अस्तित्वात असल्या पाहिजेत
+- URL मध्ये देश-विशिष्ट लोकेल नसावेत (टाळा `/en-us/`)
+- प्रतिमा `./images` फोल्डरमध्ये वर्णनात्मक नावांसह संग्रहित करा
+- फाइलच्या नावांमध्ये इंग्रजी अक्षरे, अंक आणि डॅश वापरा
 
 ### भाषांतर समर्थन
 
@@ -203,12 +207,19 @@ jupyter notebook
    - लागू असल्यास Azure OpenAI आणि OpenAI API या दोहोंवर चाचणी करा
    - समर्थित ठिकाणी Microsoft Foundry Models सह उदाहरणे चालतात याची खात्री करा
 
-### स्वयंचलित चाचण्या नाहीत
+### स्वयंचलित चाचण्या
 
-ही शैक्षणिक रिपॉजिटरी शिकवण्या आणि उदाहरणांवर केंद्रित आहे. चालवण्यासाठी युनिट चाचण्या किंवा इंटिग्रेशन चाचण्या नाहीत. प्रमाणीकरण प्रामुख्याने पुढील गोष्टींद्वारे केले जाते:
-- कोडच्या उदाहरणांची स्वहस्ते चाचणी
-- Markdown प्रमाणीकरणासाठी GitHub Actions
-- शैक्षणिक मजकुराचे समुदायाद्वारे पुनरावलोकन
+रिपॉझिटरीच्या रूटमधून सामायिक युटिलिटी चाचण्या आणि वैज्ञानिक नमुन्यांच्या रिग्रेशन तपासण्या चालवा:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+वैज्ञानिक तपासण्या नोटबुकमधील कोड वास्तविक संख्यात्मक लायब्ररी आणि कृत्रिम
+प्रदात्याच्या प्रतिसादांसह चालवतात. त्या लाइव्ह मॉडेलची उपलब्धता, क्रेडेन्शियल्स किंवा
+सेवेचे वर्तन पडताळत नाहीत. लाइव्ह-प्रदाता तपासण्या वेगळ्या ठेवा आणि त्यांची गुपिते कधीही कमिट करू नका.
 
 ## Pull Request मार्गदर्शक तत्त्वे
 
@@ -258,10 +269,10 @@ jupyter notebook
 
 ### Dev Containers सह काम करणे
 
-1. रिपॉजिटरीमध्ये समाविष्ट आहे `.devcontainer/devcontainer.json`
-2. तयार झाल्यानंतरची स्क्रिप्ट Python अवलंबित्वे आपोआप स्थापित करते
-3. Python आणि Jupyter साठीची एक्स्टेंशन्स आधीच कॉन्फिगर केलेली आहेत
-4. वातावरण यावर आधारित आहे `mcr.microsoft.com/devcontainers/universal:2.11.2`
+1. रेपॉझिटरीमध्ये समाविष्ट आहे `.devcontainer/devcontainer.json`
+2. पोस्ट-क्रिएट स्क्रिप्ट Python अवलंबित्वे आपोआप स्थापित करते
+3. Python आणि Jupyter साठीचे विस्तार पूर्व-कॉन्फिगर केलेले आहेत
+4. पर्यावरण यावर आधारित आहे `mcr.microsoft.com/devcontainers/universal:2.13`, ज्यामध्ये Python feature ने Python 3.14.11 आवृत्ती निवडली आहे
 
 ## डिप्लॉयमेंट आणि प्रकाशन
 
@@ -284,9 +295,9 @@ npm run convert
 ### सामान्य समस्या
 
 **Python इम्पोर्ट त्रुटी**:
-- व्हर्च्युअल वातावरण सक्रिय केले आहे याची खात्री करा
+- आभासी वातावरण सक्रिय असल्याची खात्री करा
 - चालवा `pip install -r requirements.txt`
-- Python आवृत्ती 3.9+ आहे याची खात्री करा
+- Python आवृत्ती 3.12 किंवा त्यानंतरची आहे का ते तपासा (3.14.11 ची शिफारस केली जाते)
 
 **TypeScript बिल्ड त्रुटी**:
 - चालवा `npm install` विशिष्ट अॅपच्या डिरेक्टरीमध्ये
@@ -305,10 +316,10 @@ npm run convert
 
 ## अतिरिक्त संसाधने
 
-- [अभ्यासक्रम सेटअप मार्गदर्शक](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [योगदान मार्गदर्शक तत्त्वे](./CONTRIBUTING.md)
-- [आचारसंहिता](./CODE_OF_CONDUCT.md)
-- [सुरक्षा धोरण](./SECURITY.md)
+- [अभ्यासक्रम सेटअप मार्गदर्शिका](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [योगदान मार्गदर्शक तत्त्वे](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [आचारसंहिता](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [सुरक्षा धोरण](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 - [प्रगत कोड नमुन्यांचा संग्रह](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 

@@ -1,34 +1,34 @@
 # Подготовка на данните за транскрипция
 
-Скриптовете за подготовка на данните за транскрипция изтеглят транскрипции на видеоклипове от YouTube и ги подготвят за използване с примера за семантично търсене с вграждания и функции на OpenAI.
+Скриптовете за подготовка на данните за транскрипция изтеглят транскрипции на видеоклипове от YouTube и ги подготвят за използване с примерното приложение за семантично търсене с вграждания и функции на OpenAI.
 
-Скриптовете за подготовка на данните за транскрипция са тествани с най-новите версии на Windows 11, macOS Ventura и Ubuntu 22.04 (и по-нови).
+Скриптовете за подготовка на данните за транскрипция са тествани с най-новите версии на Windows 11, macOS Ventura и Ubuntu 22.04 (и по-нови версии).
 
-## Създаване на необходимите ресурси на Azure OpenAI Service
+## Създаване на необходимите ресурси в Azure OpenAI Service
 
 > [!IMPORTANT]
 > Препоръчваме да актуализирате Azure CLI до най-новата версия, за да осигурите съвместимост с OpenAI
 > Вижте [документацията](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Създайте група ресурси
+1. Създаване на група ресурси
 
 > [!NOTE]
-> В тези инструкции използваме групата ресурси с име „semantic-video-search“ в регион East US.
-> Можете да промените името на групата ресурси, но ако променяте местоположението на ресурсите, 
+> За тези инструкции използваме групата ресурси с име „semantic-video-search“ в региона East US.
+> Можете да промените името на групата ресурси, но когато променяте местоположението на ресурсите, 
 > проверете [таблицата за наличност на моделите](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Създайте ресурс на Azure OpenAI Service.
+1. Създайте ресурс в Azure OpenAI Service.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Получете крайна точка и ключове за използване в това приложение
+1. Получете крайната точка и ключовете за използване в това приложение
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,7 +38,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Разположете следните модели:
-   - `text-embedding-3-small` версия `1`с име `text-embedding-3-small`
+   - `text-embedding-3-small` версия `1`, с име `text-embedding-3-small`
    - `gpt-5-mini` с име `gpt-5-mini`
 
 ```console
@@ -62,7 +62,7 @@ az cognitiveservices account deployment create \
 
 ## Необходим софтуер
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) или по-нова версия
+- [Python 3.12 или по-нова версия](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); за нова среда се препоръчва Python 3.14.11.
 
 ## Променливи на средата
 
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Инсталиране на необходимите библиотеки на Python
 
-Скриптовете за подготовка на данни са включени в това хранилище; не е необходимо да клонирате отделно хранилище с пример. От основната директория на хранилището отворете папката със скриптовете и създайте виртуална среда.
+Скриптовете за подготовка на данните са включени в това хранилище; не е необходимо да клонирате отделно примерно хранилище. От основната директория на хранилището отворете папката със скриптовете и създайте виртуална среда.
 
 В Windows:
 
@@ -117,7 +117,7 @@ python -m pip install -r requirements.txt
 
 ## Изпълнение на скриптовете за подготовка на данните за транскрипция от YouTube
 
-Изпълнете командата за вашата операционна система от папката `08-building-search-applications/scripts` . Скриптовете извикват YouTube Data API и Azure OpenAI, което може да доведе до такси.
+Изпълнете командата за вашата операционна система от папката `08-building-search-applications/scripts` папка. Скриптовете извикват YouTube Data API и Azure OpenAI, което може да доведе до такси.
 
 ### В Windows
 
@@ -131,7 +131,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-Индексът за триминутно търсене се записва в `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Триминутният индекс за търсене се записва в `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

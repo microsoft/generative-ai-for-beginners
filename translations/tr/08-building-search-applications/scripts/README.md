@@ -1,21 +1,21 @@
 # Transkripsiyon verisi hazırlama
 
-Transkripsiyon verisi hazırlama betikleri, YouTube video dökümlerini indirir ve OpenAI Embeddings ve Functions ile Anlamsal Arama örneğinde kullanılmak üzere hazırlar.
+Transkripsiyon verisi hazırlama betikleri, YouTube video transkriptlerini indirir ve Semantic Search with OpenAI Embeddings and Functions örneğiyle kullanılmak üzere hazırlar.
 
 Transkripsiyon verisi hazırlama betikleri, Windows 11, macOS Ventura ve Ubuntu 22.04'ün en son sürümlerinde test edilmiştir (ve üzeri).
 
-## Gerekli Azure OpenAI Service kaynaklarını oluşturun
+## Gerekli Azure OpenAI Service kaynaklarını oluşturma
 
 > [!IMPORTANT]
 > OpenAI ile uyumluluğu sağlamak için Azure CLI'yi en son sürüme güncellemenizi öneririz
 > Bkz. [Belgeler](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Kaynak grubu oluşturun
+1. Bir kaynak grubu oluşturun
 
 > [!NOTE]
-> Bu yönergelerde, Doğu ABD bölgesinde bulunan "semantic-video-search" adlı kaynak grubunu kullanıyoruz.
+> Bu yönergelerde, East US bölgesindeki "semantic-video-search" adlı kaynak grubunu kullanıyoruz.
 > Kaynak grubunun adını değiştirebilirsiniz; ancak kaynakların konumunu değiştirirken, 
-> şu [model kullanılabilirliği tablosunu kontrol edin](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> şunu kontrol edin: [model kullanılabilirliği tablosunu](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Aşağıdaki modelleri dağıtın:
-   - `text-embedding-3-small` sürümü `1`, adı `text-embedding-3-small`
-   - `gpt-5-mini` adlı `gpt-5-mini`
+   - `text-embedding-3-small` sürümü `1`, şu dağıtım adıyla `text-embedding-3-small`
+   - `gpt-5-mini` adıyla `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
@@ -62,15 +62,15 @@ az cognitiveservices account deployment create \
 
 ## Gerekli yazılımlar
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) veya üzeri
+- [Python 3.12 veya üzeri](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); yeni bir ortam için Python 3.14.11 önerilir.
 
 ## Ortam değişkenleri
 
-YouTube transkripsiyonu veri hazırlama betiklerini çalıştırmak için aşağıdaki ortam değişkenleri gereklidir.
+YouTube transkripsiyon verisi hazırlama betiklerini çalıştırmak için aşağıdaki ortam değişkenleri gereklidir.
 
 ### Windows'ta
 
-Değişkenleri kendi `user` ortam değişkenlerinize eklemeniz önerilir.
+Değişkenleri şu konuma eklemeniz önerilir: `user` ortam değişkenleri.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` için [USER] > `New`.
 
 ```text
@@ -81,9 +81,9 @@ AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-### Linux ve macOS'ta
+### Linux ve macOS'te
 
-Aşağıdaki dışa aktarma komutlarını kendi `~/.bashrc` veya `~/.zshrc` dosyanıza eklemeniz önerilir.
+Aşağıdaki export komutlarını şuraya eklemeniz önerilir: `~/.bashrc` veya `~/.zshrc` dosyasına.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Gerekli Python kitaplıklarını yükleyin
 
-Veri hazırlama betikleri bu depoda yer alır; ayrı bir örnek deposunu klonlamanız gerekmez. Depo kök dizininden betikler klasörüne girin ve bir sanal ortam oluşturun.
+Veri hazırlama betikleri bu depoda yer alır; ayrı bir örnek depoyu klonlamanız gerekmez. Depo kök dizininden betikler klasörüne girin ve bir sanal ortam oluşturun.
 
 Windows'ta:
 
@@ -115,9 +115,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## YouTube transkripsiyonu veri hazırlama betiklerini çalıştırın
+## YouTube transkripsiyon verisi hazırlama betiklerini çalıştırma
 
-İşletim sisteminize uygun komutu `08-building-search-applications/scripts` klasöründen çalıştırın. Betikler YouTube Data API'yi ve Azure OpenAI'yi çağırır; bu da ücretlendirmeye neden olabilir.
+İşletim sisteminize uygun komutu `08-building-search-applications/scripts` klasöründen çalıştırın. Betikler YouTube Data API'yi ve Azure OpenAI'yi çağırır; bu işlemler ücretlendirmeye tabi olabilir.
 
 ### Windows'ta
 
@@ -131,7 +131,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-Üç dakikalık arama dizini şuraya yazılır `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Üç dakikalık arama dizini şu konuma yazılır: `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

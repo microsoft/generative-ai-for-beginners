@@ -89,7 +89,7 @@ Today we are going to learn about Azure Machine Learning.
 
 接下來，我們將學習如何利用嵌入向量建立搜尋應用程式。搜尋應用程式允許學生透過輸入問題搜尋影片，並返回與問題相關的影片清單。搜尋結果還會提供連結，帶你到影片中問題答案所在的位置。
 
-此方案已在 Windows 11、macOS 與 Ubuntu 22.04 上使用 Python 3.10 或更新版本建置及測試。你可從 [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) 下載 Python。
+此解決方案請使用 Python 3.12 或更新版本；如要建立新環境，建議使用 Python 3.14.11。請按照 [本機設定指南](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) 在 Windows、macOS 或 Linux 上進行設定，並在獨立環境中安裝本課程所需的套件。
 
 ## 作業 - 建立搜尋應用程式，協助學生
 

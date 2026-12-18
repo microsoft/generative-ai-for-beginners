@@ -5,12 +5,12 @@
 本儲存庫包含一個完整的21課程綱要，教導生成式 AI 的基礎和應用開發。此課程專為初學者設計，涵蓋從基礎概念到建立可投入生產的應用程式。
 
 **核心技術：**
-- Python 3.9+ 搭配下列程式庫： `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript 搭配 Node.js 和程式庫： `openai` (Azure OpenAI 和 Microsoft Foundry Models，兩者皆透過 `/openai/v1/` 端點)
-- Beta 版 `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK 已於 2026-08-26 停用；請勿使用，請改用 `openai` SDK 連線至 Foundry `/openai/v1/` 端點。
+- Python 3.12+ (建議使用 Python 3.14.11) 搭配以下程式庫： `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript（搭配 Node.js 和以下程式庫）： `openai` (Azure OpenAI 和 Microsoft Foundry Models，兩者皆透過 `/openai/v1/` 端點)
+- Beta 版 `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK 已於 2026-08-26 停用；請勿使用，請改用 `openai` SDK 搭配 Foundry `/openai/v1/` 端點
 - Azure OpenAI Service、OpenAI API 和 Microsoft Foundry Models (GitHub Models 已於 2026 年 7 月底停用)
 - 用於互動式學習的 Jupyter Notebooks
-- 用於建立一致開發環境的 Dev Containers
+- Dev Containers，提供一致的開發環境
 
 **儲存庫結構：**
 - 21 個按序號命名的課程目錄（00-21），包含 README、程式碼範例和作業
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Python 環境設定
+
+新環境請使用 Python 3.14.11。最低支援版本為 Python 3.12。
+請為課程建立獨立環境，並使用專屬的 requirements 檔案。
 
 ```bash
 # 建立虛擬環境
@@ -76,15 +79,15 @@ npm install
 所有需要 API 訪問的課程均使用 `.env` 檔案定義的環境變數：
 
 - `OPENAI_API_KEY` - 適用於 OpenAI API
-- `AZURE_OPENAI_API_KEY` - 適用於 Microsoft Foundry 中的 Azure OpenAI（Azure OpenAI Service 現已成為 Microsoft Foundry 的一部分：https://ai.azure.com）
-- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI 端點 URL（Foundry 資源端點）
-- `AZURE_OPENAI_DEPLOYMENT` - 聊天完成模型部署名稱（課程預設值：`gpt-5-mini`）
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - 嵌入模型部署名稱（課程預設值：`text-embedding-3-small`）
-- `AZURE_OPENAI_API_VERSION` - API 版本（預設值：`2024-10-21`）
+- `AZURE_OPENAI_API_KEY` - 適用於 Microsoft Foundry 中的 Azure OpenAI (Azure OpenAI Service 現已納入 Microsoft Foundry： https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI 端點 URL (Foundry 資源端點)
+- `AZURE_OPENAI_DEPLOYMENT` - 聊天完成模型部署名稱 (課程預設值： `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - 嵌入模型部署名稱 (課程預設值： `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - API 版本 (預設值： `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - 適用於 Hugging Face 模型
-- `AZURE_INFERENCE_ENDPOINT` - 多提供者模型目錄的 Microsoft Foundry 資源基底 URL（例如 `https://<resource-name>.services.ai.azure.com`，不含 `/models` 後綴）；範例會附加 `/openai/v1/`，並使用 `openai` SDK
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API 金鑰（取代已停用的 `GITHUB_TOKEN`）
-- `AZURE_INFERENCE_CHAT_MODEL` - 非推理模型（例如 `Llama-3.3-70B-Instruct`），由 `temperature` 範例使用，因為推理模型不支援取樣控制
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry 資源基底 URL (例如 `https://<resource-name>.services.ai.azure.com`，不含 `/models` 後綴) 適用於多提供者模型目錄；範例會附加 `/openai/v1/` 並使用 `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API 金鑰 (取代已淘汰的 `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - 非推理模型 (例如 `Llama-3.3-70B-Instruct`) 由 `temperature` 範例使用，因為推理模型不支援取樣控制
 
 ### 模型慣例（重要）
 
@@ -145,9 +148,9 @@ jupyter notebook
 ### TypeScript
 
 - 使用 `dotenv` 套件來管理環境變數
-- TypeScript 設定位於 `tsconfig.json` 中，適用於每個應用程式
-- 使用 `openai` 套件，同時支援 Azure OpenAI 和 Microsoft Foundry Models (將用戶端指向 `/openai/v1/` 端點)。呼叫 `client.responses.create` 用於 OpenAI 模型，例如 `gpt-5-mini`；非 OpenAI 模型則使用 `client.chat.completions.create` 用於非 OpenAI 模型 (例如 Llama、Mistral) 以及 `temperature` 示範
-- 使用 `nodemon` 進行開發並啟用自動重新載入
+- 各應用程式的 TypeScript 設定位於 `tsconfig.json` 中
+- 使用 `openai` 套件，同時支援 Azure OpenAI 和 Microsoft Foundry Models (將用戶端指向 `/openai/v1/` 端點)。呼叫 `client.responses.create` 處理 OpenAI 模型，例如 `gpt-5-mini`；使用 `client.chat.completions.create` 處理非 OpenAI 模型 (例如 Llama、Mistral) 並用於 `temperature` 示範
+- 使用 `nodemon` 以支援開發期間自動重新載入
 - 執行前先建置： `npm run build` 然後 `npm start`
 
 ### 通用慣例
@@ -161,12 +164,13 @@ jupyter notebook
 
 ### Markdown 風格
 
-- 所有網址必須使用 `[text](../../url)` 格式，且無多餘空白
-- 相對連結必須以 `./` 或 `../` 開頭
-- 所有微軟網域連結必須附帶追蹤 ID：`?WT.mc_id=academic-105485-koreyst`
-- 避免使用帶有國家地區碼的網址（如 `/en-us/`）
-- 圖片存放於 `./images` 資料夾，檔名需具描述性
-- 請使用英文字符、數字與連字符命名檔案
+- 使用具描述性的 Markdown 連結，連結文字放在方括號中，URL 放在圓括號中
+- 相對連結必須以 `./` 或 `../`
+- 所有指向 Microsoft 網域的連結都必須包含追蹤 ID： `?WT.mc_id=academic-105485-koreyst`
+- 連結至產生的 `translations/` 目錄不需要追蹤 ID；其目標檔案仍必須存在
+- URL 中不得使用特定國家／地區的語系 (避免 `/en-us/`)
+- 將圖片儲存在 `./images` 資料夾中，並使用具描述性的名稱
+- 檔案名稱請使用英文字母、數字和連字號
 
 ### 翻譯支援
 
@@ -203,12 +207,19 @@ jupyter notebook
    - 在適用情況下同時測試 Azure OpenAI 及 OpenAI API
    - 確認範例與支援的 Microsoft Foundry 模型兼容
 
-### 無自動化測試
+### 自動化測試
 
-本儲存庫為教學導向，著重教程與範例，無單元測試或整合測試。驗證主要依賴：
-- 範例程式的手動測試
-- GitHub Actions 的 Markdown 驗證
-- 社群的教育內容審查
+請從存放庫根目錄執行共用工具測試與科學範例迴歸檢查：
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+科學檢查會使用真實的數值函式庫和合成的
+供應商回應來執行 notebook 程式碼。它們不會驗證即時模型的可用性、憑證或
+服務行為。請將即時供應商檢查分開進行，絕不要提交其中的機密資訊。
 
 ## 拉取請求規範
 
@@ -258,10 +269,10 @@ jupyter notebook
 
 ### 使用開發容器
 
-1. 儲存庫含 `.devcontainer/devcontainer.json`
-2. post-create 腳本會自動安裝 Python 依賴
-3. 預先設定 Python 和 Jupyter 擴充功能
-4. 開發環境基於 `mcr.microsoft.com/devcontainers/universal:2.11.2`
+1. 儲存庫包含 `.devcontainer/devcontainer.json`
+2. 建立後指令碼會自動安裝 Python 相依套件
+3. Python 和 Jupyter 擴充功能已預先設定
+4. 環境以 `mcr.microsoft.com/devcontainers/universal:2.13`為基礎，Python 功能選取的版本為 Python 3.14.11
 
 ## 部署與發佈
 
@@ -284,9 +295,9 @@ npm run convert
 ### 常見問題
 
 **Python 匯入錯誤**：
-- 確認虛擬環境已啟用
+- 確保虛擬環境已啟用
 - 執行 `pip install -r requirements.txt`
-- 檢查 Python 版本為 3.9+
+- 確認 Python 版本為 3.12 或更新版本 (建議使用 3.14.11)
 
 **TypeScript 建置錯誤**：
 - 在特定應用目錄執行 `npm install`
@@ -306,11 +317,11 @@ npm run convert
 ## 其他資源
 
 - [課程設定指南](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [貢獻指南](./CONTRIBUTING.md)
-- [行為準則](./CODE_OF_CONDUCT.md)
-- [安全政策](./SECURITY.md)
+- [貢獻指南](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [行為準則](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [安全性政策](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [高階程式碼範例集](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [進階程式碼範例集](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
 ## 專案特定說明
 

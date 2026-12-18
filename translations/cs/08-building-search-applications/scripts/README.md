@@ -1,27 +1,27 @@
-# Příprava dat transkripce
+# Příprava transkripčních dat
 
-Skripty pro přípravu dat transkripce stahují přepisy videí z YouTube a připravují je k použití s ukázkou sémantického vyhledávání pomocí vektorových reprezentací a funkcí OpenAI.
+Skripty pro přípravu transkripčních dat stahují přepisy videí z YouTube a připravují je k použití ve vzorové aplikaci Sémantické vyhledávání pomocí embeddingů a funkcí OpenAI.
 
-Skripty pro přípravu dat transkripce byly otestovány v nejnovějších verzích systémů Windows 11, macOS Ventura a Ubuntu 22.04 (a novějších).
+Skripty pro přípravu transkripčních dat byly testovány v nejnovějších verzích systémů Windows 11, macOS Ventura a Ubuntu 22.04 (a novějších).
 
-## Vytvoření požadovaných prostředků Azure OpenAI Service
+## Vytvoření požadovaných prostředků služby Azure OpenAI
 
 > [!IMPORTANT]
-> Doporučujeme aktualizovat Azure CLI na nejnovější verzi, aby byla zajištěna kompatibilita s OpenAI
+> Doporučujeme aktualizovat Azure CLI na nejnovější verzi, abyste zajistili kompatibilitu s OpenAI.
 > Viz [dokumentaci](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Vytvořte skupinu prostředků
 
 > [!NOTE]
-> V těchto pokynech používáme skupinu prostředků s názvem „semantic-video-search“ ve východních USA.
-> Název skupiny prostředků můžete změnit, ale pokud změníte umístění prostředků, 
+> V tomto návodu používáme skupinu prostředků s názvem „semantic-video-search“ v oblasti East US.
+> Název skupiny prostředků můžete změnit, ale pokud měníte umístění prostředků, 
 > zkontrolujte [tabulku dostupnosti modelů](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Vytvořte prostředek Azure OpenAI Service.
+1. Vytvořte prostředek služby Azure OpenAI.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
@@ -62,15 +62,15 @@ az cognitiveservices account deployment create \
 
 ## Požadovaný software
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) nebo novější
+- [Python 3.12 nebo novější](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); pro nové prostředí se doporučuje Python 3.14.11.
 
 ## Proměnné prostředí
 
-Pro spuštění skriptů pro přípravu dat přepisů z YouTube jsou potřeba následující proměnné prostředí.
+Ke spuštění skriptů pro přípravu transkripčních dat z YouTube jsou potřeba následující proměnné prostředí.
 
 ### V systému Windows
 
-Doporučujeme přidat proměnné do proměnných prostředí `user` proměnné prostředí.
+Doporučujeme přidat proměnné do `user` proměnných prostředí.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` pro [USER] > `New`.
 
 ```text
@@ -81,9 +81,9 @@ AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-### V systémech Linux a macOS
+### V systému Linux a macOS
 
-Doporučujeme přidat následující příkazy export do souboru `~/.bashrc` nebo `~/.zshrc` souboru.
+Doporučujeme přidat následující příkazy export do souboru `~/.bashrc` nebo `~/.zshrc` .
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +95,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Instalace požadovaných knihoven Pythonu
 
-Skripty pro přípravu dat jsou součástí tohoto úložiště; není třeba klonovat samostatné ukázkové úložiště. V kořenové složce úložiště přejděte do složky scripts a vytvořte virtuální prostředí.
+Skripty pro přípravu dat jsou součástí tohoto úložiště; nemusíte klonovat samostatné ukázkové úložiště. V kořenové složce úložiště přejděte do složky se skripty a vytvořte virtuální prostředí.
 
 V systému Windows:
 
@@ -106,7 +106,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-V systémech macOS a Linux:
+V systému macOS a Linux:
 
 ```bash
 cd 08-building-search-applications/scripts
@@ -115,7 +115,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Spuštění skriptů pro přípravu dat přepisů z YouTube
+## Spuštění skriptů pro přípravu transkripčních dat z YouTube
 
 Spusťte příkaz pro svůj operační systém ze složky `08-building-search-applications/scripts` . Skripty volají rozhraní YouTube Data API a Azure OpenAI, což může být zpoplatněno.
 
@@ -125,7 +125,7 @@ Spusťte příkaz pro svůj operační systém ze složky `08-building-search-ap
 .\prepare_transcripts_ai_show.ps1
 ```
 
-### V systémech macOS a Linux
+### V systému macOS a Linux
 
 ```bash
 ./prepare_transcripts_ai_show.sh

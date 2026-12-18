@@ -89,7 +89,7 @@ Z matematycznego punktu widzenia podobieństwo cosinusowe mierzy cosinus kąta m
 
 Teraz dowiemy się, jak zbudować aplikację wyszukiwania z wykorzystaniem embeddingów. Uczniowie będą mogli wyszukiwać filmy, wpisując pytanie. Aplikacja wyświetli listę filmów związanych z pytaniem. Poda również link do miejsca w filmie, w którym znajduje się odpowiedź na pytanie.
 
-To rozwiązanie zostało zbudowane i przetestowane w systemach Windows 11, macOS i Ubuntu 22.04 przy użyciu języka Python w wersji 3.10 lub nowszej. Pythona możesz pobrać ze strony [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Do tego rozwiązania użyj Pythona 3.12 lub nowszego; w nowym środowisku zalecany jest Python 3.14.11. Postępuj zgodnie z [lokalnym przewodnikiem konfiguracji](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) w systemie Windows, macOS lub Linux i zainstaluj wymagania tej lekcji w osobnym środowisku.
 
 ## Zadanie — tworzenie aplikacji wyszukiwania dla uczniów
 

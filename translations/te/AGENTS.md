@@ -5,10 +5,10 @@
 ఈ రిపోజిటరీలో జనరేటివ్ AI ప్రాథమిక అంశాలు మరియు అప్లికేషన్ అభివృద్ధిని బోధించే సమగ్ర 21 పాఠాల పాఠ్యప్రణాళిక ఉంది. ఈ కోర్సు ప్రారంభకుల కోసం రూపొందించబడింది; ప్రాథమిక భావనల నుంచి ప్రొడక్షన్‌కు సిద్ధమైన అప్లికేషన్‌ల నిర్మాణం వరకు అన్నింటినీ కవర్ చేస్తుంది.
 
 **ముఖ్య సాంకేతికతలు:**
-- లైబ్రరీలతో కూడిన Python 3.9+: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/Node.js మరియు లైబ్రరీలతో కూడిన JavaScript: `openai` (Azure OpenAI మరియు Microsoft Foundry Models రెండూ ఈ ఎండ్‌పాయింట్ ద్వారా: `/openai/v1/` ఎండ్‌పాయింట్)
-- బీటా `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK 2026-08-26న నిలిపివేయబడింది; దాన్ని ఉపయోగించవద్దు - బదులుగా ఈ SDKని `openai` Foundry యొక్క `/openai/v1/` ఎండ్‌పాయింట్‌తో ఉపయోగించండి
-- Azure OpenAI Service, OpenAI API మరియు Microsoft Foundry Models (GitHub Models జూలై 2026 చివరలో నిలిపివేయబడింది)
+- Python 3.12+ (Python 3.14.11 సిఫార్సు చేయబడింది) లైబ్రరీలతో: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/Node.js మరియు లైబ్రరీలతో JavaScript: `openai` (Azure OpenAI మరియు Microsoft Foundry Models రెండింటికీ ఈ `/openai/v1/` ఎండ్‌పాయింట్)
+- బీటా `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK 2026-08-26న నిలిపివేయబడింది; దాన్ని ఉపయోగించవద్దు — బదులుగా ఉపయోగించాల్సింది `openai` Foundry ఎండ్‌పాయింట్‌కు అనుగుణంగా ఉండే SDKను `/openai/v1/` దానికి బదులుగా
+- Azure OpenAI Service, OpenAI API, మరియు Microsoft Foundry Models (GitHub Models 2026 జూలై చివరలో నిలిపివేయబడింది)
 - ఇంటరాక్టివ్ అభ్యాసం కోసం Jupyter Notebooks
 - స్థిరమైన అభివృద్ధి వాతావరణం కోసం Dev Containers
 
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### Python ఎన్విరాన్‌మెంట్ సెటప్
+
+కొత్త ఎన్విరాన్‌మెంట్‌ల కోసం Python 3.14.11ని ఉపయోగించండి. కనీసం మద్దతు ఉన్న వెర్షన్ Python 3.12.
+పాఠాల కోసం వాటి స్వంత requirements ఫైల్‌తో ప్రత్యేక ఎన్విరాన్‌మెంట్‌ను సృష్టించండి.
 
 ```bash
 # Create virtual environment
@@ -76,15 +79,15 @@ npm install
 API యాక్సెస్ అవసరమయ్యే అన్ని పాఠాలు ఇక్కడ నిర్వచించిన ఎన్విరాన్‌మెంట్ వేరియబుల్స్‌ను ఉపయోగిస్తాయి: `.env`:
 
 - `OPENAI_API_KEY` - OpenAI API కోసం
-- `AZURE_OPENAI_API_KEY` - Microsoft Foundryలోని Azure OpenAI కోసం (Azure OpenAI Service ఇప్పుడు Microsoft Foundryలో భాగం: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI ఎండ్‌పాయింట్ URL (Foundry రిసోర్స్ ఎండ్‌పాయింట్)
+- `AZURE_OPENAI_API_KEY` - Microsoft Foundryలో Azure OpenAI కోసం (Azure OpenAI Service ఇప్పుడు Microsoft Foundryలో భాగం: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI ఎండ్‌పాయింట్ URL (Foundry వనరు ఎండ్‌పాయింట్)
 - `AZURE_OPENAI_DEPLOYMENT` - చాట్ కంప్లీషన్ మోడల్ డిప్లాయ్‌మెంట్ పేరు (కోర్సు డిఫాల్ట్: `gpt-5-mini`)
 - `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - ఎంబెడ్డింగ్స్ మోడల్ డిప్లాయ్‌మెంట్ పేరు (కోర్సు డిఫాల్ట్: `text-embedding-3-small`)
 - `AZURE_OPENAI_API_VERSION` - API వెర్షన్ (డిఫాల్ట్: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Hugging Face మోడళ్ల కోసం
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry రిసోర్స్ బేస్ URL (ఉదా. `https://<resource-name>.services.ai.azure.com`, ఇది లేకుండా: `/models` ప్రత్యయం) బహుళ ప్రొవైడర్ల మోడల్ క్యాటలాగ్ కోసం; ఉదాహరణలు దీన్ని చివర జోడించి `/openai/v1/` ఈ SDKని `openai` ఉపయోగిస్తాయి
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API కీ (నిలిపివేయబడిన దీనికి బదులు ఉపయోగించబడుతుంది: `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - రీజనింగ్ చేయని మోడల్ (ఉదా. `Llama-3.3-70B-Instruct`) దీనిని ఈ ఉదాహరణలు `temperature` ఉపయోగిస్తాయి, ఎందుకంటే రీజనింగ్ మోడళ్లు శాంప్లింగ్ నియంత్రణలకు మద్దతు ఇవ్వవు
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry వనరు బేస్ URL (ఉదా. `https://<resource-name>.services.ai.azure.com`, ఎలాంటి `/models` సఫిక్స్ లేకుండా) బహుళ-ప్రొవైడర్ మోడల్ కేటలాగ్ కోసం; నమూనాలు జోడించేది `/openai/v1/` మరియు ఉపయోగించేది `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API కీ (విరమించబడిన దాని స్థానంలో వస్తుంది `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - రీజనింగ్ చేయని మోడల్ (ఉదా. `Llama-3.3-70B-Instruct`) దీనిని ఉపయోగించే `temperature` ఉదాహరణలు, ఎందుకంటే రీజనింగ్ మోడళ్లు శాంప్లింగ్ నియంత్రణలకు మద్దతు ఇవ్వవు
 
 ### మోడల్ నియమాలు (ముఖ్యమైనది)
 
@@ -144,11 +147,11 @@ jupyter notebook
 
 ### TypeScript
 
-- దీనిని ఉపయోగించండి: `dotenv` ఎన్విరాన్‌మెంట్ వేరియబుల్స్ కోసం ప్యాకేజీ
-- TypeScript కాన్ఫిగరేషన్ ఇక్కడ ఉంటుంది: `tsconfig.json` ప్రతి యాప్ కోసం
-- ఈ ప్యాకేజీని ఉపయోగించండి: `openai` Azure OpenAI మరియు Microsoft Foundry Models రెండింటికీ (క్లయింట్‌ను ఈ ఎండ్‌పాయింట్‌కు సూచించండి: `/openai/v1/` ఎండ్‌పాయింట్). దీనికి కాల్ చేయండి: `client.responses.create` ఇలాంటి OpenAI మోడళ్ల కోసం: `gpt-5-mini`; దీనిని ఉపయోగించండి: `client.chat.completions.create` OpenAI కాని మోడళ్ల కోసం (ఉదా. Llama, Mistral) మరియు ఈ `temperature` డెమోల కోసం
-- దీనిని ఉపయోగించండి: `nodemon` ఆటో-రీలోడ్‌తో అభివృద్ధి కోసం
-- అమలు చేయడానికి ముందు బిల్డ్ చేయండి: `npm run build` తర్వాత `npm start`
+- ఉపయోగించండి `dotenv` పర్యావరణ వేరియబుల్స్ కోసం ప్యాకేజీని
+- TypeScript కాన్ఫిగరేషన్ `tsconfig.json` ప్రతి యాప్‌కు
+- ఉపయోగించండి `openai` Azure OpenAI మరియు Microsoft Foundry Models రెండింటికీ ప్యాకేజీని (క్లయింట్‌ను `/openai/v1/` ఎండ్‌పాయింట్‌కు మళ్లించండి). కాల్ చేయండి `client.responses.create` OpenAI మోడళ్ల కోసం, ఉదాహరణకు `gpt-5-mini`; ఉపయోగించండి `client.chat.completions.create` నాన్-OpenAI మోడళ్ల కోసం (ఉదా. Llama, Mistral) మరియు `temperature` డెమోల కోసం
+- ఉపయోగించండి `nodemon` ఆటో-రీలోడ్‌తో అభివృద్ధి కోసం
+- నడిపే ముందు బిల్డ్ చేయండి: `npm run build` తర్వాత `npm start`
 
 ### సాధారణ నియమాలు
 
@@ -161,12 +164,13 @@ jupyter notebook
 
 ### Markdown శైలి
 
-- అన్ని URLలను ఈ ఫార్మాట్‌లో ఉంచాలి: `[text](../../url)` అదనపు ఖాళీలు లేకుండా
-- రిలేటివ్ లింకులు దీనితో ప్రారంభం కావాలి: `./` లేదా `../`
-- Microsoft డొమైన్‌లకు ఉన్న అన్ని లింకుల్లో ట్రాకింగ్ ID ఉండాలి: `?WT.mc_id=academic-105485-koreyst`
-- URLలలో దేశ-నిర్దిష్ట లోకేల్‌లు ఉండకూడదు (దీనిని నివారించండి: `/en-us/`)
-- చిత్రాలు ఇక్కడ నిల్వ చేయబడతాయి: `./images` ఫోల్డర్‌లో వివరణాత్మక పేర్లతో
-- ఫైల్ పేర్లలో ఆంగ్ల అక్షరాలు, సంఖ్యలు మరియు డాష్‌లను ఉపయోగించండి
+- వివరణాత్మక Markdown లింకులను ఉపయోగించండి; లింక్ పాఠ్యాన్ని చదరపు బ్రాకెట్లలో, URLను కుండలీకరణాల్లో ఉంచండి
+- సాపేక్ష లింకులు తప్పనిసరిగా దీనితో ప్రారంభం కావాలి `./` లేదా `../`
+- Microsoft డొమైన్‌లకు వెళ్లే అన్ని లింకుల్లో ఈ ట్రాకింగ్ ID తప్పనిసరిగా ఉండాలి: `?WT.mc_id=academic-105485-koreyst`
+- రూపొందించిన `translations/` డైరెక్టరీలోని లింకులకు ట్రాకింగ్ IDలు అవసరం లేదు; అయితే వాటి లక్ష్య ఫైళ్లు తప్పనిసరిగా ఉనికిలో ఉండాలి
+- URLల్లో దేశానికి ప్రత్యేకమైన లోకేల్‌లను ఉపయోగించవద్దు (నివారించండి `/en-us/`)
+- ఇందులో నిల్వ చేసిన చిత్రాలు `./images` వివరణాత్మక పేర్లతో ఉన్న ఫోల్డర్
+- ఫైల్ పేర్లలో ఆంగ్ల అక్షరాలు, సంఖ్యలు, హైఫన్‌లను ఉపయోగించండి
 
 ### అనువాద మద్దతు
 
@@ -203,12 +207,19 @@ jupyter notebook
    - వర్తించే చోట Azure OpenAI మరియు OpenAI API రెండింటితో పరీక్షించండి
    - మద్దతు ఉన్న చోట ఉదాహరణలు Microsoft Foundry Modelsతో పనిచేస్తున్నాయని నిర్ధారించండి
 
-### ఆటోమేటెడ్ పరీక్షలు లేవు
+### ఆటోమేటెడ్ పరీక్షలు
 
-ఇది ట్యుటోరియల్స్ మరియు ఉదాహరణలపై దృష్టి సారించిన విద్యాపరమైన రిపోజిటరీ. అమలు చేయడానికి యూనిట్ లేదా ఇంటిగ్రేషన్ పరీక్షలు లేవు. ధ్రువీకరణ ప్రధానంగా వీటి ద్వారా జరుగుతుంది:
-- కోడ్ ఉదాహరణల మాన్యువల్ పరీక్ష
-- Markdown ధ్రువీకరణ కోసం GitHub Actions
-- విద్యాపరమైన కంటెంట్‌పై కమ్యూనిటీ సమీక్ష
+రిపాజిటరీ రూట్ నుండి షేర్డ్ యుటిలిటీ పరీక్షలు మరియు సైంటిఫిక్ నమూనా రిగ్రెషన్ తనిఖీలను అమలు చేయండి:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+శాస్త్రీయ పరీక్షలు నోట్‌బుక్ కోడ్‌ను నిజమైన సంఖ్యాత్మక లైబ్రరీలు మరియు కృత్రిమ
+ప్రొవైడర్ ప్రతిస్పందనలతో నడుపుతాయి. అవి ప్రత్యక్ష మోడల్ అందుబాటును, ప్రవేశ ఆధారాలను లేదా
+సేవ ప్రవర్తనను ధృవీకరించవు. ప్రత్యక్ష ప్రొవైడర్ తనిఖీలను వేరుగా ఉంచి, వాటి రహస్యాలను ఎప్పుడూ కమిట్ చేయవద్దు.
 
 ## Pull Request మార్గదర్శకాలు
 
@@ -258,10 +269,10 @@ jupyter notebook
 
 ### Dev Containersతో పని చేయడం
 
-1. రిపోజిటరీలో ఇది ఉంది: `.devcontainer/devcontainer.json`
-2. సృష్టి అనంతర స్క్రిప్ట్ Python డిపెండెన్సీలను స్వయంచాలకంగా ఇన్‌స్టాల్ చేస్తుంది
-3. Python మరియు Jupyter ఎక్స్‌టెన్షన్లు ముందుగానే కాన్ఫిగర్ చేయబడ్డాయి
-4. ఎన్విరాన్‌మెంట్ దీనిపై ఆధారపడి ఉంటుంది: `mcr.microsoft.com/devcontainers/universal:2.11.2`
+1. రిపాజిటరీలో ఇవి ఉన్నాయి `.devcontainer/devcontainer.json`
+2. పోస్ట్-క్రియేట్ స్క్రిప్ట్ Python డిపెండెన్సీలను స్వయంచాలకంగా ఇన్‌స్టాల్ చేస్తుంది
+3. Python మరియు Jupyter కోసం ఎక్స్‌టెన్షన్‌లు ముందుగానే కాన్ఫిగర్ చేయబడ్డాయి
+4. పర్యావరణం దీనిపై ఆధారపడి ఉంటుంది `mcr.microsoft.com/devcontainers/universal:2.13`, Python ఫీచర్ ద్వారా Python 3.14.11 ఎంచుకోబడింది
 
 ## డిప్లాయ్‌మెంట్ మరియు ప్రచురణ
 
@@ -284,9 +295,9 @@ npm run convert
 ### సాధారణ సమస్యలు
 
 **Python ఇంపోర్ట్ లోపాలు**:
-- వర్చువల్ ఎన్విరాన్‌మెంట్ యాక్టివేట్ చేయబడిందని నిర్ధారించండి
-- దీనిని అమలు చేయండి: `pip install -r requirements.txt`
-- Python వెర్షన్ 3.9+ అని తనిఖీ చేయండి
+- వర్చువల్ ఎన్విరాన్‌మెంట్ సక్రియంగా ఉందని నిర్ధారించుకోండి
+- నడపండి `pip install -r requirements.txt`
+- Python వెర్షన్ 3.12 లేదా అంతకంటే తదుపరిదో తనిఖీ చేయండి (3.14.11 సిఫార్సు చేయబడింది)
 
 **TypeScript బిల్డ్ లోపాలు**:
 - దీనిని అమలు చేయండి: `npm install` నిర్దిష్ట యాప్ డైరెక్టరీలో
@@ -305,12 +316,12 @@ npm run convert
 
 ## అదనపు వనరులు
 
-- [కోర్సు సెటప్ గైడ్](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [సహకార మార్గదర్శకాలు](./CONTRIBUTING.md)
-- [ప్రవర్తనా నియమావళి](./CODE_OF_CONDUCT.md)
-- [భద్రతా విధానం](./SECURITY.md)
+- [కోర్సు సెటప్ మార్గదర్శిని](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [సహకార మార్గదర్శకాలు](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [ప్రవర్తనా నియమావళి](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [భద్రతా విధానం](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [అధునాతన కోడ్ ఉదాహరణల సేకరణ](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [అధునాతన కోడ్ నమూనాల సేకరణ](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
 ## ప్రాజెక్ట్-నిర్దిష్ట గమనికలు
 

@@ -89,7 +89,7 @@ Today we are going to learn about Azure Machine Learning.
 
 다음으로, 임베딩을 사용해 검색 애플리케이션을 구축하는 방법을 알아보겠습니다. 이 검색 애플리케이션을 사용하면 학생들이 질문을 입력해 동영상을 검색할 수 있습니다. 검색 애플리케이션은 질문과 관련 있는 동영상 목록을 반환합니다. 또한 질문에 대한 답이 있는 동영상 속 위치의 링크도 반환합니다.
 
-이 솔루션은 Python 3.10 이상을 사용하여 Windows 11, macOS, Ubuntu 22.04에서 구축하고 테스트했습니다. [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst)에서 Python을 다운로드할 수 있습니다.
+이 해결 방법에는 Python 3.12 이상을 사용하세요. 새 환경에는 Python 3.14.11을 권장합니다. 다음 [로컬 설정 가이드](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) 를 따라 Windows, macOS 또는 Linux에서 이 강의의 요구 사항을 별도의 환경에 설치하세요.
 
 ## 과제 - 학생들이 사용할 검색 애플리케이션 구축하기
 

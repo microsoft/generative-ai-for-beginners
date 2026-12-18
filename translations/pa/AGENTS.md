@@ -5,9 +5,9 @@
 ਇਹ ਭੰਡਾਰ ਇੱਕ ਵਿਸ਼ਤ੍ਰਿਤ 21-ਬੋੜ੍ਹਾ ਕੋਰਸ ਸ਼ਾਮਲ ਕਰਦਾ ਹੈ ਜੋ ਜਨੇਰੇਟਿਵ ਏਆਈ ਦੀਆਂ ਬੁਨਿਆਦੀ ਸਿੱਧਾਂਤਾਂ ਅਤੇ ਐਪਲੀਕੇਸ਼ਨ ਵਿਕਾਸ ਸਿਖਾਉਂਦਾ ਹੈ। ਇਹ ਕੋਰਸ ਸ਼ੁਰੂਆਤੀ ਲਈ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਹੈ ਅਤੇ ਬੁਨਿਆਦੀ ਧਾਰਨਾਵਾਂ ਤੋਂ ਲੈ ਕੇ ਉਤਪਾਦਨ-ਤਿਆਰ ਐਪਲੀਕੇਸ਼ਨਾਂ ਦੇ ਨਿਰਮਾਣ ਤਕ ਸਭ ਕੁਝ ਢਕਦਾ ਹੈ।
 
 **ਮੁੱਖ ਤਕਨੀਕਾਂ:**
-- ਲਾਇਬ੍ਰੇਰੀਆਂ ਸਮੇਤ Python 3.9+: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/Node.js ਅਤੇ ਲਾਇਬ੍ਰੇਰੀਆਂ ਵਾਲਾ JavaScript: `openai` (Azure OpenAI ਅਤੇ Microsoft Foundry Models, ਦੋਵੇਂ ਰਾਹੀਂ `/openai/v1/` ਐਂਡਪੌਇੰਟ)
-- ਬੀਟਾ `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK ਨੂੰ 2026-08-26 ਨੂੰ ਰਿਟਾਇਰ ਕਰ ਦਿੱਤਾ ਗਿਆ ਸੀ; ਇਸਦੀ ਵਰਤੋਂ ਨਾ ਕਰੋ—ਇਸ ਦੀ ਬਜਾਏ `openai` Foundry ਦੇ `/openai/v1/` ਐਂਡਪੌਇੰਟ ਨਾਲ ਵਰਤੋ
+- Python 3.12+ (Python 3.14.11 ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ) ਲਾਇਬ੍ਰੇਰੀਆਂ ਸਮੇਤ: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/Node.js ਅਤੇ ਲਾਇਬ੍ਰੇਰੀਆਂ ਸਮੇਤ JavaScript: `openai` (Azure OpenAI ਅਤੇ Microsoft Foundry Models, ਦੋਵੇਂ ਇਸ ਰਾਹੀਂ `/openai/v1/` ਐਂਡਪੌਇੰਟ)
+- ਬੀਟਾ `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK ਨੂੰ 2026-08-26 ਨੂੰ ਰਿਟਾਇਰ ਕਰ ਦਿੱਤਾ ਗਿਆ ਸੀ; ਇਸਦੀ ਵਰਤੋਂ ਨਾ ਕਰੋ—ਇਸ ਦੀ ਥਾਂ ਵਰਤੋ `openai` Foundry ਐਂਡਪੌਇੰਟ ਨਾਲ SDK `/openai/v1/` ਐਂਡਪੌਇੰਟ ਦੀ ਬਜਾਏ
 - Azure OpenAI Service, OpenAI API, ਅਤੇ Microsoft Foundry Models (GitHub Models ਨੂੰ ਜੁਲਾਈ 2026 ਦੇ ਅੰਤ ਵਿੱਚ ਰਿਟਾਇਰ ਕਰ ਦਿੱਤਾ ਗਿਆ ਸੀ)
 - ਇੰਟਰਐਕਟਿਵ ਸਿੱਖਣ ਲਈ Jupyter Notebooks
 - ਇਕਸਾਰ ਵਿਕਾਸ ਵਾਤਾਵਰਣ ਲਈ Dev Containers
@@ -33,6 +33,9 @@ cp .env.copy .env
 ```
 
 ### ਪਾਇਥਨ ਵਾਤਾਵਰਣ ਸੈਟਅਪ
+
+ਨਵੇਂ ਵਾਤਾਵਰਣਾਂ ਲਈ Python 3.14.11 ਵਰਤੋ। Python 3.12 ਘੱਟੋ-ਘੱਟ ਸਮਰਥਿਤ ਸੰਸਕਰਣ ਹੈ।
+ਪਾਠਾਂ ਲਈ ਉਹਨਾਂ ਦੀ ਆਪਣੀ requirements ਫ਼ਾਈਲ ਨਾਲ ਇੱਕ ਵੱਖਰਾ ਵਾਤਾਵਰਣ ਬਣਾਓ।
 
 ```bash
 # ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਬਣਾਓ
@@ -78,13 +81,13 @@ npm install
 - `OPENAI_API_KEY` - OpenAI API ਲਈ
 - `AZURE_OPENAI_API_KEY` - Microsoft Foundry ਵਿੱਚ Azure OpenAI ਲਈ (Azure OpenAI Service ਹੁਣ Microsoft Foundry ਦਾ ਹਿੱਸਾ ਹੈ: https://ai.azure.com)
 - `AZURE_OPENAI_ENDPOINT` - Azure OpenAI ਐਂਡਪੌਇੰਟ URL (Foundry ਸਰੋਤ ਐਂਡਪੌਇੰਟ)
-- `AZURE_OPENAI_DEPLOYMENT` - ਚੈਟ ਕੰਪਲੀਸ਼ਨ ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਨਾਮ (ਕੋਰਸ ਦਾ ਡਿਫੌਲਟ: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - ਐਮਬੈਡਿੰਗਜ਼ ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਨਾਮ (ਕੋਰਸ ਦਾ ਡਿਫੌਲਟ: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - API ਵਰਜ਼ਨ (ਡਿਫੌਲਟ: `2024-10-21`)
+- `AZURE_OPENAI_DEPLOYMENT` - ਚੈਟ ਪੂਰਨਤਾ ਮਾਡਲ ਦੀ ਤੈਨਾਤੀ ਦਾ ਨਾਮ (ਕੋਰਸ ਦਾ ਡਿਫ਼ਾਲਟ: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - ਐਂਬੈਡਿੰਗਜ਼ ਮਾਡਲ ਦੀ ਤੈਨਾਤੀ ਦਾ ਨਾਮ (ਕੋਰਸ ਦਾ ਡਿਫ਼ਾਲਟ: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - API ਵਰਜਨ (ਡਿਫ਼ਾਲਟ: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Hugging Face ਮਾਡਲਾਂ ਲਈ
-- `AZURE_INFERENCE_ENDPOINT` - ਬਹੁ-ਪ੍ਰਦਾਤਾ ਮਾਡਲ ਕੈਟਾਲੌਗ ਲਈ Microsoft Foundry ਸਰੋਤ ਦਾ ਬੇਸ URL (ਜਿਵੇਂ ਕਿ `https://<resource-name>.services.ai.azure.com`, ਕੋਈ `/models` ਸਫ਼ਿਕਸ ਨਹੀਂ); ਨਮੂਨੇ `/openai/v1/` ਜੋੜਦੇ ਹਨ ਅਤੇ `openai` SDK ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹਨ
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API ਕੁੰਜੀ (ਹੁਣ ਰਿਟਾਇਰ ਹੋ ਚੁੱਕੇ `GITHUB_TOKEN` ਦੀ ਥਾਂ ਲੈਂਦੀ ਹੈ)
-- `AZURE_INFERENCE_CHAT_MODEL` - ਇੱਕ ਗੈਰ-ਰੀਜ਼ਨਿੰਗ ਮਾਡਲ (ਜਿਵੇਂ ਕਿ `Llama-3.3-70B-Instruct`), ਜੋ `temperature` ਉਦਾਹਰਨਾਂ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ, ਕਿਉਂਕਿ ਰੀਜ਼ਨਿੰਗ ਮਾਡਲ ਸੈਂਪਲਿੰਗ ਕੰਟਰੋਲਾਂ ਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦੇ
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry ਸਰੋਤ ਦਾ ਬੇਸ URL (ਉਦਾਹਰਨ ਵਜੋਂ, `https://<resource-name>.services.ai.azure.com`, ਬਿਨਾਂ `/models` ਪਿਛੇਤਰ) ਬਹੁ-ਪ੍ਰਦਾਤਾ ਮਾਡਲ ਕੈਟਾਲਾਗ ਲਈ; ਨਮੂਨੇ ਜੋੜਦੇ ਹਨ `/openai/v1/` ਅਤੇ ਵਰਤਦੇ ਹਨ `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API ਕੁੰਜੀ (ਰਿਟਾਇਰ ਕੀਤੀ ਚੀਜ਼ ਦੀ ਥਾਂ ਲੈਂਦਾ ਹੈ `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - ਇੱਕ ਗੈਰ-ਤਰਕਸ਼ੀਲ ਮਾਡਲ (ਉਦਾਹਰਨ ਵਜੋਂ, `Llama-3.3-70B-Instruct`) ਵੱਲੋਂ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ `temperature` ਉਦਾਹਰਨਾਂ, ਕਿਉਂਕਿ ਤਰਕਸ਼ੀਲ ਮਾਡਲ ਸੈਂਪਲਿੰਗ ਨਿਯੰਤਰਣਾਂ ਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦੇ
 
 ### ਮਾਡਲ ਧਾਰਣਾਵਾਂ (ਮਹੱਤਵਪੂਰਨ)
 
@@ -144,9 +147,9 @@ jupyter notebook
 
 ### ਟਾਈਪਸਕ੍ਰਿਪਟ
 
-- ਵਰਤੋ `dotenv` ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲਾਂ ਲਈ
-- ਹਰੇਕ ਐਪ ਲਈ TypeScript ਸੰਰਚਨਾ `tsconfig.json` ਵਿੱਚ
-- ਇਹ ਵਰਤੋ `openai` Azure OpenAI ਅਤੇ Microsoft Foundry Models ਦੋਵਾਂ ਲਈ (ਕਲਾਇੰਟ ਨੂੰ `/openai/v1/` ਐਂਡਪੌਇੰਟ ਵੱਲ ਨਿਰਦੇਸ਼ਿਤ ਕਰੋ). ਕਾਲ ਕਰੋ `client.responses.create` OpenAI ਮਾਡਲਾਂ ਲਈ, ਜਿਵੇਂ ਕਿ `gpt-5-mini`; ਵਰਤੋ `client.chat.completions.create` ਗੈਰ-OpenAI ਮਾਡਲਾਂ ਲਈ (ਜਿਵੇਂ ਕਿ Llama, Mistral) ਅਤੇ `temperature` ਡੈਮੋਜ਼ ਲਈ
+- ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲਾਂ ਲਈ `dotenv` ਪੈਕੇਜ ਵਰਤੋ
+- ਹਰ ਐਪ ਲਈ TypeScript ਸੰਰਚਨਾ `tsconfig.json` ਵਿੱਚ
+- ਇਹ `openai` ਪੈਕੇਜ Azure OpenAI ਅਤੇ Microsoft Foundry Models ਦੋਵਾਂ ਲਈ ਵਰਤੋ (ਕਲਾਇੰਟ ਨੂੰ `/openai/v1/` ਐਂਡਪੌਇੰਟ ਵੱਲ ਨਿਰਦੇਸ਼ਿਤ ਕਰੋ). ਕਾਲ ਕਰੋ `client.responses.create` OpenAI ਮਾਡਲਾਂ ਲਈ, ਜਿਵੇਂ ਕਿ `gpt-5-mini`; ਵਰਤੋ `client.chat.completions.create` ਗੈਰ-OpenAI ਮਾਡਲਾਂ ਲਈ (ਜਿਵੇਂ ਕਿ Llama, Mistral) ਅਤੇ ... ਲਈ `temperature` ਡੈਮੋਜ਼
 - ਵਰਤੋ `nodemon` ਆਟੋ-ਰੀਲੋਡ ਨਾਲ ਵਿਕਾਸ ਲਈ
 - ਚਲਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਬਿਲਡ ਕਰੋ: `npm run build` ਫਿਰ `npm start`
 
@@ -161,12 +164,13 @@ jupyter notebook
 
 ### ਮਾਰਕਡਾਊਨ ਸ਼ੈਲੀ
 
-- ਸਾਰੇ URL `[text](../../url)` ਫਾਰਮੈਟ ਵਿੱਚ ਲਿਖੇ ਜਾਣੇ ਚਾਹੀਦੇ ਹਨ ਬਿਨਾਂ ਵਾਧੂ ਖਾਲੀ ਥਾਂ ਦੇ
-- ਸਾਪੇਕਸ਼ ਲਿੰਕ `./` ਜਾਂ `../` ਨਾਲ ਸ਼ੁਰੂ ਕਰਨੇ ਚਾਹੀਦੇ ਹਨ
-- ਸਾਰੇ ਮਾਈਕਰੋਸੋਫਟ ਡੋਮੇਨ ਲਿੰਕਾਂ ਵਿੱਚ ਟ੍ਰੈਕਿੰਗ ID ਸ਼ਾਮਲ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ: `?WT.mc_id=academic-105485-koreyst`
-- URLs ਵਿੱਚ ਦੇਸ਼-ਖ਼ਾਸ ਟੋਟਕਿਆਂ ਤੋਂ ਬਚੋ (ਜਿਵੇਂ `/en-us/`)
-- ਤਸਵੀਰਾਂ `./images` ਫੋਲਡਰ ਵਿੱਚ ਵਰਣਨਾਤਮਕ ਨਾਮਾਂ ਨਾਲ ਸਟੋਰ ਕਰੋ
-- ਫ਼ਾਈਲ ਦੇ ਨਾਮਾਂ ਵਿੱਚ ਅੰਗਰੇਜ਼ੀ ਅੱਖਰ, ਨੰਬਰਾਂ ਅਤੇ ਡੈਸ਼ ਦੀ ਵਰਤੋਂ ਕਰੋ
+- ਵਰਣਨਾਤਮਕ Markdown ਲਿੰਕ ਵਰਤੋ, ਜਿਸ ਵਿੱਚ ਲਿੰਕ ਦਾ ਲਿਖਤ ਵਰਗਾਕਾਰ ਬਰੈਕਟਾਂ ਵਿੱਚ ਅਤੇ URL ਗੋਲ ਬਰੈਕਟਾਂ ਵਿੱਚ ਹੋਵੇ
+- ਸੰਬੰਧਿਤ ਲਿੰਕਾਂ ਦੀ ਸ਼ੁਰੂਆਤ ਇਹਨਾਂ ਨਾਲ ਹੋਣੀ ਲਾਜ਼ਮੀ ਹੈ `./` ਜਾਂ `../`
+- Microsoft ਡੋਮੇਨਾਂ ਦੇ ਸਾਰੇ ਲਿੰਕਾਂ ਵਿੱਚ ਇਹ ਟ੍ਰੈਕਿੰਗ ID ਸ਼ਾਮਲ ਹੋਣੀ ਲਾਜ਼ਮੀ ਹੈ: `?WT.mc_id=academic-105485-koreyst`
+- ਤਿਆਰ ਕੀਤੀ ਗਈ `translations/` ਡਾਇਰੈਕਟਰੀ ਦੇ ਲਿੰਕਾਂ ਲਈ ਟ੍ਰੈਕਿੰਗ ID ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ; ਫਿਰ ਵੀ ਉਹਨਾਂ ਦੀਆਂ ਮੰਜ਼ਿਲ ਫ਼ਾਈਲਾਂ ਮੌਜੂਦ ਹੋਣੀਆਂ ਚਾਹੀਦੀਆਂ ਹਨ
+- URLs ਵਿੱਚ ਦੇਸ਼-ਵਿਸ਼ੇਸ਼ ਲੋਕੇਲ ਨਾ ਵਰਤੋ (ਇਨ੍ਹਾਂ ਤੋਂ ਬਚੋ `/en-us/`)
+- ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਸਟੋਰ ਕੀਤੀਆਂ ਤਸਵੀਰਾਂ ਦੇ `./images` ਵਰਣਨਾਤਮਕ ਨਾਂ ਹੋਣ
+- ਫ਼ਾਈਲਾਂ ਦੇ ਨਾਂ ਵਿੱਚ ਅੰਗਰੇਜ਼ੀ ਅੱਖਰ, ਅੰਕ ਅਤੇ ਡੈਸ਼ ਵਰਤੋ
 
 ### ਅਨੁਵਾਦ ਸਹਾਇਤਾ
 
@@ -203,12 +207,19 @@ jupyter notebook
    - ਜਿੱਥੇ ਲਾਗੂ ਹੁੰਦੇ ਹਨ ਉੱਥੇ ਏਜ਼ਯੂਰ OpenAI ਅਤੇ OpenAI API ਨਾਲ ਟੈਸਟ ਕਰੋ
    - ਜਿੱਥੇ ਸਹਾਇਤਾ ਹੁੰਦੀ ਹੈ ਉੱਥੇ Microsoft Foundry ਮਾਡਲ ਨਾਲ ਉਦਾਹਰਣਾਂ ਦੀ ਜਾਂਚ ਕਰੋ
 
-### ਕੋਈ ਆਟੋਮੈਟਿਕ ਟੈਸਟ ਨਹੀਂ
+### ਸਵੈਚਾਲਿਤ ਟੈਸਟ
 
-ਇਹ ਇੱਕ ਸਿੱਖਣ ਵਾਲਾ ਭੰਡਾਰ ਹੈ ਜੋ ਟਿਊਟੋਰੀਅਲ ਅਤੇ ਉਦਾਹਰਣਾਂ ‘ਤੇ ਧਿਆਨ ਕੇਂਦਰਿਤ ਕਰਦਾ ਹੈ। ਕੋਈ ਯੂਨਿਟ ਜਾਂ ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਟੈਸਟ ਨਹੀਂ ਹਨ। ਪ੍ਰਮਾਣੀਕਰਨ ਪ੍ਰਧਾਨਤ:
-- ਕੋਡ ਉਦਾਹਰਣਾਂ ਦੀ ਮੈਨੂਅਲ ਟੈਸਟਿੰਗ
-- ਮਾਰਕਡਾਊਨ ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ GitHub ਐਕਸ਼ਨਸ
-- ਸਿੱਖਿਆ ਸਮੱਗਰੀ ਲਈ ਕਮਿਊਨਿਟੀ ਸਮੀਖਿਆ
+ਰਿਪੋਜ਼ਟਰੀ ਦੇ ਰੂਟ ਤੋਂ ਸਾਂਝੀਆਂ ਯੂਟਿਲਿਟੀ ਟੈਸਟਾਂ ਅਤੇ ਵਿਗਿਆਨਕ ਨਮੂਨਾ ਰਿਗ੍ਰੈਸ਼ਨ ਜਾਂਚਾਂ ਚਲਾਓ:
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+ਵਿਗਿਆਨਕ ਜਾਂਚਾਂ ਅਸਲ ਸੰਖਿਆਤਮਕ ਲਾਇਬ੍ਰੇਰੀਆਂ ਅਤੇ ਕ੍ਰਿਤ੍ਰਿਮ
+ਪ੍ਰਦਾਤਾ ਜਵਾਬਾਂ ਨਾਲ ਨੋਟਬੁੱਕ ਕੋਡ ਚਲਾਉਂਦੀਆਂ ਹਨ। ਇਹ ਲਾਈਵ ਮਾਡਲ ਦੀ ਉਪਲਬਧਤਾ, ਪ੍ਰਮਾਣ ਪੱਤਰਾਂ ਜਾਂ
+ਸੇਵਾ ਦੇ ਵਿਹਾਰ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰਦੀਆਂ। ਲਾਈਵ-ਪ੍ਰਦਾਤਾ ਜਾਂਚਾਂ ਨੂੰ ਵੱਖਰਾ ਰੱਖੋ ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ ਰਾਜ਼ ਕਦੇ ਵੀ ਕਮਿਟ ਨਾ ਕਰੋ।
 
 ## ਪੁਲ ਰਿਕਵੇਸਟ ਰਹਿਣਿਯਾਂ
 
@@ -258,10 +269,10 @@ jupyter notebook
 
 ### ਡੈਵ ਕੰਟੇਨਰ ਨਾਲ ਕੰਮ ਕਰਨਾ
 
-1. ਭੰਡਾਰ ਵਿੱਚ `.devcontainer/devcontainer.json` ਹੈ
-2. ਪੋਸਟ-ਕ੍ਰੀਏਟ ਸਕ੍ਰਿਪਟ ਪਾਇਥਨ ਡਿਪੈਂਡੇਨਸੀਜ਼ ਆਟੋਮੈਟਿਕਲੀ ਇੰਸਟਾਲ ਕਰਦਾ ਹੈ
-3. ਪਾਇਥਨ ਅਤੇ ਜੂਪਿਟਰ ਲਈ ਐਕਸਟੇਸ਼ਨਾਂ ਪੂਰਵ-ਸੈਟ ਕੀਤੀਆਂ ਹੋਈਆਂ ਹਨ
-4. ਵਾਤਾਵਰਣ `mcr.microsoft.com/devcontainers/universal:2.11.2` 'ਤੇ ਆਧਾਰਿਤ ਹੈ
+1. ਰਿਪੋਜ਼ਟਰੀ ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ `.devcontainer/devcontainer.json`
+2. ਪੋਸਟ-ਕ੍ਰੀਏਟ ਸਕ੍ਰਿਪਟ Python ਦੀਆਂ ਨਿਰਭਰਤਾਵਾਂ ਆਪਣੇ ਆਪ ਸਥਾਪਤ ਕਰਦੀ ਹੈ
+3. Python ਅਤੇ Jupyter ਲਈ ਐਕਸਟੈਂਸ਼ਨਾਂ ਪਹਿਲਾਂ ਤੋਂ ਕੌਂਫਿਗਰ ਕੀਤੀਆਂ ਗਈਆਂ ਹਨ
+4. ਵਾਤਾਵਰਣ ਇਸ ਉੱਤੇ ਆਧਾਰਿਤ ਹੈ `mcr.microsoft.com/devcontainers/universal:2.13`, ਜਿਸ ਵਿੱਚ Python ਫੀਚਰ ਨੇ Python 3.14.11 ਚੁਣਿਆ ਹੋਇਆ ਹੈ
 
 ## ਡਿਪਲੋਇਮੈਂਟ ਅਤੇ ਪ੍ਰਕਾਸ਼ਨ
 
@@ -284,9 +295,9 @@ npm run convert
 ### ਆਮ ਸਮੱਸਿਆਵਾਂ
 
 **ਪਾਇਥਨ ਇੰਪੋਰਟ ਗਲਤੀਆਂ**:
-- ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਐਕਟਿਵ ਹੈ
-- `pip install -r requirements.txt` ਚਲਾਓ
-- ਪਾਇਥਨ ਸੰਸਕਰਨ 3.9+ ਹੈ ਜਾਂ ਨਹੀਂ ਜਾਚ ਕਰੋ
+- ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਵਰਚੁਅਲ ਇਨਵਾਇਰਨਮੈਂਟ ਸਰਗਰਮ ਹੈ
+- ਚਲਾਓ `pip install -r requirements.txt`
+- ਜਾਂਚੋ ਕਿ Python ਵਰਜਨ 3.12 ਜਾਂ ਇਸ ਤੋਂ ਬਾਅਦ ਦਾ ਹੈ (3.14.11 ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ)
 
 **ਟਾਈਪਸਕ੍ਰਿਪਟ ਬਿਲਡ ਗਲਤੀਆਂ**:
 - ਖਾਸ ਐਪ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ `npm install` ਚਲਾਓ
@@ -305,12 +316,12 @@ npm run convert
 
 ## ਵਾਧੂ ਸਰੋਤ
 
-- [ਕੋਰਸ ਸੈਟਅਪ ਗਾਈਡ](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [ਯੋਗਦਾਨ ਰਹਿਨੁਮਾ](./CONTRIBUTING.md)
-- [ਆਚਰਨ ਸੰਹਿਤਾ](./CODE_OF_CONDUCT.md)
-- [ਸੁਰੱਖਿਆ ਨੀਤੀ](./SECURITY.md)
-- [ਏਜ਼ਯੂਰ ਏਆਈ ਡਿਸਕੋਰਡ](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [ਅਗੇਰੀ ਕੋਡ ਸੰਪ੍ਰੇਸ਼ਣਾਂ ਦਾ ਸੰਗ੍ਰਹਿ](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [ਕੋਰਸ ਸੈੱਟਅੱਪ ਗਾਈਡ](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [ਯੋਗਦਾਨ ਲਈ ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [ਆਚਾਰ ਸੰਹਿਤਾ](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [ਸੁਰੱਖਿਆ ਨੀਤੀ](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
+- [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+- [ਉੱਨਤ ਕੋਡ ਨਮੂਨਿਆਂ ਦਾ ਸੰਗ੍ਰਹਿ](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
 ## ਪ੍ਰੋਜੈਕਟ-ਵਿਸ਼ੇਸ਼ ਨੋਟਸ
 

@@ -89,7 +89,7 @@ Today we are going to learn about Azure Machine Learning.
 
 次に、埋め込みを使用して検索アプリケーションを構築する方法を学びます。このアプリケーションでは、学生が質問を入力して動画を検索できます。アプリケーションは質問に関連する動画の一覧を返し、質問の答えがある動画内の位置へのリンクも返します。
 
-このソリューションは、Python 3.10以降を使用してWindows 11、macOS、Ubuntu 22.04で構築およびテストされました。Pythonは次のサイトからダウンロードできます。 [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+この解決策では Python 3.12 以降を使用してください。新しい環境には Python 3.14.11 を推奨します。以下の [ローカルセットアップガイド](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) に従い、Windows、macOS、または Linux で、このレッスンの依存関係を別の環境にインストールしてください。
 
 ## 課題 - 学生を支援する検索アプリケーションの構築
 

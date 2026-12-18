@@ -1,51 +1,51 @@
-# Kom godt i gang med dette kursus
+# Kom godt i gang med kurset
 
-Vi er meget spændte på, at du begynder på dette kursus og ser, hvad du bliver inspireret til at bygge med Generativ AI!
+Vi glæder os meget til, at du skal begynde på dette kursus og se, hvad du får inspiration til at bygge med generativ AI!
 
-For at sikre din succes beskriver denne side opsætningstrin, tekniske krav og hvor du kan få hjælp, hvis det bliver nødvendigt.
+For at sikre, at du får succes, beskriver denne side opsætningstrin, tekniske krav og hvor du kan få hjælp, hvis du får brug for det.
 
-## Opsætnings trin
+## Opsætningstrin
 
-For at komme i gang med dette kursus skal du gennemføre følgende trin.
+For at begynde på dette kursus skal du gennemføre følgende trin.
 
-### 1. Fork dette repo
+### 1. Opret en fork af dette repo
 
-[Fork hele dette repo](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) til din egen GitHub-konto for at kunne ændre kode og gennemføre udfordringerne. Du kan også [stjerne (🌟) dette repo](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) for lettere at finde det og relaterede repos.
+[Opret en fork af hele dette repo](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) til din egen GitHub-konto, så du kan ændre kode og gennemføre udfordringerne. Du kan også [stjernemarkere (🌟) dette repo](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) så det og relaterede repoer er nemmere at finde.
 
-### 2. Opret en codespace
+### 2. Opret et codespace
 
-For at undgå afhængighedsproblemer ved kørsel af koden anbefaler vi at køre dette kursus i en [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
+For at undgå afhængighedsproblemer, når du kører koden, anbefaler vi, at du tager dette kursus i et [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
 
-I din fork: **Kode -> Codespaces -> Ny på main**
+I din fork: **Code –> Codespaces –> New on main**
 
-![Dialog, der viser knapper for at oprette en codespace](../../../translated_images/da/who-will-pay.4c0609b1c7780f44.webp)
+![Dialogboks, der viser knapper til oprettelse af et codespace](../../../translated_images/da/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
 #### 2.1 Tilføj en hemmelighed til OpenAI-eksempler
 
-1. ⚙️ Gear-ikon -> Command Pallette -> Codespaces : Administrer brugerhemmelighed -> Tilføj en ny hemmelighed.
-2. Navngiv OPENAI_API_KEY, indsæt din nøgle, Gem.
+1. ⚙️ Tandhjulsikon –> Kommandopaletten –> Codespaces: Administrer brugerhemmelighed –> Tilføj en ny hemmelighed.
+2. Navn OPENAI_API_KEY, indsæt din nøgle, og vælg Gem.
 
-For [lektion 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) skal du springe dette trin med API-nøglen over. Dens Python- og .NET-eksempler bruger Microsoft Entra ID-logon med et Foundry-projekt. Følg lektionens egen opsætning af afhængigheder og miljø, herunder Python 3.11+ eller .NET 8 SDK eller nyere.
+For [Lektion 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), skal du springe dette trin med API-nøglen over. Python- og .NET-eksemplerne bruger Microsoft Entra ID-logon med et Foundry-projekt. Følg lektionens egen opsætning af afhængigheder og miljø, herunder Python 3.12 eller nyere (3.14.11 anbefales) eller .NET 8 SDK eller nyere.
 
-### 3. Hvad så?
+### 3. Hvad er det næste?
 
-| Jeg vil…          | Gå til…                                                                  |
+| Jeg vil gerne…          | Gå til…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Start lektion 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Begynd på lektion 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
 | Arbejd offline        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
-| Opsæt en LLM-udbyder | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| Konfigurer en LLM-udbyder | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
 | Mød andre kursister | [Deltag i vores Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## Fejlfinding
 
 
-| Symptom                                  | Løsning                                                       |
-|------------------------------------------|--------------------------------------------------------------|
-| Container build sidder fast > 10 min     | **Codespaces ➜ “Genopbyg container”**                        |
-| `python: kommando ikke fundet`            | Terminalen blev ikke tilknyttet; klik **+** ➜ *bash*          |
-| `401 Unauthorized` fra OpenAI              | Forkert / udløbet `OPENAI_API_KEY`                            |
-| VS Code viser “Dev container mounting…”    | Opdater browserfanen—Codespaces mister nogle gange forbindelsen |
-| Notebook-kerne mangler                    | Notebook-menu ➜ **Kernel ▸ Vælg Kernel ▸ Python 3**           |
+| Symptom                                   | Løsning                                                             |
+|-------------------------------------------|-----------------------------------------------------------------|
+| Containerbygning sidder fast > 10 min.            | **Codespaces ➜ »Genopbyg container”**                            |
+| `python: command not found`               | Terminalen blev ikke tilsluttet; klik på **+** ➜ *bash*                    |
+| `401 Unauthorized` fra OpenAI            | Forkert / udløbet `OPENAI_API_KEY`                                |
+| VS Code viser »Dev container monteres…«   | Opdater browserfanen – Codespaces mister nogle gange forbindelsen   |
+| Notebook-kerne mangler                   | Notebook-menu ➜ **Kerne ▸ Vælg kerne ▸ Python 3**           |
 
    Unix-baserede systemer:
 
@@ -59,24 +59,24 @@ For [lektion 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) ska
    echo . > .env
    ```
 
-3. **Rediger filen `.env`**: Åbn filen `.env` i et tekstredigeringsprogram (f.eks. VS Code, Notepad++ eller et andet redigeringsprogram). Føj følgende linjer til filen, og erstat pladsholderne med dit faktiske endpoint og din nøgle til Microsoft Foundry Models (se [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) for at se, hvordan du får dem):
+3. **Rediger `.env` filen**: Åbn `.env` filen i en teksteditor (f.eks. VS Code, Notepad++ eller en anden editor). Føj følgende linjer til filen, og erstat pladsholderne med dit faktiske Microsoft Foundry Models-slutpunkt og din nøgle (se [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) for at finde dem):
 
-   > **Bemærk:** Brug [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) til hostede modeller. [Lektion 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) bruger Microsoft Entra ID i stedet for model-API-nøgler; følg opsætningen for den pågældende lektion.
+   > **Bemærk:** Brug [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) til hostede modeller. [Lektion 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) bruger Microsoft Entra ID i stedet for model-API-nøgler; følg opsætningen i selve lektionen.
 
    ```env
    AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Gem filen**: Gem ændringerne, og luk tekstredigeringsprogrammet.
+4. **Gem filen**: Gem ændringerne, og luk teksteditoren.
 
-5. **Installer `python-dotenv`**: Hvis du ikke allerede har gjort det, skal du installere pakken `python-dotenv` for at indlæse miljøvariabler fra filen `.env` i dit Python-program. Du kan installere den med `pip`:
+5. **Installer `python-dotenv`**: Hvis du ikke allerede har gjort det, skal du installere `python-dotenv` pakken for at indlæse miljøvariabler fra `.env` filen i din Python-applikation. Du kan installere den ved hjælp af `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Indlæs miljøvariabler i dit Python-script**: Brug pakken `python-dotenv` i dit Python-script til at indlæse miljøvariablerne fra filen `.env`:
+6. **Indlæs miljøvariabler i dit Python-script**: Brug i dit Python-script `python-dotenv` pakken til at indlæse miljøvariablerne fra `.env` filen:
 
    ```python
    from dotenv import load_dotenv
@@ -92,82 +92,75 @@ For [lektion 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) ska
    print(endpoint)
    ```
 
-Sådan! Du har nu oprettet en `.env` fil, tilføjet dine Microsoft Foundry Models-legitimationsoplysninger og indlæst dem i din Python-applikation.
+Det var det! Du har oprettet en `.env` fil, tilføjet dine Microsoft Foundry Models-legitimationsoplysninger og indlæst dem i din Python-applikation.
 
 ## Sådan kører du lokalt på din computer
 
-For at køre Python-eksempler lokalt skal du [installere Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) og tjekke kravene til din lektion. Lektion 17 kræver Python 3.11+ og sine egne afhængigheder; dens .NET-alternativ kræver .NET 8 SDK eller nyere.
+Hvis du vil køre Python-eksempler lokalt, [skal du installere Python 3.14.11](https://www.python.org/downloads/release/python-31411/) og følge [vejledningen til lokal opsætning](./02-setup-local.md?WT.mc_id=academic-105485-koreyst). Python 3.12 er minimumskravet til kurset. Lektion 17 har sine egne afhængigheder; .NET-alternativet kræver .NET 8 SDK eller nyere.
 
-For at bruge repositoriet skal du derefter klone det:
+Derefter skal du klone repoet for at bruge det:
 
 ```shell
 git clone https://github.com/microsoft/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-Når du har fået alt tjekket ud, kan du komme i gang!
+Når du har hentet alle filerne, kan du gå i gang!
 
 ## Valgfrie trin
 
 ### Installation af Miniconda
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) er en letvægtsinstaller til installation af [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python samt nogle pakker.
-Conda er en pakkehåndtering, der gør det nemt at opsætte og skifte mellem forskellige Python [**virtuelle miljøer**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) og pakker. Den er også nyttig til at installere pakker, som ikke er tilgængelige via `pip`.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) er et letvægtsinstallationsprogram til installation af [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python samt nogle få pakker.
+Conda er en pakkehåndtering, der gør det nemt at konfigurere og skifte mellem forskellige Python- [**virtuelle miljøer**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) og pakker. Den er også nyttig til installation af pakker, der ikke er tilgængelige via `pip`.
 
-Du kan følge [Miniconda installationsvejledningen](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) for at sætte det op.
+Du kan følge [installationsvejledningen til Miniconda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) for at konfigurere det.
 
-Når Miniconda er installeret, skal du klone [repositoriet](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (hvis du ikke allerede har gjort det)
+Når Miniconda er installeret, skal du klone [repoet](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (hvis du ikke allerede har gjort det)
 
-Dernæst skal du oprette et virtuelt miljø. For at gøre det med Conda, skal du oprette en miljø-fil (_environment.yml_). Følger du med i Codespaces, skal denne oprettes i `.devcontainer` mappen, altså `.devcontainer/environment.yml`.
-
-Fyld din miljøfil med nedenstående snippet:
+Brug den medfølgende `.devcontainer/environment.yml` fil. Den vælger den nyeste Python-version
+3.14-patchversion, der er tilgængelig i Condas `defaults` kanal:
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
   - defaults
-  - microsoft
 dependencies:
-  - python=<python-version>
-  - openai
-  - python-dotenv
+  - python=3.14
   - pip
-  - pip:
-      - azure-ai-ml
 ```
 
-Hvis du oplever fejl ved brug af conda, kan du manuelt installere Microsoft AI Libraries med følgende kommando i terminalen.
+Conda-udgivelser kan være forsinket i forhold til Python.org. Hvis du vil bruge præcis Python 3.14.11,
+skal du følge den oprindelige Python-vejledning i [vejledningen til lokal opsætning](./02-setup-local.md?WT.mc_id=academic-105485-koreyst).
+Hvis en lektion har sin egen kravfil, skal du oprette et separat miljø og
+installere disse krav i stedet for at blande SDK-stakke.
 
-```
-conda install -c microsoft azure-ai-ml
-```
-
-Miljøfilen angiver de afhængigheder, vi har brug for. `<environment-name>` henviser til det navn, du gerne vil bruge til dit Conda-miljø, og `<python-version>` er den version af Python, du gerne vil bruge. Til Lektion 17 skal du vælge `3.11` eller nyere og installere lektionens lokale afhængigheder i stedet for kun at stole på dette generelle miljø.
-
-Når det er gjort, kan du oprette dit Conda-miljø ved at køre nedenstående kommandoer i kommandolinjen/terminalen
+Når dette er gjort, kan du oprette dit Conda-miljø ved at køre kommandoerne nedenfor i din/terminal
 
 ```bash
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer understi anvendes kun til Codespace-opsætninger
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Se [Conda miljøvejledningen](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) hvis du støder på problemer.
+Se [vejledningen til Conda-miljøer](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) hvis du støder på problemer.
 
-### Brug af Visual Studio Code med Python-understøttelsesudvidelsen
+### Brug af Visual Studio Code med Python-supportudvidelsen
 
-Vi anbefaler at bruge [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) editoren med [Python-understøttelsesudvidelsen](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) installeret til dette kursus. Dette er dog mere en anbefaling og ikke et krav.
+Vi anbefaler, at du bruger [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) editoren med [Python-supportudvidelsen](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) installeret til dette kursus. Det er dog kun en anbefaling og ikke et fast krav
 
-> **Bemærk**: Ved at åbne kursusrepositoriet i VS Code har du mulighed for at opsætte projektet i en container. Det skyldes den [specielle `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) mappe i kursusrepositoriet. Mere om dette senere.
+> **Bemærk**: Når du åbner kursusrepoet i VS Code, får du mulighed for at konfigurere projektet i en container. Det skyldes [den særlige `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) mappe i kursusrepoet. Mere om dette senere.
 
-> **Bemærk**: Når du har klonet og åbnet mappen i VS Code, vil det automatisk foreslå, at du installerer en Python-understøttelsesudvidelse.
+> **Bemærk**: Når du kloner og åbner mappen i VS Code, foreslår programmet automatisk, at du installerer en Python-supportudvidelse.
 
-> **Bemærk**: Hvis VS Code foreslår, at du åbner repositoriet igen i en container, skal du afslå dette for at bruge den lokalt installerede version af Python.
+> **Bemærk**: Hvis VS Code foreslår, at du åbner repoet igen i en container, skal du afslå forslaget for at bruge den lokalt installerede version af Python.
 
 ### Brug af Jupyter i browseren
 
-Du kan også arbejde med projektet ved hjælp af [Jupyter-miljøet](https://jupyter.org?WT.mc_id=academic-105485-koreyst) direkte i din browser. Både klassisk Jupyter og [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) tilbyder et behageligt udviklingsmiljø med funktioner som autoudfyldning, kodefremhævning osv.
+Du kan også arbejde på projektet ved hjælp af [Jupyter-miljøet](https://jupyter.org?WT.mc_id=academic-105485-koreyst) direkte i browseren. Både klassisk Jupyter og [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) giver et behageligt udviklingsmiljø med funktioner som autofuldførelse, kodefremhævning osv.
 
-For at starte Jupyter lokalt, gå til terminalen/kommandolinjen, naviger til kursusmappen og kør:
+Hvis du vil starte Jupyter lokalt, skal du åbne terminalen/gå til kursusmappen på kommandolinjen, og køre:
 
 ```bash
 jupyter notebook
@@ -179,59 +172,58 @@ eller
 jupyterhub
 ```
 
-Dette vil starte en Jupyter-instans, og URL'en til at tilgå den vil blive vist i kommandolinjevinduet.
+Dette starter en Jupyter-instans, og URL-adressen, du skal bruge for at få adgang til den, vises i kommandolinjevinduet.
 
-Når du tilgår URL'en, bør du se kursusoversigten og kunne navigere til enhver `*.ipynb` fil. For eksempel `08-building-search-applications/python/oai-solution.ipynb`.
+Når du åbner URL-adressen, bør du se kursusoversigten og kunne navigere til en hvilken som helst `*.ipynb` fil. For eksempel, `08-building-search-applications/python/oai-solution.ipynb`.
 
 ### Kørsel i en container
 
-Et alternativ til at sætte alt op på din computer eller Codespace er at bruge en [container](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Den specielle `.devcontainer` mappe i kursusrepositoriet gør det muligt for VS Code at opsætte projektet i en container. Uden for Codespaces kræver det, at Docker installeres, og ærligt talt kræver det lidt arbejde, så vi anbefaler kun dette til dem med erfaring i at arbejde med containere.
+Et alternativ til at konfigurere alt på din computer eller i et Codespace er at bruge en [container](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Den særlige `.devcontainer` mappe i kursusrepoet gør det muligt for VS Code at konfigurere projektet i en container. Uden for Codespaces kræver det, at Docker er installeret, og det indebærer helt ærligt en del arbejde, så vi anbefaler kun denne løsning til dem, der har erfaring med at arbejde med containere.
 
-En af de bedste måder at sikre dine API-nøgler, når du bruger GitHub Codespaces, er ved at bruge Codespace Secrets. Følg venligst [Codespaces secrets management](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) guiden for at lære mere om dette.
+En af de bedste måder at beskytte dine API-nøgler på, når du bruger GitHub Codespaces, er at bruge Codespace Secrets. Følg [vejledningen til administration af Codespaces-hemmeligheder](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) for at få mere at vide.
 
 
 ## Lektioner og tekniske krav
 
-Kurset indeholder "Lær" lektioner, der forklarer Generativ AI-koncepter, og "Byg" lektioner med praktiske kodeeksempler i både **Python** og **TypeScript** hvor muligt.
+Kurset indeholder »Learn«-lektioner, der forklarer begreber inden for generativ AI, og »Build«-lektioner med praktiske kodeeksempler i både **Python** og **TypeScript** hvor det er muligt.
 
-Til kodningslektionerne bruger vi Azure OpenAI i Microsoft Foundry. Du skal have et Azure-abonnement og en API-nøgle. Adgangen er åben - ingen ansøgning nødvendig - så du kan [oprette en Microsoft Foundry-ressource og implementere en model](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) for at få dit endpoint og nøgle.
+I kodelektionerne bruger vi Azure OpenAI i Microsoft Foundry. Du skal bruge et Azure-abonnement og en API-nøgle. Adgangen er åben – du behøver ikke at ansøge – så du kan [oprette en Microsoft Foundry-ressource og udrulle en model](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) for at få dit slutpunkt og din nøgle.
 
-Hver kodningslektion inkluderer også en `README.md` fil, hvor du kan se koden og output uden at køre noget.
+Hver kodelektion indeholder også en `README.md` fil, hvor du kan se koden og resultaterne uden at køre noget.
 
-## Brug af Azure OpenAI-tjenesten første gang
+## Brug af Azure OpenAI-tjenesten for første gang
 
-Hvis det er første gang, du arbejder med Azure OpenAI-tjenesten, så følg venligst denne guide til hvordan du [opretter og implementerer en Azure OpenAI Service-ressource.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
+Hvis det er første gang, du arbejder med Azure OpenAI-tjenesten, skal du følge denne vejledning til, hvordan du [opretter og udruller en Azure OpenAI-tjenesteressource.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
 
 ## Brug af OpenAI API for første gang
 
-Hvis det er første gang, du arbejder med OpenAI API, så følg guiden til hvordan man [opretter og bruger interfacet.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
+Hvis det er første gang, du arbejder med OpenAI API, skal du følge vejledningen til, hvordan du [opretter og bruger grænsefladen.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
 
-## Mød andre studerende
+## Mød andre kursister
 
-Vi har oprettet kanaler i vores officielle [AI Community Discord-server](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) til at møde andre studerende. Dette er en god måde at netværke med andre ligesindede iværksættere, udviklere, studerende og alle, der ønsker at blive bedre til Generativ AI.
+Vi har oprettet kanaler på vores officielle [AI Community Discord-server](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) hvor du kan møde andre kursister. Det er en god måde at skabe netværk med ligesindede iværksættere, udviklere, studerende og alle, der ønsker at blive bedre til generativ AI.
 
-[![Deltag i discord kanal](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+[![Deltag i Discord-kanalen](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 
-Projektteamet vil også være på denne Discord-server for at hjælpe alle studerende.
+Projektteamet vil også være på denne Discord-server for at hjælpe kursister.
 
 ## Bidrag
 
-Dette kursus er en open source-initiativ. Hvis du ser områder til forbedring eller problemer, bedes du oprette en [Pull Request](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) eller oprette en [GitHub issue](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
+Dette kursus er et open source-initiativ. Hvis du opdager områder, der kan forbedres, eller problemer, bedes du oprette en [pull-anmodning](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) eller oprette et [GitHub-issue](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
 
-Projektteamet vil følge alle bidrag. At bidrage til open source er en fantastisk måde at opbygge din karriere inden for Generativ AI.
+Projektteamet vil følge alle bidrag. At bidrage til open source er en fantastisk måde at opbygge din karriere inden for generativ AI.
 
-De fleste bidrag kræver, at du accepterer en Contributor License Agreement (CLA), der erklærer, at du har ret til og faktisk giver os retten til at bruge dit bidrag. For detaljer, besøg [CLA, Contributor License Agreement-webstedet](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
+De fleste bidrag kræver, at du accepterer en Contributor License Agreement (CLA) hvor du erklærer, at du har ret til og rent faktisk giver os rettighederne til at bruge dit bidrag. Du kan finde flere oplysninger på [webstedet for CLA, Contributor License Agreement](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
 
-Vigtigt: Når du oversætter tekst i dette repo, bedes du sikre, at du ikke bruger maskinoversættelse. Vi vil verificere oversættelser via fællesskabet, så vær venlig kun at tilmelde dig oversættelser i sprog, hvor du er flydende.
+Vigtigt: Når du oversætter tekst i dette repo, må du ikke bruge maskinoversættelse. Vi kontrollerer oversættelser gennem fællesskabet, så meld dig kun til at oversætte til sprog, du behersker.
 
+Når du indsender en pull-anmodning, afgør en CLA-bot automatisk, om du skal indsende en CLA, og markerer pull-anmodningen i overensstemmelse hermed (f.eks. med en etiket eller kommentar). Følg blot instruktionerne fra botten. Du skal kun gøre dette én gang på tværs af alle repoer, der bruger vores CLA.
 
-Når du indsender en pull request, vil en CLA-bot automatisk afgøre, om du skal give en CLA og dekorere PR'en passende (f.eks. label, kommentar). Følg blot instruktionerne fra botten. Du skal kun gøre dette én gang på tværs af alle repositories, der bruger vores CLA.
-
-Dette projekt har tilsluttet sig [Microsofts adfærdskodeks for open source](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Læs ofte stillede spørgsmål om adfærdskodekset for at få flere oplysninger, eller kontakt [opencode via e-mail](mailto:opencode@microsoft.com), hvis du har yderligere spørgsmål eller kommentarer.
+Dette projekt har indført [Microsofts adfærdskodeks for open source](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Du kan få flere oplysninger ved at læse ofte stillede spørgsmål om adfærdskodeksen eller kontakte [E-mail opencode](mailto:opencode@microsoft.com) hvis du har yderligere spørgsmål eller kommentarer.
 
 ## Lad os komme i gang
 
-Nu hvor du har fuldført de nødvendige trin for at gennemføre dette kursus, lad os komme i gang med at få en [introduktion til Generative AI og LLMs](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
+Nu hvor du har gennemført de nødvendige trin for at gennemføre dette kursus, kan vi gå i gang med en [introduktion til generativ AI og LLM'er](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
 
 ---
 

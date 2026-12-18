@@ -1,209 +1,208 @@
-# Prompt Műszaki Alapok
+# A prompttervezés alapjai
 
-[![Prompt Műszaki Alapok](../../../translated_images/hu/04-lesson-banner.a2c90deba7fedacd.webp)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
+[![A prompttervezés alapjai](../../../translated_images/hu/04-lesson-banner.a2c90deba7fedacd.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
 
 ## Bevezetés
-Ez a modul a generatív MI modellekben hatékony promptok létrehozásához szükséges alapvető fogalmakat és technikákat tárgyalja. Fontos az is, hogyan írjuk meg a promptot az LLM számára. Egy gondosan megtervezett prompt jobb választ eredményezhet. De pontosan mit jelentenek a _prompt_ és _prompt mérnöki munka_ kifejezések? És hogyan javíthatom az LLM-nek küldött prompt _bemenetet_? Ezekre a kérdésekre próbálunk választ adni ebben és a következő fejezetben.
+Ez a modul a generatív MI-modellekhez hatékony promptok készítésének alapvető fogalmait és technikáit mutatja be. Az is számít, hogyan fogalmazzuk meg a promptot egy LLM számára. Egy gondosan megírt prompt jobb minőségű választ eredményezhet. De pontosan mit jelentenek az olyan kifejezések, mint a _prompt_ és a _prompttervezés_ ? És hogyan javíthatom azt a prompt _bemenetet_ , amelyet elküldök az LLM-nek? Ezekre a kérdésekre próbálunk választ adni ebben és a következő fejezetben.
 
-A _generatív MI_ képes új tartalmakat (például szöveget, képeket, hangot, kódot stb.) létrehozni a felhasználó kéréseire reagálva. Ezt olyan _Nagy Nyelvi Modellek_ segítségével éri el, mint az OpenAI GPT (Generative Pre-trained Transformer) sorozata, amelyeket természetes nyelv és kód használatára képeztek ki.
+_A generatív MI_ képes új tartalmakat létrehozni ((pl. szöveget, képeket, hangot, kódot stb.)) a felhasználói kérésekre válaszul. Ezt olyan _nagy nyelvi modellek_ segítségével teszi, mint az OpenAI GPT ((„Generative Pre-trained Transformer”, azaz generatív, előtanított transzformer)) sorozata, amelyeket természetes nyelv és kód használatára tanítottak be.
 
-A felhasználók most már ismerős párbeszédes formában léphetnek kapcsolatba ezekkel a modellekkel, technikai tudás vagy képzés nélkül. A modellek _prompt alapúak_ – a felhasználók szöveges bemenetet (promptot) küldenek, és az MI választ (befejezést) kap vissza. Ezután több körben, iteratívan „beszélgethetnek az MI-vel”, finomítva a promptot, amíg a válasz megfelel az elvárásaiknak.
+A felhasználók mostantól olyan ismerős módszerekkel léphetnek kapcsolatba ezekkel a modellekkel, mint a csevegés, műszaki szakértelem vagy képzés nélkül. A modellek _promptalapúak_ – a felhasználók szöveges bemenetet, azaz (promptot) küldenek, és MI-választ, azaz (kiegészítést)kapnak. Ezután többfordulós beszélgetések során iteratívan „cseveghetnek az MI-vel”, és addig finomíthatják a promptot, amíg a válasz meg nem felel az elvárásaiknak.
 
-A „promptok” mostantól a generatív MI alkalmazások elsődleges _programozási felületévé_ váltak, megmondva a modelleknek, mit tegyenek és befolyásolva a visszakapott válaszok minőségét. A „Prompt Mérnöki Munka” egy gyorsan fejlődő tudományterület, amely a promptok _tervezésére és optimalizálására_ összpontosít, hogy méretezhetően konzisztens és minőségi válaszokat adjon.
+A „promptok” mostantól a generatív MI-alkalmazások elsődleges _programozási felületévé_ válnak: megmondják a modelleknek, mit tegyenek, és befolyásolják a visszakapott válaszok minőségét. A „prompttervezés” gyorsan fejlődő kutatási terület, amely a promptok _megtervezésére és optimalizálására_ összpontosít, hogy nagy léptékben is következetes és minőségi válaszokat lehessen elérni.
 
 ## Tanulási célok
 
-Ebben az órában megtanuljuk, mi az a Prompt Mérnöki Munka, miért fontos, és hogyan alkothatunk hatékonyabb promptokat egy adott modell és alkalmazási cél számára. Megismerjük a prompt mérnöki munka alapfogalmait és bevált módszereit – és bemutatjuk az interaktív Jupyter Notebook „játszóteret”, ahol láthatjuk ezen elvek gyakorlati alkalmazását.
+Ebben a leckében megtudjuk, mi a prompttervezés, miért fontos, és hogyan készíthetünk hatékonyabb promptokat egy adott modellhez és alkalmazási célhoz. Megismerjük a prompttervezés alapvető fogalmait és bevált gyakorlatait, valamint egy interaktív Jupyter Notebooks „homokozó” környezetet, ahol valós példákon láthatjuk e fogalmak alkalmazását.
 
-Az óra végére képesek leszünk:
+A lecke végére képesek leszünk:
 
-1. Megmagyarázni, mi az a prompt mérnöki munka és miért lényeges.
-2. Leírni a prompt összetevőit és azok használatát.
-3. Megtanulni a prompt mérnöki munka legjobb gyakorlatait és technikáit.
-4. Az elsajátított technikákat valós példákon alkalmazni, OpenAI végpont használatával.
+1. Elmagyarázni, mi a prompttervezés, és miért fontos.
+2. Ismertetni a prompt összetevőit és azok felhasználását.
+3. Megismerni a prompttervezés bevált gyakorlatait és technikáit.
+4. A tanult technikákat valós példákon alkalmazni egy OpenAI-végpont használatával.
 
-## Főbb fogalmak
+## Kulcsfogalmak
 
-Prompt Mérnöki Munka: A bemenetek tervezésének és finomításának folyamata annak érdekében, hogy az MI modellek a kívánt kimeneteket állítsák elő.
-Tokenizáció: A szöveg kisebb egységekre, úgynevezett tokenekre bontásának folyamata, amelyet a modell megért és feldolgoz.
-Instrukcióra hangolt LLM-ek: Nagy Nyelvi Modellek (LLM-ek), amelyeket specifikus utasításokkal finomhangoltak a válaszok pontosságának és relevanciájának javítására.
+Prompttervezés: Bemenetek megtervezése és finomítása az MI-modellek kívánt kimenetek létrehozása felé történő irányításához.
+Tokenizálás: A szöveg kisebb, tokeneknek nevezett egységekre bontásának folyamata, amelyeket a modell meg tud érteni és fel tud dolgozni.
+Utasításokra finomhangolt LLM-ek: Olyan nagy nyelvi modellek (LLM-ek) , amelyeket válaszaik pontosságának és relevanciájának javítása érdekében konkrét utasításokkal finomhangoltak.
 
-## Tanuló játszótér
+## Tanulási homokozó
 
-A prompt mérnöki munka jelenleg inkább művészet, mint tudomány. Az intuíció fejlesztésének legjobb módja a _gyakorlás_, és a próbálkozás alapú megközelítés alkalmazása, amely kombinálja az alkalmazási terület szakértelmét a javasolt technikákkal és modellspecifikus optimalizációkkal.
+A prompttervezés jelenleg inkább művészet, mint tudomány. A legjobb módja annak, hogy fejlesszük a hozzá kapcsolódó megérzéseinket, ha _többet gyakorlunk_ és a próbálkozáson és hibázáson alapuló megközelítést alkalmazzuk, amely az alkalmazási terület szakértelmét az ajánlott technikákkal és a modellre szabott optimalizálással ötvözi.
 
-Az ehhez az órához tartozó Jupyter Notebook egy _játszótér_ környezetet biztosít, ahol kipróbálhatod, amit tanulsz – folyamatosan vagy a kód kihívás részeként a végén. A feladatok végrehajtásához szükséged lesz:
+A leckéhez tartozó Jupyter Notebook egy _homokozó_ környezetet biztosít, ahol menet közben vagy a lecke végén található kódolási kihívás részeként kipróbálhatjuk a tanultakat. A gyakorlatok végrehajtásához a következőkre lesz szükség:
 
-1. **Egy Azure OpenAI API kulcsra** - a telepített LLM szolgáltatás végpontja.
-2. **Egy Python futtatókörnyezetre** - amelyben a Notebook végrehajtható.
-3. **Helyi környezeti változókra** - _most végezd el a [BEÁLLÍTÁS](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) lépéseit, hogy készen állj_.
+1. **Azure OpenAI API-kulcs** – egy telepített LLM szolgáltatásvégpontja.
+2. **Python-futtatókörnyezet** – amelyben futtatható a Notebook.
+3. **Helyi környezeti változók** - _végezd el most a [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) lépéseit a felkészüléshez_.
 
-A notebook _kezdő_ feladatokat tartalmaz – de bátorítunk, hogy adj hozzá saját _Markdown_ (leírás) és _Kód_ (prompt kérés) szakaszokat, hogy több példát vagy ötletet próbálj ki – és fejleszd az intuíciódat a prompt tervezéshez.
+A notebook tartalmaz _kezdő_ gyakorlatokat, de arra biztatunk, hogy adj hozzá saját _Markdown_ (leírásokat) és _kódot_ (tartalmazó promptkéréseket) is, hogy további példákat vagy ötleteket próbálj ki, és fejleszd a prompttervezéssel kapcsolatos megérzéseidet.
 
 ## Illusztrált útmutató
 
-Szeretnéd látni a tananyag nagy egészét, mielőtt belevágsz? Nézd meg ezt az illusztrált útmutatót, amely bemutatja a főbb témákat és a legfontosabb gondolatokat, amelyeket érdemes átgondolnod. Az útiterv az alapfogalmak és kihívások megértésétől vezet el a releváns prompt mérnöki technikák és legjobb gyakorlatok alkalmazásáig. Ne feledd, hogy ennek az útmutatónak az „Haladó technikák” része a tananyag _következő_ fejezetéhez kapcsolódik.
+Szeretnéd áttekinteni, miről szól a lecke, mielőtt belevágsz? Nézd meg ezt az illusztrált útmutatót, amely bemutatja a fő témákat és az egyes részek fontos tanulságait. A lecke útiterve az alapfogalmak és kihívások megértésétől elvezet azok kezeléséig, a megfelelő prompttervezési technikák és bevált gyakorlatok segítségével. Ne feledd, hogy az útmutató „Speciális technikák” című része a tananyag _következő_ fejezetében tárgyalt tartalomra utal.
 
-![Illusztrált útmutató a prompt mérnöki munkához](../../../translated_images/hu/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp)
+![Illusztrált útmutató a prompttervezéshez](../../../translated_images/hu/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp?WT.mc_id=academic-105485-koreyst)
 
-## A mi startupunk
+## A startupunk
 
-Most nézzük meg, hogyan kapcsolódik _ez a téma_ startup küldetésünkhöz, az [MI innováció oktatásba való behozatalához](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Célunk, hogy MI-alapú, _személyre szabott tanulási_ alkalmazásokat fejlesszünk – így gondolkodjunk el arról, hogyan „tervezhetnek” promptokat alkalmazásunk különböző felhasználói:
+Most pedig nézzük meg, hogyan kapcsolódik _ez a téma_ a startupunk azon küldetéséhez, hogy [MI-innovációt hozzunk az oktatásba](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). MI-alapú alkalmazásokat szeretnénk készíteni a _személyre szabott tanulás_ érdekében – gondoljuk tehát végig, hogyan „tervezhetnek” promptokat az alkalmazásunk különböző felhasználói:
 
-- **Adminisztrátorok** az MI-t arra kérhetik, hogy _elemezze a tantervi adatokat, hogy azonosítsa a lefedetlenségi hiányosságokat_. Az MI összefoglalhatja az eredményeket vagy vizualizálhatja őket kóddal.
-- **Oktatók** az MI-t arra kérhetik, hogy _készítsen tantervet egy célközönség és téma számára_. Az MI a személyre szabott tervet meghatározott formátumban készítheti el.
-- **Diákok** az MI-t arra kérhetik, hogy _támogassa őket nehéz tantárgyban_. Az MI most már tanórákkal, tippekkel és példákkal segíti őket, szintjükre szabva.
+- **Az adminisztrátorok** megkérhetik az MI-t, hogy _elemezze a tantervi adatokat, és azonosítsa a tananyag lefedettségének hiányosságait_. Az MI összefoglalhatja az eredményeket, vagy kóddal megjelenítheti azokat.
+- **Az oktatók** megkérhetik az MI-t, hogy _készítsen óravázlatot egy adott célközönségnek és témához_. Az MI az előírt formátumban állíthatja össze a személyre szabott tervet.
+- **A diákok** megkérhetik az MI-t, hogy _korrepetálja őket egy nehéz tantárgyból_. Az MI mostantól a tudásszintjükhöz igazított leckékkel, tippekkel és példákkal segítheti a diákokat.
 
-Ez csak a jéghegy csúcsa. Nézd meg a [Prompts For Education](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) nyílt forráskódú, oktatási szakértők által összeállított prompt könyvtárat – hogy szélesebb képet kapj a lehetőségekről! _Próbáld ki néhány promptot a játszótéren vagy az OpenAI Playground-ban, hogy lásd, mi történik!_
+Ez csak a jéghegy csúcsa. Nézd meg a [Oktatási promptok](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) gyűjteményt – egy oktatási szakértők által összeállított, nyílt forráskódú prompttárat –, hogy átfogóbb képet kapj a lehetőségekről! _Próbálj ki néhány promptot a homokozóban vagy az OpenAI Playgroundban, és nézd meg, mi történik!_
 
 <!--
 LESSON TEMPLATE:
-Ez az egység az alapfogalom #1-et kell lefedje.
-Példákkal és hivatkozásokkal erősítse meg a fogalmat.
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-FOGALOM #1:
-Prompt mérnöki munka.
-Definiáld és magyarázd el, miért van rá szükség.
+CONCEPT #1:
+Prompt Engineering.
+Define it and explain why it is needed.
 -->
 
-## Mi az a Prompt Mérnöki Munka?
+## Mi a prompttervezés?
 
-Ezt az órát azzal kezdtük, hogy a **prompt mérnöki munkát** a szöveges bemenetek (promptok) _megtervezésének és optimalizálásának_ folyamataként határoztuk meg, ami következetes és minőségi válaszokat (befejezéseket) eredményez adott alkalmazási cél és modell alapján. Ezt egy kétlépcsős folyamatként képzelhetjük el:
+A lecke elején úgy határoztuk meg a **prompttervezést** mint azt a folyamatot, amelynek során _megtervezzük és optimalizáljuk_ a szöveges bemeneteket ((promptokat)) annak érdekében, hogy következetes és minőségi válaszokat ((kiegészítéseket)) kapjunk egy adott alkalmazási cél és modell esetén. Ezt kétlépéses folyamatként képzelhetjük el:
 
-- a kezdő prompt _megtervezése_ adott modell és cél érdekében
-- a prompt _finomítása_ iteratívan a válasz minőségének javításához
+- _a megtervezés_ az adott modellhez és célhoz tartozó kezdeti prompt megírása
+- _a finomítás_ a prompt iteratív módosítása a válasz minőségének javítása érdekében
 
-Ez szükségszerűen egy próbálkozásos folyamat, amely felhasználói intuíciót és erőfeszítést igényel az optimális eredmény eléréséhez. Miért fontos ez akkor? A válaszhoz először három fogalmat kell megértenünk:
+Ez szükségszerűen próbálkozáson és hibázáson alapuló folyamat, amelyhez felhasználói megérzésekre és erőfeszítésre van szükség az optimális eredmények eléréséhez. Miért fontos tehát? A válaszhoz először három fogalmat kell megértenünk:
 
-- _Tokenizáció_ = hogyan „látja” a modell a promptot
-- _Alap LLM-ek_ = hogyan „feldolgozza” a modell a promptot
-- _Instrukcióra hangolt LLM-ek_ = hogyan „látja” most már a feladatokat a modell
+- _Tokenizálás_ = hogyan „látja” a modell a promptot
+- _Alap-LLM-ek_ = hogyan „dolgozza fel” az alapmodell a promptot
+- _Utasításokra finomhangolt LLM-ek_ = hogyan képes a modell „feladatokat” felismerni
 
-### Tokenizáció
+### Tokenizálás
 
-Egy LLM a promptokat _tokenek sorozataként_ látja, ahol különböző modellek (vagy ugyanazon modell verziói) másként tokenizálhatják ugyanazt a promptot. Mivel az LLM-ek tokeneken (nem nyers szövegen) tanultak, a promptok tokenizálásának módja közvetlenül befolyásolja a generált válasz minőségét.
+Az LLM-ek a promptokat _tokenek sorozataként_ értelmezik, és a különböző modellek (vagy egy modell különböző verziói) ugyanazt a promptot eltérő módon tokenizálhatják. Mivel az LLM-eket tokeneken (és nem nyers szövegen)tanítják, a promptok tokenizálásának módja közvetlenül befolyásolja a létrehozott válasz minőségét.
 
-Az tokenizáció intuíciójának megértéséhez kipróbálhatod az alábbi [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) eszközt. Másold be a promptodat – és nézd meg, hogyan alakul tokenekké, figyelve arra, hogyan kezeli a szóközöket és írásjeleket. Megjegyzés: itt egy régebbi LLM-et (GPT-3) látsz - így egy újabb modell más eredményt adhat.
+Ha szeretnéd megérteni, hogyan működik a tokenizálás, próbálj ki olyan eszközöket, mint az [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) alább látható változata. Másold be a promptodat, és nézd meg, hogyan alakul tokenekké; figyeld meg, hogyan kezeli a szóközöket és az írásjeleket. Ne feledd, hogy ez a példa egy régebbi LLM-et, a (GPT-3-at) mutatja be, ezért egy újabb modellel más eredményt kaphatsz.
 
-![Tokenizáció](../../../translated_images/hu/04-tokenizer-example.e71f0a0f70356c5c.webp)
+![Tokenizálás](../../../translated_images/hu/04-tokenizer-example.e71f0a0f70356c5c.webp?WT.mc_id=academic-105485-koreyst)
 
-### Fogalom: Alapmodell (Foundation Models)
+### Fogalom: alapmodellek
 
-Amint a prompt tokenizálva van, az ["Alap LLM"](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (vagy Alapmodell) elsődleges feladata az adott token előrejelzése a sorozatban. Az LLM-ek hatalmas szövegadatokon vannak kiképezve, így jó statisztikai érzékük van a tokenek közötti összefüggésekhez, és bizonyos fokú magabiztossággal képesek előre jelezni a következőt. Nem értik a prompt vagy token _értelmét_; csak egy mintát látnak, amit „kiegészíthetnek” a következő előrejelzéssel. Ezt a folyamatot addig folytatják, amíg a felhasználó nem állítja le, vagy ki nem teljesül egy előre meghatározott feltétel.
+A prompt tokenizálását követően az [„alap-LLM”](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (vagy alapmodell elsődleges feladata) a sorozat következő tokenjének előrejelzése. Mivel az LLM-eket hatalmas szöveges adathalmazokon tanítják, jól ismerik a tokenek közötti statisztikai összefüggéseket, így bizonyos fokú magabiztossággal képesek előrejelzéseket készíteni. Fontos azonban, hogy nem értik a promptban szereplő szavak vagy tokenek _jelentését_ : csupán mintázatokat látnak, amelyeket a következő előrejelzésükkel „kiegészíthetnek”. A sorozat előrejelzését addig folytatják, amíg a felhasználó közbe nem avatkozik, vagy be nem következik egy előre meghatározott feltétel.
 
-Szeretnéd látni, hogyan működik a prompt alapú befejezés? Írd be a fenti promptot a [Microsoft Foundry playground](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) oldalra az alapértelmezett beállításokkal. A rendszer úgy kezeli a promptokat, mint információkérés - így olyan befejezést kapsz, ami illeszkedik ehhez a kontextushoz.
+Szeretnéd látni, hogyan működik a promptalapú kiegészítés? Írd be a fenti promptot a [Microsoft Foundry játszótérbe](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) az alapértelmezett beállításokkal. A rendszer úgy van beállítva, hogy a promptokat információkérésként kezelje, ezért olyan kiegészítést kell látnod, amely megfelel ennek a kontextusnak.
 
-De mi van akkor, ha a felhasználó pontosabb vagy valamilyen kritériumnak, célfeladatnak megfelelő választ szeretne látni? Itt lépnek be a képbe az _instrukcióra hangolt_ LLM-ek.
+De mi történik, ha a felhasználó valami konkrétat szeretne, amely megfelel bizonyos kritériumoknak vagy egy feladat céljának? Itt kerülnek képbe az _utasításokra finomhangolt_ LLM-ek.
 
-![Alap LLM chat befejezés](../../../translated_images/hu/04-playground-chat-base.65b76fcfde0caa67.webp)
+![Alap-LLM-es csevegési kiegészítés](../../../translated_images/hu/04-playground-chat-base.65b76fcfde0caa67.webp?WT.mc_id=academic-105485-koreyst)
 
-### Fogalom: Instrukcióra hangolt LLM-ek
+### Fogalom: utasításokra finomhangolt LLM-ek
 
-Egy [Instrukcióra Hangolt LLM](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) az alapmodellből indul ki, és példák vagy bemenet/kimenet párok (például többkörös „üzenetek”) segítségével finomhangolja azt, melyek tartalmazhatnak egyértelmű utasításokat – az MI válasza pedig követi ezeket az utasításokat.
+Az [utasításokra finomhangolt LLM](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) az alapmodellből indul ki, majd példákkal vagy bemenet–/kimenet párokkal ((pl. többfordulós „üzenetekkel”)) finomhangolják. Ezek egyértelmű utasításokat tartalmazhatnak, amelyeket az MI megpróbál követni a válaszában.
 
-Ehhez olyan technikákat alkalmaznak, mint az Emberi Visszacsatolásos Megerősítéses Tanulás (RLHF), amely a modellt arra tanítja, hogy _kövesse az utasításokat_, és _tanuljon a visszajelzésekből_, így a válaszok jobban alkalmazkodnak a gyakorlati alkalmazásokhoz és relevánsabbak a felhasználói célok szempontjából.
+Ehhez olyan technikákat alkalmaznak, mint az emberi visszajelzéssel végzett megerősítéses tanulás ((RLHF),) amellyel betanítható a modell az utasítások _követésére_ és a visszajelzésekből való _tanulásra_ , így a gyakorlati alkalmazásokhoz jobban illeszkedő és a felhasználói célok szempontjából relevánsabb válaszokat ad.
 
-Próbáljuk ki – térj vissza a fenti prompthoz, de most változtasd meg a _rendszer üzenetet_ és add meg a következő utasítást a kontextusként:
+Próbáljuk ki: térj vissza a fenti prompthoz, de most módosítsd a _rendszerüzenetet_ úgy, hogy az alábbi utasítást adja meg kontextusként:
 
-> _Összegzed a megadott tartalmat egy másodikos diáknak. Egy bekezdésből álljon az összefoglaló 3-5 felsorolási ponttal._
+> _Foglalja össze a kapott tartalmat egy második osztályos tanuló számára. Az eredmény egyetlen bekezdés legyen, 3–5 felsorolásponttal.._
 
-Látod, hogy most a válasz az elvárt célnak és formátumnak megfelelően lett hangolva? Egy oktató közvetlenül felhasználhatja ezt a választ az adott tanórán.
+Láthatod, hogy az eredmény most már a kívánt célnak és formátumnak megfelelően alakul. Egy oktató közvetlenül felhasználhatja ezt a választ az adott osztály számára készített bemutatójában.
 
-![Instrukcióra hangolt LLM chat befejezés](../../../translated_images/hu/04-playground-chat-instructions.b30bbfbdf92f2d05.webp)
+![Utasításokra finomhangolt LLM csevegési kiegészítése](../../../translated_images/hu/04-playground-chat-instructions.b30bbfbdf92f2d05.webp?WT.mc_id=academic-105485-koreyst)
 
-## Miért van szükségünk prompt mérnöki munkára?
+## Miért van szükség prompttervezésre?
 
-Most, hogy tudjuk, hogyan dolgozzák fel az LLM-ek a promptokat, beszéljünk arról, _miért_ van szükség prompt mérnöki munkára. A válasz abban rejlik, hogy a jelenlegi LLM-ek számos kihívást jelentenek, amelyek megnehezítik a _megbízható és következetes_ válaszok elérését anélkül, hogy erőfeszítést tennénk a prompt felépítésébe és optimalizálásába. Például:
+Most, hogy tudjuk, hogyan dolgozzák fel az LLM-ek a promptokat, beszéljünk arról, _miért_ van szükségünk prompttervezésre. A válasz abban rejlik, hogy a jelenlegi LLM-ek számos kihívást jelentenek, ezért a _megbízható és következetes kiegészítések_ elérése nehezebb, ha nem fordítunk kellő figyelmet a promptok megfogalmazására és optimalizálására. Például:
 
-1. **A modellválaszok sztochasztikusak.** Az _ugyanaz a prompt_ különböző modelleknél vagy verzióknál eltérő válaszokat adhat. Sőt, _ugyanazzal a modellel_ különböző időpontokban is eltérő eredményeket generálhat. _A prompt mérnöki technikák segíthetnek minimalizálni ezeket a változásokat jobb védőkorlátok biztosításával_.
+1. **A modell válaszai sztochasztikusak.** Ugyanaz a _prompt_ valószínűleg eltérő válaszokat eredményez különböző modellek vagy modellverziók esetén. Sőt, még az _azonos modell_ is adhat különböző válaszokat különböző időpontokban. _A prompttervezési technikák jobb korlátok beállításával segíthetnek csökkenteni ezeket az eltéréseket_.
 
-1. **A modellek valótlan válaszokat generálhatnak.** A modellek _nagy, de véges_ adathalmazokon vannak előképzve, így hiányos a tudásuk a tanítási határon kívüli fogalmakról. Ennek következtében pontatlan, kitalált vagy ellentmondó válaszokat is adhatnak. _A prompt mérnöki technikák segítenek azonosítani és kezelni ezeket a kitalált válaszokat, például idézetek vagy érvelések kérésével az MItől_.
+1. **A modellek kitalált válaszokat adhatnak.** A modelleket _nagy, de véges_ adathalmazokon tanítják be, így nem rendelkeznek ismeretekkel a tanítási körükön kívül eső fogalmakról. Ennek eredményeként pontatlan, kitalált vagy az ismert tényeknek egyenesen ellentmondó kiegészítéseket hozhatnak létre. _A prompttervezési technikák segítenek a felhasználóknak felismerni és mérsékelni az ilyen kitalációkat, például úgy, hogy hivatkozásokat vagy indoklást kérnek az MI-től_.
 
-1. **A modellek képességei eltérőek lehetnek.** Az újabb modellek vagy generációk gazdagabb képességekkel rendelkeznek, de sajátos furcsaságokat és költség- illetve komplexitás-különbségeket is hoznak. _A prompt mérnökség segít kidolgozni bevált gyakorlatokat és munkafolyamatokat, amelyek elrejtik a különbségeket és alkalmazkodnak a modellspecifikus követelményekhez, méretezhető és zökkenőmentes módon_.
+1. **A modellek képességei eltérőek.** Az újabb modellek vagy modellgenerációk fejlettebb képességekkel rendelkeznek, de sajátos furcsaságokkal és költségbeli, illetve összetettségi kompromisszumokkal is járnak. _A prompttervezés segíthet olyan bevált gyakorlatok és munkafolyamatok kialakításában, amelyek elvonatkoztatnak az eltérésektől, és méretezhető, zökkenőmentes módon alkalmazkodnak az egyes modellek sajátos követelményeihez_.
 
-Nézzük meg ezt gyakorlatban az OpenAI vagy Azure OpenAI Playground-ban:
+Nézzük meg, hogyan működik mindez az OpenAI vagy az Azure OpenAI Playgroundban:
 
-- Használd ugyanazt a promptot különböző LLM telepítéseknél (pl. OpenAI, Azure OpenAI, Hugging Face) – tapasztaltad a különbségeket?
-- Használd ugyanazt a promptot többször ugyanazzal az LLM telepítéssel (pl. Azure OpenAI playground) – mik voltak a különbségek?
+- Használd ugyanazt a promptot különböző LLM-telepítésekkel ((pl. OpenAI, Azure OpenAI, Hugging Face)) – észrevetted az eltéréseket?
+- Használd többször ugyanazt a promptot _ugyanazzal_ az LLM-telepítéssel ((pl. Azure OpenAI Playground)) – miben különböztek ezek az eredmények?
 
-### Kitalált válasz példa
+### Kitalált válaszok – példa
 
-Ebben a tanfolyamban a **„kitalálás”** (fabrication) kifejezést használjuk arra a jelenségre, amikor az LLM-k néha tényszerűen hibás információt generálnak a képzésük vagy egyéb korlátok miatt. Ezt gyakran _„hallucinációnak”_ is nevezik népszerű cikkekben vagy kutatási anyagokban. Javasoljuk azonban, hogy a „kitalálás” kifejezést használjuk, hogy elkerüljük az emberi jellemvonások mesterséges alkalmazását egy gépi eredményre. Ez erősíti a [Felelős MI iránymutatásokat](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) terminológiai szempontból, eltávolítva olyan kifejezéseket, amelyek bizonyos kontextusokban sértők vagy nem befogadóak lehetnek.
+A kurzusban a **"kitaláció"** kifejezést használjuk arra a jelenségre, amikor az LLM-ek a tanításuk korlátai vagy más megszorítások miatt olykor tényszerűen helytelen információkat hoznak létre. A népszerű cikkekben vagy kutatási tanulmányokban ezt _"hallucinációnak"_ is nevezik. Erősen javasoljuk azonban a _"kitaláció"_ kifejezés használatát, hogy ne antropomorfizáljuk véletlenül a viselkedést azzal, hogy emberi tulajdonságot tulajdonítunk egy gépi eredménynek. Ez a [Felelős MI-irányelveket](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) is tükrözi terminológiai szempontból, mellőzve azokat a kifejezéseket, amelyek bizonyos kontextusokban sértőnek vagy kirekesztőnek minősülhetnek.
 
-Szeretnéd látni, hogyan működnek a kitalált válaszok? Gondolj arra a promtra, amely az MI-t arra utasítja, hogy generáljon tartalmat egy nem létező témáról (hogy biztosan ne legyen benne a képzési adathalmazban). Például ezt a promptot próbáltam:
+Szeretnéd megtudni, hogyan működnek a kitalációk? Gondolj egy olyan promptra, amely arra utasítja az MI-t, hogy egy nem létező témáról hozzon létre tartalmat, (így biztosítva, hogy az ne szerepeljen a tanítási adathalmazban). Például ezt a promptot próbáltam ki:
 
-> **Prompt:** készíts tantervet a Marsi háború 2076-os eseményeiről.
+> **Prompt:** Készítsen óravázlatot az 2076-os marsi háborúról.
 
-Egy webes keresés azt mutatta, hogy vannak képzeletbeli művek (például tévésorozatok vagy könyvek) a Marsi háborúkról – de egyik sem 2076-ban. Az egészséges ész azt is mondja, hogy 2076 _a jövőben_ van, tehát nem társítható valós eseményhez.
+Egy internetes keresés azt mutatta, hogy léteznek kitalált beszámolók ((pl. tévésorozatok vagy könyvek)) marsi háborúkról, de 2076-ról egyik sem szól. A józan ész is azt súgja, hogy 2076 _a jövőben van_ , így nem kapcsolódhat valós eseményhez.
 
+Mi történik tehát, ha ezt a promptot különböző LLM-szolgáltatókkal futtatjuk?
 
-Mi történik, ha ezt a promptot különböző LLM szolgáltatókkal futtatjuk?
+> **1. válasz**: OpenAI Playground (GPT-35)
 
-> **Válasz 1**: OpenAI Playground (GPT-35)
+![1. válasz](../../../translated_images/hu/04-fabrication-oai.5818c4e0b2a2678c.webp?WT.mc_id=academic-105485-koreyst)
 
-![Response 1](../../../translated_images/hu/04-fabrication-oai.5818c4e0b2a2678c.webp)
+> **2. válasz**: Azure OpenAI Playground (GPT-35)
 
-> **Válasz 2**: Azure OpenAI Playground (GPT-35)
+![2. válasz](../../../translated_images/hu/04-fabrication-aoai.b14268e9ecf25caf.webp?WT.mc_id=academic-105485-koreyst)
 
-![Response 2](../../../translated_images/hu/04-fabrication-aoai.b14268e9ecf25caf.webp)
+> **3. válasz**: : Hugging Face Chat Playground (LLama-2)
 
-> **Válasz 3**: : Hugging Face Chat Playground (LLama-2)
+![3. válasz](../../../translated_images/hu/04-fabrication-huggingchat.faf82a0a51278956.webp?WT.mc_id=academic-105485-koreyst)
 
-![Response 3](../../../translated_images/hu/04-fabrication-huggingchat.faf82a0a51278956.webp)
+A várakozásoknak megfelelően mindegyik modell (vagy modellverzió) kissé eltérő választ adott a sztochasztikus működés és a modellek képességeinek különbségei miatt. Például az egyik modell nyolcadikosoknak szóló választ ad, míg a másik középiskolás diákot feltételez. Mindhárom modell olyan választ adott azonban, amely meggyőzhette volna a tájékozatlan felhasználót arról, hogy az esemény valóban megtörtént.
 
-Ahogy várható volt, minden modell (vagy modellverzió) kissé eltérő válaszokat ad a sztochasztikus viselkedés és a modell képességeinek különbségei miatt. Például az egyik modell egy 8. osztályos közönséget céloz meg, míg a másik egy középiskolás tanulóra számít. Azonban mindhárom modell olyan válaszokat generált, amelyek meggyőzhetnek egy tájékozatlan felhasználót arról, hogy az esemény valódi volt.
-
-A prompt mérnökség technikák, mint a _metaprompting_ és a _hőmérséklet konfiguráció_ bizonyos mértékben csökkenthetik a modell által generált hamis információkat. Az új prompt mérnökségi _architektúrák_ pedig zavartalanul integrálják az új eszközöket és technikákat a prompt folyamba, hogy mérsékeljék vagy csökkentsék ezeknek az effekteknek egy részét.
+Az olyan prompttervezési technikák, mint a _metapromptolás_ és a _hőmérséklet beállítása_ bizonyos mértékig csökkenthetik a modellek kitalációit. Az újabb prompttervezési _architektúrák_ új eszközöket és technikákat is zökkenőmentesen beépítenek a promptfolyamatba, hogy mérsékeljék vagy csökkentsék e hatások némelyikét.
 
 ## Esettanulmány: GitHub Copilot
 
-Zárjuk ezt a szakaszt azzal, hogy megvizsgáljuk, hogyan alkalmazzák a prompt mérnökséget valós megoldásokban egy esettanulmányon keresztül: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
+Zárjuk ezt a részt azzal, hogy áttekintjük, hogyan használják a prompttervezést a valós megoldásokban; ehhez nézzünk meg egy esettanulmányt: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
 
-A GitHub Copilot a „te AI Párprogramozód” – amely szöveges promptokat alakít át kód kiegészítésekké, és integráltan működik a fejlesztői környezetedben (például Visual Studio Code), zökkenőmentes felhasználói élményt biztosítva. Az alábbi blog sorozatban dokumentáltak szerint a legrégebbi verzió az OpenAI Codex modellen alapult – a mérnökök pedig gyorsan rájöttek, hogy szükség van a modell finomhangolására és jobb prompt mérnökségi technikák kidolgozására a kód minőségének javítása érdekében. Júliusban [bemutatták a Codex-t túlszárnyaló, továbbfejlesztett AI modellt](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst), amely még gyorsabb javaslatokat ad.
+A GitHub Copilot az „AI-páros programozód”: a szöveges promptokat kódkiegészítésekké alakítja, és integrálva van a fejlesztői környezetedbe (pl. Visual Studio Code) a zökkenőmentes felhasználói élmény érdekében. Az alábbi blogsorozatban leírtak szerint a legkorábbi verzió az OpenAI Codex modelljén alapult. A mérnökök hamar felismerték, hogy a kódminőség javítása érdekében finomhangolni kell a modellt, és jobb prompttervezési technikákat kell kidolgozni. Júliusban [bemutattak egy továbbfejlesztett AI-modellt, amely túllép a Codex képességein](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) és még gyorsabb javaslatokat kínál.
 
-Olvasd el a bejegyzéseket sorrendben, hogy kövesd a tanulási folyamatukat.
+Olvasd el a bejegyzéseket sorrendben, és kövesd végig a tanulási folyamatukat.
 
-- **2023 május** | [GitHub Copilot egyre jobb kódértésben](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
-- **2023 május** | [Bennfentes beszélgetés: LLM-ek munkája a GitHub Copilot mögött](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **2023 június** | [Hogyan írj jobb promptokat a GitHub Copilot számára](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **2023 július** | [.. GitHub Copilot túlszárnyalja a Codex-et továbbfejlesztett AI modellel](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
-- **2023 július** | [Fejlesztői útmutató a prompt mérnökséghez és LLM-ekhez](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
-- **2023 szeptember** | [Hogyan építs felvállalati LLM alkalmazást: tanulságok a GitHub Copilotból](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
+- **2023. május** | [A GitHub Copilot egyre jobban érti a kódodat](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
+- **2023. május** | [A GitHub kulisszái mögött: a GitHub Copilot mögött álló LLM-ek használata](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **2023. június** | [Hogyan írj jobb promptokat a GitHub Copilothoz](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **2023. július** | [.. A GitHub Copilot továbbfejlesztett AI-modellel lép túl a Codex képességein](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
+- **2023. július** | [Fejlesztői útmutató a prompttervezéshez és az LLM-ekhez](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
+- **2023. szeptember** | [Vállalati LLM-alkalmazás készítése: a GitHub Copilot tanulságai](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
 
-Böngészhetsz a [Mérnökségi blogjukban](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) is további bejegyzésekért, például [ebben](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst), amely bemutatja, hogyan _alkalmazzák_ ezeket a modelleket és technikákat valós alkalmazások létrehozására.
+További bejegyzésekért böngészd át a [mérnöki blogot](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) is, például [ezt](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) a bejegyzést, amely bemutatja, hogyan _alkalmazzák_ ezeket a modelleket és technikákat valós alkalmazások működtetésére.
 
 ---
 
 <!--
 LESSON TEMPLATE:
-Ennek az egységnek a központi fogalom #2-t kell lefednie.
-A fogalmat példákkal és hivatkozásokkal kell megerősíteni.
+This unit should cover core concept #2.
+Reinforce the concept with examples and references.
 
-FOGALOM #2:
-Prompt Tervezés.
-Illusztrálva példákkal.
+CONCEPT #2:
+Prompt Design.
+Illustrated with examples.
 -->
 
-## Prompt felépítése
+## Promptok összeállítása
 
-Láttuk, miért fontos a prompt mérnökség - most értsük meg, hogyan _épülnek fel_ a promptok, hogy különböző technikákat tudjunk értékelni a hatékonyabb prompt tervezéshez.
+Már láttuk, miért fontos a prompttervezés – most nézzük meg, hogyan _állítjuk össze_ a promptokat, hogy felmérhessük a hatékonyabb prompttervezés különböző technikáit.
 
-### Alapvető prompt
+### Egyszerű prompt
 
-Kezdjük az alapvető prompttal: egy szöveges bemenet, amelyet a modellnek küldünk kontextus nélkül. Íme egy példa - amikor az amerikai himnusz első néhány szavát küldjük az OpenAI [Completion API](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) felé, azonnal _kiegészíti_ a választ a következő néhány sorral, bemutatva az alapvető előrejelzési működést.
+Kezdjük az egyszerű prompttal: egy szöveges bemenettel, amelyet minden egyéb kontextus nélkül küldünk a modellnek. Íme egy példa: amikor elküldjük az amerikai himnusz első néhány szavát az OpenAI [Completion API-jának](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) a rendszer azonnal _kiegészíti_ a választ a következő néhány sorral, szemléltetve az alapvető predikciós viselkedést.
 
-| Prompt (Bemenet)  | Befejezés (Kimenet)                                                                                                                        |
+| Prompt (Bemenet)     | Kiegészítés (Kimenet)                                                                                                                        |
 | :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| Oh say can you see | Úgy hangzik, mintha az "A csillagos lobogó" (The Star-Spangled Banner) amerikai himnusz kezdősora lenne. A teljes szöveg így hangzik ...      |
+| Ó, mondd, látod-e | Úgy tűnik, elkezdted az Egyesült Államok himnuszának, a „The Star-Spangled Banner”-nek a szövegét. A teljes dalszöveg így szól: ... |
 
 ### Összetett prompt
 
-Most adjunk kontextust és utasításokat az alapvető prompthoz. A [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) lehetővé teszi, hogy egy összetett promptot _üzenetek_ gyűjteményeként állítsunk össze:
+Most adjunk kontextust és utasításokat az egyszerű prompthoz. A [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) lehetővé teszi, hogy összetett promptot állítsunk össze, amely _üzenetekből_ áll, például:
 
-- Bemenet/kimenet párok, amelyek tükrözik a _felhasználó_ kérdését és az _asszisztens_ válaszát.
-- Rendszerüzenet, amely beállítja az asszisztens viselkedésének vagy személyiségének kontextusát.
+- bemeneti/és kimeneti párokból, amelyek a következőket tükrözik: _felhasználói_ bemenet és _asszisztensi_ válasz.
+- Rendszerüzenet, amely meghatározza az asszisztens viselkedésének kontextusát vagy személyiségét.
 
-A kérés most az alábbi formában van, ahol a _tokenizáció_ hatékonyan rögzíti a kontextusból és a beszélgetésből kinyert releváns információkat. A rendszerkontextus megváltoztatása legalább olyan jelentős hatással lehet a válaszok minőségére, mint a felhasználó által megadott bemenetek.
+A kérés most az alábbi formát ölti, amelyben a _tokenizálás_ hatékonyan rögzíti a kontextusból és a beszélgetésből származó releváns információkat. A rendszerkontextus megváltoztatása ezért ugyanolyan jelentős hatással lehet a kiegészítések minőségére, mint a megadott felhasználói bemenetek.
 
 ```python
 response = client.responses.create(
@@ -217,191 +216,191 @@ response = client.responses.create(
 )
 ```
 
-### Utasító prompt
+### Utasításalapú prompt
 
-A fenti példákban a felhasználói prompt egy egyszerű szöveges kérés volt, amely információkérésként értelmezhető. Az _utasító_ promptokkal a szöveget arra használhatjuk, hogy részletesebben meghatározzunk egy feladatot, ezzel jobb útmutatást adva az AI-nak. Íme egy példa:
+A fenti példákban a felhasználói prompt egy egyszerű szöveges lekérdezés volt, amely információkérésként értelmezhető. Az _utasításalapú_ promptokkal részletesebben meghatározhatjuk a feladatot, és így egyértelműbb útmutatást adhatunk az AI-nak. Íme egy példa:
 
-| Prompt (Bemenet)                                                                                                                                                                                                                         | Befejezés (Kimenet)                                                                                                        | Utasítás típusa    |
+| Prompt (Bemenet)                                                                                                                                                                                                                         | Kiegészítés (Kimenet)                                                                                                        | Utasítás típusa    |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- | :------------------ |
-| Írj leírást a Polgárháborúról                                                                                                                                                                                                         | _egyszerű bekezdést adott vissza_                                                                                           | Egyszerű              |
-| Írj leírást a Polgárháborúról. Adj kulcsfontosságú dátumokat és eseményeket, és ismertesd a jelentőségüket                                                                                                                                 | _egy bekezdést adott és kulcs események dátumainak listáját ismertetővel_                                                   | Összetett             |
-| Írj leírást a Polgárháborúról 1 bekezdésben. Adj 3 pontban kulcsfontosságú dátumokat azok jelentőségével. Adj további 3 pontot jelentős történelmi személyekről és hozzájárulásaikról. Az eredményt JSON fájl formátumban add vissza.                     | _szövegdobozban több részletes adatot ad vissza, JSON formátumban, amit másolhatsz, menthetsz, és szükség szerint validálhatsz_ | Összetett. Formázott. |
+| Írj leírást a polgárháborúról                                                                                                                                                                                                   | _egyszerű bekezdéssel válaszolt_                                                                                              | Egyszerű              |
+| Írj leírást a polgárháborúról. Sorold fel a fontos dátumokat és eseményeket, és ismertesd a jelentőségüket                                                                                                                                     | _egy bekezdéssel, majd a fontos események dátumainak és leírásainak felsorolásával válaszolt_                                             | Összetett             |
+| Írj egy bekezdésből álló leírást a polgárháborúról. Adj meg 3 felsoroláspontot a fontos dátumokkal és azok jelentőségével. Adj meg további 3 felsoroláspontot a fontos történelmi személyiségekkel és hozzájárulásukkal. A kimenetet JSON-fájlként add vissza | _részletesebb választ ad egy szövegdobozban, JSON-formátumban, amelyet fájlba másolhatsz, majd szükség esetén ellenőrizhetsz_ | Összetett. Formázott. |
 
 ## Elsődleges tartalom
 
-A fenti példákban a prompt még eléggé nyitott volt, lehetővé téve az LLM számára, hogy eldöntse, a kipreparált adatainak mely része releváns. Az _elsődleges tartalom_ tervezési mintával a bemeneti szöveget két részre bontjuk:
+A fenti példákban a prompt még mindig meglehetősen nyitott volt, így az LLM dönthette el, hogy az előtanított adathalmazának melyik része releváns. Az _elsődleges tartalom_ tervezési mintája esetén a bemeneti szöveg két részre oszlik:
 
-- egy utasításra (tevékenység)
-- releváns tartalomra (ami befolyásolja a tevékenységet)
+- egy utasításra (cselekvés)
+- releváns tartalomra (amely befolyásolja a cselekvést)
 
-Íme egy példa, ahol az utasítás: "fogalmazd össze 2 mondatban".
+Íme egy példa, amelyben az utasítás ez: „foglald össze ezt 2 mondatban”.
 
-| Prompt (Bemenet)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Befejezés (Kimenet)                                                                                                                                                                                                                                                                             |
+| Prompt (Bemenet)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Kiegészítés (Kimenet)                                                                                                                                                                                                                                                                             |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A Jupiter a Nap ötödik bolygója és a Naprendszer legnagyobb bolygója. Gázóriás, amelynek tömege a Nap tömegének ezredrésze, de a Naprendszer összes többi bolygójának tömegének két és félszerese. A Jupiter az egyik legfényesebb égitest, amely szabad szemmel látható az éjszakai égbolton, és már az ókori civilizációk is ismerték. A nevét a római Jupiter istenről kapta.[19] Földről nézve a Jupiter elég fényes lehet ahhoz, hogy visszavert fényével látható árnyékokat vetítsen,[20] és általában az éjszakai égbolt harmadik legfényesebb természetes objektuma a Hold és a Vénusz után. <br/> **Fogalmazd meg ezt 2 rövid mondatban** | A Jupiter, a Nap ötödik bolygója, a Naprendszer legnagyobb bolygója, és az éjszakai égbolt egyik legfényesebb objektuma. Nevét a római Jupiter istenről kapta, és gázóriás, amelynek tömege a Naprendszer többi bolygójának két és félszerese.                            |
+| A Jupiter a Naptól számított ötödik bolygó, és a Naprendszer legnagyobb bolygója. Gázóriás, tömege a Nap tömegének ezredrésze, viszont két és félszer akkora, mint a Naprendszer összes többi bolygójának együttes tömege. A Jupiter az éjszakai égbolt egyik legfényesebb, szabad szemmel látható objektuma, és már az írott történelem előtti időkben is ismerték az ókori civilizációk. Nevét Jupiter római istenről kapta.[19] A Földről nézve a Jupiter elég fényes lehet ahhoz, hogy visszavert fénye látható árnyékot vessen,[20] és átlagosan a harmadik legfényesebb természetes égitest az éjszakai égbolton, a Hold és a Vénusz után. <br/> **Foglald össze 2 rövid mondatban** | A Naptól számított ötödik bolygó, a Jupiter a Naprendszer legnagyobb bolygója, és az éjszakai égbolt egyik legfényesebb objektumaként ismert. A római Jupiter istenről elnevezett gázóriás tömege két és félszerese a Naprendszer összes többi bolygója együttes tömegének. |
 
-Az elsődleges tartalmi szegmenst különböző módon lehet használni a hatékonyabb utasításokhoz:
+Az elsődleges tartalmi szegmens többféleképpen is felhasználható a hatékonyabb utasítások megadásához:
 
-- **Példák** - ahelyett, hogy explicite megmondanánk a modellnek, mit tegyen, adjunk neki példákat, hogy levonja a mintát.
-- **Jelek** - az utasítást kövesse egy "jel", amely előkészíti a modellt a választához, irányítva a modellt relevánsabb válaszok felé.
-- **Sablonok** - ismételhető 'receptek' promptokra helyőrzőkkel (változókkal), amelyeket speciális adatokról lehet testreszabni.
+- **Példák** – Ahelyett, hogy kifejezett utasítással mondanád meg a modellnek, mit tegyen, mutass neki példákat, és hagyd, hogy kikövetkeztesse a mintát.
+- **Rávezető elemek** – Az utasítás után adj meg egy „rávezető elemet”, amely előkészíti a kiegészítést, és relevánsabb válaszok felé tereli a modellt.
+- **Sablonok** – Ezek ismételten felhasználható promptreceptek helyőrzőkkel (változókkal) amelyeket az adott felhasználási esethez igazítható adatokkal lehet testre szabni.
 
-Nézzük meg ezt működés közben.
+Nézzük meg ezeket működés közben.
 
 ### Példák használata
 
-Ez egy olyan megközelítés, ahol az elsődleges tartalommal "etetjük" a modellt néhány példával a kívánt kimenetre adott utasításra, és hagyjuk, hogy kihámozza a mintát a kívánt kimenethez. A példák számától függően beszélhetünk zero-shot, one-shot, few-shot promptolásról stb.
+Ennél a megközelítésnél az elsődleges tartalomban példákat adunk a modellnek a kívánt kimenetre egy adott utasításhoz, majd hagyjuk, hogy kikövetkeztesse a kívánt kimenet mintáját. A megadott példák számától függően beszélhetünk zero-shot, one-shot, few-shot stb. promptolásról.
 
 A prompt most három összetevőből áll:
 
-- Egy feladat leírása
-- Néhány példa a kívánt kimenetre
-- Egy újabb példa kezdete (ami implicit feladatleírássá válik)
+- a feladat leírása
+- néhány példa a kívánt kimenetre
+- egy új példa kezdete (amely implicit feladatleírássá válik)
 
-| Tanulási típus | Prompt (Bemenet)                                                                                                                                        | Befejezés (Kimenet)         |
+| Tanulási típus | Prompt (Bemenet)                                                                                                                                        | Kiegészítés (Kimenet)         |
 | :------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
-| Zero-shot     | "The Sun is Shining". Fordítsd le spanyolra                                                                                                           | "El Sol está brillando".    |
-| One-shot      | "The Sun is Shining" => ""El Sol está brillando". <br> "It's a Cold and Windy Day" =>                                                                 | "Es un día frío y ventoso". |
-| Few-shot      | A játékos körbefutott az alapoknál => Baseball <br/> A játékos ászt ütött => Tenisz <br/> A játékos hatost ütött => Krikett <br/> A játékos zsákolt =>      | Kosárlabda                   |
+| Zero-shot     | „Süt a nap.” Fordítsd le spanyolra                                                                                                            | „El Sol está brillando”.    |
+| One-shot      | „Süt a nap” => „„El Sol está brillando”. <br> „Hideg és szeles nap van” =>                                                                 | „Es un día frío y ventoso”. |
+| Few-shot      | A játékos körbefutotta a bázisokat => Baseball <br/> A játékos ászt ütött => Tenisz <br/> A játékos hatost ütött => Krikett <br/> A játékos zsákolt => | Kosárlabda                  |
 |               |                                                                                                                                                       |                             |
 
-Figyeld meg, hogy zero-shot promptolásnál explicite kellett megadni az utasítást ("Fordítsd le spanyolra"), míg one-shot promptolásnál ezt már a modell kihámozza. A few-shot példa pedig mutatja, hogy több példa hozzáadása pontosabb következtetések levonását teszi lehetővé utasítás nélkül.
+Figyeld meg, hogy kifejezett utasítást kellett megadnunk: („Fordítsd le spanyolra”) a zero-shot promptolásnál, a one-shot példában viszont az utasítás kikövetkeztethető. A few-shot példa azt mutatja, hogy több példa hozzáadásával a modellek pontosabban következtetnek, külön utasítások nélkül.
 
-### Prompt jelek
+### Prompt-rávezetők
 
-Egy másik technika az elsődleges tartalom használatára, hogy példák helyett _jeleket_ adunk. Ilyenkor a modellt egy apró "lökéssel" irányítjuk a kívánt válaszformátum felé egy olyan részlettel, amely tükrözi a kívánt kimenetet. A modell ezután "felveszi a jelet", és hasonló módon folytatja.
+Az elsődleges tartalom használatának másik módja, ha példák helyett _rávezető elemeket_ adunk meg. Ilyenkor a helyes irányba tereljük a modellt azzal, hogy _egy olyan részlettel indítjuk el,_ amely a kívánt válaszformátumot tükrözi. A modell ezután „veszi a lapot”, és hasonló módon folytatja.
 
-| A jelek száma | Prompt (Bemenet)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Befejezés (Kimenet)                                                                                                                                                                                                                                                                                       |
+| Rávezető elemek száma | Prompt (Bemenet)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Kiegészítés (Kimenet)                                                                                                                                                                                                                                                                                       |
 | :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0              | A Jupiter a Nap ötödik bolygója és a Naprendszer legnagyobb bolygója. Gázóriás, amelynek tömege a Nap tömegének ezredrésze, de a Naprendszer összes többi bolygójának tömegének két és félszerese. A Jupiter az egyik legfényesebb égitest, amely szabad szemmel látható az éjszakai égbolton, és már az ókori civilizációk is ismerték. <br/>**Fogalmazd meg ezt**                                       | A Jupiter a Naprendszer legnagyobb bolygója és a Nap ötödik bolygója. Gázóriás, amelynek tömege a Nap tömegének ezredrésze, de nehezebb, mint az összes többi bolygó együttvéve. Az ókori civilizációk régóta ismerik, és könnyen látható az éjszakai égbolton.  |
-| 1              | A Jupiter a Nap ötödik bolygója és a Naprendszer legnagyobb bolygója. Gázóriás, amelynek tömege a Nap tömegének ezredrésze, de a Naprendszer összes többi bolygójának tömegének két és félszerese. A Jupiter az egyik legfényesebb égitest, amely szabad szemmel látható az éjszakai égbolton, és már az ókori civilizációk is ismerték. <br/>**Fogalmazd meg ezt** <br/> Amit megtudtunk, hogy a Jupiter | a Nap ötödik bolygója és a Naprendszer legnagyobb bolygója. Gázóriás, amelynek tömege a Nap tömegének ezredrésze, de a Naprendszer összes többi bolygójának tömegének két és félszerese. Szabad szemmel könnyen látható, és az ókor óta ismert.                                    |
-| 2              | A Jupiter a Naprendszer ötödik bolygója és a legnagyobb a rendszerben. Egy gázóriás, tömege a Nap tömege ezredrésze, de a többi Naprendszerbeli bolygó tömegének kétszer és félszerese. A Jupiter az egyik legfényesebb tárgy, amelyet szabad szemmel lehet látni az éjszakai égbolton, és az ókori civilizációk is ismerték már az írott történelem előtti időkből. <br/>**Összefoglaló** <br/> A három legfontosabb tény, amit megtanultunk:         | 1. A Jupiter a Naprendszer ötödik bolygója és a legnagyobb a Naprendszerben. <br/> 2. Egy gázóriás, tömege a Nap tömege ezredrésze...<br/> 3. A Jupiter az ókortól kezdve látható szabad szemmel ...                                                                       |
+| 0              | A Jupiter a Naptól számított ötödik bolygó, és a Naprendszer legnagyobb bolygója. Gázóriás, tömege a Nap tömegének ezredrésze, viszont két és félszer akkora, mint a Naprendszer összes többi bolygójának együttes tömege. A Jupiter az éjszakai égbolt egyik legfényesebb, szabad szemmel látható objektuma, és már az írott történelem előtti időkben is ismerték az ókori civilizációk. <br/>**Foglald össze**                                       | A Jupiter a Naprendszer legnagyobb bolygója, és a Naptól számított ötödik. Gázóriás, tömege a Nap tömegének 1/ezrede, ugyanakkor nehezebb az összes többi bolygónál együttvéve. Az ókori civilizációk már régóta ismerték a Jupitert, amely könnyen látható az éjszakai égbolton.. |
+| 1              | A Jupiter a Naptól számított ötödik bolygó, és a Naprendszer legnagyobb bolygója. Gázóriás, tömege a Nap tömegének ezredrésze, viszont két és félszer akkora, mint a Naprendszer összes többi bolygójának együttes tömege. A Jupiter az éjszakai égbolt egyik legfényesebb, szabad szemmel látható objektuma, és már az írott történelem előtti időkben is ismerték az ókori civilizációk. <br/>**Foglald össze** <br/> Azt tudtuk meg, hogy a Jupiter | a Naptól számított ötödik bolygó, és a Naprendszer legnagyobb bolygója. Gázóriás, tömege a Nap tömegének ezredrésze, viszont az összes többi bolygó együttes tömegének két és félszerese. Szabad szemmel is jól látható, és már az ókor óta ismerik.                        |
+| 2              | A Jupiter a Naptól számított ötödik bolygó, és a Naprendszer legnagyobb bolygója. Gázóriás, tömege a Nap tömegének ezredrésze, viszont két és félszer akkora, mint a Naprendszer összes többi bolygójának együttes tömege. A Jupiter az éjszakai égbolt egyik legfényesebb, szabad szemmel látható objektuma, és már az írott történelem előtti időkben is ismerték az ókori civilizációk. <br/>**Foglald össze** <br/> A 3 legfontosabb tény, amit megtudtunk:         | 1. A Jupiter a Naptól számított ötödik bolygó, és a Naprendszer legnagyobb bolygója. <br/> 2. Gázóriás, tömege a Nap tömegének ezredrésze...<br/> 3. A Jupiter már az ókor óta látható szabad szemmel...                                                                       |
 |                |                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                           |
 
-### Parancs sablonok
+### Prompt-sablonok
 
-A parancs sablon egy _előre megírt recept egy parancshoz_, amely elmenthető és szükség szerint újra felhasználható, hogy nagyobb léptékben következetesebb felhasználói élményeket biztosítson. Egyszerű formájában ez egy parancs példák gyűjteménye, mint például [ez az OpenAI példája](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst), amely biztosítja az interaktív parancs összetevőket (felhasználói és rendszerüzenetek) és az API-alapú kérés formátumát - a felhasználás támogatásához.
+A prompt-sablon _egy előre meghatározott promptrecept,_ amely tárolható és szükség szerint újra felhasználható, így nagy léptékben is egységes felhasználói élményt biztosíthat. A legegyszerűbb formája csupán promptpéldák gyűjteménye, például [ez az OpenAI-tól származó példa,](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) amely az interaktív promptösszetevőket ((felhasználói és rendszerüzeneteket),) valamint az API-alapú kérés formátumát is tartalmazza az újrafelhasználhatóság érdekében.
 
-Összetettebb formájában, mint például [ez a LangChain példája](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst), tartalmaz _helykitöltőket_, amelyek különböző forrásokból származó adatokat helyettesíthetnek (felhasználói bevitel, rendszerkörnyezet, külső adatforrások stb.) a parancs dinamikus generálásához. Ez lehetővé teszi újrafelhasználható parancsok könyvtárának létrehozását, amelyeket **programozottan** használhatunk a következetes felhasználói élmények biztosítására nagy léptékben.
+Egy összetettebb formájú példa, [ez a LangChaintől származó példa,](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) amely _helyőrzőket_ tartalmaz, amelyeket különféle forrásokból származó adatokkal lehet helyettesíteni, (például felhasználói bemenettel, rendszerkontextussal, külső adatforrásokból származó adatokkal stb.,) így dinamikusan hozható létre prompt. Ez lehetővé teszi újrafelhasználható promptokból álló könyvtár létrehozását, amelyekkel egységes felhasználói élmény biztosítható **programozottan,** nagy léptékben.
 
-Végül a sablonok valódi értéke az, hogy képesek létrehozni és közzétenni _parancs könyvtárakat_ vertikális alkalmazási területek számára - ahol a parancssablon most _optimalizálva_ van az alkalmazás specifikus kontextus vagy példák tükrözésére, amelyek relevánsabbá és pontosabbá teszik a válaszokat a célzott felhasználói közönség számára. A [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) adattár kiváló példája ennek a megközelítésnek, egy parancskönyvtárat válogat össze az oktatási terület számára, kiemelve a kulcscélokat, mint például az óratervezés, tantervtervezés, diák oktatás stb.
+Végül a sablonok valódi értéke abban rejlik, hogy létrehozhatunk és közzétehetünk _promptkönyvtárakat_ különböző alkalmazási területekre; a prompt-sablonokat ilyenkor _úgy optimalizáljuk,_ hogy tükrözzék az alkalmazásspecifikus kontextust vagy példákat, ezáltal a célközönség számára relevánsabb és pontosabb válaszokat eredményezzenek. A [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) adattár remek példája ennek a megközelítésnek: az oktatás területére szabott promptkönyvtárat gyűjt össze, olyan fontos célokra összpontosítva, mint az óratervezés, a tanterv kialakítása és a diákok korrepetálása.
 
-## Támogató tartalom
+## Kiegészítő tartalom
 
-Ha a parancs felépítését úgy gondoljuk, hogy van egy utasítás (feladat) és egy cél (elsődleges tartalom), akkor a _másodlagos tartalom_ olyan plusz kontextus, amelyet adunk, hogy **valamilyen módon befolyásoljuk a kimenetet**. Ez lehet hangolási paraméterek, formázási utasítások, témataxonómiák stb., amelyek segíthetnek a modellnek _testre szabni_ a választ, hogy megfeleljen a kívánt felhasználói céloknak vagy elvárásoknak.
+Ha úgy tekintünk a promptok összeállítására, mint amelynek része egy utasítás ((feladat)) és egy cél ((elsődleges tartalom),)akkor _a másodlagos tartalom_ olyan további kontextus, amelyet azért adunk meg, hogy valamilyen módon **befolyásoljuk a kimenetet.**. Ilyen lehet például a hangolási paraméter, a formázási utasítás vagy a témakörök rendszertana, amelyek segíthetnek a modellnek _személyre szabni_ a válaszát, hogy az megfeleljen a kívánt felhasználói céloknak vagy elvárásoknak.
 
-Például: Vegyük egy tanfolyam katalógust kiterjedt metaadatokkal (név, leírás, szint, metaadat címkék, oktató stb.) az összes elérhető tanfolyamról a tanrendben:
+Például: adott egy részletes metaadatokat tartalmazó kurzuskatalógus ((név, leírás, szint, metaadatcímkék, oktató stb.),) amely a tantervben elérhető összes kurzusra vonatkozik:
 
-- meghatározhatunk egy utasítást, hogy "összefoglaljuk a tanfolyam katalógust 2023 őszére"
-- az elsődleges tartalmat használhatjuk néhány kívánt kimeneti példa bemutatására
-- a másodlagos tartalmat használhatjuk a legfontosabb 5 "címke" azonosítására.
+- azt az utasítást adhatjuk, hogy „foglald össze a 2023. őszi kurzuskatalógust”;
+- az elsődleges tartalommal megadhatunk néhány példát a kívánt kimenetre;
+- a másodlagos tartalommal pedig azonosíthatjuk az 5 legfontosabb, érdeklődésre számot tartó „címkét”.
 
-Most a modell tud egy összefoglalót adni a néhány példával megadott formátumban - de ha egy eredmény több címkét tartalmaz, előnyben részesítheti azokat az 5 címkét, amelyeket a másodlagos tartalom azonosított.
+Most a modell képes összefoglalót adni a néhány példában bemutatott formátumban – de ha egy eredménynek több címkéje van, előnyben részesítheti a másodlagos tartalomban megadott 5 címkét.
 
 ---
 
 <!--
-ÓRAVÁZLAT SABLON:
-Ez az egység bemutatja az 1. alapfogalmat.
-Erősítsük meg a fogalmat példákkal és hivatkozásokkal.
+LESSON TEMPLATE:
+This unit should cover core concept #1.
+Reinforce the concept with examples and references.
 
-ALAPFOGALOM #3:
-Parancs mérnöki technikák.
-Melyek a parancs mérnöki alaptechnikák?
-Mutassuk be néhány gyakorlat segítségével.
+CONCEPT #3:
+Prompt Engineering Techniques.
+What are some basic techniques for prompt engineering?
+Illustrate it with some exercises.
 -->
 
-## Parancs adás legjobb gyakorlata
+## A promptolás bevált gyakorlatai
 
-Most, hogy tudjuk, hogyan _szerkeszthetők_ parancsok, elkezdhetjük gondolkodni azon, hogyan _tervezhetjük meg_ őket, figyelembe véve a legjobb gyakorlatokat. Két részben gondolkodhatunk: a megfelelő _hozzáállás_ és a megfelelő _technikák_ alkalmazásában.
+Most, hogy tudjuk, hogyan lehet a promptokat _megfogalmazni_, elkezdhetünk azon gondolkodni, hogyan _tervezzük meg_ őket úgy, hogy megfeleljenek a bevált gyakorlatoknak. Ezt két részre bonthatjuk: a megfelelő _szemléletmódra_ és a megfelelő _technikák alkalmazására_.
 
-### Parancs mérnöki hozzáállás
+### A prompttervezés szemléletmódja
 
-A parancs mérnökség próbálkozás és hibázás folyamat, ezért tarts három széles irányelveket szem előtt:
+A prompttervezés próbálkozások és hibák útján zajló folyamat, ezért tarts szem előtt három általános irányelvet:
 
-1. **A terület ismerete számít.** A válasz pontossága és relevanciája a _területtől_ függ, amelyben az alkalmazás vagy felhasználó működik. Használd az intuíciódat és a területi szakértelmedet, hogy **testreszabd a technikákat**. Például határozz meg _területspecifikus személyiségeket_ rendszerparancsaidban, vagy használj _területspecifikus sablonokat_ felhasználói parancsaidban. Adj meg másodlagos tartalmat, amely tükrözi a területspecifikus kontextusokat, vagy használj _területspecifikus jeleket és példákat_, hogy irányítsd a modellt ismerős felhasználási minták felé.
+1. **Fontos a szakterület ismerete.** A válasz pontossága és relevanciája attól a _szakterülettől_ függ, amelyben az alkalmazás vagy a felhasználó működik. Használd az intuíciódat és a szakterületi tapasztalatodat a technikák további **testreszabásához** is. Például határozz meg _szakterület-specifikus személyiségeket_ a rendszerpromptjaidban, vagy használj _szakterület-specifikus sablonokat_ a felhasználói promptjaidban. Adj meg a szakterületre jellemző kontextust tükröző másodlagos tartalmat, vagy használj _szakterület-specifikus támpontokat és példákat_ hogy a modellt ismerős használati minták felé tereld.
 
-2. **A modell ismerete számít.** Tudjuk, hogy a modellek természetüknél fogva sztochasztikusak. De a modell implementációk eltérhetnek a felhasznált tréning adatbázis (előzetesen tanult tudás), a kínált képességek (pl. API vagy SDK-n keresztül), és az optimalizált tartalomtípus (pl. kód vs. képek vs. szöveg) tekintetében. Ismerd meg a használt modell erősségeit és korlátait, és ezt a tudást használd fel, hogy _prioritást adj a feladatoknak_ vagy készíts _testreszabott sablonokat_, amelyek optimalizáltak a modell képességeihez.
+2. **Fontos a modell ismerete.** Tudjuk, hogy a modellek természetükből adódóan sztochasztikusak. A modellek megvalósításai azonban az általuk használt tanítóadat-készlet, azaz az (előtanított tudás)az általuk kínált képességek ((például API-n vagy SDK-n keresztül)) és az optimalizálásuk alapjául szolgáló tartalomtípus ((például kód, kép vagy szöveg))tekintetében is eltérhetnek. Ismerd meg az általad használt modell erősségeit és korlátait, és használd ezt a tudást a feladatok _priorizálására_ vagy olyan _testreszabott sablonok_ kialakítására, amelyek a modell képességeihez igazodnak.
 
-3. **Ismétlés és érvényesítés számít.** A modellek gyorsan fejlődnek, ahogy a parancs mérnöki technikák is. Mint területi szakértő, lehet, hogy vannak más kontextusaid vagy kritériumaid _a saját_ alkalmazásodra, amelyek nem alkalmazhatók a szélesebb közösségre. Használd a parancs mérnöki eszközöket és technikákat, hogy "beindítsd" a parancs felépítést, majd ismételd és érvényesítsd az eredményeket a saját intuícióddal és területi szakértelmeddel. Jegyezd fel meglátásaidat és hozz létre egy **tudásbázist** (pl. parancskönyvtárakat), amelyeket mások új alapként használhatnak a jövőbeni gyorsabb iterációkhoz.
+3. **Fontos az iteráció és az ellenőrzés.** A modellek gyorsan fejlődnek, ahogy a prompttervezési technikák is. Szakterületi szakértőként lehetnek olyan további ismereteid vagy kritériumaid, amelyek a te _konkrét_ alkalmazásodra vonatkoznak, de nem érvényesek a tágabb közösségre. Használj prompttervezési eszközöket és technikákat a promptok összeállításának „beindításához”, majd saját intuíciódra és szakterületi tapasztalatodra támaszkodva iterálj és ellenőrizd az eredményeket. Jegyezd fel a megállapításaidat, és hozz létre egy **tudásbázist** ((például promptgyűjteményeket)) amelyet mások új kiindulópontként használhatnak, hogy a jövőben gyorsabban végezhessenek iterációkat.
 
-## Legjobb gyakorlatok
+## Bevált gyakorlatok
 
-Nézzük most a gyakori legjobb gyakorlatokat, amelyeket az [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) és az [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) szakértői ajánlanak.
+Most nézzük meg azokat az általános bevált gyakorlatokat, amelyeket az alábbiak szakemberei ajánlanak: [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) és [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) .
 
-| Mi                               | Miért                                                                                                                                                                                                                                              |
+| Mit tegyünk?                              | Miért?                                                                                                                                                                                                                                               |
 | :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Értékeld a legújabb modelleket.  | Az új modellgenerációk valószínűleg fejlettebb funkciókkal és jobb minőséggel rendelkeznek - de magasabb költséget is jelenthetnek. Értékeld őket hatásuk alapján, majd hozz migrációs döntéseket.                                                      |
-| Különítsd el az utasításokat és a kontextust | Ellenőrizd, hogy a modell/szolgáltató definiál-e _elválasztókat_, amelyek egyértelműbben megkülönböztetik az utasításokat, elsődleges és másodlagos tartalmat. Ez segítheti a modelleket abban, hogy pontosabban súlyozzák a tokeneket.                   |
-| Legyél specifikus és világos       | Adj több részletet a kívánt kontextusról, eredményről, hosszúságról, formátumról, stílusról stb. Ez javítja mind a válaszok minőségét, mind konzisztenciáját. Rögzítsd a recepteket újrafelhasználható sablonokban.                                   |
-| Legyél leíró, használj példákat   | A modellek jobban reagálhatnak a „mutasd és mondd el” megközelítésre. Kezdd egy `zero-shot` megoldással, ahol csak utasítást adsz (példák nélkül), majd próbáld ki a `few-shot` finomítást, ahol néhány példa segítségével adod meg az elvárt kimenetet. Használj analógiákat. |
-| Használj jeleket a beindításhoz  | Bíztasd a modellt egy kívánt eredmény felé úgy, hogy adsz neki néhány kezdő szót vagy kifejezést, amelyet válaszként felhasználhat.                                                                                                                |
-| Ismételj meg                   | Néha meg kell ismételned önmagad. Adj utasítást a fő tartalom előtt és után, használj utasítást és egy jelet, stb. Ismételj és validálj, hogy lásd, mi működik.                                                                                      |
-| A sorrend számít                | Az információk bemutatásának sorrendje befolyásolhatja a kimenetet, még a tanulási példák esetén is a legfrissebb információk preferálása miatt. Próbálj ki több lehetőséget, hogy megtudd, melyik működik a legjobban.                                  |
-| Adj a modellnek egy „kimenekülési” lehetőséget | Adj a modellnek egy _visszavonási_ válaszként szolgáló befejezést, amelyet akkor adhat ki, ha bármilyen okból nem tudja teljesíteni a feladatot. Ez csökkenti az esetleges hamis vagy kitalált válaszok generálásának esélyét.                                 |
+| Értékeld a legújabb modelleket.       | Az újabb modellgenerációk valószínűleg jobb funkciókat és minőséget kínálnak, de magasabb költségekkel is járhatnak. Mérd fel a hatásukat, majd ennek alapján dönts a migrációról.                                                                                |
+| Válaszd külön az utasításokat és a kontextust   | Ellenőrizd, hogy a modell/szolgáltatója meghatároz-e _elválasztókat_ az utasítások, az elsődleges és a másodlagos tartalom egyértelműbb megkülönböztetésére. Ez segíthet a modelleknek pontosabban súlyozni a tokeneket.                                                         |
+| Fogalmazz pontosan és egyértelműen             | Adj meg több részletet a kívánt kontextusról, eredményről, hosszúságról, formátumról, stílusról stb. Ez javítja a válaszok minőségét és következetességét is. Rögzítsd a bevált megoldásokat újrafelhasználható sablonokban.                                                          |
+| Írj le részleteket, és használj példákat      | A modellek jobban reagálhatnak a „mutasd és mondd el” megközelítésre. Kezdd egy `zero-shot` olyan módszerrel, amelyben utasítást adsz neki (példák nélkül) majd próbáld meg `few-shot` finomításként néhány példával megadni a kívánt kimenetet. Használj analógiákat. |
+| Használj támpontokat a folytatás elindításához | Tereld a kívánt eredmény felé olyan bevezető szavakkal vagy kifejezésekkel, amelyeket a válasz kiindulópontjaként használhat.                                                                                                               |
+| Erősíts rá                       | Néha előfordulhat, hogy meg kell ismételned az utasításokat a modellnek. Add meg az utasításokat az elsődleges tartalom előtt és után, használj utasítást és támpontot stb. Végezz iterációkat és ellenőrzéseket, hogy megtudd, mi működik.                                                         |
+| A sorrend számít                     | Az információk modellnek való bemutatási sorrendje hatással lehet a kimenetre, még a tanulási példákban is, a közelmúltbeli információk torzító hatása miatt. Próbálj ki különböző lehetőségeket, hogy megtudd, melyik működik a legjobban.                                                               |
+| Adj a modellnek egy „kiutat”           | Adj meg a modellnek egy _tartalék_ választ, amelyet akkor adhat, ha valamilyen okból nem tudja végrehajtani a feladatot. Ez csökkentheti annak az esélyét, hogy a modellek hamis vagy kitalált válaszokat generáljanak.                                                         |
 |                                   |                                                                                                                                                                                                                                                   |
 
-Mint minden legjobb gyakorlat esetén, tartsd észben, hogy _az eredmények eltérhetnek_ a modelltől, a feladattól és a területtől függően. Használd ezeket kiindulópontként, és ismételj, hogy megtaláld, mi működik a legjobban számodra. Folyamatosan értékeld újra parancs mérnöki folyamatodat, amint új modellek és eszközök állnak rendelkezésre, a folyamat skálázhatóságára és a válasz minőségére összpontosítva.
+Mint minden bevált gyakorlatnál, ne feledd, hogy _nálad más lehet az eredmény_ a modelltől, a feladattól és a szakterülettől függően. Kiindulópontként használd ezeket, majd iterálj, hogy megtaláld, mi működik a legjobban számodra. Ahogy új modellek és eszközök válnak elérhetővé, folyamatosan értékeld újra a prompttervezési folyamatodat, különös tekintettel a folyamat skálázhatóságára és a válaszok minőségére.
 
 <!--
-ÓRAVÁZLAT SABLON:
-Ebben az egységben biztosíts kód kihívást, ha releváns
+LESSON TEMPLATE:
+This unit should provide a code challenge if applicable
 
-KIHÍVÁS:
-Linkelj egy Jupyter Notebook-ot, amelyben csak a kód megjegyzések vannak az instrukciókban (a kód szakaszok üresek).
+CHALLENGE:
+Link to a Jupyter Notebook with only the code comments in the instructions (code sections are empty).
 
-MEGOLDÁS:
-Linkelj egy másolatot arról a Notebook-ról, ahol a parancsokat kitöltötték és lefuttatták, bemutatva egy példát.
+SOLUTION:
+Link to a copy of that Notebook with the prompts filled in and run, showing what one example could be.
 -->
 
 ## Feladat
 
-Gratulálunk! Eljutottál az óra végére! Itt az idő, hogy néhány koncepciót és technikát valós példákon tesztelj!
+Gratulálunk! Eljutottál a lecke végére! Ideje éles példákon kipróbálni néhányat ezek közül a fogalmak és technikák közül!
 
-Feladatunkhoz egy Jupyter Notebookot fogunk használni interaktívan végrehajtható gyakorlatokkal. A Notebookot saját Markdown és Kód cellákkal is bővítheted, hogy felfedezd az ötleteket és technikákat a saját tempódban.
+A feladat során egy Jupyter Notebookot fogunk használni, amelyben interaktívan oldhatsz meg gyakorlatokat. A Notebookot saját Markdown- és kódcellákkal is kiegészítheted, hogy önállóan vizsgálj meg ötleteket és technikákat.
 
-### A kezdéshez először készíts egy forkot a repóról, majd
+### Kezdésként készíts egy saját példányt a repóból, majd
 
-- (Ajánlott) Indítsd el a GitHub Codespaces-t
-- (Alternatív megoldás) Klónozd a repót helyi eszközödre és használd Docker Desktop-tal
-- (Alternatív megoldás) Nyisd meg a Notebookot a preferált környezetedben.
+- (Ajánlott) indítsd el a GitHub Codespaces szolgáltatást
+- (Másik lehetőségként) klónozd a repót a helyi eszközödre, és használd a Docker Desktop segítségével
+- (Másik lehetőségként) nyisd meg a Notebookot az általad választott Notebook-futtatókörnyezetben.
 
 ### Ezután állítsd be a környezeti változókat
 
-- Másold a `.env.copy` fájlt a repó gyökérkönyvtárában `.env` névre, majd töltsd ki az `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` és `AZURE_OPENAI_DEPLOYMENT` értékeket. Térj vissza a [Learning Sandbox szakasz](#tanuló-játszótér)hoz, hogy megtudd, hogyan.
+- Másold át a `.env.copy` fájlt a repó gyökérkönyvtárából a `.env` fájlba, majd töltsd ki a `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` és `AZURE_OPENAI_DEPLOYMENT` értékeket. A részletekért térj vissza a [Tanulási homokozó szakaszhoz](#learning-sandbox) .
 
 ### Ezután nyisd meg a Jupyter Notebookot
 
-- Válaszd ki a futtatási kernelt. Ha az 1. vagy 2. opciót használod, egyszerűen válaszd a dev konténer által biztosított alapértelmezett Python 3.10.x kernelt.
+- Válaszd ki a futtatókörnyezet kernelét. Ha az 1. vagy a 2. lehetőséget használod, válaszd a **Python (GenAI-tanfolyamhoz)**, tartozó, a fejlesztői konténer által biztosított Python 3.14.11 kernelt.
 
-Készen állsz, hogy fusd a gyakorlatokat. Ne feledd, hogy itt nincsenek _helyes és helytelen_ válaszok – csak opciók kipróbálása próbálkozás útján és intuíció építése arról, hogy mi működik egy adott modell és alkalmazási terület esetében.
+Most már futtathatod a gyakorlatokat. Ne feledd, hogy itt nincsenek _helyes és helytelen_ válaszok – csak próbálgass különböző lehetőségeket, és alakíts ki intuíciót arról, hogy mi működik az adott modellnél és alkalmazási területen.
 
-_Ezért nincsenek Kód Megoldás szegmensek ebben az órában. Helyette a Notebookban lesznek Markdown cellák "Az én megoldásom:" címmel, amelyek egy példakimenetet mutatnak be referenciaként._
+_Ezért ebben a leckében nincsenek kódmegoldásokat bemutató részek. Ehelyett a Notebookban „Saját megoldás:” című Markdown-cellák mutatnak egy példakimenetet tájékozódásul._
 
  <!--
-ÓRAVÁZLAT SABLON:
-Foglald össze a szakaszt egy összegzéssel és önálló tanuláshoz forrásokkal.
+LESSON TEMPLATE:
+Wrap the section with a summary and resources for self-guided learning.
 -->
 
 ## Tudásellenőrzés
 
-Melyik a következők közül jó parancs, amely néhány ésszerű legjobb gyakorlatot követ?
+Az alábbiak közül melyik prompt követi a bevált gyakorlatokat?
 
-1. Mutass egy képet egy piros autóról
-2. Mutass egy képet egy piros Volvóról, XC90 modellről, amely egy szikla mellett parkol, a lemenő nap fényében
-3. Mutass egy képet egy piros Volvóról, XC90 modellről
+1. Mutass egy piros autót ábrázoló képet
+2. Mutass egy piros, Volvo XC90 típusú autót ábrázoló képet, amely egy szikla mellett parkol naplementekor
+3. Mutass egy piros, Volvo XC90 típusú autót ábrázoló képet
 
-Válasz: 2, mert ez a legjobb parancs, mivel részleteket ad "mit" akarunk, konkrét típust és modellt is megad, és leírja a környezetet is. A 3 a következő legjobb, mert szintén sok leírást tartalmaz.
+A: A 2. a legjobb prompt, mert részletezi a „mit”, és konkrétumokat is megad: (nem akármilyen autót, hanem egy konkrét gyártmányt és modellt) és a teljes környezetet is leírja. A 3. a következő legjobb, mivel az is sok részletet tartalmaz.
 
 ## 🚀 Kihívás
 
-Próbáld használni a "jel" technikát a következő paranccsal: Fejezd be a mondatot "Mutass egy képet egy piros Volvóról és ". Mit válaszol rá, és hogyan fejlesztenéd tovább?
+Próbáld ki, hogyan használhatod a „támpont” technikát ezzel a prompttal: Egészítsd ki a mondatot: „Mutass egy piros autót ábrázoló képet, amely Volvo gyártmányú és ”. Mit válaszol rá, és hogyan javítanád?
 
-## Nagyszerű munka! Folytasd a tanulást
+## Szép munka! Folytasd a tanulást
 
-Szeretnél többet megtudni a különféle parancs mérnöki fogalmakról? Látogass el a [további tanulási oldalra](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), ahol más nagyszerű forrásokat találsz ezen a témán.
+Szeretnél többet megtudni a prompttervezés különböző fogalmairól? Látogass el a [további tanulási oldalra](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ahol további remek forrásokat találsz a témában.
 
-Menj át az 5. leckébe, ahol [haladó parancsadási technikákat](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst) tanulmányozunk!
+Lépj tovább az 5. leckére, ahol megismerkedünk a [haladó promptolási technikákkal](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 
