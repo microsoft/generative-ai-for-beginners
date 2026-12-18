@@ -19,16 +19,16 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "nodemon": "^3.1.14",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "openai": "^7.71.0",
+    "openai": "^7.74.0",
     "axios": "^1.22.0",
     "dotenv": "^18.0.10",
-    "rimraf": "^6.1.4"
+    "rimraf": "^6.1.5"
   },
   "overrides": {
     "nodemon": {
