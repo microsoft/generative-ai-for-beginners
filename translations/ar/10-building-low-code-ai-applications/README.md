@@ -263,7 +263,6 @@ AI Builder هي قدرة ذكاء اصطناعي منخفضة الكود متو�
 
 ![create a prompt](../../../translated_images/ar/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 لتعلم كيفية استخدام نموذج الذكاء الاصطناعي هذا في Power Automate، تصفح وحدة [إضافة الذكاء باستخدام AI Builder و GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko).
 
 ## عمل رائع! واصل تعلمك
