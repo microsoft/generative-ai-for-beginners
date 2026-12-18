@@ -14,7 +14,7 @@ learning curriculum rather than a versioned software package, entries are groupe
   owner, approval point, evidence retained, stop condition and rollback owner, and a new challenge
   asks learners to complete the same table for their own application. The section links to
   Microsoft's Responsible AI principles, Responsible AI Standard and Foundry guidance. Suggested in
-  [#1563](https://github.com/microsoft/generative-ai-for-beginners/issues/1563).
+  [#1563](https://github.com/microsoft/generative-ai-for-beginners/issues/1563?WT.mc_id=academic-105485-koreyst).
 - **New `STUDY_GUIDE.md`:** explains how to use the course, with suggested learning paths, a
   routine for each lesson, a learning journal template, responsible AI habits with Microsoft
   references, troubleshooting steps and a progress checklist.
