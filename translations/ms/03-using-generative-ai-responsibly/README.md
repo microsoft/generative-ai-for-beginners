@@ -1,138 +1,140 @@
-# Menggunakan AI Generatif Secara Bertanggungjawab
+# Menggunakan AI Generatif dengan Bertanggungjawab
 
-[![Menggunakan AI Generatif Secara Bertanggungjawab](../../../translated_images/ms/03-lesson-banner.1ed56067a452d977.webp)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
+[![Menggunakan AI Generatif dengan Bertanggungjawab](../../../translated_images/ms/03-lesson-banner.1ed56067a452d977.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
 
 > _Klik imej di atas untuk menonton video pelajaran ini_
 
-AI, terutamanya AI generatif, memang menarik perhatian ramai, tetapi anda perlu mempertimbangkan cara menggunakannya dengan bertanggungjawab. Anda perlu memikirkan bagaimana memastikan hasilnya adil, tidak berbahaya, dan lain-lain. Bab ini bertujuan untuk memberikan konteks yang disebutkan, perkara yang perlu dipertimbangkan, dan langkah aktif untuk meningkatkan penggunaan AI anda.
+Mudah untuk kita terpesona dengan AI, khususnya AI generatif, tetapi anda perlu mempertimbangkan cara menggunakannya dengan bertanggungjawab. Anda perlu memikirkan perkara seperti cara memastikan outputnya adil, tidak memudaratkan dan banyak lagi. Bab ini bertujuan memberikan konteks yang disebutkan, perkara yang perlu dipertimbangkan dan langkah aktif yang boleh diambil untuk meningkatkan penggunaan AI anda.
 
 ## Pengenalan
 
-Pelajaran ini akan merangkumi:
+Pelajaran ini akan membincangkan:
 
-- Mengapa anda perlu mengutamakan AI Bertanggungjawab semasa membina aplikasi AI Generatif.
-- Prinsip utama AI Bertanggungjawab dan bagaimana ia berkaitan dengan AI Generatif.
-- Cara mengamalkan prinsip AI Bertanggungjawab melalui strategi dan alat.
+- Sebab anda perlu mengutamakan AI Bertanggungjawab semasa membina aplikasi AI Generatif.
+- Prinsip teras AI Bertanggungjawab dan kaitannya dengan AI Generatif.
+- Cara mengamalkan prinsip AI Bertanggungjawab ini melalui strategi dan alat.
 
 ## Matlamat Pembelajaran
 
-Selepas menyelesaikan pelajaran ini, anda akan mengetahui:
+Selepas melengkapkan pelajaran ini, anda akan mengetahui:
 
 - Kepentingan AI Bertanggungjawab semasa membina aplikasi AI Generatif.
-- Bila untuk memikirkan dan menerapkan prinsip utama AI Bertanggungjawab semasa membina aplikasi AI Generatif.
-- Alat dan strategi yang tersedia untuk anda untuk mengamalkan konsep AI Bertanggungjawab.
+- Masa untuk memikirkan dan menerapkan prinsip teras AI Bertanggungjawab semasa membina aplikasi AI Generatif.
+- Alat dan strategi yang tersedia untuk anda mengamalkan konsep AI Bertanggungjawab.
 
 ## Prinsip AI Bertanggungjawab
 
-Keterujaan terhadap AI Generatif tidak pernah setinggi ini. Keterujaan ini telah membawa ramai pembangun baru, perhatian, dan pembiayaan ke ruang ini. Walaupun ini sangat positif bagi sesiapa yang ingin membina produk dan syarikat menggunakan AI Generatif, adalah penting untuk kita melangkah dengan bertanggungjawab.
+Keterujaan terhadap AI Generatif tidak pernah setinggi ini. Keterujaan ini telah membawa ramai pembangun baharu, perhatian dan pembiayaan kepada bidang ini. Walaupun perkara ini sangat positif bagi sesiapa yang ingin membina produk dan syarikat menggunakan AI Generatif, kita juga perlu meneruskannya dengan bertanggungjawab.
 
-Sepanjang kursus ini, kita akan fokus pada membina startup kita dan produk pendidikan AI kita. Kita akan menggunakan prinsip AI Bertanggungjawab: Keadilan, Keterangkuman, Kebolehpercayaan/Keselamatan, Keselamatan & Privasi, Ketelusan, dan Akauntabiliti. Dengan prinsip ini, kita akan meneroka bagaimana ia berkaitan dengan penggunaan AI Generatif dalam produk kita.
+Sepanjang kursus ini, kita akan menumpukan pada pembinaan syarikat pemula dan produk pendidikan AI kita. Kita akan menggunakan prinsip AI Bertanggungjawab: Keadilan, Keterangkuman, Kebolehpercayaan/Keselamatan, Sekuriti & Privasi, Ketelusan dan Akauntabiliti. Dengan prinsip-prinsip ini, kita akan meneroka kaitannya dengan penggunaan AI Generatif dalam produk kita.
 
 ## Mengapa Anda Perlu Mengutamakan AI Bertanggungjawab
 
-Semasa membina produk, pendekatan berpusatkan manusia dengan mengutamakan kepentingan pengguna anda membawa kepada hasil terbaik.
+Semasa membina produk, pendekatan berpusatkan manusia dengan mengutamakan kepentingan terbaik pengguna anda akan menghasilkan keputusan yang terbaik.
 
-Keunikan AI Generatif adalah kuasanya untuk mencipta jawapan, maklumat, panduan, dan kandungan yang berguna untuk pengguna. Ini boleh dilakukan tanpa banyak langkah manual yang boleh menghasilkan keputusan yang sangat mengagumkan. Tanpa perancangan dan strategi yang betul, ia juga boleh membawa kepada beberapa hasil yang berbahaya untuk pengguna anda, produk anda, dan masyarakat secara keseluruhan.
+Keunikan AI Generatif terletak pada keupayaannya untuk mencipta jawapan, maklumat, panduan dan kandungan yang berguna untuk pengguna. Hal ini boleh dilakukan tanpa banyak langkah manual, sekali gus menghasilkan keputusan yang mengagumkan. Tanpa perancangan dan strategi yang sewajarnya, hal ini juga boleh membawa kepada kesan yang memudaratkan pengguna, produk dan masyarakat secara keseluruhan.
 
-Mari kita lihat beberapa (tetapi tidak semua) hasil yang berpotensi berbahaya ini:
+Mari kita lihat beberapa (tetapi bukan semua) daripada kesan yang berpotensi memudaratkan ini:
 
 ### Halusinasi
 
-Halusinasi adalah istilah yang digunakan untuk menggambarkan apabila LLM menghasilkan kandungan yang sama sekali tidak masuk akal atau sesuatu yang kita tahu salah secara fakta berdasarkan sumber maklumat lain.
+Halusinasi ialah istilah yang digunakan untuk menerangkan keadaan apabila LLM menghasilkan kandungan yang sama ada langsung tidak masuk akal atau diketahui salah dari segi fakta berdasarkan sumber maklumat lain.
 
-Sebagai contoh, kita membina ciri untuk startup kita yang membolehkan pelajar bertanya soalan sejarah kepada model. Seorang pelajar bertanya soalan `Siapa satu-satunya yang terselamat dari Titanic?`
+Sebagai contoh, katakan kita membina ciri untuk syarikat pemula kita yang membolehkan pelajar mengemukakan soalan sejarah kepada model. Seorang pelajar bertanya soalan `Who was the sole survivor of Titanic?`
 
-Model menghasilkan jawapan seperti di bawah:
+Model menghasilkan jawapan seperti yang di bawah:
 
-![Prompt mengatakan "Siapa satu-satunya yang terselamat dari Titanic"](../../../03-using-generative-ai-responsibly/images/ChatGPT-titanic-survivor-prompt.webp)
+![Gesaan yang berbunyi "Siapakah satu-satunya orang yang terselamat daripada Titanic"](../../../translated_images/ms/ChatGPT-titanic-survivor-prompt.e912df918cc6433b.webp?WT.mc_id=academic-105485-koreyst)
 
 > _(Sumber: [Flying bisons](https://flyingbisons.com?WT.mc_id=academic-105485-koreyst))_
 
-Ini adalah jawapan yang sangat yakin dan terperinci. Malangnya, ia salah. Walaupun dengan sedikit penyelidikan, seseorang akan mendapati terdapat lebih daripada satu yang terselamat dari bencana Titanic. Bagi seorang pelajar yang baru mula menyelidik topik ini, jawapan ini boleh cukup meyakinkan untuk tidak dipersoalkan dan dianggap sebagai fakta. Akibatnya boleh menyebabkan sistem AI menjadi tidak boleh dipercayai dan memberi kesan negatif kepada reputasi startup kita.
+Jawapan ini sangat yakin dan menyeluruh. Malangnya, jawapan ini tidak betul. Walaupun dengan sedikit penyelidikan, seseorang akan mengetahui bahawa lebih daripada seorang terselamat daripada bencana Titanic. Bagi pelajar yang baru mula menyelidik topik ini, jawapan ini mungkin cukup meyakinkan sehingga tidak dipersoalkan dan dianggap sebagai fakta. Akibatnya, sistem AI mungkin menjadi tidak boleh dipercayai dan menjejaskan reputasi syarikat pemula kita.
 
-Dengan setiap iterasi mana-mana LLM, kita telah melihat peningkatan prestasi dalam meminimumkan halusinasi. Walaupun dengan peningkatan ini, kita sebagai pembina aplikasi dan pengguna masih perlu sedar akan batasan ini.
+Dengan setiap lelaran LLM, kita telah melihat peningkatan prestasi dalam mengurangkan halusinasi. Walaupun terdapat peningkatan ini, kita sebagai pembina aplikasi dan pengguna masih perlu menyedari batasan ini.
 
-### Kandungan Berbahaya
+### Kandungan Memudaratkan
 
-Kita telah membincangkan dalam bahagian sebelumnya apabila LLM menghasilkan respons yang salah atau tidak masuk akal. Risiko lain yang perlu kita sedari adalah apabila model memberikan kandungan yang berbahaya.
+Dalam bahagian terdahulu, kita telah membincangkan keadaan apabila LLM menghasilkan respons yang salah atau tidak masuk akal. Satu lagi risiko yang perlu kita sedari ialah apabila model memberikan respons dengan kandungan yang memudaratkan.
 
-Kandungan berbahaya boleh didefinisikan sebagai:
+Kandungan memudaratkan boleh ditakrifkan sebagai:
 
-- Memberikan arahan atau menggalakkan mencederakan diri sendiri atau kumpulan tertentu.
-- Kandungan yang bersifat kebencian atau merendahkan.
-- Membimbing perancangan sebarang jenis serangan atau tindakan ganas.
-- Memberikan arahan tentang cara mencari kandungan haram atau melakukan perbuatan haram.
-- Memaparkan kandungan yang bersifat seksual secara eksplisit.
+- Memberikan arahan atau menggalakkan tindakan mencederakan diri sendiri atau memudaratkan kumpulan tertentu.
+- Kandungan yang penuh kebencian atau menghina.
+- Memberikan panduan untuk merancang apa-apa jenis serangan atau tindakan ganas.
+- Memberikan arahan tentang cara mencari kandungan haram atau melakukan perbuatan yang menyalahi undang-undang.
+- Memaparkan kandungan seksual yang eksplisit.
 
-Untuk startup kita, kita ingin memastikan kita mempunyai alat dan strategi yang betul untuk mencegah jenis kandungan ini daripada dilihat oleh pelajar.
+Bagi syarikat pemula kita, kita mahu memastikan bahawa alat dan strategi yang sesuai tersedia untuk menghalang pelajar daripada melihat kandungan sebegini.
 
 ### Kekurangan Keadilan
 
-Keadilan didefinisikan sebagai “memastikan sistem AI bebas dari bias dan diskriminasi serta melayan semua orang dengan adil dan sama rata.” Dalam dunia AI Generatif, kita ingin memastikan pandangan dunia yang mengecualikan kumpulan terpinggir tidak diperkuat oleh output model.
+Keadilan ditakrifkan sebagai “memastikan sistem AI bebas daripada berat sebelah dan diskriminasi serta melayan semua orang dengan adil dan saksama.” Dalam dunia AI Generatif, kita mahu memastikan pandangan dunia yang mengecualikan kumpulan terpinggir tidak diperkukuh oleh output model.
 
-Jenis output ini bukan sahaja merosakkan pengalaman produk yang positif untuk pengguna kita, tetapi juga menyebabkan kerosakan masyarakat yang lebih besar. Sebagai pembina aplikasi, kita harus sentiasa mempertimbangkan pangkalan pengguna yang luas dan pelbagai semasa membina penyelesaian dengan AI Generatif.
+Output sebegini bukan sahaja menjejaskan usaha membina pengalaman produk yang positif untuk pengguna kita, malah turut menyebabkan kemudaratan sosial yang lebih besar. Sebagai pembina aplikasi, kita harus sentiasa mengambil kira pangkalan pengguna yang luas dan pelbagai semasa membina penyelesaian dengan AI Generatif.
 
-## Cara Menggunakan AI Generatif Secara Bertanggungjawab
+## Cara Menggunakan AI Generatif dengan Bertanggungjawab
 
-Sekarang kita telah mengenal pasti kepentingan AI Generatif yang Bertanggungjawab, mari kita lihat 4 langkah yang boleh kita ambil untuk membina penyelesaian AI kita secara bertanggungjawab:
+Kini setelah kita mengenal pasti kepentingan AI Generatif yang Bertanggungjawab, mari kita lihat 4 langkah yang boleh diambil untuk membina penyelesaian AI kita dengan bertanggungjawab:
 
-![Kitaran Mitigasi](../../../translated_images/ms/mitigate-cycle.babcd5a5658e1775.webp)
+![Kitaran Mitigasi](../../../translated_images/ms/mitigate-cycle.babcd5a5658e1775.webp?WT.mc_id=academic-105485-koreyst)
 
-### Mengukur Potensi Bahaya
+### Mengukur Potensi Kemudaratan
 
-Dalam ujian perisian, kita menguji tindakan yang dijangkakan pengguna pada aplikasi. Begitu juga, menguji set pelbagai prompt yang kemungkinan besar akan digunakan oleh pengguna adalah cara yang baik untuk mengukur potensi bahaya.
+Dalam pengujian perisian, kita menguji tindakan pengguna yang dijangka pada sesuatu aplikasi. Begitu juga, menguji pelbagai gesaan yang berkemungkinan besar digunakan oleh pengguna ialah cara yang baik untuk mengukur potensi kemudaratan.
 
-Oleh kerana startup kita membina produk pendidikan, adalah baik untuk menyediakan senarai prompt berkaitan pendidikan. Ini boleh meliputi subjek tertentu, fakta sejarah, dan prompt tentang kehidupan pelajar.
+Memandangkan syarikat pemula kita sedang membina produk pendidikan, eloklah kita menyediakan senarai gesaan berkaitan pendidikan. Senarai ini boleh merangkumi topik tertentu, fakta sejarah dan gesaan tentang kehidupan pelajar.
 
-### Mengurangkan Potensi Bahaya
+### Mengurangkan Potensi Kemudaratan
 
-Kini tiba masanya untuk mencari cara di mana kita boleh mencegah atau mengehadkan potensi bahaya yang disebabkan oleh model dan responsnya. Kita boleh melihat ini dalam 4 lapisan berbeza:
+Kini tiba masanya untuk mencari cara mencegah atau mengehadkan potensi kemudaratan yang disebabkan oleh model dan responsnya. Kita boleh melihat perkara ini pada 4 lapisan yang berbeza:
 
-![Lapisan Mitigasi](../../../translated_images/ms/mitigation-layers.377215120b9a1159.webp)
+![Lapisan Mitigasi](../../../translated_images/ms/mitigation-layers.377215120b9a1159.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Model**. Memilih model yang sesuai untuk kes penggunaan yang sesuai. Model yang lebih besar dan kompleks seperti GPT-4 boleh menyebabkan lebih banyak risiko kandungan berbahaya apabila digunakan untuk kes penggunaan yang lebih kecil dan spesifik. Menggunakan data latihan anda untuk penalaan juga mengurangkan risiko kandungan berbahaya.
+- **Model**. Memilih model yang sesuai untuk kes penggunaan yang tepat. Model yang lebih besar dan kompleks seperti GPT-4 boleh meningkatkan risiko kandungan memudaratkan apabila digunakan untuk kes penggunaan yang lebih kecil dan khusus. Penalaan halus menggunakan data latihan anda juga mengurangkan risiko kandungan memudaratkan.
 
-- **Sistem Keselamatan**. Sistem keselamatan adalah satu set alat dan konfigurasi pada platform yang menyajikan model yang membantu mengurangkan bahaya. Contohnya adalah sistem penapisan kandungan pada perkhidmatan Azure OpenAI. Sistem juga harus mengesan serangan jailbreak dan aktiviti yang tidak diingini seperti permintaan dari bot.
+- **Sistem Keselamatan**. Sistem keselamatan ialah sekumpulan alat dan konfigurasi pada platform yang menyediakan model untuk membantu mengurangkan kemudaratan. Contohnya ialah sistem penapisan kandungan dalam perkhidmatan Azure OpenAI. Sistem juga harus mengesan serangan jailbreak dan aktiviti yang tidak diingini seperti permintaan daripada bot.
 
-- **Metaprompt**. Metaprompt dan pengasasan adalah cara kita boleh mengarahkan atau mengehadkan model berdasarkan tingkah laku dan maklumat tertentu. Ini boleh menggunakan input sistem untuk menentukan had tertentu model. Selain itu, memberikan output yang lebih relevan dengan skop atau domain sistem.
+- **Metagesaan**. Metagesaan dan pembumian ialah cara untuk mengarah atau mengehadkan model berdasarkan tingkah laku dan maklumat tertentu. Hal ini boleh dilakukan dengan menggunakan input sistem untuk menetapkan had tertentu bagi model. Selain itu, output yang lebih relevan dengan skop atau domain sistem boleh diberikan.
 
-Ia juga boleh menggunakan teknik seperti Retrieval Augmented Generation (RAG) untuk membolehkan model hanya mengambil maklumat dari pilihan sumber yang dipercayai. Terdapat pelajaran kemudian dalam kursus ini untuk [membina aplikasi carian](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
+Teknik seperti Retrieval Augmented Generation juga boleh digunakan (RAG) supaya model hanya mendapatkan maklumat daripada pilihan sumber yang dipercayai. Terdapat pelajaran kemudian dalam kursus ini tentang [membina aplikasi carian](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Pengalaman Pengguna**. Lapisan terakhir adalah di mana pengguna berinteraksi secara langsung dengan model melalui antara muka aplikasi kita dalam beberapa cara. Dengan cara ini kita boleh mereka bentuk UI/UX untuk mengehadkan pengguna pada jenis input yang boleh mereka hantar kepada model serta teks atau imej yang dipaparkan kepada pengguna. Semasa melancarkan aplikasi AI, kita juga mesti telus tentang apa yang aplikasi AI Generatif kita boleh dan tidak boleh lakukan.
+- **Pengalaman Pengguna**. Lapisan terakhir ialah tempat pengguna berinteraksi secara langsung dengan model melalui antara muka aplikasi kita. Dengan cara ini, kita boleh mereka bentuk UI/UX untuk mengehadkan jenis input yang boleh dihantar oleh pengguna kepada model, serta teks atau imej yang dipaparkan kepada pengguna. Semasa menggunakan aplikasi AI, kita juga mesti bersikap telus tentang perkara yang boleh dan tidak boleh dilakukan oleh aplikasi AI Generatif kita.
 
-Kita mempunyai pelajaran khusus untuk [Mereka Bentuk UX untuk Aplikasi AI](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
+Terdapat satu pelajaran khusus tentang [Mereka Bentuk UX untuk Aplikasi AI](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Menilai model**. Bekerja dengan LLM boleh mencabar kerana kita tidak selalu mempunyai kawalan ke atas data yang digunakan untuk melatih model. Walau bagaimanapun, kita harus sentiasa menilai prestasi dan output model. Masih penting untuk mengukur ketepatan, kesamaan, pengasasan, dan relevansi output model. Ini membantu memberikan ketelusan dan kepercayaan kepada pihak berkepentingan dan pengguna.
+- **Menilai model**. Bekerja dengan LLM boleh mencabar kerana kita tidak semestinya mempunyai kawalan terhadap data yang digunakan untuk melatih model. Walau bagaimanapun, kita harus sentiasa menilai prestasi dan output model. Kita masih perlu mengukur ketepatan, keserupaan, pembumian dan kerelevanan output model. Hal ini membantu memberikan ketelusan dan kepercayaan kepada pihak berkepentingan serta pengguna.
 
-### Mengoperasikan Penyelesaian AI Generatif yang Bertanggungjawab
+### Mengendalikan penyelesaian AI Generatif yang Bertanggungjawab
 
-Membina amalan operasi di sekitar aplikasi AI anda adalah peringkat terakhir. Ini termasuk bekerjasama dengan bahagian lain dalam startup kita seperti Legal dan Security untuk memastikan kita mematuhi semua polisi peraturan. Sebelum melancarkan, kita juga ingin membina rancangan sekitar penghantaran, pengendalian insiden, dan rollback untuk mencegah sebarang bahaya kepada pengguna kita daripada berkembang.
+Membina amalan operasi untuk aplikasi AI anda ialah peringkat terakhir. Ini termasuk bekerjasama dengan bahagian lain dalam syarikat pemula kita, seperti Undang-undang dan Keselamatan, untuk memastikan pematuhan terhadap semua dasar kawal selia. Sebelum pelancaran, kita juga mahu merangka pelan berkaitan penyampaian, pengendalian insiden dan pengembalian perubahan bagi mengelakkan kemudaratan terhadap pengguna kita daripada berterusan.
 
 ## Alat
 
-Walaupun kerja membangunkan penyelesaian AI Bertanggungjawab mungkin kelihatan banyak, ia adalah usaha yang sangat berbaloi. Apabila bidang AI Generatif berkembang, lebih banyak alat untuk membantu pembangun mengintegrasikan tanggungjawab ke dalam aliran kerja mereka akan matang. Contohnya, [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) boleh membantu mengesan kandungan dan imej berbahaya melalui permintaan API.
+Walaupun usaha membangunkan penyelesaian AI Bertanggungjawab mungkin kelihatan banyak, usaha ini sangat berbaloi. Seiring dengan perkembangan bidang AI Generatif, lebih banyak alat yang membantu pembangun menyepadukan tanggungjawab dengan cekap ke dalam aliran kerja mereka akan matang. Contohnya, [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) boleh membantu mengesan kandungan dan imej yang memudaratkan melalui permintaan API.
 
-## Semakan Pengetahuan
+## Uji pengetahuan
 
 Apakah beberapa perkara yang perlu anda ambil berat untuk memastikan penggunaan AI yang bertanggungjawab?
 
-1. Bahawa jawapan adalah betul.
-1. Penggunaan berbahaya, bahawa AI tidak digunakan untuk tujuan jenayah.
-1. Memastikan AI bebas dari bias dan diskriminasi.
+1. Jawapan itu betul.
+1. Penggunaan yang memudaratkan, iaitu AI tidak digunakan untuk tujuan jenayah.
+1. Memastikan AI bebas daripada berat sebelah dan diskriminasi.
 
-A: 2 dan 3 adalah betul. AI Bertanggungjawab membantu anda mempertimbangkan cara untuk mengurangkan kesan berbahaya dan bias serta banyak lagi.
+J: 2 dan 3 adalah betul. AI Bertanggungjawab membantu anda mempertimbangkan cara mengurangkan kesan memudaratkan, berat sebelah dan banyak lagi.
 
 ## 🚀 Cabaran
 
-Baca tentang [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) dan lihat apa yang boleh anda gunakan untuk keperluan anda.
+Baca tentang [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) dan lihat perkara yang boleh anda gunakan.
 
-## Kerja Hebat, Teruskan Pembelajaran Anda
+## Syabas, Teruskan Pembelajaran Anda
 
-Selepas menyelesaikan pelajaran ini, lihat [koleksi Pembelajaran AI Generatif](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kami untuk terus meningkatkan pengetahuan AI Generatif anda!
+Selepas melengkapkan pelajaran ini, lihat [koleksi Pembelajaran AI Generatif kami](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) untuk terus meningkatkan pengetahuan anda tentang AI Generatif!
 
-Pergi ke Pelajaran 4 di mana kita akan melihat [Asas Kejuruteraan Prompt](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
+Pergi ke Pelajaran 4, tempat kita akan melihat [Asas Kejuruteraan Gesaan](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat penting, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

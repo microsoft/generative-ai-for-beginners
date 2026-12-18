@@ -1,13 +1,13 @@
-# Penyediaan data transkripsi
+# Persediaan data transkripsi
 
-Skrip penyediaan data transkripsi memuat turun transkrip video YouTube dan menyediakannya untuk digunakan dengan sampel Semantic Search with OpenAI Embeddings and Functions.
+Skrip persediaan data transkripsi memuat turun transkrip video YouTube dan menyediakannya untuk digunakan dengan contoh Carian Semantik menggunakan Pembenaman dan Fungsi OpenAI.
 
-Skrip penyediaan data transkripsi telah diuji pada keluaran terkini Windows 11, macOS Ventura dan Ubuntu 22.04 (dan ke atas).
+Skrip persediaan data transkripsi telah diuji pada keluaran terkini Windows 11, macOS Ventura dan Ubuntu 22.04 (dan ke atas).
 
 ## Cipta sumber Azure OpenAI Service yang diperlukan
 
 > [!IMPORTANT]
-> Kami mengesyorkan agar anda mengemas kini Azure CLI kepada versi terkini untuk memastikan keserasian dengan OpenAI
+> Kami mengesyorkan anda mengemas kini Azure CLI kepada versi terkini untuk memastikan keserasian dengan OpenAI
 > Lihat [Dokumentasi](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Cipta kumpulan sumber
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Sebarkan model berikut:
-   - `text-embedding-3-small` versi `1`, bernama `text-embedding-3-small`
-   - `gpt-5-mini` bernama `gpt-5-mini`
+   - `text-embedding-3-small` versi `1`bernama `text-embedding-3-small`
+   - `gpt-6-luna` versi `2026-09-22`bernama `gpt-6-luna`; semak [semakan kitar hayat penyedia](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) dan ketersediaan rantau terlebih dahulu
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,11 +53,12 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## Perisian yang diperlukan
@@ -66,24 +67,24 @@ az cognitiveservices account deployment create \
 
 ## Pemboleh ubah persekitaran
 
-Pemboleh ubah persekitaran berikut diperlukan untuk menjalankan skrip penyediaan data transkripsi YouTube.
+Pemboleh ubah persekitaran berikut diperlukan untuk menjalankan skrip persediaan data transkripsi YouTube.
 
 ### Pada Windows
 
-Anda disyorkan untuk menambahkan pemboleh ubah pada `user` pemboleh ubah persekitaran.
+Kami mengesyorkan agar anda menambahkan pemboleh ubah pada `user` pemboleh ubah persekitaran.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` untuk [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
 ### Pada Linux dan macOS
 
-Anda disyorkan untuk menambahkan pernyataan export berikut pada `~/.bashrc` atau `~/.zshrc` fail.
+Kami mengesyorkan agar anda menambahkan perintah eksport berikut pada `~/.bashrc` atau `~/.zshrc` fail.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +96,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Pasang pustaka Python yang diperlukan
 
-Skrip penyediaan data disertakan dalam repositori ini; anda tidak perlu mengklon repositori sampel yang berasingan. Dari direktori akar repositori, masuk ke folder scripts dan cipta persekitaran maya.
+Skrip penyediaan data disertakan dalam repositori ini; anda tidak perlu mengklon repositori contoh yang berasingan. Dari akar repositori, buka folder scripts dan cipta persekitaran maya.
 
 Pada Windows:
 
@@ -115,9 +116,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Jalankan skrip penyediaan data transkripsi YouTube
+## Jalankan skrip persediaan data transkripsi YouTube
 
-Jalankan arahan untuk sistem pengendalian anda daripada `08-building-search-applications/scripts` folder. Skrip ini memanggil YouTube Data API dan Azure OpenAI, yang mungkin dikenakan caj.
+Jalankan perintah untuk sistem pengendalian anda dari folder `08-building-search-applications/scripts` . Skrip ini memanggil YouTube Data API dan Azure OpenAI, yang mungkin dikenakan caj.
 
 ### Pada Windows
 
