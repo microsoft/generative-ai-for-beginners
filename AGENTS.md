@@ -130,6 +130,9 @@ npm start
 ### Running Jupyter Notebooks
 
 ```bash
+# Install Jupyter Notebook (not included in requirements.txt)
+python -m pip install notebook
+
 # Start Jupyter in the repository root
 jupyter notebook
 

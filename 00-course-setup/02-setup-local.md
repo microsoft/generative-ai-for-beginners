@@ -146,13 +146,14 @@ Refer to the [Conda environments guide](https://docs.conda.io/projects/conda/en/
 
 ### Step 1  Ensure Jupyter is installed
 
-To start Jupyter locally, head over to the terminal/command line, navigate to the course directory, and execute:
+To start Jupyter locally, head over to the terminal/command line, activate your course environment, navigate to the course directory, and execute:
 
 ```bash
+python -m pip install notebook
 jupyter notebook
 ```
 
-or
+or, if you already have JupyterHub set up:
 
 ```bash
 jupyterhub
@@ -160,7 +161,7 @@ jupyterhub
 
 This will start a Jupyter instance and the URL to access it will be shown within the command line window.
 
-Once you access the URL, you should see the course outline and be able to navigate to any `*.ipynb` file. For example, `08-building-search-applications/python/oai-solution.ipynb`.
+Once you access the URL, you should see the course files and be able to navigate to any `*.ipynb` file. For example, `08-building-search-applications/python/oai-solution.ipynb`.
 
 ## 3. Add Your API Keys
 
