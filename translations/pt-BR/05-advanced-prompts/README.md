@@ -4,11 +4,11 @@
 
 Vamos recapitular alguns aprendizados do capítulo anterior:
 
-> A _engenharia_ de prompts é o processo pelo qual **orientamos o modelo para gerar respostas mais relevantes** ao fornecer instruções ou contexto mais úteis.
+> A engenharia _de prompts_ é o processo pelo qual **orientamos o modelo a fornecer respostas mais relevantes** fornecendo instruções ou contexto mais úteis.
 
-Há também duas etapas para escrever prompts: construir o prompt, fornecendo contexto relevante, e a _otimização_, que consiste em aprimorar o prompt gradualmente.
+Também há duas etapas para escrever prompts: construir o prompt, fornecendo contexto relevante, e _otimizá-lo_, gradualmente.
 
-Neste ponto, já temos uma compreensão básica de como escrever prompts, mas precisamos nos aprofundar. Neste capítulo, você passará de experimentar vários prompts a entender por que um prompt é melhor do que outro. Você aprenderá a construir prompts seguindo algumas técnicas básicas que podem ser aplicadas a qualquer LLM.
+Neste ponto, já temos uma compreensão básica de como escrever prompts, mas precisamos nos aprofundar. Neste capítulo, você deixará de apenas experimentar vários prompts e passará a entender por que um prompt é melhor do que outro. Você aprenderá a construir prompts seguindo algumas técnicas básicas que podem ser aplicadas a qualquer LLM.
 
 ## Introdução
 
@@ -21,12 +21,12 @@ Neste capítulo, abordaremos os seguintes tópicos:
 
 Ao concluir esta lição, você será capaz de:
 
-- Aplicar técnicas de engenharia de prompts que melhoram os resultados dos seus prompts.
-- Fazer prompting que produza resultados variados ou determinísticos.
+- Aplicar técnicas de engenharia de prompts que aprimoram os resultados dos seus prompts.
+- Criar prompts que produzam resultados variados ou determinísticos.
 
 ## Engenharia de prompts
 
-Engenharia de prompts é o processo de criar prompts que produzirão o resultado desejado. A engenharia de prompts vai além de simplesmente escrever um prompt de texto. Não se trata de uma disciplina de engenharia, mas sim de um conjunto de técnicas que você pode aplicar para obter o resultado desejado.
+A engenharia de prompts é o processo de criar prompts que produzirão o resultado desejado. Ela envolve mais do que simplesmente escrever um texto como prompt. A engenharia de prompts não é uma disciplina de engenharia; é, na verdade, um conjunto de técnicas que você pode aplicar para obter o resultado desejado.
 
 ### Um exemplo de prompt
 
@@ -34,53 +34,53 @@ Vamos considerar um prompt básico como este:
 
 > Gere 10 perguntas sobre geografia.
 
-Nesse prompt, você está, na verdade, aplicando um conjunto de técnicas diferentes de prompting.
+Nesse prompt, você está aplicando, na verdade, um conjunto de diferentes técnicas de prompting.
 
 Vamos analisar isso.
 
-- **Contexto**, você especifica que o tema deve ser "geografia".
+- **Contexto**, você especifica que o assunto deve ser "geografia".
 - **Limitação da saída**, você quer no máximo 10 perguntas.
 
 ### Limitações de prompts simples
 
-Você pode obter ou não o resultado desejado. As perguntas serão geradas, mas geografia é um tema amplo, e talvez você não obtenha o que deseja pelos seguintes motivos:
+Talvez você obtenha o resultado desejado, talvez não. Você receberá perguntas geradas, mas geografia é um tema amplo e talvez não obtenha o que deseja pelos seguintes motivos:
 
 - **Tema amplo**, você não sabe se as perguntas serão sobre países, capitais, rios e assim por diante.
-- **Formato**, e se você quisesse que as perguntas fossem formatadas de uma determinada maneira?
+- **Formato**, e se você quisesse que as perguntas fossem formatadas de uma maneira específica?
 
 Como você pode ver, há muito a considerar ao criar prompts.
 
-Até agora, vimos um exemplo de prompt simples, mas a IA generativa é capaz de muito mais para ajudar pessoas em diversas funções e setores. Vamos explorar algumas técnicas básicas a seguir.
+Até agora, vimos um exemplo de prompt simples, mas a IA generativa é capaz de fazer muito mais para ajudar pessoas em diversas funções e setores. Vamos explorar algumas técnicas básicas.
 
 ### Técnicas de prompting
 
-Primeiro, precisamos entender que o prompting é uma propriedade _emergente_ de um LLM, o que significa que esse não é um recurso integrado ao modelo, mas algo que descobrimos à medida que o usamos.
+Primeiro, precisamos entender que o prompting é uma _propriedade emergente_ de um LLM, o que significa que não é um recurso incorporado ao modelo, mas algo que descobrimos ao usá-lo.
 
 Há algumas técnicas básicas que podemos usar para criar prompts para um LLM. Vamos explorá-las.
 
-- **Prompting zero-shot**, esta é a forma mais básica de prompting. É um único prompt que solicita uma resposta do LLM com base exclusivamente nos dados de treinamento dele.
-- **Prompting few-shot**, esse tipo de prompting orienta o LLM fornecendo um ou mais exemplos nos quais ele pode se apoiar para gerar a resposta.
-- **Cadeia de pensamento**, esse tipo de prompting diz ao LLM como dividir um problema em etapas.
-- **Conhecimento gerado**, para melhorar a resposta a um prompt, você pode fornecer fatos ou conhecimentos gerados além do próprio prompt.
+- **Prompting zero-shot**, esta é a forma mais básica de prompting. É um único prompt que solicita uma resposta ao LLM com base exclusivamente nos dados de treinamento dele.
+- **Prompting few-shot**, esse tipo de prompting orienta o LLM fornecendo um ou mais exemplos nos quais ele pode se basear para gerar a resposta.
+- **Cadeia de pensamento**, esse tipo de prompting indica ao LLM como dividir um problema em etapas.
+- **Conhecimento gerado**, para melhorar a resposta a um prompt, você pode fornecer fatos ou conhecimentos gerados junto com o prompt.
 - **Do mais simples ao mais complexo**, assim como a cadeia de pensamento, essa técnica consiste em dividir um problema em uma série de etapas e, em seguida, pedir que elas sejam executadas em ordem.
-- **Autorrefinamento**, essa técnica consiste em criticar a saída do LLM e, em seguida, pedir que ele a melhore.
-- **Prompting maiêutico**. O objetivo aqui é garantir que a resposta do LLM esteja correta, pedindo que ele explique várias partes da resposta. Essa é uma forma de autorrefinamento.
+- **Autorrefinamento**, essa técnica consiste em criticar a saída do LLM e, em seguida, pedir que ele a aprimore.
+- **Prompting maiêutico**. O objetivo aqui é garantir que a resposta do LLM esteja correta, pedindo que ele explique várias partes dela. Essa é uma forma de autorrefinamento.
 
 ### Prompting zero-shot
 
-Esse estilo de prompting é muito simples: consiste em um único prompt. Essa técnica provavelmente é a que você está usando ao começar a aprender sobre LLMs. Veja um exemplo:
+Este estilo de prompting é muito simples: consiste em um único prompt. Provavelmente é a técnica que você está usando ao começar a aprender sobre LLMs. Veja um exemplo:
 
 - Prompt: "O que é álgebra?"
-- Resposta: "Álgebra é um ramo da matemática que estuda símbolos matemáticos e as regras para manipular esses símbolos."
+- Resposta: "A álgebra é um ramo da matemática que estuda símbolos matemáticos e as regras para manipulá-los."
 
 ### Prompting few-shot
 
-Esse estilo de prompting ajuda o modelo fornecendo alguns exemplos junto com a solicitação. Consiste em um único prompt com dados adicionais específicos para a tarefa. Veja um exemplo:
+Este estilo de prompting ajuda o modelo fornecendo alguns exemplos junto com a solicitação. Consiste em um único prompt com dados adicionais específicos da tarefa. Veja um exemplo:
 
 - Prompt: "Escreva um poema no estilo de Shakespeare. Aqui estão alguns exemplos de sonetos de Shakespeare:
-  Soneto 18: 'Devo comparar-te a um dia de verão? És mais adorável e mais amena...'
-  Soneto 116: 'Não permita que eu impeça a união de mentes sinceras. O amor não é amor quando se altera ao encontrar alterações...'
-  Soneto 132: 'Teus olhos amo, e eles, compadecidos de mim, sabendo que teu coração me atormenta com desdém,...'
+  Soneto 18: 'Devo comparar-te a um dia de verão? Tu és mais adorável e mais amena...'
+  Soneto 116: 'Que eu não impeça a união de almas verdadeiras. Amor não é amor se muda quando encontra mudança...'
+  Soneto 132: 'Amo teus olhos, que, compadecidos de mim, sabendo que teu coração me atormenta com desdém,...'
   Agora, escreva um soneto sobre a beleza da lua."
 - Resposta: "No céu, a lua brilha suavemente, em luz prateada que espalha sua graça gentil,..."
 
@@ -88,7 +88,7 @@ Os exemplos fornecem ao LLM o contexto, o formato ou o estilo da saída desejada
 
 ### Cadeia de pensamento
 
-A cadeia de pensamento é uma técnica muito interessante, pois consiste em conduzir o LLM por uma série de etapas. A ideia é instruir o LLM de modo que ele entenda como fazer algo. Considere o exemplo a seguir, com e sem cadeia de pensamento:
+A cadeia de pensamento é uma técnica muito interessante, pois conduz o LLM por uma série de etapas. A ideia é instruir o LLM de modo que ele entenda como fazer algo. Considere o exemplo a seguir, com e sem cadeia de pensamento:
 
     - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
     - Answer: 5
@@ -97,30 +97,30 @@ O LLM responde 5, o que está incorreto. A resposta correta é 1 maçã, de acor
 
 Então, como podemos ensinar o LLM a fazer isso corretamente?
 
-Vamos tentar a cadeia de pensamento. Aplicá-la significa:
+Vamos experimentar a cadeia de pensamento. Aplicar a cadeia de pensamento significa:
 
 1. Dar ao LLM um exemplo semelhante.
-1. Mostrar o cálculo e como calculá-lo corretamente.
+1. Mostrar o cálculo e como fazê-lo corretamente.
 1. Fornecer o prompt original.
 
 Veja como:
 
-- Prompt: "Lisa tem 7 maçãs, joga 1 maçã fora, dá 4 maçãs a Bart e Bart devolve uma:
+- Prompt: "Lisa tem 7 maçãs, joga 1 fora, dá 4 maçãs para Bart e Bart devolve uma:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alice tem 5 maçãs, joga 3 maçãs fora, dá 2 para Bob e Bob devolve uma. Quantas maçãs Alice tem?"
+  Alice tem 5 maçãs, joga 3 fora, dá 2 para Bob e Bob devolve uma. Quantas maçãs Alice tem?"
   Resposta: 1
 
-Observe como escrevemos prompts consideravelmente mais longos, com outro exemplo, um cálculo e, depois, o prompt original, chegando à resposta correta: 1.
+Observe como escrevemos prompts consideravelmente mais longos, com outro exemplo, um cálculo e, em seguida, o prompt original, e chegamos à resposta correta: 1.
 
 Como você pode ver, a cadeia de pensamento é uma técnica muito poderosa.
 
 ### Conhecimento gerado
 
-Muitas vezes, ao construir um prompt, você quer usar dados da sua própria empresa. Você quer que parte do prompt venha da empresa e que a outra parte seja o prompt propriamente dito, que lhe interessa.
+Muitas vezes, ao criar um prompt, você vai querer usar dados da sua própria empresa. Uma parte do prompt deve vir da empresa, e a outra deve ser o prompt propriamente dito, que é o que você quer consultar.
 
-Por exemplo, veja como seu prompt poderia ser se você trabalhasse no setor de seguros:
+Por exemplo, se você trabalha no setor de seguros, seu prompt poderia ser assim:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,7 +131,7 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Acima, você pode ver como o prompt é construído usando um modelo. Nesse modelo, há diversas variáveis, indicadas por `{{variable}}`, que serão substituídas por valores reais provenientes de uma API da empresa.
+Acima, você vê como o prompt é construído usando um modelo. Nesse modelo, há diversas variáveis, indicadas por `{{variable}}`, que serão substituídas por valores reais provenientes de uma API da empresa.
 
 Veja um exemplo de como o prompt poderia ficar depois que as variáveis fossem substituídas por conteúdo da sua empresa:
 
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Executar esse prompt em um LLM produzirá uma resposta como esta:
+Ao executar esse prompt em um LLM, você obterá uma resposta como esta:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Como você pode ver, ele também sugere o seguro de vida, o que não deveria. Esse resultado indica que precisamos otimizar o prompt, deixando mais claro o que ele pode permitir. Depois de algumas _tentativas e erros_, chegamos ao seguinte prompt:
+Como você pode ver, ele também sugere o seguro de vida, o que não deveria fazer. Esse resultado indica que precisamos otimizar o prompt, deixando mais claro o que ele pode permitir. Depois de algumas tentativas e erros, _tentativas e erros_, chegamos ao seguinte prompt:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,7 +174,7 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Observe como adicionar _tipo_ e _custo_, além de usar a palavra-chave _restringir_, ajuda o LLM a entender o que queremos.
+Observe que adicionar _tipo_ e _custo_ e também usar a palavra-chave _restringir_ ajuda o LLM a entender o que queremos.
 
 Agora, obtemos a seguinte resposta:
 
@@ -182,36 +182,36 @@ Agora, obtemos a seguinte resposta:
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-O objetivo deste exemplo era mostrar que, embora estejamos usando uma técnica básica como _conhecimento gerado_, na maioria dos casos ainda precisamos otimizar o prompt para obter o resultado desejado.
+O objetivo deste exemplo era mostrar que, mesmo usando uma técnica básica como _conhecimento gerado_, ainda precisamos otimizar o prompt na maioria dos casos para obter o resultado desejado.
 
 ### Do mais simples ao mais complexo
 
-A ideia do prompting do mais simples ao mais complexo é dividir um problema maior em subproblemas. Assim, você ajuda a orientar o LLM sobre como "conquistar" o problema maior. Um bom exemplo seria a ciência de dados, em que você pode pedir ao LLM que divida um problema da seguinte forma:
+A ideia do prompting do mais simples ao mais complexo é dividir um problema maior em subproblemas. Assim, você ajuda a orientar o LLM sobre como "conquistar" o problema maior. Um bom exemplo seria a ciência de dados, em que você pode pedir ao LLM para dividir um problema desta forma:
 
 > Prompt: Como fazer ciência de dados em 5 etapas?
 
-Com seu assistente de IA respondendo:
+O assistente de IA responderia:
 
 1. Coletar dados
-1. Limpar dados
-1. Analisar dados
-1. Plotar dados
-1. Apresentar dados
+1. Limpar os dados
+1. Analisar os dados
+1. Plotar os dados
+1. Apresentar os dados
 
-### Autorrefinamento: critique os resultados
+### Autorrefinamento: criticar os resultados
 
-Com IAs generativas e LLMs, não dá para confiar na saída. É preciso verificá-la. Afinal, o LLM simplesmente apresenta o que tem maior probabilidade de dizer em seguida, não o que está correto. Portanto, uma boa ideia é pedir ao LLM que critique a si mesmo, o que nos leva à técnica de autorrefinamento.
+Não se pode confiar na saída de IAs generativas e LLMs. É preciso verificá-la. Afinal, o LLM apenas apresenta o que provavelmente viria a seguir, não o que está correto. Portanto, uma boa ideia é pedir ao LLM que critique a si mesmo, o que nos leva à técnica de autorrefinamento.
 
-O processo funciona seguindo estas etapas:
+O processo funciona da seguinte maneira:
 
-1. Prompt inicial pedindo ao LLM que resolva um problema
+1. Prompt inicial pedindo ao LLM para resolver um problema
 1. O LLM responde
-1. Você critica a resposta e pede à IA que a melhore
+1. Você critica a resposta e pede à IA que a aprimore
 1. O LLM responde novamente, desta vez considerando a crítica e sugerindo soluções que encontrou
 
 Você pode repetir esse processo quantas vezes quiser.
 
-Veja um exemplo que usa essa técnica:
+Veja um exemplo usando essa técnica:
 
 > Prompt: "Crie uma API Web em Python com rotas para produtos e clientes"
 
@@ -261,11 +261,11 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Como você pode ver, a resposta da IA acima melhora o código sugerido inicialmente graças à crítica da primeira resposta.
+Como você pode ver, a resposta da IA acima aprimora o primeiro código sugerido graças à crítica da primeira resposta.
 
 ### Prompting maiêutico
 
-O prompting maiêutico é uma técnica semelhante ao autorrefinamento, mas se concentra mais em pedir ao LLM que explique a si mesmo. O objetivo é reduzir inconsistências na saída do LLM e garantir que ele chegue à resposta correta. O fluxo de trabalho é:
+O prompting maiêutico é uma técnica semelhante ao autorrefinamento, mas consiste mais em pedir ao LLM que explique seu raciocínio. O objetivo é reduzir inconsistências na saída do LLM e garantir que ele chegue à resposta correta. O fluxo de trabalho a seguir é:
 
 1. Peça ao LLM que responda a uma pergunta
 1. Para cada parte da resposta, peça ao LLM que a explique com mais detalhes.
@@ -276,7 +276,7 @@ Repita as etapas 2 e 3 até analisar todas as partes e ficar satisfeito com a re
 Veja um exemplo de prompt:
 
 > prompt: Como posso criar um plano de crise para mitigar uma pandemia em 5 etapas?
-> resposta do LLM:
+> Resposta do LLM:
 
 ```text
 1. Identify the risks
@@ -286,7 +286,7 @@ Veja um exemplo de prompt:
 1. Identify the communication channels
 ```
 
-Foram identificadas 5 etapas, mas podemos determinar se estão corretas? Vamos pedir ao LLM que explique cada etapa:
+Ele identificou 5 etapas, mas podemos determinar se estão corretas? Vamos pedir ao LLM que explique cada etapa:
 
 > prompt: Explique a primeira etapa com mais detalhes. Quais são os riscos de uma pandemia, em detalhes?
 
@@ -300,7 +300,7 @@ The risks are the following:
 - Loss of employees
 ```
 
-Neste ponto, queremos garantir que o LLM esteja correto, então pedimos que explique o primeiro risco com mais detalhes e esperamos que a explicação seja consistente com a resposta acima:
+Neste ponto, queremos garantir que o LLM esteja correto. Por isso, pedimos que explique o primeiro risco com mais detalhes e esperamos que a explicação seja coerente com a resposta acima:
 
 > prompt: Em uma pandemia, qual é o maior risco e por quê?
 
@@ -314,11 +314,11 @@ The biggest risk is loss of life because it's the most important thing to protec
 The two biggest risks are loss of life and loss of business.
 ```
 
-Neste ponto, o LLM é consistente e menciona "vida" e "negócios" como os dois principais riscos. Agora podemos prosseguir para a próxima etapa com bastante confiança. No entanto, não devemos confiar cegamente no LLM; devemos sempre verificar a saída.
+Neste ponto, o LLM é coerente e menciona "vida" e "negócios" como os dois principais riscos. Agora podemos passar à próxima etapa com razoável confiança. No entanto, não devemos confiar cegamente no LLM; devemos sempre verificar a saída.
 
 ## Varie sua saída
 
-Os LLMs são não determinísticos por natureza, o que significa que você obterá resultados diferentes sempre que executar o mesmo prompt. Experimente o seguinte prompt, por exemplo:
+Os LLMs são não determinísticos por natureza, ou seja, você obterá resultados diferentes sempre que executar o mesmo prompt. Por exemplo, experimente o seguinte prompt:
 
 > "Gere código para uma API Web em Python"
 
@@ -356,7 +356,7 @@ if __name__ == '__main__':
 
 ```
 
-Executar o mesmo prompt novamente gera uma resposta um pouco diferente:
+Executar o mesmo prompt novamente gera uma resposta ligeiramente diferente:
 
 ```python
 #import necessary packages
@@ -424,15 +424,15 @@ def api_id():
 app.run()
 ```
 
-> Então, a variação da saída é um problema?
+> Então, uma saída variável é um problema?
 
-Depende do que você está tentando fazer. Se quiser uma resposta específica, então é um problema. Se estiver tudo bem obter uma saída variada, como "Gere quaisquer 3 perguntas sobre geografia", então não é um problema.
+Depende do que você está tentando fazer. Se quiser uma resposta específica, é um problema. Se não se importar com uma saída variável, como "Gere quaisquer 3 perguntas sobre geografia", então não é um problema.
 
 ### Usando a temperatura para variar sua saída
 
-Certo, decidimos que queremos limitar a saída para que seja mais previsível, ou seja, mais determinística. Como fazemos isso?
+Certo, decidimos que queremos limitar a saída para torná-la mais previsível, ou seja, mais determinística. Como fazemos isso?
 
-A temperatura é um valor entre 0 e 1, em que 0 é o mais determinístico e 1 é o mais variado. O valor padrão é 0.7. Vamos ver o que acontece em duas execuções do mesmo prompt com a temperatura definida como 0.1:
+A temperatura é um valor entre 0 e 1: 0 é o valor mais determinístico e 1, o mais variável. O valor padrão é 0,7. Vamos ver o que acontece em duas execuções do mesmo prompt com a temperatura definida como 0,1:
 
 > "Gere código para uma API Web em Python"
 
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-Executar o prompt novamente nos dá este resultado:
+Executar o prompt novamente produz este resultado:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Há apenas uma pequena diferença entre essas duas saídas. Vamos fazer o oposto desta vez e definir a temperatura como 0.9:
+Há apenas uma pequena diferença entre essas duas saídas. Agora vamos fazer o oposto: definir a temperatura como 0,9.
 
 ```python
 # Import necessary libraries
@@ -542,7 +542,7 @@ if __name__ == '__main__':
 
 ```
 
-e a segunda tentativa com o valor de temperatura 0.9:
+e a segunda tentativa com o valor da temperatura em 0,9:
 
 ```python
 import flask
@@ -568,27 +568,27 @@ def home():
 
 ```
 
-Como você pode ver, os resultados não poderiam ser mais diferentes.
+Como você pode ver, os resultados são muito diferentes entre si.
 
-> Observação: há mais parâmetros que você pode alterar para variar a saída, como top-k, top-p, penalidade de repetição, penalidade de comprimento e penalidade de diversidade, mas eles estão fora do escopo deste currículo.
+> Observe que há outros parâmetros que você pode alterar para variar a saída, como top-k, top-p, penalidade de repetição, penalidade de comprimento e penalidade de diversidade, mas eles estão fora do escopo deste currículo.
 
 ## Boas práticas
 
-Há muitas práticas que você pode aplicar para tentar obter o que deseja. Você encontrará seu próprio estilo à medida que usar cada vez mais a criação de prompts.
+Há muitas práticas que você pode aplicar para tentar obter o que deseja. Você encontrará seu próprio estilo à medida que usar cada vez mais a engenharia de prompts.
 
 Além das técnicas que abordamos, há algumas boas práticas a considerar ao criar prompts para um LLM.
 
 Aqui estão algumas boas práticas a considerar:
 
-- **Especifique o contexto**. O contexto é importante; quanto mais detalhes você especificar, como domínio, tópico etc., melhor.
-- Limite a saída. Se quiser um número específico de itens ou um comprimento específico, especifique isso.
-- **Especifique tanto o que quanto o como**. Lembre-se de mencionar tanto o que você quer quanto como quer isso. Por exemplo: "Crie uma API Web em Python com rotas para produtos e clientes e divida-a em 3 arquivos".
-- **Use modelos**. Muitas vezes, você vai querer enriquecer seus prompts com dados da sua empresa. Use modelos para fazer isso. Os modelos podem ter variáveis que você substitui por dados reais.
+- **Especifique o contexto**. O contexto é importante: quanto mais detalhes você especificar, como domínio, tópico etc., melhor.
+- Limite a saída. Se quiser um número específico de itens ou um tamanho específico, especifique isso.
+- **Especifique o que e como**. Lembre-se de mencionar tanto o que você quer quanto como quer, por exemplo: "Crie uma API Web em Python com as rotas products e customers e divida-a em 3 arquivos".
+- **Use modelos**. Muitas vezes, você vai querer enriquecer seus prompts com dados da sua empresa. Use modelos para isso. Os modelos podem ter variáveis que você substitui por dados reais.
 - **Escreva corretamente**. Os LLMs podem fornecer uma resposta correta, mas, se você escrever corretamente, obterá uma resposta melhor.
 
-## Tarefa
+## Atividade
 
-Na raiz do repositório, instale as dependências da tarefa do Flask e da solução de referência.
+Na raiz do repositório, instale as dependências da atividade do Flask e da solução de referência.
 
 ```bash
 python -m pip install -r 05-advanced-prompts/python/requirements.txt
@@ -600,7 +600,7 @@ Execute o projeto inicial a partir da raiz do repositório.
 python 05-advanced-prompts/python/aoai-assignment.py
 ```
 
-Veja um código em Python que mostra como criar uma API simples usando Flask:
+Este é um código em Python que mostra como criar uma API simples usando Flask:
 
 ```python
 from flask import Flask, request
@@ -620,10 +620,10 @@ Use um assistente de IA, como o GitHub Copilot ou o ChatGPT, e aplique a técnic
 
 ## Solução
 
-Tente resolver a tarefa adicionando prompts adequados ao código.
+Tente resolver a atividade adicionando prompts adequados ao código.
 
 > [!TIP]
-> Formule um prompt pedindo para ele fazer melhorias. É uma boa ideia limitar o número de melhorias. Você também pode pedir para melhorar de uma determinada forma, por exemplo, em relação à arquitetura, ao desempenho, à segurança etc.
+> Formule um prompt pedindo para melhorar o código; é uma boa ideia limitar o número de melhorias. Você também pode pedir para melhorá-lo de uma maneira específica, por exemplo, em relação à arquitetura, ao desempenho, à segurança etc.
 
 [Solução](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
 
@@ -633,25 +633,25 @@ Depois de parar o servidor do projeto inicial, execute a solução usando o mesm
 python 05-advanced-prompts/python/aoai-solution.py
 ```
 
-## Teste de conhecimentos
+## Verificação de conhecimentos
 
-Por que eu usaria a criação de prompts com cadeia de pensamento? Mostre-me 1 resposta correta e 2 respostas incorretas.
+Por que eu usaria a técnica de prompting chain-of-thought? Mostre-me 1 resposta correta e 2 respostas incorretas.
 
 1. Para ensinar o LLM a resolver um problema.
 1. B, Para ensinar o LLM a encontrar erros no código.
-1. C, Para instruir o LLM a propor diferentes soluções.
+1. C, Para instruir o LLM a propor soluções diferentes.
 
-A: 1, porque a cadeia de pensamento consiste em mostrar ao LLM como resolver um problema, fornecendo uma série de etapas e problemas semelhantes, além de explicar como eles foram resolvidos.
+A: 1, porque chain-of-thought consiste em mostrar ao LLM como resolver um problema, fornecendo uma série de etapas, além de problemas semelhantes e as respectivas soluções.
 
 ## 🚀 Desafio
 
-Você acabou de usar a técnica "self-refine" na tarefa. Escolha qualquer programa que você criou e pense nas melhorias que gostaria de implementar. Agora, use a técnica "self-refine" para aplicar as mudanças propostas. O que você achou do resultado: melhor ou pior?
+Você acabou de usar a técnica self-refine na atividade. Escolha qualquer programa que tenha criado e pense nas melhorias que gostaria de aplicar a ele. Agora, use a técnica self-refine para aplicar as mudanças propostas. O que achou do resultado: ficou melhor ou pior?
 
 ## Muito bem! Continue aprendendo
 
-Depois de concluir esta lição, confira nossa [coleção de aprendizado de IA generativa](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) para continuar aprofundando seus conhecimentos sobre IA generativa!
+Depois de concluir esta lição, confira nossa [coleção de aprendizado sobre IA generativa](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) para continuar aprofundando seus conhecimentos sobre IA generativa!
 
-Acesse a Lição 6, na qual aplicaremos nossos conhecimentos de Engenharia de Prompts [criando aplicativos de geração de texto](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
+Acesse a Lição 6, na qual aplicaremos nossos conhecimentos de engenharia de prompts [para criar aplicativos de geração de texto](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 
