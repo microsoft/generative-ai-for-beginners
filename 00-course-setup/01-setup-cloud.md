@@ -10,7 +10,7 @@ Codespaces gives you a free, browser-based VS Code instance with all dependencie
 | Benefit | What it means for you |
 |---------|----------------------|
 | ✅ Zero installs | Works on Chromebook, iPad, school lab PCs… |
-| ✅ Pre-built dev container | Python 3, Node.js, .NET, Java already inside |
+| ✅ Pre-built dev container | Python 3.14, Node.js 22 and the .NET SDK already inside |
 | ✅ Free quota | Personal accounts get **120 core-hours / 60 GB-hours per month** |
 
 > 💡 **Tip**  

@@ -205,7 +205,7 @@ jobs:
 
 ### 6.1 DevContainer Enhancements
 
-Implemented in [`.devcontainer/devcontainer.json`](../.devcontainer/devcontainer.json) and [`.devcontainer/post-create.sh`](../.devcontainer/post-create.sh): the container now ships Pylance, the Black formatter, Ruff, ESLint, Prettier, and Copilot extensions, enables format-on-save wired to the repo's Black/Prettier config, and installs the developer tooling (`ruff`, `black`, `mypy`, `pytest`) so the [code-quality workflow](../.github/workflows/code-quality.yml) can be reproduced locally. The `mcr.microsoft.com/devcontainers/universal` base image already bundles Python and Node, so no extra features are required. The illustrative baseline was:
+Implemented in [`.devcontainer/devcontainer.json`](../.devcontainer/devcontainer.json) and [`.devcontainer/post-create.sh`](../.devcontainer/post-create.sh): the container now ships Pylance, the Black formatter, Ruff, ESLint, Prettier, and Copilot extensions, enables format-on-save wired to the repo's Black/Prettier config, and installs the developer tooling (`ruff`, `black`, `mypy`, `pytest`) so the [code-quality workflow](../.github/workflows/code-quality.yml) can be reproduced locally. The container now starts from the prebuilt `mcr.microsoft.com/devcontainers/python:3.14-trixie` image and adds pinned Node.js and .NET features, which avoids compiling Python during Codespace creation. The illustrative baseline was:
 
 ```json
 {

@@ -284,7 +284,7 @@ they validate request serialization and response handling, not hosted inference.
 1. Repository includes `.devcontainer/devcontainer.json`
 2. Post-create script installs Python dependencies automatically
 3. Extensions for Python and Jupyter are pre-configured
-4. Environment is based on `mcr.microsoft.com/devcontainers/universal:2.13`, with Python 3.14.11 selected by the Python feature
+4. Environment is based on the prebuilt `mcr.microsoft.com/devcontainers/python:3.14-trixie` image (latest Python 3.14 patch), with pinned features for Node.js 22 and the .NET LTS SDK plus the .NET 8 runtime used by Lesson 17
 
 ## Deployment and Publishing
 
