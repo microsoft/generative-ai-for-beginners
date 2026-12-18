@@ -1,53 +1,64 @@
-# Noțiuni introductive despre acest curs
+# Cum să începi acest curs
 
-Suntem foarte încântați că începeți acest curs și abia așteptăm să vedem ce vă inspiră să creați cu IA generativă!
+Suntem foarte încântați să începi acest curs și să vedem ce te inspiră să creezi cu IA generativă!
 
-Pentru a vă asigura reușita, această pagină prezintă pașii de configurare, cerințele tehnice și locurile unde puteți cere ajutor, dacă este nevoie.
+Pentru a-ți asigura succesul, această pagină prezintă pașii de configurare, cerințele tehnice și unde poți cere ajutor, dacă ai nevoie.
 
 ## Pașii de configurare
 
-Pentru a începe acest curs, va trebui să parcurgeți pașii următori.
+Pentru a începe cursul, trebuie să parcurgi următorii pași.
 
-### 1. Creați un fork al acestui repo
+Mai întâi, alege unde va rula **model** ul tău. Rularea Python pe laptopul tău nu
+înseamnă automat că o lecție funcționează offline: exemplele din cloud trimit în continuare solicitări către
+furnizorul configurat. Consultă ghidul despre [furnizori și ciclul de viață](./03-providers.md?WT.mc_id=academic-105485-koreyst)
+înainte de a alege un model sau de a plăti pentru o implementare.
 
-[Creați un fork al întregului repo](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) în propriul cont GitHub, pentru a putea modifica orice cod și a finaliza provocările. De asemenea, puteți [să acordați o stea repo-ului (🌟) acestui repo](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) pentru a-l găsi mai ușor, împreună cu repo-urile asociate.
+| Obiectivul tău | Punct de pornire |
+| --- | --- |
+| Folosește modele cloud Microsoft Foundry | Urmează pașii de configurare pentru [furnizorul cloud](./03-providers.md?WT.mc_id=academic-105485-koreyst#configure-microsoft-foundry-models-from-portal). Fiecare model necesită o implementare, o metodă de autentificare permisă și o verificare a ciclului de viață. |
+| Folosește o resursă Foundry cu cheile API dezactivate | Folosește [exemplul Python fără cheie din Lecția 06](./03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation) sau configurarea proprie a Lecției 17. Alte exemple care folosesc chei trebuie adaptate; simpla autentificare prin CLI nu le schimbă metoda de autentificare. |
+| Inspectează un model descărcat pe propriul dispozitiv | Urmează [diagnosticul text Foundry Local](../19-slm/README.md?WT.mc_id=academic-105485-koreyst#foundry-local-text-diagnostic). Este o verificare preliminară opțională, nu un înlocuitor aprobat pentru șase luni pentru laboratoarele din cloud. Rulează-l nativ, în afara Codespaces. |
 
-### 2. Creați un codespace
+### 1. Creează un fork al acestui depozit
 
-Pentru a evita problemele legate de dependențe la rularea codului, vă recomandăm să parcurgeți acest curs într-un [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
+[Creează un fork al întregului depozit](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) în contul tău GitHub, pentru a putea modifica orice cod și a rezolva provocările. De asemenea, poți [acorda o stea acestui (🌟) depozit](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) ca să-l găsești mai ușor, împreună cu depozitele asociate.
 
-În fork-ul dvs.: **Code -> Codespaces -> Nou pe main**
+### 2. Creează un codespace
 
-![Casetă de dialog cu butoane pentru crearea unui codespace](../../../translated_images/ro/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
+Pentru a evita problemele de dependențe la rularea codului, îți recomandăm să parcurgi acest curs într-un [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
 
-#### 2.1 Adăugați un secret pentru exemplele OpenAI
+În fork-ul tău: **Code -> Codespaces -> New on main**
 
-1. ⚙️ Pictograma rotiță -> Paleta de comenzi-> Codespaces : Gestionați secretele utilizatorului -> Adăugați un secret nou.
-2. Nume OPENAI_API_KEY, lipiți cheia și salvați.
+![Fereastră de dialog care afișează butoanele pentru crearea unui codespace](../../../translated_images/ro/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-Pentru [Lecția 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), omiteți acest pas privind cheia API. Exemplele sale Python și .NET folosesc autentificarea Microsoft Entra ID cu un proiect Foundry. Urmați instrucțiunile specifice lecției pentru configurarea dependențelor și a mediului, inclusiv Python 3.12+ (se recomandă 3.14.11) sau SDK-ul .NET 8 ori o versiune ulterioară.
+#### 2.1 Adaugă un secret pentru exemplele OpenAI
+
+1. ⚙️ Pictograma rotiță -> Command Pallete-> Codespaces : Manage user secret -> Adaugă un secret nou.
+2. Nume OPENAI_API_KEY, lipește cheia și apasă Save.
+
+Pentru [Lecția 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), omite acest pas pentru cheia API. Exemplele sale Python și .NET folosesc autentificarea Microsoft Entra ID cu un proiect Foundry. Urmează pașii proprii lecției pentru dependențe și configurarea mediului, inclusiv Python 3.12+ (se recomandă 3.14.11) sau SDK-ul .NET 8 ori o versiune ulterioară.
 
 ### 3. Ce urmează?
 
-| Vreau să…          | Accesați…                                                                  |
+| Vreau să…          | Accesează…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Începeți lecția 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
-| Lucrați offline        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
-| Configurați un furnizor LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
-| Cunoașteți alți cursanți | [Alăturați-vă serverului nostru Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Începe Lecția 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Lucrează offline        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| Configurează un furnizor LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| Cunoaște alți cursanți | [Alătură-te serverului nostru Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## Depanare
 
 
-| Simptom                                   | Soluție                                                             |
+| Simptom                                   | Remediere                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
-| Crearea containerului s-a blocat > 10 min            | **Codespaces ➜ „Reconstruiți containerul”**                            |
-| `python: command not found`               | Terminalul nu s-a conectat; faceți clic pe **+** ➜ *bash*                    |
-| `401 Unauthorized` de la OpenAI            | Greșită / expirată `OPENAI_API_KEY`                                |
-| În VS Code apare „Se montează containerul de dezvoltare…”   | Reîmprospătați fila browserului — uneori Codespaces pierde conexiunea   |
+| Crearea containerului s-a blocat > 10 min            | **Codespaces ➜ „Rebuild Container””**                            |
+| `python: command not found`               | Terminalul nu s-a conectat; apasă **+** ➜ *bash*                    |
+| `401 Unauthorized` de la OpenAI            | Greșit / expirat `OPENAI_API_KEY`                                |
+| VS Code afișează „Dev container mounting…”   | Reîmprospătează fila browserului — uneori Codespaces pierde conexiunea   |
 | Lipsește nucleul notebookului                   | Meniul Notebook ➜ **Kernel ▸ Select Kernel ▸ Python 3**           |
 
-   Sisteme Unix:
+   Sisteme bazate pe Unix:
 
    ```bash
    touch .env
@@ -59,24 +70,24 @@ Pentru [Lecția 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst),
    echo . > .env
    ```
 
-3. **Editați `.env` fișierul**: Deschideți `.env` fișierul într-un editor de text (de exemplu, VS Code, Notepad++ sau orice alt editor). Adăugați următoarele rânduri în fișier, înlocuind valorile substituente cu punctul final și cheia Microsoft Foundry Models reale (consultați [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) pentru a afla cum să le obțineți):
+3. **Editează `.env` fișierul**: Deschide `.env` fișierul într-un editor de text (de exemplu, VS Code, Notepad++ sau orice alt editor). Adaugă următoarele linii în fișier, înlocuind substituenții cu adresa endpoint și cheia reale pentru Microsoft Foundry Models (consultă [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) pentru a afla cum le obții):
 
-   > **Notă:** Folosiți [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) pentru modelele găzduite. [Lecția 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) folosește Microsoft Entra ID în locul cheilor API pentru modele; urmați instrucțiunile de configurare specifice lecției.
+   > **Notă:** Folosește [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) pentru modelele găzduite. [Lecția 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) folosește Microsoft Entra ID, nu chei API pentru modele; urmează pașii de configurare specifici lecției.
 
    ```env
    AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Salvați fișierul**: Salvați modificările și închideți editorul de text.
+4. **Salvează fișierul**: Salvează modificările și închide editorul de text.
 
-5. **Instalați `python-dotenv`**: Dacă nu ați făcut-o deja, va trebui să instalați pachetul `python-dotenv` pentru a încărca variabilele de mediu din fișierul `.env` în aplicația Python. Îl puteți instala folosind `pip`:
+5. **Instalează `python-dotenv`**: Dacă nu ai făcut-o deja, va trebui să instalezi pachetul `python-dotenv` pentru a încărca variabilele de mediu din fișierul `.env` în aplicația ta Python. Îl poți instala folosind `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Încărcarea variabilelor de mediu în scriptul Python**: În scriptul Python, folosiți pachetul `python-dotenv` pentru a încărca variabilele de mediu din fișierul `.env` :
+6. **Încarcă variabilele de mediu în scriptul Python**: În scriptul Python, folosește pachetul `python-dotenv` pentru a încărca variabilele de mediu din fișierul `.env` :
 
    ```python
    from dotenv import load_dotenv
@@ -92,33 +103,33 @@ Pentru [Lecția 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst),
    print(endpoint)
    ```
 
-Gata! Ați creat cu succes un fișier `.env` , ați adăugat acreditările Microsoft Foundry Models și le-ați încărcat în aplicația Python.
+Gata! Ai creat cu succes fișierul `.env` , ai adăugat acreditările Microsoft Foundry Models și le-ai încărcat în aplicația ta Python.
 
-## Cum să rulați local pe computer
+## Cum să rulezi local pe computer
 
-Pentru a rula exemplele Python local, [instalați Python 3.14.11](https://www.python.org/downloads/release/python-31411/) și urmați [ghidul de configurare locală](./02-setup-local.md?WT.mc_id=academic-105485-koreyst). Versiunea minimă necesară pentru curs este Python 3.12. Lecția 17 are propriile dependențe; alternativa sa .NET necesită SDK-ul .NET 8 sau o versiune ulterioară.
+Pentru a rula exemplele Python local, [instalează Python 3.14.11](https://www.python.org/downloads/release/python-31411/) și urmează ghidul de [configurare locală](./02-setup-local.md?WT.mc_id=academic-105485-koreyst). Python 3.12 este versiunea minimă pentru curs. Lecția 17 are propriile dependențe; alternativa .NET necesită SDK-ul .NET 8 sau o versiune ulterioară.
 
-Apoi, pentru a folosi repo-ul, trebuie să îl clonați:
+Apoi, pentru a folosi depozitul, trebuie să-l clonezi:
 
 ```shell
 git clone https://github.com/microsoft/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-După ce ați descărcat toate fișierele, puteți începe!
+După ce ai clonat totul, poți începe!
 
 ## Pași opționali
 
 ### Instalarea Miniconda
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) este un program de instalare simplu pentru instalarea [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python și a câtorva pachete.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) este un program de instalare simplu pentru [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python, precum și câteva pachete.
 Conda este un manager de pachete care facilitează configurarea și comutarea între diferite [**medii virtuale**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) Python și pachete. Este util și pentru instalarea pachetelor care nu sunt disponibile prin `pip`.
 
-Puteți urma [ghidul de instalare MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) pentru a o configura.
+Poți urma [ghidul de instalare MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) pentru a-l configura.
 
-După instalarea Miniconda, trebuie să clonați [repo-ul](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (dacă nu ați făcut-o deja)
+După instalarea Miniconda, trebuie să clonezi depozitul [repository](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (dacă nu ai făcut-o deja)
 
-Folosiți fișierul `.devcontainer/environment.yml` furnizat. Acesta selectează cea mai recentă versiune Python
+Folosește fișierul `.devcontainer/environment.yml` furnizat. Acesta selectează cea mai recentă versiune Python
 3.14 disponibilă în canalul `defaults` Conda:
 
 ```yml
@@ -130,12 +141,12 @@ dependencies:
   - pip
 ```
 
-Versiunile Conda pot apărea cu întârziere față de cele de pe Python.org. Pentru a folosi exact versiunea Python 3.14.11,
-urmați opțiunea de instalare nativă Python din [ghidul de configurare locală](./02-setup-local.md?WT.mc_id=academic-105485-koreyst).
-Pentru o lecție cu propriul fișier de cerințe, creați un mediu separat și
-instalați acele cerințe, în loc să combinați stive SDK.
+Versiunile Conda pot apărea cu întârziere față de Python.org. Pentru a folosi exact versiunea Python 3.14.11,
+urmează opțiunea Python nativă din [ghidul de configurare locală](./02-setup-local.md?WT.mc_id=academic-105485-koreyst).
+Pentru o lecție cu propriul fișier de cerințe, creează un mediu separat și
+instalează cerințele respective, în loc să amesteci seturi de SDK-uri.
 
-După ce ați făcut acest lucru, puteți crea mediul Conda rulând comenzile de mai jos în linia de comandă/terminal
+După aceea, poți crea mediul Conda rulând comenzile de mai jos în/terminalul
 
 ```bash
 conda env create --name ai4beg --file .devcontainer/environment.yml
@@ -144,23 +155,23 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Consultați [ghidul pentru mediile Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) dacă întâmpinați probleme.
+Consultă ghidul despre [mediile Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) dacă întâmpini probleme.
 
-### Utilizarea Visual Studio Code cu extensia de asistență Python
+### Folosirea Visual Studio Code cu extensia de suport Python
 
-Vă recomandăm să folosiți editorul [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) cu extensia [de asistență Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) instalată pentru acest curs. Totuși, aceasta este doar o recomandare, nu o cerință obligatorie
+Îți recomandăm să folosești editorul [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) cu extensia de suport [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) instalată pentru acest curs. Totuși, aceasta este doar o recomandare, nu o cerință strictă
 
-> **Notă**: Dacă deschideți repo-ul cursului în VS Code, puteți configura proiectul într-un container. Acest lucru este posibil datorită directorului [special `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) din repo-ul cursului. Vom reveni asupra acestui aspect mai târziu.
+> **Notă**: Când deschizi depozitul cursului în VS Code, poți configura proiectul într-un container. Acest lucru este posibil datorită directorului [special `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) din depozitul cursului. Vom reveni asupra acestui subiect mai târziu.
 
-> **Notă**: După ce clonați și deschideți directorul în VS Code, vi se va sugera automat să instalați o extensie de asistență Python.
+> **Notă**: După ce clonezi și deschizi directorul în VS Code, ți se va sugera automat să instalezi o extensie de suport Python.
 
-> **Notă**: Dacă VS Code vă sugerează să redeschideți repo-ul într-un container, refuzați solicitarea pentru a folosi versiunea Python instalată local.
+> **Notă**: Dacă VS Code îți sugerează să redeschizi depozitul într-un container, refuză solicitarea pentru a folosi versiunea Python instalată local.
 
-### Utilizarea Jupyter în browser
+### Folosirea Jupyter în browser
 
-De asemenea, puteți lucra la proiect folosind mediul [Jupyter](https://jupyter.org?WT.mc_id=academic-105485-koreyst) direct în browser. Atât Jupyter clasic, cât și [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) oferă un mediu de dezvoltare foarte plăcut, cu funcții precum completarea automată, evidențierea codului etc.
+Poți lucra la proiect și folosind mediul [Jupyter](https://jupyter.org?WT.mc_id=academic-105485-koreyst) direct în browser. Atât Jupyter clasic, cât și [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) oferă un mediu de dezvoltare plăcut, cu funcții precum completarea automată, evidențierea codului etc.
 
-Pentru a porni Jupyter local, deschideți terminalul/din linia de comandă, navigați la directorul cursului și executați:
+Pentru a porni Jupyter local, deschide terminalul/din linia de comandă, accesează directorul cursului și execută:
 
 ```bash
 jupyter notebook
@@ -172,58 +183,62 @@ sau
 jupyterhub
 ```
 
-Această comandă va porni o instanță Jupyter, iar adresa URL de acces va fi afișată în fereastra liniei de comandă.
+Aceasta va porni o instanță Jupyter, iar adresa URL pentru acces va fi afișată în fereastra liniei de comandă.
 
-După ce accesați adresa URL, ar trebui să vedeți structura cursului și să puteți naviga la orice `*.ipynb` fișier. De exemplu, `08-building-search-applications/python/oai-solution.ipynb`.
+După ce accesezi adresa URL, ar trebui să vezi cuprinsul cursului și să poți naviga la orice `*.ipynb` fișier. De exemplu, `08-building-search-applications/python/oai-solution.ipynb`.
 
 ### Rularea într-un container
 
-O alternativă la configurarea tuturor componentelor pe computer sau în Codespace este să folosiți un [container](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Directorul special `.devcontainer` din repo-ul cursului permite VS Code să configureze proiectul într-un container. În afara Codespaces, va trebui să instalați Docker și, sincer, este nevoie de ceva muncă, așa că recomandăm această opțiune doar celor cu experiență în lucrul cu containere.
+O alternativă la configurarea tuturor componentelor pe computerul tău sau în Codespace este să folosești un [container](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Directorul special `.devcontainer` din depozitul cursului permite configurarea proiectului într-un container în VS Code. În afara Codespaces, va trebui să instalezi Docker și, sincer, este nevoie de ceva efort, așa că recomandăm această variantă doar celor cu experiență în lucrul cu containere.
 
-Una dintre cele mai bune modalități de a vă păstra în siguranță cheile API când folosiți GitHub Codespaces este să utilizați secretele Codespace. Pentru mai multe informații, consultați [ghidul de gestionare a secretelor Codespaces](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) .
+Una dintre cele mai bune modalități de a-ți păstra în siguranță cheile API când folosești GitHub Codespaces este să utilizezi secretele Codespaces. Consultă ghidul [de gestionare a secretelor Codespaces](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) pentru a afla mai multe.
 
 
-## Lecțiile și cerințele tehnice
+## Lecții și cerințe tehnice
 
 Cursul include lecții „Learn”, care explică concepte de IA generativă, și lecții „Build”, cu exemple practice de cod atât în **Python** cât și în **TypeScript** acolo unde este posibil.
 
-Pentru lecțiile de programare, folosim Azure OpenAI în Microsoft Foundry. Veți avea nevoie de un abonament Azure și de o cheie API. Accesul este deschis — nu este necesară nicio solicitare — așa că puteți [crea o resursă Microsoft Foundry și implementa un model](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) pentru a obține punctul final și cheia.
+Multe lecții de programare folosesc Azure OpenAI în Microsoft Foundry. Ai nevoie de un abonament
+Azure, de o implementare eligibilă a modelului și de metoda de autentificare acceptată
+de exemplul respectiv. Accesul la modele, regiunile, cotele și ciclurile de viață diferă. Urmează pașii de configurare pentru
+[furnizor](./03-providers.md?WT.mc_id=academic-105485-koreyst) în loc să
+presupui că toate resursele permit chei API sau că toate modelele din catalog pot fi implementate.
 
-Fiecare lecție de programare include și un fișier `README.md` în care puteți vedea codul și rezultatele fără să rulați nimic.
+Fiecare lecție de programare include și un fișier `README.md` în care poți vedea codul și rezultatele fără să rulezi nimic.
 
-## Utilizarea pentru prima dată a serviciului Azure OpenAI
+## Folosirea pentru prima dată a serviciului Azure OpenAI
 
-Dacă folosiți pentru prima dată serviciul Azure OpenAI, urmați acest ghid pentru a afla cum să [creați și implementați o resursă Azure OpenAI Service.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
+Dacă folosești pentru prima dată serviciul Azure OpenAI, urmează acest ghid pentru a [crea și implementa o resursă Azure OpenAI Service.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
 
-## Utilizarea pentru prima dată a API-ului OpenAI
+## Folosirea pentru prima dată a API-ului OpenAI
 
-Dacă folosiți pentru prima dată API-ul OpenAI, urmați ghidul care explică cum să [creați și să utilizați interfața.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
+Dacă folosești pentru prima dată API-ul OpenAI, urmează ghidul pentru a [crea și utiliza interfața.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
 
-## Cunoașteți alți cursanți
+## Cunoaște alți cursanți
 
-Am creat canale pe serverul nostru oficial [AI Community Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) pentru a vă întâlni cu alți cursanți. Este o ocazie excelentă de a vă conecta cu antreprenori, creatori, studenți și cu oricine dorește să-și aprofundeze cunoștințele despre IA generativă.
+Am creat canale pe serverul nostru oficial [AI Community Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) pentru a-i întâlni pe ceilalți cursanți. Este o ocazie excelentă de a intra în legătură cu alți antreprenori, creatori, studenți și cu oricine dorește să-și aprofundeze cunoștințele despre IA generativă.
 
-[![Alăturați-vă canalului Discord](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+[![Alătură-te canalului Discord](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 
 Echipa proiectului va fi și ea pe acest server Discord, pentru a-i ajuta pe cursanți.
 
-## Contribuiți
+## Contribuie
 
-Acest curs este un proiect open source. Dacă observați aspecte care pot fi îmbunătățite sau probleme, vă rugăm să creați o [cerere de integrare](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) sau să raportați o problemă pe [GitHub](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
+Acest curs este un proiect cu sursă deschisă. Dacă observi aspecte care pot fi îmbunătățite sau probleme, te rugăm să creezi o [cerere de integrare](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) sau să raportezi o [problemă pe GitHub](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
 
-Echipa proiectului va urmări toate contribuțiile. Contribuția la proiecte open source este o modalitate excelentă de a vă dezvolta cariera în domeniul IA generative.
+Echipa proiectului va urmări toate contribuțiile. Contribuția la proiecte cu sursă deschisă este o modalitate excelentă de a-ți construi o carieră în IA generativă.
 
-Pentru majoritatea contribuțiilor, trebuie să acceptați un Acord de licență pentru colaboratori (CLA) prin care declarați că aveți dreptul să ne acordați drepturile de utilizare a contribuției dvs. și că ni le acordați efectiv. Pentru detalii, vizitați [site-ul CLA, Contributor License Agreement](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
+Pentru majoritatea contribuțiilor, trebuie să accepți un Acord de licență pentru contribuitori (CLA) care declară că ai dreptul să ne acorzi și că ne acorzi efectiv drepturile de a-ți utiliza contribuția. Pentru detalii, vizitează [site-ul Acordului de licență pentru contribuitori (CLA)](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
 
-Important: când traduceți text din acest repo, vă rugăm să nu folosiți traducerea automată. Vom verifica traducerile împreună cu comunitatea, așa că vă rugăm să vă oferiți voluntar pentru traduceri doar în limbile pe care le stăpâniți.
+Important: când traduci text în acest depozit, te rugăm să nu folosești traducerea automată. Vom verifica traducerile prin intermediul comunității, așa că oferă-te voluntar să traduci doar în limbile pe care le stăpânești.
 
-Când trimiteți o cerere de integrare, un bot CLA va stabili automat dacă trebuie să furnizați un CLA și va marca cererea în consecință (de exemplu, cu o etichetă sau un comentariu). Urmați pur și simplu instrucțiunile furnizate de bot. Va trebui să faceți acest lucru o singură dată pentru toate repo-urile care folosesc CLA-ul nostru.
+Când trimiți o cerere de integrare, un CLA-bot va stabili automat dacă trebuie să furnizezi un CLA și va adăuga etichetele corespunzătoare cererii (de exemplu, o etichetă sau un comentariu). Urmează pur și simplu instrucțiunile oferite de bot. Va trebui să faci acest lucru o singură dată pentru toate depozitele care folosesc CLA-ul nostru.
 
-Acest proiect a adoptat [Codul de conduită Microsoft Open Source](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Pentru mai multe informații, citiți întrebările frecvente despre Codul de conduită sau contactați [Trimiteți un e-mail echipei opencode](mailto:opencode@microsoft.com) dacă aveți întrebări sau comentarii suplimentare.
+Acest proiect a adoptat [Codul de conduită Microsoft pentru proiecte cu sursă deschisă](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Pentru mai multe informații, citește întrebările frecvente despre Codul de conduită sau contactează [trimite un e-mail echipei opencode](mailto:opencode@microsoft.com) dacă ai întrebări sau comentarii suplimentare.
 
 ## Să începem
 
-Acum că ați parcurs pașii necesari pentru acest curs, să începem cu o [introducere în IA generativă și LLM-uri](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
+Acum că ai parcurs pașii necesari pentru a finaliza acest curs, să începem cu o [introducere în IA generativă și LLM-uri](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
 
 ---
 

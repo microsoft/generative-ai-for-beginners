@@ -1,107 +1,107 @@
-# Plán zdokonalení funkcií a zlepšení
+# Plán rozšírených funkcií a vylepšení
 
-Tento dokument načrtáva odporúčané vylepšenia a zlepšenia pre učebný plán Generatívnej AI pre začiatočníkov, založené na komplexnej kontrole kódu a analýze najlepších praktík v odbore.
+Tento dokument uvádza odporúčané rozšírenia a vylepšenia učebných materiálov Generative AI for Beginners na základe komplexnej kontroly kódu a analýzy osvedčených postupov v odvetví.
 
-## Výkonný súhrn
+## Zhrnutie pre vedenie
 
-Kódová základňa bola analyzovaná z hľadiska bezpečnosti, kvality kódu a vzdelávacej efektívnosti. Tento dokument poskytuje odporúčania pre okamžité opravy, krátkodobé zlepšenia a budúce vylepšenia.
+Kódová základňa bola analyzovaná z hľadiska zabezpečenia, kvality kódu a efektívnosti výučby. Tento dokument obsahuje odporúčania na okamžité opravy, krátkodobé vylepšenia a budúce rozšírenia.
 
 ---
 
-## 1. Zlepšenia bezpečnosti (Priorita: Kritická)
+## 1. Vylepšenia zabezpečenia (Priorita: Kritická)
 
 ### 1.1 Okamžité opravy (Dokončené)
 
 | Problém | Dotknuté súbory | Stav |
 |-------|----------------|--------|
-| Tvrdokódovaný SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Opravené |
-| Chýbajúca validácia env | Viaceré JS/TS súbory | Opravené |
-| Neisté volania funkcií | `11-integrating-with-function-calling/js-githubmodels/app.js` | Opravené |
-| Úniky súborových handlerov | `08-building-search-applications/scripts/` | Opravené |
-| Chýbajúce časové limity požiadaviek | `09-building-image-applications/python/` | Opravené |
+| Pevne zakódovaný SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Opravené |
+| Chýba overenie env | Viaceré súbory JS/TS | Opravené |
+| Nebezpečné volania funkcií | `11-integrating-with-function-calling/js-githubmodels/app.js` | Opravené |
+| Úniky popisovačov súborov | `08-building-search-applications/scripts/` | Opravené |
+| Chýbajú časové limity požiadaviek | `09-building-image-applications/python/` | Opravené |
 
-### 1.2 Odporúčané doplnkové bezpečnostné funkcie
+### 1.2 Ďalšie odporúčané bezpečnostné funkcie
 
-1. **Príklady obmedzovania prístupov (Rate Limiting)**
-   - Pridajte ukážkový kód implementujúci obmedzovanie počtu API volaní
-   - Demonštrujte vzory exponenciálneho spätného oneskorenia
+1. **Príklady obmedzovania rýchlosti**
+   - Pridajte ukážkový kód, ktorý demonštruje implementáciu obmedzovania rýchlosti pri volaniach API
+   - Ukážte vzory exponenciálneho čakania medzi opakovaniami
 
-2. **Rotácia API kľúčov**
-   - Pridajte dokumentáciu o najlepších praktikách pre rotáciu API kľúčov
-   - Zahrňte príklady použitia Azure Key Vault alebo podobných služieb
+2. **Striedanie kľúčov API**
+   - Pridajte dokumentáciu o osvedčených postupoch pri striedaní kľúčov API
+   - Zahrňte príklady používania Azure Key Vault alebo podobných služieb
 
 3. **Integrácia bezpečnosti obsahu**
-   - Pridajte príklady použitia Azure Content Safety API
-   - Demonštrujte vzory moderovania vstupov/výstupov
+   - Pridajte príklady používania Azure Content Safety API
+   - Ukážte vzory moderovania vstupu/a výstupu
 
 ---
 
-## 2. Zlepšenia kvality kódu
+## 2. Vylepšenia kvality kódu
 
 ### 2.1 Pridané konfiguračné súbory
 
 | Súbor | Účel |
 |------|---------|
-| `.eslintrc.json` | Pravidlá lintovania JavaScript/TypeScript |
+| `.eslintrc.json` | Pravidlá lintovania JavaScriptu/a TypeScriptu |
 | `.prettierrc` | Štandardy formátovania kódu |
-| `pyproject.toml` | Konfigurácia nástrojov pre Python (Black, Ruff, mypy) |
+| `pyproject.toml` | Konfigurácia nástrojov Pythonu (Black, Ruff, mypy) |
 
-### 2.2 Vytvorené zdieľané utilitky
+### 2.2 Vytvorené zdieľané pomocné nástroje
 
-Nový modul `shared/python/` so:
+Nový `shared/python/` modul s týmito funkciami:
 - `env_utils.py` - Spracovanie premenných prostredia
-- `input_validation.py` - Validácia a sanitizácia vstupov
-- `api_utils.py` - Bezpečné obaly pre API požiadavky
+- `input_validation.py` - Overovanie a sanitizácia vstupu
+- `api_utils.py` - Bezpečné obaly pre požiadavky API
 
-### 2.3 Odporúčané zlepšenia kódu
+### 2.3 Odporúčané vylepšenia kódu
 
 1. **Pokrytie typovými anotáciami**
-   - Pridajte typové anotácie do všetkých Python súborov
-   - Zapnite prísny režim v TypeScript vo všetkých TS projektoch
+   - Pridajte typové anotácie do všetkých súborov Pythonu
+   - Zapnite prísny režim TypeScriptu vo všetkých projektoch TS
 
 2. **Štandardy dokumentácie**
-   - Pridajte docstringy ku všetkým Python funkciám
-   - Pridajte JSDoc komentáre ku všetkým JavaScript/TypeScript funkciám
+   - Pridajte docstringy do všetkých funkcií Pythonu
+   - Pridajte komentáre JSDoc do všetkých funkcií JavaScriptu/a TypeScriptu
 
-3. **Testovacie rámce**
-   - Pridajte konfiguráciu pytest a ukážkové testy _(dokončené: pytest konfigurácia v `pyproject.toml`; ukážkové testy pre zdieľané utilitky v [`tests/`](../../../tests) bežia v CI)_
-   - Pridajte konfiguráciu Jest pre JavaScript/TypeScript
+3. **Testovacie prostredie**
+   - Pridajte konfiguráciu pytest a ukážkové testy _(hotové: konfigurácia pytest v `pyproject.toml`; ukážkové testy zdieľaných pomocných nástrojov v [`tests/`](../../../tests) sa spúšťajú v CI)_
+   - Pridajte konfiguráciu Jest pre JavaScript/a TypeScript
 
 ---
 
-## 3. Vzdelávacie vylepšenia
+## 3. Vylepšenia výučby
 
-### 3.1 Nové témy lekcií
+### 3.1 Témy nových lekcií
 
-1. **Bezpečnosť v AI aplikáciách** (Navrhovaná lekcia 22)
-   - Útoky injekcie promptov a obranné mechanizmy
-   - Správa API kľúčov
+1. **Zabezpečenie aplikácií AI** (Navrhovaná lekcia 22)
+   - Útoky typu prompt injection a obrana proti nim
+   - Správa kľúčov API
    - Moderovanie obsahu
-   - Obmedzovanie prístupov a prevencia zneužitia
+   - Obmedzovanie rýchlosti a prevencia zneužitia
 
-2. **Produkčné nasadenie** (Navrhovaná lekcia 23)
-   - Kontajnerizácia s Dockerom
-   - CI/CD pipeline
-   - Monitorovanie a logovanie
-   - Riadenie nákladov
+2. **Nasadenie do produkcie** (Navrhovaná lekcia 23)
+   - Kontajnerizácia pomocou Dockeru
+   - CI/a CD kanály
+   - Monitorovanie a zaznamenávanie udalostí
+   - Správa nákladov
 
-3. **Pokročilé RAG techniky** (Navrhovaná lekcia 24)
-   - Hybridné vyhľadávanie (kľúčové slová + sémantické)
-   - Strategie re-ranking-u
-   - Multi-modálny RAG
-   - Metódy vyhodnotenia
+3. **Pokročilé techniky RAG** (Navrhovaná lekcia 24)
+   - Hybridné vyhľadávanie (podľa kľúčových slov + sémantické)
+   - Stratégie zmeny poradia
+   - Multimodálne RAG
+   - Metriky vyhodnocovania
 
 ### 3.2 Vylepšenia existujúcich lekcií
 
 | Lekcia | Odporúčané vylepšenie |
 |--------|------------------------|
-| 06 - Generovanie textu | Pridajte príklady streamovanej odozvy |
-| 07 - Chat aplikácie | Pridajte vzory pamäte konverzácií |
-| 08 - Vyhľadávacie aplikácie | Pridajte porovnanie vektorových databáz |
-| 09 - Generovanie obrázkov | Pridajte príklady úprav a variácií obrázkov |
-| 11 - Volanie funkcií | Pridajte paralelné volanie funkcií |
-| 15 - RAG | Pridajte porovnanie stratégií rozdelenia na časti |
-| 17 - AI agenti | Pridajte orchestráciu viacerých agentov |
+| 06 – Generovanie textu | Pridajte príklady streamovaných odpovedí |
+| 07 – Chatovacie aplikácie | Pridajte vzory pamäte konverzácie |
+| 08 – Vyhľadávacie aplikácie | Pridajte porovnanie vektorových databáz |
+| 09 – Generovanie obrázkov | Pridajte úpravu obrázkov/a príklady variácií |
+| 11 – Volanie funkcií | Pridajte paralelné volanie funkcií |
+| 15 – RAG | Pridajte porovnanie stratégií delenia na časti |
+| 17 – Agenti AI | Pridajte orchestráciu viacerých agentov |
 
 ---
 
@@ -109,7 +109,7 @@ Nový modul `shared/python/` so:
 
 ### 4.1 Zastarané vzory API (Migrácia dokončená)
 
-Všetky Python a TypeScript **chat** príklady boli presunuté z Chat Completions API na **Responses API** (`client.responses.create(...)` → `response.output_text`).
+Všetky ukážky Pythonu a TypeScriptu **chat** boli migrované z rozhrania Chat Completions API na rozhranie **Responses API** (`client.responses.create(...)` → `response.output_text`).
 
 | Starý vzor | Nový vzor | Stav |
 |-------------|-------------|--------|
@@ -118,30 +118,30 @@ Všetky Python a TypeScript **chat** príklady boli presunuté z Chat Completion
 | `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` balík `client.responses.create()` → `response.output_text` | Dokončené |
 | `df.append()` (pandas) | `pd.concat()` | Dokončené |
 
-> **Poznámka:** Beta SDK `azure-ai-inference` / `@azure-rest/ai-inference` (`client.complete()`) bola vyradená 26.8.2026. Vzorky modelov Microsoft Foundry teraz používajú SDK `openai` proti Foundry `/openai/v1/` endpointu: `client.responses.create()` pre OpenAI modely ako `gpt-5-mini`, a `client.chat.completions.create()` pre ne-OpenAI modely (napr. Llama) a demo aplikácie `temperature`. `AzureOpenAI()` je úmyselne ponechaný tam, kde je stále platný (embeddings a generovanie obrázkov).
+> **Poznámka:** Beta `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) bolo vyradené 2026-08-26. Ukážky Microsoft Foundry Models teraz používajú `openai` SDK voči koncovému bodu Foundry `/openai/v1/` : `client.responses.create()` pre modely OpenAI, ako napríklad `gpt-5-mini`, a `client.chat.completions.create()` pre modely iné než OpenAI (napr. Llama) a ukážky `temperature` . `AzureOpenAI()` sa zámerne ponecháva tam, kde je stále platné (vkladanie a generovanie obrázkov).
 
-### 4.2 Nové funkcie API na demonštráciu
+### 4.2 Nové funkcie API na ukážku
 
 1. **Štruktúrované výstupy** (OpenAI)
    - Režim JSON
    - Volanie funkcií s prísnymi schémami
 
-2. **Vizionárske schopnosti**
-   - Analýza obrázkov s GPT-4o (vízia)
-   - Multi-modálne prompt-y
+2. **Možnosti spracovania obrazu**
+   - Analýza obrázkov pomocou GPT-4o (Vision)
+   - Multimodálne výzvy
 
-3. **Nástroje zabudované v Responses API** (nahrádza legacy Assistants API)
+3. **Vstavané nástroje Responses API** (nahrádza zastarané Assistants API)
    - Interpret kódu
    - Vyhľadávanie súborov
    - Webové vyhľadávanie a vlastné nástroje
 
 ---
 
-## 5. Zlepšenia infraštruktúry
+## 5. Vylepšenia infraštruktúry
 
-### 5.1 Vylepšenia CI/CD
+### 5.1 CI/a vylepšenia CD
 
-Implementované v [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): Python lintovanie/formátovanie (Ruff + Black) je **vynútené** v udržiavanom module utilitiek `shared/` a beží **doporučujúco** v zvyšnej časti učebného plánu, plus doporučujúce ESLint spustenie pre JavaScript/TypeScript. Ilustratívny základ bol:
+Implementované v [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): lintovanie Pythonu/a formátovanie (Ruff + Black) sa **vynucuje** v udržiavanom `shared/` module s pomocnými nástrojmi a spúšťa sa v odporúčacom režime **nezáväzne** vo zvyšku učebných materiálov a navyše sa pre JavaScript spúšťa odporúčacia kontrola ESLint/a TypeScriptu. Ilustračný základ vyzeral takto:
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -172,9 +172,9 @@ jobs:
       - run: npx eslint .
 ```
 
-### 5.2 Skener bezpečnosti
+### 5.2 Bezpečnostné skenovanie
 
-Implementované v [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): CodeQL analýza pre Python a JavaScript/TypeScript (pri push, pull requestoch a týždenne) plus revízia závislostí pri pull requestoch. Ilustratívny základ bol:
+Implementované v [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): analýza CodeQL pre Python a JavaScript/a TypeScript (pri odoslaní zmien, požiadavke na zlúčenie a podľa týždenného plánu) plus kontrola závislostí pri požiadavkách na zlúčenie. Ilustračný základ vyzeral takto:
 
 ```yaml
 # .github/workflows/security.yml
@@ -201,11 +201,11 @@ jobs:
 
 ---
 
-## 6. Zlepšenia vývojárskeho zážitku
+## 6. Vylepšenia používateľskej skúsenosti vývojárov
 
-### 6.1 Vylepšenia DevContaineru
+### 6.1 Vylepšenia DevContainer
 
-Implementované v [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) a [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): kontajner teraz obsahuje Pylance, Black formátovač, Ruff, ESLint, Prettier a Copilot rozšírenia, aktivuje formátovanie pri ukladaní priradené ku konfigurácii Black/Prettier v repozitári a inštaluje vývojárske nástroje (`ruff`, `black`, `mypy`, `pytest`), takže workflow kontroly kvality kódu [code-quality workflow](../../../.github/workflows/code-quality.yml) možno reprodukovať lokálne. Základný obraz `mcr.microsoft.com/devcontainers/universal` už obsahuje Python a Node, takže nie sú potrebné ďalšie funkcie. Ilustratívny základ bol:
+Implementované v [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) a [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): kontajner teraz obsahuje rozšírenia Pylance, formátovač Black, Ruff, ESLint, Prettier a Copilot, povoľuje formátovanie pri ukladaní nastavené podľa konfigurácie Black/a Prettier v repozitári a inštaluje vývojárske nástroje (`ruff`, `black`, `mypy`, `pytest`) takže [pracovný postup na kontrolu kvality kódu](../../../.github/workflows/code-quality.yml) možno lokálne zopakovať. Základný `mcr.microsoft.com/devcontainers/universal` obraz už obsahuje Python a Node, takže nie sú potrebné žiadne ďalšie funkcie. Ilustračný základ vyzeral takto:
 
 ```json
 {
@@ -241,111 +241,111 @@ Implementované v [`.devcontainer/devcontainer.json`](../../../.devcontainer/dev
 
 ### 6.2 Interaktívne ihrisko
 
-Zamyslite sa nad pridaním:
-- Jupyter notebookov s predvyplnenými API kľúčmi (cez prostredie)
-- Gradio/Streamlit demonstrácií pre vizuálnych študentov
-- Interaktívnych kvízov na hodnotenie znalostí
+Zvážte pridanie:
+- Notebookov Jupyter s vopred vyplnenými kľúčmi API (prostredníctvom premenných prostredia)
+- Ukážok Gradio/a Streamlit pre vizuálnych študentov
+- Interaktívnych kvízov na overenie vedomostí
 
 ---
 
 ## 7. Podpora viacerých jazykov
 
-### 7.1 Súčasné pokrytie jazykov
+### 7.1 Aktuálne jazykové pokrytie
 
 | Technológia | Pokryté lekcie | Stav |
 |------------|-----------------|--------|
-| Python | Všetky | Kompletné |
-| TypeScript | 06-09, 11 | Čiastočné |
-| JavaScript | 06-08, 11 | Čiastočné |
-| .NET/C# | Niektoré | Čiastočné |
+| Python | Všetky | Dokončené |
+| TypeScript | 06-09, 11 | Čiastočne |
+| JavaScript | 06-08, 11 | Čiastočne |
+| .NET/C# | Niektoré | Čiastočne |
 
-### 7.2 Odporúčané rozšírenia
+### 7.2 Odporúčané doplnenia
 
-1. **Go** - Rastúca podpora v AI/ML nástrojoch
-2. **Rust** - Aplikácie náročné na výkon
-3. **Java/Kotlin** - Podnikové aplikácie
+1. **Go** - Rastúci počet nástrojov AI/a ML
+2. **Rust** - Aplikácie citlivé na výkon
+3. **Java/a Kotlin** - Podnikové aplikácie
 
 ---
 
-## 8. Výkonové optimalizácie
+## 8. Optimalizácia výkonu
 
 ### 8.1 Optimalizácie na úrovni kódu
 
-1. **Vzory Async/Await**
-   - Pridajte async príklady pre dávkové spracovanie
-   - Demonštrujte súbežné API volania
+1. **Vzory Async/a Await**
+   - Pridajte asynchrónne príklady dávkového spracovania
+   - Ukážte súbežné volania API
 
-2. **Caching stratégie**
-   - Pridajte príklady cache-ovania embeddingov
-   - Demonštrujte vzory cache-ovania odpovedí
+2. **Stratégie ukladania do vyrovnávacej pamäte**
+   - Pridajte príklady ukladania vektorových reprezentácií do vyrovnávacej pamäte
+   - Ukážte vzory ukladania odpovedí do vyrovnávacej pamäte
 
 3. **Optimalizácia tokenov**
-   - Pridajte príklady použitia tiktoken
-   - Demonštrujte techniky kompresie promptov
+   - Pridajte príklady používania tiktoken
+   - Ukážte techniky kompresie výziev
 
 ### 8.2 Príklady optimalizácie nákladov
 
-Pridajte príklady demonštrujúce:
-- Výber modelu na základe zložitosti úlohy
-- Prompt engineering pre efektivitu tokenov
-- Dávkové spracovanie pre hromadné operácie
+Pridajte príklady, ktoré demonštrujú:
+- Výber modelu podľa zložitosti úlohy
+- Konštrukciu výziev na efektívne využitie tokenov
+- Dávkové spracovanie hromadných operácií
 
 ---
 
 ## 9. Prístupnosť a internacionalizácia
 
-### 9.1 Súčasný stav prekladu
+### 9.1 Aktuálny stav prekladov
 
-Všetky preklady sú **kompletné** a generované automaticky pomocou [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), ktorý udržiava a synchronizuje viac ako 50 jazykových verzií učebného plánu s anglickým originálom. Preložený obsah je umiestnený pod `translations/` a lokalizované obrázky pod `translated_images/`; úplný zoznam dostupných jazykov je zverejnený v hornej časti README repozitára.
+Všetky preklady sú **dokončené** a generuje ich automaticky [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), ktorý vytvára a udržiava viac než 50 jazykových verzií učebných materiálov synchronizovaných s anglickým zdrojom. Preložený obsah sa nachádza v `translations/` a lokalizované obrázky v `translated_images/`; úplný zoznam dostupných jazykov je zverejnený v hornej časti súboru README v repozitári.
 
 | Aspekt | Stav |
 |--------|--------|
-| Pokrytie prekladom | Kompletné — viac ako 50 jazykov, všetky lekcie |
-| Metóda prekladu | Automatizovaný cez [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
-| Synchronizované s anglickým originálom | Áno — automaticky obnovované |
+| Pokrytie prekladov | Dokončené — viac než 50 jazykov, všetky lekcie |
+| Metóda prekladu | Automaticky pomocou [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
+| Udržiavané v synchronizácii s anglickým zdrojom | Áno — automaticky sa znova generujú |
 
-### 9.2 Zlepšenia prístupnosti
+### 9.2 Vylepšenia prístupnosti
 
-1. Pridajte alt text ku všetkým obrázkom
-2. Zabezpečte správne zvýraznenie syntaxe v príkladoch kódu
-3. Pridajte prepisy videí ku všetkému video obsahu
-4. Zabezpečte kontrast farieb v súlade s WCAG smernicami
+1. Pridajte alternatívny text ku všetkým obrázkom
+2. Zabezpečte správne zvýrazňovanie syntaxe v ukážkach kódu
+3. Pridajte prepisy ku všetkým videosúborom
+4. Zabezpečte, aby kontrast farieb spĺňal pokyny WCAG
 
 ---
 
-## 10. Priorita implementácie
+## 10. Priority implementácie
 
-### Fáza 1: Okamžité (Týždeň 1-2)
-- [x] Opraviť kritické bezpečnostné chyby
-- [x] Pridať konfiguráciu kvality kódu
-- [x] Vytvoriť zdieľané utilitky
-- [x] Zdokumentovať bezpečnostné smernice
+### Fáza 1: Okamžite (1. – 2. týždeň)
+- [x] Opravte kritické bezpečnostné problémy
+- [x] Pridajte konfiguráciu kvality kódu
+- [x] Vytvorte zdieľané pomocné nástroje
+- [x] Zdokumentujte bezpečnostné pokyny
 
-### Fáza 2: Krátkodobé (Týždeň 3-4)
-- [x] Aktualizovať zastarané API vzory (Chat Completions → Responses API, Python + TypeScript)
-- [ ] Pridať typové anotácie do všetkých Python súborov (urobené pre udržiavaný modul `shared/`; príklady lekcií ponechané jednoduché)
-- [x] Pridať CI/CD workflow pre kvalitu kódu
-- [x] Vytvoriť workflow pre bezpečnostné skenovanie
+### Fáza 2: Krátkodobo (3. – 4. týždeň)
+- [x] Aktualizujte zastarané vzory API (Chat Completions → Responses API, Python + TypeScript)
+- [ ] Pridajte typové anotácie do všetkých súborov Pythonu (hotové v udržiavanom `shared/` module; ukážky v lekciách zostávajú jednoduché)
+- [x] Pridajte pracovné postupy CI/a CD na kontrolu kvality kódu
+- [x] Vytvorte pracovný postup bezpečnostného skenovania
 
-### Fáza 3: Strednodobé (Mesiace 2-3)
-- [ ] Pridať novú bezpečnostnú lekciu
-- [ ] Pridať lekciu o produkčnom nasadení
-- [x] Vylepšiť nastavenie DevContaineru
-- [ ] Pridať interaktívne demo aplikácie
+### Fáza 3: Strednodobo (2. – 3. mesiac)
+- [ ] Pridajte novú lekciu o zabezpečení
+- [ ] Pridajte lekciu o nasadení do produkcie
+- [x] Vylepšite nastavenie DevContainer
+- [ ] Pridajte interaktívne ukážky
 
-### Fáza 4: Dlhodobé (Mesiac 4+)
-- [ ] Pridať pokročilú lekciu o RAG
-- [ ] Rozšíriť pokrytie jazykov
-- [ ] Pridať komplexnú testovaciu sadu
-- [ ] Vytvoriť certifikačný program
+### Fáza 4: Dlhodobo (4. mesiac a neskôr)
+- [ ] Pridajte pokročilú lekciu o RAG
+- [ ] Rozšírte jazykové pokrytie
+- [ ] Pridajte komplexnú sadu testov
+- [ ] Vytvorte certifikačný program
 
 ---
 
 ## Záver
 
-Tento plán poskytuje štruktúrovaný prístup k vylepšeniu učebného plánu Generatívnej AI pre začiatočníkov. Riešením bezpečnostných otázok, modernizáciou API a pridaním vzdelávacieho obsahu bude kurz lepšie pripravený na rozvoj AI aplikácií v reálnom svete.
+Tento plán ponúka štruktúrovaný prístup k vylepšovaniu učebných materiálov Generative AI for Beginners. Riešením bezpečnostných problémov, modernizáciou rozhraní API a doplnením vzdelávacieho obsahu kurz lepšie pripraví študentov na vývoj reálnych aplikácií AI.
 
-Pre otázky alebo príspevky prosím otvorte issue v GitHub repozitári.
+V prípade otázok alebo príspevkov otvorte požiadavku v repozitári GitHub.
 
 ---
 

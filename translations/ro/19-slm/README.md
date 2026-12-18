@@ -1,148 +1,154 @@
-# Introducere în Modelele Mici de Limbaj pentru Inteligență Artificială Generativă pentru Începători
-Inteligența Artificială Generativă este un domeniu fascinant al inteligenței artificiale care se concentrează pe crearea de sisteme capabile să genereze conținut nou. Acest conținut poate varia de la text și imagini la muzică și chiar medii virtuale întregi. Una dintre cele mai captivante aplicații ale AI generative este în domeniul modelelor de limbaj.
+# Introducere în modelele lingvistice mici pentru IA generativă, pentru începători
+IA generativă este un domeniu fascinant al inteligenței artificiale, care se concentrează pe crearea unor sisteme capabile să genereze conținut nou. Acest conținut poate varia de la text și imagini la muzică și chiar medii virtuale întregi. Una dintre cele mai interesante aplicații ale IA generative se regăsește în domeniul modelelor lingvistice.
 
-## Ce Sunt Modelele Mici de Limbaj?
+## Ce sunt modelele lingvistice mici?
 
-Un Model Mic de Limbaj (SLM) reprezintă o variantă redusă a unui model mare de limbaj (LLM), utilizând multe dintre principiile arhitecturale și tehnicile LLM-urilor, în timp ce prezintă o amprentă computațională semnificativ redusă.
+Un model lingvistic mic (SLM) reprezintă o variantă redusă a unui model lingvistic mare (LLM), care valorifică multe dintre principiile și tehnicile arhitecturale ale LLM-urilor, având în același timp o amprentă computațională semnificativ mai mică. 
 
-SLM-urile sunt un subset de modele de limbaj concepute pentru a genera text asemănător cu cel uman. Spre deosebire de omologii lor mai mari, cum ar fi GPT-4, SLM-urile sunt mai compacte și eficiente, făcându-le ideale pentru aplicații unde resursele computaționale sunt limitate. În ciuda dimensiunii lor mai mici, ele pot efectua încă o varietate de sarcini. De obicei, SLM-urile sunt construite prin comprimarea sau distilarea LLM-urilor, cu scopul de a păstra o parte substanțială din funcționalitatea și capacitățile lingvistice ale modelului original. Această reducere a dimensiunii modelului scade complexitatea generală, făcând SLM-urile mai eficiente atât în termeni de utilizare a memoriei, cât și a cerințelor computaționale. În ciuda acestor optimizări, SLM-urile pot efectua un spectru larg de sarcini de procesare a limbajului natural (NLP):
+SLM-urile sunt o subcategorie a modelelor lingvistice, concepute pentru a genera text asemănător celui uman. Spre deosebire de echivalentele lor mai mari, precum GPT-4, SLM-urile sunt mai compacte și mai eficiente, fiind ideale pentru aplicații cu resurse de calcul limitate. În ciuda dimensiunii reduse, ele pot îndeplini în continuare o varietate de sarcini. De regulă, SLM-urile sunt construite prin comprimarea sau distilarea LLM-urilor, cu scopul de a păstra o mare parte din funcționalitatea și capacitățile lingvistice ale modelului original. Această reducere a dimensiunii modelului scade complexitatea generală, făcând SLM-urile mai eficiente atât în ceea ce privește memoria utilizată, cât și cerințele de calcul. În ciuda acestor optimizări, SLM-urile pot îndeplini în continuare o gamă largă de sarcini de procesare a limbajului natural (PLN) :
 
-- Generare de Text: Crearea de propoziții sau paragrafe coerente și contextuale.
-- Completarea Textului: Prezicerea și completarea propozițiilor bazate pe un prompt dat.
-- Traducere: Conversia textului dintr-o limbă în alta.
-- Rezumat: Condensarea textelor lungi în rezumate mai scurte și mai digerabile.
+- Generarea textului: crearea unor propoziții sau paragrafe coerente și relevante în context.
+- Completarea textului: prezicerea și completarea propozițiilor pe baza unui prompt dat.
+- Traducere: convertirea textului dintr-o limbă în alta.
+- Rezumare: condensarea unor texte lungi în rezumate mai scurte și mai ușor de parcurs.
 
-Deși cu unele compromisuri în performanță sau adâncime a înțelegerii comparativ cu omologii lor mai mari.
+Deși există anumite compromisuri în ceea ce privește performanța sau profunzimea înțelegerii față de modelele mai mari. 
 
-## Cum Funcționează Modelele Mici de Limbaj?
-SLM-urile sunt antrenate pe cantități mari de date textuale. În timpul antrenamentului, ele învață tiparele și structurile limbajului, permițându-le să genereze texte care sunt atât gramatical corecte, cât și contextuale. Procesul de antrenament implică:
+## Cum funcționează modelele lingvistice mici?
+SLM-urile sunt antrenate pe cantități mari de date textuale. În timpul antrenării, ele învață tiparele și structurile limbajului, ceea ce le permite să genereze text corect din punct de vedere gramatical și adecvat contextului. Procesul de antrenare presupune:
 
-- Colectarea Datelor: Adunarea unor seturi mari de date textuale din diverse surse.
-- Preprocesarea: Curățarea și organizarea datelor pentru a le face potrivite pentru antrenament.
-- Antrenamentul: Utilizarea algoritmilor de învățare automată pentru a învăța modelul cum să înțeleagă și să genereze text.
-- Ajustarea Fină: Reglarea modelului pentru a-i îmbunătăți performanța pe sarcini specifice.
+- Colectarea datelor: adunarea unor seturi mari de date textuale din diverse surse.
+- Preprocesare: curățarea și organizarea datelor pentru a le face potrivite pentru antrenare.
+- Antrenare: utilizarea algoritmilor de învățare automată pentru a învăța modelul să înțeleagă și să genereze text.
+- Ajustare fină: ajustarea modelului pentru a-i îmbunătăți performanța la sarcini specifice.
 
-Dezvoltarea SLM-urilor se aliniază cu nevoia tot mai mare de modele care pot fi implementate în medii cu resurse restrânse, cum ar fi dispozitive mobile sau platforme de edge computing, unde LLM-urile complete pot fi nepracticabile din cauza cerințelor lor mari de resurse. Focalizându-se pe eficiență, SLM-urile echilibrează performanța cu accesibilitatea, facilitând aplicarea lor largă în diverse domenii.
+Dezvoltarea SLM-urilor răspunde nevoii tot mai mari de modele care pot fi implementate în medii cu resurse limitate, cum ar fi dispozitivele mobile sau platformele de edge computing, unde LLM-urile la scară completă pot fi impracticabile din cauza cerințelor mari de resurse. Concentrându-se pe eficiență, SLM-urile echilibrează performanța și accesibilitatea, permițând utilizarea lor pe scară mai largă în diverse domenii.
 
 ![slm](../../../translated_images/ro/slm.4058842744d0444a.webp?WT.mc_id=academic-105485-koreyst)
 
-## Obiective de Învățare
+## Obiective de învățare
 
-În această lecție, sperăm să introducem cunoștințele despre SLM și să le combinăm cu Microsoft Phi-3 pentru a învăța diferite scenarii în conținut text, viziune și MoE.
+În această lecție, ne propunem să vă prezentăm conceptele despre SLM și să le combinăm cu Microsoft Phi-3 pentru a explora diferite scenarii legate de conținut textual, viziune și MoE.
 
-La finalul acestei lecții, ar trebui să puteți răspunde la următoarele întrebări:
+La sfârșitul acestei lecții, ar trebui să puteți răspunde la următoarele întrebări:
 
 - Ce este SLM?
-- Care este diferența între SLM și LLM?
-- Ce este Familia Microsoft Phi-3/3.5?
-- Cum să realizați inferența cu Familia Microsoft Phi-3/3.5?
+- Care este diferența dintre SLM și LLM?
+- Ce este familia Microsoft Phi-3/3.5?
+- Cum se execută inferența cu familia Microsoft Phi-3/3.5?
 
-Gata? Hai să începem.
+Sunteți gata? Să începem. Comparațiile Phi-3/3.5 de mai jos rămân obiectivele de învățare ale lecției
+Obiectivele de învățare. Diagnosticul textual din [Foundry Local](#foundry-local-text-diagnostic)
+verifică un model Phi separat, stocat în cache; nu parcurge exercițiile de viziune sau de
+amestec de experți.
 
-## Distincțiile dintre Modelele Mari de Limbaj (LLM) și Modelele Mici de Limbaj (SLM)
+## Deosebirile dintre modelele lingvistice mari (LLM-uri) și modelele lingvistice mici (SLM-uri)
 
-Atât LLM-urile, cât și SLM-urile sunt construite pe principii fundamentale ale învățării automate probabilistice, urmând abordări similare în designul arhitectural, metodologiile de antrenament, procesele de generare a datelor și tehnicile de evaluare a modelelor. Totuși, câțiva factori cheie diferențiază aceste două tipuri de modele.
+Atât LLM-urile, cât și SLM-urile se bazează pe principiile fundamentale ale învățării automate probabilistice și urmează abordări similare în ceea ce privește proiectarea arhitecturală, metodologiile de antrenare, procesele de generare a datelor și tehnicile de evaluare a modelelor. Totuși, câțiva factori-cheie diferențiază aceste două tipuri de modele.
 
-## Aplicații ale Modelelor Mici de Limbaj
+## Aplicațiile modelelor lingvistice mici
 
-SLM-urile au o gamă largă de aplicații, inclusiv:
+SLM-urile au o gamă largă de aplicații, printre care:
 
-- Chatboți: Oferirea de suport pentru clienți și interacțiunea cu utilizatorii într-un mod conversațional.
-- Crearea de Conținut: Asistarea scriitorilor prin generarea de idei sau chiar redactarea unor articole întregi.
-- Educație: Ajutor pentru studenți cu temele de scriere sau învățarea unor limbi noi.
-- Accesibilitate: Crearea de instrumente pentru persoanele cu dizabilități, cum ar fi sistemele text-vorbire.
+- Chatboți: oferă asistență pentru clienți și interacționează conversațional cu utilizatorii.
+- Crearea de conținut: îi ajută pe autori să genereze idei sau chiar să redacteze articole întregi.
+- Educație: îi ajută pe elevi și studenți cu temele de scriere sau cu învățarea unor limbi noi.
+- Accesibilitate: creează instrumente pentru persoanele cu dizabilități, cum ar fi sistemele de conversie a textului în vorbire.
 
 **Dimensiune**
   
-O distincție principală între LLM-uri și SLM-uri constă în scala modelelor. LLM-urile, cum ar fi ChatGPT (GPT-4), pot cuprinde aproximativ 1,76 trilioane de parametri, în timp ce SLM-urile open-source como Mistral 7B sunt proiectate cu un număr semnificativ mai mic de parametri — aproximativ 7 miliarde. Această discrepanță este determinată în principal de diferențele în arhitectura modelului și procesele de antrenament. De exemplu, ChatGPT utilizează un mecanism de autoatenție într-un cadru encoder-decoder, pe când Mistral 7B folosește atenția cu fereastră glisantă, ceea ce permite un antrenament mai eficient într-un model doar decoder. Această variație arhitecturală are implicații profunde asupra complexității și performanței acestor modele.
+O diferență esențială dintre LLM-uri și SLM-uri ține de dimensiunea modelelor. LLM-urile, precum ChatGPT (GPT-4), pot avea, conform estimărilor, 1,76 trilioane de parametri, în timp ce SLM-urile open-source precum Mistral 7B sunt proiectate cu un număr semnificativ mai mic de parametri — aproximativ 7 miliarde. Această discrepanță se datorează în principal diferențelor dintre arhitecturile modelelor și procesele de antrenare. De exemplu, ChatGPT folosește un mecanism de self-attention într-un cadru encoder-decoder, în timp ce Mistral 7B folosește atenția cu fereastră glisantă, care permite o antrenare mai eficientă într-un model exclusiv decoder. Această variație arhitecturală are implicații profunde asupra complexității și performanței acestor modele.
 
-**Comprehensiune**
+**Înțelegere**
 
-SLM-urile sunt de obicei optimizate pentru performanțe în domenii specifice, ceea ce le face foarte specializate, dar potențial limitate în capacitatea de a oferi înțelegere contextuală largă în mai multe domenii de cunoștințe. În contrast, LLM-urile urmăresc să simuleze inteligența asemănătoare celei umane la un nivel mai cuprinzător. Antrenate pe seturi de date vaste și diverse, LLM-urile sunt concepute să performeze bine în diverse domenii, oferind o versatilitate și adaptabilitate mai mare. Prin urmare, LLM-urile sunt mai potrivite pentru un spectru mai larg de sarcini ulterioare, cum ar fi procesarea limbajului natural și programarea.
+SLM-urile sunt, de regulă, optimizate pentru performanță în domenii specifice, ceea ce le face foarte specializate, dar le poate limita capacitatea de a oferi o înțelegere contextuală amplă în mai multe domenii ale cunoașterii. În schimb, LLM-urile urmăresc să simuleze inteligența umană la un nivel mai cuprinzător. Antrenate pe seturi de date vaste și diverse, LLM-urile sunt concepute să funcționeze bine într-o varietate de domenii, oferind mai multă versatilitate și adaptabilitate. Prin urmare, LLM-urile sunt mai potrivite pentru o gamă mai largă de sarcini ulterioare, precum procesarea limbajului natural și programarea.
 
 **Calcul**
 
-Antrenarea și implementarea LLM-urilor sunt procese consumatoare de resurse, necesitând adesea infrastructură computațională semnificativă, inclusiv clustere GPU de mare scară. De exemplu, antrenarea unui model precum ChatGPT de la zero poate necesita mii de GPU-uri pe perioade extinse. În contrast, SLM-urile, cu numărul mai mic de parametri, sunt mai accesibile în termeni de resurse computaționale. Modele precum Mistral 7B pot fi antrenate și rulază pe mașini locale echipate cu GPU-uri moderate, deși antrenamentul necesită tot câteva ore pe mai multe GPU-uri.
+Antrenarea și implementarea LLM-urilor necesită resurse intensive și adesea o infrastructură de calcul importantă, inclusiv clustere GPU de mari dimensiuni. De exemplu, antrenarea de la zero a unui model precum ChatGPT poate necesita mii de GPU-uri pe perioade îndelungate. În schimb, SLM-urile, având mai puțini parametri, sunt mai accesibile din perspectiva resurselor de calcul. Modele precum Mistral 7B pot fi antrenate și rulate pe mașini locale echipate cu GPU-uri de putere moderată, deși antrenarea necesită totuși mai multe ore și mai multe GPU-uri.
 
-**Bias**
+**Părtinire**
 
-Biasul este o problemă cunoscută în LLM-uri, în special din cauza naturii datelor de antrenament. Aceste modele se bazează adesea pe date brute, disponibile public, de pe internet, care pot subreprezenta sau reprezenta greșit anumite grupuri, pot introduce etichetări eronate sau reflectă biasuri lingvistice influențate de dialecte, variații geografice și reguli gramaticale. În plus, complexitatea arhitecturilor LLM poate agrava involuntar biasul, care poate trece neobservat fără o ajustare atentă. Pe de altă parte, SLM-urile, fiind antrenate pe seturi de date mai restrânse și specifice domeniului, sunt inerent mai puțin susceptibile la astfel de biasuri, deși nu sunt imune.
+Părtinirea este o problemă cunoscută a LLM-urilor, cauzată în principal de natura datelor de antrenare. Aceste modele se bazează adesea pe date brute, disponibile public pe internet, care pot subreprezenta sau reprezenta incorect anumite grupuri, pot introduce etichetări eronate ori pot reflecta părtiniri lingvistice influențate de dialect, variații geografice și reguli gramaticale. În plus, complexitatea arhitecturilor LLM poate accentua involuntar părtinirea, care poate trece neobservată fără o ajustare fină atentă. Pe de altă parte, SLM-urile, fiind antrenate pe seturi de date mai restrânse și specifice domeniului, sunt în mod inerent mai puțin susceptibile la astfel de părtiniri, deși nu sunt imune la ele.
 
 **Inferență**
 
-Dimensiunea redusă a SLM-urilor le conferă un avantaj semnificativ în ceea ce privește viteza inferenței, permițându-le să genereze rezultate eficient pe hardware local fără necesitatea unui proces paralel extins. În contrast, LLM-urile, din cauza dimensiunii și complexității lor, necesită adesea resurse de calcul paralele considerabile pentru a atinge timpi de inferență acceptabili. Prezența utilizatorilor multipli concurenți încetinește și mai mult timpii de răspuns ai LLM-urilor, mai ales când sunt implementate la scară largă.
+Dimensiunea redusă a SLM-urilor le oferă un avantaj semnificativ în ceea ce privește viteza inferenței, permițându-le să genereze rezultate eficient pe hardware local, fără a necesita procesare paralelă extinsă. În schimb, LLM-urile, din cauza dimensiunii și complexității lor, necesită adesea resurse de calcul paralele considerabile pentru a obține timpi de inferență acceptabili. Prezența mai multor utilizatori simultani încetinește și mai mult timpul de răspuns al LLM-urilor, mai ales când sunt implementate la scară largă.
 
-În concluzie, deși atât LLM-urile, cât și SLM-urile împărtășesc o bază fundamentală în învățarea automată, ele diferă semnificativ în ceea ce privește dimensiunea modelului, cerințele de resurse, înțelegerea contextuală, susceptibilitatea la bias și viteza inferenței. Aceste diferențe reflectă potrivirea lor respectivă pentru cazuri de utilizare diferite, LLM-urile fiind mai versatile, dar consumatoare de resurse, iar SLM-urile oferind o eficiență mai specifică domeniului, cu cerințe computaționale reduse.
+În concluzie, deși atât LLM-urile, cât și SLM-urile au la bază învățarea automată, ele diferă semnificativ în privința dimensiunii modelului, cerințelor de resurse, înțelegerii contextuale, susceptibilității la părtinire și vitezei de inferență. Aceste diferențe reflectă adecvarea lor pentru diverse cazuri de utilizare: LLM-urile sunt mai versatile, dar necesită multe resurse, în timp ce SLM-urile oferă eficiență specifică domeniului, cu cerințe de calcul mai mici.
 
-***Notă: În această lecție, vom introduce SLM folosind Microsoft Phi-3 / 3.5 ca exemplu.***
+***Notă: în această lecție, vom prezenta SLM folosind Microsoft Phi-3 / 3.5 ca exemplu.***
 
-## Introducerea Familiei Phi-3 / Phi-3.5
+## Prezentare Phi-3 / Familia Phi-3.5
 
-Familia Phi-3 / 3.5 vizează în principal scenarii de aplicații pentru text, viziune și Agent (MoE):
+Familia Phi-3 / 3.5 vizează în principal scenarii de utilizare pentru text, viziune și agenți (MoE) :
 
 ### Phi-3 / 3.5 Instruct
 
-În principal pentru generare de text, completare conversații și extragerea informațiilor din conținut, etc.
+Este destinat în principal generării de text, completării conversațiilor și extragerii de informații din conținut etc.
 
 **Phi-3-mini**
 
-Modelul de limbaj de 3.8 miliarde de parametri este disponibil pe Microsoft Foundry, Hugging Face și Ollama. Modelele Phi-3 depășesc semnificativ modelele de limbaj de dimensiuni egale și mai mari pe principalele benchmark-uri (vezi cifrele benchmark de mai jos, numerele mai mari sunt mai bune). Phi-3-mini depășește modelele de două ori mai mari ca dimensiune, în timp ce Phi-3-small și Phi-3-medium depășesc modele mai mari, inclusiv GPT-3.5.
+Modelul lingvistic de 3,8B a fost oferit pe Microsoft Foundry și distribuit prin Hugging Face și Ollama. Oferta găzduită de Microsoft a fost retrasă; disponibilitatea ponderilor pentru descărcare și a mediilor locale de execuție trebuie verificată separat. Modelele Phi-3 depășesc semnificativ modelele lingvistice de dimensiuni egale sau mai mari în evaluări de referință importante (consultați mai jos valorile de referință; valorile mai mari sunt mai bune). Phi-3-mini depășește modele de două ori mai mari, iar Phi-3-small și Phi-3-medium depășesc modele mai mari, inclusiv GPT-3.5.
 
-**Phi-3-small & medium**
+**Phi-3-small și medium**
 
-Cu doar 7 miliarde de parametri, Phi-3-small bate GPT-3.5T într-o varietate de benchmark-uri de limbaj, raționament, codare și matematică.
+Cu doar 7B de parametri, Phi-3-small depășește GPT-3.5T într-o varietate de evaluări de referință pentru limbaj, raționament, programare și matematică.
 
-Phi-3-medium cu 14 miliarde de parametri continuă această tendință și depășește Gemini 1.0 Pro.
+Phi-3-medium, cu 14B de parametri, continuă această tendință și depășește Gemini 1.0 Pro.
 
 **Phi-3.5-mini**
 
-Îl putem considera o actualizare a lui Phi-3-mini. Deși numărul parametrilor rămâne neschimbat, îmbunătățește capacitatea de a susține mai multe limbi (suport pentru peste 20 de limbi: arabă, chineză, cehă, daneză, olandeză, engleză, finlandeză, franceză, germană, ebraică, maghiară, italiană, japoneză, coreeană, norvegiană, poloneză, portugheză, rusă, spaniolă, suedeză, thailandeză, turcă, ucraineană) și adaugă un suport mai puternic pentru context lung.
+Îl putem considera o versiune îmbunătățită a Phi-3-mini. Numărul de parametri rămâne neschimbat, dar modelul oferă suport îmbunătățit pentru mai multe limbi (acceptă peste 20 de limbi: arabă, chineză, cehă, daneză, neerlandeză, engleză, finlandeză, franceză, germană, ebraică, maghiară, italiană, japoneză, coreeană, norvegiană, poloneză, portugheză, rusă, spaniolă, suedeză, thailandeză, turcă și ucraineană) și adaugă un suport mai bun pentru contexte lungi.
 
-Phi-3.5-mini cu 3.8 miliarde de parametri depășește modelele de aceeași dimensiune și este la egalitate cu modelele de două ori mai mari.
+Phi-3.5-mini, cu 3,8B de parametri, depășește modelele lingvistice de aceeași dimensiune și este la nivelul modelelor de două ori mai mari.
 
 ### Phi-3 / 3.5 Vision
 
-Putem considera modelul Instruct al Phi-3/3.5 ca fiind capacitatea Phi de a înțelege, iar Vision este ceea ce îi dă lui Phi ochi pentru a înțelege lumea.
+Putem considera modelul Instruct din Phi-3/3.5 drept capacitatea lui Phi de a înțelege, iar Vision este ceea ce îi oferă lui Phi ochi pentru a înțelege lumea.
 
 
 **Phi-3-Vision**
 
-Phi-3-vision, cu doar 4.2 miliarde de parametri, continuă această tendință și depășește modele mai mari precum Claude-3 Haiku și Gemini 1.0 Pro V în sarcini generale de raționament vizual, OCR și înțelegerea tabelelor și diagramelor.
+Phi-3-vision, cu doar 4,2B de parametri, continuă această tendință și depășește modele mai mari, precum Claude-3 Haiku și Gemini 1.0 Pro V, la sarcini generale de raționament vizual, OCR și înțelegere a tabelelor și diagramelor.
 
 
 **Phi-3.5-Vision**
 
-Phi-3.5-Vision este de asemenea un upgrade al lui Phi-3-Vision, adăugând suport pentru mai multe imagini. Îl poți considera o îmbunătățire pentru viziune, nu doar că poți vedea poze, dar și videoclipuri.
+Phi-3.5-Vision este, de asemenea, o versiune îmbunătățită a Phi-3-Vision, cu suport adăugat pentru mai multe imagini. O puteți considera o îmbunătățire a capacităților vizuale: modelul nu doar poate vedea imagini, ci și videoclipuri.
 
-Phi-3.5-vision depășește modele mai mari precum Claude-3.5 Sonnet și Gemini 1.5 Flash la sarcini de OCR, înțelegerea tabelelor și diagramelor și este egal pe sarcini generale de raționament vizual. Suportă input multi-frame, adică raționare pe mai multe imagini de intrare
+Phi-3.5-vision depășește modele mai mari, precum Claude-3.5 Sonnet și Gemini 1.5 Flash, la sarcini de OCR și de înțelegere a tabelelor și diagramelor, fiind la același nivel la sarcinile generale de raționament privind cunoștințele vizuale. Acceptă intrări cu mai multe cadre, adică poate efectua raționamente pe baza mai multor imagini de intrare
 
 
 ### Phi-3.5-MoE
 
-***Mixtura de Experți (MoE)*** permite modelelor să fie preantrenate cu mult mai puțină putere de calcul, ceea ce înseamnă că poți scala dramatic dimensiunea modelului sau a setului de date cu același buget de calcul ca un model dens. În special, un model MoE ar trebui să atingă aceeași calitate ca omologul său dens mult mai rapid în timpul preantrenamentului.
+***Amestec de experți(MoE)*** permite preantrenarea modelelor cu mult mai puține resurse de calcul, ceea ce înseamnă că puteți mări semnificativ dimensiunea modelului sau a setului de date cu același buget de calcul ca pentru un model dens. Mai exact, un model MoE ar trebui să atingă aceeași calitate ca echivalentul său dens, dar mult mai rapid în timpul preantrenării.
 
-Phi-3.5-MoE este format din 16 module expert de 3.8 miliarde. Phi-3.5-MoE cu doar 6.6 miliarde de parametri activi atinge un nivel similar de raționament, înțelegere a limbajului și matematică ca modele mult mai mari.
+Phi-3.5-MoE cuprinde 16 module expert de 3,8B. Cu doar 6,6B de parametri activi, Phi-3.5-MoE atinge un nivel similar de raționament, înțelegere a limbajului și matematică precum modele mult mai mari
 
-Putem folosi modelul Familiei Phi-3/3.5 bazat pe diferite scenarii. Spre deosebire de LLM, poți implementa Phi-3/3.5-mini sau Phi-3/3.5-Vision pe dispozitive edge.
+Putem folosi modelul familiei Phi-3/3.5 în funcție de diferite scenarii. Spre deosebire de LLM, puteți implementa Phi-3/3.5-mini sau Phi-3/3.5-Vision pe dispozitive edge.
 
 
-## Cum să folosești modelele Familiei Phi-3/3.5
+## Cum se utilizează modelele familiei Phi-3/3.5
 
-Sperăm să folosim Phi-3/3.5 în diferite scenarii. Următorul pas va fi folosirea lui Phi-3/3.5 în funcție de diferite scenarii.
+Ne propunem să folosim Phi-3/3.5 în diferite scenarii. În continuare, vom folosi Phi-3/3.5 în funcție de diverse scenarii.
 
 ![phi3](../../../translated_images/ro/phi3.655208c3186ae381.webp?WT.mc_id=academic-105485-koreyst)
 
-### Inferența prin API-uri Cloud
+### Inferență prin API-uri cloud
 
-**Modelele Microsoft Foundry**
+**Modele Microsoft Foundry**
 
-> **Notă:** Modelele GitHub au fost retrase la sfârșitul lui iulie 2026. [Modelele Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) sunt înlocuirea directă.
+> **Notă:** GitHub Models a fost retras la sfârșitul lunii iulie 2026. [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) este alternativa directă.
 
-> **Notă:** Întreaga familie Phi-3/3.5 (variantele Instruct, Vision și MoE) a fost retrasă din catalogul Microsoft Foundry Models la data de 2025-08-30. Folosește `Phi-4` (Instruct) sau `Phi-4-mini-instruct` acolo în schimb — exemplele Phi-3/3.5 de mai jos funcționează încă prin Hugging Face, Ollama, ONNX Runtime și NVIDIA NIM.
+> **Blocaj privind ciclul de viață (verificat la 11 decembrie 2026):** Ofertele găzduite Phi-3/3.5 au fost retrase din Microsoft Foundry. Următoarele modele Phi-4 găzduite vor fi retrase la **17 ianuarie 2027**, așadar, nu respectă termenul-limită al cursului pentru **11 iunie 2027** . Nu le configurați ca înlocuitori pentru șase luni. Consultați [analiza ciclului de viață al furnizorului](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review).
 
-Microsoft Foundry Models oferă acum succesorii Phi-4. Folosește `Phi-4` sau `Phi-4-mini-instruct` în locul modelelor Phi-3/3.5 retrase atunci când urmezi exemplele de API cloud.
+Comparațiile de mai jos prezintă scenariile didactice originale, nu o
+recomandare actuală de implementare. Ponderile descărcabile, mediile locale de execuție și găzduirea oferită de terți au licențe și politici de asistență separate; niciuna nu este certificată de
+data retragerii
+unei oferte găzduite de Microsoft.
 
-- Demo: Compararea efectelor Phi-3-mini și Phi-3.5-mini în scenarii chinezești
+- Demonstrație: comparație între efectele Phi-3-mini și Phi-3.5-mini în scenarii în limba chineză
 
 ![phi3](../../../translated_images/ro/gh1.126c6139713b622b.webp?WT.mc_id=academic-105485-koreyst)
 
@@ -151,54 +157,59 @@ Microsoft Foundry Models oferă acum succesorii Phi-4. Folosește `Phi-4` sau `P
 
 **Microsoft Foundry**
 
-Dacă dorești să folosești modele de viziune (multimodale) în cloud, folosește `Phi-4-multimodal-instruct` disponibile în Microsoft Foundry în locul modelelor Phi-3/3.5 Vision retrase; pentru sarcini text folosește `Phi-4` sau `Phi-4-mini-instruct`. Modelul Phi-3.5 MoE a fost retras din Microsoft Foundry, deci folosește alte opțiuni descrise în această lecție (de exemplu Hugging Face) dacă vrei să experimentezi cu el. Dacă ești interesat, poți citi Phi Cookbook pentru a învăța cum să faci apeluri la modelele Phi prin Microsoft Foundry [Click acest link](https://github.com/microsoft/PhiCookBook/blob/main/md/02.QuickStart/AzureAIFoundry_QuickStart.md?WT.mc_id=academic-105485-koreyst)
+Exercițiile cloud pentru text, viziune și MoE rămân blocate până la verificarea unei opțiuni de găzduire Phi
+acceptate pe întreaga perioadă de învățare necesară. Un model exclusiv textual
+nu poate înlocui un model de viziune, iar inferența cu un model dens nu demonstrează funcționarea MoE. Consultați
+de asemenea, [Phi Cookbook](https://github.com/microsoft/PhiCookBook/blob/main/md/02.QuickStart/AzureAIFoundry_QuickStart.md?WT.mc_id=academic-105485-koreyst)
+pentru informații de fond despre implementare; și exemplele sale necesită verificările de ciclu de viață
+și de capabilități de mai sus.
 
 
 **NVIDIA NIM**
 
-Pe lângă catalogul cloud-based Microsoft Foundry Models, poți folosi și [NVIDIA NIM](https://developer.nvidia.com/nim?WT.mc_id=academic-105485-koreyst) pentru a realiza apeluri relevante. Poți vizita NVIDIA NIM pentru a completa apelurile API ale Familiei Phi-3/3.5. NVIDIA NIM (NVIDIA Inference Microservices) este un set de microservicii de inferență accelerate concepute să ajute dezvoltatorii să implementeze modele AI eficient în diverse medii, inclusiv clouduri, centre de date și stații de lucru.
+Pe lângă catalogul cloud Microsoft Foundry Models, puteți folosi și [NVIDIA NIM](https://developer.nvidia.com/nim?WT.mc_id=academic-105485-koreyst) pentru a efectua apeluri asociate. Puteți accesa NVIDIA NIM pentru a efectua apelurile API ale familiei Phi-3/3.5. NVIDIA NIM (NVIDIA Inference Microservices) este un set de microservicii de inferență accelerate, concepute pentru a-i ajuta pe dezvoltatori să implementeze eficient modele de IA în diverse medii, inclusiv în cloud, în centre de date și pe stații de lucru.
 
 Iată câteva caracteristici cheie ale NVIDIA NIM:
 
-- **Ușurință în implementare:** NIM permite implementarea modelelor AI cu o singură comandă, făcând integrarea în fluxurile de lucru existente simplă.
-- **Performanță optimizată:** Folosește motoarele de inferență pre-optimizate NVIDIA, cum ar fi TensorRT și TensorRT-LLM, pentru a asigura latență scăzută și debit ridicat.
-- **Scalabilitate:** NIM suportă autoscalarea pe Kubernetes, permițând gestionarea eficientă a sarcinilor variabile.
-- **Securitate și control:** Organizațiile pot păstra controlul asupra datelor și aplicațiilor lor prin găzduirea de sine-stătătoare a microserviciilor NIM pe infrastructura proprie administrată.
-- **API-uri standard:** NIM oferă API-uri standard din industrie, facilitând construirea și integrarea aplicațiilor AI, cum ar fi chatbot-uri, asistenți AI și multe altele.
+- **Ușurința implementării:** NIM permite implementarea modelelor AI cu o singură comandă, facilitând integrarea lor în fluxurile de lucru existente.
+- **Performanță optimizată:** Folosește motoarele de inferență preoptimizate de NVIDIA, precum TensorRT și TensorRT-LLM, pentru a asigura latență redusă și debit mare.
+- **Scalabilitate:** NIM acceptă scalarea automată pe Kubernetes, permițându-i să gestioneze eficient sarcini de lucru variabile.
+- **Securitate și control:** Organizațiile pot păstra controlul asupra datelor și aplicațiilor găzduind pe propria infrastructură gestionată microserviciile NIM.
+- **API-uri standard:** NIM oferă API-uri standard în industrie, facilitând crearea și integrarea aplicațiilor AI, precum chatboturi, asistenți AI și altele.
 
-NIM face parte din NVIDIA AI Enterprise, care urmărește să simplifice implementarea și operaționalizarea modelelor AI, asigurând o rulare eficientă pe GPU-urile NVIDIA.
+NIM face parte din NVIDIA AI Enterprise, care urmărește să simplifice implementarea și operaționalizarea modelelor AI, asigurându-se că acestea rulează eficient pe GPU-urile NVIDIA.
 
-- Demo: Folosind NVIDIA NIM pentru a apela Phi-3.5-Vision-API  [[Click aici](./python/Phi-3-Vision-Nividia-NIM.ipynb?WT.mc_id=academic-105485-koreyst)]
-
-
-### Rularea Phi-3/3.5 local
-Inferența în relație cu Phi-3, sau orice model de limbaj precum GPT-3, se referă la procesul de generare a răspunsurilor sau predicțiilor bazate pe inputul primit. Când îi oferi un prompt sau o întrebare lui Phi-3, acesta folosește rețeaua sa neurală antrenată pentru a deduce cel mai probabil și relevant răspuns analizând tiparele și relațiile din datele pe care a fost antrenat.
-
-**Transformer Hugging Face**
-Hugging Face Transformers este o bibliotecă puternică destinată procesării limbajului natural (NLP) și altor sarcini de învățare automată. Iată câteva puncte cheie despre aceasta:
-
-1. **Modele pre-antrenate**: Oferă mii de modele pre-antrenate ce pot fi utilizate pentru diverse sarcini precum clasificarea textului, recunoașterea entităților numite, răspuns la întrebări, sumarizare, traducere și generare de text.
-
-2. **Interoperabilitate între framework-uri**: Biblioteca suportă multiple framework-uri de învățare profundă, inclusiv PyTorch, TensorFlow și JAX. Acest lucru îți permite să antrenezi un model într-un framework și să-l folosești într-altul.
-
-3. **Capabilități multimodale**: Pe lângă NLP, Hugging Face Transformers suportă și sarcini în viziune computerizată (de exemplu, clasificare de imagini, detecție de obiecte) și procesare audio (de exemplu, recunoaștere vocală, clasificare audio).
-
-4. **Ușurință în utilizare**: Biblioteca oferă API-uri și unelte pentru a descărca și regla ușor modelele, fiind accesibilă atât pentru începători cât și pentru experți.
-
-5. **Comunitate și resurse**: Hugging Face are o comunitate vibrantă și documentații extinse, tutoriale și ghiduri pentru a ajuta utilizatorii să înceapă și să profite la maxim de bibliotecă.
-[documentația oficială](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) sau depozitul lor [GitHub](https://github.com/huggingface/transformers?WT.mc_id=academic-105485-koreyst).
-
-Aceasta este metoda cea mai folosită, dar necesită și accelerare GPU. La urma urmei, scenarii precum Vision și MoE necesită multe calcule, care vor fi foarte lente pe CPU dacă nu sunt cuantificate.
+- Demonstrație: Folosirea NVIDIA NIM pentru a apela Phi-3.5-Vision-API  [[Faceți clic pe acest link](./python/Phi-3-Vision-Nividia-NIM.ipynb?WT.mc_id=academic-105485-koreyst)]
 
 
-- Demo: Folosind Transformer pentru a apela Phi-3.5-Instruct [Click aici](./python/phi35-instruct-demo.ipynb?WT.mc_id=academic-105485-koreyst)
+### Rularea locală a modelului/Phi-3 3.5
+Inferența în contextul Phi-3 sau al oricărui model lingvistic, precum GPT-3, se referă la procesul de generare a răspunsurilor sau predicțiilor pe baza datelor de intrare primite. Când îi furnizați lui Phi-3 un prompt sau o întrebare, acesta folosește rețeaua neuronală antrenată pentru a deduce răspunsul cel mai probabil și relevant, analizând tiparele și relațiile din datele pe care a fost antrenat.
 
-- Demo: Folosind Transformer pentru a apela Phi-3.5-Vision [Click aici](./python/phi35-vision-demo.ipynb?WT.mc_id=academic-105485-koreyst)
+**Transformers de la Hugging Face**
+Hugging Face Transformers este o bibliotecă puternică, concepută pentru procesarea limbajului natural (PLN) și alte sarcini de învățare automată. Iată câteva aspecte esențiale despre aceasta:
 
-- Demo: Folosind Transformer pentru a apela Phi-3.5-MoE [Click aici](./python/phi35_moe_demo.ipynb?WT.mc_id=academic-105485-koreyst)
+1. **Modele preantrenate**: Oferă mii de modele preantrenate care pot fi folosite pentru diverse sarcini, precum clasificarea textului, recunoașterea entităților numite, răspunsul la întrebări, rezumarea, traducerea și generarea de text.
+
+2. **Interoperabilitatea cadrelor de lucru**: Biblioteca acceptă mai multe cadre de lucru pentru învățarea profundă, inclusiv PyTorch, TensorFlow și JAX. Astfel, puteți antrena un model într-un cadru de lucru și îl puteți folosi în altul.
+
+3. **Capacități multimodale**: Pe lângă PLN, Hugging Face Transformers acceptă și sarcini de viziune computerizată (de exemplu, clasificarea imaginilor și detectarea obiectelor) și de procesare audio (de exemplu, recunoașterea vorbirii și clasificarea audio).
+
+4. **Ușurință în utilizare**: Biblioteca oferă API-uri și instrumente pentru a descărca și ajusta cu ușurință modelele, fiind accesibilă atât începătorilor, cât și experților.
+
+5. **Comunitate și resurse**: Hugging Face are o comunitate activă și o documentație amplă, tutoriale și ghiduri care îi ajută pe utilizatori să înceapă și să profite la maximum de bibliotecă.
+[documentația oficială](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) sau [depozitul lor GitHub](https://github.com/huggingface/transformers?WT.mc_id=academic-105485-koreyst).
+
+Aceasta este metoda folosită cel mai frecvent, dar necesită și accelerare GPU. La urma urmei, scenarii precum Vision și MoE presupun multe calcule, care vor fi foarte lente pe CPU dacă nu sunt cuantizate.
+
+
+- Demonstrație: Folosirea Transformer pentru a apela Phi-3.5-Instruct [Faceți clic pe acest link](./python/phi35-instruct-demo.ipynb?WT.mc_id=academic-105485-koreyst)
+
+- Demonstrație: Folosirea Transformer pentru a apela Phi-3.5-Vision [Faceți clic pe acest link](./python/phi35-vision-demo.ipynb?WT.mc_id=academic-105485-koreyst)
+
+- Demonstrație: Folosirea Transformer pentru a apela Phi-3.5-MoE [Faceți clic pe acest link](./python/phi35_moe_demo.ipynb?WT.mc_id=academic-105485-koreyst)
 
 **Ollama**
-[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) este o platformă concepută pentru a facilita rularea locală a modelelor mari de limbaj (LLM) pe calculatorul tău. Suportă diverse modele precum Llama 3.1, Phi 3, Mistral și Gemma 2, printre altele. Platforma simplifică procesul prin împachetarea greutăților modelelor, configurației și datelor într-un singur pachet, făcând-o mai accesibilă pentru utilizatorii care doresc să-și personalizeze și să-și creeze propriile modele. Ollama este disponibilă pentru macOS, Linux și Windows. Este un instrument excelent dacă dorești să experimentezi sau să implementezi LLM-uri fără a depinde de servicii cloud. Ollama este cea mai directă cale, trebuie doar să execuți următoarea comandă.
+[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) este o platformă concepută pentru a facilita rularea locală pe computerul dvs. a modelelor lingvistice mari (MLM) precum Llama 3.1, Phi 3, Mistral și Gemma 2, printre altele. Platforma simplifică procesul prin gruparea ponderilor modelului, a configurației și a datelor într-un singur pachet, facilitând personalizarea și crearea propriilor modele de către utilizatori. Ollama este disponibilă pentru macOS, Linux și Windows. Este un instrument excelent dacă doriți să experimentați cu MLM-uri sau să le implementați fără a depinde de servicii cloud. Ollama este cea mai directă metodă; trebuie doar să executați următoarea comandă.
 
 
 ```bash
@@ -207,67 +218,99 @@ ollama run phi3.5
 
 ```
 
-**Foundry Local**
+### Diagnosticarea textului cu Foundry Local
 
-[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) este runtime-ul offline, on-device al Microsoft pentru rularea modelelor precum Phi complet pe hardware-ul propriu - fără să fie necesar abonament Azure, cheie API sau conexiune la rețea. Selectează automat cel mai bun furnizor de execuție disponibil (NPU, GPU sau CPU) și expune un endpoint compatibil OpenAI, astfel încât codul existent `openai`/Azure AI Inference SDK să poată fi direcționat cu modificări minime. Vezi [documentația Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) pentru a începe.
+[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) rulează
+inferența pe propriul hardware, fără abonament cloud sau cheie API pentru model.
+Instalarea inițială, descărcarea modelelor și descărcarea furnizorilor de execuție necesită
+o conexiune la rețea și suficient spațiu pe disc. Un **furnizor de execuție** este componenta de
+execuție care rulează modelul pe CPU, GPU sau NPU.
 
-```bash
+Acest diagnostic opțional a fost verificat cu CLI **0.14.0** și cu varianta CPU
+din memoria cache **`Phi-4-mini-instruct-generic-cpu:5`**. Atât solicitările CLI, cât și cele din OpenAI SDK
+au returnat text. Atât [CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli?WT.mc_id=academic-105485-koreyst)
+cât și [REST API](https://learn.microsoft.com/azure/foundry-local/reference/reference-rest?WT.mc_id=academic-105485-koreyst)
+sunt în previzualizare: documentația lor permite modificări incompatibile fără notificare.
+**Un interval de asistență de șase luni nu este confirmat.** Considerați acest lucru un diagnostic actual al textului
+nu finalizarea acestei lecții și nici înlocuirea laboratoarelor cloud.
 
-winget install Microsoft.FoundryLocal
-foundry model run phi-3.5-mini
+Instalați mediul de execuție folosind [ghidul de configurare Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst).
+Rulați comenzile următoare pe computerul dvs. local, nu în Codespaces sau într-un container de dezvoltare. În CLI 0.14.0, inspectați serverul existent și modelul selectat:
+Rulați comenzile următoare pe computerul dvs. local, nu în Codespaces sau într-un container de dezvoltare. În CLI 0.14.0, inspectați serverul existent și modelul selectat:
 
+```shell
+foundry server status --output json
+foundry model info phi-4-mini --output json
 ```
 
-Sau folosește SDK-ul direct în Python:
+Dacă nu rulează niciun server, porniți-l cu `foundry server start`. Dacă modelul selectat
+nu se află în memoria cache, verificați mai întâi licența, dimensiunea descărcării și hardware-ul acceptat.
+Descărcarea este o operațiune separată, explicită:
 
-```bash
-
-pip install foundry-local-sdk
-
+```shell
+foundry model download phi-4-mini
 ```
 
-```python
+După ce modelul se află în memoria cache, încercați o solicitare scurtă. Aceasta verifică generarea, nu
+acuratețea modelului sau durata perioadei de asistență:
 
-from foundry_local import FoundryLocalManager
-
-manager = FoundryLocalManager("phi-3.5-mini")
-print(manager.endpoint, manager.api_key)
-
+```shell
+foundry complete phi-4-mini "Explain what a small language model is in one short sentence." --max-tokens 64 --temperature 0
 ```
+
+Apoi, folosiți mediul Python al cursului cu pachetul `openai` instalat.
+Din rădăcina depozitului, rulați [diagnosticarea Python](../../../19-slm/python/foundrylocal-chat.py?WT.mc_id=academic-105485-koreyst):
+
+```shell
+python 19-slm/python/foundrylocal-chat.py phi-4-mini
+```
+
+Scriptul citește adresa curentă de loopback a serverului și ID-ul modelului selectat efectiv de CLI.
+Nu descarcă un model, nu pornește un server și nu folosește acreditări cloud.
+Portul se poate schimba între rulări, așa că nu copiați o adresă veche.
+Dacă modelul selectat nu este în memoria cache sau serverul nu este pregătit, scriptul se oprește cu o
+explicație.
+
+Foundry Local folosește `/v1/chat/completions` aici, nu ruta cloud
+`/openai/v1/responses` Cheia substituentă este necesară doar pentru interfața clientului OpenAI; nu este un secret Azure.
+Înlocuirea doar a endpointului
+nu poate adapta exercițiile cursului despre istoricul Responses, încorporări, imagini, agenți găzduiți sau ajustare fină.
+În cadrul acestui diagnostic nu a fost validat niciun exercițiu local de viziune, MoE sau executare de instrumente.
+În cadrul acestui diagnostic nu a fost validat niciun exercițiu local de viziune, MoE sau executare de instrumente.
 
 **ONNX Runtime pentru GenAI**
 
-[ONNX Runtime](https://github.com/microsoft/onnxruntime-genai?WT.mc_id=academic-105485-koreyst) este un accelerator de inferență și antrenament cross-platform pentru învățarea automată. ONNX Runtime pentru Generative AI (GENAI) este un instrument puternic care te ajută să rulezi modelele generative AI eficient pe diverse platforme.
+[ONNX Runtime](https://github.com/microsoft/onnxruntime-genai?WT.mc_id=academic-105485-koreyst) este un accelerator de învățare automată, multiplatformă, pentru inferență și antrenare. ONNX Runtime pentru inteligență artificială generativă (GENAI) este un instrument puternic care vă ajută să rulați eficient modele de inteligență artificială generativă pe diverse platforme. 
 
 ## Ce este ONNX Runtime?
-ONNX Runtime este un proiect open-source care permite inferențe de înaltă performanță pentru modelele de învățare automată. Suportă modele în format Open Neural Network Exchange (ONNX), care este un standard pentru reprezentarea modelelor de învățare automată. Inferența ONNX Runtime poate oferi experiențe clienti mai rapide și costuri reduse, susținând modele din framework-uri de învățare profundă precum PyTorch și TensorFlow/Keras, precum și biblioteci clasice de machine learning ca scikit-learn, LightGBM, XGBoost etc. ONNX Runtime este compatibil cu diferite hardware-uri, drivere și sisteme de operare și oferă performanță optimă folosind acceleratoare hardware acolo unde este cazul, alături de optimizări și transformări ale grafului.
+ONNX Runtime este un proiect cu sursă deschisă care permite inferența de înaltă performanță a modelelor de învățare automată. Acceptă modele în formatul Open Neural Network Exchange (ONNX) , un standard pentru reprezentarea modelelor de învățare automată. Inferența cu ONNX Runtime poate oferi experiențe mai rapide clienților și costuri mai mici, acceptând modele din cadre de lucru pentru învățare profundă precum PyTorch și TensorFlow/Keras, precum și din biblioteci clasice de învățare automată precum scikit-learn, LightGBM, XGBoost etc. ONNX Runtime este compatibil cu diverse tipuri de hardware, drivere și sisteme de operare și oferă performanță optimă folosind acceleratoare hardware, acolo unde sunt disponibile, împreună cu optimizări și transformări ale grafului.
 
-## Ce este Generative AI?
-Generative AI se referă la sistemele AI care pot genera conținut nou, cum ar fi text, imagini sau muzică, bazat pe datele pe care au fost antrenate. Exemple includ modele de limbaj ca GPT-3 și modele de generare a imaginilor precum Stable Diffusion. Biblioteca ONNX Runtime pentru GenAI oferă ciclul complet de generare AI pentru modelele ONNX, inclusiv inferență cu ONNX Runtime, procesare de logits, căutare și eșantionare și managementul cache-ului KV.
+## Ce este inteligența artificială generativă?
+Inteligența artificială generativă se referă la sisteme AI care pot genera conținut nou, precum text, imagini sau muzică, pe baza datelor cu care au fost antrenate. Printre exemple se numără modelele lingvistice precum GPT-3 și modelele de generare a imaginilor precum Stable Diffusion. Biblioteca ONNX Runtime pentru GenAI furnizează bucla de inteligență artificială generativă pentru modelele ONNX, incluzând inferența cu ONNX Runtime, procesarea logits, căutarea și eșantionarea, precum și gestionarea memoriei cache KV.
 
 ## ONNX Runtime pentru GENAI
-ONNX Runtime pentru GENAI extinde capabilitățile ONNX Runtime pentru a susține modelele de AI generativ. Iată câteva caracteristici cheie:
+ONNX Runtime pentru GENAI extinde capacitățile ONNX Runtime pentru a accepta modele de inteligență artificială generativă. Iată câteva caracteristici cheie:
 
-- **Suport larg pentru platforme:** Funcționează pe diverse platforme, inclusiv Windows, Linux, macOS, Android și iOS.
-- **Suport pentru modele:** Suportă multe modele populare generative AI, precum LLaMA, GPT-Neo, BLOOM și altele.
-- **Optimizare a performanței:** Include optimizări pentru diferite acceleratoare hardware precum GPU-uri NVIDIA, GPU-uri AMD și altele2.
-- **Ușurință în utilizare:** Oferă API-uri pentru integrare facilă în aplicații, permițând generarea de text, imagini și alt conținut cu cod minim.
-- Utilizatorii pot apela o metodă de nivel înalt generate(), sau pot rula fiecare iterație a modelului într-un loop, generând un token pe rând și, opțional, actualizând parametrii de generare în cadrul buclei.
-- ONNX Runtime are, de asemenea, suport pentru căutare greedy/beam și eșantionare TopP, TopK pentru generarea secvențelor de tokeni și procesare încorporată a logits, precum penalizări pentru repetiții. Poți adăuga și scorare personalizată cu ușurință.
+- **Asistență pentru o gamă largă de platforme:** Funcționează pe diverse platforme, inclusiv Windows, Linux, macOS, Android și iOS.
+- **Asistență pentru modele:** Acceptă multe modele populare de inteligență artificială generativă, precum LLaMA, GPT-Neo, BLOOM și altele.
+- **Optimizarea performanței:** Include optimizări pentru diferite acceleratoare hardware, precum GPU-uri NVIDIA, GPU-uri AMD și altele2.
+- **Ușurință în utilizare:** Oferă API-uri pentru integrarea facilă în aplicații, permițând generarea de text, imagini și alt conținut cu un minim de cod
+- Utilizatorii pot apela o metodă de generare de nivel înalt() sau pot rula fiecare iterație a modelului într-o buclă, generând câte un token și actualizând opțional parametrii de generare în interiorul buclei.
+- ONNX Runtime acceptă și căutarea greedy/căutarea beam și eșantionarea TopP și TopK pentru generarea secvențelor de tokenuri, precum și procesarea logits încorporată, de exemplu penalizări pentru repetiții. De asemenea, puteți adăuga cu ușurință funcții personalizate de evaluare.
 
-## Început
-Pentru a începe cu ONNX Runtime pentru GENAI, poți urma acești pași:
+## Noțiuni introductive
+Pentru a începe să folosiți ONNX Runtime pentru GENAI, urmați acești pași:
 
-### Instalarea ONNX Runtime:
+### Instalați ONNX Runtime:
 ```Python
 pip install onnxruntime
 ```
-### Instalarea Extensiilor pentru AI Generativ:
+### Instalați extensiile Generative AI:
 ```Python
 pip install onnxruntime-genai
 ```
 
-### Rularea unui model: Iată un exemplu simplu în Python:
+### Rulați un model: Iată un exemplu simplu în Python:
 ```Python
 import onnxruntime_genai as og
 
@@ -285,7 +328,7 @@ output_text = tokenizer.decode(output_tokens)
 
 print(output_text) 
 ```
-### Demo: Folosind ONNX Runtime GenAI pentru a apela Phi-3.5-Vision
+### Demonstrație: Folosirea ONNX Runtime GenAI pentru a apela Phi-3.5-Vision
 
 
 ```python
@@ -341,12 +384,12 @@ while not generator.is_done():
 
 **Altele**
 
-Pe lângă metodele de referință ONNX Runtime, Ollama și Foundry Local, putem completa și referința modelelor cantitative bazate pe metodele de referință oferite de diferiți producători. Cum ar fi framework-ul Apple MLX cu Apple Metal, Qualcomm QNN cu NPU, Intel OpenVINO cu CPU/GPU etc. Poți găsi mai multe informații în [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst)
+Pe lângă metodele de referință ONNX Runtime, Ollama și Foundry Local, putem realiza și referința modelelor cuantizate folosind metodele de referință pentru modele oferite de diverși producători. De exemplu, cadrul Apple MLX cu Apple Metal, Qualcomm QNN cu NPU, Intel OpenVINO cu CPU/GPU etc. Puteți găsi mai mult conținut și în [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst)
 
 
-## Mai mult
+## Mai multe
 
-Am învățat bazele familiei Phi-3/3.5, dar pentru a afla mai mult despre SLM avem nevoie de cunoștințe suplimentare. Poți găsi răspunsurile în Phi-3 Cookbook. Dacă dorești să afli mai multe, te rugăm să vizitezi [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst).
+Am învățat noțiunile de bază despre Phi-3/3.5 Family, dar pentru a afla mai multe despre SLM avem nevoie de mai multe cunoștințe. Puteți găsi răspunsurile în Phi-3 Cookbook. Dacă doriți să aflați mai multe, vizitați [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst).
 
 ---
 
