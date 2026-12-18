@@ -10,7 +10,8 @@
 		"ghcr.io/devcontainers/features/dotnet:2.5.0": {
 			"version": "lts",
 			"dotnetRuntimeVersions": "8.0"
-		}
+		},
+		"ghcr.io/devcontainers/features/sshd:1.1.0": {}
 	},
 	"hostRequirements": {
 		"cpus": 4
