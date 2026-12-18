@@ -263,7 +263,6 @@ GPT मॉडल व्यापक मात्रा में डेटा �
 
 ![create a prompt](../../../translated_images/hi/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 Power Automate में इस AI मॉडल का उपयोग कैसे करें, यह सीखने के लिए, [Add intelligence with AI Builder and GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) मॉड्यूल देखें।
 
 ## शानदार काम! अपनी सीख जारी रखें

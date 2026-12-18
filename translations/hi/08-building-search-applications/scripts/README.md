@@ -1,8 +1,8 @@
-# ट्रांसक्रिप्शन डेटा तैयार करना
+# प्रतिलेखन डेटा की तैयारी
 
-ट्रांसक्रिप्शन डेटा तैयार करने वाली स्क्रिप्ट YouTube वीडियो के ट्रांसक्रिप्ट डाउनलोड करती हैं और उन्हें OpenAI एम्बेडिंग और फ़ंक्शन के साथ सिमेंटिक खोज नमूने में उपयोग के लिए तैयार करती हैं।
+प्रतिलेखन डेटा की तैयारी वाली स्क्रिप्ट YouTube वीडियो के प्रतिलेख डाउनलोड करती हैं और उन्हें Semantic Search with OpenAI Embeddings and Functions नमूने में उपयोग के लिए तैयार करती हैं।
 
-ट्रांसक्रिप्शन डेटा तैयार करने वाली स्क्रिप्ट का परीक्षण Windows 11, macOS Ventura और Ubuntu 22.04 के नवीनतम रिलीज़ पर किया गया है (और उसके बाद के संस्करणों पर).
+प्रतिलेखन डेटा की तैयारी वाली स्क्रिप्ट Windows 11, macOS Ventura और Ubuntu 22.04 के नवीनतम रिलीज़ पर परीक्षित की गई हैं (और उसके बाद के संस्करणों पर).
 
 ## आवश्यक Azure OpenAI Service संसाधन बनाएँ
 
@@ -13,9 +13,9 @@
 1. एक संसाधन समूह बनाएँ
 
 > [!NOTE]
-> इन निर्देशों के लिए, हम East US में "semantic-video-search" नामक संसाधन समूह का उपयोग कर रहे हैं।
+> इन निर्देशों के लिए हम East US में "semantic-video-search" नाम के संसाधन समूह का उपयोग कर रहे हैं।
 > आप संसाधन समूह का नाम बदल सकते हैं, लेकिन संसाधनों का स्थान बदलते समय, 
-> जाँचें [मॉडल उपलब्धता तालिका](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> देखें [मॉडल उपलब्धता तालिका](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -39,7 +39,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 
 1. निम्नलिखित मॉडल डिप्लॉय करें:
    - `text-embedding-3-small` संस्करण `1`, जिसका नाम है `text-embedding-3-small`
-   - `gpt-5-mini` नाम से `gpt-5-mini`
+   - `gpt-6-luna` संस्करण `2026-09-22`, जिसका नाम है `gpt-6-luna`; पहले इसकी जाँच करें: [प्रदाता के जीवनचक्र की समीक्षा](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) और क्षेत्रीय उपलब्धता
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,20 +53,21 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## आवश्यक सॉफ़्टवेयर
 
-- [Python 3.12 या उसके बाद का संस्करण](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); नए परिवेश के लिए Python 3.14.11 की अनुशंसा की जाती है।
+- [Python 3.12 या बाद का संस्करण](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); नए परिवेश के लिए Python 3.14.11 की अनुशंसा की जाती है।
 
 ## पर्यावरण चर
 
-YouTube ट्रांसक्रिप्शन डेटा तैयार करने वाली स्क्रिप्ट चलाने के लिए निम्नलिखित पर्यावरण चर आवश्यक हैं।
+YouTube प्रतिलेखन डेटा की तैयारी वाली स्क्रिप्ट चलाने के लिए निम्नलिखित पर्यावरण चर आवश्यक हैं।
 
 ### Windows पर
 
@@ -76,7 +77,7 @@ YouTube ट्रांसक्रिप्शन डेटा तैयार 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
@@ -95,7 +96,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## आवश्यक Python लाइब्रेरी इंस्टॉल करें
 
-डेटा तैयार करने वाली स्क्रिप्ट इस रिपॉज़िटरी में शामिल हैं; आपको किसी अलग नमूना रिपॉज़िटरी को क्लोन करने की आवश्यकता नहीं है। रिपॉज़िटरी के रूट से, scripts फ़ोल्डर में जाएँ और एक वर्चुअल एनवायरनमेंट बनाएँ।
+डेटा तैयार करने वाली स्क्रिप्ट इस रिपॉज़िटरी में शामिल हैं; आपको अलग नमूना रिपॉज़िटरी क्लोन करने की आवश्यकता नहीं है। रिपॉज़िटरी के रूट से scripts फ़ोल्डर में जाएँ और वर्चुअल एनवायरनमेंट बनाएँ।
 
 Windows पर:
 
@@ -115,9 +116,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## YouTube ट्रांसक्रिप्शन डेटा तैयार करने वाली स्क्रिप्ट चलाएँ
+## YouTube प्रतिलेखन डेटा की तैयारी वाली स्क्रिप्ट चलाएँ
 
-अपने ऑपरेटिंग सिस्टम के लिए कमांड, `08-building-search-applications/scripts` फ़ोल्डर से चलाएँ। स्क्रिप्ट YouTube Data API और Azure OpenAI को कॉल करती हैं, जिनके लिए शुल्क लग सकता है।
+अपने ऑपरेटिंग सिस्टम के लिए कमांड `08-building-search-applications/scripts` फ़ोल्डर से चलाएँ। ये स्क्रिप्ट YouTube Data API और Azure OpenAI को कॉल करती हैं, जिनके लिए शुल्क लग सकता है।
 
 ### Windows पर
 

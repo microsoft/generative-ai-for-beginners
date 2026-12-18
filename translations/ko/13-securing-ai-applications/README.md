@@ -119,7 +119,6 @@ LLM은 사용 데이터의 프라이버시와 보안에 위험을 초래할 수 
 
 ### 실제 위협 모사 - AI 레드 팀 운영
 
-
 실제 위협을 모방하는 것은 이제 시스템의 위험을 식별하고 방어자의 반응을 테스트하기 위해 유사한 도구, 전술, 절차를 사용하여 회복력 있는 AI 시스템을 구축하는 표준 관행으로 간주됩니다.
 
 > AI 레드 팀 활동은 발전하여 더 확장된 의미를 갖게 되었습니다: 이는 보안 취약점을 탐색하는 것뿐만 아니라 잠재적으로 해로운 콘텐츠 생성과 같은 다른 시스템 실패를 탐색하는 것도 포함합니다. AI 시스템은 새로운 위험을 수반하며, 프롬프트 인젝션 및 근거 없는 콘텐츠 생성과 같은 새로운 위험을 이해하는 데 레드 팀 활동이 핵심입니다. - [Microsoft AI Red Team building future of safer AI](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)
