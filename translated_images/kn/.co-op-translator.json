@@ -217,10 +217,11 @@
     "translation_date": "2026-12-18T15:11:04+00:00"
   },
   "18-fine-tuning-sketchnote.11b21f9ec8a70346.webp": {
-    "language_code": "kn",
-    "original_hash": "ceb10565430d502d0889460d96ae6335",
+    "original_hash": "98bfd126f77c0892813ad8fedb955b64080bd472586d5215a3ddaa6798ff2224",
+    "translation_date": "2026-12-18T18:45:38+00:00",
     "source_file": "18-fine-tuning/img/18-fine-tuning-sketchnote.png",
-    "translation_date": "2026-01-17T08:32:11+00:00"
+    "language_code": "kn",
+    "status": "succeeded"
   },
   "18-lesson-banner.f30176815b1a5074.webp": {
     "language_code": "kn",
