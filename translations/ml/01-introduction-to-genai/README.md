@@ -133,7 +133,6 @@ _(ഈ പാഠമുള്ള വീഡിയോ കാണാൻ മുകള�
 
 ഈ പാഠം പൂർത്തിയാക്കിയതിനു ശേഷം സൃഷ്ടിപരമായ എഐ അറിവ് മെച്ചപ്പെടുത്താൻ ഞങ്ങളുടെ [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) പരിശോധിക്കുക!
 
-
 വ്യത്യസ്ത LLM തരംകൾ [ശേഖരിക്കുകയും താരതമ്യം ചെയ്യുകയും](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst) എങ്ങനെ ചെയ്യാമെന്ന് നാം ഗുരുസംഖ്യ 2-ലേക്ക് പോകാം!
 
 ---
