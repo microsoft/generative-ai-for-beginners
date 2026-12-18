@@ -245,7 +245,7 @@ explicitly rather than falling back to another identity.
 ### Lesson 17: keyless agent setup
 
 [Lesson 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) uses the **project
-endpoint**, not the resource base URL above. It requires Python 3.12+ (or the .NET 8
+endpoint**, not the resource base URL above. It requires Python 3.12+ (or the .NET 10
 SDK), a model deployment and an Entra identity with the **Foundry User** role
 (previously **Azure AI User**) at the
 appropriate scope. Resource/deployment creation requires additional permissions.

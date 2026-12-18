@@ -36,7 +36,7 @@ In your fork: **Code -> Codespaces -> New on main**
 1. ⚙️ Gear icon -> Command Pallete-> Codespaces : Manage user secret -> Add a new secret.
 2. Name OPENAI_API_KEY, paste your key, Save.
 
-For [Lesson 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), skip this API-key step. Its Python and .NET samples use Microsoft Entra ID sign-in with a Foundry project. Follow the lesson's own dependency and environment setup, including Python 3.12+ (3.14.11 recommended) or the .NET 8 SDK or later.
+For [Lesson 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), skip this API-key step. Its Python and .NET samples use Microsoft Entra ID sign-in with a Foundry project. Follow the lesson's own dependency and environment setup, including Python 3.12+ (3.14.11 recommended) or the .NET 10 SDK or later.
 
 ### 3.  What’s next?
 
@@ -107,7 +107,7 @@ That's it! You've successfully created a `.env` file, added your Microsoft Found
 
 ## How to Run locally on your computer
 
-To run Python examples locally, [install Python 3.14.11](https://www.python.org/downloads/release/python-31411/) and follow the [local setup guide](./02-setup-local.md?WT.mc_id=academic-105485-koreyst). Python 3.12 is the course minimum. Lesson 17 has its own dependencies; its .NET alternative requires the .NET 8 SDK or later.
+To run Python examples locally, [install Python 3.14.11](https://www.python.org/downloads/release/python-31411/) and follow the [local setup guide](./02-setup-local.md?WT.mc_id=academic-105485-koreyst). Python 3.12 is the course minimum. Lesson 17 has its own dependencies; its .NET alternative requires the .NET 10 SDK or later.
 
 To then use the repository, you need to clone it:
 
