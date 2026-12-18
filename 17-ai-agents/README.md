@@ -190,7 +190,7 @@ This is a read-only tool with fixed content, not a live school policy service.
 In a real application, validate tool arguments and enforce the signed-in user's
 permissions inside the tool, independently of the model's instructions.
 
-For the equivalent .NET example, install the **.NET 8 SDK or later**, then, from
+For the equivalent .NET example, install the **.NET 10 SDK or later**, then, from
 `17-ai-agents`, run:
 
 ```bash

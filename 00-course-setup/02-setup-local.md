@@ -73,7 +73,7 @@ Skip to Section 3 on [API keys](#3-add-your-api-keys)
 
 ## 2. Option B – VS Code Dev Container (Docker)
 
-We set up this repository and course with a [development container](https://containers.dev?WT.mc_id=academic-105485-koreyst) that starts from a prebuilt Python 3.14 image and adds Node.js 22 for the TypeScript samples and the .NET SDK (with the .NET 8 runtime) for the Lesson 17 .NET example. The configuration is in `.devcontainer/devcontainer.json`. When opening a notebook, select the **Python (GenAI course)** kernel.
+We set up this repository and course with a [development container](https://containers.dev?WT.mc_id=academic-105485-koreyst) that starts from a prebuilt Python 3.14 image and adds Node.js 22 for the TypeScript samples and the .NET 10 SDK for the Lesson 17 .NET example. The container uses the image's latest Python 3.14 patch, which can briefly trail the recommended 3.14.11 until the image is refreshed. The configuration is in `.devcontainer/devcontainer.json`. When opening a notebook, select the **Python (GenAI course)** kernel.
 
 >**Why choose this?**
 >Identical environment to Codespaces; no dependency drift.

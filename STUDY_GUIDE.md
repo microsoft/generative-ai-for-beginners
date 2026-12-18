@@ -77,7 +77,7 @@ The course examples are learning aids, not compliance advice. Your organization,
 - **Python:** create and activate a virtual environment, then run `pip install -r requirements.txt`. If a lesson has its own requirements file, use a separate environment for it instead of mixing packages.
 - **TypeScript:** run `npm install` in the specific app folder, then `npm run build` and `npm start`.
 - **Notebooks:** open them in VS Code or Jupyter and select a Python kernel.
-- **Lesson 17** has its own dependencies, a Microsoft Foundry project and Microsoft Entra ID sign-in, with a .NET 8 SDK alternative. Follow the lesson's instructions rather than the root setup alone.
+- **Lesson 17** has its own dependencies, a Microsoft Foundry project and Microsoft Entra ID sign-in, with a .NET 10 SDK alternative. Follow the lesson's instructions rather than the root setup alone.
 - After you change `.env`, restart your application so it reads the new values.
 
 ## When you get stuck
