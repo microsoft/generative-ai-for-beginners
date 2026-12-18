@@ -56,6 +56,8 @@ For .NET Developers checkout [Generative AI for Beginners (.NET Edition)](https:
 
 Each lesson also includes a "Keep Learning" section with additional learning tools.
 
+> **New to the course or not sure where to begin?** Read the **[Study Guide](./STUDY_GUIDE.md?WT.mc_id=academic-105485-koreyst)** for suggested learning paths, a study routine for each lesson, tips for running the code, and how to keep responsible AI in view as you build.
+
 ## What You Need
 ### To run the code of this course, you can use either: 
  - [Azure OpenAI Service](https://aka.ms/genai-beginners/azure-open-ai?WT.mc_id=academic-105485-koreyst) - **Lessons:** "aoai-assignment"
