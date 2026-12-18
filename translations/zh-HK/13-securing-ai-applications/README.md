@@ -119,7 +119,6 @@ LLM可能對其使用的資料隱私和安全構成風險。例如，LLM可能�
 
 ### 模擬現實威脅 - AI紅隊
 
-
 模擬現實世界的威脅已被視為建立具彈性 AI 系統的標準做法，透過使用類似的工具、策略及程序來識別系統風險並測試防禦者的反應能力。
 
 > AI 紅隊演練的實踐已發展出更廣泛的涵義：它不僅涵蓋尋找安全漏洞，還包括探查其他系統故障，如生成可能具傷害性的內容。AI 系統帶來新的風險，紅隊演練是理解這些新穎風險（例如提示注入和生成無根據內容）的核心。 - [Microsoft AI Red Team building future of safer AI](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)

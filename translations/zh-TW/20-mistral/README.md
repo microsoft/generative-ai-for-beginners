@@ -1,46 +1,62 @@
-# 使用 Mistral 模型進行構建
+# 使用 Mistral 模型建置 
 
-## 介紹
+## 簡介 
 
-本課程將涵蓋：
-- 探索不同的 Mistral 模型
-- 了解每個模型的使用案例和情境
-- 探討展示各模型獨特功能的程式碼範例。
+本課程將涵蓋： 
+- 探索不同的 Mistral 模型 
+- 了解各模型的用途與適用情境 
+- 探索展示各模型獨特功能的程式碼範例。 
 
-## Mistral 模型
+## Mistral 模型 
 
-在本課程中，我們將探討 3 種不同的 Mistral 模型：
-**Mistral Large**、**Mistral Small** 和 **Mistral Nemo**。
+在本課程中，我們將探索 3 種不同的 Mistral 模型： 
+**Mistral Large**, **Mistral Small** 和 **Mistral Nemo**. 
 
-Mistral Large 和 Mistral Small 可在 [Microsoft Foundry 模型](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) 上使用，並按使用量計費至您的 Azure 訂用帳戶。Foundry 已不再提供 Mistral NeMo，因此本課程僅使用其分詞器，該分詞器可在本機執行，無需呼叫 API。
+以下代管的 Mistral 練習，在六個月的檢視期間內使用前，需要更新生命週期資訊。經查核，截至 **2026 年 12 月 11 日**, `Mistral-Large-3` 仍為預覽版，且尚未公布淘汰日期；而 `mistral-small-2503` 已淘汰，並將於 **2027 年 2 月 15 日**. 部署前，請參閱 [提供者生命週期檢視](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) 。
 
-> **注意：** GitHub Models 已於 2026 年 7 月底退役，因此本課程改用 Microsoft Foundry 模型。以下提供更多關於如何使用 [Microsoft Foundry 模型](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) 搭配 AI 模型進行原型設計的詳細資訊。 
+在確認相容的 Mistral 替代模型之前，生成模型的選擇維持不變。建議用來替代 Small 的模型 `mistralai-mistral-small-4-119b-2603`，使用受控運算。 [受控運算指南](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed?WT.mc_id=academic-105485-koreyst) 說明相同的 `/openai/v1/` 要求格式，但要求必須使用 <strong>部署名稱</strong>, 而非目錄中的模型 ID。即使共用相同的 API 格式，也不能據此判定此特定模型的取樣行為或其支援期限是否涵蓋至 **2027 年 6 月 11 日**.
+
+若要解除代管練習的阻礙，維護人員需要取得核准的 Mistral 模型/版本與執行階段範本、受控運算加速器配額、推論預算，以及該代管途徑的生命週期證據。受控運算會依配置的加速器計費，其內容篩選責任也與目前的代管服務不同；請勿只為了讓舊模型名稱可用而佈建受控運算。 `mistral-large-4-latest` 在查核的時程中也仍是預覽版，因此並非有文件佐證的六個月替代方案。本機 NeMo/Large 的 tokenizer 練習則是獨立項目：代管服務淘汰不會讓已下載的 tokenizer 檔案也一併淘汰。
+
+Foundry Local 的型錄包含 `mistral-nemo-12b-instruct`。在 2026 年 12 月 11 日，
+我們下載了它的 CPU 版本， `mistral-nemo-12b-instruct-generic-cpu:1` (約
+7 GB)，並使用 Foundry Local CLI 0.14.0 和執行階段套件 2.4.1 進行測試。它
+回覆了一個簡短提示，並將一個片語翻譯成西班牙文。當要求
+模型使用函式工具時，則發生伺服器錯誤，因此請勿依賴
+該版本在此發行版中的本機工具呼叫功能。這些簡短測試並未
+驗證 Large/與 Small 的比較，也未驗證完整的檢索練習。
+[本機相容性矩陣](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers)
+將這些功能與生命週期限制分別列出。
+
+> **注意:** GitHub Models 已於 2026 年 7 月底停止服務，因此本課程改用 Microsoft Foundry Models。以下提供更多使用 [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) 進行 AI 模型原型設計的詳細資訊。 
 
 
 ## Mistral Large 3
-Mistral Large 3 目前是 Mistral 的旗艦模型，專為企業用途而設計。在 Microsoft Foundry 上，它可透過模型 ID `Mistral-Large-3` 使用。
+Mistral Large 3 目前是 Mistral 的旗艦模型，專為企業用途設計。在 Microsoft Foundry 上，它提供的模型 ID 為 `Mistral-Large-3`.
 
-> <strong>注意：</strong>此課程的舊版使用 Mistral Large 2 (`Mistral-large-2407`)。該模型及其後繼者 `Mistral-large-2411` 已從 Microsoft Foundry 下架，因此範例現在改用 Mistral Large 3。
+> **注意:** 本課程先前的版本使用 Mistral Large 2 (`Mistral-large-2407`)。該模型及其後繼模型 `Mistral-large-2411` 已從 Microsoft Foundry 下架，因此範例現在改用 Mistral Large 3。
 
-相較於較早期的 Mistral Large 版本，這個模型提供
--  更大的上下文視窗 - 最多 256k 個 token
--  採用稀疏混合專家（MoE）架構，並以 Apache 2.0 授權條款開放權重
--  多語言效能出色 - 支援的語言包括：英文、法文、德文、西班牙文、義大利文、葡萄牙文、荷蘭文、俄文、中文、日文、韓文、阿拉伯文和印地文。
+與先前的 Mistral Large 版本相比，此模型提供
+-  更大的上下文視窗，最高可達 256k 個 token
+-  採用稀疏混合專家架構，並以 Apache 2.0 授權公開權重 (MoE) 架構
+-  強大的多語言效能——支援的語言包括：英文、法文、德文、西班牙文、義大利文、葡萄牙文、荷蘭文、俄文、中文、日文、韓文、阿拉伯文和印地文。
 
-擁有這些特性，Mistral Large 擅長於
-- *檢索增強生成 (RAG)* - 由於更大的上下文視窗
-- <em>函數呼叫</em> - 此模型具備原生函數呼叫功能，允許整合外部工具與 API。呼叫可同時進行，也能依序執行。
-- <em>程式碼生成</em> - 此模型在 Python、Java、TypeScript 和 C++ 生成上表現出色。
+憑藉這些功能，Mistral Large 擅長處理 
+- *檢索增強生成 (RAG)* ——受惠於較大的上下文視窗
+- <em>函式呼叫</em> ——此模型原生支援函式呼叫，可整合外部工具和 API。這些呼叫可以平行執行，也可以依序逐一執行。 
+- <em>程式碼生成</em> ——此模型擅長生成 Python、Java、TypeScript 和 C++ 程式碼。 
 
 ### 使用 Mistral Large 3 的 RAG 範例 
 
-在此範例中，我們使用 Mistral Large 3 在文字文件上執行 RAG 模式。問題以韓文撰寫，詢問作者上大學前的活動。 
+在此範例中，我們使用 Mistral Large 3，對文字文件執行 RAG 模式。問題以韓文撰寫，詢問作者上大學前的活動。 
 
-它使用 Cohere Embed v4 模型 (`embed-v-4-0`) 為文字文件和問題建立嵌入向量。此範例使用 faiss Python 套件作為向量儲存庫。 
+它使用 `text-embedding-3-small` (Azure 版本 `1`) 來為文件和問題建立嵌入。 <strong>嵌入</strong> 是代表文字含義的一串數字；FAISS 會搜尋這些數列，找出相似的段落。這將取代代管的 Cohere `embed-v-4-0` 服務，該服務將於 **2027 年 6 月 1 日**, 到期，且不影響 Mistral 生成練習。
 
-範例會使用 Microsoft Foundry Models 搭配 `openai` Python 套件 (`pip install openai`) 透過 Foundry 資源的 OpenAI 相容 `/openai/v1/` 端點。 
+在相同的 Foundry 資源中部署嵌入模型，並將 `AZURE_INFERENCE_EMBEDDINGS_MODEL` 設為該模型的部署名稱。重新執行整個檢索儲存格，以重新生成 <strong>所有</strong> 文件與查詢向量，並重建索引。即使兩個模型產生相同數量的值，其向量也不能互換。變更嵌入模型並不能解決 Mistral 生成模型的生命週期阻礙。
 
-發送到 Mistral 模型的提示包含問題和與問題相似的檢索段落。模型接著提供自然語言回應。
+範例透過 Foundry 資源的 OpenAI 相容 `openai` Python 套件 (`pip install openai`) 呼叫 Microsoft Foundry Models `/openai/v1/` 端點。 
+
+傳送給 Mistral 模型的提示包含問題，以及與問題相似的檢索片段。接著，模型會以自然語言提供回應。 
 
 ```python 
 pip install faiss-cpu
@@ -80,7 +96,8 @@ chunk_size = 2048
 chunks = [text[i:i + chunk_size] for i in range(0, len(text), chunk_size)]
 len(chunks)
 
-embed_model_name = "embed-v-4-0" # Cohere Embed v4
+# Deploy text-embedding-3-small version 1; use it for both documents and queries.
+embed_model_name = os.environ.get("AZURE_INFERENCE_EMBEDDINGS_MODEL", "text-embedding-3-small")
 
 # The same client is used to create embeddings
 embed_response = client.embeddings.create(
@@ -94,10 +111,11 @@ text_embeddings = []
 for item in embed_response.data:
     length = len(item.embedding)
     text_embeddings.append(item.embedding)
-text_embeddings = np.array(text_embeddings)
+text_embeddings = np.array(text_embeddings, dtype=np.float32)
 
 
 d = text_embeddings.shape[1]
+# Rebuild from these new document vectors; do not reuse an index from another model.
 index = faiss.IndexFlatL2(d)
 index.add(text_embeddings)
 
@@ -108,7 +126,7 @@ question_embedding = client.embeddings.create(
     model=embed_model_name
 )
 
-question_embeddings = np.array(question_embedding.data[0].embedding)
+question_embeddings = np.array(question_embedding.data[0].embedding, dtype=np.float32)
 
 
 D, I = index.search(question_embeddings.reshape(1, -1), k=2) # distance, index
@@ -139,25 +157,25 @@ chat_response = client.chat.completions.create(
 print(chat_response.choices[0].message.content)
 ```
 
-## Mistral Small
-Mistral Small 是 Mistral 家族中屬於高端/企業類別的另一款模型。顧名思義，此模型為小型語言模型（SLM）。使用 Mistral Small 的優點包括：
-- 相較於 Mistral 大型語言模型如 Mistral Large 和 NeMo，成本更低 - 價格降低約 80%
-- 延遲低 - 比 Mistral 的大型語言模型回應更快
-- 靈活 - 可在不同環境部署，所需資源限制較少。
+## Mistral Small 
+Mistral Small 是 Mistral 系列中的另一個模型，隸屬於頂級/企業級類別。顧名思義，這是一種小型語言模型 (SLM)。使用 Mistral Small 的優點如下： 
+- 相較於 Mistral Large 和 NeMo 等 Mistral 大型語言模型，成本更低——價格降低 80%
+- 延遲低——回應速度比 Mistral 的大型語言模型更快
+- 彈性高——可部署於不同環境，且對所需資源的限制較少。 
 
 
-Mistral Small 非常適合：
-- 以文字為基礎的任務，如摘要、情感分析和翻譯。
-- 成本效益高的應用場景，頻繁發出請求的情況
-- 低延遲的程式碼任務，如程式碼審查與建議
+Mistral Small 很適合用於： 
+- 以文字為主的工作，例如摘要、情感分析和翻譯。 
+- 因成本效益高而需要頻繁提出要求的應用程式 
+- 需要低延遲的程式碼工作，例如檢閱和程式碼建議 
 
-> **注意：** 原本的 `Mistral-small` 模型已從 Microsoft Foundry 退役。這些範例使用 `mistral-small-2503` (Mistral Small 3.1)。模型會隨時間退役，因此請查看 [Foundry 模型退役時程](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst)，如果此模型已退役，請使用 Foundry 目錄中最新的 Mistral Small。
+> **生命週期阻礙:** `mistral-small-2503` 已於 **2026 年 10 月 9 日** 宣布淘汰，並將於 **2027 年 2 月 15 日**. 請勿為此練習開始新的部署。請查看 [Foundry 模型淘汰時程](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst)；替代模型必須保留本比較的 Mistral 目標，且具有經驗證的 API 合約。
 
-## 比較 Mistral Small 和 Mistral Large
+## 比較 Mistral Small 和 Mistral Large 
 
-為顯示 Mistral Small 和 Large 之間的延遲差異，可執行下列儲存格。
+若要呈現 Mistral Small 和 Large 的延遲差異，請執行下方的儲存格。 
 
-你應該會看到回應時間差異約 3-5 秒。也請注意在相同提示下的回應長度和風格。
+你應該會看到回應時間相差 3 到 5 秒。也請留意使用相同提示時，回應長度和風格的差異。  
 
 ```python 
 
@@ -233,26 +251,26 @@ print(response.choices[0].message.content)
 
 ## Mistral NeMo
 
-Mistral NeMo 是一個以 Apache 2.0 授權條款發布的開放模型。 
+Mistral NeMo 是以 Apache 2.0 授權發布的開放模型。 
 
-它被視為 Mistral 早期開源大型語言模型 Mistral 7B 的升級版。
+它被視為 Mistral 先前開放原始碼大型語言模型 Mistral 7B 的升級版。 
 
-NeMo 模型的其他特點包括：
+NeMo 模型的其他特色包括： 
 
-- *更高效的分詞：* 該模型使用 Tekken 分詞器，而非較常使用的 tiktoken。這提升了更多語言和程式碼的表現。
+- *更有效率的 tokenization:* 此模型使用 Tekken tokenizer，取代較常用的 tiktoken。這能提升多種語言和程式碼的效能。 
 
-- *微調能力：* 基礎模型可進行微調。這對需要微調的使用案例提供了更多彈性。
+- *微調:* 此基礎模型可供微調，讓需要微調的用途有更大的彈性。 
 
-- <em>原生函數呼叫</em> - 如同 Mistral Large，該模型已訓練函數呼叫功能，使其成為首批具有此能力的開源模型之一。
+- *函式呼叫:* Mistral 使用函式呼叫資料訓練 NeMo，這表示模型可以要求你的程式碼執行工具。你的執行階段也必須支援工具呼叫。在本次檢視中，Foundry Local 拒絕了 NeMo CPU 版本的函式工具要求，因此請先測試自己的設定。
 
 
-### 分詞器比較
+### 比較 Tokenizer 
 
-在此範例中，我們將比較 Mistral NeMo 與 Mistral Large 的分詞表現。
+在此範例中，我們將探討 Mistral NeMo 處理 tokenization 的方式，並與 Mistral Large 比較。 
 
-兩個範例使用相同的提示詞。Mistral NeMo 導入了 Tekken 分詞器，與早期 Mistral Large 版本使用的舊版 SentencePiece 分詞器相比，所需的 token 較少。Mistral Large 3 現在也使用 Tekken，因此你應該會看到兩個範例傳回相同數量的 token。 
+兩個範例使用相同的提示。Mistral NeMo 採用 Tekken tokenizer，所需的 token 數量比先前 Mistral Large 版本使用的 SentencePiece tokenizer 更少。Mistral Large 3 現在也使用 Tekken，因此你應該會看到兩個範例傳回相同數量的 token。 
 
-> **注意：** Mistral NeMo 已不再於 Microsoft Foundry 模型目錄中提供。以下的 tokenizer 範例會在本機使用 `mistral-common` 套件執行，該套件會從 Hugging Face 下載各模型的 tokenizer 檔案，因此不需要部署模型或 API 金鑰。
+> **注意:** Microsoft Foundry 模型型錄已不再提供 Mistral NeMo。下方的 tokenizer 範例會在本機執行，使用 `mistral-common` 套件從 Hugging Face 下載各模型的 tokenizer 檔案，因此不需要模型部署或 API 金鑰。
 
 ```bash
 pip install "mistral-common[hf-hub]"
@@ -370,9 +388,9 @@ tokens, text = tokenized.tokens, tokenized.text
 print(len(tokens))
 ```
 
-## 學習不止於此，持續前行
+## 學習之旅不會就此結束，繼續探索吧
 
-完成本課程後，請參考我們的 [生成式 AI 學習集合](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst)，持續提升你的生成式 AI 知識！
+完成本課程後，請參閱我們的 [生成式 AI 學習資源集](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ，持續精進你的生成式 AI 知識！!
 
 ---
 

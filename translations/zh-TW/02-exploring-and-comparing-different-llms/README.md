@@ -73,11 +73,11 @@ LLM 有許多不同種類，您選擇的模型取決於您想用它們做什麼�
 
 依輸出形式，LLM 還可分類。
 
-嵌入向量是一類模型，可將文字轉換為稱為嵌入向量的數值形式，也就是輸入文字的數值表示法。嵌入向量能讓機器更輕鬆地理解字詞或句子之間的關係，並可作為其他模型的輸入，例如分類模型，或是在數值資料上表現更佳的分群模型。嵌入模型常用於遷移學習：先針對資料量充足的代理任務建立模型，再將模型權重 (嵌入向量) 重新用於其他下游任務。此類別的一個範例是 [OpenAI 嵌入向量](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
+嵌入是一組可將文字轉換為數值形式的模型，這種形式稱為嵌入，是輸入文字的數值表示法。嵌入讓機器更容易理解詞語或句子之間的關係，也能作為其他模型的輸入，例如分類模型，或在數值資料上表現較佳的分群模型。嵌入模型常用於轉移學習：先針對資料充足的替代任務建立模型，再將模型權重 (嵌入) 重新用於其他下游任務。此類別的一個例子是 [OpenAI 嵌入](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
 
 ![嵌入式](../../../translated_images/zh-TW/Embedding.c3708fe988ccf760.webp)
 
-圖像生成模型是用來生成圖像的模型。這些模型常用於圖像編輯、圖像合成和圖像轉換。圖像生成模型通常使用大型圖像資料集進行訓練，例如 [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst)，並可用來生成新圖像，或透過修補、超解析度和著色技術編輯現有圖像。範例包括 [GPT 圖像模型](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst)、[Stable Diffusion 模型](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst) 和 Imagen 模型。
+影像生成模型是能夠生成影像的模型。這些模型常用於影像編輯、影像合成和影像轉換。影像生成模型通常使用大型影像資料集進行訓練，例如 [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst)，並可用於生成新影像，或透過修補、超解析度和著色等技術編輯現有影像。範例包括 [GPT Image 模型](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusion 模型](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst)以及 Imagen 模型。
 
 ![圖像生成](../../../translated_images/zh-TW/Image.349c080266a763fd.webp)
 
@@ -106,7 +106,6 @@ LLM 有許多不同種類，您選擇的模型取決於您想用它們做什麼�
 模型是神經網絡的構件：參數、權重、架構、分詞器和支援配置。要在本地或私有環境執行模型，需要合適硬體、服務基礎設施、監控，且需相容的開源／開權授權或商業授權。開權模型如 Llama 4 或 Mistral 模型可自托管，但仍需計算資源及運營專業知識。
 
 ## 如何在 Azure 上測試並迭代不同模型以瞭解性能
-
 
 一旦我們的團隊探索了當前的 LLMs 生態並為他們的場景識別出一些不錯的候選模型，下一步就是在他們的數據和工作負載上測試這些模型。這是一個透過實驗和測量反覆進行的過程。 
 我們在前面的段落中提到的大多數模型（OpenAI 模型、開放權重模型如 Llama 4 和 Mistral，以及 Hugging Face 模型）都可以在 [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst) 中找到。
