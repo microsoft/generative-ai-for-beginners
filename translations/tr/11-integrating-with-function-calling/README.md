@@ -1,8 +1,8 @@
-# İşlev çağırma ile entegrasyon
+# İşlev çağırmayla entegrasyon
 
-[![İşlev çağırma ile entegrasyon](../../../translated_images/tr/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
+[![İşlev çağırmayla entegrasyon](../../../translated_images/tr/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-Önceki derslerde şimdiye kadar epey şey öğrendiniz. Ancak daha da iyileştirme yapabiliriz. Ele alabileceğimiz konulardan biri, yanıtı sonraki aşamalarda kullanmayı kolaylaştırmak için daha tutarlı bir yanıt biçimini nasıl elde edebileceğimizdir. Ayrıca uygulamamızı daha da zenginleştirmek için başka kaynaklardan veri eklemek isteyebiliriz.
+Önceki derslerde şimdiye kadar epey şey öğrendiniz. Ancak daha da geliştirebiliriz. Ele alabileceğimiz konulardan biri, yanıtla sonraki aşamalarda çalışmayı kolaylaştırmak için daha tutarlı bir yanıt biçimini nasıl elde edebileceğimizdir. Ayrıca uygulamamızı daha da zenginleştirmek için başka kaynaklardan veri eklemek isteyebiliriz.
 
 Yukarıda belirtilen sorunlar, bu bölümde ele alacağımız konulardır.
 
@@ -10,46 +10,46 @@ Yukarıda belirtilen sorunlar, bu bölümde ele alacağımız konulardır.
 
 Bu derste şunları ele alacağız:
 
-- İşlev çağırmanın ne olduğunu ve kullanım alanlarını açıklamak.
-- Azure OpenAI kullanarak bir işlev çağrısı oluşturmak.
-- Bir işlev çağrısını uygulamaya entegre etmek.
+- İşlev çağırmanın ne olduğunu ve kullanım alanlarını açıklama.
+- Azure OpenAI kullanarak bir işlev çağrısı oluşturma.
+- Bir işlev çağrısını uygulamaya entegre etme.
 
 ## Öğrenme hedefleri
 
 Bu dersin sonunda şunları yapabileceksiniz:
 
-- İşlev çağırma kullanımının amacını açıklamak.
-- Azure OpenAI Service kullanarak işlev çağrısı oluşturmak.
-- Uygulamanızın kullanım alanına uygun etkili işlev çağrıları tasarlamak.
+- İşlev çağırmayı kullanmanın amacını açıklama.
+- Azure OpenAI Hizmeti'ni kullanarak işlev çağrısı ayarlama.
+- Uygulamanızın kullanım senaryosu için etkili işlev çağrıları tasarlama.
 
 ## Senaryo: Sohbet botumuzu işlevlerle geliştirme
 
-Bu derste, eğitim girişimimiz için kullanıcıların teknik kursları bir sohbet botuyla bulmasını sağlayan bir özellik oluşturmak istiyoruz. Kullanıcılara beceri düzeylerine, mevcut rollerine ve ilgilendikleri teknolojiye uygun kurslar önereceğiz.
+Bu derste, eğitim girişimimiz için kullanıcıların bir sohbet botuyla teknik kurslar bulmasını sağlayan bir özellik geliştirmek istiyoruz. Kullanıcıların beceri düzeylerine, mevcut rollerine ve ilgilendikleri teknolojiye uygun kurslar önereceğiz.
 
-Bu senaryoyu tamamlamak için şunların bir birleşimini kullanacağız:
+Bu senaryoyu tamamlamak için aşağıdakilerin bir birleşimini kullanacağız:
 
-- `Azure OpenAI` kullanıcı için bir sohbet deneyimi oluşturmak üzere.
-- `Microsoft Learn Catalog API` kullanıcıların isteklerine göre kurs bulmasına yardımcı olmak üzere.
-- `Function Calling` kullanıcının sorgusunu alıp API isteği yapmak için bir işleve göndermek üzere.
+- `Azure OpenAI` kullanıcıya sohbet deneyimi sunmak için.
+- `Microsoft Learn Catalog API` kullanıcıların kendi isteklerine göre kurs bulmalarına yardımcı olmak için.
+- `Function Calling` kullanıcının sorgusunu alıp API isteği yapmak üzere bir işleve göndermek için.
 
-Başlamak için, öncelikle neden işlev çağırma kullanmak isteyebileceğimize bakalım:
+Başlamak için önce işlev çağırmayı neden kullanmak isteyebileceğimize bakalım:
 
 ## İşlev çağırma neden kullanılır?
 
-İşlev çağırma kullanılmadan önce bir LLM'den gelen yanıtlar yapılandırılmamış ve tutarsızdı. Geliştiricilerin, yanıtların her türlü biçimini işleyebildiklerinden emin olmak için karmaşık doğrulama kodları yazmaları gerekiyordu. Kullanıcılar “Stockholm'de hava şu anda nasıl?” gibi sorulara yanıt alamıyordu. Bunun nedeni, modellerin yalnızca eğitildikleri zamana kadar olan verilerle sınırlı olmasıydı.
+İşlev çağırmadan önce bir LLM'nin yanıtları yapılandırılmamış ve tutarsızdı. Geliştiricilerin, yanıtların her çeşidini işleyebildiklerinden emin olmak için karmaşık doğrulama kodları yazması gerekiyordu. Kullanıcılar "Stockholm'da şu an hava nasıl?" gibi soruların yanıtlarını alamıyordu. Bunun nedeni, modellerin eğitildikleri dönemdeki verilerle sınırlı olmasıydı.
 
-İşlev çağırma, Azure OpenAI Service'in aşağıdaki sınırlamaları aşmaya yönelik bir özelliğidir:
+İşlev çağırma, Azure OpenAI Hizmeti'nin aşağıdaki sınırlamaları aşmaya yönelik bir özelliğidir:
 
-- **Tutarlı yanıt biçimi**. Yanıt biçimini daha iyi kontrol edebilirsek yanıtı sonraki aşamalarda diğer sistemlere daha kolay entegre edebiliriz.
-- **Harici veriler**. Sohbet bağlamında uygulamanın diğer kaynaklarından gelen verileri kullanabilme olanağı.
+- **Tutarlı yanıt biçimi**. Yanıt biçimini daha iyi kontrol edebilirsek, yanıtı sonraki aşamalarda diğer sistemlerle daha kolay tümleştirebiliriz.
+- **Harici veriler**. Bir uygulamanın diğer kaynaklarından alınan verileri sohbet bağlamında kullanabilme olanağı.
 
-## Sorunu bir senaryo üzerinden açıklama
+## Bir senaryo aracılığıyla sorunu açıklama
 
-> Aşağıdaki senaryoyu çalıştırmak istiyorsanız [ekli not defterini](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) kullanmanızı öneririz. Ayrıca, işlevlerin çözmeye yardımcı olabileceği bir sorunu açıklamaya çalışırken bizi takip edip yalnızca okuyabilirsiniz.
+> Aşağıdakileri kullanmanızı öneririz: [ekli not defterini](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) aşağıdaki senaryoyu çalıştırmak istiyorsanız. Ayrıca yalnızca okuyup takip edebilir, işlevlerin çözmeye yardımcı olabileceği bir sorunu açıklamamızı izleyebilirsiniz.
 
 Yanıt biçimi sorununu açıklayan örneğe bakalım:
 
-Öğrencilere uygun kursu önerebilmek için öğrenci verilerinden oluşan bir veritabanı oluşturmak istediğimizi varsayalım. Aşağıda, içerdikleri veriler bakımından birbirine çok benzeyen iki öğrenci açıklaması yer alıyor.
+Öğrencilere doğru kursu önerebilmek için öğrenci verilerinden oluşan bir veritabanı oluşturmak istediğimizi varsayalım. Aşağıda, içerdikleri veriler bakımından birbirine çok benzeyen iki öğrenci açıklaması bulunuyor.
 
 1. Azure OpenAI kaynağımıza bağlantı oluşturalım:
 
@@ -71,7 +71,7 @@ Yanıt biçimi sorununu açıklayan örneğe bakalım:
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   Aşağıda, Azure OpenAI bağlantımızı yapılandırmaya yönelik Python kodu yer alıyor. v1 uç noktasını kullandığımız için yalnızca `api_key` ve `base_url` (hayır `api_version` gerekli).
+   Aşağıda, Azure OpenAI bağlantımızı yapılandırmak için kullanılan bir miktar Python kodu yer alıyor. v1 uç noktasını kullandığımız için yalnızca şunu ayarlamamız yeterli: `api_key` ve `base_url` (gerekli `api_version` değil).
 
 1. Değişkenleri kullanarak iki öğrenci açıklaması oluşturma `student_1_description` ve `student_2_description`.
 
@@ -81,9 +81,9 @@ Yanıt biçimi sorununu açıklayan örneğe bakalım:
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   Yukarıdaki öğrenci açıklamalarını, verileri ayrıştırması için bir LLM'ye göndermek istiyoruz. Bu veriler daha sonra uygulamamızda kullanılabilir, bir API'ye gönderilebilir veya veritabanında saklanabilir.
+   Verileri ayrıştırması için yukarıdaki öğrenci açıklamalarını bir LLM'ye göndermek istiyoruz. Bu veriler daha sonra uygulamamızda kullanılabilir, bir API'ye gönderilebilir veya veritabanında saklanabilir.
 
-1. LLM'ye hangi bilgilerle ilgilendiğimizi belirttiğimiz iki özdeş istem oluşturalım:
+1. İlgilendiğimiz bilgileri LLM'ye belirttiğimiz, birbirinin aynı iki istem oluşturalım:
 
    ```python
    prompt1 = f'''
@@ -113,9 +113,9 @@ Yanıt biçimi sorununu açıklayan örneğe bakalım:
    '''
    ```
 
-   Yukarıdaki istemler, LLM'ye bilgileri çıkarmasını ve yanıtı JSON biçiminde döndürmesini söyler.
+   Yukarıdaki istemler, LLM'ye bilgileri çıkarmasını ve yanıtı JSON biçiminde döndürmesini söylüyor.
 
-1. İstemleri ve Azure OpenAI bağlantısını ayarladıktan sonra, şimdi istemleri LLM'ye şu yöntemi kullanarak göndereceğiz: `client.responses.create`. İstemi şu değişkende saklıyoruz: `input` değişkenine atıyor ve rolü şu değere ayarlıyoruz: `user`. Bu, bir kullanıcının sohbet botuna mesaj yazmasını taklit etmek içindir.
+1. İstemleri ve Azure OpenAI bağlantısını ayarladıktan sonra, istemleri LLM'ye şu yöntemi kullanarak göndereceğiz: `client.responses.create`. İstemi şu değişkende saklıyoruz: `input` değişkenine atayıp rolü şu değere ayarlıyoruz: `user`. Bu, bir kullanıcının sohbet botuna mesaj yazmasını taklit eder.
 
    ```python
    # response from prompt one
@@ -135,9 +135,9 @@ Yanıt biçimi sorununu açıklayan örneğe bakalım:
    openai_response2.output_text
    ```
 
-Şimdi her iki isteği de LLM'ye gönderebilir ve aldığımız yanıtı aşağıdaki gibi bulup inceleyebiliriz: `openai_response1.output_text`.
+Artık her iki isteği de LLM'ye gönderebilir ve yanıtı şu şekilde bularak aldığımız yanıtı inceleyebiliriz: `openai_response1.output_text`.
 
-1. Son olarak, yanıtı şu işlevi çağırarak JSON biçimine dönüştürebiliriz: `json.loads`:
+1. Son olarak, yanıtı şu yöntemi çağırarak JSON biçimine dönüştürebiliriz: `json.loads`:
 
    ```python
    # Loading the response as a JSON object
@@ -169,55 +169,55 @@ Yanıt biçimi sorununu açıklayan örneğe bakalım:
    }
    ```
 
-   İstemler aynı ve açıklamalar benzer olsa da, `Grades` özelliğinin değerlerinin farklı biçimlerde sunulduğunu görüyoruz; bazen `3.7` biçimini `3.7 GPA` veya örneğin bu biçimi alabiliyoruz.
+   İstemler aynı ve açıklamalar benzer olsa da, bazen aşağıdaki biçimlerde elde edebildiğimiz `Grades` özelliğinin değerlerinin farklı biçimlerde düzenlendiğini görüyoruz: `3.7` veya `3.7 GPA` örneğin.
 
-   Bu sonuç, LLM'nin yazılı istem biçimindeki yapılandırılmamış verileri alıp yine yapılandırılmamış veriler döndürmesinden kaynaklanır. Bu verileri saklarken veya kullanırken ne bekleyeceğimizi bilmek için yapılandırılmış bir biçime ihtiyacımız var.
+   Bu sonuç, LLM'nin yazılı istem biçimindeki yapılandırılmamış verileri alıp yine yapılandırılmamış veriler döndürmesinden kaynaklanıyor. Bu verileri saklarken veya kullanırken ne beklememiz gerektiğini bilmek için yapılandırılmış bir biçime ihtiyacımız var.
 
-Peki biçimlendirme sorununu nasıl çözeriz? İşlev çağırmayı kullanarak yapılandırılmış veriler aldığımızdan emin olabiliriz. İşlev çağırma kullanıldığında LLM herhangi bir işlevi gerçekten çağırmaz veya çalıştırmaz. Bunun yerine, LLM'nin yanıtlarında izlemesi için bir yapı oluştururuz. Daha sonra uygulamalarımızda hangi işlevi çalıştıracağımızı belirlemek için bu yapılandırılmış yanıtları kullanırız.
+Peki biçimlendirme sorununu nasıl çözeriz? İşlev çağırmayı kullanarak yapılandırılmış veriler almamızı sağlayabiliriz. İşlev çağırma kullanıldığında LLM aslında herhangi bir işlevi çağırmaz veya çalıştırmaz. Bunun yerine, LLM'nin yanıtlarında izleyeceği bir yapı oluştururuz. Ardından bu yapılandırılmış yanıtları kullanarak uygulamalarımızda hangi işlevi çalıştıracağımızı belirleriz.
 
 ![işlev akışı](../../../translated_images/tr/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-Ardından işlevden döndürülen veriyi alıp LLM'ye geri gönderebiliriz. LLM de kullanıcının sorgusunu yanıtlamak için doğal dil kullanarak yanıt verir.
+Ardından işlevden döndürülenleri alıp LLM'ye geri gönderebiliriz. LLM de kullanıcının sorgusunu yanıtlamak için doğal dilde bir yanıt verir.
 
 ## İşlev çağrılarının kullanım alanları
 
-İşlev çağrılarının uygulamanızı geliştirebileceği pek çok farklı kullanım alanı vardır. Örneğin:
+İşlev çağrılarının uygulamanızı geliştirebileceği birçok farklı kullanım alanı vardır; örneğin:
 
-- **Harici araçları çağırma**. Sohbet botları, kullanıcıların sorularını yanıtlamada oldukça iyidir. İşlev çağırmayı kullanan sohbet botları, belirli görevleri yerine getirmek için kullanıcılardan gelen mesajları kullanabilir. Örneğin bir öğrenci sohbet botundan “Bu konuda daha fazla yardıma ihtiyacım olduğunu eğitmenime bildiren bir e-posta gönder” isteğinde bulunabilir. Bu istek, şu işlevi çağırabilir: `send_email(to: string, body: string)`
+- **Harici araçları çağırma**. Sohbet botları, kullanıcıların sorularını yanıtlamakta çok başarılıdır. İşlev çağırma sayesinde sohbet botları, kullanıcıların mesajlarını belirli görevleri tamamlamak için kullanabilir. Örneğin bir öğrenci sohbet botundan "Bu konuda daha fazla yardıma ihtiyacım olduğunu eğitmenime e-postayla gönder" diyebilir. Bu, şu işlevi çağırabilir: `send_email(to: string, body: string)`
 
-- **API veya veritabanı sorguları oluşturma**. Kullanıcılar, doğal dili biçimlendirilmiş bir sorguya veya API isteğine dönüştürerek bilgi bulabilir. Örneğin bir öğretmen “Son ödevi tamamlayan öğrenciler kimler?” diye sorabilir ve bu, şu adlı bir işlevi çağırabilir: `get_completed(student_name: string, assignment: int, current_status: string)`
+- **API veya veritabanı sorguları oluşturma**. Kullanıcılar, doğal dil kullanarak bilgi bulabilir; bu dil biçimlendirilmiş bir sorguya veya API isteğine dönüştürülür. Örneğin bir öğretmen "Son ödevi tamamlayan öğrenciler kimler?" diye sorabilir ve bu da şu adlı işlevi çağırabilir: `get_completed(student_name: string, assignment: int, current_status: string)`
 
-- **Yapılandırılmış veriler oluşturma**. Kullanıcılar bir metin bloğundan veya CSV dosyasından önemli bilgileri çıkarmak için LLM'yi kullanabilir. Örneğin bir öğrenci, Wikipedia'daki barış anlaşmalarıyla ilgili bir makaleyi yapay zekâ destekli bilgi kartları oluşturmak üzere dönüştürebilir. Bu, şu adlı bir işlev kullanılarak yapılabilir: `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
+- **Yapılandırılmış veri oluşturma**. Kullanıcılar bir metin bloğu veya CSV alıp önemli bilgileri çıkarmak için LLM'yi kullanabilir. Örneğin bir öğrenci, barış anlaşmaları hakkındaki bir Wikipedia makalesini kullanarak yapay zekâ destekli bilgi kartları oluşturabilir. Bu, şu adlı işlev kullanılarak yapılabilir: `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
 
 ## İlk işlev çağrınızı oluşturma
 
 İşlev çağrısı oluşturma süreci üç ana adımdan oluşur:
 
-1. **Çağırma** işlevlerinizin bir listesini içeren Responses API'yi (araçlar) ve bir kullanıcı mesajıyla birlikte.
-2. **Okuma** modelin bir eylem gerçekleştirmek, yani bir işlevi veya API çağrısını yürütmek için verdiği yanıtı.
-3. **Yapma** işlevinizden gelen yanıtı içeren başka bir Responses API çağrısı ve bu bilgiyi kullanarak kullanıcıya yanıt oluşturma.
+1. **Yanıtlar API'sini** işlevlerinizin listesini içeren (araçlar) ve bir kullanıcı mesajıyla çağırma.
+2. **Modelin yanıtını** bir eylem gerçekleştirmek, yani bir işlevi veya API çağrısını yürütmek için okuma.
+3. **İşlevinizin yanıtını içeren Yanıtlar API'sine** bir kez daha çağrı yaparak bu bilgileri kullanıcıya yanıt oluşturmak için kullanma.
 
 ![LLM akışı](../../../translated_images/tr/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
 ### 1. adım - mesajları oluşturma
 
-İlk adım, bir kullanıcı mesajı oluşturmaktır. Bu mesaja, bir metin girişinin değerini alarak dinamik olarak değer atayabilir veya burada bir değer belirleyebilirsiniz. Responses API'yi ilk kez kullanıyorsanız, mesajın `role` ve `content` öğelerini tanımlamamız gerekir.
+İlk adım, bir kullanıcı mesajı oluşturmaktır. Bu mesajı bir metin girişinin değerini alarak dinamik olarak atayabilir veya burada bir değer belirleyebilirsiniz. Yanıtlar API'siyle ilk kez çalışıyorsanız, mesajın `role` ve `content` öğelerini tanımlamamız gerekir.
 
-öğe `role` şunlardan biri olabilir: `system` (kurallar oluşturma), `assistant` (modeli) veya `user` (son kullanıcıyı). İşlev çağırma için bunu şu şekilde ayarlayacağız: `user` ve örnek bir soru.
+öğesi `role` şu değerlerden biri olabilir: `system` (kurallar oluşturmak), `assistant` (model için) veya `user` (son kullanıcı için). İşlev çağırma için bunu şu şekilde ayarlayacağız: `user` ve örnek bir soru.
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Farklı roller atamak, LLM'ye bir şeyi sistemin mi yoksa kullanıcının mı söylediğini açıkça gösterir. Bu da LLM'nin üzerine konuşma geçmişi oluşturmasına yardımcı olur.
+Farklı roller atamak, LLM'ye bir şeyin sistem tarafından mı yoksa kullanıcı tarafından mı söylendiğini açıkça belirtir. Bu da LLM'nin üzerine konuşma geçmişi oluşturmasına yardımcı olur.
 
 ### 2. adım - işlevleri oluşturma
 
-Sonra bir işlevi ve bu işlevin parametrelerini tanımlayacağız. Burada yalnızca şu adlı bir işlev kullanacağız: `search_courses` ancak birden fazla işlev oluşturabilirsiniz.
+Ardından, bir işlevi ve bu işlevin parametrelerini tanımlayacağız. Burada yalnızca şu adlı bir işlev kullanacağız: `search_courses` ancak birden çok işlev oluşturabilirsiniz.
 
-> **Önemli** : İşlevler, LLM'ye gönderilen sistem mesajına eklenir ve kullanabileceğiniz toplam belirteç sayısını azaltır.
+> **Önemli** : İşlevler, LLM'ye gönderilen sistem mesajına dahil edilir ve kullanabileceğiniz toplam belirteç sayısından düşülür.
 
-Aşağıda işlevleri bir öğe dizisi olarak oluşturuyoruz. Her öğe, düz Responses API biçiminde bir araçtır ve şu özelliklere sahiptir: `type`, `name`, `description` ve `parameters`:
+Aşağıda işlevleri öğe dizisi olarak oluşturuyoruz. Her öğe, özellikleri olan düz Yanıtlar API biçimindeki bir araçtır: `type`, `name`, `description` ve `parameters`:
 
 ```python
 functions = [
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-Aşağıda her işlev örneğini daha ayrıntılı olarak açıklayalım:
+Her işlev örneğini aşağıda daha ayrıntılı açıklayalım:
 
 - `name` - Çağrılmasını istediğimiz işlevin adı.
-- `description` - Bu, işlevin nasıl çalıştığının açıklamasıdır. Burada açık ve net olmak önemlidir.
-- `parameters` - Modelin yanıtında üretmesini istediğiniz değerlerin ve biçimin listesi. Parametreler dizisi, aşağıdaki özelliklere sahip öğelerden oluşur:
+- `description` - İşlevin nasıl çalıştığını açıklayan metin. Burada açık ve net olmak önemlidir.
+- `parameters` - Modelin yanıtında üretmesini istediğiniz değerlerin ve biçimin listesi. Parametre dizisi, aşağıdaki özelliklere sahip öğelerden oluşur:
   1.  `type` - Özelliklerin saklanacağı veri türü.
-  1.  `properties` - Modelin yanıtında kullanacağı belirli değerlerin listesi.
-      1. `name` - Anahtar, biçimlendirilmiş yanıtında modelin kullanacağı özelliğin adıdır; örneğin `product`.
-      1. `type` - Bu özelliğin veri türü; örneğin `string`.
+  1.  `properties` - Modelin yanıtında kullanacağı belirli değerlerin listesi
+      1. `name` - Anahtar, modelin biçimlendirilmiş yanıtında kullanacağı özelliğin adıdır; örneğin, `product`.
+      1. `type` - Bu özelliğin veri türü; örneğin, `string`.
       1. `description` - Belirli özelliğin açıklaması.
 
-Ayrıca isteğe bağlı bir özellik de vardır: `required` - işlev çağrısının tamamlanması için gereken özellik.
+Ayrıca isteğe bağlı bir özellik de vardır: `required` - işlev çağrısının tamamlanması için gerekli olan özellik.
 
 ### 3. adım - işlev çağrısını yapma
 
-Bir işlev tanımladıktan sonra, bunu Responses API çağrısına eklememiz gerekir. Bunu, isteğe şunu ekleyerek yaparız: `tools` . Bu durumda `tools=functions`.
+Bir işlevi tanımladıktan sonra, onu Yanıtlar API'sine yapılan çağrıya eklememiz gerekir. Bunu, isteğe şunu ekleyerek yaparız: `tools` . Bu durumda `tools=functions`.
 
-ayarlama seçeneği de vardır: `tool_choice` olarak `auto`. Bu, hangi işlevin çağrılacağını kendimiz belirlemek yerine, LLM'nin kullanıcı mesajına göre karar vermesine izin vereceğimiz anlamına gelir.
+ayarlama seçeneği de vardır: `tool_choice` olarak `auto`. Bu, hangi işlevin çağrılacağına bizim karar vermemiz yerine, kullanıcı mesajına göre LLM'nin karar vermesine izin vereceğimiz anlamına gelir.
 
-Aşağıda şu işlevi çağırdığımız bir kod örneği var: `client.responses.create`. Şunları nasıl ayarladığımıza dikkat edin: `tools=functions` ve `tool_choice="auto"` böylece LLM'ye sağladığımız işlevleri ne zaman çağıracağı konusunda seçim olanağı tanıyoruz:
+Aşağıda, şu çağrıyı yaptığımız bir kod örneği yer alıyor: `client.responses.create`, nasıl ayarladığımıza dikkat edin: `tools=functions` ve `tool_choice="auto"` böylece LLM'ye sunduğumuz işlevleri ne zaman çağıracağı konusunda seçim olanağı tanıyoruz:
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-Dönen yanıt artık şu öğeyi içeriyor: `function_call` içindeki `response.output` öğesi şu şekilde görünüyor:
+Dönen yanıt artık bir `function_call` öğesi içeriyor: `response.output` bu öğe, aşağıdaki gibi görünüyor:
 
 ```json
 {
@@ -291,34 +291,34 @@ Dönen yanıt artık şu öğeyi içeriyor: `function_call` içindeki `response.
 }
 ```
 
-Burada, işlevin `search_courses` çağrıldığını ve hangi bağımsız değişkenlerle çağrıldığını, JSON yanıtındaki `arguments` özelliğinde listelendiği gibi görebiliriz.
+Burada, işlevin `search_courses` çağrıldığını ve hangi bağımsız değişkenlerle çağrıldığını, JSON yanıtındaki `arguments` özelliğinde listelendiği şekilde görebiliriz.
 
-LLM, işlevin bağımsız değişkenlerine uygun verileri bulmayı başardı; verileri, Responses API çağrısında şu parametreye sağlanan değerden çıkardı: `input` . Aşağıda `messages` değerini yeniden görebilirsiniz:
+LLM, işlevin bağımsız değişkenlerine uyan verileri bulurken bunları Yanıtlar API'si çağrısının `input` parametresine sağlanan değerden çıkardı. Aşağıda `messages` değerini hatırlatmak için yeniden veriyoruz:
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Gördüğünüz gibi, `student`, `Azure` ve `beginner` şuradan çıkarıldı: `messages` ve işleve girdi olarak ayarlandı. İşlevleri bu şekilde kullanmak, bir istemden bilgi çıkarmanın yanı sıra LLM'ye yapı kazandırmak ve yeniden kullanılabilir işlevsellik sunmak için harika bir yöntemdir.
+Gördüğünüz gibi, `student`, `Azure` ve `beginner` şuradan çıkarıldı: `messages` ve işleve girdi olarak ayarlandı. İşlevleri bu şekilde kullanmak, istemden bilgi çıkarmanın yanı sıra LLM'ye yapı kazandırmak ve yeniden kullanılabilir işlevsellik sunmak için de harika bir yoldur.
 
-Şimdi bunu uygulamamızda nasıl kullanabileceğimize bakalım.
+Şimdi bunu uygulamamızda nasıl kullanabileceğimizi görmemiz gerekiyor.
 
-## İşlev çağrılarını bir uygulamaya entegre etme
+## İşlev çağrılarını uygulamaya entegre etme
 
-LLM'den gelen biçimlendirilmiş yanıtı test ettikten sonra, bunu artık bir uygulamaya entegre edebiliriz.
+LLM'den gelen biçimlendirilmiş yanıtı test ettikten sonra bunu artık bir uygulamaya entegre edebiliriz.
 
 ### Akışı yönetme
 
 Bunu uygulamamıza entegre etmek için şu adımları izleyelim:
 
-1. Önce OpenAI hizmetlerine çağrı yapalım ve yanıttan işlev çağrısı öğelerini çıkaralım. `output`.
+1. Öncelikle OpenAI hizmetlerine çağrı yapalım ve yanıttan işlev çağrısı öğelerini çıkaralım. `output`.
 
    ```python
    response_items = response.output
    tool_calls = [item for item in response_items if item.type == "function_call"]
    ```
 
-1. Şimdi, Microsoft Learn API'sini çağırarak kursların listesini alacak işlevi tanımlayacağız:
+1. Şimdi, Microsoft Learn API'sini çağırıp kursların listesini alacak işlevi tanımlayacağız:
 
    ```python
    import requests
@@ -340,11 +340,11 @@ Bunu uygulamamıza entegre etmek için şu adımları izleyelim:
      return str(results)
    ```
 
-   Şimdi, `functions` değişkeninde tanıtılan işlev adlarıyla eşleşen gerçek bir Python işlevi oluşturduğumuza dikkat edin. Ayrıca ihtiyacımız olan verileri almak için gerçek harici API çağrıları yapıyoruz. Bu durumda eğitim modüllerini aramak için Microsoft Learn API'sine başvuruyoruz.
+   Artık, `functions` değişkeninde tanımlanan işlev adlarıyla eşleşen gerçek bir Python işlevi oluşturduğumuza dikkat edin. Ayrıca ihtiyacımız olan verileri almak için gerçek harici API çağrıları yapıyoruz. Bu durumda, eğitim modüllerini aramak için Microsoft Learn API'sini kullanıyoruz.
 
-Tamam, şu değişkenleri `functions` ve bunlara karşılık gelen bir Python işlevi oluşturduk. Python işlevimizin çağrılması için LLM'ye bu ikisini nasıl eşleştireceğini söyleriz?
+Peki, `functions` değişkenlerini ve bunlara karşılık gelen bir Python işlevini oluşturduk; Python işlevimizin çağrılması için LLM'ye bu ikisini nasıl eşleştireceğini nasıl bildiririz?
 
-1. Bir Python işlevini çağırmamız gerekip gerekmediğini anlamak için LLM yanıtına bakıp bir `function_call` öğesinin bulunup bulunmadığını kontrol etmemiz ve belirtilen işlevi çağırmamız gerekir. Aşağıda bu kontrolü nasıl yapacağınız gösterilmiştir:
+1. Bir Python işlevini çağırmamız gerekip gerekmediğini anlamak için LLM yanıtını inceleyip bir `function_call` öğesi içerip içermediğine bakmalı ve belirtilen işlevi çağırmalıyız. Aşağıda, belirtilen denetimi nasıl yapabileceğinizi görebilirsiniz:
 
    ```python
    # Check if the model wants to call a function
@@ -381,7 +381,7 @@ Tamam, şu değişkenleri `functions` ve bunlara karşılık gelen bir Python i�
      )
    ```
 
-   Bu üç satır, işlev adını ve bağımsız değişkenleri çıkarmamızı ve çağrıyı yapmamızı sağlar:
+   Bu üç satırda işlev adını ve bağımsız değişkenleri çıkarıp çağrıyı yapıyoruz:
 
    ```python
    function_to_call = available_functions[function_name]
@@ -390,7 +390,7 @@ Tamam, şu değişkenleri `functions` ve bunlara karşılık gelen bir Python i�
    function_response = function_to_call(**function_args)
    ```
 
-   Aşağıda kodumuzu çalıştırdığımızda elde ettiğimiz çıktı yer alıyor:
+   Aşağıda kodumuzu çalıştırdığımızda elde edilen çıktı yer alıyor:
 
    **Çıktı**
 
@@ -411,7 +411,7 @@ Tamam, şu değişkenleri `functions` ve bunlara karşılık gelen bir Python i�
    <class 'str'>
    ```
 
-1. Şimdi güncellenmiş mesajı `messages` LLM'ye göndereceğiz; böylece API'den gelen JSON biçimli bir yanıt yerine doğal dilde bir yanıt alabiliriz.
+1. Şimdi güncellenmiş mesajı, `messages` API'den gelen JSON biçimli yanıt yerine doğal dilde bir yanıt alabilmek için LLM'ye göndereceğiz.
 
    ```python
    print("Messages in next request:")
@@ -444,21 +444,21 @@ Tamam, şu değişkenleri `functions` ve bunlara karşılık gelen bir Python i�
    You can click on the links to access the courses.
    ```
 
-## Ödev
+## Görev
 
-Azure OpenAI İşlev Çağırma konusundaki öğreniminize devam etmek için şunları geliştirebilirsiniz:
+Azure OpenAI Function Calling konusundaki öğreniminize devam etmek için şunları oluşturabilirsiniz&#58;
 
-- Öğrenenlerin daha fazla kurs bulmasına yardımcı olabilecek daha fazla işlev parametresi.
-- Öğrenenden ana dili gibi daha fazla bilgi alan başka bir işlev çağrısı oluşturun
-- İşlev çağrısı ve/veya API çağrısı uygun kurs döndürmediğinde hata işleme oluşturun
+- Öğrenenlerin daha fazla kurs bulmasına yardımcı olabilecek işleve başka parametreler ekleyin&#46;
+- Öğrenenin ana dili gibi daha fazla bilgi alan başka bir işlev çağrısı oluşturun
+- İşlev çağrısı ve/ya da API çağrısı uygun kurs döndürmediğinde hata yönetimi ekleyin
 
-İpucu: Bu verilerin nerede ve nasıl kullanılabilir olduğunu görmek için [Learn API başvuru belgeleri](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) sayfasını izleyin.
+İpucu&#58; Verilerin nasıl ve nerede kullanılabildiğini görmek için [Learn API başvuru belgeleri](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) sayfasını izleyin&#46;
 
 ## Harika İş! Yolculuğa Devam Edin
 
-Bu dersi tamamladıktan sonra, Üretken Yapay Zâ hakkında bilginizi geliştirmeye devam etmek için [Üretken Yapay Zekâ Öğrenme koleksiyonumuza](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) göz atın!
+Bu dersi tamamladıktan sonra, [Üretken Yapay Z zekâ Öğrenme koleksiyonumuza](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) Üretken Yapay Zekâ bilginizi geliştirmeye devam etmek için göz atın!
 
-Yapay zekâ uygulamaları için [UX tasarımını](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst) inceleyeceğimiz 12. Derse geçin!
+12&#46; Derse geçin; burada nasıl [AI uygulamaları için UX tasarlanacağını inceleyeceğiz](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

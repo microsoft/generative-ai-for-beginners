@@ -133,7 +133,6 @@ A: 3, LLM jest niedeterministyczny, odpowiedź się różni, jednak możesz kont
 
 Po ukończeniu tej lekcji sprawdź naszą [kolekcję kursów Generatywnej SI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), aby dalej rozwijać swoją wiedzę o Generatywnej SI!
 
-
 Przejdź do Lekcji 2, gdzie przyjrzymy się, jak [eksplorować i porównywać różne typy LLM](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---

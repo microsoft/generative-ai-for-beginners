@@ -2,23 +2,23 @@
 
 ## Przegląd projektu
 
-To repozytorium zawiera kompleksowy program składający się z 21 lekcji, które uczą podstaw generatywnej AI i tworzenia aplikacji. Kurs jest przeznaczony dla początkujących i obejmuje wszystko — od podstawowych pojęć po tworzenie aplikacji gotowych do wdrożenia produkcyjnego.
+To repozytorium zawiera kompleksowy program nauczania obejmujący 21 lekcji, który uczy podstaw generatywnej AI i tworzenia aplikacji. Kurs jest przeznaczony dla początkujących i obejmuje wszystko — od podstawowych pojęć po tworzenie aplikacji gotowych do wdrożenia produkcyjnego.
 
 **Kluczowe technologie:**
 - Python 3.12+ (zalecany Python 3.14.11) z bibliotekami: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript z Node.js i bibliotekami: `openai` (Azure OpenAI i Microsoft Foundry Models, oba za pośrednictwem `/openai/v1/` punktu końcowego)
-- Wersja beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK wycofano 2026-08-26; nie używaj go — zamiast tego użyj `openai` SDK z usługą Foundry `/openai/v1/` zamiast tego
-- Azure OpenAI Service, OpenAI API i Microsoft Foundry Models (GitHub Models wycofano pod koniec lipca 2026 r.)
-- Notatniki Jupyter do nauki interaktywnej
+- TypeScript/JavaScript z Node.js i bibliotekami: `openai` (Azure OpenAI i modele Microsoft Foundry, oba za pośrednictwem `/openai/v1/` punktu końcowego)
+- Wersja beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK zostało wycofane 2026-08-26; nie używaj go — zamiast tego użyj `openai` SDK z punktem końcowym Foundry `/openai/v1/` zamiast tego
+- Azure OpenAI Service, OpenAI API i modele Microsoft Foundry (GitHub Models zostało wycofane z końcem lipca 2026 r.)
+- Notatniki Jupyter do interaktywnej nauki
 - Dev Containers zapewniające spójne środowisko programistyczne
 
 **Struktura repozytorium:**
 - 21 ponumerowanych katalogów lekcji (00-21) zawierających pliki README, przykłady kodu i zadania
-- Wiele implementacji: przykłady w językach Python, TypeScript, a czasem także .NET
-- Katalog tłumaczeń z wersjami w ponad 40 językach
-- Scentralizowana konfiguracja za pomocą `.env` pliku (użyj `.env.copy` jako szablonu)
+- Wiele implementacji: przykłady w Pythonie, TypeScript, a czasem także .NET
+- Katalog z tłumaczeniami na ponad 40 języków
+- Scentralizowana konfiguracja za pomocą pliku `.env` plik (użyj `.env.copy` jako szablonu)
 
-## Polecenia konfiguracji
+## Polecenia konfiguracyjne
 
 ### Początkowa konfiguracja repozytorium
 
@@ -34,8 +34,8 @@ cp .env.copy .env
 
 ### Konfiguracja środowiska Python
 
-Używaj Pythona 3.14.11 w nowych środowiskach. Python 3.12 to minimalna obsługiwana wersja.
-Utwórz osobne środowisko dla lekcji z własnym plikiem wymagań.
+W nowych środowiskach używaj Pythona 3.14.11. Minimalna obsługiwana wersja Pythona to 3.12.
+Utwórz osobne środowisko dla lekcji, które mają własny plik wymagań.
 
 ```bash
 # Create virtual environment
@@ -64,38 +64,45 @@ npm install
 
 ### Konfiguracja Dev Container (Zalecane)
 
-Repozytorium zawiera `.devcontainer` konfigurację dla GitHub Codespaces lub VS Code z rozszerzeniem Dev Containers:
+Repozytorium zawiera `.devcontainer` konfigurację dla GitHub Codespaces lub VS Code Dev Containers:
 
 1. Otwórz repozytorium w GitHub Codespaces lub VS Code z rozszerzeniem Dev Containers
 2. Dev Container automatycznie:
-   - Zainstaluje zależności Python z `requirements.txt`
-   - Uruchomi skrypt post-create (`.devcontainer/post-create.sh`)
+   - Zainstaluje zależności Pythona z `requirements.txt`
+   - Uruchomi skrypt po utworzeniu kontenera (`.devcontainer/post-create.sh`)
    - Skonfiguruje jądro Jupyter
 
-## Przepływ pracy programistycznej
+## Proces tworzenia oprogramowania
 
 ### Zmienne środowiskowe
 
 Wszystkie lekcje wymagające dostępu do API korzystają ze zmiennych środowiskowych zdefiniowanych w `.env`:
 
 - `OPENAI_API_KEY` - Dla OpenAI API
-- `AZURE_OPENAI_API_KEY` - Dla Azure OpenAI w Microsoft Foundry (Usługa Azure OpenAI jest teraz częścią Microsoft Foundry: https://ai.azure.com)
+- `OPENAI_IMAGE_MODEL` - Opcjonalne bezpośrednie nadpisanie migawki obrazu OpenAI (domyślnie: `gpt-image-2.5-flare-2026-09-08`; bramka cyklu życia pozostaje otwarta)
+- `AZURE_OPENAI_API_KEY` - Dla Azure OpenAI w Microsoft Foundry (Azure OpenAI Service jest teraz częścią Microsoft Foundry: https://ai.azure.com)
 - `AZURE_OPENAI_ENDPOINT` - Adres URL punktu końcowego Azure OpenAI (Punkt końcowy zasobu Foundry)
-- `AZURE_OPENAI_DEPLOYMENT` - Nazwa wdrożenia modelu do uzupełniania czatu (domyślnie w kursie: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Nazwa wdrożenia modelu osadzeń (domyślnie w kursie: `text-embedding-3-small`)
+- `AZURE_OPENAI_DEPLOYMENT` - Nazwa wdrożenia modelu tekstowego (kandydat dla kursu: `gpt-6-luna`, wersja Azure `2026-09-22`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Nazwa wdrożenia modelu osadzającego (wartość domyślna dla kursu: `text-embedding-3-small`)
+- `AZURE_OPENAI_IMAGE_DEPLOYMENT` - Osobne wdrożenie obrazu dla lekcji 09; nigdy nie używaj wdrożenia tekstowego
 - `AZURE_OPENAI_API_VERSION` - Wersja API (domyślnie: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Dla modeli Hugging Face
-- `AZURE_INFERENCE_ENDPOINT` - Podstawowy adres URL zasobu Microsoft Foundry (np. `https://<resource-name>.services.ai.azure.com`, bez `/models` sufiksu) dla katalogu modeli obejmującego wielu dostawców; przykłady dodają `/openai/v1/` i używają `openai` SDK
+- `AZURE_INFERENCE_ENDPOINT` - Bazowy adres URL zasobu Microsoft Foundry (np. `https://<resource-name>.services.ai.azure.com`, bez `/models` sufiksu) dla katalogu modeli obsługującego wielu dostawców; przykłady dołączają `/openai/v1/` i używają zestawu SDK `openai` SDK
 - `AZURE_INFERENCE_CREDENTIAL` - Klucz API Microsoft Foundry Models (zastępuje wycofany `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - Model nierozumujący (np. `Llama-3.3-70B-Instruct`) używany przez `temperature` przykłady, ponieważ modele rozumujące nie obsługują parametrów sterujących próbkowaniem
+- `AZURE_INFERENCE_AUTH` - Wyłącznie samodzielny przykładowy przepis w Pythonie z lekcji 06: `key` (domyślnie) lub `entra` z użyciem poświadczeń Azure CLI. Inne przykłady oparte na kluczach nie odczytują tego przełącznika.
+- `AZURE_INFERENCE_CHAT_MODEL` - `gpt-6-luna` wdrożenie używane przez samodzielny przepis z lekcji 06 oraz `temperature` przykłady z wyłączonym rozumowaniem
+- `AZURE_INFERENCE_EMBEDDINGS_MODEL` - `text-embedding-3-small` wdrożenie używane zarówno dla osadzeń dokumentów, jak i zapytań w lekcji 20
 
 ### Konwencje dotyczące modeli (ważne)
 
-- **Domyślnym modelem czatu jest `gpt-5-mini`** - aktualny, niewycofany **model rozumujący** model. W 2026 r. starsze modele „mini”, które obsługują parametr temperature, (`gpt-4o-mini`, `gpt-4.1-mini`) są *wycofywane*, dlatego program nauczania ujednolicono, opierając go na rodzinie GPT-5.
-- **Modele rozumujące odrzucają `temperature` i `top_p`**, i używają `max_output_tokens` (interfejsu Responses API) / `max_completion_tokens` (uzupełnień czatu) zamiast `max_tokens`. Nie **dodawaj** do `temperature`/`top_p`/`max_tokens` próbek korzystających z `gpt-5-mini`.
-- **Aby zademonstrować `temperature`**, przykłady wykorzystują **Llama** model (`Llama-3.3-70B-Instruct`) za pośrednictwem punktu końcowego Microsoft Foundry Models (`AZURE_INFERENCE_CHAT_MODEL`). Modele rozumujące należy ukierunkowywać za pomocą inżynierii promptów i mechanizmów kontroli rozumowania, a nie parametrów próbkowania.
-- **Dostrajanie (lekcja 18)** zachowuje `gpt-4.1-mini`: GPT-5 obsługuje wyłącznie dostrajanie przez uczenie ze wzmocnieniem (RFT), a nie nadzorowane dostrajanie (SFT) pokazane w tej lekcji.
-- Lekcje 20 (Mistral) i 21 (Meta) zachowują `temperature`/`max_tokens` ponieważ dotyczą modeli Mistral/i Llama, które je obsługują.
+- **Osobno sprawdzaj wycofanie z użycia i zakończenie obsługi.** Przegląd z dnia **2026-12-11** obejmuje **2027-06-11**. Zapisz dostawcę, ścieżkę hostingu, dokładną wersję, typ wdrożenia, etap cyklu życia i daty. Oznaczenie GA ani brak daty nie gwarantują wsparcia. Zobacz [listę kontrolną cyklu życia dostawcy](./00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review).
+- **Kandydatem do migracji tekstowej jest `gpt-6-luna`**, wykorzystujący Responses API. Jego potwierdzone uruchomienie Azure w wersji GA nastąpiło `2026-09-22` a wraz ze standardową polityką dwunastu miesięcy daje to wynikającą z polityki graniczną datę wycofania z użycia `2027-09-22`; zaplanowane zakończenie obsługi jest podane osobno `2028-03-11`. To uzasadnia okres przeglądu, a nie ukończenie ćwiczeń laboratoryjnych na żywo. Nie wyciągaj wniosków o datach wyłącznie na podstawie ciągów wersji. Data zakończenia obsługi wersji 1 modelu osadzającego nie potwierdza jego dostępności dla nowych subskrypcji przez cały ten okres. OpenAI bezpośrednie podlega osobnemu cyklowi życia.
+- **Obsługa próbkowania zależy od modelu.** Ćwiczenia z lekcji 04/06 korzystają z `gpt-6-luna` przez Chat Completions z użyciem `reasoning_effort="none"`, `temperature`/`top_p` i `max_completion_tokens`. Nie wysyłaj `max_tokens` ani nie zakładaj, że inne modele rozumujące akceptują te ustawienia.
+- **Utrzymuj użyteczność małych limitów generowania.** Proste ćwiczenia tekstowe z niskimi limitami tokenów wyłączają rozumowanie (`reasoning={"effort": "none"}` dla Responses). W ćwiczeniach wymagających rozumowania uwzględnij w budżecie zarówno tokeny rozumowania, jak i widoczne dane wyjściowe. Zwracając wyniki funkcji, zachowuj wszystkie elementy odpowiedzi.
+- **Zachowaj zablokowane cele.** Ćwiczenie SFT z lekcji 18 oraz lekcje 20 i/21, dotyczące Mistral/i generowania Meta, pozostają zablokowane na czas przeglądu. Obsługa wnioskowania ani RFT nie zastępują SFT; inny wydawca nie jest równoważnym laboratorium Mistral/Meta. Lekcja 20 ponownie generuje wszystkie wektory dokumentów i zapytań/oraz indeks FAISS przy użyciu tego samego wdrożenia modelu osadzającego.
+- **Obrazy wymagają osobnego wdrożenia i API.** Kandydat migracji w Pythonie dla lekcji 09 i/TypeScript wykorzystuje `gpt-image-2.5-flare` z interfejsem Images API w wersji 1, średnią jakością i wyjściem PNG/w formacie base64, bez datowanej wersji API ani starszego `response_format`. Dokładny cykl życia i walidacja obrazów na żywo pozostają zablokowane; ścieżka .NET nie została zweryfikowana.
+- **Foundry Local nie jest bezpośrednim zamiennikiem chmurowego punktu końcowego.** Zweryfikowana diagnostyka tekstowa CLI 0.14.0 używa `/v1/chat/completions`, a nie chmurowego `/openai/v1/responses`. Okres obsługi wersji zapoznawczej nie został ustalony. Zapisana w pamięci podręcznej odpowiedź tekstowa Phi nie potwierdza poprawności osadzeń, obrazów, hostowanych agentów, SFT, Mistral ani Meta. Nigdy nie stosuj dat zakończenia obsługi hostowanej na Azure do pobranych wag modeli.
+- **Ogranicz zakres lokalnej diagnostyki.** `19-slm/python/foundrylocal-chat.py` wykrywa dynamiczny port istniejącego serwera i identyfikator modelu z pamięci podręcznej, nie uruchamiając serwera ani nie pobierając modeli. Używaj hosta natywnego, a nie interfejsu loopback Codespace'a lub kontenera.
 
 ### Uruchamianie przykładów w Pythonie
 
@@ -120,7 +127,7 @@ npm run build
 npm start
 ```
 
-### Uruchamianie notesów Jupyter
+### Uruchamianie notatników Jupyter
 
 ```bash
 # Start Jupyter in the repository root
@@ -131,62 +138,62 @@ jupyter notebook
 
 ### Praca z różnymi typami lekcji
 
-- **"Lekcje „Learn”**: koncentrują się na dokumentacji README.md i zagadnieniach
-- **"Lekcje „Build”**: zawierają działające przykłady kodu w Pythonie i TypeScript
-- Każda lekcja zawiera plik README.md z teorią, omówieniem kodu i linkami do materiałów wideo
+- **"kursy typu Learn”**: Skup się na dokumentacji README.md i omawianych pojęciach
+- **"kursy typu Build”**: Dołącz działające przykłady kodu w Pythonie i TypeScript
+- Każda lekcja zawiera plik README.md z teorią, omówieniem kodu i odnośnikami do materiałów wideo
 
 ## Wytyczne dotyczące stylu kodu
 
 ### Python
 
 - Używaj `python-dotenv` do zarządzania zmiennymi środowiskowymi
-- Importuj `openai` bibliotekę do interakcji z API
+- Importuj bibliotekę `openai` do interakcji z API
 - Używaj `pylint` do lintowania (niektóre przykłady zawierają `# pylint: disable=all` dla uproszczenia)
 - Przestrzegaj konwencji nazewnictwa PEP 8
-- Przechowuj dane uwierzytelniające API w pliku `.env` , nigdy w kodzie
+- Przechowuj poświadczenia API w pliku `.env` nigdy w kodzie
 
 ### TypeScript
 
-- Użyj `dotenv` pakietu do obsługi zmiennych środowiskowych
-- Konfiguracja TypeScript w `tsconfig.json` dla każdej aplikacji
-- Użyj pakietu `openai` zarówno dla Azure OpenAI, jak i Microsoft Foundry Models (skonfiguruj klienta, aby korzystał z `/openai/v1/` punktu końcowego). Wywołaj `client.responses.create` dla modeli OpenAI, takich jak `gpt-5-mini`; użyj `client.chat.completions.create` w przypadku modeli innych niż OpenAI (np. Llama, Mistral) oraz w przypadku `temperature` demonstracji
-- Użyj `nodemon` do programowania z automatycznym ponownym ładowaniem
-- Zbuduj przed uruchomieniem: `npm run build` następnie `npm start`
+- Używaj pakietu `dotenv` do obsługi zmiennych środowiskowych
+- Konfigurację TypeScript umieszczaj w `tsconfig.json` dla każdej aplikacji
+- Używaj pakietu `openai` dla Azure OpenAI i Microsoft Foundry Models (kieruj klienta do punktu końcowego `/openai/v1/` punkt końcowy). Wywołuj `client.responses.create` w przykładach tekstowych i wywoływania funkcji z użyciem `gpt-6-luna`; używaj `client.chat.completions.create` dla modeli właściwych dla dostawcy i demonstracji jawnie skonfigurowanej temperatury
+- Używaj `nodemon` do programowania z automatycznym ponownym ładowaniem
+- Przed uruchomieniem zbuduj projekt: `npm run build` następnie `npm start`
 
 ### Ogólne konwencje
 
-- Przykłady kodu powinny być proste i mieć charakter edukacyjny
-- Dodawaj komentarze wyjaśniające najważniejsze zagadnienia
+- Dbaj o prostotę i edukacyjny charakter przykładów kodu
+- Dodawaj komentarze wyjaśniające kluczowe pojęcia
 - Kod każdej lekcji powinien być samodzielny i możliwy do uruchomienia
-- Stosuj spójne nazewnictwo: `aoai-` prefiks dla Azure OpenAI, `oai-` dla OpenAI API, `githubmodels-` dla Microsoft Foundry Models (prefiks zachowany ze starszej epoki GitHub Models)
+- Stosuj spójne nazewnictwo: `aoai-` prefiks dla Azure OpenAI, `oai-` dla OpenAI API, `githubmodels-` dla Microsoft Foundry Models (starszy prefiks zachowany z czasów GitHub Models)
 
 ## Wytyczne dotyczące dokumentacji
 
 ### Styl Markdown
 
-- Używaj opisowych linków Markdown, umieszczając tekst linku w nawiasach kwadratowych, a URL w nawiasach okrągłych
+- Używaj opisowych linków Markdown: tekst linku umieszczaj w nawiasach kwadratowych, a adres URL w nawiasach okrągłych
 - Linki względne muszą zaczynać się od `./` lub `../`
 - Wszystkie linki do domen Microsoft muszą zawierać identyfikator śledzenia: `?WT.mc_id=academic-105485-koreyst`
-- Linki prowadzące do wygenerowanego `translations/` katalogu nie wymagają identyfikatorów śledzenia; ich pliki docelowe nadal muszą istnieć
-- Nie umieszczaj w adresach URL lokalizacji specyficznych dla danego kraju (unikaj `/en-us/`)
-- Obrazy przechowywane w `./images` folderze, używając opisowych nazw
-- W nazwach plików używaj znaków alfabetu angielskiego, cyfr i myślników
+- Linki do wygenerowanego katalogu `translations/` nie wymagają identyfikatorów śledzenia; pliki docelowe muszą jednak istnieć
+- Nie używaj w adresach URL lokalizacji specyficznych dla danego kraju (unikaj `/en-us/`)
+- Obrazy przechowuj w folderze `./images` i nadawaj im opisowe nazwy
+- W nazwach plików używaj znaków angielskich, cyfr i łączników
 
 ### Obsługa tłumaczeń
 
 - Repozytorium obsługuje ponad 40 języków za pośrednictwem zautomatyzowanych GitHub Actions
-- Tłumaczenia przechowuj w katalogu `translations/` katalog
+- Tłumaczenia przechowywane są w katalogu `translations/` katalog
 - Nie przesyłaj niekompletnych tłumaczeń
 - Tłumaczenia maszynowe nie są akceptowane
 - Przetłumaczone obrazy przechowuj w katalogu `translated_images/` katalog
 
 ## Testowanie i walidacja
 
-### Kontrole przed przesłaniem
+### Kontrola przed przesłaniem
 
-To repozytorium używa GitHub Actions do walidacji. Przed przesłaniem PR-ów:
+To repozytorium używa GitHub Actions do walidacji. Przed przesłaniem PR:
 
-1. **Sprawdź linki w Markdown**:
+1. **Sprawdź linki w plikach Markdown**:
    ```bash
    # The validate-markdown.yml workflow checks:
    # - Broken relative paths
@@ -197,19 +204,19 @@ To repozytorium używa GitHub Actions do walidacji. Przed przesłaniem PR-ów:
    ```
 
 2. **Testowanie ręczne**:
-   - Przetestuj przykłady w Pythonie: aktywuj środowisko wirtualne i uruchom skrypty
-   - Przetestuj przykłady TypeScript: `npm install`, `npm run build`, `npm start`
+   - Przetestuj przykłady w Pythonie: aktywuj venv i uruchom skrypty
+   - Przetestuj przykłady w TypeScript: `npm install`, `npm run build`, `npm start`
    - Sprawdź, czy zmienne środowiskowe są poprawnie skonfigurowane
    - Sprawdź, czy klucze API działają z przykładami kodu
 
 3. **Przykłady kodu**:
    - Upewnij się, że cały kod działa bez błędów
-   - W stosownych przypadkach przetestuj zarówno interfejs API Azure OpenAI, jak i OpenAI
-   - Sprawdź, czy przykłady działają z modelami Microsoft Foundry Models tam, gdzie są obsługiwane
+   - W stosownych przypadkach przetestuj zarówno z Azure OpenAI, jak i OpenAI API
+   - Sprawdź, czy przykłady działają z obsługiwanymi modelami Microsoft Foundry
 
 ### Testy automatyczne
 
-Uruchom testy współdzielonych funkcji pomocniczych oraz kontrolę regresji próbek naukowych z katalogu głównego repozytorium:
+Uruchom testy współdzielonych narzędzi i testy regresyjne przykładów naukowych z katalogu głównego repozytorium:
 
 ```bash
 python -m pip install -r tests/requirements.txt
@@ -217,71 +224,73 @@ python -m pip check
 python -m pytest tests/
 ```
 
-Testy naukowe uruchamiają kod notatnika z rzeczywistymi bibliotekami numerycznymi i syntetycznymi
-odpowiedziami dostawców. Nie weryfikują dostępności modeli na żywo, danych uwierzytelniających ani
-działania usługi. Testy dostawców na żywo przeprowadzaj osobno i nigdy nie umieszczaj ich sekretów w repozytorium.
+Testy naukowe uruchamiają kod z notatników przy użyciu rzeczywistych bibliotek numerycznych i syntetycznych odpowiedzi
+dostawców. Nie sprawdzają dostępności modeli na żywo, poświadczeń ani
+działania usług. Testy z aktywnymi dostawcami przeprowadzaj osobno i nigdy nie zapisuj ich sekretów w repozytorium.
+Testy żądań do modeli korzystają z rzeczywistego zestawu SDK OpenAI dla Pythona i atrapowego transportu HTTP;
+sprawdzają serializację żądań i obsługę odpowiedzi, a nie wnioskowanie w hostowanej usłudze.
 
 ## Wytyczne dotyczące pull requestów
 
 ### Przed przesłaniem
 
-1. W stosownych przypadkach przetestuj zmiany w kodzie zarówno w Pythonie, jak i TypeScript
-2. Uruchom walidację Markdown (jest automatycznie uruchamiana przy PR)
-3. Upewnij się, że identyfikatory śledzenia znajdują się we wszystkich adresach URL Microsoft
-4. Sprawdź, czy linki względne są prawidłowe
-5. Sprawdź, czy obrazy są poprawnie przywołane
+1. W stosownych przypadkach przetestuj zmiany kodu zarówno w Pythonie, jak i TypeScript
+2. Uruchom walidację Markdown (uruchamianą automatycznie przy PR)
+3. Upewnij się, że wszystkie adresy URL Microsoft zawierają identyfikatory śledzenia
+4. Sprawdź poprawność linków względnych
+5. Sprawdź, czy odnośniki do obrazów są prawidłowe
 
 ### Format tytułu PR
 
 - Używaj opisowych tytułów: `[Lesson 06] Fix Python example typo` lub `Update README for lesson 08`
-- W stosownych przypadkach podawaj numery zgłoszeń: `Fixes #123`
+- W stosownych przypadkach odwołaj się do numerów zgłoszeń: `Fixes #123`
 
 ### Opis PR
 
-- Wyjaśnij, co i dlaczego zostało zmienione
+- Wyjaśnij, co zostało zmienione i dlaczego
 - Dodaj linki do powiązanych zgłoszeń
-- W przypadku zmian w kodzie określ, które przykłady zostały przetestowane
-- W przypadku PR-ów z tłumaczeniami dołącz wszystkie pliki, aby zapewnić kompletne tłumaczenie
+- W przypadku zmian kodu wskaż przetestowane przykłady
+- W przypadku PR z tłumaczeniem dołącz wszystkie pliki, aby tłumaczenie było kompletne
 
 ### Wymagania dotyczące współtworzenia
 
-- Podpisz Microsoft CLA (automatycznie przy pierwszym PR)
+- Podpisz umowę Microsoft CLA (automatycznie przy pierwszym PR)
 - Przed wprowadzeniem zmian utwórz fork repozytorium na swoim koncie
-- Jeden PR na logiczną zmianę (nie łącz niezwiązanych poprawek)
-- W miarę możliwości skupiaj się na niewielkim zakresie zmian w PR-ach
+- Jeden PR na logiczną zmianę (nie łącz niepowiązanych poprawek)
+- W miarę możliwości ograniczaj zakres PR i dbaj o ich niewielki rozmiar
 
-## Typowe przepływy pracy
+## Typowe procesy pracy
 
 ### Dodawanie nowego przykładu kodu
 
-1. Przejdź do odpowiedniego katalogu lekcji
-2. Utwórz przykład w podkatalogu `python/` lub `typescript/`
-3. Stosuj konwencję nazewnictwa: `{provider}-{example-name}.{py|ts|js}`
+1. Przejdź do katalogu odpowiedniej lekcji
+2. Utwórz przykład w `python/` lub `typescript/` podkatalogu
+3. Przestrzegaj konwencji nazewnictwa: `{provider}-{example-name}.{py|ts|js}`
 4. Przetestuj przy użyciu rzeczywistych poświadczeń API
-5. Udokumentuj wszelkie nowe zmienne środowiskowe w pliku README lekcji
+5. Udokumentuj wszystkie nowe zmienne środowiskowe w pliku README lekcji
 
 ### Aktualizowanie dokumentacji
 
-1. Edytuj README.md w katalogu lekcji
-2. Stosuj się do wytycznych dotyczących Markdown (identyfikatory śledzenia, linki względne)
-3. Aktualizacją tłumaczeń zajmują się GitHub Actions (nie edytuj ich ręcznie)
-4. Sprawdź, czy wszystkie linki są prawidłowe
+1. Edytuj plik README.md w katalogu lekcji
+2. Przestrzegaj wytycznych dotyczących Markdown (identyfikatory śledzenia i linki względne)
+3. Aktualizacje tłumaczeń są obsługiwane przez GitHub Actions (nie edytuj ich ręcznie)
+4. Sprawdź poprawność wszystkich linków
 
-### Praca z kontenerami deweloperskimi
+### Praca z Dev Containers
 
 1. Repozytorium zawiera `.devcontainer/devcontainer.json`
-2. Skrypt post-create automatycznie instaluje zależności Pythona
-3. Rozszerzenia dla Pythona i Jupytera są wstępnie skonfigurowane
-4. Środowisko jest oparte na `mcr.microsoft.com/devcontainers/universal:2.13`, z Pythonem 3.14.11 wybranym przez funkcję Python
+2. Skrypt po utworzeniu kontenera automatycznie instaluje zależności Pythona
+3. Rozszerzenia Python i Jupyter są wstępnie skonfigurowane
+4. Środowisko bazuje na `mcr.microsoft.com/devcontainers/universal:2.13`, a funkcja Python wybiera wersję 3.14.11
 
 ## Wdrażanie i publikowanie
 
-To repozytorium edukacyjne — nie ma procesu wdrażania. Program nauczania jest dostępny za pośrednictwem:
+To repozytorium służy do nauki — nie ma procesu wdrażania. Z programu nauczania można korzystać za pośrednictwem:
 
-1. **Repozytorium GitHub**: bezpośredni dostęp do kodu i dokumentacji
-2. **GitHub Codespaces**: natychmiastowe środowisko deweloperskie z wstępnie skonfigurowanym środowiskiem
-3. **Microsoft Learn**: treści mogą być rozpowszechniane na oficjalnej platformie edukacyjnej
-4. **docsify**: witryna dokumentacji utworzona na podstawie Markdown (zobacz `docsifytopdf.js` i `package.json`)
+1. **Repozytorium GitHub**: Bezpośredni dostęp do kodu i dokumentacji
+2. **GitHub Codespaces**: Natychmiastowe środowisko programistyczne z gotową konfiguracją
+3. **Microsoft Learn**: Treści mogą być publikowane na oficjalnej platformie edukacyjnej
+4. **docsify**: Witryna dokumentacji zbudowana z plików Markdown (zobacz `docsifytopdf.js` oraz `package.json`)
 
 ### Tworzenie witryny dokumentacji
 
@@ -295,26 +304,26 @@ npm run convert
 ### Typowe problemy
 
 **Błędy importu w Pythonie**:
-- Upewnij się, że środowisko wirtualne jest aktywowane
+- Upewnij się, że środowisko wirtualne jest aktywne
 - Uruchom `pip install -r requirements.txt`
-- Sprawdź, czy wersja Pythona to 3.12 lub nowsza (zalecana wersja 3.14.11)
+- Sprawdź, czy używana wersja Pythona to 3.12 lub nowsza (zalecana wersja 3.14.11)
 
 **Błędy kompilacji TypeScript**:
-- Uruchom `npm install` w katalogu danej aplikacji
+- Uruchom `npm install` w katalogu konkretnej aplikacji
 - Sprawdź, czy wersja Node.js jest zgodna
-- W razie potrzeby wyczyść `node_modules` i zainstaluj ponownie
+- Wyczyść `node_modules` i w razie potrzeby zainstaluj ponownie
 
 **Błędy uwierzytelniania API**:
-- Sprawdź, czy plik `.env` istnieje i zawiera prawidłowe wartości
+- Sprawdź, czy `.env` plik istnieje i zawiera prawidłowe wartości
 - Sprawdź, czy klucze API są prawidłowe i nie wygasły
-- Upewnij się, że adresy URL punktów końcowych są prawidłowe dla danego regionu
+- Upewnij się, że adresy URL punktów końcowych są prawidłowe dla Twojego regionu
 
 **Brakujące zmienne środowiskowe**:
 - Skopiuj `.env.copy` do `.env`
 - Uzupełnij wszystkie wymagane wartości dla lekcji, nad którą pracujesz
-- Uruchom ponownie aplikację po zaktualizowaniu `.env`
+- Po aktualizacji uruchom ponownie aplikację `.env`
 
-## Dodatkowe zasoby
+## Dodatkowe materiały
 
 - [Przewodnik konfiguracji kursu](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
 - [Wytyczne dotyczące współtworzenia](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
@@ -325,13 +334,13 @@ npm run convert
 
 ## Uwagi dotyczące konkretnego projektu
 
-- To **repozytorium edukacyjne** skupia się na nauce, a nie na kodzie produkcyjnym
+- To jest **repozytorium edukacyjne** skoncentrowane na nauce, a nie na kodzie produkcyjnym
 - Przykłady są celowo proste i skupiają się na nauczaniu koncepcji
-- Jakość kodu jest równoważona z przejrzystością edukacyjną
-- Każdą lekcję można wykonać niezależnie; nie zależy ona od pozostałych
+- Jakość kodu jest równoważona z jego przejrzystością edukacyjną
+- Każda lekcja jest samodzielna i można ją ukończyć niezależnie
 - Repozytorium obsługuje wielu dostawców API: Azure OpenAI, OpenAI, Microsoft Foundry Models oraz dostawców działających offline, takich jak Foundry Local i Ollama
-- Treści są wielojęzyczne, a ich tłumaczenie odbywa się za pomocą zautomatyzowanych przepływów pracy
-- Aktywna społeczność na Discordzie służy pomocą i odpowiada na pytania
+- Treści są wielojęzyczne, a procesy tłumaczenia są zautomatyzowane
+- Aktywna społeczność na Discordzie, gdzie można zadawać pytania i uzyskać pomoc
 
 ---
 

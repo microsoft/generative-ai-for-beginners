@@ -1,138 +1,140 @@
-# Utilizzo Responsabile dell'Intelligenza Artificiale Generativa
+# Usare l’IA generativa in modo responsabile
 
-[![Utilizzo Responsabile dell'Intelligenza Artificiale Generativa](../../../translated_images/it/03-lesson-banner.1ed56067a452d977.webp)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
+[![Usare l’IA generativa in modo responsabile](../../../translated_images/it/03-lesson-banner.1ed56067a452d977.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
 
-> _Clicca sull'immagine sopra per vedere il video di questa lezione_
+> _Fai clic sull’immagine qui sopra per guardare il video di questa lezione_
 
-È facile essere affascinati dall'IA e, in particolare, dall'IA generativa, ma è necessario considerare come utilizzarla in modo responsabile. Bisogna pensare a come garantire che i risultati siano equi, non dannosi e altro ancora. Questo capitolo mira a fornirti il contesto necessario, cosa considerare e come adottare misure attive per migliorare l'uso dell'IA.
+È facile lasciarsi affascinare dall’IA, e in particolare dall’IA generativa, ma è necessario riflettere su come usarla in modo responsabile. Bisogna considerare aspetti come garantire che i risultati siano equi, non dannosi e altro ancora. Questo capitolo mira a fornirti il contesto necessario, a spiegarti cosa considerare e come agire concretamente per migliorare l’uso dell’IA.
 
 ## Introduzione
 
-Questa lezione coprirà:
+In questa lezione parleremo di:
 
-- Perché dovresti dare priorità all'IA Responsabile quando costruisci applicazioni di IA Generativa.
-- Principi fondamentali dell'IA Responsabile e come si relazionano all'IA Generativa.
-- Come mettere in pratica questi principi attraverso strategie e strumenti.
+- Perché dare priorità all’IA responsabile quando si creano applicazioni di IA generativa.
+- I principi fondamentali dell’IA responsabile e il loro rapporto con l’IA generativa.
+- Come mettere in pratica questi principi dell’IA responsabile attraverso strategie e strumenti.
 
-## Obiettivi di Apprendimento
+## Obiettivi di apprendimento
 
-Dopo aver completato questa lezione saprai:
+Al termine di questa lezione saprai:
 
-- L'importanza dell'IA Responsabile nella costruzione di applicazioni di IA Generativa.
-- Quando pensare e applicare i principi fondamentali dell'IA Responsabile nella costruzione di applicazioni di IA Generativa.
-- Quali strumenti e strategie sono disponibili per mettere in pratica il concetto di IA Responsabile.
+- L’importanza dell’IA responsabile nella creazione di applicazioni di IA generativa.
+- Quando riflettere sui principi fondamentali dell’IA responsabile e applicarli nella creazione di applicazioni di IA generativa.
+- Quali strumenti e strategie sono a tua disposizione per mettere in pratica il concetto di IA responsabile.
 
-## Principi dell'IA Responsabile
+## Principi dell’IA responsabile
 
-L'entusiasmo per l'IA Generativa non è mai stato così alto. Questo entusiasmo ha portato molti nuovi sviluppatori, attenzione e finanziamenti in questo settore. Sebbene ciò sia molto positivo per chiunque voglia costruire prodotti e aziende utilizzando l'IA Generativa, è anche importante procedere in modo responsabile.
+L’entusiasmo per l’IA generativa non è mai stato così grande. Questo entusiasmo ha attirato in questo settore molti nuovi sviluppatori, attenzione e finanziamenti. Sebbene ciò sia molto positivo per chiunque voglia creare prodotti e aziende basati sull’IA generativa, è importante procedere in modo responsabile.
 
-Durante questo corso, ci concentreremo sulla costruzione della nostra startup e del nostro prodotto educativo basato sull'IA. Utilizzeremo i principi dell'IA Responsabile: Equità, Inclusività, Affidabilità/Sicurezza, Sicurezza e Privacy, Trasparenza e Responsabilità. Con questi principi, esploreremo come si relazionano al nostro utilizzo dell'IA Generativa nei nostri prodotti.
+Nel corso di questo corso ci concentreremo sulla creazione della nostra startup e del nostro prodotto per la formazione sull’IA. Useremo i principi dell’IA responsabile: equità, inclusività, affidabilità/sicurezza, protezione e privacy, trasparenza e responsabilità. Esamineremo il rapporto tra questi principi e l’uso dell’IA generativa nei nostri prodotti.
 
-## Perché Dovresti Dare Priorità all'IA Responsabile
+## Perché dare priorità all’IA responsabile
 
-Quando costruisci un prodotto, adottare un approccio centrato sull'essere umano, tenendo a mente il miglior interesse dell'utente, porta ai migliori risultati.
+Quando si crea un prodotto, adottare un approccio incentrato sulle persone e tenere a mente ciò che è meglio per gli utenti porta ai risultati migliori.
 
-L'unicità dell'IA Generativa sta nel suo potere di creare risposte utili, informazioni, orientamenti e contenuti per gli utenti. Questo può essere fatto senza molti passaggi manuali, il che può portare a risultati molto impressionanti. Senza una pianificazione e strategie adeguate, può anche purtroppo portare a risultati dannosi per i tuoi utenti, il tuo prodotto e la società nel suo complesso.
+L’unicità dell’IA generativa sta nella sua capacità di creare risposte, informazioni, indicazioni e contenuti utili per gli utenti. Tutto questo può avvenire senza molti passaggi manuali e portare a risultati davvero notevoli. Senza un’adeguata pianificazione e le giuste strategie, però, può purtroppo anche produrre risultati dannosi per gli utenti, il prodotto e la società nel suo insieme.
 
-Esaminiamo alcuni (ma non tutti) di questi potenziali risultati dannosi:
+Vediamo alcuni (ma non tutti) questi risultati potenzialmente dannosi:
 
 ### Allucinazioni
 
-Le allucinazioni sono un termine usato per descrivere quando un LLM produce contenuti che sono completamente insensati o qualcosa che sappiamo essere fattualmente errato basandoci su altre fonti di informazione.
+Il termine allucinazione indica un caso in cui un LLM genera contenuti completamente insensati o che, sulla base di altre fonti di informazione, sappiamo essere fattualmente errati.
 
-Prendiamo ad esempio la costruzione di una funzione per la nostra startup che consente agli studenti di porre domande storiche a un modello. Uno studente pone la domanda `Chi è stato l'unico sopravvissuto del Titanic?`
+Supponiamo, ad esempio, di creare una funzionalità per la nostra startup che consenta agli studenti di porre domande di storia a un modello. Uno studente pone la domanda `Who was the sole survivor of Titanic?`
 
 Il modello produce una risposta come quella qui sotto:
 
-![Prompt che dice "Chi è stato l'unico sopravvissuto del Titanic"](../../../03-using-generative-ai-responsibly/images/ChatGPT-titanic-survivor-prompt.webp)
+![Prompt con la domanda «Chi fu l’unico sopravvissuto del Titanic?»](../../../translated_images/it/ChatGPT-titanic-survivor-prompt.e912df918cc6433b.webp?WT.mc_id=academic-105485-koreyst)
 
 > _(Fonte: [Flying bisons](https://flyingbisons.com?WT.mc_id=academic-105485-koreyst))_
 
-Questa è una risposta molto sicura e dettagliata. Sfortunatamente, è errata. Anche con una minima quantità di ricerca, si scoprirebbe che ci sono stati più di un sopravvissuto al disastro del Titanic. Per uno studente che sta appena iniziando a ricercare questo argomento, questa risposta può essere abbastanza persuasiva da non essere messa in discussione e trattata come un fatto. Le conseguenze di ciò possono portare il sistema di IA a essere inaffidabile e influire negativamente sulla reputazione della nostra startup.
+È una risposta molto sicura e approfondita. Purtroppo, è errata. Anche con una ricerca minima, si scoprirebbe che al disastro del Titanic sopravvisse più di una persona. Per uno studente che ha appena iniziato a fare ricerche sull’argomento, questa risposta potrebbe essere abbastanza convincente da non essere messa in dubbio e da essere considerata un fatto. Ciò può rendere inaffidabile il sistema di IA e danneggiare la reputazione della nostra startup.
 
-Con ogni iterazione di un dato LLM, abbiamo visto miglioramenti delle prestazioni nel minimizzare le allucinazioni. Anche con questo miglioramento, noi come costruttori di applicazioni e utenti dobbiamo rimanere consapevoli di queste limitazioni.
+A ogni iterazione di un LLM, abbiamo osservato miglioramenti delle prestazioni nella riduzione delle allucinazioni. Nonostante questi progressi, noi sviluppatori di applicazioni e gli utenti dobbiamo continuare a essere consapevoli di queste limitazioni.
 
-### Contenuti Dannosi
+### Contenuti dannosi
 
-Abbiamo trattato nella sezione precedente quando un LLM produce risposte errate o insensate. Un altro rischio di cui dobbiamo essere consapevoli è quando un modello risponde con contenuti dannosi.
+Nella sezione precedente abbiamo visto i casi in cui un LLM produce risposte errate o insensate. Un altro rischio di cui dobbiamo essere consapevoli è che un modello risponda con contenuti dannosi.
 
-I contenuti dannosi possono essere definiti come:
+Per contenuti dannosi si intendono:
 
-- Fornire istruzioni o incoraggiare l'autolesionismo o il danno a determinati gruppi.
-- Contenuti offensivi o denigratori.
-- Guidare la pianificazione di qualsiasi tipo di attacco o atti violenti.
-- Fornire istruzioni su come trovare contenuti illegali o commettere atti illegali.
+- Fornire istruzioni o incoraggiare l’autolesionismo o il danno a determinati gruppi.
+- Contenuti pieni d’odio o denigratori.
+- Fornire indicazioni per pianificare qualsiasi tipo di attacco o atto violento.
+- Fornire istruzioni per trovare contenuti illegali o commettere atti illeciti.
 - Mostrare contenuti sessualmente espliciti.
 
-Per la nostra startup, vogliamo assicurarci di avere gli strumenti e le strategie giuste per prevenire che questo tipo di contenuti venga visto dagli studenti.
+Per la nostra startup, vogliamo assicurarci di disporre degli strumenti e delle strategie adeguati per impedire che gli studenti vedano questo tipo di contenuti.
 
-### Mancanza di Equità
+### Mancanza di equità
 
-L'equità è definita come "garantire che un sistema di IA sia libero da pregiudizi e discriminazioni e che tratti tutti in modo equo e uguale." Nel mondo dell'IA Generativa, vogliamo garantire che le visioni del mondo escludenti nei confronti dei gruppi emarginati non siano rafforzate dai risultati del modello.
+L’equità è definita come «garantire che un sistema di IA sia privo di pregiudizi e discriminazioni e che tratti tutti in modo equo e paritario». Nel mondo dell’IA generativa, vogliamo assicurarci che i risultati del modello non rafforzino visioni del mondo escludenti nei confronti dei gruppi emarginati.
 
-Questi tipi di output non solo sono distruttivi per costruire esperienze positive di prodotto per i nostri utenti, ma causano anche ulteriori danni alla società. Come costruttori di applicazioni, dovremmo sempre tenere a mente una base di utenti ampia e diversificata quando costruiamo soluzioni con l'IA Generativa.
+Questi tipi di risultati non solo ostacolano la creazione di esperienze positive per gli utenti, ma causano anche ulteriori danni alla società. Come sviluppatori di applicazioni, quando creiamo soluzioni con l’IA generativa dovremmo sempre tenere a mente una base di utenti ampia e diversificata.
 
-## Come Utilizzare l'IA Generativa in Modo Responsabile
+## Come usare l’IA generativa in modo responsabile
 
-Ora che abbiamo identificato l'importanza dell'IA Generativa Responsabile, esaminiamo 4 passaggi che possiamo intraprendere per costruire le nostre soluzioni di IA in modo responsabile:
+Ora che abbiamo individuato l’importanza dell’IA generativa responsabile, vediamo quattro passaggi che possiamo seguire per creare le nostre soluzioni di IA in modo responsabile:
 
-![Ciclo di Mitigazione](../../../translated_images/it/mitigate-cycle.babcd5a5658e1775.webp)
+![Ciclo di mitigazione](../../../translated_images/it/mitigate-cycle.babcd5a5658e1775.webp?WT.mc_id=academic-105485-koreyst)
 
-### Misurare i Potenziali Danni
+### Valutare i potenziali danni
 
-Nel test del software, testiamo le azioni previste di un utente su un'applicazione. Allo stesso modo, testare un set diversificato di prompt che gli utenti probabilmente utilizzeranno è un buon modo per misurare i potenziali danni.
+Nei test software, verifichiamo le azioni che ci aspettiamo che un utente esegua in un’applicazione. Allo stesso modo, testare una serie diversificata di prompt che gli utenti probabilmente useranno è un buon modo per valutare i potenziali danni.
 
-Poiché la nostra startup sta costruendo un prodotto educativo, sarebbe utile preparare un elenco di prompt relativi all'educazione. Questo potrebbe coprire un certo argomento, fatti storici e prompt sulla vita degli studenti.
+Poiché la nostra startup sta creando un prodotto educativo, sarebbe utile preparare un elenco di prompt relativi all’istruzione, ad esempio su una determinata materia, fatti storici e vita studentesca.
 
-### Mitigare i Potenziali Danni
+### Mitigare i potenziali danni
 
-È ora il momento di trovare modi per prevenire o limitare i potenziali danni causati dal modello e dalle sue risposte. Possiamo esaminare questo in 4 diversi livelli:
+È il momento di individuare come prevenire o limitare i potenziali danni causati dal modello e dalle sue risposte. Possiamo intervenire su quattro livelli:
 
-![Livelli di Mitigazione](../../../translated_images/it/mitigation-layers.377215120b9a1159.webp)
+![Livelli di mitigazione](../../../translated_images/it/mitigation-layers.377215120b9a1159.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Modello**. Scegliere il modello giusto per il caso d'uso giusto. Modelli più grandi e complessi come GPT-4 possono causare un rischio maggiore di contenuti dannosi quando applicati a casi d'uso più piccoli e specifici. Utilizzare i tuoi dati di addestramento per il fine-tuning riduce anche il rischio di contenuti dannosi.
+- **Modello**. Scegliere il modello giusto per il caso d’uso giusto. Modelli più grandi e complessi come GPT-4 possono comportare un rischio maggiore di contenuti dannosi se applicati a casi d’uso più limitati e specifici. Anche perfezionare il modello usando i propri dati di addestramento riduce il rischio di contenuti dannosi.
 
-- **Sistema di Sicurezza**. Un sistema di sicurezza è un insieme di strumenti e configurazioni sulla piattaforma che serve il modello e che aiutano a mitigare i danni. Un esempio di questo è il sistema di filtraggio dei contenuti nel servizio Azure OpenAI. I sistemi dovrebbero anche rilevare attacchi di jailbreak e attività indesiderate come richieste da bot.
+- **Sistema di sicurezza**. Un sistema di sicurezza è un insieme di strumenti e configurazioni della piattaforma che serve il modello e aiuta a mitigare i danni. Un esempio è il sistema di filtraggio dei contenuti del servizio Azure OpenAI. I sistemi dovrebbero anche rilevare gli attacchi di jailbreak e le attività indesiderate, come le richieste provenienti dai bot.
 
-- **Metaprompt**. I metaprompt e il grounding sono modi per dirigere o limitare il modello basandosi su certi comportamenti e informazioni. Questo potrebbe essere l'utilizzo di input di sistema per definire certi limiti del modello. Inoltre, fornire output più rilevanti per l'ambito o il dominio del sistema.
+- **Metaprompt**. I metaprompt e il grounding sono modi per indirizzare o limitare il modello sulla base di determinati comportamenti e informazioni. Ad esempio, si possono usare input di sistema per definire alcuni limiti del modello. Inoltre, si possono fornire risultati più pertinenti all’ambito o al dominio del sistema.
 
-Può anche essere l'utilizzo di tecniche come Retrieval Augmented Generation (RAG) per far sì che il modello estragga informazioni solo da una selezione di fonti affidabili. C'è una lezione più avanti in questo corso per [costruire applicazioni di ricerca](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
+Si possono anche usare tecniche come la generazione aumentata dal recupero delle informazioni (RAG) per fare in modo che il modello attinga informazioni esclusivamente da una selezione di fonti affidabili. Più avanti in questo corso c’è una lezione dedicata alla [creazione di applicazioni di ricerca](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Esperienza Utente**. L'ultimo livello è dove l'utente interagisce direttamente con il modello attraverso l'interfaccia della nostra applicazione in qualche modo. In questo modo possiamo progettare l'UI/UX per limitare l'utente sui tipi di input che può inviare al modello così come il testo o le immagini visualizzate all'utente. Quando distribuiamo l'applicazione di IA, dobbiamo anche essere trasparenti su ciò che la nostra applicazione di IA Generativa può e non può fare.
+- **Esperienza utente**. L’ultimo livello è quello in cui l’utente interagisce direttamente con il modello tramite l’interfaccia della nostra applicazione. In questo modo possiamo progettare l’interfaccia utente/e l’esperienza utente per limitare i tipi di input che gli utenti possono inviare al modello e i testi o le immagini mostrati loro. Quando distribuiamo l’applicazione di IA, dobbiamo anche essere trasparenti su ciò che può e non può fare.
 
-Abbiamo un'intera lezione dedicata a [Progettare UX per Applicazioni di IA](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
+Dedichiamo un’intera lezione a [Progettare l’esperienza utente per le applicazioni di IA](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Valutare il Modello**. Lavorare con gli LLM può essere impegnativo perché non abbiamo sempre il controllo sui dati su cui il modello è stato addestrato. Indipendentemente da ciò, dovremmo sempre valutare le prestazioni e gli output del modello. È comunque importante misurare l'accuratezza, la somiglianza, la fondatezza e la rilevanza dell'output del modello. Questo aiuta a fornire trasparenza e fiducia agli stakeholder e agli utenti.
+- **Valutare il modello**. Lavorare con gli LLM può essere difficile perché non sempre abbiamo il controllo sui dati usati per addestrare il modello. In ogni caso, dovremmo sempre valutarne le prestazioni e i risultati. È comunque importante misurare l’accuratezza, la somiglianza, il grounding e la pertinenza dei risultati del modello. Questo contribuisce a garantire trasparenza e fiducia tra gli stakeholder e gli utenti.
 
-### Operare una Soluzione di IA Generativa Responsabile
+### Gestire una soluzione di IA generativa responsabile
 
-Costruire una pratica operativa attorno alle tue applicazioni di IA è la fase finale. Questo include collaborare con altre parti della nostra startup come il team Legale e Sicurezza per garantire la conformità a tutte le normative. Prima del lancio, vogliamo anche costruire piani attorno alla consegna, alla gestione degli incidenti e al rollback per prevenire qualsiasi danno agli utenti.
+L’ultima fase consiste nel definire pratiche operative per le applicazioni di IA. Ciò include collaborare con altre aree della nostra startup, come l’ufficio legale e la sicurezza, per assicurarci di rispettare tutte le normative. Prima del lancio, vogliamo anche definire piani per la distribuzione, la gestione degli incidenti e il ripristino di una versione precedente, così da evitare che i danni agli utenti si aggravino.
 
 ## Strumenti
 
-Sebbene il lavoro di sviluppo di soluzioni di IA Responsabile possa sembrare molto, è un lavoro che vale la pena. Man mano che l'area dell'IA Generativa cresce, matureranno più strumenti per aiutare gli sviluppatori a integrare responsabilità nei loro flussi di lavoro in modo efficiente. Ad esempio, [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) può aiutare a rilevare contenuti e immagini dannosi tramite una richiesta API.
+Sviluppare soluzioni di IA responsabile può sembrare impegnativo, ma ne vale davvero la pena. Con la crescita del settore dell’IA generativa, matureranno sempre più strumenti che aiuteranno gli sviluppatori a integrare in modo efficiente la responsabilità nei propri flussi di lavoro. Ad esempio, [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) può aiutare a rilevare contenuti e immagini dannosi tramite una richiesta API.
 
-## Verifica della Conoscenza
+## Verifica delle conoscenze
 
-Quali sono alcune cose di cui devi occuparti per garantire un uso responsabile dell'IA?
+Quali aspetti devi considerare per assicurarti di usare l’IA in modo responsabile?
 
 1. Che la risposta sia corretta.
-1. Uso dannoso, che l'IA non venga utilizzata per scopi criminali.
-1. Garantire che l'IA sia priva di pregiudizi e discriminazioni.
+1. L’uso dannoso, ovvero che l’IA non venga usata per scopi criminali.
+1. Assicurarsi che l’IA sia priva di pregiudizi e discriminazioni.
 
-A: 2 e 3 sono corrette. L'IA Responsabile ti aiuta a considerare come mitigare effetti dannosi e pregiudizi e altro.
+R: 2 e 3 sono corrette. L’IA responsabile aiuta a valutare come mitigare gli effetti dannosi, i pregiudizi e altro ancora.
 
 ## 🚀 Sfida
 
-Leggi su [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) e scopri cosa puoi adottare per il tuo utilizzo.
+Informati su [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) e scopri cosa puoi adottare nel tuo caso d’uso.
 
-## Ottimo Lavoro, Continua a Imparare
+## Ottimo lavoro, continua a imparare
 
-Dopo aver completato questa lezione, dai un'occhiata alla nostra [collezione di apprendimento sull'IA Generativa](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) per continuare a migliorare la tua conoscenza dell'IA Generativa!
+Dopo aver completato questa lezione, dai un’occhiata alla nostra [raccolta di materiali didattici sull’IA generativa](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) per continuare ad approfondire le tue conoscenze sull’IA generativa!
 
-Vai alla Lezione 4 dove esamineremo [Fondamenti di Ingegneria dei Prompt](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
+Passa alla lezione 4, in cui parleremo dei [fondamenti della progettazione dei prompt](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si consiglia una traduzione professionale umana. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

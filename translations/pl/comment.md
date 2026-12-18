@@ -2,10 +2,10 @@
 
 Automatycznie wykryliśmy w Twoich plikach następujące niedziałające adresy URL. Sprawdź i popraw ścieżki, aby rozwiązać ten problem.
 
-Sprawdź ścieżki plików i znajdujące się w nich niedziałające adresy URL.
+Sprawdź ścieżki do plików i zawarte w nich niedziałające adresy URL.
  Więcej informacji znajdziesz w naszym przewodniku dla współtwórców.
 
-| Pełna ścieżka pliku | Problemy |
+| Pełna ścieżka do pliku | Problemy |
 |--------|--------|
 | [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Link</th><th>Numer wiersza</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 

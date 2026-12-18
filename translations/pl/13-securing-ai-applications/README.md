@@ -119,7 +119,6 @@ Bezpieczeństwo, zarządzanie i zgodność danych są kluczowe dla każdej organ
 
 ### Emulowanie zagrożeń ze świata rzeczywistego - czerwone drużyny AI
 
-
 Emulowanie realnych zagrożeń jest obecnie uznawane za standardową praktykę w budowaniu odpornych systemów AI poprzez stosowanie podobnych narzędzi, taktyk, procedur w celu identyfikacji ryzyk dla systemów i testowania reakcji obrońców.
 
 > Praktyka red teamingu AI rozwinęła się, aby przybrać szersze znaczenie: obejmuje nie tylko badanie podatności bezpieczeństwa, ale także testowanie innych rodzajów awarii systemu, takich jak generowanie potencjalnie szkodliwych treści. Systemy AI niosą ze sobą nowe ryzyka, a red teaming jest kluczowy do zrozumienia tych nowych zagrożeń, takich jak wstrzykiwanie promptów i produkowanie nieuzasadnionych treści. - [Microsoft AI Red Team building future of safer AI](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)
