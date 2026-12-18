@@ -37,9 +37,9 @@
   },
   "03-using-generative-ai-responsibly/README.md": {
     "language_code": "ro",
-    "original_hash": "4d57fad773cbeb69c5dd62e65c34200d",
+    "original_hash": "e4c9597c5dc464fedbd4365e96089c4d98a384da25f3d7695220ef5662747798",
     "source_file": "03-using-generative-ai-responsibly/README.md",
-    "translation_date": "2025-10-17T22:06:14+00:00"
+    "translation_date": "2026-12-18T22:03:36+00:00"
   },
   "04-prompt-engineering-fundamentals/README.md": {
     "language_code": "ro",
@@ -109,9 +109,9 @@
   },
   "07-building-chat-applications/python/aoai-assignment.ipynb": {
     "language_code": "ro",
-    "original_hash": "1aecc5589d2006d38b16aa5669986ef7",
+    "original_hash": "a74c0a6002a59eadf770ccd9b640b46858bd0c165e81399fb7e58094d8cadf74",
     "source_file": "07-building-chat-applications/python/aoai-assignment.ipynb",
-    "translation_date": "2026-12-05T07:07:54+00:00"
+    "translation_date": "2026-12-18T22:03:06+00:00"
   },
   "07-building-chat-applications/python/githubmodels-assignment-simple.ipynb": {
     "language_code": "ro",
