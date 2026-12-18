@@ -64,7 +64,7 @@ New `shared/python/` module with:
    - Add JSDoc comments to all JavaScript/TypeScript functions
 
 3. **Testing Framework**
-   - Add pytest configuration and example tests _(done: pytest config in `pyproject.toml`; example tests for the shared utilities in [`tests/`](../tests) run in CI)_
+   - Add pytest configuration and example tests _(done: pytest config in `pyproject.toml`; example tests for the shared utilities in [`tests/`](../tests?WT.mc_id=academic-105485-koreyst) run in CI)_
    - Add Jest configuration for JavaScript/TypeScript
 
 ---
@@ -141,7 +141,7 @@ All Python and TypeScript **chat** samples have been migrated from the Chat Comp
 
 ### 5.1 CI/CD Enhancements
 
-Implemented in [`.github/workflows/code-quality.yml`](../.github/workflows/code-quality.yml): Python linting/formatting (Ruff + Black) is **enforced** on the maintained `shared/` utilities module and runs **advisory** across the rest of the curriculum, plus an advisory ESLint pass for JavaScript/TypeScript. The illustrative baseline was:
+Implemented in [`.github/workflows/code-quality.yml`](../.github/workflows/code-quality.yml?WT.mc_id=academic-105485-koreyst): Python linting/formatting (Ruff + Black) is **enforced** on the maintained `shared/` utilities module and runs **advisory** across the rest of the curriculum, plus an advisory ESLint pass for JavaScript/TypeScript. The illustrative baseline was:
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -174,7 +174,7 @@ jobs:
 
 ### 5.2 Security Scanning
 
-Implemented in [`.github/workflows/security.yml`](../.github/workflows/security.yml): CodeQL analysis for Python and JavaScript/TypeScript (on push, pull request, and a weekly schedule) plus a dependency review on pull requests. The illustrative baseline was:
+Implemented in [`.github/workflows/security.yml`](../.github/workflows/security.yml?WT.mc_id=academic-105485-koreyst): CodeQL analysis for Python and JavaScript/TypeScript (on push, pull request, and a weekly schedule) plus a dependency review on pull requests. The illustrative baseline was:
 
 ```yaml
 # .github/workflows/security.yml
@@ -205,7 +205,7 @@ jobs:
 
 ### 6.1 DevContainer Enhancements
 
-Implemented in [`.devcontainer/devcontainer.json`](../.devcontainer/devcontainer.json) and [`.devcontainer/post-create.sh`](../.devcontainer/post-create.sh): the container now ships Pylance, the Black formatter, Ruff, ESLint, Prettier, and Copilot extensions, enables format-on-save wired to the repo's Black/Prettier config, and installs the developer tooling (`ruff`, `black`, `mypy`, `pytest`) so the [code-quality workflow](../.github/workflows/code-quality.yml) can be reproduced locally. The `mcr.microsoft.com/devcontainers/universal` base image already bundles Python and Node, so no extra features are required. The illustrative baseline was:
+Implemented in [`.devcontainer/devcontainer.json`](../.devcontainer/devcontainer.json?WT.mc_id=academic-105485-koreyst) and [`.devcontainer/post-create.sh`](../.devcontainer/post-create.sh?WT.mc_id=academic-105485-koreyst): the container now ships Pylance, the Black formatter, Ruff, ESLint, Prettier, and Copilot extensions, enables format-on-save wired to the repo's Black/Prettier config, and installs the developer tooling (`ruff`, `black`, `mypy`, `pytest`) so the [code-quality workflow](../.github/workflows/code-quality.yml?WT.mc_id=academic-105485-koreyst) can be reproduced locally. The container now starts from the prebuilt `mcr.microsoft.com/devcontainers/python:3.14-trixie` image and adds pinned Node.js and .NET features, which avoids compiling Python during Codespace creation. The illustrative baseline was:
 
 ```json
 {

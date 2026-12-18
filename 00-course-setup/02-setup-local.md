@@ -73,7 +73,7 @@ Skip to Section 3 on [API keys](#3-add-your-api-keys)
 
 ## 2. Option B – VS Code Dev Container (Docker)
 
-We set up this repository and course with a [development container](https://containers.dev?WT.mc_id=academic-105485-koreyst) that keeps the Universal image's .NET, Node.js, and Java tools and selects Python 3.14.11. The configuration is in `.devcontainer/devcontainer.json`. When opening a notebook, select the **Python (GenAI course)** kernel.
+We set up this repository and course with a [development container](https://containers.dev?WT.mc_id=academic-105485-koreyst) that starts from a prebuilt Python 3.14 image and adds Node.js 22 for the TypeScript samples and the .NET SDK (with the .NET 8 runtime) for the Lesson 17 .NET example. The configuration is in `.devcontainer/devcontainer.json`. When opening a notebook, select the **Python (GenAI course)** kernel.
 
 >**Why choose this?**
 >Identical environment to Codespaces; no dependency drift.
@@ -91,7 +91,7 @@ VS Code detects .devcontainer/ and pops a prompt.
 
 ### Step 2 Reopen in container
 
-Click “Reopen in Container”. The first build can take several minutes while Python and the course packages install.
+Click “Reopen in Container”. The first build can take several minutes while the image downloads and the course packages install.
 When the terminal prompt appears, you’re inside the container.
 
 ## 2.  Option C – Miniconda
