@@ -1,13 +1,13 @@
-# Kontrolli katkiseid URL-e
+# Katkiste URL-ide kontrollimine
 
-Oleme teie failides automaatselt tuvastanud järgmised katkised URL-id. Kontrollige ja parandage teekonnad, et see probleem lahendada.
+Oleme teie failides automaatselt tuvastanud järgmised katkised URL-id. Vaadake failiteed üle ja parandage need probleemi lahendamiseks.
 
-Kontrollige failiradu ja nendega seotud katkiseid URL-e.
- Lisateabe saamiseks vaadake meie Kaastööjuhendit.
+Kontrollige failiteid ja neis sisalduvaid katkiseid URL-e.
+ Lisateavet leiate meie kaastööjuhendist.
 
-| Faili täielik rada | Probleemid |
+| Faili täielik tee | Probleemid |
 |--------|--------|
-| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Link</th><th>Rea number</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
+| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Link</th><th>Reanumber</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 
 ---
 

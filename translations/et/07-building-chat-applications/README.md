@@ -1,66 +1,66 @@
-# Generatiivse tehisintellekti jõul töötavate vestlusrakenduste loomine
+# Generatiivsel tehisintellektil põhinevate vestlusrakenduste loomine
 
-[![Generatiivse tehisintellekti jõul töötavate vestlusrakenduste loomine](../../../translated_images/et/07-lesson-banner.a279b937f2843833.webp)](https://youtu.be/R9V0ZY1BEQo?si=IHuU-fS9YWT8s4sA)
+[![Generatiivsel tehisintellektil põhinevate vestlusrakenduste loomine](../../../translated_images/et/07-lesson-banner.a279b937f2843833.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/R9V0ZY1BEQo?si=IHuU-fS9YWT8s4sA)
 
-> _(Video vaatamiseks klõpsake ülaloleval pildil)_
+> _(Selle õppetunni video vaatamiseks klõpsake ülaloleval pildil)_
 
-Nüüd, kui oleme näinud, kuidas tekstiloomerakendusi üles ehitada, vaatame vestlusrakendusi.
+Nüüd, kui oleme näinud, kuidas luua teksti genereerivaid rakendusi, vaatame lähemalt vestlusrakendusi.
 
-Vestlusrakendused on muutunud meie igapäevaelu osaks, pakkudes enamat kui lihtsalt juhuslikku vestlusviisi. Need on lahutamatud klienditeenindusest, tehnilisest toetusest ja isegi keerukatest nõustamissüsteemidest. On tõenäoline, et saite mitte liiga kaua aega tagasi abi vestlusrakendusest. Nii kui integreerime sellesse platvormidesse tänapäevaseid tehnoloogiaid, nagu generatiivne tehisintellekt, kasvab ka keerukus ja väljakutsed.
+Vestlusrakendused on saanud meie igapäevaelu osaks ning pakuvad enamat kui lihtsalt vahendit mitteametlikuks vestluseks. Need on klienditeeninduse, tehnilise toe ja isegi keerukate nõustamissüsteemide lahutamatu osa. Tõenäoliselt olete hiljuti mõnest vestlusrakendusest abi saanud. Kui integreerime nendesse platvormidesse üha arenenumaid tehnoloogiaid, nagu generatiivne tehisintellekt, suureneb keerukus ja kasvavad ka väljakutsed.
 
-Mõned küsimused, millele peame vastused leidma, on:
+Mõned küsimused, millele peame vastused leidma:
 
-- **Rakenduse loomine**. Kuidas ehitada tõhusalt ja sujuvalt integreerida AI-jõul töötavaid rakendusi konkreetseteks kasutusjuhtudeks?
-- **Jälgimine**. Kui rakendus on juurutatud, kuidas saame jälgida ja tagada nende kõrgeima kvaliteedi nii funktsionaalsuse kui ka [vastutustundliku tehisintellekti kuue põhimõtte](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) järgimise osas?
+- **Rakenduse loomine**. Kuidas saame neid tehisintellektil põhinevaid rakendusi konkreetseteks kasutusjuhtudeks tõhusalt luua ja sujuvalt integreerida?
+- **Seire**. Kuidas saame pärast juurutamist jälgida ja tagada, et rakendused toimivad kõrgeimal kvaliteeditasemel nii funktsionaalsuse kui ka järgimise poolest? [vastutustundliku tehisintellekti kuus põhimõtet](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst)?
 
-Kuna liigume aina enam automatiseerimise ja sujuvate inimese ja masina interaktsioonide ajastusse, muutub oluliseks mõista, kuidas generatiivne tehisintellekt muudab vestlusrakenduste ulatust, sügavust ja kohandatavust. See õppetund uurib arhitektuuri aspekte, mis toetavad neid keerulisi süsteeme, süveneb nende peenhäälestamise meetoditesse konkreetsete valdkondlike ülesannete jaoks ja hindab mõõdikuid ning kaalutlusi, mis on asjakohased vastutustundliku AI-lahenduse tagamiseks.
+Automatiseerimise ning sujuva inimese ja masina vahelise suhtluse ajastusse süvenedes muutub oluliseks mõista, kuidas generatiivne tehisintellekt muudab vestlusrakenduste ulatust, sügavust ja kohanemisvõimet. Selles õppetunnis uurime arhitektuuri aspekte, mis toetavad neid keerukaid süsteeme, käsitleme nende peenhäälestamise meetodeid valdkonnapõhiste ülesannete jaoks ning hindame vastutustundliku tehisintellekti juurutamise tagamiseks olulisi mõõdikuid ja kaalutlusi.
 
 ## Sissejuhatus
 
-See õppetund käsitleb:
+Selles õppetunnis käsitletakse järgmist:
 
-- Meetodeid vestlusrakenduste tõhusaks ehitamiseks ja integreerimiseks.
-- Kuidas rakendada rakenduste kohandamist ja peenhäälestust.
-- Strateegiaid ja kaalutlusi vestlusrakenduste tõhusaks jälgimiseks.
+- Võtted vestlusrakenduste tõhusaks loomiseks ja integreerimiseks.
+- Kuidas rakendusi kohandada ja peenhäälestada.
+- Vestlusrakenduste tõhusa seire strateegiad ja kaalutlused.
 
 ## Õpieesmärgid
 
-Õppetunni lõpuks oskate:
+Selle õppetunni lõpuks oskate:
 
-- Kirjeldada kaalutlusi vestlusrakenduste ehitamiseks ja olemasolevatesse süsteemidesse integreerimiseks.
-- Kohandada vestlusrakendusi konkreetsetele kasutusjuhtudele.
-- Tuvastada olulisi mõõdikuid ja kaalutlusi AI-jõul töötavate vestlusrakenduste kvaliteedi tõhusaks jälgimiseks ja tagamiseks.
-- Tagada, et vestlusrakendused kasutaksid tehisintellekti vastutustundlikult.
+- Kirjeldada vestlusrakenduste olemasolevatesse süsteemidesse loomise ja integreerimisega seotud kaalutlusi.
+- Kohandada vestlusrakendusi konkreetseteks kasutusjuhtudeks.
+- Tuvastada tehisintellektil põhinevate vestlusrakenduste kvaliteedi tõhusaks jälgimiseks ja säilitamiseks olulised mõõdikud ning kaalutlused.
+- Tagada tehisintellekti vastutustundlik kasutamine vestlusrakendustes.
 
-## Generatiivse AI integreerimine vestlusrakendustesse
+## Generatiivse tehisintellekti integreerimine vestlusrakendustesse
 
-Vestlusrakenduste täiustamine generatiivse tehisintellekti abil ei seisne ainult nende targemaks tegemises; see on seotud nende arhitektuuri, jõudluse ja kasutajaliidese optimeerimisega kvaliteetse kasutajakogemuse pakkumiseks. See hõlmab arhitektuuriliste alustalade, API integratsioonide ja kasutajaliidese kaalutluste uurimist. Selle osa eesmärk on pakkuda teile terviklikku teejuhti nende keeruliste maastike navigatsiooniks, olenemata sellest, kas sisestate need olemasolevatesse süsteemidesse või ehitate neid iseseisvate platvormidena.
+Vestlusrakenduste täiustamine generatiivse tehisintellektiga ei tähenda üksnes nende nutikamaks muutmist, vaid ka arhitektuuri, jõudluse ja kasutajaliidese optimeerimist, et pakkuda kvaliteetset kasutuskogemust. Selleks tuleb uurida arhitektuuri aluseid, API-integratsioone ja kasutajaliidese kaalutlusi. Selle jaotise eesmärk on pakkuda põhjalikku teekaarti nende keerukate teemade käsitlemiseks, olenemata sellest, kas ühendate rakendused olemasolevate süsteemidega või loote eraldiseisvaid platvorme.
 
-Selle osa lõpuks omandate vajaliku teadmistepagasi vestlusrakenduste tõhusaks ülesehitamiseks ja integreerimiseks.
+Selle jaotise lõpuks on teil vajalikud teadmised vestlusrakenduste tõhusaks loomiseks ja lõimimiseks.
 
 ### Vestlusrobot või vestlusrakendus?
 
-Enne kui sukeldume vestlusrakenduste loomisse, võrreldagem 'vestlusroboteid' ja 'AI-jõul töötavaid vestlusrakendusi', millel on erinevad rollid ja funktsioonid. Vestlusroboti peamine eesmärk on automatiseerida kindlaid vestlust ülesandeid, näiteks vastata sageli esitatavatele küsimustele või jälgida paketti. See on tavaliselt juhitud reeglipõhise loogika või keerukate tehisintellekti algoritmidega. Seevastu AI-jõul töötav vestlusrakendus on palju laiem keskkond, mis võimaldab mitut tüüpi digitaalseid suhtlusviise, näiteks tekstivestlused, häälvestlused ja videovestlused inimkasutajate vahel. Selle määravaks omaduseks on generatiivse AI mudeli integreerimine, mis simuleerib nüansirikkaid, inimlaadseid vestlusi, genereerides vastuseid laia valiku sisendi ja kontekstuaalsete vihjete põhjal. Generatiivse tehisintellekti jõul töötav vestlusrakendus suudab kaasata avatud domeeni aruteludesse, kohanduda muutuvate vestluskontekstidega ja isegi luua loomingulisi või keerukaid dialooge.
+Enne vestlusrakenduste loomise juurde asumist võrdleme vestlusroboteid tehisintellektil põhinevate vestlusrakendustega, mille rollid ja funktsioonid on erinevad. Vestlusroboti peamine eesmärk on automatiseerida konkreetseid vestlusülesandeid, näiteks vastata korduma kippuvatele küsimustele või jälgida paki liikumist. Tavaliselt juhib seda reeglipõhine loogika või keerukad tehisintellekti algoritmid. Seevastu tehisintellektil põhinev vestlusrakendus on palju laiahaardelisem keskkond, mille eesmärk on hõlbustada inimkasutajate vahelist digisuhtlust, näiteks teksti-, hääl- ja videovestlusi. Selle määrav omadus on generatiivse tehisintellekti mudeli integreerimine, mis jäljendab nüansirohkeid inimlikke vestlusi ning loob vastuseid mitmesuguse sisendi ja kontekstuaalsete vihjete põhjal. Generatiivsel tehisintellektil põhinev vestlusrakendus saab osaleda avatud teemadel peetavates aruteludes, kohaneda muutuvate vestluskontekstidega ning luua isegi loomingulist või keerukat dialoogi.
 
-Alljärgnev tabel toob esile peamised erinevused ja sarnasused, et aidata mõista nende unikaalseid rolle digitaalses kommunikatsioonis.
+Allolevas tabelis on esitatud peamised erinevused ja sarnasused, mis aitavad mõista nende eri rolle digisuhtluses.
 
-| Vestlusrobot                        | Generatiivse tehisintellekti jõul töötav vestlusrakendus          |
-| ---------------------------------- | --------------------------------------------------------------- |
-| Ülesandekeskne ja reeglipõhine      | Kontekstitundlik                                                  |
-| Sageli integreeritud suurematesse süsteemidesse | Võib majutada ühte või mitut vestlusrobotit              |
-| Piiratud programmeeritud funktsioonidega         | Sisaldab generatiivseid tehisintellekti mudeleid             |
-| Spetsialiseerunud ja struktureeritud interaktsioonid | Võimeline avatud domeeni aruteludeks                        |
+| Vestlusrobot                               | Generatiivsel tehisintellektil põhinev vestlusrakendus |
+| ------------------------------------- | -------------------------------------- |
+| Ülesandekeskne ja reeglipõhine           | Kontekstitundlik                          |
+| Sageli suurematesse süsteemidesse integreeritud  | Võib sisaldada üht või mitut vestlusrobotit      |
+| Piirdub programmeeritud funktsioonidega       | Kasutab generatiivse tehisintellekti mudeleid      |
+| Spetsialiseeritud ja struktureeritud suhtlus | Võimeline pidama avatud teemadel arutelusid     |
 
-### Eelvalmis funktsioonide kasutamine SDK-de ja API-de abil
+### Eelehitatud funktsioonide kasutamine SDK-de ja API-de abil
 
-Vestlusrakendust luues on väga hea esimene samm hinnata, mis on juba olemas. SDK-de ja API-de kasutamine vestlusrakenduste ehitamisel on kasulik mitmel põhjusel. Integreerides hästi dokumenteeritud SDK-sid ja API-sid, positsioneerite oma rakenduse strateegiliselt pikaajalise edu jaoks, lahendades skaleeritavuse ja hooldusega seotud küsimusi.
+Vestlusrakenduse loomisel tasub esmalt hinnata, mis on juba saadaval. SDK-de ja API-de kasutamine vestlusrakenduste loomiseks on mitmel põhjusel kasulik strateegia. Hästi dokumenteeritud SDK-de ja API-de integreerimisega loote oma rakendusele head eeldused pikaajaliseks eduks ning lahendate skaleeritavuse ja hooldusega seotud probleeme.
 
-- **Arendab arendusprotsessi kiiresti ja vähendab koormust**: Eelvalmis funktsioonidele toetumine, selle asemel et neid ise kulukalt ehitada, võimaldab keskenduda rakenduse teistele olulistele aspektidele, näiteks äriloogikale.
-- **Parem jõudlus**: Funktsioonide nullist ehitamisel küsid lõpuks endalt „Kuidas see skaleerub? Kas see rakendus suudab toime tulla kasutajate järsu vooga?“ Hästi hooldatud SDK-del ja API-del on sageli sisseehitatud lahendused nendele probleemidele.
-- **Lihtsam hooldus**: Uuendused ja täiustused on lihtsamad hallata, kuna enamik API-sid ja SDK-sid nõuavad lihtsalt teegi uuendamist, kui ilmub uuem versioon.
-- **Juurdepääs tipptasemel tehnoloogiale**: Mudelite kasutamine, mida on põhjalikult peenhäälestatud ja koolitatud mahukatel andmestikel, annab teie rakendusele loomuliku keele käsitlemise võimekuse.
+- **Kiirendab arendusprotsessi ja vähendab lisakulusid**: Eelehitatud funktsioonide kasutamine selle asemel, et läbida nende ise loomise kulukas protsess, võimaldab keskenduda rakenduse muudele, teie jaoks olulisematele aspektidele, näiteks äriloogikale.
+- **Parem jõudlus**: Funktsionaalsust algusest peale luues küsite varem või hiljem endalt: „Kuidas see skaleerub? Kas see rakendus suudab toime tulla kasutajate arvu järsu kasvuga?” Hästi hooldatud SDK-del ja API-del on sageli nende probleemide lahendamiseks sisseehitatud lahendused.
+- **Lihtsam hooldus**: Uuendusi ja täiustusi on lihtsam hallata, sest enamasti piisab API-de ja SDK-de puhul teegi uuendamisest, kui ilmub selle uus versioon.
+- **Juurdepääs tipptasemel tehnoloogiale**: Ulatuslike andmestike põhjal peenhäälestatud ja treenitud mudelite kasutamine annab teie rakendusele loomuliku keele töötlemise võimekuse.
 
-SDK või API funktsionaalsuse kasutamiseks tuleb tavaliselt saada luba teenuste kasutamiseks, mis toimub sageli unikaalse võtme või autentimistempli kaudu. Me kasutame selle uurimiseks OpenAI Python teeki. Võite ise seda proovida järgnevas [OpenAI töövihikus](./python/oai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) või [Azure OpenAI teenuste töövihikus](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreys) selle õppetunni jaoks.
+SDK või API funktsioonide kasutamiseks tuleb tavaliselt hankida luba pakutavate teenuste kasutamiseks, enamasti kordumatu võtme või autentimistõendi abil. Vaatame, kuidas see käib, kasutades OpenAI Pythoni teeki. Saate seda ka ise proovida järgmises [OpenAI märkmikus](./python/oai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) või [Azure OpenAI Servicesi märkmikus](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreys) selle õppetunni jaoks.
 
 ```python
 import os
@@ -72,117 +72,117 @@ client = OpenAI(
     api_key=API_KEY
     )
 
-response = client.responses.create(model="gpt-5-mini", input="Suggest two titles for an instructional lesson on chat applications for generative AI.", store=False)
+response = client.responses.create(model="gpt-6-luna", input="Suggest two titles for an instructional lesson on chat applications for generative AI.", store=False)
 print(response.output_text)
 ```
 
-Ülaltoodud näide kasutab GPT-5 mini mudelit koos Responses API-ga, et täita prompt, kuid pane tähele, et API võti on määratud enne seda. Kui sa võtme ei määra, saad veateate.
+Ülaltoodud näites kasutatakse viiba täitmiseks Responses API-ga mudelit GPT-5 mini, kuid pange tähele, et API-võti määratakse enne seda. Kui te võtit ei määraks, kuvataks tõrketeade.
 
 ## Kasutajakogemus (UX)
 
-Üldised UX põhimõtted kehtivad ka vestlusrakenduste puhul, kuid siin on mõned lisaküsimused, mis muutuvad eriti oluliseks masinõppe komponentide tõttu.
+Vestlusrakendustele kehtivad üldised kasutajakogemuse põhimõtted, kuid masinõppe komponentide tõttu tuleb arvestada ka järgmiste aspektidega.
 
-- **Ambiguiteedi lahenduse mehhanism**: Generatiivsed AI mudelid annavad mõnikord ebamääraseid vastuseid. Kasutajatel võib olla kasulik võimalus küsida täpsustusi, kui selline probleem tekib.
-- **Konteksti säilitamine**: Täiustatud generatiivsete AI mudelite võime vestluse konteksti meeles pidada võib kasutajakogemuse jaoks olla vajalik omand. Kasutajatele konteksti juhtimise ja haldamise võimaldamine parandab kogemust, kuid tekitab riski tundliku kasutajateabe säilitamisel. Kaaluge, kui kaua sellist teavet hoitakse, näiteks säilituspoliitika kehtestamise teel, et tasakaalustada konteksti vajadust privaatsusega.
-- **Isikupärastamine**: Õppimis- ja kohandumisvõimega AI mudelid pakuvad kasutajale individuaalset kogemust. Kasutajakogemuse kohandamine näiteks kasutajaprofiilide kaudu mitte ainult ei pane kasutajat tundma, et teda mõistetakse, vaid aitab ka kiiremini ja rahuldustpakkuvamalt leida soovitud vastuseid.
+- **Mitmetimõistetavuse lahendamise võimalus**: Generatiivse tehisintellekti mudelid annavad vahel mitmetimõistetavaid vastuseid. Kasulik võib olla funktsioon, mis võimaldab kasutajal paluda selgitust, kui ta sellise probleemiga kokku puutub.
+- **Konteksti säilitamine**: Arenenud generatiivse tehisintellekti mudelid suudavad vestluse konteksti meeles pidada, mis võib kasutajakogemuse jaoks vajalik olla. Kui kasutajad saavad konteksti hallata ja selle üle kontrolli omada, paraneb kasutajakogemus, kuid samas tekib oht säilitada tundlikku kasutajateavet. Kaalutlused selle kohta, kui kaua teavet talletatakse, näiteks säilitamispoliitika kehtestamine, aitavad tasakaalustada konteksti vajadust ja privaatsust.
+- **Isikupärastamine**: Tänu õppimis- ja kohanemisvõimele pakuvad tehisintellekti mudelid kasutajale individuaalset kogemust. Kasutajakogemuse kohandamine selliste funktsioonidega nagu kasutajaprofiilid ei pane kasutajat üksnes tundma, et teda mõistetakse, vaid aitab tal ka konkreetseid vastuseid leida ning muudab suhtluse tõhusamaks ja rahuldust pakkuvamaks.
 
-Näiteks on OpenAI ChatGPT „Kohandatud juhiste“ seaded, mis võimaldavad anda enda kohta teavet, mis võib olla tähtis teie promptide kontekstis. Siin on näide kohandatud juhisest.
+Üks isikupärastamise näide on OpenAI ChatGPT seadistus „Kohandatud juhised”. See võimaldab teil jagada teavet enda kohta, mis võib olla teie viipade jaoks oluline kontekst. Siin on näide kohandatud juhisest.
 
-![Kohandatud juhised ChatGPT-s](../../../translated_images/et/custom-instructions.b96f59aa69356fcf.webp)
+![ChatGPT kohandatud juhiste seaded](../../../translated_images/et/custom-instructions.b96f59aa69356fcf.webp?WT.mc_id=academic-105485-koreyst)
 
-See „profiil“ suunab ChatGPT looma õppetundi seotud listidest. Märka, et ChatGPT võtab arvesse, et kasutaja võib soovida põhjalikumat õppetundi oma kogemuse põhjal.
+See „profiil” palub ChatGPT-l koostada lingitud loendite kohta tunnikava. Pange tähele, et ChatGPT arvestab sellega, et kasutaja võib oma kogemuse põhjal soovida põhjalikumat tunnikava.
 
-![Prompt ChatGPT-s õppetundi plaani kohta seotud listidest](../../../translated_images/et/lesson-plan-prompt.cc47c488cf1343df.webp)
+![ChatGPT viip lingitud loendite teemalise tunnikava koostamiseks](../../../translated_images/et/lesson-plan-prompt.cc47c488cf1343df.webp?WT.mc_id=academic-105485-koreyst)
 
-### Microsofti Süsteemiteate raamistik suurte keelemudelite jaoks
+### Microsofti suurte keelemudelite süsteemiviipade raamistik
 
-[Microsoft on andnud juhiseid](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/system-message#define-the-models-output-format?WT.mc_id=academic-105485-koreyst), kuidas kirjutada tõhusaid süsteemiteateid LLM-idelt vastuste genereerimisel, mis jagunevad neljaks valdkonnaks:
+[Microsoft on andnud juhised](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/system-message#define-the-models-output-format?WT.mc_id=academic-105485-koreyst) tõhusate süsteemiviipade kirjutamiseks, et LLM-id vastuseid genereeriksid; juhised jagunevad neljaks valdkonnaks:
 
-1. Määratle, kelle jaoks mudel on mõeldud, ning selle võimed ja piirangud.
-2. Määratle mudeli väljundvorming.
-3. Esita konkreetsed näited, mis demonstreerivad mudeli soovitud käitumist.
-4. Paku täiendavaid käitumise turvavöösid.
+1. Määratlege mudeli sihtrühm ning selle võimalused ja piirangud.
+2. Määratlege mudeli väljundvorming.
+3. Tooge konkreetseid näiteid, mis kirjeldavad mudeli soovitud käitumist.
+4. Lisage käitumist suunavad kaitsemeetmed.
 
 ### Juurdepääsetavus
 
-Kas kasutajal on nägemis-, kuulmis-, motoorsed või kognitiivsed puudujäägid, hästi kujundatud vestlusrakendus peaks olema kõigile kasutatav. Järgnev nimekiri toob ära spetsiifilised funktsioonid, mis parandavad juurdepääsetavust eri puuetega kasutajatele.
+Olenemata sellest, kas kasutajal on nägemis-, kuulmis-, liikumis- või kognitiivne puue, peab hästi kujundatud vestlusrakendus olema kõigile kasutatav. Järgmises loendis kirjeldatakse konkreetseid funktsioone, mis parandavad eri puudega kasutajate juurdepääsetavust.
 
-- **Funktsioonid nägemispuudega kasutajatele**: Kõrge kontrastsusega teemad ja muudetava suurusega tekst, ekraanilugerite tugi.
-- **Funktsioonid kuulmispuudega kasutajatele**: Teksti kõneks ja kõne tekstiks funktsioonid, visuaalsed märguanded heliteavituste jaoks.
-- **Funktsioonid motoorsete puuetega kasutajatele**: Klaviatuuriga navigeerimise tugi, häälkäsklused.
-- **Funktsioonid kognitiivsete puuetega kasutajatele**: Lihtsustatud keelevalikud.
+- **Nägemispuudega kasutajatele mõeldud funktsioonid**: Suure kontrastsusega teemad ja muudetava suurusega tekst, ühilduvus ekraanilugejatega.
+- **Kuulmispuudega kasutajatele mõeldud funktsioonid**: Teksti kõneks ja kõne tekstiks teisendamise funktsioonid, heliteavituste visuaalsed märguanded.
+- **Liikumispuudega kasutajatele mõeldud funktsioonid**: Klaviatuuriga navigeerimise tugi, häälkäsklused.
+- **Kognitiivse puudega kasutajatele mõeldud funktsioonid**: Lihtsustatud keele valikud.
 
-## Kohandamine ja peenhäälestamine valdkonnaspetsiifiliste keelemudelite jaoks
+## Valdkonnapõhiste keelemudelite kohandamine ja peenhäälestamine
 
-Kujutage ette vestlusrakendust, mis mõistab teie ettevõtte erikeelt ja oskab ette näha kasutajate sagedasi konkreetseid päringuid. On paar lähenemist, mida tasub mainida:
+Kujutage ette vestlusrakendust, mis mõistab teie ettevõtte erialakeelt ja oskab ette näha küsimusi, mida selle kasutajad tavaliselt esitavad. Mainimist väärivad paar lähenemisviisi:
 
-- **Valdkonnaspetsiifiliste keelemudelite kasutamine (DSL)**. DSL tähendab valdkonnaspetsiifilist keelt. Saate kasutada nn DSL-mudelit, mis on koolitatud konkreetse valdkonna mõistmiseks ja stsenaariumite töötlemiseks.
-- **Peenhäälestuse rakendamine**. Peenhäälestus on protsess, mille käigus koolitate mudelit täiendavalt konkreetsete andmetega.
+- **DSL-mudelite kasutamine**. DSL tähistab valdkonnapõhist keelt. Võite kasutada konkreetses valdkonnas treenitud DSL-mudelit, et mõista selle valdkonna mõisteid ja olukordi.
+- **Peenhäälestamine**. Peenhäälestamine on mudeli täiendav treenimine konkreetsete andmetega.
 
-## Kohandamine: DSL kasutamine
+## Kohandamine: DSL-i kasutamine
 
-Valdkonnaspetsiifiliste keelemudelite (DSL mudelid) kasutamine võib suurendada kasutajate kaasatust, pakkudes spetsialiseeritud ja kontekstuaalselt asjakohaseid interaktsioone. See mudel on koolitatud või peenhäälestatud, et mõista ja genereerida teksti, mis on seotud konkreetse valdkonna, tööstuse või teemaga. DSL mudelite kasutamise valikud võivad ulatuda nullist koolitamisest olemasolevate SDK-de ja API-de kaudu kasutamiseni. Teine võimalus on peenhäälestus, mis hõlmab olemasoleva eelkoolitatud mudeli kohandamist konkreetseks valdkonnaks.
+Valdkonnapõhiste keelemudelite kasutamine (DSL-mudelid) võivad suurendada kasutajate kaasatust, pakkudes spetsialiseeritud ja kontekstipõhist suhtlust. See on mudel, mis on treenitud või peenhäälestatud mõistma ja looma teksti konkreetse valdkonna, tööstusharu või teema kohta. DSL-mudeli kasutamise võimalused ulatuvad mudeli algusest peale treenimisest kuni olemasolevate mudelite kasutamiseni SDK-de ja API-de kaudu. Teine võimalus on peenhäälestamine, mille käigus kohandatakse olemasolevat eeltreenitud mudelit konkreetse valdkonna jaoks.
 
-## Kohandamine: Peenhäälestuse rakendamine
+## Kohandamine: peenhäälestamine
 
-Peenhäälestamine tuleb sageli mängu siis, kui eelkoolitatud mudel jääb spetsialiseerunud valdkonnas või konkreetses ülesandes nõrgaks.
+Peenhäälestamist kaalutakse sageli siis, kui eeltreenitud mudel ei vasta spetsialiseeritud valdkonna või konkreetse ülesande vajadustele.
 
-Näiteks on meditsiinilised päringud keerulised ja vajavad palju konteksti. Kui meditsiinitöötaja diagnoosib patsienti, tugineb ta mitmesugustele teguritele, nagu elustiil või olemasolevad seisundid, ning võib isegi toetuda hiljutistele meditsiiniajakirjadele diagnoosi kinnitamiseks. Sellistes nüansirohketes olukordades ei saa üldotstarbeline AI vestlusrakendus olla usaldusväärne allikas.
+Näiteks on meditsiinilised päringud keerukad ja nõuavad palju konteksti. Kui meditsiinitöötaja paneb patsiendile diagnoosi, tugineb see mitmesugustele teguritele, näiteks elustiilile või varasematele terviseprobleemidele, ning diagnoosi kinnitamiseks võidakse kasutada ka värskeid meditsiiniajakirju. Sellistes nüansirohketes olukordades ei saa üldotstarbelist tehisintellektil põhinevat vestlusrakendust usaldusväärseks teabeallikaks pidada.
 
-### Näide: meditsiinirakendus
+### Stsenaarium: meditsiinirakendus
 
-Mõelge vestlusrakendusele, mis aitab meditsiinitöötajaid, pakkudes kiiret juurdepääsu ravijuhistele, ravimite koostoimetele või hiljutistele uurimistulemustele.
+Vaatleme vestlusrakendust, mis aitab meditsiinitöötajatel leida kiiresti ravijuhiseid, ravimite koostoimeid või hiljutisi uurimistulemusi.
 
-Üldotstarbeline mudel võib piisata põhilistele meditsiinilistele küsimustele vastamiseks või üldiste nõuannete pakkumiseks, kuid võib rasketeks osutuda järgnevas:
+Üldotstarbeline mudel võib sobida lihtsatele meditsiiniküsimustele vastamiseks või üldise nõu andmiseks, kuid järgmiste teemadega võib see hätta jääda:
 
-- **Väga spetsiifilised või keerukad juhtumid**. Näiteks võib neuroloog küsida rakenduselt: „Millised on praegused parimad praktikad ravimiresistentse epilepsia juhtimiseks lastel?“
-- **Vajaka viimastest teadusavastustest**. Üldotstarbeline mudel võib raskustega pakkuda ajakohast vastust, mis sisaldab neuroloogia ja farmakoloogia viimatiseid arenguid.
+- **Väga spetsiifilised või keerukad juhtumid**. Näiteks võib neuroloog küsida rakenduselt: „Millised on praegused parimad tavad ravimresistentse epilepsia raviks lastel?”
+- **Värskete arengusuundade puudumine**. Üldotstarbelisel mudelil võib olla keeruline anda ajakohast vastust, mis hõlmab neuroloogia ja farmakoloogia viimaseid arengusuundi.
 
-Sellistes olukordades võib peenhäälestus spetsiaalse meditsiinilise andmestikuga oluliselt parandada mudeli võimekust käsitleda keerulisi meditsiinipäringuid täpsemini ja usaldusväärsemalt. Selleks on vaja juurdepääsu suurele ja asjakohasele andmestikule, mis esindab valdkonnaspetsiifilisi väljakutseid ja küsimusi.
+Sellistel juhtudel võib mudeli peenhäälestamine spetsiaalse meditsiinilise andmestikuga oluliselt parandada selle võimet käsitleda neid keerukaid meditsiinilisi päringuid täpsemalt ja usaldusväärsemalt. Selleks on vaja juurdepääsu suurele ja asjakohasele andmestikule, mis kajastab lahendamist vajavaid valdkonnapõhiseid probleeme ja küsimusi.
 
-## Kvaliteetse AI-põhise vestluskogemuse kaalutlused
+## Kvaliteetse tehisintellektil põhineva vestluskogemuse kaalutlused
 
-See jaotis kirjeldab „kõrgekvaliteediliste“ vestlusrakenduste kriteeriume, mis hõlmavad tegutsemisvõimeliste mõõdikute kogumist ja raamistiku järgimist, mis vastutustundlikult kasutab tehisintellekti tehnoloogiat.
+Selles jaotises kirjeldatakse kvaliteetsete vestlusrakenduste kriteeriume, sealhulgas rakendatavate mõõdikute kogumist ja tehisintellekti vastutustundlikku kasutamist toetava raamistiku järgimist.
 
-### Peamised mõõdikud
+### Olulised mõõdikud
 
-Rakenduse kõrgekvaliteedilise jõudluse tagamiseks on oluline jälgida võtmemõõdikuid ja kaalutlusi. Need mõõtmised tagavad mitte ainult rakenduse funktsionaalsuse, vaid ka hindavad AI mudeli ja kasutajakogemuse kvaliteeti. Alljärgnev nimekiri hõlmab põhimeetrikad, AI ja kasutuskogemuse mõõdikud, mida kaaluda.
+Rakenduse kvaliteetse toimivuse säilitamiseks on tähtis jälgida olulisi mõõdikuid ja kaalutlusi. Need näitajad aitavad tagada rakenduse funktsionaalsust ning hinnata tehisintellekti mudeli ja kasutajakogemuse kvaliteeti. Allpool on loetletud põhilised tehisintellekti ja kasutajakogemuse mõõdikud, mida tasub arvesse võtta.
 
-| Mõõdik                       | Definitsioon                                                                                                           | Arvestused vestlusrakenduse arendajale                          |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| **Tööaeg**                   | Mõõdab aega, mil rakendus on töökorras ja kasutajatele ligipääsetav.                                                    | Kuidas vähendate seisakuid?                                     |
-| **Reageerimisaeg**           | Aeg, mis kulub rakendusel kasutaja päringule vastamiseks.                                                              | Kuidas optimeerite päringute töötlemist, et parandada reageerimisaega? |
-| **Täpsus**                   | Tõepoolsete positiivsete ennustuste suhe kõigi positiivsete ennustuste hulgas.                                         | Kuidas valideerite mudeli täpsust?                              |
-| **Kõrvaleastumine (tundlikkus)** | Tõepoolsete positiivsete ennustuste suhe tegelike positiivsete arvule.                                                    | Kuidas mõõdate ja parandate kõrvaleastumist?                   |
-| **F1 skoor**                 | Täpsuse ja kõrvaleastumise harmooniline keskmine, mis tasakaalustab nende vahelised kompromissid.                      | Mis on teie siht-F1 skoor? Kuidas tasakaalustate täpsust ja kõrvaleastumist? |
-| **Segadustegur**             | Mõõdab, kui hästi mudeli poolt prognoositud tõenäosusjaotus vastab tegeliku andmestiku jaotusele.                        | Kuidas vähendate segadustegurit?                               |
-| **Kasutajate rahulolu mõõdikud** | Mõõdab kasutaja tajutud kogemust rakendusega. Sageli kogutakse küsitluste kaudu.                                        | Kui sageli kogute kasutajate tagasisidet? Kuidas kohandute selle põhjal? |
-| **Vigade määr**              | Sagedus, mil mudel teeb mõistmis- või väljundvigu.                                                                     | Millised strateegiad teil on vigade määra vähendamiseks?       |
-| **Ülekoolituskorrad**       | Kui sageli mudelit uuendatakse uute andmete ja teadmistega kohandamiseks.                                              | Kui tihti treenite mudelit uuesti? Mis käivitab uusõppe tsükli?|
-| **Anomaaliate tuvastamine** | Tööriistad ja tehnikad ebatavaliste mustrite tuvastamiseks, mis ei vasta oodatud käitumisele.                        | Kuidas reageerite anomaaliatele?                                        |
+| Mõõdik                        | Määratlus                                                                                                             | Vestlusrakenduse arendaja kaalutlused                                         |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| **Tööaeg**                    | Mõõdab aega, mil rakendus töötab ja on kasutajatele kättesaadav.                                              | Kuidas vähendate seisakuid?                                           |
+| **Reageerimisaeg**             | Aeg, mis kulub rakendusel kasutaja päringule vastamiseks.                                                          | Kuidas optimeerida päringute töötlemist, et lühendada reageerimisaega?           |
+| **Täpsus**                 | Õigesti positiivsete ennustuste osakaal kõigist positiivsetest ennustustest                                     | Kuidas kontrollite oma mudeli täpsust?                        |
+| **Saagis (Tundlikkus)**      | Õigesti positiivsete ennustuste osakaal kõigist tegelikest positiivsetest juhtudest                                               | Kuidas mõõdate ja parandate saagist?                                  |
+| **F1-skoor**                  | Täpsuse ja saagise harmooniline keskmine, mis tasakaalustab nende vahelist kompromissi.                                   | Milline on teie siht-F1-skoor? Kuidas tasakaalustate täpsust ja saagist?  |
+| **Perpleksus**                | Mõõdab, kui hästi vastab mudeli ennustatud tõenäosusjaotus andmete tegelikule jaotusele. | Kuidas vähendate perpleksust?                                         |
+| **Kasutajate rahulolu mõõdikud** | Mõõdavad kasutaja arusaama rakendusest. Sageli kogutakse neid küsitluste kaudu.                                     | Kui sageli kogute kasutajatelt tagasisidet? Kuidas muudate oma tegevust selle põhjal? |
+| **Veamäär**                | Määr, millega mudel teeb arusaamisel või väljundite koostamisel vigu.                                                 | Millised strateegiad on teil veamäära vähendamiseks kasutusel?               |
+| **Ümberõppetsüklid**         | Sagedus, millega mudelit uute andmete ja teadmiste arvestamiseks uuendatakse.                                    | Kui sageli mudelit ümber treenite? Mis käivitab ümberõppetsükli?   |
+| **Anomaaliate tuvastamine**         | Tööriistad ja võtted ebatavaliste mustrite tuvastamiseks, mis ei vasta eeldatavale käitumisele.                        | Kuidas anomaaliatele reageerite?                                        |
 
 ### Vastutustundliku tehisintellekti tavade rakendamine vestlusrakendustes
 
-Microsofti lähenemine vastutustundlikule tehisintellektile on tuvastanud kuus põhimõtet, mis peaksid juhima tehisintellekti arendamist ja kasutamist. Allpool on põhimõtted, nende definitsioon ning asjad, mida vestluse arendaja peaks kaaluma ja miks neid tuleks tõsiselt võtta.
+Microsofti vastutustundliku tehisintellekti lähenemisviisis on määratletud kuus põhimõtet, millest tuleks tehisintellekti arendamisel ja kasutamisel lähtuda. Allpool on toodud põhimõtted, nende määratlused ning kaalutlused vestlusrakenduse arendajale ja põhjused, miks neid tõsiselt võtta.
 
-| Põhimõtted          | Microsofti definitsioon                                        | Vestluse arendaja kaalutlused                                         | Miks see on oluline                                                               |
-| ------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Õiglus              | Tehisintellekti süsteemid peaksid kõiki inimesi õiglaselt kohtlema. | Tagada, et vestlusrakendus ei diskrimineeriks kasutajate andmete alusel. | Usalduse ja kaasatuse loomine kasutajate seas; väldib juriidilisi tagajärgi.     |
-| Usaldusväärsus ja ohutus | Tehisintellekti süsteemid peaksid toimima usaldusväärselt ja ohutult. | Rakendada testimist ja vigadega arvestamist, et minimeerida vigu ja riske. | Tagab kasutajate rahulolu ja väldib võimalikke kahjustusi.                       |
-| Privaatsus ja turvalisus | Tehisintellekti süsteemid peaksid olema turvalised ja austama privaatsust. | Rakendada tugevat krüpteerimist ja andmekaitse meetmeid.             | Tundlike kasutajaandmete kaitsmine ja privaatsusseadustele vastavus.             |
-| Kaasatus            | Tehisintellekti süsteemid peaksid kõiki võimestama ja kaasama. | Kujundada kasutajaliides, mis on ligipääsetav ja lihtsasti kasutatav mitmekesisele publikule. | Tagab laiemale kasutajaskonnale rakenduse tõhusa kasutamise.                      |
-| Läbipaistvus         | Tehisintellekti süsteemid peaksid olema arusaadavad.         | Pakkuda selget dokumentatsiooni ja põhjendust tehisintellekti vastuste osas. | Kasutajad usaldavad süsteemi rohkem, kui nad mõistavad, kuidas otsused tehakse. |
-| Vastutus            | Inimesed peaksid vastutama tehisintellekti süsteemide eest.   | Luuakse selge protsess tehisintellekti otsuste auditeerimiseks ja parandamiseks. | Võimaldab pidevat täiustamist ja vigade korral parandusmeetmeid.                 |
+| Põhimõtted             | Microsofti määratlus                                | Vestlusrakenduse arendaja kaalutlused                                      | Miks see oluline on                                                                     |
+| ---------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Õiglus               | Tehisintellekti süsteemid peaksid kohtlema kõiki inimesi õiglaselt.            | Veenduge, et vestlusrakendus ei diskrimineeriks kasutajaandmete põhjal.  | Kasutajate usalduse ja kaasatuse suurendamiseks ning õiguslike tagajärgede vältimiseks.                |
+| Töökindlus ja ohutus | Tehisintellekti süsteemid peaksid toimima töökindlalt ja ohutult.        | Rakendage testimist ja tõrkekaitseid, et minimeerida vigu ja riske.         | See tagab kasutajate rahulolu ja aitab vältida võimalikku kahju.                                 |
+| Privaatsus ja turvalisus   | Tehisintellekti süsteemid peaksid olema turvalised ja austama privaatsust.      | Rakendage tugevat krüpteerimist ja andmekaitsemeetmeid.              | Tundlike kasutajaandmete kaitsmiseks ja privaatsusseaduste järgimiseks.                         |
+| Kaasavus          | Tehisintellekti süsteemid peaksid andma kõigile võimalusi ja kaasama inimesi. | Kujundage kasutajaliides/ja kasutajakogemus, mis on eri sihtrühmadele juurdepääsetav ja hõlpsasti kasutatav. | See tagab, et rakendust saab tõhusalt kasutada laiem ring inimesi.                   |
+| Läbipaistvus           | Tehisintellekti süsteemid peaksid olema arusaadavad.                  | Esitage tehisintellekti vastuste kohta selge dokumentatsioon ja põhjendused.            | Kasutajad usaldavad süsteemi tõenäolisemalt, kui nad mõistavad, kuidas otsuseid tehakse. |
+| Vastutus         | Inimesed peaksid vastutama tehisintellekti süsteemide eest.          | Kehtestage selge protsess tehisintellekti otsuste auditeerimiseks ja täiustamiseks.     | See võimaldab pidevat täiustamist ja vigade korral parandusmeetmete rakendamist.               |
 
 ## Ülesanne
 
-Vaata [ülesannet](../../../07-building-chat-applications/python). See viib sind läbi mitme harjutuse, alustades esimeste vestluse üleskutsete käivitamisest kuni teksti klassifitseerimise ja kokkuvõtete tegemiseni ja rohkem. Märka, et ülesanded on saadaval erinevates programmeerimiskeeltes!
+Vaadake [ülesannet](../../../07-building-chat-applications/python?WT.mc_id=academic-105485-koreyst). See juhatab teid läbi harjutuste seeria: alates esimeste vestlusviipade käivitamisest kuni teksti liigitamise ja kokkuvõtete tegemiseni ning muuni. Pange tähele, et ülesanded on saadaval eri programmeerimiskeeltes!
 
 ## Tubli töö! Jätka teekonda
 
-Pärast selle õppetunni lõpetamist vaata meie [Generatiivse tehisintellekti õppimiskogu](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et jätkata oma generatiivse tehisintellekti teadmiste taseme tõstmist!
+Pärast selle õppetunni läbimist tutvuge meie [generatiivse tehisintellekti õpperessursside koguga](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) et oma generatiivse tehisintellekti alaseid teadmisi edasi arendada!
 
-Suundu 8. õppetundi, et näha, kuidas saad alustada [otsingurakenduste loomist](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Minge edasi 8. õppetunni juurde, et näha, kuidas alustada [otsingurakenduste loomist](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

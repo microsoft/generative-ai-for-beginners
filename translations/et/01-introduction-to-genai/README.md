@@ -1,140 +1,139 @@
-# Sissejuhatus generatiivse tehisintellekti ja suurte keelemudelite maailma
+# Generatiivse tehisintellekti ja suurte keelemudelite tutvustus
 
-[![Sissejuhatus generatiivse tehisintellekti ja suurte keelemudelite maailma](../../../translated_images/et/01-lesson-banner.2424cfd092f43366.webp)](https://youtu.be/lFXQkBvEe0o?si=6ZBcQTwLJJDpnX0K)
+[![Generatiivse tehisintellekti ja suurte keelemudelite tutvustus](../../../translated_images/et/01-lesson-banner.2424cfd092f43366.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/lFXQkBvEe0o?si=6ZBcQTwLJJDpnX0K)
 
-_(Klõpsake ülaloleval pildil, et vaadata selle loengu videot)_
+_(Selle õppetunni video vaatamiseks klõpsake ülaloleval pildil)_
 
-Generatiivne tehisintellekt on tehisintellekti vorm, mis suudab genereerida teksti, pilte ja muid sisutüüpe. See tehnoloogia on imeline, sest see demokraatiseerib AI-d – igaüks võib seda kasutada vaid teksti sisestamisega, lausega kirjutatuna loomulikus keeles. Pole vaja õppida Java või SQL keelt, et midagi väärtuslikku saavutada, piisab oma keele kasutamisest, öelge, mida soovite, ja AI mudel pakub soovitust. Selle rakendused ja mõju on tohutud: saate kirjutada aruandeid, arendada rakendusi ja palju muud kõik sekunditega.
+Generatiivne tehisintellekt on tehisintellekt, mis suudab luua teksti, pilte ja muud tüüpi sisu. See tehnoloogia on suurepärane, sest muudab tehisintellekti kõigile kättesaadavaks: igaüks saab seda kasutada, sisestades kasvõi lihtsa tekstilise juhise ehk loomulikus keeles kirjutatud lause. Millegi kasuliku tegemiseks pole vaja õppida sellist keelt nagu Java või SQL — piisab, kui kasutate oma keelt ja ütlete, mida soovite, ning tehisintellekti mudel pakub teile midagi välja. Selle rakendused ja mõju on tohutud: saate kirjutada või mõista aruandeid, luua rakendusi ja teha palju muud — kõike seda sekunditega.
 
-Selles õppekavas uurime, kuidas meie idufirma kasutab generatiivset tehisintellekti, et avada uusi võimalusi haridusmaailmas, ja kuidas me tegeleme selle rakenduse sotsiaalsete mõjude ja tehnoloogia piirangutega kaasnevate väljakutsetega.
+Selles õppekavas uurime, kuidas meie idufirma kasutab generatiivset tehisintellekti uute võimaluste avamiseks haridusvaldkonnas ning kuidas tegeleme selle rakendamisega kaasnevate vältimatute ühiskondlike mõjude ja tehnoloogiliste piirangutega.
 
 ## Sissejuhatus
 
-See loeng käsitleb:
+Selles õppetunnis käsitleme järgmist:
 
-- Ärilise stsenaariumi tutvustamine: meie idufirma idee ja missioon.
-- Generatiivne tehisintellekt ja kuidas me jõudsime tänasesse tehnoloogilisse olukorda.
-- Suure keelemudeli sisemine toimimine.
-- Suurte keelemudelite peamised võimed ja praktilised kasutusjuhtumid.
+- Sissejuhatus äristsenaariumisse: meie idufirma idee ja missioon.
+- Generatiivne tehisintellekt ning see, kuidas jõudsime praeguse tehnoloogilise maastikuni.
+- Suure keelemudeli sisemine tööpõhimõte.
+- Suurte keelemudelite peamised võimalused ja praktilised kasutusjuhtumid.
 
 ## Õpieesmärgid
 
-Selle loengu lõpetamisel mõistate:
+Pärast selle õppetunni läbimist saate aru järgmisest:
 
-- Mis on generatiivne tehisintellekt ja kuidas suured keelemudelid töötavad.
-- Kuidas saate kasutada suuri keelemudeleid erinevates kasutusjuhtudes, keskendudes haridusstsenaariumitele.
+- Mis on generatiivne tehisintellekt ja kuidas töötavad suured keelemudelid.
+- Kuidas kasutada suuri keelemudeleid eri kasutusjuhtumites, keskendudes haridusvaldkonna olukordadele.
 
-## Stsenaarium: meie hariduslik idufirma
+## Stsenaarium: meie haridusvaldkonna idufirma
 
-Generatiivne tehisintellekt (AI) on tehisintellekti tipptehnoloogia, mis nihutab piire, mis kunagi tundusid võimatutena. Generatiivsetel AI mudelitel on mitmeid võimeid ja rakendusi, kuid selles õppekavas uurime, kuidas see revolutsioneerib haridust fiktiivse idufirma kaudu. Me nimetame seda idufirmat _meie idufirmaks_. Meie firma tegutseb haridusvaldkonnas ja seab ambitsioonikaks missiooniks
+Generatiivne tehisintellekt (AI) on tehisintellekti tehnoloogia tipp, mis nihutab kunagi võimatuks peetut piire. Generatiivse tehisintellekti mudelitel on mitmesuguseid võimalusi ja rakendusi, kuid selles õppekavas uurime, kuidas see muudab haridust väljamõeldud idufirma kaudu. Nimetame seda idufirmat _meie idufirmaks_. Meie idufirma tegutseb haridusvaldkonnas ning selle ambitsioonikas missioon on
 
-> _õppimise ligipääsetavuse parandamine üle maailma, tagades haridusele võrdsed võimalused ning pakkudes iga õppija vajadustele kohandatud personaalset õpikogemust_.
+> _õppimise kättesaadavuse parandamine kogu maailmas, tagades võrdse juurdepääsu haridusele ja pakkudes igale õppijale tema vajadustele vastavaid isikupärastatud õpikogemusi_.
 
-Meie idufirma meeskond teab, et me ei saa seda eesmärki saavutada ilma ühe kaasaegseima tööriista – suurte keelemudelite (LLMide) kasutamiseta.
+Meie idufirma meeskond teab, et seda eesmärki pole võimalik saavutada, kasutamata üht nüüdisaja võimsaimat tööriista — suuri keelemudeleid (LLM-e).
 
-Oodatakse, et generatiivne AI muudab oluliselt õppimise ja õpetamise viisi, võimaldades õpilastel kasutada virtuaalõpetajaid ööpäevaringselt, kes pakuvad rohkelt infot ja näiteid, ning õpetajatel kasutada uuenduslikke vahendeid õpilaste hindamiseks ja tagasiside andmiseks.
+Generatiivne tehisintellekt muudab eeldatavasti revolutsiooniliselt seda, kuidas me tänapäeval õpime ja õpetame: õpilastel on ööpäev läbi kasutada virtuaalõpetajad, kes pakuvad rohkelt teavet ja näiteid, ning õpetajad saavad kasutada uuenduslikke tööriistu õpilaste hindamiseks ja tagasiside andmiseks.
 
-![Viis noort õpilast vaatamas monitori - pilt DALLE2 poolt](../../../translated_images/et/students-by-DALLE2.b70fddaced1042ee.webp)
+![Viis noort õpilast monitori vaatamas – pildi autor DALLE2](../../../translated_images/et/students-by-DALLE2.b70fddaced1042ee.webp?WT.mc_id=academic-105485-koreyst)
 
-Alustuseks määratleme mõned põhikontseptsioonid ja terminid, mida kasutame kogu õppekavas.
+Alustuseks määratleme mõned põhimõisted ja terminid, mida selles õppekavas kasutame.
 
-## Kuidas me jõudsime generatiivse AI-ni?
+## Kuidas jõudsime generatiivse tehisintellektini?
 
-Hoolimata erakordsest hiljutisest _müügist_, mida tõi kaasa generatiivsete AI mudelite kuulutamine, on see tehnoloogia arendus töös juba aastakümneid, ulatudes varajaisse 60ndatesse. Nüüdseks oleme jõudnud punktini, kus tehisintellektil on inimlikud kognitiivsed võimed, nagu vestlus, mida näitavad näiteks [OpenAI ChatGPT](https://openai.com/chatgpt) või [Microsoft Copilot](https://copilot.microsoft.com/?WT.mc_id=academic-105485-koreyst), mis kasutab samuti GPT mudelit vestlusliku veebipõhise otsingu kogemuse loomiseks.
+Hoolimata erakordsest _kõmu_ mille on viimasel ajal tekitanud generatiivse tehisintellekti mudelite väljakuulutamine, on seda tehnoloogiat arendatud aastakümneid ning esimesed teadusuuringud pärinevad juba 1960. aastatest. Praeguseks on tehisintellekt jõudnud inimese kognitiivsete võimeteni, näiteks vestlusoskuseni, mida näitavad sellised teenused nagu [OpenAI ChatGPT](https://openai.com/chatgpt) ja [Microsoft Copilot](https://copilot.microsoft.com/?WT.mc_id=academic-105485-koreyst), mis kasutab vestlusliku veebiotsingu võimaluse pakkumiseks samuti GPT-mudelit.
 
-Alguses koosnesid AI esimesed prototüübid trükitud vestlusrobotitest, mis tuginesid ekspertide rühma teadmistebaasile, mis oli arvutisse vormistatud. Vastuseid teadmistebaasis vallandasid märksõnad sisendtekstis.
-Kuid varsti sai selgeks, et selline lähenemine – kasutades trükitud vestlusroboteid – ei skaleeru hästi.
+Astume veidi ajas tagasi: esimesed tehisintellekti prototüübid olid trükitud tekstil põhinevad vestlusrobotid, mis kasutasid ekspertide rühma loodud teadmistebaasi, mis salvestati arvutisse. Teadmistebaasis olevad vastused käivitati sisendtekstis esinevate märksõnade põhjal.
+Peagi sai aga selgeks, et selline trükitud tekstil põhinevate vestlusrobotite lähenemine ei skaleeru hästi.
 
-### Statistiline lähenemine AI-le: masinõpe
+### Statistiline lähenemine tehisintellektile: masinõpe
 
-Pöördepunkt saabus 90ndatel, kui hakati rakendama statistilist lähenemist teksti analüüsile. Selle tulemusel arendati uusi algoritme – tuntud kui masinõpe –, mis suudavad õppida mustreid andmetest ilma, et neid peaks otseselt programmeerima. See meetod võimaldab masinatel simuleerida inimkeele mõistmist: statistiline mudel treenitakse tekstimärgendite paaridel, mis võimaldab mudelil klassifitseerida tundmatu sisendteksti eelseadistatud sildi põhjal, mis väljendab sõnumi eesmärki.
+Pöördepunkt saabus 1990. aastatel, kui tekstianalüüsis hakati kasutama statistilist lähenemist. Selle tulemusena töötati välja uued algoritmid — masinõppe algoritmid — mis suudavad andmete põhjal mustreid õppida, ilma et neid oleks selgesõnaliselt programmeeritud. See lähenemine võimaldab masinatel jäljendada inimese keele mõistmist: statistilist mudelit treenitakse teksti ja siltide paaridega, nii et mudel saab liigitada tundmatu sisendteksti etteantud sildi alla, mis tähistab sõnumi kavatsust.
 
-### Neurovõrgud ja tänapäevased virtuaalsed assistendid
+### Närvivõrgud ja tänapäevased virtuaalassistendid
 
-Viimastel aastatel on riistvara tehnoloogiline areng, mis suudab töödelda suuremaid andmemahtusid ja keerukamaid arvutusi, soodustanud AI uurimistööd, mis on viinud täiustatud masinõppe algoritmide – tuntud kui närvivõrgud või süvaõppe algoritmid – arenduseni.
+Viimastel aastatel on riistvara tehnoloogiline areng, mis võimaldab töödelda suuremaid andmehulki ja teha keerukamaid arvutusi, hoogustanud tehisintellekti teadusuuringuid. Selle tulemusena on välja töötatud täiustatud masinõppe algoritmid, mida nimetatakse närvivõrkudeks ehk süvaõppe algoritmideks.
 
-Närvivõrgud (eriti korduvad närvivõrgud – RNN-d) on oluliselt parandanud loomuliku keele töötlemist, võimaldades tekstisisu tähendust esitada konteksti arvestades tähendusrikkamal viisil.
+Närvivõrgud (ja eelkõige korduvad närvivõrgud ehk RNN-id) parandasid märkimisväärselt loomuliku keele töötlemist, võimaldades teksti tähendust esitada sisukamalt ning võtta arvesse sõna konteksti lauses.
 
-See tehnoloogia toetas virtuaalassistente, kes tekkisid 2000. aastate esimesel kümnendil ja olid väga osavad inimkeele tõlgendamisel, tuvastades vajaduse ja täites selle läbi ettemääratud skripti või kolmanda osapoole teenuse kasutamise.
+See tehnoloogia oli aluseks uue sajandi esimesel kümnendil loodud virtuaalassistentidele, mis oskasid väga hästi inimkeelt tõlgendada, vajadust tuvastada ja selle rahuldamiseks midagi teha — näiteks vastata etteantud skripti järgi või kasutada kolmanda osapoole teenust.
 
-### Tänapäeval: generatiivne AI
+### Generatiivne tehisintellekt tänapäeval
 
-Nii jõudsime tänapäeva generatiivsesse AI-sse, mida võib pidada süvaõppe alamvaldkonnaks.
+Nii jõudsimegi tänapäeva generatiivse tehisintellektini, mida võib pidada süvaõppe alamhulgaks.
 
-![AI, ML, DL ja generatiivne AI](../../../translated_images/et/AI-diagram.c391fa518451a40d.webp)
+![AI, ML, DL ja generatiivne tehisintellekt](../../../translated_images/et/AI-diagram.c391fa518451a40d.webp?WT.mc_id=academic-105485-koreyst)
 
-Pärast aastakümneid kestnud AI uurimistööd tuli uus mudeli arhitektuur – _Transformer_ – mis ületas RNN-de piirangud, võimaldades sisendina töödelda palju pikemaid tekstijadasid. Transformerid põhinevad tähelepanumehhanismil, mis võimaldab mudelil anda sisenditele erineva kaalu, „pannes rohkem tähele“, kus asub kõige olulisem info, hoolimata nende järjekorrast tekstijadas.
+Pärast aastakümneid kestnud tehisintellektiuuringuid ületas uus mudeliarhitektuur, mida nimetatakse _Transformer_ — RNN-ide piirangud, võimaldades sisendina kasutada palju pikemaid tekstijadasid. Transformerid põhinevad tähelepanumehhanismil, mis võimaldab mudelil anda saadud sisenditele erineva kaalu ja pöörata rohkem tähelepanu kohtadele, kuhu on koondunud kõige asjakohasem teave, olenemata selle asukohast tekstijadas.
 
-Enamik uusimaid generatiivseid AI mudeleid – tuntud ka kui suured keelemudelid (LLMid), kuna nad töötlevad tekstilisi sisendeid ja väljundeid – põhinevadgi sellel arhitektuuril. Neid mudeleid, mis on treenitud tohutul hulgal märgendamata andmetel erinevatest allikatest nagu raamatud, artiklid ja veebisaidid, saab kohandada mitmesugusteks ülesanneteks ning nad suudavad luua grammatiliselt korrektselt teksti, mis näib loominguline. Seega mitte ainult ei parandanud need suurel määral masina võimet „mõista“ sisendteksti, vaid võimaldasid genereerida ka originaalset vastust inimkeeles.
+Enamik uuemaid generatiivse tehisintellekti mudeleid, mida nimetatakse ka suurteks keelemudeliteks (LLM-ideks), kuna need töötlevad teksti sisendina ja väljastavad teksti, põhinebki sellel arhitektuuril. Huvitav on see, et need mudelid, mida on treenitud tohutu hulga eri allikatest pärit märgendamata andmetega, näiteks raamatute, artiklite ja veebisaitidega, saab kohandada väga erinevate ülesannete jaoks ning need suudavad luua grammatiliselt korrektset teksti, milles on aimata loovust. Seega ei parandanud need üksnes märkimisväärselt masina võimet sisendteksti „mõista“, vaid andsid sellele ka võime luua inimkeeles originaalseid vastuseid.
 
 ## Kuidas suured keelemudelid töötavad?
 
-Järgmiseks peatükiks uurime erinevaid generatiivseid AI mudeleid, kuid praegu vaatleme, kuidas töötavad suured keelemudelid, keskendudes OpenAI GPT (Generative Pre-trained Transformer) mudelitele.
+Järgmises peatükis uurime generatiivse tehisintellekti eri tüüpi mudeleid, kuid praegu vaatame, kuidas suured keelemudelid töötavad, keskendudes OpenAI GPT (eeltreenitud generatiivse transformer’i) mudelitele.
 
-- **Tokenisaator, tekst numbriteks**: Suured keelemudelid saavad sisendiks teksti ja genereerivad väljundiks teksti. Kuid kuna tegemist on statistiliste mudelitega, töötavad nad numbriandmetega palju paremini kui tekstijadadega. Seetõttu töötleb iga mudelile sisestatav tekst eeltöötlusena tokenisaator. Token on tekstilõik – koosnedes muutuvast arvust märki, nii et tokenisaatori peamine ülesanne on jagada sisend tokenite massiiviks. Seejärel omistatakse igale tokenile tokeni indeks, mis on algse tekstilõigu täisarvuline kodeering.
+- **Tekstist arvudeks: tokeniseerija**: Suured keelemudelid saavad sisendiks teksti ja väljastavad teksti. Kuna tegemist on statistiliste mudelitega, töötlevad need tekstijadade asemel palju paremini arve. Seetõttu töötleb tokeniseerija iga sisendi enne selle põhimudelisse saatmist. Token on tekstilõik, mis koosneb erinevast arvust märkidest, ning tokeniseerija peamine ülesanne on jagada sisend tokenite massiiviks. Seejärel seostatakse iga token tokeniindeksiga, mis on algse tekstilõigu täisarvuline kodeering.
 
-![Tokeniseerimise näide](../../../translated_images/et/tokenizer-example.80a5c151ee7d1bd4.webp)
+![Näide tokeniseerimisest](../../../translated_images/et/tokenizer-example.80a5c151ee7d1bd4.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Väljundtokkide ennustamine**: Kui mudelile antakse sisendiks n tokenit (maksimaalne väärtus erineb mudelite lõikes), suudab mudel ennustada ühe tokeni väljundiks. See token lisatakse järgmise iteratsiooni sisendisse, laienduva akna mustri järgi, võimaldades kasutajal kogeda mugavalt vastust, mis võib koosneda ühest või mitmest lausest. Seetõttu võisite ChatGPT-ga mängides märgata, et see mõnikord peatub lause keskel.
+- **Väljundtokenite ennustamine**: Kui sisendiks on n tokenit (kus maksimaalne n erineb mudeliti), suudab mudel väljundina ennustada ühe tokeni. Seejärel lisatakse token järgmise korduse sisendile, kasutades laieneva akna põhimõtet, mis muudab kasutuskogemuse paremaks, sest vastusena saadakse üks (või mitu) lauset. See selgitab, miks olete ChatGPT-ga suheldes võib-olla märganud, et vahel tundub, nagu see katkestaks vastuse poole lause pealt.
 
-- **Valikuprotsess, tõenäosusjaotus**: Mudel valib väljunditokni vastavalt tõenäosusele, et see järgneb praegusele tekstijadale. Mudel arvutab välja tõenäosusjaotuse kõigi võimalike järgmiste tokenite vahel, tuginedes treeningule. Kuid väljundiks ei valita alati kõige tõenäosemat tokenit. Sellesse valikusse lisatakse juhuslikkuse aste, nii et mudel käitub mittedeterministlikult – sama sisendi puhul ei saa sama täpset väljundit. Seda juhuslikkust lisatakse, et simuleerida loomingulist mõtlemist, ning seda saab reguleerida mudeli parameetriga nimega temperatuur.
+- **Valikuprotsess ja tõenäosusjaotus**: Mudel valib väljundtokeni selle põhjal, kui tõenäoline on selle esinemine praeguse tekstijada järel. Seda seetõttu, et mudel ennustab kõigi võimalike „järgmiste tokenite“ tõenäosusjaotust, mis arvutatakse treeninguandmete põhjal. Saadud jaotuse kõige suurema tõenäosusega tokenit ei valita aga alati. Valikusse lisatakse teatav juhuslikkus, nii et mudel toimib mittedeterministlikult — sama sisendi korral ei saa me iga kord täpselt sama väljundit. Juhuslikkus jäljendab loovat mõtlemist ning selle määra saab reguleerida mudeli parameetriga, mida nimetatakse temperatuuriks.
 
-## Kuidas meie idufirma saaks kasutada suuri keelemudeleid?
+## Kuidas saab meie idufirma suuri keelemudeleid kasutada?
 
-Nüüd, kui meil on parem arusaam suure keelemudeli sisemisest toimimisest, vaatame mõningaid praktilisi näiteid kõige tavalisematest ülesannetest, mida nad suudavad üsna hästi täita, pöörates erilist tähelepanu meie äristsenaariumile.
-Ütlesime, et suure keelemudeli peamine võime on _teksti genereerimine päris algusest, tekstipõhisest sisendist, mis on kirjutatud loomulikus keeles_.
+Nüüd, kui mõistame paremini suure keelemudeli sisemist tööpõhimõtet, vaatame mõnda praktilist näidet levinud ülesannetest, millega need hästi hakkama saavad, pidades silmas meie äristsenaariumi.
+Ütlesime, et suure keelemudeli peamine võimekus on _teksti loomine nullist, alustades loomulikus keeles kirjutatud tekstilisest sisendist_.
 
-Aga milline on sisendi ja väljundi tekst?
-Suure keelemudeli sisendit nimetatakse promptiks, väljundit completioniks, mis viitab mudeli mehhanismile genereerida järgmine token, et lõpetada praegune sisend. Me süveneme, mis on prompt ja kuidas seda kujundada, et saada mudelist parim tulemus. Praegu aga öelgem, et prompt võib sisaldada:
+Kuid milline võib see tekstiline sisend ja väljund olla?
+Suure keelemudeli sisendit nimetatakse viibaks ja väljundit lõpetuseks. See nimetus viitab mudeli tööpõhimõttele, mille kohaselt genereeritakse järgmine token praeguse sisendi lõpetamiseks. Uurime põhjalikult, mis on viip ja kuidas seda koostada, et mudelist võimalikult palju kasu saada. Esialgu piisab teadmisest, et viip võib sisaldada järgmist:
 
-- **Juhist**, mis täpsustab, millist väljundit mudelilt oodatakse. See juhis võib mõnikord sisaldada ka mõningaid näiteid või täiendavaid andmeid.
+- Mingi **juhis** mis määrab mudelilt oodatava väljundi tüübi. Juhis võib mõnikord sisaldada näiteid või lisaandmeid.
 
-  1. Artikli, raamatu, tooteülevaadete kokkuvõtet ja rohkem, samuti mõtete väljavõtmist struktureerimata andmetest.
+  1. Artikli, raamatu, tootearvustuste ja muu kokkuvõtte tegemine ning struktureerimata andmetest ülevaadete väljavõtmine.
     
-    ![Kokkuvõtte näide](../../../translated_images/et/summarization-example.7b7ff97147b3d790.webp)
+    ![Kokkuvõtte näide](../../../translated_images/et/summarization-example.7b7ff97147b3d790.webp?WT.mc_id=academic-105485-koreyst)
   
-  2. Loominguline ideede genereerimine ja artikli, esseede, ülesannete jmt kujundamine.
+  2. Loov ideede genereerimine ja artikli, essee, ülesande või muu teksti kavandamine.
       
-     ![Loomingulise kirjutamise näide](../../../translated_images/et/creative-writing-example.e24a685b5a543ad1.webp)
+     ![Loovkirjutamise näide](../../../translated_images/et/creative-writing-example.e24a685b5a543ad1.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Küsimust**, esitatud vestlusena agendiga.
+- Mingi **küsimus**, mis esitatakse agendiga peetava vestluse vormis.
   
-  ![Vestluse näide](../../../translated_images/et/conversation-example.60c2afc0f595fa59.webp)
+  ![Vestluse näide](../../../translated_images/et/conversation-example.60c2afc0f595fa59.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Tekstilõiku lõpetamiseks**, mis implitsiitselt tähendab kirjutamisabi palumist.
+- Teksti **lõpetatav lõik**, mis tähendab kaudselt abipalvet kirjutamisel.
   
-  ![Teksti lõpetamise näide](../../../translated_images/et/text-completion-example.cbb0f28403d42752.webp)
+  ![Teksti lõpetamise näide](../../../translated_images/et/text-completion-example.cbb0f28403d42752.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Koodi** lõiku koos palvega seda seletada ja dokumenteerida või kommentaari, mis palub genereerida koodilõiku, mis täidab konkreetset ülesannet.
+- Koodi **lõik** koos palvega seda selgitada ja dokumenteerida või kommentaariga, milles palutakse luua konkreetset ülesannet täitev koodijupp.
   
-  ![Kodeerimise näide](../../../translated_images/et/coding-example.50ebabe8a6afff20.webp)
+  ![Kodeerimise näide](../../../translated_images/et/coding-example.50ebabe8a6afff20.webp?WT.mc_id=academic-105485-koreyst)
 
-Ülaltoodud näited on üsna lihtsad ega pretendeeri põhjalikult demonstreerida suurte keelemudelite võimeid. Need on mõeldud näitama generatiivse AI kasutamise potentsiaali, eriti kuid mitte ainult hariduskontekstides.
+Ülaltoodud näited on üsna lihtsad ega püüa ammendavalt kirjeldada suurte keelemudelite võimalusi. Nende eesmärk on näidata generatiivse tehisintellekti kasutamise potentsiaali, eelkõige, kuid mitte ainult, haridusvaldkonnas.
 
-Samuti ei ole generatiivse AI mudelide väljund täiuslik ja mõnikord võib mudeli loomingulisus töötada nende vastu, tulemuseks on väljund, mille kombineeritud sõnad võivad kasutajale tunduda reaalsuse müstifikatsioonina või lausa solvavana. Generatiivne AI ei ole intelligentne – vähemalt mitte laiemas mõttes, mis hõlmab kriitilist ja loomingulist mõtlemist või emotsionaalset intelligentsust; see ei ole deterministlik ega usaldusväärne, kuna valed väljamõeldised, näiteks valeviited, sisu ja väited, võivad seguneda õige infoga ning esineda veenvalt ja kindlalt. Järgmistes loengutes tegeleme nende piirangutega ja vaatame, kuidas neid leevendada.
+Generatiivse tehisintellekti mudeli väljund pole täiuslik ning mõnikord võib mudeli loovus sellele hoopis kahjuks tulla: tulemuseks võib olla sõnade kombinatsioon, mida inimene tõlgendab tegelikkuse moonutamisena, või midagi solvavat. Generatiivne tehisintellekt pole intelligentne — vähemalt mitte intelligentsuse laiemas tähenduses, mis hõlmab kriitilist ja loovat arutlusvõimet või emotsionaalset intelligentsust. See pole deterministlik ega usaldusväärne, sest õigete andmete sekka võivad sattuda väljamõeldised, näiteks valed viited, sisu ja väited, mida esitatakse veenvalt ja enesekindlalt. Järgmistes õppetundides käsitleme kõiki neid piiranguid ja uurime, mida saame nende leevendamiseks teha.
 
-## Kodune ülesanne
+## Ülesanne
 
-Teie ülesanne on lugeda rohkem [generatiivsest AI-st](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) ja proovida leida valdkond, kus te täna lisaksite generatiivset AI-d, kuid mida see veel ei puuduta. Kuidas oleks mõju erinev vana meetodiga, kas saate teha midagi, mida varem ei saanud, või olete kiirem? Kirjutage 300-sõnaline kokkuvõte sellest, milline näeks välja teie unistuste AI idufirma, lisades pealkirjad nagu „Probleem“, „Kuidas ma kasutaksin AI-d“, „Mõju“ ning valikuliselt äriplaani.
+Sinu ülesanne on uurida lähemalt [generatiivset tehisintellekti](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) ja leida valdkond, kuhu lisaksid tänapäeval generatiivse tehisintellekti, kui seda seal veel pole. Mille poolest erineks selle mõju vanast viisist? Kas saaksid teha midagi, mida varem ei saanud, või teha seda kiiremini? Kirjuta 300-sõnaline kokkuvõte sellest, milline võiks olla sinu unistuste tehisintellekti idufirma, ning lisa pealkirjad „Probleem“, „Kuidas ma tehisintellekti kasutaksin“, „Mõju“ ja soovi korral ka äriplaan.
 
-Kui olete selle ülesande teinud, võite olla valmis kandideerima Microsofti inkubaatorisse, [Microsoft for Startups Founders Hub](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst), kus pakume krediiti nii Azure, OpenAI, mentorluse kui ka muu jaoks – tutvuge!
+Kui selle ülesande ära tegid, võid olla valmis kandideerima isegi Microsofti inkubaatorisse, [Microsoft for Startups Founders Hubi](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) — pakume Azure’i ja OpenAI krediiti, mentorlust ning palju muud; tutvu sellega!
 
 ## Teadmiste kontroll
 
-Mis on suurte keelemudelite kohta tõsi?
+Milline väide suurte keelemudelite kohta on tõene?
 
-1. Saate iga kord täpselt sama vastuse.
-1. See teeb kõike täiuslikult, on suurepärane numbrite liitmisel, töötab koodiga jne.
-1. Vastus võib samas promptis varieeruda. See on samuti hea esmase kavandi tegemisel, olgu tekst või kood. Kuid peate tulemusi parandama.
+1. Saad iga kord täpselt sama vastuse.
+1. See teeb kõike täiuslikult: liidab hästi arve, toodab töötavat koodi jne.
+1. Vastus võib muutuda isegi siis, kui kasutad sama viipa. Samuti on see hea millegi, olgu teksti või koodi, esimese versiooni koostamisel. Tulemust tuleb aga täiustada.
 
-V: 3, LLM on mittedeterministlik, vastus varieerub, kuid selle varieeruvust saab kontrollida temperatuuri seadistuse abil. Samuti ei tohiks eeldada, et see teeb asju täiuslikult, tema ülesandeks on teha ära raske töö ja anda sageli hea esimene katse, mida saab järk-järgult täiustada.
+Vastus: 3. LLM on mittedeterministlik ja vastus varieerub, kuid varieeruvust saab temperatuuri seade abil juhtida. Samuti ei tasu eeldada, et see teeb kõike täiuslikult. Selle eesmärk on teha ära suurem osa tööst, mis tähendab sageli seda, et saad hea esimese katse, mida pead tasapisi paremaks muutma.
 
-## Tubli töö! Jätkake teekonda
+## Tubli töö! Jätka teekonda
 
-Pärast selle loengu lõpetamist vaadake meie [Generatiivse AI õppimise kogu](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et jätkata oma generatiivse AI teadlikkuse tõstmist!
+Pärast selle õppetunni läbimist tutvu meie [generatiivse tehisintellekti õppematerjalide koguga](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) et oma teadmisi generatiivsest tehisintellektist edasi arendada!
 
-
-Liigu teise õppetundi, kus uurime, kuidas [uurida ja võrrelda erinevaid LLM tüüpe](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
+Liigu edasi teise õppetunni juurde, kus vaatame, kuidas [eri tüüpi LLM-e uurida ja võrrelda](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

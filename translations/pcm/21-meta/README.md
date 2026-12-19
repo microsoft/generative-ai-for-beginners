@@ -1,67 +1,73 @@
-# Building Wit di Meta Family Models 
+# Build wit di Meta Family Models 
 
 ## Introduction 
 
 Dis lesson go cover: 
 
-- Explore di two main Meta family models - Llama 3.1 and Llama 3.2, plus di currently available alternatives wey dem dey use for di code samples (Llama 3.3 and Llama 4) 
-- Understand di use-cases and scenarios for each model 
-- Code sample to show di unique features of each model 
+- Exploring di two main Meta family models - Llama 3.1 and Llama 3.2, plus di alternatives wey dey available now wey dem use for di code samples (Llama 3.3 and Llama 4) 
+- Understanding di use-cases and situations for each model 
+- Code sample to show di special features of each model 
 
 
 ## Di Meta Family of Models 
 
-For dis lesson, we go explore 2 models from di Meta family or "Llama Herd" - Llama 3.1 and Llama 3.2. Di runnable code examples use Llama 3.3 and Llama 4, wey be currently available alternatives for di Microsoft Foundry Models catalog.
+For dis lesson, we go explore 2 models from di Meta family or "Llama Herd" - Llama 3.1 and Llama 3.2. Di code examples wey dey already use hosted Llama 3.3 and Llama 4 offers, but dem still dey blocked for di six-month learning period wey dem describe below.
 
-Dem models get different variants and dem dey available for di [Microsoft Foundry Models catalog](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+Dis models get different versions and you fit find dem for di [Microsoft Foundry Models catalog](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
-> **Note:** GitHub Models don retire for di end of July 2026. Here na more details on how to use [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) to prototype wit AI models.
+> **Note:** GitHub Models retire for end of July 2026. Here get more details about how to use [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) to try out AI models.
 
-> **Note:** Di specific model versions wey dis lesson dem originally write am for (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct) don retire from di Microsoft Foundry Models catalog. Di code examples wey dey below dey use `Llama-3.3-70B-Instruct` and `Llama-4-Scout-17B-16E-Instruct` as currently available alternatives for Microsoft Foundry Models catalog, so dem still dey run today.
+> **Lifecycle blocker (checked 11 December 2026):** Di hosted `Llama-3.3-70B-Instruct` and `Llama-4-Scout-17B-16E-Instruct` offers wey dem use below go retire **3 February 2027**, before di **11 June 2027** cutoff. Di generation choices no change because dem never confirm any compatible Meta replacement wey meet di required time period. See di [provider lifecycle review](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review). Dis no mean say downloadable Llama weights don retire, or say another publisher na equivalent replacement for dis Meta lesson.
 
-Model Variants (as originally cover for dis lesson): 
+To unblock di hosted lab, one maintainer need to choose hosting method from di same publisher wey get documented lifecycle: either approved managed-compute deployment or separate local runtime wey get support. Confirm di Llama licence, accelerator or local hardware requirements, cost, and di tool-calling and image-input behavior wey dem use below before you change di code. Di schedule wey dem check no list any replacement for dis hosted offers; no switch to another publisher or assume say downloading weights prove say di hosted lab still dey work.
+
+No Meta/Llama entry show for di Foundry Local catalog wey dem check for dis
+review. No Foundry Local replacement or working local tool/vision lab dey claimed.
+See di [local compatibility matrix](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers).
+
+Model Variants (as dem originally cover am for dis lesson): 
 - Llama 3.1 - 70B Instruct (retired) 
 - Llama 3.1 - 405B Instruct (retired) 
 - Llama 3.2 - 11B Vision Instruct (retired) 
 - Llama 3.2 - 90B Vision Instruct (retired) 
 
-Currently available alternatives wey dem dey use for di code examples: 
+Alternatives wey dey available now wey dem use for di code examples: 
 - Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
 - Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
 
-*Note: Di Llama 3 variants wey dem discuss for above na only for historical context and dem no dey available again for Microsoft Foundry Models.*
+*Note: Dem keep di Llama 3 versions wey we talk about above for historical context, but dem no dey available again for Microsoft Foundry Models.*
 
 ## Llama 3.1 
 
-Llama 3.1 get 405 Billion Parameters, e fit inside di open source LLM category. 
+Wit 405 Billion Parameters, Llama 3.1 dey inside di open source LLM category. 
 
-Di model na upgrade to di earlier Llama 3 release by offering: 
+Di model na upgrade to di earlier Llama 3 release because e get: 
 
-- Bigger context window - 128k tokens compared to 8k tokens 
-- Bigger Max Output Tokens - 4096 compared to 2048 
-- Better Multilingual Support - because increase for training tokens 
+- Bigger context window - 128k tokens instead of 8k tokens 
+- Bigger Max Output Tokens - 4096 instead of 2048 
+- Better Multilingual Support - because dem increase di training tokens 
 
-Dis ones make Llama 3.1 fit handle more complex use cases when you dey build GenAI applications like: 
+Dis things help Llama 3.1 handle more complex use cases wen dem dey build GenAI applications, including: 
 - Native Function Calling - di ability to call external tools and functions outside di LLM workflow
-- Better RAG Performance - because of di higher context window 
-- Synthetic Data Generation - di ability to create correct data for tasks like fine-tuning 
+- Better RAG Performance - because di context window bigger 
+- Synthetic Data Generation - di ability to create useful data for tasks like fine-tuning 
 
 ### Native Function Calling 
 
-Llama 3.1 don fine-tune make e dey more effective for to make function or tool calls. E get two built-in tools wey di model fit identify say e need to use dem based on di prompt from di user. Dis tools na: 
+Dem fine-tune Llama 3.1 so e fit make function or tool calls better. E also get two built-in tools wey di model fit identify say e need to use based on di user prompt. Dis tools na: 
 
-- **Brave Search** - Fit use am to get up-to-date information like weather by perform web search 
-- **Wolfram Alpha** - Fit use am for more complex mathematical calculations so you no go need write your own functions. 
+- **Brave Search** - You fit use am to get current information like weather by doing web search 
+- **Wolfram Alpha** - You fit use am for more complex maths calculations, so you no need to write your own functions. 
 
-You fit create your own custom tools wey di LLM fit call too. 
+You fit still create your own custom tools wey di LLM fit call. 
 
-For di code example wey dey below: 
+For di code example below: 
 
-- We define di available tools (brave_search, wolfram_alpha) for di system prompt. 
-- Send user prompt wey dey ask about weather for some city. 
-- Di LLM go respond wit tool call to di Brave Search tool wey go look like dis `<|python_tag|>brave_search.call(query="Stockholm weather")` 
+- We define di tools wey dey available (brave_search, wolfram_alpha) for di system prompt. 
+- Send user prompt wey ask about di weather for one particular city. 
+- Di LLM go respond wit tool call to di Brave Search tool, wey go look like dis `<|python_tag|>brave_search.call(query="Stockholm weather")` 
 
-*Note: Dis example na just to make di tool call, if you want get di results, you go need create free account for Brave API page and define di function itself.*
+*Note: Dis example only make di tool call. If you wan get di results, you go need create free account for di Brave API page and define di function itself.
 
 ```python 
 import os
@@ -106,16 +112,16 @@ print(response.choices[0].message.content)
 
 ## Llama 3.2 
 
-Even though e still be LLM, one limitation for Llama 3.1 na say e no get multimodality. Dat one mean say e no fit use different types of input like images as prompts and give responses. Dis ability na one of di main features of Llama 3.2. Di features still include: 
+Even though e be LLM, one limitation of Llama 3.1 na say e no get multimodality. Dat mean e no fit use different types of input, like images, as prompts and give responses. Dis ability na one of di main features of Llama 3.2. Di features also include: 
 
-- Multimodality - e fit evaluate both text and image prompts 
-- Small to Medium size variations (11B and 90B) - dis one give flexible deployment options, 
-- Text-only variations (1B and 3B) - dis one make di model fit deploy for edge / mobile devices and e get low latency 
+- Multimodality - e fit assess both text and image prompts 
+- Small to Medium size versions (11B and 90B) - dis dey provide flexible deployment options, 
+- Text-only versions (1B and 3B) - dis allow dem deploy di model for edge / mobile devices and e dey provide low latency 
 
-Di multimodal support na big step for di world of open source models. Di code example wey dey below take both image and text prompt to get analysis of di image. Because Llama 3.2 90B Vision Instruct don retire, di example dey use `Llama-4-Scout-17B-16E-Instruct`, a currently available native multimodal alternative. 
+Di multimodal support na big step for di world of open source models. Di code example below use both image and text prompt to get analysis of di image. Since dem don retire Llama 3.2 90B Vision Instruct, di example use `Llama-4-Scout-17B-16E-Instruct`, one alternative wey dey available now and get native multimodal support. 
 
 
-### Multimodal Support (Llama 3.2 concept; example dey use `Llama-4-Scout-17B-16E-Instruct`)
+### Multimodal Support (Llama 3.2 concept; example use `Llama-4-Scout-17B-16E-Instruct`)
 
 ```python 
 import base64
@@ -166,9 +172,9 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## Learning no stop for here, continue di journey
+## Learning no stop here; continue di journey
 
-After you finish dis lesson, check our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue to level up your Generative AI knowledge!
+After you finish dis lesson, check out our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue to improve your Generative AI knowledge!
 
 ---
 

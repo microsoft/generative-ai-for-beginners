@@ -1,13 +1,13 @@
 # Check Broken URLs
 
-We don automatically find di following broken URLs for una files. Abeg look am well and fix di paths to solve dis wahala.
+We don automatically detect dese broken URLs for your files. Review and fix di paths to solve dis problem.
 
-Check di file paths and di broken URLs wey dey inside dem.
-For more details, check our Contributing Guide.
+Check di file paths and broken URLs wey dey inside dem.
+ For more details, check our Contributing Guide.
 
-| File Full Path | Issues |
+| Full path of file | Problems |
 |--------|--------|
-| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Link</th><th>Line Number</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
+| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Link</th><th>Line number</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 
 ---
 

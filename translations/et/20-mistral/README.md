@@ -1,46 +1,62 @@
-# Mistral mudelite kasutamine  
+# Mistrali mudelitega arendamine 
 
 ## Sissejuhatus 
 
-See õppetund hõlmab: 
-- Erinevate Mistral mudelite uurimist 
-- Iga mudeli kasutusjuhtude ja stsenaariumide mõistmist 
-- Koodinäidete uurimist, mis näitavad iga mudeli ainulaadseid omadusi. 
+Selles õppetunnis käsitleme järgmist: 
+- Tutvume erinevate Mistrali mudelitega 
+- Mõistame iga mudeli kasutusjuhtumeid ja stsenaariume 
+- Uurime koodinäiteid, mis tutvustavad iga mudeli ainulaadseid võimalusi. 
 
-## Mistral mudelid 
+## Mistrali mudelid 
 
-Selles õppetunnis uurime kolme erinevat Mistral mudelit: 
+Selles õppetunnis tutvume kolme erineva Mistrali mudeliga: 
 **Mistral Large**, **Mistral Small** ja **Mistral Nemo**. 
 
-Mistral Large ja Mistral Small on saadaval [Microsoft Foundry mudelites](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ning neid arveldatakse vastavalt kasutusele teie Azure tellimuses. Mistral NeMo enam Foundrys ei pakuta, seega kasutab see õppetund ainult selle tokenisaatorit, mis töötab kohapeal ilma API-kõneta.
+Allolevad majutatud Mistrali harjutused vajavad elutsükli ajakohastamist, enne kui neid saab kasutada kuuekuulise ülevaatusperioodi jooksul. 11. detsembri 2026 seisuga **11. detsembril 2026**, `Mistral-Large-3` on eelversioon, mille kasutuselt kõrvaldamise kuupäeva pole avaldatud, ja `mistral-small-2503` on juba aegunud ning kõrvaldatakse kasutuselt **15. veebruaril 2027**. Enne juurutamist vaadake [teenusepakkuja elutsükli ülevaadet](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) .
 
-> **Märkus:** GitHub mudelid lõpetati 2026. aasta juulil, seega kasutab see õppetund Microsoft Foundry mudelite põhjal. Siin on lisateavet [Microsoft Foundry mudelite](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) kasutamise kohta AI mudelite prototüüpimiseks. 
+Genereerimismudeli valikud jäävad muutumatuks, kuni on kontrollitud, et Mistrali asendusmudel ühildub. Soovitatud Smalli asendusmudel `mistralai-mistral-small-4-119b-2603`, kasutab hallatavat arvutusvõimsust. Juhend [hallatava arvutusvõimsuse kohta](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed?WT.mc_id=academic-105485-koreyst) kirjeldab sama `/openai/v1/` päringu struktuuri, kuid päringutes tuleb kasutada **juurutuse nime**, mitte kataloogis oleva mudeli ID-d. See ühine API struktuur ei tõesta, et selle konkreetse mudeli proovivõtukäitumist või tuge jätkatakse kuni **11. juunini 2027**.
+
+Majutatud harjutuse kasutamise võimaldamiseks vajab hooldaja heakskiidetud Mistrali mudeli/versiooni ja käitusaja malli, hallatava arvutusvõimsuse kiirendite kvooti, järelduseelarvet ning tõendeid selle majutamisviisi elutsükli kohta. Hallatava arvutusvõimsuse eest esitatakse arve eraldatud kiirendite alusel ning sisu filtreerimise vastutus erineb praeguse majutatud teenuse omast; ärge eraldage seda lihtsalt selleks, et vana mudelinimi töötaks. `mistral-large-4-latest` on samuti kontrollitud ajakava järgi eelversioon, seega ei ole see dokumenteeritud kuue kuu jooksul saadaval oleva alternatiivina. Kohalikud NeMo/Large'i tokeniseerimisharjutused on eraldi: majutatud teenuse kasutuselt kõrvaldamine ei tähenda allalaaditud tokeniseerijafailide kasutuselt kõrvaldamist.
+
+Foundry Locali kataloogis on `mistral-nemo-12b-instruct`. 11. detsembril 2026
+laadisime alla selle CPU variandi, mille suurus oli `mistral-nemo-12b-instruct-generic-cpu:1` (umbes
+7 GB), ja katsetasime seda Foundry Local CLI 0.14.0 ning käitusajapaketiga 2.4.1. See
+vastas lühikesele päringule ja tõlkis fraasi hispaania keelde. Päring, mis
+pakkus mudelile funktsioonitööriista, ebaõnnestus serveriveaga, seega ärge lootke
+selle versiooni kohaliku tööriistakutse võimalusele selles väljalaskes. Need lühikesed kontrollid ei
+kinnita Large'i ja/Smalli võrdlust ega kogu otsingu täiendamise harjutust. Fail
+[kohaliku ühilduvuse maatriks](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers)
+eristab need võimaluste ja elutsükli piirangud.
+
+> **Märkus:** GitHub Models suleti 2026. aasta juuli lõpus, seega kasutab see õppetund Microsoft Foundry Modelsi. Lisateavet tehisintellekti mudelite prototüüpimisel kasutatava [Microsoft Foundry Modelsi](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) kohta leiate siit. 
 
 
 ## Mistral Large 3
-Mistral Large 3 on hetkel Mistrali lipulaevmudel ja see on mõeldud ettevõtte kasutuseks. Microsoft Foundrys on see saadaval mudeli ID-ga `Mistral-Large-3`.
+Mistral Large 3 on praegu Mistrali lipulaevmudel, mis on loodud ettevõtete vajadusi silmas pidades. Microsoft Foundrys on see saadaval mudeli ID-ga `Mistral-Large-3`.
 
-> **Märkus:** Varem kasutas see õppetund Mistral Large 2 mudelit (`Mistral-large-2407`). See mudel ja selle järeltulija `Mistral-large-2411` on Microsoft Foundryst eemaldatud, nii et näited kasutavad praegu Mistral Large 3. 
+> **Märkus:** Selle õppetunni varasemates versioonides kasutati Mistral Large 2 mudelit (`Mistral-large-2407`). See mudel ja selle järglane `Mistral-large-2411` on Microsoft Foundryst kasutuselt kõrvaldatud, seega kasutavad näited nüüd Mistral Large 3 mudelit.
 
-Võrreldes varasemate Mistral Large versioonidega pakub mudel:
-- Suuremat kontekstakent – kuni 256k tokenit
-- Avatud kaalusid Apache 2.0 litsentsi all, kasutades harvendatud ekspertide segu (Mixture-of-Experts, MoE) arhitektuuri
-- Tugevat mitmekeelset jõudlust – keeled hõlmavad: inglise, prantsuse, saksa, hispaania, itaalia, portugali, hollandi, vene, hiina, jaapani, korea, araabia ja hindi keelt.
+Võrreldes Mistral Large'i varasemate versioonidega pakub mudel järgmist:
+-  Suurem kontekstiaken – kuni 256k tokenit
+-  Avatud kaalud Apache 2.0 litsentsi alusel, kasutab hõredat ekspertide segu arhitektuuri (MoE) arhitektuur
+-  Tugev mitmekeelne jõudlus – toetatud keeled on inglise, prantsuse, saksa, hispaania, itaalia, portugali, hollandi, vene, hiina, jaapani, korea, araabia ja hindi keel.
 
-Nende omadustega paistab Mistral Large silma järgmistes tegevustes: 
-- *Taastuspõhine täiustatud genereerimine (RAG)* – tänu suuremale kontekstiaknale
-- *Funktsioonide kutsumine* – see mudel omab sisseehitatud funktsioonide kutsumist, mis võimaldab integreerimist väliste tööriistade ja API-dega. Kutsed saab teha nii paralleelselt kui ka ükshaaval järjestikuses järjekorras. 
-- *Koodi genereerimine* – see mudel on tugev Pythonis, Java, TypeScripti ja C++ genereerimises. 
+Nende võimaluste tõttu sobib Mistral Large suurepäraselt järgmisteks ülesanneteks: 
+- *Otsinguga täiendatud genereerimine (RAG)* – tänu suuremale kontekstiaknalle
+- *Funktsioonikutsed* – mudel toetab natiivseid funktsioonikutseid, mis võimaldavad integreerimist väliste tööriistade ja API-dega. Kutseid saab teha nii paralleelselt kui ka järjestikku, ükshaaval. 
+- *Koodi genereerimine* – mudel sobib suurepäraselt Pythoni, Java, TypeScripti ja C++ koodi genereerimiseks. 
 
-### RAG näide Mistral Large 3 abil 
+### RAG-i näide Mistral Large 3 abil 
 
-Selles näites kasutame Mistral Large 3, et käivitada RAG muster tekstidokumendi peal. Küsimus on kirjutatud korea keeles ja küsib autori tegevuste kohta enne ülikooli. 
+Selles näites kasutame Mistral Large 3 mudelit RAG-mustri rakendamiseks tekstidokumendile. Küsimus on kirjutatud korea keeles ja küsib autori tegevuste kohta enne ülikooli astumist. 
 
-Kasutatakse Cohere Embed v4 mudelit (`embed-v-4-0`), et luua tekstidokumendi ja küsimuse sisutudengud. Selle näite puhul kasutatakse vektorpoodina faiss Python paketti. 
+See kasutab `text-embedding-3-small` (Azure'i versiooni `1`) dokumendi ja küsimuse manuste loomiseks. Manus **on** tekstijada tähendust esindavate arvude loend; FAISS otsib nende loendite põhjal sarnaseid lõike. See asendab majutatud Cohere'i `embed-v-4-0` pakkumise, mis kõrvaldatakse kasutuselt **1. juunil 2027**, ilma Mistrali genereerimisharjutust muutmata.
 
-Näited kutsuvad Microsoft Foundry mudelid ära `openai` Python paketiga (`pip install openai`) läbi Foundry ressursi OpenAI-kompatible `/openai/v1/` lõpp-punkti. 
+Juurutage manusemudel samas Foundry ressursis ja määrake `AZURE_INFERENCE_EMBEDDINGS_MODEL` selle juurutuse nimeks. Käivitage kogu otsingulahter uuesti, et luua uuesti **kõik** dokumendi- ja päringuvektorid ning koostada indeks uuesti. Isegi kui kaks mudelit annavad sama arvu väärtusi, ei saa nende vektoreid omavahel asendada. See manusemuudatus ei lahenda Mistrali genereerimise elutsükliga seotud takistust.
 
-Mudelile saadetud prompt sisaldab nii küsimusi kui ka küsimusega sarnaseid leitud tekstipalke. Mudel seejärel annab loomuliku keele vastuse. 
+Näidetes kutsutakse Microsoft Foundry Modelsi teenust `openai` Pythoni paketi (`pip install openai`) kaudu, kasutades Foundry ressursi OpenAI-ga ühilduvat `/openai/v1/` lõpp-punkti. 
+
+Mistrali mudelile saadetav viip sisaldab nii küsimusi kui ka nendega sarnaseid otsingust saadud tekstilõike. Seejärel koostab mudel loomulikus keeles vastuse. 
 
 ```python 
 pip install faiss-cpu
@@ -80,7 +96,8 @@ chunk_size = 2048
 chunks = [text[i:i + chunk_size] for i in range(0, len(text), chunk_size)]
 len(chunks)
 
-embed_model_name = "embed-v-4-0" # Cohere Embed v4
+# Deploy text-embedding-3-small version 1; use it for both documents and queries.
+embed_model_name = os.environ.get("AZURE_INFERENCE_EMBEDDINGS_MODEL", "text-embedding-3-small")
 
 # The same client is used to create embeddings
 embed_response = client.embeddings.create(
@@ -94,10 +111,11 @@ text_embeddings = []
 for item in embed_response.data:
     length = len(item.embedding)
     text_embeddings.append(item.embedding)
-text_embeddings = np.array(text_embeddings)
+text_embeddings = np.array(text_embeddings, dtype=np.float32)
 
 
 d = text_embeddings.shape[1]
+# Rebuild from these new document vectors; do not reuse an index from another model.
 index = faiss.IndexFlatL2(d)
 index.add(text_embeddings)
 
@@ -108,7 +126,7 @@ question_embedding = client.embeddings.create(
     model=embed_model_name
 )
 
-question_embeddings = np.array(question_embedding.data[0].embedding)
+question_embeddings = np.array(question_embedding.data[0].embedding, dtype=np.float32)
 
 
 D, I = index.search(question_embeddings.reshape(1, -1), k=2) # distance, index
@@ -140,24 +158,24 @@ print(chat_response.choices[0].message.content)
 ```
 
 ## Mistral Small 
-Mistral Small on teine mudel Mistrali mudelite perekonnas, mis kuulub premium/ettevõtte kategooriasse. Nimi räägib enda eest – tegemist on väikese keelemudeliga (SLM). Mistral Smalli kasutamise eelised on: 
-- Kulude kokkuhoid võrreldes Mistral suurte LLMidega nagu Mistral Large ja NeMo – 80% soodsam
-- Madal latentsus – vastused on kiirem võrreldes Mistrali LLMidega
-- Paindlik – saab paigaldada erinevatesse keskkondadesse väiksemate ressurstinõuetega. 
+Mistral Small on Mistrali mudeliperekonna teine mudel, mis kuulub esmaklassilisse/ettevõtete kategooriasse. Nagu nimigi ütleb, on see väike keelemudel (SLM). Mistral Smalli eelised on järgmised: 
+- Säästlikum kui Mistrali suured keelemudelid, nagu Mistral Large ja NeMo – hind on 80% madalam
+- Väike viivitus – vastab kiiremini kui Mistrali suured keelemudelid
+- Paindlik – seda saab juurutada eri keskkondades, kusjuures nõuded vajalikele ressurssidele on leebemad. 
 
 
-Mistral Small sobib hästi: 
-- Tekstipõhisteks ülesanneteks nagu kokkuvõtete tegemine, meeleoluanalüüs ja tõlkimine. 
-- Rakendustesse, kus tehakse palju päringuid, tänu kulutõhususele 
-- Madala latentsusega kooditöödeks nagu läbivaatus ja koodisoovitused 
+Mistral Small sobib suurepäraselt järgmisteks ülesanneteks: 
+- Tekstipõhised ülesanded, näiteks kokkuvõtete tegemine, sentimentanalüüs ja tõlkimine. 
+- Rakendused, kus tehakse sageli päringuid, tänu mudeli kulutõhususele 
+- Väikese viivitusega koodiülesanded, näiteks koodi ülevaatus ja koodisoovitused 
 
-> **Märkus:** Originaal `Mistral-small` mudel on Microsoft Foundryst eemaldatud. Näited kasutavad `mistral-small-2503` (Mistral Small 3.1). Mudelite aegumisel kontrollige [Foundry mudelite eemaldamise ajakava](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst) ja kasutage kataloogist uusimat Mistral Small mudelit, kui see praegune on eemaldatud.
+> **Elutsükliga seotud takistus:** `mistral-small-2503` muudeti aegunuks **9. oktoobril 2026** ja see kõrvaldatakse kasutuselt **15. veebruaril 2027**. Ärge alustage selle harjutuse jaoks uut juurutust. Vaadake Foundry [mudelite kasutuselt kõrvaldamise ajakava](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst); asendusmudel peab säilitama selle võrdluse Mistrali-eesmärgi ning selle API leping peab olema kontrollitud.
 
-## Mistral Small ja Mistral Large võrdlus 
+## Mistral Smalli ja Mistral Large'i võrdlus 
 
-Latentsuse erinevuste demonstreerimiseks käivitage alljärgnevad lahtrid. 
+Mistral Smalli ja Large'i viivituse erinevuste nägemiseks käivitage allolevad lahtrid. 
 
-Peaksite nägema vastuste ajavahemiku erinevust 3-5 sekundi vahel. Pöörake ka tähelepanu vastuse pikkusele ja stiilile sama prompti korral.  
+Peaksite märkama 3–5-sekundilist erinevust vastamisajas. Pange tähele ka vastuste pikkust ja stiili sama viiba korral.  
 
 ```python 
 
@@ -233,26 +251,26 @@ print(response.choices[0].message.content)
 
 ## Mistral NeMo
 
-Mistral NeMo on avatud mudel, mis on vabastatud Apache 2.0 litsentsi all. 
+Mistral NeMo on Apache 2.0 litsentsi alusel välja antud avatud mudel. 
 
-Seda peetakse varasema Mistrali avatud lähtekoodiga LLM-i – Mistral 7B – täiustuseks. 
+Seda peetakse Mistrali varasema avatud lähtekoodiga suure keelemudeli Mistral 7B edasiarenduseks. 
 
-Mõned muud NeMo mudeli omadused on: 
+NeMo mudeli mõned muud omadused on järgmised: 
 
-- *Tõhusam tokeniseerimine:* See mudel kasutab Tekkeni tokenisaatorit, mis on efektiivsem kui sagedamini kasutatav tiktoken. See võimaldab paremat jõudlust mitmes keeles ja koodis. 
+- *Tõhusam tokeniseerimine:* See mudel kasutab levinuma tiktokeni asemel Tekkeni tokeniseerijat. See tagab parema jõudluse rohkemates keeltes ja koodis. 
 
-- *Täpsustamine:* Baasmudel on olemas täpsustamiseks. See annab rohkem paindlikkust kasutusjuhtudel, kus täpsustamine võib olla vajalik. 
+- *Peenhäälestus:* Baasmudel on saadaval peenhäälestamiseks. See annab rohkem paindlikkust kasutusjuhtumite jaoks, kus peenhäälestus võib vajalik olla. 
 
-- *Sisemine funktsioonikutsumine* – Nagu Mistral Large, on ka sellele mudelile õpetatud funktsioonide kutsumist. See teeb sellest ühe esimesi avatud lähtekoodiga mudeleid, mis seda toetab. 
+- *Funktsioonikutsed:* Mistral treenis NeMo mudeli funktsioonikutseid tegema, mis tähendab, et mudel võib paluda teie koodil tööriista käivitada. Ka teie käituskeskkond peab tööriistakutseid toetama. Selle ülevaatuse käigus lükkas Foundry Local NeMo CPU variandi funktsioonitööriista päringu tagasi, seega katsetage kõigepealt oma seadistust.
 
 
-### Tokenisaatorite võrdlus 
+### Tokeniseerijate võrdlus 
 
-Selles näites vaatleme, kuidas Mistral NeMo tokeniseerib võrreldes Mistral Large’iga. 
+Selles näites vaatleme, kuidas Mistral NeMo tokeniseerib teksti võrreldes Mistral Large'iga. 
 
-Mõlemad näited kasutavad sama prompti. Mistral NeMo tutvustas Tekken tokenisaatorit, mis vajab vähem tokeneid kui vanem SentencePiece tokenisaator, mida kasutasid varasemad Mistral Large versioonid. Mistral Large 3 kasutab nüüd samuti Tekkenit, seega peaks mõlema näite tagastus olema sama arv tokenid. 
+Mõlemas näites kasutatakse sama viipa. Mistral NeMo kasutab Tekkeni tokeniseerijat, mis vajab vähem tokeneid kui vanem SentencePiece'i tokeniseerija, mida kasutasid Mistral Large'i varasemad versioonid. Mistral Large 3 kasutab nüüd samuti Tekkenit, seega peaksid mõlemad näited tagastama sama arvu tokeneid. 
 
-> **Märkus:** Mistral NeMo ei ole enam saadaval Microsoft Foundry mudelikataloogis. Alljärgnevad tokenisaatori näited töötavad kohapeal `mistral-common` paketiga, mis laadib alla iga mudeli tokenisaatori faili Hugging Face’ist, nii et mudeli juurutus või API võti ei ole vajalik.
+> **Märkus:** Mistral NeMo pole Microsoft Foundry mudelikataloogis enam saadaval. Allolevad tokeniseerimisnäited töötavad kohapeal, kasutades `mistral-common` paketti, mis laadib iga mudeli tokeniseerijafaili alla Hugging Face'ist, seega pole mudeli juurutust ega API-võtit vaja.
 
 ```bash
 pip install "mistral-common[hf-hub]"
@@ -370,9 +388,9 @@ tokens, text = tokenized.tokens, tokenized.text
 print(len(tokens))
 ```
 
-## Õppimine ei peatu siin, jätka teekonda
+## Õppimine ei lõpe siin – jätka teekonda
 
-Õppetunni lõpetamisel vaata meie [Generatiivse AI õppimise kollektsiooni](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et jätkata oma generatiivse AI teadmiste taseme tõstmist!
+Pärast selle õppetunni läbimist tutvu meie [generatiivse tehisintellekti õppekoguga](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ja jätka oma generatiivse tehisintellekti alaste teadmiste täiendamist!
 
 ---
 

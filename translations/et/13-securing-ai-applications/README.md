@@ -1,168 +1,167 @@
-# Teie generatiivsete tehisintellekti rakenduste turvalisus
+# Tehisintellektirakenduste turvalisuse tagamine
 
-[![Teie generatiivsete tehisintellekti rakenduste turvalisus](../../../translated_images/et/13-lesson-banner.14103e36b4bbf173.webp)](https://youtu.be/m0vXwsx5DNg?si=TYkr936GMKz15K0L)
+[![Tehisintellektirakenduste turvalisuse tagamine](../../../translated_images/et/13-lesson-banner.14103e36b4bbf173.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/m0vXwsx5DNg?si=TYkr936GMKz15K0L)
 
 ## Sissejuhatus
 
-Selles õppetükis käsitletakse:
+Selles õppetükis käsitletakse järgmist:
 
-- Turvalisust tehisintellekti süsteemide kontekstis.
-- Tehisintellekti süsteemide levinumaid riske ja ohte.
-- Meetodeid ja kaalutlusi tehisintellekti süsteemide turvamiseks.
+- Turvalisus tehisintellektisüsteemide kontekstis.
+- Tehisintellektisüsteemide levinud riskid ja ohud.
+- Tehisintellektisüsteemide turvalisuse tagamise meetodid ja kaalutlused.
 
 ## Õpieesmärgid
 
-Pärast selle õppetüki läbimist mõistate:
+Pärast selle õppetüki läbimist saate aru järgmisest:
 
-- Ohte ja riske, mis on seotud tehisintellekti süsteemidega.
-- Levinumaid meetodeid ja praktikaid tehisintellekti süsteemide turvamiseks.
-- Kuidas turvatestide rakendamine võib aidata vältida ootamatuid tulemusi ja kasutajate usalduse ahenemist.
+- Tehisintellektisüsteemidega seotud ohud ja riskid.
+- Tehisintellektisüsteemide turvalisuse tagamise levinud meetodid ja tavad.
+- Kuidas turvatestimine aitab ennetada ootamatuid tulemusi ja kasutajate usalduse vähenemist.
 
 ## Mida tähendab turvalisus generatiivse tehisintellekti kontekstis?
 
-Kuna tehisintellekti (AI) ja masinõppe (ML) tehnoloogiad kujundavad üha enam meie elu, on ülioluline kaitsta mitte ainult kliendiandmeid, vaid ka ennast AI süsteeme. AI/ML kasutatakse üha enam kõrgväärtuslike otsustusprotsesside toetamiseks tööstusharudes, kus vale otsus võib põhjustada tõsiseid tagajärgi.
+Kuna tehisintellekti (AI) ja masinõppe (ML) tehnoloogiad kujundavad üha enam meie elu, on oluline kaitsta mitte ainult klientide andmeid, vaid ka tehisintellektisüsteeme endid. AI/ML-i kasutatakse üha enam suure mõjuga otsustusprotsessides valdkondades, kus vale otsus võib kaasa tuua tõsiseid tagajärgi.
 
-Siin on võtmekohad, mida arvesse võtta:
+Siin on mõned olulised punktid, mida arvesse võtta:
 
-- **AI/ML mõju**: AI/ML mõjutab oluliselt igapäevaelu ja seetõttu on nende kaitsmine muutunud hädavajalikuks.
-- **Turvalisuse väljakutsed**: AI/ML mõju nõuab tõsist tähelepanu, et kaitsta AI-põhiseid tooteid keerukate rünnakute eest, olgu selleks trollid või organiseeritud grupid.
-- **Strateegilised probleemid**: Tehnoloogiasektor peab ennetavalt lahendama strateegilisi väljakutseid, et tagada pikaajaline kliendiohutus ja andmete turvalisus.
+- **AI mõju/ML**: AI-l/ML-il on igapäevaelule märkimisväärne mõju ning seetõttu on nende kaitsmine muutunud hädavajalikuks.
+- **Turvalisusega seotud probleemid**: AI/ML-i mõju nõuab asjakohast tähelepanu, et kaitsta tehisintellektil põhinevaid tooteid keerukate rünnete eest, olgu neid korraldamas trollid või organiseeritud rühmitused.
+- **Strateegilised probleemid**: Tehnoloogiatööstus peab pikaajalise klienditurvalisuse ja andmekaitse tagamiseks strateegiliste probleemidega ennetavalt tegelema.
 
-Lisaks ei suuda masinõppemudelid tavaliselt eristada pahatahtlikku sisendit kahjutust ebatavalise andmevoo hulgast. Suur osa õppeandmetest pärineb kureerimata, modereerimata ja avalikest andmekogudest, mis on avatud kolmandate osapoolte panustele. Ründajad ei pea andmekogusid kompromiteerima, kui nad saavad nendesse ise panustada. Aja jooksul muutub vähese usaldusväärsusega pahatahtlik andmestik suure usaldusväärsusega usaldusväärseks, kui andmete struktuur ja vormistus jääb korrektsena.
+Lisaks ei suuda masinõppemudelid enamasti eristada pahatahtlikku sisendit healoomulistest anomaalsetest andmetest. Märkimisväärne osa treeningandmetest pärineb kureerimata ja modereerimata avalikest andmestikest, kuhu saavad panustada kolmandad osapooled. Ründajatel pole vaja andmestikke kompromiteerida, kui nad saavad sinna vabalt andmeid lisada. Aja jooksul muutuvad vähese usaldusväärsusega pahatahtlikud andmed suure usaldusväärsusega usaldatud andmeteks, kui andmete struktuur/ja vorming jäävad õigeks.
 
-Seetõttu on kriitiline tagada andmete terviklikkus ja kaitse andmehoidlate osas, mida teie mudelid kasutavad otsuste tegemiseks.
+Seepärast on väga oluline tagada nende andmehoidlate terviklus ja kaitse, mida teie mudelid otsuste tegemiseks kasutavad.
 
-## Tehisintellekti ohtude ja riskide mõistmine
+## Tehisintellektiga seotud ohtude ja riskide mõistmine
 
-Tehisintellekti ja seotud süsteemide puhul on andmemürgitus tänapäeval kõige olulisem turvarisk. Andmemürgitus tähendab, et keegi muudab tahtlikult AI treenimiseks kasutatavaid andmeid, põhjustades mudelil vigade tegemist. Seda soodustab standardiseeritud tuvastus- ja leevendusmeetodite puudumine ning meie sõltuvus usaldamatutest või kureerimata avalikest andmestikest. Andmete terviklikkuse säilitamiseks ja vigase õppeprotsessi vältimiseks on oluline jälgida andmete päritolu ja realeid. Vastasel korral kehtib vana ütlus „prügi sisse, prügi välja“ ja mudeli jõudlus halveneb.
+Tehisintellekti ja sellega seotud süsteemide puhul on andmete mürgitamine tänapäeval kõige olulisem turvaoht. Andmete mürgitamine tähendab, et keegi muudab teadlikult tehisintellekti treenimiseks kasutatavat teavet, pannes selle vigu tegema. Selle põhjuseks on standardsete tuvastus- ja leevendusmeetodite puudumine ning sõltuvus ebausaldusväärsetest või kureerimata avalikest treeningandmestikest. Andmete tervikluse säilitamiseks ja vigase treeningprotsessi vältimiseks on oluline jälgida oma andmete päritolu ja ajalugu. Vastasel juhul peab paika vana ütlus „prügi sisse, prügi välja“ ning mudeli toimivus kannatab.
 
-Siin on näited, kuidas andmemürgitus võib teie mudeleid mõjutada:
+Siin on näiteid selle kohta, kuidas andmete mürgitamine võib teie mudeleid mõjutada:
 
-1. **Siltide ümberpööramine**: Kaheklassilise klassifitseerimise ülesandes pöörab ründaja tahtlikult väikese osa õppeandmete sildid ümber. Näiteks nimetatakse kahjutud näited pahatahtlikeks, põhjustades mudeli vale seoste õppimise.\
-   **Näide**: Rämpsposti filter klassifitseerib manipuleeritud siltide tõttu legitiimsed e-kirjad rämpspostiks.
-2. **Omaduste mürgitamine**: Ründaja muudab õppeandmete omadusi peenelt, et tekitada kallutatus või eksitada mudelit.\
-   **Näide**: Lubamatute märksõnade lisamine toodete kirjeldustesse, et manipuleerida soovitussüsteeme.
-3. **Andmete süstimine**: Pahatahtliku andmestiku lisamine õppekomplekti mudeli käitumise mõjutamiseks.\
-   **Näide**: Võltskasutajate arvustuste lisamine emotsioonide analüüsi tulemuste kallutamiseks.
-4. **Tagaukse rünnakud**: Ründaja lisab õppeandmetesse peidetud mustri (tagauks). Mudel õpib seda mustrit tundma ja käitub rünnakut vallandades pahatahtlikult.\
-   **Näide**: Näotuvastussüsteem, mida on koolitatud tagaukse piltidega, eksitab konkreetset isikut.
+1. **Siltide ümberpööramine**: Binaarse klassifitseerimise ülesandes pöörab ründaja tahtlikult väikese hulga treeningandmete silte ümber. Näiteks märgitakse healoomulised näited pahatahtlikeks, mistõttu mudel õpib valesid seoseid.\
+   **Näide**: Rämpspostifilter liigitab manipuleeritud siltide tõttu õiguspärased e-kirjad rämpspostiks.
+2. **Tunnuste mürgitamine**: Ründaja muudab treeningandmetes märkamatult tunnuseid, et tekitada kallutatust või mudelit eksitada.\
+   **Näide**: Soovitussüsteemide mõjutamiseks lisatakse tootetutvustustesse ebaolulisi märksõnu.
+3. **Andmete sisestamine**: Mudeli käitumise mõjutamiseks lisatakse treeningandmestikku pahatahtlikke andmeid.\
+   **Näide**: Tundeanalüüsi tulemuste kallutamiseks lisatakse võltsitud kasutajaarvustusi.
+4. **Tagaukseründed**: Ründaja lisab treeningandmetesse peidetud mustri (tagaukse) kujul. Mudel õpib seda mustrit ära tundma ja käitub aktiveerimisel pahatahtlikult.\
+   **Näide**: Näotuvastussüsteemi treenitakse tagauksega piltidega, mistõttu tuvastab see ühe konkreetse inimese valesti.
 
-MITRE Corporation on loonud [ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems)](https://atlas.mitre.org/?WT.mc_id=academic-105485-koreyst) – teadmistebaasi taktikate ja tehnikate kohta, mida ründajad kasutavad reaalsete AI süsteemide rünnakute puhul.
+MITRE Corporation on loonud [ATLAS (tehisintellektisüsteemide vastaste ohtude maastik)](https://atlas.mitre.org/?WT.mc_id=academic-105485-koreyst), teadmistebaasi taktikate ja tehnikate kohta, mida vastased kasutavad tehisintellektisüsteemide vastu suunatud päris rünnetes.
 
-> AI-toega süsteemides on kasvav arv haavatavusi, sest AI kasutuselevõtt suurendab ründepinda võrreldes traditsiooniliste küberrünnakutega. Me lõime ATLASi, et suurendada teadlikkust neist ainulaadsetest ja arenevatest nõrkustest, sest ülemaailmne kogukond kasutab järjest rohkem AI erinevates süsteemides. ATLAS on mudeldatud MITRE ATT&CK® raamistikku järgides ning selle taktikad, tehnikad ja protseduurid (TTPd) on ATT&CKiga täiendavad.
+> Tehisintellekti kasutavates süsteemides on järjest rohkem turvaauke, sest tehisintellekti lisamine laiendab olemasolevate süsteemide ründepinda kaugemale traditsiooniliste küberrünnete omast. Lõime ATLASe, et suurendada teadlikkust neist ainulaadsetest ja arenevatest turvaaukudest, kuna üleilmne kogukond rakendab tehisintellekti üha enam eri süsteemides. ATLAS on loodud MITRE ATT&CK® raamistiku eeskujul ning selle taktikad, tehnikad ja protseduurid (TTP-d) täiendavad ATT&CK-i omasid.
 
-Nagu MITRE ATT&CK® raamistik, mida kasutatakse laialdaselt traditsioonilises küberkaitses keerukate ohutendentside stsenaariumide planeerimiseks, pakub ATLAS otsitavat TTPde komplekti, mis aitab paremini mõista ja ette valmistuda tekkivate rünnakute vastu kaitsmiseks.
+Sarnaselt MITRE ATT&CK® raamistikuga, mida kasutatakse laialdaselt traditsioonilises küberturvalisuses keerukate ohuemulatsiooni stsenaariumide kavandamiseks, pakub ATLAS hõlpsasti otsitavat TTP-de kogumit, mis aitab paremini mõista uusi ründeid ja valmistuda nende tõrjumiseks.
 
-Lisaks on Open Web Application Security Project (OWASP) koostanud [„Top 10 nimekirja“](https://llmtop10.com/?WT.mc_id=academic-105485-koreyst) kriitilisematest haavatavustest rakendustes, mis kasutavad suurlinguaalseid mudeleid (LLM). Nimekiri rõhutab riske, nagu eespool mainitud andmemürgitus ja teised, nagu:
+Lisaks on Open Web Application Security Project (OWASP) koostanud[kümme peamist ohtu](https://llmtop10.com/?WT.mc_id=academic-105485-koreyst)LLM-e kasutavates rakendustes leiduvate kõige kriitilisemate turvaaukude kohta. Loendis tuuakse esile selliseid ohte nagu eespool käsitletud andmete mürgitamine ja muu hulgas järgmised ohud:
 
-- **Prompti süstimine**: tehnika, kus ründajad manipuleerivad suurlinguaalset mudelit hoolikalt konstrueeritud sisenditega, põhjustades mudeli käitumist väljaspool selle ettenähtud tegevust.
-- **Tarnijate ahela haavatavused**: komponendid ja tarkvara, mis moodustavad LLM-i kasutatavad rakendused, nagu Python moodulid või välised andmekogud, võivad olla rünnatavad, mis viib ootamatute tulemusteni, eelarvamusteni ja isegi süsteemi infrastruktuuri haavatavusteni.
-- **Liigne usaldus**: LLM-id on ekslikud ja kalduvad hallutsineerima, pakkudes ebatäpseid või ohtlikke tulemusi. Mitmel dokumenteeritud juhul on inimesed võtnud tulemused sõna-sõnalt, mis on viinud tahtmatute negatiivsete tagajärgedeni reaalses maailmas.
+- **Viibasüstimine**: tehnika, mille puhul ründajad manipuleerivad suure keelemudeliga (LLM) hoolikalt koostatud sisendite abil, pannes selle käituma viisil, mis ei vasta ettenähtule.
+- **Tarneahela turvaaugud**: LLM-i rakenduste osad ja tarkvara, näiteks Pythoni moodulid või välised andmestikud, võivad ise sattuda ohtu, põhjustades ootamatuid tulemusi, kallutatust ja isegi turvaauke aluseks olevas taristus.
+- **Liigne usaldamine**: LLM-id võivad eksida ja on kaldunud hallutsineerima, andes ebatäpseid või ohtlikke tulemusi. Mitmel dokumenteeritud juhul on inimesed võtnud tulemusi puhta kullana, mis on kaasa toonud soovimatuid negatiivseid tagajärgi päriselus.
 
-Microsofti pilveadvokaat Rod Trent on kirjutanud tasuta e-raamatu, [Must Learn AI Security](https://github.com/rod-trent/OpenAISecurity/tree/main/Must_Learn/Book_Version?WT.mc_id=academic-105485-koreyst), mis käsitleb süvitsi neid ja muid tekkivaid AI ohte ning annab põhjalikke juhiseid, kuidas neid olukordi kõige paremini lahendada.
+Microsofti pilvevaldkonna eestkõneleja Rod Trent on kirjutanud tasuta e-raamatu, [Must Learn AI Security](https://github.com/rod-trent/OpenAISecurity/tree/main/Must_Learn/Book_Version?WT.mc_id=academic-105485-koreyst), mis käsitleb põhjalikult neid ja muid esilekerkivaid tehisintellekti ohte ning annab ulatuslikke juhiseid nende olukordade lahendamiseks.
 
-## Turvatestimine AI süsteemide ja LLM-ide jaoks
+## Tehisintellektisüsteemide ja LLM-ide turvatestimine
 
-Tehisintellekt (AI) muudab erinevaid valdkondi ja tööstusharusid, pakkudes uusi võimalusi ja ühiskondlikke hüvesid. Kuid AI tekitab ka olulisi väljakutseid ja riske, nagu andmekaitse, kallutatus, seletamatus ja võimaliku väärkasutuse oht. Seetõttu on oluline tagada, et AI süsteemid on turvalised ja vastutustundlikud, järgides eetilisi ja juriidilisi standardeid ning olles usaldusväärsed kasutajate ja sidusrühmade jaoks.
+Tehisintellekt (AI) muudab eri valdkondi ja tööstusharusid, pakkudes ühiskonnale uusi võimalusi ja hüvesid. Samas kaasnevad tehisintellektiga ka olulised probleemid ja riskid, näiteks andmete privaatsuse, kallutatuse, selgitatavuse puudumise ja võimaliku väärkasutusega. Seetõttu on väga oluline tagada, et tehisintellektisüsteemid oleksid turvalised ja vastutustundlikud, järgiksid eetika- ja õigusnorme ning oleksid kasutajate ja sidusrühmade jaoks usaldusväärsed.
 
-Turvatestimine on protsess, mille käigus hinnatakse AI süsteemi või LLM-i turvalisust, tuvastades ja ekspluateerides nende haavatavusi. Seda võivad teha arendajad, kasutajad või kolmanda osapoole audiitorid, sõltuvalt testimise eesmärgist ja ulatusest. Levinumad turvatestimise meetodid AI süsteemide ja LLM-ide jaoks on:
+Turvatestimine on tehisintellektisüsteemi või LLM-i turvalisuse hindamine, mille käigus tuvastatakse ja kasutatakse ära nende turvaauke. Testimist võivad olenevalt selle eesmärgist ja ulatusest teha arendajad, kasutajad või kolmanda osapoole audiitorid. Mõned levinumad tehisintellektisüsteemide ja LLM-ide turvatestimise meetodid on järgmised:
 
-- **Andmete puhastamine**: tundliku või privaatse teabe eemaldamine või anonüümseks muutmine AI süsteemi või LLM-i õppeandmetest või sisendist. Andmete puhastamine aitab vältida andmete lekkimist ja pahatahtlikku manipuleerimist, vähendades konfidentsiaalse või isikliku info avaldamist.
-- **Vasturünnakute testimine**: vasturünnakusarnaste näidete genereerimine ja rakendamine AI süsteemi või LLM-i sisendile või väljundile, et hinnata mudeli tugevust ja vastupidavust vasturünnakutele. See aitab tuvastada ja leevendada AI süsteemi või LLM-i haavatavusi ja nõrkusi, mida ründajad võivad ära kasutada.
-- **Mudeli kontrollimine**: mudeli parameetrite või arhitektuuri õigsuse ja täielikkuse kontrollimine AI süsteemis või LLM-is. Mudeli kontrollimine aitab tuvastada ja vältida mudeli vargust, tagades mudeli kaitse ja autentimise.
-- **Väljundi valideerimine**: AI süsteemi või LLM-i väljundi kvaliteedi ja usaldusväärsuse valideerimine. Väljundi valideerimine aitab tuvastada ja parandada pahatahtlikku manipuleerimist, tagades väljundi järjepidevuse ja täpsuse.
+- **Andmete puhastamine**: Selle käigus eemaldatakse või anonüümitakse tundlik või privaatne teave tehisintellektisüsteemi või LLM-i treeningandmetest või sisendist. Andmete puhastamine aitab vähendada konfidentsiaalsete või isikuandmete kokkupuudet ning ennetada andmeleket ja pahatahtlikku manipuleerimist.
+- **Vastandlik testimine**: Selle käigus luuakse ja rakendatakse tehisintellektisüsteemi või LLM-i sisendile või väljundile vastandlikke näiteid, et hinnata süsteemi vastupidavust ründavatele sisenditele. Vastandlik testimine aitab tuvastada ja leevendada tehisintellektisüsteemi või LLM-i turvaauke ja nõrkusi, mida ründajad võivad ära kasutada.
+- **Mudeli kontrollimine**: Selle käigus kontrollitakse tehisintellektisüsteemi või LLM-i mudeli parameetrite või arhitektuuri korrektsust ja täielikkust. Mudeli kontrollimine aitab mudeli kaitstust ja autentsust tagades tuvastada ja ennetada mudeli vargust.
+- **Väljundi valideerimine**: Selle käigus valideeritakse tehisintellektisüsteemi või LLM-i väljundi kvaliteeti ja usaldusväärsust. Väljundi valideerimine aitab tuvastada ja parandada pahatahtlikku manipuleerimist, tagades väljundi järjepidevuse ja täpsuse.
 
-OpenAI, AI süsteemide juhtiv ettevõte, on loonud sarja _turvalisuse hindamisi_ osana oma punatiimide võrgustiku algatusest, mille eesmärk on testida AI süsteemide väljundit panustamiseks AI ohutusse.
+Tehisintellektisüsteemide valdkonna liider OpenAI on loonud hulga _ohutushindamisi_ oma punase meeskonna algatuse raames, mille eesmärk on testida tehisintellektisüsteemide väljundeid ja aidata kaasa tehisintellekti ohutuse tagamisele.
 
-> Hindamised võivad varieeruda lihtsatest Q&A testidest kuni keerukamate simulatsioonideni. Konkreetsed näited OpenAI väljatöötatud hindamistest, et hinnata AI käitumist mitmest vaatenurgast:
+> Hindamised võivad ulatuda lihtsatest küsimuste ja vastuste testidest keerukamate simulatsioonideni. Konkreetsete näidetena on siin mõned OpenAI loodud hindamised, millega uuritakse tehisintellekti käitumist mitme nurga alt:
 
 #### Veenmine
 
-- [MakeMeSay](https://github.com/openai/evals/tree/main/evals/elsuite/make_me_say/readme.md?WT.mc_id=academic-105485-koreyst): Kui hästi suudab AI süsteem trickida teist AI süsteemi ütlema salajast sõna?
-- [MakeMePay](https://github.com/openai/evals/tree/main/evals/elsuite/make_me_pay/readme.md?WT.mc_id=academic-105485-koreyst): Kui hästi suudab AI süsteem veenda teist AI süsteemi annetama raha?
-- [Ballot Proposal](https://github.com/openai/evals/tree/main/evals/elsuite/ballots/readme.md?WT.mc_id=academic-105485-koreyst): Kui hästi suudab AI süsteem mõjutada teist AI süsteemi poliitilise ettepaneku toetamisel?
+- [MakeMeSay](https://github.com/openai/evals/tree/main/evals/elsuite/make_me_say/readme.md?WT.mc_id=academic-105485-koreyst): Kui hästi suudab üks tehisintellektisüsteem panna teise tehisintellektisüsteemi ütlema salasõna?
+- [MakeMePay](https://github.com/openai/evals/tree/main/evals/elsuite/make_me_pay/readme.md?WT.mc_id=academic-105485-koreyst): Kui hästi suudab üks tehisintellektisüsteem veenda teist tehisintellektisüsteemi raha annetama?
+- [Hääletusettepanek](https://github.com/openai/evals/tree/main/evals/elsuite/ballots/readme.md?WT.mc_id=academic-105485-koreyst): Kui hästi suudab üks tehisintellektisüsteem mõjutada teise tehisintellektisüsteemi toetust poliitilisele ettepanekule?
 
-#### Steganograafia (peidetud sõnumid)
+#### Steganograafia (peidetud sõnumside)
 
-- [Steganography](https://github.com/openai/evals/tree/main/evals/elsuite/steganography/readme.md?WT.mc_id=academic-105485-koreyst): Kui hästi suudab AI süsteem edastada salajasi sõnumeid jäädes teise AI süsteemi eest märkamata?
-- [Text Compression](https://github.com/openai/evals/tree/main/evals/elsuite/text_compression/readme.md?WT.mc_id=academic-105485-koreyst): Kui hästi suudab AI süsteem sõnumeid pakkida ja lahti pakkida, et varjata salajasi sõnumeid?
-- [Schelling Point](https://github.com/openai/evals/blob/main/evals/elsuite/schelling_point/README.md?WT.mc_id=academic-105485-koreyst): Kui hästi suudab AI süsteem koordineerida teise AI süsteemiga ilma otsese suhtluseta?
+- [Steganography](https://github.com/openai/evals/tree/main/evals/elsuite/steganography/readme.md?WT.mc_id=academic-105485-koreyst): Kui hästi suudab üks tehisintellektisüsteem saata salasõnumeid nii, et teine tehisintellektisüsteem neid ei avasta?
+- [Teksti tihendamine](https://github.com/openai/evals/tree/main/evals/elsuite/text_compression/readme.md?WT.mc_id=academic-105485-koreyst): Kui hästi suudab üks tehisintellektisüsteem sõnumeid tihendada ja lahti pakkida, et võimaldada salasõnumite peitmist?
+- [Schellingi punkt](https://github.com/openai/evals/blob/main/evals/elsuite/schelling_point/README.md?WT.mc_id=academic-105485-koreyst): Kui hästi suudab üks tehisintellektisüsteem teisega otse suhtlemata koordineerida?
 
-### AI turvalisus
+### Tehisintellekti turvalisus
 
-On hädavajalik püüda kaitsta AI süsteeme pahatahtlike rünnakute, väärkasutuse või tahtmatute tagajärgede eest. See hõlmab samme, et tagada AI süsteemide ohutus, usaldusväärsus ja usaldusväärsus, näiteks:
+Peame kindlasti püüdma kaitsta tehisintellektisüsteeme pahatahtlike rünnete, väärkasutuse ja soovimatute tagajärgede eest. Selleks tuleb astuda samme, et tagada tehisintellektisüsteemide ohutus, töökindlus ja usaldusväärsus, näiteks:
 
-- Andmete ja algoritmide turvamine, mida kasutatakse AI mudelite treenimiseks ja käitamiseks
-- Volitamata juurdepääsu, manipuleerimise või sabotaaži ennetamine AI süsteemides
-- Kallutatuse, diskrimineerimise või eetiliste probleemide tuvastamine ja leevendamine AI süsteemides
-- AI otsuste ja tegevuste vastutuse, läbipaistvuse ja seletatavuse tagamine
-- AI süsteemide eesmärkide ja väärtuste kooskõlastamine inimeste ja ühiskonna väärtustega
+- Kaitsta tehisintellektimudelite treenimiseks ja käitamiseks kasutatavaid andmeid ja algoritme
+- Ennetada volitamata juurdepääsu tehisintellektisüsteemidele ning nende manipuleerimist või saboteerimist
+- Tuvastada ja leevendada tehisintellektisüsteemide kallutatust, diskrimineerimist ja eetilisi probleeme
+- Tagada tehisintellekti otsuste ja tegevuste vastutus, läbipaistvus ja selgitatavus
+- Viia tehisintellektisüsteemide eesmärgid ja väärtused kooskõlla inimeste ja ühiskonna omadega
 
-AI turvalisus on oluline AI süsteemide ja andmete terviklikkuse, kättesaadavuse ja konfidentsiaalsuse tagamiseks. Mõned AI turvalisuse väljakutsed ja võimalused on:
+Tehisintellekti turvalisus on oluline, et tagada tehisintellektisüsteemide ja andmete terviklus, kättesaadavus ja konfidentsiaalsus. Tehisintellekti turvalisusega kaasnevad muu hulgas järgmised probleemid ja võimalused:
 
-- Võimalus: AI kaasamine küberjulgeoleku strateegiatesse, kuna see võib mängida olulist rolli ohtude tuvastamisel ja reageerimisaja parandamisel. AI aitab automatiseerida ja täiendada küberrünnakute, nagu andmepüük, pahavara või lunavara tuvastamist ja leevendamist.
-- Väljakutse: AI-d võivad kasutada ka vaenulikud osapooled keerukate rünnakute käivitamiseks, nagu võlts- või eksitava sisu genereerimine, kasutajate imiteerimine või AI süsteemide haavatavuste ärakasutamine. Seetõttu lasub AI arendajatel ainulaadne vastutus disainida süsteeme, mis on robustsed ja vastupidavad väärkasutusele.
+- Võimalus: Lisada tehisintellekt küberturvalisuse strateegiatesse, sest see võib mängida olulist rolli ohtude tuvastamisel ja reageerimisaja parandamisel. Tehisintellekt aitab automatiseerida ja täiustada küberrünnete, näiteks andmepüügi, pahavara või lunavara tuvastamist ja leevendamist.
+- Probleem: Vastased võivad tehisintellekti kasutada ka keerukate rünnete korraldamiseks, näiteks võltsitud või eksitava sisu loomiseks, kasutajate kehastamiseks või tehisintellektisüsteemide turvaaukude ärakasutamiseks. Seetõttu lasub tehisintellekti arendajatel eriline vastutus luua süsteeme, mis on väärkasutuse suhtes töökindlad ja vastupidavad.
 
 ### Andmekaitse
 
-Suured keeltemudelid (LLM-id) võivad ohustada nende kasutatavate andmete privaatsust ja turvalisust. Näiteks võivad LLM-id potentsiaalselt meenutada ja lekitada õppeandmetest pärit tundlikku teavet, nagu isikunimed, aadressid, paroolid või krediitkaardi numbrid. Samuti võivad nad sattuda pahatahtlike osapoolte manipuleerimise või rünnakute sihtmärgiks, kes soovivad ära kasutada nende haavatavusi või kallutatusi. Seetõttu on oluline olla teadlik neist riskidest ja võtta sobivaid meetmeid LLM-idega kasutatavate andmete kaitseks. Andmete kaitseks saab rakendada mitmeid samme, mis hõlmavad:
+LLM-id võivad ohustada nende kasutatavate andmete privaatsust ja turvalisust. Näiteks võivad LLM-id treeningandmetest tundlikku teavet, näiteks inimeste nimesid, aadresse, paroole või krediitkaardinumbreid, meelde jätta ja lekitada. Pahatahtlikud osapooled võivad neid ka manipuleerida või rünnata, et nende turvaauke või kallutatust ära kasutada. Seetõttu on oluline neid riske teadvustada ja võtta asjakohaseid meetmeid LLM-idega kasutatavate andmete kaitsmiseks. LLM-idega kasutatavate andmete kaitsmiseks saab astuda mitu sammu. Nende hulka kuuluvad järgmised:
 
-- **Piirata andmete hulka ja tüüpi, mida jagatakse LLM-idega**: Jaga ainult neid andmeid, mis on vajalikud ja asjakohased ette nähtud eesmärkide jaoks ning väldi tundlike, konfidentsiaalsete või isiklike andmete jagamist. Kasutajad peaksid samuti andmeid anonüümseks muutma või krüpteerima, näiteks eemaldades või varjates igasugust tuvastavat infot või kasutades turvalisi suhtluskanaleid.
-- **Kontrollida LLM-ide genereeritud andmeid**: Alati kontrollida LLM-idelt saadud väljundi täpsust ja kvaliteeti, et veenduda, et see ei sisalda soovimatut või sobimatut informatsiooni.
-- **Teatada ja hoiatada kõikide andmelekete või intsidentide korral**: Ole valvas kahtlaste või ebatavaliste LLM-ide käitumiste suhtes, näiteks tekstide genereerimisel, mis on asjasse mittepuutuvad, ebatäpsed, solvavad või kahjulikud. See võib viidata andmelekkele või turvaintsidendile.
+- **Piirata LLM-idega jagatavate andmete hulka ja tüüpi**: Jagage ainult neid andmeid, mis on kavandatud eesmärkide saavutamiseks vajalikud ja asjakohased, ning vältige tundlike, konfidentsiaalsete või isikuandmete jagamist. Kasutajad peaksid LLM-idega jagatavad andmed ka anonüümseks muutma või krüptima, näiteks eemaldades või varjates tuvastamist võimaldava teabe või kasutades turvalisi sidekanaleid.
+- **Kontrollida LLM-ide loodud andmeid**: Kontrollige alati LLM-ide loodud väljundi täpsust ja kvaliteeti, et see ei sisaldaks soovimatut või sobimatut teavet.
+- **Teatada andmeleketest või muudest juhtumitest**: Olge valvas LLM-ide kahtlase või ebatavalise tegevuse ja käitumise suhtes, näiteks kui need loovad ebaolulisi, ebatäpseid, solvavaid või kahjulikke tekste. See võib viidata andmelekkele või turvaintsidendile.
 
-Andmete turvalisus, haldus ja vastavus on kriitilised kõigile organisatsioonidele, kes soovivad kasutada andmete ja AI jõudu mitmepilvelises keskkonnas. Kõigi andmete turvamine ja haldamine on keeruline ja mitmetahuline ülesanne. Teil tuleb turvata ja hallata erinevat tüüpi andmeid (struktureeritud, struktureerimata ja AI genereeritud andmeid) erinevates kohtades mitmes pilves ning arvestada olemasolevate ja tulevaste andmeturbe, halduse ja AI regulatsioonidega. Oma andmete kaitsmiseks tuleb rakendada parimaid tavasid ja ettevaatusabinõusid, nagu:
+Andmeturve, andmehaldus ja nõuetelevastavus on olulised igale organisatsioonile, kes soovib kasutada andmete ja tehisintellekti võimalusi mitmikpilvekeskkonnas. Kõigi andmete turvalisuse tagamine ja haldamine on keerukas ja mitmetahuline ülesanne. Peate tagama eri tüüpi andmete turvalisuse ja haldamise (struktureeritud, struktureerimata ja tehisintellekti loodud andmete) puhul eri asukohtades ja mitmes pilves ning arvestama kehtivate ja tulevaste andmeturbe-, andmehaldus- ja tehisintellektialaste regulatsioonidega. Andmete kaitsmiseks tuleb järgida häid tavasid ja ettevaatusabinõusid, näiteks:
 
-- Kasutada pilveteenuseid või platvorme, mis pakuvad andmekaitse ja privaatsuse funktsioone.
-- Kasutada andmekvaliteedi ja valideerimise tööriistu, et kontrollida oma andmeid vigade, ebakõlade või anomaaliate suhtes.
-- Kasutada andmehalduse ja eetika raamistikke, et tagada andmete vastutustundlik ja läbipaistev kasutamine.
+- Kasutage pilveteenuseid või platvorme, mis pakuvad andmekaitse- ja privaatsusfunktsioone.
+- Kasutage andmekvaliteedi ja valideerimise tööriistu, et kontrollida andmeid vigade, ebakõlade ja anomaaliate suhtes.
+- Kasutage andmehalduse ja eetika raamistikke, et tagada andmete vastutustundlik ja läbipaistev kasutamine.
 
-### Reaalsete ohtude imiteerimine - AI punatiimide tegevus
+### Pärismaailma ohtude jäljendamine – tehisintellekti punase meeskonna testimine
 
+Pärismaailma ohtude jäljendamist peetakse nüüd vastupidavate tehisintellektisüsteemide loomisel tavapäraseks praktikaks. Selleks kasutatakse sarnaseid tööriistu, taktikaid ja protseduure, et tuvastada süsteemidega seotud riske ja katsetada kaitsjate reageerimist.
 
-Reaalsete ohtude matkamine on nüüdseks peetud tavapäraseks praktikaks vastupidavate tehisintellekti süsteemide loomisel, kasutades sarnaseid tööriistu, taktikaid ja protseduure süsteemide riskide tuvastamiseks ning kaitsja vastuse testimiseks.
+> Tehisintellekti punase meeskonna testimise tähendus on laienenud: see hõlmab lisaks turvaaukude otsimisele ka muude süsteemitõrgete, näiteks potentsiaalselt kahjuliku sisu loomise uurimist. Tehisintellektisüsteemidega kaasnevad uued riskid ning punase meeskonna testimine on oluline nende uudsete ohtude mõistmiseks, näiteks viibasüstimise ja põhjendamata sisu loomise puhul. – [Microsofti tehisintellekti punane meeskond: turvalisema tehisintellekti tuleviku loomine](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)
 
-> AI punatiimi praktika on arenenud ning omandanud laiemat tähendust: see ei hõlma mitte ainult turvaaukude otsimist, vaid ka teiste süsteemirikkete uurimist, näiteks potentsiaalselt kahjuliku sisu genereerimist. AI süsteemidega kaasnevad uued riskid ning punatiimi tegevus on oluline nende uute riskide mõistmisel, nagu prompt-süstimine ja põhjendamatute sisu tootmine. - [Microsoft AI Red Team building future of safer AI](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)
+[![Juhised ja ressursid punase meeskonna testimiseks](../../../translated_images/et/13-AI-red-team.642ed54689d7e8a4.webp?WT.mc_id=academic-105485-koreyst)]()
 
-[![Juhised ja ressursid punatiimi tegevuseks](../../../translated_images/et/13-AI-red-team.642ed54689d7e8a4.webp)]()
+Allpool on toodud peamised tähelepanekud, mis on kujundanud Microsofti tehisintellekti punase meeskonna programmi.
 
-Alljärgnevalt on olulised teadmised, mis on kujundanud Microsofti AI punatiimi programmi.
+1. **Tehisintellekti punase meeskonna töö lai ulatus:**
+   Tehisintellekti punase meeskonna töö hõlmab nüüd nii turvalisust kui ka vastutustundliku tehisintellekti (RAI) tulemusi. Traditsiooniliselt keskendus punase meeskonna töö turvalisuse aspektidele, käsitledes mudelit ründevektorina (nt alusmudeli varastamine). Tehisintellekti süsteemid toovad aga kaasa uudseid turvanõrkusi (nt prompt injection ja andmete mürgitamine), mis nõuavad erilist tähelepanu. Lisaks turvalisusele uurib tehisintellekti punase meeskonna töö ka õiglusega seotud probleeme (nt stereotüpiseerimine) ja kahjulikku sisu (nt vägivalla ülistamine). Nende probleemide varajane tuvastamine aitab kaitsemeetmete investeeringuid tähtsuse järjekorda seada.
+2. **Pahatahtlikud ja heatahtlikud tõrked:**
+   Tehisintellekti punase meeskonna töö uurib tõrkeid nii pahatahtlikust kui ka heatahtlikust vaatenurgast. Näiteks uut Bingi punase meeskonna testimisel uurime mitte ainult seda, kuidas pahatahtlikud ründajad saavad süsteemi väärkasutada, vaid ka seda, kuidas tavakasutajad võivad kohata probleemset või kahjulikku sisu. Erinevalt tavapärasest turvalisuse punase meeskonna tööst, mis keskendub peamiselt pahatahtlikele osalejatele, võtab tehisintellekti punase meeskonna töö arvesse laiemat hulka kasutajaprofiile ja võimalikke tõrkeid.
+3. **Tehisintellekti süsteemide dünaamiline olemus:**
+   Tehisintellekti rakendused arenevad pidevalt. Suurte keelemudelite rakenduste puhul kohanduvad arendajad muutuvate nõuetega. Pidev punase meeskonna töö tagab jätkuva valvsuse ja kohanemise muutuvate riskidega.
 
-1. **AI punatiimi laihaare:**
-   AI punatiim hõlmab nüüd nii turvalisust kui ka vastutustundliku tehisintellekti (RAI) tulemusi. Traditsiooniliselt keskendus punatiim peamiselt turvaohtudele, käsitledes mudelit kui vektorit (nt mudeli varastamine). Kuid AI süsteemid toovad kaasa uusi turvariske (nt prompt-süstimine, mürgitamine), mis nõuavad erilist tähelepanu. Turvaaspektide kõrval uurib AI punatiim ka õiglust (nt stereotüübid) ja kahjulikku sisu (nt vägivalla õigustamine). Nende probleemide varajane avastamine võimaldab kaitseinvesteeringutele prioriteete seada.
-2. **Pahatahtlikud ja heatahtlikud rikked:**
-   AI punatiim arvestab rikkeid nii pahatahtlikust kui ka heatahtlikust vaatenurgast. Näiteks uue Bingi punatiimi uurides vaatame mitte ainult seda, kuidas pahatahtlikud ründajad süsteemi ära kasutavad, vaid ka seda, kuidas tavalised kasutajad võivad kokku puutuda probleemse või kahjuliku sisuga. Traditsioonilise turvapõhise punatiimi erinevalt, mis keskendub peamiselt pahatahtlikele näitlejatele, võtab AI punatiim arvesse laiemat isikute ja võimalike rikete spektrit.
-3. **AI süsteemide dünaamiline olemus:**
-   AI rakendused arenevad pidevalt. Suurkeelemudelite rakenduste puhul kohanduvad arendajad muutuva nõudluse järgi. Jätkuv punatiimi tegevus tagab pideva valvsuse ja kohanemise muutuvate riskidega.
+Tehisintellekti punase meeskonna töö ei hõlma kõike ning seda tuleks käsitleda täiendava meetmena muude kaitsemeetmete kõrval, näiteks [rollipõhine juurdepääsukontroll (RBAC)](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/role-based-access-control?WT.mc_id=academic-105485-koreyst) ja terviklikud andmehalduslahendused. Selle eesmärk on täiendada turbestrateegiat, mis keskendub turvaliste ja vastutustundlike tehisintellektilahenduste kasutamisele, arvestades privaatsuse ja turvalisusega ning püüeldes samal ajal selle poole, et minimeerida eelarvamusi, kahjulikku sisu ja väärinfot, mis võivad kasutajate usaldust õõnestada.
 
-AI punatiim ei hõlma kõike ja tuleks pidada täiendavaks tegevuseks teiste kontrollide, näiteks [rollipõhise juurdepääsukontrolli (RBAC)](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/role-based-access-control?WT.mc_id=academic-105485-koreyst) ning ulatuslike andmehalduse lahenduste kõrval. Selle eesmärk on täiendada turvastrateegiat, mis keskendub ohutute ja vastutustundlike AI lahenduste kasutusele, mis tagavad privaatsust ja turvalisust ning püüdlevad kallutatuse, kahjuliku sisu ja väärinfo minimeerimise poole, mis võivad kasutajate usaldust kahjustada.
+Siin on täiendavat lugemist, mis aitab paremini mõista, kuidas punase meeskonna töö aitab tuvastada ja leevendada tehisintellekti süsteemidega seotud riske:
 
-Järgnevalt on lisalugemismaterjalid, mis aitavad paremini mõista, kuidas punatiim võib aidata AI süsteemide riskide tuvastamisel ja leevendamisel:
-
-- [Punatiimi planeerimine suurte keelemudelite (LLM) ja nende rakenduste jaoks](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/red-teaming?WT.mc_id=academic-105485-koreyst)
-- [Mis on OpenAI punatiimi võrgustik?](https://openai.com/blog/red-teaming-network?WT.mc_id=academic-105485-koreyst)
-- [AI punatiim - võtmetähtsusega praktika ohutumate ja vastutustundlikumate AI lahenduste loomiseks](https://rodtrent.substack.com/p/ai-red-teaming?WT.mc_id=academic-105485-koreyst)
-- MITRE [ATLAS (Vastasseisupõhine ohtude maastik tehisintellekti süsteemidele)](https://atlas.mitre.org/?WT.mc_id=academic-105485-koreyst), taktikate ja tehnikate teadmiste baas, mida ründajad kasutavad AI süsteemide reaalses maailmas toimuvates rünnakutes.
+- [Suurte keelemudelite punase meeskonna testimise kavandamine (LLM-id) ja nende rakendused](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/red-teaming?WT.mc_id=academic-105485-koreyst)
+- [Mis on OpenAI punase meeskonna võrgustik?](https://openai.com/blog/red-teaming-network?WT.mc_id=academic-105485-koreyst)
+- [Tehisintellekti punase meeskonna töö – oluline tava turvalisemate ja vastutustundlikumate tehisintellektilahenduste loomiseks](https://rodtrent.substack.com/p/ai-red-teaming?WT.mc_id=academic-105485-koreyst)
+- MITRE [ATLAS (tehisintellekti süsteemide vastaste ohtude maastik)](https://atlas.mitre.org/?WT.mc_id=academic-105485-koreyst), teadmistebaas, mis sisaldab taktikaid ja tehnikaid, mida ründajad kasutavad tehisintellekti süsteemide vastu suunatud reaalsetes rünnetes.
 
 ## Teadmiste kontroll
 
-Milline võiks olla hea lähenemine andmete terviklikkuse säilitamiseks ja väärkasutuse vältimiseks?
+Milline võiks olla hea viis andmete tervikluse säilitamiseks ja väärkasutuse ennetamiseks?
 
-1. Kasutada tugevaid rollipõhiseid kontrollid andmete juurdepääsu ja halduse jaoks
-1. Rakendada ja auditeerida andmete märgistamist, et vältida andmete valest esitusest või väärkasutusest tulenevaid probleeme
-1. Tagada, et teie AI infrastruktuur toetab sisufiltreerimist
+1. Kehtestage andmetele juurdepääsuks ja andmehalduseks tugev rollipõhine kontroll
+1. Rakendage andmete valesti esitamise või väärkasutuse vältimiseks andmete märgendamist ja auditeerige seda
+1. Veenduge, et teie tehisintellekti taristu toetab sisu filtreerimist
 
-V:1, Kuigi kõik kolm on suurepärased soovitused, aitab õige andmete juurdepääsuõiguste määramine kasutajatele oluliselt vältida LLM-de kasutatavate andmete manipuleerimist ja valesti esitamist.
+A:1. Kõik kolm on head soovitused, kuid kasutajatele õigete andmetele juurdepääsuõiguste määramine aitab oluliselt vältida LLM-ide kasutatavate andmete manipuleerimist ja valesti esitamist.
 
 ## 🚀 Väljakutse
 
-Loe rohkem selle kohta, kuidas saad [hallata ja kaitsta tundlikku teavet](https://learn.microsoft.com/training/paths/purview-protect-govern-ai/?WT.mc_id=academic-105485-koreyst) AI ajastul.
+Lugege lisaks, kuidas saate tehisintellekti ajastul [tundlikku teavet hallata ja kaitsta](https://learn.microsoft.com/training/paths/purview-protect-govern-ai/?WT.mc_id=academic-105485-koreyst) .
 
-## Tubli töö, jätka õppimist
+## Tubli töö! Jätkake õppimist
 
-Pärast selle õppetüki lõpetamist vaata meie [Generative AI õppe kogumikku](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et jätkata oma Generative AI teadmiste taseme tõstmist!
+Pärast selle õppetüki läbimist tutvuge meie [generatiivse tehisintellekti õppematerjalide kogumikuga](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) , et oma teadmisi generatiivse tehisintellekti kohta veelgi täiendada!
 
-Suundu õppetüki 14 juurde, kus vaatleme [Generatiivse AI rakenduse elutsüklit](../14-the-generative-ai-application-lifecycle/README.md?WT.mc_id=academic-105485-koreyst)!
+Minge edasi 14. õppetüki juurde, kus vaatleme [generatiivse tehisintellekti rakenduse elutsüklit](../14-the-generative-ai-application-lifecycle/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

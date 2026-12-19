@@ -1,8 +1,8 @@
-# Repositooriumi tööriistad
+# Hoidla tööriistad
 
 ## Ekspordi õppekava PDF-iks
 
-Kasutage Node.js-i versiooni 22 või uuemat. Käivitage hoidla juurkataloogist:
+Kasuta Node.js 22 või uuemat. Käivita hoidla juurkaustast:
 
 ```shell
 npm ci
@@ -10,26 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-Linuxis võib Playwright vajada ka brauseri süsteemseid sõltuvusi. Installige need
+Linuxis võib Playwright vajada ka brauseri süsteemisõltuvusi. Paigalda need
 käsuga `npx playwright install --with-deps chromium`.
 
-Konverter loeb Markdowni peatükkide lingid failist `docs/_sidebar.md`, järjekorras,
-ja kirjutab `pdf/readme.pdf`. Muutke `docsifytopdf.js` sisufaile, väljundteed, printimise veeriseid või meediumirežiimi.
-Suhteliste peatükkide pildid leitakse
-nende algsetest kataloogidest. Ajutine HTML eemaldatakse alati, ka tõrke korral.
+Teisendaja loeb Markdowni peatükilinke failist `docs/_sidebar.md`, järjekorras,
+ja kirjutab `pdf/readme.pdf`. Muuda `docsifytopdf.js` sisufaile,
+väljundrada, prindiveeriseid või meediumirežiimi. Suhteliste peatükkide piltide teed lahendatakse nende
+algsetest kataloogidest. Ajutine HTML eemaldatakse alati, ka tõrke korral.
 
-Ekspordiks kasutatakse Markdown-it-i ja Playwrighti Chromiumi, mitte enam kasutusel olevat
+Eksport kasutab Markdown-it-i ja Playwrighti Chromiumit, mitte aegunud
 docsify-to-pdf-i tööriistaahelat. Renderdatud dokumendis on JavaScript keelatud.
 
 ## TypeScripti õppetundide sõltuvused
 
-TypeScripti õpperakendused vajavad Node.js-i versiooni 20 või 22 või uuemat. Need ajutiselt
-alistavad ainult nodemoni minimatch-sõltuvuse versioonile 11, sest nodemon 3.1.14
+TypeScripti õpperakendused nõuavad Node.js 20 või versiooni 22 või uuemat. Need ajutiselt
+määravad ainult nodemoni minimatchi-sõltuvuse versiooniks 11, sest nodemon 3.1.14
 nõuab endiselt versiooni 10. Hoidke kõik lukustatud minimatchi koopiad versioonil 11.0.10 või
-uuemal, sealhulgas globi transitiivne sõltuvus, mida nodemoni alistus ei
-hõlma. Versioonid 11.0.6 kuni 11.0.9 on mõjutatud turvanõrkusest
+uuemal, sealhulgas globby transitiivne sõltuvus, mida nodemoni override ei
+hõlma. Versioone 11.0.6 kuni 11.0.9 mõjutab
 [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
-Eemaldage alistus, kui nodemon toetab ülesvoolus parandatud minimatchi versiooni.
+Eemaldage override, kui nodemon toetab ülesvoolu paigatud minimatchi versiooni.
 
 ---
 
