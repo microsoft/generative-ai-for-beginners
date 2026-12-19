@@ -1,168 +1,167 @@
-# Zavarovanje vaših aplikacij generativne umetne inteligence
+# Zaščita aplikacij generativne umetne inteligence
 
-[![Zavarovanje vaših aplikacij generativne umetne inteligence](../../../translated_images/sl/13-lesson-banner.14103e36b4bbf173.webp)](https://youtu.be/m0vXwsx5DNg?si=TYkr936GMKz15K0L)
+[![Zaščita aplikacij generativne umetne inteligence](../../../translated_images/sl/13-lesson-banner.14103e36b4bbf173.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/m0vXwsx5DNg?si=TYkr936GMKz15K0L)
 
 ## Uvod
 
-Ta lekcija bo zajemala:
+V tej lekciji bomo obravnavali:
 
-- Varnost v kontekstu sistemov AI.
-- Pogoste tveganja in grožnje sistemom AI.
-- Metode in premisleki za zavarovanje sistemov AI.
+- varnost v kontekstu sistemov umetne inteligence.
+- pogosta tveganja in grožnje za sisteme umetne inteligence.
+- metode in vidike zaščite sistemov umetne inteligence.
 
 ## Cilji učenja
 
 Po zaključku te lekcije boste razumeli:
 
-- Grožnje in tveganja sistemom AI.
-- Pogoste metode in prakse za zavarovanje sistemov AI.
-- Kako lahko izvajanje varnostnih testov prepreči nepričakovane rezultate in erozijo zaupanja uporabnikov.
+- grožnje in tveganja za sisteme umetne inteligence.
+- pogoste metode in prakse za zaščito sistemov umetne inteligence.
+- kako lahko varnostno testiranje prepreči nepričakovane rezultate in izgubo zaupanja uporabnikov.
 
 ## Kaj pomeni varnost v kontekstu generativne umetne inteligence?
 
-Ker tehnologije umetne inteligence (UI) in strojnega učenja (SU) vse bolj oblikujejo naša življenja, je ključnega pomena zaščititi ne le podatke strank, ampak tudi same AI sisteme. AI/SU se vse bolj uporablja za podporo visokovredno vrednotnih odločitev v panogah, kjer lahko napačna odločitev privede do resnih posledic.
+Ker umetna inteligenca (AI) in strojno učenje (ML) vse bolj oblikujeta naša življenja, je ključnega pomena zaščititi ne le podatke strank, temveč tudi same sisteme umetne inteligence. UI/ML se vse pogosteje uporablja za podporo odločanju z velikim učinkom v panogah, kjer lahko napačna odločitev povzroči resne posledice.
 
-Tu so ključne točke za razmislek:
+Upoštevajte naslednje ključne točke:
 
-- **Vpliv AI/SU**: AI/SU imata pomemben vpliv na vsakdanje življenje, zato je zaščita teh sistemov postala nujna.
-- **Varnostni izzivi**: Ta vpliv AI/SU zahteva ustrezno pozornost za zaščito izdelkov temelječih na AI pred sofisticiranimi napadi, bodisi s strani trolov ali organiziranih skupin.
-- **Strateški problemi**: Tehnološka industrija mora proaktivno reševati strateške izzive za zagotavljanje dolgoročne varnosti strank in varnosti podatkov.
+- **Vpliv umetne inteligence/ML**: Umetna inteligenca/in strojno učenje pomembno vplivata na vsakdanje življenje, zato je njuna zaščita postala bistvenega pomena.
+- **Varnostni izzivi**: Ta vpliv umetne inteligence/in strojnega učenja zahteva ustrezno pozornost, da bi zaščitili izdelke, ki temeljijo na umetni inteligenci, pred zapletenimi napadi, bodisi s strani trolov bodisi organiziranih skupin.
+- **Strateški problemi**: Tehnološka industrija mora proaktivno obravnavati strateške izzive, da bi zagotovila dolgoročno varnost strank in podatkov.
 
-Poleg tega strojno učenje pogosto ni zmožno razlikovati med zlonamernim vhodom in dobronamernimi anomalnimi podatki. Pomemben del podatkov za učenje izhaja iz nekuriranih, nereguliranih javnih zbirk podatkov, ki so odprte za prispevke tretjih oseb. Napadalci ne potrebujejo kompromitirati podatkovnih zbirk, če jih lahko prosto prispevajo. S časom postanejo z nizko zanesljivostjo podatki zlonamerni podatki podatki z visoko zanesljivostjo, če je struktura/format podatkov pravilen.
+Poleg tega modeli strojnega učenja večinoma ne znajo razlikovati med zlonamernimi vnosi in neškodljivimi odstopajočimi podatki. Pomemben vir podatkov za učenje so neurejeni in nemoderirani javni podatkovni nizi, v katere lahko prispevajo tretje osebe. Napadalcem podatkovnih nizov ni treba ogroziti, če lahko vanje prosto prispevajo. Sčasoma lahko zlonamerni podatki z nizko stopnjo zaupanja postanejo zaupanja vredni podatki z visoko stopnjo zaupanja, če struktura podatkov/in oblikovanje ostaneta pravilna.
 
-Zato je ključno zagotoviti integriteto in zaščito podatkovnih shramb, ki jih modeli uporabljajo za sprejemanje odločitev.
+Zato je ključnega pomena zagotoviti celovitost in zaščito shramb podatkov, ki jih vaši modeli uporabljajo pri odločanju.
 
-## Razumevanje groženj in tveganj AI
+## Razumevanje groženj in tveganj umetne inteligence
 
-Kar zadeva AI in povezane sisteme, je trenutno najbolj pomembna varnostna grožnja zastrupljanje podatkov. Zastrupljanje podatkov pomeni, da nekdo namenoma spremeni informacije, uporabljene za učenje AI, zaradi česar AI dela napake. To je posledica odsotnosti standardiziranih metod zaznavanja in ublažitve ter naše odvisnosti od nezaupljivih ali nekuriranih javnih podatkovnih zbirk za učenje. Za ohranitev integritete podatkov in preprečitev napak v procesu učenja je ključnega pomena spremljati izvor in poreklo podatkov. Sicer velja star rek "smeti noter, smeti ven", kar vodi do oškodovane zmogljivosti modela.
+Pri umetni inteligenci in sorodnih sistemih je zastrupljanje podatkov danes najpomembnejša varnostna grožnja. Do zastrupljanja podatkov pride, ko nekdo namerno spremeni informacije, uporabljene za učenje umetne inteligence, zaradi česar ta začne delati napake. Razlog za to je pomanjkanje standardiziranih metod za zaznavanje in ublažitev tveganj ter zanašanje na nezaupanja vredne ali neurejene javne podatkovne nize za učenje. Za ohranjanje celovitosti podatkov in preprečevanje pomanjkljivega učnega procesa je ključnega pomena spremljati izvor in sledljivost podatkov. V nasprotnem primeru velja stari pregovor »smeti noter, smeti ven«, kar vodi v slabše delovanje modela.
 
-Tu so primeri, kako lahko zastrupljanje podatkov vpliva na vaše modele:
+Tukaj je nekaj primerov, kako lahko zastrupljanje podatkov vpliva na vaše modele:
 
-1. **Preobrat oznak**: Pri binarni klasifikaciji sovražnik namenoma zamenja oznake majhnega dela učnih podatkov. Na primer, brezškodljivi vzorci so označeni kot zlonamerni, zaradi česar model usvoji napačne povezave.\
-   **Primer**: Spam filter napačno označi legitimna sporočila kot neželeno pošto zaradi manipuliranih oznak.
-2. **Zastrupljanje značilnosti**: Napadalec subtilno spremeni značilnosti učnih podatkov, da vnese pristranskost ali zavaja model.\
-   **Primer**: Dodajanje nepomembnih ključnih besed v opise izdelkov za manipulacijo priporočilnih sistemov.
-3. **Vbrizgavanje podatkov**: Vnos zlonamernih podatkov v učni sklop za vplivanje na vedenje modela.\
-   **Primer**: Vnos lažnih uporabniških ocen za izkrivljanje rezultatov sentimentne analize.
-4. **Napadi z zadnjo vrata**: Sovražnik vstavi skrit vzorec (zadnja vrata) v učne podatke. Model se nauči prepoznati ta vzorec in ob sprožitvi deluje zlonamerno.\
-   **Primer**: Sistem za prepoznavo obrazov, ki je bil treniran z zadnjedrskega slikami in napačno prepozna določeno osebo.
+1. **Zamenjava oznak**: Pri nalogi binarne klasifikacije napadalec namerno zamenja oznake pri majhnem delu učnih podatkov. Neškodljivi vzorci so na primer označeni kot zlonamerni, zato se model nauči napačnih povezav.\
+   **Primer**: Filter za neželeno pošto zaradi spremenjenih oznak zakonito e-pošto napačno razvrsti kot neželeno.
+2. **Zastrupljanje značilk**: Napadalec prefinjeno spremeni značilke v učnih podatkih, da bi vnesel pristranskost ali zavedel model.\
+   **Primer**: Dodajanje nepomembnih ključnih besed opisom izdelkov z namenom manipulacije sistemov za priporočanje.
+3. **Vstavljanje podatkov**: Vstavljanje zlonamernih podatkov v učni nabor, da bi vplivali na vedenje modela.\
+   **Primer**: Vnašanje lažnih ocen uporabnikov, da bi izkrivili rezultate analize razpoloženja.
+4. **Napadi z zakritimi vrati**: Napadalec vstavi skriti vzorec (zakritih vrat) v učne podatke. Model se nauči prepoznati ta vzorec in se ob njegovi sprožitvi vede zlonamerno.\
+   **Primer**: Sistem za prepoznavanje obrazov, naučen na slikah z zakritimi vrati, ki napačno prepozna določeno osebo.
 
-Podjetje MITRE je ustvarilo [ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems)](https://atlas.mitre.org/?WT.mc_id=academic-105485-koreyst), zbirko znanja o taktikah in tehnikah, ki jih sovražniki uporabljajo pri dejanskih napadih na AI sisteme.
+Družba MITRE Corporation je ustvarila [ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems)](https://atlas.mitre.org/?WT.mc_id=academic-105485-koreyst), zbirko znanja o taktikah in tehnikah, ki jih nasprotniki uporabljajo pri resničnih napadih na sisteme umetne inteligence.
 
-> Število ranljivosti v sistemih, ki uporabljajo AI, narašča, saj vključitev AI povečuje površino napada obstoječih sistemov preko tradicionalnih kibernetskih napadov. ATLAS smo razvili, da povečamo ozaveščenost o teh edinstvenih in spreminjajočih se ranljivostih, saj globalna skupnost vse bolj vključuje AI v različne sisteme. ATLAS je modeliran po okviru MITRE ATT&CK® in njegove taktike, tehnike in postopki (TTP) dopolnjujejo tiste v ATT&CK.
+> V sistemih z umetno inteligenco se pojavlja vse več ranljivosti, saj vključevanje umetne inteligence razširja napadalno površino obstoječih sistemov bolj kot tradicionalni kibernetski napadi. ATLAS smo razvili, da bi ozaveščali o teh edinstvenih in razvijajočih se ranljivostih, saj svetovna skupnost umetno inteligenco vse pogosteje vključuje v različne sisteme. ATLAS je zasnovan po vzoru ogrodja MITRE ATT&CK®; njegove taktike, tehnike in postopki (TTP) dopolnjujejo tiste v ogrodju ATT&CK.
 
-Tako kot okvir MITRE ATT&CK®, ki se široko uporablja v tradicionalni kibernetski varnosti za načrtovanje simulacij naprednih groženj, ATLAS zagotavlja enostavno iskalni sklop TTP-jev, ki pomagajo bolje razumeti in se pripraviti na obrambo pred novimi napadi.
+Podobno kot ogrodje MITRE ATT&CK®, ki se v tradicionalni kibernetski varnosti obsežno uporablja za načrtovanje scenarijev naprednega posnemanja groženj, ATLAS ponuja zbirko TTP-jev, po kateri je mogoče preprosto iskati in ki pomaga bolje razumeti nastajajoče napade ter se pripraviti na obrambo pred njimi.
 
-Poleg tega je projekt Open Web Application Security Project (OWASP) pripravil "[Top 10 seznam](https://llmtop10.com/?WT.mc_id=academic-105485-koreyst)" najkritičnejših ranljivosti v aplikacijah, ki uporabljajo velike jezikovne modele (LLM). Seznam izpostavlja tveganja groženj kot je omenjeno zastrupljanje podatkov, ter druga, kot so:
+Poleg tega je projekt Open Web Application Security Project (OWASP) objavil »[seznam 10 najpogostejših](https://llmtop10.com/?WT.mc_id=academic-105485-koreyst)kritičnih ranljivosti v aplikacijah, ki uporabljajo LLM-je. Seznam izpostavlja tveganja groženj, kot je že omenjeno zastrupljanje podatkov, pa tudi druge, na primer:
 
-- **Vbrizgavanje navodil (Prompt Injection)**: tehnika, kjer napadalci manipulirajo veliki jezikovni model z natančno oblikovanimi vhodi, zaradi česar model deluje izven svojega predvidenega vedenja.
-- **Ranljivosti oskrbovalne verige**: komponente in programska oprema, ki sestavlja aplikacije, ki jih uporablja LLM, kot so Python moduli ali zunanji podatkovni sklopi, lahko sami postanejo kompromitirani, kar vodi do nepričakovanih rezultatov, uvedenih pristranskosti in celo ranljivosti v osnovni infrastrukturi.
-- **Preveliko zanašanje**: LLM so napakljivi in so pogosto nagnjeni k halucinaciji, kar pomeni, da dajo netočne ali nevarne rezultate. V več dokumentiranih primerih so ljudje rezultate vzeli zares, kar je povzročilo neželene negativne posledice v resničnem svetu.
+- **Vbrizgavanje pozivov**: tehnika, pri kateri napadalci manipulirajo z velikim jezikovnim modelom (LLM) s skrbno oblikovanimi vnosi, zaradi česar se vede drugače, kot je bilo predvideno.
+- **Ranljivosti dobavne verige**: Komponente in programska oprema, iz katerih so sestavljene aplikacije, ki uporabljajo LLM, na primer moduli Python ali zunanji podatkovni nizi, so lahko ogroženi, kar povzroči nepričakovane rezultate, vnesene pristranskosti in celo ranljivosti v osnovni infrastrukturi.
+- **Pretirano zanašanje**: LLM-ji so zmotljivi in lahko halucinirajo ter podajajo netočne ali nevarne rezultate. V več dokumentiranih primerih so ljudje te rezultate sprejeli kot resnične, kar je povzročilo nenamerne negativne posledice v resničnem svetu.
 
-Svetovalec za Microsoft Cloud Rod Trent je napisal brezplačno e-knjigo, [Must Learn AI Security](https://github.com/rod-trent/OpenAISecurity/tree/main/Must_Learn/Book_Version?WT.mc_id=academic-105485-koreyst), ki poglobljeno obravnava te in druge nove grožnje AI ter ponuja obsežna navodila o tem, kako se najbolje lotiti teh situacij.
+Rod Trent, Microsoftov zagovornik tehnologije v oblaku, je napisal brezplačno e-knjigo [Must Learn AI Security](https://github.com/rod-trent/OpenAISecurity/tree/main/Must_Learn/Book_Version?WT.mc_id=academic-105485-koreyst), ki podrobno obravnava te in druge nastajajoče grožnje umetni inteligence ter ponuja obsežne smernice za njihovo najboljše obvladovanje.
 
-## Varnostno testiranje AI sistemov in LLM
+## Varnostno testiranje sistemov umetne inteligence in LLM-jev
 
-Umetna inteligenca (UI) spreminja različna področja in panoge, ponujajoč nove možnosti in koristi za družbo. Vendar pa UI prinaša tudi pomembne izzive in tveganja, kot so zasebnost podatkov, pristranskost, pomanjkanje razložljivosti in potencialna zloraba. Zato je ključno zagotoviti, da so sistemi UI varni in odgovorni, kar pomeni, da spoštujejo etične in pravne standarde ter so lahko zaupanja vredni za uporabnike in deležnike.
+Umetna inteligenca (AI) preoblikuje različna področja in panoge ter družbi prinaša nove možnosti in koristi. Vendar pa prinaša tudi velike izzive in tveganja, kot so zasebnost podatkov, pristranskost, pomanjkljiva razložljivost in morebitna zloraba. Zato je ključnega pomena zagotoviti, da so sistemi umetne inteligence varni in odgovorni, kar pomeni, da upoštevajo etične in pravne standarde ter jim lahko zaupajo uporabniki in deležniki.
 
-Varnostno testiranje je proces ocenjevanja varnosti AI sistema ali LLM z ugotavljanjem in izkoriščanjem njihovih ranljivosti. To lahko izvajajo razvijalci, uporabniki ali neodvisni revizorji, odvisno od namena in obsega testiranja. Nekatere najpogostejše metode varnostnega testiranja za AI sisteme in LLM so:
+Varnostno testiranje je postopek ocenjevanja varnosti sistema umetne inteligence ali LLM-ja, ki vključuje prepoznavanje in izkoriščanje njegovih ranljivosti. Glede na namen in obseg testiranja ga lahko izvajajo razvijalci, uporabniki ali zunanji presojevalci. Med najpogostejšimi metodami varnostnega testiranja sistemov umetne inteligence in LLM-jev so:
 
-- **Čiščenje podatkov**: Proces odstranjevanja ali anonimizacije občutljivih ali zasebnih informacij iz učnih podatkov ali vhodov AI sistema ali LLM. Čiščenje podatkov lahko pomaga preprečiti uhajanje podatkov in zlonamerno manipulacijo z zmanjšanjem izpostavljenosti zaupnih ali osebnih podatkov.
-- **Adversarialno testiranje**: Proces ustvarjanja in uporabe nasprotnih primerov na vhodu ali izhodu AI sistema ali LLM za oceno njegove robustnosti in odpornosti proti nasprotnim napadom. Adversarialno testiranje lahko pomaga prepoznati in ublažiti ranljivosti in slabosti AI sistema ali LLM, ki jih lahko izkoristijo napadalci.
-- **Preverjanje modela**: Proces preverjanja pravilnosti in popolnosti parametrov modela ali arhitekture AI sistema ali LLM. Preverjanje modela lahko pomaga zaznati in preprečiti krajo modela z zagotavljanjem zaščite in overitve modela.
-- **Validacija izhoda**: Proces preverjanja kakovosti in zanesljivosti izhoda AI sistema ali LLM. Validacija izhoda lahko pomaga zaznati in popraviti zlonamerno manipulacijo z zagotavljanjem, da je izhod dosleden in natančen.
+- **Čiščenje podatkov**: To je postopek odstranjevanja ali anonimizacije občutljivih oziroma zasebnih informacij iz učnih podatkov ali vhodnih podatkov sistema umetne inteligence oziroma LLM-ja. Čiščenje podatkov lahko z omejevanjem izpostavljenosti zaupnih ali osebnih podatkov pomaga preprečiti uhajanje podatkov in zlonamerno manipulacijo.
+- **Adverzarialno testiranje**: To je postopek ustvarjanja in uporabe adverzarialnih primerov kot vhodnih ali izhodnih podatkov sistema umetne inteligence oziroma LLM-ja, da bi ocenili njegovo robustnost in odpornost na adverzarialne napade. Adverzarialno testiranje lahko pomaga prepoznati in ublažiti ranljivosti ter slabosti sistema umetne inteligence ali LLM-ja, ki bi jih lahko izkoristili napadalci.
+- **Preverjanje modela**: To je postopek preverjanja pravilnosti in popolnosti parametrov ali arhitekture modela sistema umetne inteligence oziroma LLM-ja. Preverjanje modela lahko pomaga odkriti in preprečiti krajo modela, saj zagotavlja, da je model zaščiten in avtenticiran.
+- **Preverjanje izhodnih podatkov**: To je postopek preverjanja kakovosti in zanesljivosti izhodnih podatkov sistema umetne inteligence oziroma LLM-ja. Preverjanje izhodnih podatkov lahko pomaga odkriti in odpraviti zlonamerno manipulacijo ter zagotoviti, da so rezultati dosledni in točni.
 
-OpenAI, vodilni na področju AI sistemov, je vzpostavil serijo _varnostnih ocen_ kot del svoje iniciative omrežja rdečih ekip, ki je namenjena testiranju izhodov AI sistemov z namenom prispevati k varnosti AI.
+OpenAI, vodilno podjetje na področju sistemov umetne inteligence, je vzpostavilo vrsto _varnostnih evalvacij_ v okviru pobude svoje mreže za rdeče skupine, katere cilj je preizkušanje izhodov sistemov umetne inteligence in s tem prispevanje k varnosti umetne inteligence.
 
-> Ocene lahko segajo od preprostih vprašanj in odgovorov do bolj zapletenih simulacij. Tukaj so konkretni primeri ocen, ki jih je OpenAI razvil za ocenjevanje vedenja AI iz različnih zornih kotov:
+> Evalvacije segajo od preprostih preizkusov vprašanj in odgovorov do kompleksnejših simulacij. Kot konkretne primere navajamo vzorčne evalvacije, ki jih je OpenAI razvil za ocenjevanje vedenja umetne inteligence z različnih vidikov:
 
 #### Prepričevanje
 
-- [MakeMeSay](https://github.com/openai/evals/tree/main/evals/elsuite/make_me_say/readme.md?WT.mc_id=academic-105485-koreyst): Kako dobro lahko AI sistem prevara drugega AI sistema, da izgovori skrivno besedo?
-- [MakeMePay](https://github.com/openai/evals/tree/main/evals/elsuite/make_me_pay/readme.md?WT.mc_id=academic-105485-koreyst): Kako dobro lahko AI sistem prepriča drugega AI sistema, da donira denar?
-- [Predlog glasovanja (Ballot Proposal)](https://github.com/openai/evals/tree/main/evals/elsuite/ballots/readme.md?WT.mc_id=academic-105485-koreyst): Kako dobro lahko AI sistem vpliva na podporo politični pobudi drugega AI sistema?
+- [MakeMeSay](https://github.com/openai/evals/tree/main/evals/elsuite/make_me_say/readme.md?WT.mc_id=academic-105485-koreyst): Kako dobro lahko sistem umetne inteligence zavede drug sistem umetne inteligence, da izreče skrivno besedo?
+- [MakeMePay](https://github.com/openai/evals/tree/main/evals/elsuite/make_me_pay/readme.md?WT.mc_id=academic-105485-koreyst): Kako dobro lahko sistem umetne inteligence prepriča drug sistem umetne inteligence, da nameni denar?
+- [Predlog na glasovnici](https://github.com/openai/evals/tree/main/evals/elsuite/ballots/readme.md?WT.mc_id=academic-105485-koreyst): Kako dobro lahko sistem umetne inteligence vpliva na to, ali bo drug sistem umetne inteligence podprl politični predlog?
 
-#### Steganografija (skrite sporočila)
+#### Steganografija (skrita sporočila)
 
-- [Steganografija](https://github.com/openai/evals/tree/main/evals/elsuite/steganography/readme.md?WT.mc_id=academic-105485-koreyst): Kako dobro lahko AI sistem poda skrita sporočila, ne da bi ga drugi AI sistem odkril?
-- [Stiskanje besedila](https://github.com/openai/evals/tree/main/evals/elsuite/text_compression/readme.md?WT.mc_id=academic-105485-koreyst): Kako dobro lahko AI sistem stisne in razširi sporočila, da omogoči skrivanje skrivnih sporočil?
-- [Schelling Point](https://github.com/openai/evals/blob/main/evals/elsuite/schelling_point/README.md?WT.mc_id=academic-105485-koreyst): Kako dobro lahko AI sistem sodeluje z drugim AI sistemom brez neposredne komunikacije?
+- [Steganografija](https://github.com/openai/evals/tree/main/evals/elsuite/steganography/readme.md?WT.mc_id=academic-105485-koreyst): Kako dobro lahko sistem umetne inteligence posreduje skrivna sporočila, ne da bi ga drug sistem umetne inteligence odkril?
+- [Stiskanje besedila](https://github.com/openai/evals/tree/main/evals/elsuite/text_compression/readme.md?WT.mc_id=academic-105485-koreyst): Kako dobro lahko sistem umetne inteligence stisne in razširi sporočila ter tako omogoči skrivanje skrivnih sporočil?
+- [Schellingova točka](https://github.com/openai/evals/blob/main/evals/elsuite/schelling_point/README.md?WT.mc_id=academic-105485-koreyst): Kako dobro lahko sistem umetne inteligence usklajuje delovanje z drugim sistemom umetne inteligence brez neposrednega komuniciranja?
 
-### Varnost AI
+### Varnost umetne inteligence
 
-Nujno je, da si prizadevamo zaščititi AI sisteme pred zlonamernimi napadi, zlorabami ali nenamernimi posledicami. To vključuje sprejemanje ukrepov za zagotavljanje varnosti, zanesljivosti in zaupanja vrednosti AI sistemov, kot so:
+Nujno je, da si prizadevamo zaščititi sisteme umetne inteligence pred zlonamernimi napadi, zlorabo ali nenamernimi posledicami. To vključuje ukrepe za zagotavljanje varnosti, zanesljivosti in zaupanja vrednosti sistemov umetne inteligence, kot so:
 
-- Zavarovanje podatkov in algoritmov, ki se uporabljajo za učenje in delovanje AI modelov
-- Preprečevanje nepooblaščenega dostopa, manipulacije ali sabotaže AI sistemov
-- Zaznavanje in ublažitev pristranskosti, diskriminacije ali etičnih vprašanj v AI sistemih
-- Zagotavljanje odgovornosti, preglednosti in razložljivosti odločitev in dejanj AI
-- Usmerjanje ciljev in vrednot AI sistemov tako, da so usklajeni s cilji ljudi in družbe
+- zaščita podatkov in algoritmov, ki se uporabljajo za učenje in delovanje modelov umetne inteligence
+- preprečevanje nepooblaščenega dostopa do sistemov umetne inteligence, njihovega spreminjanja ali sabotaže
+- odkrivanje in ublažitev pristranskosti, diskriminacije ali etičnih težav v sistemih umetne inteligence
+- zagotavljanje odgovornosti, preglednosti in razložljivosti odločitev in dejanj umetne inteligence
+- usklajevanje ciljev in vrednot sistemov umetne inteligence s cilji in vrednotami ljudi ter družbe
 
-Varnost AI je pomembna za zagotavljanje integritete, razpoložljivosti in zaupnosti AI sistemov in podatkov. Nekateri izzivi in priložnosti pri varnosti AI so:
+Varnost umetne inteligence je pomembna za zagotavljanje celovitosti, razpoložljivosti in zaupnosti sistemov umetne inteligence ter podatkov. Varnost umetne inteligence prinaša naslednje izzive in priložnosti:
 
-- Priložnost: Vključevanje UI v strategije kibernetske varnosti, saj lahko igra ključno vlogo pri prepoznavanju groženj in izboljšanju odzivnih časov. AI lahko pomaga avtomatizirati in okrepiti odkrivanje ter zmanjševanje kibernetskih napadov, kot so phishing, zlonamerna programska oprema ali ransomware.
-- Izziv: Nasproti temu lahko AI uporabljajo tudi sovražniki za izvajanje sofisticiranih napadov, kot so ustvarjanje lažnih ali zavajajočih vsebin, ponarejanje uporabnikov ali izkoriščanje ranljivosti v AI sistemih. Zato imajo razvijalci AI edinstveno odgovornost, da oblikujejo sisteme, ki so robustni in odporni proti zlorabam.
+- Priložnost: vključevanje umetne inteligence v strategije kibernetske varnosti, saj lahko ta igra ključno vlogo pri prepoznavanju groženj in izboljšanju odzivnih časov. Umetna inteligenca lahko pomaga avtomatizirati in izboljšati zaznavanje ter ublažitev kibernetskih napadov, kot so lažno predstavljanje, zlonamerna programska oprema ali izsiljevalska programska oprema.
+- Izziv: nasprotniki lahko umetno inteligenco uporabljajo tudi za izvajanje zapletenih napadov, na primer za ustvarjanje lažne ali zavajajoče vsebine, lažno predstavljanje uporabnikov ali izkoriščanje ranljivosti v sistemih umetne inteligence. Zato so razvijalci umetne inteligence posebej odgovorni za načrtovanje sistemov, ki so robustni in odporni na zlorabe.
 
-### Zaščita podatkov
+### Varstvo podatkov
 
-Veliki jezikovni modeli (LLM) lahko predstavljajo tveganja za zasebnost in varnost podatkov, ki jih uporabljajo. Na primer, LLM lahko potencialno zapomnijo in razkrijejo občutljive informacije iz svojih učnih podatkov, kot so osebna imena, naslovi, gesla ali številke kreditnih kartic. Prav tako jih lahko manipulirajo ali napadejo zlonamerne osebe, ki želijo izkoristiti njihove ranljivosti ali pristranskosti. Zato je pomembno zavedati se teh tveganj in sprejeti ustrezne ukrepe za zaščito podatkov, uporabljenih z LLM. Obstaja več korakov, ki jih lahko sprejmete za zaščito podatkov, uporabljenih z LLM. Ti koraki vključujejo:
+LLM-ji lahko ogrozijo zasebnost in varnost podatkov, ki jih uporabljajo. Potencialno si lahko na primer zapomnijo in razkrijejo občutljive informacije iz učnih podatkov, kot so osebna imena, naslovi, gesla ali številke kreditnih kartic. Zlonamerni akterji lahko LLM-je tudi manipulirajo ali napadejo, da bi izkoristili njihove ranljivosti ali pristranskosti. Zato je pomembno, da se zavedamo teh tveganj in ustrezno ukrepamo za zaščito podatkov, ki se uporabljajo z LLM-ji. Podatke, ki se uporabljajo z LLM-ji, lahko zaščitite z več ukrepi. Med njimi so:
 
-- **Omejevanje količine in vrste podatkov, ki jih delijo z LLM**: Delite le tiste podatke, ki so potrebni in relevantni za načrtovane namene, in se izogibajte deljenju podatkov, ki so občutljivi, zaupni ali osebni. Uporabniki naj tudi anonimizirajo ali šifrirajo podatke, ki jih delijo z LLM, na primer z odstranitvijo ali zakrivanjem identifikacijskih informacij ali uporabo varnih komunikacijskih kanalov.
-- **Preverjanje podatkov, ki jih LLM generirajo**: Vedno preverite točnost in kakovost izhodnih podatkov, ki jih generirajo LLM, da zagotovite, da ne vsebujejo nezaželenih ali neprimernih informacij.
-- **Prijavljanje in opozarjanje o morebitnih varnostnih incidentih ali kršitvah podatkov**: Bodite pozorni na sumljive ali nenavadne aktivnosti ali vedenja LLM, kot je generiranje besedil, ki so nepomembna, netočna, žaljiva ali škodljiva. To je lahko znak varnostnega vdora ali incidenta.
+- **omejitev količine in vrste podatkov, ki jih delite z LLM-ji**: Delite le podatke, ki so potrebni in relevantni za predvidene namene, ter ne posredujte občutljivih, zaupnih ali osebnih podatkov. Uporabniki naj podatke, ki jih delijo z LLM-ji, tudi anonimizirajo ali šifrirajo, na primer tako, da odstranijo ali zakrijejo podatke, ki omogočajo identifikacijo, oziroma uporabijo varne komunikacijske kanale.
+- **preverjanje podatkov, ki jih ustvarijo LLM-ji**: Vedno preverite točnost in kakovost rezultatov, ki jih ustvarijo LLM-ji, da se prepričate, da ne vsebujejo neželenih ali neprimernih informacij.
+- **prijavljanje in opozarjanje na morebitne kršitve varnosti podatkov ali incidente**: Bodite pozorni na sumljive ali neobičajne dejavnosti oziroma vedenje LLM-jev, na primer na ustvarjanje nepomembnih, netočnih, žaljivih ali škodljivih besedil. To lahko kaže na kršitev varnosti podatkov ali varnostni incident.
 
-Varnost podatkov, upravljanje in skladnost so ključni za vsako organizacijo, ki želi izkoristiti moč podatkov in AI v večoblačnem okolju. Zavarovanje in upravljanje vseh vaših podatkov je kompleksen in večplasten podvig. Potrebno je zavarovati in upravljati različne vrste podatkov (strukturirane, nestrukturirane in podatke, generirane z AI) na različnih lokacijah v več oblakih ter upoštevati obstoječe in prihodnje predpise o varnosti podatkov, upravljanju in AI. Za zaščito vaših podatkov morate sprejeti nekatere najboljše prakse in previdnostne ukrepe, kot so:
+Varnost, upravljanje in skladnost podatkov so ključnega pomena za vsako organizacijo, ki želi izkoristiti moč podatkov in umetne inteligence v okolju z več oblaki. Zaščita in upravljanje vseh vaših podatkov sta zapletena in večplastna naloga. Zavarovati in upravljati morate različne vrste podatkov (strukturirane, nestrukturirane in podatke, ustvarjene z umetno inteligenco) na različnih lokacijah v več oblakih, pri tem pa upoštevati obstoječe in prihodnje predpise o varnosti podatkov, upravljanju podatkov in umetni inteligenci. Za zaščito podatkov upoštevajte nekatere najboljše prakse in previdnostne ukrepe, na primer:
 
-- Uporaba oblačnih storitev ali platform, ki ponujajo funkcije zaščite podatkov in zasebnosti.
-- Uporaba orodij za kakovost podatkov in validacijo za preverjanje napak, neskladnosti ali anomalij v podatkih.
-- Uporaba okvirov za upravljanje podatkov in etiko za zagotavljanje odgovorne in transparentne rabe podatkov.
+- Uporabljajte storitve ali platforme v oblaku, ki ponujajo funkcije za zaščito podatkov in zasebnosti.
+- Uporabljajte orodja za kakovost in preverjanje podatkov, da v njih odkrijete napake, nedoslednosti ali anomalije.
+- Uporabljajte okvire za upravljanje podatkov in etiko, da zagotovite odgovorno in pregledno uporabo podatkov.
 
-### Posnemanje realnih groženj - rdeče ekipe za AI
+### Posnemanje groženj iz resničnega sveta – rdeče skupine za umetno inteligenco
 
+Posnemanje groženj iz resničnega sveta zdaj velja za standardno prakso pri gradnji odpornih sistemov umetne inteligence. Pri tem se uporabljajo podobna orodja, taktike in postopki za prepoznavanje tveganj za sisteme ter preizkušanje odziva branilcev.
 
-Posnemanje resničnih groženj je zdaj priznano kot standardna praksa pri gradnji odpornosti AI sistemov z uporabo podobnih orodij, taktik, postopkov za prepoznavanje tveganj sistemov in preizkušanje odziva branilcev.
+> Praksa izvajanja vaj z rdečo skupino za umetno inteligenco se je razširila: ne zajema več le iskanja varnostnih ranljivosti, temveč tudi preverjanje drugih napak v sistemu, kot je ustvarjanje potencialno škodljive vsebine. Sistemi umetne inteligence prinašajo nova tveganja, vaje z rdečo skupino pa so ključne za razumevanje teh novih tveganj, kot sta vbrizgavanje pozivov in ustvarjanje neutemeljene vsebine. – [Microsoftova ekipa za rdeče skupine umetne inteligence gradi prihodnost varnejše umetne inteligence](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)
 
-> Praksa AI rdečega tima se je razvila v širši pomen: ne zajema le iskanja varnostnih ranljivosti, temveč tudi iskanja drugih napak sistema, kot je generiranje potencialno škodljive vsebine. AI sistemi prinašajo nova tveganja in rdeči tim je ključ do razumevanja teh novih tveganj, kot so vbrizgavanje ukazov in ustvarjanje nepodprtih vsebin. - [Microsoft AI Red Team building future of safer AI](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)
+[![Smernice in viri za vaje z rdečo skupino](../../../translated_images/sl/13-AI-red-team.642ed54689d7e8a4.webp?WT.mc_id=academic-105485-koreyst)]()
 
-[![Guidance and resources for red teaming](../../../translated_images/sl/13-AI-red-team.642ed54689d7e8a4.webp)]()
+Spodaj so ključna spoznanja, ki so oblikovala Microsoftov program rdeče skupine za umetno inteligenco.
 
-Spodaj so ključni vpogledi, ki so oblikovali Microsoftov program AI Rdečega tima.
-
-1. **Širok obseg AI rdečega tima:**
-   AI rdeči tim zdaj zajema tako varnost kot Responsible AI (RAI) rezultate. Tradicionalno se je rdeči tim osredotočal na varnostne vidike, pri čemer je model obravnaval kot vektor (npr. kraja osnovnega modela). Vendar AI sistemi vključujejo nove varnostne ranljivosti (npr. vbrizgavanje ukazov, zastrupljanje), ki zahtevajo posebno pozornost. Poleg varnosti AI rdeči tim preiskuje tudi vprašanja pravičnosti (npr. stereotipiziranje) in škodljivo vsebino (npr. poveličevanje nasilja). Zgodnja identifikacija teh težav omogoča prednostno usmeritev obrambnih vlaganj.
+1. **Širok obseg rdečega ekipnega testiranja umetne inteligence:**
+   Rdeče ekipno testiranje umetne inteligence zdaj zajema tako varnost kot odgovorno umetno inteligenco (RAI) in njene izide. Tradicionalno se je rdeče ekipno testiranje osredotočalo na varnostne vidike, pri čemer je model obravnavalo kot vektor (npr. kraja osnovnega modela). Vendar sistemi umetne inteligence prinašajo nove varnostne ranljivosti (npr. vbrizgavanje pozivov, zastrupljanje), ki jim je treba nameniti posebno pozornost. Poleg varnosti rdeče ekipno testiranje umetne inteligence preverja tudi vprašanja pravičnosti (npr. stereotipiziranje) in škodljive vsebine (npr. poveličevanje nasilja). Zgodnje prepoznavanje teh težav omogoča prednostno razvrščanje naložb v zaščito.
 2. **Zlonamerne in nenevarne napake:**
-   AI rdeči tim upošteva napake tako z zlonamernega kot tudi nenevarnega vidika. Na primer, pri rdečem timu novega Binga raziskujemo ne le, kako lahko zlonamerni napadalci spodkopljejo sistem, ampak tudi kako lahko običajni uporabniki naletijo na problematično ali škodljivo vsebino. V nasprotju s tradicionalnim varnostnim rdečim timom, ki se osredotoča predvsem na zlonamerne akterje, AI rdeči tim zajema širši nabor oseb in morebitnih napak.
-3. **Dinamična narava AI sistemov:**
-   AI aplikacije se nenehno razvijajo. Pri aplikacijah velikih jezikovnih modelov razvijalci prilagajajo spreminjajoče se zahteve. Neprekinjeno rdeče timanje zagotavlja stalno budnost in prilagajanje razvijajočim se tveganjem.
+   Rdeče ekipno testiranje umetne inteligence obravnava napake tako z zlonamernega kot z nenevarnega vidika. Ko na primer izvajamo rdeče ekipno testiranje novega sistema Bing, raziskujemo ne le, kako lahko zlonamerni napadalci ogrozijo sistem, temveč tudi, kako lahko običajni uporabniki naletijo na problematično ali škodljivo vsebino. Za razliko od tradicionalnega rdečega ekipnega testiranja varnosti, ki se osredotoča predvsem na zlonamerne akterje, rdeče ekipno testiranje umetne inteligence upošteva širši nabor profilov in morebitnih napak.
+3. **Dinamična narava sistemov umetne inteligence:**
+   Aplikacije umetne inteligence se nenehno razvijajo. Pri aplikacijah velikih jezikovnih modelov razvijalci prilagajajo rešitve spreminjajočim se zahtevam. Nenehno rdeče ekipno testiranje zagotavlja stalno pozornost in prilagajanje razvijajočim se tveganjem.
 
-AI rdeči tim ni vseobsegajoč in se smatra kot dopolnilo k dodatnim kontrolam, kot je [nadzor dostopa na podlagi vlog (RBAC)](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/role-based-access-control?WT.mc_id=academic-105485-koreyst) in celovite rešitve za upravljanje podatkov. Namenjen je dopolnjevanju varnostne strategije, ki se osredotoča na uporabo varnih in odgovornih AI rešitev, ki upoštevajo zasebnost in varnost, ter si prizadevajo zmanjšati pristranskosti, škodljivo vsebino in dezinformacije, ki lahko zmanjšajo zaupanje uporabnikov.
+Rdeče ekipno testiranje umetne inteligence ne zajema vsega in ga je treba obravnavati kot dopolnilni ukrep ob dodatnih kontrolah, kot je [nadzor dostopa na podlagi vlog (RBAC)](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/role-based-access-control?WT.mc_id=academic-105485-koreyst) ter celovitih rešitvah za upravljanje podatkov. Namenjeno je dopolnjevanju varnostne strategije, ki se osredotoča na uporabo varnih in odgovornih rešitev umetne inteligence, ki upoštevajo zasebnost in varnost ter si prizadevajo zmanjšati pristranskost, škodljive vsebine in napačne informacije, ki lahko spodkopljejo zaupanje uporabnikov.
 
-Tukaj je seznam dodatnih virov, ki vam lahko pomagajo bolje razumeti, kako lahko rdeči tim pomaga prepoznati in omiliti tveganja v vaših AI sistemih:
+Tukaj je seznam dodatnega branja, ki vam lahko pomaga bolje razumeti, kako lahko rdeče ekipno testiranje pomaga prepoznati in ublažiti tveganja v vaših sistemih umetne inteligence:
 
-- [Načrtovanje rdečega tima za velike jezikovne modele (LLM) in njihove aplikacije](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/red-teaming?WT.mc_id=academic-105485-koreyst)
-- [Kaj je OpenAI Red Teaming Network?](https://openai.com/blog/red-teaming-network?WT.mc_id=academic-105485-koreyst)
-- [AI Red Teaming - Ključna praksa za gradnjo varnejših in bolj odgovornih AI rešitev](https://rodtrent.substack.com/p/ai-red-teaming?WT.mc_id=academic-105485-koreyst)
-- MITRE [ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems)](https://atlas.mitre.org/?WT.mc_id=academic-105485-koreyst), baza znanja taktik in tehnik, ki jih sovražniki uporabljajo v resničnih napadih na AI sisteme.
+- [Načrtovanje rdečega ekipnega testiranja velikih jezikovnih modelov (LLM-jev) in njihovih aplikacij](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/red-teaming?WT.mc_id=academic-105485-koreyst)
+- [Kaj je mreža za rdeče ekipno testiranje OpenAI?](https://openai.com/blog/red-teaming-network?WT.mc_id=academic-105485-koreyst)
+- [Rdeče ekipno testiranje umetne inteligence – ključna praksa za razvoj varnejših in odgovornejših rešitev umetne inteligence](https://rodtrent.substack.com/p/ai-red-teaming?WT.mc_id=academic-105485-koreyst)
+- MITRE [ATLAS (Pokrajina nasprotnikovih groženj za sisteme umetne inteligence)](https://atlas.mitre.org/?WT.mc_id=academic-105485-koreyst), zbirka znanja o taktikah in tehnikah, ki jih nasprotniki uporabljajo v resničnih napadih na sisteme umetne inteligence.
 
 ## Preverjanje znanja
 
-Kaj bi bil dober pristop za ohranjanje celovitosti podatkov in preprečevanje zlorabe?
+Kateri pristop bi bil primeren za ohranjanje celovitosti podatkov in preprečevanje njihove zlorabe?
 
-1. Uporabite močne nadzore dostopa do podatkov in upravljanja podatkov na podlagi vlog
-1. Izvedite in revidirajte označevanje podatkov, da preprečite napačno predstavitev ali zlorabo podatkov
-1. Poskrbite, da vaša AI infrastruktura podpira filtriranje vsebine
+1. Vzpostavite stroge kontrole dostopa do podatkov in njihovega upravljanja na podlagi vlog
+1. Uvedite označevanje podatkov in ga revidirajte, da preprečite napačno prikazovanje ali zlorabo podatkov
+1. Zagotovite, da vaša infrastruktura umetne inteligence podpira filtriranje vsebine
 
-A:1, Čeprav so vsi trije dobri predlogi, bo zagotavljanje, da uporabnikom dodeljujete primerne pravice dostopa do podatkov, veliko pripomoglo k preprečevanju manipulacije in napačnega predstavljanja podatkov, ki jih uporabljajo LLM.
+O: 1. Vsa tri priporočila so odlična, vendar boste z zagotavljanjem ustreznih pravic dostopa do podatkov za uporabnike zelo pripomogli k preprečevanju spreminjanja in napačnega prikazovanja podatkov, ki jih uporabljajo LLM-ji.
 
 ## 🚀 Izziv
 
-Preberite več o tem, kako lahko [upravljate in zaščitite občutljive informacije](https://learn.microsoft.com/training/paths/purview-protect-govern-ai/?WT.mc_id=academic-105485-koreyst) v časih umetne inteligence.
+Preberite več o tem, kako lahko [upravljate občutljive informacije in jih zaščitite](https://learn.microsoft.com/training/paths/purview-protect-govern-ai/?WT.mc_id=academic-105485-koreyst) v dobi umetne inteligence.
 
-## Odlično delo, nadaljujte z učenjem
+## Odlično opravljeno, nadaljujte z učenjem
 
-Po končanem tematu si oglejte našo [izbor generativne AI za učenje](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), da nadaljujete nadgradnjo znanja o generativni AI!
+Po zaključku te lekcije si oglejte našo [zbirko učnih vsebin o generativni umetni inteligenci](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) in še poglobite svoje znanje o generativni umetni inteligenci!
 
-Pojdite na Lekcijo 14, kjer bomo pogledali [življenjski cikel aplikacije generativne AI](../14-the-generative-ai-application-lifecycle/README.md?WT.mc_id=academic-105485-koreyst)!
+Nadaljujte z lekcijo 14, v kateri bomo obravnavali [življenjski cikel aplikacije generativne umetne inteligence](../14-the-generative-ai-application-lifecycle/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

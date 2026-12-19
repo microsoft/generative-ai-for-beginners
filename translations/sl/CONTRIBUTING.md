@@ -1,15 +1,15 @@
 # Prispevanje
 
-Ta projekt spodbuja prispevke in predloge. Za večino prispevkov morate
-sprejeti pogodbo o licenci za prispevke (CLA) in izjaviti, da imate pravico
-in nam to pravico tudi dejansko podeliti, da uporabimo vaš prispevek. Podrobnosti najdete na
+Ta projekt pozdravlja prispevke in predloge. Za večino prispevkov morate
+se strinjati z licenčno pogodbo za prispevke (CLA) in izjaviti, da imate pravico, da
+nam dejansko podelite pravice za uporabo svojega prispevka. Podrobnosti so na voljo na
 <https://cla.microsoft.com>.
 
-> Pomembno: pri prevajanju besedila v tem repozitoriju ne uporabljajte strojnega prevajanja. Prevode bomo preverjali s pomočjo skupnosti, zato se javite samo za prevajanje v jezike, ki jih dobro obvladate.
+> Pomembno: pri prevajanju besedila v tem repozitoriju ne uporabljajte strojnega prevajanja. Prevode bomo preverili s pomočjo skupnosti, zato se prevajanja lotite samo za jezike, ki jih dobro obvladate.
 
 Ko oddate zahtevo za združitev, bo bot CLA samodejno ugotovil, ali morate
 predložiti CLA, in ustrezno označil zahtevo za združitev (npr. z oznako ali komentarjem). Preprosto upoštevajte
-navodila bota. To boste morali storiti samo enkrat za vse repozitorije, ki uporabljajo naš CLA.
+navodila, ki jih poda bot. To boste morali storiti samo enkrat za vse repozitorije, ki uporabljajo naš CLA.
 
 ## Kodeks ravnanja
 
@@ -18,125 +18,125 @@ Za več informacij preberite [pogosta vprašanja o kodeksu ravnanja](https://ope
 
 ## Vprašanje ali težava?
 
-Za splošna vprašanja o podpori ne odpirajte težav v GitHubu, saj je seznam GitHub namenjen zahtevam za funkcije in poročilom o napakah. Tako bomo lažje spremljali dejanske težave ali napake v kodi ter ločili splošno razpravo od same kode.
+Za splošna vprašanja o podpori ne odpirajte prijav v GitHubu, saj je seznam GitHub namenjen zahtevam za nove funkcije in poročilom o napakah. Tako bomo lažje spremljali dejanske težave ali napake v kodi ter ločili splošno razpravo od razprave o sami kodi.
 
 ## Tipkarske napake, težave, napake in prispevki
 
-Kadar koli pošiljate spremembe v repozitorij Generative AI for Beginners, upoštevajte naslednja priporočila.
+Pri pošiljanju kakršnih koli sprememb v repozitorij Generative AI for Beginners upoštevajte ta priporočila.
 
 * Pred spreminjanjem vedno ustvarite razcep repozitorija v svojem računu
 * V eni zahtevi za združitev ne združujte več sprememb. Popravke napak in posodobitve dokumentacije na primer pošljite v ločenih zahtevah za združitev
-* Če so v vaši zahtevi za združitev prikazani konflikti pri združevanju, pred spreminjanjem poskrbite, da bo vaša lokalna veja main zrcalila vsebino veje main v glavnem repozitoriju
-* Če pošiljate prevod, ustvarite eno zahtevo za združitev za vse prevedene datoteke, saj delnih prevodov vsebine ne sprejemamo
+* Če so v vaši zahtevi za združitev prikazana neskladja pri združevanju, pred spreminjanjem poskrbite, da bo vaša lokalna veja main zrcalila vsebino veje main v glavnem repozitoriju
+* Če pošiljate prevod, ustvarite eno zahtevo za združitev za vse prevedene datoteke, saj ne sprejemamo nepopolnih prevodov vsebine
 * Če pošiljate popravek tipkarske napake ali dokumentacije, lahko po potrebi združite spremembe v eni zahtevi za združitev
 
 ## Uredniški obseg in izdelki tretjih oseb
 
-Ta učni načrt se osredotoča na Microsoftove tehnologije in odprte standarde, neodvisne od ponudnikov. Prispevki morajo imeti jasen izobraževalni namen in ne smejo biti namenjeni predvsem uvajanju ali promociji komercialnega izdelka tretje osebe, gostovane storitve, usmerjevalnika modelov, SDK-ja, strežnika MCP ali druge ponudbe, specifične za ponudnika.
+Ta učni načrt se osredotoča na Microsoftove tehnologije in odprte standarde, ki niso vezani na določenega ponudnika. Prispevki morajo imeti jasen izobraževalni namen in ne smejo biti namenjeni predvsem uvajanju ali promociji komercialnega izdelka tretje osebe, gostovane storitve, usmerjevalnika modelov, SDK-ja, strežnika MCP ali druge ponudnikove ponudbe.
 
-Odprtokodno programsko opremo in odvisnosti tretjih oseb je mogoče omeniti, kadar so potrebne za razlago odprtega standarda ali scenarija interoperabilnosti, so predstavljene nepristransko in niso osredotočene na izdelek ali gostovano končno točko določenega ponudnika. Če vaš predlagani prispevek vključuje izdelek ali storitev, specifično za ponudnika, odprite težavo in pred pošiljanjem zahteve za združitev pridobite odobritev vzdrževalcev.
+Odprtokodno programsko opremo in odvisnosti tretjih oseb lahko omenite, kadar so potrebne za razlago odprtega standarda ali scenarija interoperabilnosti, so predstavljene nepristransko in se ne osredotočajo na izdelek ali gostovano končno točko določenega ponudnika. Če vaš predlagani prispevek vključuje izdelek ali storitev določenega ponudnika, odprite prijavo in pred pošiljanjem zahteve za združitev pridobite odobritev vzdrževalcev.
 
-Sodelavci morajo razkriti vsako pomembno zaposlitev, lastništvo, sponzorstvo ali drugo povezavo z izdelkom ali storitvijo, omenjeno v njihovem prispevku. Ne navajajte nepodprtih trditev o cenah, zmogljivosti, varnosti, zasebnosti ali primerjavah. Primeri, ki jih je mogoče zagnati, privzeto ne smejo pošiljati podatkov udeležencev ali izvajati javnih dejanj prek zunanje storitve tretje osebe.
+Sodelujoči morajo razkriti morebitno relevantno zaposlitev, lastništvo, sponzorstvo ali drugo povezavo z izdelkom ali storitvijo, omenjeno v njihovem prispevku. Ne vključujte neutemeljenih trditev o cenah, zmogljivosti, varnosti, zasebnosti ali primerjavah. Primeri, ki jih je mogoče zagnati, privzeto ne smejo pošiljati podatkov udeležencev ali izvajati javnih dejanj prek zunanje storitve tretje osebe.
 
 ## Splošne smernice za pisanje
 
-- Poskrbite, da bodo vsi vaši URL-ji zapisani v oglatih oklepajih, ki jim sledijo okrogli oklepaji, brez dodatnih presledkov okoli njih ali znotraj njih `[]()`.
-- Poskrbite, da se vsaka relativna povezava (tj. povezava do drugih datotek in map v repozitoriju) začne z `./` ki kaže na datoteko ali mapo v trenutnem delovnem imeniku ali `../` ki kaže na datoteko ali mapo v nadrejenem delovnem imeniku.
-- Poskrbite, da ima vsaka relativna povezava (tj. povezava do drugih datotek in map v repozitoriju) ID za sledenje (tj. `?` ali `&` nato `wt.mc_id=` ali `WT.mc_id=`) na koncu. Povezave v ustvarjeni imenik `translations/` so izvzete iz zahteve po ID-jih za sledenje, vendar morajo še vedno kazati na obstoječe datoteke.
-- Poskrbite, da bo vsak URL iz naslednjih domen _github.com, microsoft.com, visualstudio.com, aka.ms in azure.com_ imel ID za sledenje (tj. `?` ali `&` nato `wt.mc_id=` ali `WT.mc_id=`) na koncu.
-- Poskrbite, da vaše povezave ne vsebujejo krajevne nastavitve za določeno državo (tj. `/en-us/` ali `/en/`).
+- Poskrbite, da bodo vsi vaši URL-ji obdani z oglatimi oklepaji, ki jim sledijo okrogli oklepaji, brez dodatnih presledkov okoli njih ali znotraj njih `[]()`.
+- Poskrbite, da se vsaka relativna povezava (tj. povezave do drugih datotek in map v repozitoriju) začne z `./` ki se nanaša na datoteko ali mapo v trenutnem delovnem imeniku ali z `../` ki se nanaša na datoteko ali mapo v nadrejenem delovnem imeniku.
+- Poskrbite, da vsaka relativna povezava (tj. povezave do drugih datotek in map v repozitoriju) vsebuje ID za sledenje (tj. `?` ali `&` nato `wt.mc_id=` ali `WT.mc_id=`) na koncu. Povezave v ustvarjenem `translations/` imeniku so izvzete iz zahteve po ID-jih za sledenje, vendar morajo še vedno kazati na obstoječe datoteke.
+- Poskrbite, da vsak URL iz naslednjih domen _github.com, microsoft.com, visualstudio.com, aka.ms in azure.com_ vsebuje ID za sledenje (tj. `?` ali `&` nato `wt.mc_id=` ali `WT.mc_id=`) na koncu.
+- Poskrbite, da povezave ne vsebujejo krajevne oznake, specifične za državo (tj. `/en-us/` ali `/en/`).
 - Poskrbite, da bodo vse slike shranjene v mapi `./images` .
-- Poskrbite, da bodo imena slik opisna in sestavljena iz angleških znakov, številk ter vezajev.
+- Poskrbite, da bodo imena slik opisna ter sestavljena iz angleških črk, številk in vezajev.
 
-## GitHubovi delovni tokovi
+## Poteki dela GitHub
 
-Za navodila za nastavitev izvoza v PDF in vzdrževanje odvisnosti TypeScript glejte
+Za nastavitev izvoza v PDF in vzdrževanje odvisnosti TypeScript glejte
 [Orodja repozitorija](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-Ko oddate zahtevo za združitev, se bodo zagnali štirje različni delovni tokovi, ki bodo preverili upoštevanje zgornjih pravil.
-Upoštevajte navodila na tej strani, da bodo preverjanja delovnih tokov uspešna.
+Ko pošljete zahtevo za združitev, se bodo zagnali štirje različni poteki dela, da preverijo upoštevanje zgornjih pravil.
+Za uspešno preverjanje potekov dela preprosto upoštevajte tukaj navedena navodila.
 
 - [Preverjanje neveljavnih relativnih poti](#check-broken-relative-paths)
-- [Preverjanje, ali imajo poti ID-je za sledenje](#check-paths-have-tracking)
-- [Preverjanje, ali imajo URL-ji ID-je za sledenje](#check-urls-have-tracking)
-- [Preverjanje, ali URL-ji vsebujejo krajevne nastavitve](#check-urls-dont-have-locale)
+- [Preverjanje, ali imajo poti ID za sledenje](#check-paths-have-tracking)
+- [Preverjanje, ali imajo URL-ji ID za sledenje](#check-urls-have-tracking)
+- [Preverjanje, ali URL-ji vsebujejo krajevno oznako](#check-urls-dont-have-locale)
 
 ### Preverjanje neveljavnih relativnih poti
 
-Ta delovni tok preverja, ali vse relativne poti v vaših datotekah delujejo.
-Ta repozitorij je objavljen na straneh GitHub, zato morate biti pri vnašanju povezav, ki povezujejo vse dele, zelo previdni, da ljudi ne usmerite na napačno mesto.
+Ta potek dela preveri, ali vse relativne poti v vaših datotekah delujejo.
+Ta repozitorij je objavljen na straneh GitHub Pages, zato morate biti pri vnašanju povezav, ki povezujejo vsebino, zelo previdni, da ne usmerite nikogar na napačno mesto.
 
-Če želite preveriti, ali povezave delujejo pravilno, uporabite VS Code.
+Če želite preveriti, ali povezave pravilno delujejo, uporabite VS Code.
 
-Ko na primer kazalec premaknete nad katero koli povezavo v datotekah, se prikaže poziv, da odprete povezavo s pritiskom tipk **Ctrl + klik**
+Če se na primer v datotekah pomaknete nad katero koli povezavo, se bo prikazal poziv, da ji sledite s pritiskom na **Ctrl + klik**
 
-![Posnetek zaslona funkcije odpiranja povezav v VS Code](../../translated_images/sl/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to follow a link when you hover over a link.")
+![Posnetek zaslona sledenja povezavam v VS Code](../../translated_images/sl/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to follow a link when you hover over a link.")
 
-Če kliknete povezavo in ta lokalno ne deluje, bo preverjanje delovnega toka zagotovo spodletelo in povezava ne bo delovala niti v GitHubu.
+Če kliknete povezavo in ta ne deluje lokalno, bo potek dela zagotovo zaznal težavo in povezava ne bo delovala niti v GitHubu.
 
 Težavo odpravite tako, da povezavo vnesete s pomočjo VS Code.
 
-Ko vnesete `./` ali `../` vas bo VS Code pozval, da izberete eno od razpoložljivih možnosti glede na vneseno besedilo.
+Ko vnesete `./` ali `../` vas bo VS Code pozval, da med razpoložljivimi možnostmi izberete ustrezno glede na vneseno.
 
 ![Posnetek zaslona izbire relativne poti v VS Code](../../translated_images/sl/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to select relative path from a pop up list.")
 
 Sledite poti tako, da kliknete želeno datoteko ali mapo, in prepričani boste, da vaša pot ni neveljavna.
 
-Ko dodate pravilno relativno pot, shranite spremembe in jih potisnite v repozitorij; nato se bo delovni tok znova zagnal in preveril vaše spremembe.
-Če preverjanje uspe, ste pripravljeni.
+Ko dodate pravilno relativno pot, shranite in potisnete spremembe, se bo potek dela znova zagnal in preveril vaše spremembe.
+Če preverjanje uspe, je vse v redu.
 
-### Preverjanje, ali imajo poti ID-je za sledenje
+### Preverjanje, ali imajo poti ID za sledenje
 
-Ta delovni tok preverja, ali imajo relativne poti ID-je za sledenje, razen povezav v ustvarjeni imenik `translations/` . Preverjanje neveljavnih poti še vedno preverja te cilje prevodov.
-Ta repozitorij je objavljen na straneh GitHub, zato moramo spremljati prehajanje med različnimi datotekami in mapami.
+Ta potek dela preveri, ali relativne poti vsebujejo ID-je za sledenje, razen povezav v ustvarjeni `translations/` imenik. Preverjanje neveljavnih poti še vedno potrjuje, da cilji teh povezav obstajajo.
+Ta repozitorij je objavljen na straneh GitHub Pages, zato moramo spremljati premike med različnimi datotekami in mapami.
 
-Če želite preveriti, ali vaše relativne poti vsebujejo ID za sledenje, poiščite naslednje besedilo `?wt.mc_id=` na koncu poti.
-Če je dodano na konec relativnih poti, bo to preverjanje uspešno.
-
-V nasprotnem primeru se lahko prikaže naslednja napaka.
-
-![Posnetek zaslona komentarja GitHubovega preverjanja o manjkajočem sledenju poti](../../translated_images/sl/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from relative paths")
-
-Težavo odpravite tako, da odprete pot do datoteke, ki jo je označil delovni tok, in na konec relativnih poti dodate ID za sledenje.
-
-Ko dodate ID za sledenje, shranite spremembe in jih potisnite v repozitorij; nato se bo delovni tok znova zagnal in preveril vaše spremembe.
-Če preverjanje uspe, ste pripravljeni.
-
-### Preverjanje, ali imajo URL-ji ID-je za sledenje
-
-Ta delovni tok preverja, ali vsi spletni URL-ji vsebujejo podatke za sledenje.
-Ta repozitorij je na voljo vsem, zato morate spremljati dostop, da ugotovite, od kod prihaja promet.
-
-Če želite preveriti, ali vaši URL-ji vsebujejo podatke za sledenje, poiščite naslednje besedilo `?wt.mc_id=` na koncu URL-ja.
-Če je dodano na konec URL-jev, bo to preverjanje uspešno.
+Če želite preveriti, ali vaše relativne poti vsebujejo ID za sledenje, poiščite to besedilo `?wt.mc_id=` na koncu poti.
+Če je dodano na konec relativnih poti, bo preverjanje uspešno.
 
 V nasprotnem primeru se lahko prikaže naslednja napaka.
 
-![Posnetek zaslona komentarja GitHubovega preverjanja o manjkajočem sledenju URL-jev](../../translated_images/sl/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from urls")
+![Posnetek zaslona komentarja GitHub o manjkajočem ID-ju za sledenje v poteh](../../translated_images/sl/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from relative paths")
 
-Težavo odpravite tako, da odprete pot do datoteke, ki jo je označil delovni tok, in na konec URL-jev dodate ID za sledenje.
+Težavo odpravite tako, da odprete pot do datoteke, ki jo je označil potek dela, in na konec relativnih poti dodate ID za sledenje.
 
-Ko dodate ID za sledenje, shranite spremembe in jih potisnite v repozitorij; nato se bo delovni tok znova zagnal in preveril vaše spremembe.
-Če preverjanje uspe, ste pripravljeni.
+Ko dodate ID za sledenje, shranite in potisnete spremembe, se bo potek dela znova zagnal in preveril vaše spremembe.
+Če preverjanje uspe, je vse v redu.
 
-### Preverjanje, ali URL-ji vsebujejo krajevno nastavitev
+### Preverjanje, ali imajo URL-ji ID za sledenje
 
-Ta delovni tok preverja, ali spletni URL-ji vsebujejo krajevno nastavitev za določeno državo.
-Ta repozitorij je na voljo ljudem po vsem svetu, zato v URL-je ne vključujte krajevne nastavitve svoje države.
+Ta potek dela preveri, ali vsi spletni URL-ji vsebujejo ID za sledenje.
+Ta repozitorij je dostopen vsem, zato morate poskrbeti za sledenje dostopom in ugotoviti, od kod prihaja promet.
 
-Če želite preveriti, ali vaši URL-ji vsebujejo krajevno nastavitev države, poiščite naslednje besedilo `/en-us/` ali `/en/` ali katero koli drugo krajevno nastavitev jezika kjer koli v URL-ju.
-Če tega ni v vaših URL-jih, bo to preverjanje uspešno.
+Če želite preveriti, ali vaši URL-ji vsebujejo ID za sledenje, poiščite to besedilo `?wt.mc_id=` na koncu URL-ja.
+Če je dodano na konec URL-jev, bo preverjanje uspešno.
 
 V nasprotnem primeru se lahko prikaže naslednja napaka.
 
-![Posnetek zaslona komentarja GitHubovega preverjanja o krajevni nastavitvi države](../../translated_images/sl/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows added country locale to urls")
+![Posnetek zaslona komentarja GitHub o manjkajočem ID-ju za sledenje v URL-jih](../../translated_images/sl/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from urls")
 
-Težavo odpravite tako, da odprete pot do datoteke, ki jo je označil delovni tok, in iz URL-jev odstranite krajevno nastavitev države.
+Težavo odpravite tako, da odprete pot do datoteke, ki jo je označil potek dela, in na konec URL-jev dodate ID za sledenje.
 
-Ko odstranite krajevno nastavitev države, shranite spremembe in jih potisnite v repozitorij; nato se bo delovni tok znova zagnal in preveril vaše spremembe.
-Če preverjanje uspe, ste pripravljeni.
+Ko dodate ID za sledenje, shranite in potisnete spremembe, se bo potek dela znova zagnal in preveril vaše spremembe.
+Če preverjanje uspe, je vse v redu.
 
-Čestitamo! Čim prej vam bomo poslali povratne informacije o vašem prispevku.
+### Preverjanje, ali URL-ji vsebujejo krajevno oznako
+
+Ta potek dela preveri, ali spletni URL-ji vsebujejo krajevno oznako, specifično za državo.
+Ta repozitorij je dostopen ljudem po vsem svetu, zato v URL-je ne vključujte krajevne oznake svoje države.
+
+Če želite preveriti, ali vaši URL-ji vsebujejo krajevno oznako države, poiščite to besedilo `/en-us/` ali `/en/` ali katero koli drugo krajevno oznako jezika kjer koli v URL-ju.
+Če tega v URL-jih ni, bo preverjanje uspešno.
+
+V nasprotnem primeru se lahko prikaže naslednja napaka.
+
+![Posnetek zaslona komentarja GitHub o dodani krajevni oznaki države v URL-jih](../../translated_images/sl/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows added country locale to urls")
+
+Težavo odpravite tako, da odprete pot do datoteke, ki jo je označil potek dela, in iz URL-jev odstranite krajevno oznako države.
+
+Ko odstranite krajevno oznako države, shranite in potisnete spremembe, se bo potek dela znova zagnal in preveril vaše spremembe.
+Če preverjanje uspe, je vse v redu.
+
+Čestitamo! Čim prej vam bomo odgovorili s povratnimi informacijami o vašem prispevku.
 
 ---
 

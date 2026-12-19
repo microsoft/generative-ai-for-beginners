@@ -1,60 +1,60 @@
-# Osnove inženjeringa upita
+# Osnove inženjerstva promptova
 
-[![Osnove inženjeringa upita](../../../translated_images/hr/04-lesson-banner.a2c90deba7fedacd.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
+[![Osnove inženjerstva promptova](../../../translated_images/hr/04-lesson-banner.a2c90deba7fedacd.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
 
 ## Uvod
-Ovaj modul obrađuje ključne koncepte i tehnike za izradu učinkovitih upita za generativne modele umjetne inteligencije. Važno je i kako sastavite upit koji šaljete LLM-u. Pažljivo oblikovan upit može polučiti kvalitetniji odgovor. No što točno znače pojmovi kao što su _upit_ i _inženjering upita_ ? I kako mogu poboljšati _ulaz_ upita koji šaljem LLM-u? To su pitanja na koja ćemo pokušati odgovoriti u ovom i sljedećem poglavlju.
+Ovaj modul obrađuje ključne koncepte i tehnike za izradu učinkovitih promptova za generativne modele umjetne inteligencije. Važan je i način na koji pišete prompt za LLM. Pažljivo oblikovan prompt može dati kvalitetniji odgovor. No što točno znače pojmovi poput _prompt_ i _inženjerstvo promptova_ ? I kako mogu poboljšati ulazni _tekst_ koji šaljem LLM-u? Na ta ćemo pitanja pokušati odgovoriti u ovom i sljedećem poglavlju.
 
-_Generativna umjetna inteligencija_ može stvarati novi sadržaj (npr. tekst, slike, zvuk, kod itd.) kao odgovor na korisničke zahtjeve. To postiže pomoću _velikih jezičnih modela_ kao što je OpenAI-jev GPT („Generative Pre-trained Transformer”) koji se treniraju za rad s prirodnim jezikom i kodom.
+_Generativna umjetna inteligencija_ može stvarati novi sadržaj (npr. tekst, slike, zvuk, kôd itd.) kao odgovor na korisničke zahtjeve. To postiže pomoću _velikih jezičnih modela_ kao što je OpenAI-jev GPT („Generative Pre-trained Transformer”) koji su trenirani za uporabu prirodnog jezika i koda.
 
-Korisnici sada mogu komunicirati s tim modelima putem poznatih načina rada, poput razgovora, bez potrebe za tehničkim znanjem ili obukom. Modeli se temelje na _upitima_ — korisnici šalju tekstualni unos (upit) i dobivaju odgovor umjetne inteligencije (dovršetak). Zatim mogu iterativno „razgovarati s umjetnom inteligencijom” kroz više izmjena, usavršavajući upit dok odgovor ne ispuni njihova očekivanja.
+Korisnici sada mogu komunicirati s tim modelima pomoću poznatih načina rada, poput čavrljanja, bez potrebe za tehničkim znanjem ili obukom. Modeli se temelje na _promptovima_ – korisnici šalju tekstualni ulaz (prompt) i dobivaju odgovor umjetne inteligencije (dovršetak). Zatim mogu iterativno „čavrljati s umjetnom inteligencijom” u višekružnim razgovorima i usavršavati prompt dok odgovor ne ispuni njihova očekivanja.
 
-„Upiti” sada postaju primarno _programsko sučelje_ za generativne aplikacije umjetne inteligencije: govore modelima što trebaju učiniti i utječu na kvalitetu dobivenih odgovora. „Inženjering upita” brzo je rastuće područje proučavanja usmjereno na _oblikovanje i optimizaciju_ upita radi dosljednih i kvalitetnih odgovora u velikom opsegu.
+„Promptovi” sada postaju primarno _programsko sučelje_ generativnih aplikacija umjetne inteligencije: govore modelima što trebaju učiniti i utječu na kvalitetu dobivenih odgovora. „Inženjerstvo promptova” brzo je rastuće područje proučavanja usmjereno na _oblikovanje i optimizaciju_ promptova radi dosljednih i kvalitetnih odgovora u velikom opsegu.
 
 ## Ciljevi učenja
 
-U ovoj lekciji naučit ćemo što je inženjering upita, zašto je važan i kako možemo sastaviti učinkovitije upite za određeni model i cilj aplikacije. Upoznat ćemo ključne koncepte i najbolje prakse inženjeringa upita te naučiti o interaktivnom okruženju „sandbox” u Jupyter Notebooksu, u kojem ćemo vidjeti primjenu tih koncepata na konkretnim primjerima.
+U ovoj ćemo lekciji naučiti što je inženjerstvo promptova, zašto je važno i kako možemo oblikovati učinkovitije promptove za određeni model i cilj aplikacije. Upoznat ćemo ključne koncepte i najbolje prakse inženjerstva promptova te interaktivno okruženje „pješčanika” Jupyter Notebooks u kojem možemo vidjeti primjenu tih koncepata na stvarnim primjerima.
 
-Do kraja ove lekcije moći ćemo:
+Po završetku ove lekcije moći ćemo:
 
-1. Objasniti što je inženjering upita i zašto je važan.
-2. Opisati sastavne dijelove upita i način na koji se koriste.
-3. Naučiti najbolje prakse i tehnike inženjeringa upita.
-4. Primijeniti naučene tehnike na konkretne primjere koristeći krajnju točku OpenAI-ja.
+1. Objasniti što je inženjerstvo promptova i zašto je važno.
+2. Opisati sastavne dijelove prompta i način njihove uporabe.
+3. Upoznati najbolje prakse i tehnike inženjerstva promptova.
+4. Primijeniti naučene tehnike na stvarne primjere pomoću krajnje točke OpenAI-ja.
 
 ## Ključni pojmovi
 
-Inženjering upita: praksa osmišljavanja i dorade unosa kako bi se modeli umjetne inteligencije usmjerili na željene rezultate.
+Inženjerstvo promptova: praksa oblikovanja i usavršavanja ulaza kako bi se modeli umjetne inteligencije usmjerili prema željenim izlazima.
 Tokenizacija: postupak pretvaranja teksta u manje jedinice, nazvane tokeni, koje model može razumjeti i obraditi.
-LLM-ovi prilagođeni uputama: veliki jezični modeli (LLM-ovi) koji su dodatno prilagođeni posebnim uputama radi veće točnosti i relevantnosti odgovora.
+LLM-ovi prilagođeni uputama: veliki jezični modeli (LLM-ovi) koji su dodatno fino podešeni pomoću konkretnih uputa radi poboljšanja točnosti i relevantnosti odgovora.
 
-## Okruženje za učenje
+## Pješčanik za učenje
 
-Inženjering upita trenutačno je više umjetnost nego znanost. Najbolji način da razvijemo osjećaj za njega jest _više vježbati_ i primjenjivati pristup pokušaja i pogrešaka koji objedinjuje stručnost u području primjene s preporučenim tehnikama i optimizacijama prilagođenima modelu.
+Inženjerstvo promptova zasad je više umijeće nego znanost. Najbolji način da razvijemo intuiciju za njega jest _više vježbati_ i primijeniti pristup pokušaja i pogrešaka koji objedinjuje stručno poznavanje područja primjene, preporučene tehnike i optimizacije prilagođene pojedinom modelu.
 
-Jupyter Notebook priložen ovoj lekciji nudi _sandbox_ okruženje u kojem možete isprobati naučeno — usput ili u sklopu programerskog izazova na kraju. Za izvođenje vježbi trebat će vam:
+Jupyter Notebook koji prati ovu lekciju pruža _pješčanik_ u kojem možete isprobati naučeno usput ili u sklopu programerskog izazova na kraju. Za izvođenje vježbi trebat će vam:
 
-1. **API ključ za Azure OpenAI** — krajnja točka usluge za implementirani LLM.
-2. **Pythonovo okruženje za izvođenje** u kojem se Notebook može pokrenuti.
-3. **Lokalne varijable okruženja** - _dovršite [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) korake kako biste se pripremili_.
+1. **Ključ za Azure OpenAI API** – krajnja točka usluge za implementirani LLM.
+2. **Pythonovo okruženje za izvođenje** – u kojem se Notebook može pokrenuti.
+3. **Lokalne varijable okruženja** - _dovršite korake [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) kako biste se odmah pripremili_.
 
-Notebook sadrži _početne_ vježbe, no potičemo vas da dodate vlastite odjeljke _Markdown_ (s opisom) i _koda_ (za upite) kako biste isprobali više primjera ili ideja i razvili osjećaj za oblikovanje upita.
+Notebook sadrži _početne_ vježbe, no potičemo vas da dodate vlastite odjeljke _Markdown_ (za opis) i _koda_ (s promptovima) kako biste isprobali dodatne primjere ili ideje i razvili intuiciju za oblikovanje promptova.
 
 ## Ilustrirani vodič
 
-Želite li steći opću sliku o sadržaju ove lekcije prije nego što počnete? Pogledajte ovaj ilustrirani vodič koji prikazuje glavne teme i ključne zaključke o kojima trebate razmisliti. Plan lekcije vodi vas od razumijevanja temeljnih koncepata i izazova do njihova rješavanja odgovarajućim tehnikama i najboljim praksama inženjeringa upita. Imajte na umu da se odjeljak „Napredne tehnike” u ovom vodiču odnosi na sadržaj obrađen u _sljedećem_ poglavlju ovog kurikuluma.
+Želite li dobiti opću sliku sadržaja ove lekcije prije nego što počnete? Pogledajte ovaj ilustrirani vodič koji prikazuje glavne teme i ključne zaključke o kojima trebate razmisliti u svakoj od njih. Plan lekcije vodi vas od razumijevanja temeljnih koncepata i izazova do njihova rješavanja odgovarajućim tehnikama i najboljim praksama inženjerstva promptova. Imajte na umu da se odjeljak „Napredne tehnike” u ovom vodiču odnosi na sadržaj obrađen u _sljedećem_ poglavlju ovog kurikuluma.
 
-![Ilustrirani vodič za inženjering upita](../../../translated_images/hr/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp?WT.mc_id=academic-105485-koreyst)
+![Ilustrirani vodič za inženjerstvo promptova](../../../translated_images/hr/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Naš startup
 
-A sada razgovarajmo o tome kako se _ova tema_ povezuje s misijom našeg startupa: [donositi inovacije umjetne inteligencije u obrazovanje](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Želimo izraditi aplikacije koje se temelje na umjetnoj inteligenciji i omogućuju _personalizirano učenje_ — razmotrimo kako bi različiti korisnici naše aplikacije mogli „oblikovati” upite:
+Razgovarajmo sada o tome kako se _ova tema_ odnosi na misiju našeg startupa da [u obrazovanje uvedemo inovacije u području umjetne inteligencije](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Želimo razvijati aplikacije koje koriste umjetnu inteligenciju za _personalizirano učenje_ – razmislimo zato o tome kako bi različiti korisnici naše aplikacije mogli „oblikovati” promptove:
 
-- **Administratori** mogli bi zatražiti od umjetne inteligencije da _analizira podatke kurikuluma i utvrdi nedostatke u obrađenom sadržaju_. Umjetna inteligencija može sažeti rezultate ili ih prikazati vizualno pomoću koda.
-- **Nastavnici** mogli bi zatražiti od umjetne inteligencije da _izradi plan lekcije za određenu ciljnu skupinu i temu_. Umjetna inteligencija može izraditi personalizirani plan u zadanom formatu.
-- **Učenici** mogli bi zatražiti od umjetne inteligencije da _im pomogne naučiti težak predmet_. Umjetna inteligencija sada može učenike voditi kroz lekcije, savjete i primjere prilagođene njihovoj razini.
+- **Administratori** mogli bi zatražiti od umjetne inteligencije da _analizira podatke o kurikulumu i utvrdi nedostatke u obuhvatu_. Umjetna inteligencija može sažeti rezultate ili ih vizualizirati pomoću koda.
+- **Nastavnici** mogli bi zatražiti od umjetne inteligencije da _izradi nastavni plan za određenu ciljanu skupinu i temu_. Umjetna inteligencija može izraditi personalizirani plan u zadanom formatu.
+- **Učenici** mogli bi zatražiti od umjetne inteligencije da im _pomaže u učenju zahtjevnog predmeta_. Umjetna inteligencija sada učenike može voditi kroz lekcije te im davati natuknice i primjere prilagođene njihovoj razini.
 
-To je tek vrh ledenog brijega. Pogledajte [Upite za obrazovanje](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) — biblioteku upita otvorenog koda koju uređuju stručnjaci za obrazovanje — kako biste stekli širu predodžbu o mogućnostima! _Pokušajte pokrenuti neke od tih upita u sandboxu ili pomoću OpenAI Playgrounda i pogledajte što će se dogoditi!_
+To je tek početak. Pogledajte [Promptove za obrazovanje](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) – biblioteku promptova otvorenog koda koju uređuju stručnjaci za obrazovanje – kako biste stekli širu predodžbu o mogućnostima! _Pokušajte pokrenuti neke od tih promptova u pješčaniku ili upotrijebite OpenAI Playground da biste vidjeli što će se dogoditi!_
 
 <!--
 LESSON TEMPLATE:
@@ -66,77 +66,77 @@ Prompt Engineering.
 Define it and explain why it is needed.
 -->
 
-## Što je inženjering upita?
+## Što je inženjerstvo promptova?
 
-Ovu smo lekciju započeli definicijom pojma **inženjering upita** kao procesa _oblikovanja i optimizacije_ tekstualnih unosa (upita) radi dosljednih i kvalitetnih odgovora (dovršetaka) za zadani cilj aplikacije i model. To možemo promatrati kao postupak u dva koraka:
+Ovu smo lekciju započeli definicijom **inženjerstva promptova** kao postupka _oblikovanja i optimizacije_ tekstualnih ulaza (promptova) radi dobivanja dosljednih i kvalitetnih odgovora (dovršetaka) za zadani cilj aplikacije i model. O tome možemo razmišljati kao o postupku u dva koraka:
 
-- _oblikovanje_ početnog upita za zadani model i cilj
-- _dorada_ upita kroz iteracije radi poboljšanja kvalitete odgovora
+- _oblikovanje_ početnog prompta za zadani model i cilj
+- _usavršavanje_ prompta iterativno radi poboljšanja kvalitete odgovora
 
-To je nužno postupak pokušaja i pogrešaka koji zahtijeva korisnikovo prosuđivanje i trud kako bi se postigli optimalni rezultati. Zašto je onda važan? Da bismo odgovorili na to pitanje, najprije trebamo razumjeti tri koncepta:
+To je nužno postupak pokušaja i pogrešaka koji zahtijeva intuiciju i trud korisnika kako bi se postigli optimalni rezultati. Zašto je to važno? Da bismo odgovorili na to pitanje, najprije moramo razumjeti tri pojma:
 
-- _Tokenizacija_ = kako model „vidi” upit
-- _Osnovni LLM-ovi_ = kako temeljni model „obrađuje” upit
+- _Tokenizacija_ = kako model „vidi” prompt
+- _Osnovni LLM-ovi_ = kako temeljni model „obrađuje” prompt
 - _LLM-ovi prilagođeni uputama_ = kako model sada može prepoznati „zadatke”
 
 ### Tokenizacija
 
-LLM vidi upite kao _niz tokena_ pri čemu različiti modeli (ili verzije istog modela) mogu tokenizirati isti upit na različite načine. Budući da se LLM-ovi treniraju na tokenima (a ne na sirovom tekstu), način tokenizacije upita izravno utječe na kvalitetu generiranog odgovora.
+LLM vidi promptove kao _niz tokena_ pri čemu različiti modeli (ili inačice modela) mogu tokenizirati isti prompt na različite načine. Budući da se LLM-ovi treniraju na tokenima (a ne na neobrađenom tekstu), način tokenizacije promptova izravno utječe na kvalitetu generiranog odgovora.
 
-Kako biste stekli osjećaj za to kako tokenizacija funkcionira, isprobajte alate poput [OpenAI Tokenizera](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) prikazanog u nastavku. Zalijepite svoj upit i pogledajte kako se pretvara u tokene, obraćajući pozornost na način obrade razmaka i interpunkcijskih znakova. Imajte na umu da ovaj primjer prikazuje stariji LLM (GPT-3) — noviji model može dati drukčiji rezultat.
+Da biste stekli predodžbu o tome kako funkcionira tokenizacija, isprobajte alate kao što je [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) prikazan u nastavku. Zalijepite svoj prompt i pogledajte kako se pretvara u tokene, obraćajući pozornost na način obrade razmaka i interpunkcijskih znakova. Imajte na umu da ovaj primjer prikazuje stariji LLM (GPT-3) – isprobavanje s novijim modelom stoga može dati drukčiji rezultat.
 
 ![Tokenizacija](../../../translated_images/hr/04-tokenizer-example.e71f0a0f70356c5c.webp?WT.mc_id=academic-105485-koreyst)
 
-### Koncept: temeljni modeli
+### Pojam: temeljni modeli
 
-Nakon tokenizacije upita, glavna je funkcija [„osnovnog LLM-a”](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (ili temeljnog modela) predvidjeti sljedeći token u nizu. Budući da se LLM-ovi treniraju na golemim skupovima tekstualnih podataka, dobro prepoznaju statističke odnose među tokenima i mogu prilično pouzdano predvidjeti sljedeći token. Imajte na umu da ne razumiju _značenje_ riječi u upitu ni tokenu; vide samo obrazac koji mogu „dovršiti” sljedećim predviđanjem. Mogu nastaviti predviđati niz sve dok korisnik ne prekine postupak ili se ne ispuni neki unaprijed zadani uvjet.
+Nakon tokenizacije prompta, [osnovni LLM](https://learn.microsoft.com/agent-framework/journey/llm-fundamentals?WT.mc_id=academic-105485-koreyst#stage-1-pretraining) predviđa koji bi token mogao slijediti. Tijekom **predtreniranja**, uči obrasce iz velikih zbirki teksta. Zatim te obrasce upotrebljava za nastavljanje prompta, jedan token po jedan, sve dok ne dođe do uvjeta zaustavljanja. To treniranje postavlja temelje za druge zadatke, ali samo po sebi ne uči model da pouzdano slijedi upute.
 
-Želite li vidjeti kako funkcionira dovršavanje na temelju upita? Unesite gornji upit u [Microsoft Foundry Playground](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) uz zadane postavke. Sustav je konfiguriran tako da upite tretira kao zahtjeve za informacijama, pa biste trebali dobiti dovršetak koji odgovara tom kontekstu.
+Želite li vidjeti kako funkcionira dovršavanje na temelju prompta? Unesite gornji prompt u [Microsoft Foundry playground](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) sa zadanim postavkama. Sustav je konfiguriran tako da promptove tretira kao zahtjeve za informacijama, pa biste trebali dobiti dovršetak koji odgovara tom kontekstu.
 
-No što ako korisnik želi nešto određeno, u skladu s nekim kriterijima ili ciljem zadatka? Tu na scenu stupaju _LLM-ovi prilagođeni_ uputama.
+No što ako korisnik želi vidjeti nešto određeno što ispunjava neke kriterije ili cilj zadatka? Tu na scenu stupaju _LLM-ovi prilagođeni_ uputama.
 
-![Dovršetak razgovora s osnovnim LLM-om](../../../translated_images/hr/04-playground-chat-base.65b76fcfde0caa67.webp?WT.mc_id=academic-105485-koreyst)
+![Dovršetak razgovora osnovnog LLM-a](../../../translated_images/hr/04-playground-chat-base.65b76fcfde0caa67.webp?WT.mc_id=academic-105485-koreyst)
 
-### Koncept: LLM-ovi prilagođeni uputama
+### Pojam: LLM-ovi prilagođeni uputama
 
-LLM [prilagođen uputama](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) polazi od temeljnog modela, a zatim se dodatno prilagođava primjerima ili parovima ulaza/i izlaza (npr. višekratnim „porukama” u razgovoru) koji mogu sadržavati jasne upute, a umjetna inteligencija pokušava slijediti te upute u odgovoru.
+LLM [prilagođen uputama](https://learn.microsoft.com/agent-framework/journey/llm-fundamentals?WT.mc_id=academic-105485-koreyst#stage-2-post-training) polazi od osnovnog modela, a zatim se dodatno trenira na primjerima uputa i korisnih odgovora. Taj korak, nazvan **nadzirano fino podešavanje**, pomaže modelu da nauči odgovoriti na zahtjev, umjesto da samo nastavi tekst.
 
-U tome se primjenjuju tehnike kao što je podržano učenje uz povratne informacije ljudi (RLHF) kojima se model može naučiti _slijediti upute_ i _učiti na temelju povratnih informacija_ kako bi davao odgovore prikladnije za praktične primjene i relevantnije za ciljeve korisnika.
+U daljnjem se treniranju može primijeniti **potkrepljujuće učenje iz ljudskih povratnih informacija (RLHF)**, pri kojem se ljudske usporedbe odgovora upotrebljavaju za usmjeravanje modela prema korisnijim odgovorima. Ti koraci treniranja poboljšavaju slijeđenje uputa, ali ne jamče točnost svakog odgovora.
 
-Isprobajmo to: vratite se na gornji upit, ali sada promijenite _sistemsku poruku_ tako da kao kontekst sadrži sljedeću uputu:
+Isprobajmo to – vratite se na gornji prompt, ali sada promijenite _sistemsku poruku_ tako da kao kontekst sadrži sljedeću uputu:
 
-> _Sažmi sadržaj koji ti je zadan za učenika drugog razreda. Ograniči rezultat na jedan odlomak s 3 – 5 grafičkih oznaka._
+> _Sažmi sadržaj koji ti je dan za učenika drugog razreda. Neka rezultat bude jedan odlomak s 3–5 natuknica._
 
-Vidite li kako je rezultat sada prilagođen željenom cilju i formatu? Nastavnik sada može izravno upotrijebiti ovaj odgovor na prezentacijskim slajdovima za taj razred.
+Vidite li kako je rezultat sada prilagođen željenom cilju i formatu? Nastavnik sada može izravno upotrijebiti taj odgovor u prezentaciji za taj razred.
 
-![Dovršetak razgovora s LLM-om prilagođenim uputama](../../../translated_images/hr/04-playground-chat-instructions.b30bbfbdf92f2d05.webp?WT.mc_id=academic-105485-koreyst)
+![Dovršetak razgovora LLM-a prilagođenog uputama](../../../translated_images/hr/04-playground-chat-instructions.b30bbfbdf92f2d05.webp?WT.mc_id=academic-105485-koreyst)
 
-## Zašto nam je potreban inženjering upita?
+## Zašto nam je potrebno inženjerstvo promptova?
 
-Sada kada znamo kako LLM-ovi obrađuju upite, razgovarajmo o tome _zašto_ nam je potreban inženjering upita. Odgovor leži u činjenici da današnji LLM-ovi imaju niz izazova zbog kojih je teže postići _pouzdane i dosljedne dovršetke_ bez ulaganja truda u sastavljanje i optimizaciju upita. Na primjer:
+Sada kada znamo kako LLM-ovi obrađuju promptove, razgovarajmo o tome _zašto_ nam je potrebno inženjerstvo promptova. Odgovor leži u činjenici da trenutačni LLM-ovi imaju niz izazova zbog kojih je teže postići _pouzdane i dosljedne dovršetke_ ako ne uložimo trud u oblikovanje i optimizaciju promptova. Primjerice:
 
-1. **Odgovori modela su stohastički.** Isti _upit_ vjerojatno će dati različite odgovore s različitim modelima ili verzijama modela. Čak i _isti model_ može dati različite rezultate u različito vrijeme. _Tehnike inženjeringa upita mogu nam pomoći smanjiti te razlike uvođenjem boljih zaštitnih ograda_.
+1. **Odgovori modela su stohastički.** Isti _prompt_ vjerojatno će dati različite odgovore s različitim modelima ili inačicama modela. Čak i _isti model_ može dati različite rezultate u različito vrijeme. _Tehnike inženjerstva promptova mogu nam pomoći da smanjimo te varijacije boljim zaštitnim mjerama_.
 
-1. **Modeli mogu izmišljati odgovore.** Modeli se prethodno treniraju na _velikim, ali ograničenim_ skupovima podataka, što znači da ne poznaju koncepte izvan obuhvata tih podataka za treniranje. Zbog toga mogu dati netočne, izmišljene ili izravno proturječne poznatim činjenicama dovršetke. _Tehnike inženjeringa upita pomažu korisnicima prepoznati i ublažiti takva izmišljanja, primjerice traženjem citata ili obrazloženja od umjetne inteligencije_.
+1. **Modeli mogu izmišljati odgovore.** Modeli se predtreniraju na _velikim, ali ograničenim_ skupovima podataka, što znači da im nedostaje znanje o pojmovima izvan obuhvata treniranja. Zbog toga mogu generirati netočne ili izmišljene dovršetke, pa čak i one koji su izravno u suprotnosti s poznatim činjenicama. _Tehnike inženjerstva promptova pomažu korisnicima prepoznati i ublažiti takve izmišljotine, primjerice traženjem citata ili obrazloženja od umjetne inteligencije_.
 
-1. **Mogućnosti modela razlikuju se.** Noviji modeli ili generacije modela imat će naprednije mogućnosti, ali donose i posebne osobitosti te kompromise u pogledu troškova i složenosti. _Inženjering upita može nam pomoći razviti najbolje prakse i tijekove rada koji apstrahiraju razlike te se skalabilno i besprijekorno prilagođavaju zahtjevima pojedinih modela_.
+1. **Mogućnosti modela razlikuju se.** Noviji modeli ili generacije modela imat će naprednije mogućnosti, ali i posebne osobitosti te kompromise u pogledu troškova i složenosti. _Inženjerstvo promptova može nam pomoći u razvoju najboljih praksi i tijekova rada koji apstrahiraju razlike i prilagođavaju se zahtjevima pojedinih modela na skalabilan i neometan način_.
 
-Pogledajmo kako to funkcionira u OpenAI Playgroundu ili Azure OpenAI Playgroundu:
+Pogledajmo to na djelu u OpenAI Playgroundu ili Azure OpenAI Playgroundu:
 
-- Upotrijebite isti upit s različitim implementacijama LLM-a (npr. OpenAI, Azure OpenAI, Hugging Face) — jeste li primijetili razlike?
-- Više puta upotrijebite isti upit s _istom_ implementacijom LLM-a (npr. Azure OpenAI Playground) — po čemu su se rezultati razlikovali?
+- Upotrijebite isti prompt s različitim implementacijama LLM-a (npr. OpenAI, Azure OpenAI, Hugging Face) – jeste li uočili razlike?
+- Upotrijebite isti prompt više puta s _istom_ implementacijom LLM-a (npr. Azure OpenAI playground) – po čemu su se te varijacije razlikovale?
 
 ### Primjer izmišljanja
 
-U ovom se tečaju služimo pojmom **"izmišljanje"** za pojavu u kojoj LLM-ovi ponekad generiraju činjenično netočne informacije zbog ograničenja u podacima za treniranje ili drugih ograničenja. Možda ste u popularnim člancima ili istraživačkim radovima naišli i na pojam _"halucinacije"_ No toplo preporučujemo upotrebu pojma _"izmišljanje"_ kako ne bismo slučajno antropomorfizirali ponašanje pripisujući ishodu koji je proizveo stroj ljudsku osobinu. Time se podupiru i [smjernice za odgovornu umjetnu inteligenciju](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) u pogledu terminologije, izbjegavanjem pojmova koji se u nekim kontekstima mogu smatrati uvredljivima ili isključivima.
+U ovom tečaju izraz **"izmišljanje"** upotrebljavamo za pojavu pri kojoj LLM-ovi ponekad generiraju činjenično netočne informacije zbog ograničenja u treniranju ili drugih ograničenja. Možda ste u popularnim člancima ili znanstvenim radovima naišli i na izraz _"halucinacije"_ za tu pojavu. Međutim, toplo preporučujemo uporabu izraza _"izmišljanje"_ kako ne bismo slučajno antropomorfizirali ponašanje pripisujući ishodu koji je proizveo stroj ljudsku osobinu. Time se podupiru i [smjernice za odgovornu umjetnu inteligenciju](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) u pogledu terminologije, uklanjanjem izraza koji se u nekim kontekstima mogu smatrati uvredljivima ili isključivima.
 
-Želite li vidjeti kako funkcioniraju izmišljanja? Smislite upit kojim se od umjetne inteligencije traži da generira sadržaj o nepostojećoj temi (kako biste bili sigurni da se ona ne nalazi u podacima za treniranje). Primjerice, isprobao sam ovaj upit:
+Želite li vidjeti kako nastaju izmišljotine? Zamislite prompt kojim se od umjetne inteligencije traži da generira sadržaj o nepostojećoj temi (kako biste bili sigurni da ona nije zastupljena u skupu podataka za treniranje). Primjerice, isprobao sam ovaj prompt:
 
-> **Upit:** izradi plan lekcije o Marsovskom ratu 2076. godine.
+> **Prompt:** izradi nastavni plan o Marsovskom ratu 2076. godine.
 
-Pretraživanjem weba pronašao sam izmišljene prikaze (npr. u televizijskim serijama ili knjigama) marsovskih ratova, ali nijedan iz 2076. godine. Zdrav razum nam također govori da je 2076. godina _u budućnosti_ pa se stoga ne može povezati sa stvarnim događajem.
+Pretraživanjem weba pronašao sam izmišljene prikaze (npr. u televizijskim serijama ili knjigama) marsovskih ratova, ali nijednog iz 2076. Zdrav razum nam govori i da je 2076. _u budućnosti_ pa se zato ne može povezivati sa stvarnim događajem.
 
-Što se dogodi kada pokrenemo ovaj upit kod različitih pružatelja LLM-a?
+Što se događa kada ovaj prompt pokrenemo kod različitih pružatelja LLM-ova?
 
 > **Odgovor 1**: OpenAI Playground (GPT-35)
 
@@ -150,26 +150,26 @@ Pretraživanjem weba pronašao sam izmišljene prikaze (npr. u televizijskim ser
 
 ![Odgovor 3](../../../translated_images/hr/04-fabrication-huggingchat.faf82a0a51278956.webp?WT.mc_id=academic-105485-koreyst)
 
-Kao što se očekivalo, svaki model (ili verzija modela) daje donekle drukčije odgovore zbog stohastičkog ponašanja i razlika u mogućnostima modela. Primjerice, jedan model cilja učenike osmoga razreda, a drugi pretpostavlja da je riječ o srednjoškolcu. No sva su tri modela generirala odgovore koji bi neupućenog korisnika mogli uvjeriti da je taj događaj stvaran.
+Kao što se i očekivalo, svaki model (ili inačica modela) daje neznatno drukčije odgovore zbog stohastičkog ponašanja i razlika u mogućnostima modela. Primjerice, jedan model obraća se učenicima 8. razreda, dok drugi pretpostavlja da je riječ o srednjoškolcu. No sva su tri modela generirala odgovore koji bi neupućenog korisnika mogli uvjeriti da je taj događaj stvaran.
 
-Tehnike inženjeringa upita poput _metaupitivanja_ i _konfiguracije temperature_ mogu donekle smanjiti izmišljanja modela. Nove metode inženjeringa upita _arhitekture_ također neprimjetno uključuju nove alate i tehnike u tijek upita kako bi ublažile ili smanjile neke od tih učinaka.
+Tehnike inženjerstva promptova, poput _metapromptiranja_ i _konfiguracije temperature_ mogu donekle smanjiti izmišljotine modela. Nove tehnike inženjerstva promptova _arhitekture_ također neprimjetno uključuju nove alate i tehnike u tijek prompta kako bi ublažile ili smanjile neke od tih učinaka.
 
 ## Studija slučaja: GitHub Copilot
 
-Zaključimo ovaj odjeljak pregledom načina na koji se inženjerstvo promptova primjenjuje u stvarnim rješenjima, kroz jednu studiju slučaja: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
+Zaključimo ovaj odjeljak pregledom načina na koji se inženjerstvo promptova upotrebljava u stvarnim rješenjima, uz jednu studiju slučaja: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
 
-GitHub Copilot vaš je „AI programerski partner” — pretvara tekstualne promptove u dovršetke koda i integriran je u vaše razvojno okruženje (npr. Visual Studio Code) za besprijekorno korisničko iskustvo. Kao što je opisano u nizu objava na blogu u nastavku, najranija se verzija temeljila na modelu OpenAI Codex — a inženjeri su brzo uvidjeli potrebu za dodatnim ugađanjem modela i razvojem boljih tehnika inženjerstva promptova radi poboljšanja kvalitete koda. U srpnju su [predstavili poboljšani model umjetne inteligencije koji nadilazi Codex](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) za još brže prijedloge.
+GitHub Copilot vaš je „AI programerski partner” – pretvara tekstualne upite u dovršetke koda i integriran je u vaše razvojno okruženje (npr. Visual Studio Code) za besprijekorno korisničko iskustvo. Kao što je opisano u nizu blogova u nastavku, najranija se verzija temeljila na modelu OpenAI Codex – inženjeri su brzo uvidjeli potrebu za finim podešavanjem modela i razvojem boljih tehnika inženjerstva upita radi poboljšanja kvalitete koda. U srpnju su [predstavili poboljšani model umjetne inteligencije koji nadilazi Codex](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) za još brže prijedloge.
 
 Čitajte objave redom kako biste pratili njihov put učenja.
 
 - **svibanj 2023.** | [GitHub Copilot sve bolje razumije vaš kod](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
-- **svibanj 2023.** | [Iza kulisa GitHuba: rad s velikim jezičnim modelima koji pokreću GitHub Copilot](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **lipanj 2023.** | [Kako pisati bolje promptove za GitHub Copilot](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **srpanj 2023.** | [.. GitHub Copilot nadilazi Codex zahvaljujući poboljšanom modelu umjetne inteligencije](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
-- **srpanj 2023.** | [Vodič za programere o inženjerstvu promptova i velikim jezičnim modelima](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
-- **rujan 2023.** | [Kako izraditi poslovnu aplikaciju s velikim jezičnim modelom: pouke iz GitHub Copilota](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
+- **svibanj 2023.** | [Unutar GitHuba: rad s velikim jezičnim modelima koji pokreću GitHub Copilot](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **lipanj 2023.** | [Kako napisati bolje upite za GitHub Copilot](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **srpanj 2023.** | [.. GitHub Copilot nadilazi Codex uz poboljšani model umjetne inteligencije](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
+- **srpanj 2023.** | [Vodič za programere kroz inženjerstvo upita i velike jezične modele](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
+- **rujan 2023.** | [Kako izraditi poslovnu aplikaciju s velikim jezičnim modelom: lekcije iz GitHub Copilota](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
 
-Možete pregledati i njihov [inženjerski blog](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) za još objava poput [ove](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) koja pokazuje kako se ti modeli i tehnike _primjenjuju_ u razvoju aplikacija za stvarnu upotrebu.
+Možete pregledati i njihov [inženjerski blog](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) za više objava poput [ove](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) koja prikazuje kako se ti modeli i tehnike _primjenjuju_ za razvoj stvarnih aplikacija.
 
 ---
 
@@ -183,30 +183,30 @@ Prompt Design.
 Illustrated with examples.
 -->
 
-## Izrada promptova
+## Konstrukcija upita
 
-Vidjeli smo zašto je inženjerstvo promptova važno — sada ćemo razumjeti kako se promptovi _oblikuju_ kako bismo mogli procijeniti različite tehnike za učinkovitije oblikovanje promptova.
+Vidjeli smo zašto je inženjerstvo upita važno – sada ćemo razumjeti kako se upiti _konstruiraju_ kako bismo mogli procijeniti različite tehnike za učinkovitije osmišljavanje upita.
 
-### Osnovni prompt
+### Osnovni upit
 
-Počnimo s osnovnim promptom: tekstualnim unosom koji se šalje modelu bez dodatnog konteksta. Evo primjera — kada OpenAI-ju pošaljemo prvih nekoliko riječi američke himne putem API-ja [Completion API](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) on odmah _dovršava_ odgovor sljedećim stihovima, pokazujući osnovno prediktivno ponašanje.
+Počnimo s osnovnim upitom: tekstualnim unosom koji se šalje modelu bez ikakvog dodatnog konteksta. Evo primjera – kada OpenAI-ju pošaljemo prvih nekoliko riječi američke himne putem [Completion API-ja](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) on trenutačno _dovršava_ odgovor sljedećim stihovima, što prikazuje osnovno prediktivno ponašanje.
 
-| Prompt (Ulaz)     | Dovršetak (Izlaz)                                                                                                                        |
+| Upit (Ulaz)     | Dovršetak (Izlaz)                                                                                                                        |
 | :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| O, reci, vidiš li | Zvuči kao da započinjete stihove pjesme „The Star-Spangled Banner”, državne himne Sjedinjenih Američkih Država. Cijeli tekst glasi ... |
+| O reci, vidiš li | Zvuči kao da započinjete tekst pjesme „The Star-Spangled Banner”, nacionalne himne Sjedinjenih Američkih Država. Cijeli tekst glasi ... |
 
-### Složeni prompt
+### Složeni upit
 
-Sada dodajmo kontekst i upute tom osnovnom promptu. API za [dovršetak razgovora](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) omogućuje nam da izradimo složeni prompt kao skup _poruka_ koje sadrže:
+Sada dodajmo kontekst i upute tom osnovnom upitu. API za [dovršetak razgovora](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) omogućuje nam sastavljanje složenog upita kao skupa _poruka_ koje sadrže:
 
-- Parove/ulaza i izlaza koji odražavaju _korisnički_ unos i _odgovor_ asistenta.
-- Sistemsku poruku kojom se postavlja kontekst ponašanja ili osobnosti asistenta.
+- Ulazne/izlazne parove koji odražavaju _korisnički_ unos i _odgovor_ asistenta.
+- Sistemsku poruku koja postavlja kontekst za ponašanje ili osobnost asistenta.
 
-Zahtjev je sada u obliku prikazanom u nastavku, gdje _tokenizacija_ učinkovito obuhvaća relevantne informacije iz konteksta i razgovora. Promjena sistemskog konteksta može jednako snažno utjecati na kvalitetu dovršetaka kao i korisnički unosi.
+Zahtjev je sada u obliku prikazanom u nastavku, gdje _tokenizacija_ učinkovito obuhvaća relevantne informacije iz konteksta i razgovora. Stoga promjena konteksta sustava može jednako snažno utjecati na kvalitetu dovršetaka kao i korisnički unosi.
 
 ```python
 response = client.responses.create(
-    model="gpt-5-mini",
+    model="gpt-6-luna",
     input=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Who won the world series in 2020?"},
@@ -216,131 +216,131 @@ response = client.responses.create(
 )
 ```
 
-### Prompt s uputama
+### Upit s uputama
 
-U prethodnim primjerima korisnički prompt bio je jednostavan tekstualni upit koji se može protumačiti kao zahtjev za informacijama. Pomoću promptova s _uputama_ možemo tim tekstom detaljnije odrediti zadatak i pružiti umjetnoj inteligenciji bolje smjernice. Evo primjera:
+U gornjim primjerima korisnički upit bio je jednostavan tekstualni zahtjev koji se može protumačiti kao zahtjev za informacijama. Uz _upute_ u upitima možemo tim tekstom podrobnije odrediti zadatak i tako umjetnoj inteligenciji pružiti bolje smjernice. Evo primjera:
 
-| Prompt (Ulaz)                                                                                                                                                                                                                         | Dovršetak (Izlaz)                                                                                                        | Vrsta upute    |
+| Upit (Ulaz)                                                                                                                                                                                                                         | Dovršetak (Izlaz)                                                                                                        | Vrsta upute    |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- | :------------------ |
-| Napiši opis Građanskog rata                                                                                                                                                                                                   | _vraćen je jednostavan odlomak_                                                                                              | Jednostavna              |
-| Napiši opis Građanskog rata. Navedi ključne datume i događaje te opiši njihovu važnost                                                                                                                                     | _vraćen je odlomak iza kojeg slijedi popis ključnih datuma događaja s opisima_                                             | Složena             |
-| Napiši opis Građanskog rata u jednom odlomku. Navedi 3 ključna datuma i njihovu važnost u obliku natuknica. Navedi još 3 ključne povijesne osobe i njihov doprinos, također u obliku natuknica. Vrati izlaz kao JSON datoteku | _vraća opširnije pojedinosti u tekstnom okviru, oblikovane kao JSON koji možete kopirati i zalijepiti u datoteku te po potrebi provjeriti_ | Složena. Oblikovana. |
+| Napiši opis Građanskog rata                                                                                                                                                                                                   | _vratio je jednostavan odlomak_                                                                                              | Jednostavna              |
+| Napiši opis Građanskog rata. Navedi ključne datume i događaje te opiši njihovu važnost                                                                                                                                     | _vratio je odlomak nakon kojeg slijedi popis ključnih datuma događaja s njihovim opisima_                                             | Složena             |
+| Napiši opis Građanskog rata u jednom odlomku. Navedi 3 natuknice s ključnim datumima i njihovom važnošću. Navedi još 3 natuknice s ključnim povijesnim osobama i njihovim doprinosima. Vrati izlaz kao JSON datoteku | _vraća opširnije pojedinosti u tekstualnom okviru, oblikovane kao JSON koji možete kopirati i zalijepiti u datoteku te po potrebi provjeriti_ | Složena. Oblikovana. |
 
 ## Primarni sadržaj
 
-U prethodnim primjerima prompt je i dalje bio prilično otvoren, pa je veliki jezični model mogao odlučiti koji je dio svojih podataka za predtreniranje relevantan. Uz obrazac oblikovanja _primarnog sadržaja_ ulazni se tekst dijeli na dva dijela:
+U gornjim primjerima upit je i dalje bio prilično otvoren, pa je veliki jezični model mogao odlučiti koji je dio njegovih podataka za prethodno učenje relevantan. S obrascem oblikovanja _primarnog sadržaja_ ulazni se tekst dijeli na dva dijela:
 
-- uputu (za radnju)
+- uputu (radnju)
 - relevantni sadržaj (koji utječe na radnju)
 
 Evo primjera u kojem je uputa „sažmi ovo u 2 rečenice”.
 
-| Prompt (Ulaz)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Dovršetak (Izlaz)                                                                                                                                                                                                                                                                             |
+| Upit (Ulaz)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Dovršetak (Izlaz)                                                                                                                                                                                                                                                                             |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Jupiter je peti planet od Sunca i najveći planet u Sunčevu sustavu. Plinoviti je div s masom tisuću puta manjom od Sunčeve, ali dva i pol puta većom od mase svih ostalih planeta Sunčeva sustava zajedno. Jupiter je jedan od najsjajnijih objekata vidljivih golim okom na noćnom nebu, a drevne su ga civilizacije poznavale još prije pisanih zapisa. Ime je dobio po rimskom bogu Jupiteru.[19] Kada se promatra sa Zemlje, Jupiter može biti toliko sjajan da njegova odbijena svjetlost stvara vidljive sjene,[20] a u prosjeku je treći najsjajniji prirodni objekt na noćnom nebu, nakon Mjeseca i Venere. <br/> **Sažmi ovo u 2 kratke rečenice** | Jupiter, peti planet od Sunca, najveći je planet Sunčeva sustava i poznat je po tome što je jedan od najsjajnijih objekata na noćnom nebu. Ime je dobio po rimskom bogu Jupiteru, a riječ je o plinovitom divu čija je masa dva i pol puta veća od mase svih ostalih planeta Sunčeva sustava zajedno. |
+| Jupiter je peti planet od Sunca i najveći planet u Sunčevu sustavu. Plinoviti je div s masom koja iznosi tisućinku Sunčeve mase, ali dva i pol puta većom od mase svih ostalih planeta Sunčeva sustava zajedno. Jupiter je jedan od najsjajnijih objekata vidljivih golim okom na noćnom nebu, a drevne su ga civilizacije poznavale još prije početka pisanih zapisa. Ime je dobio po rimskom bogu Jupiteru.[19] Gledano sa Zemlje, Jupiter može biti toliko sjajan da njegova reflektirana svjetlost stvara vidljive sjene,[20] a u prosjeku je treći najsjajniji prirodni objekt na noćnom nebu, nakon Mjeseca i Venere. <br/> **Sažmi ovo u 2 kratke rečenice** | Jupiter, peti planet od Sunca, najveći je planet u Sunčevu sustavu i poznat je kao jedan od najsjajnijih objekata na noćnom nebu. Nazvan po rimskom bogu Jupiteru, plinoviti je div čija je masa dva i pol puta veća od mase svih ostalih planeta Sunčeva sustava zajedno. |
 
-Primarni sadržaj može se upotrijebiti na razne načine za izradu učinkovitijih uputa:
+Segment primarnog sadržaja može se upotrijebiti na razne načine za sastavljanje učinkovitijih uputa:
 
-- **Primjeri** — umjesto da modelu izričitom uputom kažete što da radi, dajte mu primjere željenog postupka i prepustite mu da zaključi koji obrazac treba slijediti.
-- **Naznake** — nakon upute dodajte „naznaku” koja usmjerava dovršetak prema relevantnijim odgovorima.
-- **Predlošci** — ponovljivi su „recepti” za promptove s rezerviranim mjestima (za varijable) koje se mogu prilagoditi podacima za određene slučajeve upotrebe.
+- **Primjeri** – umjesto da modelu izričitom uputom kažete što da učini, pokažite mu primjere željenog ponašanja i pustite ga da zaključi obrazac.
+- **Natuknice** – nakon upute dodajte „natuknicu” koja priprema dovršetak i usmjerava model prema relevantnijim odgovorima.
+- **Predlošci** – to su ponovljivi „recepti” za upite s rezerviranim mjestima (varijablama) koji se mogu prilagoditi podacima za određene slučajeve upotrebe.
 
-Pogledajmo ih u praksi.
+Pogledajmo kako to izgleda u praksi.
 
 ### Upotreba primjera
 
-Riječ je o pristupu pri kojem se primarni sadržaj upotrebljava za „davanje primjera modelu” željenog izlaza za određenu uputu, a modelu se prepušta da zaključi obrazac željenog izlaza. Ovisno o broju ponuđenih primjera, možemo upotrebljavati promptiranje bez primjera, s jednim primjerom, s nekoliko primjera itd.
+U ovom pristupu primarnim sadržajem „hranite model” primjerima željenog izlaza za zadanu uputu i dopuštate mu da zaključi obrazac željenog izlaza. Ovisno o broju navedenih primjera, možemo upotrijebiti upite bez primjera, upite s jednim primjerom, upite s nekoliko primjera itd.
 
-Prompt se sada sastoji od triju dijelova:
+Upit se sada sastoji od triju dijelova:
 
-- opisa zadatka
-- nekoliko primjera željenog izlaza
-- početka novog primjera (koji postaje implicitni opis zadatka)
+- Opisa zadatka
+- Nekoliko primjera željenog izlaza
+- Početka novog primjera (koji postaje neizravni opis zadatka)
 
-| Vrsta učenja | Prompt (Ulaz)                                                                                                                                        | Dovršetak (Izlaz)         |
+| Vrsta učenja | Upit (Ulaz)                                                                                                                                        | Dovršetak (Izlaz)         |
 | :------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
 | Bez primjera     | „The Sun is Shining”. Prevedi na španjolski                                                                                                            | „El Sol está brillando”.    |
 | S jednim primjerom      | „The Sun is Shining” => „El Sol está brillando”. <br> „It's a Cold and Windy Day” =>                                                                 | „Es un día frío y ventoso”. |
-| S nekoliko primjera      | Igrač je otrčao do svih baza => Bejzbol <br/> Igrač je izveo as => Tenis <br/> Igrač je zabio šesticu => Kriket <br/> Igrač je zakucao loptu => | Košarka                  |
+| S nekoliko primjera      | Igrač je obišao baze => bejzbol <br/> Igrač je osvojio gem asom => tenis <br/> Igrač je zabio šest poena => kriket <br/> Igrač je zakucao loptu => | košarka                  |
 |               |                                                                                                                                                       |                             |
 
-Imajte na umu da smo morali dati izričitu uputu („Prevedi na španjolski”) pri promptiranju bez primjera, dok se u primjeru s jednim primjerom ona zaključuje. Primjer s nekoliko primjera pokazuje kako dodavanje primjera modelima omogućuje točnije zaključivanje bez dodatnih uputa.
+Primijetite da smo morali izričito navesti uputu („Prevedi na španjolski”) pri postavljanju upita bez primjera, dok se ona zaključuje iz primjera upita s jednim primjerom. Primjer s nekoliko primjera pokazuje kako dodavanje primjera omogućuje modelima preciznije zaključivanje bez dodatnih uputa.
 
-### Naznake u promptu
+### Natuknice u upitima
 
-Druga tehnika za korištenje primarnog sadržaja jest ponuditi _naznake_ umjesto primjera. U tom slučaju modelu dajemo poticaj u pravom smjeru tako da ga _započnemo_ isječkom koji odražava željeni format odgovora. Model zatim „slijedi naznaku” i nastavlja u istom stilu.
+Druga je tehnika upotrebe primarnog sadržaja navođenje _natuknica_ umjesto primjera. U tom slučaju model usmjeravamo u pravom smjeru tako što ga _potaknemo_ isječkom koji odražava željeni oblik odgovora. Model zatim „hvata natuknicu” i nastavlja u istom stilu.
 
-| Broj natuknica | Prompt (Ulaz)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Dovršetak (Izlaz)                                                                                                                                                                                                                                                                                       |
+| Broj natuknica | Upit (Ulaz)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Dovršetak (Izlaz)                                                                                                                                                                                                                                                                                       |
 | :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0              | Jupiter je peti planet od Sunca i najveći planet u Sunčevu sustavu. Plinoviti je div s masom tisuću puta manjom od Sunčeve, ali dva i pol puta većom od mase svih ostalih planeta Sunčeva sustava zajedno. Jupiter je jedan od najsjajnijih objekata vidljivih golim okom na noćnom nebu, a drevne su ga civilizacije poznavale još prije pisanih zapisa. <br/>**Sažmi ovo**                                       | Jupiter je najveći planet Sunčeva sustava i peti po udaljenosti od Sunca. Plinoviti je div s masom/1/1000 Sunčeve, ali težom od svih ostalih planeta zajedno. Drevne su civilizacije poznavale Jupiter već dugo, a lako ga je vidjeti na noćnom nebu.. |
-| 1              | Jupiter je peti planet od Sunca i najveći planet u Sunčevu sustavu. Plinoviti je div s masom tisuću puta manjom od Sunčeve, ali dva i pol puta većom od mase svih ostalih planeta Sunčeva sustava zajedno. Jupiter je jedan od najsjajnijih objekata vidljivih golim okom na noćnom nebu, a drevne su ga civilizacije poznavale još prije pisanih zapisa. <br/>**Sažmi ovo** <br/> Saznali smo da je Jupiter | peti planet od Sunca i najveći planet u Sunčevu sustavu. Plinoviti je div s masom tisuću puta manjom od Sunčeve, ali dva i pol puta većom od mase svih ostalih planeta zajedno. Lako je vidljiv golim okom, a poznat je još od davnina.                        |
-| 2              | Jupiter je peti planet od Sunca i najveći planet u Sunčevu sustavu. Plinoviti je div s masom tisuću puta manjom od Sunčeve, ali dva i pol puta većom od mase svih ostalih planeta Sunčeva sustava zajedno. Jupiter je jedan od najsjajnijih objekata vidljivih golim okom na noćnom nebu, a drevne su ga civilizacije poznavale još prije pisanih zapisa. <br/>**Sažmi ovo** <br/> Tri najvažnije činjenice koje smo saznali:         | 1. Jupiter je peti planet od Sunca i najveći planet u Sunčevu sustavu. <br/> 2. Plinoviti je div s masom tisuću puta manjom od Sunčeve...<br/> 3. Jupiter je vidljiv golim okom još od davnina ...                                                                       |
+| 0              | Jupiter je peti planet od Sunca i najveći planet u Sunčevu sustavu. Plinoviti je div s masom koja iznosi tisućinku Sunčeve mase, ali dva i pol puta većom od mase svih ostalih planeta Sunčeva sustava zajedno. Jupiter je jedan od najsjajnijih objekata vidljivih golim okom na noćnom nebu, a drevne su ga civilizacije poznavale još prije početka pisanih zapisa. <br/>**Sažmi ovo**                                       | Jupiter je najveći planet u našem Sunčevu sustavu i peti po udaljenosti od Sunca. Plinoviti je div s masom koja iznosi 1/tisućinku Sunčeve mase, ali je teži od svih ostalih planeta zajedno. Drevne su civilizacije odavno poznavale Jupiter, a lako ga je vidjeti na noćnom nebu. |
+| 1              | Jupiter je peti planet od Sunca i najveći planet u Sunčevu sustavu. Plinoviti je div s masom koja iznosi tisućinku Sunčeve mase, ali dva i pol puta većom od mase svih ostalih planeta Sunčeva sustava zajedno. Jupiter je jedan od najsjajnijih objekata vidljivih golim okom na noćnom nebu, a drevne su ga civilizacije poznavale još prije početka pisanih zapisa. <br/>**Sažmi ovo** <br/> Naučili smo da je Jupiter | peti planet od Sunca i najveći planet u Sunčevu sustavu. Plinoviti je div s masom koja iznosi tisućinku Sunčeve mase, ali dva i pol puta većom od mase svih ostalih planeta zajedno. Lako je vidljiv golim okom i poznat je još od davnina.                        |
+| 2              | Jupiter je peti planet od Sunca i najveći planet u Sunčevu sustavu. Plinoviti je div s masom koja iznosi tisućinku Sunčeve mase, ali dva i pol puta većom od mase svih ostalih planeta Sunčeva sustava zajedno. Jupiter je jedan od najsjajnijih objekata vidljivih golim okom na noćnom nebu, a drevne su ga civilizacije poznavale još prije početka pisanih zapisa. <br/>**Sažmi ovo** <br/> Tri najvažnije činjenice koje smo naučili:         | 1. Jupiter je peti planet od Sunca i najveći planet u Sunčevu sustavu. <br/> 2. Plinoviti je div s masom koja iznosi tisućinku Sunčeve mase...<br/> 3. Jupiter je vidljiv golim okom još od davnina ...                                                                       |
 |                |                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                           |
 
-### Predlošci promptova
+### Predlošci upita
 
-Predložak prompta je _unaprijed definiran recept za prompt_ koji se može pohraniti i ponovno upotrijebiti prema potrebi radi dosljednijeg korisničkog iskustva u velikom opsegu. U najjednostavnijem obliku riječ je o skupu primjera promptova, poput [ovog primjera s OpenAI-jeve stranice](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) koji obuhvaća interaktivne dijelove prompta (korisničke i sistemske poruke) te format zahtjeva upućenog putem API-ja, kako bi se omogućila ponovna upotreba.
+Predložak upita je _unaprijed definiran recept za upit_ koji se može pohraniti i ponovno upotrijebiti prema potrebi radi dosljednijeg korisničkog iskustva u velikom opsegu. U najjednostavnijem obliku, to je samo skup primjera upita poput [ovoga iz OpenAI-ja](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) koji sadržava i interaktivne komponente upita (korisničke i sistemske poruke) i oblik zahtjeva koji pokreće API, kako bi se omogućila ponovna upotreba.
 
-U složenijem obliku, poput [ovog primjera iz LangChaina](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) sadrži _rezervirana mjesta_ koja se mogu zamijeniti podacima iz raznih izvora (kao što su korisnički unos, sistemski kontekst, vanjski izvori podataka itd.) kako bi se prompt dinamički generirao. Tako možemo izraditi biblioteku promptova za višekratnu upotrebu, koji omogućuju dosljedno korisničko iskustvo **programski** u velikom opsegu.
+U složenijem obliku, poput [ovog primjera iz LangChaina](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) sadržava _rezervirana mjesta_ koja se mogu zamijeniti podacima iz različitih izvora (kao što su korisnički unos, kontekst sustava, vanjski izvori podataka itd.) kako bi se upit dinamički generirao. Tako možemo izraditi biblioteku upita za višekratnu upotrebu koja omogućuje dosljedno korisničko iskustvo **programski** u velikom opsegu.
 
-Naposljetku, stvarna vrijednost predložaka leži u mogućnosti izrade i objave _biblioteka promptova_ za vertikalna područja primjene, pri čemu je predložak prompta _optimiziran_ tako da odražava kontekst ili primjere specifične za aplikaciju, zbog čega su odgovori relevantniji i točniji za ciljanu publiku. Repozitorij [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) izvrstan je primjer takvog pristupa: okuplja biblioteku promptova za područje obrazovanja, s naglaskom na važne ciljeve kao što su planiranje nastave, izrada kurikuluma, podučavanje učenika itd.
+Naposljetku, stvarna je vrijednost predložaka u mogućnosti izrade i objavljivanja _biblioteka upita_ za specifična područja primjene – pri čemu je predložak upita sada _optimiziran_ tako da odražava kontekst ili primjere specifične za aplikaciju, koji odgovore čine relevantnijima i preciznijima za ciljanu publiku. Repo [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) izvrstan je primjer ovog pristupa: sadrži biblioteku upita za područje obrazovanja, s naglaskom na ključne ciljeve poput planiranja nastave, oblikovanja kurikuluma, podučavanja učenika itd.
 
 ## Dodatni sadržaj
 
-Ako izradu prompta promatramo kao uputu koja sadrži (zadatak) i ciljani (primarni sadržaj), onda je _sekundarni sadržaj_ poput dodatnog konteksta koji pružamo kako bismo **na neki način utjecali na izlaz**. To mogu biti parametri ugađanja, upute za oblikovanje, taksonomije tema itd., koji modelu mogu pomoći da _prilagodi_ svoj odgovor željenim ciljevima ili očekivanjima korisnika.
+Ako konstrukciju upita zamislimo kao spoj upute (zadatka) i ciljanog (primarnog sadržaja), onda je _sekundarni sadržaj_ dodatni kontekst koji pružamo kako bismo na neki način **utjecali na izlaz**. To mogu biti parametri podešavanja, upute za oblikovanje, taksonomije tema itd., koji modelu mogu pomoći da _prilagodi_ svoj odgovor željenim ciljevima ili očekivanjima korisnika.
 
-Primjerice, uz katalog kolegija s opširnim metapodacima (kao što su naziv, opis, razina, oznake metapodataka, predavač itd.) za sve dostupne kolegije u kurikulumu:
+Na primjer, imamo katalog kolegija s opsežnim metapodacima (naziv, opis, razina, oznake metapodataka, predavač itd.) za sve dostupne kolegije u kurikulumu:
 
-- možemo definirati uputu: „sažmi katalog kolegija za jesen 2023.”
-- možemo upotrijebiti primarni sadržaj da bismo ponudili nekoliko primjera željenog izlaza
-- možemo upotrijebiti sekundarni sadržaj za određivanje pet najvažnijih „oznaka”.
+- možemo definirati uputu „sažmi katalog kolegija za jesen 2023.”
+- primarnim sadržajem možemo navesti nekoliko primjera željenog izlaza
+- sekundarnim sadržajem možemo odrediti 5 najvažnijih „oznaka”.
 
-Sada model može pružiti sažetak u formatu prikazanom u nekoliko primjera – no ako rezultat ima više oznaka, može dati prednost pet oznaka identificiranih u sekundarnom sadržaju.
+Model tada može pružiti sažetak u obliku prikazanom u primjerima, a ako rezultat sadrži više oznaka, može dati prednost 5 oznakama navedenima u sekundarnom sadržaju.
 
 ---
 
 <!--
 LESSON TEMPLATE:
-This unit should cover core concept #1.
-Reinforce the concept with examples and references.
+Ova bi cjelina trebala obraditi temeljni koncept #1.
+Učvrstite koncept primjerima i referencama.
 
-CONCEPT #3:
-Prompt Engineering Techniques.
-What are some basic techniques for prompt engineering?
-Illustrate it with some exercises.
+KONCEPT #3:
+Tehnike oblikovanja upita.
+Koje su neke osnovne tehnike oblikovanja upita?
+Ilustrirajte ih vježbama.
 -->
 
-## Najbolje prakse za pisanje upita
+## Najbolji postupci pri oblikovanju upita
 
-Sada kada znamo kako se upiti mogu _sastaviti_, možemo početi razmišljati o tome kako ih _osmisliti_ tako da odražavaju najbolje prakse. O tome možemo razmišljati u dva dijela – imati pravi _način razmišljanja_ i primjenjivati prave _tehnike_.
+Sada kada znamo kako upiti mogu biti _sastavljeni_, možemo početi razmišljati o tome kako ih _oblikovati_ u skladu s najboljim postupcima. O tome možemo razmišljati u dva dijela – imati pravi _način razmišljanja_ i primjenjivati prave _tehnike_.
 
-### Način razmišljanja pri inženjeringu upita
+### Način razmišljanja pri oblikovanju upita
 
-Inženjering upita proces je pokušaja i pogrešaka, stoga imajte na umu tri opća čimbenika:
+Oblikovanje upita proces je pokušaja i pogrešaka, stoga imajte na umu tri opća čimbenika:
 
-1. **Važno je poznavanje domene.** Točnost i relevantnost odgovora ovise o _domeni_ u kojoj aplikacija ili korisnik djeluje. Primijenite svoju intuiciju i stručnost u domeni kako biste dodatno **prilagodili tehnike** . Primjerice, definirajte _osobnosti specifične za domenu_ u sistemskim upitima ili upotrijebite _predloške specifične za domenu_ u korisničkim upitima. Navedite sekundarni sadržaj koji odražava kontekste specifične za domenu ili upotrijebite _signale i primjere specifične za domenu_ kako biste model usmjerili prema poznatim obrascima upotrebe.
+1. **Važno je poznavanje domene.** Točnost i relevantnost odgovora ovise o _domeni_ u kojoj djeluje ta aplikacija ili korisnik. Primijenite intuiciju i stručno znanje o domeni kako biste **dodatno prilagodili tehnike** Primjerice, definirajte _osobnosti specifične za domenu_ u svojim sistemskim upitima ili upotrijebite _predloške specifične za domenu_ Pružite dodatni sadržaj koji odražava kontekste specifične za domenu ili upotrijebite _smjernice i primjere specifične za domenu_ kako biste model usmjerili prema poznatim obrascima upotrebe.
 
-2. **Važno je poznavanje modela.** Znamo da su modeli po svojoj prirodi stohastični. No implementacije modela mogu se razlikovati i prema skupu podataka za treniranje koji upotrebljavaju (predtreniranom znanju), mogućnostima koje nude (npr. putem API-ja ili SDK-a) te vrsti sadržaja za koju su optimizirani (npr. kodu, slikama ili tekstu). Upoznajte prednosti i ograničenja modela koji upotrebljavate i iskoristite to znanje kako biste _odredili prioritete zadataka_ ili izradili _prilagođene predloške_ optimizirane za mogućnosti modela.
+2. **Važno je poznavanje modela.** Znamo da su modeli po prirodi stohastički. No implementacije modela mogu se razlikovati i prema skupu podataka za treniranje koji upotrebljavaju (predtreniranom znanju), mogućnostima koje pružaju (npr. putem API-ja ili SDK-a) i vrsti sadržaja za koju su optimizirani (npr. kôd, slike ili tekst). Upoznajte prednosti i ograničenja modela koji upotrebljavate i iskoristite to znanje kako biste _odredili prioritete zadataka_ ili izradili _prilagođene predloške_ optimizirane za mogućnosti modela.
 
-3. **Važne su iteracije i validacija.** Modeli se brzo razvijaju, baš kao i tehnike inženjeringa upita. Kao stručnjak za domenu možda raspolažete dodatnim kontekstom ili kriterijima za _svoju_ određenu aplikaciju koji se ne odnose na širu zajednicu. Upotrijebite alate i tehnike za inženjering upita kako biste ubrzali izradu upita, a zatim iterativno poboljšavajte i validirajte rezultate vlastitom intuicijom i stručnošću u domeni. Zabilježite svoja zapažanja i izradite **bazu znanja** (npr. zbirke upita) koju drugi mogu upotrijebiti kao novu početnu osnovu za brže buduće iteracije.
+3. **Važna je iteracija i provjera.** Modeli se brzo razvijaju, kao i tehnike oblikovanja upita. Kao stručnjak za domenu možda imate dodatni kontekst ili kriterije _za svoju_ specifičnu primjenu koji se možda ne odnose na širu zajednicu. Upotrijebite alate i tehnike za oblikovanje upita kako biste ubrzali sastavljanje upita, a zatim iterirajte i provjerite rezultate vlastitom intuicijom i stručnim znanjem o domeni. Zabilježite svoja saznanja i izradite **bazu znanja** (npr. biblioteke upita) koju drugi mogu upotrijebiti kao novu osnovu za brže buduće iteracije.
 
-## Najbolje prakse
+## Najbolji postupci
 
-Pogledajmo sada uobičajene najbolje prakse koje preporučuju stručnjaci iz [OpenAI-ja](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) i [Azure OpenAI-ja](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) .
+Pogledajmo sada uobičajene najbolje postupke koje preporučuju stručnjaci iz [OpenAI-ja](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) i [Azure OpenAI-ja](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) .
 
 | Što                              | Zašto                                                                                                                                                                                                                                               |
 | :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Procijenite najnovije modele.       | Novije generacije modela vjerojatno imaju poboljšane značajke i kvalitetu, ali mogu biti i skuplje. Procijenite njihov učinak, a zatim odlučite o migraciji.                                                                                |
-| Odvojite upute i kontekst   | Provjerite definira li vaš/pružatelj modela _razdjelnike_ za jasnije razlikovanje uputa, primarnog i sekundarnog sadržaja. To modelima može pomoći da točnije odrede težinu tokena.                                                         |
-| Budite konkretni i jasni             | Navedite više pojedinosti o željenom kontekstu, rezultatu, duljini, formatu, stilu itd. To će poboljšati kvalitetu i dosljednost odgovora. Zabilježite postupke u predlošcima koji se mogu ponovno upotrijebiti.                                                          |
-| Budite opisni i koristite primjere      | Modeli mogu bolje reagirati na pristup „pokaži i objasni”. Započnite `zero-shot` pristupom u kojem dajete uputu (bez primjera) a zatim pokušajte `few-shot` doraditi upit navođenjem nekoliko primjera željenog izlaza. Koristite analogije. |
-| Koristite signale za poticanje dovršavanja | Usmjerite model prema željenom rezultatu tako da mu date početne riječi ili izraze koje može upotrijebiti kao polazište za odgovor.                                                                                                               |
-| Naglasite ključne upute                       | Ponekad ćete možda morati ponoviti uputu modelu. Navedite upute prije i nakon primarnog sadržaja, upotrijebite uputu i signal itd. Iterirajte i validirajte kako biste utvrdili što funkcionira.                                                         |
-| Redoslijed je važan                     | Redoslijed kojim modelu predstavljate informacije može utjecati na izlaz, čak i u primjerima za učenje, zbog pristranosti prema novijim informacijama. Isprobajte različite mogućnosti kako biste vidjeli što najbolje funkcionira.                                                               |
-| Omogućite modelu izlaznu mogućnost           | Dajte modelu _zamjenski_ odgovor koji može ponuditi ako iz nekog razloga ne može izvršiti zadatak. Time se može smanjiti vjerojatnost da će model generirati netočne ili izmišljene odgovore.                                                         |
+| Procijenite najnovije modele.       | Nove generacije modela vjerojatno imaju poboljšane značajke i kvalitetu, ali mogu imati i veće troškove. Procijenite njihov učinak, a zatim odlučite o prelasku na njih.                                                                                |
+| Razdvojite upute i kontekst   | Provjerite definira li vaš model/davatelj _razdjelnike_ za jasnije razlikovanje uputa, primarnog i sekundarnog sadržaja. To modelima može pomoći da točnije odrede važnost tokena.                                                         |
+| Budite konkretni i jasni             | Navedite više pojedinosti o željenom kontekstu, ishodu, duljini, formatu, stilu itd. Time ćete poboljšati kvalitetu i dosljednost odgovora. Zabilježite provjerene postupke u predloške za ponovnu upotrebu.                                                          |
+| Budite opisni i upotrebljavajte primjere      | Modeli mogu bolje reagirati na pristup „pokaži i objasni”. Započnite s `zero-shot` pristupom u kojem mu dajete uputu (bez primjera) a zatim pokušajte `few-shot` doraditi je tako da navedete nekoliko primjera željenog izlaza. Upotrebljavajte analogije. |
+| Upotrijebite smjernice za poticanje dovršetaka | Usmjerite model prema željenom ishodu tako da mu zadate početne riječi ili izraze koje može upotrijebiti kao polazište za odgovor.                                                                                                               |
+| Naglasite važne dijelove                       | Ponekad ćete možda morati ponoviti upute modelu. Navedite upute prije i nakon primarnog sadržaja, upotrijebite uputu i smjernicu i slično. Iterirajte i provjeravajte što funkcionira.                                                         |
+| Redoslijed je važan                     | Redoslijed kojim predstavljate informacije modelu može utjecati na izlaz, čak i u primjerima za učenje, zbog pristranosti prema novijim informacijama. Isprobajte različite mogućnosti kako biste vidjeli što najbolje funkcionira.                                                               |
+| Modelu ponudite izlaznu mogućnost           | Dajte modelu _rezervni_ odgovor koji može ponuditi ako iz bilo kojeg razloga ne može izvršiti zadatak. Time se može smanjiti vjerojatnost da modeli generiraju netočne ili izmišljene odgovore.                                                         |
 |                                   |                                                                                                                                                                                                                                                   |
 
-Kao i kod svake najbolje prakse, imajte na umu da se _rezultati mogu razlikovati_ ovisno o modelu, zadatku i domeni. Upotrijebite ove preporuke kao početnu točku i iterirajte kako biste pronašli što vam najbolje odgovara. Stalno preispitujte postupak inženjeringa upita kako novi modeli i alati postaju dostupni, usredotočujući se na skalabilnost procesa i kvalitetu odgovora.
+Kao i kod svakog najboljeg postupka, imajte na umu da _rezultati mogu varirati_ ovisno o modelu, zadatku i domeni. Upotrijebite ove preporuke kao polazište i iterirajte kako biste pronašli ono što vam najbolje odgovara. Neprestano preispitujte postupak oblikovanja upita kako novi modeli i alati postaju dostupni, usredotočujući se na skalabilnost procesa i kvalitetu odgovora.
 
 <!--
 LESSON TEMPLATE:
@@ -355,27 +355,27 @@ Link to a copy of that Notebook with the prompts filled in and run, showing what
 
 ## Zadatak
 
-Čestitamo! Stigli ste do kraja lekcije! Vrijeme je da neke od tih koncepata i tehnika iskušate na stvarnim primjerima!
+Čestitamo! Stigli ste do kraja lekcije! Vrijeme je da isprobate neke od tih koncepata i tehnika na stvarnim primjerima!
 
-Za zadatak ćemo upotrijebiti bilježnicu Jupyter s vježbama koje možete interaktivno rješavati. Bilježnicu možete nadopuniti i vlastitim ćelijama Markdown i Code kako biste samostalno istraživali ideje i tehnike.
+Za ovaj ćemo zadatak upotrijebiti Jupyter Notebook s vježbama koje možete interaktivno rješavati. Notebook možete proširiti i vlastitim ćelijama Markdown i Code kako biste samostalno istražili ideje i tehnike.
 
 ### Za početak izradite fork repozitorija, a zatim
 
 - (Preporučeno) pokrenite GitHub Codespaces
-- (Ili) klonirajte repozitorij na svoj lokalni uređaj i upotrijebite ga uz Docker Desktop
-- (Ili) otvorite bilježnicu u željenom okruženju za pokretanje bilježnica.
+- (Druga je mogućnost) klonirati repozitorij na lokalni uređaj i upotrijebiti ga s Docker Desktopom
+- (Druga je mogućnost) otvoriti Notebook u željenom okruženju za izvršavanje Notebooka.
 
 ### Zatim konfigurirajte varijable okruženja
 
-- Kopirajte datoteku `.env.copy` u korijenu repozitorija u `.env` i unesite vrijednosti za `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` i `AZURE_OPENAI_DEPLOYMENT` . Vratite se na odjeljak [Learning Sandbox](#learning-sandbox) kako biste saznali kako.
+- Kopirajte `.env.copy` datoteku iz korijena repozitorija u `.env` i ispunite `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` i `AZURE_OPENAI_DEPLOYMENT` vrijednosti. Vratite se na odjeljak [Learning Sandbox](#learning-sandbox) da biste saznali kako.
 
-### Zatim otvorite bilježnicu Jupyter
+### Zatim otvorite Jupyter Notebook
 
-- Odaberite jezgru izvođenja. Ako upotrebljavate mogućnost 1 ili 2, odaberite **Python (tečaj GenAI)**, , odnosno jezgru Python 3.14.11 koju pruža razvojni spremnik.
+- Odaberite jezgru okruženja za izvršavanje. Ako upotrebljavate mogućnost 1 ili 2, odaberite **Python (GenAI course)**, jezgru Python 3.14.11 koju pruža razvojni spremnik.
 
-Sada ste spremni za rješavanje vježbi. Imajte na umu da ovdje nema _točnih ni netočnih_ odgovora – cilj je istražiti mogućnosti pokušajima i pogreškama te razviti intuiciju o tome što funkcionira za određeni model i domenu aplikacije.
+Sada možete pokrenuti vježbe. Imajte na umu da ovdje nema _točnih i netočnih_ odgovora – cilj je samo istraživati mogućnosti pokušajima i pogreškama te izgraditi intuiciju o tome što funkcionira za određeni model i domenu aplikacije.
 
-_Zato ova lekcija nema odjeljke s rješenjima koda. Umjesto toga, bilježnica će sadržavati ćelije Markdown s naslovom „Moje rješenje:” koje prikazuju jedan primjer izlaza za referencu._
+_Zbog toga ova lekcija ne sadrži odjeljke s rješenjima koda. Umjesto toga, Notebook će sadržavati ćelije Markdown pod nazivom „Moje rješenje:” s primjerom izlaza za referencu._
 
  <!--
 LESSON TEMPLATE:
@@ -384,23 +384,23 @@ Wrap the section with a summary and resources for self-guided learning.
 
 ## Provjera znanja
 
-Koji je od sljedećih upita dobar primjer primjene razumnih najboljih praksi?
+Koji od sljedećih upita predstavlja dobar upit koji slijedi neke razumne najbolje postupke?
 
-1. Prikaži mi sliku crvenog automobila
-2. Prikaži mi sliku crvenog automobila marke Volvo, model XC90, parkiranog uz liticu dok sunce zalazi
-3. Prikaži mi sliku crvenog automobila marke Volvo, model XC90
+1. Pokaži mi sliku crvenog automobila
+2. Pokaži mi sliku crvenog automobila marke Volvo, model XC90, parkiranog uz liticu dok sunce zalazi
+3. Pokaži mi sliku crvenog automobila marke Volvo, model XC90
 
-A: 2, to je najbolji upit jer navodi pojedinosti o tome „što” i precizira (da se ne radi o bilo kojem automobilu, nego o određenoj marki i modelu) te opisuje i cjelokupno okruženje. Sljedeći je najbolji upit 3 jer također sadrži mnogo opisa.
+A: 2, to je najbolji upit jer navodi pojedinosti o tome „što” i precizira (da se ne radi o bilo kojem automobilu, već o automobilu određene marke i modela) te opisuje i cjelokupno okruženje. Sljedeći je najbolji upit 3 jer također sadrži mnogo opisa.
 
 ## 🚀 Izazov
 
-Pokušajte primijeniti tehniku „signala” na upit: Dovrši rečenicu „Prikaži mi sliku crvenog automobila marke Volvo i ”. Što će odgovoriti i kako biste poboljšali upit?
+Pokušajte primijeniti tehniku „smjernice” na upit: Dovrši rečenicu „Pokaži mi sliku crvenog automobila marke Volvo i”. Što će odgovoriti i kako biste poboljšali upit?
 
-## Odlično ste odradili posao! Nastavite učiti
+## Odlično obavljeno! Nastavite učiti
 
-Želite li saznati više o različitim konceptima inženjeringa upita? Posjetite stranicu [za daljnje učenje](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kako biste pronašli druge odlične resurse o ovoj temi.
+Želite li saznati više o različitim konceptima oblikovanja upita? Posjetite [stranicu za daljnje učenje](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kako biste pronašli druge korisne resurse o ovoj temi.
 
-Prijeđite na lekciju 5, u kojoj ćemo obraditi [napredne tehnike pisanja upita](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
+Prijeđite na lekciju 5, u kojoj ćemo obraditi [napredne tehnike oblikovanja upita](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

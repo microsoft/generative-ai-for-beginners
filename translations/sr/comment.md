@@ -1,13 +1,13 @@
 # Проверите неисправне URL адресе
 
-У вашим датотекама смо аутоматски открили следеће неисправне URL адресе. Прегледајте и исправите путање да бисте решили овај проблем.
+Аутоматски смо открили следеће неисправне URL адресе у вашим датотекама. Прегледајте и исправите путање да бисте решили овај проблем.
 
-Проверите путање до датотека и неисправне URL адресе повезане са њима.
- За више детаља погледајте наш водич за доприносе.
+Проверите путање датотека и неисправне URL адресе које се у њима налазе.
+ За више детаља погледајте наш Водич за доприносе.
 
-| Пуна путања до датотеке | Проблеми |
+| Пуна путања датотеке | Проблеми |
 |--------|--------|
-| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Веза</th><th>Број линије</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
+| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Веза</th><th>Број реда</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 
 ---
 

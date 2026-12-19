@@ -1,13 +1,13 @@
 # Припрема података за транскрипцију
 
-Скрипте за припрему података за транскрипцију преузимају транскрипте YouTube видео-снимака и припремају их за употребу у примеру Semantic Search with OpenAI Embeddings and Functions.
+Скрипте за припрему података за транскрипцију преузимају транскрипте YouTube видео-снимака и припремају их за употребу у примеру Семантичке претраге са OpenAI уграђивањима и функцијама.
 
-Скрипте за припрему података за транскрипцију тестиране су на најновијим издањима оперативних система Windows 11, macOS Ventura и Ubuntu 22.04 (и новијим).
+Скрипте за припрему података за транскрипцију тестиране су на најновијим издањима система Windows 11, macOS Ventura и Ubuntu 22.04 (и новијим).
 
-## Креирање потребних ресурса Azure OpenAI Service
+## Креирање потребних ресурса Azure OpenAI услуге
 
 > [!IMPORTANT]
-> Предлажемо да ажурирате Azure CLI на најновију верзију како бисте осигурали компатибилност са OpenAI-јем
+> Предлажемо да ажурирате Azure CLI на најновију верзију како бисте обезбедили компатибилност са OpenAI
 > Погледајте [документацију](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Креирајте групу ресурса
@@ -21,14 +21,14 @@
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Креирајте ресурс Azure OpenAI Service.
+1. Креирајте ресурс Azure OpenAI услуге.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Преузмите крајњу тачку и кључеве за употребу у овој апликацији
+1. Набавите крајњу тачку и кључеве за употребу у овој апликацији
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Примените следеће моделе:
-   - `text-embedding-3-small` верзије `1`, под називом `text-embedding-3-small`
-   - `gpt-5-mini` под називом `gpt-5-mini`
+   - `text-embedding-3-small` верзија `1`, под називом `text-embedding-3-small`
+   - `gpt-6-luna` верзија `2026-09-22`, под називом `gpt-6-luna`; најпре проверите [преглед животног циклуса добављача](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) и регионалну доступност
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,11 +53,12 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## Потребан софтвер
@@ -66,24 +67,24 @@ az cognitiveservices account deployment create \
 
 ## Променљиве окружења
 
-За покретање скрипти за припрему података за транскрипцију YouTube видео-снимака потребне су следеће променљиве окружења.
+Следеће променљиве окружења су потребне за покретање скрипти за припрему података за транскрипцију YouTube видео-снимака.
 
-### У оперативном систему Windows
+### У систему Windows
 
-Препоручујемо да додате променљиве у `user` променљиве окружења.
+Препоручује се да променљиве додате у своје `user` променљиве окружења.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` за [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-### У оперативним системима Linux и macOS
+### У систему Linux и macOS
 
-Препоручујемо да у датотеку `~/.bashrc` или `~/.zshrc` додате следеће команде export.
+Препоручује се да додате следеће export команде у своју датотеку `~/.bashrc` или `~/.zshrc` .
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -93,11 +94,11 @@ export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
 export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Инсталирање потребних Python библиотека
+## Инсталирајте потребне Python библиотеке
 
-Скрипте за припрему података налазе се у овом спремишту; није потребно да клонирате посебно огледно спремиште. У основном директоријуму спремишта отворите фасциклу scripts и креирајте виртуелно окружење.
+Скрипте за припрему података налазе се у овом репозиторијуму; није потребно да клонирате засебан пример репозиторијума. У корену репозиторијума отворите фасциклу са скриптама и креирајте виртуелно окружење.
 
-У оперативном систему Windows:
+У систему Windows:
 
 ```powershell
 cd .\08-building-search-applications\scripts
@@ -106,7 +107,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-У оперативним системима macOS и Linux:
+У систему macOS и Linux:
 
 ```bash
 cd 08-building-search-applications/scripts
@@ -117,21 +118,21 @@ python -m pip install -r requirements.txt
 
 ## Покретање скрипти за припрему података за транскрипцију YouTube видео-снимака
 
-Покрените команду за свој оперативни систем из фасцикле `08-building-search-applications/scripts` . Скрипте позивају YouTube Data API и Azure OpenAI, што може довести до трошкова.
+Покрените команду за свој оперативни систем из фасцикле `08-building-search-applications/scripts` . Скрипте позивају YouTube Data API и Azure OpenAI, што може да доведе до трошкова.
 
-### У оперативном систему Windows
+### У систему Windows
 
 ```powershell
 .\prepare_transcripts_ai_show.ps1
 ```
 
-### У оперативним системима macOS и Linux
+### У систему macOS и Linux
 
 ```bash
 ./prepare_transcripts_ai_show.sh
 ```
 
-Индекс претраге за три минута записује се у `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Индекс претраге за троминутни интервал се записује у `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
