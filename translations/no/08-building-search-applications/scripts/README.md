@@ -1,4 +1,4 @@
-# Forberedelse av transkripsjonsdata
+# Klargjøring av transkripsjonsdata
 
 Skriptene for klargjøring av transkripsjonsdata laster ned transkripsjoner av YouTube-videoer og klargjør dem for bruk med eksempelet Semantic Search with OpenAI Embeddings and Functions.
 
@@ -13,9 +13,9 @@ Skriptene for klargjøring av transkripsjonsdata er testet på de nyeste versjon
 1. Opprett en ressursgruppe
 
 > [!NOTE]
-> I disse instruksjonene bruker vi ressursgruppen med navnet «semantic-video-search» i East US.
-> Du kan endre navnet på ressursgruppen, men hvis du endrer plasseringen for ressursene, 
-> kontroller [tabellen over tilgjengelige modeller](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> I denne veiledningen bruker vi ressursgruppen «semantic-video-search» i East US.
+> Du kan endre navnet på ressursgruppen, men hvis du endrer plasseringen av ressursene, 
+> må du sjekke [tabellen over tilgjengelige modeller](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -39,7 +39,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 
 1. Distribuer følgende modeller:
    - `text-embedding-3-small` versjon `1`, med navnet `text-embedding-3-small`
-   - `gpt-5-mini` med navnet `gpt-5-mini`
+   - `gpt-6-luna` versjon `2026-09-22`, med navnet `gpt-6-luna`; sjekk [leverandørens gjennomgang av livssyklusen](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) og regional tilgjengelighet først
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,11 +53,12 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## Nødvendig programvare
@@ -66,17 +67,17 @@ az cognitiveservices account deployment create \
 
 ## Miljøvariabler
 
-Følgende miljøvariabler kreves for å kjøre skriptene for klargjøring av YouTube-transkripsjonsdata.
+Følgende miljøvariabler er nødvendige for å kjøre skriptene for klargjøring av YouTube-transkripsjonsdata.
 
 ### På Windows
 
-Vi anbefaler at du legger til variablene i `user` miljøvariablene.
+Vi anbefaler at du legger til variablene i `user` miljøvariablene dine.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` for [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
@@ -95,7 +96,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Installer de nødvendige Python-bibliotekene
 
-Skriptene for dataklargjøring er inkludert i dette repositoriet; du trenger ikke å klone et separat eksemplerepositorium. Gå til scripts-mappen fra roten av repositoriet, og opprett et virtuelt miljø.
+Skriptene for klargjøring av data er inkludert i dette repositoriet. Du trenger ikke å klone et separat eksempelrepositorium. Gå til skriptmappen fra roten av repositoriet, og opprett et virtuelt miljø.
 
 På Windows:
 
@@ -117,7 +118,7 @@ python -m pip install -r requirements.txt
 
 ## Kjør skriptene for klargjøring av YouTube-transkripsjonsdata
 
-Kjør kommandoen for operativsystemet ditt fra `08-building-search-applications/scripts` mappen. Skriptene bruker YouTube Data API og Azure OpenAI, noe som kan medføre kostnader.
+Kjør kommandoen for operativsystemet ditt fra `08-building-search-applications/scripts` mappen. Skriptene kaller YouTube Data API og Azure OpenAI, noe som kan medføre kostnader.
 
 ### På Windows
 
@@ -131,7 +132,7 @@ Kjør kommandoen for operativsystemet ditt fra `08-building-search-applications/
 ./prepare_transcripts_ai_show.sh
 ```
 
-Søkeindeksen for tre minutter skrives til `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Den tre minutter lange søkeindeksen skrives til `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

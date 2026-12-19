@@ -119,7 +119,6 @@ Datan turvallisuus, hallinta ja vaatimustenmukaisuus ovat kriittisiä kaikissa o
 
 ### Todellisen maailman uhkien simulointi – AI red teaming  
 
-
 Todellisten uhkien jäljittelyä pidetään nyt standardikäytäntönä kestävien tekoälyjärjestelmien rakentamisessa käyttämällä vastaavia työkaluja, taktiikoita ja menettelyjä järjestelmien riskien tunnistamiseksi ja puolustajien reagoinnin testaamiseksi.
 
 > Tekoälyn red teaming -käytäntö on kehittynyt laajempaan merkitykseen: se ei kata enää vain tietoturva-aukkojen tutkimista, vaan myös muiden järjestelmävikojen, kuten mahdollisesti haitallisen sisällön tuottamisen tutkimista. Tekoälyjärjestelmät tuovat mukanaan uusia riskejä, ja red teaming on keskeistä näiden uusien riskien ymmärtämiseksi, kuten kehotteen injektointi ja perustumattoman sisällön tuottaminen. - [Microsoft AI Red Team rakentaa turvallisemman tekoälyn tulevaisuutta](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)

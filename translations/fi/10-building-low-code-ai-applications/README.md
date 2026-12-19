@@ -263,7 +263,6 @@ Voit esimerkiksi rakentaa työnkulkuja, jotka luovat automaattisesti tekstiä er
 
 ![Luo kehotteella tekstiä](../../../translated_images/fi/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 Jos haluat oppia, miten käyttää tätä tekoälymallia Power Automatessa, käy läpi [Lisää älykkyyttä AI Builderilla ja GPT:llä](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) -moduuli.
 
 ## Hienoa työtä! Jatka oppimista

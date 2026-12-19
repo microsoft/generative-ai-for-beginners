@@ -133,7 +133,6 @@ A: 3, en LLM er ikke-deterministisk, svaret varierer, men du kan styre dens vari
 
 Når du har gennemført denne lektion, så se vores [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) for at fortsætte med at opgradere din viden om Generativ AI!
 
-
 Gå videre til Lektion 2, hvor vi vil se på, hvordan man [udforsker og sammenligner forskellige typer LLM](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---

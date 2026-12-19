@@ -1,69 +1,75 @@
-# Tekstintuottosovellusten rakentaminen
+# Tekstintuotantosovellusten rakentaminen
 
-[![Tekstintuottosovellusten rakentaminen](../../../translated_images/fi/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
+[![Tekstintuotantosovellusten rakentaminen](../../../translated_images/fi/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
 
 > _(Katso tämän oppitunnin video napsauttamalla yllä olevaa kuvaa)_
 
-Olet tähän mennessä nähnyt tässä oppimateriaalissa, että kehotteet ovat keskeinen käsite ja että on olemassa jopa kokonainen ala nimeltä ”kehotesuunnittelu”. Monet työkalut, kuten ChatGPT, Office 365 ja Microsoft Power Platform, tukevat kehotteiden käyttämistä tehtävien suorittamiseen.
+Olet tähän mennessä tässä oppimateriaalissa tutustunut keskeisiin käsitteisiin, kuten kehotteisiin, ja jopa kokonaan uuteen alaan, jota kutsutaan ”kehotetekniikaksi”. Monet käyttämäsi työkalut, kuten ChatGPT, Office 365 ja Microsoft Power Platform, tukevat kehotteiden käyttöä erilaisten tehtävien suorittamiseen.
 
-Jotta voit lisätä tällaisen toiminnallisuuden sovellukseen, sinun on ymmärrettävä käsitteitä kuten kehotteet ja täydennykset sekä valittava käytettävä kirjasto. Juuri tämän opit tässä luvussa.
+Jos haluat lisätä tällaisen käyttökokemuksen sovellukseen, sinun on ymmärrettävä käsitteitä, kuten kehotteet ja täydennykset, ja valittava kirjasto, jonka kanssa työskentelet. Juuri tämän opit tässä luvussa.
 
 ## Johdanto
 
 Tässä luvussa:
 
 - Tutustut openai-kirjastoon ja sen keskeisiin käsitteisiin.
-- Rakennat tekstintuottosovelluksen openai-kirjaston avulla.
-- Opit käyttämään käsitteitä kuten kehote, lämpötila ja tokenit tekstintuottosovelluksen rakentamiseen.
+- Rakennat tekstintuotantosovelluksen openai-kirjaston avulla.
+- Opit käyttämään käsitteitä, kuten kehote, lämpötila ja tokenit, tekstintuotantosovelluksen rakentamiseen.
 
 ## Oppimistavoitteet
 
-Tämän oppitunnin lopussa osaat:
+Tämän oppitunnin päätteeksi osaat:
 
-- Selittää, mikä tekstintuottosovellus on.
-- Rakentaa tekstintuottosovelluksen openai-kirjaston avulla.
-- Määrittää sovelluksen käyttämään enemmän tai vähemmän tokeneita sekä muuttaa lämpötilaa erilaisten tulosteiden tuottamiseksi.
+- selittää, mikä tekstintuotantosovellus on.
+- rakentaa tekstintuotantosovelluksen openai-kirjaston avulla.
+- määrittää sovelluksesi käyttämään enemmän tai vähemmän tokeneita ja muuttaa myös lämpötilaa tulosten vaihtelun lisäämiseksi.
 
-## Mikä tekstintuottosovellus on?
+## Mikä on tekstintuotantosovellus?
 
-Sovelluksella on yleensä jonkinlainen käyttöliittymä, esimerkiksi jokin seuraavista:
+Tavallisesti sovellusta rakentaessasi siinä on jonkinlainen käyttöliittymä, kuten seuraava:
 
-- Komentopohjainen. Konsolisovellukset ovat tyypillisiä sovelluksia, joihin kirjoitetaan komento ja jotka suorittavat tehtävän. Esimerkiksi `git` on komentopohjainen sovellus.
-- Käyttöliittymä (UI). Joissakin sovelluksissa on graafinen käyttöliittymä (GUI), jossa napsautetaan painikkeita, syötetään tekstiä, valitaan vaihtoehtoja ja niin edelleen.
+- Komentopohjainen. Konsolisovellukset ovat tyypillisiä sovelluksia, joissa kirjoitat komennon ja sovellus suorittaa tehtävän. Esimerkiksi `git` on komentopohjainen sovellus.
+- Käyttöliittymä (käyttöliittymä). Joissakin sovelluksissa on graafinen käyttöliittymä (graafinen käyttöliittymä) , jossa napsautat painikkeita, syötät tekstiä, valitset vaihtoehtoja ja paljon muuta.
 
-### Konsoli- ja käyttöliittymäsovellukset ovat rajallisia
+### Konsoli- ja käyttöliittymäsovellusten rajoitukset
 
-Vertaa tätä komentopohjaiseen sovellukseen, johon kirjoitat komennon:
+Vertaa sitä komentopohjaiseen sovellukseen, jossa kirjoitat komennon:
 
-- **Se on rajallinen**. Et voi kirjoittaa mitä tahansa komentoa, vaan ainoastaan sovelluksen tukemia komentoja.
-- **Kielisidonnainen**. Jotkin sovellukset tukevat useita kieliä, mutta oletusarvoisesti sovellus on rakennettu tietylle kielelle, vaikka kielitukea voikin lisätä.
+- **Se on rajoitettu**. Et voi kirjoittaa mitä tahansa komentoa, vaan ainoastaan sellaisia, joita sovellus tukee.
+- **Kielikohtainen**. Jotkin sovellukset tukevat useita kieliä, mutta oletusarvoisesti sovellus on rakennettu tiettyä kieltä varten, vaikka siihen voikin lisätä tuen muille kielille.
 
-### Tekstintuottosovellusten edut
+### Tekstintuotantosovellusten edut
 
-Miten tekstintuottosovellus sitten eroaa näistä?
+Miten tekstintuotantosovellus siis eroaa muista?
 
-Tekstintuottosovellus tarjoaa enemmän joustavuutta: et rajoitu tiettyihin komentoihin tai syöttökieleen. Voit sen sijaan käyttää luonnollista kieltä sovelluksen kanssa. Lisäksi käytössäsi on tietolähde, joka on koulutettu valtavalla tietoaineistolla, kun taas perinteinen sovellus saattaa rajoittua tietokannan sisältöön.
+Tekstintuotantosovellus on joustavampi: et ole sidottu komentojoukkoon tai tiettyyn syöttökieleen. Sen sijaan voit käyttää luonnollista kieltä vuorovaikutukseen sovelluksen kanssa. Toinen etu on, että käytössäsi on jo valmiiksi tietolähde, joka on koulutettu valtavalla tietomäärällä, kun taas perinteinen sovellus saattaa rajoittua tietokannassa olevaan sisältöön.
 
-### Mitä voin rakentaa tekstintuottosovelluksella?
+### Mitä tekstintuotantosovelluksella voi rakentaa?
 
 Voit rakentaa monenlaisia sovelluksia. Esimerkiksi:
 
-- **Keskustelubotti**. Keskustelubotti voisi vastata esimerkiksi yritystäsi ja sen tuotteita koskeviin kysymyksiin.
-- **Apuohjelma**. Suuret kielimallit soveltuvat erinomaisesti esimerkiksi tekstin tiivistämiseen, oivallusten poimimiseen tekstistä sekä ansioluetteloiden ja muiden tekstien tuottamiseen.
-- **Koodausavustaja**. Käyttämästäsi kielimallista riippuen voit rakentaa koodausavustajan, joka auttaa sinua kirjoittamaan koodia. Voit esimerkiksi käyttää GitHub Copilotin ja ChatGPT:n kaltaisia tuotteita koodin kirjoittamisen apuna.
+- **Chatbotin**. Chatbot, joka vastaa esimerkiksi yritystäsi ja sen tuotteita koskeviin kysymyksiin, voi olla hyvä käyttökohde.
+- **Apuohjelman**. LLM-kielimallit soveltuvat erinomaisesti esimerkiksi tekstin tiivistämiseen, tekstistä oivallusten löytämiseen sekä tekstin, kuten ansioluetteloiden, tuottamiseen.
+- **Koodausavustajan**. Käyttämästäsi kielimallista riippuen voit rakentaa koodausavustajan, joka auttaa sinua kirjoittamaan koodia. Voit esimerkiksi käyttää GitHub Copilotin kaltaista tuotetta tai ChatGPT:tä koodin kirjoittamisen apuna.
 
 ## Miten pääsen alkuun?
 
-Sinun on löydettävä tapa integroitua suureen kielimalliin. Tähän on yleensä kaksi vaihtoehtoa:
+Sinun täytyy löytää tapa integroida LLM-kielimalli, mikä tarkoittaa yleensä jompaakumpaa seuraavista lähestymistavoista:
 
-- Käytä rajapintaa. Muodostat verkkopyyntöjä, jotka sisältävät kehotteesi, ja saat vastauksena tuotettua tekstiä.
+- Käytä rajapintaa. Tällöin muodostat verkkopyyntöjä kehotteesi kanssa ja saat takaisin tuotettua tekstiä.
 - Käytä kirjastoa. Kirjastot kapseloivat rajapintakutsut ja helpottavat niiden käyttöä.
+
+Microsoft Foundrya varten noudata ohjeita, jotka koskevat [palveluntarjoajan ja elinkaaren määrityksiä](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+ennen käyttöönottoa. Esimerkki [itsenäisestä Python-reseptistä](../../../06-text-generation-apps/python/githubmodels-app.py?WT.mc_id=academic-105485-koreyst)
+tukee joko sallittua resurssiavainta tai [avaimetonta Microsoft Entra ID -todennusta](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation).
+Tämä todennustavan vaihto koskee vain tätä skriptiä; muistikirjoissa ja
+TypeScript-esimerkeissä käytetään edelleen dokumentoitua avainpohjaista määritystä.
 
 ## Kirjastot/SDK:t
 
-Suurten kielimallien kanssa työskentelyyn on muutamia tunnettuja kirjastoja, kuten:
+LLM-kielimallien kanssa työskentelyyn on muutamia tunnettuja kirjastoja, kuten:
 
-- **openai**, tämä kirjasto helpottaa yhteyden muodostamista malliin ja kehotteiden lähettämistä.
+- **openai**, tämän kirjaston avulla voit helposti muodostaa yhteyden malliin ja lähettää sille kehotteita.
 
 Lisäksi on korkeamman tason kirjastoja, kuten:
 
@@ -72,46 +78,46 @@ Lisäksi on korkeamman tason kirjastoja, kuten:
 
 ## Ensimmäinen sovellus openai-kirjastolla
 
-Katsotaan, miten voimme rakentaa ensimmäisen sovelluksemme, mitä kirjastoja tarvitsemme, kuinka paljon työtä tarvitaan ja niin edelleen.
+Katsotaan, miten rakennamme ensimmäisen sovelluksemme, mitä kirjastoja tarvitsemme ja paljonko siihen tarvitaan.
 
-### Asenna openai
+### openai-kirjaston asentaminen
 
-OpenAI:n tai Azure OpenAI:n kanssa työskentelyyn on saatavilla monia kirjastoja. Myös ohjelmointikieliä voi käyttää useita, kuten C#, Python, JavaScript ja Java. Olemme valinneet Python-kirjaston `openai`, joten asennamme sen työkalulla `pip`.
+OpenAI:n tai Azure OpenAI:n kanssa vuorovaikutukseen on saatavilla monia kirjastoja. Käytettävissä on myös lukuisia ohjelmointikieliä, kuten C#, Python, JavaScript, Java ja monet muut. Olemme valinneet käytettäväksi `openai` Python-kirjaston, joten käytämme komentoa `pip` sen asentamiseen.
 
 ```bash
 pip install openai
 ```
 
-### Luo resurssi
+### Resurssin luominen
 
-Sinun on suoritettava seuraavat vaiheet:
+Suorita seuraavat vaiheet:
 
 - Luo Azure-tili [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-- Hanki käyttöoikeus Azure OpenAI:hin. Siirry osoitteeseen [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) ja pyydä käyttöoikeutta.
+- Hanki Azure OpenAI -käyttöoikeus. Siirry osoitteeseen [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) ja pyydä käyttöoikeutta.
 
   > [!NOTE]
-  > Kirjoitushetkellä Azure OpenAI:n käyttöoikeutta on haettava.
+  > Tätä kirjoitettaessa Azure OpenAI -käyttöoikeutta on haettava erikseen.
 
 - Asenna Python <https://www.python.org/>
-- Luo Azure OpenAI Service -resurssi. Katso tästä oppaasta, miten voit [luoda resurssin](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
+- Luo Azure OpenAI Service -resurssi. Tässä oppaassa kerrotaan, miten voit [luoda resurssin](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
 
 ### Etsi API-avain ja päätepiste
 
-Tässä vaiheessa sinun on kerrottava `openai`-kirjastolle, mitä API-avainta sen tulee käyttää. Löydät API-avaimesi siirtymällä Azure OpenAI -resurssisi ”Keys and Endpoint” -osioon ja kopioimalla ”Key 1” -arvon.
+Tässä vaiheessa sinun on kerrottava `openai` kirjastolle, mitä API-avainta käytetään. Etsi API-avain Azure OpenAI -resurssisi osiosta ”Keys and Endpoint” ja kopioi ”Key 1” -arvo.
 
-![Azure Portalin Keys and Endpoint -resurssinäkymä](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
+![Azure-portaalin Keys and Endpoint -resurssinäkymä](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
 
-Nyt kun olet kopioinut nämä tiedot, määritetään kirjastot käyttämään niitä.
+Kun olet kopioinut nämä tiedot, määritetään kirjastot käyttämään niitä.
 
 > [!NOTE]
-> API-avain kannattaa pitää erillään koodista. Voit tehdä tämän ympäristömuuttujien avulla.
+> API-avain kannattaa pitää erillään koodista. Voit tehdä tämän käyttämällä ympäristömuuttujia.
 >
-> - Aseta ympäristömuuttujan `OPENAI_API_KEY` arvoksi API-avaimesi.
+> - Aseta ympäristömuuttuja `OPENAI_API_KEY` API-avaimesi arvoksi.
 >   `export OPENAI_API_KEY='sk-...'`
 
-### Määritä Azure-asetukset
+### Azure-määritysten asetukset
 
-Jos käytät Azure OpenAI:ta (nykyisin osa Microsoft Foundryä), määritä asetukset seuraavasti. Käytämme tavallista `OpenAI`-asiakasta, joka on suunnattu Azure OpenAI:n `/openai/v1/`-päätepisteeseen. Se toimii Responses API:n kanssa eikä tarvitse `api_version`:
+Jos käytät Azure OpenAIta (joka on nyt osa Microsoft Foundrya), määritykset tehdään seuraavasti. Käytämme tavallista `OpenAI` asiakasohjelmaa, joka osoittaa Azure OpenAI `/openai/v1/` -päätepisteeseen. Se toimii Responses API:n kanssa eikä vaadi `api_version`:
 
 ```python
 import os
@@ -125,12 +131,12 @@ client = OpenAI(
 
 Yllä määritämme seuraavat:
 
-- `api_key`, tämä on Azure Portalista tai Microsoft Foundry -portaalista löytyvä API-avaimesi.
-- `base_url`, tämä on Foundry-resurssisi päätepiste, jonka perään on lisätty `/openai/v1/`. Vakaa v1-päätepiste toimii sekä OpenAI:n että Azure OpenAI:n kanssa ilman `api_version`-hallintaa.
+- `api_key`, tämä on Azure-portaalista tai Microsoft Foundry -portaalista löytyvä API-avaimesi.
+- `base_url`, tämä on Foundry-resurssisi päätepiste, johon on `/openai/v1/` liitetty. Vakaa v1-päätepiste toimii sekä OpenAI:n että Azure OpenAI:n kanssa ilman `api_version` hallintaa.
 
-> [!NOTE] > `os.environ` lukee ympäristömuuttujia. Voit käyttää sitä esimerkiksi ympäristömuuttujien `AZURE_OPENAI_API_KEY` ja `AZURE_OPENAI_ENDPOINT` lukemiseen. Aseta nämä ympäristömuuttujat päätteessäsi tai käyttämällä esimerkiksi kirjastoa `dotenv`.
+> [!NOTE] > `os.environ` lukee ympäristömuuttujia. Sen avulla voit lukea esimerkiksi ympäristömuuttujia `AZURE_OPENAI_API_KEY` ja `AZURE_OPENAI_ENDPOINT`. Aseta nämä ympäristömuuttujat päätteessäsi tai käyttämällä kirjastoa, kuten `dotenv`.
 
-## Tuota tekstiä
+## Tekstin tuottaminen
 
 Tekstiä tuotetaan käyttämällä Responses API:a metodin `responses.create` kautta. Tässä on esimerkki:
 
@@ -138,33 +144,33 @@ Tekstiä tuotetaan käyttämällä Responses API:a metodin `responses.create` ka
 prompt = "Complete the following: Once upon a time there was a"
 
 response = client.responses.create(
-    model="gpt-5-mini",  # this is your model deployment name
+    model="gpt-6-luna",  # this is your model deployment name
     input=prompt,
     store=False,
 )
 print(response.output_text)
 ```
 
-Yllä olevassa koodissa luomme vastauksen ja annamme sille käytettävän mallin ja kehotteen. Tulostamme sitten tuotetun tekstin käyttämällä `response.output_text`.
+Yllä olevassa koodissa luomme vastauksen ja välitämme sille käytettävän mallin ja kehotteen. Tulostamme sitten tuotetun tekstin komennolla `response.output_text`.
 
 ### Usean vuoron keskustelut
 
-Responses API soveltuu sekä yhden vuoron tekstintuottoon että usean vuoron keskustelubotteihin - voit rakentaa keskustelun antamalla viestiluettelon kohdassa `input`:
+Responses API soveltuu hyvin sekä yksittäisen vuoron tekstintuotantoon että usean vuoron chatbotteihin – muodostat keskustelun antamalla luettelon viesteistä `input` :
 
 ```python
 from openai import OpenAI
 
 client = OpenAI(api_key="sk-...")
 
-response = client.responses.create(model="gpt-5-mini", input="Hello world", store=False)
+response = client.responses.create(model="gpt-6-luna", input="Hello world", store=False)
 print(response.output_text)
 ```
 
-Tästä toiminnallisuudesta kerrotaan lisää tulevassa luvussa.
+Tästä toiminnallisuudesta lisää tulevassa luvussa.
 
-## Harjoitus - ensimmäinen tekstintuottosovelluksesi
+## Harjoitus – ensimmäinen tekstintuotantosovelluksesi
 
-Nyt kun olemme oppineet asentamaan ja määrittämään openai-kirjaston, on aika rakentaa ensimmäinen tekstintuottosovelluksesi. Rakenna sovellus seuraavien vaiheiden avulla:
+Nyt kun olemme oppineet määrittämään ja konfiguroimaan openai-kirjaston, on aika rakentaa ensimmäinen tekstintuotantosovelluksesi. Rakenna sovelluksesi seuraavasti:
 
 1. Luo virtuaaliympäristö ja asenna openai:
 
@@ -175,12 +181,12 @@ Nyt kun olemme oppineet asentamaan ja määrittämään openai-kirjaston, on aik
    ```
 
    > [!NOTE]
-   > Jos käytät Windowsia, kirjoita `venv\Scripts\activate` komennon `source venv/bin/activate` sijaan.
+   > Jos käytät Windowsia, kirjoita `venv\Scripts\activate` komennon sijaan `source venv/bin/activate`.
 
    > [!NOTE]
-   > Etsi Azure OpenAI -avaimesi siirtymällä osoitteeseen [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst), etsimällä `Open AI`, valitsemalla `Open AI resource` ja sitten `Keys and Endpoint` sekä kopioimalla arvon `Key 1`.
+   > Etsi Azure OpenAI -avaimesi siirtymällä osoitteeseen [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) ja etsi `Open AI` ja valitse `Open AI resource` ja valitse sitten `Keys and Endpoint` ja kopioi `Key 1` arvo.
 
-1. Luo _app.py_-tiedosto ja lisää siihen seuraava koodi:
+1. Luo tiedosto _app.py_ ja lisää siihen seuraava koodi:
 
    ```python
    import os
@@ -203,9 +209,9 @@ Nyt kun olemme oppineet asentamaan ja määrittämään openai-kirjaston, on aik
    ```
 
    > [!NOTE]
-   > Jos käytät tavallista OpenAI:ta (et Azurea), käytä `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (ilman `base_url`) ja anna käyttöönoton nimen sijaan mallin nimi, kuten `gpt-5-mini`.
+   > Jos käytät tavallista OpenAIta (etkä Azurea), käytä asetusta `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (ei `base_url`) ja välitä käyttöönottomäärityksen nimen sijasta mallin nimi, kuten `gpt-6-luna` . Tutustu [palveluntarjoajakohtaiseen elinkaaritarkistukseen](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review); Azuren ja suoran OpenAI-käytön aikataulut eroavat toisistaan.
 
-   Sinun pitäisi nähdä seuraavanlainen tuloste:
+   Tulosteen pitäisi näyttää esimerkiksi tältä:
 
    ```output
     very unhappy _____.
@@ -215,23 +221,23 @@ Nyt kun olemme oppineet asentamaan ja määrittämään openai-kirjaston, on aik
 
 ## Erilaisia kehotteita eri tarkoituksiin
 
-Olet nyt nähnyt, miten tekstiä tuotetaan kehotteen avulla. Sinulla on jopa toimiva ohjelma, jota voit muokata tuottamaan erityyppisiä tekstejä.
+Olet nyt nähnyt, miten tekstiä tuotetaan kehotteen avulla. Sinulla on jopa käynnissä oleva ohjelma, jota voit muokata ja muuttaa tuottamaan erilaisia tekstejä.
 
 Kehotteita voi käyttää kaikenlaisiin tehtäviin. Esimerkiksi:
 
-- **Tuota tietynlaista tekstiä**. Voit esimerkiksi tuottaa runon, tietovisakysymyksiä ja niin edelleen.
-- **Hae tietoa**. Voit hakea tietoa kehotteilla, esimerkiksi kysymällä ”Mitä CORS tarkoittaa verkkokehityksessä?”.
-- **Tuota koodia**. Voit tuottaa koodia kehotteilla, esimerkiksi kehittää sähköpostiosoitteiden tarkistamiseen käytettävän säännöllisen lausekkeen tai vaikkapa tuottaa kokonaisen ohjelman, kuten verkkosovelluksen.
+- **Tekstin tyypin tuottaminen**. Voit esimerkiksi tuottaa runon tai tietokilpailun kysymyksiä.
+- **Tietojen etsiminen**. Voit etsiä tietoja kehotteiden avulla, kuten seuraavassa esimerkissä: ”Mitä CORS tarkoittaa verkkokehityksessä?”
+- **Koodin tuottaminen**. Voit tuottaa koodia kehotteiden avulla, esimerkiksi kehittää säännöllisen lausekkeen sähköpostiosoitteiden vahvistamiseen tai vaikkapa tuottaa kokonaisen ohjelman, kuten verkkosovelluksen.
 
 ## Käytännöllisempi käyttötapaus: reseptigeneraattori
 
-Kuvitellaan, että sinulla on kotona raaka-aineita ja haluat valmistaa jotakin. Tarvitset siihen reseptin. Voit etsiä reseptejä hakukoneella tai käyttää siihen suurta kielimallia.
+Kuvittele, että sinulla on kotona raaka-aineita ja haluat valmistaa ruokaa. Tarvitset siihen reseptin. Voit etsiä reseptejä hakukoneella tai pyytää siihen apua LLM-kielimallilta.
 
 Voisit kirjoittaa esimerkiksi tällaisen kehotteen:
 
-> "Näytä minulle 5 reseptiä, joissa käytetään seuraavia raaka-aineita: kanaa, perunoita ja porkkanoita. Luettele kunkin reseptin kaikki raaka-aineet"
+> ”Näytä viisi reseptiä ruokaan, jossa käytetään seuraavia aineksia: kanaa, perunoita ja porkkanoita. Luettele kunkin reseptin kaikki käytetyt ainekset.”
 
-Yllä olevalla kehotteella saatat saada seuraavanlaisen vastauksen:
+Edellä olevan kehotteen perusteella saatat saada esimerkiksi seuraavanlaisen vastauksen:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -295,16 +301,16 @@ Ingredients:
 - 1 teaspoon dried oregano
 ```
 
-Tämä tulos on hieno, tiedän mitä valmistaa. Tässä vaiheessa hyödyllisiä parannuksia voisivat olla:
+Tämä tulos on hyvä, sillä nyt tiedän, mitä kokata. Tässä vaiheessa hyödyllisiä parannuksia voisivat olla:
 
-- Sellaisten raaka-aineiden suodattaminen pois, joista en pidä tai joille olen allerginen.
-- Ostoslistan tuottaminen siltä varalta, ettei minulla ole kaikkia raaka-aineita kotona.
+- Niiden ainesten suodattaminen pois, joista en pidä tai joille olen allerginen.
+- Ostoslistan laatiminen siltä varalta, ettei minulla ole kaikkia aineksia kotona.
 
-Lisätään näitä tapauksia varten toinen kehote:
+Lisätään edellä mainittuja tapauksia varten uusi kehote:
 
-> "Poista reseptit, joissa on valkosipulia, sillä olen sille allerginen, ja korvaa se jollakin muulla. Laadi myös reseptejä varten ostoslista ottaen huomioon, että minulla on jo kotona kanaa, perunoita ja porkkanoita."
+> ”Poista reseptit, joissa on valkosipulia, sillä olen sille allerginen, ja korvaa se jollakin muulla. Laadi myös reseptien ostoslista ottaen huomioon, että minulla on jo kotona kanaa, perunoita ja porkkanoita.”
 
-Nyt saat uuden tuloksen:
+Nyt saat uuden tuloksen, nimittäin:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -371,20 +377,20 @@ Shopping List:
 - Pepper
 ```
 
-Siinä on viisi reseptiä ilman valkosipulia sekä ostoslista, jossa on otettu huomioon se, mitä sinulla on jo kotona.
+Tässä ovat viisi reseptiäsi. Niissä ei ole mainittu valkosipulia, ja mukana on myös ostoslista, jossa on huomioitu, mitä sinulla jo on kotona.
 
-## Harjoitus - rakenna reseptigeneraattori
+## Harjoitus – rakenna reseptigeneraattori
 
-Nyt kun olemme käyneet läpi esimerkkitilanteen, kirjoitetaan sitä vastaava koodi. Noudata seuraavia vaiheita:
+Nyt kun olemme käyneet läpi esimerkkitilanteen, kirjoitetaan sitä vastaava koodi. Toimi seuraavasti:
 
-1. Käytä olemassa olevaa _app.py_-tiedostoa lähtökohtana
+1. Käytä olemassa olevaa tiedostoa _app.py_ lähtökohtana
 1. Etsi muuttuja `prompt` ja muuta sen koodi seuraavaksi:
 
    ```python
    prompt = "Show me 5 recipes for a dish with the following ingredients: chicken, potatoes, and carrots. Per recipe, list all the ingredients used"
    ```
 
-   Jos suoritat koodin nyt, sinun pitäisi nähdä seuraavanlainen tuloste:
+   Jos suoritat nyt koodin, tulosteen pitäisi olla esimerkiksi seuraavanlainen:
 
    ```output
    -Chicken Stew with Potatoes and Carrots: 3 tablespoons oil, 1 onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 bay leaf, 1 thyme sprig, 1/2 teaspoon salt, 1/4 teaspoon black pepper, 1 1/2 cups chicken broth, 1/2 cup dry white wine, 2 tablespoons chopped fresh parsley, 2 tablespoons unsalted butter, 1 1/2 pounds boneless, skinless chicken thighs, cut into 1-inch pieces
@@ -396,11 +402,11 @@ Nyt kun olemme käyneet läpi esimerkkitilanteen, kirjoitetaan sitä vastaava ko
    -Chicken, Potato, and Carrot Curry: 1 tablespoon vegetable oil, 1 large onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 teaspoon ground coriander, 1 teaspoon ground cumin, 1/2 teaspoon ground turmeric, 1/2 teaspoon ground ginger, 1/4 teaspoon cayenne pepper, 2 cups chicken broth, 1/2 cup dry white wine, 1 (15-ounce) can chickpeas, drained and rinsed, 1/2 cup raisins, 1/2 cup chopped fresh cilantro
    ```
 
-   > HUOMAA, että suuri kielimalli on epädeterministinen, joten saatat saada eri tuloksen joka kerta, kun suoritat ohjelman.
+   > HUOMAUTUS: LLM-kielimallisi ei ole deterministinen, joten saatat saada eri tuloksia joka kerta, kun suoritat ohjelman.
 
-   Hienoa, katsotaan, miten voimme parantaa sovellusta. Haluamme tehdä koodista joustavan, jotta raaka-aineita ja reseptien määrää voidaan muokata ja muuttaa.
+   Hienoa, katsotaan, miten voimme parantaa tätä. Haluamme tehdä koodista joustavan, jotta aineksia ja reseptien määrää voi muuttaa ja mukauttaa.
 
-1. Muutetaan koodia seuraavasti:
+1. Muokataan koodia seuraavasti:
 
    ```python
    no_recipes = input("No of recipes (for example, 5): ")
@@ -411,7 +417,7 @@ Nyt kun olemme käyneet läpi esimerkkitilanteen, kirjoitetaan sitä vastaava ko
    prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used"
    ```
 
-   Koodin testiajo voisi näyttää tältä:
+   Kun koodi suoritetaan testiksi, tulos voi näyttää tältä:
 
    ```output
    No of recipes (for example, 5): 3
@@ -422,13 +428,13 @@ Nyt kun olemme käyneet läpi esimerkkitilanteen, kirjoitetaan sitä vastaava ko
    -Strawberry milk: milk, strawberries, sugar, vanilla extract
    ```
 
-### Paranna sovellusta lisäämällä suodatin ja ostoslista
+### Paranna lisäämällä suodatin ja ostoslista
 
-Meillä on nyt toimiva sovellus, joka pystyy tuottamaan reseptejä ja on joustava, koska se saa käyttäjältä sekä reseptien määrän että käytettävät raaka-aineet.
+Meillä on nyt toimiva sovellus, joka pystyy tuottamaan reseptejä ja on joustava, sillä se käyttää käyttäjän syötteitä sekä reseptien määrän että käytettävien ainesten osalta.
 
-Parannamme sitä edelleen lisäämällä seuraavat:
+Voimme parantaa sitä vielä lisäämällä seuraavat ominaisuudet:
 
-- **Suodata raaka-aineita pois**. Haluamme voida suodattaa pois raaka-aineet, joista emme pidä tai joille olemme allergisia. Tätä varten voimme muokata olemassa olevaa kehotetta ja lisätä sen loppuun suodatusehdon seuraavasti:
+- **Ainesten suodattaminen pois**. Haluamme voida suodattaa pois ainekset, joista emme pidä tai joille olemme allergisia. Voimme tehdä tämän muokkaamalla olemassa olevaa kehotetta ja lisäämällä sen loppuun suodatusehdon näin:
 
   ```python
   filter = input("Filter (for example, vegetarian, vegan, or gluten-free): ")
@@ -436,9 +442,9 @@ Parannamme sitä edelleen lisäämällä seuraavat:
   prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used, no {filter}"
   ```
 
-  Yllä lisäämme kehotteen loppuun `{filter}` ja saamme myös suodattimen arvon käyttäjältä.
+  Yllä lisäämme `{filter}` kehotteen loppuun ja tallennamme myös käyttäjän antaman suodatusarvon.
 
-  Esimerkki ohjelman suorituksen aikana annettavista syötteistä voisi nyt näyttää tältä:
+  Ohjelman suorittamisen syöte voi nyt näyttää esimerkiksi tältä:
 
   ```output
   No of recipes (for example, 5): 3
@@ -505,41 +511,41 @@ Parannamme sitä edelleen lisäämällä seuraavat:
   5. Add to soup and simmer for an additional 5 minutes, or until soup has thickened.
   ```
 
-  Kuten näet, kaikki maitoa sisältävät reseptit on suodatettu pois. Jos olet kuitenkin laktoosi-intolerantti, saatat haluta suodattaa pois myös juustoa sisältävät reseptit, joten on tärkeää olla täsmällinen.
+  Kuten huomaat, kaikki maitoa sisältävät reseptit on suodatettu pois. Jos kuitenkin olet laktoosi-intolerantikko, saatat haluta suodattaa pois myös juustoa sisältävät reseptit, joten suodatusehto on määriteltävä tarkasti.
 
-- **Luo ostoslista**. Haluamme luoda ostoslistan, jossa otetaan huomioon, mitä meillä on jo kotona.
+- **Ostoslistan laatiminen**. Haluamme laatia ostoslistan ottaen huomioon, mitä meillä jo on kotona.
 
-  Tätä toimintoa varten voisimme joko yrittää ratkaista kaiken yhdellä kehotteella tai jakaa sen kahteen kehotteeseen. Kokeillaan jälkimmäistä tapaa. Ehdotamme tässä toisen kehotteen lisäämistä, mutta jotta se toimisi, meidän on lisättävä ensimmäisen kehotteen tulos toisen kehotteen kontekstiksi.
+  Tämän toiminnallisuuden toteuttamiseen voisimme yrittää ratkaista kaiken yhdellä kehotteella tai jakaa tehtävän kahdeksi kehotteeksi. Kokeillaan jälkimmäistä tapaa. Ehdotamme tässä uuden kehotteen lisäämistä, mutta sen toimimiseksi ensimmäisen kehotteen tulos on lisättävä toisen kehotteen kontekstiksi.
 
-  Etsi koodista kohta, joka tulostaa ensimmäisen kehotteen tuloksen, ja lisää sen alle seuraava koodi:
+  Etsi koodista kohta, jossa ensimmäisen kehotteen tulos tulostetaan, ja lisää sen alle seuraava koodi:
 
   ```python
   old_prompt_result = response.output_text
   prompt = "Produce a shopping list for the generated recipes and please don't include ingredients that I already have."
 
   new_prompt = f"{old_prompt_result} {prompt}"
-  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
 
   # print response
   print("Shopping list:")
   print(response.output_text)
   ```
 
-  Huomaa seuraavat seikat:
+  Huomaa seuraava:
 
-  1. Muodostamme uuden kehotteen lisäämällä siihen ensimmäisen kehotteen tuloksen:
+  1. Rakennamme uuden kehotteen lisäämällä ensimmäisen kehotteen tuloksen uuteen kehotteeseen:
 
      ```python
      new_prompt = f"{old_prompt_result} {prompt}"
      ```
 
-  1. Teemme uuden pyynnön, mutta otamme myös huomioon ensimmäisessä kehotteessa pyytämämme tokenien määrän, joten tällä kertaa `max_output_tokens` on 1200.
+  1. Teemme uuden pyynnön, mutta huomioimme myös ensimmäisessä kehotteessa pyytämämme tokenien määrän, joten tällä kertaa sanomme `max_output_tokens` on 1200.
 
      ```python
-     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
      ```
 
-     Kun kokeilemme tätä koodia, saamme seuraavan tulosteen:
+     Kun kokeilemme tätä koodia, saamme seuraavan tuloksen:
 
      ```output
      No of recipes (for example, 5): 2
@@ -553,19 +559,19 @@ Parannamme sitä edelleen lisäämällä seuraavat:
      -Flour, baking powder, baking soda, salt, sugar, egg, buttermilk, butter, apple, nutmeg, cinnamon, allspice
      ```
 
-## Paranna kokoonpanoasi
+## Paranna asetuksiasi
 
-Tähän mennessä meillä on toimivaa koodia, mutta voimme tehdä joitakin muutoksia parantaaksemme sitä entisestään. Meidän kannattaa tehdä esimerkiksi seuraavaa:
+Tähän mennessä meillä on toimivaa koodia, mutta voimme tehdä muutamia muutoksia parantaaksemme sitä entisestään. Kannattaa esimerkiksi:
 
-- **Erota salaisuudet koodista**, kuten API-avain. Salaisuudet eivät kuulu koodiin, vaan ne tulee tallentaa turvalliseen paikkaan. Salaisuuksien erottamiseksi koodista voimme käyttää ympäristömuuttujia ja kirjastoja, kuten `python-dotenv`, niiden lataamiseen tiedostosta. Näin se näyttäisi koodissa:
+- **Erottaa salaisuudet koodista**, kuten API-avain. Salaisuudet eivät kuulu koodiin, vaan ne tulee tallentaa turvalliseen paikkaan. Voimme erottaa salaisuudet koodista ympäristömuuttujien ja esimerkiksi `python-dotenv` kaltaisten kirjastojen avulla, jotta ne voidaan ladata tiedostosta. Tältä se näyttäisi koodissa:
 
-  1. Luo `.env`-tiedosto, jossa on seuraava sisältö:
+  1. Luo `.env` tiedosto, jonka sisältö on seuraava:
 
      ```bash
      OPENAI_API_KEY=sk-...
      ```
 
-     > Huomaa, että Microsoft Foundryn Azure OpenAI -palvelua varten sinun on asetettava sen sijaan seuraavat ympäristömuuttujat:
+     > Huomaa, että Azure OpenAI in Microsoft Foundrya varten sinun on asetettava sen sijaan seuraavat ympäristömuuttujat:
 
      ```bash
      AZURE_OPENAI_API_KEY=<replace>
@@ -573,7 +579,7 @@ Tähän mennessä meillä on toimivaa koodia, mutta voimme tehdä joitakin muuto
      AZURE_OPENAI_API_VERSION=2024-10-21
      ```
 
-     Koodissa lataisit ympäristömuuttujat näin:
+     Koodissa ympäristömuuttujat ladataan näin:
 
      ```python
      import os
@@ -585,29 +591,29 @@ Tähän mennessä meillä on toimivaa koodia, mutta voimme tehdä joitakin muuto
      client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
      ```
 
-- **Sana tokenien pituudesta**. Meidän kannattaa miettiä, kuinka monta tokenia tarvitsemme haluamamme tekstin luomiseen. Tokenit maksavat, joten meidän tulisi mahdollisuuksien mukaan pyrkiä käyttämään niitä säästeliäästi. Voimmeko esimerkiksi muotoilla kehotteen niin, että voimme käyttää vähemmän tokeneita?
+- **Muutama sana tokenien pituudesta**. Kannattaa miettiä, kuinka monta tokenia tarvitsemme haluamamme tekstin tuottamiseen. Tokenit maksavat, joten meidän tulisi mahdollisuuksien mukaan käyttää niitä säästeliäästi. Voimmeko esimerkiksi muotoilla kehotteen niin, että tarvitsemme vähemmän tokeneita?
 
-  Käytettyjen tokenien määrää voi muuttaa käyttämällä parametria `max_output_tokens`. Jos haluat käyttää esimerkiksi 100 tokenia, toimisit näin:
-
-  ```python
-  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, store=False)
-  ```
-
-- **Kokeile lämpötilaa**. Emme ole vielä maininneet lämpötilaa, mutta se on tärkeä tekijä ohjelmamme toiminnan kannalta. Mitä suurempi lämpötila-arvo on, sitä satunnaisempi tuloste on. Vastaavasti mitä pienempi lämpötila-arvo on, sitä ennustettavampi tuloste on. Mieti, haluatko tulosteeseesi vaihtelua.
-
-  Lämpötilaa voi muuttaa käyttämällä parametria `temperature`. Jos haluat käyttää esimerkiksi lämpötilaa 0.5, toimisit näin:
+  Käytettävien tokenien määrää voi muuttaa käyttämällä `max_output_tokens` parametria. Jos haluat esimerkiksi käyttää 100 tokenia, toimisit näin:
 
   ```python
-  response = client.responses.create(model=deployment, input=prompt, temperature=0.5, store=False)
+  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, reasoning={"effort": "none"}, store=False)
   ```
 
-  > Huomaa, että mitä lähempänä arvo on lukua 1.0, sitä vaihtelevampi tuloste on.
+- **Lämpötilan kokeileminen**. Emme ole vielä maininneet lämpötilaa, mutta se vaikuttaa merkittävästi ohjelmamme toimintaan. Mitä suurempi lämpötila-arvo on, sitä satunnaisempi tulos on. Vastaavasti mitä pienempi lämpötila-arvo on, sitä ennakoitavampi tulos on. Mieti, haluatko tuloksiisi vaihtelua vai et.
 
-- **Päättelymallit eivät käytä parametria `temperature`**. Tämä on tärkeä muutos vuonna 2026. Microsoft Foundryn nykyiset, vanhentuneiksi merkitsemättömät mallit ovat **päättelymalleja** (GPT-5-perhe ja o-sarja), eivätkä ne **tue parametreja `temperature` tai `top_p`** (eivätkä myöskään parametria `max_tokens`; käytä parametria `max_output_tokens`). Jos lähetät parametrin `temperature` mallille `gpt-5-mini`, saat virheen "parameter not supported". Jos siis haluat kokeilla yllä olevaa lämpötilaesimerkkiä, kohdista se malliin, joka tukee yhä otannan hallintaa — esimerkiksi avoimeen **Llama**-malliin, kuten malliin `Llama-3.3-70B-Instruct`, joka löytyy [Microsoft Foundryn malliluettelosta](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), ja kutsu sitä Foundry Models / Azure AI Inference -päätepisteen kautta (samalla tavalla kuin `githubmodels-*`-esimerkeissä). GPT-5:n kaltaisten päättelymallien tulostetta ohjataan eri tavoin:
-  - **Kehotetekniikka** - selkeät ohjeet, esimerkit ja jäsennelty tuloste (katso oppitunti [04 - Kehotetekniikka](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) hoitavat tehtävän, johon otannan säätimet ennen pystyivät.
-  - **Päättelyn ohjaimet** - parametrit, kuten päättelyn vaativuus ja vastausten yksityiskohtaisuus, ovat kompromissi päättelyn syvyyden sekä viiveen ja kustannusten välillä.
+  Lämpötilaa voi muuttaa käyttämällä `temperature` parametria. Jos haluat esimerkiksi käyttää lämpötilaa 0,5, toimisit näin:
 
-  Lyhyesti: `temperature`/`top_p` toimivat yhä monissa malleissa (Llama, Mistral, Phi ja GPT-4.x-perheessä, vaikka GPT-4.x on poistumassa käytöstä), mutta suuntana on käyttää kehotetekniikkaa ja päättelyn ohjaimia GPT-5:n kaltaisissa päättelymalleissa.
+  ```python
+  response = client.responses.create(model=deployment, input=prompt, reasoning={"effort": "none"}, temperature=0.5, store=False)
+  ```
+
+  > Huomaa, että mitä lähempänä arvo on lukua 1,0, sitä vaihtelevampi tulos on.
+
+- **Näytteistys riippuu mallista ja päättelyasetuksesta**. Näissä esimerkeissä käytetään `gpt-6-luna` päättely pois käytöstä. Lämpötilaa käsittelevät muistikirjat ja JavaScript-esimerkki `githubmodels-*` käyttävät Chat Completionsia, joten niissä asetetaan `reasoning_effort="none"` ja `max_completion_tokens` sen sijaan. Säilytä tämä asetus lämpötiloja vertaillessasi. Vanhemmat `gpt-5-mini` esimerkit eivät tukeneet näitä näytteistyksen säätimiä, ja aiempi ylläpidetty Llama-vaihtoehto poistuu käytöstä ennen tarkastelun takarajaa. Käytä seuraavaa asetusta mallissa, jossa päättely on käytössä:
+  - **Kehotesuunnittelu** – selkeät ohjeet, esimerkit ja jäsennelty tuloste (katso oppitunti [04 – Kehotesuunnittelu](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) hoitavat sen työn, jota näytteistyksen säätimet aiemmin tekivät.
+  - **Päättelyn säätimet** – esimerkiksi päättelyn voimakkuuden kaltaiset parametrit/ja vastauspituus tasapainottavat päättelyn syvyyttä, viivettä ja kustannuksia.
+
+  Tutustu [GPT-6-parametrien ohjeisiin](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra) ja [Azuren päättelytukeen](https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning?WT.mc_id=academic-105485-koreyst) ennen mallien vaihtamista. Päättelyä tukeva malli ei automaattisesti hyväksy näytteistyksen säätimiä. Pieni tokeniraja sisältää myös päättelytokenit, joten näissä lyhyissä harjoituksissa päättely poistetaan käytöstä, jotta näkyvälle tulosteelle jää tilaa.
 
 ## Tehtävä
 
@@ -615,15 +621,15 @@ Tässä tehtävässä voit valita, mitä rakennat.
 
 Tässä muutamia ehdotuksia:
 
-- Muokkaa reseptigeneraattorisovellusta ja paranna sitä entisestään. Kokeile erilaisia lämpötila-arvoja ja kehotteita nähdäksesi, mitä saat aikaan.
-- Rakenna "opiskelukaveri". Sovelluksen pitäisi pystyä vastaamaan jotakin aihetta, kuten Pythonia, koskeviin kysymyksiin. Voit käyttää esimerkiksi kehotteita "Mitä jokin tietty aihe Pythonissa tarkoittaa?" tai pyytää sitä näyttämään koodia tietystä aiheesta.
-- Historiabotti: herätä historia eloon ohjeistamalla botti esittämään jotakin historiallista henkilöä ja kysymällä siltä kysymyksiä tämän elämästä ja aikakaudesta.
+- Muokkaa reseptigeneraattorisovellusta ja paranna sitä. Kokeile eri lämpötila-arvoja ja kehotteita nähdäksesi, mitä saat aikaan.
+- Rakenna ”opiskelukaveri”. Sovelluksen pitäisi pystyä vastaamaan jotakin aihetta, esimerkiksi Pythonia, koskeviin kysymyksiin. Voit käyttää esimerkiksi kehotetta ”Mikä on jokin tietty Pythonin aihe?” tai kehotetta, jossa pyydetään näyttämään koodia jostakin aiheesta.
+- Historiabotti: herätä historia eloon ohjeistamalla botti esittämään tiettyä historiallista henkilöä ja esitä sille kysymyksiä hänen elämästään ja aikakaudestaan.
 
 ## Ratkaisu
 
 ### Opiskelukaveri
 
-Alla on aloituskehote. Katso, miten voit käyttää sitä ja muokata sitä mieleiseksesi.
+Alla on aloituskehote. Katso, miten voit käyttää ja muokata sitä mieleiseksesi.
 
 ```text
 - "You're an expert on the Python language
@@ -638,7 +644,7 @@ Alla on aloituskehote. Katso, miten voit käyttää sitä ja muokata sitä miele
 
 ### Historiabotti
 
-Tässä on muutamia kehotteita, joita voit käyttää:
+Tässä muutamia kehotteita, joita voit käyttää:
 
 ```text
 - "You are Abe Lincoln, tell me about yourself in 3 sentences, and respond using grammar and words like Abe would have used"
@@ -649,21 +655,21 @@ Tässä on muutamia kehotteita, joita voit käyttää:
 
 ## Tietotesti
 
-Mitä lämpötilan käsite tekee?
+Mitä lämpötilakäsite tekee?
 
-1. Se ohjaa, kuinka satunnainen tuloste on.
-1. Se ohjaa, kuinka pitkä vastaus on.
-1. Se ohjaa, kuinka monta tokenia käytetään.
+1. Se säätelee, kuinka satunnainen tulos on.
+1. Se säätelee, kuinka pitkä vastaus on.
+1. Se säätelee käytettyjen tokenien määrää.
 
 ## 🚀 Haaste
 
-Kun työskentelet tehtävän parissa, kokeile eri lämpötila-arvoja: aseta arvoksi 0, 0.5 ja 1. Muista, että 0 tuottaa vähiten vaihtelua ja 1 eniten. Mikä arvo toimii parhaiten sovelluksessasi?
+Kun teet tehtävää, kokeile eri lämpötiloja, esimerkiksi arvoja 0, 0,5 ja 1. Muista, että 0 tuottaa vähiten vaihtelua ja 1 eniten. Mikä arvo sopii sovellukseesi parhaiten?
 
-## Hienoa työtä! Jatka oppimista
+## Hienoa työtä! Jatka oppimistasi
 
-Kun olet suorittanut tämän oppitunnin, tutustu [Generatiivisen tekoälyn oppimiskokoelmaamme](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ja syvennä generatiivista tekoälyosaamistasi!
+Kun olet suorittanut tämän oppitunnin, tutustu [Generatiivisen tekoälyn oppimiskokoelmaan](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) jatkaaksesi generatiivisen tekoälyn osaamisesi kehittämistä!
 
-Siirry oppitunnille 7, jossa tutustumme siihen, miten [rakennetaan keskustelusovelluksia](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Siirry oppitunnille 7, jossa tarkastelemme, miten [rakennetaan keskustelusovelluksia](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

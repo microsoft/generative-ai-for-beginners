@@ -2,10 +2,10 @@
 
 Vi har automatisk registreret følgende ødelagte URL'er i dine filer. Gennemgå og ret stierne for at løse dette problem.
 
-Kontrollér filstierne og de tilknyttede ødelagte URL'er i dem.
- Du kan finde flere oplysninger i vores vejledning til bidrag.
+Kontrollér filstierne og de tilhørende ødelagte URL'er i dem.
+ Se vores vejledning til bidragydere for flere oplysninger.
 
-| Fuld filsti | Problemer |
+| Filens fulde sti | Problemer |
 |--------|--------|
 | [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Link</th><th>Linjenummer</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 
