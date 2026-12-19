@@ -89,7 +89,7 @@ Desde una perspectiva matemática, la similitud coseno mide el coseno del ángul
 
 A continuación, vamos a aprender cómo construir una aplicación de búsqueda usando Embeddings. La aplicación de búsqueda permitirá a los estudiantes buscar un video escribiendo una pregunta. La aplicación de búsqueda devolverá una lista de videos que son relevantes para la pregunta. La aplicación de búsqueda también devolverá un enlace al lugar en el video donde se encuentra la respuesta a la pregunta.
 
-Esta solución se construyó y probó en Windows 11, macOS y Ubuntu 22.04 usando Python 3.10 o posterior. Puedes descargar Python desde [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Usa Python 3.12 o posterior para esta solución; se recomienda Python 3.14.11 para un entorno nuevo. Sigue la [guía de configuración local](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) en Windows, macOS o Linux e instala los requisitos de esta lección en un entorno separado.
 
 ## Tarea - construir una aplicación de búsqueda para habilitar a los estudiantes
 

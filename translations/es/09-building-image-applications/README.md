@@ -32,16 +32,27 @@ Dos familias bien conocidas de modelos de imagen son:
 
 ### ¿Qué modelo `gpt-image` debería usar?
 
-En Microsoft Foundry los siguientes están **Generalmente Disponibles**:
+**Revisión del ciclo de vida, 11 de diciembre de 2026:** Los ejemplos de Python y TypeScript ahora usan **`gpt-image-2.5-flare`**, con los formatos de solicitud de generación y edición que se describen a continuación. Flare es la opción de imágenes rápida para el uso diario; usamos calidad media en lugar de la configuración máxima, más costosa. Esta migración elimina la dependencia directa de OpenAI `gpt-image-2` cierre, pero **no garantiza que no haya obsolescencia hasta el 11 de junio de 2027**. Azure y OpenAI directamente tienen calendarios diferentes.
 
 | Modelo | Notas |
 | --- | --- |
-| **`gpt-image-2`** | El modelo de imagen más reciente y capaz - recomendado por defecto. |
-| `gpt-image-1.5` | Generalmente disponible; buena calidad a menor costo. |
-| `gpt-image-1-mini` | Generalmente disponible; el más rápido / menor costo. |
-| `gpt-image-1` | Solo vista previa. |
+| **`gpt-image-2.5-flare`** | Nueva opción de muestra. El calendario general de Azure indica que la versión `2026-09-09`, con disponibilidad general, se retira el 9 de septiembre de 2027; la referencia de la API Images indica la instantánea `2026-09-08`. Comprueba la versión de implementación y el SKU exactos en lugar de tratar esas fechas como intercambiables. OpenAI directo usa la instantánea `gpt-image-2.5-flare-2026-09-08`, sin ningún cierre anunciado en el calendario consultado; eso no es una garantía de seis meses. |
+| `gpt-image-2` | Opción de muestra anterior. La versión de Azure `2026-04-21` se retira el 21 de octubre de 2027. OpenAI directo la ha marcado como obsoleta y la cierra el 10 de febrero de 2027. |
+| `gpt-image-2.5-sunburst` | Otra opción de Azure con disponibilidad general en el calendario. No es necesaria para este ejercicio; evalúa su costo y calidad antes de cambiar. |
+| `gpt-image-1.5` | La retirada de Azure el 16 de junio de 2027 deja solo cinco días después de la fecha límite, no garantiza que no se marque como obsoleta. OpenAI directo la cerró el 1 de diciembre de 2026. |
+| `gpt-image-1-mini` | Azure la retira el 7 de abril de 2027; OpenAI directo la cerró el 1 de diciembre de 2026. No es un reemplazo para este período. |
+| `gpt-image-1` | La oferta de vista previa de Azure se retiró el 28 de octubre de 2026. No la implementes. |
 
-Siempre verifica la actual [lista de modelos de imagen de Foundry](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models?WT.mc_id=academic-105485-koreyst) para disponibilidad y regiones.
+Azure documenta Flare en el endpoint v1 de [generación](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image?WT.mc_id=academic-105485-koreyst) y [endpoint de edición](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image-edit-multipart-images-create-image-edit-json?WT.mc_id=academic-105485-koreyst). Ambos aceptan `1024x1024`, `quality="medium"` y `output_format="png"` y devuelven datos de imagen en base64. No envíe el parámetro heredado `response_format` parámetro. El [ficha del modelo de OpenAI](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) confirma la generación, la edición y el inpainting para la instantánea directa de OpenAI.
+
+Antes de aprovisionar, completa la [revisión del ciclo de vida del proveedor](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review), incluidas las fechas de desuso para nuevos clientes, la disponibilidad regional y el costo. Los formatos de API se comprobaron con la documentación y pruebas sin conexión, no mediante una implementación de imagen en vivo.
+
+**El laboratorio en vivo sigue bloqueado durante este período de revisión.** No se devolvió ninguna entrada de Flare
+en el catálogo regional del recurso de prueba consultado, y no se
+implementó ningún modelo de imagen. La política de imágenes de Direct OpenAI establece un aviso mínimo de retiro de tres meses,
+no de seis meses. Las instrucciones siguientes conservan el ejercicio de generación y
+edición para una implementación aprobada por separado; ni los bytes de PNG simulados
+ni la generación de texto de Foundry Local verifican este laboratorio de imágenes.
 
 > **Importante:** los modelos `gpt-image` devuelven la imagen generada en **base64** (`b64_json`), no en una URL. Tu código decodifica la cadena base64 a bytes y la guarda; no hay URL de imagen para descargar.
 
@@ -51,17 +62,19 @@ Puedes ejecutar los ejemplos contra **Azure OpenAI en Microsoft Foundry** (los e
 
 ### 1. Crear y desplegar un modelo
 
-Sigue la guía de [crear un recurso](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) para crear un recurso de Microsoft Foundry, luego despliega un modelo de imagen - se recomienda **`gpt-image-2`**.
+Para Azure, selecciona una `gpt-image-2.5-flare` implementación después de comprobar la versión exacta, la región y el ciclo de vida indicados arriba. Usa el [crear una guía de recursos](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) si aún no tienes un recurso compatible. Para OpenAI directo, confirma que tienes acceso a `gpt-image-2.5-flare-2026-09-08`. Las solicitudes de imágenes generan cargos; el script de OpenAI directo realiza una solicitud de generación y una solicitud de edición.
 
 ### 2. Configura tu `.env`
 
 ```text
 AZURE_OPENAI_ENDPOINT=<your endpoint>
 AZURE_OPENAI_API_KEY=<your key>
-AZURE_OPENAI_DEPLOYMENT="gpt-image-2"
+AZURE_OPENAI_IMAGE_DEPLOYMENT=<your gpt-image-2.5-flare deployment name>
 ```
 
-Encuentra estos valores en la página de **Despliegues** de tu recurso en el [portal Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst).
+Encuentra estos valores en la **Implementaciones** página de tu recurso en el [portal de Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). Mantén la implementación de imagen separada de `AZURE_OPENAI_DEPLOYMENT`, que otras lecciones usan para texto. Los scripts independientes de Azure y la aplicación de TypeScript siguen aceptando la variable antigua como alternativa para las configuraciones existentes que solo usan imágenes.
+
+Para usar OpenAI directamente, establece `OPENAI_API_KEY`. El script usa de forma predeterminada la instantánea fechada de Flare; establece `OPENAI_IMAGE_MODEL` solo cuando quieras elegir intencionalmente otro modelo de imagen compatible y revisado en cuanto a su ciclo de vida.
 
 ### 3. Instala las librerías
 
@@ -88,30 +101,31 @@ Crea `app.py` con el siguiente código. Genera una imagen y la guarda como PNG.
 ```python
 import os
 import base64
-from openai import AzureOpenAI
+from openai import OpenAI
 from PIL import Image
 import dotenv
 
 dotenv.load_dotenv()
 
-# Apunte el cliente a su recurso de Azure OpenAI (Microsoft Foundry).
-# Los modelos de imagen necesitan una versión reciente de la API - consulte la documentación de Foundry para conocer la que requiere su modelo.
-client = AzureOpenAI(
+# Point the client at your Azure OpenAI (Microsoft Foundry) resource.
+# The v1 Images API does not need a dated api-version parameter.
+client = OpenAI(
     api_key=os.environ["AZURE_OPENAI_API_KEY"],
-    api_version="2025-04-01-preview",
-    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
 )
 
-deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]  # p.ej. "gpt-image-2"
+deployment = os.environ["AZURE_OPENAI_IMAGE_DEPLOYMENT"]
 
 result = client.images.generate(
     model=deployment,
     prompt='Bunny on a horse, holding a lollipop, on a foggy meadow where it grows daffodils',
-    size="1024x1024",   # también 1536x1024 (horizontal), 1024x1536 (vertical) o "auto"
+    size="1024x1024",   # also 1536x1024 (landscape), 1024x1536 (portrait), or "auto"
+    quality="medium",
+    output_format="png",
     n=1,
 )
 
-# los modelos gpt-image devuelven base64 (b64_json), no una URL - decodifíquelo a bytes.
+# gpt-image models return base64 (b64_json), not a URL - decode it to bytes.
 image_bytes = base64.b64decode(result.data[0].b64_json)
 
 os.makedirs("images", exist_ok=True)
@@ -128,15 +142,22 @@ Ejecútalo con `python app.py`. Obtendrás un PNG guardado en `images/`.
 
 ## Editando imágenes
 
-Los modelos `gpt-image` pueden **editar** una imagen existente: proporciona la imagen, una **máscara** opcional (que marca el área a cambiar) y un comando que describe el cambio. Como en la generación, las ediciones se devuelven en base64.
+`gpt-image` los modelos pueden **editar** una imagen existente: proporciona la imagen, una **máscara** (que marca el área que se cambiará), y una indicación que describa el cambio. Al igual que las generaciones, las ediciones se devuelven como datos en base64. Una máscara debe ser un PNG de menos de 4 MB, tener las mismas dimensiones que la imagen de entrada y usar píxeles transparentes para el área que se cambiará.
+
+Ejecuta este ejemplo desde el directorio de la lección para usar la imagen del salón y la máscara correspondiente en `images/`. Usa el mismo cliente y la misma implementación que el ejemplo de generación. Usa `images.edit`, no la obsoleta DALL-E `images.create_variation` operación.
 
 ```python
-result = client.images.edit(
-    model=deployment,
-    image=open("sunlit_lounge.png", "rb"),
-    mask=open("mask.png", "rb"),
-    prompt="A sunlit indoor lounge area with a pool containing a flamingo",
-)
+with open("images/sunlit_lounge.png", "rb") as source, open("images/mask.png", "rb") as mask:
+    result = client.images.edit(
+        model=deployment,
+        image=source,
+        mask=mask,
+        prompt="A sunlit indoor lounge area with a pool containing a flamingo",
+        size="1024x1024",
+        quality="medium",
+        output_format="png",
+        n=1,
+    )
 image_bytes = base64.b64decode(result.data[0].b64_json)
 with open("images/edited-image.png", "wb") as f:
     f.write(image_bytes)
@@ -176,13 +197,13 @@ Los estudiantes de Edu4All necesitan imágenes para sus evaluaciones. Construye 
 
 Pruébalo tú mismo y luego compara con las soluciones de referencia:
 
-- Python (Azure): [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py)
-- Python (Azure) app de generación completa: [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py)
-- Python (OpenAI): [oai-app.py](../../../09-building-image-applications/python/oai-app.py)
-- TypeScript (Azure): [typescript/image-generation-app](../../../09-building-image-applications/typescript/image-generation-app)
-- .NET (Azure): [dotnet/notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib)
+- **Python (Azure) solución:** Compara tu trabajo con [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **Python (Azure) aplicación:** Explora el ejemplo completo de generación en [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Python (OpenAI) aplicación:** Consulta el ejemplo directo de OpenAI en [oai-app.py](../../../09-building-image-applications/python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **TypeScript (Azure) aplicación:** Explora [el proyecto de generación de imágenes](../../../09-building-image-applications/typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **.NET (Azure) cuaderno:** [notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) conserva su ruta de SDK anterior. El contrato de solicitud de Flare y el tiempo de ejecución aún necesitan validación; para esta migración, usa el ejemplo v1 de Python o TypeScript.
 
-También trabaja con los notebooks en [python/](../../../09-building-image-applications/python) (`aoai-assignment.ipynb` para Azure, `oai-assignment.ipynb` para OpenAI).
+Para practicar con orientación, trabaja con los cuadernos de [la carpeta de Python](../../../09-building-image-applications/python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` para Azure o `oai-assignment.ipynb` para OpenAI.
 
 ## ¡Buen trabajo! Continúa aprendiendo
 

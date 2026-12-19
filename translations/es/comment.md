@@ -1,13 +1,13 @@
-# Comprobar URLs rotas
+# Comprobar las URL rotas
 
-Hemos detectado automáticamente las siguientes URLs rotas en tus archivos. Revisa y corrige las rutas para resolver este problema.
+Hemos detectado automáticamente las siguientes URL rotas en tus archivos. Revisa y corrige las rutas para resolver este problema.
 
-Revisa las rutas de los archivos y las URLs rotas asociadas dentro de ellos.
- Para más detalles, revisa nuestra Guía de Contribución.
+Comprueba las rutas de los archivos y las URL rotas asociadas a ellas.
+ Para obtener más detalles, consulta nuestra Guía de contribución.
 
-| Ruta Completa del Archivo | Problemas |
+| Ruta completa del archivo | Problemas |
 |--------|--------|
-| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Enlace</th><th>Número de Línea</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
+| [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Enlace</th><th>Número de línea</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 
 ---
 
