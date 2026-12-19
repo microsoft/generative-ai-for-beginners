@@ -1,48 +1,48 @@
-# Nastavení v cloudu ☁️ – GitHub Codespaces
+# Nastavení cloudu ☁️ – GitHub Codespaces
 
-**Použijte tento návod, pokud nechcete nic instalovat lokálně.**  
+**Tuto příručku použijte, pokud nechcete nic instalovat lokálně.**  
 Codespaces vám poskytne bezplatnou instanci VS Code v prohlížeči se všemi předinstalovanými závislostmi.
 
 ---
 
-## 1.  Proč Codespaces?
+## 1. Proč Codespaces?
 
 | Výhoda | Co to pro vás znamená |
 |---------|----------------------|
-| ✅ Žádné instalace | Funguje na Chromebooku, iPadu, školních počítačích… |
-| ✅ Předpřipravený vývojový kontejner | Python 3, Node.js, .NET, Java už uvnitř |
-| ✅ Zdarma kvóta | Osobní účty mají **120 core-hodin / 60 GB-hodin za měsíc** |
+| ✅ Bez instalace | Funguje na Chromebooku, iPadu, školních počítačích… |
+| ✅ Předpřipravený vývojový kontejner | Python 3, Node.js, .NET a Java jsou již součástí |
+| ✅ Bezplatný limit | Osobní účty získají **120 hodin výpočetního výkonu / 60 GB-hodin měsíčně** |
 
 > 💡 **Tip**  
-> Udržujte svou kvótu zdravou tím, že **zastavíte** nebo **smažete** neaktivní codespaces  
-> (Zobrazit ▸ Příkazová paleta ▸ *Codespaces: Stop Codespace*).
+> Abyste si zachovali dostupný limit, **zastavováním** nebo **mazáním** neaktivních Codespaces  
+> (Zobrazení ▸ Paleta příkazů ▸ *Codespaces: Stop Codespace*).
 
 ---
 
-## 2.  Vytvoření Codespace (jedno kliknutí)
+## 2. Vytvoření Codespace (jedním kliknutím)
 
-1. **Forkněte** tento repozitář (vpravo nahoře tlačítko **Fork**).  
+1. **Vytvořte fork** tohoto repozitáře (vpravo nahoře **Fork** tlačítko).  
 2. Ve svém forku klikněte na **Code ▸ Codespaces ▸ Create codespace on main**.  
-   ![Dialog ukazující tlačítka pro vytvoření codespace](../../../translated_images/cs/who-will-pay.4c0609b1c7780f44.webp)
+   ![Dialogové okno s tlačítky pro vytvoření Codespace](../../../translated_images/cs/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-✅ Otevře se okno VS Code v prohlížeči a začne se stavět vývojový kontejner.
-Tento proces trvá **~2 minuty** napoprvé.
+✅ Otevře se okno VS Code v prohlížeči a začne se vytvářet vývojový kontejner.
+To **~2 minuty** při prvním spuštění.
 
 ## 3. Přidejte svůj API klíč (bezpečným způsobem)
 
-### Možnost A Secrets Codespaces — Doporučeno
+### Možnost A: Tajné údaje Codespaces — doporučeno
 
-1. ⚙️ Ikona ozubeného kolečka -> Příkazová paleta -> Codespaces : Spravovat uživatelské tajemství -> Přidat nové tajemství.
+1. ⚙️ Ikona ozubeného kola -> Paleta příkazů-> Codespaces : Spravovat tajný údaj uživatele -> Přidat nový tajný údaj.
 2. Název: OPENAI_API_KEY
-3. Hodnota: vložte svůj klíč → Přidat tajemství
+3. Hodnota: vložte svůj klíč → Přidat tajný údaj
 
-Tím je hotovo – náš kód si ho automaticky načte.
+A je to—náš kód ho automaticky načte.
 
-### Možnost B .env soubor (pokud ho opravdu potřebujete)
+### Možnost B: soubor .env (pokud ho opravdu potřebujete)
 
 ```bash
 cp .env.copy .env
-code .env         # vyplňte OPENAI_API_KEY=váš_klíč_zde
+code .env         # fill in OPENAI_API_KEY=your_key_here
 ```
 
 ---

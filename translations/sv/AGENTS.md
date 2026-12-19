@@ -1,215 +1,222 @@
-# AGENTER.md
+# AGENTS.md
 
 ## Projektöversikt
 
-Denna repo innehåller en omfattande kursplan med 21 lektioner som lär ut grunderna i Generativ AI och applikationsutveckling. Kursen är utformad för nybörjare och täcker allt från grundläggande koncept till att bygga produktionsklara applikationer.
+Det här kodarkivet innehåller en omfattande läroplan med 21 lektioner om grunderna i generativ AI och utveckling av applikationer. Kursen riktar sig till nybörjare och täcker allt från grundläggande begrepp till att bygga produktionsklara applikationer.
 
-**Nyckelteknologier:**
-- Python 3.12+ (Python 3.14.11 rekommenderas) med bibliotek: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript med Node.js och bibliotek: `openai` (Azure OpenAI och Microsoft Foundry Models, båda via `/openai/v1/` slutpunkten)
-- Betaversionen `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK:t avvecklades den 2026-08-26; använd det inte – använd i stället `openai` SDK:t mot Foundry `/openai/v1/` i stället
-- Azure OpenAI Service, OpenAI API och Microsoft Foundry Models (GitHub Models avvecklades i slutet av juli 2026)
+**Viktig teknik:**
+- Python 3.12+ (Python 3.14.11 rekommenderas) med biblioteken: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript med Node.js och biblioteken: `openai` (Azure OpenAI och Microsoft Foundry Models, båda via `/openai/v1/` slutpunkten)
+- Beta-SDK:t för `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) fasades ut den 2026-08-26. Använd det inte – använd i stället `openai` SDK:t mot Foundry `/openai/v1/` slutpunkten
+- Azure OpenAI Service, OpenAI API och Microsoft Foundry Models (GitHub Models fasades ut i slutet av juli 2026)
 - Jupyter Notebooks för interaktiv inlärning
 - Dev Containers för en konsekvent utvecklingsmiljö
 
-**Reposstruktur:**
+**Kodarkivets struktur:**
 - 21 numrerade lektionskataloger (00-21) med README-filer, kodexempel och uppgifter
-- Flera implementationer: Python, TypeScript, och ibland .NET-exempel
-- Översättningskatalog med 40+ språkversioner
-- Centraliserad konfiguration via `.env`-fil (använd `.env.copy` som mall)
+- Flera implementationer: exempel i Python, TypeScript och ibland .NET
+- Översättningskatalog med versioner på över 40 språk
+- Centraliserad konfiguration via `.env` filen (använd `.env.copy` som mall)
 
-## Setup-kommandon
+## Installationskommandon
 
-### Initial reposetup
+### Inledande konfiguration av kodarkivet
 
 ```bash
-# Klona förvaret
+# Clone the repository
 git clone https://github.com/microsoft/generative-ai-for-beginners.git
 cd generative-ai-for-beginners
 
-# Kopiera miljömall
+# Copy environment template
 cp .env.copy .env
-# Redigera .env med dina API-nycklar och slutpunkter
+# Edit .env with your API keys and endpoints
 ```
 
-### Python miljösetup
+### Konfigurera Python-miljön
 
-Använd Python 3.14.11 för nya miljöer. Python 3.12 är den lägsta versionen som stöds.
+Använd Python 3.14.11 i nya miljöer. Python 3.12 är den lägsta version som stöds.
 Skapa en separat miljö för lektioner med en egen requirements-fil.
 
 ```bash
-# Skapa virtuellt miljö
+# Create virtual environment
 python3 -m venv venv
 
-# Aktivera virtuellt miljö
-# På macOS/Linux:
+# Activate virtual environment
+# On macOS/Linux:
 source venv/bin/activate
-# På Windows:
+# On Windows:
 venv\Scripts\activate
 
-# Installera beroenden
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-### Node.js/TypeScript setup
+### Node.js/Konfigurera TypeScript
 
 ```bash
-# Installera beroenden på root-nivå (för dokumentationsverktyg)
+# Install root-level dependencies (for documentation tooling)
 npm install
 
-# För individuella TypeScript-exempel för lektioner, navigera till den specifika lektionen:
+# For individual lesson TypeScript examples, navigate to the specific lesson:
 cd 06-text-generation-apps/typescript/recipe-app
 npm install
 ```
 
-### Dev Container setup (Rekommenderat)
+### Konfigurera Dev Container (Rekommenderas)
 
-Repositoriet innehåller en `.devcontainer`-konfiguration för GitHub Codespaces eller VS Code Dev Containers:
+Kodarkivet innehåller en `.devcontainer` konfiguration för GitHub Codespaces eller VS Code Dev Containers:
 
-1. Öppna repot i GitHub Codespaces eller VS Code med Dev Containers extension
-2. Dev Container gör automatiskt:
-   - Installerar Python beroenden från `requirements.txt`
-   - Kör post-create script (`.devcontainer/post-create.sh`)
-   - Sätter upp Jupyter-kärnan
+1. Öppna kodarkivet i GitHub Codespaces eller VS Code med tillägget Dev Containers
+2. Dev Container utför automatiskt följande:
+   - Installera Python-beroenden från `requirements.txt`
+   - Köra skriptet efter att containern skapats (`.devcontainer/post-create.sh`)
+   - Konfigurera Jupyter-kärnan
 
-## Utvecklingsarbetsflöde
+## Utvecklingsflöde
 
 ### Miljövariabler
 
-Alla lektioner som kräver API-åtkomst använder miljövariabler definierade i `.env`:
+Alla lektioner som kräver API-åtkomst använder miljövariabler som definieras i `.env`:
 
-- `OPENAI_API_KEY` - För OpenAI API
-- `AZURE_OPENAI_API_KEY` - För Azure OpenAI i Microsoft Foundry (Azure OpenAI Service är nu en del av Microsoft Foundry: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - URL för Azure OpenAI-slutpunkten (Foundry-resursens slutpunkt)
-- `AZURE_OPENAI_DEPLOYMENT` - Distributionsnamn för chattkompletteringsmodellen (kursens standard: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Distributionsnamn för inbäddningsmodellen (kursens standard: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - API-version (standard: `2024-10-21`)
-- `HUGGING_FACE_API_KEY` - För Hugging Face-modeller
-- `AZURE_INFERENCE_ENDPOINT` - Bas-URL för Microsoft Foundry-resursen (t.ex. `https://<resource-name>.services.ai.azure.com`, inget `/models` suffix) för modellkatalogen med flera leverantörer; exemplen lägger till `/openai/v1/` och använder `openai` SDK
-- `AZURE_INFERENCE_CREDENTIAL` - API-nyckel för Microsoft Foundry Models (ersätter den utfasade `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - En modell utan resonemang (t.ex. `Llama-3.3-70B-Instruct`) som används av `temperature` exemplen, eftersom resonemangsmodeller inte stöder samplingkontroller
+- `OPENAI_API_KEY` – för OpenAI API
+- `OPENAI_IMAGE_MODEL` – valfri direkt åsidosättning av OpenAI-bildögonblicksbild (standard: `gpt-image-2.5-flare-2026-09-08`; livscykelgrinden förblir öppen)
+- `AZURE_OPENAI_API_KEY` – för Azure OpenAI i Microsoft Foundry (Azure OpenAI Service ingår nu i Microsoft Foundry: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` – Azure OpenAI-slutpunktens URL (Foundry-resursens slutpunkt)
+- `AZURE_OPENAI_DEPLOYMENT` – textmodellens distributionsnamn (kurskandidat: `gpt-6-luna`, Azure-version `2026-09-22`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` – inbäddningsmodellens distributionsnamn (standard för kursen: `text-embedding-3-small`)
+- `AZURE_OPENAI_IMAGE_DEPLOYMENT` – separat bilddistribution för lektion 09; använd aldrig textdistributionen
+- `AZURE_OPENAI_API_VERSION` – API-version (standard: `2024-10-21`)
+- `HUGGING_FACE_API_KEY` – för Hugging Face-modeller
+- `AZURE_INFERENCE_ENDPOINT` – Microsoft Foundry-resursens bas-URL (t.ex. `https://<resource-name>.services.ai.azure.com`, utan `/models` suffix) för modellkatalogen med flera leverantörer; exemplen lägger till `/openai/v1/` och använder `openai` SDK:t
+- `AZURE_INFERENCE_CREDENTIAL` – API-nyckel för Microsoft Foundry Models (ersätter den utfasade `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_AUTH` – endast för det fristående Python-receptexemplet i lektion 06: `key` (standard) eller `entra` med autentiseringsuppgifter från Azure CLI. Andra exempel som använder nycklar läser inte den här inställningen.
+- `AZURE_INFERENCE_CHAT_MODEL` - `gpt-6-luna` distribution som används av det fristående receptet i lektion 06 och `temperature` exempel med resonemang inaktiverat
+- `AZURE_INFERENCE_EMBEDDINGS_MODEL` - `text-embedding-3-small` distribution som används för både dokument- och frågeinbäddningar i lektion 20
 
 ### Modellkonventioner (viktigt)
 
-- **Standard chatmodell är `gpt-5-mini`** - en aktuell, icke-deprekerad **resonerande** modell. Från och med 2026 är de äldre temperaturkapabla "mini"-modellerna (`gpt-4o-mini`, `gpt-4.1-mini`) *på väg att fasas ut*, så kursplanen standardiserar på GPT-5-familjen.
-- **Resonerande modeller avvisar `temperature` och `top_p`**, och använder istället `max_output_tokens` (Responses API) / `max_completion_tokens` (chat completion) istället för `max_tokens`. Lägg **inte** till `temperature`/`top_p`/`max_tokens` till exempel som anropar `gpt-5-mini`.
-- **För att demonstrera `temperature`**, använder exempel en **Llama**-modell (`Llama-3.3-70B-Instruct`) via Microsoft Foundry Models endpoint (`AZURE_INFERENCE_CHAT_MODEL`). Styr resonerande modeller med prompt-engineering + resonerkontroller istället för sampling-reglage.
-- **Fine-tuning (lektion 18)** behåller `gpt-4.1-mini`: GPT-5 stödjer bara förstärkningsfinjustering (RFT), inte övervakad finjustering (SFT) som visas där.
-- Lektionerna 20 (Mistral) och 21 (Meta) behåller `temperature`/`max_tokens` eftersom de riktar sig mot Mistral/Llama-modeller som stöder detta.
+- **Granska inaktuella funktioner och avveckling separat.** Granskningen daterad **2026-12-11** avser **2027-06-11**. Anteckna leverantören, värdvägen, den exakta versionen, distributionstypen, livscykelstadiet och datumen. En GA-etikett eller ett saknat datum är ingen garanti för support. Se [leverantörens checklista för livscykeln](./00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review).
+- **Kandidaten för textmigrering är `gpt-6-luna`**, med Responses API. Den verifierade GA-lanseringen på Azure den `2026-09-22` plus den normala tolvmånaderspolicyn ger en policybaserad gräns för avveckling den `2027-09-22`; planerad indragning är separat `2028-03-11`. Detta stöder granskningsperioden, inte slutförandet av praktiska labbar. Dra inte slutsatser om datum enbart från versionssträngar. Indragningsdatumet för inbäddningsversion 1 visar inte att den är tillgänglig för nya prenumerationer under hela perioden. OpenAI direkt har en separat livscykel.
+- **Stöd för sampling beror på modellen.** Lektion 04/och övningarna i lektion 06 använder `gpt-6-luna` via Chat Completions med `reasoning_effort="none"`, `temperature`/`top_p` och `max_completion_tokens`. Skicka inte `max_tokens` och anta inte att andra resonemangsmodeller godtar dessa inställningar.
+- **Se till att små utdatatak går att använda.** Enkla textövningar med snäva tokenbegränsningar inaktiverar resonemang (`reasoning={"effort": "none"}` för Responses). Övningar som kräver resonemang behöver utrymme både för resonemangstoken och synlig utdata. Bevara alla objekt i svaret när funktionsresultat returneras.
+- **Bevara blockerade lärandemål.** SFT-övningen i lektion 18 och lektionerna 20 och/21:s Mistral- och/Meta-generering förblir blockerade under granskningsperioden. Stöd för inferens eller RFT ersätter inte SFT; en annan utgivare är inte likvärdig med ett Mistral- och/Meta-labb. Lektion 20 återskapar alla dokument- och/frågevektorer och sitt FAISS-index med samma inbäddningsdistribution.
+- **Bilder använder en separat distribution och ett separat API.** Python-kandidaten för lektion 09:s/TypeScript-migrering använder `gpt-image-2.5-flare` med v1 Images API, medelkvalitet och PNG/utdata i base64-format, utan daterad API-version eller äldre `response_format`. Exakt livscykel och validering av bilder i realtid är fortsatt blockerade; .NET-vägen är inte validerad.
+- **Foundry Local är inte en direkt ersättning för en molnslutpunkt.** Den verifierade textdiagnostiken med CLI 0.14.0 använder `/v1/chat/completions`, inte molnets `/openai/v1/responses`. Stödperioden för förhandsversionen är inte fastställd. Ett cachat Phi-textsvar validerar inte inbäddningar, bilder, värdbaserade agenter, SFT, Mistral eller Meta. Tillämpa aldrig avvecklingsdatum för Azure-värdtjänster på nedladdade vikter.
+- **Begränsa lokal diagnostik.** `19-slm/python/foundrylocal-chat.py` hittar den befintliga serverns dynamiska port och ett cachat modell-ID utan att starta en server eller ladda ned modeller. Använd värddatorns inbyggda miljö, inte loopback-gränssnittet i Codespace eller en container.
 
 ### Köra Python-exempel
 
 ```bash
-# Navigera till lektionsmappen
+# Navigate to lesson directory
 cd 06-text-generation-apps/python
 
-# Kör ett Python-skript
+# Run a Python script
 python aoai-app.py
 ```
 
 ### Köra TypeScript-exempel
 
 ```bash
-# Navigera till TypeScript-appkatalogen
+# Navigate to TypeScript app directory
 cd 06-text-generation-apps/typescript/recipe-app
 
-# Bygg TypeScript-koden
+# Build the TypeScript code
 npm run build
 
-# Kör applikationen
+# Run the application
 npm start
 ```
 
 ### Köra Jupyter Notebooks
 
 ```bash
-# Starta Jupyter i repository-roten
+# Start Jupyter in the repository root
 jupyter notebook
 
-# Eller använd VS Code med Jupyter-tillägget
+# Or use VS Code with Jupyter extension
 ```
 
 ### Arbeta med olika lektionstyper
 
-- **"Learn"-lektioner**: Fokus på README.md dokumentation och koncept
-- **"Build"-lektioner**: Innehåller fungerande kodexempel i Python och TypeScript
+- **"Lär dig-**: Fokusera på dokumentation och begrepp i README.md
+- **"Bygg-**: Inkludera fungerande kodexempel i Python och TypeScript
 - Varje lektion har en README.md med teori, kodgenomgångar och länkar till videoinnehåll
 
-## Kodstilriktlinjer
+## Riktlinjer för kodstil
 
 ### Python
 
 - Använd `python-dotenv` för hantering av miljövariabler
-- Importera `openai`-biblioteket för API-interaktioner
-- Använd `pylint` för linting (vissa exempel inkluderar `# pylint: disable=all` för enkelhetens skull)
+- Importera `openai` biblioteket för API-interaktioner
+- Använd `pylint` för lintning (vissa exempel inkluderar `# pylint: disable=all` för enkelhetens skull)
 - Följ PEP 8:s namngivningskonventioner
-- Spara API-referenser i `.env`-fil, aldrig i koden
+- Lagra API-autentiseringsuppgifter i `.env` filen, aldrig i koden
 
 ### TypeScript
 
 - Använd `dotenv` paketet för miljövariabler
 - TypeScript-konfiguration i `tsconfig.json` för varje app
-- Använd `openai` paketet för både Azure OpenAI och Microsoft Foundry Models (rikta klienten mot `/openai/v1/` slutpunkten). Anropa `client.responses.create` för OpenAI-modeller som `gpt-5-mini`; använd `client.chat.completions.create` för icke-OpenAI-modeller (t.ex. Llama, Mistral) och för `temperature` demonstrationerna
+- Använd `openai` paketet för Azure OpenAI och Microsoft Foundry Models (peka klienten mot `/openai/v1/` slutpunkten). Anropa `client.responses.create` för text- och funktionsanropsexempel med `gpt-6-luna`; använd `client.chat.completions.create` för leverantörsspecifika modeller och temperaturdemonstrationer med uttrycklig konfiguration
 - Använd `nodemon` för utveckling med automatisk omladdning
-- Bygg före körning: `npm run build` sedan `npm start`
+- Bygg före körning: `npm run build` därefter `npm start`
 
-### Generella konventioner
+### Allmänna konventioner
 
 - Håll kodexemplen enkla och pedagogiska
-- Inkludera kommentarer som förklarar nyckelkoncept
-- Varje lektions kod ska vara självständig och körbar
-- Använd konsekvent namngivning: `aoai-` prefix för Azure OpenAI, `oai-` för OpenAI API, `githubmodels-` för Microsoft Foundry Models (före detta prefix från GitHub Models-epoken behålls)
+- Lägg till kommentarer som förklarar viktiga begrepp
+- Koden i varje lektion ska vara fristående och körbar
+- Använd konsekvent namngivning: `aoai-` prefix för Azure OpenAI, `oai-` för OpenAI API, `githubmodels-` för Microsoft Foundry Models (äldre prefix från GitHub Models-eran behålls)
 
 ## Dokumentationsriktlinjer
 
-### Markdownstil
+### Markdown-format
 
-- Använd beskrivande Markdown-länkar, med länktext inom hakparenteser och URL inom parenteser
+- Använd beskrivande Markdown-länkar med länktext inom hakparenteser och URL:en inom parenteser
 - Relativa länkar måste börja med `./` eller `../`
-- Alla länkar till Microsoft-domäner måste innehålla spårnings-ID: `?WT.mc_id=academic-105485-koreyst`
-- Länkar till den genererade `translations/` katalogen behöver inte spårnings-ID:n; målfilerna måste fortfarande finnas
-- Inga landspecifika språkvarianter i URL:er (undvik `/en-us/`)
-- Bilder som lagras i `./images` mappen med beskrivande namn
-- Använd engelska tecken, siffror och bindestreck i filnamn
+- Alla länkar till Microsoft-domäner måste innehålla spårnings-ID:t: `?WT.mc_id=academic-105485-koreyst`
+- Länkar till den genererade `translations/` katalogen behöver inte spårnings-ID:n; målfilen måste ändå finnas
+- Använd inte landsspecifika språkversioner i URL:er (undvik `/en-us/`)
+- Bilder lagras i `./images` katalogen med beskrivande namn
+- Använd engelska bokstäver, siffror och bindestreck i filnamn
 
 ### Översättningsstöd
 
-- Repositoriet stödjer 40+ språk via automatiserade GitHub Actions
-- Översättningar lagras i `translations/`-katalogen
-- Skicka inte in partiella översättningar
-- Maskinöversättningar accepteras inte
-- Översatta bilder lagras i `translated_images/`-katalogen
+- Kodarkivet stöder över 40 språk via automatiserade GitHub Actions
+- Översättningar lagras i `translations/` katalogen
+- Skicka inte in ofullständiga översättningar
+- Maskinöversättningar godtas inte
+- Översatta bilder lagras i `translated_images/` katalogen
 
 ## Testning och validering
 
-### Kontroll före inskickning
+### Kontroller före inskickning
 
-Detta repo använder GitHub Actions för validering. Innan PR skickas in:
+Det här kodarkivet använder GitHub Actions för validering. Innan du skickar in PR:er:
 
 1. **Kontrollera Markdown-länkar**:
    ```bash
-   # Arbetsflödet validate-markdown.yml kontrollerar:
-   # - Trasiga relativa sökvägar
-   # - Saknade spårnings-ID:n på sökvägar
-   # - Saknade spårnings-ID:n på URL:er
-   # - URL:er med landslokal
-   # - Trasiga externa URL:er
+   # The validate-markdown.yml workflow checks:
+   # - Broken relative paths
+   # - Missing tracking IDs on paths
+   # - Missing tracking IDs on URLs
+   # - URLs with country locale
+   # - Broken external URLs
    ```
 
 2. **Manuell testning**:
-   - Testa Python-exempel: Aktivera venv och kör skript
+   - Testa Python-exempel: aktivera venv och kör skripten
    - Testa TypeScript-exempel: `npm install`, `npm run build`, `npm start`
-   - Kontrollera att miljövariabler är korrekt konfigurerade
-   - Kontrollera att API-nycklar fungerar med kodexemplen
+   - Kontrollera att miljövariablerna är korrekt konfigurerade
+   - Kontrollera att API-nycklarna fungerar med kodexemplen
 
 3. **Kodexempel**:
-   - Säkerställ att all kod körs utan fel
-   - Testa med både Azure OpenAI och OpenAI API när det är tillämpligt
-   - Verifiera att exempel fungerar med Microsoft Foundry Models där det stöds
+   - Kontrollera att all kod körs utan fel
+   - Testa med både Azure OpenAI och OpenAI API där det är tillämpligt
+   - Kontrollera att exemplen fungerar med Microsoft Foundry Models där det stöds
 
 ### Automatiserade tester
 
-Kör de gemensamma verktygstesterna och regressionskontrollerna för vetenskapliga exempel från arkivets rotkatalog:
+Kör testerna för delade verktyg och regressionstesterna för vetenskapliga exempel från kodarkivets rot:
 
 ```bash
 python -m pip install -r tests/requirements.txt
@@ -217,76 +224,78 @@ python -m pip check
 python -m pytest tests/
 ```
 
-De vetenskapliga kontrollerna kör notebook-kod med verkliga numeriska bibliotek och syntetiska
-leverantörssvar. De verifierar inte tillgängligheten för live-modeller, autentiseringsuppgifter eller
-tjänstens beteende. Håll kontroller av live-leverantörer åtskilda och checka aldrig in deras hemligheter.
+De vetenskapliga kontrollerna kör notebook-kod med riktiga numeriska bibliotek och syntetiska
+svar från leverantörer. De validerar inte tillgänglighet för live-modeller, autentiseringsuppgifter eller
+tjänstens beteende. Håll kontroller av live-leverantörer separata och checka aldrig in deras hemligheter.
+Modellförfrågningstesterna använder det riktiga OpenAI-SDK:t för Python med en simulerad HTTP-transport;
+de validerar serialisering av förfrågningar och hantering av svar, inte inferens på värdtjänsten.
 
-## Riktlinjer för Pull Requests
+## Riktlinjer för pull requests
 
-### Före inskickning
+### Innan du skickar in
 
-1. Testa kodändringar i både Python och TypeScript när det är tillämpligt
-2. Kör Markdown-validering (triggas automatiskt på PR)
-3. Säkerställ att spårnings-ID finns på alla Microsoft-URL:er
+1. Testa kodändringar i både Python och TypeScript där det är tillämpligt
+2. Kör Markdown-validering (körs automatiskt för PR:er)
+3. Kontrollera att spårnings-ID:n finns i alla Microsoft-URL:er
 4. Kontrollera att relativa länkar är giltiga
-5. Verifiera att bilder refereras korrekt
+5. Kontrollera att bilder refereras korrekt
 
-### Format på PR-titel
+### Format för PR-titlar
 
 - Använd beskrivande titlar: `[Lesson 06] Fix Python example typo` eller `Update README for lesson 08`
-- Referera till ärendenummer när det är relevant: `Fixes #123`
+- Ange ärendenummer där det är tillämpligt: `Fixes #123`
 
 ### PR-beskrivning
 
 - Förklara vad som ändrats och varför
 - Länka till relaterade ärenden
-- För kodändringar, ange vilka exempel som testades
-- För översättnings-PR, inkludera alla filer för en komplett översättning
+- Ange vilka exempel som testats för kodändringar
+- Ta med alla filer för en fullständig översättning i översättnings-PR:er
 
-### Bidragskrav
+### Krav för bidrag
 
-- Signera Microsoft CLA (automatiskt vid första PR)
-- Forka repot till ditt konto innan du gör ändringar
-- En PR per logisk ändring (kombinera inte orelaterade fixar)
-- Håll PR:erna fokuserade och små när det är möjligt
+- Underteckna Microsoft CLA (sker automatiskt vid den första PR:en)
+- Förgrena kodarkivet till ditt konto innan du gör ändringar
+- En PR per logisk ändring (kombinera inte orelaterade korrigeringar)
+- Håll PR:er fokuserade och små när det är möjligt
 
 ## Vanliga arbetsflöden
 
 ### Lägga till ett nytt kodexempel
 
-1. Navigera till rätt lektionskatalog
-2. Skapa exempel i `python/` eller `typescript/` undermapp
-3. Följ namngivningskonvention: `{provider}-{exempel-namn}.{py|ts|js}`
-4. Testa med riktiga API-uppgifter
-5. Dokumentera eventuella nya miljövariabler i lektionens README
+1. Gå till den aktuella lektionskatalogen
+2. Skapa exemplet i `python/` eller `typescript/` underkatalogen
+3. Följ namngivningskonventionen: `{provider}-{example-name}.{py|ts|js}`
+4. Testa med faktiska API-autentiseringsuppgifter
+5. Dokumentera nya miljövariabler i lektionens README
 
 ### Uppdatera dokumentation
 
 1. Redigera README.md i lektionskatalogen
-2. Följ Markdown-riktlinjer (spårnings-ID, relativa länkar)
-3. Uppdatering av översättningar hanteras av GitHub Actions (redigera inte manuellt)
-4. Testa att alla länkar är giltiga
+2. Följ riktlinjerna för Markdown (spårnings-ID:n och relativa länkar)
+3. Uppdateringar av översättningar hanteras av GitHub Actions (redigera dem inte manuellt)
+4. Kontrollera att alla länkar är giltiga
 
 ### Arbeta med Dev Containers
 
-1. Kodförrådet innehåller `.devcontainer/devcontainer.json`
-2. Skriptet efter skapandet installerar automatiskt Python-beroenden
+1. Kodarkivet innehåller `.devcontainer/devcontainer.json`
+2. Skriptet efter att containern skapats installerar Python-beroenden automatiskt
 3. Tillägg för Python och Jupyter är förkonfigurerade
-4. Miljön är baserad på `mcr.microsoft.com/devcontainers/universal:2.13`, med Python 3.14.11 vald av Python-funktionen
+4. Miljön baseras på `mcr.microsoft.com/devcontainers/universal:2.13`, med Python 3.14.11 valt av Python-funktionen
 
 ## Distribution och publicering
 
-Detta är ett läranderepository - det finns ingen distributionsprocess. Kursinnehållet konsumeras via:
+Det här är ett utbildningskodarkiv – det finns ingen distributionsprocess. Läroplanen används via:
 
-1. **GitHub Repository**: Direktåtkomst till kod och dokumentation
-2. **GitHub Codespaces**: Omedelbar utvecklingsmiljö med förkonfigurerad setup
-3. **Microsoft Learn**: Innehåll kan spridas till officiell lärplattform
-4. **docsify**: Dokumentationssida byggd från Markdown (se `docsifytopdf.js` och `package.json`)
+1. **GitHub-kodarkiv**: Direkt åtkomst till kod och dokumentation
+2. **GitHub Codespaces**: Omedelbar utvecklingsmiljö med förkonfigurerad konfiguration
+3. **Microsoft Learn**: Innehåll kan syndikeras till den officiella lärplattformen
+4. **docsify**: Dokumentationswebbplats byggd från Markdown (se `docsifytopdf.js` och `package.json`)
 
-### Bygga dokumentationssida
+### Bygga en dokumentationswebbplats
 
 ```bash
-# Generera PDF från dokumentation (om nödvändigt)
+# Generate PDF from documentation (if needed)
 npm run convert
 ```
 
@@ -299,38 +308,38 @@ npm run convert
 - Kör `pip install -r requirements.txt`
 - Kontrollera att Python-versionen är 3.12 eller senare (3.14.11 rekommenderas)
 
-**TypeScript build-fel**:
-- Kör `npm install` i specifik app-katalog
+**TypeScript-byggfel**:
+- Kör `npm install` i den specifika appkatalogen
 - Kontrollera att Node.js-versionen är kompatibel
 - Rensa `node_modules` och installera om vid behov
 
 **API-autentiseringsfel**:
-- Verifiera att `.env`-fil finns och har rätt värden
-- Kontrollera att API-nycklar är giltiga och inte har gått ut
-- Säkerställ att endpoint-URL:er är korrekta för din region
+- Verifiera `.env` filen finns och har korrekta värden
+- Kontrollera att API-nycklarna är giltiga och inte har gått ut
+- Säkerställ att slutpunktsadresserna är korrekta för din region
 
-**Saknade miljövariabler**:
+**Miljövariabler som saknas**:
 - Kopiera `.env.copy` till `.env`
-- Fyll i alla nödvändiga värden för lektionen du arbetar med
-- Starta om din applikation efter att `.env` uppdaterats
+- Fyll i alla obligatoriska värden för lektionen du arbetar med
+- Starta om programmet efter uppdatering `.env`
 
 ## Ytterligare resurser
 
-- [Guide för kursupplägg](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [Kursens installationsguide](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
 - [Riktlinjer för bidrag](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
 - [Uppförandekod](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
 - [Säkerhetspolicy](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [Samling med avancerade kodexempel](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [Samling avancerade kodexempel](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
-## Projektspecifika noteringar
+## Projektspecifika anteckningar
 
-- Detta är ett **utbildningsrepo** med fokus på lärande, inte produktionskod
-- Exempel är medvetet enkla och inriktade på att lära ut koncept
-- Kodkvaliteten balanseras med pedagogisk tydlighet
-- Varje lektion är självständig och kan genomföras oberoende
-- Repo stöder flera API-leverantörer: Azure OpenAI, OpenAI, Microsoft Foundry Models och offline-leverantörer som Foundry Local och Ollama
-- Innehållet är flerspråkigt med automatiserade översättningsarbetsflöden
+- Detta är ett **utbildningsarkiv** med fokus på lärande, inte produktionskod
+- Exemplen är avsiktligt enkla och fokuserar på att lära ut koncept
+- Kodkvalitet vägs mot pedagogisk tydlighet
+- Varje lektion är fristående och kan genomföras självständigt
+- Kodförrådet stöder flera API-leverantörer: Azure OpenAI, OpenAI, Microsoft Foundry Models och offlineleverantörer som Foundry Local och Ollama
+- Innehållet är flerspråkigt och använder automatiserade översättningsflöden
 - Aktiv community på Discord för frågor och support
 
 ---

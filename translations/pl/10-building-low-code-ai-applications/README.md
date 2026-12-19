@@ -263,7 +263,6 @@ Na przykład, możesz budować przepływy do automatycznego generowania tekstu d
 
 ![create a prompt](../../../translated_images/pl/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 Aby dowiedzieć się, jak używać tego modelu AI w Power Automate, przejdź przez moduł [Dodaj inteligencję za pomocą AI Builder i GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko).
 
 ## Świetna robota! Kontynuuj naukę

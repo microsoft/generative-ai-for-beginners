@@ -263,7 +263,6 @@ GPT ಮಾದರಿಗಳು ವಿವಿದ ಮಾಹಿತಿಯಲ್ಲಿ �
 
 ![create a prompt](../../../translated_images/kn/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 ಈ AI ಮಾದರಿಯನ್ನು ಪವರ್ ಆಟೋಮೇಟ್ನಲ್ಲಿ ಬಳಸುವುದು ಹೇಗೆ ಎಂದು ಕಲಿಯಲು, [AI ಬಿಲ್ಡರ್ ಮತ್ತು GPT ಬಳಸಿ ಬುದ್ಧಿಮತ್ತೆ ಸೇರಿಸುವುದು](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) ಮ್ಯಾಡ್ಯೂಲ್ ಮೂಲಕ ಹೋಗಿ.
 
 ## ಅದ್ಭುತ ಕೆಲಸ! ನಿಮ್ಮ ಅಧ್ಯಯನವನ್ನು ಮುಂದುವರಿಸಿ

@@ -1,27 +1,27 @@
 # 轉錄資料準備
 
-轉錄資料準備指令碼會下載 YouTube 影片逐字稿，並將其整理成可供「使用 OpenAI Embeddings 和 Functions 的語意搜尋」範例使用的格式。
+轉錄資料準備指令碼會下載 YouTube 影片的轉錄內容，並為搭配 OpenAI Embeddings 與 Functions 的語意搜尋範例做好使用準備。
 
-轉錄資料準備指令碼已在最新版本的 Windows 11、macOS Ventura 和 Ubuntu 22.04 (及以上版本上測試).
+轉錄資料準備指令碼已在最新版的 Windows 11、macOS Ventura 和 Ubuntu 22.04 上測試 (及更新版本).
 
-## 建立必要的 Azure OpenAI 服務資源
+## 建立必要的 Azure OpenAI Service 資源
 
 > [!IMPORTANT]
-> 建議您將 Azure CLI 更新至最新版本，以確保與 OpenAI 相容
+> 建議將 Azure CLI 更新至最新版本，以確保與 OpenAI 相容
 > 請參閱 [文件](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. 建立資源群組
 
 > [!NOTE]
-> 在這些操作說明中，我們使用位於美國東部的「semantic-video-search」資源群組。
-> 您可以變更資源群組的名稱，但若要變更資源的位置， 
+> 以下指示使用位於美國東部、名為「semantic-video-search」的資源群組。
+> 您可以變更資源群組名稱；但若要變更資源的位置， 
 > 請查看 [模型可用性表格](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. 建立 Azure OpenAI 服務資源。
+1. 建立 Azure OpenAI Service 資源。
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
@@ -39,7 +39,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 
 1. 部署下列模型：
    - `text-embedding-3-small` 版本 `1`，名稱為 `text-embedding-3-small`
-   - `gpt-5-mini` 名稱為 `gpt-5-mini`
+   - `gpt-6-luna` 版本 `2026-09-22`，名稱為 `gpt-6-luna`；請先查看 [供應商生命週期檢視](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) 以及區域可用性
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,16 +53,17 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## 必要軟體
 
-- [Python 3.12 或更新版本](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst)；建議在新環境中使用 Python 3.14.11。
+- [Python 3.12 或更新版本](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst)；建議在新的環境中使用 Python 3.14.11。
 
 ## 環境變數
 
@@ -76,14 +77,14 @@ az cognitiveservices account deployment create \
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
 ### 在 Linux 和 macOS 上
 
-建議將下列匯出指令新增至您的 `~/.bashrc` 或 `~/.zshrc` 檔案。
+建議將下列 export 指令新增至您的 `~/.bashrc` 或 `~/.zshrc` 檔案中。
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +96,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## 安裝必要的 Python 程式庫
 
-資料準備指令碼已包含在此儲存庫中；您不需要複製另一個範例儲存庫。請在儲存庫根目錄中進入 scripts 資料夾，並建立虛擬環境。
+資料準備指令碼已包含在此存放庫中；您不需要另外複製範例存放庫。請在存放庫根目錄中進入 scripts 資料夾，並建立虛擬環境。
 
 在 Windows 上：
 
@@ -117,7 +118,7 @@ python -m pip install -r requirements.txt
 
 ## 執行 YouTube 轉錄資料準備指令碼
 
-在 `08-building-search-applications/scripts` 資料夾中，執行適用於您作業系統的指令。這些指令碼會呼叫 YouTube Data API 和 Azure OpenAI，可能會產生費用。
+在 `08-building-search-applications/scripts` 資料夾中，依您的作業系統執行對應的命令。這些指令碼會呼叫 YouTube Data API 和 Azure OpenAI，可能會產生費用。
 
 ### 在 Windows 上
 
@@ -131,7 +132,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-三分鐘搜尋索引會寫入至 `transcripts_the_ai_show/output/embedding_index_3m.json`.
+三分鐘搜尋索引會寫入 `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

@@ -1,9 +1,9 @@
-# Sjekk ødelagte URL-er
+# Kontroller ødelagte URL-er
 
-Vi har automatisk oppdaget følgende ødelagte URL-er i filene dine. Gå gjennom og rett stiene for å løse dette problemet.
+Vi har automatisk oppdaget følgende ødelagte URL-er i filene dine. Gå gjennom og rett banene for å løse dette problemet.
 
-Kontroller filbanene og tilhørende ødelagte URL-er i dem.
- Hvis du vil ha mer informasjon, kan du se veiledningen vår for bidragsytere.
+Kontroller filbanene og de tilhørende ødelagte URL-ene i dem.
+ Du finner mer informasjon i veiledningen for bidragsytere.
 
 | Fullstendig filbane | Problemer |
 |--------|--------|

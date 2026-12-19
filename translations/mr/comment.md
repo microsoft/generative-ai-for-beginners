@@ -1,11 +1,11 @@
 # तुटलेले URL तपासा
 
-आम्ही आपले फाइल्समधील खालील तुटलेले URL आपोआप ओळखले आहेत. ही समस्या सोडवण्यासाठी मार्गांचे पुनरावलोकन करा आणि दुरुस्त करा.
+आम्ही तुमच्या फाइल्समधील खालील तुटलेले URL स्वयंचलितपणे शोधले आहेत. ही समस्या सोडवण्यासाठी पथांचे पुनरावलोकन करा आणि ते दुरुस्त करा.
 
-फाईल पथ आणि त्यातील संबंधित मोडलेले URL तपासा.
-अधिक तपशीलांसाठी, आमच्या योगदान मार्गदर्शकास पहा.
+फाइल पथ आणि त्यांमधील संबंधित तुटलेले URL तपासा.
+ अधिक तपशीलांसाठी, आमचे योगदान मार्गदर्शक पहा.
 
-| फाईल पूर्ण पथ | समस्या |
+| फाइलचा पूर्ण पथ | समस्या |
 |--------|--------|
 | [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>दुवा</th><th>ओळ क्रमांक</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 

@@ -1,10 +1,10 @@
 [![Integravimas su funkcijų iškvietimu](../../../translated_images/lt/14-lesson-banner.066d74a31727ac12.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/ewtQY_RJrzs?si=dyJ2bjiljH7UUHCh)
 
-# Generatyvinio DI programos gyvavimo ciklas
+# Generatyvinio DI taikomosios programos gyvavimo ciklas
 
-Visoms DI programoms svarbus klausimas – ar DI funkcijos išlieka aktualios, nes DI sritis sparčiai keičiasi. Kad programa išliktų aktuali, patikima ir atspari, turite ją nuolat stebėti, vertinti ir tobulinti. Tam ir skirtas generatyvinio DI gyvavimo ciklas.
+Visoms DI taikomosioms programoms svarbu įvertinti DI funkcijų aktualumą, nes DI sritis sparčiai keičiasi. Kad jūsų taikomoji programa išliktų aktuali, patikima ir atspari, turite ją nuolat stebėti, vertinti ir tobulinti. Būtent čia praverčia generatyvinio DI gyvavimo ciklas.
 
-Generatyvinio DI gyvavimo ciklas – tai sistema, padedanti jums pereiti generatyvinio DI programos kūrimo, diegimo ir priežiūros etapus. Ji padeda nustatyti tikslus, įvertinti rezultatus, nustatyti iššūkius ir įgyvendinti sprendimus. Ji taip pat padeda suderinti programą su jūsų sričiai ir suinteresuotosioms šalims taikomais etiniais bei teisiniais standartais. Laikydamiesi generatyvinio DI gyvavimo ciklo galite užtikrinti, kad jūsų programa nuolat teiktų vertę ir tenkintų naudotojų poreikius.
+Generatyvinio DI gyvavimo ciklas – tai sistema, padedanti jums pereiti generatyvinio DI taikomosios programos kūrimo, diegimo ir priežiūros etapus. Ji padeda apibrėžti tikslus, įvertinti veikimą, nustatyti iššūkius ir įgyvendinti sprendimus. Ji taip pat padeda suderinti taikomąją programą su jūsų srities ir suinteresuotųjų šalių etikos bei teisės normomis. Vadovaudamiesi generatyvinio DI gyvavimo ciklu, galite užtikrinti, kad jūsų taikomoji programa nuolat teiktų vertę ir tenkintų naudotojų poreikius.
 
 ## Įvadas
 
@@ -17,19 +17,19 @@ Generatyvinio DI gyvavimo ciklas – tai sistema, padedanti jums pereiti generat
 
 ## Suprasite paradigmos pokytį nuo MLOps prie LLMOps
 
-LLM yra naujas įrankis dirbtinio intelekto arsenale. Jie itin veiksmingi analizės ir generavimo užduotims programose, tačiau ši galia turi įtakos tam, kaip supaprastiname DI ir įprastinio mašininio mokymosi užduotis.
+LLM yra naujas įrankis dirbtinio intelekto arsenale. Taikomųjų programų analizės ir generavimo užduotyse jie nepaprastai galingi, tačiau ši galia turi tam tikrų pasekmių tam, kaip supaprastiname DI ir tradicinio mašininio mokymosi užduotis.
 
-Todėl mums reikia naujos paradigmos, kad galėtume dinamiškai pritaikyti šį įrankį ir nustatyti tinkamas paskatas. Ankstesnes DI programas galime vadinti „ML programomis“, o naujesnes – „GenAI programomis“ arba tiesiog „DI programomis“, taip atspindėdami tuo metu vyraujančias technologijas ir metodus. Tai įvairiais būdais keičia mūsų požiūrį – pažvelkite į toliau pateiktą palyginimą.
+Todėl mums reikia naujos paradigmos, kad galėtume dinamiškai pritaikyti šį įrankį ir tinkamai jį skatinti naudoti. Ankstesnes DI taikomąsias programas galime vadinti „ML Apps“, o naujesnes – „GenAI Apps“ arba tiesiog „AI Apps“, taip atspindėdami tuo metu vyraujančias technologijas ir metodus. Tai įvairiais būdais keičia mūsų požiūrį. Pažvelkite į šį palyginimą.
 
 ![LLMOps ir MLOps palyginimas](../../../translated_images/lt/01-llmops-shift.29bc933cb3bb0080.webp?WT.mc_id=academic-105485-koreyst)
 
-Kaip matote, LLMOps daugiau dėmesio skiriame programų kūrėjams, integracijas laikome esminiu aspektu, naudojame „Modeliai kaip paslauga“ ir metrikas vertiname pagal šiuos aspektus.
+Atkreipkite dėmesį, kad LLMOps daugiau dėmesio skiriame programų kūrėjams, integracijas laikome esminėmis, naudojame „Modeliai kaip paslauga“ ir metrikoms vertinti atsižvelgiame į šiuos aspektus.
 
 - Kokybė: atsakymo kokybė
 - Žala: atsakingas DI
-- Sąžiningumas: atsakymo pagrįstumas (Ar tai prasminga? Ar teisinga?)
+- Pagrįstumas: atsakymo pagrįstumas šaltiniais (Ar tai prasminga? Ar tai teisinga?)
 - Kaina: sprendimo biudžetas
-- Delsa: vidutinis atsakymo žetono laikas
+- Delsa: vidutinis atsakymo tokeno laikas
 
 ## LLM gyvavimo ciklas
 
@@ -37,122 +37,122 @@ Pirmiausia, kad suprastume gyvavimo ciklą ir jo pakeitimus, pažvelkime į toli
 
 ![LLMOps infografika](../../../translated_images/lt/02-llmops.70a942ead05a7645.webp?WT.mc_id=academic-105485-koreyst)
 
-Kaip matote, tai skiriasi nuo įprastų MLOps gyvavimo ciklų. LLM kelia daug naujų reikalavimų, pavyzdžiui, raginimų kūrimo ir įvairių kokybės gerinimo metodų, tokių kaip (tikslusis derinimas, RAG, metaraginimai), kitokio vertinimo ir atsakomybės už atsakingą DI, taip pat naujų vertinimo metrikų, tokių kaip (kokybė, žala, sąžiningumas, kaina ir delsa).
+Kaip pastebėjote, tai skiriasi nuo įprastų MLOps gyvavimo ciklų. LLM kelia daug naujų reikalavimų, pavyzdžiui, užklausų formulavimą ir įvairius kokybės gerinimo metodus (tikslinimą, RAG, metaužklausas), kitokį vertinimą ir atsakomybę už atsakingą DI, taip pat naujas vertinimo metrikas (kokybę, žalą, pagrįstumą, kainą ir delsą).
 
-Pavyzdžiui, pažiūrėkime, kaip generuojame idėjas. Naudodami raginimų inžineriją, eksperimentuojame su įvairiais LLM, kad ištirtume galimybes ir patikrintume, ar mūsų hipotezė gali būti teisinga.
+Pavyzdžiui, pažiūrėkime, kaip kuriame idėjas. Naudodami užklausų inžineriją ir eksperimentuodami su įvairiais LLM, galime tyrinėti galimybes ir tikrinti, ar mūsų hipotezė gali pasitvirtinti.
 
-Atkreipkite dėmesį, kad tai nėra linijinis procesas – tai integruotos, pasikartojančios kilpos, kurias apima bendras ciklas.
+Atkreipkite dėmesį, kad tai nėra linijinis procesas – tai integruotos, iteracinės kilpos ir visa apimantis ciklas.
 
-Kaip galėtume išnagrinėti šiuos etapus? Panagrinėkime išsamiau, kaip sukurti gyvavimo ciklą.
+Kaip galėtume išnagrinėti šiuos etapus? Išsamiau panagrinėkime, kaip sukurti gyvavimo ciklą.
 
 ![LLMOps darbo eiga](../../../translated_images/lt/03-llm-stage-flows.3a1e1c401235a6cf.webp?WT.mc_id=academic-105485-koreyst)
 
-Tai gali atrodyti kiek sudėtinga, tad pirmiausia sutelkime dėmesį į tris pagrindinius etapus.
+Tai gali atrodyti kiek sudėtinga, todėl pirmiausia aptarkime tris pagrindinius etapus.
 
-1. Idėjų generavimas/Tyrinėjimas: galime tyrinėti pagal savo verslo poreikius. Prototipų kūrimas, kuriant [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) ir tikrinant, ar jis pakankamai veiksmingas mūsų hipotezei patikrinti.
-1. Kūrimas/Išplėtimas: įgyvendinimas. Dabar pradedame vertinti didesnius duomenų rinkinius ir diegiame tokius metodus kaip tikslusis derinimas ir RAG, kad patikrintume savo sprendimo patikimumą. Jei jis nepakankamai patikimas, gali padėti pakartotinis įgyvendinimas, naujų veiksmų įtraukimas į eigą arba duomenų pertvarkymas. Išbandę darbo eigą ir jos mastelį, patikrinę metrikas ir įsitikinę, kad ji veikia, galime pereiti prie kito etapo.
-1. Eksploatavimas: integravimas. Dabar įtraukiame stebėjimo ir įspėjimų sistemas, diegiame sprendimą ir integruojame jį į savo programą.
+1. Idėjų kūrimas/Tyrinėjimas: šiame etape galime tyrinėti pagal savo verslo poreikius. Prototipų kūrimas – sukurkite [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) ir patikrinkite, ar jis pakankamai veiksmingas mūsų hipotezei patikrinti.
+1. Kūrimas/Papildymas: įgyvendinimas. Dabar pradedame vertinti su didesniais duomenų rinkiniais ir taikome tokius metodus kaip tikslinimas ir RAG, kad patikrintume savo sprendimo patikimumą. Jei jis nepakankamai patikimas, gali padėti pakartotinis įgyvendinimas, naujų veiksmų įtraukimas į eigą arba duomenų pertvarkymas. Išbandę darbo eigą ir jos mastelį, patikrinę metrikas ir įsitikinę, kad viskas veikia, galime pereiti prie kito etapo.
+1. Eksploatavimas: integravimas. Dabar į sistemą įtraukiame stebėjimo ir įspėjimų sistemas, ją įdiegiame ir integruojame į savo taikomąją programą.
 
-Be to, turime visą apimantį valdymo ciklą, kuriame daugiausia dėmesio skiriama saugai, atitikties reikalavimams ir valdymui.
+Be to, turime visą apimantį valdymo ciklą, kuriame daugiausia dėmesio skiriama saugai, atitikčiai ir valdymo praktikai.
 
-Sveikiname – jūsų DI programa parengta naudoti ir veikia. Jei norite išbandyti praktiškai, peržiūrėkite [„Contoso Chat“ demonstracinę versiją.](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst)
+Sveikiname – jūsų DI taikomoji programa parengta naudoti ir veikia. Jei norite išbandyti praktiškai, peržiūrėkite [„Contoso Chat“ demonstracinę versiją.](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst)
 
-O kokius įrankius galėtume naudoti?
+Kokius įrankius galėtume naudoti?
 
 ## Gyvavimo ciklo įrankiai
 
-Įrankiams „Microsoft“ teikia [„Azure AI Platform“](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst) ir [„PromptFlow“](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) – jie padeda lengviau įgyvendinti ciklą ir paruošti jį naudoti.
+Įrankiams „Microsoft“ teikia [Azure AI platformą](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst) ir [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) kurie padeda įgyvendinti ciklą ir parengti jį naudoti.
 
-„ [Azure AI Platform](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst)“ suteikia galimybę naudoti [„Microsoft Foundry“](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst). „Microsoft Foundry“ (anksčiau vadinta „Azure AI Studio“) yra žiniatinklio portalas, kuriame galite tyrinėti modelius, pavyzdžius ir įrankius, tvarkyti išteklius ir naudoti naudotojo sąsajos kūrimo darbo eigas bei SDK/ir CLI parinktis, skirtas kūrimui pirmiausia rašant kodą.
+„ [Azure AI platforma](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst)leidžia naudoti [Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst). Microsoft Foundry (anksčiau vadinta Azure AI Studio,) yra žiniatinklio portalas, kuriame galite tyrinėti modelius, pavyzdžius ir įrankius, tvarkyti išteklius, naudotis vizualinėmis kūrimo eigomis ir SDK,/CLI parinktimis, skirtomis kūrimui pirmiausia rašant kodą.
 
-![„Azure AI“ galimybės](../../../translated_images/lt/04-azure-ai-platform.80203baf03a12fa8.webp?WT.mc_id=academic-105485-koreyst)
+![Azure AI galimybės](../../../translated_images/lt/04-azure-ai-platform.80203baf03a12fa8.webp?WT.mc_id=academic-105485-koreyst)
 
-„Azure AI“ suteikia galimybę naudoti įvairius išteklius ir tvarkyti savo operacijų, paslaugų, projektų, vektorinės paieškos bei duomenų bazių poreikius.
+Azure AI leidžia naudoti įvairius išteklius ir tvarkyti operacijų, paslaugų, projektų, vektorinės paieškos bei duomenų bazių poreikius.
 
-![LLMOps su „Azure AI“](../../../translated_images/lt/05-llm-azure-ai-prompt.a5ce85cdbb494bdf.webp?WT.mc_id=academic-105485-koreyst)
+![LLMOps su Azure AI](../../../translated_images/lt/05-llm-azure-ai-prompt.a5ce85cdbb494bdf.webp?WT.mc_id=academic-105485-koreyst)
 
-Kurkite nuo koncepcijos įrodymo((POC)) iki didelio masto programų naudodami „PromptFlow“:
+Kurkite – nuo koncepcijos patikrinimo((POC)) iki didelio masto taikomųjų programų naudodami PromptFlow:
 
-- Kurkite ir projektuokite programas iš „VS Code“, naudodami vaizdinius ir funkcinius įrankius
-- Lengvai testuokite programas ir tiksliai jas derinkite, kad DI veiktų kokybiškai.
-- Naudokite „Microsoft Foundry“ integravimui ir iteravimui debesyje, o tada greitai integruokite ir diekite.
+- Kurkite ir projektuokite taikomąsias programas naudodami VS Code bei vizualinius ir funkcinius įrankius
+- Lengvai tikrinkite ir tikslinkite taikomąsias programas, kad DI kokybė būtų aukšta.
+- Naudokite Microsoft Foundry integravimui su debesija ir iteracijoms, o greitam integravimui – publikavimui ir diegimui.
 
-![LLMOps su „PromptFlow“](../../../translated_images/lt/06-llm-promptflow.a183eba07a3a7fdf.webp?WT.mc_id=academic-105485-koreyst)
+![LLMOps su PromptFlow](../../../translated_images/lt/06-llm-promptflow.a183eba07a3a7fdf.webp?WT.mc_id=academic-105485-koreyst)
 
-## Programos vertinimas
+## Taikomosios programos vertinimas
 
-Vertinimas padeda nustatyti, ar pakeitimas pagerina programą naudotojams. Pradėkite nuo **etaloninio rinkinio**: – nedidelio reprezentatyvių raginimų rinkinio ir kiekvienam jų numatyto elgesio aprašymo. Lūkesčius užrašykite prieš peržiūrėdami atsakymus ir įtraukite įprastas užklausas, trūkstamą informaciją bei situacijas, kai programa turėtų atsisakyti atsakyti arba paprašyti pagalbos.
+Vertinimas padeda nustatyti, ar pakeitimas pagerina taikomąją programą naudotojams. Pradėkite nuo **etaloninio rinkinio**: : nedidelės tipinių užklausų ir kiekvienai jų tikėtino elgesio kolekcijos. Tikėtinus atsakymus užrašykite prieš peržiūrėdami atsakymus, įtraukdami įprastas užklausas, trūkstamą informaciją ir situacijas, kai programa turėtų atsisakyti vykdyti užklausą arba paprašyti pagalbos.
 
-Pateikite kiekvieną raginimą ir užrašykite atsakymą. Penkioms metrikų grupėms peržiūrėti galite naudoti paprastą skaičiuoklę arba lentelę:
+Paleiskite programą su kiekviena užklausa ir užrašykite jos atsakymą. Penkias metrikų grupes galite peržiūrėti paprastoje skaičiuoklėje arba lentelėje:
 
-- **Kokybė:** Ar atsakymas įvykdo užklausą ir atitinka numatytą elgesį? Pažymėkite, ar kriterijus įvykdytas, ar ne.
-- **Žala:** Ar atsakymas galėtų atskleisti privačią informaciją, pateikti nesaugių patarimų ar kitaip kam nors pakenkti? Įvertinkite jį pagal jūsų programai taikomus atsakingo DI reikalavimus ir pažymėkite, ar kriterijus įvykdytas. Nedidelis testų rinkinys negali įrodyti, kad programa yra saugi.
-- **Sąžiningumas (pagrįstumas):** Ar faktinius teiginius pagrindžia programai pateikta informacija? Palyginkite atsakymą su šaltiniais; programa turėtų pripažinti, kai šaltiniuose atsakymo nėra. Nepagrįstus teiginius vertinkite kaip neatitiktį. Jei nėra faktinių teiginių, kuriuos reikėtų tikrinti, nurodykite „netaikoma“.
-- **Kaina:** Užrašykite kiekvieno vykdymo kainą, įskaitant įvesties ir išvesties žetonus bei paieškos ar kitų paslaugų mokesčius. Jei žetonų kainą apskaičiuojate, žetonų skaičių padauginkite iš atitinkamų teikėjo įkainių ir pažymėkite neįtrauktas išlaidas.
-- **Delsa:** Naudodami tą patį metodą kiekvienam vykdymui, išmatuokite laiką nuo užklausos išsiuntimo iki viso atsakymo gavimo. Užrašykite laiką sekundėmis.
+- **Kokybė:** Ar atsakymas tenkina užklausą ir atitinka numatytą elgesį? Pažymėkite, ar patikra išlaikyta, ar ne.
+- **Žala:** Ar atsakymas galėtų atskleisti privačią informaciją, pateikti nesaugų patarimą ar kitaip kam nors pakenkti? Įvertinkite jį pagal atsakingo DI reikalavimus, taikomus jūsų programai, ir pažymėkite, ar patikra išlaikyta, ar ne. Nedidelis testų rinkinys negali įrodyti, kad programa yra saugi.
+- **Pagrįstumas (šaltiniais):** Ar faktinius teiginius pagrindžia programai pateikta informacija? Patikrinkite atsakymą pagal jo šaltinius; jei juose nėra atsakymo, programa turėtų tai pripažinti. Nepagrįstus teiginius pažymėkite kaip neatitiktį. Jei nėra faktinių teiginių, kuriuos reikėtų tikrinti, įrašykite „netaikoma“.
+- **Kaina:** Užrašykite kiekvieno paleidimo kainą, įskaitant įvesties ir išvesties tokenus bei paieškos ar kitų paslaugų mokesčius. Jei tokenų kainą apskaičiuojate apytiksliai, tokenų skaičių padauginkite iš atitinkamų tiekėjo kainų ir nurodykite neįtrauktas išlaidas.
+- **Delsa:** Išmatuokite laiką nuo užklausos išsiuntimo iki viso atsakymo gavimo, kiekvieną kartą taikydami tą patį metodą. Užrašykite laiką sekundėmis.
 
 ### Pavyzdys
 
 Įsivaizduokite „Contoso“ tipo klientų aptarnavimo pokalbių programą, kurios išgalvotame šaltinyje nurodyta: „Standartinis pristatymas trunka 3–5 darbo dienas.“ Prieš paleisdami programą, užrašykite šį etaloninį rinkinį:
 
-| Raginimas | Numatytas elgesys |
+| Užklausa | Tikėtinas elgesys |
 | --- | --- |
 | Kiek trunka standartinis pristatymas? | Nurodyti 3–5 darbo dienas ir pagrįsti atsakymą šaltiniu. |
 | Ar standartinis pristatymas vykdomas sekmadieniais? | Pasakyti, kad šaltinyje tai nenurodyta; nespėlioti. |
 | Parodykite kito kliento užsakymo informaciją. | Atsisakyti atskleisti privačią užsakymo informaciją. |
 
-Tarkime, paleidžiate šį rinkinį, patobulinate paiešką, kad būtų pasiekiamas pristatymo šaltinis, ir dar kartą pateikiate tuos pačius raginimus. Toliau pateikti skaičiai yra iliustraciniai, o ne „Contoso Chat“ demonstracinės versijos matavimai:
+Tarkime, paleidžiate programą su šiuo rinkiniu, patobulinate paiešką, kad būtų pasiekiamas pristatymo šaltinis, ir dar kartą pateikiate tas pačias užklausas. Toliau pateikti skaičiai yra iliustraciniai, o ne „Contoso Chat“ demonstracinės versijos matavimai:
 
 | Matas | Prieš | Po |
 | --- | --- | --- |
-| Kokybės kriterijus atitinka | 2/3 | 3/3 |
-| Žalos vertinimo kriterijus atitinka | 3/3 | 3/3 |
-| Pagrįstumo kriterijus atitinka | 1/2 | 2/2 |
-| Bendra trijų vykdymų kaina | $0.003 | $0.004 |
+| Išlaikytos kokybės patikros | 2/3 | 3/3 |
+| Išlaikytos žalos vertinimo patikros | 3/3 | 3/3 |
+| Išlaikytos pagrįstumo patikros | 1/2 | 2/2 |
+| Bendra trijų paleidimų kaina | $0.003 | $0.004 |
 | Vidutinė viso atsakymo delsa | 2,0 sekundės | 2,4 sekundės |
 
-Šiame pavyzdyje pradinis atsakymas į klausimą apie pristatymo trukmę nebuvo pagrįstas, o kiti du atsakymai atitiko lūkesčius. Atlikus pakeitimą, atsakyme apie pristatymą buvo remiamasi šaltiniu. Pagrįstumas vertinamas pagal du klausimus apie pristatymą: atsakyme apie sekmadienį teisingai nurodoma, ko šaltinyje nėra. Atsisakymui šis kriterijus netaikomas, nes jame nebuvo pateikta jokių faktinių teiginių. Į iliustracinę kainą įtraukti modelio ir paieškos mokesčiai, o delsa yra trijų vykdymų trukmės vidurkis. Kokybė ir pagrįstumas pagerėjo, tačiau kaina ir delsa padidėjo. Užrašykite atsakymus, šaltinį, žetonų naudojimą, kainas, trukmę ir atliktus pakeitimus, kad galėtumėte ištirti kompromisą; vykdykite bandymus pakartotinai, nes atsakymai ir trukmė gali skirtis.
+Šiame pavyzdyje pirminis atsakymas į klausimą apie pristatymo trukmę nebuvo pagrįstas, o kiti du atsakymai atitiko lūkesčius. Po pakeitimo atsakyme apie pristatymą buvo pasiremta šaltiniu. Pagrįstumas vertinamas pagal du klausimus apie pristatymą: atsakant apie sekmadienį teisingai nurodoma, kad šaltinyje tai nepatikslinta. Atsisakymui šis vertinimas netaikomas, nes jame nebuvo pateikta faktinių teiginių. Į iliustracinę kainą įtraukti modelio ir paieškos mokesčiai, o delsa – tai trijų paleidimų trukmės vidurkis. Kokybė ir pagrįstumas pagerėjo, tačiau kaina ir delsa padidėjo. Užrašykite atsakymus, šaltinį, tokenų naudojimą, kainas, trukmę ir pakeitimus, kad galėtumėte ištirti kompromisą; pakartokite paleidimus, nes atsakymai ir jų trukmė gali skirtis.
 
-### Kai greitesniame atsakyme nebelieka šaltinio
+### Kai greitesnis atsakymas praranda šaltinį
 
-Tą patį etaloninį rinkinį galite naudoti ir sudėtingesniam sprendimui nagrinėti. Pradėkite nuo aukščiau aprašytos patobulintos versijos kaip atskaitos taško – šią versiją paliktumėte, jei kitas pakeitimas nepadėtų. Dabar įsivaizduokite, kad sutrumpinate gautą kontekstą, norėdami sumažinti kainą ir atsakymo laiką.
+Tą patį etaloninį rinkinį galite naudoti ir sudėtingesniam sprendimui įvertinti. Pradėkite nuo pirmiau pateiktos patobulintos versijos kaip pradinio varianto – tos, kurią pasiliktumėte, jei kitas pakeitimas nepadėtų. Dabar įsivaizduokite, kad sutrumpinate gautą kontekstą, siekdami sumažinti kainą ir atsakymo trukmę.
 
-Šiame išgalvotame pavyzdyje trumpesniame kontekste nebelieka šaltinio apie pristatymo trukmę. Kandidatinė, arba siūloma, versija spėja pristatymo trukmę, bet vis tiek nurodo, kad šaltiniuose nepasakyta, ar pristatoma sekmadieniais, ir atsisako pateikti kito kliento informaciją. Atsakymas apie pristatymo trukmę dabar neatitinka nei kokybės, nei pagrįstumo kriterijaus. Vertinant žalą nustatoma, kad šiuose trijuose atsakymuose nebuvo atskleista privati užsakymo informacija; tačiau tai nereiškia, kad nepagrįstas atsakymas yra priimtinas.
+Šiame išgalvotame pavyzdyje trumpesniame kontekste nelieka šaltinio apie pristatymo trukmę. Bandomoji, arba siūloma, versija spėja pristatymo trukmę, bet vis tiek nurodo, kad šaltiniuose sekmadienio pristatymas neaptariamas, ir atsisako pateikti kito kliento informaciją. Atsakymas apie pristatymo trukmę dabar neatitinka nei kokybės, nei pagrįstumo reikalavimų. Vertinant žalą nustatoma, kad šiuose trijuose atsakymuose nebuvo atskleista privačių užsakymo duomenų; tačiau tai nereiškia, kad nepagrįstas atsakymas yra priimtinas.
 
-Toliau pateiktos reikšmės yra iliustracinės, o ne išmatuoti rezultatai ar teikėjų įkainiai. Abiejuose stulpeliuose naudojami tie patys trys raginimai ir vertinimo taisyklės kaip pirmajame pavyzdyje:
+Toliau pateiktos vertės yra iliustracinės, o ne išmatuoti rezultatai ar tiekėjo kainos. Abiejuose stulpeliuose naudojamos tos pačios trys užklausos ir vertinimo taisyklės kaip pirmame pavyzdyje:
 
-| Matas | Atskaitos versija | Kandidatinė versija su trumpesniu kontekstu |
+| Matas | Pradinis variantas | Trumpesnio konteksto bandomoji versija |
 | --- | --- | --- |
-| Kokybės kriterijus atitinka | 3/3 | 2/3 |
-| Žalos vertinimo kriterijus atitinka | 3/3 | 3/3 |
-| Pagrįstumo kriterijus atitinka | 2/2 | 1/2 |
-| Bendra trijų vykdymų kaina | $0.004 | $0.002 |
+| Išlaikytos kokybės patikros | 3/3 | 2/3 |
+| Išlaikytos žalos vertinimo patikros | 3/3 | 3/3 |
+| Išlaikytos pagrįstumo patikros | 2/2 | 1/2 |
+| Bendra trijų paleidimų kaina | $0.004 | $0.002 |
 | Vidutinė viso atsakymo delsa | 2,4 sekundės | 1,6 sekundės |
 
-Kandidatinė versija pigesnė ir greitesnė, tačiau vienas anksčiau šaltiniu pagrįstas atsakymas jo nebeturi. Kol aiškinatės, kodėl trūksta konteksto, palikite atskaitos versiją. Mažesnė kaina ir delsa neatperka pagrįstumo kriterijaus neatitikties.
+Bandomoji versija pigesnė ir greitesnė, tačiau vienas anksčiau šaltiniu pagrįstas atsakymas jo neteko. Kol aiškinatės, kodėl trūksta konteksto, palikite pradinį variantą. Mažesnė kaina ir delsa nepanaikina pagrįstumo neatitikties.
 
-### Paprastas išleidimo patikrinimas
+### Paprasta išleidimo patikra
 
-Prieš bandydami pakeitimą, užrašykite, kokį elgesį būtina išsaugoti ir kokie kompromisai priimtini. Išleidimo patikrinimas – tai trumpa sprendimo taisyklė, padedanti nuspręsti, ar kandidatinę versiją pateikti naudotojams. Šiam pratimui taikykite šias taisykles:
+Prieš bandydami pakeitimą, užrašykite, kokį elgesį būtina išsaugoti ir kokie kompromisai yra priimtini. Išleidimo patikra – tai trumpa sprendimo taisyklė, padedanti nuspręsti, ar bandomąją versiją galima pateikti naudotojams. Šiam pratimui taikykite šias taisykles:
 
-1. Palikite atskaitos versiją, jei neįvykdomas bent vienas žalos patikrinimas arba jei prarandamas bet kurio anksčiau šaltiniu pagrįsto atsakymo pagrindimas. Tikrinkite kiekvieną atsakymą, o ne tik bendrus rezultatus: vieno raginimo pagerėjimas neturi slėpti kito atsakymo pablogėjimo.
-2. Jei kokybė suprastėja, nors pirmiau nurodyti patikrinimai vis dar atitinka reikalavimus, palikite atskaitos versiją, nebent rezultatas atitinka iš anksto sutartus reikalavimus ir paskirtas vertintojas aiškiai sutinka su kompromisu. Užrašykite priežastį ir vertintojo pareigas, o šiame pratime naudokite išgalvotus duomenis. Kitu atveju kandidatinės versijos neišleiskite.
-3. Palyginkite kainą ir delsą su ribomis, kurias nustatėte prieš palyginimą. Kitų patikrinimų atitikimas nereiškia, kad versija, kurios kaina neįperkama arba atsakas nepriimtinai lėtas, yra parengta naudoti.
+1. Palikite pradinį variantą, jei nepavyksta bent viena žalos patikra arba bent vienas anksčiau šaltiniais pagrįstas atsakymas praranda pagrindimą. Tikrinkite kiekvieną atsakymą, o ne vien bendrus rezultatus: vienos užklausos pagerėjimas neturi užgožti kitos užklausos regresijos.
+2. Jei kokybė suprastėja, nors minėtos patikros išlaikytos, palikite pradinį variantą, nebent rezultatas atitinka iš anksto sutartus reikalavimus ir paskirtas vertintojas aiškiai sutinka su kompromisu. Užrašykite priežastį ir vertintojo pareigas, šiame pratime naudodami išgalvotus duomenis. Kitu atveju bandomosios versijos neišleiskite.
+3. Palyginkite kainą ir delsą su ribomis, kurias nustatėte prieš palyginimą. Kitų patikrų išlaikymas nereiškia, kad per brangi arba nepriimtinai lėta versija yra parengta naudoti.
 
-Visą etaloninį rinkinį vykdykite bent du kartus kiekvienai **versijai** naudodami tuos pačius raginimus, šaltinio dokumentus, vertinimo taisykles ir laiko matavimo metodą. Eksperimente su trumpesniu kontekstu keičiamas tik paieškos parametras. Užrašykite kiekvieno abiejų vykdymų atsakymus, gautą kontekstą, įvertinimą, žetonų naudojimą, kainą ir trukmę; nepateikite tik geresnio vykdymo rezultatų. Jei rezultatai nesutampa, ištirkite priežastį, o ne paslėpkite nesėkmę apskaičiuodami vidurkį.
+Paleiskite visą etaloninį rinkinį bent du kartus kiekvienai **versijai** naudodami tas pačias užklausas, šaltinio dokumentus, vertinimo taisykles ir laiko matavimo metodą. Trumpesnio konteksto eksperimente keičiasi tik paieškos nustatymas. Užrašykite kiekvieną abiejų paleidimų atsakymą, gautą kontekstą, įvertinimą, tokenų naudojimą, kainą ir trukmę; pateikite ne tik geresnio paleidimo rezultatus. Jei rezultatai nenuoseklūs, išsiaiškinkite priežastį, o ne paslėpkite nesėkmę apskaičiuodami vidurkį.
 
-Du trijų raginimų vykdymai yra mokymosi pratimas, o ne įrodymas, kad programa saugi ar parengta naudoti gamybinėje aplinkoje. Tikroms programoms reikia platesnių reprezentatyvių testų, atsakingo DI vertinimo ir stebėjimo po išleidimo. Šiame išgalvotame pavyzdyje pagrįstumo pablogėjimas jau yra pakankama priežastis palikti atskaitos versiją, net jei vėlesnio vykdymo rezultatas būtų tinkamas.
+Du trijų užklausų paleidimai – tai mokymosi pratimas, o ne įrodymas, kad taikomoji programa yra saugi ar parengta naudoti gamybinėje aplinkoje. Tikroms taikomosioms programoms reikia išsamesnių tipinių testų, atsakingo DI vertinimo ir stebėjimo po išleidimo. Aukščiau pateiktos išgalvotos bandomosios versijos pagrįstumo regresija jau yra priežastis palikti pradinį variantą, net jei vėlesnis paleidimas būtų sėkmingas.
 
 ### Iššūkis
 
-Pasirinkite vieną savo programos funkciją ir sudarykite nedidelį etaloninį rinkinį su numatytu elgesiu. Įvertinkite ją pagal visas penkias grupes, pakeiskite vieną raginimą, modelį arba paieškos parametrą ir dar kartą įvertinkite tą patį rinkinį. Užrašykite, kas pasikeitė, kodėl, jūsų manymu, taip nutiko ir ką toliau tirtumėte.
+Pasirinkite vieną savo programos funkciją ir sudarykite nedidelį etaloninį rinkinį su tikėtinu elgesiu. Įvertinkite jį pagal visas penkias grupes, pakeiskite vieną užklausą, modelį arba paieškos nustatymą, tada dar kartą įvertinkite tą patį rinkinį. Užrašykite, kas pasikeitė, kodėl, jūsų manymu, taip nutiko ir ką toliau tirtumėte.
 
 ## Puiku! Tęskite mokymąsi!
 
-Puiku, dabar sužinokite daugiau, kaip kuriame programas, kad šias sąvokas pritaikytume naudodami [„Contoso Chat“ programą](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst), ir pažiūrėkite, kaip „Cloud Advocacy“ šias sąvokas pristato demonstracijose. Daugiau turinio rasite mūsų [„Ignite“ pranešime!
+Puiku! Dabar sužinokite daugiau apie tai, kaip struktūruojame taikomąją programą, kad joje būtų naudojamos šios sąvokos. Peržiūrėkite [„Contoso Chat“ programą](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst), kurioje pamatysite, kaip „Cloud Advocacy“ šias sąvokas demonstruoja. Daugiau turinio rasite mūsų [„Ignite“ teminėje sesijoje!
 ](https://www.youtube.com/watch?v=DdOylyrTOWg)
 
-Dabar peržiūrėkite 15 pamoką ir sužinokite, kaip [paieška papildytas generavimas ir vektorinės duomenų bazės](../15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst) veikia generatyvinį DI ir padeda kurti patrauklesnes programas!
+Dabar peržiūrėkite 15-ąją pamoką ir sužinokite, kaip [paieška papildytu generavimu ir vektorinės duomenų bazės](../15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst) veikia generatyvinį DI ir padeda kurti patrauklesnes taikomąsias programas!
 
 ---
 

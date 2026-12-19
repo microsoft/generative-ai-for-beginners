@@ -1,278 +1,276 @@
-# Paggawa ng Mga Low Code AI Application
+# Pagbuo ng mga AI Application gamit ang Low-Code
 
-[![Paggawa ng Mga Low Code AI Application](../../../translated_images/tl/10-lesson-banner.a01ac8fe3fd86310.webp)](https://youtu.be/1vzq3Nd8GBA?si=h6LHWJXdmqf6mhDg)
+[![Pagbuo ng mga AI Application gamit ang Low-Code](../../../translated_images/tl/10-lesson-banner.a01ac8fe3fd86310.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/1vzq3Nd8GBA?si=h6LHWJXdmqf6mhDg)
 
-> _(I-click ang larawan sa itaas upang mapanood ang video ng leksyon na ito)_
+> _(I-click ang larawan sa itaas para mapanood ang video ng araling ito)_
 
 ## Panimula
 
-Ngayong natutunan na natin kung paano gumawa ng mga app na lumilikha ng larawan, pag-usapan naman natin ang low code. Ang Generative AI ay maaaring gamitin sa iba't ibang larangan kabilang ang low code, pero ano nga ba ang low code at paano natin maidaragdag ang AI dito?
+Ngayong natutuhan na natin kung paano bumuo ng mga application na lumilikha ng larawan, pag-usapan naman natin ang low-code. Maaaring gamitin ang Generative AI sa iba’t ibang larangan, kabilang ang low-code, pero ano ba ang low-code at paano natin ito madaragdagan ng AI?
 
-Ang paggawa ng mga app at solusyon ay naging mas madali para sa mga tradisyunal na developer at hindi developer sa pamamagitan ng paggamit ng Low Code Development Platforms. Pinahihintulutan ka ng Low Code Development Platforms na gumawa ng mga app at solusyon nang kaunti o walang kodigo. Ito ay nakakamit sa pamamagitan ng pagbibigay ng isang visual development environment na nagpapahintulot sa iyo na i-drag at i-drop ang mga bahagi upang gumawa ng mga app at solusyon. Pinapabilis nito ang paggawa ng mga app at solusyon at nangangailangan ng mas kaunting mga mapagkukunan. Sa leksyon na ito, ating tatalakayin nang malalim kung paano gamitin ang Low Code at paano mapapahusay ang low code development gamit ang AI sa Power Platform.
+Napadali ang pagbuo ng mga app at solusyon para sa mga tradisyonal na developer at mga hindi developer sa pamamagitan ng paggamit ng Low Code Development Platforms. Nagbibigay-daan ang Low Code Development Platforms na makabuo ka ng mga app at solusyon gamit ang kaunti o walang code. Nagagawa ito sa pamamagitan ng pagbibigay ng visual na kapaligiran para sa pag-develop kung saan maaari mong i-drag at i-drop ang mga bahagi para makabuo ng mga app at solusyon. Dahil dito, mas mabilis kang makabubuo ng mga app at solusyon gamit ang mas kaunting mapagkukunan. Sa araling ito, susuriin natin nang mabuti kung paano gamitin ang Low Code at pahusayin ang low-code development gamit ang AI sa pamamagitan ng Power Platform.
 
-Nagbibigay ang Power Platform sa mga organisasyon ng pagkakataon na bigyang kapangyarihan ang kanilang mga koponan na gumawa ng kanilang sariling mga solusyon sa pamamagitan ng isang intuitive na low-code o no-code na kapaligiran. Tinutulungan ng kapaligirang ito na gawing mas simple ang proseso ng paggawa ng mga solusyon. Sa Power Platform, maaaring mabuo ang mga solusyon sa loob ng ilang araw o linggo sa halip na buwan o taon. Binubuo ang Power Platform ng limang pangunahing produkto: Power Apps, Power Automate, Power BI, Power Pages at Copilot Studio.
+Nagbibigay ang Power Platform sa mga organisasyon ng pagkakataong bigyang-kakayahan ang kanilang mga team na bumuo ng sarili nilang mga solusyon sa isang madaling gamitin na low-code o no-code na kapaligiran. Pinapasimple ng kapaligirang ito ang proseso ng pagbuo ng mga solusyon. Sa Power Platform, maaaring mabuo ang mga solusyon sa loob ng ilang araw o linggo sa halip na mga buwan o taon. Binubuo ang Power Platform ng limang pangunahing produkto: Power Apps, Power Automate, Power BI, Power Pages at Copilot Studio.
 
-Tinatalakay ng leksyon na ito:
+Saklaw ng araling ito ang:
 
 - Panimula sa Generative AI sa Power Platform
 - Panimula sa Copilot at kung paano ito gamitin
-- Paggamit ng Generative AI sa paggawa ng mga app at flows sa Power Platform
-- Pag-unawa sa mga AI Models sa Power Platform gamit ang AI Builder
-- Paggawa ng mga intelligent agents gamit ang Microsoft Copilot Studio
+- Paggamit ng Generative AI para bumuo ng mga app at flow sa Power Platform
+- Pag-unawa sa mga AI Model sa Power Platform gamit ang AI Builder
+- Pagbuo ng mga matatalinong agent gamit ang Microsoft Copilot Studio
 
 ## Mga Layunin sa Pagkatuto
 
-Sa pagtatapos ng leksyon na ito, magagawa mong:
+Sa pagtatapos ng araling ito, magagawa mong:
 
 - Maunawaan kung paano gumagana ang Copilot sa Power Platform.
 
-- Gumawa ng Student Assignment Tracker App para sa aming education startup.
+- Bumuo ng Student Assignment Tracker App para sa aming startup sa edukasyon.
 
-- Gumawa ng Invoice Processing Flow na gumagamit ng AI upang kunin ang impormasyon mula sa mga invoice.
+- Bumuo ng Invoice Processing Flow na gumagamit ng AI para kumuha ng impormasyon mula sa mga invoice.
 
-- Mag-apply ng mga best practices kapag ginagamit ang Create Text with GPT AI Model.
+- Ilapat ang pinakamahuhusay na kagawian sa paggamit ng Create Text with GPT AI Model.
 
-- Maunawaan kung ano ang Microsoft Copilot Studio at kung paano gumawa ng mga intelligent agents gamit ito.
+- Maunawaan kung ano ang Microsoft Copilot Studio at kung paano bumuo ng mga matatalinong agent gamit ito.
 
-Ang mga tools at teknolohiya na gagamitin mo sa leksyon na ito ay:
+Ang mga tool at teknolohiyang gagamitin mo sa araling ito ay:
 
-- **Power Apps**, para sa Student Assignment Tracker app, na nagbibigay ng low-code development environment para sa paggawa ng mga app upang subaybayan, pamahalaan at makipag-ugnayan sa data.
+- **Power Apps**, para sa Student Assignment Tracker app, na nagbibigay ng low-code na kapaligiran sa pag-develop para bumuo ng mga app na sumusubaybay, namamahala at nakikipag-ugnayan sa data.
 
-- **Dataverse**, para sa pag-iimbak ng data para sa Student Assignment Tracker app kung saan magbibigay ang Dataverse ng low-code data platform para sa pag-iimbak ng data ng app.
+- **Dataverse**, para mag-imbak ng data para sa Student Assignment Tracker app. Magbibigay ang Dataverse ng low-code na platform ng data para sa pag-iimbak ng data ng app.
 
-- **Power Automate**, para sa Invoice Processing flow kung saan magkakaroon ka ng low-code development environment para gumawa ng workflows upang i-automate ang proseso ng Invoice Processing.
+- **Power Automate**, para sa Invoice Processing flow, kung saan magkakaroon ka ng low-code na kapaligiran sa pag-develop para bumuo ng mga workflow na nag-a-automate sa proseso ng pagproseso ng invoice.
 
-- **AI Builder**, para sa Invoice Processing AI Model kung saan gagamitin mo ang prebuilt AI Models upang iproseso ang mga invoice para sa aming startup.
+- **AI Builder**, para sa AI Model ng Invoice Processing, kung saan gagamit ka ng mga paunang binuong AI Model para iproseso ang mga invoice para sa aming startup.
 
 ## Generative AI sa Power Platform
 
-Ang pagpapahusay sa low-code development at aplikasyon gamit ang generative AI ay isa sa mga pangunahing pokus ng Power Platform. Ang layunin ay bigyang kakayahan ang lahat na gumawa ng mga AI-powered na app, site, dashboard at i-automate ang mga proseso gamit ang AI, _nang hindi nangangailangan ng anumang kaalaman sa data science_. Nakakamit ang layuning ito sa pamamagitan ng pag-integrate ng generative AI sa low-code development experience sa Power Platform sa anyo ng Copilot at AI Builder.
+Pangunahing pokus ng Power Platform ang pagpapahusay sa low-code development at mga application gamit ang Generative AI. Layunin nitong bigyang-kakayahan ang lahat na bumuo ng mga app, site at dashboard na pinapagana ng AI, at mag-automate ng mga proseso gamit ang AI, _nang hindi nangangailangan ng kadalubhasaan sa data science_. Nakakamit ang layuning ito sa pamamagitan ng pagsasama ng Generative AI sa karanasan sa low-code development sa Power Platform sa anyo ng Copilot at AI Builder.
 
 ### Paano ito gumagana?
 
-Ang Copilot ay isang AI assistant na nagbibigay-daan sa iyo na gumawa ng mga Power Platform solutions sa pamamagitan ng paglalarawan ng iyong mga kinakailangan sa isang serye ng mga hakbang na pang-usap gamit ang natural na wika. Halimbawa, maaari mong utusan ang iyong AI assistant na ilahad kung anong mga field ang gagamitin ng iyong app at gagawa ito ng parehong app at ng ilalim na data model o maaari mong tukuyin kung paano itatakda ang isang flow sa Power Automate.
+Isa itong AI assistant na nagbibigay-daan sa iyong bumuo ng mga solusyon sa Power Platform sa pamamagitan ng paglalarawan sa iyong mga kinakailangan sa sunod-sunod na pakikipag-usap gamit ang natural na wika. Halimbawa, maaari mong sabihin sa iyong AI assistant kung anong mga field ang gagamitin ng app mo, at gagawin nito ang app at ang pinagbabatayang modelo ng data. Maaari mo ring tukuyin kung paano mag-set up ng flow sa Power Automate.
 
-Maaari mong gamitin ang mga functionality na pinalakas ng Copilot bilang isang tampok sa iyong mga screen ng app upang pahintulutan ang mga user na tuklasin ang mga insight sa pamamagitan ng mga conversational na interaksyon.
+Maaari mong gamitin ang mga functionality na pinapagana ng Copilot bilang feature sa mga screen ng app mo para matulungan ang mga user na makakuha ng mga insight sa pamamagitan ng pakikipag-usap.
 
-Ang AI Builder ay isang low-code AI capability na available sa Power Platform na nagpapahintulot sa iyo na gamitin ang AI Models upang makatulong sa pag-automate ng mga proseso at magpredict ng mga resulta. Sa AI Builder maaari mong dalhin ang AI sa iyong mga app at flows na nakakonekta sa iyong data sa Dataverse o sa iba't ibang cloud data sources, tulad ng SharePoint, OneDrive o Azure.
+Ang AI Builder ay isang kakayahan ng AI na available sa Power Platform gamit ang low-code. Nagbibigay-daan ito sa iyong gumamit ng mga AI Model para tulungan kang mag-automate ng mga proseso at maghula ng mga resulta. Sa AI Builder, maaari mong idagdag ang AI sa mga app at flow mo na kumokonekta sa data mo sa Dataverse o sa iba’t ibang cloud data source, gaya ng SharePoint, OneDrive o Azure.
 
-Ang Copilot ay available sa lahat ng Power Platform na produkto: Power Apps, Power Automate, Power BI, Power Pages at Copilot Studio (dating Power Virtual Agents). Ang AI Builder ay available sa Power Apps at Power Automate. Sa leksyon na ito, magpo-focus tayo kung paano gamitin ang Copilot at AI Builder sa Power Apps at Power Automate upang gumawa ng solusyon para sa aming education startup.
+Available ang Copilot sa lahat ng produkto ng Power Platform: Power Apps, Power Automate, Power BI, Power Pages at Copilot Studio (dating Power Virtual Agents). Available ang AI Builder sa Power Apps at Power Automate. Sa araling ito, pagtutuunan natin kung paano gamitin ang Copilot at AI Builder sa Power Apps at Power Automate para bumuo ng solusyon para sa aming startup sa edukasyon.
 
 ### Copilot sa Power Apps
 
-Bilang bahagi ng Power Platform, nagbibigay ang Power Apps ng low-code development environment para sa paggawa ng mga app upang subaybayan, pamahalaan at makipag-ugnayan sa data. Ito ay isang suite ng mga serbisyo sa paggawa ng app na may scalable data platform at kakayahang kumonekta sa mga cloud service at on-premises data. Pinapayagan ng Power Apps na gumawa ng mga app na tumatakbo sa browsers, tablets, at telepono, at maaaring ibahagi sa mga kasamahan sa trabaho. Pinapadali ng Power Apps ang paggawa ng app sa mga gumagamit gamit ang simpleng interface, upang bawat business user o pro developer ay makagawa ng custom na app. Pinalalakas din ang karanasan sa paggawa ng app gamit ang Generative AI sa pamamagitan ng Copilot.
+Bilang bahagi ng Power Platform, nagbibigay ang Power Apps ng low-code na kapaligiran sa pag-develop para bumuo ng mga app na sumusubaybay, namamahala at nakikipag-ugnayan sa data. Isa itong hanay ng mga serbisyo sa pag-develop ng app na may nasusukat na platform ng data at kakayahang kumonekta sa mga cloud service at data na nasa lokal na lugar. Nagbibigay-daan sa iyo ang Power Apps na bumuo ng mga app na tumatakbo sa mga browser, tablet at telepono, at maibabahagi sa mga katrabaho. Pinadadali ng Power Apps ang pagsisimula ng mga user sa pag-develop ng app sa pamamagitan ng simpleng interface, kaya makakabuo ng mga custom na app ang bawat business user o propesyonal na developer. Pinahuhusay din ang karanasan sa pag-develop ng app gamit ang Generative AI sa pamamagitan ng Copilot.
 
-Ang tampok na copilot AI assistant sa Power Apps ay nagpapahintulot sa iyo na ilarawan kung anong klaseng app ang kailangan mo at anong impormasyon ang nais mong subaybayan, kolektahin, o ipakita ng iyong app. Pagkatapos ay gagawa ang Copilot ng isang responsive Canvas app base sa iyong paglalarawan. Maaari mong i-customize ang app upang umangkop sa iyong mga pangangailangan. Gumagawa at nagmumungkahi rin ang AI Copilot ng isang Dataverse Table na may mga field na kailangan mo upang iimbak ang data na nais mong subaybayan at ilang sample na data. Tatalakayin natin kung ano ang Dataverse at kung paano mo ito magagamit sa Power Apps sa leksyon na ito mamaya. Maaari mo ring i-customize ang table upang umangkop sa iyong mga pangangailangan gamit ang AI Copilot assistant feature sa pamamagitan ng mga conversational na hakbang. Madaling ma-access itong tampok mula sa home screen ng Power Apps.
+Nagbibigay-daan sa iyo ang feature na AI assistant ng Copilot sa Power Apps na ilarawan kung anong uri ng app ang kailangan mo at kung anong impormasyon ang gusto mong subaybayan, kolektahin o ipakita ng app mo. Pagkatapos, bumubuo ang Copilot ng responsive na Canvas app batay sa paglalarawan mo. Maaari mo nang i-customize ang app ayon sa mga pangangailangan mo. Bumubuo at nagmumungkahi rin ang AI Copilot ng Dataverse Table na may mga field na kailangan mo para mag-imbak ng data na gusto mong subaybayan, pati na ng ilang sample na data. Tatalakayin natin sa bandang huli ng araling ito kung ano ang Dataverse at kung paano mo ito magagamit sa Power Apps. Pagkatapos, maaari mong i-customize ang table ayon sa mga pangangailangan mo sa pamamagitan ng sunod-sunod na pakikipag-usap gamit ang feature na AI Copilot assistant. Madaling ma-access ang feature na ito mula sa home screen ng Power Apps.
 
 ### Copilot sa Power Automate
 
-Bilang bahagi ng Power Platform, pinapayagan ng Power Automate ang mga user na gumawa ng automated workflows sa pagitan ng mga aplikasyon at serbisyo. Tinutulungan nito na i-automate ang mga paulit-ulit na proseso ng negosyo tulad ng komunikasyon, pagkolekta ng data, at pag-apruba ng desisyon. Ang simpleng interface nito ay nagpapahintulot sa mga user na may iba't ibang antas ng teknikal na kakayahan (mula sa mga nagsisimula hanggang sa mga bihasang developer) na i-automate ang mga gawain sa trabaho. Pinalalakas din ang karanasan sa paggawa ng workflow gamit ang Generative AI sa pamamagitan ng Copilot.
+Bilang bahagi ng Power Platform, nagbibigay-daan ang Power Automate sa mga user na gumawa ng mga awtomatikong workflow sa pagitan ng mga application at serbisyo. Tumutulong ito sa pag-automate ng mga paulit-ulit na proseso sa negosyo gaya ng komunikasyon, pangongolekta ng data at pag-apruba ng mga pasya. Dahil sa simpleng interface nito, magagamit ito ng mga user na may iba’t ibang antas ng teknikal na kakayahan, (mula sa mga baguhan hanggang sa mga bihasang developer) para mag-automate ng mga gawain sa trabaho. Pinahuhusay din ang karanasan sa pag-develop ng workflow gamit ang Generative AI sa pamamagitan ng Copilot.
 
-Ang tampok na copilot AI assistant sa Power Automate ay nagpapahintulot sa iyo na ilarawan kung anong klaseng flow ang kailangan mo at anong mga aksyon ang nais mong gawin ng iyong flow. Pagkatapos ay gagawa ang Copilot ng flow base sa iyong paglalarawan. Maaari mong i-customize ang flow upang umangkop sa iyong mga pangangailangan. Gumagawa at nagmumungkahi rin ang AI Copilot ng mga aksyon na kailangan mo upang maisagawa ang gawain na nais mong i-automate. Tatalakayin natin kung ano ang mga flow at kung paano mo ito magagamit sa Power Automate sa leksyon na ito mamaya. Maaari mong i-customize ang mga aksyon upang umangkop sa iyong mga pangangailangan gamit ang AI Copilot assistant feature sa pamamagitan ng mga conversational na hakbang. Madaling ma-access itong tampok mula sa home screen ng Power Automate.
+Nagbibigay-daan sa iyo ang feature na AI assistant ng Copilot sa Power Automate na ilarawan kung anong uri ng flow ang kailangan mo at kung anong mga pagkilos ang gusto mong gawin nito. Pagkatapos, bumubuo ang Copilot ng flow batay sa paglalarawan mo. Maaari mo nang i-customize ang flow ayon sa mga pangangailangan mo. Bumubuo at nagmumungkahi rin ang AI Copilot ng mga pagkilos na kailangan mong gawin para maisagawa ang gawaing gusto mong i-automate. Tatalakayin natin sa bandang huli ng araling ito kung ano ang mga flow at kung paano mo magagamit ang mga ito sa Power Automate. Pagkatapos, maaari mong i-customize ang mga pagkilos ayon sa mga pangangailangan mo sa pamamagitan ng sunod-sunod na pakikipag-usap gamit ang feature na AI Copilot assistant. Madaling ma-access ang feature na ito mula sa home screen ng Power Automate.
 
-## Paggawa ng Mga Intelligent Agents gamit ang Microsoft Copilot Studio
+## Pagbuo ng mga Matalinong Agent gamit ang Microsoft Copilot Studio
 
-[Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio?WT.mc_id=academic-105485-koreyst) (dating Power Virtual Agents) ay ang low-code na miyembro ng Power Platform para sa paggawa ng **mga AI agents** — mga conversational copilots na maaaring sumagot ng mga tanong, gumawa ng mga aksyon, at mag-automate ng mga gawain para sa mga user mo. Tulad ng iba pang bahagi ng Power Platform, binubuo mo ang mga agent na ito sa isang visual, natural-language-first na karanasan: ilalarawan mo kung ano ang gusto mong gawin ng agent, at tutulungan ka ng Copilot Studio na ayusin ang mga utos, kaalaman, at aksyon nito.
+[Ang Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio?WT.mc_id=academic-105485-koreyst) (dating Power Virtual Agents) ay miyembro ng Power Platform na gumagamit ng low-code para bumuo ng **mga AI agent** — mga conversational copilot na makasasagot sa mga tanong, magsasagawa ng mga pagkilos at mag-a-automate ng mga gawain para sa mga user mo. Gaya ng iba pang bahagi ng Power Platform, binubuo ang mga agent na ito sa isang visual na karanasang inuuna ang natural na wika: inilalarawan mo kung ano ang gusto mong gawin ng agent, at tinutulungan ka ng Copilot Studio na buuin ang balangkas ng mga tagubilin, kaalaman at pagkilos nito.
 
-Para sa aming education startup, maaari kang gumawa ng agent na sumasagot sa mga tanong ng mga estudyante tungkol sa mga kurso, sumusuri sa mga deadline ng assignment, at pati na rin ay nagpapadala ng email sa instructor — lahat ito nang walang pagsusulat ng kodigo.
+Para sa aming startup sa edukasyon, maaari kang bumuo ng agent na sasagot sa mga tanong ng estudyante tungkol sa mga kurso, titingin sa mga deadline ng takdang-aralin at mag-e-email pa nga sa isang instruktor — nang hindi nagsusulat ng code.
 
-Narito ang ilan sa mga pinakabagong kakayahan na nagpapalakas sa Copilot Studio:
+Narito ang ilan sa mga pinakabagong kakayahang nagpapalakas sa Copilot Studio:
 
-- **Generative na mga sagot mula sa iyong kaalaman**. Sa halip na mano-manong isulat ang bawat usapan, maaari kang kumonekta sa mga **pinagkukunan ng kaalaman** — mga pampublikong website, SharePoint, OneDrive, Dataverse, mga naikarga na file, o enterprise data sa pamamagitan ng mga connector — at ang agent ay lumikha ng mga batay sa ebidensyang sagot mula dito.
+- **Mga generative na sagot mula sa iyong kaalaman**. Sa halip na isulat nang manu-mano ang bawat pag-uusap, maaari kang kumonekta sa mga **pinagmumulan ng kaalaman** — mga pampublikong website, SharePoint, OneDrive, Dataverse, mga na-upload na file o data ng negosyo sa pamamagitan ng mga connector — at bubuo ang agent ng mga sagot na nakabatay sa mga ito.
 
-- **Generative orchestration**. Sa halip na umasa sa mahigpit na trigger phrases, ginagamit ng agent ang AI upang maunawaan ang isang kahilingan at dinamiko nitong pinipili kung anong kaalaman, mga paksa, at mga aksyon ang pagsasamahin upang matupad ito, kasama na ang pagsasagawa ng sunod-sunod na mga hakbang.
+- **Generative orchestration**. Sa halip na umasa sa mahihigpit na pariralang nagpapasimula, gumagamit ang agent ng AI para maunawaan ang kahilingan at dynamic na magpasya kung aling kaalaman, paksa at pagkilos ang pagsasamahin para matupad ito, pati na ang pagsasama-sama ng ilang hakbang.
 
-- **Mga aksyon at connector**. Ang mga agent ay maaaring *gumawa* ng mga bagay, hindi lang makipag-chat. Maaari kang magbigay sa agent ng mga aksyon na suportado ng 1,500+ prebuilt na Power Platform connector, Power Automate flows, custom REST API, prompts, o **Model Context Protocol (MCP)** servers.
+- **Mga pagkilos at connector**. May kakayahan ang mga agent na *gumawa ng* mga bagay, hindi lang makipag-chat. Maaari kang magbigay sa agent ng mga pagkilos na pinapagana ng mahigit 1,500 paunang binuong Power Platform connector, Power Automate flow, custom na REST API, prompt o **Model Context Protocol (MCP)** server.
 
-- **Autonomous agents**. Hindi limitado ang mga agent sa pagsagot lang sa chat window. Maaari kang gumawa ng **autonomous agents** na napapa-trigger ng mga kaganapan — tulad ng isang bagong email, bagong record sa Dataverse, o isang file na na-upload — at pagkatapos ay kumikilos sa background upang matapos ang isang gawain.
+- **Mga autonomous agent**. Hindi lang pagsagot sa chat window ang magagawa ng mga agent. Maaari kang bumuo ng mga **autonomous agent** na pinasisimulan ng mga event — gaya ng bagong email, bagong record sa Dataverse o pag-upload ng file — at pagkatapos ay kikilos sa background para tapusin ang isang gawain.
 
-- **Multi-agent orchestration**. Maaaring tawagan ng mga agent ang ibang mga agent. Ang isang Copilot Studio agent ay maaaring ipasa, o mapalawak, ng iba pang mga agent, kabilang na ang mga agent na inilathala sa Microsoft 365 Copilot at mga agent na ginawa sa Microsoft Foundry.
+- **Orchestration ng maraming agent**. Maaaring tumawag ang mga agent sa iba pang agent. Maaaring ipasa ng isang Copilot Studio agent ang gawain sa iba pang agent o palawakin ang kakayahan nito gamit ang mga ito, kabilang ang mga agent na inilathala sa Microsoft 365 Copilot at mga agent na binuo sa Microsoft Foundry.
 
-- **Model choice**. Bukod sa mga built-in models, maaari kang magdala ng mga modelo mula sa Microsoft Foundry model catalog upang iakma kung paano magrason at sumagot ang iyong agent.
+- **Pagpili ng modelo**. Bukod sa mga modelong nakapaloob na, maaari kang gumamit ng mga modelo mula sa catalog ng modelo ng Microsoft Foundry para iangkop kung paano mangatwiran at tumugon ang agent mo.
 
-- **I-publish saanman**. Kapag nagawa na, maaaring i-publish ang agent sa maraming channel — Microsoft Teams, Microsoft 365 Copilot, isang website o custom app, at iba pa — na may seguridad, authentication, at analytics na pinamamahalaan sa pamamagitan ng Power Platform admin experience.
+- **I-publish kahit saan**. Kapag nabuo na, maaaring i-publish ang isang agent sa maraming channel — Microsoft Teams, Microsoft 365 Copilot, isang website o custom na app, at iba pa — habang pinamamahalaan ang seguridad, pagpapatotoo at analytics sa pamamagitan ng karanasan ng administrator ng Power Platform.
 
-Maaari kang magsimula sa paggawa ng iyong unang agent sa [copilotstudio.microsoft.com](https://copilotstudio.microsoft.com?WT.mc_id=academic-105485-koreyst) at matuto pa sa [Microsoft Copilot Studio documentation](https://learn.microsoft.com/microsoft-copilot-studio/?WT.mc_id=academic-105485-koreyst).
+Maaari mong simulang buuin ang una mong agent sa [copilotstudio.microsoft.com](https://copilotstudio.microsoft.com?WT.mc_id=academic-105485-koreyst) at alamin pa ang tungkol dito sa [dokumentasyon ng Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/?WT.mc_id=academic-105485-koreyst).
 
-## Takdang-Aralin: Pamahalaan ang mga student assignment at mga invoice para sa aming startup, gamit ang Copilot
+## Takdang-aralin: Pamahalaan ang mga takdang-aralin ng estudyante at invoice para sa aming startup gamit ang Copilot
 
-Nagbibigay ang aming startup ng mga online na kurso sa mga estudyante. Mabilis ang paglago ng startup at ngayon ay nahihirapan na itong sabayan ang demand para sa mga kurso nito. In-upa ka ng startup bilang Power Platform developer upang tulungan silang gumawa ng low code na solusyon para pamahalaan ang mga student assignment at mga invoice. Dapat makatulong ang kanilang solusyon na subaybayan at pamahalaan ang mga student assignment gamit ang isang app at i-automate ang proseso ng pagproseso ng invoice gamit ang isang workflow. Hinihiling sa iyo na gamitin ang Generative AI upang bumuo ng solusyon.
+Nagbibigay ang aming startup ng mga online na kurso para sa mga estudyante. Mabilis na lumago ang startup at nahihirapan na ngayong tugunan ang pangangailangan para sa mga kurso nito. Kinuha ka ng startup bilang developer ng Power Platform para tulungan silang bumuo ng low-code na solusyon sa pamamahala ng mga takdang-aralin ng estudyante at invoice. Dapat makatulong ang solusyon nila na subaybayan at pamahalaan ang mga takdang-aralin ng estudyante sa pamamagitan ng isang app, at i-automate ang proseso ng pagproseso ng invoice sa pamamagitan ng workflow. Hiniling sa iyong gamitin ang Generative AI para buuin ang solusyon.
 
-Kapag nagsisimula kang gumamit ng Copilot, maaari mong gamitin ang [Power Platform Copilot Prompt Library](https://github.com/pnp/powerplatform-prompts?WT.mc_id=academic-109639-somelezediko) upang makakuha ng panimulang mga prompt. Naglalaman ang library ng listahan ng mga prompt na maaari mong gamitin upang gumawa ng mga app at flows gamit ang Copilot. Maaari mo ring gamitin ang mga prompt sa library upang magkaroon ng ideya kung paano ilarawan ang iyong mga kinakailangan sa Copilot.
+Kapag nagsisimula ka pa lang gumamit ng Copilot, maaari mong gamitin ang [Power Platform Copilot Prompt Library](https://github.com/pnp/powerplatform-prompts?WT.mc_id=academic-109639-somelezediko) para makapagsimula sa mga prompt. Naglalaman ang library na ito ng listahan ng mga prompt na magagamit mo para bumuo ng mga app at flow gamit ang Copilot. Magagamit mo rin ang mga prompt sa library para magkaroon ng ideya kung paano ilarawan kay Copilot ang mga kinakailangan mo.
 
-### Gumawa ng Student Assignment Tracker App para sa Aming Startup
+### Bumuo ng Student Assignment Tracker App para sa Aming Startup
 
-Nahihirapan ang mga guro sa aming startup na subaybayan ang mga student assignment. Ginagamit nila ang isang spreadsheet para subaybayan ang mga assignment ngunit naging mahirap itong pamahalaan dahil sa dami ng mga estudyante. Hiningi nila sa iyo na gumawa ng app na tutulong sa kanila na subaybayan at pamahalaan ang mga student assignment. Dapat payagan ng app ang mga guro na magdagdag ng mga bagong assignment, makita ang mga assignment, i-update ang mga assignment at mag-delete ng mga assignment. Dapat din payagan ng app ang mga guro at estudyante na makita ang mga assignment na na-grade na at ang mga hindi pa na-grade.
+Nahihirapan ang mga tagapagturo sa aming startup na subaybayan ang mga takdang-aralin ng estudyante. Gumamit sila ng spreadsheet para subaybayan ang mga takdang-aralin, pero naging mahirap na itong pamahalaan habang dumarami ang mga estudyante. Hiniling nila sa iyong bumuo ng app na tutulong sa kanila na subaybayan at pamahalaan ang mga takdang-aralin ng estudyante. Dapat silang matulungan ng app na magdagdag, tumingin, mag-update at magtanggal ng mga takdang-aralin. Dapat ding bigyang-daan ng app ang mga tagapagturo at estudyante na makita ang mga takdang-araling namarkahan na at ang mga hindi pa namarkahan.
 
-Gagawa ka ng app gamit ang Copilot sa Power Apps sa pamamagitan ng mga sumusunod na hakbang:
-
-1. Pumunta sa [Power Apps](https://make.powerapps.com?WT.mc_id=academic-105485-koreyst) home screen.
-
-1. Gamitin ang text area sa home screen upang ilarawan ang app na nais mong gawin. Halimbawa, **_Gusto kong gumawa ng app upang subaybayan at pamahalaan ang mga student assignment_**. I-click ang **Send** na button upang ipadala ang prompt sa AI Copilot.
-
-![Ilarawan ang app na gusto mong gawin](../../../translated_images/tl/copilot-chat-prompt-powerapps.84250f341d060830.webp)
-
-1. Magmumungkahi ang AI Copilot ng isang Dataverse Table na may mga field na kailangan mo para i-imbak ang data na gusto mong subaybayan at ilan pang sample na data. Maaari mong i-customize ang table upang umangkop sa iyong mga pangangailangan gamit ang AI Copilot assistant feature sa pamamagitan ng mga conversational na hakbang.
-
-   > **Mahalaga**: Ang Dataverse ay ang ilalim na data platform para sa Power Platform. Ito ay isang low-code data platform para sa pag-iimbak ng data ng app. Ito ay isang fully managed na serbisyo na ligtas na nag-iimbak ng data sa Microsoft Cloud at naka-provision sa loob ng iyong Power Platform environment. Mayroon itong built-in na mga kakayahan sa data governance, tulad ng data classification, data lineage, fine-grained access control, at iba pa. Maaari kang matuto nang higit pa tungkol sa Dataverse [dito](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro?WT.mc_id=academic-109639-somelezediko).
-
-   ![Mga mungkahing field sa iyong bagong table](../../../translated_images/tl/copilot-dataverse-table-powerapps.f4cc07b5d5f9327b.webp)
-
-1. Gusto ng mga guro na magpadala ng email sa mga estudyanteng nagsumite ng kanilang mga assignment upang mapanatiling updated sila sa progreso ng kanilang mga assignment. Maaari mong gamitin ang Copilot upang magdagdag ng bagong field sa table upang itago ang student email. Halimbawa, maaari mo gamitin ang sumusunod na prompt upang magdagdag ng bagong field sa table: **_Gusto kong magdagdag ng column upang itago ang email ng estudyante_**. I-click ang **Send** na button upang ipadala ang prompt sa AI Copilot.
-
-![Pagdaragdag ng bagong field](../../../translated_images/tl/copilot-new-column.35e15ff21acaf274.webp)
-
-1. Gagawa ang AI Copilot ng bagong field at maaari mo itong i-customize upang umangkop sa iyong mga pangangailangan.
-
-
-1. Kapag natapos ka na sa talahanayan, i-click ang **Create app** na button upang likhain ang app.
-
-1. Ang AI Copilot ay gagawa ng isang responsive na Canvas app base sa iyong paglalarawan. Maaari mo itong i-customize para umangkop sa iyong pangangailangan.
-
-1. Para sa mga guro na magsesend ng emails sa mga estudyante, maaari mong gamitin ang Copilot para magdagdag ng bagong screen sa app. Halimbawa, maaari mong gamitin ang sumusunod na prompt para magdagdag ng bagong screen sa app: **_Gusto kong magdagdag ng screen para magpadala ng emails sa mga estudyante_**. I-click ang **Send** na button para ipadala ang prompt sa AI Copilot.
-
-![Adding a new screen via a prompt instruction](../../../translated_images/tl/copilot-new-screen.2e0bef7132a17392.webp)
-
-1. Ang AI Copilot ay gagawa ng bagong screen at maaari mo itong i-customize ayon sa iyong pangangailangan.
-
-1. Kapag natapos ka na sa app, i-click ang **Save** na button para i-save ang app.
-
-1. Para ibahagi ang app sa mga guro, i-click ang **Share** na button at pagkatapos ay i-click muli ang **Share** na button. Maaari mo nang ibahagi ang app sa mga guro sa pamamagitan ng paglalagay ng kanilang mga email address.
-
-> **Ang iyong takdang-aralin**: Ang app na ginawa mo ay magandang simula ngunit maaari pang mapabuti. Sa email feature, manu-mano lamang makakapagsend ng mga guro ng email sa mga estudyante sa pamamagitan ng pagta-type ng kanilang mga email. Maaari mo bang gamitin ang Copilot para bumuo ng awtomasyon na magbibigay-daan sa mga guro na magsend ng emails sa mga estudyante nang awtomatiko kapag nagsumite sila ng kanilang mga takdang-aralin? Ang hint mo ay gamit ang tamang prompt, maaari mong gamitin ang Copilot sa Power Automate para gumawa nito.
-
-### Gumawa ng Talaan ng Mga Impormasyon ng Mga Invoice para sa Aming Startup
-
-Nahihirapan ang team sa pananalapi ng aming startup sa pagsubaybay ng mga invoice. Gumagamit sila ng spreadsheet para subaybayan ang mga ito ngunit naging mahirap na itong pamahalaan habang dumarami ang mga invoice. Inutusan ka nilang gumawa ng talaan na tutulong sa kanila na mag-imbak, mag-track, at mag-manage ng impormasyon ng mga invoice na kanilang natatanggap. Ang talaan ay gagamitin upang bumuo ng awtomasyon na mag-eextract ng lahat ng impormasyon ng invoice at itatago ito sa talaan. Dapat ding payagan ng talaan ang finance team na makita ang mga nabayarang invoice at yung mga hindi pa nababayaran.
-
-Ang Power Platform ay may underlying na data platform na tinatawag na Dataverse na nagbibigay-daan sa iyo na i-store ang mga data para sa iyong mga apps at solusyon. Nagbibigay ang Dataverse ng low-code data platform para mag-imbak ng data ng app. Ito ay isang fully managed service na ligtas na nag-iimbak ng data sa Microsoft Cloud at ipinaprovide sa iyong Power Platform environment. Mayroon itong built-in na mga kakayahan sa data governance, gaya ng data classification, data lineage, fine-grained access control, at iba pa. Maaari kang matuto nang higit pa [tungkol sa Dataverse dito](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro?WT.mc_id=academic-109639-somelezediko).
-
-Bakit natin gagamitin ang Dataverse para sa aming startup? Ang standard at custom tables sa loob ng Dataverse ay nagbibigay ng secure at cloud-based na opsyon para sa pag-iimbak ng data mo. Pinahihintulutan ka ng mga tables na mag-imbak ng iba't ibang uri ng data, kagaya ng paggamit ng maraming worksheets sa isang Excel workbook. Maaari kang gumamit ng tables para mag-imbak ng data na tiyak sa iyong organisasyon o pangangailangan ng negosyo. Ilan sa mga benepisyo na makukuha ng aming startup mula sa paggamit ng Dataverse ay kabilang ngunit hindi limitado sa:
-
-- **Madaling pamahalaan**: Parehong ang metadata at data ay nakaimbak sa ulap, kaya hindi mo kailangang mag-alala sa detalye kung paano sila iniimbak o pinamamahalaan. Maaari kang magpokus sa paggawa ng iyong mga apps at solusyon.
-
-- **Ligtas**: Nagbibigay ang Dataverse ng secure at cloud-based na opsyon para sa pag-iimbak ng iyong data. Maaari mong kontrolin kung sino ang may access sa data sa iyong mga tables at paano nila ito maa-access gamit ang role-based security.
-
-- **Mataas na metadata**: Ginagamit mismo sa Power Apps ang mga uri ng data at mga relasyon.
-
-- **Logic at validation**: Maaari kang gumamit ng business rules, calculated fields, at validation rules para ipatupad ang business logic at panatilihin ang katumpakan ng data.
-
-Ngayong alam mo na kung ano ang Dataverse at bakit mo ito dapat gamitin, tingnan natin kung paano mo magagamit ang Copilot upang gumawa ng talaan sa Dataverse na tutugon sa mga kinakailangan ng aming finance team.
-
-> **Tandaan** : Gagamitin mo ang talang ito sa susunod na bahagi para bumuo ng awtomasyon na mag-eextract ng lahat ng impormasyon ng invoice at itatago ito sa talaan.
-
-Para gumawa ng talaan sa Dataverse gamit ang Copilot, sundin ang mga hakbang sa ibaba:
+Bubuuin mo ang app gamit ang Copilot sa Power Apps ayon sa mga hakbang sa ibaba:
 
 1. Pumunta sa [Power Apps](https://make.powerapps.com?WT.mc_id=academic-105485-koreyst) home screen.
 
-2. Sa kaliwang navigation bar, piliin ang **Tables** at pagkatapos ay i-click ang **Describe the new Table**.
+1. Gamitin ang text area sa home screen para ilarawan ang app na gusto mong buuin. Halimbawa, **_Gusto kong bumuo ng app para subaybayan at pamahalaan ang mga takdang-aralin ng estudyante_**. I-click ang button na **Ipadala** para ipadala ang prompt sa AI Copilot.
 
-![Select new table](../../../translated_images/tl/describe-new-table.0792373eb757281e.webp)
+![Ilarawan ang app na gusto mong buuin](../../../translated_images/tl/copilot-chat-prompt-powerapps.84250f341d060830.webp?WT.mc_id=academic-105485-koreyst)
 
-1. Sa **Describe the new Table** screen, gamitin ang text area upang ilarawan ang talahanayan na nais mong likhain. Halimbawa, **_Gusto kong gumawa ng talaan para mag-imbak ng impormasyon ng invoice_**. I-click ang **Send** na button para ipadala ang prompt sa AI Copilot.
+1. Magmumungkahi ang AI Copilot ng Dataverse Table na may mga field na kailangan mo para mag-imbak ng data na gusto mong subaybayan, pati na ng ilang sample na data. Maaari mo nang i-customize ang table ayon sa mga pangangailangan mo sa pamamagitan ng sunod-sunod na pakikipag-usap gamit ang feature na AI Copilot assistant.
 
-![Describe the table](../../../translated_images/tl/copilot-chat-prompt-dataverse.feb2f81e5872b9d2.webp)
+   > **Mahalaga**: Ang Dataverse ang pinagbabatayang platform ng data para sa Power Platform. Isa itong low-code na platform ng data para sa pag-iimbak ng data ng app. Isa itong ganap na pinamamahalaang serbisyo na ligtas na nag-iimbak ng data sa Microsoft Cloud at inilalaan sa loob ng kapaligiran mo sa Power Platform. Mayroon itong mga nakapaloob na kakayahan sa pamamahala ng data, gaya ng pag-uuri ng data, pinagmulan at daloy ng data, kontrol sa pag-access na may detalyadong antas ng pahintulot, at iba pa. Maaari kang matuto pa tungkol sa Dataverse [dito](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro?WT.mc_id=academic-109639-somelezediko).
 
-1. Ang AI Copilot ay magmumungkahi ng isang Dataverse Table na may mga field na kailangan mo para i-store ang data na nais mong i-track at may ilang sample data. Maaari mo itong i-customize upang umangkop sa iyong pangangailangan gamit ang AI Copilot assistant feature sa pamamagitan ng mga hakbang na pagsasawika.
+   ![Mga iminungkahing field sa bago mong table](../../../translated_images/tl/copilot-dataverse-table-powerapps.f4cc07b5d5f9327b.webp?WT.mc_id=academic-105485-koreyst)
 
-![Suggested Dataverse table](../../../translated_images/tl/copilot-dataverse-table.b3bc936091324d9d.webp)
+1. Gustong magpadala ng mga email ang mga tagapagturo sa mga estudyanteng nagsumite na ng kanilang mga takdang-aralin para maipaalam sa kanila ang progreso ng mga ito. Magagamit mo ang Copilot para magdagdag ng bagong field sa table na mag-iimbak ng email ng estudyante. Halimbawa, maaari mong gamitin ang sumusunod na prompt para magdagdag ng bagong field sa table: **_Gusto kong magdagdag ng column para mag-imbak ng email ng estudyante_**. I-click ang button na **Ipadala** para ipadala ang prompt sa AI Copilot.
 
-1. Gusto ng finance team na magpadala ng email sa supplier para i-update sila sa kasalukuyang status ng kanilang invoice. Maaari mong gamitin ang Copilot para magdagdag ng bagong field sa talaan para i-store ang supplier email. Halimbawa, maaari mong gamitin ang sumusunod na prompt para magdagdag ng bagong column sa talaan: **_Gusto kong magdagdag ng column para i-store ang supplier email_**. I-click ang **Send** na button para ipadala ang prompt sa AI Copilot.
+![Pagdaragdag ng bagong field](../../../translated_images/tl/copilot-new-column.35e15ff21acaf274.webp?WT.mc_id=academic-105485-koreyst)
 
-1. Ang AI Copilot ay gagawa ng bagong field at maaari mo itong i-customize upang umangkop sa iyong pangangailangan.
+1. Gagawa ang AI Copilot ng bagong field, at maaari mo itong i-customize ayon sa mga pangangailangan mo.
 
-1. Kapag natapos ka na sa talaan, i-click ang **Create** na button upang likhain ang talaan.
+1. Kapag tapos ka na sa table, i-click ang **Gumawa ng app** button para gawin ang app.
+
+1. Gagawa ang AI Copilot ng responsive na Canvas app batay sa paglalarawan mo. Maaari mo nang i-customize ang app ayon sa mga pangangailangan mo.
+
+1. Para makapagpadala ng mga email ang mga tagapagturo sa mga estudyante, magagamit mo ang Copilot para magdagdag ng bagong screen sa app. Halimbawa, maaari mong gamitin ang sumusunod na prompt para magdagdag ng bagong screen sa app: **_Gusto kong magdagdag ng screen para magpadala ng mga email sa mga estudyante_**. I-click ang button na **Ipadala** para ipadala ang prompt sa AI Copilot.
+
+![Pagdaragdag ng bagong screen gamit ang tagubilin sa prompt](../../../translated_images/tl/copilot-new-screen.2e0bef7132a17392.webp?WT.mc_id=academic-105485-koreyst)
+
+1. Gagawa ang AI Copilot ng bagong screen, at maaari mo itong i-customize ayon sa mga pangangailangan mo.
+
+1. Kapag tapos ka na sa app, i-click ang **Save** button para i-save ang app.
+
+1. Para ibahagi ang app sa mga educator, i-click ang **Share** button at pagkatapos ay i-click muli ang **Share** button. Pagkatapos, maibabahagi mo ang app sa mga educator sa pamamagitan ng paglalagay ng kanilang mga email address.
+
+> **Takdang-aralin**: Magandang panimula ang app na binuo mo, pero maaari pa itong pagbutihin. Gamit ang feature na email, manu-manong makakapagpadala ng mga email ang mga educator sa mga estudyante sa pamamagitan ng pag-type ng mga email address ng mga ito. Magagamit mo ba ang Copilot para bumuo ng automation na magbibigay-daan sa mga educator na awtomatikong magpadala ng mga email sa mga estudyante kapag isinumite nila ang kanilang mga takdang-aralin? Pahiwatig: gamit ang tamang prompt, magagamit mo ang Copilot sa Power Automate para buuin ito.
+
+### Bumuo ng Talahanayan ng Impormasyon ng mga Invoice para sa Aming Startup
+
+Nahihirapang subaybayan ng pangkat sa pananalapi ng aming startup ang mga invoice. Gumagamit sila ng spreadsheet para subaybayan ang mga invoice, pero naging mahirap na itong pamahalaan nang dumami ang mga invoice. Hiniling nila sa iyo na bumuo ng talahanayan na tutulong sa kanila na mag-imbak, sumubaybay, at mamahala sa impormasyon ng mga natanggap nilang invoice. Gagamitin ang talahanayan para bumuo ng automation na kukuha ng lahat ng impormasyon ng invoice at mag-iimbak nito sa talahanayan. Dapat ding bigyang-daan ng talahanayan ang pangkat sa pananalapi na makita kung aling mga invoice ang nabayaran na at kung alin ang hindi pa nababayaran.
+
+May pinagbabatayang platform ng data ang Power Platform na tinatawag na Dataverse, na nagbibigay-daan sa iyong mag-imbak ng data para sa iyong mga app at solusyon. Nagbibigay ang Dataverse ng platform ng data na low-code para sa pag-iimbak ng data ng app. Isa itong ganap na pinamamahalaang serbisyo na ligtas na nag-iimbak ng data sa Microsoft Cloud at inilalaan sa loob ng iyong Power Platform environment. Mayroon itong mga built-in na kakayahan sa pamamahala ng data, gaya ng pag-uuri ng data, lineage ng data, detalyadong kontrol sa pag-access, at marami pang iba. Maaari kang matuto pa [tungkol sa Dataverse dito](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro?WT.mc_id=academic-109639-somelezediko).
+
+Bakit natin dapat gamitin ang Dataverse para sa aming startup? Nagbibigay ang mga standard at custom na talahanayan sa Dataverse ng ligtas at cloud-based na opsyon sa pag-iimbak para sa iyong data. Nagbibigay-daan ang mga talahanayan na mag-imbak ka ng iba't ibang uri ng data, tulad ng paggamit ng maraming worksheet sa iisang workbook ng Excel. Magagamit mo ang mga talahanayan para mag-imbak ng data na partikular sa mga pangangailangan ng iyong organisasyon o negosyo. Kabilang sa ilan sa mga pakinabang na makukuha ng aming startup sa paggamit ng Dataverse ang mga sumusunod, ngunit hindi lamang ang mga ito:
+
+- **Madaling pamahalaan**: Nakaimbak sa cloud ang metadata at data, kaya hindi mo kailangang mag-alala tungkol sa mga detalye ng pag-iimbak o pamamahala sa mga ito. Makakapagtutuon ka sa pagbuo ng iyong mga app at solusyon.
+
+- **Ligtas**: Nagbibigay ang Dataverse ng ligtas at cloud-based na opsyon sa pag-iimbak para sa iyong data. Makokontrol mo kung sino ang may access sa data sa iyong mga talahanayan at kung paano nila ito maa-access gamit ang seguridad na batay sa mga tungkulin.
+
+- **Mayamang metadata**: Direktang ginagamit ang mga uri ng data at ugnayan sa Power Apps
+
+- **Lohika at pagpapatunay**: Magagamit mo ang mga panuntunan sa negosyo, kinakalkulang field, at panuntunan sa pagpapatunay para ipatupad ang lohika ng negosyo at panatilihing tumpak ang data.
+
+Ngayong alam mo na kung ano ang Dataverse at kung bakit mo ito dapat gamitin, tingnan natin kung paano mo magagamit ang Copilot para gumawa ng talahanayan sa Dataverse na tutugon sa mga pangangailangan ng aming pangkat sa pananalapi.
+
+> **Tandaan** : Gagamitin mo ang talahanayang ito sa susunod na seksyon para bumuo ng automation na kukuha ng lahat ng impormasyon ng invoice at mag-iimbak nito sa talahanayan.
+
+Para gumawa ng talahanayan sa Dataverse gamit ang Copilot, sundin ang mga hakbang sa ibaba:
+
+1. Pumunta sa [Power Apps](https://make.powerapps.com?WT.mc_id=academic-105485-koreyst) home screen.
+
+2. Sa navigation bar sa kaliwa, piliin ang **Tables** at pagkatapos ay i-click ang **Describe the new Table**.
+
+![Piliin ang bagong talahanayan](../../../translated_images/tl/describe-new-table.0792373eb757281e.webp?WT.mc_id=academic-105485-koreyst)
+
+1. Sa screen na **Describe the new Table** , gamitin ang text area para ilarawan ang talahanayang gusto mong gawin. Halimbawa, **_Gusto kong gumawa ng talahanayan para mag-imbak ng impormasyon ng invoice_**. I-click ang **Send** button para ipadala ang prompt sa AI Copilot.
+
+![Ilarawan ang talahanayan](../../../translated_images/tl/copilot-chat-prompt-dataverse.feb2f81e5872b9d2.webp?WT.mc_id=academic-105485-koreyst)
+
+1. Magrerekomenda ang AI Copilot ng Dataverse Table na may mga field na kailangan mo para mag-imbak ng data na gusto mong subaybayan, pati na rin ng ilang sample na data. Maaari mong i-customize ang talahanayan ayon sa mga pangangailangan mo gamit ang feature na assistant ng AI Copilot sa pamamagitan ng sunod-sunod na pakikipag-usap dito.
+
+![Iminungkahing talahanayan ng Dataverse](../../../translated_images/tl/copilot-dataverse-table.b3bc936091324d9d.webp?WT.mc_id=academic-105485-koreyst)
+
+1. Gustong magpadala ng email ang pangkat sa pananalapi sa supplier para ipaalam dito ang kasalukuyang status ng invoice nito. Magagamit mo ang Copilot para magdagdag ng bagong field sa talahanayan kung saan iimbak ang email ng supplier. Halimbawa, puwede mong gamitin ang sumusunod na prompt para magdagdag ng bagong field sa talahanayan: **_Gusto kong magdagdag ng column para mag-imbak ng email ng supplier_**. I-click ang **Send** button para ipadala ang prompt sa AI Copilot.
+
+1. Gagawa ang AI Copilot ng bagong field, at maaari mo itong i-customize ayon sa mga pangangailangan mo.
+
+1. Kapag tapos ka na sa talahanayan, i-click ang **Create** button para gawin ang talahanayan.
 
 ## Mga AI Model sa Power Platform gamit ang AI Builder
 
-Ang AI Builder ay isang low-code AI capability na available sa Power Platform na nagbibigay-daan sa iyo na gamitin ang AI Models para tumulong mag-automate ng mga proseso at mahulaan ang mga resulta. Sa AI Builder maaari mong dalhin ang AI sa iyong mga apps at flows na nakakonekta sa iyong data sa Dataverse o sa iba't ibang cloud data sources, tulad ng SharePoint, OneDrive o Azure.
+Ang AI Builder ay isang kakayahan sa AI na low-code na available sa Power Platform. Nagbibigay-daan ito sa iyong gumamit ng mga AI Model para makatulong sa pag-automate ng mga proseso at paghula ng mga resulta. Gamit ang AI Builder, maaari kang magdagdag ng AI sa iyong mga app at flow na kumokonekta sa data mo sa Dataverse o sa iba't ibang cloud data source, gaya ng SharePoint, OneDrive o Azure.
 
-## Prebuilt AI Models vs Custom AI Models
+## Mga Prebuilt AI Model kumpara sa mga Custom AI Model
 
-Nagbibigay ang AI Builder ng dalawang uri ng AI Models: Prebuilt AI Models at Custom AI Models. Ang Prebuilt AI Models ay mga handa nang gamitin na AI Models na sinanay ng Microsoft at available sa Power Platform. Tinutulungan ka nitong magdagdag ng intelihensiya sa iyong mga apps at flows nang hindi na kailangan mangalap ng data at bumuo, magsanay, at mag-publish ng sarili mong mga modelo. Maaari mong gamitin ang mga modelong ito para gawing awtomatiko ang mga proseso at mahulaan ang mga resulta.
+May dalawang uri ng AI Model ang AI Builder: mga Prebuilt AI Model at mga Custom AI Model. Ang mga Prebuilt AI Model ay mga handa nang gamiting AI Model na sinanay ng Microsoft at available sa Power Platform. Tinutulungan ka ng mga ito na magdagdag ng intelligence sa iyong mga app at flow nang hindi mo kailangang mangalap ng data at gumawa, magsanay, at mag-publish ng sarili mong mga model. Magagamit mo ang mga model na ito para mag-automate ng mga proseso at makahula ng mga resulta.
 
-Ilan sa mga Prebuilt AI Models na available sa Power Platform ay kabilang ang:
+Kabilang sa ilan sa mga Prebuilt AI Model na available sa Power Platform ang:
 
-- **Key Phrase Extraction**: Ine-extract ng modelong ito ang mga key phrases mula sa teksto.
-- **Language Detection**: Nadede-determine ng modelong ito ang wika ng isang teksto.
-- **Sentiment Analysis**: Nakakakita ang modelong ito ng positibo, negatibo, neutral, o halo-halong damdamin sa teksto.
-- **Business Card Reader**: Kinukuha ng modelong ito ang impormasyon mula sa mga business card.
-- **Text Recognition**: Kinukuha ng modelong ito ang teksto mula sa mga larawan.
-- **Object Detection**: Nadede-determine at ine-extract ng modelong ito ang mga object mula sa mga larawan.
-- **Document processing**: Kinukuha ng modelong ito ang impormasyon mula sa mga form.
-- **Invoice Processing**: Kinukuha ng modelong ito ang impormasyon mula sa mga invoice.
+- **Pagkuha ng Mahahalagang Parirala**: Kinukuha ng model na ito ang mahahalagang parirala mula sa teksto.
+- **Pagtukoy ng Wika**: Tinutukoy ng model na ito ang wika ng isang teksto.
+- **Pagsusuri ng Sentimyento**: Tinutukoy ng model na ito kung positibo, negatibo, neutral, o halo-halo ang sentimyento sa teksto.
+- **Tagabasa ng Business Card**: Kinukuha ng model na ito ang impormasyon mula sa mga business card.
+- **Pagkilala sa Teksto**: Kinukuha ng model na ito ang teksto mula sa mga larawan.
+- **Pagtukoy ng Bagay**: Tinutukoy at kinukuha ng model na ito ang mga bagay mula sa mga larawan.
+- **Pagproseso ng dokumento**: Kinukuha ng model na ito ang impormasyon mula sa mga form.
+- **Pagproseso ng Invoice**: Kinukuha ng model na ito ang impormasyon mula sa mga invoice.
 
-Sa Custom AI Models maaari mong dalhin ang sarili mong modelo sa AI Builder upang gumana ito tulad ng anumang custom AI Builder model, na nagbibigay-daan sa iyo upang sanayin ang modelo gamit ang sarili mong data. Maaari mong gamitin ang mga modelong ito para mag-automate ng mga proseso at mahulaan ang mga resulta sa parehong Power Apps at Power Automate. May mga limitasyon kapag ginamit ang sarili mong modelo. Basahin pa ang tungkol sa mga [limitasyon](https://learn.microsoft.com/ai-builder/byo-model#limitations?WT.mc_id=academic-105485-koreyst).
+Gamit ang mga Custom AI Model, maaari mong dalhin ang sarili mong model sa AI Builder para gumana ito gaya ng anumang custom na model ng AI Builder at masanay gamit ang sarili mong data. Magagamit mo ang mga model na ito para mag-automate ng mga proseso at makahula ng mga resulta sa Power Apps at Power Automate. May mga naaangkop na limitasyon kapag ginagamit ang sarili mong model. Magbasa pa tungkol sa mga [limitasyong ito](https://learn.microsoft.com/ai-builder/byo-model#limitations?WT.mc_id=academic-105485-koreyst).
 
-![AI builder models](../../../translated_images/tl/ai-builder-models.8069423b84cfc47f.webp)
+![Mga modelo ng AI Builder](../../../translated_images/tl/ai-builder-models.8069423b84cfc47f.webp?WT.mc_id=academic-105485-koreyst)
 
-## Takdang-Aralin #2 - Gumawa ng Invoice Processing Flow para sa Aming Startup
+## Takdang-aralin #2 - Bumuo ng Flow sa Pagproseso ng Invoice para sa Aming Startup
 
-Nahihirapan ang finance team namin sa pagproseso ng mga invoice. Ginagamit nila ang spreadsheet para subaybayan ang mga ito ngunit naging mahirap nang pamahalaan habang dumarami ang mga invoice. Inutusan ka nilang gumawa ng workflow na tutulong sa kanila magproseso ng mga invoice gamit ang AI. Dapat payagan ng workflow na ito na mag-extract ng impormasyon mula sa mga invoice at i-store ang impormasyon sa isang Dataverse table. Dapat din nitong payagan sila na magsend ng email sa finance team kasama ang na-extract na impormasyon.
+Nahihirapan ang pangkat sa pananalapi sa pagproseso ng mga invoice. Gumagamit sila ng spreadsheet para subaybayan ang mga invoice, pero naging mahirap na itong pamahalaan nang dumami ang mga invoice. Hiniling nila sa iyo na bumuo ng workflow na tutulong sa kanila na magproseso ng mga invoice gamit ang AI. Dapat bigyang-daan ng workflow ang pagkuha ng impormasyon mula sa mga invoice at pag-iimbak nito sa isang talahanayan ng Dataverse. Dapat ding bigyang-daan ng workflow ang pagpapadala ng email sa pangkat sa pananalapi na naglalaman ng nakuhang impormasyon.
 
-Ngayong alam mo na kung ano ang AI Builder at bakit mo ito dapat gamitin, tingnan natin kung paano mo magagamit ang Invoice Processing AI Model sa AI Builder, na natalakay natin kanina, para gumawa ng workflow na tutulong sa finance team sa pagproseso ng mga invoice.
+Ngayong alam mo na kung ano ang AI Builder at kung bakit mo ito dapat gamitin, tingnan natin kung paano mo magagamit ang Invoice Processing AI Model sa AI Builder na tinalakay natin kanina para bumuo ng workflow na tutulong sa pangkat sa pananalapi na magproseso ng mga invoice.
 
-Para gumawa ng workflow na tutulong sa finance team magproseso ng mga invoice gamit ang Invoice Processing AI Model sa AI Builder, sundin ang mga hakbang sa ibaba:
+Para bumuo ng workflow na tutulong sa pangkat sa pananalapi na magproseso ng mga invoice gamit ang Invoice Processing AI Model sa AI Builder, sundin ang mga hakbang sa ibaba:
 
 1. Pumunta sa [Power Automate](https://make.powerautomate.com?WT.mc_id=academic-105485-koreyst) home screen.
 
-2. Gamitin ang text area sa home screen para ilarawan ang workflow na nais mong gawin. Halimbawa, **_Iproseso ang isang invoice kapag dumating ito sa aking mailbox_**. I-click ang **Send** na button para ipadala ang prompt sa AI Copilot.
+2. Gamitin ang text area sa home screen para ilarawan ang workflow na gusto mong buuin. Halimbawa, **_Magproseso ng invoice kapag dumating ito sa mailbox ko_**. I-click ang **Send** button para ipadala ang prompt sa AI Copilot.
 
-   ![Copilot power automate](../../../translated_images/tl/copilot-chat-prompt-powerautomate.f377e478cc8412de.webp)
+   ![Copilot sa Power Automate](../../../translated_images/tl/copilot-chat-prompt-powerautomate.f377e478cc8412de.webp?WT.mc_id=academic-105485-koreyst)
 
-3. Magmumungkahi ang AI Copilot ng mga aksyon na kailangan mo para gampanan ang trabahong nais mong gawing awtomatiko. Maaari mong i-click ang **Next** na button para dumaan sa mga susunod na hakbang.
+3. Imumungkahi ng AI Copilot ang mga pagkilos na kailangan mong gawin para maisagawa ang gawaing gusto mong i-automate. Maaari mong i-click ang **Next** button para magpatuloy sa mga susunod na hakbang.
 
-4. Sa susunod na hakbang, hihilingin ng Power Automate na i-setup mo ang mga koneksyon na kailangan para sa flow. Kapag tapos ka na, i-click ang **Create flow** na button para likhain ang flow.
+4. Sa susunod na hakbang, sasabihan ka ng Power Automate na i-set up ang mga koneksiyong kailangan ng flow. Kapag tapos ka na, i-click ang **Create flow** button para gawin ang flow.
 
-5. Magge-generate ang AI Copilot ng isang flow at maaari mo itong i-customize para umangkop sa iyong pangangailangan.
+5. Gagawa ang AI Copilot ng flow, at maaari mo itong i-customize ayon sa mga pangangailangan mo.
 
-6. I-update ang trigger ng flow at itakda ang **Folder** sa folder kung saan ilalagay ang mga invoice. Halimbawa, maaari mong itakda ang folder sa **Inbox**. I-click ang **Show advanced options** at itakda ang **Only with Attachments** sa **Yes**. Titiyakin nito na ang flow ay tumatakbo lang kapag may natanggap na email na may attachment sa folder.
+6. I-update ang trigger ng flow at itakda ang **Folder** sa folder kung saan iimbak ang mga invoice. Halimbawa, maaari mong itakda ang folder sa **Inbox**. I-click ang **Show advanced options** at itakda ang **Only with Attachments** sa **Yes**. Titiyakin nito na tatakbo lang ang flow kapag may natanggap na email na may attachment sa folder.
 
-7. Alisin ang mga sumusunod na aksyon mula sa flow: **HTML to text**, **Compose**, **Compose 2**, **Compose 3** at **Compose 4** dahil hindi mo ito gagamitin.
+7. Alisin sa flow ang mga sumusunod na pagkilos: **HTML to text**, **Compose**, **Compose 2**, **Compose 3** at **Compose 4** dahil hindi mo gagamitin ang mga ito.
 
-8. Alisin ang **Condition** na aksyon mula sa flow dahil hindi mo ito gagamitin. Dapat ganito ang itsura nito tulad ng sumusunod na screenshot:
+8. Alisin ang pagkilos na **Condition** mula sa flow dahil hindi mo ito gagamitin. Dapat ganito ang hitsura nito sa screenshot sa ibaba:
 
-   ![power automate, remove actions](../../../translated_images/tl/powerautomate-remove-actions.7216392fe684ceba.webp)
+   ![Power Automate, alisin ang mga pagkilos](../../../translated_images/tl/powerautomate-remove-actions.7216392fe684ceba.webp?WT.mc_id=academic-105485-koreyst)
 
-9. I-click ang **Add an action** na button at hanapin ang **Dataverse**. Piliin ang aksyong **Add a new row**.
+9. I-click ang **Add an action** button at hanapin ang **Dataverse**. Piliin ang pagkilos na **Add a new row** .
 
-10. Sa aksyong **Extract Information from invoices**, i-update ang **Invoice File** upang ituro sa **Attachment Content** mula sa email. Titiyakin nito na ang flow ay nag-eextract ng impormasyon mula sa attachment ng invoice.
+10. Sa pagkilos na **Extract Information from invoices** , i-update ang **Invoice File** para tumukoy ito sa **Attachment Content** mula sa email. Titiyakin nito na kukuha ang flow ng impormasyon mula sa attachment ng invoice.
 
-11. Piliin ang **Table** na nilikha mo dati. Halimbawa, maaari mong piliin ang **Invoice Information** table. Piliin ang dynamic content mula sa naunang aksyon para punan ang mga sumusunod na field:
+11. Piliin ang **Table** na ginawa mo kanina. Halimbawa, maaari mong piliin ang talahanayang **Invoice Information** . Piliin ang dynamic content mula sa naunang pagkilos para punan ang mga sumusunod na field:
 
     - ID
-    - Amount
-    - Date
-    - Name
+    - Halaga
+    - Petsa
+    - Pangalan
     - Status - Itakda ang **Status** sa **Pending**.
-    - Supplier Email - Gamitin ang dynamic content na **From** mula sa trigger na **When a new email arrives**.
+    - Email ng Supplier - Gamitin ang dynamic content na **From** mula sa trigger na **When a new email arrives** .
 
-    ![power automate add row](../../../translated_images/tl/powerautomate-add-row.5edce45e5dd3d51e.webp)
+    ![Power Automate, magdagdag ng row](../../../translated_images/tl/powerautomate-add-row.5edce45e5dd3d51e.webp?WT.mc_id=academic-105485-koreyst)
 
-12. Kapag natapos ka na sa flow, i-click ang **Save** na button para i-save ang flow. Maaari mo itong subukan sa pamamagitan ng pagpapadala ng email na may invoice sa folder na itinakda mo sa trigger.
+12. Kapag tapos ka na sa flow, i-click ang **Save** button para i-save ang flow. Pagkatapos, masusubukan mo ito sa pamamagitan ng pagpapadala ng email na may invoice sa folder na tinukoy mo sa trigger.
 
-> **Ang iyong takdang-aralin**: Ang flow na ginawa mo ay magandang simula, ngayon kailangan mong isipin kung paano ka makakagawa ng awtomasyon na magbibigay-daan sa aming finance team na magpadala ng email sa supplier para i-update sila sa kasalukuyang status ng kanilang invoice. Ang hint mo: ang flow ay dapat tumakbo kapag nagbago ang status ng invoice.
+> **Takdang-aralin**: Magandang panimula ang flow na binuo mo. Ngayon, pag-isipan kung paano ka makakabuo ng automation na magbibigay-daan sa pangkat natin sa pananalapi na magpadala ng email sa supplier para ipaalam dito ang kasalukuyang status ng invoice nito. Pahiwatig: dapat tumakbo ang flow kapag nagbago ang status ng invoice.
 
-## Gamitin ang Text Generation AI Model sa Power Automate
+## Gumamit ng AI Model na Bumubuo ng Teksto sa Power Automate
 
-Ang Create Text with GPT AI Model sa AI Builder ay nagbibigay-daan sa iyo na gumawa ng teksto base sa prompt at pinapagana ng Microsoft Azure OpenAI Service. Sa kakayahang ito, maaari mong isama ang GPT (Generative Pre-Trained Transformer) technology sa iyong mga apps at flows upang bumuo ng iba't ibang awtomatikong flows at mga makabuluhang aplikasyon.
+Nagbibigay-daan sa iyo ang Create Text with GPT AI Model sa AI Builder na bumuo ng teksto batay sa isang prompt, at pinapagana ito ng Microsoft Azure OpenAI Service. Gamit ang kakayahang ito, maaari mong isama ang teknolohiyang GPT (Generative Pre-Trained Transformer) sa iyong mga app at flow para bumuo ng iba't ibang automated na flow at mga application na nagbibigay ng kapaki-pakinabang na impormasyon.
 
-Sumailalim ang mga GPT model sa masusing pagsasanay gamit ang malawak na datos, kaya kaya nilang gumawa ng teksto na kahawig ng wika ng tao kapag binigyan ng prompt. Kapag isinama sa workflow automation, maaaring gamitin ang mga AI model tulad ng GPT para gawing mas madali at awtomatiko ang iba't ibang gawain.
+Sumasailalim ang mga GPT model sa malawakang pagsasanay gamit ang napakaraming data, kaya nakakagawa ang mga ito ng tekstong kahawig ng wika ng tao kapag binigyan ng prompt. Kapag isinama sa workflow automation, magagamit ang mga AI model gaya ng GPT para pasimplehin at i-automate ang iba't ibang gawain.
 
-Halimbawa, maaari kang gumawa ng mga flow para awtomatikong gumawa ng teksto para sa iba't ibang gamit, tulad ng: mga draft ng email, mga paglalarawan ng produkto, at iba pa. Maaari mo ring gamitin ang model para gumawa ng teksto para sa iba't ibang apps, tulad ng chatbots at mga customer service app na tumutulong sa mga customer service agents na mabilis at epektibong sumagot sa mga tanong ng customer.
+Halimbawa, maaari kang bumuo ng mga flow na awtomatikong gagawa ng teksto para sa iba't ibang gamit, gaya ng mga burador ng email, paglalarawan ng produkto, at iba pa. Magagamit mo rin ang model para gumawa ng teksto para sa iba't ibang app, gaya ng mga chatbot at app ng customer service na nagbibigay-daan sa mga ahente ng customer service na mahusay at epektibong tumugon sa mga tanong ng customer.
 
-![create a prompt](../../../translated_images/tl/create-prompt-gpt.69d429300c2e870a.webp)
+![gumawa ng prompt](../../../translated_images/tl/create-prompt-gpt.69d429300c2e870a.webp?WT.mc_id=academic-105485-koreyst)
 
+Para malaman kung paano gamitin ang AI Model na ito sa Power Automate, sundin ang mga hakbang sa [Magdagdag ng intelligence gamit ang AI Builder at GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) module.
 
-Upang matutunan kung paano gamitin ang AI Model na ito sa Power Automate, pag-aralan ang [Add intelligence with AI Builder and GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) na module.
+## Mahusay na Trabaho! Ipagpatuloy ang Pag-aaral
 
-## Mahusay na Gawain! Ipagpatuloy ang Iyong Pag-aaral
+Pagkatapos makumpleto ang araling ito, tingnan ang aming [koleksiyon ng pag-aaral tungkol sa Generative AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) para patuloy na mapalawak ang iyong kaalaman sa Generative AI!
 
-Pagkatapos makumpleto ang araling ito, tingnan ang aming [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) upang ipagpatuloy ang pagpapalawak ng iyong kaalaman sa Generative AI!
+Gusto mo bang i-customize ang Copilot at masulit pa ito? Tingnan ang [Awesome Copilot](https://github.com/github/awesome-copilot?WT.mc_id=academic-105485-koreyst) — isang koleksiyong nilikha ng komunidad ng mga tagubilin, ahente, kasanayan, at configuration para matulungan kang masulit ang GitHub Copilot.
 
-Nais mo bang i-customize at mas mapakinabangan ang Copilot? Tuklasin ang [Awesome Copilot](https://github.com/github/awesome-copilot?WT.mc_id=academic-105485-koreyst) — isang koleksyon ng mga tagubilin, ahente, kasanayan, at mga configurasyon na nilikha ng komunidad upang matulungan kang masulit ang GitHub Copilot.
-
-Pumunta sa Aralin 11 kung saan tatalakayin natin kung paano [pagsamahin ang Generative AI sa Function Calling](../11-integrating-with-function-calling/README.md?WT.mc_id=academic-105485-koreyst)!
+Pumunta sa Aralin 11, kung saan titingnan natin kung paano [isama ang Generative AI sa Function Calling](../11-integrating-with-function-calling/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

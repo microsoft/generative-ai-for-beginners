@@ -1,9 +1,9 @@
 # Semak URL Rosak
 
-Kami telah mengesan URL rosak berikut secara automatik dalam fail anda. Semak dan betulkan laluan tersebut untuk menyelesaikan isu ini.
+Kami telah mengesan secara automatik URL rosak berikut dalam fail anda. Semak dan betulkan laluan untuk menyelesaikan isu ini.
 
 Semak laluan fail dan URL rosak yang berkaitan di dalamnya.
- Untuk maklumat lanjut, semak Panduan Penyumbang kami.
+ Untuk maklumat lanjut, lihat Panduan Penyumbang kami.
 
 | Laluan Penuh Fail | Isu |
 |--------|--------|

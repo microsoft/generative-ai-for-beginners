@@ -2,21 +2,21 @@
 
 ## Prehľad projektu
 
-Tento repozitár obsahuje komplexné učebné osnovy s 21 lekciami, ktoré učia základy generatívnej umelej inteligencie a vývoj aplikácií. Kurz je určený začiatočníkom a pokrýva všetko od základných konceptov až po tvorbu aplikácií pripravených na produkčné nasadenie.
+Tento repozitár obsahuje komplexné učebné osnovy s 21 lekciami, ktoré učia základy generatívnej AI a vývoj aplikácií. Kurz je určený začiatočníkom a pokrýva všetko od základných konceptov až po tvorbu aplikácií pripravených na produkčné nasadenie.
 
 **Kľúčové technológie:**
-- Python 3.12+ (Odporúča sa Python 3.14.11) s knižnicami: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript s Node.js a knižnicami: `openai` (Azure OpenAI a modely Microsoft Foundry, oba prostredníctvom `/openai/v1/` koncového bodu)
-- Beta verzia `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK bolo 26. 8. 2026 vyradené; nepoužívajte ho – namiesto toho použite `openai` SDK s koncovým bodom Foundry `/openai/v1/` namiesto toho
-- Azure OpenAI Service, OpenAI API a modely Microsoft Foundry (GitHub Models boli vyradené koncom júla 2026)
-- Notebooky Jupyter na interaktívne učenie
+- Python 3.12+ (odporúča sa Python 3.14.11) s knižnicami: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript s Node.js a knižnicami: `openai` (Azure OpenAI a Microsoft Foundry Models, obe cez `/openai/v1/` koncový bod)
+- beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK bolo ukončené 2026-08-26; nepoužívajte ho – namiesto toho použite `openai` SDK s koncovým bodom Foundry `/openai/v1/` namiesto toho
+- Azure OpenAI Service, OpenAI API a Microsoft Foundry Models (GitHub Models bolo ukončené koncom júla 2026)
+- Jupyter Notebooks na interaktívne učenie
 - Dev Containers na zabezpečenie konzistentného vývojového prostredia
 
 **Štruktúra repozitára:**
 - 21 očíslovaných adresárov lekcií (00-21) obsahujúcich súbory README, ukážky kódu a zadania
-- Viacero implementácií: ukážky v jazykoch Python, TypeScript a niekedy aj .NET
-- Adresár s prekladmi vo viac ako 40 jazykoch
-- Centralizovaná konfigurácia prostredníctvom súboru `.env` súbor (použite `.env.copy` ako šablónu)
+- Viacero implementácií: ukážky v jazykoch Python, TypeScript a niekedy .NET
+- Adresár s prekladmi do viac ako 40 jazykov
+- Centralizovaná konfigurácia cez súbor `.env` súbor (použite `.env.copy` ako šablónu)
 
 ## Príkazy na nastavenie
 
@@ -34,7 +34,7 @@ cp .env.copy .env
 
 ### Nastavenie prostredia Python
 
-Pri vytváraní nových prostredí použite Python 3.14.11. Minimálna podporovaná verzia je Python 3.12.
+Pre nové prostredia použite Python 3.14.11. Minimálna podporovaná verzia Pythonu je 3.12.
 Pre lekcie s vlastným súborom požiadaviek vytvorte samostatné prostredie.
 
 ```bash
@@ -62,9 +62,9 @@ cd 06-text-generation-apps/typescript/recipe-app
 npm install
 ```
 
-### Nastavenie Dev Container (Odporúčané)
+### Nastavenie Dev Containeru (Odporúčané)
 
-Repozitár obsahuje konfiguráciu `.devcontainer` pre GitHub Codespaces alebo VS Code Dev Containers:
+Repozitár obsahuje `.devcontainer` konfiguráciu pre GitHub Codespaces alebo VS Code Dev Containers:
 
 1. Otvorte repozitár v GitHub Codespaces alebo vo VS Code s rozšírením Dev Containers
 2. Dev Container automaticky:
@@ -72,32 +72,39 @@ Repozitár obsahuje konfiguráciu `.devcontainer` pre GitHub Codespaces alebo VS
    - Spustí skript po vytvorení (`.devcontainer/post-create.sh`)
    - Nastaví jadro Jupyter
 
-## Postup vývoja
+## Pracovný postup vývoja
 
 ### Premenné prostredia
 
 Všetky lekcie vyžadujúce prístup k API používajú premenné prostredia definované v `.env`:
 
 - `OPENAI_API_KEY` - Pre OpenAI API
+- `OPENAI_IMAGE_MODEL` - Voliteľné priame prepísanie snímky obrázka OpenAI (predvolené: `gpt-image-2.5-flare-2026-09-08`; brána životného cyklu zostáva otvorená)
 - `AZURE_OPENAI_API_KEY` - Pre Azure OpenAI v Microsoft Foundry (Azure OpenAI Service je teraz súčasťou Microsoft Foundry: https://ai.azure.com)
 - `AZURE_OPENAI_ENDPOINT` - URL koncového bodu Azure OpenAI (Koncový bod prostriedku Foundry)
-- `AZURE_OPENAI_DEPLOYMENT` - Názov nasadenia modelu na dokončovanie chatu (predvolená hodnota kurzu: `gpt-5-mini`)
+- `AZURE_OPENAI_DEPLOYMENT` - Názov nasadenia textového modelu (kandidát kurzu: `gpt-6-luna`, verzia Azure `2026-09-22`)
 - `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Názov nasadenia modelu na vkladanie (predvolená hodnota kurzu: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - Verzia API (predvolená hodnota: `2024-10-21`)
+- `AZURE_OPENAI_IMAGE_DEPLOYMENT` - Samostatné nasadenie obrázkov pre lekciu 09; nikdy nepoužívajte nasadenie textového modelu
+- `AZURE_OPENAI_API_VERSION` - Verzia API (predvolené: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Pre modely Hugging Face
-- `AZURE_INFERENCE_ENDPOINT` - Základná URL adresa prostriedku Microsoft Foundry (napr. `https://<resource-name>.services.ai.azure.com`, bez `/models` prípony) pre katalóg modelov s viacerými poskytovateľmi; ukážky dopĺňajú `/openai/v1/` a používajú `openai` SDK
-- `AZURE_INFERENCE_CREDENTIAL` - Kľúč API Microsoft Foundry Models (nahrádza vyradené `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - Model bez uvažovania (napr. `Llama-3.3-70B-Instruct`) používaný v ukážkach `temperature` , pretože modely s uvažovaním nepodporujú ovládacie prvky vzorkovania
+- `AZURE_INFERENCE_ENDPOINT` - Základná URL prostriedku Microsoft Foundry (napr. `https://<resource-name>.services.ai.azure.com`, bez `/models` prípony) pre katalóg modelov s viacerými poskytovateľmi; ukážky pripájajú `/openai/v1/` a používajú `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Kľúč API Microsoft Foundry Models (nahrádza ukončené `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_AUTH` - Iba samostatná ukážková receptúra Pythonu pre lekciu 06: `key` (predvolené) alebo `entra` pomocou poverení Azure CLI. Ostatné ukážky založené na kľúčoch toto prepínanie nečítajú.
+- `AZURE_INFERENCE_CHAT_MODEL` - `gpt-6-luna` nasadenie používané samostatnou receptúrou lekcie 06 a `temperature` ukážky s vypnutým uvažovaním
+- `AZURE_INFERENCE_EMBEDDINGS_MODEL` - `text-embedding-3-small` nasadenie používané pre vkladanie dokumentov aj dopytov v lekcii 20
 
-### Konvencie týkajúce sa modelov (dôležité)
+### Konvencie modelov (dôležité)
 
-- **Predvolený model chatu je `gpt-5-mini`** - aktuálny, nezastaraný **uvažovací** model. V roku 2026 sú staršie modely „mini“ podporujúce teplotu (`gpt-4o-mini`, `gpt-4.1-mini`) vo fáze *vyraďovania*, preto učebné osnovy štandardizujú rodinu GPT-5.
-- **Modely s uvažovaním odmietajú `temperature` a `top_p`**, a používajú `max_output_tokens` (Responses API) / `max_completion_tokens` (chat completions) namiesto `max_tokens`. Nepridávajte **ich** do ukážok, ktoré volajú `temperature`/`top_p`/`max_tokens` . `gpt-5-mini`.
-- **Na ukážku `temperature`**, ukážky používajú model **Llama** prostredníctvom koncového bodu Microsoft Foundry Models (`Llama-3.3-70B-Instruct`) . Modely s uvažovaním usmerňujte pomocou prompt engineeringu a ovládacích prvkov uvažovania namiesto nastavení vzorkovania. (`AZURE_INFERENCE_CHAT_MODEL`).
-- **Doladenie (lekcia 18)** naďalej používa `gpt-4.1-mini`: GPT-5 podporuje iba doladenie pomocou posilňovaného učenia (RFT), nie doladenie s učiteľom (SFT) uvedené tam.
-- Lekcie 20 (Mistral) a 21 (Meta) naďalej používajú `temperature`/`max_tokens` pretože sú určené pre modely Mistral/a Llama, ktoré ich podporujú.
+- **Posudzujte zastaranie a ukončenie používania samostatne.** Posúdenie z dátumu **2026-12-11** sa týka **2027-06-11**. Zaznamenajte poskytovateľa, spôsob hostovania, presnú verziu, typ nasadenia, fázu životného cyklu a dátumy. Označenie GA ani chýbajúci dátum nezaručujú podporu. Pozrite si [kontrolný zoznam životného cyklu poskytovateľa](./00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review).
+- **Kandidátom na migráciu textu je `gpt-6-luna`**, s použitím Responses API. Jeho overené spustenie Azure GA dňa `2026-09-22` spolu s bežnou dvanásťmesačnou politikou dáva hranicu zastarania odvodenú z politiky `2027-09-22`; plánované ukončenie používania je uvedené samostatne `2028-03-11`. Toto podporuje obdobie posúdenia, nie dokončenie praktických úloh. Neodvodzujte dátumy len z reťazcov verzií. Dátum ukončenia používania verzie 1 vkladania nedokazuje jej dostupnosť pre nové predplatné počas celého obdobia. OpenAI priamo má samostatný životný cyklus.
+- **Podpora vzorkovania závisí od modelu.** Lekcie 04/a 06 používajú `gpt-6-luna` cez Chat Completions s `reasoning_effort="none"`, `temperature`/`top_p` a `max_completion_tokens`. Neposielajte `max_tokens` ani nepredpokladajte, že iné modely uvažovania tieto nastavenia podporujú.
+- **Zachovajte použiteľnosť malých limitov výstupu.** Jednoduché textové cvičenia s prísnymi limitmi tokenov vypínajú uvažovanie (`reasoning={"effort": "none"}` pre Responses). Pri cvičeniach vyžadujúcich uvažovanie počítajte s tokenmi na uvažovanie aj s viditeľným výstupom. Pri vracaní výsledkov funkcií zachovajte všetky položky výstupu odpovede.
+- **Zachovajte blokované ciele.** Cvičenie SFT v lekcii 18 a lekcie 20 a/21 týkajúce sa Mistralu/a generovania Meta zostávajú počas obdobia posúdenia blokované. Podpora inferencie ani RFT nie sú náhradou za SFT; iný vydavateľ nie je ekvivalentom laboratória Mistral/Meta. Lekcia 20 znova generuje všetky vektory dokumentov/a dopytov a svoj index FAISS s použitím rovnakého nasadenia modelu na vkladanie.
+- **Obrázky používajú samostatné nasadenie a API.** Kandidátska migrácia Pythonu/a TypeScriptu pre lekciu 09 používa `gpt-image-2.5-flare` s Images API v1, strednou kvalitou a výstupom PNG/vo formáte base64, bez datovanej verzie API alebo zastaraného `response_format`. Presný životný cyklus a overenie živého generovania obrázkov zostávajú blokované; cesta .NET nie je overená.
+- **Foundry Local nie je priamou náhradou cloudového koncového bodu.** Overená textová diagnostika CLI 0.14.0 používa `/v1/chat/completions`, nie cloudové `/openai/v1/responses`. Horizont podpory verzie Preview nie je vyriešený. Odpoveď Phi v texte z vyrovnávacej pamäte neoveruje vkladania, obrázky, hostovaných agentov, SFT, Mistral ani Meta. Nikdy neuplatňujte dátumy ukončenia používania Azure hostovaných modelov na stiahnuté váhy.
+- **Udržujte lokálnu diagnostiku v obmedzenom rozsahu.** `19-slm/python/foundrylocal-chat.py` zistí dynamický port existujúceho servera a ID modelu z vyrovnávacej pamäte bez spustenia servera alebo sťahovania modelov. Používajte natívneho hostiteľa, nie rozhranie loopback Codespace alebo kontajnera.
 
-### Spúšťanie príkladov v Pythone
+### Spúšťanie ukážok Pythonu
 
 ```bash
 # Navigate to lesson directory
@@ -107,7 +114,7 @@ cd 06-text-generation-apps/python
 python aoai-app.py
 ```
 
-### Spúšťanie príkladov v TypeScripte
+### Spúšťanie ukážok TypeScriptu
 
 ```bash
 # Navigate to TypeScript app directory
@@ -120,7 +127,7 @@ npm run build
 npm start
 ```
 
-### Spúšťanie notebookov Jupyter
+### Spúšťanie Jupyter Notebooks
 
 ```bash
 # Start Jupyter in the repository root
@@ -131,9 +138,9 @@ jupyter notebook
 
 ### Práca s rôznymi typmi lekcií
 
-- **"Lekcie „Learn“**: Zameriavajú sa na dokumentáciu README.md a koncepty
-- **"Lekcie „Build“**: Obsahujú funkčné ukážky kódu v Pythone a TypeScripte
-- Každá lekcia obsahuje súbor README.md s teóriou, vysvetlením kódu a odkazmi na videoobsah
+- **"Lekcie „Learn“**: Zamerajte sa na dokumentáciu a koncepty v README.md
+- **"Lekcie „Build“**: Zahrňte funkčné ukážky kódu v Pythone a TypeScripte
+- Každá lekcia obsahuje README.md s teóriou, vysvetlením kódu a odkazmi na videoobsah
 
 ## Pokyny pre štýl kódu
 
@@ -141,52 +148,52 @@ jupyter notebook
 
 - Používajte `python-dotenv` na správu premenných prostredia
 - Importujte `openai` knižnicu na interakciu s API
-- Používajte `pylint` na kontrolu štýlu kódu (niektoré ukážky používajú `# pylint: disable=all` pre jednoduchosť)
-- Dodržiavajte konvencie pomenúvania PEP 8
-- Ukladajte prihlasovacie údaje API do súboru `.env` , nikdy nie priamo do kódu
+- Používajte `pylint` na kontrolu štýlu kódu (niektoré ukážky zahŕňajú `# pylint: disable=all` pre jednoduchosť)
+- Dodržiavajte konvencie pomenovania PEP 8
+- Ukladajte poverenia API do súboru `.env` nikdy nie priamo do kódu
 
 ### TypeScript
 
-- Používajte `dotenv` balík na premenné prostredia
-- Konfiguráciu TypeScriptu nastavte v súbore `tsconfig.json` pre každú aplikáciu
-- Používajte `openai` balík pre Azure OpenAI aj Microsoft Foundry Models (nasmerujte klienta na koncový bod `/openai/v1/` . Volajte)pre modely OpenAI, ako je `client.responses.create` ; pre modely, ktoré nie sú od OpenAI, použite `gpt-5-mini`napríklad Llama, Mistral `client.chat.completions.create` a pre ukážky (.) Používajte `temperature` na vývoj s automatickým opätovným načítaním
-- Pred spustením zostavte projekt: `nodemon` a potom
-- . `npm run build` Všeobecné konvencie `npm start`
+- Používajte `dotenv` balík pre premenné prostredia
+- Konfiguráciu TypeScriptu nastavte v `tsconfig.json` pre každú aplikáciu
+- Používajte balík `openai` pre Azure OpenAI a Microsoft Foundry Models (nasmerujte klienta na `/openai/v1/` koncový bod). Používajte `client.responses.create` pre ukážky textu a volania funkcií s použitím `gpt-6-luna`; používajte `client.chat.completions.create` pre modely špecifické pre poskytovateľa a ukážky s výslovne nakonfigurovanou teplotou
+- Používajte `nodemon` na vývoj s automatickým opätovným načítaním
+- Pred spustením zostavte: `npm run build` potom `npm start`
 
-### Udržujte ukážky kódu jednoduché a poučné
+### Všeobecné konvencie
 
+- Udržujte ukážky kódu jednoduché a poučné
 - Pridávajte komentáre vysvetľujúce kľúčové koncepty
 - Kód každej lekcie by mal byť samostatný a spustiteľný
-- Používajte konzistentné pomenúvanie:
-- predpona pre Azure OpenAI, `aoai-` pre OpenAI API, `oai-` pre Microsoft Foundry Models `githubmodels-` predpona prevzatá zo staršieho obdobia GitHub Models (Pokyny pre dokumentáciu)
+- Používajte konzistentné pomenovanie: `aoai-` prefix pre Azure OpenAI, `oai-` pre OpenAI API, `githubmodels-` pre Microsoft Foundry Models (zachovaný zastaraný prefix z obdobia GitHub Models)
 
-## Štýl Markdownu
+## Pokyny pre dokumentáciu
 
-### Používajte výstižné odkazy Markdown, pričom text odkazu je v hranatých zátvorkách a URL v okrúhlych zátvorkách
+### Štýl Markdownu
 
-- Relatívne odkazy sa musia začínať na
-- alebo `./` Všetky odkazy na domény Microsoftu musia obsahovať identifikátor sledovania: `../`
-- Odkazy do vygenerovaného adresára `?WT.mc_id=academic-105485-koreyst`
-- nepotrebujú identifikátory sledovania; cieľové súbory však musia existovať `translations/` V URL adresách nepoužívajte miestne nastavenia špecifické pre jednotlivé krajiny
-- vyhnite sa (Obrázky ukladajte do priečinka `/en-us/`)
-- s výstižnými názvami `./images` V názvoch súborov používajte anglické znaky, čísla a pomlčky
-- Podpora prekladov
+- Používajte výstižné odkazy Markdownu, pričom text odkazu je v hranatých zátvorkách a URL v okrúhlych zátvorkách
+- Relatívne odkazy musia začínať na `./` alebo `../`
+- Všetky odkazy na domény Microsoftu musia obsahovať identifikátor sledovania: `?WT.mc_id=academic-105485-koreyst`
+- Odkazy do vygenerovaného adresára `translations/` nepotrebujú identifikátory sledovania; cieľové súbory však musia existovať
+- V URL adresách nepoužívajte miestne nastavenia pre konkrétne krajiny (vyhnite sa `/en-us/`)
+- Obrázky ukladajte do priečinka `./images` a používajte výstižné názvy
+- V názvoch súborov používajte anglické znaky, čísla a pomlčky
 
-### Repozitár podporuje viac ako 40 jazykov prostredníctvom automatizovaných akcií GitHub Actions
+### Podpora prekladov
 
-- Preklady sa ukladajú do adresára
-- . `translations/` Neodosielajte neúplné preklady
-- Strojové preklady nie sú prijateľné
-- Preložené obrázky sa ukladajú do adresára
-- . `translated_images/` Testovanie a overovanie
+- Repozitár podporuje viac ako 40 jazykov prostredníctvom automatizovaných GitHub Actions
+- Preklady sa ukladajú do adresára `translations/` adresár
+- Neodosielajte čiastočné preklady
+- Strojové preklady sa neprijímajú
+- Preložené obrázky sa ukladajú do adresára `translated_images/` adresár
 
-## Kontroly pred odoslaním
+## Testovanie a overovanie
 
-### Tento repozitár používa na overovanie GitHub Actions. Pred odoslaním PR:
+### Kontroly pred odoslaním
 
-Skontrolujte odkazy v Markdown súboroch
+Tento repozitár používa na overovanie GitHub Actions. Pred odoslaním PR:
 
-1. **Manuálne testovanie**:
+1. **Skontrolujte odkazy Markdownu**:
    ```bash
    # The validate-markdown.yml workflow checks:
    # - Broken relative paths
@@ -196,20 +203,20 @@ Skontrolujte odkazy v Markdown súboroch
    # - Broken external URLs
    ```
 
-2. **Otestujte príklady v Pythone: aktivujte venv a spustite skripty**:
-   - Otestujte príklady v TypeScripte:
-   - Overte, či sú premenné prostredia správne nakonfigurované `npm install`, `npm run build`, `npm start`
+2. **Manuálne testovanie**:
+   - Otestujte ukážky Pythonu: aktivujte venv a spustite skripty
+   - Otestujte ukážky TypeScriptu: `npm install`, `npm run build`, `npm start`
+   - Overte správne nastavenie premenných prostredia
    - Skontrolujte, či kľúče API fungujú s ukážkami kódu
-   - Ukážky kódu
 
-3. **Uistite sa, že všetok kód beží bez chýb**:
+3. **Ukážky kódu**:
+   - Uistite sa, že sa všetok kód spúšťa bez chýb
    - Ak je to relevantné, otestujte s Azure OpenAI aj OpenAI API
-   - Overte, či ukážky fungujú s Microsoft Foundry Models, ak sú podporované
-   - Automatizované testy
+   - Overte, či ukážky fungujú s Microsoft Foundry Models tam, kde je táto možnosť podporovaná
 
-### Spustite testy zdieľaných nástrojov a regresné kontroly vedeckých ukážok z koreňového adresára repozitára:
+### Automatizované testy
 
-Vedecké kontroly spúšťajú kód notebookov so skutočnými numerickými knižnicami a syntetickými
+Spustite testy zdieľaných nástrojov a regresné kontroly vedeckých ukážok z koreňového adresára repozitára:
 
 ```bash
 python -m pip install -r tests/requirements.txt
@@ -217,121 +224,123 @@ python -m pip check
 python -m pytest tests/
 ```
 
-odpoveďami poskytovateľov. Neoverujú dostupnosť živých modelov, prihlasovacie údaje ani
-správanie služby. Kontroly živých poskytovateľov vykonávajte samostatne a nikdy neukladajte ich tajné údaje do repozitára.
-Pokyny pre žiadosti o začlenenie zmien
+Vedecké kontroly spúšťajú kód notebookov so skutočnými numerickými knižnicami a syntetickými
+odpoveďami poskytovateľov. Neoverujú dostupnosť živých modelov, poverenia ani
+správanie služby. Kontroly živých poskytovateľov vykonávajte oddelene a nikdy neodosielajte ich tajné údaje.
+Testy požiadaviek na model používajú skutočné Python SDK OpenAI s imitovaným HTTP transportom;
+overujú serializáciu požiadaviek a spracovanie odpovedí, nie inferenciu na hostovanej službe.
 
-## Pred odoslaním
+## Pokyny pre žiadosti o začlenenie
 
-### Ak je to relevantné, otestujte zmeny kódu v Pythone aj TypeScripte
+### Pred odoslaním
 
-1. Spustite overenie Markdownu
-2. spúšťa sa automaticky pri vytvorení PR (Uistite sa, že všetky URL adresy Microsoftu obsahujú identifikátory sledovania)
-3. Skontrolujte, či sú relatívne odkazy platné
-4. Overte, či sú obrázky správne uvedené
-5. Formát názvu PR
+1. Ak je to relevantné, otestujte zmeny kódu v Pythone aj TypeScripte
+2. Spustite kontrolu Markdownu (spúšťa sa automaticky pri PR)
+3. Uistite sa, že všetky URL adresy Microsoftu obsahujú identifikátory sledovania
+4. Skontrolujte platnosť relatívnych odkazov
+5. Overte správne uvedenie obrázkov
 
-### Používajte výstižné názvy:
+### Formát názvu PR
 
-- alebo `[Lesson 06] Fix Python example typo` Ak je to relevantné, uveďte čísla súvisiacich problémov: `Update README for lesson 08`
-- Opis PR `Fixes #123`
+- Používajte výstižné názvy: `[Lesson 06] Fix Python example typo` alebo `Update README for lesson 08`
+- V prípade potreby uveďte čísla súvisiacich problémov: `Fixes #123`
 
-### Vysvetlite, čo sa zmenilo a prečo
+### Opis PR
 
+- Vysvetlite, čo sa zmenilo a prečo
 - Pridajte odkazy na súvisiace problémy
-- Pri zmenách kódu uveďte, ktoré ukážky ste otestovali
-- Pri PR s prekladmi zahrňte všetky súbory potrebné na dokončenie prekladu
-- Požiadavky na prispievanie
+- Pri zmenách kódu uveďte, ktoré ukážky boli otestované
+- Pri PR s prekladmi zahrňte všetky súbory potrebné na kompletný preklad
 
-### Podpíšte Microsoft CLA
+### Požiadavky na prispievanie
 
-- automaticky pri prvom PR (Pred vykonaním zmien vytvorte fork repozitára do svojho účtu)
-- Jeden PR na jednu logickú zmenu
-- nekombinujte nesúvisiace opravy (Ak je to možné, udržujte PR zamerané na konkrétnu tému a malé)
-- Bežné pracovné postupy
+- Podpíšte Microsoft CLA (automaticky pri prvom PR)
+- Pred vykonaním zmien forknite repozitár do svojho účtu
+- Jeden PR na jednu logickú zmenu (nekombinujte nesúvisiace opravy)
+- Ak je to možné, udržujte PR zamerané na konkrétnu tému a malé
 
-## Pridanie novej ukážky kódu
+## Bežné pracovné postupy
 
-### Prejdite do príslušného adresára lekcie
+### Pridanie novej ukážky kódu
 
-1. Vytvorte ukážku v podadresári
-2. alebo `python/` . `typescript/` Dodržiavajte konvenciu pomenúvania:
-3. Otestujte pomocou platných prihlasovacích údajov API `{provider}-{example-name}.{py|ts|js}`
-4. Zdokumentujte všetky nové premenné prostredia v súbore README lekcie
-5. Aktualizácia dokumentácie
+1. Prejdite do príslušného adresára lekcie
+2. Vytvorte ukážku v podadresári `python/` alebo `typescript/` podadresár
+3. Dodržiavajte konvenciu pomenovania: `{provider}-{example-name}.{py|ts|js}`
+4. Otestujte so skutočnými povereniami API
+5. Zdokumentujte všetky nové premenné prostredia v súbore README lekcie
 
-### Upravte súbor README.md v adresári lekcie
+### Aktualizácia dokumentácie
 
-1. Dodržiavajte pokyny pre Markdown
-2. identifikátory sledovania, relatívne odkazy (Aktualizáciu prekladov zabezpečujú GitHub Actions)
-3. neupravujte ich ručne (Overte platnosť všetkých odkazov)
-4. Práca s Dev Containers
+1. Upravte README.md v adresári lekcie
+2. Dodržiavajte pokyny pre Markdown (identifikátory sledovania, relatívne odkazy)
+3. Aktualizácie prekladov spracúvajú GitHub Actions (neupravujte ich manuálne)
+4. Skontrolujte platnosť všetkých odkazov
 
-### Repozitár obsahuje
+### Práca s Dev Containers
 
-1. Skript po vytvorení automaticky nainštaluje závislosti Pythonu `.devcontainer/devcontainer.json`
-2. Rozšírenia pre Python a Jupyter sú predkonfigurované
-3. Prostredie je založené na
-4. , pričom funkcia Pythonu vyberá Python 3.14.11 `mcr.microsoft.com/devcontainers/universal:2.13`Nasadenie a publikovanie
+1. Repozitár obsahuje `.devcontainer/devcontainer.json`
+2. Skript po vytvorení automaticky nainštaluje závislosti Pythonu
+3. Rozšírenia pre Python a Jupyter sú predkonfigurované
+4. Prostredie je založené na `mcr.microsoft.com/devcontainers/universal:2.13`, pričom funkcia Pythonu vyberá Python 3.14.11
 
-## Toto je vzdelávací repozitár – nemá proces nasadzovania. Učebné osnovy sa používajú prostredníctvom:
+## Nasadenie a publikovanie
 
-Repozitár GitHub
+Ide o vzdelávací repozitár – proces nasadenia neexistuje. Učebné osnovy sa používajú prostredníctvom:
 
-1. **Priamy prístup ku kódu a dokumentácii**: GitHub Codespaces
-2. **Okamžité vývojové prostredie s predkonfigurovaným nastavením**: Microsoft Learn
-3. **Obsah môže byť publikovaný na oficiálnej vzdelávacej platforme**: docsify
-4. **Dokumentačná lokalita vytvorená zo súborov Markdown**: pozrite si (a `docsifytopdf.js` Vytvorenie dokumentačnej lokality `package.json`)
+1. **Repozitár GitHub**: Priamy prístup ku kódu a dokumentácii
+2. **GitHub Codespaces**: Okamžité vývojové prostredie s predkonfigurovaným nastavením
+3. **Microsoft Learn**: Obsah sa môže publikovať aj na oficiálnej vzdelávacej platforme
+4. **docsify**: Dokumentačná stránka vytvorená z Markdownu (pozrite si `docsifytopdf.js` a `package.json`)
 
-### Riešenie problémov
+### Vytvorenie dokumentačnej stránky
 
 ```bash
 # Generate PDF from documentation (if needed)
 npm run convert
 ```
 
-## Bežné problémy
+## Riešenie problémov
 
-### Chyby pri importe v Pythone
+### Bežné problémy
 
-**Uistite sa, že je aktivované virtuálne prostredie**:
-- Spustite
-- Skontrolujte, či je verzia Pythonu 3.12 alebo novšia `pip install -r requirements.txt`
-- odporúča sa 3.14.11 (Chyby pri zostavovaní TypeScriptu)
+**Chyby pri importe v Pythone**:
+- Skontrolujte, či je aktivované virtuálne prostredie
+- Spustite `pip install -r requirements.txt`
+- Skontrolujte, či je verzia Pythonu 3.12 alebo novšia (odporúča sa 3.14.11)
 
-**Spustite**:
-- v adresári konkrétnej aplikácie `npm install` Skontrolujte kompatibilitu verzie Node.js
-- Vymažte
-- a v prípade potreby ich znova nainštalujte `node_modules` Chyby pri overovaní API
+**Chyby pri zostavovaní TypeScriptu**:
+- Spustite `npm install` v konkrétnom adresári aplikácie
+- Skontrolujte, či je verzia Node.js kompatibilná
+- Vymažte `node_modules` a v prípade potreby ich znova nainštalujte
 
-**Overte, či súbor**:
-- existuje a obsahuje správne hodnoty `.env` Skontrolujte, či sú kľúče API platné a neexpirované
-- Uistite sa, že URL adresy koncových bodov sú správne pre váš región
-- Chýbajúce premenné prostredia
+**Chyby pri overovaní API**:
+- Overte, či `.env` súbor existuje a obsahuje správne hodnoty
+- Skontrolujte, či sú kľúče API platné a či nevypršala ich platnosť
+- Uistite sa, že adresy URL koncových bodov sú správne pre váš región
 
-**Skopírujte**:
-- do `.env.copy` Vyplňte všetky požadované hodnoty pre lekciu, na ktorej pracujete `.env`
-- Po aktualizácii reštartujte aplikáciu
-- Ďalšie zdroje `.env`
+**Chýbajúce premenné prostredia**:
+- Skopírujte `.env.copy` do `.env`
+- Vyplňte všetky požadované hodnoty pre lekciu, na ktorej pracujete
+- Po aktualizácii reštartujte aplikáciu `.env`
 
-## Príručka na nastavenie kurzu
+## Ďalšie zdroje
 
-- [Pokyny na prispievanie](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Pravidlá správania](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
-- [Bezpečnostné zásady](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
-- [Zbierka pokročilých ukážok kódu](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [Poznámky špecifické pre projekt](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [Sprievodca nastavením kurzu](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [Pokyny na prispievanie](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Pravidlá správania](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Bezpečnostné zásady](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
+- [Azure AI na Discorde](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+- [Zbierka pokročilých ukážok kódu](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
-## Ide o
+## Poznámky ku konkrétnemu projektu
 
-- vzdelávací repozitár **zameraný na učenie, nie na produkčný kód** Ukážky sú zámerne jednoduché a zamerané na výučbu konceptov
-- Kvalita kódu je vyvážená s ohľadom na zrozumiteľnosť pri výučbe
+- Toto je **vzdelávací repozitár** zameraný na učenie, nie na produkčný kód
+- Príklady sú zámerne jednoduché a zamerané na výučbu konceptov
+- Kvalita kódu sa vyvažuje s jeho zrozumiteľnosťou na vzdelávacie účely
 - Každá lekcia je samostatná a možno ju absolvovať nezávisle
 - Repozitár podporuje viacerých poskytovateľov API: Azure OpenAI, OpenAI, Microsoft Foundry Models a offline poskytovateľov, ako sú Foundry Local a Ollama
-- .
-- Obsah je viacjazyčný vďaka automatizovaným pracovným postupom prekladu
-- Aktívna komunita na Discorde pre otázky a podporu
+- Obsah je viacjazyčný a prekladové procesy sú automatizované
+- Aktívna komunita na Discorde, kde môžete klásť otázky a získať podporu
 
 ---
 

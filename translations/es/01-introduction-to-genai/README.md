@@ -133,7 +133,6 @@ A: 3, un LLM es no determinista, la respuesta varía, sin embargo, puedes contro
 
 Después de completar esta lección, revisa nuestra [colección de Aprendizaje sobre IA Generativa](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) para seguir elevando tu conocimiento en IA Generativa.
 
-
 Dirígete a la Lección 2 donde veremos cómo [explorar y comparar diferentes tipos de LLM](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---

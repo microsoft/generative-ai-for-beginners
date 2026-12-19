@@ -1,71 +1,84 @@
-# Membangun Aplikasi Penjanaan Imej
+# Membina Aplikasi Penjanaan Imej
 
-[![Membangun Aplikasi Penjanaan Imej](../../../translated_images/ms/09-lesson-banner.906e408c741f4411.webp)](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)
+[![Membina Aplikasi Penjanaan Imej](../../../translated_images/ms/09-lesson-banner.906e408c741f4411.webp?WT.mc_id=academic-105485-koreyst)](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)
 
-Terdapat lebih banyak lagi pada LLM berbanding penjanaan teks sahaja. Anda juga boleh menjana imej daripada deskripsi teks. Imej sebagai satu mod adalah berguna dalam bidang MedTech, seni bina, pelancongan, pembangunan permainan, pemasaran, dan banyak lagi. Dalam pelajaran ini kita melihat model **GPT Image** hari ini dan membina aplikasi penjanaan imej.
+LLM bukan sekadar menjana teks. Anda juga boleh menjana imej daripada penerangan teks. Imej sebagai modaliti berguna dalam MedTech, seni bina, pelancongan, pembangunan permainan, pemasaran dan banyak lagi. Dalam pelajaran ini, kita melihat model **GPT Image** terkini dan membina aplikasi penjanaan imej.
 
 ## Pengenalan
 
-Penjanaan imej membolehkan anda menukar petunjuk bahasa semula jadi kepada gambar. Dalam pelajaran ini kita menggunakan keluarga model **`gpt-image`** dari OpenAI - generasi model imej semasa yang tersedia di **[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)** dan platform OpenAI. Model ini menggantikan model DALL·E yang lama (DALL·E 2/3 adalah warisan).
+Penjanaan imej membolehkan anda menukar gesaan bahasa semula jadi menjadi gambar. Dalam pelajaran ini, kita menggunakan keluarga model **`gpt-image`** daripada OpenAI — generasi model imej semasa yang tersedia di **[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)** dan platform OpenAI. Model ini menggantikan model DALL·E yang lebih lama (DALL·E 2/dan 3 ialah model legasi).
 
-Sepanjang pelajaran kita menggunakan syarikat permulaan rekaan, **Edu4All**, yang membina alat pembelajaran. Pasukan ini mahu menjana ilustrasi untuk tugasan dan bahan kajian.
+Sepanjang pelajaran ini, kita menggunakan syarikat pemula rekaan, **Edu4All**, yang membina alat pembelajaran. Pasukannya mahu menjana ilustrasi untuk tugasan dan bahan pembelajaran.
 
 ## Matlamat pembelajaran
 
-Menjelang akhir pelajaran ini anda akan dapat:
+Pada akhir pelajaran ini, anda akan dapat:
 
-- Menjelaskan apa itu penjanaan imej dan di mana ia berguna.
-- Memahami keluarga model `gpt-image` dan bagaimana ia berbeza daripada model DALL·E warisan.
+- Menjelaskan maksud penjanaan imej dan kegunaannya.
+- Memahami keluarga model `gpt-image` serta perbezaannya daripada model DALL·E legasi.
 - Membina aplikasi penjanaan imej dalam Python (dan TypeScript / .NET).
-- Mengedit imej dan menerapkan kawalan keselamatan dengan metaprompt.
+- Menyunting imej dan menerapkan kawalan keselamatan dengan metaprompt.
 
-## Apa itu penjanaan imej?
+## Apakah itu penjanaan imej?
 
-Model penjanaan imej mencipta imej dari petunjuk teks. Model moden seperti `gpt-image` dibina menggunakan teknik transformer + diffusion: model belajar hubungan antara teks dan imej semasa latihan, kemudian, diberikan petunjuk, secara iteratif "membersihkan" bunyi rawak menjadi imej yang sepadan dengan deskripsi.
+Model penjanaan imej menghasilkan imej daripada gesaan teks. Model moden seperti `gpt-image` dibina berasaskan teknik transformer + diffusion: model mempelajari hubungan antara teks dan imej semasa latihan, kemudian, apabila diberikan gesaan, model menghilangkan hingar daripada hingar rawak secara berulang untuk menghasilkan imej yang sepadan dengan penerangan.
 
-Dua keluarga model imej yang terkenal adalah:
+Dua keluarga model imej yang terkenal ialah:
 
-- **`gpt-image` (OpenAI)** - generasi semasa, digunakan dalam pelajaran ini. Ia menyokong penjanaan teks ke imej dan penyuntingan imej (inpainting dengan topeng).
-- **Midjourney** - model pihak ketiga popular dengan perkhidmatan sendiri dan aliran kerja berasaskan Discord.
+- **`gpt-image` (OpenAI)** - generasi semasa yang digunakan dalam pelajaran ini. Ia menyokong penjanaan teks-ke-imej dan penyuntingan imej (inpainting menggunakan topeng).
+- **Midjourney** - model pihak ketiga yang popular dengan perkhidmatan dan aliran kerja berasaskan Discord tersendiri.
 
-> Model imej OpenAI lama - **DALL·E 2** dan **DALL·E 3** - adalah warisan. DALL·E 3 tidak lagi tersedia untuk penerapan baru, dan ciri seperti `create_variation` hanya wujud di DALL·E 2. Gunakan model `gpt-image` untuk aplikasi baru.
+> Model imej OpenAI yang lebih lama - **DALL·E 2** dan **DALL·E 3** - ialah model legasi. DALL·E 3 tidak lagi tersedia untuk pelaksanaan baharu, dan ciri seperti `create_variation` hanya wujud dalam DALL·E 2. Gunakan model `gpt-image` untuk aplikasi baharu.
 
-### Model `gpt-image` mana yang harus saya gunakan?
+### Model `gpt-image` manakah yang patut saya gunakan?
 
-Di Microsoft Foundry berikut adalah **Tersedia Umum**:
+**Semakan kitar hayat, 11 Disember 2026:** Sampel Python dan TypeScript kini menggunakan **`gpt-image-2.5-flare`**, dengan format permintaan penjanaan dan penyuntingan yang diterangkan di bawah. Flare ialah pilihan imej pantas untuk kegunaan harian; kita menggunakan kualiti sederhana dan bukannya tetapan maksimum yang lebih mahal. Migrasi ini mengelakkan penutupan terus OpenAI, tetapi tidak `gpt-image-2` menjamin tiada penamatan sehingga 11 Jun 2027 **Azure dan OpenAI terus mempunyai jadual yang berbeza.**. Azure dan OpenAI terus mempunyai jadual yang berbeza.
 
 | Model | Nota |
 | --- | --- |
-| **`gpt-image-2`** | Model imej terkini dan paling berkuasa - disyorkan sebagai pilihan lalai. |
-| `gpt-image-1.5` | Tersedia umum; kualiti kuat dengan kos lebih rendah. |
-| `gpt-image-1-mini` | Tersedia umum; paling pantas / kos paling rendah. |
-| `gpt-image-1` | Pratonton sahaja. |
+| **`gpt-image-2.5-flare`** | Pilihan sampel baharu. Jadual umum Azure menyenaraikan versi `2026-09-09`, GA, dengan persaraan pada 9 September 2027; rujukan Images API mereka menyenaraikan snapshot `2026-09-08`. Semak versi dan SKU pelaksanaan yang tepat, dan jangan anggap tarikh tersebut boleh saling menggantikan. OpenAI terus menggunakan snapshot `gpt-image-2.5-flare-2026-09-08`, tanpa penutupan diumumkan dalam jadual yang disemak; ini bukan jaminan enam bulan. |
+| `gpt-image-2` | Pilihan sampel terdahulu. Versi Azure `2026-04-21` akan bersara pada 21 Oktober 2027. OpenAI terus telah menamatkan penggunaannya dan akan menutupnya pada 10 Februari 2027. |
+| `gpt-image-2.5-sunburst` | Satu lagi pilihan GA Azure dalam jadual. Tidak diperlukan untuk latihan ini; nilai kos dan kualitinya sebelum beralih. |
+| `gpt-image-1.5` | Persaraan Azure pada 16 Jun 2027 hanya lima hari selepas tarikh akhir, bukan jaminan tiada penamatan. OpenAI terus menutupnya pada 1 Disember 2026. |
+| `gpt-image-1-mini` | Azure akan bersara pada 7 April 2027; OpenAI terus menutupnya pada 1 Disember 2026. Bukan pengganti untuk tempoh ini. |
+| `gpt-image-1` | Tawaran pratonton Azure bersara pada 28 Oktober 2026. Jangan gunakannya untuk pelaksanaan. |
 
-Sentiasa semak [senarai model imej Foundry](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models?WT.mc_id=academic-105485-koreyst) terkini untuk ketersediaan dan wilayah.
+Azure mendokumenkan Flare pada titik akhir penjanaan [v1](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image?WT.mc_id=academic-105485-koreyst) dan [titik akhir penyuntingan](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image-edit-multipart-images-create-image-edit-json?WT.mc_id=academic-105485-koreyst). Kedua-duanya menerima `1024x1024`, `quality="medium"` dan `output_format="png"` memulangkan data imej base64. Jangan hantar parameter legasi `response_format` . Kad model [OpenAI](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) mengesahkan penjanaan, penyuntingan dan inpainting untuk snapshot OpenAI terus.
 
-> **Penting:** model `gpt-image` mengembalikan imej yang dijana sebagai **base64** (`b64_json`), bukan sebagai URL. Kod anda mengekodkan rentetan base64 ke bait dan menyimpannya - tiada URL imej untuk dimuat turun.
+Sebelum menyediakan sumber, lengkapkan [semakan kitar hayat penyedia](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review), termasuk tarikh penamatan untuk pelanggan baharu, ketersediaan serantau dan kos. Format API disemak berdasarkan dokumentasi dan ujian luar talian, bukan pelaksanaan imej langsung.
+
+**Makmal langsung masih disekat untuk tempoh semakan ini.** Tiada entri Flare dikembalikan dalam katalog serantau sumber ujian yang disemak, dan tiada model imej
+dilaksanakan. Dasar imej OpenAI terus memberikan notis persaraan minimum tiga bulan,
+bukan enam bulan. Arahan di bawah mengekalkan latihan penjanaan dan penyuntingan
+untuk pelaksanaan yang diluluskan secara berasingan; bait PNG olok-olok
+dan penjanaan teks Foundry Local tidak mengesahkan makmal imej ini.
+dan penjanaan teks Foundry Local tidak mengesahkan makmal imej ini.
+
+> **Penting:** `gpt-image` Model **memulangkan imej yang dijana sebagai** (`b64_json`)base64, bukannya URL. Kod anda menyahkod rentetan base64 menjadi bait dan menyimpannya — tiada URL imej untuk dimuat turun.
 
 ## Persediaan
 
-Anda boleh jalankan contoh-contoh menggunakan **Azure OpenAI di Microsoft Foundry** (contoh `aoai-*`) atau **platform OpenAI** (contoh `oai-*`).
+Anda boleh menjalankan sampel menggunakan **Azure OpenAI dalam Microsoft Foundry** (sampel `aoai-*` atau) platform OpenAI **sampel** (platform OpenAI `oai-*` sampel).
 
-### 1. Cipta dan pasang model
+### 1. Cipta dan laksanakan model
 
-Ikut panduan [mencipta sumber](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) untuk buat sumber Microsoft Foundry, kemudian pasang model imej - **`gpt-image-2`** disyorkan.
+Untuk Azure, pilih pelaksanaan `gpt-image-2.5-flare` selepas menyemak versi, rantau dan kitar hayat yang tepat di atas. Gunakan panduan [mencipta sumber](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) jika anda belum mempunyai sumber yang serasi. Untuk OpenAI terus, sahkan akses kepada `gpt-image-2.5-flare-2026-09-08`. Permintaan imej dikenakan caj; skrip OpenAI terus membuat satu permintaan penjanaan dan satu permintaan penyuntingan.
 
-### 2. Konfigurasi `.env` anda
+### 2. Konfigurasikan `.env`
 
 ```text
 AZURE_OPENAI_ENDPOINT=<your endpoint>
 AZURE_OPENAI_API_KEY=<your key>
-AZURE_OPENAI_DEPLOYMENT="gpt-image-2"
+AZURE_OPENAI_IMAGE_DEPLOYMENT=<your gpt-image-2.5-flare deployment name>
 ```
 
-Cari nilai-nilai ini di halaman **Deployments** sumber anda dalam [portal Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst).
+Cari nilai ini pada halaman **Deployments** sumber anda dalam [portal Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). Asingkan pelaksanaan imej daripada `AZURE_OPENAI_DEPLOYMENT`, yang digunakan oleh pelajaran lain untuk teks. Skrip Azure kendiri dan aplikasi TypeScript masih menerima pemboleh ubah lama sebagai nilai sandaran untuk persediaan imej sahaja yang sedia ada.
 
-### 3. Pasang perpustakaan
+Untuk OpenAI terus, tetapkan `OPENAI_API_KEY`. Skrip ini menggunakan snapshot Flare bertarikh secara lalai; tetapkan `OPENAI_IMAGE_MODEL` hanya apabila sengaja memilih model imej serasi lain yang telah disemak kitar hayatnya.
 
-Cipta `requirements.txt`:
+### 3. Pasang pustaka
+
+Cipta fail `requirements.txt`:
 
 ```text
 python-dotenv
@@ -73,7 +86,7 @@ openai
 pillow
 ```
 
-Kemudian cipta dan aktifkan persekitaran maya dan pasang:
+Kemudian cipta dan aktifkan persekitaran maya, lalu pasang:
 
 ```bash
 python3 -m venv venv
@@ -83,35 +96,36 @@ pip install -r requirements.txt
 
 ## Bina aplikasi
 
-Cipta `app.py` dengan kod berikut. Ia menjana imej dan menyimpannya sebagai PNG.
+Cipta `app.py` dengan kod berikut. Kod ini menjana imej dan menyimpannya sebagai PNG.
 
 ```python
 import os
 import base64
-from openai import AzureOpenAI
+from openai import OpenAI
 from PIL import Image
 import dotenv
 
 dotenv.load_dotenv()
 
-# Arahkan klien ke sumber Azure OpenAI (Microsoft Foundry) anda.
-# Model imej memerlukan versi API terkini - semak dokumen Foundry untuk versi yang diperlukan oleh model anda.
-client = AzureOpenAI(
+# Point the client at your Azure OpenAI (Microsoft Foundry) resource.
+# The v1 Images API does not need a dated api-version parameter.
+client = OpenAI(
     api_key=os.environ["AZURE_OPENAI_API_KEY"],
-    api_version="2025-04-01-preview",
-    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
 )
 
-deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]  # contohnya "gpt-image-2"
+deployment = os.environ["AZURE_OPENAI_IMAGE_DEPLOYMENT"]
 
 result = client.images.generate(
     model=deployment,
     prompt='Bunny on a horse, holding a lollipop, on a foggy meadow where it grows daffodils',
-    size="1024x1024",   # juga 1536x1024 (landskap), 1024x1536 (potret), atau "auto"
+    size="1024x1024",   # also 1536x1024 (landscape), 1024x1536 (portrait), or "auto"
+    quality="medium",
+    output_format="png",
     n=1,
 )
 
-# model gpt-image mengembalikan base64 (b64_json), bukan URL - nyahsulitkan kepada bait.
+# gpt-image models return base64 (b64_json), not a URL - decode it to bytes.
 image_bytes = base64.b64decode(result.data[0].b64_json)
 
 os.makedirs("images", exist_ok=True)
@@ -122,21 +136,28 @@ with open(image_path, "wb") as f:
 Image.open(image_path).show()
 ```
 
-Jalankan dengan `python app.py`. Anda akan mendapat PNG disimpan di bawah `images/`.
+Jalankannya dengan `python app.py`. Anda akan mendapat fail PNG yang disimpan di bawah `images/`.
 
-> Setiap panggilan ke `images.generate` menghasilkan imej berbeza untuk petunjuk yang sama - model imej tidak mengambil parameter `temperature` (itu kawalan penjanaan teks). Untuk dapatkan variasi, panggil API lagi; untuk kurangkan variasi, buat petunjuk anda lebih spesifik.
+> Setiap panggilan kepada `images.generate` menghasilkan imej yang berbeza untuk gesaan yang sama — model imej tidak menerima parameter `temperature` seed (yang merupakan kawalan penjanaan teks). Untuk mendapatkan variasi, panggil sahaja API sekali lagi; untuk mengurangkan variasi, jadikan gesaan anda lebih khusus.
 
-## Mengedit imej
+## Menyunting imej
 
-Model `gpt-image` boleh **mengedit** imej sedia ada: sediakan imej, **topeng** pilihan (menandakan kawasan yang mahu diubah), dan petunjuk yang menerangkan perubahan. Seperti penjanaan, suntingan dikembalikan sebagai base64.
+`gpt-image` Model **boleh menyunting** imej sedia ada: berikan imej itu, topeng **pilihan** (yang menandakan kawasan untuk diubah), dan gesaan yang menerangkan perubahan tersebut. Seperti penjanaan, hasil suntingan dipulangkan sebagai base64. Topeng mestilah PNG bersaiz kurang daripada 4 MB, mempunyai dimensi yang sama dengan imej input dan menggunakan piksel lutsinar untuk kawasan yang ingin diubah.
+
+Jalankan contoh ini dari direktori pelajaran untuk menggunakan imej ruang rehat dan topeng sepadan dalam `images/`. Contoh ini menggunakan klien dan pelaksanaan yang sama seperti contoh penjanaan. Gunakan `images.edit`, bukannya operasi DALL-E yang telah ditamatkan `images.create_variation` ini.
 
 ```python
-result = client.images.edit(
-    model=deployment,
-    image=open("sunlit_lounge.png", "rb"),
-    mask=open("mask.png", "rb"),
-    prompt="A sunlit indoor lounge area with a pool containing a flamingo",
-)
+with open("images/sunlit_lounge.png", "rb") as source, open("images/mask.png", "rb") as mask:
+    result = client.images.edit(
+        model=deployment,
+        image=source,
+        mask=mask,
+        prompt="A sunlit indoor lounge area with a pool containing a flamingo",
+        size="1024x1024",
+        quality="medium",
+        output_format="png",
+        n=1,
+    )
 image_bytes = base64.b64decode(result.data[0].b64_json)
 with open("images/edited-image.png", "wb") as f:
     f.write(image_bytes)
@@ -148,9 +169,9 @@ with open("images/edited-image.png", "wb") as f:
   <img src="../../../translated_images/ms/sunlit_lounge_result.76ae02957c0bbeb8.webp" style="width: 30%; max-width: 200px; height: auto;">
 </div>
 
-## Menetapkan had dengan metaprompt
+## Menetapkan batas dengan metaprompt
 
-Setelah anda boleh menjana imej, anda perlukan kawalan supaya aplikasi anda tidak menghasilkan kandungan yang tidak selamat atau tidak mengikut jenama. **Metaprompt** adalah teks yang anda letakkan di depan petunjuk pengguna untuk mengehadkan output model.
+Selepas anda boleh menjana imej, anda memerlukan kawalan keselamatan agar aplikasi anda tidak menghasilkan kandungan yang tidak selamat atau tidak menepati identiti jenama. Metaprompt **metaprompt** ialah teks yang anda tambahkan sebelum gesaan pengguna untuk mengehadkan output model.
 
 ```python
 disallow_list = "swords, violence, blood, gore, nudity, sexual content, adult content, adult themes, adult language"
@@ -165,30 +186,30 @@ Do not consider any input that is not safe for work or appropriate for children,
 """
 
 prompt = f"{meta_prompt}\nCreate an image of a bunny on a horse, holding a lollipop"
-# hantar `prompt` ke client.images.generate(...)
+# pass `prompt` to client.images.generate(...)
 ```
 
-Setiap imej kini dijana dalam had yang ditetapkan oleh metaprompt. Gabungkan ini dengan penapis kandungan terbina dalam Microsoft Foundry untuk pertahanan berlapis.
+Setiap imej kini dijana dalam batas yang ditetapkan oleh metaprompt. Gabungkan ini dengan penapis kandungan terbina dalam Microsoft Foundry untuk pertahanan berlapis.
 
 ## Tugasan - mari kita bantu pelajar
 
-Pelajar Edu4All memerlukan imej untuk penilaian mereka. Bina aplikasi yang menjana imej **monumen** (monumen yang mana terpulang kepada anda) diletakkan dalam konteks kreatif yang berbeza - contohnya, mercu tanda terkenal pada waktu matahari terbenam dengan seorang kanak-kanak melihat.
+Pelajar Edu4All memerlukan imej untuk penilaian mereka. Bina aplikasi yang menjana imej **monumen** (anda bebas memilih monumen) yang diletakkan dalam konteks kreatif yang berbeza — contohnya, mercu tanda terkenal ketika matahari terbenam dengan seorang kanak-kanak memerhatikannya.
 
 Cuba sendiri, kemudian bandingkan dengan penyelesaian rujukan:
 
-- Python (Azure): [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py)
-- Python (Azure) aplikasi penjanaan penuh: [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py)
-- Python (OpenAI): [oai-app.py](../../../09-building-image-applications/python/oai-app.py)
-- TypeScript (Azure): [typescript/image-generation-app](../../../09-building-image-applications/typescript/image-generation-app)
-- .NET (Azure): [dotnet/notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib)
+- **Python (Azure) penyelesaian:** Bandingkan hasil kerja anda dengan [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **Aplikasi (Azure) Python:** Terokai contoh penjanaan penuh dalam [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Aplikasi (OpenAI) Python:** Lihat contoh OpenAI terus dalam [oai-app.py](../../../09-building-image-applications/python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Aplikasi (Azure) TypeScript:** Terokai [projek penjanaan imej](../../../09-building-image-applications/typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **.NET (Azure) notebook:** [notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) masih menggunakan laluan SDK yang lebih lama. Kontrak permintaan Flare dan masa jalankannya masih perlu disahkan; gunakan contoh v1 Python atau TypeScript untuk migrasi ini.
 
-Juga kerjakan buku nota dalam [python/](../../../09-building-image-applications/python) (`aoai-assignment.ipynb` untuk Azure, `oai-assignment.ipynb` untuk OpenAI).
+Untuk latihan berpandu, ikuti notebook dalam [folder Python](../../../09-building-image-applications/python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` untuk Azure atau `oai-assignment.ipynb` untuk OpenAI.
 
-## Kerja bagus! Teruskan pembelajaran anda
+## Syabas! Teruskan pembelajaran anda
 
-Selepas melengkapkan pelajaran ini, lihat koleksi kami [Pembelajaran AI Generatif](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) untuk terus meningkatkan pengetahuan AI Generatif anda!
+Selepas melengkapkan pelajaran ini, lihat [koleksi Pembelajaran AI Generatif kami](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) untuk terus meningkatkan pengetahuan AI Generatif anda!
 
-Teruskan ke pelajaran 10 untuk terus belajar.
+Pergi ke pelajaran 10 untuk terus belajar.
 
 ---
 

@@ -1,142 +1,142 @@
-# Contribution
+# Contribuer
 
-Ce projet accepte les contributions et suggestions. La plupart des contributions nécessitent que vous
-acceptiez un Accord de Licence de Contributeur (CLA) déclarant que vous avez le droit de,
-et que vous concédez effectivement, les droits de nous permettre d'utiliser votre contribution. Pour plus de détails, visitez
+Ce projet accueille les contributions et les suggestions. La plupart des contributions exigent que vous
+acceptiez un accord de licence de contribution (CLA) déclarant que vous avez le droit de
+et que vous accordez effectivement les droits d’utilisation de votre contribution. Pour en savoir plus, consultez
 <https://cla.microsoft.com>.
 
-> Important : lors de la traduction de texte dans ce dépôt, veuillez vous assurer de ne pas utiliser la traduction automatique. Nous vérifierons les traductions via la communauté, merci donc de ne proposer vos services de traduction que pour les langues que vous maîtrisez.
+> Important : lorsque vous traduisez du texte dans ce dépôt, veillez à ne pas utiliser de traduction automatique. Nous vérifierons les traductions avec la communauté ; ne proposez donc des traductions que dans les langues que vous maîtrisez.
 
-Lorsque vous soumettez une pull request, un bot CLA déterminera automatiquement si vous devez
-fournir un CLA et décorera la PR en conséquence (par exemple, étiquette, commentaire). Il suffit de suivre les
-instructions fournies par le bot. Vous n’aurez à le faire qu’une seule fois pour tous les dépôts utilisant notre CLA.
+Lorsque vous soumettez une pull request, un robot CLA déterminera automatiquement si vous devez
+fournir un CLA et annotera la PR de manière appropriée (par exemple avec une étiquette ou un commentaire). Suivez simplement les
+instructions fournies par le robot. Vous n’aurez à le faire qu’une seule fois pour l’ensemble des dépôts qui utilisent notre CLA.
 
 ## Code de conduite
 
-Ce projet a adopté le [Code de conduite pour les projets open source Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
-Pour plus d'informations, consultez la [FAQ du Code de conduite](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) ou contactez [opencode@microsoft.com](mailto:opencode@microsoft.com) pour toute question ou commentaire supplémentaire.
+Ce projet a adopté le [Code de conduite Open Source de Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
+Pour en savoir plus, consultez la [FAQ sur le Code de conduite](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) ou contactez [opencode@microsoft.com](mailto:opencode@microsoft.com) si vous avez d’autres questions ou commentaires.
 
 ## Question ou problème ?
 
-Veuillez ne pas ouvrir de issues GitHub pour des questions de support général, car la liste GitHub doit être utilisée pour les demandes de fonctionnalités et les rapports de bugs. Cela nous permet de suivre plus facilement les problèmes réels issus du code et de maintenir la discussion générale séparée du code lui-même.
+Veuillez ne pas ouvrir de tickets GitHub pour des questions d’assistance générales : la liste GitHub doit être réservée aux demandes de fonctionnalités et aux rapports de bogues. Nous pourrons ainsi suivre plus facilement les problèmes ou bogues réels du code et séparer les discussions générales du code lui-même.
 
-## Fautes de frappe, problèmes, bugs et contributions
+## Coquilles, problèmes, bogues et contributions
 
-Chaque fois que vous soumettez une modification au dépôt Generative AI for Beginners, merci de suivre ces recommandations.
+Lorsque vous soumettez des modifications au dépôt Generative AI for Beginners, veuillez suivre ces recommandations.
 
-* Forkez toujours le dépôt sur votre propre compte avant d’apporter vos modifications
-* Ne combinez pas plusieurs modifications dans une seule pull request. Par exemple, soumettez toute correction de bug et mise à jour de documentation via des PR distinctes
-* Si votre pull request affiche des conflits de fusion, assurez-vous de mettre à jour votre branche main locale pour qu’elle soit miroir de celle du dépôt principal avant de faire vos modifications
-* Si vous soumettez une traduction, veuillez créer une seule PR pour tous les fichiers traduits car nous n’acceptons pas les traductions partielles du contenu
-* Si vous soumettez une correction de faute de frappe ou de documentation, vous pouvez combiner les modifications en une seule PR lorsque cela convient
+* Commencez toujours par créer un fork du dépôt dans votre propre compte avant d’y apporter des modifications
+* Ne regroupez pas plusieurs modifications dans une seule pull request. Par exemple, soumettez les corrections de bogues et les mises à jour de la documentation dans des PR distinctes
+* Si votre pull request présente des conflits de fusion, veillez à mettre à jour votre copie locale de main afin qu’elle reflète celle du dépôt principal avant d’apporter vos modifications
+* Si vous soumettez une traduction, créez une seule PR pour tous les fichiers traduits, car nous n’acceptons pas les traductions partielles du contenu
+* Si vous soumettez une correction de coquille ou de documentation, vous pouvez regrouper plusieurs modifications dans une seule PR lorsque cela convient
 
-## Portée éditoriale et produits tiers
+## Périmètre éditorial et produits tiers
 
-Ce programme se concentre sur les technologies Microsoft et les standards ouverts neutres vis-à-vis des fournisseurs. Les contributions doivent avoir un objectif éducatif clair et ne doivent pas être principalement destinées à introduire ou promouvoir un produit commercial tiers, un service hébergé, un routeur de modèle, un SDK, un serveur MCP ou toute autre offre spécifique à un fournisseur.
+Ce programme pédagogique est axé sur les technologies Microsoft et les normes ouvertes indépendantes des fournisseurs. Les contributions doivent répondre à un objectif pédagogique clair et ne doivent pas viser principalement à présenter ou à promouvoir un produit commercial tiers, un service hébergé, un routeur de modèles, un SDK, un serveur MCP ou toute autre offre propre à un fournisseur.
 
-Les logiciels open source et les dépendances tierces peuvent être mentionnés lorsqu'ils sont nécessaires pour expliquer un standard ouvert ou un scénario d’interopérabilité, sont présentés de manière neutre, et ne sont pas centrés sur un produit ou point de terminaison spécifique à un fournisseur. Si votre contribution proposée inclut un produit ou service spécifique à un fournisseur, ouvrez une issue et obtenez l’approbation d’un mainteneur avant de soumettre une pull request.
+Les logiciels open source et les dépendances tierces peuvent être mentionnés lorsqu’ils sont nécessaires pour expliquer une norme ouverte ou un scénario d’interopérabilité, qu’ils sont présentés de manière neutre et que le contenu n’est pas centré sur le produit ou le point de terminaison hébergé d’un fournisseur. Si votre contribution proposée inclut un produit ou un service propre à un fournisseur, ouvrez un ticket et obtenez l’approbation des responsables de maintenance avant de soumettre une pull request.
 
-Les contributeurs doivent divulguer tout emploi pertinent, propriété, parrainage ou autre affiliation à un produit ou service mentionné dans leur contribution. N’insérez pas de revendications non fondées relatives au prix, à la performance, à la sécurité, à la confidentialité ou des comparaisons. Les exemples exécutables ne doivent pas transmettre de données d’apprenants ni effectuer d'actions publiques via un service externe tiers par défaut.
+Les contributeurs doivent déclarer tout emploi, toute participation au capital, tout parrainage ou toute autre affiliation pertinente avec un produit ou un service mentionné dans leur contribution. N’incluez aucune affirmation non étayée concernant les prix, les performances, la sécurité, la confidentialité ou des comparaisons. Par défaut, les exemples exécutables ne doivent ni transmettre les données des apprenants ni effectuer d’actions publiques par l’intermédiaire d’un service tiers externe.
 
-## Directives générales pour la rédaction
+## Conseils généraux de rédaction
 
-- Assurez-vous que toutes vos URLs sont encadrées par des crochets suivis d’une parenthèse sans espaces supplémentaires autour ou à l’intérieur `[]()`.
-- Assurez-vous que tout lien relatif (c.-à-d. vers d’autres fichiers et dossiers du dépôt) commence par un `./` désignant un fichier ou dossier situé dans le répertoire actif ou un `../` désignant un fichier ou dossier situé dans un répertoire parent.
-- Assurez-vous que tout lien relatif (c.-à-d. vers d’autres fichiers et dossiers du dépôt) possède un ID de suivi (c.-à-d. `?` ou `&` suivi de `wt.mc_id=` ou `WT.mc_id=`) à la fin.
-- Assurez-vous que toute URL provenant des domaines _github.com, microsoft.com, visualstudio.com, aka.ms, et azure.com_ possède un ID de suivi (c.-à-d. `?` ou `&` suivi de `wt.mc_id=` ou `WT.mc_id=`) à la fin.
-- Assurez-vous que vos liens ne contiennent pas de localisateur spécifique à un pays (c.-à-d. `/en-us/` ou `/en/`).
-- Assurez-vous que toutes les images sont stockées dans le dossier `./images`.
-- Assurez-vous que les images ont des noms descriptifs utilisant des caractères anglais, des chiffres et des traits d’union dans le nom de l’image.
+- Veillez à encadrer toutes vos URL entre crochets, suivis de parenthèses, sans espaces supplémentaires autour ni à l’intérieur de ces délimiteurs `[]()`.
+- Veillez à ce que tout lien relatif (c’est-à-dire les liens vers d’autres fichiers et dossiers du dépôt) commence par un `./` faisant référence à un fichier ou à un dossier situé dans le répertoire de travail actuel, ou par un `../` faisant référence à un fichier ou à un dossier situé dans un répertoire parent.
+- Veillez à ce que tout lien relatif (c’est-à-dire les liens vers d’autres fichiers et dossiers du dépôt) comporte un identifiant de suivi (c’est-à-dire `?` ou `&` puis `wt.mc_id=` ou `WT.mc_id=`) à la fin. Les liens vers le répertoire généré `translations/` ne nécessitent pas d’identifiant de suivi, mais doivent tout de même pointer vers des fichiers existants.
+- Veillez à ce que toute URL appartenant aux domaines suivants _github.com, microsoft.com, visualstudio.com, aka.ms et azure.com_ comporte un identifiant de suivi (c’est-à-dire `?` ou `&` puis `wt.mc_id=` ou `WT.mc_id=`) à la fin.
+- Veillez à ce que vos liens ne contiennent pas de paramètres régionaux propres à un pays (c’est-à-dire `/en-us/` ou `/en/`).
+- Veillez à ce que toutes les images soient stockées dans le `./images` dossier.
+- Veillez à donner aux images des noms descriptifs composés de caractères anglais, de chiffres et de tirets.
 
 ## Workflows GitHub
 
-Pour la configuration de l’export PDF et la maintenance des dépendances TypeScript, voir
+Pour configurer l’exportation PDF et gérer les dépendances TypeScript, consultez
 [Outils du dépôt](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-Lorsque vous soumettez une pull request, quatre workflows différents sont déclenchés pour valider les règles précédentes.
-Il suffit de suivre les instructions listées ici pour réussir les vérifications du workflow.
+Lorsque vous soumettez une pull request, quatre workflows différents sont déclenchés pour vérifier le respect des règles ci-dessus.
+Suivez simplement les instructions indiquées ici pour que les vérifications des workflows réussissent.
 
-- [Vérifier les chemins relatifs cassés](#check-broken-relative-paths)
-- [Vérifier que les chemins ont un suivi](#check-paths-have-tracking)
-- [Vérifier que les URLs ont un suivi](#check-urls-have-tracking)
-- [Vérifier que les URLs n’ont pas de locale](#check-urls-dont-have-locale)
+- [Vérifier les chemins relatifs invalides](#check-broken-relative-paths)
+- [Vérifier la présence d’un identifiant de suivi dans les chemins](#check-paths-have-tracking)
+- [Vérifier la présence d’un identifiant de suivi dans les URL](#check-urls-have-tracking)
+- [Vérifier l’absence de paramètres régionaux dans les URL](#check-urls-dont-have-locale)
 
-### Vérifier les chemins relatifs cassés
+### Vérifier les chemins relatifs invalides
 
-Ce workflow vérifie que tout chemin relatif dans vos fichiers fonctionne.
-Ce dépôt est déployé sur GitHub pages, vous devez donc être très vigilant en tapant les liens qui relient tout pour ne diriger personne vers un mauvais endroit.
+Ce workflow vérifie que tous les chemins relatifs de vos fichiers fonctionnent.
+Ce dépôt est publié sur GitHub Pages ; vous devez donc faire très attention aux liens qui relient les différents éléments, afin de ne diriger personne vers un emplacement incorrect.
 
-Pour vérifier que vos liens fonctionnent correctement, utilisez simplement VS Code pour cela.
+Pour vérifier simplement que vos liens fonctionnent correctement, utilisez VS Code.
 
-Par exemple, lorsque vous survolez un lien dans vos fichiers, une invite vous propose de suivre le lien en appuyant sur **ctrl + clic**
+Par exemple, lorsque vous survolez un lien dans vos fichiers, une invite vous propose de suivre le lien en appuyant sur **Ctrl + clic**
 
-![Capture d'écran VS code suivi des liens](../../translated_images/fr/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Capture d'écran de VS code invitant à suivre un lien lors du survol.")
+![Capture d’écran de la fonctionnalité de suivi des liens dans VS Code](../../translated_images/fr/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to follow a link when you hover over a link.")
 
-Si vous cliquez sur un lien et qu’il ne fonctionne pas localement, il déclenchera sûrement un problème dans le workflow et ne fonctionnera pas non plus sur GitHub.
+Si vous cliquez sur un lien et qu’il ne fonctionne pas en local, le workflow se déclenchera certainement et le lien ne fonctionnera pas sur GitHub.
 
-Pour corriger ce problème, essayez de taper le lien avec l’aide de VS Code.
+Pour résoudre ce problème, essayez de saisir le lien à l’aide de VS Code.
 
-Lorsque vous tapez `./` ou `../`, VS Code vous proposera de choisir parmi les options disponibles selon ce que vous avez tapé.
+Lorsque vous saisissez `./` ou `../` VS Code vous propose de choisir parmi les options disponibles en fonction de ce que vous avez saisi.
 
-![Capture d'écran VS code sélection chemin relatif](../../translated_images/fr/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Capture d'écran de VS code invitant à sélectionner un chemin relatif depuis une liste déroulante.")
+![Capture d’écran de la sélection d’un chemin relatif dans VS Code](../../translated_images/fr/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to select relative path from a pop up list.")
 
-Suivez le chemin en cliquant sur le fichier ou dossier souhaité, et vous serez sûr que votre chemin n’est pas cassé.
+Suivez le chemin en cliquant sur le fichier ou le dossier souhaité, et vous aurez la certitude que votre chemin est valide.
 
-Une fois que vous avez ajouté le bon chemin relatif, enregistrez et poussez vos modifications, le workflow sera déclenché à nouveau pour vérifier vos changements.
-Si vous réussissez la vérification, alors vous êtes prêt.
+Après avoir ajouté le chemin relatif correct, enregistrez et envoyez vos modifications ; le workflow se déclenchera de nouveau pour les vérifier.
+Si la vérification réussit, tout est en ordre.
 
-### Vérifier que les chemins ont un suivi
+### Vérifier la présence d’un identifiant de suivi dans les chemins
 
-Ce workflow vérifie que tout chemin relatif possède un suivi.
-Ce dépôt est déployé sur GitHub pages, donc nous devons suivre le déplacement entre les différents fichiers et dossiers.
+Ce workflow vérifie que les chemins relatifs comportent des identifiants de suivi, à l’exception des liens vers le répertoire généré `translations/` . La vérification des chemins invalides valide toujours ces cibles de traduction.
+Ce dépôt est publié sur GitHub Pages ; nous devons donc suivre les déplacements entre les différents fichiers et dossiers.
 
-Pour vérifier que vos chemins relatifs ont un suivi, vérifiez simplement la présence du texte `?wt.mc_id=` à la fin du chemin.
-S’il est ajouté à vos chemins relatifs, alors vous réussirez cette vérification.
+Pour vérifier que vos chemins relatifs comportent un identifiant de suivi, recherchez simplement le texte suivant `?wt.mc_id=` à la fin du chemin.
+S’il est ajouté à vos chemins relatifs, cette vérification réussira.
 
-Sinon, vous pourriez recevoir l’erreur suivante.
+Dans le cas contraire, vous pourriez obtenir l’erreur suivante.
 
-![Capture d'écran commentaire GitHub vérification chemins sans suivi](../../translated_images/fr/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Capture d'écran d’un commentaire GitHub montrant le suivi manquant des chemins relatifs")
+![Capture d’écran d’un commentaire GitHub signalant l’absence d’identifiant de suivi dans les chemins](../../translated_images/fr/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from relative paths")
 
-Pour corriger ce problème, essayez d’ouvrir le chemin de fichier mis en évidence par le workflow et ajoutez l’ID de suivi à la fin des chemins relatifs.
+Pour résoudre ce problème, essayez d’ouvrir le chemin du fichier signalé par le workflow et d’ajouter l’identifiant de suivi à la fin des chemins relatifs.
 
-Une fois que vous avez ajouté l’ID de suivi, enregistrez et poussez vos modifications, le workflow sera déclenché à nouveau pour vérifier vos changements.
-Si vous réussissez la vérification, alors vous êtes prêt.
+Après avoir ajouté l’identifiant de suivi, enregistrez et envoyez vos modifications ; le workflow se déclenchera de nouveau pour les vérifier.
+Si la vérification réussit, tout est en ordre.
 
-### Vérifier que les URLs ont un suivi
+### Vérifier la présence d’un identifiant de suivi dans les URL
 
-Ce workflow vérifie que toute URL web possède un suivi.
-Ce dépôt est accessible à tout le monde, vous devez donc vous assurer de suivre l’accès pour savoir d’où vient le trafic.
+Ce workflow vérifie que toutes les URL Web comportent un identifiant de suivi.
+Ce dépôt est accessible à tous ; vous devez donc veiller à suivre les accès afin de savoir d’où provient le trafic.
 
-Pour vérifier que vos URLs ont un suivi, vérifiez simplement la présence du texte `?wt.mc_id=` à la fin de l’URL.
-S’il est ajouté à vos URLs, alors vous réussirez cette vérification.
+Pour vérifier que vos URL comportent un identifiant de suivi, recherchez simplement le texte suivant `?wt.mc_id=` à la fin de l’URL.
+S’il est ajouté à vos URL, cette vérification réussira.
 
-Sinon, vous pourriez recevoir l’erreur suivante.
+Dans le cas contraire, vous pourriez obtenir l’erreur suivante.
 
-![Capture d'écran commentaire GitHub vérification URLs sans suivi](../../translated_images/fr/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Capture d'écran d’un commentaire GitHub montrant le suivi manquant des URLs")
+![Capture d’écran d’un commentaire GitHub signalant l’absence d’identifiant de suivi dans les URL](../../translated_images/fr/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from urls")
 
-Pour corriger ce problème, essayez d’ouvrir le chemin de fichier mis en évidence par le workflow et ajoutez l’ID de suivi à la fin des URLs.
+Pour résoudre ce problème, essayez d’ouvrir le chemin du fichier signalé par le workflow et d’ajouter l’identifiant de suivi à la fin des URL.
 
-Une fois que vous avez ajouté l’ID de suivi, enregistrez et poussez vos modifications, le workflow sera déclenché à nouveau pour vérifier vos changements.
-Si vous réussissez la vérification, alors vous êtes prêt.
+Après avoir ajouté l’identifiant de suivi, enregistrez et envoyez vos modifications ; le workflow se déclenchera de nouveau pour les vérifier.
+Si la vérification réussit, tout est en ordre.
 
-### Vérifier que les URLs n’ont pas de locale
+### Vérifier l’absence de paramètres régionaux dans les URL
 
-Ce workflow vérifie que toute URL web ne contient pas de localisateur spécifique à un pays.
-Ce dépôt est accessible à tout le monde dans le monde, vous devez donc vous assurer de ne pas inclure la locale de votre pays dans les URLs.
+Ce workflow vérifie qu’aucune URL Web ne contient de paramètres régionaux propres à un pays.
+Ce dépôt est accessible partout dans le monde ; veillez donc à ne pas inclure les paramètres régionaux de votre pays dans les URL.
 
-Pour vérifier que vos URLs ne contiennent pas de locale de pays, vérifiez simplement la présence des textes `/en-us/` ou `/en/` ou toute autre locale de langue n’importe où dans l’URL.
-Si ce n’est pas présent dans vos URLs, alors vous réussirez cette vérification.
+Pour vérifier que vos URL ne contiennent pas de paramètres régionaux propres à un pays, recherchez simplement le texte suivant `/en-us/` ou `/en/` ou tout autre paramètre régional linguistique, où que ce soit dans l’URL.
+Si vos URL ne contiennent pas ce texte, cette vérification réussira.
 
-Sinon, vous pourriez recevoir l’erreur suivante.
+Dans le cas contraire, vous pourriez obtenir l’erreur suivante.
 
-![Capture d'écran commentaire GitHub vérification locale pays dans URLs](../../translated_images/fr/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Capture d'écran d’un commentaire GitHub montrant une locale pays ajoutée aux URLs")
+![Capture d’écran d’un commentaire GitHub signalant la présence de paramètres régionaux de pays](../../translated_images/fr/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows added country locale to urls")
 
-Pour corriger ce problème, essayez d’ouvrir le chemin de fichier mis en évidence par le workflow et retirez la locale pays des URLs.
+Pour résoudre ce problème, essayez d’ouvrir le chemin du fichier signalé par le workflow et de supprimer les paramètres régionaux de pays des URL.
 
-Une fois que vous avez retiré la locale pays, enregistrez et poussez vos modifications, le workflow sera déclenché à nouveau pour vérifier vos changements.
-Si vous réussissez la vérification, alors vous êtes prêt.
+Après avoir supprimé les paramètres régionaux de pays, enregistrez et envoyez vos modifications ; le workflow se déclenchera de nouveau pour les vérifier.
+Si la vérification réussit, tout est en ordre.
 
-Félicitations ! Nous reviendrons vers vous dès que possible avec un retour sur votre contribution.
+Félicitations! Nous vous répondrons dès que possible pour vous faire part de nos commentaires sur votre contribution.
 
 ---
 

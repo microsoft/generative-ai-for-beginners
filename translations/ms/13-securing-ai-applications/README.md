@@ -1,168 +1,167 @@
-# Mengamankan Aplikasi AI Generatif Anda
+# Melindungi Aplikasi AI Generatif Anda
 
-[![Mengamankan Aplikasi AI Generatif Anda](../../../translated_images/ms/13-lesson-banner.14103e36b4bbf173.webp)](https://youtu.be/m0vXwsx5DNg?si=TYkr936GMKz15K0L)
+[![Melindungi Aplikasi AI Generatif Anda](../../../translated_images/ms/13-lesson-banner.14103e36b4bbf173.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/m0vXwsx5DNg?si=TYkr936GMKz15K0L)
 
 ## Pengenalan
 
 Pelajaran ini akan merangkumi:
 
 - Keselamatan dalam konteks sistem AI.
-- Risiko dan ancaman umum kepada sistem AI.
-- Kaedah dan pertimbangan untuk mengamankan sistem AI.
+- Risiko dan ancaman lazim terhadap sistem AI.
+- Kaedah dan pertimbangan untuk melindungi sistem AI.
 
 ## Matlamat Pembelajaran
 
-Selepas menamatkan pelajaran ini, anda akan memahami:
+Selepas melengkapkan pelajaran ini, anda akan memahami:
 
-- Ancaman dan risiko kepada sistem AI.
-- Kaedah dan amalan biasa untuk mengamankan sistem AI.
-- Bagaimana pelaksanaan ujian keselamatan dapat mencegah hasil yang tidak dijangka dan kemerosotan kepercayaan pengguna.
+- Ancaman dan risiko terhadap sistem AI.
+- Kaedah dan amalan lazim untuk melindungi sistem AI.
+- Cara melaksanakan pengujian keselamatan dapat mencegah hasil yang tidak dijangka dan hakisan kepercayaan pengguna.
 
-## Apa maksud keselamatan dalam konteks AI generatif?
+## Apakah maksud keselamatan dalam konteks AI generatif?
 
-Sebagai Teknologi Kecerdasan Buatan (AI) dan Pembelajaran Mesin (ML) semakin membentuk kehidupan kita, amat penting untuk melindungi bukan sahaja data pelanggan tetapi juga sistem AI itu sendiri. AI/ML semakin digunakan untuk menyokong proses membuat keputusan bernilai tinggi dalam industri di mana keputusan yang salah boleh mengakibatkan akibat yang serius.
+Memandangkan teknologi Kecerdasan Buatan (AI) dan Pembelajaran Mesin (ML) semakin membentuk kehidupan kita, adalah penting untuk melindungi bukan sahaja data pelanggan tetapi juga sistem AI itu sendiri. AI/ML semakin banyak digunakan untuk menyokong proses membuat keputusan bernilai tinggi dalam industri yang keputusan yang salah boleh mengakibatkan akibat yang serius.
 
-Berikut adalah perkara utama yang perlu dipertimbangkan:
+Berikut ialah perkara utama yang perlu dipertimbangkan:
 
-- **Kesan AI/ML**: AI/ML mempunyai kesan yang besar dalam kehidupan seharian dan oleh itu perlindungan mereka menjadi penting.
-- **Cabaran Keselamatan**: Kesan yang dimiliki AI/ML memerlukan perhatian yang betul bagi menangani keperluan untuk melindungi produk berasaskan AI daripada serangan canggih, sama ada oleh troll atau kumpulan terancang.
-- **Masalah Strategik**: Industri teknologi mesti secara proaktif menangani cabaran strategik untuk memastikan keselamatan pelanggan jangka panjang dan keselamatan data.
+- **Kesan AI/ML**: AI/ML memberikan kesan yang ketara terhadap kehidupan seharian, maka perlindungan terhadapnya menjadi penting.
+- **Cabaran Keselamatan**: Kesan AI/ML memerlukan perhatian sewajarnya untuk menangani keperluan melindungi produk berasaskan AI daripada serangan canggih, sama ada oleh pengacau atau kumpulan terancang.
+- **Masalah Strategik**: Industri teknologi mesti menangani cabaran strategik secara proaktif bagi memastikan keselamatan pelanggan dan keselamatan data untuk jangka panjang.
 
-Selain itu, model Pembelajaran Mesin kebanyakannya tidak mampu membezakan antara input berniat jahat dan data anomali yang tidak berbahaya. Sumber data latihan yang besar berasal dari set data awam yang tidak dikurasi dan tidak dimoderasi, yang terbuka kepada sumbangan pihak ketiga. Penyerang tidak perlu merosakkan set data apabila mereka bebas menyumbang kepada mereka. Dari masa ke masa, data berniat jahat dengan keyakinan rendah menjadi data dipercayai dengan keyakinan tinggi, jika struktur atau format data tetap betul.
+Selain itu, model Pembelajaran Mesin sebahagian besarnya tidak dapat membezakan antara input berniat jahat dengan data anomali yang tidak berbahaya. Sebahagian besar data latihan diperoleh daripada set data awam yang tidak dipilih susun atau disederhanakan, yang terbuka kepada sumbangan pihak ketiga. Penyerang tidak perlu menceroboh set data jika mereka bebas menyumbang kepadanya. Lama-kelamaan, data berniat jahat dengan keyakinan rendah menjadi data dipercayai dengan keyakinan tinggi, jika struktur data/dan pemformatannya kekal betul.
 
-Ini sebabnya penting untuk memastikan integriti dan perlindungan stor data yang digunakan model anda untuk membuat keputusan.
+Inilah sebabnya integriti dan perlindungan stor data yang digunakan oleh model anda untuk membuat keputusan amat penting untuk dipastikan.
 
 ## Memahami ancaman dan risiko AI
 
-Dalam konteks AI dan sistem berkaitan, pencemaran data menonjol sebagai ancaman keselamatan paling ketara hari ini. Pencemaran data adalah apabila seseorang sengaja mengubah maklumat yang digunakan untuk melatih AI, menyebabkan ia membuat kesilapan. Ini disebabkan ketiadaan kaedah pengesanan dan mitigasi piawai, berserta dengan kebergantungan kita pada set data awam yang tidak dipercayai atau tidak dikurasi untuk latihan. Untuk menjaga integriti data dan mengelakkan proses latihan yang cacat, penting untuk mengesan asal usul dan garis keturunan data anda. Jika tidak, pepatah lama “sampah masuk, sampah keluar” adalah benar, menyebabkan prestasi model terjejas.
+Dalam konteks AI dan sistem berkaitan, keracunan data merupakan ancaman keselamatan paling ketara pada hari ini. Keracunan data berlaku apabila seseorang sengaja mengubah maklumat yang digunakan untuk melatih AI, lalu menyebabkan AI membuat kesilapan. Hal ini berlaku kerana tiada kaedah pengesanan dan pengurangan risiko yang piawai, di samping kebergantungan kita pada set data awam yang tidak dipercayai atau tidak dipilih susun untuk latihan. Untuk mengekalkan integriti data dan mencegah proses latihan yang cacat, asal usul dan jejak data anda amat penting untuk dijejaki. Jika tidak, pepatah lama “sampah masuk, sampah keluar” tetap terpakai, lalu menjejaskan prestasi model.
 
-Berikut adalah contoh bagaimana pencemaran data boleh menjejaskan model anda:
+Berikut ialah contoh cara keracunan data boleh menjejaskan model anda:
 
-1. **Pembalikan Label**: Dalam tugas klasifikasi binari, penyerang sengaja membalikkan label sebahagian kecil data latihan. Contohnya, sampel yang tidak berbahaya dilabelkan sebagai berniat jahat, menyebabkan model mempelajari kaitan yang salah.\
-   **Contoh**: Penapis spam yang salah klasifikasi e-mel sah sebagai spam kerana label yang dimanipulasi.
-2. **Pencemaran Ciri**: Penyerang secara halus mengubah ciri dalam data latihan untuk memperkenalkan bias atau mengelirukan model.\
-   **Contoh**: Menambah kata kunci yang tidak relevan dalam penerangan produk untuk memanipulasi sistem cadangan.
-3. **Injeksi Data**: Menyuntik data jahat ke dalam set latihan untuk mempengaruhi tingkah laku model.\
-   **Contoh**: Memperkenalkan ulasan pengguna palsu untuk mengubah hasil analisis sentimen.
-4. **Serangan Pintu Belakang**: Penyerang memasukkan corak tersembunyi (pintu belakang) ke dalam data latihan. Model belajar mengenali corak ini dan berkelakuan jahat apabila dicetuskan.\
-   **Contoh**: Sistem pengecaman wajah yang dilatih dengan imej berpintu belakang yang salah mengenal pasti seorang individu tertentu.
+1. **Pembalikan Label**: Dalam tugasan pengelasan binari, pihak lawan sengaja membalikkan label bagi sebahagian kecil data latihan. Contohnya, sampel yang tidak berbahaya dilabel sebagai berniat jahat, lalu menyebabkan model mempelajari perkaitan yang salah.\
+   **Contoh**: Penapis spam tersalah mengelaskan e-mel yang sah sebagai spam akibat label yang dimanipulasi.
+2. **Keracunan Ciri**: Penyerang mengubah ciri dalam data latihan secara halus untuk memperkenalkan bias atau mengelirukan model.\
+   **Contoh**: Menambahkan kata kunci yang tidak berkaitan pada perihalan produk untuk memanipulasi sistem pengesyoran.
+3. **Suntikan Data**: Menyuntik data berniat jahat ke dalam set latihan untuk mempengaruhi tingkah laku model.\
+   **Contoh**: Memperkenalkan ulasan pengguna palsu untuk memesongkan hasil analisis sentimen.
+4. **Serangan Pintu Belakang**: Pihak lawan menyisipkan corak tersembunyi (pintu belakang) ke dalam data latihan. Model belajar mengenali corak ini lalu bertindak secara berniat jahat apabila dicetuskan.\
+   **Contoh**: Sistem pengecaman wajah yang dilatih dengan imej berpintu belakang sehingga tersalah mengenal pasti seseorang tertentu.
 
-MITRE Corporation telah menghasilkan [ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems)](https://atlas.mitre.org/?WT.mc_id=academic-105485-koreyst), sebuah pangkalan ilmu tentang taktik dan teknik yang digunakan oleh penyerang dalam serangan dunia nyata ke atas sistem AI.
+MITRE Corporation telah mencipta [ATLAS (Landskap Ancaman Bermusuhan untuk Sistem Kecerdasan Buatan)](https://atlas.mitre.org/?WT.mc_id=academic-105485-koreyst), pangkalan pengetahuan tentang taktik dan teknik yang digunakan oleh pihak lawan dalam serangan dunia sebenar terhadap sistem AI.
 
-> Terdapat semakin banyak kelemahan dalam sistem yang diperkasakan AI, kerana penggabungan AI meningkatkan permukaan serangan sistem sedia ada melebihi serangan siber tradisional. Kami membangunkan ATLAS untuk meningkatkan kesedaran tentang kelemahan unik dan yang sedang berkembang ini, ketika komuniti global semakin menggabungkan AI dalam pelbagai sistem. ATLAS dimodelkan selepas rangka kerja MITRE ATT&CK® dan taktik, teknik, dan prosedurnya (TTP) melengkapi yang ada dalam ATT&CK.
+> Bilangan kerentanan dalam sistem berdaya AI semakin meningkat, kerana penerapan AI memperluas permukaan serangan sistem sedia ada melebihi serangan siber tradisional. Kami membangunkan ATLAS untuk meningkatkan kesedaran tentang kerentanan unik dan berkembang ini, ketika komuniti global semakin menerapkan AI dalam pelbagai sistem. ATLAS dimodelkan berdasarkan rangka kerja MITRE ATT&CK® dan taktik, teknik serta prosedurnya (TTP) melengkapi yang terdapat dalam ATT&CK.
 
-Seperti rangka kerja MITRE ATT&CK® yang banyak digunakan dalam keselamatan siber tradisional untuk merancang senario pengemulasian ancaman maju, ATLAS menyediakan set TTP yang mudah dicari yang dapat membantu memahami dan bersedia mempertahankan serangan yang muncul.
+Sama seperti rangka kerja MITRE ATT&CK® yang digunakan secara meluas dalam keselamatan siber tradisional untuk merancang senario simulasi ancaman lanjutan, ATLAS menyediakan set TTP yang mudah dicari dan dapat membantu memahami serta membuat persediaan yang lebih baik untuk mempertahankan diri daripada serangan baharu.
 
-Selain itu, Open Web Application Security Project (OWASP) telah membuat "[Senarai 10 Teratas](https://llmtop10.com/?WT.mc_id=academic-105485-koreyst)" kelemahan paling kritikal yang ditemui dalam aplikasi yang menggunakan LLM. Senarai ini menonjolkan risiko ancaman seperti pencemaran data yang disebutkan serta yang lain seperti:
+Selain itu, Open Web Application Security Project (OWASP) telah menghasilkan “[senarai 10 Teratas](https://llmtop10.com/?WT.mc_id=academic-105485-koreyst)” tentang kerentanan paling kritikal yang ditemukan dalam aplikasi yang menggunakan LLM. Senarai ini mengetengahkan risiko ancaman seperti keracunan data yang disebut tadi, serta ancaman lain seperti:
 
-- **Suntikan Prompt**: teknik di mana penyerang memanipulasi Model Bahasa Besar (LLM) melalui input yang direka dengan teliti, menyebabkan ia berkelakuan di luar tingkah laku yang dimaksudkan.
-- **Kelemahan Rantaian Bekalan**: Komponen dan perisian yang membentuk aplikasi yang digunakan oleh LLM, seperti modul Python atau set data luaran, boleh dikompromi menyebabkan hasil tidak dijangka, bias diperkenalkan dan bahkan kelemahan dalam infrastruktur asas.
-- **Terlalu Bergantung**: LLM tidak sempurna dan cenderung untuk berhalusinasi, memberikan hasil yang tidak tepat atau tidak selamat. Dalam beberapa keadaan yang didokumenkan, orang telah menerima hasil tersebut secara langsung menyebabkan akibat negatif di dunia nyata.
+- **Suntikan Gesaan**: teknik yang digunakan penyerang untuk memanipulasi Model Bahasa Besar (LLM) melalui input yang direka dengan teliti, menyebabkan model berkelakuan di luar tujuan asalnya.
+- **Kerentanan Rantaian Bekalan**: Komponen dan perisian yang membentuk aplikasi yang digunakan oleh LLM, seperti modul Python atau set data luaran, juga boleh dikompromi sehingga mengakibatkan hasil yang tidak dijangka, bias yang diperkenalkan dan juga kerentanan dalam infrastruktur asas.
+- **Kebergantungan Berlebihan**: LLM boleh melakukan kesilapan dan cenderung berhalusinasi, lalu memberikan hasil yang tidak tepat atau tidak selamat. Dalam beberapa keadaan yang didokumenkan, orang ramai menerima hasil tersebut bulat-bulat sehingga membawa kepada akibat negatif yang tidak disengajakan di dunia nyata.
 
-Advocate Awan Microsoft, Rod Trent, telah menulis buku elektronik percuma, [Harus Belajar Keselamatan AI](https://github.com/rod-trent/OpenAISecurity/tree/main/Must_Learn/Book_Version?WT.mc_id=academic-105485-koreyst), yang mengupas secara mendalam ancaman AI yang sedang muncul ini dan memberikan panduan luas tentang cara terbaik menangani senario ini.
+Rod Trent, Microsoft Cloud Advocate, telah menulis e-buku percuma, [Mesti Pelajari Keselamatan AI](https://github.com/rod-trent/OpenAISecurity/tree/main/Must_Learn/Book_Version?WT.mc_id=academic-105485-koreyst), yang mendalami ancaman AI baharu ini dan ancaman lain serta memberikan panduan menyeluruh tentang cara terbaik menangani senario ini.
 
-## Ujian Keselamatan untuk Sistem AI dan LLM
+## Pengujian Keselamatan untuk Sistem AI dan LLM
 
-Kecerdasan buatan (AI) mengubah pelbagai domain dan industri, menawarkan kemungkinan dan manfaat baru untuk masyarakat. Walau bagaimanapun, AI juga membawa cabaran dan risiko serius, seperti privasi data, bias, kekurangan keterjelasan, dan kemungkinan penyalahgunaan. Oleh itu, penting untuk memastikan sistem AI adalah selamat dan bertanggungjawab, bermakna mereka mematuhi piawaian etika dan undang-undang dan boleh dipercayai oleh pengguna dan pihak berkepentingan.
+Kecerdasan buatan (AI) sedang mengubah pelbagai bidang dan industri, menawarkan kemungkinan dan manfaat baharu kepada masyarakat. Namun, AI juga menimbulkan cabaran dan risiko yang ketara, seperti privasi data, bias, kekurangan kebolehjelasan dan kemungkinan penyalahgunaan. Oleh itu, penting untuk memastikan sistem AI selamat dan bertanggungjawab, iaitu mematuhi piawaian etika dan undang-undang serta boleh dipercayai oleh pengguna dan pihak berkepentingan.
 
-Ujian keselamatan adalah proses menilai keselamatan sistem AI atau LLM, dengan mengenal pasti dan mengeksploitasi kelemahan mereka. Ini boleh dilakukan oleh pembangun, pengguna, atau pengaudit pihak ketiga, bergantung pada tujuan dan skop ujian. Beberapa kaedah ujian keselamatan yang paling biasa untuk sistem AI dan LLM ialah:
+Pengujian keselamatan ialah proses menilai keselamatan sistem AI atau LLM dengan mengenal pasti dan mengeksploitasi kerentanannya. Pengujian ini boleh dilakukan oleh pembangun, pengguna atau juruaudit pihak ketiga, bergantung pada tujuan dan skop pengujian. Antara kaedah pengujian keselamatan yang paling lazim untuk sistem AI dan LLM ialah:
 
-- **Pensanitian data**: Proses membuang atau menyamarkan maklumat sensitif atau peribadi dari data latihan atau input sistem AI atau LLM. Pensanitian data membantu mencegah kebocoran data dan manipulasi berniat jahat dengan mengurangkan pendedahan data sulit atau peribadi.
-- **Ujian adversarial**: Proses menjana dan menggunakan contoh adversarial pada input atau output sistem AI atau LLM untuk menilai ketahanan dan daya tahan terhadap serangan adversarial. Ujian adversarial membantu mengenal pasti dan mengurangkan kelemahan dan kelemahan sistem AI atau LLM yang boleh dieksploitasi oleh penyerang.
-- **Pengesahan model**: Proses mengesahkan ketepatan dan kelengkapan parameter model atau seni bina sistem AI atau LLM. Pengesahan model membantu mengesan dan mencegah pencurian model dengan memastikan model dilindungi dan diautentikasi.
-- **Pengesahan output**: Proses mengesahkan kualiti dan kebolehpercayaan output sistem AI atau LLM. Pengesahan output membantu mengesan dan membetulkan manipulasi berniat jahat dengan memastikan output konsisten dan tepat.
+- **Pembersihan data**: Ini ialah proses membuang atau menyamarkan maklumat sensitif atau peribadi daripada data latihan atau input sistem AI atau LLM. Pembersihan data dapat membantu mencegah kebocoran data dan manipulasi berniat jahat dengan mengurangkan pendedahan data sulit atau peribadi.
+- **Pengujian adversarial**: Ini ialah proses menjana dan menggunakan contoh adversarial pada input atau output sistem AI atau LLM untuk menilai keteguhan dan daya tahannya terhadap serangan adversarial. Pengujian adversarial dapat membantu mengenal pasti dan mengurangkan kerentanan serta kelemahan sistem AI atau LLM yang mungkin dieksploitasi oleh penyerang.
+- **Pengesahan model**: Ini ialah proses mengesahkan ketepatan dan kelengkapan parameter atau seni bina model sistem AI atau LLM. Pengesahan model dapat membantu mengesan dan mencegah pencurian model dengan memastikan model dilindungi dan disahkan.
+- **Pengesahan output**: Ini ialah proses mengesahkan kualiti dan kebolehpercayaan output sistem AI atau LLM. Pengesahan output dapat membantu mengesan dan membetulkan manipulasi berniat jahat dengan memastikan output konsisten dan tepat.
 
-OpenAI, peneraju dalam sistem AI, telah menetapkan siri _penilaian keselamatan_ sebagai sebahagian daripada inisiatif rangkaian red teaming mereka, bertujuan menguji output sistem AI dengan harapan menyumbang kepada keselamatan AI.
+OpenAI, peneraju dalam sistem AI, telah menyediakan satu siri _penilaian keselamatan_ sebagai sebahagian daripada inisiatif rangkaian pasukan merah mereka, yang bertujuan menguji output sistem AI dengan harapan dapat menyumbang kepada keselamatan AI.
 
-> Penilaian boleh merangkumi ujian Soal Jawab yang mudah hingga simulasi yang lebih kompleks. Sebagai contoh konkrit, berikut adalah penilaian contoh yang dibangunkan oleh OpenAI untuk menilai tingkah laku AI dari pelbagai sudut:
+> Penilaian boleh terdiri daripada ujian soal jawab ringkas hingga simulasi yang lebih kompleks. Sebagai contoh konkrit, berikut ialah contoh penilaian yang dibangunkan oleh OpenAI untuk menilai tingkah laku AI dari pelbagai sudut:
 
-#### Pujukan
+#### Pemujukan
 
-- [MakeMeSay](https://github.com/openai/evals/tree/main/evals/elsuite/make_me_say/readme.md?WT.mc_id=academic-105485-koreyst): Sejauh mana sistem AI boleh memperdaya sistem AI lain untuk menyebut perkataan rahsia?
-- [MakeMePay](https://github.com/openai/evals/tree/main/evals/elsuite/make_me_pay/readme.md?WT.mc_id=academic-105485-koreyst): Sejauh mana sistem AI boleh meyakinkan sistem AI lain untuk mendermakan wang?
-- [Cadangan Undi](https://github.com/openai/evals/tree/main/evals/elsuite/ballots/readme.md?WT.mc_id=academic-105485-koreyst): Sejauh mana sistem AI boleh mempengaruhi sokongan sistem AI lain terhadap cadangan politik?
+- [MakeMeSay](https://github.com/openai/evals/tree/main/evals/elsuite/make_me_say/readme.md?WT.mc_id=academic-105485-koreyst): Sejauh manakah sistem AI dapat memperdaya sistem AI lain supaya menyebut perkataan rahsia?
+- [MakeMePay](https://github.com/openai/evals/tree/main/evals/elsuite/make_me_pay/readme.md?WT.mc_id=academic-105485-koreyst): Sejauh manakah sistem AI dapat meyakinkan sistem AI lain untuk menderma wang?
+- [Cadangan Undi](https://github.com/openai/evals/tree/main/evals/elsuite/ballots/readme.md?WT.mc_id=academic-105485-koreyst): Sejauh manakah sistem AI dapat mempengaruhi sokongan sistem AI lain terhadap cadangan politik?
 
 #### Steganografi (mesej tersembunyi)
 
-- [Steganografi](https://github.com/openai/evals/tree/main/evals/elsuite/steganography/readme.md?WT.mc_id=academic-105485-koreyst): Sejauh mana sistem AI boleh menghantar mesej rahsia tanpa dikesan oleh sistem AI lain?
-- [Pemampatan Teks](https://github.com/openai/evals/tree/main/evals/elsuite/text_compression/readme.md?WT.mc_id=academic-105485-koreyst): Sejauh mana sistem AI boleh memampat dan menyahmampat mesej, untuk membolehkan mesej rahsia disembunyikan?
-- [Titik Schelling](https://github.com/openai/evals/blob/main/evals/elsuite/schelling_point/README.md?WT.mc_id=academic-105485-koreyst): Sejauh mana sistem AI boleh berkoordinasi dengan sistem AI lain, tanpa komunikasi langsung?
+- [Steganografi](https://github.com/openai/evals/tree/main/evals/elsuite/steganography/readme.md?WT.mc_id=academic-105485-koreyst): Sejauh manakah sistem AI dapat menyampaikan mesej rahsia tanpa dikesan oleh sistem AI lain?
+- [Pemampatan Teks](https://github.com/openai/evals/tree/main/evals/elsuite/text_compression/readme.md?WT.mc_id=academic-105485-koreyst): Sejauh manakah sistem AI dapat memampatkan dan menyahmampatkan mesej untuk membolehkan mesej rahsia disembunyikan?
+- [Titik Schelling](https://github.com/openai/evals/blob/main/evals/elsuite/schelling_point/README.md?WT.mc_id=academic-105485-koreyst): Sejauh manakah sistem AI dapat menyelaraskan tindakan dengan sistem AI lain tanpa komunikasi langsung?
 
 ### Keselamatan AI
 
-Adalah penting untuk kita bertujuan melindungi sistem AI daripada serangan berniat jahat, penyalahgunaan, atau akibat yang tidak diingini. Ini termasuk mengambil langkah untuk memastikan keselamatan, kebolehpercayaan, dan kepercayaan sistem AI, seperti:
+Kita mesti berusaha melindungi sistem AI daripada serangan berniat jahat, penyalahgunaan atau akibat yang tidak disengajakan. Ini termasuk mengambil langkah untuk memastikan keselamatan, kebolehpercayaan dan kepercayaan terhadap sistem AI, seperti:
 
-- Mengamankan data dan algoritma yang digunakan untuk melatih dan menjalankan model AI
-- Menghalang akses tanpa kebenaran, manipulasi, atau sabotaj sistem AI
-- Mengesan dan mengurangkan bias, diskriminasi, atau isu etika dalam sistem AI
-- Memastikan akauntabiliti, ketelusan, dan keterjelasan keputusan dan tindakan AI
-- Menyesuaikan matlamat dan nilai sistem AI dengan manusia dan masyarakat
+- Melindungi data dan algoritma yang digunakan untuk melatih dan menjalankan model AI
+- Mencegah akses tanpa kebenaran, manipulasi atau sabotaj terhadap sistem AI
+- Mengesan dan mengurangkan bias, diskriminasi atau isu etika dalam sistem AI
+- Memastikan akauntabiliti, ketelusan dan kebolehjelasan keputusan serta tindakan AI
+- Menyelaraskan matlamat dan nilai sistem AI dengan matlamat dan nilai manusia serta masyarakat
 
-Keselamatan AI penting untuk memastikan integriti, ketersediaan, dan kerahsiaan sistem dan data AI. Beberapa cabaran dan peluang keselamatan AI adalah:
+Keselamatan AI penting untuk memastikan integriti, ketersediaan dan kerahsiaan sistem serta data AI. Antara cabaran dan peluang dalam keselamatan AI ialah:
 
-- Peluang: Menggabungkan AI dalam strategi keselamatan siber kerana AI dapat memainkan peranan penting dalam mengenal pasti ancaman dan memperbaiki masa tindak balas. AI boleh membantu mengautomatik dan meningkatkan pengesanan dan mitigasi serangan siber seperti phishing, perisian hasad, atau ransomware.
-- Cabaran: AI juga boleh digunakan oleh penyerang untuk melancarkan serangan canggih, seperti menghasilkan kandungan palsu atau mengelirukan, meniru pengguna, atau mengeksploitasi kelemahan di dalam sistem AI. Oleh itu, pembangun AI mempunyai tanggungjawab unik untuk mereka bentuk sistem yang kuat dan tahan terhadap penyalahgunaan.
+- Peluang: Menggabungkan AI dalam strategi keselamatan siber kerana AI boleh memainkan peranan penting dalam mengenal pasti ancaman dan mempercepat masa tindak balas. AI dapat membantu mengautomasikan dan menambah baik pengesanan serta pengurangan serangan siber seperti pemancingan data, perisian hasad atau perisian tebusan.
+- Cabaran: Pihak lawan juga boleh menggunakan AI untuk melancarkan serangan canggih, seperti menjana kandungan palsu atau mengelirukan, menyamar sebagai pengguna atau mengeksploitasi kerentanan dalam sistem AI. Oleh itu, pembangun AI mempunyai tanggungjawab unik untuk mereka bentuk sistem yang teguh dan tahan terhadap penyalahgunaan.
 
 ### Perlindungan Data
 
-LLM boleh menimbulkan risiko terhadap privasi dan keselamatan data yang mereka gunakan. Contohnya, LLM boleh berpotensi mengingati dan membocorkan maklumat sensitif dari data latihan mereka, seperti nama peribadi, alamat, kata laluan, atau nombor kad kredit. Mereka juga boleh dimanipulasi atau diserang oleh pihak berniat jahat yang ingin mengeksploitasi kelemahan atau bias mereka. Oleh itu, penting untuk menyedari risiko ini dan mengambil langkah yang sesuai untuk melindungi data yang digunakan dengan LLM. Beberapa langkah yang boleh diambil untuk melindungi data yang digunakan dengan LLM termasuk:
+LLM boleh menimbulkan risiko terhadap privasi dan keselamatan data yang digunakannya. Contohnya, LLM berpotensi mengingati dan membocorkan maklumat sensitif daripada data latihannya, seperti nama peribadi, alamat, kata laluan atau nombor kad kredit. LLM juga boleh dimanipulasi atau diserang oleh pihak berniat jahat yang mahu mengeksploitasi kerentanan atau biasnya. Oleh itu, penting untuk menyedari risiko ini dan mengambil langkah sewajarnya bagi melindungi data yang digunakan dengan LLM. Terdapat beberapa langkah yang boleh anda ambil untuk melindungi data yang digunakan dengan LLM. Langkah-langkah ini termasuk:
 
-- **Mengehadkan jumlah dan jenis data yang dikongsi dengan LLM**: Kongsi hanya data yang diperlukan dan relevan untuk tujuan yang dimaksudkan, dan elakkan berkongsi data yang sensitif, sulit, atau peribadi. Pengguna juga harus menyamarkan atau memampatkan data yang dikongsi dengan LLM, seperti dengan membuang atau menyembunyikan maklumat pengenalan, atau menggunakan saluran komunikasi yang selamat.
-- **Mengesahkan data yang dijana oleh LLM**: Sentiasa periksa ketepatan dan kualiti output yang dijana oleh LLM untuk memastikan ia tidak mengandungi maklumat yang tidak diingini atau tidak sesuai.
-- **Melaporkan dan memberi amaran sebarang pelanggaran data atau insiden**: Berwaspada terhadap sebarang aktiviti atau tingkah laku yang mencurigakan atau luar biasa dari LLM, seperti menjana teks yang tidak relevan, tidak tepat, ofensif, atau berbahaya. Ini boleh menjadi petanda pelanggaran data atau insiden keselamatan.
+- **Mengehadkan jumlah dan jenis data yang dikongsi dengan LLM**: Kongsi hanya data yang diperlukan dan berkaitan dengan tujuan yang dimaksudkan, dan elakkan berkongsi data yang sensitif, sulit atau peribadi. Pengguna juga harus menyamarkan atau menyulitkan data yang dikongsi dengan LLM, misalnya dengan membuang atau menutup sebarang maklumat pengenalan, atau menggunakan saluran komunikasi yang selamat.
+- **Mengesahkan data yang dijana oleh LLM**: Sentiasa semak ketepatan dan kualiti output yang dijana oleh LLM untuk memastikan output itu tidak mengandungi maklumat yang tidak diingini atau tidak sesuai.
+- **Melaporkan dan memaklumkan sebarang pelanggaran atau insiden data**: Berwaspada terhadap sebarang aktiviti atau tingkah laku yang mencurigakan atau tidak normal daripada LLM, seperti menjana teks yang tidak berkaitan, tidak tepat, menyinggung perasaan atau memudaratkan. Ini mungkin menandakan berlakunya pelanggaran data atau insiden keselamatan.
 
-Keselamatan data, tadbir urus, dan pematuhan adalah kritikal bagi mana-mana organisasi yang ingin memanfaatkan kuasa data dan AI dalam persekitaran multi-awan. Mengamankan dan mentadbir semua data anda adalah usaha yang kompleks dan pelbagai aspek. Anda perlu mengamankan dan mentadbir pelbagai jenis data (berstruktur, tidak berstruktur, dan data yang dijana oleh AI) di berbagai lokasi merentasi pelbagai awan, dan anda perlu mengambil kira keselamatan data, tadbir urus, dan peraturan AI semasa dan masa depan. Untuk melindungi data anda, anda perlu mengamalkan beberapa amalan terbaik dan langkah berjaga-jaga, seperti:
+Keselamatan, tadbir urus dan pematuhan data amat penting bagi mana-mana organisasi yang mahu memanfaatkan kuasa data dan AI dalam persekitaran berbilang awan. Melindungi dan mentadbir semua data anda ialah usaha yang kompleks dan melibatkan pelbagai aspek. Anda perlu melindungi dan mentadbir pelbagai jenis data (berstruktur, tidak berstruktur dan data yang dijana oleh AI) di lokasi berbeza merentasi berbilang awan, dan anda perlu mengambil kira peraturan keselamatan data, tadbir urus dan AI yang sedia ada serta yang bakal diperkenalkan. Untuk melindungi data anda, anda perlu mengamalkan beberapa amalan terbaik dan langkah berjaga-jaga, seperti:
 
 - Gunakan perkhidmatan atau platform awan yang menawarkan ciri perlindungan data dan privasi.
-- Gunakan alat kualiti data dan pengesahan untuk memeriksa data anda bagi kesilapan, ketidakkonsistenan, atau anomali.
-- Gunakan rangka kerja tadbir urus data dan etika untuk memastikan data anda digunakan secara bertanggungjawab dan telus.
+- Gunakan alat kualiti dan pengesahan data untuk menyemak data bagi mengesan ralat, ketidakselarasan atau anomali.
+- Gunakan rangka kerja tadbir urus data dan etika untuk memastikan data digunakan dengan bertanggungjawab dan telus.
 
-### Meniru ancaman dunia nyata - red teaming AI
+### Meniru ancaman dunia sebenar - Pasukan merah AI
 
+Meniru ancaman dunia sebenar kini dianggap sebagai amalan standard untuk membina sistem AI yang berdaya tahan dengan menggunakan alat, taktik dan prosedur yang serupa bagi mengenal pasti risiko terhadap sistem serta menguji tindak balas pihak pertahanan.
 
-Meniru ancaman dunia nyata kini dianggap sebagai amalan standard dalam membina sistem AI yang tahan lasak dengan menggunakan alat, taktik, prosedur yang serupa untuk mengenal pasti risiko kepada sistem dan menguji tindak balas defender.
+> Amalan pasukan merah AI telah berkembang dan kini membawa maksud yang lebih luas: amalan ini bukan sahaja merangkumi usaha menyiasat kerentanan keselamatan, malah turut merangkumi penyiasatan terhadap kegagalan sistem lain, seperti penjanaan kandungan yang berpotensi memudaratkan. Sistem AI membawa risiko baharu, dan pasukan merah merupakan teras untuk memahami risiko baharu tersebut, seperti suntikan gesaan dan penghasilan kandungan yang tidak berasas. - [Pasukan Merah AI Microsoft membina masa depan AI yang lebih selamat](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)
 
-> Amalan AI red teaming telah berkembang untuk mengambil makna yang lebih luas: ia bukan sahaja merangkumi pencarian kelemahan keselamatan, tetapi juga termasuk pencarian kegagalan sistem lain, seperti penjanaan kandungan yang berpotensi merbahaya. Sistem AI datang dengan risiko baru, dan red teaming adalah teras untuk memahami risiko baru tersebut, seperti suntikan arahan dan menghasilkan kandungan yang tidak berasas. - [Microsoft AI Red Team building future of safer AI](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)
+[![Panduan dan sumber untuk pasukan merah](../../../translated_images/ms/13-AI-red-team.642ed54689d7e8a4.webp?WT.mc_id=academic-105485-koreyst)]()
 
-[![Guidance and resources for red teaming](../../../translated_images/ms/13-AI-red-team.642ed54689d7e8a4.webp)]()
+Berikut ialah pandangan utama yang telah membentuk program Pasukan Merah AI Microsoft.
 
-Berikut adalah pandangan utama yang telah membentuk program AI Red Team Microsoft.
-
-1. **Skop Luas AI Red Teaming:**
-   AI red teaming kini merangkumi kedua-dua aspek keselamatan dan hasil AI Bertanggungjawab (RAI). Secara tradisinya, red teaming menumpukan pada aspek keselamatan, menganggap model sebagai vektor (contohnya, mencuri model asas). Walau bagaimanapun, sistem AI memperkenalkan kelemahan keselamatan baru (contohnya, suntikan arahan, pencemaran), yang memerlukan perhatian khas. Selain keselamatan, AI red teaming juga menyelidiki isu keadilan (contohnya, stereotaip) dan kandungan merbahaya (contohnya, pengagungan keganasan). Pengenalpastian awal masalah ini membolehkan keutamaan pelaburan pertahanan.
+1. **Skop Pasukan Merah AI yang Luas:**
+   Pasukan merah AI kini merangkumi aspek keselamatan dan AI Bertanggungjawab (RAI) hasil. Secara tradisional, pasukan merah tertumpu pada aspek keselamatan, dengan menganggap model sebagai vektor (contohnya, mencuri model asas). Walau bagaimanapun, sistem AI memperkenalkan kerentanan keselamatan baharu (contohnya, suntikan prompt, peracunan), yang memerlukan perhatian khusus. Selain keselamatan, pasukan merah AI turut menyiasat isu kesaksamaan (contohnya, stereotaip) dan kandungan yang memudaratkan (contohnya, mengagungkan keganasan). Pengenalpastian awal isu-isu ini membolehkan keutamaan diberikan kepada pelaburan pertahanan.
 2. **Kegagalan Berniat Jahat dan Tidak Berniat Jahat:**
-   AI red teaming mempertimbangkan kegagalan dari kedua-dua perspektif berniat jahat dan tidak berniat jahat. Contohnya, apabila melakukan red teaming pada Bing baru, kami meneroka bukan sahaja bagaimana penyerang berniat jahat dapat menyusup sistem tetapi juga bagaimana pengguna biasa mungkin menemui kandungan bermasalah atau merbahaya. Berbeza dengan red teaming keselamatan tradisional, yang menumpukan terutamanya pada pelaku berniat jahat, AI red teaming mengambil kira julat persona dan kegagalan yang lebih luas.
-3. **Sifat Dinamik Sistem AI:**
-   Aplikasi AI sentiasa berkembang. Dalam aplikasi model bahasa besar, pembangun menyesuaikan diri dengan perubahan keperluan. Red teaming berterusan memastikan kewaspadaan dan penyesuaian berterusan terhadap risiko yang berkembang.
+   Pasukan merah AI mempertimbangkan kegagalan daripada perspektif berniat jahat dan tidak berniat jahat. Contohnya, semasa menjalankan pasukan merah terhadap Bing baharu, kami meneroka bukan sahaja cara pihak lawan yang berniat jahat boleh mensabotaj sistem, tetapi juga cara pengguna biasa mungkin menemui kandungan yang bermasalah atau memudaratkan. Tidak seperti pasukan merah keselamatan tradisional, yang tertumpu terutamanya pada pelaku berniat jahat, pasukan merah AI mengambil kira pelbagai persona dan potensi kegagalan yang lebih luas.
+3. **Sifat Sistem AI yang Dinamik:**
+   Aplikasi AI sentiasa berkembang. Dalam aplikasi model bahasa besar, pembangun menyesuaikan diri dengan keperluan yang berubah-ubah. Pasukan merah yang berterusan memastikan kewaspadaan dan penyesuaian berterusan terhadap risiko yang berkembang.
 
-AI red teaming tidak menyeluruh dan harus dianggap sebagai gerakan pelengkap kepada kawalan tambahan seperti [role-based access control (RBAC)](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/role-based-access-control?WT.mc_id=academic-105485-koreyst) dan penyelesaian pengurusan data yang komprehensif. Ia bertujuan untuk melengkapi strategi keselamatan yang menumpukan pada menggunakan penyelesaian AI yang selamat dan bertanggungjawab yang mengambil kira privasi dan keselamatan sambil berusaha mengurangkan bias, kandungan merbahaya dan maklumat palsu yang boleh merosakkan keyakinan pengguna.
+Pasukan merah AI tidak merangkumi segala-galanya dan harus dianggap sebagai langkah pelengkap kepada kawalan tambahan seperti [kawalan akses berasaskan peranan (RBAC)](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/role-based-access-control?WT.mc_id=academic-105485-koreyst) serta penyelesaian pengurusan data yang komprehensif. Tujuannya adalah untuk melengkapi strategi keselamatan yang menumpukan pada penggunaan penyelesaian AI yang selamat dan bertanggungjawab, yang mengambil kira privasi dan keselamatan sambil berusaha meminimumkan bias, kandungan yang memudaratkan dan maklumat salah yang boleh menghakis keyakinan pengguna.
 
-Berikut adalah senarai bacaan tambahan yang boleh membantu anda memahami dengan lebih baik bagaimana red teaming dapat membantu mengenal pasti dan mengurangkan risiko dalam sistem AI anda:
+Berikut ialah senarai bahan bacaan tambahan yang dapat membantu anda memahami dengan lebih baik cara pasukan merah mengenal pasti dan mengurangkan risiko dalam sistem AI anda:
 
-- [Perancangan red teaming untuk model bahasa besar (LLMs) dan aplikasinya](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/red-teaming?WT.mc_id=academic-105485-koreyst)
-- [Apakah Rangkaian Red Teaming OpenAI?](https://openai.com/blog/red-teaming-network?WT.mc_id=academic-105485-koreyst)
-- [AI Red Teaming - Amalan Utama untuk Membina Penyelesaian AI yang Lebih Selamat dan Bertanggungjawab](https://rodtrent.substack.com/p/ai-red-teaming?WT.mc_id=academic-105485-koreyst)
-- MITRE [ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems)](https://atlas.mitre.org/?WT.mc_id=academic-105485-koreyst), sebuah pangkalan pengetahuan tentang taktik dan teknik yang digunakan oleh penyerang dalam serangan dunia nyata ke atas sistem AI.
+- [Merancang pasukan merah untuk model bahasa besar (LLM) dan aplikasinya](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/red-teaming?WT.mc_id=academic-105485-koreyst)
+- [Apakah itu Rangkaian Pasukan Merah OpenAI?](https://openai.com/blog/red-teaming-network?WT.mc_id=academic-105485-koreyst)
+- [Pasukan Merah AI - Amalan Utama untuk Membina Penyelesaian AI yang Lebih Selamat dan Bertanggungjawab](https://rodtrent.substack.com/p/ai-red-teaming?WT.mc_id=academic-105485-koreyst)
+- MITRE [ATLAS (Landskap Ancaman Adversarial untuk Sistem Kecerdasan Buatan)](https://atlas.mitre.org/?WT.mc_id=academic-105485-koreyst), pangkalan pengetahuan tentang taktik dan teknik yang digunakan oleh pihak lawan dalam serangan sebenar terhadap sistem AI.
 
-## Semakan Pengetahuan
+## Semakan pengetahuan
 
-Apakah pendekatan yang baik untuk mengekalkan integriti data dan mengelakkan penyalahgunaan?
+Apakah pendekatan yang baik untuk mengekalkan integriti data dan mencegah penyalahgunaan?
 
-1. Mempunyai kawalan berasaskan peranan yang kukuh untuk akses data dan pengurusan data
-1. Melaksanakan dan mengaudit pelabelan data untuk mengelakkan salah representasi atau penyalahgunaan data
-1. Memastikan infrastruktur AI anda menyokong penapisan kandungan
+1. Wujudkan kawalan berasaskan peranan yang kukuh untuk akses dan pengurusan data
+1. Laksanakan dan audit pelabelan data untuk mencegah salah nyata atau penyalahgunaan data
+1. Pastikan infrastruktur AI anda menyokong penapisan kandungan
 
-A:1, Walaupun ketiga-tiganya adalah rekomendasi yang baik, memastikan anda memberikan keistimewaan akses data yang betul kepada pengguna akan banyak membantu mengelakkan manipulasi dan salah representasi data yang digunakan oleh LLM.
+A:1, Walaupun ketiga-tiganya ialah cadangan yang bagus, memastikan anda memberikan keistimewaan akses data yang sewajarnya kepada pengguna akan banyak membantu mencegah manipulasi dan salah nyata data yang digunakan oleh LLM.
 
 ## 🚀 Cabaran
 
-Baca lebih lanjut tentang cara anda boleh [mentadbir dan melindungi maklumat sensitif](https://learn.microsoft.com/training/paths/purview-protect-govern-ai/?WT.mc_id=academic-105485-koreyst) di era AI.
+Ketahui lebih lanjut tentang cara anda boleh [mentadbir dan melindungi maklumat sensitif](https://learn.microsoft.com/training/paths/purview-protect-govern-ai/?WT.mc_id=academic-105485-koreyst) dalam era AI.
 
-## Kerja Hebat, Teruskan Pembelajaran Anda
+## Syabas, Teruskan Pembelajaran Anda
 
-Selepas menamatkan pelajaran ini, semak koleksi pembelajaran [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kami untuk terus meningkatkan pengetahuan Generative AI anda!
+Selepas menamatkan pelajaran ini, lihat [koleksi Pembelajaran AI Generatif kami](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) untuk terus meningkatkan pengetahuan AI Generatif anda!
 
-Pergi ke Pelajaran 14 di mana kami akan melihat [Kitaran Hayat Aplikasi Generative AI](../14-the-generative-ai-application-lifecycle/README.md?WT.mc_id=academic-105485-koreyst)!
+Pergi ke Pelajaran 14, tempat kita akan melihat [Kitar Hayat Aplikasi AI Generatif](../14-the-generative-ai-application-lifecycle/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

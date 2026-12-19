@@ -1,82 +1,82 @@
-[![Open Source Models](../../../translated_images/hr/16-lesson-banner.6b56555e8404fda1.webp)](https://youtu.be/CuICgfuHFSg?si=x8SpFRUsIxM9dohN)
+[![Modeli otvorenog koda](../../../translated_images/hr/16-lesson-banner.6b56555e8404fda1.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/CuICgfuHFSg?si=x8SpFRUsIxM9dohN)
 
 ## Uvod
 
-Svijet otvorenih LLM-ova je uzbudljiv i neprestano se razvija. Ova lekcija ima za cilj pružiti dubinski pogled na modele otvorenog koda. Ako tražite informacije o tome kako se vlasnički modeli uspoređuju s modelima otvorenog koda, idite na lekciju ["Istraživanje i usporedba različitih LLM-a"](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst). U ovoj će lekciji također biti obrađena tema finog podešavanja, ali detaljnije objašnjenje možete pronaći u lekciji ["Fino podešavanje LLM-a"](../18-fine-tuning/README.md?WT.mc_id=academic-105485-koreyst).
+Svijet LLM-ova otvorenog koda uzbudljiv je i stalno se razvija. Cilj je ove lekcije pružiti detaljan pregled modela otvorenog koda. Ako vas zanima kako se vlasnički modeli uspoređuju s modelima otvorenog koda, pogledajte lekciju [„Istraživanje i usporedba različitih LLM-ova”](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst). Ova će lekcija obraditi i temu finog podešavanja, no detaljnije objašnjenje možete pronaći u lekciji [„Fino podešavanje LLM-ova”](../18-fine-tuning/README.md?WT.mc_id=academic-105485-koreyst).
 
 ## Ciljevi učenja
 
 - Steći razumijevanje modela otvorenog koda
 - Razumjeti prednosti rada s modelima otvorenog koda
-- Istražiti dostupne otvorene modele na Hugging Face i katalogu modela Microsoft Foundry
+- Istražiti otvorene modele dostupne u katalogu modela Hugging Facea i Microsoft Foundryja
 
 ## Što su modeli otvorenog koda?
 
-Softver otvorenog koda odigrao je ključnu ulogu u rastu tehnologije u raznim područjima. Inicijativa Open Source (OSI) definirala je [10 kriterija za softver](https://web.archive.org/web/20241126001143/https://opensource.org/osd?WT.mc_id=academic-105485-koreyst) koji se klasificira kao otvorenog koda. Izvorni kod mora biti otvoreno podijeljen pod licencom koju odobrava OSI.
+Softver otvorenog koda odigrao je ključnu ulogu u razvoju tehnologije u različitim područjima. Open Source Initiative (OSI) definirala je [10 kriterija za softver](https://web.archive.org/web/20241126001143/https://opensource.org/osd?WT.mc_id=academic-105485-koreyst) koji se klasificira kao softver otvorenog koda. Izvorni kod mora biti javno dostupan pod licencom koju je odobrio OSI.
 
-Iako razvoj LLM-ova ima slične elemente kao razvoj softvera, proces nije potpuno isti. To je dovelo do mnogo rasprava u zajednici o definiciji otvorenog koda u kontekstu LLM-ova. Da bi model bio usklađen s tradicionalnom definicijom otvorenog koda, sljedeće informacije trebaju biti javno dostupne:
+Iako razvoj LLM-ova ima sličnosti s razvojem softvera, postupak nije posve jednak. Zbog toga se u zajednici mnogo raspravlja o definiciji otvorenog koda u kontekstu LLM-ova. Da bi model bio usklađen s tradicionalnom definicijom otvorenog koda, sljedeće informacije trebale bi biti javno dostupne:
 
-- Skupovi podataka korišteni za treniranje modela.
-- Potpune težine modela kao dio treninga.
-- Kod za evaluaciju.
-- Kod finog podešavanja.
-- Potpune težine modela i metričke podatke treninga.
+- Skupovi podataka upotrijebljeni za treniranje modela.
+- Cjelovite težine modela kao dio postupka treniranja.
+- Kôd za evaluaciju.
+- Kôd za fino podešavanje.
+- Cjelovite težine modela i metrike treniranja.
 
-Trenutno postoji samo nekoliko modela koji zadovoljavaju ove kriterije. [OLMo model koji je kreirao Allen Institute for Artificial Intelligence (AllenAI)](https://huggingface.co/allenai/OLMo-7B?WT.mc_id=academic-105485-koreyst) je jedan koji spada u ovu kategoriju.
+Trenutačno samo nekoliko modela zadovoljava te kriterije. Model [OLMo koji je razvio Allen Institute for Artificial Intelligence (AllenAI)](https://huggingface.co/allenai/OLMo-7B?WT.mc_id=academic-105485-koreyst) jedan je od modela koji pripadaju toj kategoriji.
 
-U ovoj lekciji dalje ćemo se referirati na modele kao na "otvorene modele" jer možda u vrijeme pisanja ne ispunjavaju gornje kriterije.
+U ovoj ćemo se lekciji nadalje služiti izrazom „otvoreni modeli”, jer u trenutku pisanja možda ne zadovoljavaju navedene kriterije.
 
 ## Prednosti otvorenih modela
 
-**Visoko prilagodljivi** - Budući da su otvoreni modeli objavljeni s detaljnim informacijama o treningu, istraživači i programeri mogu modificirati unutrašnjost modela. To omogućuje stvaranje visoko specijaliziranih modela finog podešavanja za određeni zadatak ili područje proučavanja. Neki primjeri ovoga su generiranje koda, matematičke operacije i biologija.
+**Izrazita prilagodljivost** – Budući da se otvoreni modeli objavljuju s detaljnim informacijama o treniranju, istraživači i razvojni inženjeri mogu mijenjati njihovu unutarnju strukturu. To omogućuje stvaranje vrlo specijaliziranih modela, fino podešenih za određeni zadatak ili područje istraživanja. Primjeri uključuju generiranje koda, matematičke operacije i biologiju.
 
-**Trošak** - Trošak po tokenu za korištenje i implementaciju ovih modela niži je nego za vlasničke modele. Kada gradite Generativne AI aplikacije, treba razmotriti omjer učinkovitosti i cijene prilikom korištenja ovih modela za vaš slučaj upotrebe.
+**Cijena** – Cijena po tokenu za upotrebu i implementaciju tih modela niža je nego kod vlasničkih modela. Pri izradi generativnih aplikacija umjetne inteligencije pri radu s tim modelima valja usporediti njihove performanse i cijenu u odnosu na konkretan slučaj upotrebe.
 
-![Model Cost](../../../translated_images/hr/model-price.3f5a3e4d32ae00b4.webp)
+![Cijena modela](../../../translated_images/hr/model-price.3f5a3e4d32ae00b4.webp?WT.mc_id=academic-105485-koreyst)
 Izvor: Artificial Analysis
 
-**Fleksibilnost** - Rad s otvorenim modelima omogućuje vam fleksibilnost u smislu korištenja različitih modela ili njihove kombinacije. Primjer za to su [HuggingChat asistenti](https://huggingface.co/chat?WT.mc_id=academic-105485-koreyst) gdje korisnik može izravno u korisničkom sučelju odabrati model koji se koristi:
+**Fleksibilnost** – Rad s otvorenim modelima omogućuje fleksibilnost pri upotrebi različitih modela ili njihovu kombiniranju. Primjer za to su [HuggingChat Assistants ](https://huggingface.co/chat?WT.mc_id=academic-105485-koreyst) u kojima korisnik može izravno u korisničkom sučelju odabrati model koji će se upotrebljavati:
 
-![Choose Model](../../../translated_images/hr/choose-model.f095d15bbac92214.webp)
+![Odaberite model](../../../translated_images/hr/choose-model.f095d15bbac92214.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Istraživanje različitih otvorenih modela
 
 ### Llama 2
 
-[Llama2](https://huggingface.co/meta-llama?WT.mc_id=academic-105485-koreyst), kojeg je razvio Meta, je otvoreni model optimiziran za aplikacije zasnovane na chatu. To je zbog njegovog načina finog podešavanja koji je uključivao veliku količinu dijaloga i ljudskih povratnih informacija. Ovom metodom model pruža rezultate usklađene s ljudskim očekivanjima što osigurava bolje korisničko iskustvo.
+[LLama2](https://huggingface.co/meta-llama?WT.mc_id=academic-105485-koreyst), koji je razvio Meta, otvoreni je model optimiziran za aplikacije temeljene na razgovoru. To je rezultat metode finog podešavanja koja je obuhvaćala veliku količinu dijaloga i ljudskih povratnih informacija. Tom metodom model daje više rezultata usklađenih s ljudskim očekivanjima, što pruža bolje korisničko iskustvo.
 
-Neki primjeri fino podešenih verzija Llam-e uključuju [Japanese Llama](https://huggingface.co/elyza/ELYZA-japanese-Llama-2-7b?WT.mc_id=academic-105485-koreyst), koji je specijaliziran za japanski jezik, i [Llama Pro](https://huggingface.co/TencentARC/LLaMA-Pro-8B?WT.mc_id=academic-105485-koreyst), što je poboljšana verzija osnovnog modela.
+Neki primjeri fino podešenih verzija modela Llama uključuju [Japanese Llama](https://huggingface.co/elyza/ELYZA-japanese-Llama-2-7b?WT.mc_id=academic-105485-koreyst), specijaliziran za japanski jezik, i [Llama Pro](https://huggingface.co/TencentARC/LLaMA-Pro-8B?WT.mc_id=academic-105485-koreyst), poboljšanu verziju osnovnog modela.
 
 ### Mistral
 
-[Mistral](https://huggingface.co/mistralai?WT.mc_id=academic-105485-koreyst) je otvoreni model s jakim fokusom na visoke performanse i učinkovitost. Koristi pristup Mixture-of-Experts koji kombinira skupinu specijaliziranih ekspertskih modela u jedan sustav gdje se, ovisno o ulazu, biraju određeni modeli za korištenje. To čini računanje učinkovitijim jer modeli obrađuju samo ulaze u kojima su specijalizirani.
+[Mistral](https://huggingface.co/mistralai?WT.mc_id=academic-105485-koreyst) otvoreni je model s naglaskom na visoke performanse i učinkovitost. Upotrebljava pristup Mixture-of-Experts, koji objedinjuje skup specijaliziranih ekspertskih modela u jedan sustav, pri čemu se, ovisno o ulazu, odabiru modeli koji će se upotrijebiti. Time se računanje čini učinkovitijim jer se modeli bave samo ulazima za koje su specijalizirani.
 
-Neki primjeri fino podešenih verzija Mistrala uključuju [BioMistral](https://huggingface.co/BioMistral/BioMistral-7B?text=Mon+nom+est+Thomas+et+mon+principal?WT.mc_id=academic-105485-koreyst), koji je fokusiran na medicinsko područje, i [OpenMath Mistral](https://huggingface.co/nvidia/OpenMath-Mistral-7B-v0.1-hf?WT.mc_id=academic-105485-koreyst), koji vrši matematičke izračune.
+Neki primjeri fino podešenih verzija modela Mistral uključuju [BioMistral](https://huggingface.co/BioMistral/BioMistral-7B?text=Mon+nom+est+Thomas+et+mon+principal?WT.mc_id=academic-105485-koreyst), usmjeren na medicinsko područje, i [OpenMath Mistral](https://huggingface.co/nvidia/OpenMath-Mistral-7B-v0.1-hf?WT.mc_id=academic-105485-koreyst), koji izvodi matematičke izračune.
 
 ### Falcon
 
-[Falcon](https://huggingface.co/tiiuae?WT.mc_id=academic-105485-koreyst) je LLM stvoren od strane Technology Innovation Institute (**TII**). Falcon-40B treniran je na 40 milijardi parametara, a pokazao se boljim od GPT-3 uz manji proračun za računsku snagu. To je zbog korištenja FlashAttention algoritma i multiquery pažnje koja omogućuje smanjenje memorijskih zahtjeva u inferenciji. S ovim smanjenim vremenom inferencije, Falcon-40B je prikladan za aplikacije zasnovane na chat-u.
+[Falcon](https://huggingface.co/tiiuae?WT.mc_id=academic-105485-koreyst) je LLM koji je izradio Technology Innovation Institute (**TII**). Falcon-40B treniran je na 40 milijardi parametara i pokazalo se da uz manji računalni budžet postiže bolje rezultate od GPT-3. Tome pridonose algoritam FlashAttention i višestruka pažnja na upite, koji smanjuju potrebnu količinu memorije tijekom zaključivanja. Zahvaljujući kraćem vremenu zaključivanja, Falcon-40B prikladan je za aplikacije za razgovor.
 
-Neki primjeri fino podešenih verzija Falcona su [OpenAssistant](https://huggingface.co/OpenAssistant/falcon-40b-sft-top1-560?WT.mc_id=academic-105485-koreyst), asistent izgrađen na osnovi otvorenih modela, i [GPT4ALL](https://huggingface.co/nomic-ai/gpt4all-falcon?WT.mc_id=academic-105485-koreyst), koji pruža bolje performanse od osnovnog modela.
+Neki primjeri fino podešenih verzija modela Falcon jesu [OpenAssistant](https://huggingface.co/OpenAssistant/falcon-40b-sft-top1-560?WT.mc_id=academic-105485-koreyst), asistent izgrađen na otvorenim modelima, i [GPT4ALL](https://huggingface.co/nomic-ai/gpt4all-falcon?WT.mc_id=academic-105485-koreyst), koji pruža bolje performanse od osnovnog modela.
 
 ## Kako odabrati
 
-Ne postoji jednoznačan odgovor za odabir otvorenog modela. Dobro je mjesto za početak korištenje značajke filtriranja prema zadatku u Microsoft Foundry katalogu modela. To će vam pomoći razumjeti za koje vrste zadataka je model treniran. Hugging Face također održava LLM listu najboljih modela koja prikazuje najbolje modele prema određenim metrima.
+Ne postoji jedan jedini odgovor na pitanje kako odabrati otvoreni model. Dobar je početak upotrijebiti značajku filtriranja prema zadatku u katalogu modela Microsoft Foundryja. Tako ćete lakše razumjeti za koje je vrste zadataka model treniran. Hugging Face također održava ljestvicu LLM-ova koja prikazuje modele s najboljim rezultatima prema određenim metrikama.
 
-Kada želite usporediti LLM-ove različitih vrsta, [Artificial Analysis](https://artificialanalysis.ai/?WT.mc_id=academic-105485-koreyst) je još jedan izvrstan resurs:
+Želite li usporediti LLM-ove različitih vrsta, [Artificial Analysis](https://artificialanalysis.ai/?WT.mc_id=academic-105485-koreyst) još je jedan izvrstan izvor:
 
-![Model Quality](../../../translated_images/hr/model-quality.aaae1c22e00f7ee1.webp)
+![Kvaliteta modela](../../../translated_images/hr/model-quality.aaae1c22e00f7ee1.webp?WT.mc_id=academic-105485-koreyst)
 Izvor: Artificial Analysis
 
-Ako radite na specifičnom slučaju upotrebe, traženje fino podešenih verzija fokusiranih na isto područje može biti učinkovito. Eksperimentiranje s više otvorenih modela da vidite kako oni zadovoljavaju vaša i očekivanja vaših korisnika je također dobra praksa.
+Ako radite na konkretnom slučaju upotrebe, učinkovito može biti potražiti fino podešene verzije usmjerene na isto područje. Dobra je praksa i isprobati više otvorenih modela kako biste vidjeli odgovaraju li njihovi rezultati vašim očekivanjima i očekivanjima vaših korisnika
 
 ## Sljedeći koraci
 
-Najbolji dio kod otvorenih modela je što možete brzo početi raditi s njima. Pogledajte [Microsoft Foundry katalog modela](https://ai.azure.com?WT.mc_id=academic-105485-koreyst), koji sadrži posebnu Hugging Face kolekciju s ovim modelima koje smo ovdje raspravili.
+Najbolje je kod otvorenih modela to što možete vrlo brzo početi raditi s njima. Pogledajte [katalog modela Microsoft Foundryja](https://ai.azure.com?WT.mc_id=academic-105485-koreyst), u kojem se nalazi posebna zbirka Hugging Facea s modelima o kojima smo ovdje govorili.
 
-## Učenje ne prestaje ovdje, nastavite putovanje
+## Učenje ne prestaje ovdje; nastavite svoje putovanje
 
-Nakon završetka ove lekcije, pogledajte našu [kolekciju za učenje generativne AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kako biste nastavili podizati razinu svog znanja o generativnoj AI!
+Nakon što završite ovu lekciju, pogledajte našu [zbirku za učenje generativne umjetne inteligencije](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kako biste nastavili širiti svoje znanje o generativnoj umjetnoj inteligenciji!
 
 ---
 

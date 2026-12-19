@@ -1,123 +1,123 @@
 # Pagdidisenyo ng UX para sa mga AI Application
 
-[![Designing UX for AI Applications](../../../translated_images/tl/12-lesson-banner.c53c3c7c802e8f56.webp)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
+[![Pagdidisenyo ng UX para sa mga AI Application](../../../translated_images/tl/12-lesson-banner.c53c3c7c802e8f56.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
 
-> _(I-click ang larawan sa itaas upang mapanood ang video ng leksyon na ito)_
+> _(I-click ang larawan sa itaas para mapanood ang video ng araling ito)_
 
-Mahalaga ang karanasan ng gumagamit sa pagbuo ng mga app. Kailangan ng mga gumagamit na magamit ang iyong app nang mahusay upang maisagawa ang mga gawain. Ang pagiging mahusay ay isang bagay ngunit kailangan mo ring idisenyo ang mga app upang magamit ng lahat, upang maging _accessible_ ito. Sa kabanatang ito, tututukan natin ang bahagi na ito upang sana ay makabuo ka ng app na gusto at kayang gamitin ng mga tao.
+Napakahalagang aspekto ng pagbuo ng mga app ang karanasan ng user. Kailangang magamit ng mga user ang iyong app nang mahusay para maisagawa ang mga gawain. Isang bagay ang pagiging mahusay, pero kailangan mo ring magdisenyo ng mga app para magamit ito ng lahat, upang gawin silang _naa-access_. Tutuon ang kabanatang ito sa aspetong ito para sana makapagdisenyo ka ng app na magagamit at gugustuhing gamitin ng mga tao.
 
 ## Panimula
 
-Ang karanasan ng gumagamit ay kung paano nakikipag-interact at gumagamit ang isang tao ng partikular na produkto o serbisyo, maging ito man ay sistema, kasangkapan, o disenyo. Sa pagde-develop ng mga AI application, hindi lamang tinututukan ng mga developer ang pagiging epektibo ng karanasan ng gumagamit kundi pati na rin ang pagiging etikal nito. Sa leksyon na ito, tatalakayin natin kung paano bumuo ng mga Artificial Intelligence (AI) application na tumutugon sa pangangailangan ng mga gumagamit.
+Ang karanasan ng user ay kung paano nakikipag-ugnayan at gumagamit ang isang user ng isang partikular na produkto o serbisyo, sistema, tool, o disenyo man ito. Kapag gumagawa ng mga AI application, hindi lang nakatuon ang mga developer sa pagiging epektibo ng karanasan ng user, kundi pati na rin sa pagiging etikal nito. Sa araling ito, tatalakayin natin kung paano bumuo ng mga application ng Artificial Intelligence (AI) na tumutugon sa mga pangangailangan ng user.
 
-Saklaw ng leksyon ang mga sumusunod na bahagi:
+Sasaklawin ng aralin ang mga sumusunod na paksa:
 
-- Panimula sa Karanasan ng Gumagamit at Pag-unawa sa mga Pangangailangan ng Gumagamit
-- Pagdidisenyo ng AI Application para sa Tiwala at Transparensiya
-- Pagdidisenyo ng AI Application para sa Pakikipagtulungan at Feedback
+- Panimula sa Karanasan ng User at Pag-unawa sa mga Pangangailangan ng User
+- Pagdidisenyo ng mga AI Application para sa Tiwala at Transparency
+- Pagdidisenyo ng mga AI Application para sa Pakikipagtulungan at Feedback
 
-## Mga Layunin sa Pagkatuto
+## Mga layunin sa pagkatuto
 
-Pagkatapos kunin ang leksyon na ito, magagawa mong:
+Pagkatapos ng araling ito, magagawa mong:
 
-- Maunawaan kung paano bumuo ng AI application na tumutugon sa pangangailangan ng mga gumagamit.
+- Maunawaan kung paano bumuo ng mga AI application na tumutugon sa mga pangangailangan ng user.
 - Magdisenyo ng mga AI application na nagtataguyod ng tiwala at pakikipagtulungan.
 
-### Paunang Kaalaman
+### Paunang kailangan
 
-Maglaan ng oras upang basahin pa tungkol sa [karanasan ng gumagamit at design thinking.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
+Maglaan ng panahon para magbasa pa tungkol sa [karanasan ng user at design thinking.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
 
-## Panimula sa Karanasan ng Gumagamit at Pag-unawa sa mga Pangangailangan ng Gumagamit
+## Panimula sa Karanasan ng User at Pag-unawa sa mga Pangangailangan ng User
 
-Sa aming kathang-isip na education startup, mayroon kaming dalawang pangunahing gumagamit, mga guro at mag-aaral. Bawat isa sa dalawang gumagamit ay may natatanging pangangailangan. Ang isang user-centered design ay inuuna ang gumagamit upang matiyak na ang mga produkto ay may kaugnayan at kapaki-pakinabang para sa mga taong nilalayon nito.
+Sa kathang-isip nating startup sa edukasyon, mayroon tayong dalawang pangunahing user: mga guro at estudyante. May natatanging pangangailangan ang bawat isa sa dalawang user. Inuuna ng disenyong nakasentro sa user ang user, upang matiyak na may kaugnayan at kapaki-pakinabang sa mga nilalayong gumamit nito ang mga produkto.
 
-Ang aplikasyon ay dapat **kapaki-pakinabang, maaasahan, accessible at kaaya-aya** upang magbigay ng magandang karanasan sa gumagamit.
+Dapat maging **kapaki-pakinabang, maaasahan, naa-access at kasiya-siya** ang application upang makapagbigay ng magandang karanasan sa user.
 
-### Kagamitan (Usability)
+### Kakayahang magamit
 
-Ang pagiging kapaki-pakinabang ay nangangahulugang ang aplikasyon ay may mga kakayahan na akma sa layunin nito, tulad ng pag-automate ng proseso ng pag-grade o paglikha ng mga flashcard para sa pag-uulit. Ang isang aplikasyon na nag-a-automate ng proseso ng pag-grade ay dapat makahati ng mga grado nang tumpak at mahusay sa gawa ng mga estudyante batay sa mga paunang itinakdang pamantayan. Ganoon din, ang isang aplikasyon na gumagawa ng mga flashcard para sa pag-uulit ay dapat makalikha ng mga kaugnay at iba't-ibang tanong base sa datos nito.
+Ang pagiging kapaki-pakinabang ay nangangahulugang may mga functionality ang application na tumutugma sa layunin nito, gaya ng pag-automate sa pagmamarka o paggawa ng mga flashcard para sa pagrerepaso. Dapat tumpak at mahusay na makapagtalaga ng mga marka sa mga gawa ng estudyante ang application na nag-a-automate ng pagmamarka, batay sa mga paunang itinakdang pamantayan. Gayundin, dapat makagawa ang application na gumagawa ng mga flashcard para sa pagrerepaso ng mga tanong na may kaugnayan at iba-iba batay sa datos nito.
 
-### Maaasahan (Reliability)
+### Pagiging maaasahan
 
-Ang pagiging maaasahan ay nangangahulugang ang aplikasyon ay makapagpapatupad ng gawain nang tuloy-tuloy at walang mga error. Gayunpaman, tulad ng tao, hindi perpekto ang AI at maaari itong magkamali. Maaaring makaranas ang mga aplikasyon ng mga error o hindi inaasahang sitwasyon na nangangailangan ng interbensyon o pagwawasto ng tao. Paano ka hahawak sa mga error? Sa huling bahagi ng leksyon na ito, tatalakayin natin kung paano dinisenyo ang mga AI system at aplikasyon para sa pakikipagtulungan at feedback.
+Ang pagiging maaasahan ay nangangahulugang palaging nagagawa ng application ang gawain nito at hindi ito nagkakamali. Gayunman, hindi perpekto ang AI, gaya rin ng mga tao, at maaari itong magkamali. Maaaring makaranas ang mga application ng mga error o di-inaasahang sitwasyon na nangangailangan ng interbensiyon o pagwawasto ng tao. Paano mo haharapin ang mga error? Sa huling seksiyon ng araling ito, tatalakayin natin kung paano idinidisenyo ang mga AI system at application para sa pakikipagtulungan at feedback.
 
-### Accessibilidad (Accessibility)
+### Accessibility
 
-Ang pagiging accessible ay nangangahulugang pinalalawak ang karanasan ng gumagamit sa mga gumagamit na may iba't ibang kakayahan, kabilang ang mga may kapansanan, upang matiyak na walang maiiwan. Sa pagsunod sa mga alituntunin at prinsipyo ng accessibility, nagiging mas inklusibo, magagamit, at kapaki-pakinabang para sa lahat ng gumagamit ang mga solusyon ng AI.
+Ang pagiging accessible ay nangangahulugang napapalawak ang karanasan ng user para mapakinabangan ito ng mga user na may iba’t ibang kakayahan, kabilang ang mga may kapansanan, upang walang maiiwan. Sa pagsunod sa mga alituntunin at prinsipyo ng accessibility, nagiging mas inklusibo, madaling gamitin, at kapaki-pakinabang para sa lahat ng user ang mga AI solution.
 
-### Kaaya-aya (Pleasant)
+### Pagiging kasiya-siya
 
-Ang pagiging kaaya-aya ay nangangahulugang ang aplikasyon ay masaya gamitin. Ang isang kaakit-akit na karanasan ng gumagamit ay maaaring magkaroon ng positibong epekto sa gumagamit na naghihikayat sa kanila na bumalik sa aplikasyon at dagdagan ang kita ng negosyo.
+Ang pagiging kasiya-siya ay nangangahulugang kaaya-ayang gamitin ang application. Maaaring magkaroon ng positibong epekto sa user ang isang kaakit-akit na karanasan, mahikayat siyang bumalik sa application, at mapataas ang kita ng negosyo.
 
-![image illustrating UX considerations in AI](../../../translated_images/tl/uxinai.d5b4ed690f5cefff.webp)
+![larawang nagpapakita ng mga konsiderasyon sa UX ng AI](../../../translated_images/tl/uxinai.d5b4ed690f5cefff.webp?WT.mc_id=academic-105485-koreyst)
 
-Hindi lahat ng suliranin ay malulutas gamit ang AI. Ang AI ay pumapasok upang dagdagan ang iyong karanasan sa gumagamit, maging ito man ay pag-automate ng mga manu-manong gawain, o pagpapersonalisa ng karanasan ng gumagamit.
+Hindi lahat ng hamon ay malulutas gamit ang AI. Pinahuhusay ng AI ang karanasan ng user, sa pamamagitan man ng pag-automate ng mga manu-manong gawain o pag-personalize ng mga karanasan ng user.
 
-## Pagdisenyo ng AI Application para sa Tiwala at Transparensiya
+## Pagdidisenyo ng mga AI Application para sa Tiwala at Transparency
 
-Napakahalaga ng pagtatayo ng tiwala kapag nagdidisenyo ng mga AI application. Ang tiwala ang nagsisiguro na ang gumagamit ay kumpiyansa na ang aplikasyon ay gagawa ng trabaho, magbibigay ng mga resulta nang tuloy-tuloy, at ang resulta ay naaayon sa pangangailangan ng gumagamit. Isang panganib sa bahaging ito ay ang kawalan ng tiwala at sobra-sobrang tiwala. Nangyayari ang kawalan ng tiwala kapag ang isang gumagamit ay kulang o walang tiwala sa isang AI system, na nagreresulta sa pagtanggi sa iyong aplikasyon. Nangyayari naman ang sobra-sobrang tiwala kapag sobra ang pagtingin ng gumagamit sa kakayahan ng AI system, kaya labis nilang pinagkakatiwalaan ang AI system. Halimbawa, sa kaso ng sobra-sobrang tiwala, maaaring hindi na i-proofread ng guro ang ilang papel para matiyak na maayos ang grading system. Maaari itong magresulta sa hindi patas o hindi tumpak na mga grado para sa mga mag-aaral, o sa mga naiwang pagkakataon para sa feedback at pagpapabuti.
+Napakahalaga ng pagbuo ng tiwala sa pagdidisenyo ng mga AI application. Tinitiyak ng tiwala na kumpiyansa ang user na matatapos ng application ang gawain, palagi itong makapagbibigay ng mga resulta, at ang mga resultang iyon ay angkop sa pangangailangan ng user. Kabilang sa mga panganib sa aspetong ito ang kawalan ng tiwala at labis na pagtitiwala. Nangyayari ang kawalan ng tiwala kapag kaunti o walang tiwala ang user sa isang AI system, kaya tinatanggihan niya ang iyong application. Nangyayari naman ang labis na pagtitiwala kapag nasosobrahan ang pagtatantiya ng user sa kakayahan ng isang AI system, kaya labis siyang nagtitiwala rito. Halimbawa, sa sitwasyon ng labis na pagtitiwala sa isang awtomatikong sistema ng pagmamarka, maaaring hindi na suriin ng guro ang ilang papel para matiyak na gumagana nang maayos ang sistema. Maaari itong magresulta sa hindi patas o di-tumpak na mga marka para sa mga estudyante, o sa mga napalampas na pagkakataon para sa feedback at pag-unlad.
 
-Dalawang paraan upang matiyak na ang tiwala ay nasa sentro ng disenyo ay ang explainability at control.
+Dalawang paraan para matiyak na nasa sentro ng disenyo ang tiwala ay ang pagpapaliwanag at pagkontrol.
 
-### Explainability
+### Pagpapaliwanag
 
-Kapag ang AI ay tumutulong sa pagpapasya tulad ng pagpapasa ng kaalaman sa mga susunod na henerasyon, mahalaga para sa mga guro at magulang na maunawaan kung paano ginagawa ang mga desisyon ng AI. Ito ang explainability - ang pag-unawa kung paano gumagawa ng desisyon ang mga AI application. Kasama sa pagdisenyo para sa explainability ang pagdagdag ng detalye na nagpapakita kung paano nakarating ang AI sa output. Dapat malaman ng audience na ang output ay ginawa ng AI at hindi ng tao. Halimbawa, sa halip na sabihing "Simulan ang pag-chat sa iyong tutor ngayon" sabihin "Gamitin ang AI tutor na umaangkop sa iyong pangangailangan at tumutulong sa iyong matuto sa iyong sariling bilis."
+Kapag tumutulong ang AI sa pagbibigay ng impormasyon para sa mga desisyon, gaya ng pagtuturo sa mga susunod na henerasyon, napakahalagang maunawaan ng mga guro at magulang kung paano ginagawa ang mga desisyon ng AI. Ito ang pagpapaliwanag—ang pag-unawa kung paano nagpapasya ang mga AI application. Kabilang sa pagdidisenyo para madaling maipaliwanag ang pagdaragdag ng mga detalyeng nagpapakita kung paano nakabuo ng resulta ang AI. Dapat malaman ng mga tagapakinig na AI, at hindi tao, ang bumuo ng resulta. Halimbawa, sa halip na sabihing “Simulan nang makipag-chat sa tutor mo,” sabihin ang “Gumamit ng AI tutor na umaangkop sa iyong mga pangangailangan at tumutulong sa iyong matuto sa sarili mong bilis.”
 
-![an app landing page with clear illustration of explainability in AI applications](../../../translated_images/tl/explanability-in-ai.134426a96b498fbf.webp)
+![landing page ng app na may malinaw na paglalarawan ng pagpapaliwanag sa mga AI application](../../../translated_images/tl/explanability-in-ai.134426a96b498fbf.webp?WT.mc_id=academic-105485-koreyst)
 
-Isa pang halimbawa ay kung paano ginagamit ng AI ang user at personal na data. Halimbawa, ang isang gumagamit na may persona na estudyante ay maaaring may mga limitasyon base sa kanilang persona. Maaaring hindi maibigay ng AI ang mga sagot sa mga tanong ngunit maaaring tulungan ang gumagamit na mag-isip kung paano nila malulutas ang isang problema.
+Isa pang halimbawa ay kung paano gumagamit ang AI ng data ng user at personal na data. Halimbawa, maaaring may mga limitasyon ang isang user na may katauhang estudyante batay sa katauhang iyon. Maaaring hindi makapagbigay ng mga sagot sa mga tanong ang AI, pero matutulungan nitong gabayan ang user na pag-isipan kung paano lutasin ang isang problema.
 
-![AI replying to questions based on persona](../../../translated_images/tl/solving-questions.b7dea1604de0cbd2.webp)
+![Pagsagot ng AI sa mga tanong batay sa katauhan](../../../translated_images/tl/solving-questions.b7dea1604de0cbd2.webp?WT.mc_id=academic-105485-koreyst)
 
-Ang huling mahalagang bahagi ng explainability ay ang pagpapasimple ng mga paliwanag. Maaaring hindi eksperto sa AI ang mga estudyante at guro, kaya ang mga paliwanag tungkol sa kaya o hindi kaya ng aplikasyon ay dapat gawing simple at madaling maintindihan.
+Isa pang mahalagang bahagi ng pagpapaliwanag ang pagpapasimple ng mga paliwanag. Maaaring hindi eksperto sa AI ang mga estudyante at guro, kaya dapat pasimplehin at gawing madaling maunawaan ang mga paliwanag tungkol sa kaya o hindi kayang gawin ng application.
 
-![simplified explanations on AI capabilities](../../../translated_images/tl/simplified-explanations.4679508a406c3621.webp)
+![pinasimpleng paliwanag tungkol sa mga kakayahan ng AI](../../../translated_images/tl/simplified-explanations.4679508a406c3621.webp?WT.mc_id=academic-105485-koreyst)
 
-### Control
+### Pagkontrol
 
-Ang Generative AI ay lumilikha ng pakikipagtulungan sa pagitan ng AI at ng gumagamit, kung saan halimbawa ay maaaring baguhin ng gumagamit ang mga prompt para sa iba't ibang resulta. Bukod dito, kapag na-generate na ang output, dapat magkaroon ng kakayahan ang mga gumagamit na baguhin ang mga resulta na nagbibigay sa kanila ng pakiramdam ng kontrol. Halimbawa, kapag ginagamit ang Microsoft Copilot (na dating Bing Chat), maaari mong i-customize ang iyong prompt base sa format, tono, at haba. Pwede ka ring magdagdag ng mga pagbabago sa iyong output at baguhin ito gaya ng ipinapakita sa ibaba:
+Nagbubuo ang generative AI ng pakikipagtulungan sa pagitan ng AI at ng user; halimbawa, maaaring baguhin ng user ang mga prompt para makakuha ng iba’t ibang resulta. Bukod dito, pagkatapos makabuo ng resulta, dapat itong baguhin ng mga user upang madama nilang may kontrol sila. Halimbawa, kapag gumagamit ng Microsoft Copilot (na dating Bing Chat), maaari mong iangkop ang prompt mo ayon sa format, tono, at haba. Maaari ka ring magdagdag ng mga pagbabago sa resulta mo at baguhin ito gaya ng ipinapakita sa ibaba:
 
-![Bing search results with options to modify the prompt and output](../../../translated_images/tl/bing1.293ae8527dbe2789.webp)
+![Mga resulta ng paghahanap sa Bing na may mga opsiyong baguhin ang prompt at resulta](../../../translated_images/tl/bing1.293ae8527dbe2789.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-Isa pang tampok sa Microsoft Copilot na nagbibigay kontrol sa gumagamit ay ang kakayahang mag-opt in at mag-opt out sa mga datos na ginagamit ng AI. Para sa isang school application, maaaring nais ng isang estudyante na gamitin ang kanilang mga notes pati ang mga resources ng mga guro bilang materyal sa pag-uulit.
+Isa pang feature sa Microsoft Copilot na nagbibigay sa user ng kontrol sa application ay ang kakayahang magpahintulot o hindi magpahintulot sa paggamit ng data ng AI. Sa isang application ng paaralan, maaaring gustuhin ng estudyante na gamitin ang mga tala niya pati na rin ang mga materyal ng guro bilang pantulong sa pagrerepaso.
 
-![Bing search results with options to modify the prompt and output](../../../translated_images/tl/bing2.309f4845528a88c2.webp)
+![Mga resulta ng paghahanap sa Bing na may mga opsiyong baguhin ang prompt at resulta](../../../translated_images/tl/bing2.309f4845528a88c2.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-> Kapag nagdidisenyo ng AI application, mahalaga ang intensyon upang matiyak na hindi sobra ang pagtitiwala ng mga gumagamit na nagse-set ng hindi realistiko na mga inaasahan sa kakayahan nito. Isang paraan para gawin ito ay sa pamamagitan ng paglikha ng friction sa pagitan ng mga prompt at mga resulta. Paalalahanan ang gumagamit na ito ay AI at hindi isang kapwa tao.
+> Kapag nagdidisenyo ng mga AI application, mahalaga ang pagiging sinadya upang matiyak na hindi labis na magtitiwala ang mga user at magkakaroon ng di-makatotohanang mga inaasahan sa mga kakayahan nito. Isang paraan para magawa ito ang paglalagay ng pagitan sa mga prompt at resulta. Paalalahanan ang user na AI ito, hindi kapwa tao
 
-## Pagdidisenyo ng AI Application para sa Pakikipagtulungan at Feedback
+## Pagdidisenyo ng mga AI Application para sa Pakikipagtulungan at Feedback
 
-Tulad ng naunang nabanggit, ang generative AI ay lumilikha ng pakikipagtulungan sa pagitan ng gumagamit at AI. Karamihan sa interaksyon ay sa pamamagitan ng pag-input ng prompt ng gumagamit at pag-generate ng output ng AI. Paano kung mali ang output? Paano hinahandle ng aplikasyon ang mga error kapag nangyari? Sinasabi ba ng AI na ang mali ay sa gumagamit o binibigyan nito ng paliwanag ang error?
+Gaya ng nabanggit kanina, nagbubuo ang generative AI ng pakikipagtulungan sa pagitan ng user at AI. Kadalasan, naglalagay ng prompt ang user at bumubuo ng resulta ang AI. Paano kung mali ang resulta? Paano hinahawakan ng application ang mga error kapag nangyari ang mga ito? Sinisisi ba ng AI ang user o naglalaan ba ito ng panahon para ipaliwanag ang error?
 
-Dapat bumuo ang mga AI application upang makatanggap at magbigay ng feedback. Hindi lang ito nakakatulong para sa pagpapabuti ng AI system kundi nagtatayo rin ng tiwala sa mga gumagamit. Dapat may feedback loop sa disenyo, halimbawa ay simpleng thumbs up o down sa output.
+Dapat idisenyo ang mga AI application upang tumanggap at magbigay ng feedback. Hindi lang nito tinutulungan ang AI system na umunlad, kundi nakapagpapatibay rin ito ng tiwala ng mga user. Dapat magsama ng feedback loop sa disenyo; halimbawa, maaaring maglagay ng simpleng thumbs up o thumbs down sa resulta.
 
-Isa pang paraan upang hawakan ito ay malinaw na komunikasyon ng mga kakayahan at limitasyon ng sistema. Kapag gumawa ang gumagamit ng error sa paghingi ng bagay na lampas sa kakayahan ng AI, dapat mayroon ding paraan upang hawakan ito, tulad ng ipinapakita sa ibaba.
+Ang isa pang paraan para harapin ito ay malinaw na ipaalam ang mga kakayahan at limitasyon ng system. Kapag humiling ang user ng isang bagay na lampas sa kakayahan ng AI at nagkaroon ng error, dapat mayroon ding paraan para tugunan ito, gaya ng ipinapakita sa ibaba.
 
-![Giving feedback and handling errors](../../../translated_images/tl/feedback-loops.7955c134429a9466.webp)
+![Pagbibigay ng feedback at paghawak sa mga error](../../../translated_images/tl/feedback-loops.7955c134429a9466.webp?WT.mc_id=academic-105485-koreyst)
 
-Karaniwan ang mga error sa sistema sa mga aplikasyon kung saan maaaring kailanganin ng gumagamit ng tulong para sa impormasyon na wala sa saklaw ng AI, o maaaring may limitasyon ang aplikasyon kung ilan ang tanong/paksang pwedeng gawing buod ng gumagamit. Halimbawa, ang isang AI application na tinrain sa mga data tungkol sa limitadong mga paksa tulad ng History at Math ay maaaring hindi makasagot sa mga tanong tungkol sa Geography. Upang maiwasan ito, maaaring magbigay ang AI system ng tugon tulad ng: "Paumanhin, ang aming produkto ay tinrain gamit ang datos sa mga sumusunod na paksa....., hindi ko kaya na sagutin ang tanong na iyong tinanong."
+Karaniwan ang mga error sa system sa mga application, kung saan maaaring mangailangan ang user ng tulong tungkol sa impormasyong hindi saklaw ng AI, o maaaring may limitasyon ang application sa dami ng mga tanong/o paksang maaaring gawan ng buod ng user. Halimbawa, maaaring hindi masagot ng isang AI application na sinanay gamit ang limitadong datos tungkol sa mga paksa, gaya ng History at Math, ang mga tanong tungkol sa Geography. Para maiwasan ito, maaaring tumugon ang AI system nang ganito: “Paumanhin, sinanay ang produkto namin gamit ang datos para sa mga sumusunod na paksa....., hindi ko masasagot ang tanong mo.”
 
-Hindi perpekto ang mga AI application, kaya inaasahan ang mga pagkakamali. Kapag dinisenyo ang iyong mga aplikasyon, dapat mong tiyakin na mayroong puwang para sa feedback mula sa mga gumagamit at paghawak sa mga error sa paraang simple at madaling maipaliwanag.
+Hindi perpekto ang mga AI application, kaya hindi maiiwasang magkamali ang mga ito. Kapag nagdidisenyo ng iyong mga application, tiyaking may puwang para sa feedback ng mga user at may paraan ng paghawak sa mga error na simple at madaling ipaliwanag.
 
-## Takdang Aralin
+## Takdang-aralin
 
-Kunin ang anumang AI app na iyong nabuo hanggang ngayon, isaalang-alang ang pagpapatupad ng mga sumusunod na hakbang sa iyong app:
+Pumili ng alinman sa mga AI app na nagawa mo na at pag-isipang ipatupad ang mga sumusunod na hakbang sa iyong app:
 
-- **Kaaya-aya:** Isipin kung paano mo mapapaganda ang karanasan sa paggamit ng iyong app. Nagsasama ka ba ng mga paliwanag sa lahat ng dako? Hinikayat mo ba ang gumagamit na mag-explore? Paano mo binubuo ang iyong mga mensahe ng error?
+- **Pagiging kasiya-siya:** Pag-isipan kung paano mo higit na mapagaganda ang karanasan sa app mo. Nagdaragdag ka ba ng mga paliwanag saanman? Hinihikayat mo ba ang user na magsiyasat? Paano mo binubuo ang mga mensahe ng error?
 
-- **Kagamitang mabisa:** Nagtatayo ka ba ng web app? Siguraduhin na ang iyong app ay napaglalakaran gamit ang mouse at keyboard.
+- **Kakayahang magamit:** Pagbuo ng web app. Tiyaking magagamit sa pag-navigate sa app mo ang mouse at keyboard.
 
-- **Tiwala at transparensiya:** Huwag labis na magtiwala sa AI at sa output nito, isipin kung paano mo idaragdag ang isang tao sa proseso para beripikahin ang output. Isaalang-alang at ipatupad ang iba pang paraan upang makamit ang tiwala at transparensiya.
+- **Tiwala at transparency:** Huwag lubusang magtiwala sa AI at sa mga resulta nito; pag-isipan kung paano ka magsasama ng tao sa proseso para beripikahin ang resulta. Pag-isipan at ipatupad din ang iba pang paraan para makamit ang tiwala at transparency.
 
-- **Kontrol:** Bigyan ang gumagamit ng kontrol sa data na kanilang ibinibigay sa aplikasyon. Magpatupad ng paraan para makapag-opt in at opt out ang gumagamit sa pangangalap ng data sa AI application.
+- **Pagkontrol:** Bigyan ang user ng kontrol sa data na ibinibigay niya sa application. Magpatupad ng paraan para makapili ang user na magpahintulot o hindi magpahintulot sa pangongolekta ng data sa AI application.
 
 <!-- ## [Post-lecture quiz](../../../12-designing-ux-for-ai-applications/quiz-url) -->
 
-## Ipagpatuloy ang Iyong Pagkatuto!
+## Ipagpatuloy ang Pag-aaral!!
 
-Pagkatapos makumpleto ang leksyon na ito, silipin ang aming [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) upang ipagpatuloy ang pagpapalawak ng iyong kaalaman tungkol sa Generative AI!
+Pagkatapos makumpleto ang araling ito, tingnan ang aming [koleksiyon ng pag-aaral tungkol sa Generative AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) para patuloy na mapalawak ang kaalaman mo tungkol sa Generative AI!
 
-Pumunta sa Leksiyon 13, kung saan tatalakayin natin kung paano [pangalagaan ang mga AI application](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Pumunta sa Aralin 13, kung saan titingnan natin kung paano [securing AI applications](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

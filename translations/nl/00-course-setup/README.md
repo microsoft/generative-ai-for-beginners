@@ -1,53 +1,64 @@
 # Aan de slag met deze cursus
 
-We zijn erg enthousiast dat je aan deze cursus begint en benieuwd wat je geïnspireerd raakt om met generatieve AI te bouwen!
+We vinden het geweldig dat je aan deze cursus begint en zien graag wat je geïnspireerd raakt om met generatieve AI te bouwen!
 
-Om je kansen op succes te vergroten, beschrijft deze pagina de installatiestappen, technische vereisten en waar je hulp kunt krijgen als dat nodig is.
+Om je succes te verzekeren, vind je op deze pagina de stappen voor de installatie, de technische vereisten en waar je hulp kunt krijgen als dat nodig is.
 
 ## Installatiestappen
 
-Om met deze cursus aan de slag te gaan, moet je de volgende stappen uitvoeren.
+Om met deze cursus te beginnen, moet je de volgende stappen uitvoeren.
 
-### 1. Fork deze repo
+Kies eerst waar je **model** gaat draaien. Python uitvoeren op je laptop betekent niet
+automatisch dat een les offline werkt: cloudvoorbeelden versturen nog steeds verzoeken naar
+de ingestelde provider. Raadpleeg de [handleiding voor providers en levenscycli](./03-providers.md?WT.mc_id=academic-105485-koreyst)
+voordat je een model kiest of betaalt voor een implementatie.
 
-[Fork deze volledige repo](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) naar je eigen GitHub-account, zodat je code kunt aanpassen en de opdrachten kunt voltooien. Je kunt deze repo ook [een ster geven aan (🌟) deze repo](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) zodat je deze en gerelateerde repo's gemakkelijker kunt terugvinden.
+| Je doel | Beginpunt |
+| --- | --- |
+| Microsoft Foundry-cloudmodellen gebruiken | Volg de [installatie van de cloudprovider](./03-providers.md?WT.mc_id=academic-105485-koreyst#configure-microsoft-foundry-models-from-portal). Voor elk model zijn een implementatie, een toegestane verificatiemethode en een controle van de levenscyclus nodig. |
+| Een Foundry-resource gebruiken waarvoor API-sleutels zijn uitgeschakeld | Gebruik het [sleutelloze Python-voorbeeld van les 06](./03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation) of de eigen installatie van les 17. Andere voorbeelden die API-sleutels gebruiken, moeten worden aangepast; alleen aanmelden via de CLI verandert de verificatiemethode niet. |
+| Een gedownload model op je eigen apparaat inspecteren | Volg de [tekstd diagnose van Foundry Local](../19-slm/README.md?WT.mc_id=academic-105485-koreyst#foundry-local-text-diagnostic). Dit is een optionele voorbeeldcontrole, geen vervanging voor de cloudlabs die gedurende zes maanden zijn goedgekeurd. Voer deze lokaal uit, buiten Codespaces. |
 
-### 2. Maak een codespace aan
+### 1. Fork deze repository
 
-Om afhankelijkheidsproblemen tijdens het uitvoeren van de code te voorkomen, raden we aan deze cursus uit te voeren in [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
+[Fork de volledige repository](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) naar je eigen GitHub-account om code te kunnen wijzigen en de uitdagingen te voltooien. Je kunt ook [deze repository een ster geven (🌟) aan deze repository](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) zodat je deze en verwante repositories gemakkelijker terugvindt.
 
-In je fork: **Code -> Codespaces -> Nieuw op main**
+### 2. Een codespace maken
 
-![Dialoogvenster met knoppen om een codespace aan te maken](../../../translated_images/nl/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
+Om afhankelijkheidsproblemen bij het uitvoeren van de code te voorkomen, raden we aan deze cursus uit te voeren in een [GitHub Codespace](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
+
+In je fork: **Code -> Codespaces -> New on main**
+
+![Dialoogvenster met knoppen om een codespace te maken](../../../translated_images/nl/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
 #### 2.1 Een geheim toevoegen voor OpenAI-voorbeelden
 
-1. ⚙️ Tandwielpictogram -> Opdrachtpalet-> Codespaces: gebruikersgeheim beheren -> Een nieuw geheim toevoegen.
-2. Naam OPENAI_API_KEY, plak je sleutel en klik op Opslaan.
+1. ⚙️ Tandwielpictogram -> Opdrachtpalet-> Codespaces : gebruikersgeheim beheren -> Een nieuw geheim toevoegen.
+2. Naam OPENAI_API_KEY, plak je sleutel en klik op Save.
 
-Voor [Les 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)sla je deze stap voor de API-sleutel over. De Python- en .NET-voorbeelden gebruiken Microsoft Entra ID-aanmelding met een Foundry-project. Volg de eigen installatie van afhankelijkheden en omgeving voor de les, inclusief Python 3.12 of hoger (3.14.11 aanbevolen) of de .NET 8 SDK of hoger.
+Voor [les 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), sla deze stap voor de API-sleutel over. De Python- en .NET-voorbeelden gebruiken Microsoft Entra ID om je aan te melden bij een Foundry-project. Volg de eigen installatie-instructies van de les voor afhankelijkheden en de omgeving, waaronder Python 3.12+ (3.14.11 aanbevolen) of de .NET 8 SDK of hoger.
 
 ### 3. Wat nu?
 
 | Ik wil…          | Ga naar…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Les 1 starten      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Begin met les 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
 | Offline werken        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
 | Een LLM-provider instellen | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
 | Andere cursisten ontmoeten | [Word lid van onze Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
-## Problemen oplossen
+## Probleemoplossing
 
 
-| Probleem                                   | Oplossing                                                             |
+| Symptoom                                   | Oplossing                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
-| Containerbuild loopt vast > 10 min            | **Codespaces ➜ ‘Container opnieuw opbouwen’”**                            |
-| `python: command not found`               | Terminal is niet gekoppeld; klik op **+** ➜ *bash*                    |
-| `401 Unauthorized` van OpenAI            | Onjuiste / verlopen `OPENAI_API_KEY`                                |
-| VS Code toont ‘Dev-container wordt gekoppeld…’   | Vernieuw het browsertabblad—Codespaces verliest soms de verbinding   |
+| Containerbuild blijft hangen > 10 min            | **Codespaces ➜ “Container opnieuw bouwen”**                            |
+| `python: command not found`               | De terminal is niet gekoppeld; klik op **+** ➜ *bash*                    |
+| `401 Unauthorized` van OpenAI            | Verkeerd / verlopen `OPENAI_API_KEY`                                |
+| In VS Code wordt “Dev-container wordt gekoppeld…” weergegeven   | Vernieuw het browsertabblad—Codespaces verliest soms de verbinding   |
 | Notebookkernel ontbreekt                   | Notebookmenu ➜ **Kernel ▸ Kernel selecteren ▸ Python 3**           |
 
-   Unix-gebaseerde systemen:
+   Unix-systemen:
 
    ```bash
    touch .env
@@ -59,9 +70,9 @@ Voor [Les 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)sla je 
    echo . > .env
    ```
 
-3. **Bewerk het `.env` Bestand**: Open het `.env` bestand in een teksteditor (bijv. VS Code, Notepad++ of een andere editor). Voeg de volgende regels toe aan het bestand en vervang de tijdelijke aanduidingen door je eigen Microsoft Foundry Models-eindpunt en sleutel (zie [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) voor meer informatie over hoe je deze kunt verkrijgen):
+3. **Bewerk het `.env` bestand**: Open het `.env` bestand in een teksteditor (bijvoorbeeld VS Code, Notepad++ of een andere editor). Voeg de volgende regels toe aan het bestand en vervang de tijdelijke aanduidingen door het daadwerkelijke eindpunt en de sleutel van je Microsoft Foundry Models (zie [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) voor instructies om deze te verkrijgen):
 
-   > **Opmerking:** Gebruik [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) voor gehoste modellen. [Les 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) gebruikt Microsoft Entra ID in plaats van modelsleutels voor de API; volg de installatie-instructies in de les zelf.
+   > **Opmerking:** Gebruik [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) voor gehoste modellen. [Les 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) gebruikt Microsoft Entra ID in plaats van model-API-sleutels; volg de installatie-instructies van de les zelf.
 
    ```env
    AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
@@ -92,13 +103,13 @@ Voor [Les 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)sla je 
    print(endpoint)
    ```
 
-Dat is alles! Je hebt met succes een `.env` bestand aangemaakt, je Microsoft Foundry Models-referenties toegevoegd en deze in je Python-toepassing geladen.
+Dat is alles! Je hebt met succes een `.env` bestand gemaakt, je inloggegevens voor Microsoft Foundry Models toegevoegd en deze in je Python-toepassing geladen.
 
 ## Lokaal uitvoeren op je computer
 
-Om Python-voorbeelden lokaal uit te voeren, [installeer je Python 3.14.11](https://www.python.org/downloads/release/python-31411/) en volg je de [lokale installatiehandleiding](./02-setup-local.md?WT.mc_id=academic-105485-koreyst). Python 3.12 is de minimale versie voor de cursus. Les 17 heeft eigen afhankelijkheden; voor het .NET-alternatief is de .NET 8 SDK of hoger vereist.
+Om Python-voorbeelden lokaal uit te voeren, [installeer Python 3.14.11](https://www.python.org/downloads/release/python-31411/) en volg de [lokale installatiehandleiding](./02-setup-local.md?WT.mc_id=academic-105485-koreyst). Python 3.12 is de minimale versie voor de cursus. Les 17 heeft eigen afhankelijkheden; voor het .NET-alternatief is de .NET 8 SDK of hoger vereist.
 
-Daarna moet je de repository klonen om ermee aan de slag te gaan:
+Vervolgens moet je de repository klonen om deze te gebruiken:
 
 ```shell
 git clone https://github.com/microsoft/generative-ai-for-beginners
@@ -114,12 +125,12 @@ Zodra je alles hebt uitgecheckt, kun je aan de slag!
 [Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) is een lichtgewicht installatieprogramma voor het installeren van [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python en enkele pakketten.
 Conda is zelf een pakketbeheerder waarmee je eenvoudig verschillende Python- [**virtuele omgevingen**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) en pakketten kunt instellen en ertussen kunt wisselen. Het is ook handig voor het installeren van pakketten die niet beschikbaar zijn via `pip`.
 
-Je kunt de [Miniconda-installatiehandleiding](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) volgen om het in te stellen.
+Je kunt de [installatiehandleiding voor Miniconda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) volgen om dit in te stellen.
 
-Zodra Miniconda is geïnstalleerd, moet je de [repository](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (klonen als je dat nog niet hebt gedaan)
+Als Miniconda is geïnstalleerd, moet je de [repository](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (klonen, als je dat nog niet hebt gedaan)
 
-Gebruik het meegeleverde `.devcontainer/environment.yml` bestand. Hiermee wordt de nieuwste Python-versie geselecteerd
-3.14-patch die beschikbaar is in Conda's `defaults` kanaal:
+Gebruik het meegeleverde `.devcontainer/environment.yml` bestand. Dit selecteert de nieuwste Python-
+3.14-patchversie die beschikbaar is in Conda's `defaults` kanaal:
 
 ```yml
 name: dev
@@ -130,12 +141,12 @@ dependencies:
   - pip
 ```
 
-Conda-releases kunnen achterlopen op Python.org. Als je exact Python 3.14.11 wilt gebruiken,
-volg je de systeemeigen Python-optie in de [lokale installatiehandleiding](./02-setup-local.md?WT.mc_id=academic-105485-koreyst).
-Maak voor een les met een eigen vereistenbestand een afzonderlijke omgeving aan en
-installeer die vereisten in plaats van verschillende SDK-stacks te combineren.
+Conda-releases kunnen achterlopen op Python.org. Volg de systeemeigen Python-optie in de
+om precies de Python 3.14.11-release te gebruiken, [lokale installatiehandleiding](./02-setup-local.md?WT.mc_id=academic-105485-koreyst).
+Voor een les met een eigen vereistenbestand maak je een afzonderlijke omgeving aan en
+installeer je die vereisten, in plaats van SDK-stacks te combineren.
 
-Nu dit is gebeurd, kun je je Conda-omgeving aanmaken door de onderstaande opdrachten uit te voeren op de opdrachtregel/terminal
+Nu dat is geregeld, kun je je Conda-omgeving maken door de onderstaande opdrachten uit te voeren in je/terminal
 
 ```bash
 conda env create --name ai4beg --file .devcontainer/environment.yml
@@ -146,21 +157,21 @@ python -m pip check
 
 Raadpleeg de [handleiding voor Conda-omgevingen](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) als je problemen ondervindt.
 
-### Visual Studio Code gebruiken met de Python-ondersteuningsuitbreiding
+### Visual Studio Code gebruiken met de Python Support-extensie
 
-We raden aan om voor deze cursus de [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) -editor te gebruiken met de [Python-ondersteuningsuitbreiding](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) geïnstalleerd. Dit is echter slechts een aanbeveling en geen harde vereiste
+We raden aan om voor deze cursus de editor [Visual Studio Code ((VS Code))](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) te gebruiken, met de [Python Support-extensie](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) geïnstalleerd. Dit is echter een aanbeveling, geen harde eis
 
-> **Opmerking**: Als je de cursusrepository opent in VS Code, kun je het project instellen in een container. Dit komt door de [speciale `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) map in de cursusrepository. Hierover later meer.
+> **Opmerking**: Als je de cursusrepository in VS Code opent, kun je het project instellen in een container. Dit komt door de [speciale `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) map in de cursusrepository. Hierover later meer.
 
-> **Opmerking**: Zodra je de map kloont en opent in VS Code, wordt automatisch voorgesteld om een Python-ondersteuningsuitbreiding te installeren.
+> **Opmerking**: Zodra je de map in VS Code hebt gekloond en geopend, wordt automatisch voorgesteld om een Python Support-extensie te installeren.
 
 > **Opmerking**: Als VS Code voorstelt de repository opnieuw te openen in een container, wijs dit verzoek dan af om de lokaal geïnstalleerde versie van Python te gebruiken.
 
 ### Jupyter in de browser gebruiken
 
-Je kunt ook aan het project werken met de [Jupyter-omgeving](https://jupyter.org?WT.mc_id=academic-105485-koreyst) direct in je browser. Zowel klassieke Jupyter als [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) bieden een prettige ontwikkelomgeving met functies zoals automatisch aanvullen, codeaccentuering enzovoort.
+Je kunt ook aan het project werken met de [Jupyter-omgeving](https://jupyter.org?WT.mc_id=academic-105485-koreyst) rechtstreeks in je browser. Zowel klassieke Jupyter als [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) bieden een prettige ontwikkelomgeving met functies zoals automatisch aanvullen, codeaccentuering enzovoort.
 
-Om Jupyter lokaal te starten, ga je naar de terminal/opdrachtregel, navigeer je naar de cursusmap en voer je het volgende uit:
+Om Jupyter lokaal te starten, open je de terminal/ga je naar de cursusmap en voer je het volgende uit:
 
 ```bash
 jupyter notebook
@@ -172,36 +183,40 @@ of
 jupyterhub
 ```
 
-Hiermee wordt een Jupyter-instantie gestart en wordt de URL om deze te openen weergegeven in het opdrachtregelvenster.
+Hiermee start je een Jupyter-instantie. De URL om deze te openen wordt weergegeven in het opdrachtregelvenster.
 
-Zodra je de URL opent, zie je de cursusinhoudsopgave en kun je naar elk `*.ipynb` bestand navigeren. Bijvoorbeeld: `08-building-search-applications/python/oai-solution.ipynb`.
+Als je de URL opent, zie je de cursusinhoudsopgave en kun je naar elk `*.ipynb` bestand navigeren. Bijvoorbeeld, `08-building-search-applications/python/oai-solution.ipynb`.
 
 ### Uitvoeren in een container
 
-Een alternatief voor alles instellen op je computer of in Codespace is het gebruik van een [container](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Dankzij de speciale `.devcontainer` map in de cursusrepository kan VS Code het project in een container instellen. Buiten Codespaces moet je hiervoor Docker installeren. Eerlijk gezegd kost het ook wat werk, dus we raden dit alleen aan als je ervaring hebt met containers.
+Een alternatief voor alles op je computer of in Codespace instellen, is een [container](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Met de speciale `.devcontainer` map in de cursusrepository kan VS Code het project in een container instellen. Buiten Codespaces moet hiervoor Docker worden geïnstalleerd. Eerlijk gezegd kost dit wat werk, dus we raden deze optie alleen aan voor mensen met ervaring met containers.
 
-Een van de beste manieren om je API-sleutels veilig te houden wanneer je GitHub Codespaces gebruikt, is Codespace Secrets te gebruiken. Volg de [handleiding voor het beheren van Codespaces-geheimen](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) voor meer informatie.
+Een van de beste manieren om je API-sleutels veilig te houden wanneer je GitHub Codespaces gebruikt, is door Codespace Secrets te gebruiken. Volg de [handleiding voor het beheren van Codespaces-geheimen](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) voor meer informatie.
 
 
 ## Lessen en technische vereisten
 
-De cursus bevat ‘Leer’-lessen waarin concepten van generatieve AI worden uitgelegd en ‘Bouw’-lessen met praktische codevoorbeelden in zowel **Python** als **TypeScript** waar mogelijk.
+De cursus bevat lessen met de titel ‘Leren’ die concepten van generatieve AI uitleggen en lessen met de titel ‘Bouwen’ met praktische codevoorbeelden in zowel **Python** als **TypeScript** waar mogelijk.
 
-Voor de coderingslessen gebruiken we Azure OpenAI in Microsoft Foundry. Je hebt een Azure-abonnement en een API-sleutel nodig. Toegang is open—je hoeft geen aanvraag in te dienen—dus je kunt [een Microsoft Foundry-resource aanmaken en een model implementeren](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) om je eindpunt en sleutel te verkrijgen.
+In veel programmeerlessen wordt Azure OpenAI in Microsoft Foundry gebruikt. Je hebt een Azure-
+abonnement, een in aanmerking komende modelimplementatie en de verificatiemethode nodig die door het voorbeeld wordt ondersteund. Toegang tot modellen, regio, quota en levenscyclus kunnen verschillen. Volg de
+instellingen zijn afhankelijk van modeltoegang, regio, quota en levenscyclus. Volg de
+[installatie van de provider](./03-providers.md?WT.mc_id=academic-105485-koreyst) en ga er niet van uit
+dat elke resource API-sleutels toestaat of dat elk catalogusmodel kan worden geïmplementeerd.
 
-Elke coderingsles bevat ook een `README.md` bestand waarin je de code en uitvoer kunt bekijken zonder iets uit te voeren.
+Elke programmeerles bevat ook een `README.md` bestand waarin je de code en uitvoer kunt bekijken zonder iets uit te voeren.
 
-## De Azure OpenAI-service voor het eerst gebruiken
+## De eerste keer Azure OpenAI Service gebruiken
 
-Als je voor het eerst met de Azure OpenAI-service werkt, volg dan deze handleiding om te leren hoe je een [Azure OpenAI-serviceresource aanmaakt en implementeert.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
+Als je Azure OpenAI Service voor het eerst gebruikt, volg dan deze handleiding om een [Azure OpenAI Service-resource te maken en te implementeren.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
 
-## De OpenAI API voor het eerst gebruiken
+## De eerste keer de OpenAI API gebruiken
 
-Als je voor het eerst met de OpenAI API werkt, volg dan de handleiding om te leren hoe je de interface [aanmaakt en gebruikt.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
+Als je de OpenAI API voor het eerst gebruikt, volg dan de handleiding om de [interface te maken en te gebruiken.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
 
 ## Andere cursisten ontmoeten
 
-We hebben kanalen aangemaakt op onze officiële [AI Community Discord-server](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) waar je andere cursisten kunt ontmoeten. Dit is een geweldige manier om contacten te leggen met gelijkgestemde ondernemers, bouwers, studenten en iedereen die zich verder wil ontwikkelen op het gebied van generatieve AI.
+We hebben kanalen aangemaakt op onze officiële [AI Community Discord-server](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) om andere cursisten te ontmoeten. Dit is een geweldige manier om contacten te leggen met andere ondernemers, makers, studenten en iedereen die zich verder wil ontwikkelen op het gebied van generatieve AI.
 
 [![Word lid van het Discord-kanaal](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 
@@ -209,21 +224,21 @@ Het projectteam is ook aanwezig op deze Discord-server om cursisten te helpen.
 
 ## Bijdragen
 
-Deze cursus is een opensource-initiatief. Zie je punten die verbeterd kunnen worden of problemen, maak dan een [pull-request](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) of meld een [GitHub-issue](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
+Deze cursus is een open-source-initiatief. Als je verbeterpunten of problemen ziet, maak dan een [pull request](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) of meld een [GitHub-issue](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
 
-Het projectteam houdt alle bijdragen bij. Bijdragen aan opensourcesoftware is een geweldige manier om je carrière in generatieve AI op te bouwen.
+Het projectteam volgt alle bijdragen. Bijdragen aan open source is een geweldige manier om je carrière in generatieve AI op te bouwen.
 
-Voor de meeste bijdragen moet je akkoord gaan met een Contributor License Agreement (CLA) waarin je verklaart dat je het recht hebt om ons toestemming te geven je bijdrage te gebruiken en dat je ons die toestemming daadwerkelijk geeft. Ga voor meer informatie naar de [website van de CLA, Contributor License Agreement](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
+Voor de meeste bijdragen moet je akkoord gaan met een Contributor License Agreement ((CLA)) waarin je verklaart dat je het recht hebt om ons toestemming te geven je bijdrage te gebruiken en dat je ons die toestemming daadwerkelijk verleent. Ga voor meer informatie naar [de website van de Contributor License Agreement (CLA)](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
 
-Belangrijk: gebruik bij het vertalen van tekst in deze repo geen automatische vertaling. We controleren vertalingen via de community, dus meld je alleen aan voor vertalingen in talen die je goed beheerst.
+Belangrijk: gebruik bij het vertalen van tekst in deze repository geen automatische vertaling. We controleren vertalingen via de community; meld je daarom alleen aan voor vertalingen in talen die je goed beheerst.
 
-Wanneer je een pull-request indient, bepaalt een CLA-bot automatisch of je een CLA moet verstrekken en voorziet deze de PR van de juiste aanduidingen (bijv. label, opmerking). Volg gewoon de instructies van de bot. Je hoeft dit maar één keer te doen voor alle repositories die onze CLA gebruiken.
+Wanneer je een pull request indient, bepaalt een CLA-bot automatisch of je een CLA moet aanleveren en voorziet deze de PR van de juiste aanduidingen (bijvoorbeeld een label of opmerking). Volg gewoon de instructies van de bot. Je hoeft dit maar één keer te doen voor alle repositories die onze CLA gebruiken.
 
-Dit project heeft de [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst)aangenomen. Lees voor meer informatie de FAQ over de gedragscode of neem contact op met [E-mail opencode](mailto:opencode@microsoft.com) als je nog vragen of opmerkingen hebt.
+Dit project heeft de [Microsoft Open Source-gedragscode](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst)aangenomen. Lees voor meer informatie de FAQ over de gedragscode of neem contact op met [E-mail opencode](mailto:opencode@microsoft.com) als je nog vragen of opmerkingen hebt.
 
-## Aan de slag
+## Laten we beginnen
 
-Nu je de benodigde stappen voor deze cursus hebt voltooid, gaan we aan de slag met een [inleiding tot generatieve AI en LLM's](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
+Nu je de benodigde stappen hebt voltooid om deze cursus af te ronden, gaan we van start met een [inleiding tot generatieve AI en LLM's](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
 
 ---
 

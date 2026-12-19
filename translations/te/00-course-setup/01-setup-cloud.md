@@ -43,7 +43,7 @@
 ```bash
 cp .env.copy .env
 code .env         # OPENAI_API_KEY=మీ_కీ_ఇక్కడ_పూరించండి
-```  
+```
 
 ---
 

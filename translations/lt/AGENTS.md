@@ -2,15 +2,15 @@
 
 ## Projekto apžvalga
 
-Šioje saugykloje pateikiama išsami 21 pamokos mokymo programa, kurioje mokoma generatyvinio DI pagrindų ir programų kūrimo. Kursas skirtas pradedantiesiems ir apima viską – nuo pagrindinių sąvokų iki gamybai paruoštų programų kūrimo.
+Šioje saugykloje pateikiama išsami 21 pamokos mokymo programa, kurioje mokoma generatyviojo DI pagrindų ir programų kūrimo. Kursas skirtas pradedantiesiems ir apima viską – nuo pagrindinių sąvokų iki gamybai paruoštų programų kūrimo.
 
 **Pagrindinės technologijos:**
-- Python 3.12+ (Rekomenduojama Python 3.14.11 versija) su bibliotekomis: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript su Node.js ir bibliotekomis: `openai` („Azure OpenAI“ ir „Microsoft Foundry Models“ – abiem naudojant `/openai/v1/` galinį punktą)
-- Beta versijos `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK nebenaudojamas nuo 2026-08-26; jo nenaudokite – vietoj jo naudokite `openai` SDK su „Foundry“ `/openai/v1/` galiniu punktu
-- „Azure OpenAI Service“, „OpenAI API“ ir „Microsoft Foundry Models“ („GitHub Models“ paslauga nutraukta 2026 m. liepos pabaigoje)
-- „Jupyter“ bloknotai interaktyviam mokymuisi
-- „Dev Containers“ nuosekliai kūrimo aplinkai užtikrinti
+- Python 3.12+ (Rekomenduojama Python 3.14.11) su bibliotekomis: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript su Node.js ir bibliotekomis: `openai` (Azure OpenAI ir Microsoft Foundry Models – abiem naudojant `/openai/v1/` galinį tašką)
+- Beta versijos `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK palaikymas buvo nutrauktas 2026-08-26; jo nenaudokite – vietoj jo naudokite `openai` SDK su Foundry `/openai/v1/` galiniu tašku
+- Azure OpenAI Service, OpenAI API ir Microsoft Foundry Models (GitHub Models palaikymas buvo nutrauktas 2026 m. liepos pabaigoje)
+- Jupyter Notebooks interaktyviajam mokymuisi
+- Dev Containers nuosekliai kūrimo aplinkai
 
 **Saugyklos struktūra:**
 - 21 sunumeruotas pamokų katalogas (00-21) su README failais, kodo pavyzdžiais ir užduotimis
@@ -62,40 +62,47 @@ cd 06-text-generation-apps/typescript/recipe-app
 npm install
 ```
 
-### „Dev Container“ sąranka (Rekomenduojama)
+### Dev Container sąranka (Rekomenduojama)
 
-Saugykloje yra `.devcontainer` konfigūracija, skirta „GitHub Codespaces“ arba VS Code „Dev Containers“:
+Saugykloje yra `.devcontainer` konfigūracija, skirta GitHub Codespaces arba VS Code Dev Containers:
 
-1. Atidarykite saugyklą „GitHub Codespaces“ arba VS Code su „Dev Containers“ plėtiniu
-2. „Dev Container“ automatiškai atliks šiuos veiksmus:
-   - Įdiegs Python priklausomybes iš `requirements.txt`
-   - Paleis kūrimo pabaigos scenarijų (`.devcontainer/post-create.sh`)
-   - Sukonfigūruos „Jupyter“ branduolį
+1. Atidarykite saugyklą GitHub Codespaces arba VS Code su Dev Containers plėtiniu
+2. Dev Container automatiškai:
+   - Įdiegia Python priklausomybes iš `requirements.txt`
+   - Paleidžia kūrimo pabaigos scenarijų (`.devcontainer/post-create.sh`)
+   - Sukonfigūruoja Jupyter branduolį
 
-## Kūrimo eiga
+## Kūrimo darbo eiga
 
 ### Aplinkos kintamieji
 
-Visose pamokose, kurioms reikalinga API prieiga, naudojami aplinkos kintamieji, apibrėžti faile `.env`:
+Visose pamokose, kurioms reikia API prieigos, naudojami aplinkos kintamieji, apibrėžti faile `.env`:
 
-- `OPENAI_API_KEY` „OpenAI API“ atveju
-- `AZURE_OPENAI_API_KEY` „Azure OpenAI“ „Microsoft Foundry“ aplinkoje atveju („Azure OpenAI Service“ dabar yra „Microsoft Foundry“ dalis: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` „Azure OpenAI“ galinio punkto URL („Foundry“ ištekliaus galinis punktas)
-- `AZURE_OPENAI_DEPLOYMENT` Pokalbių užbaigimo modelio diegimo pavadinimas (numatytoji kurso reikšmė: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` Įterpinių modelio diegimo pavadinimas (numatytoji kurso reikšmė: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` API versija (numatytoji reikšmė: `2024-10-21`)
-- `HUGGING_FACE_API_KEY` „Hugging Face“ modeliams
-- `AZURE_INFERENCE_ENDPOINT` „Microsoft Foundry“ ištekliaus bazinis URL (pvz. `https://<resource-name>.services.ai.azure.com`, be `/models` priesagos) kelių teikėjų modelių katalogui; pavyzdžiuose pridedama `/openai/v1/` ir naudojamas `openai` SDK
-- `AZURE_INFERENCE_CREDENTIAL` „Microsoft Foundry Models“ API raktas (pakeičia nebenaudojamą `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` Nesamprotaujantis modelis (pvz. `Llama-3.3-70B-Instruct`) naudojamas `temperature` pavyzdžiuose, nes samprotaujantys modeliai nepalaiko atrankos valdiklių
+- `OPENAI_API_KEY` - OpenAI API
+- `OPENAI_IMAGE_MODEL` - Pasirenkamas tiesioginis OpenAI vaizdo momentinės kopijos perrašymas (numatytoji reikšmė: `gpt-image-2.5-flare-2026-09-08`; gyvavimo ciklo vartai lieka atviri)
+- `AZURE_OPENAI_API_KEY` - Azure OpenAI Microsoft Foundry aplinkoje (Azure OpenAI Service dabar yra Microsoft Foundry dalis: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI galinio taško URL (Foundry ištekliaus galinis taškas)
+- `AZURE_OPENAI_DEPLOYMENT` - Teksto modelio diegimo pavadinimas (siūlomas kursui: `gpt-6-luna`, Azure versija `2026-09-22`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Įterpinių modelio diegimo pavadinimas (numatytoji reikšmė kursui: `text-embedding-3-small`)
+- `AZURE_OPENAI_IMAGE_DEPLOYMENT` - Atskiras vaizdų diegimas 09 pamokai; niekada nenaudokite teksto diegimo
+- `AZURE_OPENAI_API_VERSION` - API versija (numatytoji reikšmė: `2024-10-21`)
+- `HUGGING_FACE_API_KEY` - Hugging Face modeliams
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry ištekliaus bazinis URL (pvz., `https://<resource-name>.services.ai.azure.com`, be `/models` priesagos) kelių teikėjų modelių katalogui; pavyzdžiuose pridedama `/openai/v1/` ir naudojamas `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API raktas (pakeičia nebenaudojamą `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_AUTH` - Tik atskiram 06 pamokos Python recepto pavyzdžiui: `key` (numatytoji reikšmė) arba `entra` naudojant Azure CLI kredencialus. Kiti pavyzdžiai, kuriuose naudojami raktai, šio jungiklio neskaito.
+- `AZURE_INFERENCE_CHAT_MODEL` - `gpt-6-luna` diegimas, naudojamas atskiram 06 pamokos receptui ir `temperature` pavyzdžiai, kuriuose išjungtas samprotavimas
+- `AZURE_INFERENCE_EMBEDDINGS_MODEL` - `text-embedding-3-small` diegimas, naudojamas tiek dokumentų, tiek užklausų įterpiniams 20 pamokoje
 
-### Modelių naudojimo taisyklės (svarbu)
+### Modelių konvencijos (svarbu)
 
-- **Numatytasis pokalbių modelis yra `gpt-5-mini`** – šiuolaikinis, nebenaudojamas ne **samprotaujantis** modelis. 2026 m. senesni temperatūros parametrą palaikantys „mini“ modeliai (`gpt-4o-mini`, `gpt-4.1-mini`) yra *nebenaudojami*, todėl mokymo programoje standartizuojamas GPT-5 šeimos modelių naudojimas.
-- **Samprotaujantys modeliai atmeta parametrus `temperature` ir `top_p`**, ir vietoj jų naudoja `max_output_tokens` (Responses API) / `max_completion_tokens` (pokalbių užbaigimo API) vietoj `max_tokens`. Nedarykite **to** pridėdami `temperature`/`top_p`/`max_tokens` prie pavyzdžių, kuriuose kviečiama `gpt-5-mini`.
-- **Norint pademonstruoti `temperature`**, pavyzdžiuose naudojamas **„Llama“** modelis (`Llama-3.3-70B-Instruct`) per „Microsoft Foundry Models“ galinį punktą (`AZURE_INFERENCE_CHAT_MODEL`). Samprotaujantiems modeliams valdyti naudokite raginimų inžineriją ir samprotavimo valdiklius, o ne atrankos parametrus.
-- **Tikslusis derinimas (18 pamokoje)** išlaikomas `gpt-4.1-mini`: GPT-5 palaiko tik tikslųjį derinimą pastiprinamuoju mokymusi (RFT), o ne prižiūrimąjį tikslųjį derinimą (SFT) kaip parodyta ten.
-- 20 pamoka („Mistral“) ir 21 pamoka („Meta“) išlaiko `temperature`/`max_tokens` nes jos skirtos „Mistral“ ir/„Llama“ modeliams, kurie tai palaiko.
+- **Nagrinėkite nebenaudojimo ir palaikymo nutraukimo datas atskirai.** Peržiūra, atlikta **2026-12-11** apima **2027-06-11**. Užfiksuokite teikėją, prieglobos kelią, tikslią versiją, diegimo tipą, gyvavimo ciklo etapą ir datas. GA žyma arba datos nebuvimas negarantuoja palaikymo. Žr. [teikėjo gyvavimo ciklo kontrolinį sąrašą](./00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review).
+- **Teksto migracijos kandidatas yra `gpt-6-luna`**, naudojantis Responses API. Patvirtintas Azure GA išleidimas įvyko `2026-09-22` ; kartu su įprasta 12 mėnesių politika tai reiškia, kad pagal politiką apskaičiuota nebenaudojimo riba yra `2027-09-22`; atskirai numatoma palaikymo nutraukimo data – `2028-03-11`. Tai pagrindžia peržiūros laikotarpį, bet ne praktinių laboratorinių darbų užbaigimą. Nenustatykite datų vien iš versijų eilučių. 1 versijos įterpinių palaikymo nutraukimo data nepatvirtina, kad per visą laikotarpį naujos prenumeratos galės jais naudotis. Tiesioginiam OpenAI taikomas atskiras gyvavimo ciklas.
+- **Pavyzdžių palaikymas priklauso nuo modelio.** 04 pamokos/06 pratimams naudojama `gpt-6-luna` per Chat Completions su `reasoning_effort="none"`, `temperature`/`top_p` ir `max_completion_tokens`. Nesiųskite `max_tokens` ir nemanykite, kad kiti samprotavimo modeliai priima šias nuostatas.
+- **Pasirūpinkite, kad mažos išvesties ribos būtų tinkamos naudoti.** Paprastuose teksto pratimuose, kuriuose griežtai ribojamas žetonų skaičius, samprotavimas išjungiamas (`reasoning={"effort": "none"}` Responses atveju). Pratimuose, kuriems reikia samprotavimo, numatykite žetonų tiek samprotavimui, tiek matomai išvesčiai. Grąžindami funkcijų rezultatus išsaugokite visus atsakymo išvesties elementus.
+- **Palikite užblokuotus mokymosi tikslus.** 18 pamokos SFT pratimas ir 20 bei/21 pamokų Mistral/Meta generavimas peržiūros laikotarpiu lieka užblokuoti. Išvadų generavimo palaikymas arba RFT nepakeičia SFT; kitas leidėjas nėra lygiavertė Mistral/Meta laboratorinis darbas. 20 pamokoje iš naujo sugeneruojami visi dokumentų/užklausų vektoriai ir FAISS indeksas, naudojant tą patį įterpinių diegimą.
+- **Vaizdams naudojamas atskiras diegimas ir API.** 09 pamokos kandidatinėje Python/TypeScript migracijoje naudojama `gpt-image-2.5-flare` su v1 Images API, vidutine kokybe ir PNG/išvestimi base64 formatu, be datuotos API versijos ar senosios `response_format`. Tikslus gyvavimo ciklas ir tiesioginio vaizdų generavimo patvirtinimas lieka užblokuoti; .NET kelias nepatvirtintas.
+- **Foundry Local nėra tiesiogiai pakeičiamas debesijos galinis taškas.** Patvirtinta CLI 0.14.0 teksto diagnostika naudoja `/v1/chat/completions`, o ne debesijos `/openai/v1/responses`. Peržiūros palaikymo laikotarpis neišspręstas. Talpykloje esantis Phi teksto atsakymas nepatvirtina įterpinių, vaizdų, priglobtų agentų, SFT, Mistral ar Meta palaikymo. Niekada netaikykite Azure priglobtų paslaugų palaikymo nutraukimo datų atsisiųstiems svoriams.
+- **Apribokite vietinę diagnostiką.** `19-slm/python/foundrylocal-chat.py` aptinka esamo serverio dinaminį prievadą ir talpykloje esantį modelio ID, nepaleisdama serverio ir neatsisiųsdama modelių. Naudokite pagrindinį kompiuterį, o ne Codespace ar konteinerio grįžtamojo ryšio sąsają.
 
 ### Python pavyzdžių vykdymas
 
@@ -120,7 +127,7 @@ npm run build
 npm start
 ```
 
-### „Jupyter“ bloknotų vykdymas
+### Jupyter Notebooks vykdymas
 
 ```bash
 # Start Jupyter in the repository root
@@ -131,34 +138,34 @@ jupyter notebook
 
 ### Darbas su skirtingų tipų pamokomis
 
-- **"„Learn“ pamokos**: Daugiausia dėmesio skirkite README.md dokumentacijai ir sąvokoms
-- **"„Build“ pamokos**: Pateikiami veikiantys kodo pavyzdžiai Python ir TypeScript kalbomis
-- Kiekvienoje pamokoje yra README.md failas su teorija, kodo paaiškinimu ir nuorodomis į vaizdo įrašus
+- **"Mokymosi“ pamokos**: Daugiausia dėmesio skirkite README.md dokumentacijai ir sąvokoms
+- **"Kūrimo“ pamokos**: Pateikite veikiančius kodo pavyzdžius Python ir TypeScript kalbomis
+- Kiekvienoje pamokoje yra README.md su teorija, kodo paaiškinimais ir nuorodomis į vaizdo įrašus
 
 ## Kodo stiliaus gairės
 
 ### Python
 
 - Naudokite `python-dotenv` aplinkos kintamiesiems tvarkyti
-- Importuokite `openai` biblioteką API sąveikai
+- Importuokite `openai` biblioteką sąveikai su API
 - Naudokite `pylint` kodo stiliaus tikrinimui (kai kuriuose pavyzdžiuose paprastumo dėlei naudojama `# pylint: disable=all` biblioteka)
-- Laikykitės PEP 8 vardų suteikimo taisyklių
-- API prisijungimo duomenis laikykite faile `.env` , niekada ne kode
+- Laikykitės PEP 8 pavadinimų konvencijų
+- API kredencialus saugokite faile `.env` , niekada kode
 
 ### TypeScript
 
 - Naudokite `dotenv` paketą aplinkos kintamiesiems
-- Kiekvienoje programoje TypeScript konfigūruokite faile `tsconfig.json` kiekvienai programai
-- Naudokite `openai` paketą „Azure OpenAI“ ir „Microsoft Foundry Models“ (nustatykite kliento galinį punktą į `/openai/v1/` galinį punktą). Naudokite `client.responses.create` „OpenAI“ modeliams, pvz., `gpt-5-mini`; naudokite `client.chat.completions.create` ne „OpenAI“ modeliams (pvz., „Llama“, „Mistral“) ir `temperature` demonstracijoms
+- Kiekvienai programai TypeScript konfigūraciją laikykite faile `tsconfig.json` (
+- Naudokite `openai` paketą Azure OpenAI ir Microsoft Foundry Models (nurodykite klientui `/openai/v1/` galinį tašką). Naudokite `client.responses.create` teksto ir funkcijų iškvietimo pavyzdžiams su `gpt-6-luna`; naudokite `client.chat.completions.create` teikėjui būdingiems modeliams ir demonstracijoms, kuriose temperatūra sukonfigūruota aiškiai
 - Naudokite `nodemon` kūrimui su automatiniu perkrovimu
-- Prieš vykdydami, sukurkite programą: `npm run build` tada `npm start`
+- Prieš vykdymą sukurkite programą: `npm run build` tada `npm start`
 
-### Bendrosios taisyklės
+### Bendrosios konvencijos
 
 - Kodo pavyzdžiai turi būti paprasti ir mokomieji
-- Įtraukite komentarus, paaiškinančius pagrindines sąvokas
+- Įtraukite komentarų, paaiškinančių pagrindines sąvokas
 - Kiekvienos pamokos kodas turi būti savarankiškas ir vykdomas
-- Laikykitės nuoseklaus vardų suteikimo: `aoai-` priešdėlis „Azure OpenAI“ `oai-` „OpenAI API“ atveju, `githubmodels-` „Microsoft Foundry Models“ atveju (senasis priešdėlis, išlikęs iš „GitHub Models“ laikotarpio)
+- Naudokite nuoseklius pavadinimus: `aoai-` Azure OpenAI prefiksas – `oai-` OpenAI API – `githubmodels-` Microsoft Foundry Models – (senasis prefiksas, išlikęs nuo GitHub Models laikų)
 
 ## Dokumentacijos gairės
 
@@ -166,25 +173,25 @@ jupyter notebook
 
 - Naudokite aprašomąsias Markdown nuorodas: nuorodos tekstą rašykite laužtiniuose skliaustuose, o URL – skliaustuose
 - Santykinės nuorodos turi prasidėti `./` arba `../`
-- Visose nuorodose į „Microsoft“ domenus turi būti sekimo ID: `?WT.mc_id=academic-105485-koreyst`
-- Nuorodoms į sugeneruotą `translations/` katalogą sekimo ID nereikia; tiksliniai failai vis tiek turi egzistuoti
-- URL nenaudokite konkrečiai šaliai skirtų lokalės žymų (venkite `/en-us/`)
-- Paveikslėliai saugomi aplanke `./images` su aprašomaisiais pavadinimais
+- Visose nuorodose į Microsoft domenus turi būti stebėjimo ID: `?WT.mc_id=academic-105485-koreyst`
+- Nuorodoms į sugeneruotą katalogą `translations/` stebėjimo ID nereikia; tiksliniai failai vis tiek turi egzistuoti
+- URL nenaudokite konkrečioms šalims skirtų lokalių (venkite `/en-us/`)
+- Vaizdus saugokite aplanke `./images` ir naudokite aprašomuosius pavadinimus
 - Failų pavadinimuose naudokite lotyniškas raides, skaičius ir brūkšnelius
 
 ### Vertimų palaikymas
 
-- Saugykla palaiko daugiau nei 40 kalbų, naudojant automatizuotas „GitHub Actions“ darbo eigas
-- Vertimai saugomi kataloge `translations/` katalogas
-- Net teikite dalinių vertimų
+- Saugykloje automatizuotais GitHub Actions procesais palaikoma daugiau nei 40 kalbų
+- Vertimai saugomi kataloge `translations/` (
+- Net提交ikite dalinių vertimų
 - Mašininiai vertimai nepriimami
-- Išversti paveikslėliai saugomi kataloge `translated_images/` katalogas
+- Išversti vaizdai saugomi kataloge `translated_images/` (
 
 ## Testavimas ir tikrinimas
 
-### Patikros prieš pateikiant
+### Patikros prieš pateikimą
 
-Šioje saugykloje tikrinimui naudojamos „GitHub Actions“. Prieš pateikdami PR:
+Šioje saugykloje patikrai naudojami GitHub Actions. Prieš pateikdami PR:
 
 1. **Patikrinkite Markdown nuorodas**:
    ```bash
@@ -197,19 +204,19 @@ jupyter notebook
    ```
 
 2. **Rankinis testavimas**:
-   - Išbandykite Python pavyzdžius: suaktyvinkite venv ir paleiskite scenarijus
+   - Išbandykite Python pavyzdžius: aktyvinkite venv ir paleiskite scenarijus
    - Išbandykite TypeScript pavyzdžius: `npm install`, `npm run build`, `npm start`
-   - Patikrinkite, ar aplinkos kintamieji sukonfigūruoti teisingai
+   - Patikrinkite, ar tinkamai sukonfigūruoti aplinkos kintamieji
    - Patikrinkite, ar API raktai veikia su kodo pavyzdžiais
 
 3. **Kodo pavyzdžiai**:
    - Įsitikinkite, kad visas kodas vykdomas be klaidų
-   - Jei taikoma, išbandykite su „Azure OpenAI“ ir „OpenAI API“
-   - Patikrinkite, ar pavyzdžiai veikia su „Microsoft Foundry Models“, jei palaikoma
+   - Jei taikoma, išbandykite ir su Azure OpenAI, ir su OpenAI API
+   - Patikrinkite, ar pavyzdžiai veikia su Microsoft Foundry Models, kai tai palaikoma
 
 ### Automatizuoti testai
 
-Paleiskite bendrųjų paslaugų testus ir mokslinių pavyzdžių regresijos patikras iš saugyklos šakninio katalogo:
+Saugyklos šakniniame kataloge paleiskite bendrųjų paslaugų testus ir mokslinių pavyzdžių regresijos patikras:
 
 ```bash
 python -m pip install -r tests/requirements.txt
@@ -217,71 +224,73 @@ python -m pip check
 python -m pytest tests/
 ```
 
-Atliekant mokslines patikras bloknotų kodas vykdomas naudojant tikras skaitinių skaičiavimų bibliotekas ir sintetinius
-teikėjų atsakymus. Jomis netikrinamas tiesioginis modelių pasiekiamumas, prisijungimo duomenys ar
-paslaugos veikimas. Tiesioginio teikėjų tikrinimo patikras vykdykite atskirai ir niekada neįkelkite jų paslapčių į saugyklą.
+Atliekant mokslines patikras vykdomas užrašinės kodas su tikromis skaitmeninėmis bibliotekomis ir sintetiniais
+teikėjų atsakymais. Šios patikros nepatvirtina modelių prieinamumo realiuoju laiku, kredencialų ar
+paslaugos veikimo. Tiesiogines teikėjų patikras atlikite atskirai ir niekada neįtraukite jų paslapčių į saugyklą.
+Modelių užklausų testams naudojamas tikras Python OpenAI SDK su imituojama HTTP transporto priemone;
+jais tikrinamas užklausų serializavimas ir atsakymų apdorojimas, o ne priglobtas išvadų generavimas.
 
-## Pull request gairės
+## Pull Request gairės
 
-### Prieš pateikiant
+### Prieš pateikdami
 
-1. Jei taikoma, išbandykite kodo pakeitimus ir Python, ir TypeScript kalbomis
-2. Paleiskite Markdown tikrinimą (automatiškai paleidžiamas pateikus PR)
-3. Įsitikinkite, kad visuose „Microsoft“ URL yra sekimo ID
+1. Jei taikoma, išbandykite kodo pakeitimus ir Python, ir TypeScript aplinkose
+2. Paleiskite Markdown patikrą (ji automatiškai paleidžiama pateikus PR)
+3. Įsitikinkite, kad visuose Microsoft URL yra stebėjimo ID
 4. Patikrinkite, ar santykinės nuorodos galioja
-5. Patikrinkite, ar paveikslėliai nurodyti teisingai
+5. Patikrinkite, ar nuorodos į vaizdus nurodytos tinkamai
 
 ### PR pavadinimo formatas
 
 - Naudokite aprašomuosius pavadinimus: `[Lesson 06] Fix Python example typo` arba `Update README for lesson 08`
-- Jei taikoma, nurodykite susijusių problemų numerius: `Fixes #123`
+- Jei taikoma, nurodykite problemų numerius: `Fixes #123`
 
 ### PR aprašas
 
 - Paaiškinkite, kas buvo pakeista ir kodėl
 - Pateikite nuorodas į susijusias problemas
 - Keisdami kodą nurodykite, kurie pavyzdžiai buvo išbandyti
-- Pateikdami vertimo PR, įtraukite visus failus, reikalingus užbaigtam vertimui
+- Vertimų PR turi apimti visus failus, kad vertimas būtų užbaigtas
 
 ### Dalyvavimo reikalavimai
 
-- Pasirašykite „Microsoft CLA“ (automatiškai pateikiama su pirmuoju PR)
-- Prieš atlikdami pakeitimus, išsišakokite saugyklą į savo paskyrą
-- Viename PR pateikite vieną logišką pakeitimą (nejunkite nesusijusių pataisymų)
-- Kai įmanoma, PR apimtis turi būti nedidelė ir sutelkta į vieną tikslą
+- Pasirašykite Microsoft CLA (automatiškai pateikiama su pirmuoju PR)
+- Prieš atlikdami pakeitimus, susikurkite saugyklos šaką savo paskyroje
+- Vienam loginiam pakeitimui – vienas PR (nejunkite nesusijusių pataisymų)
+- Jei įmanoma, PR turi būti tikslingi ir nedideli
 
-## Įprastos darbo eigos
+## Dažniausios darbo eigos
 
 ### Naujo kodo pavyzdžio pridėjimas
 
-1. Atverkite atitinkamą pamokos katalogą
-2. Sukurkite pavyzdį pakatalogyje `python/` arba `typescript/` pakatalogyje
-3. Laikykitės vardų suteikimo taisyklės: `{provider}-{example-name}.{py|ts|js}`
-4. Išbandykite naudodami tikrus API prisijungimo duomenis
-5. Pamokos README faile dokumentuokite visus naujus aplinkos kintamuosius
+1. Eikite į atitinkamos pamokos katalogą
+2. Sukurkite pavyzdį pakatalogyje `python/` arba `typescript/` (
+3. Laikykitės pavadinimų konvencijos: `{provider}-{example-name}.{py|ts|js}`
+4. Išbandykite naudodami tikrus API kredencialus
+5. Aprašykite visus naujus aplinkos kintamuosius pamokos README faile
 
 ### Dokumentacijos atnaujinimas
 
-1. Redaguokite README.md failą pamokos kataloge
-2. Laikykitės Markdown gairių (sekimo ID, santykinės nuorodos)
-3. Vertimų atnaujinimus tvarko „GitHub Actions“ (neredaguokite jų rankiniu būdu)
+1. Redaguokite pamokos katalogo README.md failą
+2. Laikykitės Markdown gairių (stebėjimo ID, santykinės nuorodos)
+3. Vertimų atnaujinimus tvarko GitHub Actions (neredaguokite jų rankiniu būdu)
 4. Patikrinkite, ar visos nuorodos galioja
 
-### Darbas su „Dev Containers“
+### Darbas su Dev Containers
 
 1. Saugykloje yra `.devcontainer/devcontainer.json`
 2. Kūrimo pabaigos scenarijus automatiškai įdiegia Python priklausomybes
-3. Python ir „Jupyter“ plėtiniai iš anksto sukonfigūruoti
-4. Aplinka pagrįsta `mcr.microsoft.com/devcontainers/universal:2.13`, o Python funkcijoje pasirinkta Python 3.14.11 versija
+3. Python ir Jupyter plėtiniai iš anksto sukonfigūruoti
+4. Aplinka pagrįsta `mcr.microsoft.com/devcontainers/universal:2.13`, o Python funkcija parenka Python 3.14.11
 
 ## Diegimas ir publikavimas
 
-Tai mokomoji saugykla, todėl diegimo proceso nėra. Mokymo programa naudojama per:
+Tai mokomoji saugykla – joje nėra diegimo proceso. Mokymo programa naudojama per:
 
-1. **„GitHub“ saugykla**: Tiesioginė prieiga prie kodo ir dokumentacijos
-2. **„GitHub Codespaces“**: Momentinė kūrimo aplinka su iš anksto sukonfigūruota sąranka
-3. **„Microsoft Learn“**: Turinys gali būti sinchronizuojamas su oficialia mokymosi platforma
-4. **docsify**: Iš Markdown sukuriama dokumentacijos svetainė (žr. `docsifytopdf.js` ir `package.json`)
+1. **GitHub saugykla**: Tiesioginė prieiga prie kodo ir dokumentacijos
+2. **GitHub Codespaces**: Momentinė kūrimo aplinka su iš anksto sukonfigūruota sąranka
+3. **Microsoft Learn**: Turinys gali būti platinamas oficialioje mokymosi platformoje
+4. **docsify**: Markdown pagrindu sukurta dokumentacijos svetainė (žr. `docsifytopdf.js` ir `package.json`)
 
 ### Dokumentacijos svetainės kūrimas
 
@@ -292,46 +301,46 @@ npm run convert
 
 ## Trikčių šalinimas
 
-### Dažniausios problemos
+### Dažnos problemos
 
 **Python importavimo klaidos**:
-- Įsitikinkite, kad virtualioji aplinka suaktyvinta
+- Įsitikinkite, kad virtualioji aplinka aktyvinta
 - Paleiskite `pip install -r requirements.txt`
-- Patikrinkite, ar naudojama Python 3.12 arba naujesnė versija (Rekomenduojama 3.14.11 versija)
+- Patikrinkite, ar Python versija yra 3.12 arba naujesnė (rekomenduojama)
 
-**TypeScript kūrimo klaidos**:
-- Paleiskite `npm install` konkrečios programos kataloge
+**TypeScript komponavimo klaidos**:
+- Paleiskite `npm install` konkrečiame programos kataloge
 - Patikrinkite, ar Node.js versija suderinama
 - Išvalykite `node_modules` ir, jei reikia, įdiekite iš naujo
 
 **API autentifikavimo klaidos**:
 - Patikrinkite, ar `.env` failas yra ir jame nurodytos teisingos reikšmės
-- Patikrinkite, ar API raktai galioja ir nėra nebegaliojantys
-- Įsitikinkite, kad jūsų regionui skirti galinių punktų URL yra teisingi
+- Patikrinkite, ar API raktai galioja ir jų galiojimo laikas nepasibaigęs
+- Įsitikinkite, kad galinių punktų URL adresai yra teisingi jūsų regionui
 
 **Trūksta aplinkos kintamųjų**:
 - Nukopijuokite `.env.copy` į `.env`
-- Užpildykite visas reikalingas reikšmes pamokai, su kuria dirbate
-- Atnaujinę programą, paleiskite ją iš naujo `.env`
+- Nurodykite visas būtinas reikšmes pamokai, su kuria dirbate
+- Atnaujinę iš naujo paleiskite programą `.env`
 
 ## Papildomi ištekliai
 
 - [Kurso sąrankos vadovas](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Dalyvavimo gairės](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Gairės norintiems prisidėti](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
 - [Elgesio kodeksas](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
 - [Saugumo politika](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
-- [„Azure AI“ „Discord“ serveris](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [Pažangių kodo pavyzdžių rinkinys](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+- [Išplėstinių kodo pavyzdžių rinkinys](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
-## Su projektu susijusios pastabos
+## Konkretaus projekto pastabos
 
-- Tai **mokomoji saugykla** skirta mokymuisi, o ne gamybiniam kodui
-- Pavyzdžiai sąmoningai paprasti ir skirti sąvokoms mokyti
-- Kodo kokybė derinama su aiškumu mokymosi tikslais
-- Kiekviena pamoka yra savarankiška ir ją galima atlikti atskirai
-- Saugykla palaiko kelis API teikėjus: „Azure OpenAI“, „OpenAI“, „Microsoft Foundry Models“ ir neprisijungus veikiančius teikėjus, pvz., „Foundry Local“ ir „Ollama“
-- Turinys pateikiamas keliomis kalbomis, o vertimo procesai automatizuoti
-- Aktyvi bendruomenė Discord platformoje klausimams ir pagalbai
+- Tai yra **mokomoji saugykla** skirta mokymuisi, o ne gamybinio kodo kūrimui
+- Pavyzdžiai sąmoningai yra paprasti ir skirti sąvokoms paaiškinti
+- Kodo kokybė derinama su aiškumu mokymo tikslais
+- Kiekviena pamoka yra savarankiška ir gali būti atliekama nepriklausomai
+- Saugykla palaiko kelis API teikėjus: Azure OpenAI, OpenAI, Microsoft Foundry Models ir neprisijungus veikiančius teikėjus, tokius kaip Foundry Local ir Ollama
+- Turinys yra daugiakalbis, o jo vertimo procesai automatizuoti
+- Aktyvi bendruomenė Discord platformoje, kur galima užduoti klausimų ir gauti pagalbos
 
 ---
 

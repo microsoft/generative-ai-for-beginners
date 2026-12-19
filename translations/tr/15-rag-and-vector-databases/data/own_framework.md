@@ -1,83 +1,91 @@
-# Sinir Ağlarına Giriş. Çok Katmanlı Perceptron
+# Sinir Ağlarına Giriş. Çok Katmanlı Algılayıcı
 
-Önceki bölümde, en basit sinir ağı modeli olan tek katmanlı perceptron’u, yani doğrusal iki sınıflı sınıflandırma modelini öğrendiniz.
+Önceki bölümde, en basit sinir ağı modeli olan tek katmanlı algılayıcıyı, doğrusal iki sınıflı bir sınıflandırma modelini öğrendiniz.
 
-Bu bölümde, bu modeli daha esnek bir yapıya genişleteceğiz ve şunları yapmamıza olanak tanıyacağız:
+Bu bölümde, bu modeli daha esnek bir çerçeveye genişleterek şunları yapmamızı sağlayacağız:
 
-* İki sınıflı sınıflandırmanın yanı sıra **çok sınıflı sınıflandırma** yapmak
-* Sınıflandırmanın yanı sıra **regresyon problemlerini** çözmek
-* Doğrusal olarak ayrılamayan sınıfları ayırmak
+* gerçekleştirmek **çok sınıflı sınıflandırma** iki sınıflıya ek olarak
+* çözmek **regresyon problemlerini** sınıflandırmaya ek olarak
+* doğrusal olarak ayrıştırılamayan sınıfları ayırmak
 
-Ayrıca, farklı sinir ağı mimarileri oluşturabilmemizi sağlayacak kendi modüler Python çerçevemizi geliştireceğiz.
+Ayrıca, farklı sinir ağı mimarileri oluşturmamızı sağlayacak kendi modüler çerçevemizi Python'da geliştireceğiz.
 
-## Makine Öğrenmesinin Formalizasyonu
+## Makine Öğreniminin Formelleştirilmesi
 
-Makine Öğrenmesi problemini formalize ederek başlayalım. Diyelim ki etiketleri **Y** olan bir eğitim veri setimiz **X** var ve en doğru tahminleri yapacak bir model *f* inşa etmemiz gerekiyor. Tahminlerin kalitesi **Kayıp fonksiyonu** ℒ ile ölçülür. Aşağıdaki kayıp fonksiyonları sıkça kullanılır:
+Makine Öğrenimi problemini formelleştirerek başlayalım. Bir eğitim veri kümesine sahip olduğumuzu varsayalım: **X** etiketleriyle birlikte **Y**, ve bir model oluşturmamız gerekiyor *f* en doğru tahminleri yapacak. Tahminlerin kalitesi şu ölçütle değerlendirilir: **Kayıp fonksiyonu** &lagran;. Sık kullanılan kayıp fonksiyonları şunlardır:
 
-* Regresyon problemi için, yani bir sayı tahmin etmemiz gerektiğinde, **mutlak hata** ∑<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>| veya **kare hata** ∑<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup> kullanılabilir
-* Sınıflandırma için, **0-1 kaybı** (temelde modelin **doğruluğu** ile aynı) veya **lojistik kayıp** kullanılır.
+* Bir sayı tahmin etmemiz gereken regresyon probleminde şunu kullanabiliriz: **mutlak hata** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, ya da **karesel hata** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Sınıflandırma için şunu kullanırız: **0-1 kaybı** (özünde aynı olan **doğruluk** modelin)ya da **lojistik kayıp**.
 
-Tek katmanlı perceptron için, *f* fonksiyonu doğrusal bir fonksiyon olarak tanımlanmıştı: *f(x)=wx+b* (burada *w* ağırlık matrisi, *x* giriş özellikleri vektörü, *b* ise bias vektörüdür). Farklı sinir ağı mimarileri için bu fonksiyon daha karmaşık bir biçim alabilir.
+Tek katmanlı algılayıcıda fonksiyon *f* doğrusal bir fonksiyon olarak tanımlanmıştı *f(x)=wx+b* (burada *w* ağırlık matrisidir, *x* girdi özelliklerinin vektörüdür ve *b* bias vektörüdür). Farklı sinir ağı mimarilerinde bu fonksiyon daha karmaşık bir biçim alabilir.
 
-> Sınıflandırma durumunda, ağ çıktısı olarak ilgili sınıfların olasılıklarını almak genellikle tercih edilir. Rastgele sayıları olasılıklara dönüştürmek (örneğin çıktıyı normalize etmek) için sıklıkla **softmax** fonksiyonu σ kullanılır ve fonksiyon *f* şu hale gelir: *f(x)=σ(wx+b)*
+> Sınıflandırmada, ağ çıktısı olarak karşılık gelen sınıfların olasılıklarını elde etmek çoğunlukla istenir. Keyfi sayıları olasılıklara dönüştürmek için (ör. çıktıyı normalize etmek için), sıklıkla şunu kullanırız: **softmax** fonksiyonunu &sigma;ve fonksiyon *f* şu hale gelir: *f(x)=&sigma;(wx+b)*
 
-Yukarıdaki *f* tanımında, *w* ve *b* **parametreler** olarak adlandırılır ve θ=⟨*w,b*⟩ ile gösterilir. Veri seti ⟨**X**,**Y**⟩ verildiğinde, parametrelerin bir fonksiyonu olarak tüm veri seti üzerindeki toplam hatayı hesaplayabiliriz.
+Tanımında *f* yukarıdaki, *w* ve *b* şöyle adlandırılır: **parametreler** &theta;=⟨*w,b*⟩. Veri kümesi verildiğinde ⟨**X**,**Y**⟩, parametrelerin bir fonksiyonu olarak veri kümesinin tamamındaki toplam hatayı hesaplayabiliriz &theta;.
 
-> ✅ **Sinir ağı eğitiminin amacı, parametreler θ’yi değiştirerek hatayı minimize etmektir**
+> ✅ **Sinir ağı eğitiminin amacı, parametreleri değiştirerek hatayı en aza indirmektir &theta;**
 
-## Gradyan İnişi Optimizasyonu
+## Gradyan İnişiyle Optimizasyon
 
-Fonksiyon optimizasyonunda iyi bilinen bir yöntem olan **gradyan inişi** vardır. Fikir, kayıp fonksiyonunun parametrelere göre türevini (çok boyutlu durumda buna **gradyan** denir) hesaplayıp, parametreleri hatayı azaltacak şekilde değiştirmektir. Bu şu şekilde formalize edilebilir:
+Fonksiyon optimizasyonu için bilinen bir yöntem vardır; bu yönteme **gradyan inişi**. denir. Temel fikir, bir türev hesaplayabilmemizdir (çok boyutlu durumda buna **gradyan**) denir. Kayıp fonksiyonunun parametrelere göre türevini hesaplayıp hatayı azaltacak şekilde parametreleri değiştirebiliriz. Bu, aşağıdaki gibi formelleştirilebilir:
 
-* Parametreleri rastgele değerlerle başlat w<sup>(0)</sup>, b<sup>(0)</sup>
-* Aşağıdaki adımı birçok kez tekrarla:
-    - w<sup>(i+1)</sup> = w<sup>(i)</sup>-η∂ℒ/∂w
-    - b<sup>(i+1)</sup> = b<sup>(i)</sup>-η∂ℒ/∂b
+* Parametreleri rastgele w değerleriyle başlatın<sup>(0)</sup>, b<sup>(0)</sup>
+* Aşağıdaki adımı birçok kez tekrarlayın:
+    - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
+    - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-Eğitim sırasında, optimizasyon adımları tüm veri seti göz önünde bulundurularak hesaplanmalıdır (kayıp tüm eğitim örnekleri üzerinden toplanarak hesaplanır). Ancak pratikte, veri setinden küçük parçalar olan **minibatch**’ler alınır ve gradyanlar bu alt küme üzerinden hesaplanır. Her seferinde rastgele alt küme seçildiği için bu yönteme **stokastik gradyan inişi** (SGD) denir.
+Eğitim sırasında optimizasyon adımlarının tüm veri kümesi dikkate alınarak hesaplanması gerekir (kaybın tüm eğitim örnekleri üzerinden toplam olarak hesaplandığını unutmayın). Ancak gerçek hayatta veri kümesinin adı verilen küçük bölümlerini kullanırız: **mini yığınlar**, ve gradyanları verilerin bir alt kümesine dayanarak hesaplarız. Alt küme her seferinde rastgele seçildiği için bu yönteme **stokastik gradyan inişi** (SGD).
 
-## Çok Katmanlı Perceptronlar ve Geri Yayılım
+## Çok Katmanlı Algılayıcılar ve Geri Yayılım
 
-Yukarıda gördüğümüz tek katmanlı ağ, doğrusal olarak ayrılabilen sınıfları sınıflandırabilir. Daha zengin bir model oluşturmak için ağın birkaç katmanını birleştirebiliriz. Matematiksel olarak bu, *f* fonksiyonunun daha karmaşık bir biçim alması ve birkaç adımda hesaplanması anlamına gelir:
+Yukarıda gördüğümüz gibi, tek katmanlı bir ağ doğrusal olarak ayrılabilen sınıfları sınıflandırabilir. Daha zengin bir model oluşturmak için ağın birkaç katmanını birleştirebiliriz. Matematiksel olarak bu, fonksiyonun *f* daha karmaşık bir biçime sahip olacağı ve birkaç adımda hesaplanacağı anlamına gelir:
 * z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
-* z<sub>2</sub>=w<sub>2</sub>α(z<sub>1</sub>)+b<sub>2</sub>
-* f = σ(z<sub>2</sub>)
+* z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
+* f = &sigma;(z<sub>2</sub>)
 
-Burada, α **doğrusal olmayan aktivasyon fonksiyonu**, σ softmax fonksiyonu ve parametreler θ=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
+Burada, &alpha; bir **doğrusal olmayan aktivasyon fonksiyonudur**, &sigma; bir softmax fonksiyonudur ve parametreler &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-Gradyan inişi algoritması aynı kalır, ancak gradyanları hesaplamak daha zorlaşır. Zincir türev kuralı kullanılarak türevler şu şekilde hesaplanabilir:
+Gradyan inişi algoritması aynı kalır, ancak gradyanları hesaplamak daha zorlaşır. Zincir türev kuralı sayesinde türevleri şöyle hesaplayabiliriz:
 
-* ∂ℒ/∂w<sub>2</sub> = (∂ℒ/∂σ)(∂σ/∂z<sub>2</sub>)(∂z<sub>2</sub>/∂w<sub>2</sub>)
-* ∂ℒ/∂w<sub>1</sub> = (∂ℒ/∂σ)(∂σ/∂z<sub>2</sub>)(∂z<sub>2</sub>/∂α)(∂α/∂z<sub>1</sub>)(∂z<sub>1</sub>/∂w<sub>1</sub>)
+* &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
+* &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ Kayıp fonksiyonunun parametrelere göre türevlerini hesaplamak için zincir türev kuralı kullanılır.
+> ✅ Zincir türev kuralı, kayıp fonksiyonunun parametrelere göre türevlerini hesaplamak için kullanılır.
 
-Dikkat edin, tüm bu ifadelerin en solundaki kısım aynıdır, bu yüzden türevleri kayıp fonksiyonundan başlayarak hesaplama grafiğinde "geriye doğru" etkili bir şekilde hesaplayabiliriz. Bu nedenle çok katmanlı perceptron eğitme yöntemi **geri yayılım** veya 'backprop' olarak adlandırılır.
+Bu ifadelerin en solundaki kısmın hepsinde aynı olduğuna dikkat edin; dolayısıyla türevleri kayıp fonksiyonundan başlayıp hesaplama grafiği boyunca "geriye doğru" ilerleyerek verimli bir şekilde hesaplayabiliriz. Bu nedenle çok katmanlı bir algılayıcıyı eğitme yöntemine **geri yayılım**, ya da 'backprop' denir.
 
-> TODO: resim atıfı
 
-> ✅ Geri yayılımı not defteri örneğimizde çok daha detaylı inceleyeceğiz.
+
+> YAPILACAK: görsel atfı
+
+> ✅ Backprop'u not defteri örneğimizde çok daha ayrıntılı ele alacağız.  
 
 ## Sonuç
 
-Bu derste, kendi sinir ağı kütüphanemizi oluşturduk ve bunu basit iki boyutlu bir sınıflandırma görevi için kullandık.
+Bu derste kendi sinir ağı kitaplığımızı oluşturduk ve bunu basit bir iki boyutlu sınıflandırma görevinde kullandık.
 
-## 🚀 Meydan Okuma
+## 🚀 Görev
 
-Yanındaki not defterinde, çok katmanlı perceptronlar oluşturup eğitmek için kendi çerçevenizi uygulayacaksınız. Modern sinir ağlarının nasıl çalıştığını ayrıntılı olarak görebileceksiniz.
+Ekteki not defterinde, çok katmanlı algılayıcılar oluşturup eğitmek için kendi çerçevenizi uygulayacaksınız. Modern sinir ağlarının nasıl çalıştığını ayrıntılı olarak görebileceksiniz.
 
-OwnFramework not defterine geçin ve üzerinde çalışın.
+OwnFramework not defterine geçin ve içindeki adımları uygulayın.
 
-## Gözden Geçirme & Kendi Kendine Çalışma
 
-Geri yayılım, yapay zeka ve makine öğrenmesinde yaygın kullanılan bir algoritmadır ve daha detaylı incelenmeye değerdir.
+
+## Gözden Geçirme ve Bireysel Çalışma
+
+Geri yayılım, yapay zekâ ve makine öğreniminde kullanılan yaygın bir algoritmadır ve daha ayrıntılı incelenmeye değerdir
 
 ## Ödev
 
-Bu laboratuvarda, bu derste oluşturduğunuz çerçeveyi kullanarak MNIST el yazısı rakam sınıflandırma problemini çözmeniz isteniyor.
+Bu laboratuvarda, MNIST el yazısı rakam sınıflandırmasını çözmek için bu derste oluşturduğunuz çerçeveyi kullanmanız isteniyor.
 
 * Talimatlar
 * Not defteri
 
-**Feragatname**:  
-Bu belge, AI çeviri servisi [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalar veya yorum hatalarından sorumlu değiliz.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,87 +1,87 @@
-# Enhanced Features and Improvements Roadmap
+# Roadmap for Better Features and Improvements
 
-Dis document dey show di recommended beta-betamen dem and improvement dem for di Generative AI for Beginners curriculum, based on oga-level code review and analysis of di correct waya wey industry sabi.
+Dis document dey show recommended upgrades and improvements for Generative AI for Beginners curriculum, based on full code review and analysis of best practices for the industry.
 
 ## Executive Summary
 
-Di codebase don check for security, code quality, and how e fit help for learning. Dis document dey give recommendation for quick fixes, near-term betterment, and future upgrades.
+Dem don analyze the codebase for security, code quality, and how well e dey teach. Dis document get recommendations for urgent fixes, improvements for near future, and upgrades for later.
 
 ---
 
-## 1. Security Enhancements (Priority: Critical)
+## 1. Security Upgrades (Priority: Critical)
 
-### 1.1 Immediate Fixes (Completed)
+### 1.1 Urgent Fixes (Don complete)
 
-| Issue | Files Affected | Status |
+| Problem | Files wey e affect | Status |
 |-------|----------------|--------|
-| Hardcoded SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Fixed |
-| Missing env validation | Multiple JS/TS files | Fixed |
-| Unsafe function calls | `11-integrating-with-function-calling/js-githubmodels/app.js` | Fixed |
-| File handle leaks | `08-building-search-applications/scripts/` | Fixed |
-| Missing request timeouts | `09-building-image-applications/python/` | Fixed |
+| Hardcoded SECRET_KEY | `05-advanced-prompts/python/aoai-solution.py` | Don fix am |
+| Environment validation dey miss | Several JS/TS files | Don fix am |
+| Unsafe function calls | `11-integrating-with-function-calling/js-githubmodels/app.js` | Don fix am |
+| File handles dey leak | `08-building-search-applications/scripts/` | Don fix am |
+| Request timeouts dey miss | `09-building-image-applications/python/` | Don fix am |
 
-### 1.2 Recommended Additional Security Features
+### 1.2 Other Security Features We Recommend
 
-1. **Rate Limiting Examples**
-   - Add example code wey go show how rate limiting for API calls dey work 
-   - Show how exponential backoff patterns dey do
+1. **Examples for Rate Limiting**
+   - Add example code wey show how to set rate limiting for API calls
+   - Show examples of exponential backoff patterns
 
 2. **API Key Rotation**
-   - Add documentation on di better way to dey rotate API keys
-   - Add example wey dey use Azure Key Vault or similar service dem
+   - Add documentation about best practices for rotating API keys
+   - Add examples wey show how to use Azure Key Vault or similar services
 
 3. **Content Safety Integration**
-   - Add examples wey dey use Azure Content Safety API
-   - Show input/output moderation patterns
+   - Add examples wey use Azure Content Safety API
+   - Show examples for input/and output moderation patterns
 
 ---
 
 ## 2. Code Quality Improvements
 
-### 2.1 Configuration Files Added
+### 2.1 Configuration Files Wey Dem Add
 
-| File | Purpose |
+| File | Wetin e do |
 |------|---------|
 | `.eslintrc.json` | JavaScript/TypeScript linting rules |
 | `.prettierrc` | Code formatting standards |
 | `pyproject.toml` | Python tooling configuration (Black, Ruff, mypy) |
 
-### 2.2 Shared Utilities Created
+### 2.2 Shared Utilities Wey Dem Create
 
-New `shared/python/` module get:
-- `env_utils.py` - Environment variable handling
+New `shared/python/` module wey get:
+- `env_utils.py` - How to handle environment variables
 - `input_validation.py` - Input validation and sanitization
 - `api_utils.py` - Safe API request wrappers
 
-### 2.3 Recommended Code Improvements
+### 2.3 Code Improvements We Recommend
 
 1. **Type Hints Coverage**
-   - Add type hints for all Python files
-   - Enable strict TypeScript mode for all TS projects
+   - Add type hints to all Python files
+   - Turn on strict TypeScript mode for all TS projects
 
 2. **Documentation Standards**
-   - Add docstrings for all Python functions
-   - Add JSDoc comments for all JavaScript/TypeScript functions
+   - Add docstrings to all Python functions
+   - Add JSDoc comments to all JavaScript/and TypeScript functions
 
 3. **Testing Framework**
-   - Add pytest configuration and example tests _(done: pytest config for `pyproject.toml`; example tests for di shared utilities for [`tests/`](../../../tests) wey dem run for CI)_
-   - Add Jest configuration for JavaScript/TypeScript
+   - Add pytest configuration and example tests _(don finish: pytest config dey inside `pyproject.toml`; example tests for the shared utilities dey inside [`tests/`](../../../tests) and dem dey run for CI)_
+   - Add Jest configuration for JavaScript/and TypeScript
 
 ---
 
-## 3. Educational Enhancements
+## 3. Teaching Improvements
 
 ### 3.1 New Lesson Topics
 
-1. **Security in AI Applications** (Proposed Lesson 22)
-   - Prompt injection attacks and how to defend dem
-   - API key management
+1. **Security for AI Applications** (Proposed Lesson 22)
+   - Prompt injection attacks and how to defend against dem
+   - How to manage API keys
    - Content moderation
-   - Rate limiting and abuse prevention
+   - Rate limiting and how to prevent abuse
 
 2. **Production Deployment** (Proposed Lesson 23)
    - Containerization with Docker
-   - CI/CD pipelines
+   - CI/and CD pipelines
    - Monitoring and logging
    - Cost management
 
@@ -91,36 +91,36 @@ New `shared/python/` module get:
    - Multi-modal RAG
    - Evaluation metrics
 
-### 3.2 Existing Lesson Improvements
+### 3.2 Improvements for Existing Lessons
 
-| Lesson | Recommended Improvement |
+| Lesson | Improvement we recommend |
 |--------|------------------------|
 | 06 - Text Generation | Add streaming response examples |
-| 07 - Chat Applications | Add conversation memory patterns |
-| 08 - Search Applications | Add vector database comparison |
-| 09 - Image Generation | Add image editing/variation examples |
+| 07 - Chat Applications | Add examples for conversation memory patterns |
+| 08 - Search Applications | Add comparison of vector databases |
+| 09 - Image Generation | Add examples for image editing/and variation |
 | 11 - Function Calling | Add parallel function calling |
-| 15 - RAG | Add chunking strategy comparison |
-| 17 - AI Agents | Add multi-agent orchestration |
+| 15 - RAG | Add comparison of chunking strategies |
+| 17 - AI Agents | Add examples for multi-agent orchestration |
 
 ---
 
 ## 4. API Modernization
 
-### 4.1 Deprecated API Patterns (Migration Completed)
+### 4.1 Deprecated API Patterns (Migration don complete)
 
-All Python and TypeScript **chat** samples don migrate from Chat Completions API go **Responses API** (`client.responses.create(...)` → `response.output_text`).
+All Python and TypeScript **chat** samples don move from Chat Completions API go **Responses API** (`client.responses.create(...)` → `response.output_text`).
 
 | Old Pattern | New Pattern | Status |
 |-------------|-------------|--------|
-| `openai.api_type = "azure"` / `AzureOpenAI()` (chat) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Completed |
-| `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Completed |
-| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` package `client.responses.create()` → `response.output_text` | Completed |
-| `df.append()` (pandas) | `pd.concat()` | Completed |
+| `openai.api_type = "azure"` / `AzureOpenAI()` (chat) | `OpenAI(base_url="<endpoint>/openai/v1/")` (Responses API) | Don complete |
+| `openai.ChatCompletion.create()` / `client.chat.completions.create()` | `client.responses.create(input=...)` → `response.output_text` | Don complete |
+| `@azure/openai` `OpenAIClient.getChatCompletions()` (TypeScript) | `openai` package `client.responses.create()` → `response.output_text` | Don complete |
+| `df.append()` (pandas) | `pd.concat()` | Don complete |
 
-> **Note:** Di beta `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) don retire since 2026-08-26. Microsoft Foundry Models samples now dey use `openai` SDK against di Foundry `/openai/v1/` endpoint: `client.responses.create()` for OpenAI models like `gpt-5-mini`, and `client.chat.completions.create()` for non-OpenAI models (e.g. Llama) and di `temperature` demos. `AzureOpenAI()` still dey where e still valid (embeddings and image generation).
+> **Note:** The beta `azure-ai-inference` / `@azure-rest/ai-inference` SDK (`client.complete()`) dem retire am on 2026-08-26. Microsoft Foundry Models samples now dey use the `openai` SDK with the Foundry `/openai/v1/` endpoint: `client.responses.create()` for OpenAI models like `gpt-5-mini`, and `client.chat.completions.create()` for models wey no be OpenAI (for example Llama) and the `temperature` demos. `AzureOpenAI()` dem keep am on purpose where e still dey work (embeddings and image generation).
 
-### 4.2 New API Features to Demonstrate
+### 4.2 New API Features to Show
 
 1. **Structured Outputs** (OpenAI)
    - JSON mode
@@ -130,7 +130,7 @@ All Python and TypeScript **chat** samples don migrate from Chat Completions API
    - Image analysis with GPT-4o (vision)
    - Multi-modal prompts
 
-3. **Responses API Built-in Tools** (supersedes old Assistants API)
+3. **Built-in Tools for Responses API** (wey replace the old Assistants API)
    - Code interpreter
    - File search
    - Web search and custom tools
@@ -139,9 +139,9 @@ All Python and TypeScript **chat** samples don migrate from Chat Completions API
 
 ## 5. Infrastructure Improvements
 
-### 5.1 CI/CD Enhancements
+### 5.1 CI/and CD Improvements
 
-Implement for [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): Python linting/formatting (Ruff + Black) dey **enforce** for the maintained `shared/` utilities module and dey run **advisory** mode across the whole curriculum, plus advisory ESLint pass for JavaScript/TypeScript. The examples baseline na:
+Don implement am inside [`.github/workflows/code-quality.yml`](../../../.github/workflows/code-quality.yml): Python linting/and formatting (Ruff + Black) dey **enforced** for the utilities module wey dem maintain `shared/` and e dey run as advice **as advisory** for the rest of the curriculum, plus one advisory ESLint check for JavaScript/and TypeScript. The example baseline na:
 
 ```yaml
 # .github/workflows/code-quality.yml
@@ -174,7 +174,7 @@ jobs:
 
 ### 5.2 Security Scanning
 
-Implement for [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): CodeQL analysis for Python and JavaScript/TypeScript (on push, pull request, and weekly schedule) plus dependency review for pull requests. Demo baseline na:
+Don implement am inside [`.github/workflows/security.yml`](../../../.github/workflows/security.yml): CodeQL analysis for Python and JavaScript/and TypeScript (when dem push, open pull request, and every week) plus dependency review for pull requests. The example baseline na:
 
 ```yaml
 # .github/workflows/security.yml
@@ -201,11 +201,11 @@ jobs:
 
 ---
 
-## 6. Developer Experience Improvements
+## 6. Improvements for Developer Experience
 
-### 6.1 DevContainer Enhancements
+### 6.1 DevContainer Improvements
 
-Implement for [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) and [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): the container now get Pylance, Black formatter, Ruff, ESLint, Prettier, and Copilot extensions, e enable format-on-save wired to the repo's Black/Prettier config, and e install developer tools (`ruff`, `black`, `mypy`, `pytest`) so [code-quality workflow](../../../.github/workflows/code-quality.yml) fit run local. `mcr.microsoft.com/devcontainers/universal` base image already get Python and Node, no need extra features. Demo baseline na:
+Don implement am inside [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcontainer.json) and [`.devcontainer/post-create.sh`](../../../.devcontainer/post-create.sh): the container now come with Pylance, Black formatter, Ruff, ESLint, Prettier, and Copilot extensions, e enable format-on-save wey connect to the repo Black/and Prettier config, and e install the developer tools (`ruff`, `black`, `mypy`, `pytest`) so the [code-quality workflow](../../../.github/workflows/code-quality.yml) fit run again for local computer. The `mcr.microsoft.com/devcontainers/universal` base image don already include Python and Node, so no extra features dey needed. The example baseline na:
 
 ```json
 {
@@ -241,54 +241,54 @@ Implement for [`.devcontainer/devcontainer.json`](../../../.devcontainer/devcont
 
 ### 6.2 Interactive Playground
 
-Make you fit add:
-- Jupyter notebooks wey get pre-filled API keys (via environment)
-- Gradio/Streamlit demos for people wey dey learn visually
-- Interactive quizzes for knowledge test
+Think about adding:
+- Jupyter notebooks wey get API keys already inside (through environment)
+- Gradio/and Streamlit demos for people wey dey learn better with pictures
+- Interactive quizzes to check wetin people don learn
 
 ---
 
-## 7. Multi-Language Support
+## 7. Support for Multiple Languages
 
-### 7.1 Current Language Coverage
+### 7.1 Languages Wey E Support Now
 
-| Technology | Lessons Covered | Status |
+| Technology | Lessons wey e cover | Status |
 |------------|-----------------|--------|
 | Python | All | Complete |
-| TypeScript | 06-09, 11 | Partial |
-| JavaScript | 06-08, 11 | Partial |
-| .NET/C# | Some | Partial |
+| TypeScript | 06-09, 11 | Partly |
+| JavaScript | 06-08, 11 | Partly |
+| .NET/C# | Some | Partly |
 
-### 7.2 Recommended Additions
+### 7.2 Additions We Recommend
 
-1. **Go** - Di tooling dey grow for AI/ML
-2. **Rust** - For performance-critical apps
-3. **Java/Kotlin** - Enterprise apps
+1. **Go** - E dey grow for AI/and ML tools
+2. **Rust** - Applications wey performance matter well-well
+3. **Java/Kotlin** - Applications for enterprise
 
 ---
 
-## 8. Performance Optimizations
+## 8. Performance Improvements
 
-### 8.1 Code-Level Optimizations
+### 8.1 Code-Level Improvements
 
-1. **Async/Await Patterns**
+1. **Async/and Await Patterns**
    - Add async examples for batch processing
-   - Show how e dey do concurrent API calls
+   - Show examples of concurrent API calls
 
 2. **Caching Strategies**
-   - Add embedding caching examples
-   - Show response caching patterns
+   - Add examples for embedding caching
+   - Show examples for response caching patterns
 
 3. **Token Optimization**
-   - Add how to use tiktoken example
-   - Show prompt compression techniques
+   - Add examples for how to use tiktoken
+   - Show techniques for prompt compression
 
-### 8.2 Cost Optimization Examples
+### 8.2 Examples for Cost Optimization
 
 Add examples wey show:
-- Model selection based on how hard di task be
-- Prompt engineering to reduce token wahala
-- Batch processing for big-big operations
+- How to choose model based on how complex the task be
+- Prompt engineering to use tokens well
+- Batch processing for bulk operations
 
 ---
 
@@ -296,35 +296,35 @@ Add examples wey show:
 
 ### 9.1 Current Translation Status
 
-All translations don **complete** and e dey automatic by [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), wey dey produce and dey keep 50+ language versions of di curriculum dey linked to English original. Translated content dey under `translations/` and localized images dey under `translated_images/`; full language list dey for di README top for di repo.
+All translations don **complete** and dem generate am automatically with the [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst), wey dey create and keep 50+ language versions of the curriculum in sync with the English source. Translated content dey inside `translations/` and localized images dey inside `translated_images/`; dem publish the full list of available languages for the top of the repository README.
 
-| Aspect | Status |
+| Area | Status |
 |--------|--------|
 | Translation coverage | Complete — 50+ languages, all lessons |
-| Translation method | Automatic via [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
-| Kept in sync with English source | Yes — automatic regeneration |
+| Translation method | Automatically through [Azure Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst) |
+| E dey sync with the English source | Yes — dem dey regenerate am automatically |
 
 ### 9.2 Accessibility Improvements
 
-1. Add alt text for all images
-2. Make sure code samples get proper syntax highlighting
+1. Add alt text to all images
+2. Make sure say code samples get correct syntax highlighting
 3. Add video transcripts for all video content
-4. Make sure color contrast follow WCAG rules
+4. Make sure say color contrast follow WCAG guidelines
 
 ---
 
 ## 10. Implementation Priority
 
-### Phase 1: Immediate (Week 1-2)
-- [x] Fix critical security wahala
+### Phase 1: Urgent (Week 1-2)
+- [x] Fix serious security problems
 - [x] Add code quality configuration
 - [x] Create shared utilities
-- [x] Write security guideline
+- [x] Write down security guidelines
 
 ### Phase 2: Short-term (Week 3-4)
 - [x] Update deprecated API patterns (Chat Completions → Responses API, Python + TypeScript)
-- [ ] Add type hints for all Python files (done for di maintained `shared/` module; lesson samples still simple)
-- [x] Add CI/CD workflow for code quality
+- [ ] Add type hints to all Python files (don do am for the utilities module wey dem maintain `shared/` make lesson samples simple)
+- [x] Add CI/and CD workflows for code quality
 - [x] Create security scanning workflow
 
 ### Phase 3: Medium-term (Month 2-3)
@@ -336,16 +336,16 @@ All translations don **complete** and e dey automatic by [Azure Co-op Translator
 ### Phase 4: Long-term (Month 4+)
 - [ ] Add advanced RAG lesson
 - [ ] Expand language coverage
-- [ ] Add comprehensive test suite
+- [ ] Add full test suite
 - [ ] Create certification program
 
 ---
 
 ## Conclusion
 
-Dis roadmap dey give correct plan to make di Generative AI for Beginners curriculum beta. If we deal with security palava well, modernize API dem, and add educational content, di course go ready students well well for real-world AI work.
+Dis roadmap give clear steps to improve Generative AI for Beginners curriculum. If we handle security issues, modernize APIs, and add teaching content, the course go prepare students better to develop AI applications for real-world use.
 
-If you get question or wan contribute, abeg open issue for di GitHub repository.
+If you get questions or wan contribute, abeg open an issue for the GitHub repository.
 
 ---
 

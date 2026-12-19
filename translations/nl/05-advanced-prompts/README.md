@@ -2,105 +2,105 @@
 
 [![Geavanceerde prompts maken](../../../translated_images/nl/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Laten we een paar inzichten uit het vorige hoofdstuk samenvatten:
+Laten we enkele inzichten uit het vorige hoofdstuk opfrissen:
 
-> Prompt _engineering_ is het proces waarbij we **het model naar relevantere antwoorden leiden** door nuttigere instructies of context te geven.
+> Prompt _engineering_ is het proces waarbij we **het model naar relevantere antwoorden sturen** door nuttigere instructies of context te geven.
 
-Er zijn ook twee stappen bij het schrijven van prompts: de prompt samenstellen door relevante context te bieden, en _optimalisatie_: de prompt geleidelijk verbeteren.
+Er zijn ook twee stappen bij het schrijven van prompts: de prompt samenstellen door relevante context te geven, en _optimalisatie_, de prompt geleidelijk verbeteren.
 
-Op dit punt hebben we enig basisinzicht in het schrijven van prompts, maar we moeten dieper ingaan op de materie. In dit hoofdstuk ga je van het uitproberen van verschillende prompts naar het begrijpen waarom de ene prompt beter is dan de andere. Je leert hoe je prompts samenstelt aan de hand van een aantal basistechnieken die op elke LLM kunnen worden toegepast.
+Op dit punt begrijpen we de basis van het schrijven van prompts, maar we moeten dieper ingaan op het onderwerp. In dit hoofdstuk ga je van het uitproberen van verschillende prompts naar het begrijpen waarom de ene prompt beter is dan de andere. Je leert hoe je prompts samenstelt met behulp van enkele basistechnieken die op elk LLM kunnen worden toegepast.
 
 ## Inleiding
 
 In dit hoofdstuk behandelen we de volgende onderwerpen:
 
 - Breid je kennis van prompt engineering uit door verschillende technieken op je prompts toe te passen.
-- Je prompts zo configureren dat de uitvoer varieert.
+- Configureer je prompts om de uitvoer te variëren.
 
 ## Leerdoelen
 
-Na het voltooien van deze les kun je:
+Na afloop van deze les kun je:
 
-- Prompt-engineeringtechnieken toepassen die het resultaat van je prompts verbeteren.
-- Prompting uitvoeren met gevarieerde of deterministische resultaten.
+- Technieken voor prompt engineering toepassen die het resultaat van je prompts verbeteren.
+- Prompts maken met variabele of deterministische uitvoer.
 
 ## Prompt engineering
 
-Prompt engineering is het proces van het maken van prompts die het gewenste resultaat opleveren. Er komt meer kijken bij prompt engineering dan alleen het schrijven van een tekstprompt. Prompt engineering is geen technische discipline, maar eerder een reeks technieken die je kunt toepassen om het gewenste resultaat te krijgen.
+Prompt engineering is het proces van het maken van prompts die het gewenste resultaat opleveren. Prompt engineering omvat meer dan alleen het schrijven van een tekstprompt. Het is geen technisch vakgebied, maar eerder een verzameling technieken die je kunt toepassen om het gewenste resultaat te bereiken.
 
 ### Een voorbeeld van een prompt
 
-Laten we een eenvoudige prompt nemen, zoals deze:
+Laten we een eenvoudige prompt zoals deze nemen:
 
 > Genereer 10 vragen over aardrijkskunde.
 
 In deze prompt pas je eigenlijk een reeks verschillende prompttechnieken toe.
 
-Laten we dit uitsplitsen.
+Laten we dit eens nader bekijken.
 
-- **Context**: je geeft aan dat het over 'aardrijkskunde' moet gaan.
-- **De uitvoer beperken**: je wilt niet meer dan 10 vragen.
+- **Context**, je geeft aan dat het over aardrijkskunde moet gaan.
+- **De uitvoer beperken**, je wilt niet meer dan 10 vragen.
 
-### Beperkingen van eenvoudige prompting
+### Beperkingen van eenvoudige prompts
 
-Misschien krijg je wel, misschien krijg je niet het gewenste resultaat. Je krijgt je vragen gegenereerd, maar aardrijkskunde is een breed onderwerp en misschien krijg je niet wat je wilt om de volgende redenen:
+Je krijgt mogelijk wel of niet het gewenste resultaat. Je krijgt vragen gegenereerd, maar aardrijkskunde is een breed onderwerp en mogelijk krijg je niet wat je wilt, om de volgende redenen:
 
-- **Breed onderwerp**: je weet niet of het over landen, hoofdsteden, rivieren enzovoort zal gaan.
-- **Opmaak**: wat als je de vragen in een bepaalde vorm opgemaakt wilt hebben?
+- **Breed onderwerp**, je weet niet of het over landen, hoofdsteden, rivieren enzovoort zal gaan.
+- **Indeling**, wat als je wilt dat de vragen op een bepaalde manier worden opgemaakt?
 
-Zoals je ziet, moet je bij het maken van prompts met veel zaken rekening houden.
+Zoals je ziet, komt er veel kijken bij het maken van prompts.
 
-Tot nu toe hebben we een eenvoudig voorbeeld van een prompt gezien, maar generatieve AI kan nog veel meer en kan mensen in verschillende functies en sectoren helpen. Laten we nu enkele basistechnieken bekijken.
+Tot nu toe hebben we een eenvoudig voorbeeld van een prompt gezien, maar generatieve AI kan veel meer en kan mensen in uiteenlopende functies en sectoren helpen. Laten we nu enkele basistechnieken verkennen.
 
-### Promptingtechnieken
+### Technieken voor prompten
 
-Ten eerste moeten we begrijpen dat prompting een _emergente_ eigenschap van een LLM is. Dat betekent dat dit geen functie is die in het model is ingebouwd, maar iets wat we ontdekken terwijl we het model gebruiken.
+Allereerst moeten we begrijpen dat prompten een _emergente_ eigenschap van een LLM is. Dit betekent dat het geen functie is die in het model is ingebouwd, maar iets wat we ontdekken terwijl we het model gebruiken.
 
-Er zijn enkele basistechnieken die we kunnen gebruiken om een LLM prompts te geven. Laten we ze bekijken.
+Er zijn enkele basistechnieken die we kunnen gebruiken om een LLM prompts te geven. Laten we die verkennen.
 
-- **Zero-shot prompting**: dit is de meest basale vorm van prompting. Het is één enkele prompt die de LLM om een antwoord vraagt dat uitsluitend op de trainingsgegevens is gebaseerd.
-- **Few-shot prompting**: bij deze vorm van prompting wordt de LLM aangestuurd door een of meer voorbeelden te geven waarop het model zich kan baseren om een antwoord te genereren.
-- **Chain-of-thought**: bij deze vorm van prompting vertel je de LLM hoe die een probleem in stappen moet opsplitsen.
-- **Gegenereerde kennis**: om het antwoord op een prompt te verbeteren, kun je naast je prompt gegenereerde feiten of kennis toevoegen.
-- **Van weinig naar veel**: net als bij chain-of-thought draait deze techniek om het opsplitsen van een probleem in een reeks stappen en vervolgens vragen om die stappen in de juiste volgorde uit te voeren.
-- **Zelfverfijning**: bij deze techniek bekritiseer je de uitvoer van de LLM en vraag je het model die vervolgens te verbeteren.
-- **Maieutische prompting**. Hierbij wil je ervoor zorgen dat het antwoord van de LLM correct is en vraag je het model om verschillende onderdelen van het antwoord uit te leggen. Dit is een vorm van zelfverfijning.
+- **Zero-shot-prompting**, dit is de meest basale vorm van prompten. Het is één enkele prompt die het LLM om een antwoord vraagt, uitsluitend op basis van de trainingsgegevens.
+- **Few-shot-prompting**, bij deze vorm van prompten leid je het LLM door een of meer voorbeelden te geven waarop het kan voortbouwen om een antwoord te genereren.
+- **Redeneringsketen**, bij deze vorm van prompten vertel je het LLM hoe het een probleem in stappen moet opsplitsen.
+- **Gegenereerde kennis**, om het antwoord op een prompt te verbeteren, kun je naast je prompt gegenereerde feiten of kennis meegeven.
+- **Van eenvoudig naar complex**, net als bij redeneringsketens draait deze techniek om het opsplitsen van een probleem in een reeks stappen en het vervolgens laten uitvoeren van die stappen in de juiste volgorde.
+- **Zelfverfijning**, bij deze techniek bekritiseer je de uitvoer van het LLM en vraag je het die vervolgens te verbeteren.
+- **Maieutisch prompten**. Je wilt er hier voor zorgen dat het antwoord van het LLM klopt en vraagt het verschillende onderdelen van het antwoord uit te leggen. Dit is een vorm van zelfverfijning.
 
-### Zero-shot prompting
+### Zero-shot-prompting
 
-Deze stijl van prompting is heel eenvoudig en bestaat uit één enkele prompt. Dit is waarschijnlijk de techniek die je gebruikt wanneer je begint met leren over LLM's. Hier is een voorbeeld:
+Deze manier van prompten is heel eenvoudig en bestaat uit één enkele prompt. Waarschijnlijk gebruik je deze techniek al wanneer je begint met leren over LLM's. Hier is een voorbeeld:
 
 - Prompt: "Wat is algebra?"
-- Antwoord: "Algebra is een tak van de wiskunde waarin wiskundige symbolen en de regels voor het bewerken van deze symbolen worden bestudeerd."
+- Antwoord: "Algebra is een tak van de wiskunde die wiskundige symbolen en de regels voor het bewerken van deze symbolen bestudeert."
 
-### Few-shot prompting
+### Few-shot-prompting
 
-Deze stijl van prompting helpt het model door bij de opdracht enkele voorbeelden te geven. Het bestaat uit één enkele prompt met aanvullende taakspecifieke gegevens. Hier is een voorbeeld:
+Deze manier van prompten helpt het model door samen met de opdracht enkele voorbeelden te geven. Het bestaat uit één enkele prompt met aanvullende taakgerichte gegevens. Hier is een voorbeeld:
 
 - Prompt: "Schrijf een gedicht in de stijl van Shakespeare. Hier zijn enkele voorbeelden van sonnetten van Shakespeare:
-  Sonnet 18: 'Zal ik je vergelijken met een zomerdag? Jij bent lieflijker en gematigder...'
-  Sonnet 116: 'Laat me geen hinderpalen opwerpen voor het huwelijk van ware zielen. Liefde is geen liefde die verandert wanneer zij verandering aantreft...'
-  Sonnet 132: 'Jouw ogen heb ik lief, en zij, alsof ze medelijden met me hebben, wetend dat jouw hart me met minachting kwelt,...'
+  Sonnet 18: 'Zal ik u vergelijken met een zomerdag? Gij zijt lieflijker en gematigder...'
+  Sonnet 116: 'Laat mij geen belemmeringen erkennen bij het huwelijk van twee oprechte zielen. Liefde is geen liefde als zij verandert wanneer zij verandering ziet...'
+  Sonnet 132: 'Uw ogen heb ik lief, en zij, alsof zij medelijden met mij hebben, wetend dat uw hart mij met minachting kwelt,...'
   Schrijf nu een sonnet over de schoonheid van de maan."
-- Antwoord: "Hoog aan de hemel straalt de maan zo zacht, in zilv'ren licht, dat sierlijk over alles waakt,..."
+- Antwoord: "Aan de hemel schittert de maan zachtjes, in zilveren licht dat haar lieflijke gratie verspreidt,..."
 
-Voorbeelden geven de LLM context, opmaak of stijl van de gewenste uitvoer. Ze helpen het model de specifieke taak te begrijpen en nauwkeurigere en relevantere antwoorden te genereren.
+Voorbeelden geven het LLM context, een indeling of een stijl voor de gewenste uitvoer. Ze helpen het model de specifieke taak te begrijpen en nauwkeurigere en relevantere antwoorden te genereren.
 
-### Chain-of-thought
+### Redeneringsketen
 
-Chain-of-thought is een bijzonder interessante techniek, omdat je de LLM daarbij door een reeks stappen leidt. Het idee is om de LLM zo te instrueren dat het model begrijpt hoe het iets moet doen. Bekijk het volgende voorbeeld, met en zonder chain-of-thought:
+Redeneringsketens zijn een heel interessante techniek, omdat je het LLM hierbij door een reeks stappen leidt. Het idee is om het LLM zo instructies te geven dat het begrijpt hoe het iets moet doen. Bekijk het volgende voorbeeld, met en zonder redeneringsketen:
 
     - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
     - Answer: 5
 
-De LLM antwoordt met 5, wat onjuist is. Het juiste antwoord is 1 appel, op basis van de berekening (5 -3 -2 + 1 = 1).
+Het LLM antwoordt met 5, wat onjuist is. Het juiste antwoord is 1 appel, zoals blijkt uit de berekening (5 -3 -2 + 1 = 1).
 
-Hoe kunnen we de LLM dan leren dit goed te doen?
+Hoe kunnen we het LLM dit dan correct leren doen?
 
-Laten we chain-of-thought proberen. Chain-of-thought toepassen betekent:
+Laten we redeneringsketens proberen. Dit houdt in:
 
-1. Geef de LLM een vergelijkbaar voorbeeld.
-1. Laat de berekening zien en hoe je die correct uitvoert.
+1. Geef het LLM een vergelijkbaar voorbeeld.
+1. Toon de berekening en laat zien hoe je die correct uitvoert.
 1. Geef de oorspronkelijke prompt.
 
 Zo doe je dat:
@@ -112,15 +112,15 @@ Zo doe je dat:
   Alice heeft 5 appels, gooit 3 appels weg, geeft er 2 aan Bob en Bob geeft er één terug. Hoeveel appels heeft Alice?"
   Antwoord: 1
 
-Merk op dat we aanzienlijk langere prompts schrijven, met een ander voorbeeld, een berekening en vervolgens de oorspronkelijke prompt, en zo komen we tot het juiste antwoord: 1.
+Merk op dat we aanzienlijk langere prompts schrijven met een extra voorbeeld en een berekening, gevolgd door de oorspronkelijke prompt, en zo komen we op het juiste antwoord: 1.
 
-Zoals je ziet, is chain-of-thought een zeer krachtige techniek.
+Zoals je ziet, is redeneren in stappen een zeer krachtige techniek.
 
 ### Gegenereerde kennis
 
-Vaak wil je bij het samenstellen van een prompt daarvoor gegevens van je eigen bedrijf gebruiken. Je wilt dat een deel van de prompt afkomstig is van het bedrijf en het andere deel bestaat uit de eigenlijke prompt waarin je geïnteresseerd bent.
+Vaak wil je bij het samenstellen van een prompt de gegevens van je eigen bedrijf gebruiken. Een deel van de prompt moet afkomstig zijn van het bedrijf en het andere deel moet de eigenlijke prompt zijn waar je in geïnteresseerd bent.
 
-Zo zou je prompt er bijvoorbeeld uit kunnen zien als je in de verzekeringsbranche werkt:
+Als voorbeeld: zo kan je prompt eruitzien als je in de verzekeringsbranche werkt:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Hierboven zie je hoe de prompt met behulp van een sjabloon wordt samengesteld. In het sjabloon staan een aantal variabelen, aangeduid met `{{variable}}`, die worden vervangen door echte waarden uit een API van het bedrijf.
+Hierboven zie je hoe de prompt met behulp van een sjabloon is samengesteld. In het sjabloon staan een aantal variabelen, aangeduid met `{{variable}}`, die worden vervangen door daadwerkelijke waarden uit een API van het bedrijf.
 
-Zo zou de prompt eruit kunnen zien nadat de variabelen zijn vervangen door inhoud van je bedrijf:
+Hier volgt een voorbeeld van hoe de prompt eruit kan zien nadat de variabelen zijn vervangen door inhoud van je bedrijf:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Als je deze prompt aan een LLM voorlegt, krijg je een antwoord zoals dit:
+Als je deze prompt aan een LLM geeft, levert dat een antwoord op zoals dit:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Zoals je ziet, stelt het model ook een levensverzekering voor, wat het niet zou moeten doen. Dit resultaat geeft aan dat we de prompt moeten optimaliseren door die duidelijker te maken over wat wel is toegestaan. Na wat _trial-and-error_ komen we tot de volgende prompt:
+Zoals je ziet, stelt het ook een levensverzekering voor, wat niet zou moeten. Dit resultaat geeft aan dat we de prompt moeten optimaliseren door duidelijker te maken wat wel is toegestaan. Na wat _probeerwerk_, komen we tot de volgende prompt:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,7 +174,7 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Merk op dat het toevoegen van _type_ en _cost_ en het gebruik van het trefwoord _restrict_ de LLM helpt te begrijpen wat we willen.
+Merk op dat het toevoegen van _type_ en _kosten_ en ook het gebruik van het trefwoord _beperk_ het LLM helpt te begrijpen wat we willen.
 
 Nu krijgen we het volgende antwoord:
 
@@ -182,11 +182,11 @@ Nu krijgen we het volgende antwoord:
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Het doel van dit voorbeeld was te laten zien dat we, ook als we een basistechniek zoals _gegenereerde kennis_ gebruiken, de prompt in de meeste gevallen nog steeds moeten optimaliseren om het gewenste resultaat te krijgen.
+Het doel van dit voorbeeld was te laten zien dat we, hoewel we een basistechniek gebruiken zoals _gegenereerde kennis_, de prompt in de meeste gevallen nog steeds moeten optimaliseren om het gewenste resultaat te bereiken.
 
-### Van weinig naar veel
+### Van eenvoudig naar complex
 
-Het idee achter prompting van weinig naar veel is om een groter probleem op te splitsen in deelproblemen. Zo help je de LLM om het grotere probleem te 'overwinnen'. Een goed voorbeeld is datawetenschap, waarbij je de LLM kunt vragen een probleem als volgt op te delen:
+Het idee achter prompting van eenvoudig naar complex is om een groter probleem op te splitsen in deelproblemen. Zo help je het LLM om het grotere probleem te "overwinnen". Een goed voorbeeld is datawetenschap, waarbij je het LLM kunt vragen een probleem als volgt op te splitsen:
 
 > Prompt: Hoe voer je datawetenschap uit in 5 stappen?
 
@@ -195,19 +195,19 @@ Je AI-assistent antwoordt dan met:
 1. Gegevens verzamelen
 1. Gegevens opschonen
 1. Gegevens analyseren
-1. Gegevens in een grafiek weergeven
+1. Gegevens visualiseren
 1. Gegevens presenteren
 
 ### Zelfverfijning: de resultaten bekritiseren
 
-Je kunt de uitvoer van generatieve AI's en LLM's niet vertrouwen. Je moet die controleren. De LLM geeft je immers alleen weer wat het volgende meest waarschijnlijke is om te zeggen, niet wat correct is. Daarom is het een goed idee om de LLM zichzelf te laten bekritiseren. Dat brengt ons bij de techniek van zelfverfijning.
+Je kunt de uitvoer van generatieve AI en LLM's niet zomaar vertrouwen. Je moet die controleren. Een LLM presenteert immers alleen wat waarschijnlijk het volgende is om te zeggen, niet wat juist is. Daarom is het een goed idee het LLM zichzelf te laten bekritiseren. Dat brengt ons bij de techniek van zelfverfijning.
 
-De techniek werkt als volgt:
+De werkwijze bestaat uit de volgende stappen:
 
-1. Eerste prompt waarin je de LLM vraagt een probleem op te lossen
-1. De LLM antwoordt
-1. Je bekritiseert het antwoord en vraagt de AI om het te verbeteren
-1. De LLM antwoordt opnieuw, dit keer met inachtneming van de kritiek en met suggesties voor oplossingen die het model heeft bedacht
+1. Eerste prompt waarin je het LLM vraagt een probleem op te lossen
+1. Het LLM geeft antwoord
+1. Je bekritiseert het antwoord en vraagt de AI het te verbeteren
+1. Het LLM antwoordt opnieuw, houdt deze keer rekening met de kritiek en stelt oplossingen voor die het zelf heeft bedacht
 
 Je kunt dit proces zo vaak herhalen als je wilt.
 
@@ -215,7 +215,7 @@ Hier is een voorbeeld van deze techniek:
 
 > Prompt: "Maak een Python-web-API met routes voor producten en klanten"
 
-AI-antwoord:
+Antwoord van de AI:
 
 ```python
 import flask
@@ -230,9 +230,9 @@ def customers():
     return 'Customers'
 ```
 
-> Prompt: stel 3 verbeteringen voor voor de bovenstaande code
+> Prompt: geef 3 verbeteringen voor de bovenstaande code
 
-AI-antwoord:
+Antwoord van de AI:
 
 ```text
 Sure, here are three suggestions to improve the code:
@@ -263,20 +263,20 @@ if __name__ == '__main__':
 
 Zoals je ziet, verbetert het bovenstaande AI-antwoord de eerst voorgestelde code dankzij de kritiek op het eerste antwoord.
 
-### Maieutische prompting
+### Maieutisch prompten
 
-Maieutische prompting is een techniek die lijkt op zelfverfijning, maar draait meer om de LLM te vragen zichzelf uit te leggen. Het doel is tegenstrijdigheden in de uitvoer van de LLM te verminderen en ervoor te zorgen dat het model tot het juiste antwoord komt. De te volgen werkwijze is:
+Maieutisch prompten is vergelijkbaar met zelfverfijning, maar draait meer om het vragen aan het LLM om zichzelf uit te leggen. Het doel is inconsistenties in de uitvoer van het LLM te verminderen, zodat het tot het juiste antwoord komt. De te volgen werkwijze is:
 
-1. Vraag de LLM om een vraag te beantwoorden
-1. Vraag de LLM om elk onderdeel van het antwoord uitgebreider uit te leggen.
-1. Als er tegenstrijdigheden zijn, verwerp dan de onderdelen die niet consistent zijn.
+1. Vraag het LLM een vraag te beantwoorden
+1. Vraag het LLM om elk onderdeel van het antwoord uitgebreider uit te leggen.
+1. Verwerp de onderdelen die inconsistent zijn als er tegenstrijdigheden zijn.
 
-Herhaal stap 2 en 3 totdat je alle onderdelen hebt doorgenomen en tevreden bent met het antwoord.
+Herhaal stap 2 en 3 totdat je alle onderdelen hebt behandeld en tevreden bent met het antwoord.
 
 Hier is een voorbeeldprompt:
 
-> prompt: Hoe kan ik in 5 stappen een crisisplan opstellen om een pandemie te beperken?
-> Antwoord van de LLM:
+> prompt: Hoe kan ik in 5 stappen een crisisplan opstellen om een pandemie te beheersen?
+> Antwoord van het LLM:
 
 ```text
 1. Identify the risks
@@ -286,9 +286,9 @@ Hier is een voorbeeldprompt:
 1. Identify the communication channels
 ```
 
-Er zijn 5 stappen vastgesteld, maar kunnen we bepalen of ze correct zijn? Laten we de LLM vragen elke stap uit te leggen:
+Het heeft 5 stappen vastgesteld, maar kunnen we bepalen of dit klopt? Laten we het LLM vragen elke stap uit te leggen:
 
-> prompt: Leg de eerste stap uitgebreider uit. Wat zijn de risico's van een pandemie, in detail?
+> prompt: Leg de eerste stap gedetailleerder uit. Wat zijn de risico's van een pandemie, in detail?
 
 ```text
 The risks are the following:
@@ -300,25 +300,25 @@ The risks are the following:
 - Loss of employees
 ```
 
-Op dit punt willen we zeker weten dat de LLM het bij het rechte eind heeft. Daarom vragen we het model het eerste risico uitgebreider uit te leggen en hopen we dat dit overeenkomt met het bovenstaande antwoord:
+Nu willen we zeker weten dat het LLM gelijk heeft. Daarom vragen we het om het eerste risico gedetailleerder uit te leggen en hopen we dat het overeenkomt met het bovenstaande antwoord:
 
-> prompt: Wat is tijdens een pandemie het grootste risico en waarom?
+> prompt: Wat is bij een pandemie het grootste risico en waarom?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
 ```
 
-> Wat zijn de twee grootste risico's tijdens een pandemie?
+> Wat zijn de twee grootste risico's bij een pandemie?
 
 ```text
 The two biggest risks are loss of life and loss of business.
 ```
 
-Op dit punt is de LLM consistent en noemt het 'leven' en 'bedrijfsleven' als de twee grootste risico's. We kunnen nu doorgaan naar de volgende stap en redelijk veel vertrouwen hebben. We moeten de LLM echter niet blindelings vertrouwen; we moeten de uitvoer altijd controleren.
+Op dit punt is het LLM consistent en noemt het "leven" en "zaken" als de twee grootste risico's. We kunnen nu doorgaan naar de volgende stap en redelijk vertrouwen hebben in het resultaat. We moeten het LLM echter niet blindelings vertrouwen; we moeten de uitvoer altijd controleren.
 
 ## Varieer je uitvoer
 
-LLM's zijn van nature niet-deterministisch, wat betekent dat je elke keer dat je dezelfde prompt uitvoert andere resultaten krijgt. Probeer bijvoorbeeld de volgende prompt:
+LLM's zijn van nature niet-deterministisch. Dat betekent dat je elke keer andere resultaten krijgt wanneer je dezelfde prompt uitvoert. Probeer bijvoorbeeld de volgende prompt:
 
 > "Genereer code voor een Python-web-API"
 
@@ -424,15 +424,15 @@ def api_id():
 app.run()
 ```
 
-> Is gevarieerde uitvoer dus een probleem?
+> Is variabele uitvoer dan een probleem?
 
-Dat hangt ervan af wat je probeert te doen. Als je een specifiek antwoord wilt, is het een probleem. Als je een gevarieerde uitvoer zoals 'Genereer 3 willekeurige vragen over aardrijkskunde' prima vindt, is het geen probleem.
+Dat hangt ervan af wat je probeert te doen. Als je een specifiek antwoord wilt, is het een probleem. Als je tevreden bent met variabele uitvoer, zoals "Genereer willekeurige 3 vragen over aardrijkskunde", dan is het geen probleem.
 
 ### De temperatuur gebruiken om je uitvoer te variëren
 
-Oké, we hebben dus besloten dat we de uitvoer willen beperken om die voorspelbaarder en dus deterministischer te maken. Hoe doen we dat?
+Oké, we hebben besloten dat we de uitvoer willen beperken en voorspelbaarder, oftewel deterministischer, willen maken. Hoe doen we dat?
 
-De temperatuur is een waarde tussen 0 en 1, waarbij 0 het meest deterministisch is en 1 de meeste variatie oplevert. De standaardwaarde is 0,7. Laten we bekijken wat er gebeurt als we dezelfde prompt twee keer uitvoeren met de temperatuur ingesteld op 0,1:
+Temperatuur is een waarde tussen 0 en 1, waarbij 0 het meest deterministisch is en 1 de meeste variatie oplevert. De standaardwaarde is 0,7. Laten we eens kijken wat er gebeurt wanneer we dezelfde prompt twee keer uitvoeren met de temperatuur ingesteld op 0,1:
 
 > "Genereer code voor een Python-web-API"
 
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-Als je de prompt opnieuw uitvoert, krijg je dit resultaat:
+Als we de prompt opnieuw uitvoeren, krijgen we dit resultaat:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Er is slechts een klein verschil tussen deze twee resultaten. Laten we het tegenovergestelde proberen en de temperatuur instellen op 0,9:
+Er is maar een klein verschil tussen deze twee uitvoerresultaten. Laten we het nu omgekeerd proberen en de temperatuur instellen op 0,9:
 
 ```python
 # Import necessary libraries
@@ -542,7 +542,7 @@ if __name__ == '__main__':
 
 ```
 
-en de tweede poging met 0,9 als temperatuurwaarde:
+en de tweede poging met een temperatuurwaarde van 0,9:
 
 ```python
 import flask
@@ -570,21 +570,21 @@ def home():
 
 Zoals je ziet, zijn de resultaten zo verschillend als maar kan.
 
-> Opmerking: er zijn meer parameters die je kunt aanpassen om de uitvoer te variëren, zoals top-k, top-p, repetition penalty, length penalty en diversity penalty, maar die vallen buiten het bestek van deze cursus.
+> Let op: er zijn meer parameters die je kunt wijzigen om de uitvoer te variëren, zoals top-k, top-p, repetition penalty, length penalty en diversity penalty, maar die vallen buiten de reikwijdte van deze cursus.
 
 ## Goede werkwijzen
 
-Er zijn veel praktijken die je kunt toepassen om te proberen te krijgen wat je wilt. Je zult je eigen stijl vinden naarmate je steeds vaker prompts gebruikt.
+Je kunt veel technieken toepassen om te proberen te krijgen wat je wilt. Naarmate je steeds vaker prompts gebruikt, ontwikkel je je eigen stijl.
 
-Naast de technieken die we hebben behandeld, zijn er enkele goede praktijken om in gedachten te houden wanneer je een LLM een prompt geeft.
+Naast de technieken die we hebben behandeld, zijn er enkele goede werkwijzen om in gedachten te houden wanneer je prompts voor een LLM schrijft.
 
-Hier zijn enkele goede praktijken om in gedachten te houden:
+Hier zijn enkele goede werkwijzen om in gedachten te houden:
 
-- **Specificeer de context**. Context is belangrijk; hoe meer je kunt specificeren, zoals het domein, onderwerp, enzovoort, hoe beter.
-- Beperk de uitvoer. Als je een specifiek aantal items of een specifieke lengte wilt, geef dat dan aan.
-- **Specificeer zowel wat als hoe**. Vergeet niet te vermelden wat je wilt én hoe je het wilt, bijvoorbeeld: "Maak een Python Web API met de routes products en customers en verdeel deze over 3 bestanden".
+- **Geef context op**. Context is belangrijk. Hoe meer je kunt specificeren, zoals het domein, het onderwerp enzovoort, hoe beter.
+- Beperk de uitvoer. Als je een specifiek aantal items of een bepaalde lengte wilt, geef dat dan aan.
+- **Geef zowel aan wat als hoe**. Vergeet niet te vermelden wat je wilt én hoe je het wilt, bijvoorbeeld: "Maak een Python-web-API met de routes products en customers en verdeel die over 3 bestanden".
 - **Gebruik sjablonen**. Vaak wil je je prompts verrijken met gegevens van je bedrijf. Gebruik hiervoor sjablonen. Sjablonen kunnen variabelen bevatten die je vervangt door daadwerkelijke gegevens.
-- **Spel correct**. LLM's geven je misschien een correct antwoord, maar als je correct spelt, krijg je een beter antwoord.
+- **Spel correct**. LLM's kunnen je een correct antwoord geven, maar als je correct spelt, krijg je een beter antwoord.
 
 ## Opdracht
 
@@ -594,7 +594,7 @@ Installeer vanuit de hoofdmap van de repository de afhankelijkheden voor de Flas
 python -m pip install -r 05-advanced-prompts/python/requirements.txt
 ```
 
-Voer de starter uit vanuit de hoofdmap van de repository.
+Voer de startcode uit vanuit de hoofdmap van de repository.
 
 ```bash
 python 05-advanced-prompts/python/aoai-assignment.py
@@ -616,42 +616,42 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Gebruik een AI-assistent zoals GitHub Copilot of ChatGPT en pas de techniek "self-refine" toe om de code te verbeteren.
+Gebruik een AI-assistent zoals GitHub Copilot of ChatGPT en pas de techniek 'self-refine' toe om de code te verbeteren.
 
 ## Oplossing
 
 Probeer de opdracht op te lossen door geschikte prompts aan de code toe te voegen.
 
 > [!TIP]
-> Formuleer een prompt om het te vragen iets te verbeteren; het is een goed idee om het aantal verbeteringen te beperken. Je kunt ook vragen om het op een bepaalde manier te verbeteren, bijvoorbeeld op het gebied van architectuur, prestaties, beveiliging, enzovoort.
+> Formuleer een prompt waarin je vraagt om de code te verbeteren. Het is een goed idee om het aantal verbeteringen te beperken. Je kunt ook vragen om de code op een bepaalde manier te verbeteren, bijvoorbeeld qua architectuur, prestaties, beveiliging enzovoort.
 
 [Oplossing](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
 
-Stop de starterserver en voer de oplossing vervolgens uit met dezelfde Python-omgeving.
+Stop de startserver en voer de oplossing uit met dezelfde Python-omgeving.
 
 ```bash
 python 05-advanced-prompts/python/aoai-solution.py
 ```
 
-## Kennistest
+## Kenniscontrole
 
-Waarom zou ik chain-of-thought-prompting gebruiken? Geef me 1 juist antwoord en 2 onjuiste antwoorden.
+Waarom zou ik chain-of-thought prompting gebruiken? Geef 1 correct antwoord en 2 onjuiste antwoorden.
 
-1. Om de LLM te leren hoe die een probleem moet oplossen.
+1. Om de LLM te leren hoe die een probleem kan oplossen.
 1. B, Om de LLM te leren fouten in code te vinden.
-1. C, Om de LLM opdracht te geven met verschillende oplossingen te komen.
+1. C, Om de LLM verschillende oplossingen te laten bedenken.
 
-A: 1, omdat chain-of-thought inhoudt dat je de LLM laat zien hoe die een probleem kan oplossen door een reeks stappen te geven, evenals vergelijkbare problemen en de manier waarop die zijn opgelost.
+A: 1, omdat chain-of-thought draait om de LLM te laten zien hoe die een probleem kan oplossen door een reeks stappen te geven, evenals vergelijkbare problemen en de manier waarop die zijn opgelost.
 
 ## 🚀 Uitdaging
 
-Je hebt zojuist de self-refine-techniek gebruikt bij de opdracht. Kies een programma dat je hebt gebouwd en bedenk welke verbeteringen je erop zou willen toepassen. Gebruik nu de self-refine-techniek om de voorgestelde wijzigingen toe te passen. Wat vond je van het resultaat: beter of slechter?
+Je hebt zojuist in de opdracht de techniek self-refine gebruikt. Neem een programma dat je hebt gebouwd en bedenk welke verbeteringen je erop zou willen toepassen. Gebruik nu de techniek self-refine om de voorgestelde wijzigingen door te voeren. Wat vond je van het resultaat: beter of slechter?
 
 ## Goed gedaan! Ga verder met leren
 
-Bekijk na het voltooien van deze les onze [Generatieve AI-leercollectie](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) om je kennis van generatieve AI verder uit te breiden!
+Bekijk na het afronden van deze les onze [leercollectie over generatieve AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) om je kennis van generatieve AI verder te verdiepen!
 
-Ga naar les 6, waar we onze kennis van prompt engineering toepassen door [apps voor tekstgeneratie te bouwen](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
+Ga naar les 6, waar we onze kennis van Prompt Engineering in de praktijk brengen door [apps voor tekstgeneratie te bouwen](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 

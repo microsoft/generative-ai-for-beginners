@@ -1,67 +1,73 @@
-# Meta Ailesi Modelleri ile İnşa Etmek 
+# Meta Ailesi Modelleriyle Geliştirme 
 
 ## Giriş 
 
-Bu ders şunları kapsayacak: 
+Bu derste şunları ele alacağız: 
 
-- Meta ailesinin iki ana modelini (Llama 3.1 ve Llama 3.2) ve kod örneklerinde kullanılan şu anda mevcut alternatifleri (Llama 3.3 ve Llama 4) inceleme 
+- İki temel Meta ailesi modelini (Llama 3.1 ve Llama 3.2) ve kod örneklerinde kullanılan, şu anda mevcut alternatifleri inceleme (Llama 3.3 ve Llama 4) 
 - Her modelin kullanım alanlarını ve senaryolarını anlama 
-- Her modelin benzersiz özelliklerini gösteren kod örneği 
+- Her modelin kendine özgü özelliklerini gösteren kod örneği 
 
 
-## Meta Ailesi Modelleri 
+## Meta Model Ailesi 
 
-Bu derste, Meta ailesinden veya "Llama Herd"den 2 modeli inceleyeceğiz: Llama 3.1 ve Llama 3.2. Çalıştırılabilir kod örneklerinde, şu anda Microsoft Foundry Models kataloğunda alternatif olarak sunulan Llama 3.3 ve Llama 4 kullanılıyor.
+Bu derste Meta ailesinden veya “Llama Sürüsü”nden iki modeli (Llama 3.1 ve Llama 3.2) inceleyeceğiz. Mevcut kod örneklerinde barındırılan Llama 3.3 ve Llama 4 teklifleri kullanılıyor; ancak aşağıda açıklanan altı aylık öğrenme dönemi boyunca bunlar kullanılamıyor.
 
-Bu modeller farklı varyantlarda gelir ve [Microsoft Foundry Models katalogunda](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) mevcuttur.
+Bu modeller farklı varyantlarla sunulur ve [Microsoft Foundry Modelleri kataloğunda](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
-> **Not:** GitHub Models, Temmuz 2026'nın sonunda kullanımdan kaldırıldı. Yapay zekâ modelleriyle prototip oluşturmak için [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) kullanımı hakkında daha fazla bilgiyi burada bulabilirsiniz.
+> **Not:** GitHub Models, Temmuz 2026 sonunda kullanımdan kaldırıldı. Şunları kullanma hakkında daha fazla bilgi: [Microsoft Foundry Modelleri](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) yapay zeka modelleriyle prototip oluşturmak için.
 
-> **Not:** Bu dersin ilk olarak yazıldığı belirli model sürümleri (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct) artık Microsoft Foundry Models kataloğundan kaldırılmıştır. Aşağıdaki kod örneklerinde, Microsoft Foundry Models kataloğunda şu anda kullanılabilir alternatifler olarak `Llama-3.3-70B-Instruct` ve `Llama-4-Scout-17B-16E-Instruct` kullanılmaktadır; bu nedenle bugün de çalışırlar.
+> **Yaşam döngüsü engeli (11 Aralık 2026'da kontrol edildi):** Barındırılan `Llama-3.3-70B-Instruct` ve `Llama-4-Scout-17B-16E-Instruct` tekliflerinin kullanım süresi **3 Şubat 2027**, tarihinde, **11 Haziran 2027** kesim tarihinden önce sona eriyor. Uyumlu ve gerekli süre boyunca kullanılabilir olduğu doğrulanmış bir Meta alternatifi bulunmadığından, üretim seçenekleri değişmeden kalıyor. Bkz. [sağlayıcının yaşam döngüsü incelemesi](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review). Bu durum, indirilebilir Llama ağırlıklarının kullanımını sona erdirmez ve başka bir yayıncının bu Meta dersi için eşdeğer bir alternatif olduğu anlamına gelmez.
 
-Model Varyantları (bu derste başlangıçta ele alındığı şekliyle): 
+Barındırılan laboratuvarın yeniden kullanılabilir hâle gelmesi için bir bakım sorumlusunun, belgelenmiş bir yaşam döngüsüne sahip aynı yayıncıya ait bir barındırma yolu seçmesi gerekir: onaylanmış bir yönetilen işlem dağıtımı veya ayrıca desteklenen yerel bir çalışma zamanı. Kodu değiştirmeden önce Llama lisansını, hızlandırıcı ya da yerel donanım gereksinimlerini, maliyeti ve aşağıda kullanılan araç çağırma ile görüntü girişi davranışlarını doğrulayın. Kontrol edilen takvimde bu barındırılan teklifler için herhangi bir alternatif listelenmemiştir; başka bir yayıncıya geçmeyin veya ağırlıkları indirmenin barındırılan laboratuvarın hâlâ çalıştığını kanıtladığını varsaymayın.
+
+Hiçbir Meta/Llama girdisi, bu inceleme için kontrol edilen Foundry Local kataloğunda yer almadı.
+Bu inceleme için kontrol edilen Foundry Local kataloğunda hiçbir Foundry Local alternatifi veya çalışan yerel araç/görüntü laboratuvarı bulunduğu iddia edilmiyor.
+Bkz. [yerel uyumluluk matrisi](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers).
+
+Model Varyantları (bu derste ilk ele alındığı şekliyle): 
 - Llama 3.1 - 70B Instruct (kullanımdan kaldırıldı) 
 - Llama 3.1 - 405B Instruct (kullanımdan kaldırıldı) 
 - Llama 3.2 - 11B Vision Instruct (kullanımdan kaldırıldı) 
 - Llama 3.2 - 90B Vision Instruct (kullanımdan kaldırıldı) 
 
-Şu anda kod örneklerinde kullanılan alternatifler: 
+Kod örneklerinde kullanılan, şu anda mevcut alternatifler: 
 - Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
 - Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
 
-*Not: Yukarıda ele alınan Llama 3 varyantları tarihsel bağlam için tutulmaktadır ve artık Microsoft Foundry Models'ta mevcut değildir.*
+*Not: Yukarıda ele alınan Llama 3 varyantları tarihsel bağlam için korunmuştur ve artık Microsoft Foundry Modellerinde mevcut değildir.*
 
 ## Llama 3.1 
 
-405 Milyar Parametre ile Llama 3.1 açık kaynak LLM kategorisine girer. 
+405 milyar parametreye sahip Llama 3.1, açık kaynaklı LLM kategorisinde yer alır. 
 
-Model, önceki sürüm Llama 3’e kıyasla şu iyileştirmeleri sunar: 
+Model, önceki Llama 3 sürümüne kıyasla şu geliştirmeleri sunar: 
 
-- Daha büyük bağlam penceresi - 8k token yerine 128k token 
-- Daha büyük Maksimum Çıktı Token'ları - 2048 yerine 4096 
-- Daha iyi Çokdillilik Desteği - eğitim tokenlarında artış sayesinde 
+- Daha büyük bağlam penceresi: 8 bin yerine 128 bin belirteç 
+- Daha fazla maksimum çıktı belirteci: 2048 yerine 4096 
+- Eğitim belirteçlerinin artırılması sayesinde daha iyi çok dilli destek 
 
-Bunlar, Llama 3.1’in GenAI uygulamaları oluştururken daha karmaşık kullanım durumlarıyla başa çıkabilmesini sağlar, örneğin: 
-- Yerel Fonksiyon Çağrısı - LLM iş akışının dışındaki dış araçları ve fonksiyonları çağırabilme yeteneği
-- Daha İyi RAG Performansı - daha yüksek bağlam penceresi sayesinde 
-- Sentetik Veri Üretimi - ince ayar gibi görevler için etkili veri oluşturabilme yeteneği 
+Bunlar, Llama 3.1'in Üretken Yapay Zeka uygulamaları geliştirirken aşağıdakiler de dahil olmak üzere daha karmaşık kullanım senaryolarını ele almasını sağlar: 
+- Yerel işlev çağırma: LLM iş akışı dışındaki harici araç ve işlevleri çağırabilme
+- Daha iyi RAG performansı: daha geniş bağlam penceresi sayesinde 
+- Sentetik veri üretimi: ince ayar gibi görevler için etkili veriler oluşturabilme 
 
-### Yerel Fonksiyon Çağrısı 
+### Yerel İşlev Çağırma 
 
-Llama 3.1, fonksiyon veya araç çağrılarında daha etkili olması için ince ayar yapılmıştır. Ayrıca, modelin kullanıcıdan gelen isteme bağlı olarak kullanılması gerektiğini belirleyebileceği iki yerleşik aracı vardır. Bu araçlar: 
+Llama 3.1, işlev veya araç çağrılarında daha etkili olacak şekilde ince ayarlandı. Ayrıca modelin, kullanıcı istemine dayanarak kullanılması gerektiğini belirleyebildiği iki yerleşik araca sahiptir. Bu araçlar şunlardır: 
 
-- **Brave Search** - Web araması yaparak güncel bilgiler (örneğin hava durumu) alabilir 
-- **Wolfram Alpha** - Daha karmaşık matematiksel hesaplamalar için kullanılabilir, kendi fonksiyonlarınızı yazmanız gerekmez. 
+- **Brave Search** Web'de arama yaparak hava durumu gibi güncel bilgileri edinmek için kullanılabilir 
+- **Wolfram Alpha** Kendi işlevlerinizi yazmanız gerekmeden daha karmaşık matematiksel hesaplamalar yapmak için kullanılabilir. 
 
-Ayrıca LLM’nin çağırabileceği kendi özel araçlarınızı da oluşturabilirsiniz. 
+LLM'nin çağırabileceği kendi özel araçlarınızı da oluşturabilirsiniz. 
 
 Aşağıdaki kod örneğinde: 
 
-- Sistem isteminde mevcut araçlar (brave_search, wolfram_alpha) tanımlanır. 
-- Belirli bir şehirdeki hava durumu hakkında soran bir kullanıcı istemi gönderilir. 
-- LLM, Brave Search aracını çağıran şu şekilde bir cevap verecektir: `<|python_tag|>brave_search.call(query="Stockholm weather")` 
+- Kullanılabilir araçları tanımlarız (brave_search, wolfram_alpha) sistem isteminde. 
+- Belirli bir şehirdeki hava durumunu soran bir kullanıcı istemi göndeririz. 
+- LLM, aşağıdaki gibi görünecek bir Brave Search araç çağrısıyla yanıt verir `<|python_tag|>brave_search.call(query="Stockholm weather")` 
 
-*Not: Bu örnek yalnızca araç çağrısı yapar; sonuçları almak isterseniz Brave API sayfasında ücretsiz bir hesap oluşturmalı ve fonksiyonun kendisini tanımlamalısınız.
+*Not: Bu örnek yalnızca araç çağrısı yapar. Sonuçları almak istiyorsanız Brave API sayfasında ücretsiz bir hesap oluşturmanız ve işlevin kendisini tanımlamanız gerekir.
 
 ```python 
 import os
@@ -106,16 +112,16 @@ print(response.choices[0].message.content)
 
 ## Llama 3.2 
 
-Llama 3.1 bir LLM olmasına rağmen, bir sınırlaması çok modluluğunun olmamasıdır. Yani, görsel gibi farklı türde girişleri istem olarak kullanamaması ve yanıt vermemesi. Bu yetenek Llama 3.2’nin ana özelliklerinden biridir. Bu özellikler ayrıca şunları içerir: 
+Bir LLM olmasına rağmen Llama 3.1'in bir kısıtlaması, çok modluluk özelliğinin bulunmamasıdır. Yani görüntüler gibi farklı girdi türlerini istem olarak kullanıp yanıt üretme yeteneği yoktur. Bu yetenek, Llama 3.2'nin temel özelliklerinden biridir. Diğer özellikleri şunlardır: 
 
-- Çok modluluk - hem metin hem görsel istemleri değerlendirebilme yeteneği 
-- Küçük ila Orta boy varyantlar (11B ve 90B) - esnek dağıtım seçenekleri sunar, 
-- Sadece metin varyantları (1B ve 3B) - bu modelin uç / mobil cihazlarda dağıtılmasını sağlar ve düşük gecikme sunar 
+- Çok modluluk: hem metin hem de görüntü istemlerini değerlendirebilme 
+- Küçük ve orta boyutlu varyantlar (11B ve 90B) esnek dağıtım seçenekleri sunar, 
+- Yalnızca metin kullanan varyantlar (1B ve 3B) modelin uç cihazlarda dağıtılmasını sağlar / ve mobil cihazlarda düşük gecikme süresi sunar 
 
-Çok modlu destek, açık kaynaklı modeller dünyasında büyük bir adımdır. Aşağıdaki kod örneği, görselin analizini elde etmek için hem bir görsel hem de bir metin istemi kullanır. Llama 3.2 90B Vision Instruct kullanımdan kaldırıldığı için örnekte, şu anda kullanılabilen yerel çok modlu bir alternatif olan `Llama-4-Scout-17B-16E-Instruct` kullanılmıştır. 
+Çok modlu destek, açık kaynaklı model dünyasında büyük bir adımdır. Aşağıdaki kod örneği, görüntüyü analiz etmek için hem görüntü hem de metin istemi kullanır. Llama 3.2 90B Vision Instruct kullanımdan kaldırıldığından, örnekte `Llama-4-Scout-17B-16E-Instruct`, şu anda mevcut olan, yerel olarak çok modlu bir alternatif kullanılıyor. 
 
 
-### Çok Modlu Destek (Llama 3.2 kavramı; örnekte `Llama-4-Scout-17B-16E-Instruct` kullanılıyor)
+### Çok Modlu Destek (Llama 3.2 kavramı; örnekte kullanılan: `Llama-4-Scout-17B-16E-Instruct`)
 
 ```python 
 import base64
@@ -166,9 +172,9 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## Öğrenme burada bitmiyor, yolculuğa devam edin
+## Öğrenme burada bitmiyor; yolculuğa devam edin
 
-Bu dersi tamamladıktan sonra, [Üretici AI Öğrenme koleksiyonumuza](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) göz atarak Üretici AI bilginizi artırmaya devam edin!
+Bu dersi tamamladıktan sonra şu kaynağa göz atın: [Üretken Yapay Zeka Öğrenme koleksiyonu](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) Üretken Yapay Zeka bilginizi geliştirmeye devam etmek için!
 
 ---
 

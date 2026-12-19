@@ -1,8 +1,8 @@
-# Repository-Tools
+# Repository-Werkzeuge
 
-## Das Curriculum als PDF exportieren
+## Lehrplan als PDF exportieren
 
-Verwende Node.js 22 oder höher. Führe im Stammverzeichnis des Repositorys Folgendes aus:
+Verwenden Sie Node.js 22 oder höher. Führen Sie im Stammverzeichnis des Repositorys Folgendes aus:
 
 ```shell
 npm ci
@@ -10,12 +10,12 @@ npm run pdf:install
 npm run convert
 ```
 
-Unter Linux benötigt Playwright möglicherweise auch Browser-Systemabhängigkeiten. Installiere sie
+Unter Linux benötigt Playwright möglicherweise auch Systemabhängigkeiten für den Browser. Installieren Sie sie
 mit `npx playwright install --with-deps chromium`.
 
 Der Konverter liest die Markdown-Kapitellinks in `docs/_sidebar.md`, der Reihe nach,
-und schreibt `pdf/readme.pdf`. Bearbeite `docsifytopdf.js` um die Inhaltsdateien,
-den Ausgabepfad, die Druckränder oder den Medienmodus zu ändern. Relative Kapitelbilder werden aus
+und schreibt `pdf/readme.pdf`. Bearbeiten Sie `docsifytopdf.js` um die Inhaltsdateien zu ändern,
+den Ausgabepfad, die Druckränder oder den Medienmodus. Relative Kapitelbilder werden aus
 ihren ursprünglichen Verzeichnissen aufgelöst. Temporäre HTML-Dateien werden immer entfernt, auch bei einem Fehler.
 
 Der Export verwendet Markdown-it und Playwrights Chromium anstelle der eingestellten
@@ -23,13 +23,13 @@ docsify-to-pdf-Toolchain. JavaScript im gerenderten Dokument ist deaktiviert.
 
 ## Abhängigkeiten der TypeScript-Lektionen
 
-Die TypeScript-Lektions-Apps erfordern Node.js 20 oder 22 und höher. Sie überschreiben vorübergehend
-nur nodemons minimatch-Abhängigkeit mit Version 11, da nodemon 3.1.14 weiterhin Version 10 anfordert.
-Lass jede gesperrte minimatch-Kopie auf Version 11.0.10 oder
+Die TypeScript-Lern-Apps erfordern Node.js 20 oder 22 und höher. Sie überschreiben vorübergehend
+ausschließlich nodemons minimatch-Abhängigkeit mit Version 11, da nodemon 3.1.14
+weiterhin Version 10 anfordert. Behalten Sie jede gesperrte minimatch-Kopie auf Version 11.0.10 oder
 höher, einschließlich der transitiven Abhängigkeit von glob, die von der nodemon-Überschreibung nicht
-abgedeckt wird. Versionen 11.0.6 bis 11.0.9 sind betroffen durch
+abgedeckt wird. Die Versionen 11.0.6 bis 11.0.9 sind betroffen von
 [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
-Entferne die Überschreibung, sobald nodemon upstream eine gepatchte minimatch-Version unterstützt.
+Entfernen Sie die Überschreibung, sobald nodemon upstream eine gepatchte minimatch-Version unterstützt.
 
 ---
 

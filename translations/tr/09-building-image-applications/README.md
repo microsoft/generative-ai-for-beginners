@@ -32,16 +32,27 @@ Görüntü oluşturma modelleri, bir metin isteminden görüntüler yaratır. `g
 
 ### Hangi `gpt-image` modeli kullanılmalı?
 
-Microsoft Foundry'de aşağıdakiler **Genel Erişimde**:
+**Yaşam döngüsü incelemesi, 11 Aralık 2026:** Python ve TypeScript örnekleri artık şunu kullanıyor: **`gpt-image-2.5-flare`**, aşağıda açıklanan oluşturma ve düzenleme istek biçimleriyle. Flare, hızlı ve günlük kullanıma uygun görsel seçeneğidir; daha pahalı olan maksimum ayar yerine orta kaliteyi kullanıyoruz. Bu geçiş, doğrudan OpenAI `gpt-image-2` kapatılmasını ortadan kaldırır, ancak **11 Haziran 2027'ye kadar kullanımdan kaldırılmayacağını garanti etmez**. Azure ve doğrudan OpenAI'ın farklı takvimleri vardır.
 
 | Model | Notlar |
 | --- | --- |
-| **`gpt-image-2`** | En yeni ve en yetenekli görüntü modeli - önerilen varsayılan. |
-| `gpt-image-1.5` | Genel erişimde; daha düşük maliyette güçlü kalite. |
-| `gpt-image-1-mini` | Genel erişimde; en hızlı / en düşük maliyetli. |
-| `gpt-image-1` | Sadece önizleme. |
+| **`gpt-image-2.5-flare`** | Yeni örnek seçimi. Azure'ın genel takvimi şu sürümü listeliyor `2026-09-09`, GA, kullanımdan kaldırılma tarihi 9 Eylül 2027; Images API başvurusu şu snapshot'ı listeliyor `2026-09-08`. Bu tarihleri birbirinin yerine kullanmak yerine dağıtımın tam sürümünü ve SKU'sunu kontrol edin. Doğrudan OpenAI şu snapshot'ı kullanıyor `gpt-image-2.5-flare-2026-09-08`; kontrol edilen takvimde duyurulmuş bir kapatma yok; bu, altı aylık bir garanti değildir. |
+| `gpt-image-2` | Önceki örnek seçimi. Azure sürümü `2026-04-21` 21 Ekim 2027'de kullanımdan kaldırılıyor. Doğrudan OpenAI bu sürümü kullanım dışı bıraktı ve 10 Şubat 2027'de kapatıyor. |
+| `gpt-image-2.5-sunburst` | Takvimde yer alan başka bir Azure GA seçeneği. Bu alıştırma için gerekli değil; geçiş yapmadan önce maliyetini ve kalitesini değerlendirin. |
+| `gpt-image-1.5` | Azure'daki kullanımdan kaldırılma tarihi olan 16 Haziran 2027, son tarihten sonra yalnızca beş gün bırakıyor; bu, kullanım dışı bırakılmayacağına dair bir garanti değil. Doğrudan OpenAI bunu 1 Aralık 2026'da kapattı. |
+| `gpt-image-1-mini` | Azure bunu 7 Nisan 2027'de kullanımdan kaldırıyor; doğrudan OpenAI 1 Aralık 2026'da kapattı. Bu zaman aralığı için uygun bir alternatif değil. |
+| `gpt-image-1` | Azure önizleme teklifi 28 Ekim 2026'da kullanımdan kaldırıldı. Dağıtıma almayın. |
 
-Mevcut durumu ve bölgeleri kontrol etmek için her zaman güncel [Foundry görüntü modelleri listesini](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models?WT.mc_id=academic-105485-koreyst) kontrol edin.
+Azure belgelerinde Flare, v1 [oluşturma uç noktasında](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image?WT.mc_id=academic-105485-koreyst) ve [düzenleme uç noktasında](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image-edit-multipart-images-create-image-edit-json?WT.mc_id=academic-105485-koreyst). Her ikisi de kabul eder `1024x1024`, `quality="medium"` ve `output_format="png"` ve base64 görüntü verisi döndürür. Eski `response_format` parametresini göndermeyin. [OpenAI model kartı](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) doğrudan OpenAI snapshot'ı için oluşturma, düzenleme ve iç boyama desteğini doğrular.
+
+Sağlama işleminden önce [sağlayıcının yaşam döngüsü incelemesini tamamlayın](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review), yeni müşterilere yönelik kullanımdan kaldırma tarihleri, bölgesel kullanılabilirlik ve maliyet dâhil. API biçimleri canlı bir görüntü dağıtımıyla değil, belgeler ve çevrimdışı testlerle karşılaştırılarak kontrol edildi.
+
+**Canlı laboratuvar bu inceleme dönemi boyunca engellenmiş durumda.** Herhangi bir Flare girdisi
+kontrol edilen test kaynağının bölgesel kataloğunda bulunmadı ve hiçbir görüntü modeli
+dağıtılmadı. OpenAI'ın görüntü politikasında doğrudan belirtilen emeklilik bildirimi süresi altı ay değil, en az üç aydır.
+Aşağıdaki talimatlar, ayrı olarak onaylanmış bir dağıtım için oluşturma ve
+düzenleme alıştırmasını korur; ne sahte PNG baytları
+ne de Foundry Local metin oluşturma bu görüntü laboratuvarını doğrular.
 
 > **Önemli:** `gpt-image` modelleri oluşturulan görüntüyü bir URL olarak değil, **base64** (`b64_json`) olarak döner. Kodunuz base64 dizisini byte’lara dönüştürüp kaydeder - indirilecek bir görüntü URL'si yoktur.
 
@@ -51,17 +62,19 @@ Mevcut durumu ve bölgeleri kontrol etmek için her zaman güncel [Foundry gör�
 
 ### 1. Model oluşturun ve dağıtın
 
-Microsoft Foundry kaynağı oluşturmak için [kaynak oluşturma](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) kılavuzunu takip edin, ardından bir görüntü modeli dağıtın - **`gpt-image-2`** önerilir.
+Azure için bir `gpt-image-2.5-flare` dağıtımını yukarıdaki tam sürümü, bölgeyi ve yaşam döngüsünü kontrol ettikten sonra seçin. Şu [kaynak oluşturma kılavuzunu](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) uyumlu bir kaynağınız yoksa kullanın. Doğrudan OpenAI için erişiminiz olduğunu doğrulayın `gpt-image-2.5-flare-2026-09-08`. Görsel istekleri ücretlendirilir; doğrudan OpenAI betiği bir oluşturma isteği ve bir düzenleme isteği gönderir.
 
 ### 2. `.env` dosyanızı yapılandırın
 
 ```text
 AZURE_OPENAI_ENDPOINT=<your endpoint>
 AZURE_OPENAI_API_KEY=<your key>
-AZURE_OPENAI_DEPLOYMENT="gpt-image-2"
+AZURE_OPENAI_IMAGE_DEPLOYMENT=<your gpt-image-2.5-flare deployment name>
 ```
 
-Bu değerleri, kaynağınızın [Foundry portalındaki](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) **Dağıtımlar** sayfasında bulun.
+Bu değerleri **Dağıtımlar** sayfasında, kaynağınızın [Foundry portalında](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). Görüntü dağıtımını ayrı tutun `AZURE_OPENAI_DEPLOYMENT`, diğer derslerin metin için kullandığı. Bağımsız Azure betikleri ve TypeScript uygulaması, yalnızca görüntü kullanan mevcut kurulumlar için eski değişkeni yedek olarak hâlâ kabul eder.
+
+Doğrudan OpenAI için şunu ayarlayın `OPENAI_API_KEY`. Betik varsayılan olarak tarihli Flare anlık görüntüsünü kullanır; şunu ayarlayın `OPENAI_IMAGE_MODEL` yalnızca bilerek başka bir uyumlu, yaşam döngüsü incelemesinden geçmiş görüntü modelini seçerken.
 
 ### 3. Kitaplıkları yükleyin
 
@@ -88,30 +101,31 @@ Aşağıdaki kod ile `app.py` oluşturun. Bir görüntü oluşturur ve PNG olara
 ```python
 import os
 import base64
-from openai import AzureOpenAI
+from openai import OpenAI
 from PIL import Image
 import dotenv
 
 dotenv.load_dotenv()
 
-# İstemciyi Azure OpenAI (Microsoft Foundry) kaynağınıza yönlendirin.
-# Görüntü modelleri için güncel bir API sürümü gerekir - modelinizin ihtiyaç duyduğu sürümü Foundry belgelerinden kontrol edin.
-client = AzureOpenAI(
+# Point the client at your Azure OpenAI (Microsoft Foundry) resource.
+# The v1 Images API does not need a dated api-version parameter.
+client = OpenAI(
     api_key=os.environ["AZURE_OPENAI_API_KEY"],
-    api_version="2025-04-01-preview",
-    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
 )
 
-deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]  # örn. "gpt-image-2"
+deployment = os.environ["AZURE_OPENAI_IMAGE_DEPLOYMENT"]
 
 result = client.images.generate(
     model=deployment,
     prompt='Bunny on a horse, holding a lollipop, on a foggy meadow where it grows daffodils',
-    size="1024x1024",   # ayrıca 1536x1024 (manzara), 1024x1536 (portre) veya "auto"
+    size="1024x1024",   # also 1536x1024 (landscape), 1024x1536 (portrait), or "auto"
+    quality="medium",
+    output_format="png",
     n=1,
 )
 
-# gpt-image modelleri URL yerine base64 (b64_json) döner - bunu baytlara çözün.
+# gpt-image models return base64 (b64_json), not a URL - decode it to bytes.
 image_bytes = base64.b64decode(result.data[0].b64_json)
 
 os.makedirs("images", exist_ok=True)
@@ -128,15 +142,22 @@ Image.open(image_path).show()
 
 ## Görüntüleri düzenleme
 
-`gpt-image` modelleri mevcut bir görüntüyü **düzenleyebilir**: görüntüyü, isteğe bağlı bir **maske**yi (değiştirilecek alanı işaretler) ve değişikliği tanımlayan bir istemi verin. Düzenleme de base64 olarak döner.
+`gpt-image` modeller **düzenleyebilir** mevcut bir görüntüyü: görüntüyü, isteğe bağlı bir **maske** (değiştirilecek alanı işaretleyen), ve değişikliği açıklayan bir istem sağlayın. Üretimde olduğu gibi, düzenlemeler base64 olarak döndürülür. Maske, 4 MB’tan küçük bir PNG olmalı, giriş görüntüsüyle aynı boyutlara sahip olmalı ve değiştirilecek alan için saydam pikseller kullanmalıdır.
+
+Dinlenme alanı görselini ve eşleşen maskeyi kullanmak için bu örneği ders dizininden çalıştırın `images/`. Üretim örneğindekiyle aynı istemciyi ve dağıtımı kullanır. Şunu kullanın `images.edit`, artık kullanımdan kaldırılmış DALL-E `images.create_variation` işlemini değil.
 
 ```python
-result = client.images.edit(
-    model=deployment,
-    image=open("sunlit_lounge.png", "rb"),
-    mask=open("mask.png", "rb"),
-    prompt="A sunlit indoor lounge area with a pool containing a flamingo",
-)
+with open("images/sunlit_lounge.png", "rb") as source, open("images/mask.png", "rb") as mask:
+    result = client.images.edit(
+        model=deployment,
+        image=source,
+        mask=mask,
+        prompt="A sunlit indoor lounge area with a pool containing a flamingo",
+        size="1024x1024",
+        quality="medium",
+        output_format="png",
+        n=1,
+    )
 image_bytes = base64.b64decode(result.data[0].b64_json)
 with open("images/edited-image.png", "wb") as f:
     f.write(image_bytes)
@@ -176,13 +197,13 @@ Edu4All öğrencileri değerlendirmeleri için görüntülere ihtiyaç duyuyor. 
 
 Kendiniz deneyin, sonra referans çözümlerle karşılaştırın:
 
-- Python (Azure): [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py)
-- Python (Azure) tam oluşturma uygulaması: [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py)
-- Python (OpenAI): [oai-app.py](../../../09-building-image-applications/python/oai-app.py)
-- TypeScript (Azure): [typescript/image-generation-app](../../../09-building-image-applications/typescript/image-generation-app)
-- .NET (Azure): [dotnet/notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib)
+- **Python (Azure) çözümü:** Çalışmanızı şu dosyayla karşılaştırın [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **Python (Azure) uygulaması:** Tam üretim örneğini şurada inceleyin [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Python (OpenAI) uygulaması:** Doğrudan OpenAI örneğini şurada görün [oai-app.py](../../../09-building-image-applications/python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **TypeScript (Azure) uygulaması:** Keşfedin [görüntü oluşturma projesini](../../../09-building-image-applications/typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **.NET (Azure) not defterini:** [notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) daha eski SDK yolunu korur. Flare istek sözleşmesinin ve çalışma zamanının hâlâ doğrulanması gerekir; bu geçiş için Python veya TypeScript v1 örneğini kullanın.
 
-Ayrıca [python/](../../../09-building-image-applications/python) dizinindeki not defterlerini kullanarak çalışın (`aoai-assignment.ipynb` Azure için, `oai-assignment.ipynb` OpenAI için).
+Yönlendirmeli uygulama için, not defterlerini [Python klasöründe](../../../09-building-image-applications/python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` Azure için veya `oai-assignment.ipynb` OpenAI için.
 
 ## Harika iş! Öğrenmeye devam et
 

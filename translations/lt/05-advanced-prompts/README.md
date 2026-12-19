@@ -1,126 +1,126 @@
-# Pažangių užklausų kūrimas
+# Pažangių raginimų kūrimas
 
-[![Pažangių užklausų kūrimas](../../../translated_images/lt/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
+[![Pažangių raginimų kūrimas](../../../translated_images/lt/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Apžvelkime keletą pamokų iš ankstesnio skyriaus:
+Apžvelkime keletą ankstesniame skyriuje įgytų žinių:
 
-> Užklausų _inžinerija_ yra procesas, kurio metu mes **gairuojame modelį link aktualių atsakymų** suteikdami naudingesnes instrukcijas ar kontekstą.
+> Raginimų _inžinerija_ – tai procesas, kurio metu mes **nukreipiame modelį į aktualesnius atsakymus** pateikdami naudingesnes instrukcijas arba kontekstą.
 
-Užklausų rašyme taip pat yra du žingsniai: užklausos sudarymas pateikiant tinkamą kontekstą ir _optimizavimas_, kaip palaipsniui gerinti užklausą.
+Raginimų rašymas taip pat apima du etapus: raginimo kūrimą pateikiant aktualų kontekstą ir _optimizavimą_, siekiant palaipsniui jį tobulinti.
 
-Šiuo metu turime pagrindinį supratimą, kaip rašyti užklausas, tačiau turime gilintis toliau. Šiame skyriuje pereisite nuo įvairių užklausų bandymų prie supratimo, kodėl viena užklausa yra geresnė už kitą. Išmoksite kurti užklausas pagal keletą pagrindinių metodų, kuriuos galima taikyti bet kuriam LLM.
+Šiuo metu jau turime pagrindinį supratimą, kaip rašyti raginimus, tačiau turime įsigilinti labiau. Šiame skyriuje pereisite nuo įvairių raginimų išbandymo prie supratimo, kodėl vienas raginimas yra geresnis už kitą. Išmoksite kurti raginimus taikydami keletą pagrindinių metodų, kuriuos galima pritaikyti bet kuriam LLM.
 
 ## Įvadas
 
 Šiame skyriuje aptarsime šias temas:
 
-- Išplėskite savo užklausų inžinerijos žinias taikydami įvairias technikas.
-- Konfigūruokite savo užklausas, kad išvestis kisti.
+- Išplėskite savo žinias apie raginimų inžineriją, taikydami įvairius metodus savo raginimams.
+- Konfigūruokite raginimus, kad jų rezultatai skirtųsi.
 
 ## Mokymosi tikslai
 
-Baigus pamoką, mokėsite:
+Baigę šią pamoką galėsite:
 
-- Taikyti užklausų inžinerijos metodus, gerinančius užklausų rezultatus.
-- Atlikti užklausas, kurios yra įvairios arba deterministinės.
+- Taikyti raginimų inžinerijos metodus, kurie pagerina raginimų rezultatus.
+- Kurti įvairius arba deterministinius raginimus.
 
-## Užklausų inžinerija
+## Raginimų inžinerija
 
-Užklausų inžinerija yra procesas, kuriuo kuriamos užklausos, suteikiančios pageidaujamą rezultatą. Užklausų inžinerija nėra tik tekstinės užklausos rašymas. Tai ne inžinerijos disciplina, o metodų rinkinys, kurį galite taikyti norėdami gauti norimą rezultatą.
+Raginimų inžinerija – tai raginimų kūrimo procesas, kuriuo siekiama norimo rezultato. Raginimų inžinerija apima daugiau nei vien tekstinio raginimo parašymą. Tai ne inžinerijos disciplina, o veikiau metodų rinkinys, kurį galite taikyti norimam rezultatui pasiekti.
 
-### Užklausos pavyzdys
+### Raginimo pavyzdys
 
-Pažiūrėkime paprastą užklausą:
+Paimkime tokį paprastą raginimą:
 
-> Sugeneruokite 10 klausimų apie geografiją.
+> Sugeneruok 10 geografijos klausimų.
 
-Šioje užklausoje iš tikrųjų taikote keletą skirtingų užklausų technikų.
+Šiame raginime iš tikrųjų taikote kelis skirtingus raginimų metodus.
 
-Paaiškinkime tai detaliau.
+Išskaidykime jį.
 
-- **Kontekstas**, nurodote, kad klausimai turėtų būti apie „geografiją“.
-- **Išvesties apribojimas**, norite ne daugiau kaip 10 klausimų.
+- **Kontekstas**, nurodote, kad klausimai turi būti apie „geografiją“.
+- **Rezultato apribojimas**, norite ne daugiau kaip 10 klausimų.
 
-### Paprastų užklausų apribojimai
+### Paprasto raginimo apribojimai
 
-Gali būti, kad negausite pageidaujamo rezultato. Gaunate klausimus, bet geografija yra plati tema, ir galbūt negausite to, ko norite dėl šių priežasčių:
+Norimo rezultato galite ir negauti. Klausimai bus sugeneruoti, tačiau geografija yra plati tema, todėl dėl toliau nurodytų priežasčių galite gauti ne tai, ko tikitės:
 
-- **Plati tema**, nežinote, ar bus apie šalis, sostines, upes ir pan.
-- **Formatas**, o jei norėjote, kad klausimai būtų tam tikru formatu?
+- **Plati tema**, nežinote, ar klausimai bus apie šalis, sostines, upes ir panašiai.
+- **Formatas**, o jei norėtumėte, kad klausimai būtų pateikti tam tikru formatu?
 
-Kaip matote, kuriant užklausas reikia daug ką apsvarstyti.
+Kaip matote, kuriant raginimus reikia atsižvelgti į daugybę dalykų.
 
-Iki šiol matėme paprastą užklausos pavyzdį, tačiau generatyvioji dirbtinis intelektas gali žymiai daugiau padėti žmonėms įvairiose profesijose ir pramonės šakose. Toliau aptarsime keletą pagrindinių technikų.
+Iki šiol nagrinėjome paprasto raginimo pavyzdį, tačiau generatyvinis DI gali pasiūlyti kur kas daugiau ir padėti įvairių sričių bei profesijų žmonėms. Toliau aptarkime kelis pagrindinius metodus.
 
-### Užklausų technikos
+### Raginimų kūrimo metodai
 
-Pirmiausia turime suprasti, kad užklausų kūrimas yra _iškilęs_ LLM požymis, tai nėra funkcija, įdiegta modelyje, o atrandama naudojant modelį.
+Pirmiausia turime suprasti, kad raginimų kūrimas yra _emergentinė_ LLM savybė. Tai reiškia, kad ji nėra įdiegta į modelį kaip funkcija, o veikiau ją atrandame naudodami modelį.
 
-Yra keletas pagrindinių metodų, kuriuos galime naudoti užklausoms, pažvelkime į juos.
+Yra keletas pagrindinių metodų, kuriuos galime taikyti kurdami LLM raginimus. Panagrinėkime juos.
 
-- **Nulinio šūvio (zero-shot) užklausos**, tai paprasčiausia užklausos forma. Tai viena užklausa, kuri remiasi tik LLM apmokymo duomenimis.
-- **Kelias užklausas (few-shot) užklausos**, šis metodas nukreipia LLM pateikdamas vieną ar daugiau pavyzdžių, į kuriuos ji gali remtis generuodama atsakymą.
-- **Grandinės mąstymo (chain-of-thought)** užklausos, šis metodas moko LLM, kaip išskaidyti problemą į žingsnius.
-- **Sukurta žinių** metodas, siekiant pagerinti užklausos atsakymą, papildomai pateikiate sukurtus faktus ar žinias.
-- **Nuo mažiausiai prie daugiausiai (least to most)**, panašiai kaip grandinės mąstymas, ši technika skirta išskaidyti problemą į žingsnių seriją ir pateikti prašymą atlikti žingsnius paeiliui.
-- **Savikritika (self-refine)**, ši technika orientuota į LLM atsakymo kritiką ir prašymą ją pagerinti.
-- **Maieutinės užklausos (maieutic prompting)**. Čia siekiama užtikrinti, kad LLM atsakymas būtų teisingas, ir prašoma paaiškinti atsakymo dalis. Tai yra savikritikos forma.
+- **Raginimas be pavyzdžių**, tai pats paprasčiausias raginimo būdas. Pateikiamas vienas raginimas, į kurį LLM atsako remdamasis vien savo mokymo duomenimis.
+- **Raginimas su keliais pavyzdžiais**, taikant šį raginimo būdą, LLM nukreipiamas pateikiant vieną ar daugiau pavyzdžių, kuriais jis gali remtis generuodamas atsakymą.
+- **Minčių grandinė**, taikant šį raginimo būdą, LLM nurodoma, kaip suskaidyti problemą į atskirus žingsnius.
+- **Sugeneruotos žinios**, norėdami pagerinti raginimo atsakymą, prie raginimo galite papildomai pateikti sugeneruotų faktų ar žinių.
+- **Nuo paprasčiausio prie sudėtingiausio**, kaip ir taikant minčių grandinės metodą, problema suskaidoma į kelis žingsnius, o tada prašoma juos atlikti eilės tvarka.
+- **Savęs tobulinimas**, taikant šį metodą, LLM rezultatas kritikuojamas, o tada prašoma jį patobulinti.
+- **Maieutinis raginimas**. Šiuo atveju norite įsitikinti, kad LLM atsakymas teisingas, todėl prašote paaiškinti įvairias atsakymo dalis. Tai savęs tobulinimo metodas.
 
-### Nulinio šūvio užklausos
+### Raginimas be pavyzdžių
 
-Šis užklausų stilius labai paprastas, sudarytas iš vienos užklausos. Tai tikriausiai kažkas, ką naudojate pradėdami mokytis apie LLM. Štai pavyzdys:
+Šis raginimo būdas labai paprastas – jį sudaro vienas raginimas. Tikriausiai šį metodą naudojate pradėdami mokytis apie LLM. Štai pavyzdys:
 
-- Užklausa: „Kas yra algebra?“
-- Atsakymas: „Algebra yra matematikos sritis, tirianti matematinius simbolius ir taisykles, kaip su jais tvarkytis.“
+- Raginimas: „Kas yra algebra?“
+- Atsakymas: „Algebra yra matematikos šaka, nagrinėjanti matematinius simbolius ir jų pertvarkymo taisykles.“
 
-### Kelias užklausas (few-shot) užklausos
+### Raginimas su keliais pavyzdžiais
 
-Šis užklausų stilius padeda modeliui pateikiant kelis pavyzdžius kartu su užklausa. Tai viena užklausa su papildomais užduoties specifiniais duomenimis. Štai pavyzdys:
+Šis raginimo būdas padeda modeliui, nes kartu su užklausa pateikiami keli pavyzdžiai. Jį sudaro vienas raginimas ir papildomi, konkrečiai užduočiai skirti duomenys. Štai pavyzdys:
 
-- Užklausa: „Parašyk eilėraštį Šekspyro stiliumi. Štai keletas Šekspyro sonetų pavyzdžių:
-  Sonetas 18: 'Ar palyginsiu tave su vasaros diena? Tu gražesnė ir santūresnė...'
-  Sonetas 116: 'Tegul man netrukdo tikrųjų protų susivienijimas. Meilė nėra meilė, jei ji keičiasi, kai pokytis ją randa...'
-  Sonetas 132: 'Tavo akimis žaviuosi, jos man gailestingai nuolat kankina širdį panieka,...'
-  Dabar parašyk sonetą apie mėnulio grožį.“
-- Atsakymas: „Danguje mėnulis švelniai šviečia, sidabriniu spindesiu apgaubia, ...“
+- Raginimas: „Parašyk eilėraštį Šekspyro stiliumi. Štai keli Šekspyro sonetų pavyzdžiai:
+  18-asis sonetas: „Ar galėčiau palyginti tave su vasaros diena? Tu gražesnė ir švelnesnė...“
+  116-asis sonetas: „Tegul kliūtys netrukdo dviejų sielų santuokai. Meilė nėra meilė, jei ji pasikeičia, kai pati permainą pamato...“
+  132-asis sonetas: „Myliu tavo akis, kurios manęs gailėdamos, žinodamos tavo širdį, kankina mane panieka...“
+  O dabar parašyk sonetą apie mėnulio grožį.“
+- Atsakymas: „Danguje mėnulis švelniai spindi, sidabrine šviesa skleisdamas savo švelnią graciją...“
 
-Pavyzdžiai suteikia LLM kontekstą, formatą ar pageidaujamą stilių. Jie padeda modeliui suprasti konkrečią užduotį ir sugeneruoti tikslesnius bei aktualius atsakymus.
+Pavyzdžiai suteikia LLM norimo rezultato kontekstą, formatą arba stilių. Jie padeda modeliui suprasti konkrečią užduotį ir pateikti tikslesnius bei aktualesnius atsakymus.
 
-### Grandinės mąstymas (Chain-of-thought)
+### Minčių grandinė
 
-Grandinės mąstymas yra labai įdomi technika, nes ji veda LLM per žingsnių seką. Idėja – suteikti modeliui instrukcijas, kaip ką nors atlikti. Pažiūrėkime pavyzdį su ir be grandinės mąstymo:
+Minčių grandinė – labai įdomus metodas, nes LLM nuosekliai vedamas per kelis žingsnius. Idėja – taip instruktuoti LLM, kad jis suprastų, kaip ką nors atlikti. Panagrinėkite šį pavyzdį – su minčių grandine ir be jos:
 
     - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
     - Answer: 5
 
-LLM atsako 5, kas yra klaidinga. Teisingas atsakymas yra 1 obuolys, atsižvelgiant į skaičiavimą (5 -3 -2 + 1 = 1).
+LLM atsako 5, tačiau tai neteisinga. Teisingas atsakymas yra 1 obuolys, kaip rodo skaičiavimas (5 -3 -2 + 1 = 1).
 
-Tai kaip mokyti LLM atlikti teisingai?
+Taigi, kaip išmokyti LLM tai atlikti teisingai?
 
-Išbandykime grandinės mąstymą. Taikant grandinės mąstymą reiškia:
+Pabandykime minčių grandinės metodą. Jį taikydami:
 
-1. Duoti LLM panašų pavyzdį.
-1. Parodyti skaičiavimą ir kaip jį teisingai atlikti.
-1. Pateikti pradinę užklausą.
+1. Pateikite LLM panašų pavyzdį.
+1. Parodykite skaičiavimą ir paaiškinkite, kaip teisingai apskaičiuoti.
+1. Pateikite pradinį raginimą.
 
-Štai kaip tai atrodo:
+Štai kaip:
 
-- Užklausa: „Liza turi 7 obuolius, meta 1, duoda 4 Bartui, o Bartas grąžina vieną:
+- Raginimas: „Lisa turi 7 obuolius, vieną išmeta, 4 obuolius atiduoda Bartui, o Bartas vieną grąžina:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  Alicija turi 5 obuolius, meta 3, duoda 2 Bobui, o Bobas grąžina vieną, kiek obuolių pasilieka Alicija?“
+  Alisa turi 5 obuolius, 3 išmeta, 2 atiduoda Bobui, o Bobas vieną grąžina. Kiek obuolių turi Alisa?“
   Atsakymas: 1
 
-Atkreipkite dėmesį, kaip rašome gerokai ilgesnes užklausas su kitu pavyzdžiu, skaičiavimu ir pradiniu užklausa, kad gautume teisingą atsakymą 1.
+Atkreipkite dėmesį, kad raginimus gerokai praplečiame: pateikiame kitą pavyzdį, skaičiavimą ir tada pradinį raginimą – taip gauname teisingą atsakymą 1.
 
-Kaip matote, grandinės mąstymas yra itin galinga technika.
+Kaip matote, minčių grandinė yra labai veiksmingas metodas.
 
-### Sukurtos žinios
+### Sugeneruotos žinios
 
-Dažnai norint sudaryti užklausą, norite naudoti savo įmonės duomenis. Norite, kad užklausos dalis būtų iš įmonės, o kita dalis – pati užklausa, kuria domitės.
+Dažnai norėdami sudaryti raginimą norite naudoti savo įmonės duomenis. Dalis raginimo turėtų būti paremta įmonės duomenimis, o kita dalis – pats jus dominantis raginimas.
 
-Pavyzdžiui, jei dirbate draudimo versle, jūsų užklausa gali atrodyti taip:
+Pavyzdžiui, jei dirbate draudimo srityje, jūsų raginimas galėtų atrodyti taip:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Aukščiau matote, kaip užklausa sudaryta naudojant šabloną. Šablone yra keletas kintamųjų, pažymėtų kaip `{{variable}}`, kurie bus pakeisti faktinėmis vertėmis iš įmonės API.
+Aukščiau matote, kaip raginimas sudaromas naudojant šabloną. Šablone yra keli kintamieji, žymimi `{{variable}}`, kuriuos pakeis tikrosios reikšmės iš įmonės API.
 
-Štai kaip užklausa gali atrodyti, kai kintamieji pakeisti jūsų įmonės turiniu:
+Štai pavyzdys, kaip raginimas galėtų atrodyti, kai kintamieji pakeičiami jūsų įmonės turiniu:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Užklausą paleidus per LLM bus gautas toks atsakymas:
+Pateikus šį raginimą LLM, būtų gautas toks atsakymas:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Kaip matote, atsakymas taip pat siūlo gyvybės draudimą, ko neturėtų būti. Šis rezultatas rodo, kad turime optimizuoti užklausą, aiškiau nurodydami, ką leidžiame. Po kelių _bandymų ir klaidų_ gavome tokią užklausą:
+Kaip matote, jame taip pat siūlomas gyvybės draudimas, nors taip neturėtų būti. Šis rezultatas rodo, kad reikia optimizuoti raginimą ir aiškiau nurodyti, ką jis gali leisti. Po kelių _bandymų ir klaidų_, gauname tokį raginimą:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,7 +174,7 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Atkreipkite dėmesį, kaip pridėjus _tipą_ ir _kainą_ bei raktinį žodį _apriboti_ padeda LLM suprasti, ko norime.
+Atkreipkite dėmesį, kaip pridėjus žodžius _tipas_ ir _kaina_ taip pat panaudojus raktinį žodį _apriboti_ padedama LLM suprasti, ko norime.
 
 Dabar gauname tokį atsakymą:
 
@@ -182,38 +182,38 @@ Dabar gauname tokį atsakymą:
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Šio pavyzdžio tikslas buvo parodyti, kad net naudojant bazinę techniką kaip _sukurta žinia_, daugeliu atvejų reikia optimizuoti užklausą, kad gautumėte pageidaujamą rezultatą.
+Šio pavyzdžio tikslas buvo parodyti, kad net ir taikydami tokį paprastą metodą kaip _sugeneruotos žinios,_, dažniausiai vis tiek turime optimizuoti raginimą, kad gautume norimą rezultatą.
 
-### Nuo mažiausiai prie daugiausiai (Least-to-most)
+### Nuo paprasčiausio prie sudėtingiausio
 
-Idėja su šiuo metodu – išskaidyti didesnę problemą į mažesnes dalis. Taip padedate nukreipti LLM, kaip „įveikti“ didesnę problemą. Geras pavyzdys galėtų būti duomenų mokslas, kai galite paprašyti LLM šią problemą išskaidyti taip:
+Taikant raginimo metodą „nuo paprasčiausio prie sudėtingiausio“, didelė problema suskaidoma į mažesnes. Taip padedate LLM suprasti, kaip „įveikti“ didesnę problemą. Puikus pavyzdys galėtų būti duomenų mokslas: galite paprašyti LLM suskaidyti problemą taip:
 
-> Užklausa: Kaip atlikti duomenų mokslą 5 žingsniais?
+> Raginimas: Kaip atlikti duomenų mokslo užduotį 5 žingsniais?
 
-AI asistentas atsako:
+DI asistentas galėtų atsakyti:
 
-1. Duomenų rinkimas
-1. Duomenų valymas
-1. Duomenų analizė
-1. Duomenų pavaizdavimas
-1. Duomenų pristatymas
+1. Surinkti duomenis
+1. Išvalyti duomenis
+1. Išanalizuoti duomenis
+1. Pavaizduoti duomenis
+1. Pristatyti duomenis
 
-### Savikritika, atsakymų vertinimas
+### Savęs tobulinimas: rezultatų kritika
 
-Naudojant generatyvų DI ir LLM negalima aklai pasitikėti išvestimi. Reikia ją tikrinti. Galiausiai, LLM tiesiog pateikia, kas labiausiai tikėtina būti sakoma toliau, bet ne kas yra teisinga. Todėl gera idėja – paprašyti LLM pats įvertinti savo atsakymą, kas veda prie savikritikos metodo.
+Generatyviniu DI ir LLM negalima aklai pasitikėti. Reikia patikrinti jų rezultatus. Juk LLM tik pateikia tikėtiniausią kitą pasakytiną dalyką, o ne tai, kas yra teisinga. Todėl verta paprašyti LLM sukritikuoti savo atsakymą – taip pereiname prie savęs tobulinimo metodo.
 
-Kaip tai veikia:
+Šis metodas veikia taip: atliekami šie žingsniai:
 
-1. Pradinė užklausa, prašanti LLM spręsti problemą
-1. LLM atsakymas
-1. Jūs įvertinate atsakymą ir prašote DI patobulinti
-1. LLM vėl atsako, šį kartą atsižvelgdamas į kritiką ir siūlydamas sprendimus
+1. Pradinis raginimas, kuriuo LLM prašoma išspręsti problemą
+1. LLM atsako
+1. Sukritikuojate atsakymą ir prašote DI jį patobulinti
+1. LLM atsako dar kartą, šįkart atsižvelgdamas į kritiką ir pasiūlydamas savo sugalvotus sprendimus
 
 Šį procesą galite kartoti tiek kartų, kiek norite.
 
-Štai pavyzdys, kuriame naudojama ši technika:
+Štai šio metodo pavyzdys:
 
-> Užklausa: „Sukurti Python Web API su maršrutais produktams ir klientams“
+> Raginimas: „Sukurk Python Web API su products ir customers maršrutais“
 
 DI atsakymas:
 
@@ -230,7 +230,7 @@ def customers():
     return 'Customers'
 ```
 
-> Užklausa: pasiūlyk 3 patobulinimus aukščiau pateiktam kodui
+> Raginimas: pasiūlyk 3 pirmiau pateikto kodo patobulinimus
 
 DI atsakymas:
 
@@ -261,21 +261,21 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Kaip matote, aukščiau pateiktas DI atsakymas tobulina pirmą siūlomą kodą dėka savikritikos.
+Kaip matote, dėl pirmojo atsakymo kritikos DI patobulino pirmiau pasiūlytą kodą.
 
-### Maieutinės užklausos
+### Maieutinis raginimas
 
-Maieutinės užklausos technika yra panaši į savikritiką, bet labiau orientuota į LLM prašymą paaiškinti save. Tikslas – sumažinti neatitikimus LLM atsakyme, kad būtų užtikrintas teisingas atsakymas. Darbo eiga:
+Maieutinis raginimas panašus į savęs tobulinimo metodą, tačiau juo LLM prašoma paaiškinti savo atsakymą. Tikslas – sumažinti LLM rezultatų nenuoseklumą ir užtikrinti, kad jis pateiktų teisingą atsakymą. Reikia atlikti šiuos veiksmus:
 
-1. Paprašykite LLM atsakyti į klausimą
-1. Kiekvienai atsakymo daliai paprašykite LLM ją išsamiau paaiškinti
-1. Jei yra neatitikimų, atminkite tas dalis, kurios nesutampa
+1. Paprašykite LLM atsakyti į klausimą.
+1. Paprašykite LLM išsamiau paaiškinti kiekvieną atsakymo dalį.
+1. Jei yra nenuoseklių dalių, jas atmeskite.
 
-Kartokite 2 ir 3, kol peržiūrėsite visas dalis ir būsite patenkinti atsakymu.
+Kartokite 2 ir 3 žingsnius, kol išnagrinėsite visas dalis ir būsite patenkinti atsakymu.
 
-Štai užklausos pavyzdys:
+Štai raginimo pavyzdys:
 
-> užklausa: Kaip sukurti krizės planą pandemijos suvaldymui 5 žingsniais?
+> raginimas: Kaip 5 žingsniais parengti pandemijos valdymo planą?
 > LLM atsakymas:
 
 ```text
@@ -286,9 +286,9 @@ Kartokite 2 ir 3, kol peržiūrėsite visas dalis ir būsite patenkinti atsakymu
 1. Identify the communication channels
 ```
 
-Išskiriama 5 žingsniai, bet ar galime patikrinti, ar tai teisinga? Paprašykime LLM paaiškinti kiekvieną žingsnį:
+Nurodyti 5 žingsniai, bet ar galime nustatyti, ar jie teisingi? Paprašykime LLM paaiškinti kiekvieną žingsnį:
 
-> užklausa: Paaiškink pirmą žingsnį išsamiau, kokios yra pandemijos rizikos detaliai?
+> raginimas: Išsamiau paaiškink pirmąjį žingsnį. Kokia pandemijos keliama rizika?
 
 ```text
 The risks are the following:
@@ -300,25 +300,25 @@ The risks are the following:
 - Loss of employees
 ```
 
-Šiuo metu norime įsitikinti, kad LLM atsakymas teisingas, todėl paprašome paaiškinti pirmą riziką išsamiau ir tikimės, kad jis sutampa su aukščiau pateiktu atsakymu:
+Šiuo metu norime įsitikinti, kad LLM neklysta, todėl prašome išsamiau paaiškinti pirmąją riziką ir tikimės, kad paaiškinimas neprieštaraus pirmiau pateiktam atsakymui:
 
-> užklausa: Pandemijos metu, kas yra didžiausia rizika ir kodėl?
+> raginimas: Kokia rizika pandemijos metu yra didžiausia ir kodėl?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
 ```
 
-> Kokios yra dvi didžiausios pandemijos rizikos?
+> Kokios dvi didžiausios rizikos kyla pandemijos metu?
 
 ```text
 The two biggest risks are loss of life and loss of business.
 ```
 
-Šiuo metu LLM atsakymai yra nuoseklūs ir mini „gyvybę“ bei „verslą“ kaip dvi didžiausias rizikas. Dabar galime tęsti prie kito žingsnio ir jausti didelį pasitikėjimą. Tačiau nereikėtų aklai pasitikėti LLM, visada reikia tikrinti išvestį.
+Šiuo metu LLM atsakymai yra nuoseklūs – didžiausiomis rizikomis jis įvardija „gyvybę“ ir „verslą“. Dabar galime pereiti prie kito žingsnio ir jaustis pakankamai užtikrinti. Vis dėlto neturėtume aklai pasitikėti LLM – jo rezultatus visada reikia patikrinti.
 
-## Kintama išvestis
+## Įvairinkite rezultatus
 
-LLM pagal prigimtį yra nedeterministiniai, tai reiškia, kad paleidžiant tą pačią užklausą kiekvieną kartą gausite skirtingus rezultatus. Štai pabandykite tokią užklausą:
+LLM iš prigimties nėra deterministiniai, todėl kiekvieną kartą paleidę tą patį raginimą gausite skirtingus rezultatus. Pavyzdžiui, išbandykite šį raginimą:
 
 > „Sugeneruok Python Web API kodą“
 
@@ -356,7 +356,7 @@ if __name__ == '__main__':
 
 ```
 
-Paleidus tą pačią užklausą dar kartą, pateikiamas šiek tiek kitoks atsakymas:
+Pakartotinai pateikus tą patį raginimą, gaunamas šiek tiek kitoks atsakymas:
 
 ```python
 #import necessary packages
@@ -424,15 +424,15 @@ def api_id():
 app.run()
 ```
 
-> Ar kintama išvestis yra problema?
+> Ar įvairūs rezultatai yra problema?
 
-Priklauso nuo to, ką norite pasiekti. Jei norite konkretaus atsakymo, tai problema. Jei esate patenkinti įvairiais atsakymais, pvz., „Sugeneruok bet kuriuos 3 klausimus apie geografiją“, tai problema nėra.
+Tai priklauso nuo to, ką norite padaryti. Jei norite konkretaus atsakymo, tai problema. Jei jums tinka įvairūs rezultatai, pavyzdžiui, „Sugeneruok bet kokius 3 geografijos klausimus“, tai nėra problema.
 
-### Temperatūros naudojimas išvesties kintamumui reguliuoti
+### Rezultatų įvairinimas naudojant temperatūrą
 
-Taigi nusprendėme, kad norime apriboti išvestį, kad ji būtų prognozuojamesnė, tai yra labiau deterministinė. Kaip tai padaryti?
+Gerai, nusprendėme apriboti rezultatus, kad jie būtų labiau nuspėjami, t. y. deterministiškesni. Kaip tai padaryti?
 
-Temperatūra yra reikšmė nuo 0 iki 1, kur 0 yra labiausiai deterministinė, o 1 – labiausiai kintama. Numatytoji reikšmė yra 0,7. Pažiūrėkime, kas nutinka, kai du kartus paleidžiame tą pačią užklausą su temperatūra nustatyta 0,1:
+Temperatūra yra reikšmė nuo 0 iki 1: 0 reiškia didžiausią determinizmą, o 1 – didžiausią įvairovę. Numatytoji reikšmė yra 0,7. Pažiūrėkime, kas nutinka du kartus paleidus tą patį raginimą, kai temperatūra nustatyta į 0,1:
 
 > „Sugeneruok Python Web API kodą“
 
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-Paleidus užklausą dar kartą, gauname tokį rezultatą:
+Dar kartą paleidus raginimą gaunamas toks rezultatas:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Šie du atsakymai skiriasi tik nedaug. Dabar darykime atvirkščiai – nustatykime temperatūrą 0,9:
+Šie du rezultatai skiriasi tik labai nežymiai. Šį kartą padarykime priešingai ir nustatykime temperatūrą į 0,9:
 
 ```python
 # Import necessary libraries
@@ -542,7 +542,7 @@ if __name__ == '__main__':
 
 ```
 
-ir antras bandymas, taip pat su temperatūra 0,9:
+o antruoju bandymu temperatūros reikšmę nustatykime į 0,9:
 
 ```python
 import flask
@@ -568,39 +568,39 @@ def home():
 
 ```
 
-Kaip matote, rezultatai yra žymiai labiau kintantys.
+Kaip matote, rezultatai skiriasi itin smarkiai.
 
-> Žymėtina, kad yra ir daugiau parametrų, kuriuos galima keisti norint reguliuoti išvestį, tokių kaip top-k, top-p, kartojimų bausmė, ilgio bausmė ir įvairumo bausmė, tačiau jie neaptariami šioje pamokoje.
+> Atkreipkite dėmesį, kad rezultatus galima įvairinti ir kitais parametrais, pavyzdžiui, top-k, top-p, pasikartojimų bauda, ilgio bauda ir įvairovės bauda, tačiau šie parametrai nepatenka į šios mokymo programos apimtį.
 
-## Gerosios praktikos
+## Geroji praktika
 
-Yra daug praktikų, kurias galite taikyti, kad gautumėte tai, ko norite. Naudodamiesi užklausų formavimu vis dažniau, atrasite savo stilių.
+Yra daug metodų, kuriuos galite taikyti, kad pabandytumėte gauti tai, ko norite. Kuo dažniau kursite promptus, tuo labiau atrasite savo stilių.
 
-Be jau aptartų metodų, yra keletas gerų praktikų, kurias verta apsvarstyti formuojant užklausas LLM.
+Be aptartų metodų, pateikiame keletą gerųjų praktikų, į kurias verta atsižvelgti kuriant promptus LLM.
 
-Štai keletas gerų praktikų, kurias verta laikytis:
+Štai keletas gerųjų praktikų, į kurias verta atsižvelgti:
 
-- **Nurodykite kontekstą**. Kontekstas svarbus, kuo daugiau galite nurodyti, pvz., domeną, temą ir pan., tuo geriau.
-- Ribokite išvestį. Jei norite tam tikro skaičiaus elementų arba tam tikro ilgio, nurodykite tai.
-- **Nurodykite ir ką, ir kaip**. Atminkite, kad reikia paminėti tiek ką norite, tiek kaip norite, pavyzdžiui, „Sukurkite Python Web API su maršrutais products ir customers, padalykite į 3 failus“.
-- **Naudokite šablonus**. Dažnai norėsite praturtinti savo užklausas duomenimis iš savo įmonės. Tam naudokite šablonus. Šablonuose gali būti kintamųjų, kuriuos pakeičiate tikrais duomenimis.
-- **Rašykite taisyklingai**. LLM gali pateikti teisingą atsakymą, tačiau jei rašysite taisyklingai, gausite geresnį atsakymą.
+- **Nurodykite kontekstą**. Kontekstas svarbus: kuo daugiau jo nurodysite, pavyzdžiui, sritį, temą ir pan., tuo geriau.
+- Apribokite išvestį. Jei norite konkretaus elementų skaičiaus arba konkretaus ilgio, tai nurodykite.
+- **Nurodykite ir ką, ir kaip**. Nepamirškite nurodyti ir ko norite, ir kaip norite tai gauti, pavyzdžiui: „Sukurk Python žiniatinklio API su produktų ir klientų maršrutais, padalyk ją į 3 failus.“
+- **Naudokite šablonus**. Dažnai norėsite papildyti promptus savo įmonės duomenimis. Tam naudokite šablonus. Šablonuose gali būti kintamųjų, kuriuos pakeisite tikraisiais duomenimis.
+- **Rašykite taisyklingai**. LLM gali pateikti teisingą atsakymą, tačiau jei rašysite taisyklingai, atsakymas bus geresnis.
 
 ## Užduotis
 
-Iš repozitorijos šaknies įdiekite priklausomybes Flask užduočiai ir etaloniniam sprendimui.
+Iš saugyklos šakninio katalogo įdiekite Flask užduoties ir pavyzdinio sprendimo priklausomybes.
 
 ```bash
 python -m pip install -r 05-advanced-prompts/python/requirements.txt
 ```
 
-Paleiskite starterį iš repozitorijos šaknies.
+Paleiskite pradinį projektą iš saugyklos šakninio katalogo.
 
 ```bash
 python 05-advanced-prompts/python/aoai-assignment.py
 ```
 
-Čia pateikiamas Python kodas, parodantis, kaip sukurti paprastą API naudojant Flask:
+Štai Python kodas, parodantis, kaip sukurti paprastą API naudojant Flask:
 
 ```python
 from flask import Flask, request
@@ -616,18 +616,18 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Naudokite dirbtinio intelekto asistentą, pvz., GitHub Copilot ar ChatGPT, ir taikykite "savireflekcijos" būdą, kad pagerintumėte kodą.
+Pasitelkite DI asistentą, pvz., GitHub Copilot arba ChatGPT, ir pritaikykite „self-refine“ techniką kodui patobulinti.
 
 ## Sprendimas
 
-Bandykite išspręsti užduotį pridėdami tinkamas užklausas prie kodo.
+Pabandykite išspręsti užduotį, įtraukdami į kodą tinkamus promptus.
 
 > [!TIP]
-> Sukurkite užklausą, kuri prašo patobulinti kodą, verta riboti patobulinimų skaičių. Taip pat galite paprašyti patobulinti tam tikra kryptimi, pavyzdžiui, architektūra, našumu, saugumu ir pan.
+> Suformuluokite promptą, prašydami patobulinti kodą; verta apriboti patobulinimų skaičių. Taip pat galite paprašyti patobulinti jį tam tikru aspektu, pavyzdžiui, architektūros, našumo, saugumo ir kt.
 
 [Sprendimas](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
 
-Sustabdę starterio serverį, paleiskite sprendimą naudojant tą patį Python aplinką.
+Sustabdę pradinį serverį, paleiskite sprendimą toje pačioje Python aplinkoje.
 
 ```bash
 python 05-advanced-prompts/python/aoai-solution.py
@@ -635,23 +635,23 @@ python 05-advanced-prompts/python/aoai-solution.py
 
 ## Žinių patikrinimas
 
-Kodėl naudotume minties grandinės (chain-of-thought) užklausų formavimą? Parodykite vieną teisingą atsakymą ir du neteisingus.
+Kodėl verta naudoti grandininio mąstymo promptų kūrimo metodą? Parodykite 1 teisingą ir 2 neteisingus atsakymus.
 
-1. Kad išmokytume LLM, kaip spręsti problemą.
-1. B, Kad išmokytume LLM rasti klaidas kode.
-1. C, Kad nurodytume LLM sugalvoti skirtingus sprendimus.
+1. Išmokyti LLM, kaip išspręsti problemą.
+1. B, Išmokyti LLM rasti klaidų kode.
+1. C, Nurodyti LLM sugalvoti skirtingus sprendimus.
 
-A: 1, nes minties grandinė reiškia, kad rodomame LLM, kaip spręsti problemą, pateikiama žingsnių seka ir panašios problemos bei jų sprendimo būdai.
+A: 1, nes grandininis mąstymas reiškia, kad LLM parodoma, kaip išspręsti problemą, pateikiant jam veiksmų seką ir panašias problemas bei jų sprendimo būdus.
 
 ## 🚀 Iššūkis
 
-Jūs ką tik panaudojote savireflekcijos techniką užduotyje. Paimkite bet kurį sukurtą programą ir pagalvokite, kokius patobulinimus norėtumėte taikyti. Dabar panaudokite savireflekciją, kad įgyvendintumėte siūlomus pakeitimus. Koks, jūsų nuomone, buvo rezultatas – geresnis ar blogesnis?
+Ką tik užduotyje pritaikėte „self-refine“ techniką. Paimkite bet kurią savo sukurtą programą ir pagalvokite, ką joje norėtumėte patobulinti. Tada pritaikykite pasiūlytus pakeitimus naudodami „self-refine“ techniką. Kaip manote, ar rezultatas buvo geresnis, ar blogesnis?
 
-## Puiku! Tęskite mokymąsi
+## Puikus darbas! Tęskite mokymąsi
 
-Baigę šią pamoką, apsilankykite mūsų [Generavimo DI mokymosi kolekcijoje](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ir toliau gilinkite savo žinias apie Generatyvų DI!
+Baigę šią pamoką, peržiūrėkite mūsų [Generatyvinio DI mokymosi rinkinį](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ir toliau gilinkite savo generatyvinio DI žinias!
 
-Pereikite prie 6 pamokos, kur taikysime pažintį su Užklausų inžinerija kurdami [teksto generavimo programas](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
+Pereikite prie 6-osios pamokos, kurioje pritaikysime promptų inžinerijos žinias [kurdami teksto generavimo programas](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 

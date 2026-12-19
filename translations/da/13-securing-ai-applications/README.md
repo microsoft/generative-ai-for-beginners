@@ -119,7 +119,6 @@ Datasikkerhed, styring og overholdelse er kritisk for enhver organisation, der �
 
 ### Emulering af trusler i den virkelige verden - AI red teaming
 
-
 Efterligning af trusler fra den virkelige verden anses nu som en standardpraksis i opbygningen af robuste AI-systemer ved at anvende lignende værktøjer, taktikker, procedurer for at identificere risiciene for systemerne og teste forsvarernes reaktion.
 
 > Praksis inden for AI red teaming har udviklet sig til at få en mere udvidet betydning: det omfatter ikke kun undersøgelse af sikkerhedssårbarheder, men også undersøgelse af andre systemfejl, såsom generering af potentielt skadeligt indhold. AI-systemer medfører nye risici, og red teaming er centralt for at forstå disse nye risici, såsom prompt injection og produktion af uunderbyggede indhold. - [Microsoft AI Red Team building future of safer AI](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)

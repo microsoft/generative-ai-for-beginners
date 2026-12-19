@@ -1,66 +1,66 @@
-# Kujenga Programu za Mazungumzo Zinazotumia AI ya Kizazi
+# Kuunda Programu za Mazungumzo Zinazotumia AI Zalishi
 
-[![Kujenga Programu za Mazungumzo Zinazotumia AI ya Kizazi](../../../translated_images/sw/07-lesson-banner.a279b937f2843833.webp)](https://youtu.be/R9V0ZY1BEQo?si=IHuU-fS9YWT8s4sA)
+[![Kuunda Programu za Mazungumzo Zinazotumia AI Zalishi](../../../translated_images/sw/07-lesson-banner.a279b937f2843833.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/R9V0ZY1BEQo?si=IHuU-fS9YWT8s4sA)
 
-> _(Bonyeza picha hapo juu kutazama video ya somo hili)_
+> _(Bofya picha iliyo juu ili kutazama video ya somo hili)_
 
-Sasa tumeona jinsi tunavyoweza kujenga programu za kizazi cha maandishi, tazame programu za mazungumzo.
+Sasa kwa kuwa tumeona jinsi tunavyoweza kuunda programu za kuzalisha maandishi, hebu tuchunguze programu za mazungumzo.
 
-Programu za mazungumzo zimejumuishwa katika maisha yetu ya kila siku, zikitoa zaidi ya njia ya mazungumzo ya kawaida tu. Ni sehemu muhimu za huduma kwa wateja, msaada wa kiufundi, na hata mifumo ya ushauri iliyobobea. Inawezekana umepata msaada kutoka kwa programu ya mazungumzo hivi karibuni. Tunapoingiza teknolojia za hali ya juu kama AI ya kizazi katika majukwaa haya, ugumu unaongezeka na pia changamoto zake.
+Programu za mazungumzo zimekuwa sehemu ya maisha yetu ya kila siku, zikitoa zaidi ya njia ya mazungumzo ya kawaida tu. Ni sehemu muhimu za huduma kwa wateja, usaidizi wa kiufundi, na hata mifumo changamano ya ushauri. Huenda ulipata usaidizi kutoka kwa programu ya mazungumzo hivi karibuni. Tunapounganisha teknolojia za hali ya juu zaidi kama AI zalishi kwenye mifumo hii, utata huongezeka na changamoto pia huongezeka.
 
-Baadhi ya maswali tunayohitaji kujibiwa ni:
+Baadhi ya ya maswali tunayohitaji kujibiwa ni:
 
-- **Kujenga programu**. Tutajenga vipi kwa ufanisi na kuunganisha kwa urahisi programu hizi zinazotumia AI kwa matumizi maalum?
-- **Uhakiki**. Baada ya kuzinduliwa, tunawezaje kuangalia na kuhakikisha programu zinafanya kazi kwa kiwango cha juu cha ubora, kwa upande wa utendaji na kufuata [kanuni sita za AI yenye uwajibikaji](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst)?
+- **Kuunda programu**. Tunawezaje kuunda na kuunganisha kwa urahisi programu hizi zinazotumia AI kwa matumizi mahususi?
+- **Ufuatiliaji**. Baada ya kusambazwa, tunawezaje kufuatilia na kuhakikisha kuwa programu zinafanya kazi kwa ubora wa juu zaidi, katika utendaji wake na kwa kuzingatia [kanuni sita za AI inayowajibika](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst)?
 
-Tunapochukua hatua zaidi katika enzi iliyoainishwa na otomatiki na mwingiliano usio na mshono kati ya binadamu na mashine, kuelewa jinsi AI ya kizazi inavyobadilisha upeo, kina, na uwezo wa kubadilika wa programu za mazungumzo ni muhimu. Somo hili litatambaza vipengele vya usanifu vinavyounga mkono mifumo hii tata, kuchunguza mbinu za kuiboresha kwa kazi maalum, na kutathmini viashiria na mambo yanayohusiana na kuhakikisha usambazaji wa AI unaowajibika.
+Tunapoendelea kuingia katika enzi inayofafanuliwa na otomatiki na mwingiliano usio na mshono kati ya binadamu na mashine, ni muhimu kuelewa jinsi AI zalishi inavyobadilisha wigo, kina na uwezo wa kubadilika wa programu za mazungumzo. Somo hili litachunguza vipengele vya usanifu vinavyosaidia mifumo hii changamano, kuchunguza mbinu za kuiboresha kwa kazi mahususi za kikoa, na kutathmini vipimo na mambo ya kuzingatia ili kuhakikisha AI inatumika kwa uwajibikaji.
 
 ## Utangulizi
 
-Somo hili linashughulikia:
+Somo hili linahusu:
 
-- Mbinu za kujenga na kuunganisha programu za mazungumzo kwa ufanisi.
-- Jinsi ya kutumia usahihishaji na kuboresha programu.
-- Mikakati na mambo ya kuzingatia kwa ajili ya kuangalia kwa ufanisi programu za mazungumzo.
+- Mbinu za kuunda na kuunganisha programu za mazungumzo kwa ufanisi.
+- Jinsi ya kutumia ubinafsishaji na urekebishaji wa kina kwenye programu.
+- Mikakati na mambo ya kuzingatia katika kufuatilia programu za mazungumzo kwa ufanisi.
 
 ## Malengo ya Kujifunza
 
-Mwishoni mwa somo hili, utaweza:
+Mwisho wa somo hili, utaweza:
 
-- Eleza mambo ya kuzingatia katika kujenga na kuunganisha programu za mazungumzo katika mifumo iliyopo.
-- Badilisha programu za mazungumzo kwa matumizi maalum.
-- Tambua viashiria muhimu na mambo ya kuzingatia kwa ajili ya kuangalia na kudumisha ubora wa programu za mazungumzo zinazotumia AI.
-- Hakikisha programu za mazungumzo zinatumia AI kwa uwajibikaji.
+- Kueleza mambo ya kuzingatia wakati wa kuunda na kuunganisha programu za mazungumzo kwenye mifumo iliyopo.
+- Kubinafsisha programu za mazungumzo kwa matumizi mahususi.
+- Kutambua vipimo muhimu na mambo ya kuzingatia ili kufuatilia na kudumisha kwa ufanisi ubora wa programu za mazungumzo zinazotumia AI.
+- Kuhakikisha kuwa programu za mazungumzo zinatumia AI kwa uwajibikaji.
 
-## Kuunganisha AI ya Kizazi katika Programu za Mazungumzo
+## Kuunganisha AI Zalishi kwenye Programu za Mazungumzo
 
-Kuinua programu za mazungumzo kupitia AI ya kizazi siyo tu kuhusu kuzifanya kuwa smart zaidi; ni kuhusu kuboresha usanifu wake, utendaji, na kiolesura cha mtumiaji kutoa uzoefu bora wa mtumiaji. Hii inahusisha kuchunguza misingi ya usanifu, muunganiko wa API, na mambo ya kuzingatia kiolesura cha mtumiaji. Sehemu hii inalenga kukupa ramani kamili ya kuvinjari maeneo haya magumu, iwe unaziunganisha kwenye mifumo iliyopo au unazitengeneza kama majukwaa huru.
+Kuboresha programu za mazungumzo kupitia AI zalishi hakuhusu tu kuzifanya ziwe na akili zaidi; kunahusu kuboresha usanifu, utendaji na kiolesura chake ili kutoa uzoefu bora kwa mtumiaji. Hili linahusisha kuchunguza misingi ya usanifu, miunganisho ya API na mambo ya kiolesura cha mtumiaji. Sehemu hii inalenga kukupa mwongozo wa kina wa kupitia mazingira haya changamano, iwe unaziunganisha kwenye mifumo iliyopo au unazijenga kama mifumo inayojitegemea.
 
-Mwishoni mwa sehemu hii, utakuwa na ujuzi unaohitajika kujenga na kuingiza programu za mazungumzo kwa ufanisi.
+Mwisho wa sehemu hii, utakuwa na utaalamu unaohitajika ili kuunda na kujumuisha programu za mazungumzo kwa ufanisi.
 
-### Chatbot au Programu ya Mazungumzo?
+### Chatbot au programu ya mazungumzo?
 
-Kabla ya kuanza kujenga programu za mazungumzo, tuchambue 'chatbots' dhidi ya 'programu za mazungumzo zinazotumia AI,' ambazo hutoa majukumu na utendaji tofauti. Kusudi kuu la chatbot ni kuendesha kazi maalum za mazungumzo, kama kujibu maswali yanayoulizwa mara kwa mara au kufuatilia kifurushi. Kwa kawaida huendeshwa na mantiki ya kanuni au algorithms tata za AI. Kinyume chake, programu ya mazungumzo inayotumia AI ni mazingira pana zaidi yaliyoundwa kuwezesha aina mbalimbali za mawasiliano ya kidigitali, kama mazungumzo ya maandishi, sauti, na video kati ya watumiaji wa binadamu. Sifa yake kuu ni kuingiza mfano wa AI wa kizazi unaosimulia mazungumzo ya kina, yanayofanana na ya binadamu, na kutoa majibu kwa kuzingatia aina mbalimbali za maelezo na muktadha. Programu ya mazungumzo inayotumia AI ya kizazi inaweza kushiriki katika mijadala isiyo na kikomo, kuendana na muktadha unaobadilika wa mazungumzo, na hata kutoa mazungumzo ya ubunifu au magumu.
+Kabla hatujaanza kuunda programu za mazungumzo, hebu tulinganishe “chatbot” na “programu za mazungumzo zinazotumia AI,” ambazo zina majukumu na utendaji tofauti. Kusudi kuu la chatbot ni kuendesha kiotomatiki kazi mahususi za mazungumzo, kama vile kujibu maswali yanayoulizwa mara kwa mara au kufuatilia kifurushi. Kwa kawaida huongozwa na mantiki inayotegemea kanuni au algoriti changamano za AI. Kinyume chake, programu ya mazungumzo inayotumia AI ni mazingira mapana zaidi yaliyoundwa kuwezesha aina mbalimbali za mawasiliano ya kidijitali, kama vile mazungumzo ya maandishi, sauti na video kati ya watumiaji binadamu. Sifa yake bainifu ni kuunganisha modeli ya AI zalishi inayoiga mazungumzo yenye nuance yanayofanana na ya binadamu, na kuzalisha majibu kulingana na aina mbalimbali za ingizo na vidokezo vya muktadha. Programu ya mazungumzo inayotumia AI zalishi inaweza kushiriki katika majadiliano ya mada mbalimbali, kuzoea mabadiliko ya muktadha wa mazungumzo, na hata kutoa mazungumzo bunifu au changamano.
 
-Jedwali hapa chini linaonyesha tofauti na fanano kuu kusaidia kuelewa majukumu yao ya kipekee katika mawasiliano ya kidigitali.
+Jedwali lililo hapa chini linaonyesha tofauti na ufanano muhimu ili kutusaidia kuelewa majukumu yake ya kipekee katika mawasiliano ya kidijitali.
 
-| Chatbot                               | Programu ya Mazungumzo inayotumia AI ya Kizazi |
+| Chatbot                               | Programu ya Mazungumzo Inayotumia AI Zalishi |
 | ------------------------------------- | -------------------------------------- |
-| Inazingatia kazi maalum na kanuni     | Inaelewa muktadha                        |
-| Mara nyingi huunganishwa na mifumo mikubwa | Inaweza kuwa mwenyeji wa chatbot moja au zaidi |
-| Inapakana kwenye kazi zilizopangwa tu    | Inajumuisha mifano ya AI ya kizazi      |
-| Mizungumzo maalum na iliyojaa muundo    | Ina uwezo wa mijadala isiyo na kikomo   |
+| Hulenga kazi na hutegemea kanuni           | Huzingatia muktadha                          |
+| Mara nyingi huunganishwa kwenye mifumo mikubwa zaidi  | Inaweza kuwa na chatbot moja au kadhaa      |
+| Ina mipaka ya utendaji uliopangwa       | Hujumuisha modeli za AI zalishi      |
+| Mwingiliano maalumu na wenye muundo | Inaweza kushiriki katika majadiliano ya mada mbalimbali     |
 
-### Kutumia functionalities zilizotengenezwa tayari na SDKs na APIs
+### Kutumia utendaji uliojengwa tayari kupitia SDK na API
 
-Unapojenga programu ya mazungumzo, hatua nzuri ya kwanza ni kutathmini kile kilichopo tayari. Kutumia SDKs na APIs kujenga programu za mazungumzo ni mkakati mzuri kwa sababu mbalimbali. Kwa kuingiza SDKs na APIs zilizoandikwa vyema, unajipanga kimkakati kwa mafanikio ya muda mrefu, ukitatua changamoto za ukomavu na matengenezo.
+Unapounda programu ya mazungumzo, hatua nzuri ya kwanza ni kutathmini kile ambacho tayari kinapatikana. Kutumia SDK na API kuunda programu za mazungumzo ni mkakati wenye manufaa kwa sababu mbalimbali. Kwa kuunganisha SDK na API zilizoandikwa vizuri, unaweka programu yako katika nafasi nzuri ya kufanikiwa kwa muda mrefu na kushughulikia masuala ya uwezo wa kupanuka na matengenezo.
 
-- **Hufanikisha mchakato wa maendeleo na hupunguza mzigo**: Kutegemea functionalities zilizojengwa tayari badala ya mchakato wa gharama ya kujijengea mwenyewe hukuwezesha kuzingatia maeneo mengine muhimu ya programu yako kama mantiki ya biashara.
-- **Utendaji bora**: Unapojenga functionality kutoka mwanzo, hatimaye utajiuliza "Inakua vipi? Je, programu hii inaweza kushughulikia wingi wa watumiaji ghafla?" SDK na APIs zinazotunzwa vizuri mara nyingi zina suluhisho zilizo jumuishwa kwa changamoto hizi.
-- **Matengenezo rahisi**: Sasisho na maboresho ni rahisi kusimamia kwani APIs na SDKs nyingi zinahitaji tu kusasisha maktaba wakati toleo jipya linaachiliwa.
-- **Kupata teknolojia ya kisasa**: Kutumia mifano iliyoboreshwa na kufunzwa kwenye datasets kubwa kunatoa programu yako uwezo wa lugha ya asili.
+- **Huharakisha mchakato wa uundaji na kupunguza gharama za ziada**: Kutegemea utendaji uliojengwa tayari badala ya kutumia mchakato wa gharama kubwa wa kuujenga mwenyewe hukuwezesha kuzingatia vipengele vingine vya programu yako ambavyo unaweza kuviona kuwa muhimu zaidi, kama vile mantiki ya biashara.
+- **Utendaji bora zaidi**: Unapojenga utendaji kuanzia mwanzo, hatimaye utajiuliza, “Je, utapanukaje? Je, programu hii inaweza kushughulikia ongezeko la ghafla la watumiaji?” SDK na API zinazotunzwa vizuri mara nyingi huwa na suluhu zilizojengwa ndani za kushughulikia masuala haya.
+- **Matengenezo rahisi zaidi**: Masasisho na maboresho ni rahisi kudhibiti kwa kuwa API na SDK nyingi huhitaji tu kusasisha maktaba toleo jipya linapotolewa.
+- **Ufikiaji wa teknolojia ya kisasa zaidi**: Kutumia modeli zilizoboreshwa na kufundishwa kwa seti kubwa za data huipa programu yako uwezo wa kutumia lugha asilia.
 
-Kupata functionality ya SDK au API kwa kawaida kunahusisha kupata ruhusa ya kutumia huduma zinazotolewa, mara nyingi kwa kutumia funguo za kipekee au tokeni za uthibitishaji. Tutatumia Maktaba ya OpenAI Python kuchunguza hii inavyofanyika. Unaweza pia kujaribu binafsi katika [daftari la OpenAI](./python/oai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) au [daftari la Azure OpenAI Services](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreys) kwa somo hili.
+Kupata utendaji wa SDK au API kwa kawaida huhusisha kupata ruhusa ya kutumia huduma zinazotolewa, mara nyingi kupitia ufunguo wa kipekee au tokeni ya uthibitishaji. Tutatumia OpenAI Python Library kuchunguza jinsi hili linavyofanyika. Unaweza pia kujaribu mwenyewe katika [notebook ya OpenAI](./python/oai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) au [notebook ya Azure OpenAI Services](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreys) kwa somo hili.
 
 ```python
 import os
@@ -72,117 +72,117 @@ client = OpenAI(
     api_key=API_KEY
     )
 
-response = client.responses.create(model="gpt-5-mini", input="Suggest two titles for an instructional lesson on chat applications for generative AI.", store=False)
+response = client.responses.create(model="gpt-6-luna", input="Suggest two titles for an instructional lesson on chat applications for generative AI.", store=False)
 print(response.output_text)
 ```
 
-Mfano hapo juu unatumia mfano wa GPT-5 mini na API ya Majibu kukamilisha ombi, lakini kumbuka kuwa ufunguo wa API umetangazwa kabla ya hapo. Utapokea kosa kama hutahakikisha ufunguo.
+Mfano ulio juu unatumia modeli ya GPT-5 mini pamoja na Responses API kukamilisha agizo, lakini kumbuka kuwa ufunguo wa API huwekwa kabla ya kufanya hivyo. Utapata hitilafu usipoweka ufunguo huo.
 
 ## Uzoefu wa Mtumiaji (UX)
 
-Kanuni za jumla za UX hutumika kwa programu za mazungumzo, lakini hapa kuna mambo ya ziada yanayokuwa muhimu kutokana na vipengele vya mashine ya kujifunza vinavyohusika.
+Kanuni za jumla za UX zinatumika pia kwa programu za mazungumzo, lakini haya ni mambo mengine ya kuzingatia ambayo huwa muhimu hasa kwa sababu ya vipengele vya kujifunza kwa mashine vinavyohusika.
 
-- **Njia ya kushughulikia kutoeleweka**: Mifano ya AI ya kizazi mara kwa mara hutoa majibu yaliyo na kutoeleweka. Kipengele kinachoruhusu watumiaji kuomba ufafanuzi kinaweza kusaidia iwapo wanakutana na tatizo hili.
-- **Kuhifadhi muktadha**: Mifano ya AI ya kizazi iliyoendelea ina uwezo wa kukumbuka muktadha ndani ya mazungumzo, jambo ambalo linaweza kuwa faida kwa uzoefu wa mtumiaji. Kuwapa watumiaji uwezo wa kudhibiti na kusimamia muktadha huongeza uzoefu wa mtumiaji, lakini huleta hatari ya kuhifadhi taarifa nyeti za mtumiaji. Mambo ya kuzingatia ni kama ni kwa muda gani taarifa hii itahifadhiwa, kama kuanzisha sera ya uhifadhi, ili kusawazisha hitaji la muktadha na faragha.
-- **Ubinafsishaji**: Kwa uwezo wa kujifunza na kuendana, mifano ya AI hutoa uzoefu wa kibinafsi kwa mtumiaji. Kubadilisha uzoefu wa mtumiaji kupitia vipengele kama wasifu wa mtumiaji si tu hufanya mtumiaji ajisikie kueleweka, bali pia husaidia katika kutafuta majibu maalum, kuunda mwingiliano wa haraka na wa kuridhisha.
+- **Mbinu ya kushughulikia utata**: Modeli za AI zalishi wakati mwingine hutoa majibu yenye utata. Kipengele kinachowaruhusu watumiaji kuomba ufafanuzi kinaweza kusaidia wanapokumbana na tatizo hili.
+- **Kudumisha muktadha**: Modeli za AI zalishi za hali ya juu zina uwezo wa kukumbuka muktadha ndani ya mazungumzo, jambo ambalo linaweza kuwa muhimu kwa uzoefu wa mtumiaji. Kuwapa watumiaji uwezo wa kudhibiti na kusimamia muktadha huboresha uzoefu wao, lakini huleta hatari ya kuhifadhi taarifa nyeti za mtumiaji. Mambo ya kuzingatia ni pamoja na muda ambao taarifa hizi zinahifadhiwa; kwa mfano, kuweka sera ya muda wa kuhifadhi kunaweza kusawazisha hitaji la muktadha na faragha.
+- **Ubinafsishaji**: Kwa uwezo wa kujifunza na kuzoea, modeli za AI humpa mtumiaji uzoefu mahususi. Kurekebisha uzoefu wa mtumiaji kupitia vipengele kama wasifu wa mtumiaji humfanya ajihisi ameeleweka, na pia humsaidia kutafuta majibu mahususi, na hivyo kufanya mwingiliano uwe bora na wenye kuridhisha zaidi.
 
-Mfano mmoja wa ubinafsishaji ni mipangilio ya "Maagizo Maalum" katika ChatGPT ya OpenAI. Inakuwezesha kutoa taarifa zako binafsi ambazo zinaweza kuwa muktadha muhimu kwa maombi yako. Hapa ni mfano wa maagizo maalum.
+Mfano mmoja wa ubinafsishaji ni mipangilio ya “Maelekezo maalum” katika ChatGPT ya OpenAI. Inakuruhusu kutoa taarifa kukuhusu ambazo zinaweza kuwa muktadha muhimu kwa maagizo yako. Huu hapa mfano wa maelekezo maalum.
 
-![Mipangilio ya Maagizo Maalum katika ChatGPT](../../../translated_images/sw/custom-instructions.b96f59aa69356fcf.webp)
+![Mipangilio ya Maelekezo Maalum katika ChatGPT](../../../translated_images/sw/custom-instructions.b96f59aa69356fcf.webp?WT.mc_id=academic-105485-koreyst)
 
-"Profaili" hii inamfanya ChatGPT aandae mpango wa somo kuhusu linked lists. Tambua kwamba ChatGPT inazingatia kuwa mtumiaji anaweza kutaka mpango wa somo wa kina zaidi kutokana na uzoefu wake.
+“Wasifu” huu huihimiza ChatGPT kuunda mpango wa somo kuhusu orodha zilizounganishwa. Kumbuka kuwa ChatGPT inazingatia kwamba mtumiaji anaweza kutaka mpango wa somo wenye maelezo zaidi kulingana na uzoefu wake.
 
-![Ombi kwenye ChatGPT kwa mpango wa somo kuhusu linked lists](../../../translated_images/sw/lesson-plan-prompt.cc47c488cf1343df.webp)
+![Agizo katika ChatGPT la kuunda mpango wa somo kuhusu orodha zilizounganishwa](../../../translated_images/sw/lesson-plan-prompt.cc47c488cf1343df.webp?WT.mc_id=academic-105485-koreyst)
 
-### Mfumo wa Microsoft wa Ujumbe wa Mfumo kwa Mifano Mikubwa ya Lugha
+### Mfumo wa Ujumbe wa Mfumo wa Microsoft kwa Modeli Kubwa za Lugha
 
-[Microsoft imetoa mwongozo](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/system-message#define-the-models-output-format?WT.mc_id=academic-105485-koreyst) wa kuandika ujumbe wa mfumo wenye ufanisi wakati wa kutengeneza majibu kutoka LLMs uliogawanywa katika sehemu 4:
+[Microsoft imetoa mwongozo](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/system-message#define-the-models-output-format?WT.mc_id=academic-105485-koreyst) wa kuandika ujumbe bora wa mfumo wakati wa kuzalisha majibu kutoka kwa LLM, ukiwa umegawanywa katika maeneo 4:
 
-1. Kuelezea ni nani mfano ni kwake, pamoja na uwezo na vikwazo vyake.
-2. Kuelezea muundo wa matokeo ya mfano.
-3. Kutoa mifano maalum inayothibitisha tabia inayokusudiwa ya mfano.
-4. Kutoa viwango zaidi vya kuzuia tabia zisizotakikana.
+1. Kufafanua modeli inamhusu nani, pamoja na uwezo na mipaka yake.
+2. Kufafanua muundo wa matokeo ya modeli.
+3. Kutoa mifano mahususi inayoonyesha tabia inayokusudiwa ya modeli.
+4. Kutoa vizuizi vya ziada vya tabia.
 
-### Urahisi wa Kufikiwa
+### Ufikivu
 
-Iwe mtumiaji ana ulemavu wa kuona, kusikia, mwendo, au akili, programu nzuri ya mazungumzo inapaswa kutumika na wote. Orodha ifuatayo inaonyesha vipengele maalum vinavyolenga kuboresha urahisi wa kupata huduma kwa wateja wenye ulemavu mbalimbali.
+Iwe mtumiaji ana changamoto za kuona, kusikia, kutumia viungo vya mwili au utambuzi, programu ya mazungumzo iliyobuniwa vizuri inapaswa kutumiwa na kila mtu. Orodha ifuatayo inaeleza vipengele mahususi vinavyolenga kuboresha ufikivu kwa watu wenye changamoto mbalimbali.
 
-- **Vipengele kwa Ulemavu wa Kuona**: Mandhari yenye mng'ao mkali na maandishi yanayoweza kubadilika, urafiki na wasomaji wa skrini.
-- **Vipengele kwa Ulemavu wa Kusikia**: Kazi za maandishi hadi sauti na sauti hadi maandishi, alama za kuona kwa arifa za sauti.
-- **Vipengele kwa Ulemavu wa Mwendo**: Msaada wa urambazaji kwa kibodi, amri za sauti.
-- **Vipengele kwa Ulemavu wa Akili**: Chaguzi za lugha iliyorahisishwa.
+- **Vipengele kwa Watu wenye Changamoto za Kuona**: Mandhari zenye utofauti mkubwa wa rangi na maandishi yanayoweza kubadilishwa ukubwa, pamoja na uoanifu na visoma skrini.
+- **Vipengele kwa Watu wenye Changamoto za Kusikia**: Utendaji wa kubadilisha maandishi kuwa sauti na sauti kuwa maandishi, pamoja na viashiria vya kuona vya arifa za sauti.
+- **Vipengele kwa Watu wenye Changamoto za Kutumia Viungo vya Mwili**: Usaidizi wa kupitia kwa kibodi na amri za sauti.
+- **Vipengele kwa Watu wenye Changamoto za Utambuzi**: Chaguo za lugha iliyorahisishwa.
 
-## Ubinafsishaji na Uboreshaji wa Mifano ya Lugha Maalum kwa Sekta Maalum
+## Ubinafsishaji na Urekebishaji wa Kina wa Modeli za Lugha za Kikoa Mahususi
 
-Fikiria programu ya mazungumzo inayofahamu istilahi ya kampuni yako na kutegemea maswali maalum ambayo watumiaji wake wanauliza mara kwa mara. Kuna mbinu chache za kutajwa:
+Wazia programu ya mazungumzo inayoelewa misamiati ya kipekee ya kampuni yako na kutarajia maswali mahususi ambayo watumiaji wake huuliza mara nyingi. Kuna mbinu kadhaa zinazofaa kutajwa:
 
-- **Kutumia mifano ya DSL**. DSL ni kifupi cha domain specific language. Unaweza kutumia mfano wa DSL uliotengenezwa kwa sekta maalum kuelewa dhana na hali zake.
-- **Tumia ubinafsishaji (fine-tuning)**. Ubinafsishaji ni mchakato wa kufunza zaidi mfano wako kwa data maalum.
+- **Kutumia modeli za DSL**. DSL inamaanisha lugha mahususi ya kikoa. Unaweza kutumia modeli ya DSL iliyofundishwa kwenye kikoa mahususi ili kuelewa dhana na hali zake.
+- **Kutumia urekebishaji wa kina**. Urekebishaji wa kina ni mchakato wa kuendelea kuifundisha modeli yako kwa kutumia data mahususi.
 
 ## Ubinafsishaji: Kutumia DSL
 
-Kutumia mifano ya lugha maalum ya sekta (Mfano wa DSL) kunaweza kuongeza ushiriki wa mtumiaji kwa kutoa mwingiliano maalum, unaolingana na muktadha. Ni mfano unaofunzwa au kuboreshwa kuelewa na kuunda maandishi yanayohusiana na uwanja, sekta, au mada maalum. Chaguzi za kutumia mfano wa DSL zinaweza kuanzia kufunza moja kutoka mwanzo, hadi kutumia zilizopo kupitia SDKs na APIs. Chaguo jingine ni ubinafsishaji, unaohusisha kuchukua mfano uliopo tayari na kuubadilisha kwa sekta maalum.
+Kutumia modeli za lugha mahususi za kikoa (Modeli za DSL) kunaweza kuboresha ushiriki wa watumiaji kwa kutoa mwingiliano maalumu unaohusiana na muktadha. Hii ni modeli iliyofundishwa au kurekebishwa kwa kina ili kuelewa na kuzalisha maandishi yanayohusiana na nyanja, tasnia au somo mahususi. Chaguo za kutumia modeli ya DSL zinaweza kuanzia kuifundisha kuanzia mwanzo hadi kutumia modeli zilizopo kupitia SDK na API. Chaguo jingine ni urekebishaji wa kina, unaohusisha kuchukua modeli iliyokwishafundishwa awali na kuibadilisha kwa ajili ya kikoa mahususi.
 
-## Ubinafsishaji: Tumia fine-tuning
+## Ubinafsishaji: Kutumia urekebishaji wa kina
 
-Ubinafsishaji mara nyingi huchukuliwa pale mfano uliotangulia hauwezi kufanikisha vema katika sekta maalum au kazi maalum.
+Urekebishaji wa kina huzingatiwa mara nyingi modeli iliyofundishwa awali inaposhindwa kukidhi mahitaji ya kikoa maalumu au kazi mahususi.
 
-Kwa mfano, maswali ya kitabibu ni magumu na yanahitaji muktadha mwingi. Daktari anapo tafsiri mgonjwa, hufanya hivyo kwa kuzingatia mambo mbalimbali kama mtindo wa maisha au hali za awali, na huenda akategemea majarida ya hivi karibuni kuthibitisha utambuzi wake. Katika hali hizi tata, programu za mazungumzo za AI kwa madhumuni ya jumla haziwezi kuwa vyanzo vya kuaminika.
+Kwa mfano, maswali ya kitabibu ni changamano na yanahitaji muktadha mwingi. Mtaalamu wa afya anapompa mgonjwa utambuzi, huzingatia mambo mbalimbali kama mtindo wa maisha au hali zilizokuwepo awali, na huenda hata akategemea majarida ya hivi karibuni ya tiba kuthibitisha utambuzi wake. Katika hali zenye nuance kama hizi, programu ya jumla ya mazungumzo inayotumia AI haiwezi kuwa chanzo cha kuaminika.
 
 ### Hali: programu ya kitabibu
 
-Fikiria programu ya mazungumzo iliyoundwa kusaidia wataalamu wa kitabibu kwa kutoa marejeo ya haraka ya miongozo ya matibabu, mwingiliano wa dawa, au matokeo ya utafiti wa hivi karibuni.
+Fikiria programu ya mazungumzo iliyoundwa kuwasaidia wataalamu wa afya kwa kuwapa marejeleo ya haraka kuhusu miongozo ya matibabu, mwingiliano wa dawa au matokeo ya utafiti wa hivi karibuni.
 
-Mfano wa jumla unaweza kufaa kujibu maswali ya msingi ya kitabibu au kutoa ushauri wa jumla, lakini unaweza kuwa na shida na yafuatayo:
+Modeli ya matumizi ya jumla inaweza kufaa kujibu maswali ya msingi ya kitabibu au kutoa ushauri wa jumla, lakini inaweza kushindwa katika mambo yafuatayo:
 
-- **Hali maalum au ngumu sana**. Kwa mfano, mwanneurolojia anaweza kumuuliza programu, "Ni mbinu bora za sasa za kusimamia epilepsy isiyoweza kudhibitiwa kwa wagonjwa wa watoto?"
-- **Kukosa maendeleo ya hivi karibuni**. Mfano wa jumla unaweza kushindwa kutoa jibu la sasa linalojumuisha maendeleo ya hivi karibuni katika neuroscience na ugonjwa wa dawa.
+- **Hali mahususi au changamano sana**. Kwa mfano, daktari bingwa wa mfumo wa neva anaweza kuuliza programu, “Ni mbinu gani bora zinazotumika sasa kudhibiti kifafa kisichoitikia dawa kwa wagonjwa wa watoto?”
+- **Kutokuwa na maendeleo ya hivi karibuni**. Modeli ya matumizi ya jumla inaweza kushindwa kutoa jibu la sasa linalojumuisha maendeleo ya hivi karibuni zaidi katika mfumo wa neva na famakolojia.
 
-Katika hali kama hizi, kubinafsisha mfano kwa dataset maalum ya kitabibu kunaweza kuboresha uwezo wake wa kushughulikia maswali haya magumu kwa usahihi na kuaminika zaidi. Hii inahitaji dataset kubwa na inayofaa inayowakilisha changamoto na maswali maalum ya sekta yanayohitaji kushughulikiwa.
+Katika hali kama hizi, kuifanyia modeli urekebishaji wa kina kwa kutumia seti maalumu ya data za kitabibu kunaweza kuboresha kwa kiasi kikubwa uwezo wake wa kushughulikia maswali haya changamano ya kitabibu kwa usahihi na uaminifu zaidi. Hili linahitaji ufikiaji wa seti kubwa na husika ya data inayowakilisha changamoto na maswali mahususi ya kikoa yanayohitaji kushughulikiwa.
 
-## Mambo ya kuzingatia kwa Uzoefu wa Mazungumzo ya AI wa Ubora wa Juu
+## Mambo ya Kuzingatia kwa Uzoefu Bora wa Mazungumzo Unaotumia AI
 
-Sehemu hii inaelezea vigezo vya programu za mazungumzo za "ubora wa juu," ambazo zinajumuisha kukusanya viashiria vinavyoweza kuchukuliwa hatua na kufuata mfumo unaotumia teknolojia ya AI kwa uwajibikaji.
+Sehemu hii inaeleza vigezo vya programu za mazungumzo “zenye ubora wa juu,” ambavyo vinajumuisha kukusanya vipimo vinavyoweza kuchochea hatua na kuzingatia mfumo wa kutumia teknolojia ya AI kwa uwajibikaji.
 
-### Viashiria Muhimu
+### Vipimo Muhimu
 
-Ili kudumisha utendaji wa ubora wa juu wa programu, ni muhimu kufuatilia viashiria muhimu na mambo ya kuzingatia. Vipimo hivi si tu vinahakikisha utendaji wa programu bali pia hupima ubora wa mfano wa AI na uzoefu wa mtumiaji. Hapa chini ni orodha inayofunika viashiria vya msingi, AI, na uzoefu wa mtumiaji vinavyotakiwa kuzingatiwa.
+Ili kudumisha utendaji bora wa programu, ni muhimu kufuatilia vipimo muhimu na mambo ya kuzingatia. Vipimo hivi si tu kwamba vinahakikisha utendaji wa programu, bali pia vinatathmini ubora wa modeli ya AI na uzoefu wa mtumiaji. Hapa chini kuna orodha ya vipimo vya msingi, vya AI na vya uzoefu wa mtumiaji vya kuzingatia.
 
-| Kipimo                      | Maelezo                                                                                                               | Mambo ya kuzingatia kwa Mendelezaji wa Mazungumzo                 |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| **Uptime**                  | Hupima muda programu inavyofanya kazi na kupatikana kwa watumiaji.                                                   | Utaepusha vipi msimamo wa chini wa huduma?                        |
-| **Muda wa Majibu**          | Muda unaochukuliwa na programu kujibu swali la mtumiaji.                                                             | Unawezaje kuboresha utaratibu wa usindikaji maombi ili kuharakisha majibu? |
-| **Usahihi**                 | Uwiano wa utabiri sahihi za kweli kwa jumla ya utabiri sahihi.                                                        | Utakubaliana vipi usahihi wa mfano wako?                          |
-| **Rejeleo (Utanashati)**    | Uwiano wa utabiri sahihi za kweli kwa jumla ya matukio halisi chanya.                                                 | Utaepimaje na kuboresha utanashati?                              |
-| **Alama ya F1**             | Ni wastani wa harmonic kati ya usahihi na utanashati, unaosawazisha mvutano kati ya pande zote mbili.                   | Ni alama gani ya F1 unayolenga? Utabalansi vipi kati ya usahihi na utanashati? |
-| **Ugumu (Perplexity)**      | Hupima jinsi mgawanyo wa uwezekano unaotarajiwa na mfano unavyolingana na mgawanyo halisi wa data.                    | Utaepushaje ugumu (perplexity)?                                 |
-| **Viashiria vya Kuridhika kwa Mtumiaji** | Hupima mtazamo wa mtumiaji juu ya programu. Mara nyingi hukusanywa kupitia tafiti.                                     | Utakusanya maoni ya mtumiaji mara ngapi? Utabadilikaje kulingana na hayo? |
-| **Kiwango cha Makosa**      | Kiwango ambacho mfano hufanya makosa katika kuelewa au kutoa matokeo.                                                | Ni mikakati gani uliyo nayo kupunguza kiwango cha makosa?         |
-| **Mizunguko ya Mafunzo upya** | Mara ngapi mfano unasasishwa ili kujumuisha data mpya na maarifa mapya.                                               | Mara ngapi utasubiria kufunza upya mfano? Nini kinaanzisha mzunguko mpya wa kufunza? |
-| **Uchunguzi wa Mambo Yasiyo ya Kawaida** | Vifaa na mbinu za kubaini mifumo isiyo ya kawaida ambayo haifuati tabia inayotegemewa. | Utajibu vipi kwa mambo yasiyo ya kawaida? |
+| Kipimo                        | Ufafanuzi                                                                                                             | Mambo ya Kuzingatia kwa Msanidi wa Programu ya Mazungumzo                                         |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| **Muda wa Uendeshaji**                    | Hupima muda ambao programu inafanya kazi na watumiaji wanaweza kuifikia.                                              | Utapunguzaje muda wa kutopatikana kwa huduma?                                           |
+| **Muda wa Kujibu**             | Muda ambao programu hutumia kujibu swali la mtumiaji.                                                          | Unawezaje kuboresha uchakataji wa maswali ili kupunguza muda wa kujibu?           |
+| **Usahihi**                 | Uwiano wa utabiri chanya sahihi dhidi ya jumla ya utabiri chanya                                     | Utathibitishaje usahihi wa modeli yako?                        |
+| **Recall (Unyeti)**      | Uwiano wa utabiri chanya sahihi dhidi ya jumla halisi ya matokeo chanya                                               | Utapimaje na kuboreshaje recall?                                  |
+| **Alama ya F1**                  | Wastani wa kiharmonia wa usahihi na recall, unaosawazisha mgongano kati ya vipimo hivyo viwili.                                   | Lengo lako la Alama ya F1 ni lipi? Utasawazishaje usahihi na recall?  |
+| **Perplexity**                | Hupima jinsi usambazaji wa uwezekano uliotabiriwa na modeli unavyolingana na usambazaji halisi wa data. | Utapunguzaje perplexity?                                         |
+| **Vipimo vya Kuridhika kwa Mtumiaji** | Hupima jinsi mtumiaji anavyoitathmini programu. Mara nyingi hupimwa kupitia tafiti.                                     | Utakusanya maoni ya watumiaji mara ngapi? Utayafanyia mabadiliko gani kulingana nayo? |
+| **Kiwango cha Hitilafu**                | Kiwango ambacho modeli hufanya makosa katika kuelewa au kutoa matokeo.                                                 | Una mikakati gani ya kupunguza viwango vya hitilafu?               |
+| **Mizunguko ya Kufundisha Upya**         | Marudio ya kusasisha modeli ili kujumuisha data na maarifa mapya.                                    | Utaifundisha upya modeli mara ngapi? Ni nini kitakachoanzisha mzunguko wa kuifundisha upya?   |
+| **Ugunduzi wa Hitilafu Zisizo za Kawaida**         | Zana na mbinu za kutambua mifumo isiyo ya kawaida ambayo hailingani na tabia inayotarajiwa.                        | Utachukua hatua gani unapokumbana na hali zisizo za kawaida?                                        |
 
-### Kutekeleza Mazoezi ya AI yenye Uwajibikaji katika Programu za Chat
+### Kutekeleza Mbinu za AI Inayowajibika katika Programu za Mazungumzo
 
-Mbinu ya Microsoft kwa AI yenye Uwajibikaji imebaini kanuni sita ambazo zinapaswa kuiongoza maendeleo na matumizi ya AI. Hapa chini ni kanuni hizo, ufafanuzi wake, na mambo ambayo mtengenezaji wa chat anapaswa kuzingatia na kwa nini wanapaswa kuzichukulia kwa uzito.
+Mbinu ya Microsoft kuhusu AI Inayowajibika imetambua kanuni sita zinazopaswa kuongoza uundaji na matumizi ya AI. Hapa chini kuna kanuni hizo, ufafanuzi wake, na mambo ambayo msanidi wa programu ya mazungumzo anapaswa kuzingatia, pamoja na sababu za kuyachukulia kwa uzito.
 
-| Kanuni                  | Ufafanuzi wa Microsoft                                | Mambo ya Kuzingatia kwa Mtengenezaji wa Chat                            | Kwa Nini Ni Muhimu                                                                       |
-| ----------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Usawa                   | Mifumo ya AI inapaswa kutenda kwa usawa kwa watu wote. | Hakikisha programu ya chat haidhuru kwa kuigandisha kwa data ya mtumiaji. | Kujenga uaminifu na ushirikishwaji kati ya watumiaji; kuzuia matokeo ya kisheria.       |
-| Uhakika na Usalama       | Mifumo ya AI inapaswa kufanya kazi kwa uhakika na usalama. | Tekeleza upimaji na mbinu za kuzuia makosa na hatari.                  | Inahakikisha kuridhika kwa mtumiaji na kuzuia madhara yanayoweza kutokea.                 |
-| Faragha na Usalama       | Mifumo ya AI inapaswa kuwa salama na kuheshimu faragha. | Tekeleza usimbaji fiche mkali na hatua za kulinda data.                | Kulinda data nyeti za mtumiaji na kuzingatia sheria za faragha.                          |
-| Ushirikishaji            | Mifumo ya AI inapaswa kuwawezesha watu wote na kuwashirikisha. | Tandaza muundo wa UI/UX unaopatikana na rahisi kutumia kwa hadhira mbalimbali. | Inahakikisha watu wengi zaidi wanaweza kutumia programu kwa ufanisi.                       |
-| Uwazi                   | Mifumo ya AI inapaswa kueleweka.                      | Toa nyaraka wazi na sababu za majibu ya AI.                            | Watumiaji wana uwezekano wa kuamini mfumo ikiwa wanaelewa jinsi maamuzi yanavyofanywa.  |
-| Uwajibikaji             | Watu wanapaswa kuwajibika kwa mifumo ya AI.           | Unda mchakato wazi wa ukaguzi na kuboresha maamuzi ya AI.              | Inaruhusu maboresho endelevu na hatua za kurekebisha ikitokea makosa.                    |
+| Kanuni             | Ufafanuzi wa Microsoft                                | Mambo ya Kuzingatia kwa Msanidi wa Programu ya Mazungumzo                                      | Kwa Nini Ni Muhimu                                                                     |
+| ---------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Haki               | Mifumo ya AI inapaswa kuwatendea watu wote kwa haki.            | Hakikisha programu ya mazungumzo haibagui kwa kutegemea data ya watumiaji.  | Hujenga uaminifu na ujumuishi miongoni mwa watumiaji; huepusha athari za kisheria.                |
+| Uaminifu na Usalama | Mifumo ya AI inapaswa kufanya kazi kwa uaminifu na usalama.        | Tekeleza majaribio na mifumo ya tahadhari ili kupunguza makosa na hatari.         | Huhakikisha watumiaji wanaridhika na huzuia madhara yanayoweza kutokea.                                 |
+| Faragha na Usalama   | Mifumo ya AI inapaswa kuwa salama na kuheshimu faragha.      | Tekeleza usimbaji fiche thabiti na hatua za kulinda data.              | Ili kulinda data nyeti za watumiaji na kuzingatia sheria za faragha.                         |
+| Ujumuishi          | Mifumo ya AI inapaswa kuwawezesha wote na kuwashirikisha watu. | Sanifu UI/UX inayofikika na rahisi kutumia kwa hadhira mbalimbali. | Huhakikisha watu wengi zaidi wanaweza kutumia programu kwa ufanisi.                   |
+| Uwazi           | Mifumo ya AI inapaswa kueleweka.                  | Toa nyaraka zilizo wazi na maelezo ya sababu za majibu ya AI.            | Watumiaji wana uwezekano mkubwa wa kuamini mfumo ikiwa wanaweza kuelewa jinsi maamuzi yanavyofanywa. |
+| Uwajibikaji         | Watu wanapaswa kuwajibika kwa mifumo ya AI.          | Weka utaratibu ulio wazi wa kukagua na kuboresha maamuzi ya AI.     | Huwezesha uboreshaji endelevu na hatua za kurekebisha makosa yanapotokea.               |
 
-## Kazi ya Nyumbani
+## Kazi ya Ziada
 
-Tazama [assignment](../../../07-building-chat-applications/python). Itakuongoza kupitia mazoezi mbalimbali kuanzia kuendesha maelekezo yako ya kwanza ya chat, hadi kupanga na kufupisha maandishi na zaidi. Tambua kuwa kazi hizi zinapatikana kwa lugha tofauti za programu!
+Tazama [kazi ya ziada](../../../07-building-chat-applications/python?WT.mc_id=academic-105485-koreyst). Itakuongoza kupitia mfululizo wa mazoezi, kuanzia kutekeleza vidokezo vyako vya kwanza vya mazungumzo hadi kuainisha na kufupisha maandishi na mengine mengi. Kumbuka kuwa kazi za ziada zinapatikana katika lugha mbalimbali za programu!
 
-## Kazi Nzuri! Endelea Safari
+## Kazi Nzuri! Endelea na Safari
 
-Baada ya kumaliza somo hili, tembelea mkusanyiko wetu wa [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili kuendelea kuongeza maarifa yako ya AI ya Kizazi!
+Baada ya kukamilisha somo hili, angalia [mkusanyiko wetu wa Mafunzo ya AI Zalishi](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili kuendelea kuongeza maarifa yako kuhusu AI Zalishi!
 
-Nenda kwenye Somo la 8 kuona jinsi unavyoweza kuanza [kujenga programu za utafutaji](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Nenda kwenye Somo la 8 uone jinsi unavyoweza kuanza [kuunda programu za utafutaji](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

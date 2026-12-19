@@ -1,140 +1,139 @@
-# Introductie tot Generatieve AI en Grote Taalmodellen
+# Inleiding tot generatieve AI en grote taalmodellen
 
-[![Introductie tot Generatieve AI en Grote Taalmodellen](../../../translated_images/nl/01-lesson-banner.2424cfd092f43366.webp)](https://youtu.be/lFXQkBvEe0o?si=6ZBcQTwLJJDpnX0K)
+[![Inleiding tot generatieve AI en grote taalmodellen](../../../translated_images/nl/01-lesson-banner.2424cfd092f43366.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/lFXQkBvEe0o?si=6ZBcQTwLJJDpnX0K)
 
 _(Klik op de afbeelding hierboven om de video van deze les te bekijken)_
 
-Generatieve AI is kunstmatige intelligentie die in staat is tekst, afbeeldingen en andere soorten content te genereren. Wat het een fantastische technologie maakt, is dat het AI democratiseert; iedereen kan het gebruiken met slechts een tekstprompt, een zin geschreven in een natuurlijke taal. Je hoeft geen taal als Java of SQL te leren om iets waardevols te bereiken, alles wat je nodig hebt is je eigen taal te gebruiken, te zeggen wat je wilt en er komt een suggestie uit een AI-model. De toepassingen en impact hiervan zijn enorm, je schrijft of begrijpt rapporten, schrijft toepassingen en nog veel meer, allemaal binnen enkele seconden.
+Generatieve AI is kunstmatige intelligentie die tekst, afbeeldingen en andere soorten content kan genereren. Wat deze technologie fantastisch maakt, is dat AI voor iedereen toegankelijk wordt: iedereen kan ermee aan de slag met niet meer dan een tekstprompt, een zin geschreven in natuurlijke taal. Je hoeft geen taal zoals Java of SQL te leren om iets nuttigs te doen. Je hoeft alleen maar je eigen taal te gebruiken, aan te geven wat je wilt, en een AI-model doet een suggestie. De toepassingen en de impact hiervan zijn enorm: je kunt in enkele seconden rapporten schrijven of begrijpen, applicaties schrijven en nog veel meer.
 
-In dit curriculum verkennen we hoe onze startup generatieve AI inzet om nieuwe scenario's in de onderwijswereld te ontsluiten en hoe we de onvermijdelijke uitdagingen aanpakken die samenhangen met de maatschappelijke implicaties van de toepassing en de technologische beperkingen.
+In dit lesprogramma onderzoeken we hoe onze startup generatieve AI inzet om nieuwe mogelijkheden in het onderwijs te ontsluiten, en hoe we omgaan met de onvermijdelijke uitdagingen die samenhangen met de maatschappelijke gevolgen van de toepassing ervan en de beperkingen van de technologie.
 
-## Introductie
+## Inleiding
 
-Deze les behandelt:
+In deze les behandelen we:
 
-- Introductie tot het businessscenario: ons startup-idee en missie.
-- Generatieve AI en hoe we tot het huidige technologielandschap zijn gekomen.
-- Het innerlijke werk van een groot taalmodel.
-- Belangrijkste mogelijkheden en praktische toepassingen van Grote Taalmodellen.
+- Inleiding tot het bedrijfsscenario: het idee en de missie van onze startup.
+- Generatieve AI en hoe we bij het huidige technologische landschap zijn uitgekomen.
+- De werking van een groot taalmodel.
+- De belangrijkste mogelijkheden en praktische toepassingen van grote taalmodellen.
 
 ## Leerdoelen
 
-Na het voltooien van deze les begrijp je:
+Na afloop van deze les begrijp je:
 
-- Wat generatieve AI is en hoe Grote Taalmodellen werken.
-- Hoe je grote taalmodellen kunt inzetten voor verschillende gebruikssituaties, met een focus op onderwijsscenario's.
+- Wat generatieve AI is en hoe grote taalmodellen werken.
+- Hoe je grote taalmodellen kunt inzetten voor verschillende toepassingen, met de nadruk op scenario's in het onderwijs.
 
-## Scenario: onze educatieve startup
+## Scenario: onze onderwijsstartup
 
-Generatieve Kunstmatige Intelligentie (AI) vertegenwoordigt het toppunt van AI-technologie en verlegt de grenzen van wat ooit onmogelijk werd geacht. Generatieve AI-modellen hebben verschillende mogelijkheden en toepassingen, maar voor dit curriculum onderzoeken we hoe het onderwijs revolutioneert via een fictieve startup. We noemen deze startup _onze startup_. Onze startup opereert in het onderwijsdomein met de ambitieuze missie
+Generatieve kunstmatige intelligentie (AI) vertegenwoordigt het hoogtepunt van AI-technologie en verlegt de grenzen van wat ooit onmogelijk werd geacht. Generatieve AI-modellen hebben verschillende mogelijkheden en toepassingen, maar in dit lesprogramma onderzoeken we hoe ze het onderwijs revolutioneren aan de hand van een fictieve startup. We zullen naar deze startup verwijzen als _onze startup_. Onze startup is actief in het onderwijs en heeft de ambitieuze missie om
 
-> _de toegankelijkheid van leren wereldwijd verbeteren, zorgen voor gelijke toegang tot onderwijs en gepersonaliseerde leerervaringen bieden aan elke leerling, passend bij hun behoeften_.
+> _leren wereldwijd toegankelijker te maken, gelijke toegang tot onderwijs te waarborgen en elke leerling gepersonaliseerde leerervaringen te bieden, afgestemd op diens behoeften_.
 
-Ons startteam is zich ervan bewust dat we dit doel niet kunnen bereiken zonder gebruik te maken van een van de krachtigste hulpmiddelen van moderne tijden – Grote Taalmodellen (LLM's).
+Ons startupteam beseft dat we dit doel niet kunnen bereiken zonder een van de krachtigste hulpmiddelen van deze tijd in te zetten: grote taalmodellen (LLM's).
 
-Generatieve AI zal naar verwachting de manier waarop we leren en lesgeven vandaag de dag revolutioneren, waarbij studenten virtuele leraren tot hun beschikking hebben, 24 uur per dag, die enorme hoeveelheden informatie en voorbeelden bieden, en docenten innovatieve hulpmiddelen kunnen gebruiken om hun studenten te beoordelen en feedback te geven.
+Generatieve AI zal naar verwachting de manier waarop we tegenwoordig leren en lesgeven revolutioneren. Leerlingen krijgen virtuele docenten tot hun beschikking die 24 uur per dag grote hoeveelheden informatie en voorbeelden kunnen bieden, terwijl docenten innovatieve hulpmiddelen kunnen inzetten om hun leerlingen te beoordelen en feedback te geven.
 
-![Vijf jonge studenten die naar een monitor kijken - afbeelding door DALLE2](../../../translated_images/nl/students-by-DALLE2.b70fddaced1042ee.webp)
+![Vijf jonge leerlingen kijken naar een monitor - afbeelding van DALLE2](../../../translated_images/nl/students-by-DALLE2.b70fddaced1042ee.webp?WT.mc_id=academic-105485-koreyst)
 
-Laten we eerst enkele basale concepten en terminologie definiëren die we gedurende het curriculum zullen gebruiken.
+Laten we om te beginnen enkele basisbegrippen en termen definiëren die we in dit lesprogramma zullen gebruiken.
 
-## Hoe zijn we aan Generatieve AI gekomen?
+## Hoe zijn we bij generatieve AI uitgekomen?
 
-Ondanks de enorme _hype_ die recentelijk is gecreëerd door de aankondiging van generatieve AI-modellen, is deze technologie decennia in ontwikkeling, met de eerste onderzoeksinspanningen die teruggaan tot de jaren '60. We zijn nu op een punt waarop AI menselijke cognitieve capaciteiten heeft, zoals conversatie, zoals bijvoorbeeld getoond door [OpenAI ChatGPT](https://openai.com/chatgpt) of [Microsoft Copilot](https://copilot.microsoft.com/?WT.mc_id=academic-105485-koreyst), die ook een GPT-model gebruikt voor zijn conversatie-gebaseerde webzoekervaring.
+Ondanks de buitengewone _hype_ die de recente aankondiging van generatieve AI-modellen heeft veroorzaakt, wordt er al tientallen jaren aan deze technologie gewerkt; de eerste onderzoeksinspanningen dateren uit de jaren 60. We zijn nu op een punt gekomen waarop AI menselijke cognitieve vaardigheden heeft, zoals het voeren van gesprekken, bijvoorbeeld met [OpenAI ChatGPT](https://openai.com/chatgpt) of [Microsoft Copilot](https://copilot.microsoft.com/?WT.mc_id=academic-105485-koreyst), dat ook een GPT-model gebruikt voor de conversatiefunctie van de webzoekfunctie.
 
-Teruggaand naar de oorsprong bestonden de allereerste AI-prototypes uit getypte chatbots, die afhankelijk waren van een kennisbasis geëxtraheerd uit een groep experts en vastgelegd in een computer. De antwoorden in de kennisbasis werden geactiveerd door sleutelwoorden die in de inputtekst voorkwamen.
-Het werd echter al snel duidelijk dat zo’n benadering met getypte chatbots niet goed schaalde.
+Even terug in de tijd: de allereerste prototypes van AI bestonden uit chatbots die tekst invoerden en gebruikmaakten van een kennisbank. Die kennisbank was samengesteld uit informatie van een groep experts en opgeslagen in een computer. Antwoorden uit de kennisbank werden geactiveerd door trefwoorden in de ingevoerde tekst.
+Al snel werd echter duidelijk dat zo'n aanpak met chatbots die tekst invoerden niet goed schaalbaar was.
 
-### Een statistische benadering van AI: Machine Learning
+### Een statistische benadering van AI: machinelearning
 
-Een keerpunt kwam in de jaren '90, met de toepassing van een statistische benadering op tekstanalyse. Dit leidde tot de ontwikkeling van nieuwe algoritmes – bekend als machine learning – die in staat zijn patronen te leren van data zonder expliciet te zijn geprogrammeerd. Deze aanpak stelt machines in staat om menselijk taalbegrip te simuleren: een statistisch model wordt getraind op tekst-label koppelingen, waardoor het model onbekende invoertekst kan classificeren met een vooraf gedefinieerd label dat de bedoeling van de boodschap vertegenwoordigt.
+In de jaren 90 kwam er een keerpunt met de toepassing van een statistische benadering voor tekstanalyse. Dit leidde tot de ontwikkeling van nieuwe algoritmen, bekend als machinelearning, die patronen uit gegevens kunnen leren zonder expliciet geprogrammeerd te zijn. Dankzij deze benadering kunnen machines het menselijk taalbegrip nabootsen: een statistisch model wordt getraind met combinaties van tekst en labels, zodat het onbekende invoertekst kan classificeren met een vooraf bepaald label dat de bedoeling van het bericht weergeeft.
 
 ### Neurale netwerken en moderne virtuele assistenten
 
-In de afgelopen jaren heeft de technologische evolutie van hardware, die grotere hoeveelheden data en complexere berekeningen aankan, onderzoek in AI gestimuleerd, wat leidde tot de ontwikkeling van geavanceerde machine learning-algoritmes die bekend staan als neurale netwerken of deep learning-algoritmes.
+De technologische ontwikkeling van hardware heeft de afgelopen jaren onderzoek naar AI gestimuleerd. Hardware kan steeds grotere hoeveelheden gegevens en complexere berekeningen verwerken, wat heeft geleid tot de ontwikkeling van geavanceerde machinelearningalgoritmen die bekendstaan als neurale netwerken of deep-learningalgoritmen.
 
-Neurale netwerken (en in het bijzonder Recurrent Neural Networks – RNNs) hebben natuurlijke taalverwerking aanzienlijk verbeterd, waardoor de betekenis van tekst op een meer zinvolle manier kan worden gerepresenteerd, waarbij rekening wordt gehouden met de context van een woord in een zin.
+Neurale netwerken (en met name recurrente neurale netwerken (RNN's)) hebben de natuurlijke taalverwerking aanzienlijk verbeterd. Hierdoor kan de betekenis van tekst beter worden weergegeven en wordt rekening gehouden met de context van een woord in een zin.
 
-Dit is de technologie die de virtuele assistenten aandreef die in het eerste decennium van de nieuwe eeuw werden geboren, zeer bekwaam in het interpreteren van menselijke taal, het identificeren van een behoefte en het uitvoeren van een actie om daaraan te voldoen – zoals antwoorden met een vooraf gedefinieerd script of het gebruiken van een service van een derde partij.
+Deze technologie vormde de basis voor de virtuele assistenten die in het eerste decennium van deze eeuw ontstonden. Ze waren zeer goed in het interpreteren van mensentaal, het herkennen van een behoefte en het uitvoeren van een actie om daaraan te voldoen, bijvoorbeeld door een vooraf opgesteld script te gebruiken of een externe dienst aan te roepen.
 
-### Hedendaags, Generatieve AI
+### Generatieve AI vandaag de dag
 
-Zo kwamen we aan Generatieve AI van vandaag, die kan worden gezien als een subset van deep learning.
+Zo zijn we uitgekomen bij de generatieve AI van vandaag, die kan worden gezien als een deelgebied van deep learning.
 
-![AI, ML, DL en Generatieve AI](../../../translated_images/nl/AI-diagram.c391fa518451a40d.webp)
+![AI, ML, DL en generatieve AI](../../../translated_images/nl/AI-diagram.c391fa518451a40d.webp?WT.mc_id=academic-105485-koreyst)
 
-Na decennia van onderzoek in het AI-veld overtrof een nieuw modelarchitectuur – genaamd _Transformer_ – de beperkingen van RNN's, doordat het veel langere tekstreeksen als input kan verwerken. Transformers zijn gebaseerd op het attentie-mechanisme, waardoor het model verschillende gewichten kan toekennen aan de input die het ontvangt, waarbij ‘meer aandacht’ wordt besteed aan de plekken waar de meest relevante informatie geconcentreerd is, ongeacht hun volgorde in de tekstreeks.
+Na tientallen jaren onderzoek op het gebied van AI heeft een nieuwe modelarchitectuur, genaamd _Transformer_ de beperkingen van RNN's overwonnen: deze architectuur kan veel langere tekstsequenties als invoer verwerken. Transformers zijn gebaseerd op het aandachtsmechanisme, waarmee het model verschillende gewichten kan toekennen aan de invoer die het ontvangt en meer aandacht kan besteden aan de plekken waar de meest relevante informatie staat, ongeacht de volgorde ervan in de tekstsequentie.
 
-De meeste recente generatieve AI-modellen – ook bekend als Grote Taalmodellen (LLM's), omdat ze met tekstuele invoer en uitvoer werken – zijn inderdaad gebaseerd op deze architectuur. Wat interessant is aan deze modellen – getraind op enorme hoeveelheden onbegeleide data uit diverse bronnen zoals boeken, artikelen en websites – is dat ze kunnen worden aangepast aan een breed scala aan taken en grammaticaal correcte tekst kunnen genereren met een zeker niveau van creativiteit. Dus, ze hebben niet alleen het vermogen van een machine om een invoertekst te 'begrijpen' enorm verbeterd, maar ook hun capaciteit om een originele reactie in menselijke taal te genereren.
+De meeste recente generatieve AI-modellen, ook bekend als grote taalmodellen (LLM's), omdat ze met tekstinvoer en -uitvoer werken, zijn inderdaad op deze architectuur gebaseerd. Interessant aan deze modellen is dat ze zijn getraind met een enorme hoeveelheid ongelabelde gegevens uit uiteenlopende bronnen, zoals boeken, artikelen en websites. Daardoor kunnen ze worden aangepast aan allerlei taken en grammaticaal correcte tekst genereren die enigszins creatief aandoet. Ze hebben niet alleen het vermogen van een machine om invoertekst te 'begrijpen' enorm verbeterd, maar ook het vermogen mogelijk gemaakt om originele antwoorden in mensentaal te genereren.
 
 ## Hoe werken grote taalmodellen?
 
-In het volgende hoofdstuk gaan we verschillende typen generatieve AI-modellen verkennen, maar voor nu bekijken we hoe grote taalmodellen werken, met een focus op OpenAI GPT (Generative Pre-trained Transformer) modellen.
+In het volgende hoofdstuk verkennen we verschillende soorten generatieve AI-modellen. Maar laten we nu bekijken hoe grote taalmodellen werken, met de nadruk op OpenAI GPT (Generative Pre-trained Transformer) -modellen.
 
-- **Tokenizer, tekst naar cijfers**: Grote Taalmodellen ontvangen tekst als input en genereren tekst als output. Omdat het statistische modellen zijn, werken ze veel beter met cijfers dan met tekstreeksen. Daarom wordt elke invoer voor het model verwerkt door een tokenizer, vóórdat deze door het kernmodel wordt gebruikt. Een token is een tekstblok – bestaande uit een variabel aantal tekens, dus de hoofdtaak van de tokenizer is om de invoer op te splitsen in een reeks tokens. Vervolgens wordt elke token gekoppeld aan een tokenindex, de gehele getalkodering van het oorspronkelijke tekstblok.
+- **Tokenizer: tekst omzetten in getallen**: Grote taalmodellen ontvangen tekst als invoer en genereren tekst als uitvoer. Omdat het statistische modellen zijn, werken ze echter veel beter met getallen dan met tekstsequenties. Daarom wordt alle invoer eerst verwerkt door een tokenizer, voordat die naar het kernmodel gaat. Een token is een stukje tekst dat uit een variabel aantal tekens bestaat. De belangrijkste taak van de tokenizer is dan ook om de invoer op te splitsen in een reeks tokens. Vervolgens wordt elk token gekoppeld aan een tokenindex: de gehele getalcode voor het oorspronkelijke stukje tekst.
 
-![Voorbeeld van tokenisatie](../../../translated_images/nl/tokenizer-example.80a5c151ee7d1bd4.webp)
+![Voorbeeld van tokenisatie](../../../translated_images/nl/tokenizer-example.80a5c151ee7d1bd4.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Voorspellen van output tokens**: Gegeven n tokens als input (met een maximum n dat varieert van model tot model), kan het model één token voorspellen als output. Deze token wordt vervolgens opgenomen in de input van de volgende iteratie, in een uitbreidend vensterpatroon, wat zorgt voor een betere gebruikerservaring omdat je één (of meerdere) zinnen als antwoord krijgt. Dit verklaart waarom, als je ooit met ChatGPT hebt gespeeld, je soms hebt gemerkt dat het lijkt te stoppen midden in een zin.
+- **Uitvoertokens voorspellen**: Op basis van n invoertokens (waarbij de maximale waarde van n per model verschilt), kan het model één token als uitvoer voorspellen. Dit token wordt vervolgens opgenomen in de invoer voor de volgende iteratie. Zo ontstaat een steeds groter invoervenster, wat zorgt voor een betere gebruikerservaring doordat je één (of meerdere) zinnen als antwoord krijgt. Dit verklaart waarom je misschien hebt gemerkt dat ChatGPT soms midden in een zin lijkt te stoppen, als je ermee hebt geëxperimenteerd.
 
-- **Selectieproces, waarschijnlijkheidsverdeling**: De outputtoken wordt door het model gekozen op basis van de waarschijnlijkheid dat deze voorkomt na de huidige tekstreeks. Dit komt doordat het model een waarschijnlijkheidsverdeling voorspelt over alle mogelijke ‘volgende tokens’, berekend op basis van de training. Echter wordt niet altijd de token met de hoogste waarschijnlijkheid gekozen uit de resulterende verdeling. Er wordt een mate van willekeur toegevoegd aan deze keuze, zodat het model niet-deterministisch handelt – we krijgen niet elke keer exact dezelfde output voor dezelfde input. Deze mate van willekeur wordt toegevoegd om het creatieve denkproces te simuleren en kan worden aangepast met een modelparameter genaamd temperatuur.
+- **Selectieproces en kansverdeling**: Het model kiest het uitvoertoken op basis van de kans dat het volgt op de huidige tekstsequentie. Het model voorspelt namelijk een kansverdeling over alle mogelijke 'volgende tokens', berekend op basis van de trainingsgegevens. Het token met de hoogste kans wordt echter niet altijd gekozen uit de resulterende verdeling. Bij deze keuze wordt een zekere mate van willekeur toegevoegd, waardoor het model niet-deterministisch werkt: bij dezelfde invoer krijgen we niet precies dezelfde uitvoer. Deze willekeur bootst het creatieve denkproces na en kan worden ingesteld met een modelparameter die temperatuur wordt genoemd.
 
-## Hoe kan onze startup Grote Taalmodellen inzetten?
+## Hoe kan onze startup grote taalmodellen inzetten?
 
-Nu we een beter begrip hebben van het innerlijke werk van een groot taalmodel, bekijken we enkele praktische voorbeelden van de meest voorkomende taken die ze behoorlijk goed kunnen uitvoeren, met het oog op ons zakelijke scenario.
-We zeiden dat de belangrijkste mogelijkheid van een Groot Taalmodel is _het genereren van tekst vanaf nul, beginnend met een tekstuele invoer, geschreven in natuurlijke taal_.
+Nu we beter begrijpen hoe een groot taalmodel werkt, bekijken we enkele praktische voorbeelden van veelvoorkomende taken die deze modellen goed kunnen uitvoeren, met ons bedrijfsscenario in gedachten.
+We hebben gezegd dat de belangrijkste mogelijkheid van een groot taalmodel is _tekst te genereren op basis van natuurlijke-taalinvoer, vanaf nul_.
 
-Maar wat voor soort tekstuele invoer en uitvoer?
-De invoer van een groot taalmodel staat bekend als een prompt, terwijl de uitvoer bekend staat als een completion, een term die verwijst naar het modelmechanisme van het genereren van de volgende token om de huidige invoer te voltooien. We gaan diep in op wat een prompt is en hoe deze zo kan worden ontworpen dat we het beste uit ons model halen. Maar voor nu zeggen we dat een prompt kan bevatten:
+Maar wat voor soort tekstinvoer en -uitvoer?
+De invoer van een groot taalmodel wordt een prompt genoemd en de uitvoer een voltooiing. Die term verwijst naar de manier waarop het model het volgende token genereert om de huidige invoer aan te vullen. We gaan uitgebreid in op wat een prompt is en hoe je die ontwerpt om het meeste uit ons model te halen. Voor nu volstaat het om te zeggen dat een prompt het volgende kan bevatten:
 
-- Een **instructie** die het type output specificeert dat we van het model verwachten. Deze instructie kan soms enkele voorbeelden of aanvullende gegevens bevatten.
+- Een **instructie** die aangeeft welk soort uitvoer we van het model verwachten. Soms bevat deze instructie voorbeelden of aanvullende gegevens.
 
-  1. Samenvatting van een artikel, boek, productrecensies en meer, samen met het extraheren van inzichten uit ongestructureerde data.
+  1. Een artikel, boek of productrecensies samenvatten en inzichten halen uit ongestructureerde gegevens.
     
-    ![Voorbeeld van samenvatting](../../../translated_images/nl/summarization-example.7b7ff97147b3d790.webp)
+    ![Voorbeeld van samenvatten](../../../translated_images/nl/summarization-example.7b7ff97147b3d790.webp?WT.mc_id=academic-105485-koreyst)
   
-  2. Creatieve ideeënvorming en ontwerp van een artikel, een essay, een opdracht of meer.
+  2. Creatieve ideeën bedenken en een artikel, essay, opdracht of iets anders ontwerpen.
       
-     ![Voorbeeld van creatief schrijven](../../../translated_images/nl/creative-writing-example.e24a685b5a543ad1.webp)
+     ![Voorbeeld van creatief schrijven](../../../translated_images/nl/creative-writing-example.e24a685b5a543ad1.webp?WT.mc_id=academic-105485-koreyst)
 
 - Een **vraag**, gesteld in de vorm van een gesprek met een agent.
   
-  ![Voorbeeld van gesprek](../../../translated_images/nl/conversation-example.60c2afc0f595fa59.webp)
+  ![Voorbeeld van een gesprek](../../../translated_images/nl/conversation-example.60c2afc0f595fa59.webp?WT.mc_id=academic-105485-koreyst)
 
-- Een stuk **tekst om te vervolledigen**, wat impliciet een verzoek om schrijfhulp is.
+- Een stuk **aan te vullen tekst**, waarbij impliciet om schrijfhulp wordt gevraagd.
   
-  ![Voorbeeld van tekstvervollediging](../../../translated_images/nl/text-completion-example.cbb0f28403d42752.webp)
+  ![Voorbeeld van tekst aanvullen](../../../translated_images/nl/text-completion-example.cbb0f28403d42752.webp?WT.mc_id=academic-105485-koreyst)
 
-- Een stuk **code** samen met het verzoek dit uit te leggen en documenteren, of een opmerking met het verzoek een stukje code te genereren dat een specifieke taak uitvoert.
+- Een stuk **code** met het verzoek om die uit te leggen en te documenteren, of een opmerking met het verzoek code te genereren die een specifieke taak uitvoert.
   
-  ![Programmeervoorbeeld](../../../translated_images/nl/coding-example.50ebabe8a6afff20.webp)
+  ![Codeervoorbeeld](../../../translated_images/nl/coding-example.50ebabe8a6afff20.webp?WT.mc_id=academic-105485-koreyst)
 
-De bovenstaande voorbeelden zijn vrij eenvoudig en zijn niet bedoeld als een uitputtende demonstratie van de mogelijkheden van Grote Taalmodellen. Ze zijn bedoeld om het potentieel van het gebruik van generatieve AI te tonen, met name maar niet uitsluitend in educatieve contexten.
+De bovenstaande voorbeelden zijn vrij eenvoudig en vormen geen uitputtende demonstratie van de mogelijkheden van grote taalmodellen. Ze laten zien wat generatieve AI kan betekenen, in het bijzonder, maar niet uitsluitend, in onderwijscontexten.
 
-Ook is de output van een generatief AI-model niet perfect en soms kan de creativiteit van het model tegen het model werken, resulterend in een output die een combinatie is van woorden die de menselijke gebruiker kan interpreteren als een mystificatie van de realiteit, of die beledigend kan zijn. Generatieve AI is niet intelligent – tenminste niet in de meer omvattende definitie van intelligentie, inclusief kritisch en creatief redeneren of emotionele intelligentie; het is niet deterministisch en het is niet betrouwbaar, omdat verzinsels zoals foutieve verwijzingen, inhoud en uitspraken kunnen worden gecombineerd met juiste informatie en op een overtuigende en zelfverzekerde manier worden gepresenteerd. In de volgende lessen zullen we met al deze beperkingen omgaan en zien wat we kunnen doen om ze te mitigeren.
+De uitvoer van een generatief AI-model is bovendien niet perfect. Soms werkt de creativiteit van het model juist averechts, met uitvoer als resultaat die een menselijke gebruiker kan opvatten als een verdraaiing van de werkelijkheid, of die aanstootgevend kan zijn. Generatieve AI is niet intelligent, althans niet volgens de ruimere definitie van intelligentie, die kritisch en creatief redeneren en emotionele intelligentie omvat. De uitvoer is niet deterministisch en ook niet betrouwbaar: verzinsels, zoals onjuiste verwijzingen, inhoud en beweringen, kunnen worden vermengd met correcte informatie en op een overtuigende en zelfverzekerde manier worden gepresenteerd. In de volgende lessen behandelen we al deze beperkingen en bekijken we wat we kunnen doen om ze te beperken.
 
 ## Opdracht
 
-Je opdracht is om meer te lezen over [generatieve AI](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) en te proberen een gebied te identificeren waar je vandaag generatieve AI zou toevoegen dat het nog niet heeft. Hoe zou de impact verschillen ten opzichte van het "oude" manier, kun je iets doen wat voorheen niet mogelijk was, of ben je sneller? Schrijf een samenvatting van 300 woorden over hoe jouw droom AI-startup eruit zou zien en voeg kopjes toe zoals "Probleem", "Hoe ik AI zou gebruiken", "Impact" en optioneel een businessplan.
+Lees meer over [generatieve AI](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) en probeer een gebied te vinden waar je generatieve AI aan zou toevoegen terwijl die er nu nog niet wordt gebruikt. Hoe zou de impact verschillen van de 'ouderwetse' aanpak? Kun je iets doen wat voorheen niet kon, of gaat het sneller? Schrijf een samenvatting van 300 woorden over hoe jouw ideale AI-startup eruit zou zien. Gebruik kopjes als 'Probleem', 'Hoe ik AI zou gebruiken' en 'Impact', en eventueel ook een bedrijfsplan.
 
-Als je deze taak hebt gedaan, ben je misschien zelfs klaar om te solliciteren bij Microsoft’s incubator, [Microsoft for Startups Founders Hub](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) We bieden credits aan voor zowel Azure, OpenAI, mentoring en nog veel meer, bekijk het zeker!
+Als je deze opdracht hebt gemaakt, ben je misschien zelfs klaar om je aan te melden bij de incubator van Microsoft: [Microsoft for Startups Founders Hub](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) we bieden tegoed voor Azure en OpenAI, begeleiding en nog veel meer. Neem een kijkje!
 
-## Kennischeck
+## Kennistest
 
 Wat is waar over grote taalmodellen?
 
-1. Je krijgt elke keer exact hetzelfde antwoord.
-1. Het doet dingen perfect, heel goed in getallen optellen, werkende code produceren, enz.
-1. Het antwoord kan variëren ondanks hetzelfde prompt te gebruiken. Het is ook erg goed in het geven van een eerste concept van iets, zij het tekst of code. Maar je moet de resultaten verbeteren.
+1. Je krijgt elke keer precies hetzelfde antwoord.
+1. Het voert taken perfect uit, is goed in optellen, produceert werkende code enzovoort.
+1. Het antwoord kan verschillen, zelfs als je dezelfde prompt gebruikt. Het is ook heel geschikt om een eerste versie van iets te maken, of het nu tekst of code is. Je moet het resultaat wel verbeteren.
 
-A: 3, een LLM is niet-deterministisch, het antwoord varieert, hoewel je de variatie kunt regelen via de temperatuurinstelling. Je mag ook niet verwachten dat het dingen perfect doet, het is hier om het zware werk voor je te doen wat vaak betekent dat je een goede eerste poging krijgt die je geleidelijk moet verbeteren.
+A: 3. Een LLM is niet-deterministisch en de uitvoer varieert. Je kunt die variatie echter beïnvloeden met een temperatuurinstelling. Verwacht ook niet dat het alles perfect doet: het neemt het zware werk voor je uit handen. Vaak krijg je een goede eerste poging die je vervolgens geleidelijk moet verbeteren.
 
-## Goed gedaan! Ga door met de reis
+## Goed gedaan! Vervolg je reis
 
-Na het voltooien van deze les, bekijk onze [Generative AI Learning collectie](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) om je kennis over Generatieve AI verder te vergroten!
+Bekijk na afloop van deze les onze [collectie over generatieve AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) om je kennis van generatieve AI verder uit te breiden!
 
-
-Ga naar Les 2 waar we zullen kijken hoe je [verschillende LLM-types kunt verkennen en vergelijken](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
+Ga naar les 2, waarin we bekijken hoe je [verschillende soorten LLM's kunt verkennen en vergelijken](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

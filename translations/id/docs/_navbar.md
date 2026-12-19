@@ -2,13 +2,13 @@
 
 * Pilih Bahasa
 
-    * [Bahasa Inggris](../../..)
-    * [Bahasa Tionghoa Sederhana](../../zh-CN)
-    * [Bahasa Tionghoa Tradisional (Taiwan)](../../zh-TW)
-    * [Bahasa Portugis (Brasil)](../../pt-BR)
-    * [Bahasa Portugis (Portugal)](../../pt-PT)
-    * [Bahasa Jepang](../../ja)
-    * [Bahasa Korea](../../ko)
+    * [Inggris](../../..)
+    * [Tionghoa Sederhana](../../zh-CN)
+    * [Tionghoa Tradisional (Taiwan)](../../zh-TW)
+    * [Portugis (Brasil)](../../pt-BR)
+    * [Portugis (Portugal)](../../pt-PT)
+    * [Jepang](../../ja)
+    * [Korea](../../ko)
 
 ---
 

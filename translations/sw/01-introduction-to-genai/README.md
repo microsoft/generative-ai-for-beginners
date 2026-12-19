@@ -1,140 +1,139 @@
-# Utangulizi kwa AI Inayotengeneza na Mifano Mikubwa ya Lugha
+# Utangulizi wa Akili Bandia Zalishi na Miundo Mikubwa ya Lugha
 
-[![Utangulizi kwa AI Inayotengeneza na Mifano Mikubwa ya Lugha](../../../translated_images/sw/01-lesson-banner.2424cfd092f43366.webp)](https://youtu.be/lFXQkBvEe0o?si=6ZBcQTwLJJDpnX0K)
+[![Utangulizi wa Akili Bandia Zalishi na Miundo Mikubwa ya Lugha](../../../translated_images/sw/01-lesson-banner.2424cfd092f43366.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/lFXQkBvEe0o?si=6ZBcQTwLJJDpnX0K)
 
-_(Bonyeza picha hapo juu kutazama video ya somo hili)_
+_(Bofya picha iliyo hapo juu ili kutazama video ya somo hili)_
 
-AI Inayotengeneza ni akili bandia uwezo wake ni kuunda maandishi, picha na aina nyingine za maudhui. Kinachofanya iwe teknolojia ya ajabu ni kwamba inaleta AI kwa wote, mtu yeyote anaweza kuitumia kwa kutumia sindano ya maandishi, sentensi iliyoandikwa kwa lugha ya kawaida. Huna haja ya kujifunza lugha kama Java au SQL kufanikisha kitu, unahitaji tu kutumia lugha yako, eleza unachotaka kisha inatokea pendekezo kutoka kwa mfano wa AI. Matumizi na athari zake ni kubwa, unaandika au kuelewa ripoti, kuandika maombi na zaidi, yote kwa sekunde.
+Akili bandia zalishi ni akili bandia inayoweza kuzalisha maandishi, picha na aina nyingine za maudhui. Kinachoifanya kuwa teknolojia nzuri sana ni kwamba inafanya AI ipatikane kwa kila mtu: mtu yeyote anaweza kuitumia kwa kuandika tu kidokezo cha maandishi, yaani sentensi iliyoandikwa katika lugha ya kawaida. Huhitaji kujifunza lugha kama Java au SQL ili kutimiza jambo lenye manufaa; unachohitaji ni kutumia lugha yako, kueleza unachotaka, kisha modeli ya AI itakupa pendekezo. Matumizi na athari zake ni kubwa sana: unaweza kuandika au kuelewa ripoti, kuandika programu na kufanya mengi zaidi, yote kwa sekunde chache.
 
-Katika mtaala huu, tutaangalia jinsi kampuni yetu ya kuanzisha inavyotumia AI inayozalisha kufungua matukio mapya katika elimu na jinsi tunavyoshughulikia changamoto zinazohusiana na athari za kijamii za matumizi yake na mipaka ya teknolojia.
+Katika mtaala huu, tutachunguza jinsi kampuni yetu changa inavyotumia akili bandia zalishi kufungua fursa mpya katika elimu, na jinsi tunavyoshughulikia changamoto zisizoepukika zinazohusiana na athari za kijamii za matumizi yake na mipaka ya teknolojia hii.
 
 ## Utangulizi
 
-Somo hili litajumuisha:
+Somo hili litajadili:
 
-- Utangulizi kwa hali ya biashara: wazo la kampuni yetu ya kuanzisha na dhamira.
-- AI inayozalisha na jinsi tulivyopata teknolojia ya sasa.
-- Ufafanuzi wa ndani wa mfano mkubwa wa lugha.
-- Uwezo mkuu na matumizi ya vitendo ya Mifano Mikubwa ya Lugha.
+- Utangulizi wa hali ya biashara: wazo na dhamira ya kampuni yetu changa.
+- Akili bandia zalishi na jinsi tulivyofikia hali ya sasa ya teknolojia.
+- Jinsi modeli kubwa ya lugha inavyofanya kazi ndani.
+- Uwezo mkuu na mifano ya matumizi ya vitendo ya Miundo Mikubwa ya Lugha.
 
 ## Malengo ya Kujifunza
 
-Baada ya kumaliza somo hili, utaelewa:
+Baada ya kukamilisha somo hili, utaelewa:
 
-- AI inayotengeneza ni nini na jinsi Mifano Mikubwa ya Lugha inavyofanya kazi.
-- Jinsi unaweza kutumia mifano mikubwa ya lugha kwa matumizi tofauti, hasa katika mazingira ya elimu.
+- Akili bandia zalishi ni nini na jinsi Miundo Mikubwa ya Lugha inavyofanya kazi.
+- Jinsi unavyoweza kutumia miundo mikubwa ya lugha kwa matumizi mbalimbali, ukizingatia zaidi mazingira ya elimu.
 
-## Hali: kampuni yetu ya elimu
+## Hali: kampuni yetu changa ya elimu
 
-Akili Bandia Inayotengeneza (AI) ni kilele cha teknolojia ya AI, ikisukuma mipaka ya kile kilichowahi kuonekana kuwa kisichowezekana. Mifano ya AI inayozalisha ina uwezo na matumizi kadhaa, lakini katika mtaala huu tutachunguza jinsi inavyobadili elimu kupitia kampuni ya kubuniwa. Tutarejelea kampuni hii kama _kampuni yetu ya kuanzisha_. Kampuni yetu inafanya kazi katika sekta ya elimu na kauli mbiu ya shauku
+Akili Bandia Zalishi (AI) ndiyo kilele cha teknolojia ya AI, ikipanua mipaka ya yale yaliyodhaniwa kuwa hayawezekani. Miundo ya AI zalishi ina uwezo na matumizi kadhaa, lakini katika mtaala huu tutachunguza jinsi inavyobadilisha elimu kupitia kampuni ya kubuni. Tutaiita kampuni hii changa _kampuni yetu changa_. Kampuni yetu changa inafanya kazi katika sekta ya elimu, ikiwa na tamko la dhamira lenye malengo makubwa:
 
-> _kuboreshwa upatikanaji wa elimu kwa kiwango cha dunia, kuhakikisha upatikanaji sawa wa elimu na kutoa uzoefu wa kujifunza wa kibinafsi kwa kila mwanafunzi, kulingana na mahitaji yao_.
+> _kuboresha upatikanaji wa elimu kwa kiwango cha kimataifa, kuhakikisha upatikanaji sawa wa elimu na kutoa uzoefu wa kujifunza uliobinafsishwa kwa kila mwanafunzi, kulingana na mahitaji yake_.
 
-Timu ya kampuni yetu inatambua kwamba hatutoweza kufanikisha lengo hili bila kutumia mojawapo ya zana zenye nguvu zaidi za nyakati hizi – Mifano Mikubwa ya Lugha (LLMs).
+Timu ya kampuni yetu changa inajua kwamba hatutaweza kufikia lengo hili bila kutumia mojawapo ya zana zenye nguvu zaidi za nyakati za kisasa – Miundo Mikubwa ya Lugha (LLMs).
 
-AI inayozalisha inatarajiwa kubadilisha jinsi tunavyojifunza na kufundisha leo, na wanafunzi kuwa na walimu wa mtandaoni saa 24 kwa siku wanaotoa taarifa nyingi na mifano, na walimu wakitumia zana bunifu kutathmini wanafunzi wao na kutoa maoni.
+Akili bandia zalishi inatarajiwa kubadilisha jinsi tunavyojifunza na kufundisha leo. Wanafunzi watakuwa na walimu pepe wanaopatikana saa 24 kwa siku, wanaotoa taarifa na mifano mingi, huku walimu wakiweza kutumia zana bunifu kutathmini wanafunzi wao na kutoa mrejesho.
 
-![Wanafunzi vijana watano wakiangalia kimonita - picha iliyotengenezwa na DALLE2](../../../translated_images/sw/students-by-DALLE2.b70fddaced1042ee.webp)
+![Wanafunzi watano wachanga wakitazama kifuatiliaji - picha na DALLE2](../../../translated_images/sw/students-by-DALLE2.b70fddaced1042ee.webp?WT.mc_id=academic-105485-koreyst)
 
-Kuanza, hebu tueleze baadhi ya dhana na istilahi za msingi tutakazitumia katika mtaala mzima.
+Kuanza, tufafanue baadhi ya dhana na istilahi za msingi tutakazotumia katika mtaala huu wote.
 
-## Jinsi tulivyopata AI Inayotengeneza?
+## Tulifikaje kwenye Akili Bandia Zalishi?
 
-Licha ya shauku kubwa iliyozuka hivi karibuni kwa tangazo la mifano ya AI inayozalisha, teknolojia hii imekuwa ikitengenezwa kwa miongo, na juhudi za utafiti za kwanza zikiwa miaka ya 60. Sasa tunafikia hatua ambapo AI ina uwezo wa fikira za binadamu, kama mazungumzo yaliyoonyeshwa kwa mfano [OpenAI ChatGPT](https://openai.com/chatgpt) au [Microsoft Copilot](https://copilot.microsoft.com/?WT.mc_id=academic-105485-koreyst), ambayo pia hutumia mfano wa GPT kwa uzoefu wa utafutaji wa mazungumzo mtandaoni.
+Licha ya _kelele nyingi_ zilizotokana hivi majuzi na kutangazwa kwa miundo ya AI zalishi, teknolojia hii imekuwa ikitengenezwa kwa miongo kadhaa, huku juhudi za kwanza za utafiti zikianza miaka ya 60. Sasa tumefikia hatua ambapo AI ina uwezo wa utambuzi unaofanana na wa binadamu, kama vile mazungumzo yanavyoonyeshwa, kwa mfano, na [OpenAI ChatGPT](https://openai.com/chatgpt) au [Microsoft Copilot](https://copilot.microsoft.com/?WT.mc_id=academic-105485-koreyst), ambayo pia hutumia modeli ya GPT kwa kipengele chake cha kutafuta kwenye wavuti kwa mazungumzo.
 
-Kurudi nyuma kidogo, majaribio ya kwanza kabisa ya AI yalikuwa chatbots zilizoandikwa kwa mkono, zikitegemea hifadhidata ya maarifa iliyotokana na wataalam na kuwasilishwa katika kompyuta. Majibu kwa hifadhidata yalitokana na maneno muhimu yaliyokuwa katika maandishi ya kiingilio.
-Hata hivyo, ilijulikana mapema kwamba mbinu hiyo, kutumia chatbots za aina hiyo, haikuweza kupanuka vizuri.
+Tukirejea nyuma kidogo, mifano ya kwanza kabisa ya AI ilikuwa chatiboti zilizoandikwa, zilizotegemea hazina ya maarifa iliyokusanywa kutoka kwa kundi la wataalamu na kuhifadhiwa kwenye kompyuta. Majibu katika hazina hiyo ya maarifa yalichochewa na maneno muhimu yaliyokuwa kwenye maandishi ya ingizo.
+Hata hivyo, ilibainika haraka kwamba mbinu hiyo ya kutumia chatiboti zilizoandikwa haikuweza kupanuliwa vizuri.
 
-### Njia ya Takwimu kwa AI: Kujifunza kwa Mashine
+### Mbinu ya kitakwimu ya AI: Kujifunza kwa Mashine
 
-Mabadiliko makubwa yalikuja miaka ya 90, kwa matumizi ya njia ya takwimu kwa uchambuzi wa maandishi. Hii ilisababisha maendeleo ya algorithms mpya – zinazoitwa kujifunza kwa mashine – zenye uwezo wa kujifunza mifumo kutoka kwa data bila programu wazi. Mbinu hii inaruhusu mashine kuiga kuelewa lugha ya binadamu: mfano wa takwimu hufunzwa kwa jozi za maandishi-na-lebo, ikiruhusu mfano kuchambua maandishi yasiyojulikana kwa lebo iliyotangazwa inayowakilisha nia ya ujumbe.
+Mabadiliko makubwa yalitokea miaka ya 90, wakati mbinu ya kitakwimu ilipotumika kuchanganua maandishi. Hili lilisababisha kutengenezwa kwa algoriti mpya – zinazojulikana kama kujifunza kwa mashine – zinazoweza kujifunza mifumo kutoka kwenye data bila kuratibiwa waziwazi. Mbinu hii huruhusu mashine kuiga uelewa wa lugha ya binadamu: modeli ya kitakwimu hufunzwa kwa jozi za maandishi na lebo, na hivyo kuiwezesha modeli kuainisha maandishi ya ingizo yasiyojulikana kwa kutumia lebo iliyofafanuliwa awali inayowakilisha nia ya ujumbe.
 
-### Mitandao ya Neva na Msaidizi wa mtandaoni wa kisasa
+### Mitandao ya neva na wasaidizi pepe wa kisasa
 
-Katika miaka ya karibuni, maendeleo ya teknolojia ya vifaa vya kompyuta, vinavyoweza kushughulikia kiasi kikubwa cha data na mahesabu magumu zaidi, yamesukuma utafiti wa AI, na kusababisha maendeleo ya algorithms za kujifunza mashine zinazoitwa mitandao ya neva au algorithms za kujifunza kwa kina.
+Katika miaka ya hivi karibuni, maendeleo ya kiteknolojia ya maunzi, yaliyowezesha kushughulikia data nyingi zaidi na hesabu changamano zaidi, yalichochea utafiti wa AI na kusababisha kutengenezwa kwa algoriti za hali ya juu za kujifunza kwa mashine zinazojulikana kama mitandao ya neva au algoriti za kujifunza kwa kina.
 
-Mitandao ya neva (hasa Mitandao ya Neva Inayoendelea – RNNs) iliboresha sana uendeshaji wa lugha ya asili, ikiruhusu uwakilishi wa maana ya maandishi kwa njia yenye maana zaidi, ikizingatia muktadha wa neno katika sentensi.
+Mitandao ya neva (na hasa Mitandao ya Neva Inayojirudia – RNNs) iliboresha kwa kiasi kikubwa uchakataji wa lugha asilia, ikiwezesha kuwakilisha maana ya maandishi kwa njia yenye maana zaidi kwa kuzingatia muktadha wa neno katika sentensi.
 
-Hii ndiyo teknolojia iliyoiwezesha misaada ya mtandaoni kuibuka katika muongo wa kwanza wa karne mpya, yenye ufanisi mkubwa katika kufasiri lugha ya binadamu, kubaini mahitaji, na kufanya kitendo kukidhi mahitaji hayo – kama kujibu kwa maandishi yaliyopangwa au kutumia huduma ya mtu wa tatu.
+Teknolojia hii ndiyo iliyowezesha wasaidizi pepe walioibuka katika muongo wa kwanza wa karne hii. Walikuwa mahiri sana katika kufasiri lugha ya binadamu, kutambua hitaji na kutekeleza kitendo cha kulitimiza – kama vile kujibu kwa kutumia hati iliyoandaliwa awali au kutumia huduma ya mtu mwingine.
 
-### Siku ya leo, AI Inayotengeneza
+### Akili Bandia Zalishi ya sasa
 
-Hivyo ndivyo tulivyofikia AI Inayotengeneza leo, ambayo inaweza kuonekana kama sehemu ndogo ya kujifunza kwa kina.
+Hivyo ndivyo tulivyofikia Akili Bandia Zalishi ya leo, ambayo inaweza kuonekana kama sehemu ndogo ya kujifunza kwa kina.
 
-![AI, ML, DL na AI Inayotengeneza](../../../translated_images/sw/AI-diagram.c391fa518451a40d.webp)
+![AI, ML, DL na AI Zalishi](../../../translated_images/sw/AI-diagram.c391fa518451a40d.webp?WT.mc_id=academic-105485-koreyst)
 
-Baada ya miongo ya utafiti katika uwanja wa AI, usanifu mpya wa mfano – uitwao _Transformer_ – ulizidi mipaka ya RNNs, uwezo wake ni kuchukua mfuatano mrefu zaidi wa maandishi kama kiingilio. Transformers zinatokana na utaratibu wa umakini, ukiruhusu mfano kutoa uzito tofauti kwa viingilio anavyopokea, ‘kuzingatia zaidi’ ambapo taarifa za muhimu zaidi zimo, bila kujali mpangilio wao katika mfuatano wa maandishi.
+Baada ya miongo kadhaa ya utafiti katika uga wa AI, usanifu mpya wa modeli – unaoitwa _Transformer_ – ulivuka mipaka ya RNNs, kwa kuwa uliweza kupokea mfuatano mrefu zaidi wa maandishi kama ingizo. Transformers hutegemea utaratibu wa umakinifu, unaowezesha modeli kuzipa ingizo inazopokea uzito tofauti, yaani ‘kuzingatia zaidi’ maeneo yenye taarifa muhimu zaidi, bila kujali mpangilio wake katika mfuatano wa maandishi.
 
-Mifano mikubwa ya AI inayozalisha hivi karibuni – pia inajulikana kama Mifano Mikubwa ya Lugha (LLMs), kwa kuwa hufanya kazi na viingilio na matokeo ya maandishi – inatokana hasa na usanifu huu. Kinachovutia zaidi kuhusu mifano hii – iliyofunzwa kwa kiasi kikubwa cha data isiyo na lebo kutoka kwa vyanzo mbalimbali kama vitabu, makala na tovuti – ni kwamba inaweza kubadilishwa kwa aina mbalimbali za kazi na kuzalisha maandishi sahihi kisarufi na dalili za ubunifu. Hivyo, si tu waliboresha sana uwezo wa mashine ‘kuelewa’ maandishi ya kiingilio, bali pia waliifanya iweze kuzalisha majibu bunifu kwa lugha ya binadamu.
+Miundo mingi ya hivi karibuni ya AI zalishi – inayojulikana pia kama Miundo Mikubwa ya Lugha (LLMs), kwa kuwa hutumia maandishi kama ingizo na matokeo – kwa hakika inategemea usanifu huu. Jambo la kuvutia kuhusu miundo hii – iliyofunzwa kwa data nyingi sana zisizo na lebo kutoka vyanzo mbalimbali kama vile vitabu, makala na tovuti – ni kwamba inaweza kubadilishwa ili kutekeleza kazi mbalimbali na kuzalisha maandishi sahihi kisarufi yenye dalili za ubunifu. Kwa hiyo, haikuongeza tu kwa kiasi kikubwa uwezo wa mashine ‘kuelewa’ maandishi ya ingizo, bali pia iliwezesha uwezo wake wa kuzalisha jibu asilia katika lugha ya binadamu.
 
-## Mifano mikubwa ya lugha hufanya kazi vipi?
+## Miundo mikubwa ya lugha hufanya kazi vipi?
 
-Katika sura inayofuata tutaangalia aina tofauti za mifano ya AI inayozalisha, lakini kwa sasa tuchunguze jinsi mifano mikubwa ya lugha inavyofanya kazi, hasa mfano wa OpenAI GPT (Generative Pre-trained Transformer).
+Katika sura inayofuata tutachunguza aina mbalimbali za miundo ya AI zalishi, lakini kwa sasa tuangalie jinsi miundo mikubwa ya lugha inavyofanya kazi, tukizingatia OpenAI GPT (Transformer Iliyofunzwa Awali kwa Uzalishaji) models.
 
-- **Tokenizer, kutoka maandishi hadi nambari**: Mifano Mikubwa ya Lugha hupokea maandishi kama kiingilio na kuzalisha maandishi kama matokeo. Hata hivyo, kwa kuwa ni mifano ya takwimu, hufanya kazi vizuri zaidi na nambari kuliko mfuatano wa maandishi. Ndiyo maana kila kiingilio huandaliwa na tokenizer, kabla ya kutumika na mfano kuu. Token ni kipande cha maandishi – kinachojumuisha idadi tofauti ya herufi, hivyo kazi kuu ya tokenizer ni kugawanya kiingilio katika safu ya tokens. Kila token kisha inahusishwa na nambari ya token, ambayo ni msimbo wa integer wa kipande hicho cha maandishi ya asili.
+- **Kigawanya tokeni: maandishi kuwa nambari**: Miundo Mikubwa ya Lugha hupokea maandishi kama ingizo na kuzalisha maandishi kama matokeo. Hata hivyo, kwa kuwa ni miundo ya kitakwimu, hufanya kazi vizuri zaidi kwa nambari kuliko mfuatano wa maandishi. Ndiyo maana kila ingizo la modeli huchakatwa na kigawanya tokeni kabla ya kutumiwa na modeli kuu. Tokeni ni kipande cha maandishi – chenye idadi tofauti ya herufi, kwa hiyo kazi kuu ya kigawanya tokeni ni kugawa ingizo katika safu ya tokeni. Kisha kila tokeni huunganishwa na faharasa ya tokeni, ambayo ni msimbo kamili wa nambari unaowakilisha kipande cha awali cha maandishi.
 
-![Mfano wa tokenization](../../../translated_images/sw/tokenizer-example.80a5c151ee7d1bd4.webp)
+![Mfano wa ugawaji wa tokeni](../../../translated_images/sw/tokenizer-example.80a5c151ee7d1bd4.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Kukisia tokens za matokeo**: Kwa kutambua tokens n kama kiingilio (kwa kiwango cha juu n kinabadilika kutoka mfano hadi mwingine), mfano una uwezo wa kukisia token moja kama matokeo. Token hii kisha huingizwa katika kiingilio cha mzunguko ujao, kwa mfano wa dirisha linalopanuka, kuruhusu uzoefu bora wa mtumiaji kupata sentensi moja (au nyingi) kama jibu. Hii inaelezea kwa nini, kama umewahi kucheza na ChatGPT, unaweza kuona wakati mwingine huacha katikati ya sentensi.
+- **Kutabiri tokeni za matokeo**: Kwa tokeni n kama ingizo (ambapo thamani ya juu ya n hutofautiana kutoka modeli moja hadi nyingine), modeli inaweza kutabiri tokeni moja kama matokeo. Kisha tokeni hii huongezwa kwenye ingizo la marudio yanayofuata, kwa utaratibu wa dirisha linalopanuka, na hivyo kuboresha uzoefu wa mtumiaji wa kupata (sentensi moja au kadhaa) kama jibu. Hii inaeleza kwa nini, ikiwa umewahi kutumia ChatGPT, huenda umegundua kwamba wakati mwingine huonekana kusimama katikati ya sentensi.
 
-- **Mchakato wa uchaguzi, mgawanyiko wa uwezekano**: Token ya matokeo huchaguliwa na mfano kulingana na uwezekano wake wa kutokea baada ya mfuatano wa maandishi wa sasa. Hii ni kwa sababu mfano unakisia mgawanyiko wa uwezekano juu ya ‘tokens zinazofuata’, ukihesabiwa kwa msingi wa mafunzo yake. Hata hivyo, si kila wakati token yenye uwezekano mkubwa hupatikana kutoka mgawanyiko wa matokeo. Kiwango cha bahati kinaongezwa katika uchaguzi huu, kwa njia ambayo mfano hutenda kwa hali ya kisichotabirika - hatupati matokeo yanayofanana kila mara kwa kiingilio kile kile. Kiwango hiki cha bahati kinaongezwa kuiga mchakato wa fikra za ubunifu na kinaweza kubadilishwa kwa kutumia parameter ya mfano uitwao joto (temperature).
+- **Mchakato wa uteuzi: usambazaji wa uwezekano**: Tokeni ya matokeo huchaguliwa na modeli kulingana na uwezekano wake wa kutokea baada ya mfuatano wa sasa wa maandishi. Hii ni kwa sababu modeli hutabiri usambazaji wa uwezekano wa ‘tokeni zinazoweza kufuata’, unaokokotolewa kulingana na mafunzo yake. Hata hivyo, si mara zote tokeni yenye uwezekano mkubwa zaidi huchaguliwa kutoka kwenye usambazaji unaopatikana. Kiasi fulani cha nasibu huongezwa katika uteuzi huu, ili modeli ifanye kazi kwa namna isiyotabirika kabisa – hatupati matokeo yaleyale kila wakati kwa ingizo lilelile. Kiasi hiki cha nasibu huongezwa ili kuiga mchakato wa fikra bunifu, na kinaweza kurekebishwa kwa kutumia kigezo cha modeli kinachoitwa halijoto.
 
-## Jinsi kampuni yetu ya kuanzisha inaweza kutumia Mifano Mikubwa ya Lugha?
+## Kampuni yetu changa inaweza kutumiaje Miundo Mikubwa ya Lugha?
 
-Sasa tunapoelewa vyema kazi ya ndani ya mfano mkubwa wa lugha, tuangalie mifano ya vitendo ya kazi zinazofanywa vyema na mifano hii, tukizingatia hali yetu ya biashara.
-Tulisema kwamba uwezo mkuu wa Mfano Mkubwa wa Lugha ni _kuzalisha maandishi mapya, kuanzia kiingilio cha maandishi, kilichoandikwa kwa lugha ya asili_.
+Sasa kwa kuwa tunaelewa vizuri zaidi jinsi modeli kubwa ya lugha inavyofanya kazi ndani, tuangalie mifano ya vitendo ya kazi za kawaida zaidi inazoweza kutekeleza vizuri, tukizingatia hali ya biashara yetu.
+Tulisema kwamba uwezo mkuu wa Modeli Kubwa ya Lugha ni _kuzalisha maandishi kuanzia mwanzo, kwa kuanzia na ingizo la maandishi lililoandikwa katika lugha ya kawaida_.
 
-Lakini ni aina gani za kiingilio na matokeo ya maandishi?
-Kiingilio cha mfano mkubwa wa lugha kinajulikana kama prompt, wakati matokeo yanajulikana kama completion, neno linalorejelea utaratibu wa mfano wa kuzalisha token inayofuata kukamilisha kiingilio cha sasa. Tutaangalia kwa undani ni nini prompt na jinsi ya kuibuni ili kupata matokeo bora zaidi ya mfano wetu. Lakini kwa sasa, tuseme prompt inaweza kujumuisha:
+Lakini ni aina gani ya maandishi ya ingizo na matokeo?
+Ingizo la modeli kubwa ya lugha huitwa kidokezo, na matokeo huitwa ukamilishaji. Neno hili linarejelea utaratibu wa modeli wa kuzalisha tokeni inayofuata ili kukamilisha ingizo la sasa. Tutachunguza kwa kina kidokezo ni nini na jinsi ya kukibuni ili tupate manufaa makubwa zaidi kutoka kwa modeli yetu. Lakini kwa sasa, tuseme tu kwamba kidokezo kinaweza kujumuisha:
 
-- **Maelekezo** yanayoelezea aina ya matokeo tunayotegemea kutoka kwa mfano. Maelekezo haya mara nyingine hujumuisha mifano au data ya ziada.
+- Aina ya **maelekezo** yanayobainisha aina ya matokeo tunayotarajia kutoka kwa modeli. Wakati mwingine maelekezo haya yanaweza kujumuisha mifano au data ya ziada.
 
-  1. Muhtasari wa makala, kitabu, mapitio ya bidhaa na zaidi, pamoja na uchambuzi wa maarifa kutoka kwa data isiyo rasmi.
+  1. Muhtasari wa makala, kitabu, maoni ya bidhaa na mengineyo, pamoja na utoaji wa maarifa kutoka kwenye data isiyopangwa.
     
-    ![Mfano wa muhtasari](../../../translated_images/sw/summarization-example.7b7ff97147b3d790.webp)
+    ![Mfano wa ufupishaji](../../../translated_images/sw/summarization-example.7b7ff97147b3d790.webp?WT.mc_id=academic-105485-koreyst)
   
-  2. Ubunifu wa kiitikadi na usanifu wa makala, insha, kazi za nyumbani au zaidi.
+  2. Ubunifu wa mawazo na usanifu wa makala, insha, kazi ya shule au zaidi.
       
-     ![Mfano wa uandishi wa ubunifu](../../../translated_images/sw/creative-writing-example.e24a685b5a543ad1.webp)
+     ![Mfano wa uandishi bunifu](../../../translated_images/sw/creative-writing-example.e24a685b5a543ad1.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Swali**, lililoombwa kwa njia ya mazungumzo na wakala.
+- Aina ya **swali**, linaloulizwa kwa njia ya mazungumzo na wakala.
   
-  ![Mfano wa mazungumzo](../../../translated_images/sw/conversation-example.60c2afc0f595fa59.webp)
+  ![Mfano wa mazungumzo](../../../translated_images/sw/conversation-example.60c2afc0f595fa59.webp?WT.mc_id=academic-105485-koreyst)
 
-- Kipande cha **maandishi ya kukamilisha**, ambacho kwa njia isiyoelezwa ni ombi la msaada wa uandishi.
+- Kipande cha **maandishi ya kukamilisha**, ambacho kwa njia isiyo ya moja kwa moja kinaomba usaidizi wa uandishi.
   
-  ![Mfano wa kukamilisha maandishi](../../../translated_images/sw/text-completion-example.cbb0f28403d42752.webp)
+  ![Mfano wa ukamilishaji wa maandishi](../../../translated_images/sw/text-completion-example.cbb0f28403d42752.webp?WT.mc_id=academic-105485-koreyst)
 
-- Kipande cha **msimbo** pamoja na ombi la kufafanua na kuandika kumbukumbu zake, au maoni yanayomaanisha kuzalisha kipande cha msimbo unaofanya kazi maalum.
+- Kipande cha **msimbo** pamoja na ombi la kuueleza na kuuweka kwenye nyaraka, au maoni yanayoomba kuzalisha kipande cha msimbo kinachotekeleza kazi mahususi.
   
-  ![Mfano wa uprogramu](../../../translated_images/sw/coding-example.50ebabe8a6afff20.webp)
+  ![Mfano wa usimbaji](../../../translated_images/sw/coding-example.50ebabe8a6afff20.webp?WT.mc_id=academic-105485-koreyst)
 
-Mifano hapo juu ni rahisi na haikusudiwi kuwa maonyesho kamili ya uwezo wa Mifano Mikubwa ya Lugha. Ni kuonyesha uwezo wa kutumia AI inayozalisha, hasa lakini si kwa muktadha wa elimu pekee.
+Mifano iliyo hapo juu ni rahisi kiasi na haikusudiwi kuonyesha kikamilifu uwezo wa Miundo Mikubwa ya Lugha. Inakusudiwa kuonyesha uwezekano wa kutumia AI zalishi, hasa katika mazingira ya elimu lakini si humo pekee.
 
-Pia, matokeo ya mfano wa AI inayozalisha si kamili na wakati mwingine ubunifu wa mfano unaweza kuleta matokeo yanayochanganya ukweli kwa mtumiaji wa binadamu, au inaweza kuwa na matusi. AI inayozalisha si akili – angalau sio kwa ufafanuzi mpana wa akili, ikiwa ni pamoja na muktadha wa fikra za ubunifu na hisia; si hakika, na si wa kuaminika, kwa kuwa uchelewaji, kama marejeleo yasiyo sahihi, maudhui, na taarifa zinaweza kuunganishwa na taarifa sahihi, na kuwasilishwa kwa njia ya kuaminika na yenye ushawishi. Katika masomo yajayo, tutashughulikia mipaka hii yote na tutaona tunachoweza kufanya kupunguza.
+Pia, matokeo ya modeli ya AI zalishi si kamilifu, na wakati mwingine ubunifu wa modeli unaweza kuwa kikwazo na kusababisha matokeo yenye mchanganyiko wa maneno ambayo mtumiaji anaweza kuyatafsiri kuwa upotoshaji wa uhalisia, au matokeo yanaweza kuwa ya kuudhi. AI zalishi haina akili – angalau si kwa maana pana zaidi ya akili inayojumuisha fikra makini na bunifu au akili ya kihisia; matokeo yake hayatabiriki kikamilifu na haiwezi kuaminiwa, kwa kuwa inaweza kuchanganya mambo yaliyobuniwa, kama vile marejeo, maudhui na kauli zisizo sahihi, na taarifa sahihi, kisha kuyawasilisha kwa namna ya kushawishi na ya kujiamini. Katika masomo yanayofuata, tutashughulikia mipaka hii yote na kuona tunachoweza kufanya ili kuipunguza.
 
-## Kazi ya Nyumbani
+## Zoezi
 
-Kazi yako ni kusoma zaidi juu ya [AI inayozalisha](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) na kutafuta eneo ambalo ungeongeza AI inayozalisha leo ambalo halina. Je, athari itakuwa tofauti na njia ya "zamani", unaweza kufanya jambo ulikoshindwa kabla, au una kasi zaidi? Andika muhtasari wa maneno 300 juu ya jinsi AI startup yako ya ndoto ingekuwa na jumuisha vichwa kama "Tatizo", "Jinsi Nitakavyotumia AI", "Athari" na hiari mpango wa biashara.
+Kazi yako ni kusoma zaidi kuhusu [AI zalishi](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) na kujaribu kutambua eneo ambalo ungeongeza AI zalishi leo ilhali halitumii. Athari zake zingetofautianaje na kuzifanya kwa “njia ya zamani”? Je, ungeweza kufanya jambo ambalo hukuweza kufanya hapo awali, au ungeweza kulifanya kwa haraka zaidi? Andika muhtasari wa maneno 300 kuhusu jinsi kampuni yako changa ya AI ya ndoto inavyoweza kuwa, na ujumuishe vichwa kama vile “Tatizo”, “Jinsi ningetumia AI”, “Athari” na, kwa hiari, mpango wa biashara.
 
-Kama umefanya kazi hii, unaweza hata kuwa tayari kuomba kwa incubator ya Microsoft, [Microsoft for Startups Founders Hub](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) tunatoa mikopo kwa Azure, OpenAI, ushauri na zaidi, angalia!
+Ikiwa umefanya kazi hii, huenda hata ukawa tayari kutuma ombi kwa programu ya Microsoft ya kukuza kampuni changa, [Microsoft for Startups Founders Hub](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) tunatoa salio kwa Azure na OpenAI, ushauri elekezi na mengi zaidi; iangalie!
 
-## Kagua Maarifa
+## Jaribio la Maarifa
 
-Nini ni kweli kuhusu mifano mikubwa ya lugha?
+Ni lipi lililo kweli kuhusu miundo mikubwa ya lugha?
 
-1. Unapata jibu sawa kila mara.
-1. Hufanya mambo kwa usahihi kabisa, nzuri kwa kuongeza nambari, kuzalisha msimbo unaofanya kazi n.k.
-1. Jibu linaweza kutofautiana hata unapotumia prompt ileile. Pia ni nzuri kutoa rasimu ya kwanza ya kitu, iwe maandishi au msimbo. Lakini unahitaji kuboresha matokeo.
+1. Unapata jibu lilelile kabisa kila wakati.
+1. Hufanya mambo kikamilifu, ni hodari katika kujumlisha nambari, kuzalisha msimbo unaofanya kazi na kadhalika.
+1. Jibu linaweza kutofautiana hata ukitumia kidokezo kilekile. Pia ni zuri katika kukupa rasimu ya kwanza ya jambo fulani, liwe maandishi au msimbo. Lakini unahitaji kuboresha matokeo hayo.
 
-A: 3, LLM si hakika, jibu linatofautiana, lakini unaweza kudhibiti tofauti yake kwa kutumia kuweka joto (temperature). Pia hutarajia ifanye mambo kwa usahihi kabisa, ipo kusaidia kufanya kazi nzito ambayo mara nyingi inamaanisha unapata jaribio bora la kitu unachohitaji kuboresha.
+J: 3. LLM haitabiriki kikamilifu na majibu yake hutofautiana; hata hivyo, unaweza kudhibiti kiwango cha utofauti wake kwa kuweka halijoto. Pia hupaswi kutarajia ifanye mambo kikamilifu. Ipo ili ikusaidie kufanya sehemu kubwa ya kazi, jambo ambalo mara nyingi humaanisha utapata jaribio la kwanza zuri la kitu ambacho utahitaji kuboresha hatua kwa hatua.
 
-## Kazi Nzuri! Endelea Safari
+## Kazi Njema! Endelea na Safari
 
-Baada ya kumaliza somo hili, angalia mkusanyiko wetu wa [Kujifunza AI Inayotengeneza](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili kuendelea kuboresha maarifa yako ya AI Inayotengeneza!
+Baada ya kukamilisha somo hili, angalia [mkusanyiko wetu wa mafunzo kuhusu AI zalishi](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili uendelee kuongeza maarifa yako kuhusu AI zalishi!
 
-
-Nenda kwenye Somo la 2 ambapo tutaangalia jinsi ya [kuchunguza na kulinganisha aina tofauti za LLM](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
+Nenda kwenye Somo la 2 ambapo tutaangalia jinsi ya [kuchunguza na kulinganisha aina mbalimbali za LLM](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

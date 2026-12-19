@@ -263,7 +263,6 @@ AI Builder دو نوع مدل هوش مصنوعی ارائه می‌دهد: مد
 
 ![ایجاد پرامپت](../../../translated_images/fa/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 برای یادگیری نحوه استفاده از این مدل هوش مصنوعی در Power Automate، ماژول [افزودن هوش با AI Builder و GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) را مرور کنید.
 
 ## کار عالی! به آموزش خود ادامه دهید

@@ -1,123 +1,123 @@
 # Kubuni UX kwa Programu za AI
 
-[![Kubuni UX kwa Programu za AI](../../../translated_images/sw/12-lesson-banner.c53c3c7c802e8f56.webp)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
+[![Kubuni UX kwa Programu za AI](../../../translated_images/sw/12-lesson-banner.c53c3c7c802e8f56.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
 
-> _(Bofya picha hapo juu kutazama video ya somo hili)_
+> _(Bofya picha iliyo juu ili kutazama video ya somo hili)_
 
-Uzoefu wa mtumiaji ni jambo muhimu sana katika kuunda programu. Watumiaji wanahitaji kuwa na uwezo wa kutumia programu yako kwa njia bora ili kutekeleza kazi. Kuwa na ufanisi ni jambo moja lakini pia unahitaji kubuni programu ili ziweze kutumiwa na kila mtu, kuwafanya _kupatikana_. Sura hii itazingatia eneo hili ili kwa matumaini mwisho uundaji programu ambayo watu wanaweza na wanataka kutumia.
+Uzoefu wa mtumiaji ni kipengele muhimu sana katika uundaji wa programu. Watumiaji wanahitaji kuweza kutumia programu yako kwa ufanisi ili kutekeleza kazi. Ufanisi ni jambo moja, lakini pia unahitaji kubuni programu ili kila mtu aweze kuzitumia, na kuzifanya ziwe _zinazofikika_. Sura hii itazingatia eneo hili ili, tunatumaini, umalizie kwa kubuni programu ambayo watu wanaweza na wangependa kuitumia.
 
 ## Utangulizi
 
-Uzoefu wa mtumiaji ni jinsi mtumiaji anavyoshirikiana na kutumia bidhaa au huduma fulani iwe ni mfumo, zana, au muundo. Wakati wa kuendeleza programu za AI, waendelezaji hawazingatii tu kuhakikisha uzoefu wa mtumiaji ni mzuri bali pia wa maadili. Katika somo hili, tutafundisha jinsi ya kujenga Programu za Akili Bandia (AI) zinazokidhi mahitaji ya watumiaji.
+Uzoefu wa mtumiaji ni jinsi mtumiaji anavyoingiliana na kutumia bidhaa au huduma mahususi, iwe ni mfumo, zana au muundo. Wakati wa kutengeneza programu za Akili Bandia (AI) zinazokidhi mahitaji ya watumiaji, wasanidi programu huzingatia kuhakikisha kwamba uzoefu wa mtumiaji ni bora na pia wa kimaadili.
 
-Somo litashughulikia maeneo yafuatayo:
+Somo hili litashughulikia maeneo yafuatayo:
 
-- Utangulizi wa Uzoefu wa Mtumiaji na Kuelewa Mahitaji ya Mtumiaji
-- Kubuni Programu za AI kwa Ajili ya Uaminifu na Uwazi
-- Kubuni Programu za AI kwa Ajili ya Ushirikiano na Maoni
+- Utangulizi wa Uzoefu wa Mtumiaji na Kuelewa Mahitaji ya Watumiaji
+- Kubuni Programu za AI Zinazoaminika na Zilizo Wazi
+- Kubuni Programu za AI Zinazowezesha Ushirikiano na Maoni
 
-## Malengo ya Kujifunza
+## Malengo ya kujifunza
 
-Baada ya kuchukua somo hili, utaweza:
+Baada ya kusoma somo hili, utaweza:
 
-- Kuelewa jinsi ya kujenga programu za AI zinazokidhi mahitaji ya mtumiaji.
+- Kuelewa jinsi ya kujenga programu za AI zinazokidhi mahitaji ya watumiaji.
 - Kubuni programu za AI zinazokuza uaminifu na ushirikiano.
 
-### Yanayotakiwa Kujua Kabla
+### Sharti la awali
 
-Chukua muda na soma zaidi kuhusu [uzoefu wa mtumiaji na fikira ya kubuni.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
+Chukua muda usome zaidi kuhusu [uzoefu wa mtumiaji na fikra za usanifu.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
 
-## Utangulizi wa Uzoefu wa Mtumiaji na Kuelewa Mahitaji ya Mtumiaji
+## Utangulizi wa Uzoefu wa Mtumiaji na Kuelewa Mahitaji ya Watumiaji
 
-Katika kampuni yetu ya elimu ya kubuniwa, tunao watumiaji wawili wakuu, walimu na wanafunzi. Kila mtumiaji ana mahitaji ya kipekee. Ubunifu unaomjikita mtumiaji unawalenga watumiaji kuhakikisha bidhaa ni zinazohitajika na kufaa kwa wale inalenga kufikia.
+Katika kampuni yetu ya kubuni ya elimu, tuna watumiaji wakuu wawili: walimu na wanafunzi. Kila kundi lina mahitaji yake ya kipekee. Muundo unaomweka mtumiaji katikati huweka kipaumbele kwa mtumiaji, na kuhakikisha kuwa bidhaa zinafaa na zina manufaa kwa wale waliokusudiwa kuzitumia.
 
-Programu inapaswa kuwa **faida, inayoaminika, inapatikana na ya kupendeza** ili kutoa uzoefu mzuri kwa mtumiaji.
+Programu inapaswa kuwa **yenye manufaa, ya kuaminika, inayofikika na ya kupendeza** ili kutoa uzoefu mzuri wa mtumiaji.
 
-### Uwezo wa Kutumika
+### Urahisi wa kutumia
 
-Kuwa na faida kunamaanisha programu ina kazi inayolingana na madhumuni yake, kama vile kuotomatisha mchakato wa ukadiriaji au kutengeneza kadi za marejeleo. Programu inayotoa ukadiriaji inapaswa kuwa na uwezo wa kuweka alama kwa usahihi na ufanisi kwa kazi za wanafunzi kulingana na kriteria zilizowekwa. Vivyo hivyo, programu inayotengeneza kadi za marejeleo inapaswa kuweza kuunda maswali yanayohusika na tofauti kulingana na data yake.
+Kuwa na manufaa kunamaanisha kuwa programu ina utendaji unaolingana na madhumuni yake, kama vile kuweka alama kiotomatiki au kutengeneza kadi za kujikumbusha kwa ajili ya marudio. Programu inayoweka alama kiotomatiki inapaswa kuweza kugawa alama kwa kazi za wanafunzi kwa usahihi na ufanisi, kwa kutumia vigezo vilivyowekwa awali. Vilevile, programu inayotengeneza kadi za kujikumbusha kwa ajili ya marudio inapaswa kuweza kuunda maswali yanayofaa na anuwai kutokana na data yake.
 
 ### Uaminifu
 
-Kuwa na uaminifu kunamaanisha programu inaweza kutekeleza kazi yake kwa uthabiti na bila makosa. Hata hivyo, AI kama binadamu si kamili na inaweza kufanya makosa. Programu zinaweza kukumbana na makosa au hali zisizotarajiwa zinazohitaji uingiliaji wa binadamu au marekebisho. Je, unashughulikia makosa vipi? Katika sehemu ya mwisho ya somo hili, tutaangazia jinsi mifumo na programu za AI zinavyoundwa kwa ajili ya ushirikiano na maoni.
+Kuwa ya kuaminika kunamaanisha kuwa programu inaweza kutekeleza kazi yake kwa uthabiti na bila hitilafu. Hata hivyo, AI si kamilifu, kama ilivyo kwa binadamu, na inaweza kukumbwa na hitilafu. Programu zinaweza kukumbana na hitilafu au hali zisizotarajiwa zinazohitaji binadamu kuingilia kati au kuzirekebisha. Unashughulikiaje hitilafu? Katika sehemu ya mwisho ya somo hili, tutazungumzia jinsi mifumo na programu za AI zinavyoundwa ili kuwezesha ushirikiano na maoni.
 
-### Upatikanaji
+### Ufikiaji
 
-Kuwa na upatikanaji kunamaanisha kupanua uzoefu wa mtumiaji kwa watumiaji wenye uwezo tofauti, ikiwa ni pamoja na watu wenye ulemavu, kuhakikisha hakuna anayebaguliwa. Kwa kufuata miongozo na kanuni za upatikanaji, suluhisho za AI zinakuwa jumuishi, rahisi kutumika, na zenye manufaa kwa watumiaji wote.
+Kufikika kunamaanisha kupanua uzoefu wa mtumiaji kwa watu wenye uwezo mbalimbali, wakiwemo watu wenye ulemavu, ili kuhakikisha kuwa hakuna anayeachwa nyuma. Kwa kufuata miongozo na kanuni za ufikikaji, suluhisho za AI huwa jumuishi zaidi, rahisi kutumia na zenye manufaa kwa watumiaji wote.
 
 ### Kupendeza
 
-Kuwa wa kupendeza kunamaanisha programu ni ya kufurahisha kutumia. Uzoefu wa mtumiaji wa kuvutia unaweza kuwa na athari nzuri kwa mtumiaji kumshawishi kurudi kutumia programu hiyo na kuongeza mapato ya biashara.
+Kupendeza kunamaanisha kuwa programu inafurahisha kuitumia. Uzoefu wa mtumiaji unaovutia unaweza kuwa na athari chanya kwa mtumiaji, ukimhimiza kurudi kutumia programu na kuongeza mapato ya biashara.
 
-![picha inayoonyesha mambo ya kuzingatia UX katika AI](../../../translated_images/sw/uxinai.d5b4ed690f5cefff.webp)
+![picha inayoonyesha mambo ya UX yanayopaswa kuzingatiwa katika AI](../../../translated_images/sw/uxinai.d5b4ed690f5cefff.webp?WT.mc_id=academic-105485-koreyst)
 
-Sio kila changamoto inaweza kutatuliwa na AI. AI huja ili kuongeza uzoefu wako wa mtumiaji, iwe ni kuotomatisha kazi za mikono, au kubinafsisha uzoefu wa mtumiaji.
+Si kila changamoto inaweza kutatuliwa kwa AI. AI huimarisha uzoefu wa mtumiaji, iwe kwa kugeuza kazi za mikono kuwa za kiotomatiki au kubinafsisha uzoefu wa watumiaji.
 
-## Kubuni Programu za AI kwa Ajili ya Uaminifu na Uwazifu
+## Kubuni Programu za AI Zinazoaminika na Zilizo Wazi
 
-Kujenga uaminifu ni muhimu wakati wa kubuni programu za AI. Uaminifu hufanya mtumiaji awe na uhakika kwamba programu itakamilisha kazi, kutoa matokeo kwa uthabiti na matokeo ni yale mtumiaji anahitaji. Hatari katika eneo hili ni kutokuwa na uaminifu na kuamini kupita kiasi. Kutokuwa na uaminifu hutokea pale mtumiaji anapokuwa na uaminifu mdogo au hakuna kabisa kwa mfumo wa AI, hii husababisha mtumiaji kukataa programu yako. Kuamini kupita kiasi hutokea pale mtumiaji anapoviamini uwezo wa mfumo wa AI kupita kiasi, na kusababisha watumiaji kuamini mfumo wa AI kupita kiasi. Kwa mfano, mfumo wa ukadiriaji otomatiki katika kesi ya kuamini kupita kiasi unaweza kumfanya mwalimu asiangalie baadhi ya karatasi kuhakikisha mfumo wa ukadiriaji unafanya kazi vizuri. Hii inaweza kusababisha alama zisizo za haki au zisizo sahihi kwa wanafunzi, au kupoteza fursa za maoni na maboresho.
+Kujenga uaminifu ni muhimu sana unapobuni programu za AI. Uaminifu humfanya mtumiaji awe na uhakika kwamba programu itakamilisha kazi, itatoa matokeo kwa uthabiti na kwamba matokeo hayo yatakidhi mahitaji yake. Hatari katika eneo hili ni kutokuamini na kuamini kupita kiasi. Kutokuamini hutokea mtumiaji anapokuwa na imani kidogo au asiwe na imani kabisa na mfumo wa AI, na hivyo kumfanya akatae programu yako. Kuamini kupita kiasi hutokea mtumiaji anapokadiria uwezo wa mfumo wa AI kuwa mkubwa kuliko ulivyo, na hivyo kuufanya auamini kupita kiasi. Kwa mfano, katika hali ya kuamini kupita kiasi, mfumo wa kuweka alama kiotomatiki unaweza kumfanya mwalimu asikague baadhi ya karatasi ili kuhakikisha mfumo wa kuweka alama unafanya kazi vizuri. Hili linaweza kusababisha wanafunzi kupewa alama zisizo za haki au zisizo sahihi, au kukosa fursa za kupata maoni na kuboresha kazi zao.
 
-Njia mbili za kuhakikisha uaminifu unawekwa katikati ya muundo ni ufafanuzi na udhibiti.
+Njia mbili za kuhakikisha uaminifu unawekwa katikati kabisa ya muundo ni kuelezeka na udhibiti.
 
-### Ufafanuzi
+### Uwezo wa kueleza
 
-AI wakati inasaidia kutoa maamuzi kama vile kuelimisha vizazi vijavyo, ni muhimu kwa walimu na wazazi kuelewa jinsi maamuzi ya AI yanavyotolewa. Hii ni ufafanuzi - kuelewa jinsi programu za AI zinavyotoa maamuzi. Kubuni kwa ajili ya ufafanuzi kunajumuisha kuongeza maelezo yanayoonyesha jinsi AI ilivyofikia matokeo. Hadhira inapaswa kufahamu kwamba matokeo yanatokana na AI na si binadamu. Kwa mfano, badala ya kusema "Anza kuzungumza na mwalimu wako sasa" sema "Tumia mwalimu wa AI anayebadilika kulingana na mahitaji yako na kukusaidia kujifunza kwa kasi yako."
+AI inaposaidia kutoa taarifa za kufanyia maamuzi, kama vile kufundisha vizazi vijavyo, ni muhimu kwa walimu na wazazi kuelewa jinsi maamuzi ya AI yanavyofanywa. Huu ndio uwezo wa kueleza—kuelewa jinsi programu za AI zinavyofanya maamuzi. Kubuni kwa kuzingatia uwezo wa kueleza kunahusisha kuongeza maelezo yanayoonyesha jinsi AI ilivyofikia matokeo. Watazamaji wanapaswa kujua kwamba matokeo yametolewa na AI, si binadamu. Kwa mfano, badala ya kusema "Anza kuzungumza na mkufunzi wako sasa", sema "Tumia mkufunzi wa AI anayejirekebisha kulingana na mahitaji yako na kukusaidia kujifunza kwa mwendo wako."
 
-![ukurasa wa kuingia wa app unaoonyesha vizuri ufafanuzi katika programu za AI](../../../translated_images/sw/explanability-in-ai.134426a96b498fbf.webp)
+![ukurasa wa mwanzo wa programu unaoonyesha kwa uwazi uwezo wa kueleza katika programu za AI](../../../translated_images/sw/explanability-in-ai.134426a96b498fbf.webp?WT.mc_id=academic-105485-koreyst)
 
-Mfano mwingine ni jinsi AI inavyotumia data za mtumiaji na binafsi. Kwa mfano, mtumiaji mwenye hadhira ya mwanafunzi anaweza kuwa na vikwazo kulingana na hadhira yake. AI huenda isiweze kufichua majibu ya maswali lakini inaweza kusaidia kumwelekeza mtumiaji kufikiri jinsi ya kutatua tatizo.
+Mfano mwingine ni jinsi AI inavyotumia data ya mtumiaji na ya kibinafsi. Kwa mfano, mtumiaji mwenye wasifu wa mwanafunzi anaweza kuwa na vizuizi vinavyotokana na wasifu wake. AI inaweza kushindwa kufichua majibu ya maswali, lakini ikaweza kumwongoza mtumiaji kufikiria jinsi ya kutatua tatizo.
 
-![AI ikijibu maswali kulingana na hadhira](../../../translated_images/sw/solving-questions.b7dea1604de0cbd2.webp)
+![AI ikijibu maswali kulingana na wasifu](../../../translated_images/sw/solving-questions.b7dea1604de0cbd2.webp?WT.mc_id=academic-105485-koreyst)
 
-Sehemu muhimu ya mwisho ya ufafanuzi ni kurahisisha maelezo. Wanafunzi na walimu huenda wasiwe wataalamu wa AI, kwa hivyo maelezo ya kile programu inaweza au haiwezi kufanya yanapaswa kurahisiwa na kuwa rahisi kuelewa.
+Sehemu nyingine muhimu ya uwezo wa kueleza ni kurahisisha maelezo. Wanafunzi na walimu huenda wasiwe wataalamu wa AI, kwa hiyo maelezo ya mambo ambayo programu inaweza au haiwezi kufanya yanapaswa kurahisishwa na kueleweka kwa urahisi.
 
-![maelezo yaliyorahisishwa juu ya uwezo wa AI](../../../translated_images/sw/simplified-explanations.4679508a406c3621.webp)
+![maelezo yaliyorahisishwa kuhusu uwezo wa AI](../../../translated_images/sw/simplified-explanations.4679508a406c3621.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Udhibiti
 
-AI yenye uzalishaji huunda ushirikiano kati ya AI na mtumiaji, ambapo kwa mfano mtumiaji anaweza kubadilisha maelekezo kwa matokeo tofauti. Zaidi ya hayo, mara baada ya matokeo kutolewa, watumiaji wanapaswa kuwa na uwezo wa kubadilisha matokeo na hivyo kupata hisia ya udhibiti. Kwa mfano, wakati wa kutumia Microsoft Copilot (awali Bing Chat), unaweza kubinafsisha maelekezo yako kulingana na muundo, sauti na urefu. Zaidi ya hayo, unaweza kuongeza mabadiliko kwenye matokeo yako na kuyarekebisha kama inavyoonyeshwa hapa chini:
+AI zalishi huwezesha ushirikiano kati ya AI na mtumiaji; kwa mfano, mtumiaji anaweza kurekebisha vidokezo ili kupata matokeo tofauti. Zaidi ya hayo, matokeo yanapotolewa, watumiaji wanapaswa kuweza kuyarekebisha ili wajihisi kuwa na udhibiti. Kwa mfano, unapotumia Microsoft Copilot (iliyojulikana awali kama Bing Chat), unaweza kurekebisha kidokezo chako kulingana na muundo, sauti na urefu unaotaka. Zaidi ya hayo, unaweza kuongeza mabadiliko kwenye matokeo yako na kuyarekebisha kama inavyoonyeshwa hapa chini:
 
-![Matokeo ya utafutaji ya Bing na chaguzi za kubadilisha maelekezo na matokeo](../../../translated_images/sw/bing1.293ae8527dbe2789.webp)
+![matokeo ya utafutaji wa Bing yenye chaguo za kurekebisha kidokezo na matokeo](../../../translated_images/sw/bing1.293ae8527dbe2789.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-Kipengele kingine katika Microsoft Copilot kinachomruhusu mtumiaji kuwa na udhibiti wa programu ni uwezo wa kuchagua kuingia na kutoka kwenye ukusanyaji wa data AI hutumia. Kwa ajili ya programu ya shule, mwanafunzi anaweza kutaka kutumia vidokezo vyake pamoja na rasilimali za walimu kama nyenzo za marejeleo.
+Kipengele kingine cha Microsoft Copilot kinachompa mtumiaji udhibiti wa programu ni uwezo wa kuchagua kushiriki au kutoshiriki data ambayo AI hutumia. Katika programu ya shule, mwanafunzi anaweza kutaka kutumia madokezo yake pamoja na nyenzo za walimu kwa ajili ya marudio.
 
-![Matokeo ya utafutaji ya Bing na chaguzi za kubadilisha maelekezo na matokeo](../../../translated_images/sw/bing2.309f4845528a88c2.webp)
+![matokeo ya utafutaji wa Bing yenye chaguo za kurekebisha kidokezo na matokeo](../../../translated_images/sw/bing2.309f4845528a88c2.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-> Wakati wa kubuni programu za AI, nia ni muhimu kuhakikisha watumiaji hawalazwi kuamini kupita kiasi kwa kuweka matarajio yasiyowezekana juu ya uwezo wa programu hiyo. Njia moja ya kufanya hivi ni kwa kuleta kuchelewa kati ya maelekezo na matokeo. Kumbusha mtumiaji, kwamba hii ni AI na si binadamu mwenzako.
+> Wakati wa kubuni programu za AI, ni muhimu kuwa na nia iliyo wazi ili kuhakikisha watumiaji hawaamini kupita kiasi na kuwa na matarajio yasiyo halisi kuhusu uwezo wake. Njia moja ya kufanya hivyo ni kuunda kizuizi kati ya vidokezo na matokeo. Mkumbushe mtumiaji kuwa hii ni AI, si binadamu mwenzake
 
-## Kubuni Programu za AI kwa Ushirikiano na Maoni
+## Kubuni Programu za AI Zinazowezesha Ushirikiano na Maoni
 
-Kama ilivyotajwa awali, AI yenye uzalishaji huunda ushirikiano kati ya mtumiaji na AI. Muktadha mwingi ni mtumiaji kuingiza maelekezo na AI kutoa matokeo. Je, matokeo ni yasiyo sahihi? Programu inashughulikia makosa vipi ikiwa yatatokea? AI hulaumu mtumiaji au hupata muda wa kufafanua kosa?
+Kama ilivyotajwa awali, AI zalishi huwezesha ushirikiano kati ya mtumiaji na AI. Mara nyingi, mtumiaji huandika kidokezo na AI hutoa matokeo. Itakuwaje ikiwa matokeo si sahihi? Programu hushughulikiaje hitilafu zinapotokea? Je, AI humlaumu mtumiaji au huchukua muda kueleza hitilafu?
 
-Programu za AI zinapaswa kujengwa ili kupokea na kutoa maoni. Hii si tu kusaidia mfumo wa AI kuboresha bali pia hujenga uaminifu na watumiaji. Mzunguko wa maoni unapaswa kuzingatiwa katika muundo, mfano unaweza kuwa kidole gumba cha kidole cha juu au chini juu ya matokeo.
+Programu za AI zinapaswa kujengwa ili kupokea na kutoa maoni. Hili husaidia kuboresha mfumo wa AI na pia hujenga uaminifu kwa watumiaji. Muundo unapaswa kujumuisha mzunguko wa maoni; kwa mfano, watumiaji wanaweza kubofya alama ya dole gumba juu au chini kwenye matokeo.
 
-Njia nyingine ya kushughulikia hili ni kuwasiliana wazi uwezo na vikwazo vya mfumo. Wakati mtumiaji anapofanya kosa kwa kuomba kitu kinachozidi uwezo wa AI, pia inapaswa kuwepo njia ya kushughulikia hili, kama inavyoonyeshwa hapa chini.
+Njia nyingine ya kushughulikia hili ni kueleza kwa uwazi uwezo na mipaka ya mfumo. Mtumiaji anapofanya kosa kwa kuomba kitu kisichowezekana kwa uwezo wa AI, kunapaswa pia kuwa na njia ya kushughulikia hali hiyo, kama inavyoonyeshwa hapa chini.
 
-![Kutoa maoni na kushughulikia makosa](../../../translated_images/sw/feedback-loops.7955c134429a9466.webp)
+![Kutoa maoni na kushughulikia hitilafu](../../../translated_images/sw/feedback-loops.7955c134429a9466.webp?WT.mc_id=academic-105485-koreyst)
 
-Makosa ya mfumo ni ya kawaida katika programu ambapo mtumiaji anaweza kuhitaji msaada wa habari nje ya wigo wa AI au programu inaweza kuwa na kikomo cha maswali/somo kiasi gani mtumiaji anaweza kuanzisha muhtasari. Kwa mfano, programu ya AI iliyofunzwa na data juu ya masomo machache kama Historia na Hisabati huenda isiweze kushughulikia maswali kuhusu Jiografia. Ili kupunguza hili, mfumo wa AI unaweza kutoa jibu kama: "Samahani, bidhaa yetu imeshulizwa data katika masomo yafuatayo....., siwezi kujibu swali uliloomba."
+Hitilafu za mfumo hutokea mara nyingi katika programu. Mtumiaji anaweza kuhitaji usaidizi kuhusu taarifa zilizo nje ya upeo wa AI, au programu inaweza kuwa na kikomo cha idadi ya maswali/au mada ambazo mtumiaji anaweza kuzalisha muhtasari wake. Kwa mfano, programu ya AI iliyofunzwa kwa data ya mada chache, kama vile Historia na Hisabati, huenda isiweze kushughulikia maswali kuhusu Jiografia. Ili kupunguza tatizo hili, mfumo wa AI unaweza kujibu hivi: "Samahani, bidhaa yetu imefunzwa kwa data ya masomo yafuatayo....., siwezi kujibu swali ulilouliza."
 
-Programu za AI si kamili, kwa hivyo zitafanya makosa. Unapounda programu zako, unapaswa kuhakikisha unaweka nafasi ya maoni kutoka kwa watumiaji na utambuzi wa makosa kwa njia rahisi na inayoeleweka.
+Programu za AI si kamilifu, kwa hiyo bila shaka zitafanya makosa. Unapobuni programu zako, hakikisha unatoa nafasi kwa watumiaji kutoa maoni na unashughulikia hitilafu kwa njia rahisi na inayoelezeka kwa urahisi.
 
-## Zawadi ya Kazi
+## Kazi
 
-Chukua programu yoyote ya AI ulioijenga hadi sasa, fikiria kutekeleza hatua zifuatazo katika programu yako:
+Chagua programu zozote za AI ambazo umeunda kufikia sasa, kisha uzingatie kutekeleza hatua zifuatazo kwenye programu yako:
 
-- **Kupendeza:** Fikiria jinsi ya kufanya programu yako iwe ya kufurahisha zaidi. Je, unaongeza maelezo kila mahali? Je, unawahamasisha watumiaji kuchunguza? Unavyosema ujumbe wa makosa yako vipi?
+- **Kupendeza:** Fikiria jinsi unavyoweza kufanya programu yako ipendeze zaidi. Je, unaongeza maelezo kila mahali? Je, unamhimiza mtumiaji kuchunguza? Unatumia maneno gani katika ujumbe wako wa hitilafu?
 
-- **Uwezo wa Kutumika:** Kujenga programu ya wavuti. Hakikisha programu yako inavigwa kwa panya na kibodi.
+- **Urahisi wa kutumia:** Jenga programu ya wavuti. Hakikisha programu yako inaweza kutumiwa kwa urahisi kwa kutumia kipanya na kibodi.
 
-- **Uaminifu na uwazi:** Usiamini AI kabisa na matokeo yake, fikiria jinsi unavyoweza kuongeza mtu wa kweli katika mchakato wa kuthibitisha matokeo. Pia, fikiria na utekeleze njia nyingine za kufanikisha uaminifu na uwazi.
+- **Uaminifu na uwazi:** Usiiamini AI na matokeo yake kikamilifu; fikiria jinsi unavyoweza kumshirikisha binadamu katika mchakato ili kuthibitisha matokeo. Pia, fikiria na utekeleze njia nyingine za kujenga uaminifu na uwazi.
 
-- **Udhibiti:** Mpe mtumiaji udhibiti wa data wanazotoa kwa programu. Tekeleza njia mtumiaji anaweza kuchagua kujiunga na kuacha ukusanyaji data katika programu ya AI.
+- **Udhibiti:** Mpe mtumiaji udhibiti wa data anayotoa kwenye programu. Tekeleza njia inayomwezesha mtumiaji kuchagua kushiriki au kutoshiriki katika ukusanyaji wa data kwenye programu ya AI.
 
 <!-- ## [Post-lecture quiz](../../../12-designing-ux-for-ai-applications/quiz-url) -->
 
 ## Endelea Kujifunza!
 
-Baada ya kumaliza somo hili, angalia [Mkusanyiko wa Kujifunza AI Yenye Uzalishaji](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kuendelea kuongeza maarifa yako ya AI!
+Baada ya kukamilisha somo hili, angalia [mkusanyiko wetu wa mafunzo ya AI zalishi](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili uendelee kuongeza ujuzi wako wa AI zalishi!
 
-Nenda kwenye Somo la 13, ambapo tutaangalia jinsi ya [kukuaidia usalama wa programu za AI](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Nenda kwenye Somo la 13, ambapo tutaangalia jinsi ya [kulinda programu za AI](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

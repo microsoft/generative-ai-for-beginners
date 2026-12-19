@@ -73,11 +73,11 @@ LLMを分類するもう1つの方法は、オープンウェイト、オープ�
 
 LLMは、生成する出力によって分類することもできます。
 
-埋め込みモデルは、テキストを埋め込みと呼ばれる数値形式に変換できます。これは入力テキストを数値で表現したものです。埋め込みを使うと、単語や文の関係を機械が理解しやすくなります。また、分類モデルやクラスタリングモデルなど、数値データでより高い性能を発揮する他のモデルの入力として利用できます。埋め込みモデルは、転移学習によく使われます。この手法では、データが豊富にある代理タスク向けにモデルを構築し、その後、モデルの重み（埋め込み）を他の下流タスクで再利用します。このカテゴリの例として、[OpenAIの埋め込みモデル](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst)があります。
+埋め込みは、テキストを数値形式に変換できるモデル群です。この数値形式は埋め込みと呼ばれ、入力テキストを数値で表現したものです。埋め込みを使うと、機械が単語や文の関係を理解しやすくなります。また、数値データでより高い性能を発揮する分類モデルやクラスタリングモデルなど、他のモデルへの入力として利用できます。埋め込みモデルは、転移学習でよく使われます。転移学習では、豊富なデータがある代理タスク向けにモデルを構築し、その後、モデルの重み (埋め込み) は他の下流タスクで再利用されます。このカテゴリの例としては、 [OpenAIの埋め込み](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
 
 ![埋め込み](../../../translated_images/ja/Embedding.c3708fe988ccf760.webp?WT.mc_id=academic-105485-koreyst)
 
-画像生成モデルは、画像を生成するモデルです。これらのモデルは、画像編集、画像合成、画像変換によく使われます。画像生成モデルは、[LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst)などの大規模な画像データセットでトレーニングされることが多く、インペインティング、超解像、色付けの技術を使って、新しい画像を生成したり既存の画像を編集したりできます。例として、[GPT Imageモデル](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst)、[Stable Diffusionモデル](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst)、Imagenモデルがあります。
+画像生成モデルとは、画像を生成するモデルです。これらのモデルは、画像編集、画像合成、画像変換によく使用されます。画像生成モデルは、多くの場合、次のような大規模な画像データセット、たとえば [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst)などで学習され、新しい画像を生成したり、インペインティング、超解像、カラー化の技術を用いて既存の画像を編集したりするために使用できます。例としては [GPT Imageモデル](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusionモデル](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst)、Imagenモデルなどがあります。
 
 ![画像生成](../../../translated_images/ja/Image.349c080266a763fd.webp?WT.mc_id=academic-105485-koreyst)
 

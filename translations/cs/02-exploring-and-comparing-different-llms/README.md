@@ -1,196 +1,196 @@
-# Zkoumání a porovnávání různých LLM
+# Průzkum a porovnání různých LLM
 
-[![Zkoumání a porovnávání různých LLM](../../../translated_images/cs/02-lesson-banner.ef94c84979f97f60.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
+[![Průzkum a porovnání různých LLM](../../../translated_images/cs/02-lesson-banner.ef94c84979f97f60.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
 
-> _Kliknutím na obrázek výše zobrazíte video této lekce_
+> _Kliknutím na obrázek výše zobrazíte video k této lekci_
 
-V předchozí lekci jsme viděli, jak generativní AI mění technologickou scénu, jak fungují velké jazykové modely (LLM) a jak je může firma – jako náš startup – využít pro své případy užití a růst! V této kapitole chceme porovnat různé typy velkých jazykových modelů (LLM), abychom porozuměli jejich výhodám a nevýhodám.
+V předchozí lekci jsme viděli, jak generativní AI mění technologické prostředí, jak fungují velké jazykové modely (LLM) a jak je může firma, jako je náš startup, využít ve svých případech použití a růst! V této kapitole se zaměříme na porovnání různých typů velkých jazykových modelů (LLM) abychom porozuměli jejich výhodám a nevýhodám.
 
-Dalším krokem na cestě našeho startupu je prozkoumat současnou nabídku LLM a zjistit, které modely jsou vhodné pro náš případ užití.
+Dalším krokem na cestě našeho startupu je prozkoumat současné prostředí LLM a zjistit, které modely jsou vhodné pro náš případ použití.
 
 ## Úvod
 
-Tato lekce se bude věnovat:
+Tato lekce se zaměří na:
 
-- Různým typům LLM v současné nabídce.
-- Testování, iterování a porovnávání různých modelů pro váš případ užití v Azure.
-- Nasazení LLM.
+- Různé typy LLM v současném prostředí.
+- Testování, opakované upravování a porovnávání různých modelů pro váš případ použití v Azure.
+- Jak nasadit LLM.
 
 ## Cíle výuky
 
-Po dokončení této lekce budete schopni:
+Po absolvování této lekce budete umět:
 
-- Vybrat správný model pro svůj případ užití.
-- Porozumět tomu, jak testovat, iterovat a zlepšovat výkon modelu.
+- Vybrat správný model pro svůj případ použití.
+- Porozumět tomu, jak testovat, opakovaně upravovat a zlepšovat výkon modelu.
 - Vědět, jak firmy nasazují modely.
 
-## Seznamte se s různými typy LLM
+## Porozumění různým typům LLM
 
-LLM lze kategorizovat několika způsoby podle jejich architektury, trénovacích dat a případů užití. Porozumění těmto rozdílům našemu startupu pomůže vybrat správný model pro daný scénář a pochopit, jak testovat, iterovat a zlepšovat výkon.
+LLM lze rozdělit do více kategorií podle jejich architektury, trénovacích dat a případů použití. Pochopení těchto rozdílů našemu startupu pomůže vybrat správný model pro daný scénář a porozumět tomu, jak testovat, opakovaně upravovat a zlepšovat jeho výkon.
 
-Existuje mnoho různých typů LLM modelů. Výběr modelu závisí na tom, k čemu ho chcete používat, jaká máte data, kolik jste ochotni zaplatit a na dalších faktorech.
+Existuje mnoho různých typů modelů LLM. Výběr modelu závisí na tom, k čemu ho chcete používat, jaká máte data, kolik jste ochotni zaplatit a na dalších faktorech.
 
-Podle toho, zda chcete modely používat pro text, zvuk, video, generování obrázků a podobně, můžete zvolit jiný typ modelu.
+Podle toho, zda chcete modely používat pro generování textu, zvuku, videa, obrázků a podobně, můžete zvolit jiný typ modelu.
 
-- **Rozpoznávání zvuku a řeči**. Modely typu Whisper jsou stále užitečnými univerzálními modely pro rozpoznávání řeči, ale mezi současné možnosti pro produkční nasazení nyní patří také novější modely převodu řeči na text, jako jsou `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` a varianty s diarizací. Pro svůj scénář vyhodnoťte pokrytí jazyků, diarizaci, podporu v reálném čase, latenci a náklady. Další informace najdete v [dokumentaci OpenAI k převodu řeči na text](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst).
+- **Rozpoznávání zvuku a řeči**. Modely typu Whisper jsou stále užitečnými univerzálními modely pro rozpoznávání řeči, ale v současnosti se pro produkční nasazení nabízejí také novější modely převodu řeči na text, například `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, a varianty s diarizací. Pro svůj scénář zhodnoťte podporu jazyků, diarizaci, podporu práce v reálném čase, latenci a náklady. Další informace najdete v [dokumentaci OpenAI k převodu řeči na text](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst).
 
-- **Generování obrázků**. DALL-E a Midjourney jsou známé možnosti pro generování obrázků, ale současná obrazová rozhraní API OpenAI se zaměřují na modely GPT Image, jako je `gpt-image-2`, zatímco běžně se používají také Stable Diffusion, Imagen, Flux a další rodiny modelů. Porovnejte dodržování pokynů v zadání, podporu úprav, řízení stylu, bezpečnostní požadavky a licencování. Další informace najdete v [příručce OpenAI ke generování obrázků](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) a v kapitole 9 tohoto kurikula.
+- **Generování obrázků**. DALL-E a Midjourney jsou známé možnosti generování obrázků, ale současná obrazová rozhraní API OpenAI se soustředí na modely GPT Image, například `gpt-image-2`, zatímco běžnou volbou jsou také Stable Diffusion, Imagen, Flux a další rodiny modelů. Porovnejte dodržování pokynů, podporu úprav, řízení stylu, bezpečnostní požadavky a licencování. Další informace najdete v [průvodci OpenAI pro generování obrázků](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) a v kapitole 9 tohoto studijního plánu.
 
-- **Generování textu**. Textové modely dnes zahrnují špičkové modely, modely pro uvažování, menší modely s nízkou latencí i modely s otevřenými vahami. Mezi současné příklady patří modely OpenAI GPT-5.x, modely Anthropic Claude 4.x, modely Google Gemini 3.x, modely Meta Llama 4 a modely Mistral. Nevybírejte pouze podle data vydání nebo ceny; porovnejte kvalitu při plnění úloh, latenci, velikost kontextového okna, využití nástrojů, bezpečnostní chování, dostupnost v jednotlivých regionech a celkové náklady. [Katalog modelů Microsoft Foundry](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) je vhodným místem pro porovnávání modelů dostupných v Azure.
+- **Generování textu**. Textové modely dnes zahrnují špičkové modely, modely pro uvažování, menší modely s nízkou latencí i modely s otevřenými vahami. Mezi současné příklady patří modely OpenAI GPT-5.x, Anthropic Claude 4.x, Google Gemini 3.x, Meta Llama 4 a Mistral. Nevybírejte pouze podle data vydání nebo ceny; porovnejte kvalitu při plnění úkolů, latenci, délku kontextového okna, používání nástrojů, bezpečnostní chování, dostupnost v regionech a celkové náklady. Dobrým místem pro porovnání modelů dostupných v Azure je [katalog modelů Microsoft Foundry](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) .
 
-- **Multimodalita**. Mnoho současných modelů dokáže zpracovávat více než jen text. Některé přijímají obrazové, zvukové nebo video vstupy, některé mohou volat nástroje a specializované modely dokážou generovat obrázky, zvuk nebo video. Například současné modely OpenAI podporují textový a obrazový vstup, modely Gemini mohou v závislosti na variantě podporovat textové, kódové, obrazové, zvukové a video vstupy a Llama 4 Scout a Maverick jsou multimodální modely s otevřenými vahami již ze své podstaty. Než na daném modelu založíte pracovní postup, vždy si na jeho kartě ověřte podporované vstupní a výstupní modality.
+- **Multimodalita**. Mnoho současných modelů dokáže zpracovávat více než jen text. Některé přijímají obrazový, zvukový nebo video vstup, některé mohou volat nástroje a specializované modely dokážou generovat obrázky, zvuk nebo video. Například současné modely OpenAI podporují textový a obrazový vstup, modely Gemini mohou v závislosti na variantě podporovat textový, kódový, obrazový, zvukový a video vstup a modely Llama 4 Scout a Maverick jsou multimodální modely s otevřenými vahami. Než na konkrétním modelu založíte pracovní postup, vždy si ověřte podporované vstupní a výstupní modality v jeho kartě.
 
-Výběrem modelu získáte určité základní schopnosti, které však nemusí stačit. Firmy často mají vlastní data, o kterých je nějakým způsobem potřeba informovat LLM. Existuje několik různých možností, jak k tomu přistoupit; více se o nich dozvíte v následujících částech.
+Výběr modelu vám zajistí určité základní schopnosti, které však nemusí stačit. Často máte firemní data, o kterých potřebujete LLM nějakým způsobem informovat. Existuje několik různých přístupů, kterým se budeme podrobněji věnovat v následujících částech.
 
 ### Základní modely a LLM
 
-Termín základní model [vytvořili výzkumníci ze Stanfordu](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) a definovali ho jako model AI, který splňuje určitá kritéria, například:
+Pojem základní model [vytvořili výzkumníci ze Stanfordu](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) a definovali ho jako model AI, který splňuje určitá kritéria, například:
 
-- **Jsou trénovány pomocí učení bez učitele nebo samoučením**, což znamená, že se trénují na neoznačených multimodálních datech a pro proces trénování nevyžadují lidskou anotaci ani označování dat.
+- **Je trénován pomocí učení bez učitele nebo samoučením**, což znamená, že je trénován na neoznačených multimodálních datech a jeho trénování nevyžaduje lidskou anotaci ani označování dat.
 - **Jde o velmi rozsáhlé modely**, založené na velmi hlubokých neuronových sítích trénovaných na miliardách parametrů.
-- **Obvykle mají sloužit jako „základ“ pro další modely**, což znamená, že je lze použít jako výchozí bod pro vytváření dalších modelů, například pomocí dolaďování.
+- **Obvykle mají sloužit jako „základ“ pro další modely**, což znamená, že mohou posloužit jako výchozí bod pro vytváření dalších modelů, například pomocí doladění.
 
 ![Základní modely a LLM](../../../translated_images/cs/FoundationModel.e4859dbb7a825c94.webp?WT.mc_id=academic-105485-koreyst)
 
-Zdroj obrázku: [Základní průvodce základními modely a velkými jazykovými modely | Babar M Bhatti | Medium
+Zdroj obrázku: [Základní průvodce základními modely a velkými jazykovými modely | od Babar M Bhattiho | Medium
 ](https://thebabar.medium.com/essential-guide-to-foundation-models-and-large-language-models-27dab58f7404)
 
-Abychom tento rozdíl ještě více objasnili, uveďme jako historický příklad ChatGPT. První verze ChatGPT používaly jako základní model GPT-3.5. OpenAI pak využila data specifická pro konverzaci a techniky zarovnání a vytvořila vyladěnou verzi, která dosahovala lepších výsledků v konverzačních scénářích, například u chatbotů. Moderní služby AI často přepínají mezi několika variantami modelů, takže název služby a název modelu, který je v jejím základu, nemusí být vždy totožné.
+Pro další objasnění tohoto rozdílu uveďme jako historický příklad ChatGPT. První verze ChatGPT používaly jako základní model GPT-3.5. OpenAI pak využila data zaměřená na chat a techniky zarovnání, aby vytvořila doladěnou verzi, která lépe fungovala v konverzačních scénářích, například v chatbotech. Moderní služby AI často přepínají mezi několika variantami modelů, takže název služby a název podkladového modelu nemusí být vždy totožné.
 
 ![Základní model](../../../translated_images/cs/Multimodal.2c389c6439e0fc51.webp?WT.mc_id=academic-105485-koreyst)
 
 Zdroj obrázku: [2108.07258.pdf (arxiv.org)](https://arxiv.org/pdf/2108.07258.pdf?WT.mc_id=academic-105485-koreyst)
 
-### Modely s otevřenými vahami / open source a proprietární modely
+### Modely s otevřenými vahami/modely s otevřeným zdrojovým kódem a proprietární modely
 
-Dalším způsobem kategorizace LLM je rozdělení na modely s otevřenými vahami, modely open source a proprietární modely.
+Dalším způsobem, jak kategorizovat LLM, je rozlišovat, zda mají otevřené váhy, otevřený zdrojový kód, nebo jsou proprietární.
 
-Modely open source a modely s otevřenými vahami zpřístupňují artefakty modelu ke kontrole, stažení nebo úpravám, jejich licence se však liší. Některé jsou plně open source, jiné jsou modely s otevřenými vahami, které mají omezení použití. Mohou být užitečné, když firma potřebuje větší kontrolu nad nasazením, umístěním dat, náklady nebo možnostmi přizpůsobení. Týmy však před jejich použitím v produkčním prostředí stále musí zkontrolovat licenční podmínky, náklady na provoz, údržbu, aktualizace zabezpečení a kvalitu vyhodnocení. Příklady zahrnují [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), některé [modely Mistral](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst) a mnoho modelů hostovaných na [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst).
+U modelů s otevřeným zdrojovým kódem a modelů s otevřenými vahami jsou artefakty modelu dostupné ke kontrole, stažení nebo přizpůsobení, jejich licence se však liší. Některé jsou plně open source, zatímco jiné mají otevřené váhy, ale jejich použití podléhá omezením. Mohou být užitečné, když firma potřebuje větší kontrolu nad nasazením, umístěním dat, náklady nebo přizpůsobením. Před produkčním nasazením je však stále třeba zkontrolovat licenční podmínky, náklady na provoz, údržbu, bezpečnostní aktualizace a kvalitu vyhodnocení. Mezi příklady patří [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), některé [modely Mistral](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst)a mnoho modelů hostovaných na [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst).
 
-Proprietární modely vlastní a hostuje jejich poskytovatel. Tyto modely jsou často optimalizované pro spravované produkční použití a mohou nabízet kvalitní podporu, bezpečnostní systémy, integraci nástrojů a škálovatelnost. Zákazníci však obvykle nemohou kontrolovat ani upravovat váhy modelu a musí si prostudovat podmínky poskytovatele týkající se ochrany soukromí, uchovávání dat, dodržování předpisů a přijatelného použití. Příklady zahrnují [modely OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst) a [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst).
+Proprietární modely vlastní a hostuje poskytovatel. Tyto modely jsou často optimalizované pro spravované produkční použití a mohou nabízet kvalitní podporu, bezpečnostní systémy, integraci nástrojů a škálovatelnost. Zákazníci však obvykle nemohou prohlížet ani upravovat váhy modelu a musí si ověřit podmínky poskytovatele týkající se ochrany soukromí, uchovávání dat, dodržování předpisů a přijatelného použití. Mezi příklady patří [modely OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst)a [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst).
 
-### Vkládání, generování obrázků a generování textu a kódu
+### Vkládání versus generování obrázků versus generování textu a kódu
 
 LLM lze také kategorizovat podle výstupu, který generují.
 
-Vkládání představuje skupinu modelů, které dokážou převést text do číselné podoby zvané vektorová reprezentace neboli embedding. Jde o číselné znázornění vstupního textu. Vektory usnadňují strojům porozumět vztahům mezi slovy nebo větami a mohou sloužit jako vstupy pro jiné modely, například klasifikační nebo shlukovací modely, které dosahují lepších výsledků s číselnými daty. Modely pro tvorbu vektorových reprezentací se často používají při transfer learningu, kdy se model vytváří pro pomocnou úlohu, pro niž existuje velké množství dat, a jeho váhy (vektorové reprezentace) se pak znovu použijí pro další navazující úlohy. Příkladem této kategorie jsou [vektorové reprezentace OpenAI](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
+Vkládání jsou reprezentace textu převedené do číselné podoby, nazývané vektorové reprezentace (embeddings). Usnadňují strojům porozumět vztahům mezi slovy nebo větami a jiné modely je mohou využívat jako vstup, například klasifikační modely nebo modely shlukování, které dosahují lepších výsledků s číselnými daty. Modely pro vytváření vektorových reprezentací se často používají při transferovém učení: model se natrénuje pro náhradní úlohu, pro kterou je k dispozici velké množství dat, a jeho váhy se pak (vektorové reprezentace) znovu použijí pro jiné navazující úlohy. Příkladem této kategorie jsou [vektorové reprezentace OpenAI](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
 
 ![Vektorová reprezentace](../../../translated_images/cs/Embedding.c3708fe988ccf760.webp?WT.mc_id=academic-105485-koreyst)
 
-Modely pro generování obrázků jsou modely, které obrázky vytvářejí. Často se používají k úpravám, syntéze a transformaci obrázků. Tyto modely se často trénují na rozsáhlých datových sadách obrázků, například [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), a lze je použít k vytváření nových obrázků nebo úpravě stávajících obrázků pomocí technik doplňování chybějících částí, zvýšení rozlišení a kolorování. Příklady zahrnují [modely GPT Image](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [modely Stable Diffusion](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst) a modely Imagen.
+Modely pro generování obrázků vytvářejí obrázky. Často se používají k úpravám obrázků, syntéze obrázků a převodu obrázků. Obvykle se trénují na rozsáhlých souborech obrazových dat, například [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), a lze je použít k vytváření nových obrázků nebo k úpravám stávajících obrázků pomocí technik doplňování chybějících částí, zvýšení rozlišení a kolorování. Mezi příklady patří [modely GPT Image](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [modely Stable Diffusion](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst)a modely Imagen.
 
 ![Generování obrázků](../../../translated_images/cs/Image.349c080266a763fd.webp?WT.mc_id=academic-105485-koreyst)
 
-Modely pro generování textu a kódu jsou modely, které vytvářejí text nebo kód. Často se používají ke shrnování textu, překladu a zodpovídání otázek. Modely pro generování textu se často trénují na rozsáhlých textových datových sadách, například [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst), a lze je použít k vytváření nového textu nebo zodpovídání otázek. Modely pro generování kódu, jako je [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst), se často trénují na rozsáhlých datových sadách kódu, například na GitHubu, a lze je použít k vytváření nového kódu nebo opravám chyb v existujícím kódu.
+Modely pro generování textu a kódu vytvářejí text nebo kód. Často se používají k sumarizaci textu, překladu a zodpovídání otázek. Modely pro generování textu se obvykle trénují na rozsáhlých textových souborech, například [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst), a lze je použít k vytváření nového textu nebo k zodpovídání otázek. Modely pro generování kódu, jako například [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst), se často trénují na rozsáhlých souborech kódu, například z GitHubu, a lze je použít k vytváření nového kódu nebo opravě chyb v existujícím kódu.
 
 ![Generování textu a kódu](../../../translated_images/cs/Text.a8c0cf139e5cc2a0.webp?WT.mc_id=academic-105485-koreyst)
 
-### Architektura encoder-decoder a pouze decoder
+### Architektura kodér-dekodér versus pouze dekodér
 
-Když budeme mluvit o různých typech architektur LLM, použijme přirovnání.
+K vysvětlení různých typů architektur LLM použijme přirovnání.
 
-Představte si, že vám manažer zadal úkol napsat pro studenty kvíz. Máte dva kolegy; jeden má na starosti tvorbu obsahu a druhý jeho kontrolu.
+Představte si, že vám vedoucí zadal úkol připravit kvíz pro studenty. Máte dva kolegy; jeden má na starosti tvorbu obsahu a druhý jeho kontrolu.
 
-Tvůrce obsahu připomíná model pouze s decoderem: může se podívat na téma, zkontrolovat, co už jste napsali, a pak pokračovat v generování obsahu na základě tohoto kontextu. Velmi dobře vytváří poutavý a informativní obsah, ale nemusí být vždy nejlepší volbou, když je úkolem pouze klasifikovat, vyhledávat nebo kódovat informace. Příklady rodin modelů pouze s decoderem zahrnují modely GPT a Llama.
+Tvůrce obsahu připomíná model pouze s dekodérem: může se podívat na téma, přečíst si, co jste už napsali, a pokračovat v tvorbě obsahu na základě tohoto kontextu. Velmi dobře píše poutavý a informativní obsah, ale nemusí být nejlepší volbou, pokud je úkolem pouze klasifikovat, vyhledat nebo zakódovat informace. Mezi příklady rodin modelů pouze s dekodérem patří modely GPT a Llama.
 
-Kontrolor připomíná model pouze s encoderem: prohlíží si napsaný kurz a odpovědi, všímá si vztahů mezi nimi a rozumí kontextu, ale neumí dobře vytvářet obsah. Příkladem modelu pouze s encoderem je BERT.
+Kontrolor připomíná model pouze s kodérem: prohlíží si napsaný kurz a odpovědi, všímá si vztahů mezi nimi a rozumí kontextu, ale neumí dobře vytvářet obsah. Příkladem modelu pouze s kodérem je BERT.
 
-Představte si, že by někdo dokázal kvíz vytvořit i zkontrolovat; šlo by o model encoder-decoder. Příklady jsou BART a T5.
+Představte si, že bychom měli také někoho, kdo by dokázal kvíz vytvořit i zkontrolovat. To by byl model kodér-dekodér. Příkladem jsou BART a T5.
 
-### Služba a model
+### Služba versus model
 
-Nyní si vysvětlíme rozdíl mezi službou a modelem. Služba je produkt nabízený poskytovatelem cloudových služeb a často jde o kombinaci modelů, dat a dalších komponent. Model je základní komponentou služby a často jde o základní model, například LLM.
+Nyní si vysvětlíme rozdíl mezi službou a modelem. Služba je produkt nabízený poskytovatelem cloudových služeb a často jde o kombinaci modelů, dat a dalších komponent. Model je základní součástí služby a často jde o základní model, například LLM.
 
-Služby bývají optimalizované pro produkční použití a díky grafickému uživatelskému rozhraní se často používají snadněji než modely. Služby však nemusí být vždy dostupné zdarma a jejich používání může vyžadovat předplatné nebo platbu výměnou za využití vybavení a prostředků vlastníka služby, optimalizaci výdajů a snadné škálování. Příkladem služby je [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst), která nabízí tarif s platbou podle využití, což znamená, že uživatelům se účtuje částka úměrná tomu, jak moc službu používají. Azure OpenAI Service kromě schopností modelů nabízí také zabezpečení na podnikové úrovni a rámec pro odpovědnou AI.
+Služby bývají optimalizované pro produkční použití a jejich používání prostřednictvím grafického uživatelského rozhraní je často snazší než používání samotných modelů. Ne vždy jsou však dostupné zdarma a jejich používání může vyžadovat předplatné nebo platbu. Na oplátku můžete využívat vybavení a zdroje vlastníka služby, optimalizovat náklady a snadno škálovat. Příkladem služby je [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst), která nabízí cenový plán s průběžnými platbami, kdy uživatelé platí úměrně tomu, jak často službu používají. Azure OpenAI Service kromě možností modelů nabízí také zabezpečení na podnikové úrovni a rámec pro odpovědnou AI.
 
-Modely jsou artefakty neuronových sítí: parametry, váhy, architektura, tokenizer a podpůrná konfigurace. Spouštění modelu lokálně nebo v soukromém prostředí vyžaduje vhodný hardware, infrastrukturu pro provoz, monitorování a buď kompatibilní licenci open source / s otevřenými vahami, nebo komerční licenci. Modely s otevřenými vahami, jako jsou Llama 4 nebo modely Mistral, lze hostovat vlastními silami, stále však vyžadují výpočetní výkon a provozní odborné znalosti.
+Modely jsou artefakty neuronových sítí: parametry, váhy, architektura, tokenizer a podpůrná konfigurace. Provoz modelu lokálně nebo v soukromém prostředí vyžaduje vhodný hardware, infrastrukturu pro obsluhu, monitorování a kompatibilní licenci open source/nebo open-weight, případně komerční licenci. Modely s otevřenými vahami, jako jsou Llama 4 nebo modely Mistral, lze hostovat samostatně, stále však vyžadují výpočetní výkon a provozní odborné znalosti.
 
-## Jak v Azure testovat a iterovat s různými modely a porozumět jejich výkonu
+## Jak v Azure testovat a opakovaně upravovat různé modely, abyste porozuměli jejich výkonu
 
-Jakmile náš tým prozkoumá současnou nabídku LLM a vybere několik vhodných kandidátů pro své scénáře, dalším krokem je otestovat je na vlastních datech a při vlastním pracovním zatížení. Jde o iterativní proces založený na experimentech a měřeních.
-Většina modelů zmíněných v předchozích odstavcích (modely OpenAI, modely s otevřenými vahami, jako jsou Llama 4 a Mistral, a modely Hugging Face) je dostupná v [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).
+Jakmile náš tým prozkoumá současné prostředí LLM a určí několik vhodných kandidátů pro své scénáře, dalším krokem je otestovat je na vlastních datech a pracovní zátěži. Jde o opakující se proces založený na experimentech a měřeních.
+Většina modelů, které jsme zmínili v předchozích odstavcích (modely OpenAI, modely s otevřenými vahami, jako jsou Llama 4 a Mistral, a modely z Hugging Face) je k dispozici v [modelech Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).
 
-[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), dříve Azure AI Studio/Azure AI Foundry, je jednotná platforma Azure pro vytváření aplikací a agentů AI. Vývojářům pomáhá spravovat celý životní cyklus od experimentování a vyhodnocování až po nasazení, monitorování a správu. Katalog modelů v Microsoft Foundry umožňuje uživatelům:
+[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), dříve Azure AI Studio/Azure AI Foundry je jednotná platforma Azure pro tvorbu aplikací a agentů AI. Vývojářům pomáhá spravovat celý životní cyklus od experimentování a vyhodnocování až po nasazení, monitorování a správu. Katalog modelů v Microsoft Foundry uživatelům umožňuje:
 
-- Najít v katalogu požadovaný základní model, včetně modelů prodávaných Azure i modelů od partnerských a komunitních poskytovatelů. Uživatelé mohou filtrovat podle úlohy, poskytovatele, licence, možnosti nasazení nebo názvu.
+- Najít v katalogu požadovaný základní model, včetně modelů prodávaných společností Azure i modelů od partnerských a komunitních poskytovatelů. Uživatelé mohou filtrovat podle úlohy, poskytovatele, licence, možnosti nasazení nebo názvu.
 
 ![Katalog modelů](../../../translated_images/cs/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp?WT.mc_id=academic-105485-koreyst)
 
-- Prohlédnout si kartu modelu, která obsahuje podrobný popis zamýšleného použití a trénovacích dat, ukázky kódu a výsledky vyhodnocení v interní knihovně vyhodnocení.
+- Prohlédnout si kartu modelu, včetně podrobného popisu zamýšleného použití a trénovacích dat, ukázek kódu a výsledků vyhodnocení v interní knihovně vyhodnocení.
 
 ![Karta modelu](../../../translated_images/cs/ModelCard.598051692c6e400d.webp?WT.mc_id=academic-105485-koreyst)
 
-- Porovnat srovnávací testy modelů a datových sad dostupných v oboru a zjistit, který model nejlépe odpovídá obchodnímu scénáři, pomocí podokna [Srovnávací testy modelů](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst).
+- Porovnat srovnávací testy napříč modely a datovými sadami dostupnými v oboru a posoudit, který z nich vyhovuje obchodnímu scénáři, a to prostřednictvím podokna [Srovnávací testy modelů](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst) .
 
 ![Srovnávací testy modelů](../../../translated_images/cs/ModelBenchmarks.254cb20fbd06c03a.webp?WT.mc_id=academic-105485-koreyst)
 
-- Doladit podporované modely na vlastních trénovacích datech a zlepšit jejich výkon při konkrétním pracovním zatížení s využitím možností experimentování a sledování v Microsoft Foundry.
+- Doladit podporované modely na vlastních trénovacích datech a zlepšit jejich výkon v konkrétní pracovní zátěži s využitím možností experimentování a sledování v Microsoft Foundry.
 
 ![Doladění modelu](../../../translated_images/cs/FineTuning.aac48f07142e36fd.webp?WT.mc_id=academic-105485-koreyst)
 
-- Nasadit původní předtrénovaný model nebo jeho doladěnou verzi na vzdálený koncový bod pro odvozování v reálném čase s využitím spravovaného výpočetního prostředí nebo možností bezserverového nasazení, aby ho mohly používat aplikace.
+- Nasadit původní předtrénovaný model nebo jeho doladěnou verzi na vzdálený koncový bod pro odvozování v reálném čase, a to pomocí spravovaného výpočetního prostředí nebo možností bezserverového nasazení, aby ho mohly využívat aplikace.
 
 ![Nasazení modelu](../../../translated_images/cs/ModelDeploy.890da48cbd0bccdb.webp?WT.mc_id=academic-105485-koreyst)
 
 > [!NOTE]
-> Ne všechny modely v katalogu jsou momentálně dostupné pro doladění a/nebo nasazení s platbou podle spotřeby. Podrobnosti o možnostech a omezeních modelu najdete na jeho kartě.
+> Ne všechny modely v katalogu jsou aktuálně dostupné pro dolaďování a/ani pro nasazení s platbou podle využití. Podrobnosti o možnostech a omezeních modelu najdete na jeho kartě.
 
-## Zlepšování výsledků LLM
+## Jak zlepšit výsledky LLM
 
-S naším startupovým týmem jsme prozkoumali různé druhy LLM a cloudovou platformu (Microsoft Foundry), která nám umožňuje porovnávat různé modely, vyhodnocovat je na testovacích datech, zlepšovat jejich výkon a nasazovat je na inferenčních koncových bodech.
+S naším startupovým týmem jsme prozkoumali různé typy LLM a cloudovou platformu (Microsoft Foundry) která nám umožňuje porovnávat různé modely, vyhodnocovat je na testovacích datech, zlepšovat jejich výkon a nasazovat je na koncové body pro inferenci.
 
-Kdy by ale měli zvážit doladění modelu namísto použití předtrénovaného modelu? Existují i jiné přístupy ke zlepšení výkonu modelu u konkrétních úloh?
+Kdy by ale měli zvážit doladění modelu místo použití předtrénovaného modelu? Existují i jiné způsoby, jak zlepšit výkon modelu při konkrétních úlohách?
 
-Podnik může využít několik přístupů, aby získal od LLM potřebné výsledky. Při nasazení LLM do produkčního prostředí můžete vybírat z různých typů modelů s různou mírou trénování a různou úrovní složitosti, nákladů a kvality. Zde je několik různých přístupů:
+Podniky mohou dosáhnout požadovaných výsledků s LLM několika způsoby. Při nasazování LLM do produkčního prostředí si můžete vybrat různé typy modelů s různou mírou trénování a různou úrovní složitosti, nákladů a kvality. Zde je několik možných přístupů:
 
-- **Inženýrství promptů s kontextem**. Cílem je poskytnout při zadávání promptu dostatek kontextu, abyste získali požadované odpovědi.
+- **Prompt engineering s kontextem**. Jde o to, abyste při zadávání promptu poskytli dostatek kontextu a získali tak potřebné odpovědi.
 
-- **Generování s rozšířeným vyhledáváním (RAG)**. Vaše data mohou například existovat v databázi nebo na webovém koncovém bodu. Aby tato data nebo jejich podmnožina byla zahrnuta při zadávání promptu, můžete načíst relevantní data a přidat je do promptu uživatele.
+- **Generování rozšířené o vyhledávání, RAG**. Vaše data mohou být například v databázi nebo na webovém koncovém bodě. Chcete-li zajistit, aby tato data nebo jejich podmnožina byla zahrnuta do promptu, můžete načíst relevantní data a přidat je do uživatelského promptu.
 
-- **Doladěný model**. V tomto případě model dále trénujete na vlastních datech, díky čemuž je přesnější a lépe reaguje na vaše potřeby, ale může to být nákladné.
+- **Dolaďování modelu**. V tomto případě model dále trénujete na vlastních datech, díky čemuž je přesnější a lépe reaguje na vaše potřeby, ale může to být nákladné.
 
 ![Nasazení LLM](../../../translated_images/cs/Deploy.18b2d27412ec8c02.webp?WT.mc_id=academic-105485-koreyst)
 
 Zdroj obrázku: [Čtyři způsoby nasazení LLM v podnicích | Blog Fiddler AI](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
 
-### Inženýrství promptů s kontextem
+### Prompt engineering s kontextem
 
-Předtrénované LLM velmi dobře zvládají obecné úlohy zpracování přirozeného jazyka, a to i tehdy, když jim zadáte jen krátký prompt, například větu k dokončení nebo otázku – takzvané učení „zero-shot“.
+Předtrénované LLM velmi dobře zvládají obecné úlohy v přirozeném jazyce, a to i při zadání krátkého promptu, například věty k doplnění nebo otázky – jde o takzvané učení „zero-shot“.
 
-Čím lépe však uživatel svou otázku vymezí podrobným zadáním a příklady – tedy kontextem –, tím přesnější bude odpověď a tím lépe bude odpovídat očekáváním uživatele. V takovém případě mluvíme o učení „one-shot“, pokud prompt obsahuje pouze jeden příklad, a o učení „few-shot“, pokud obsahuje více příkladů.
-Inženýrství promptů s kontextem je nejúspornější způsob, jak začít.
+Čím lépe však uživatel dokáže svou otázku formulovat pomocí podrobného zadání a příkladů – tedy kontextu –, tím přesnější bude odpověď a tím více bude odpovídat jeho očekáváním. Pokud prompt obsahuje pouze jeden příklad, mluvíme o učení „one-shot“, zatímco při více příkladech jde o učení „few-shot“.
+Prompt engineering s kontextem je nejvýhodnější způsob, jak začít.
 
-### Generování s rozšířeným vyhledáváním (RAG)
+### Generování rozšířené o vyhledávání (RAG)
 
-LLM mají omezení: k vytvoření odpovědi mohou použít pouze data, která byla využita při jejich trénování. To znamená, že neznají skutečnosti, které nastaly až po dokončení jejich trénování, a nemají přístup k neveřejným informacím (například k firemním datům).
-To lze vyřešit pomocí RAG, techniky, která rozšiřuje prompt o externí data ve formě úryvků dokumentů a zohledňuje limity délky promptu. Podporují ji nástroje pro vektorové databáze (například [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)), které načítají užitečné úryvky z různých předem definovaných zdrojů dat a přidávají je do kontextu promptu.
+LLM mají omezení: při generování odpovědi mohou používat pouze data, která byla využita při jejich trénování. To znamená, že neznají fakta, k nimž došlo po dokončení trénování, a nemohou přistupovat k neveřejným informacím ((například firemním datům)).
+To lze vyřešit pomocí RAG, techniky, která rozšiřuje prompt o externí data ve formě úryvků dokumentů s ohledem na omezení délky promptu. Podporují ji nástroje vektorových databází (jako je [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)) které načítají užitečné úryvky z různých předem definovaných zdrojů dat a přidávají je do kontextu promptu.
 
-Tato technika je velmi užitečná, když podnik nemá dostatek dat, času nebo zdrojů na doladění LLM, ale přesto chce zlepšit výkon u konkrétní úlohy a omezit riziko halucinovaných, zastaralých nebo nepodložených odpovědí.
+Tato technika je velmi užitečná, když podnik nemá dostatek dat, času ani prostředků na doladění LLM, ale přesto chce zlepšit jeho výkon při konkrétní úloze a omezit riziko halucinovaných, zastaralých nebo nepodložených odpovědí.
 
-### Doladěný model
+### Dolaďování modelu
 
-Doladění je proces, který využívá transfer learning k „přizpůsobení“ modelu následné úloze nebo řešení konkrétního problému. Na rozdíl od učení few-shot a RAG vede k vytvoření nového modelu s aktualizovanými váhami a posuny. Vyžaduje sadu trénovacích příkladů, z nichž každý sestává z jednoho vstupu (promptu) a příslušného výstupu (dokončení).
-Tento přístup je vhodnější, pokud:
+Dolaďování je proces, který využívá transferové učení k „přizpůsobení“ modelu následné úloze nebo řešení konkrétního problému. Na rozdíl od učení few-shot a RAG vede k vytvoření nového modelu s aktualizovanými váhami a biasy. Vyžaduje sadu trénovacích příkladů, z nichž každý sestává z jednoho vstupu ((promptu)) a odpovídajícího výstupu ((dokončení).).
+Tento přístup je vhodné zvolit, pokud:
 
-- **Používáte menší modely určené pro konkrétní úlohy**. Podnik chce doladit menší model pro úzce zaměřenou úlohu, místo aby opakovaně zadával prompty většímu špičkovému modelu, a získat tak nákladově efektivnější a rychlejší řešení.
+- **Používáte menší modely pro konkrétní úlohy**. Podnik chce doladit menší model pro úzce vymezenou úlohu, místo aby opakovaně zadával prompty většímu špičkovému modelu. Výsledkem je nákladově efektivnější a rychlejší řešení.
 
-- **Zohledňujete latenci**. Latence je pro konkrétní případ použití důležitá, takže nelze použít velmi dlouhé prompty, nebo se počet příkladů, ze kterých by se měl model učit, nevejde do limitu délky promptu.
+- **Zohledňujete latenci**. Latence je pro daný případ použití důležitá, takže není možné používat velmi dlouhé prompty, nebo se do limitu délky promptu nevejde počet příkladů, z nichž se má model učit.
 
-- **Přizpůsobujete stabilní chování**. Podnik má mnoho kvalitních příkladů a chce, aby model důsledně dodržoval vzorec úlohy, výstupní formát, tón nebo styl specifický pro danou doménu. Pokud je hlavním problémem aktuálnost faktů nebo soukromé znalosti, které se často mění, použijte RAG a nespoléhejte se pouze na doladění.
+- **Přizpůsobujete stabilní chování**. Podnik má mnoho kvalitních příkladů a chce, aby model důsledně dodržoval určitý vzor úlohy, formát výstupu, tón nebo styl specifický pro danou oblast. Pokud je hlavním problémem potřeba aktuálních faktů nebo soukromých znalostí, které se často mění, použijte místo samotného dolaďování RAG.
 
-### Trénovaný model
+### Trénování modelu
 
-Trénování LLM od začátku je bezpochyby nejobtížnějším a nejsložitějším přístupem, který vyžaduje obrovské množství dat, kvalifikované pracovníky a odpovídající výpočetní výkon. O této možnosti by se mělo uvažovat pouze v případě, že podnik má specifický případ použití v určité doméně a velké množství dat zaměřených na tuto doménu.
+Trénování LLM od začátku je bezpochyby nejobtížnější a nejsložitější přístup. Vyžaduje obrovské množství dat, kvalifikované odborníky a odpovídající výpočetní výkon. Tuto možnost je vhodné zvážit pouze v případě, že má podnik konkrétní případ použití v určité oblasti a velké množství dat zaměřených na tuto oblast.
 
 ## Ověření znalostí
 
-Jaký přístup by mohl být vhodný ke zlepšení výsledků generování LLM?
+Jakým přístupem lze zlepšit výsledky generování LLM?
 
-1. Inženýrství promptů s kontextem
+1. Prompt engineering s kontextem
 1. RAG
-1. Doladěný model
+1. Dolaďování modelu
 
-O: Pomoci mohou všechny tři přístupy. Pro rychlé zlepšení začněte inženýrstvím promptů a kontextem. Pokud model potřebuje aktuální fakta nebo soukromá firemní data, použijte RAG. Doladění zvolte, když máte dostatek kvalitních příkladů a potřebujete, aby model důsledně dodržoval konkrétní úlohu, formát, tón nebo vzorec specifický pro danou doménu.
+A: Pomoci mohou všechny tři přístupy. Začněte prompt engineeringem a kontextem, které přinesou rychlé zlepšení, a použijte RAG, když model potřebuje aktuální fakta nebo soukromá firemní data. Dolaďování zvolte, pokud máte dostatek kvalitních příkladů a potřebujete, aby model důsledně dodržoval určitou úlohu, formát, tón nebo vzor typický pro danou oblast.
 
 ## 🚀 Výzva
 
@@ -198,9 +198,9 @@ Přečtěte si více o tom, jak můžete [využít RAG](https://learn.microsoft.
 
 ## Skvělá práce, pokračujte v učení
 
-Po dokončení této lekce se podívejte na naši [kolekci výukových materiálů o generativní AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a dále rozšiřujte své znalosti generativní AI!
+Po dokončení této lekce se podívejte na naši kolekci [vzdělávacích materiálů o generativní AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a dále rozšiřujte své znalosti generativní AI!
 
-Přejděte k lekci 3, kde se podíváme na to, jak [zodpovědně vytvářet řešení s generativní AI](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)!
+Přejděte k lekci 3, kde se podíváme na to, jak [odpovědně tvořit pomocí generativní AI](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

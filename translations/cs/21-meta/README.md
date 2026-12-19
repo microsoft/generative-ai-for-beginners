@@ -2,66 +2,72 @@
 
 ## Úvod 
 
-V této lekci se budeme věnovat: 
+V této lekci se zaměříme na: 
 
-- Prozkoumáme dva hlavní modely rodiny Meta – Llama 3.1 a Llama 3.2 – a také aktuálně dostupné alternativy použité v ukázkách kódu (Llama 3.3 a Llama 4) 
-- Porozumíme případům použití a scénářům pro jednotlivé modely 
-- Ukážeme jedinečné funkce jednotlivých modelů na příkladech kódu 
+- Prozkoumání dvou hlavních modelů rodiny Meta – Llama 3.1 a Llama 3.2 – a také aktuálně dostupných alternativ použitých v ukázkách kódu (Llama 3.3 a Llama 4) 
+- Porozumění případům použití a scénářům pro jednotlivé modely 
+- Ukázku kódu, která představuje jedinečné vlastnosti jednotlivých modelů 
 
 
 ## Rodina modelů Meta 
 
-V této lekci prozkoumáme 2 modely z rodiny Meta, neboli „Llama Herd“ – Llama 3.1 a Llama 3.2. Spustitelné příklady kódu používají Llama 3.3 a Llama 4, které jsou aktuálně dostupnými alternativami v katalogu Microsoft Foundry Models.
+V této lekci prozkoumáme 2 modely z rodiny Meta neboli „stáda Llama“ – Llama 3.1 a Llama 3.2. Stávající ukázky kódu používají hostované nabídky Llama 3.3 a Llama 4, ale po dobu šestiměsíčního vzdělávacího období popsaného níže zůstávají zablokované.
 
-Tyto modely jsou dostupné v různých variantách v [katalogu Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+Tyto modely jsou dostupné v různých variantách a najdete je v katalogu [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
-> **Poznámka:** GitHub Models byl na konci července 2026 vyřazen. Další informace o používání [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) k vytváření prototypů s modely AI najdete zde.
+> **Poznámka:** GitHub Models byl vyřazen na konci července 2026. Další informace o používání najdete zde: [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) pro prototypování s modely AI.
 
-> **Poznámka:** Konkrétní verze modelů, pro které byla tato lekce původně napsána (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct), byly od té doby z katalogu Microsoft Foundry Models vyřazeny. Níže uvedené příklady kódu používají `Llama-3.3-70B-Instruct` a `Llama-4-Scout-17B-16E-Instruct` jako aktuálně dostupné alternativy v katalogu Microsoft Foundry Models, takže je lze používat i dnes.
+> **Překážka životního cyklu (ověřeno 11. prosince 2026):** Hostované nabídky `Llama-3.3-70B-Instruct` a `Llama-4-Scout-17B-16E-Instruct` použité níže budou vyřazeny **3. února 2027**, před uzávěrkou **11. června 2027** jejich možnosti generování zůstávají beze změny, protože nebyla ověřena žádná kompatibilní náhrada Meta s požadovanou dobou dostupnosti. Viz [přehled životního cyklu poskytovatele](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review). Tím se nevyřazují stažitelné váhy Llama ani to neznamená, že jiný vydavatel představuje rovnocennou náhradu pro tuto lekci o Meta.
 
-Varianty modelů (původně probírané v této lekci): 
+K odblokování hostované laboratorní úlohy musí správce zvolit způsob hostování od stejného vydavatele s doloženým životním cyklem: schválené nasazení na spravovaných výpočetních prostředcích nebo samostatně podporované místní prostředí. Před změnou kódu ověřte licenci Llama, požadavky na akcelerátor nebo místní hardware, náklady a chování při volání nástrojů a zadávání obrázků popsané níže. V ověřeném plánu není pro tyto hostované nabídky uvedena žádná náhrada; nepřecházejte k jinému vydavateli ani nepředpokládejte, že stažení vah dokazuje funkčnost hostované laboratorní úlohy.
+
+Žádná položka Meta/Llama nebyla vrácena katalogem Foundry Local ověřeným pro tuto
+kontrolu. Žádná náhrada Foundry Local ani funkční místní laboratorní úloha s nástroji/a vizí se neuvádí.
+Viz [matice místní kompatibility](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers).
+
+Varianty modelů (původně popsané v této lekci): 
 - Llama 3.1 - 70B Instruct (vyřazeno) 
 - Llama 3.1 - 405B Instruct (vyřazeno) 
 - Llama 3.2 - 11B Vision Instruct (vyřazeno) 
 - Llama 3.2 - 90B Vision Instruct (vyřazeno) 
 
-Aktuálně dostupné alternativy použité v příkladech kódu: 
+Aktuálně dostupné alternativy použité v ukázkách kódu: 
 - Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
 - Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
 
-*Poznámka: Varianty Llama 3 uvedené výše jsou zde zachovány z historického kontextu a v Microsoft Foundry Models již nejsou dostupné.*
+*Poznámka: Varianty Llama 3 probírané výše jsou zde uvedeny pro historický kontext a v Microsoft Foundry Models již nejsou dostupné.*
 
 ## Llama 3.1 
 
-S 405 miliardami parametrů spadá Llama 3.1 do kategorie open source LLM. 
+S 405 miliardami parametrů se Llama 3.1 řadí mezi LLM s otevřeným zdrojovým kódem. 
 
-Tento model představuje vylepšení předchozí verze Llama 3, protože nabízí: 
+Tento model představuje vylepšení oproti dřívější verzi Llama 3 a nabízí: 
 
-- Větší kontextové okno – 128 tisíc tokenů oproti 8 tisícům 
+- Větší kontextové okno – 128 tisíc tokenů oproti 8 tisícům tokenů 
 - Vyšší maximální počet výstupních tokenů – 4096 oproti 2048 
-- Lepší vícejazyčnou podporu – díky navýšení počtu trénovacích tokenů 
+- Lepší vícejazyčnou podporu díky navýšení počtu trénovacích tokenů 
 
-Díky těmto vlastnostem dokáže Llama 3.1 zpracovávat složitější případy použití při tvorbě aplikací GenAI, například: 
-- Nativní volání funkcí – možnost volat externí nástroje a funkce mimo pracovní postup LLM
-- Lepší výkon RAG – díky většímu kontextovému oknu 
-- Generování syntetických dat – možnost vytvářet kvalitní data pro úlohy, jako je dolaďování 
+Díky tomu Llama 3.1 zvládá složitější případy použití při vytváření aplikací GenAI, včetně: 
+- Nativního volání funkcí – schopnosti volat externí nástroje a funkce mimo pracovní postup LLM
+- Lepšího výkonu RAG díky většímu kontextovému oknu 
+- Generování syntetických dat – schopnosti vytvářet účinná data pro úlohy, jako je dolaďování 
 
 ### Nativní volání funkcí 
 
-Model Llama 3.1 byl dolaďován tak, aby efektivněji volal funkce nebo nástroje. Má také dva vestavěné nástroje, které model dokáže na základě uživatelského zadání rozpoznat jako potřebné. Jsou to: 
+Model Llama 3.1 byl doladěn tak, aby efektivněji volal funkce nebo nástroje. Obsahuje také dva vestavěné nástroje, u kterých model na základě výzvy uživatele dokáže rozpoznat, že je má použít. Jsou to: 
 
 - **Brave Search** – Lze jej použít k získání aktuálních informací, například o počasí, prostřednictvím vyhledávání na webu 
 - **Wolfram Alpha** – Lze jej použít ke složitějším matematickým výpočtům, takže není nutné psát vlastní funkce. 
 
-Můžete také vytvořit vlastní nástroje, které LLM může volat. 
+Můžete také vytvořit vlastní nástroje, které může LLM volat. 
 
 V následujícím příkladu kódu: 
 
-- V systémové výzvě definujeme dostupné nástroje (brave_search, wolfram_alpha). 
+- Definujeme dostupné nástroje (brave_search, wolfram_alpha) v systémové výzvě. 
 - Odešleme uživatelskou výzvu s dotazem na počasí v určitém městě. 
 - LLM odpoví voláním nástroje Brave Search, které bude vypadat takto `<|python_tag|>brave_search.call(query="Stockholm weather")` 
 
-*Poznámka: Tento příklad pouze volá nástroj. Pokud chcete získat výsledky, musíte si vytvořit bezplatný účet na stránce Brave API a definovat samotnou funkci.
+*Poznámka: Tento příklad pouze zavolá nástroj. Pokud chcete získat výsledky, musíte si vytvořit bezplatný účet na stránce rozhraní API Brave a definovat samotnou funkci.
 
 ```python 
 import os
@@ -106,16 +112,16 @@ print(response.choices[0].message.content)
 
 ## Llama 3.2 
 
-Jedním z omezení modelu Llama 3.1, přestože jde o LLM, je absence multimodality. To znamená, že nedokáže používat různé typy vstupů, například obrázky v zadání, ani na ně reagovat. Tato schopnost je jednou z hlavních vlastností modelu Llama 3.2. Mezi jeho další vlastnosti patří: 
+Přestože je Llama 3.1 LLM, jedním z jejích omezení je absence multimodality. To znamená, že nedokáže používat různé typy vstupů, například obrázky ve výzvách, a poskytovat na ně odpovědi. Tato schopnost je jednou z hlavních vlastností Llama 3.2. Mezi její další vlastnosti patří: 
 
-- Multimodalita – dokáže zpracovávat zadání obsahující text i obrázky 
-- Varianty malé až střední velikosti (11B a 90B) – poskytují flexibilní možnosti nasazení, 
-- Varianty pouze pro text (1B a 3B) – umožňují nasazení modelu na okrajových / mobilních zařízeních a zajišťují nízkou latenci 
+- Multimodalita – schopnost vyhodnocovat textové i obrazové výzvy 
+- Varianty malých až středních velikostí (11B a 90B) – poskytuje flexibilní možnosti nasazení, 
+- Varianty pouze s textem (1B a 3B) – model tak lze nasadit na okrajových zařízeních / a mobilních zařízeních a dosáhnout nízké latence 
 
-Podpora multimodality představuje velký krok ve světě modelů s otevřeným zdrojovým kódem. Níže uvedený příklad kódu používá obrázek i textové zadání k analýze obrázku. Protože model Llama 3.2 90B Vision Instruct byl vyřazen, příklad používá `Llama-4-Scout-17B-16E-Instruct`, aktuálně dostupnou nativně multimodální alternativu. 
+Podpora multimodality představuje ve světě modelů s otevřeným zdrojovým kódem významný krok vpřed. Níže uvedený příklad kódu přijímá obrázek i textovou výzvu a analyzuje obrázek. Protože model Llama 3.2 90B Vision Instruct byl vyřazen, příklad používá `Llama-4-Scout-17B-16E-Instruct`, aktuálně dostupnou nativně multimodální alternativu. 
 
 
-### Multimodální podpora (koncept Llama 3.2; příklad používá `Llama-4-Scout-17B-16E-Instruct`)
+### Podpora multimodality (koncept Llama 3.2; příklad používá `Llama-4-Scout-17B-16E-Instruct`)
 
 ```python 
 import base64
@@ -166,9 +172,9 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## Učení zde nekončí, pokračujte dál
+## Učení zde nekončí, pokračujte dál na své cestě
 
-Po dokončení této lekce navštivte naši [kolekci výukových materiálů o generativní AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a dále rozvíjejte své znalosti generativní AI!
+Po dokončení této lekce si prohlédněte naši kolekci [výukových materiálů o generativní AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a dále rozšiřujte své znalosti generativní AI!!
 
 ---
 

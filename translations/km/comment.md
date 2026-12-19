@@ -1,11 +1,11 @@
 # ពិនិត្យ URL ដែលខូច
 
-យើងបានរកឃើញ URL ដែលខូចខាងក្រោមនេះនៅក្នុងឯកសាររបស់អ្នកដោយស្វ័យប្រវត្តិ។ ពិនិត្យ និងកែសម្រួលផ្លូវដើម្បីដោះស្រាយបញ្ហានេះ។
+យើងបានរកឃើញ URL ដែលខូចខាងក្រោមនៅក្នុងឯកសាររបស់អ្នកដោយស្វ័យប្រវត្តិ។ ពិនិត្យ និងកែតម្រូវផ្លូវ ដើម្បីដោះស្រាយបញ្ហានេះ។
 
 ពិនិត្យផ្លូវឯកសារ និង URL ដែលខូចដែលពាក់ព័ន្ធនៅក្នុងឯកសារទាំងនោះ។
- សម្រាប់ព័ត៌មានលម្អិតបន្ថែម សូមពិនិត្យមើលមគ្គុទ្ទេសក៍ការចូលរួមចំណែករបស់យើង។
+ សម្រាប់ព័ត៌មានលម្អិតបន្ថែម សូមពិនិត្យមើលមគ្គុទ្ទេសក៍រួមចំណែករបស់យើង។
 
-| ផ្លូវពេញលេញនៃឯកសារ | បញ្ហា |
+| ផ្លូវពេញលេញរបស់ឯកសារ | បញ្ហា |
 |--------|--------|
 | [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>តំណ</th><th>លេខបន្ទាត់</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 

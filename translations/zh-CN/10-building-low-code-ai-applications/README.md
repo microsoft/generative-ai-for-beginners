@@ -263,7 +263,6 @@ GPT 模型经过海量数据的广泛训练，能够根据提示生成近似人�
 
 ![创建提示](../../../translated_images/zh-CN/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 要了解如何在 Power Automate 中使用此 AI 模型，请浏览 [使用 AI Builder 和 GPT 增强智能](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) 模块。
 
 ## 干得好！继续学习

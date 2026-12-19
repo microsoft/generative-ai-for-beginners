@@ -1,48 +1,48 @@
-# Cloud Setup ☁️ – GitHub Codespaces
+# Pag-setup sa Cloud ☁️ – GitHub Codespaces
 
-**Gamitin ang gabay na ito kung ayaw mong mag-install ng ano man sa lokal.**  
-Nagbibigay ang Codespaces ng libre, browser-based na VS Code instance na may lahat ng dependencies na naka-install na.
+**Gamitin ang gabay na ito kung ayaw mong mag-install ng anuman sa iyong lokal na device.**  
+Nagbibigay ang Codespaces ng libreng VS Code instance na batay sa browser, kasama ang lahat ng dependency na naka-install na.
 
 ---
 
-## 1.  Bakit Codespaces?
+## 1. Bakit Codespaces?
 
-| Benepisyo | Ano ang ibig sabihin nito para sa iyo |
-|---------|-----------------------------|
-| ✅ Walang kailangang i-install | Gumagana sa Chromebook, iPad, school lab PCs… |
-| ✅ Pre-built na dev container | Python 3, Node.js, .NET, Java ay nakapaloob na |
-| ✅ Libreng quota | Nakakakuha ang personal accounts ng **120 core-hours / 60 GB-hours bawat buwan** |
+| Benepisyo | Ano ang kahulugan nito para sa iyo |
+|---------|----------------------|
+| ✅ Walang kailangang i-install | Gumagana sa Chromebook, iPad, mga PC sa computer lab ng paaralan… |
+| ✅ Paunang binuong dev container | Nasa loob na ang Python 3, Node.js, .NET, Java |
+| ✅ Libreng quota | Nakakakuha ang mga personal na account ng **120 core-hour / 60 GB-hour bawat buwan** |
 
 > 💡 **Tip**  
-> Panatilihing malusog ang iyong quota sa pamamagitan ng **pagtigil** o **pag-delete** ng mga idle codespaces  
-> (Tumingin ▸ Command Palette ▸ *Codespaces: Stop Codespace*).
+> Panatilihing sapat ang iyong quota sa pamamagitan ng **paghinto sa** o **pagtanggal sa** mga hindi ginagamit na codespace  
+> (View ▸ Command Palette ▸ *Codespaces: Stop Codespace*).
 
 ---
 
-## 2.  Gumawa ng Codespace (isang click lang)
+## 2. Gumawa ng Codespace (sa isang pag-click)
 
-1. **I-fork** ang repo na ito (nasa itaas-kanang bahagi ang **Fork** button).  
+1. **I-fork** ang repository na ito (sa kanang itaas na bahagi **button na Fork** na button).  
 2. Sa iyong fork, i-click ang **Code ▸ Codespaces ▸ Create codespace on main**.  
-   ![Dialog showing buttons to create a codespace](../../../translated_images/tl/who-will-pay.4c0609b1c7780f44.webp)
+   ![Dialog na nagpapakita ng mga button para gumawa ng codespace](../../../translated_images/tl/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-✅ Magbubukas ang browser VS Code window at magsisimula ang pag-build ng dev container.
-Tatagal ito ng **~2 minuto** sa unang pagkakataon.
+✅ Magbubukas ang isang browser window ng VS Code at magsisimulang buuin ang dev container.
+Aabutin ito ng **~2 minuto** sa unang pagkakataon.
 
-## 3. Idagdag ang iyong API key (ang ligtas na paraan)
+## 3. Idagdag ang iyong API key (sa ligtas na paraan)
 
-### Option A Codespaces Secrets — Inirerekomenda
+### Opsyon A: Mga Codespaces Secret — Inirerekomenda
 
-1. ⚙️ Gear icon -> Command Palette -> Codespaces : Manage user secret -> Add a new secret.
+1. ⚙️ Icon na gear -> Command Palette-> Codespaces : Pamahalaan ang secret ng user -> Magdagdag ng bagong secret.
 2. Pangalan: OPENAI_API_KEY
-3. Halaga: i-paste ang iyong key → Add secret
+3. Halaga: i-paste ang iyong key → Magdagdag ng secret
 
-Iyan na—kusang kukunin ito ng aming code.
+Iyon lang—awtomatikong kukunin ito ng aming code.
 
-### Option B .env file (kung talagang kailangan mo)
+### Opsyon B: .env file (kung talagang kailangan mo nito)
 
 ```bash
 cp .env.copy .env
-code .env         # punan ang OPENAI_API_KEY=ang_iyong_susi_dito
+code .env         # fill in OPENAI_API_KEY=your_key_here
 ```
 
 ---

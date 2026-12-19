@@ -2,214 +2,221 @@
 
 ## 專案概覽
 
-本儲存庫包含一個完整的21課程綱要，教導生成式 AI 的基礎和應用開發。此課程專為初學者設計，涵蓋從基礎概念到建立可投入生產的應用程式。
+此儲存庫包含一套完整的 21 堂課程，教授生成式 AI 基礎與應用程式開發。課程專為初學者設計，涵蓋從基本概念到建置可供正式環境使用的應用程式。
 
-**核心技術：**
-- Python 3.12+ (建議使用 Python 3.14.11) 搭配以下程式庫： `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript（搭配 Node.js 和以下程式庫）： `openai` (Azure OpenAI 和 Microsoft Foundry Models，兩者皆透過 `/openai/v1/` 端點)
-- Beta 版 `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK 已於 2026-08-26 停用；請勿使用，請改用 `openai` SDK 搭配 Foundry `/openai/v1/` 端點
+**主要技術:**
+- Python 3.12 以上版本 (建議使用 Python 3.14.11) 搭配下列程式庫： `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript 搭配 Node.js 和下列程式庫： `openai` (Azure OpenAI 和 Microsoft Foundry Models，兩者皆透過 `/openai/v1/` 端點)
+- beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK 已於 2026-08-26 停用；請勿使用，改用 `openai` SDK 搭配 Foundry `/openai/v1/` 端點
 - Azure OpenAI Service、OpenAI API 和 Microsoft Foundry Models (GitHub Models 已於 2026 年 7 月底停用)
 - 用於互動式學習的 Jupyter Notebooks
-- Dev Containers，提供一致的開發環境
+- 用於建立一致開發環境的 Dev Containers
 
-**儲存庫結構：**
-- 21 個按序號命名的課程目錄（00-21），包含 README、程式碼範例和作業
-- 多種實作版本：Python、TypeScript，有時也有 .NET 範例
-- translations 目錄中有 40 多種語言版本
-- 統一使用 `.env` 檔案做設定管理（可使用 `.env.copy` 作為範本）
+**儲存庫結構:**
+- 21 個編號課程目錄 (00-21) 內含 README、程式碼範例和作業
+- 多種實作：Python、TypeScript，有時也包含 .NET 範例
+- 包含 40 多種語言版本的翻譯目錄
+- 透過以下項目集中管理設定： `.env` 檔案 (使用 `.env.copy` 作為範本)
 
 ## 設定指令
 
-### 儲存庫初次設定
+### 初始儲存庫設定
 
 ```bash
-# 複製倉庫
+# Clone the repository
 git clone https://github.com/microsoft/generative-ai-for-beginners.git
 cd generative-ai-for-beginners
 
-# 複製環境範本
+# Copy environment template
 cp .env.copy .env
-# 編輯 .env，加入您的 API 金鑰和端點
+# Edit .env with your API keys and endpoints
 ```
 
 ### Python 環境設定
 
-新環境請使用 Python 3.14.11。最低支援版本為 Python 3.12。
-請為課程建立獨立環境，並使用專屬的 requirements 檔案。
+建立新環境時請使用 Python 3.14.11。最低支援版本為 Python 3.12。
+若課程有各自的 requirements 檔案，請為其建立獨立環境。
 
 ```bash
-# 建立虛擬環境
+# Create virtual environment
 python3 -m venv venv
 
-# 啟動虛擬環境
-# 在 macOS/Linux 上：
+# Activate virtual environment
+# On macOS/Linux:
 source venv/bin/activate
-# 在 Windows 上：
+# On Windows:
 venv\Scripts\activate
 
-# 安裝相依套件
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-### Node.js/TypeScript 環境設定
+### Node.js/TypeScript 設定
 
 ```bash
-# 安裝根目錄層級的相依套件（用於文件工具）
+# Install root-level dependencies (for documentation tooling)
 npm install
 
-# 若要使用各課程的 TypeScript 範例，請切換到特定課程目錄：
+# For individual lesson TypeScript examples, navigate to the specific lesson:
 cd 06-text-generation-apps/typescript/recipe-app
 npm install
 ```
 
-### 開發容器設定（推薦）
+### Dev Container 設定 (建議)
 
-本儲存庫提供 `.devcontainer` 設定，適用於 GitHub Codespaces 或 VS Code 的開發容器：
+儲存庫包含 `.devcontainer` 設定，可用於 GitHub Codespaces 或 VS Code Dev Containers：
 
-1. 在 GitHub Codespaces 或安裝了 Dev Containers 擴充功能的 VS Code 中開啟儲存庫
-2. 開發容器會自動：
-   - 從 `requirements.txt` 安裝 Python 依賴套件
-   - 執行 post-create 腳本（`.devcontainer/post-create.sh`）
+1. 在 GitHub Codespaces 或安裝 Dev Containers 擴充功能的 VS Code 中開啟儲存庫
+2. Dev Container 會自動：
+   - 從以下位置安裝 Python 相依套件： `requirements.txt`
+   - 執行建立後指令碼 (`.devcontainer/post-create.sh`)
    - 設定 Jupyter 核心
 
-## 開發流程
+## 開發工作流程
 
 ### 環境變數
 
-所有需要 API 訪問的課程均使用 `.env` 檔案定義的環境變數：
+所有需要 API 存取權的課程都會使用在以下位置定義的環境變數： `.env`:
 
-- `OPENAI_API_KEY` - 適用於 OpenAI API
-- `AZURE_OPENAI_API_KEY` - 適用於 Microsoft Foundry 中的 Azure OpenAI (Azure OpenAI Service 現已納入 Microsoft Foundry： https://ai.azure.com)
+- `OPENAI_API_KEY` - 用於 OpenAI API
+- `OPENAI_IMAGE_MODEL` - 選用的 OpenAI 影像快照直接覆寫設定 (預設值： `gpt-image-2.5-flare-2026-09-08`；生命週期閘門仍保持開啟)
+- `AZURE_OPENAI_API_KEY` - 用於 Microsoft Foundry 中的 Azure OpenAI (Azure OpenAI Service 現已納入 Microsoft Foundry： https://ai.azure.com)
 - `AZURE_OPENAI_ENDPOINT` - Azure OpenAI 端點 URL (Foundry 資源端點)
-- `AZURE_OPENAI_DEPLOYMENT` - 聊天完成模型部署名稱 (課程預設值： `gpt-5-mini`)
+- `AZURE_OPENAI_DEPLOYMENT` - 文字模型部署名稱 (課程候選項目： `gpt-6-luna`，Azure 版本 `2026-09-22`)
 - `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - 嵌入模型部署名稱 (課程預設值： `text-embedding-3-small`)
+- `AZURE_OPENAI_IMAGE_DEPLOYMENT` - 課程 09 使用獨立的影像部署；絕不可使用文字部署
 - `AZURE_OPENAI_API_VERSION` - API 版本 (預設值： `2024-10-21`)
-- `HUGGING_FACE_API_KEY` - 適用於 Hugging Face 模型
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry 資源基底 URL (例如 `https://<resource-name>.services.ai.azure.com`，不含 `/models` 後綴) 適用於多提供者模型目錄；範例會附加 `/openai/v1/` 並使用 `openai` SDK
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API 金鑰 (取代已淘汰的 `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - 非推理模型 (例如 `Llama-3.3-70B-Instruct`) 由 `temperature` 範例使用，因為推理模型不支援取樣控制
+- `HUGGING_FACE_API_KEY` - 用於 Hugging Face 模型
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry 資源基底 URL (例如 `https://<resource-name>.services.ai.azure.com`，不含 `/models` 後綴) 用於多供應者模型目錄；範例會附加 `/openai/v1/` 並使用 `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API 金鑰 (取代已停用的 `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_AUTH` - 僅供課程 06 獨立 Python 範例使用： `key` (預設) 或 `entra` 使用 Azure CLI 憑證。其他使用金鑰的範例不會讀取此設定。
+- `AZURE_INFERENCE_CHAT_MODEL` - `gpt-6-luna` 供課程 06 獨立範例使用的部署，以及 `temperature` 停用推理功能的範例
+- `AZURE_INFERENCE_EMBEDDINGS_MODEL` - `text-embedding-3-small` 課程 20 中，文件和查詢嵌入都使用的部署
 
-### 模型慣例（重要）
+### 模型慣例 (重要)
 
-- **預設聊天模型為 `gpt-5-mini`<strong> — 目前非棄用的</strong>推理**模型。自2026年起，舊有支援溫度參數的「mini」模型（`gpt-4o-mini`、`gpt-4.1-mini`）正在<em>退役中</em>，本課程標準化採用 GPT-5 系列。
-- **推理模型會拒絕 `temperature` 和 `top_p`**，並改用 `max_output_tokens`（Responses API）/`max_completion_tokens`（聊天完成）來代替 `max_tokens`。請勿在呼叫 `gpt-5-mini` 的範例中加入 `temperature`/`top_p`/`max_tokens`。
-- **為展示 `temperature`**，範例使用一個 **Llama** 模型（`Llama-3.3-70B-Instruct`），透過 Microsoft Foundry Models 端點（`AZURE_INFERENCE_CHAT_MODEL`）。推理模型請用提示工程和推理控制來引導，而非使用抽樣調節參數。
-- **微調（第18課）** 仍使用 `gpt-4.1-mini`：GPT-5 僅支援強化微調（RFT），不支援此處示範的監督式微調（SFT）。
-- 第20課（Mistral）和第21課（Meta）則保留 `temperature` 和 `max_tokens`，因為它們針對支援這些參數的 Mistral/Llama 模型。
+- **請分別檢視棄用與停用狀態.** 日期為 **2026-12-11** 的檢視目標為 **2027-06-11**. 請記錄供應者、託管方式、確切版本、部署類型、生命週期階段和日期。GA 標籤或缺少日期都不代表保證支援。請參閱 [供應者生命週期檢查清單](./00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review).
+- **文字遷移候選項目為 `gpt-6-luna`**, 使用 Responses API。其 Azure GA 上線日期已確認為 `2026-09-22` 加上一般的十二個月政策，得出的政策推定棄用界線為 `2027-09-22`；預定停用時間則另行 `2028-03-11`。這只代表檢視期間，不代表即時實驗已完成。請勿僅根據版本字串推斷日期。嵌入版本 1 的停用日期，並不能證明該期間內新訂閱都能使用。Direct OpenAI 有獨立的生命週期。
+- **取樣支援依模型而異.** 課程 04/和 06 的練習使用 `gpt-6-luna` 透過 Chat Completions 搭配 `reasoning_effort="none"`, `temperature`/`top_p` 和 `max_completion_tokens`。請勿傳送 `max_tokens` ，也不要假設其他推理模型接受這些設定。
+- **維持小型輸出預算的可用性.** 令牌上限較低的簡易文字練習會停用推理 (`reasoning={"effort": "none"}` （適用於 Responses）)。需要推理的練習也須為推理令牌編列預算，而不只是可見輸出。傳回函式結果時，請保留所有回應輸出項目。
+- **保留受阻的目標.** 課程 18 的 SFT 練習，以及課程 20 和/21 的 Mistral/Meta 生成在檢視期間仍受阻。推論支援或 RFT 不能取代 SFT；其他發行者的模型也不等同於 Mistral/Meta 實驗。課程 20 會使用相同的嵌入部署，重新產生所有文件/查詢向量及其 FAISS 索引。
+- **影像使用獨立部署和 API.** 課程 09 的候選 Python/TypeScript 遷移使用 `gpt-image-2.5-flare` 搭配 v1 Images API、中等品質和 PNG/base64 輸出，不指定有日期的 API 版本，也不使用舊版 `response_format`。確切生命週期和即時影像驗證仍受阻；.NET 路徑尚未驗證。
+- **Foundry Local 不能直接取代雲端端點.** 已驗證的 CLI 0.14.0 文字診斷使用 `/v1/chat/completions`，而非雲端 `/openai/v1/responses`。其預覽版支援期限尚未確定。快取的 Phi 文字回應無法驗證嵌入、影像、託管代理程式、SFT、Mistral 或 Meta。絕不可將 Azure 託管服務的停用日期套用於下載的權重。
+- **限制本機診斷的範圍.** `19-slm/python/foundrylocal-chat.py` 會找出現有伺服器的動態連接埠和快取的模型 ID，而不啟動伺服器或下載模型。請使用原生主機，不要使用 Codespace 或容器的迴路介面。
 
 ### 執行 Python 範例
 
 ```bash
-# 導覽到課程目錄
+# Navigate to lesson directory
 cd 06-text-generation-apps/python
 
-# 執行 Python 腳本
+# Run a Python script
 python aoai-app.py
 ```
 
 ### 執行 TypeScript 範例
 
 ```bash
-# 導覽至 TypeScript 應用程式目錄
+# Navigate to TypeScript app directory
 cd 06-text-generation-apps/typescript/recipe-app
 
-# 建置 TypeScript 程式碼
+# Build the TypeScript code
 npm run build
 
-# 執行應用程式
+# Run the application
 npm start
 ```
 
-### 執行 Jupyter 筆記本
+### 執行 Jupyter Notebooks
 
 ```bash
-# 在儲存庫根目錄啟動 Jupyter
+# Start Jupyter in the repository root
 jupyter notebook
 
-# 或使用帶有 Jupyter 擴充功能的 VS Code
+# Or use VS Code with Jupyter extension
 ```
 
-### 處理不同類型課程
+### 使用不同類型的課程
 
-- **「學習」課程**：著重 README.md 文檔和概念
-- **「實作」課程**：包含 Python 和 TypeScript 的工作範例程式碼
-- 每課皆有 README.md，說明理論、程式碼導覽及影片連結
+- **"Learn" 課程**: 著重於 README.md 文件和概念
+- **"Build" 課程**: 包含可運作的 Python 和 TypeScript 程式碼範例
+- 每堂課都有 README.md，內含理論、程式碼導覽和影片內容連結
 
 ## 程式碼風格指南
 
 ### Python
 
 - 使用 `python-dotenv` 管理環境變數
-- 匯入 `openai` 套件以進行 API 互動
-- 使用 `pylint` 進行程式碼檢查（部分範例為簡便起見使用 `# pylint: disable=all`）
-- 遵守 PEP 8 命名慣例
-- API 憑證存放於 `.env` 檔案，絕不於程式碼中硬編
+- 匯入 `openai` 程式庫以進行 API 互動
+- 使用 `pylint` 進行程式碼檢查 (部分範例為求簡潔會包含 `# pylint: disable=all` 用法)
+- 遵循 PEP 8 命名慣例
+- 將 API 憑證儲存在 `.env` 檔案中，絕不可寫在程式碼中
 
 ### TypeScript
 
-- 使用 `dotenv` 套件來管理環境變數
-- 各應用程式的 TypeScript 設定位於 `tsconfig.json` 中
-- 使用 `openai` 套件，同時支援 Azure OpenAI 和 Microsoft Foundry Models (將用戶端指向 `/openai/v1/` 端點)。呼叫 `client.responses.create` 處理 OpenAI 模型，例如 `gpt-5-mini`；使用 `client.chat.completions.create` 處理非 OpenAI 模型 (例如 Llama、Mistral) 並用於 `temperature` 示範
-- 使用 `nodemon` 以支援開發期間自動重新載入
-- 執行前先建置： `npm run build` 然後 `npm start`
+- 使用 `dotenv` 套件管理環境變數
+- 每個應用程式的 TypeScript 設定位於 `tsconfig.json` 中
+- 使用 `openai` 套件搭配 Azure OpenAI 和 Microsoft Foundry Models (將用戶端指向 `/openai/v1/` 端點)。呼叫 `client.responses.create` ，以執行使用 `gpt-6-luna`的文字和函式呼叫範例；使用 `client.chat.completions.create` 來執行供應者專用模型，以及明確設定溫度的示範
+- 使用 `nodemon` 進行開發並啟用自動重新載入
+- 執行前先建置： `npm run build` 接著 `npm start`
 
-### 通用慣例
+### 一般慣例
 
-- 保持範例程式碼簡潔且具教育意圖
-- 添加註解說明重要概念
-- 各課程程式碼為獨立且可執行的單元
-- 命名保持一致：Azure OpenAI 使用`aoai-`前綴，OpenAI API使用`oai-`，Microsoft Foundry 模型使用`githubmodels-`（此為 GitHub Models 時期遺留前綴）
+- 保持程式碼範例簡單且具教學性
+- 加入說明重要概念的註解
+- 每堂課的程式碼都應自成一體且可執行
+- 使用一致的命名方式： `aoai-` Azure OpenAI 使用此前綴， `oai-` OpenAI API 使用此名稱， `githubmodels-` Microsoft Foundry Models 使用此名稱 (沿用自 GitHub Models 時期的舊前綴)
 
 ## 文件撰寫指南
 
-### Markdown 風格
+### Markdown 樣式
 
-- 使用具描述性的 Markdown 連結，連結文字放在方括號中，URL 放在圓括號中
+- 使用描述性 Markdown 連結，連結文字置於方括號中，URL 置於圓括號中
 - 相對連結必須以 `./` 或 `../`
-- 所有指向 Microsoft 網域的連結都必須包含追蹤 ID： `?WT.mc_id=academic-105485-koreyst`
-- 連結至產生的 `translations/` 目錄不需要追蹤 ID；其目標檔案仍必須存在
-- URL 中不得使用特定國家／地區的語系 (避免 `/en-us/`)
-- 將圖片儲存在 `./images` 資料夾中，並使用具描述性的名稱
-- 檔案名稱請使用英文字母、數字和連字號
+- 開頭 `?WT.mc_id=academic-105485-koreyst`
+- 所有指向 Microsoft 網域的連結都必須包含追蹤 ID： `translations/` 連至產生的
+- 目錄中的連結不需要追蹤 ID；但目標檔案仍必須存在 (URL 中不得使用特定國家的地區設定 `/en-us/`)
+- 避免使用 `./images` 將影像儲存在
+- 資料夾中，並使用描述性名稱
 
-### 翻譯支援
+### 檔案名稱請使用英文字元、數字和連字號
 
-- 儲存庫透過自動化 GitHub Actions 支援 40 多種語言
-- 翻譯結果存放於 `translations/` 目錄
-- 不接受部分翻譯提交
-- 不接受機器翻譯結果
-- 翻譯後的圖片存於 `translated_images/` 目錄
+- 翻譯支援
+- 儲存庫透過自動化 GitHub Actions 支援 40 多種語言 `translations/` 翻譯內容儲存在
+- 目錄中
+- 請勿提交未完成的翻譯
+- 不接受機器翻譯 `translated_images/` 翻譯後的影像儲存在
 
-## 測試與驗證
+## 目錄中
 
-### 提交前檢查
+### 測試與驗證
 
-本儲存庫使用 GitHub Actions 進行驗證。提交 PR 前請：
+提交前檢查
 
-1. **檢查 Markdown 連結**：
+1. **此儲存庫使用 GitHub Actions 進行驗證。提交 PR 前：**:
    ```bash
-   # validate-markdown.yml 工作流程檢查：
-   # - 斷裂的相對路徑
-   # - 路徑中遺失追蹤ID
-   # - URL中遺失追蹤ID
-   # - 含有國家區域設定的URL
-   # - 斷裂的外部URL
+   # The validate-markdown.yml workflow checks:
+   # - Broken relative paths
+   # - Missing tracking IDs on paths
+   # - Missing tracking IDs on URLs
+   # - URLs with country locale
+   # - Broken external URLs
    ```
 
-2. <strong>手動測試</strong>：
-   - 測試 Python 範例：啟用虛擬環境並執行腳本
-   - 測試 TypeScript 範例：執行 `npm install`、`npm run build`、`npm start`
-   - 確保環境變數設定正確
-   - 確認 API 金鑰可正常運作範例程式
+2. **檢查 Markdown 連結**:
+   - 手動測試
+   - 測試 Python 範例：啟用 venv 並執行指令碼 `npm install`, `npm run build`, `npm start`
+   - 測試 TypeScript 範例：
+   - 確認環境變數設定正確
 
-3. <strong>程式碼範例</strong>：
-   - 確保所有程式碼運行無誤
-   - 在適用情況下同時測試 Azure OpenAI 及 OpenAI API
-   - 確認範例與支援的 Microsoft Foundry 模型兼容
+3. **確認 API 金鑰可搭配程式碼範例使用**:
+   - 程式碼範例
+   - 確保所有程式碼都能無錯誤執行
+   - 適用時，使用 Azure OpenAI 和 OpenAI API 進行測試
 
-### 自動化測試
+### 確認 Microsoft Foundry Models 支援的範例都能正常運作
 
-請從存放庫根目錄執行共用工具測試與科學範例迴歸檢查：
+自動化測試
 
 ```bash
 python -m pip install -r tests/requirements.txt
@@ -217,76 +224,78 @@ python -m pip check
 python -m pytest tests/
 ```
 
-科學檢查會使用真實的數值函式庫和合成的
-供應商回應來執行 notebook 程式碼。它們不會驗證即時模型的可用性、憑證或
-服務行為。請將即時供應商檢查分開進行，絕不要提交其中的機密資訊。
+從儲存庫根目錄執行共用工具測試和科學範例迴歸檢查：
+科學檢查會使用真實數值程式庫和合成的
+供應者回應來執行 Notebook 程式碼。這些檢查不會驗證即時模型的可用性、憑證或
+服務行為。請將即時供應者檢查分開執行，絕不可提交其祕密資訊。
+模型請求測試使用搭配模擬 HTTP 傳輸的真實 Python OpenAI SDK；
 
-## 拉取請求規範
+## 它們驗證的是請求序列化和回應處理，而非託管推論。
 
-### 提交前
+### 提取要求
 
-1. 針對 Python 與 TypeScript 進行程式碼測試（如適用）
-2. 執行 Markdown 驗證（PR 建立時自動觸發）
-3. 確保所有微軟網址包含追蹤 ID
-4. 檢查相對連結有效性
-5. 確認圖片正確引用
+1. 提交前
+2. 適用時，請在 Python 和 TypeScript 中測試程式碼變更 (執行 Markdown 驗證)
+3. PR 會自動觸發
+4. 確認所有 Microsoft URL 都包含追蹤 ID
+5. 確認相對連結有效
 
-### PR 標題格式
+### 確認影像引用正確
 
-- 使用說明性標題：`[Lesson 06] 修正 Python 範例錯字` 或 `更新第08課 README`
-- 適用時引用議題號碼：`Fixes #123`
+- PR 標題格式 `[Lesson 06] Fix Python example typo` 使用描述性標題： `Update README for lesson 08`
+- 或 `Fixes #123`
 
-### PR 說明
+### 適用時請參照問題編號：
 
+- PR 說明
 - 說明變更內容及原因
-- 連結相關議題
-- 程式碼變更時說明測試過哪些範例
-- 翻譯 PR 必須包含整套文件
+- 連結至相關問題
+- 若有程式碼變更，請註明測試過哪些範例
 
-### 貢獻條件
+### 若為翻譯 PR，請包含完整翻譯所需的所有檔案
 
-- 簽署 Microsoft CLA（首次 PR 自動執行）
-- Fork 儲存庫至個人帳號後再進行更改
-- 每個 PR 只提交一項邏輯變更（勿合併不相關修正）
-- PR 盡量保持聚焦且輕量
+- 貢獻要求 (簽署 Microsoft CLA)
+- 首次 PR 時自動處理
+- 變更前先將儲存庫分岔至自己的帳戶 (每個 PR 僅包含一項邏輯變更)
+- 不要合併無關的修正
 
-## 常見工作流程
+## 盡可能讓 PR 聚焦且精簡
 
-### 新增程式碼範例
+### 常見工作流程
 
-1. 前往對應的課程資料夾
-2. 在 `python/` 或 `typescript/` 子目錄創建範例
-3. 遵循命名規則：`{provider}-{example-name}.{py|ts|js}`
-4. 使用實際 API 憑證測試
-5. 在課程 README 記錄新增的環境變數
+1. 新增程式碼範例
+2. 前往適當的課程目錄 `python/` 在 `typescript/` 或
+3. 子目錄中建立範例 `{provider}-{example-name}.{py|ts|js}`
+4. 遵循命名慣例：
+5. 使用實際 API 憑證進行測試
 
-### 更新文件
+### 在課程 README 中記錄任何新增的環境變數
 
-1. 編輯課程目錄下的 README.md
-2. 遵守 Markdown 指南（包含追蹤 ID、相對連結）
-3. 翻譯更新由 GitHub Actions 自動處理（勿手動修改）
-4. 測試所有連結有效性
+1. 更新文件
+2. 編輯課程目錄中的 README.md (遵循 Markdown 指南)
+3. 追蹤 ID、相對連結 (翻譯更新由 GitHub Actions 處理)
+4. 請勿手動編輯
 
-### 使用開發容器
+### 確認所有連結都有效
 
-1. 儲存庫包含 `.devcontainer/devcontainer.json`
-2. 建立後指令碼會自動安裝 Python 相依套件
-3. Python 和 Jupyter 擴充功能已預先設定
-4. 環境以 `mcr.microsoft.com/devcontainers/universal:2.13`為基礎，Python 功能選取的版本為 Python 3.14.11
+1. 使用 Dev Containers `.devcontainer/devcontainer.json`
+2. 此儲存庫包含
+3. 建立後指令碼會自動安裝 Python 相依套件
+4. 已預先設定 Python 和 Jupyter 擴充功能 `mcr.microsoft.com/devcontainers/universal:2.13`環境以
 
-## 部署與發佈
+## 為基礎，並由 Python 功能選取 Python 3.14.11
 
-本儲存庫為教學用途，無部署流程。課程內容透過以下管道提供：
+部署與發佈
 
-1. **GitHub 儲存庫**：直接存取程式碼與文件
-2. **GitHub Codespaces**：即時開發環境，預先配置
-3. **Microsoft Learn**：內容可能會同步至官方學習平台
-4. **docsify**：從 Markdown 建置的文件網站（參見 `docsifytopdf.js` 和 `package.json`）
+1. **這是一個學習用儲存庫，沒有部署流程。課程內容由以下方式使用：**: GitHub 儲存庫：可直接存取程式碼和文件
+2. **GitHub Codespaces**: 具備預先設定環境的即時開發環境
+3. **Microsoft Learn**: 內容可能會同步至官方學習平台
+4. **docsify**: 以 Markdown 建置的文件網站 (請參閱 `docsifytopdf.js` 和 `package.json`)
 
-### 文件網站建置
+### 建置文件網站
 
 ```bash
-# 從文件生成 PDF（如有需要）
+# Generate PDF from documentation (if needed)
 npm run convert
 ```
 
@@ -294,44 +303,44 @@ npm run convert
 
 ### 常見問題
 
-**Python 匯入錯誤**：
-- 確保虛擬環境已啟用
+**Python 匯入錯誤**:
+- 確認已啟用虛擬環境
 - 執行 `pip install -r requirements.txt`
 - 確認 Python 版本為 3.12 或更新版本 (建議使用 3.14.11)
 
-**TypeScript 建置錯誤**：
-- 在特定應用目錄執行 `npm install`
+**TypeScript 建置錯誤**:
+- 執行 `npm install` 於特定應用程式目錄中
 - 確認 Node.js 版本相容
-- 清除 `node_modules` 並重新安裝（如有需要）
+- 清除 `node_modules` 並視需要重新安裝
 
-**API 認證錯誤**：
-- 確認 `.env` 檔案存在且內容正確
-- 檢查 API 金鑰有效且未過期
-- 確保端點網址對應您的區域
+**API 驗證錯誤**:
+- 確認 `.env` 檔案存在且包含正確的值
+- 確認 API 金鑰有效且尚未過期
+- 確認端點 URL 符合您所在區域
 
-<strong>缺少環境變數</strong>：
-- 將 `.env.copy` 複製為 `.env`
-- 填寫您所進行的課程所需變數
-- 更新 `.env` 後請重啟應用程式
+<strong>缺少環境變數</strong>:
+- 複製 `.env.copy` 到 `.env`
+- 填入您正在學習的課程所需的所有值
+- 更新後重新啟動應用程式 `.env`
 
 ## 其他資源
 
 - [課程設定指南](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [貢獻指南](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [參與貢獻指南](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
 - [行為準則](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
 - [安全性政策](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 - [進階程式碼範例集](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
-## 專案特定說明
+## 專案備註
 
-- 本專案為 <strong>教育儲存庫</strong>，專注於學習，非生產用程式碼
-- 範例故意保持簡單，著重於教學概念
-- 程式碼品質在教育清晰度與可讀性間取得平衡
-- 各課程為自足單元，可獨立完成
-- 本儲存庫支援多個 API 供應商：Azure OpenAI、OpenAI、Microsoft Foundry 模型，以及離線供應商如 Foundry Local 與 Ollama
-- 內容多語言，搭配自動翻譯工作流程
-- Discord 社群活躍，提供問題諮詢與支援
+- 這是一個 <strong>教育用途的儲存庫</strong> 著重於學習，而非正式環境程式碼
+- 範例刻意保持簡單，並著重於教學概念
+- 程式碼品質與教學上的清晰易懂之間取得平衡
+- 每堂課皆可獨立學習並完成
+- 此儲存庫支援多個 API 提供者：Azure OpenAI、OpenAI、Microsoft Foundry Models，以及 Foundry Local 和 Ollama 等離線提供者
+- 內容提供多種語言，並採用自動化翻譯工作流程
+- Discord 上有活躍的社群，可提供問題解答與支援
 
 ---
 

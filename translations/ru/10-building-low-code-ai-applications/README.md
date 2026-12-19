@@ -263,7 +263,6 @@ AI Builder предоставляет два типа AI моделей: гот�
 
 ![создать запрос](../../../translated_images/ru/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 Чтобы узнать, как использовать эту модель ИИ в Power Automate, пройдите модуль [Добавление интеллекта с AI Builder и GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko).
 
 ## Отличная работа! Продолжайте обучение

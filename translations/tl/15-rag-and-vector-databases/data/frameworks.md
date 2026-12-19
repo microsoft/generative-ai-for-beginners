@@ -1,116 +1,122 @@
-# Neural Network Frameworks
+# Mga Framework ng Neural Network
 
-Tulad ng natutunan na natin, para maging epektibo ang pagsasanay ng neural networks, kailangan nating gawin ang dalawang bagay:
+Gaya ng natutuhan na natin, para mahusay na makapagsanay ng mga neural network, kailangan nating gawin ang dalawang bagay:
 
-* Mag-operate sa tensors, halimbawa, mag-multiply, mag-add, at mag-compute ng ilang functions tulad ng sigmoid o softmax
-* Mag-compute ng gradients ng lahat ng expressions, para magawa ang gradient descent optimization
+* Magsagawa ng mga operasyon sa mga tensor, halimbawa, magparami, magdagdag, at magkalkula ng ilang function gaya ng sigmoid o softmax
+* Kalkulahin ang mga gradient ng lahat ng expression upang maisagawa ang optimization gamit ang gradient descent
 
-Habang kaya ng `numpy` library ang unang bahagi, kailangan natin ng mekanismo para mag-compute ng gradients. Sa framework na ginawa natin sa nakaraang bahagi, kailangang mano-manong i-program ang lahat ng derivative functions sa loob ng `backward` method, na siyang gumagawa ng backpropagation. Sa ideal, dapat bigyan tayo ng framework ng pagkakataon na makapag-compute ng gradients ng *anumang expression* na kaya nating idefine.
 
-Isa pang mahalagang bagay ay ang kakayahang magpatakbo ng computations sa GPU, o sa iba pang specialized compute units tulad ng TPU. Ang pagsasanay ng malalalim na neural networks ay nangangailangan ng *maraming* computations, kaya napakahalaga na maiparallelize ang mga computations na ito sa GPUs.
 
-> ✅ Ang ibig sabihin ng 'parallelize' ay ang paghati-hati ng computations sa maraming devices.
+Bagama't ang `numpy` library ay kayang gawin ang unang bahagi, kailangan natin ng mekanismo para magkalkula ng mga gradient. Sa framework na binuo natin sa nakaraang seksyon, kinailangan nating manu-manong i-program ang lahat ng derivative function sa loob ng `backward` na paraan, na nagsasagawa ng backpropagation. Sa isip, dapat bigyan tayo ng framework ng pagkakataong magkalkula ng mga gradient ng *anumang expression* na kaya nating itakda.
 
-Sa kasalukuyan, ang dalawang pinakasikat na neural frameworks ay: TensorFlow at PyTorch. Pareho silang nagbibigay ng low-level API para mag-operate sa tensors sa parehong CPU at GPU. Bukod sa low-level API, mayroon ding high-level API, na tinatawag na Keras at PyTorch Lightning, ayon sa pagkakasunod.
+Mahalaga ring makapagsagawa ng mga kalkulasyon sa GPU o sa iba pang espesyal na yunit ng pagkuwenta, gaya ng TPU. Nangangailangan ng *maraming* kalkulasyon ang pagsasanay ng malalalim na neural network, at napakahalagang maisagawa nang parallel ang mga kalkulasyong iyon sa mga GPU.
 
-Low-Level API | TensorFlow | PyTorch  
---------------|-------------|---------  
-High-level API| Keras       | PyTorch
+> ✅ Ang ibig sabihin ng terminong 'isagawa nang parallel' ay ipamahagi ang mga kalkulasyon sa maraming device.
 
-**Ang Low-level APIs** sa parehong frameworks ay nagpapahintulot sa iyo na bumuo ng tinatawag na **computational graphs**. Ang graph na ito ang nagdedetalye kung paano makukuha ang output (karaniwan ay loss function) gamit ang mga input parameters, at maaaring ipasa para sa computation sa GPU kung available ito. May mga functions para i-differentiate ang computational graph na ito at mag-compute ng gradients, na magagamit para i-optimize ang mga model parameters.
+Sa kasalukuyan, ang dalawang pinakasikat na framework para sa neural network ay TensorFlow at PyTorch. Pareho silang nagbibigay ng mababang-antas na API para magsagawa ng mga operasyon sa mga tensor sa CPU at GPU. Bukod sa mababang-antas na API, mayroon ding API na mas mataas ang antas, na tinatawag na Keras at PyTorch Lightning, ayon sa pagkakasunod-sunod.
 
-**Ang High-level APIs** ay tinitingnan ang neural networks bilang isang **sunod-sunod na mga layers**, at pinapadali ang pagbuo ng karamihan sa mga neural networks. Karaniwan, ang pagsasanay ng modelo ay nangangailangan ng paghahanda ng data at pagkatapos ay pagtawag sa `fit` function para gawin ang trabaho.
+Mababang-antas na API | TensorFlow| PyTorch
+--------------|-------------------------------------|--------------------------------
+Mataas-antas na API| Keras| Pytorch
 
-Pinapahintulutan ka ng high-level API na mabilis makabuo ng mga karaniwang neural networks nang hindi iniintindi ang maraming detalye. Sa kabilang banda, ang low-level API ay nagbibigay ng mas malawak na kontrol sa proseso ng pagsasanay, kaya madalas itong ginagamit sa pananaliksik, lalo na kapag gumagawa ng mga bagong neural network architectures.
+**Nagbibigay-daan sa iyo ang mga mababang-antas na API** sa parehong framework na bumuo ng tinatawag na **mga computational graph**. Tinutukoy ng graph na ito kung paano kakalkulahin ang output (karaniwan ay ang loss function) gamit ang mga ibinigay na input parameter, at maaari itong iproseso sa GPU kung mayroon nito. May mga function para mag-differentiate sa computational graph na ito at magkalkula ng mga gradient, na magagamit sa pag-optimize ng mga parameter ng modelo.
 
-Mahalaga ring maintindihan na maaari mong gamitin ang parehong APIs nang sabay, halimbawa, maaari kang gumawa ng sarili mong network layer architecture gamit ang low-level API, at gamitin ito sa loob ng mas malaking network na binuo at sinanay gamit ang high-level API. O kaya naman, maaari kang mag-define ng network gamit ang high-level API bilang sunod-sunod na layers, at gamitin ang sarili mong low-level training loop para sa optimization. Parehong gumagamit ang dalawang API ng parehong mga pangunahing konsepto, at dinisenyo silang magtrabaho nang maayos nang magkasama.
+**Sa mga API na mataas ang antas** itinuturing ang mga neural network na **sunod-sunod na layer**, at mas pinadadali ang pagbuo ng karamihan sa mga neural network. Karaniwang nangangailangan ang pagsasanay ng modelo ng paghahanda ng data at pagtawag sa isang `fit` function para gawin ang trabaho.
 
-## Learning
+Nagbibigay-daan ang API na mataas ang antas na mabilis kang makabuo ng mga karaniwang neural network nang hindi inaalala ang maraming detalye. Samantala, higit na kontrol sa proseso ng pagsasanay ang ibinibigay ng API na mababa ang antas, kaya madalas itong ginagamit sa pananaliksik kapag gumagawa ka ng mga bagong arkitektura ng neural network.
 
-Sa kursong ito, inaalok namin ang karamihan ng nilalaman para sa parehong PyTorch at TensorFlow. Maaari mong piliin ang framework na gusto mo at sundan lamang ang mga kaukulang notebooks. Kung hindi ka sigurado kung alin ang pipiliin, basahin ang ilang mga diskusyon sa internet tungkol sa **PyTorch vs. TensorFlow**. Maaari mo ring tingnan ang parehong frameworks para mas maintindihan.
+Mahalaga ring maunawaan na maaari mong gamitin nang magkasama ang dalawang API. Halimbawa, maaari mong buuin ang arkitektura ng sarili mong layer ng network gamit ang API na mababa ang antas, at pagkatapos ay gamitin ito sa loob ng mas malaking network na binuo at sinanay gamit ang API na mataas ang antas. O maaari kang tumukoy ng network bilang sunod-sunod na layer gamit ang API na mataas ang antas, at pagkatapos ay gamitin ang sarili mong low-level na training loop para magsagawa ng optimization. Iisa ang mga pangunahing konseptong pinagbabatayan ng dalawang API, at idinisenyo ang mga ito para mahusay na gumana nang magkasama.
 
-Kung maaari, gagamitin namin ang High-Level APIs para sa pagiging simple. Gayunpaman, naniniwala kami na mahalagang maintindihan kung paano gumagana ang neural networks mula sa pinaka-ugat, kaya sa simula ay magsisimula tayo sa low-level API at tensors. Ngunit kung gusto mong mabilis makapagsimula at ayaw mong maglaan ng maraming oras sa pag-aaral ng mga detalye, maaari mong laktawan ito at pumunta diretso sa high-level API notebooks.
+## Pag-aaral
 
-## ✍️ Exercises: Frameworks
+Sa kursong ito, iniaalok namin ang karamihan sa nilalaman para sa PyTorch at TensorFlow. Maaari mong piliin ang framework na gusto mo at pag-aralan lamang ang mga notebook para rito. Kung hindi ka sigurado kung aling framework ang pipiliin, magbasa ng ilang talakayan sa internet tungkol sa **PyTorch laban sa TensorFlow**. Maaari mo ring tingnan ang dalawang framework para mas maunawaan ang mga ito.
 
-Ipagpatuloy ang iyong pag-aaral sa mga sumusunod na notebooks:
+Kung maaari, gagamit kami ng mga API na mataas ang antas para maging simple. Gayunman, naniniwala kaming mahalagang maunawaan kung paano gumagana ang mga neural network mula sa mga batayang konsepto, kaya magsisimula kami sa paggamit ng API na mababa ang antas at mga tensor. Pero kung gusto mong mabilis na makapagsimula at ayaw mong gumugol ng maraming oras sa pag-aaral ng mga detalyeng ito, maaari mong laktawan ang mga iyon at dumiretso sa mga notebook na gumagamit ng API na mataas ang antas.
 
-Low-Level API | TensorFlow+Keras Notebook | PyTorch  
---------------|----------------------------|---------  
-High-level API| Keras                      | *PyTorch Lightning*
+## ✍️ Mga Pagsasanay: Mga Framework
 
-Pagkatapos mong ma-master ang frameworks, balikan natin ang konsepto ng overfitting.
+Ipagpatuloy ang pag-aaral mo sa mga sumusunod na notebook:
+
+Mababang-antas na API | Notebook ng TensorFlow+Keras | PyTorch
+--------------|-------------------------------------|--------------------------------
+Mataas-antas na API| Keras | *PyTorch Lightning*
+
+Ngayong alam mo na ang mga framework, balikan natin ang konsepto ng overfitting.
 
 # Overfitting
 
-Ang overfitting ay isang napakahalagang konsepto sa machine learning, at napakahalaga na maintindihan ito nang tama!
+Napakahalagang konsepto sa machine learning ang overfitting, at napakahalagang maunawaan ito nang tama!
 
-Isaalang-alang ang sumusunod na problema ng pag-approximate ng 5 puntos (na kinakatawan ng `x` sa mga graph sa ibaba):
+Isaalang-alang ang sumusunod na problema ng pagtantya sa 5 tuldok (na kinakatawan ng `x` sa mga graph sa ibaba):
 
-!linear | overfit  
--------------------------|--------------------------  
-**Linear model, 2 parameters** | **Non-linear model, 7 parameters**  
-Training error = 5.3 | Training error = 0  
-Validation error = 5.1 | Validation error = 20
+!linear | overfit
+-------------------------|--------------------------
+**Linear na modelo, 2 parameter** | **Di-linear na modelo, 7 parameter**
+Error sa pagsasanay = 5.3 | Error sa pagsasanay = 0
+Error sa validation = 5.1 | Error sa validation = 20
 
-* Sa kaliwa, makikita natin ang magandang tuwid na linya ng approximation. Dahil ang bilang ng parameters ay sapat, naintindihan ng modelo ang pattern ng distribusyon ng mga puntos nang tama.
-* Sa kanan, masyadong malakas ang modelo. Dahil mayroon lamang tayong 5 puntos at may 7 parameters ang modelo, kaya nitong i-adjust ang sarili para dumaan sa lahat ng puntos, kaya ang training error ay naging 0. Ngunit, pinipigilan nito ang modelo na maintindihan ang tamang pattern sa likod ng data, kaya mataas ang validation error.
+* Sa kaliwa, makikita natin ang mahusay na pagtatantiya gamit ang tuwid na linya. Dahil sapat ang dami ng parameter, natutukoy nang tama ng modelo ang padron ng pagkakabahagi ng mga punto.
+* Sa kanan, napakalakas ng modelo. Dahil 5 puntos lamang ang mayroon tayo at 7 ang parameter ng modelo, maaari itong mag-adjust upang dumaan sa lahat ng punto, kaya nagiging 0 ang error sa pagsasanay. Gayunman, dahil dito ay hindi natututuhan ng modelo ang tamang padron sa likod ng data, kaya napakataas ng error sa validation.
 
-Napakahalaga na magkaroon ng tamang balanse sa pagitan ng pagiging kumplikado ng modelo (bilang ng parameters) at dami ng training samples.
+Napakahalagang magkaroon ng tamang balanse sa pagitan ng pagiging komplikado ng modelo (dami ng parameter) at dami ng sample sa pagsasanay.
 
 ## Bakit nangyayari ang overfitting
 
-  * Kulang sa training data
-  * Masyadong malakas na modelo
-  * Masyadong maraming ingay sa input data
+  * Hindi sapat ang data sa pagsasanay
+  * Napakalakas na modelo
+  * Napakaraming ingay sa input data
 
-## Paano matukoy ang overfitting
+## Paano matutukoy ang overfitting
 
-Tulad ng makikita sa graph sa itaas, ang overfitting ay matutukoy sa pamamagitan ng napakababang training error, at mataas na validation error. Karaniwan sa pagsasanay, makikita natin na parehong bumababa ang training at validation errors, ngunit sa isang punto, maaaring huminto ang pagbaba ng validation error at magsimulang tumaas. Ito ay senyales ng overfitting, at palatandaan na marahil ay dapat nang itigil ang pagsasanay sa puntong iyon (o kahit gumawa ng snapshot ng modelo).
+Gaya ng makikita mo sa graph sa itaas, matutukoy ang overfitting kapag napakababa ng error sa pagsasanay at mataas ang error sa validation. Karaniwan, habang nagsasanay, makikita nating nagsisimulang bumaba ang error sa pagsasanay at validation, at pagdating sa isang punto ay maaaring tumigil sa pagbaba at magsimulang tumaas ang error sa validation. Palatandaan ito ng overfitting, at hudyat na marahil ay dapat na nating ihinto ang pagsasanay sa puntong ito (o kahit man lang kumuha ng snapshot ng modelo).
 
 overfitting
 
-## Paano maiwasan ang overfitting
+## Paano maiiwasan ang overfitting
 
-Kung mapapansin mong nangyayari ang overfitting, maaari mong gawin ang isa sa mga sumusunod:
+Kung makita mong nangyayari ang overfitting, maaari mong gawin ang alinman sa mga sumusunod:
 
- * Dagdagan ang dami ng training data
- * Bawasan ang pagiging kumplikado ng modelo
- * Gumamit ng regularization technique, tulad ng Dropout, na tatalakayin natin sa susunod.
+ * Dagdagan ang dami ng data sa pagsasanay
+ * Bawasan ang pagiging komplikado ng modelo
+ * Gumamit ng teknik sa regularization, gaya ng Dropout, na tatalakayin natin sa susunod.
 
 ## Overfitting at Bias-Variance Tradeoff
 
-Ang overfitting ay isang kaso ng mas pangkalahatang problema sa statistics na tinatawag na Bias-Variance Tradeoff. Kung titingnan natin ang mga posibleng pinagmumulan ng error sa ating modelo, makikita natin ang dalawang uri ng error:
+Sa katunayan, kaso ng mas pangkalahatang problemang tinatawag na Bias-Variance Tradeoff sa estadistika ang overfitting. Kung isasaalang-alang natin ang mga posibleng pinagmumulan ng error sa ating modelo, makikita natin ang dalawang uri ng error:
 
-* **Bias errors** ay sanhi ng algorithm na hindi kayang maayos na hulihin ang relasyon sa pagitan ng training data. Maaaring ito ay dahil hindi sapat ang lakas ng modelo (**underfitting**).
-* **Variance errors** ay sanhi ng modelo na ina-approximate ang ingay sa input data sa halip na ang makabuluhang relasyon (**overfitting**).
+* **Mga error dahil sa bias** na dulot ng kawalan ng kakayahan ng ating algorithm na matukoy nang tama ang ugnayan sa data ng pagsasanay. Maaaring mangyari ito dahil hindi sapat ang kakayahan ng ating modelo (**underfitting**).
+* **Mga error dahil sa variance**, na dulot ng pagtantiya ng modelo sa ingay sa input data sa halip na sa makabuluhang ugnayan (**overfitting**).
 
-Sa pagsasanay, bumababa ang bias error (habang natututo ang modelo na i-approximate ang data), at tumataas ang variance error. Mahalaga na itigil ang pagsasanay - mano-mano (kapag na-detect ang overfitting) o awtomatiko (sa pamamagitan ng regularization) - upang maiwasan ang overfitting.
+Habang nagsasanay, bumababa ang error dahil sa bias (habang natututuhan ng modelo nating tantiyahin ang data), at tumataas naman ang error dahil sa variance. Mahalagang ihinto ang pagsasanay—manu-mano man (kapag natukoy natin ang overfitting) o awtomatiko (sa pamamagitan ng pagdaragdag ng regularization) —upang maiwasan ang overfitting.
 
 ## Konklusyon
 
-Sa araling ito, natutunan mo ang pagkakaiba ng iba't ibang APIs para sa dalawang pinakasikat na AI frameworks, TensorFlow at PyTorch. Bukod dito, natutunan mo rin ang isang napakahalagang paksa, ang overfitting.
+Sa araling ito, natutuhan mo ang mga pagkakaiba ng iba't ibang API para sa dalawang pinakasikat na AI framework, ang TensorFlow at PyTorch. Bukod dito, natutuhan mo ang isang napakahalagang paksa: ang overfitting.
 
-## 🚀 Challenge
+## 🚀 Hamon
 
-Sa mga kasamang notebooks, makikita mo ang mga 'tasks' sa ibaba; pag-aralan ang mga notebooks at tapusin ang mga tasks.
+Makikita mo ang mga 'gawain' sa ibaba ng mga kasamang notebook; pag-aralan ang mga notebook at tapusin ang mga gawain.
 
-## Review & Self Study
+## Pagbabalik-aral at Sariling Pag-aaral
 
 Magsaliksik tungkol sa mga sumusunod na paksa:
 
-- TensorFlow  
-- PyTorch  
+- TensorFlow
+- PyTorch
 - Overfitting
 
-Tanungin ang sarili ng mga sumusunod na tanong:
+Itanong sa iyong sarili ang mga sumusunod:
 
-- Ano ang pagkakaiba ng TensorFlow at PyTorch?  
+- Ano ang pagkakaiba ng TensorFlow at PyTorch?
 - Ano ang pagkakaiba ng overfitting at underfitting?
 
-## Assignment
+## Takdang-aralin
 
-Sa lab na ito, hihilingin kang lutasin ang dalawang classification problems gamit ang single- at multi-layered fully-connected networks gamit ang PyTorch o TensorFlow.
+Sa lab na ito, hinihiling sa iyo na lutasin ang dalawang problema sa klasipikasyon gamit ang mga fully-connected network na may isa o maraming layer, gamit ang PyTorch o TensorFlow.
 
-**Paalala**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagamat nagsusumikap kami para sa katumpakan, pakatandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o di-tumpak na impormasyon. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

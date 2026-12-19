@@ -2,13 +2,13 @@
 
 * ভাষা নির্বাচন করুন
 
-    * [English](../../..)
-    * [Simplified Chinese](../../zh-CN)
-    * [Traditional Chinese (Taiwan)](../../zh-TW)
-    * [Portuguese (Brazil)](../../pt-BR)
-    * [Portuguese (Portugal)](../../pt-PT)
-    * [Japanese](../../ja)
-    * [Korean](../../ko)
+    * [ইংরেজি](../../..)
+    * [সরলীকৃত চীনা](../../zh-CN)
+    * [ঐতিহ্যবাহী চীনা (তাইওয়ান)](../../zh-TW)
+    * [পর্তুগিজ (ব্রাজিল)](../../pt-BR)
+    * [পর্তুগিজ (পর্তুগাল)](../../pt-PT)
+    * [জাপানি](../../ja)
+    * [কোরিয়ান](../../ko)
 
 ---
 

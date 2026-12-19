@@ -133,7 +133,6 @@ AI کے میدان میں کئی دہائیوں کی تحقیق کے بعد، ا
 
 اس سبق کے مکمل ہونے پر، ہمارے [جنریٹو AI لرننگ مجموعہ](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) کو دیکھیں تاکہ اپنی جنریٹو AI کی مہارتوں کو مزید بڑھایا جا سکے!
 
-
 سبق 2 کی طرف جائیں جہاں ہم یہ دیکھیں گے کہ مختلف LLM اقسام کو [کس طرح دریافت اور موازنہ کیا جائے](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)۔
 
 ---

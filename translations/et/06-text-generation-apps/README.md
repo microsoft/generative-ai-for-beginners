@@ -1,117 +1,123 @@
-# Teksti genereerimise rakenduste loomine
+# Tekstigenereerimisrakenduste loomine
 
-[![Teksti genereerimise rakenduste loomine](../../../translated_images/et/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
+[![Tekstigenereerimisrakenduste loomine](../../../translated_images/et/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
 
-> _(Klõpsa ülaloleval pildil, et vaadata selle õppetunni videot)_
+> _(Selle õppetunni video vaatamiseks klõpsake ülaloleval pildil)_
 
-Siiani oled selle õppekava jooksul näinud, et on olemas põhimõisted nagu promptid ja isegi terve distsipliin nimega "promptide inseneriteadus". Paljud tööriistad, millega saad suhelda, nagu ChatGPT, Office 365, Microsoft Power Platform ja rohkem, toetavad sind promptide kasutamisel midagi saavutamaks.
+Olete selle õppekava jooksul juba näinud, et on olemas sellised põhikontseptsioonid nagu viibad ja isegi terve distsipliin nimega „viibatehnika“. Paljud tööriistad, näiteks ChatGPT, Office 365, Microsoft Power Platform ja teised, võimaldavad teil ülesannete täitmiseks viipasid kasutada.
 
-Selleks, et lisada selline kogemus rakendusse, pead mõistma mõisteid nagu prompt, lõpetused ja valima raamistiku, millega töötada. Just seda sa õpidki selles peatükis.
+Sellise kasutuskogemuse rakendusse lisamiseks peate mõistma selliseid mõisteid nagu viibad ja lõpetused ning valima kasutamiseks teegi. Just seda selles peatükis õpitegi.
 
 ## Sissejuhatus
 
-Selles peatükis sa:
+Selles peatükis saate:
 
-- Õpid openai raamatukogu ja selle põhimõisted.
-- Ehitasid teksti genereerimise rakenduse kasutades openai.
-- Saad teada, kuidas kasutada mõisteid nagu prompt, temperatuur ja tokenid teksti genereerimise rakenduse loomiseks.
+- Tutvuda teegiga openai ja selle põhikontseptsioonidega.
+- Luua teegi openai abil tekstigenereerimisrakenduse.
+- Mõista, kuidas tekstigenereerimisrakenduse loomiseks kasutada selliseid mõisteid nagu viip, temperatuur ja tokenid.
 
 ## Õpieesmärgid
 
-Selle õppetunni lõpus suudad:
+Selle õppetunni lõpuks oskate:
 
-- Selgitada, mis on teksti genereerimise rakendus.
-- Ehita teksti genereerimise rakendus kasutades openai.
-- Konfigureerida oma rakendust kasutama rohkem või vähem tokeneid ning muuta ka temperatuuri, et saada varieeruv väljund.
+- Selgitada, mis on tekstigenereerimisrakendus.
+- Luua teegi openai abil tekstigenereerimisrakenduse.
+- Seadistada rakenduse kasutama rohkem või vähem tokeneid ning muutma ka temperatuuri, et väljund oleks mitmekesisem.
 
-## Mis on teksti genereerimise rakendus?
+## Mis on tekstigenereerimisrakendus?
 
-Tavaliselt, kui sa ehitad rakenduse, siis on sellel mingi kasutajaliides nagu näiteks:
+Tavaliselt on rakendusel seda luues mingisugune kasutajaliides, näiteks järgmine:
 
-- Käskluspõhine. Konsoolirakendused on tüüpilised rakendused, kus sa sisestad käsu ja see täidab ülesande. Näiteks on `git` käskluspõhine rakendus.
-- Kasutajaliides (UI). Mõnel rakendusel on graafiline kasutajaliides (GUI), kus sa klikid nuppe, sisestad teksti, valid valikuid ja rohkem.
+- Käsupõhine. Konsoolirakendused on tüüpilised rakendused, kuhu tipite käsu ja mis täidavad selle alusel ülesande. Näiteks `git` on käsupõhine rakendus.
+- Kasutajaliides (UI). Mõnel rakendusel on graafiline kasutajaliides (GUI) , kus saate klõpsata nuppe, sisestada teksti, valida suvandeid ja muud.
 
-### Konsooli- ja kasutajaliidese rakendused on piiratud
+### Konsooli- ja kasutajaliidesega rakenduste piirangud
 
-Võrdle seda käskluspõhise rakendusega, kus sa sisestad käsu:
+Võrrelge seda käsupõhise rakendusega, kuhu tipite käsu:
 
-- **See on piiratud**. Sa ei saa lihtsalt sisestada suvalist käsku, vaid ainult neid, mida rakendus toetab.
-- **Keelespetsiifiline**. Mõned rakendused toetavad mitut keelt, kuid vaikimisi on rakendus ehitatud konkreetsele keelele, isegi kui saad lisada rohkem keeletoetust.
+- **Piiratud**. Te ei saa tippida suvalist käsku, vaid ainult neid, mida rakendus toetab.
+- **Keelepiirang**. Mõni rakendus toetab paljusid keeli, kuid vaikimisi on see loodud kindla keele jaoks, isegi kui saate lisada teiste keelte toe.
 
-### Teksti genereerimise rakenduse eelised
+### Tekstigenereerimisrakenduste eelised
 
-Mis siis on teksti genereerimise rakendus erinev?
+Mille poolest tekstigenereerimisrakendus erineb?
 
-Teksti genereerimise rakenduses on sul suurem paindlikkus, sa ei ole piiratud kindlate käskude või mõne konkreetse sisendkeelega. Selle asemel saad kasutada loomulikku keelt rakendusega suhtlemiseks. Teine eelis on see, et sa juba suhtled andmeallikaga, mis on treenitud tohutu hulga info peal, samas kui traditsiooniline rakendus võib olla andmebaasis oleva sisuga piiratud.
+Tekstigenereerimisrakendus pakub rohkem paindlikkust: te pole piiratud kindla käskude hulga ega sisestuskeelega. Selle asemel saate rakendusega suhelda loomulikus keeles. Veel üks eelis on see, et suhtlete juba teabeallikaga, mida on treenitud väga suure hulga teabega, samas kui tavalise rakenduse võimalused võivad piirduda andmebaasis leiduvaga.
 
-### Mida saan ehitada teksti genereerimise rakendusega?
+### Mida saab tekstigenereerimisrakendusega luua?
 
-On palju asju, mida sa saad ehitada. Näiteks:
+Luua saab palju erinevaid asju. Näiteks:
 
-- **Vestlusrobot (chatbot)**. Vestlusrobot, mis vastab küsimustele teemadel, nagu sinu ettevõte ja selle tooted, võiks olla hea valik.
-- **Abiline**. Suured keelemudelid sobivad hästi tekstide kokkuvõtmisel, tekstist arvamuste saamisel, tekstide nagu CV-de loomisel ja rohkem.
-- **Koodiabiline**. Sõltuvalt kasutatavast keelemudelist saad ehitada koodiabilise, mis aitab sul koodi kirjutada. Näiteks võid kasutada tooteid nagu GitHub Copilot ning ka ChatGPT-d, et aidata koodi kirjutamisel.
+- **Vestlusbot**. Vestlusbot, mis vastab küsimustele näiteks teie ettevõtte ja selle toodete kohta, võib olla hea lahendus.
+- **Abiline**. Suured keelemudelid sobivad suurepäraselt näiteks teksti kokkuvõtete tegemiseks, tekstist ülevaadete leidmiseks ning tekstide, näiteks CV-de, koostamiseks.
+- **Koodiabiline**. Olenevalt kasutatavast keelemudelist saate luua koodiabilise, mis aitab teil koodi kirjutada. Näiteks saate koodi kirjutamisel kasutada nii sellist toodet nagu GitHub Copilot kui ka ChatGPT-d.
 
 ## Kuidas alustada?
 
-Pead leidma viisi, kuidas integreeruda suure keelemudeliga, mis tavaliselt tähendab kahte lähenemist:
+Kõigepealt peate leidma viisi suure keelemudeliga integreerimiseks, milleks kasutatakse tavaliselt üht järgmisest kahest lähenemisviisist:
 
-- Kasuta API-t. Siin ehitad veebipäringuid oma promptidega ja saad genereeritud teksti tagasi.
-- Kasuta raamatukogu. Raamatukogud aitavad kapseldada API kutsed ja teevad nende kasutamise lihtsamaks.
+- Kasutage API-t. Sel juhul koostate oma viibaga veebipäringuid ja saate vastuseks genereeritud teksti.
+- Kasutage teeki. Teegid kapseldavad API-kutsed ja muudavad nende kasutamise lihtsamaks.
 
-## Raamatukogud/SDK-d
+Microsoft Foundry kasutamiseks järgige [pakkuja ja elutsükli seadistamise juhiseid](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+enne juurutamist. Näidis [iseseisev Pythoni retsept](../../../06-text-generation-apps/python/githubmodels-app.py?WT.mc_id=academic-105485-koreyst)
+toetab kas lubatud ressursivõtit või [võtmeta Microsoft Entra ID autentimist](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation).
+See autentimise valik kehtib ainult selle skripti kohta; märkmikud ja
+TypeScripti näited kasutavad endiselt dokumenteeritud võtmepõhist seadistust.
 
-On mõned tuntud raamatukogud suure keelemudeliga töötamiseks, näiteks:
+## Teegid/SDK-d
 
-- **openai**, see raamatukogu teeb lihtsaks ühenduse loomise mudeliga ja promptide saatmise.
+Suure keelemudeliga töötamiseks on mitu tuntud teeki, näiteks:
 
-Siis on ka kõrgemas kihis töötavaid raamatukogusid nagu:
+- **openai**, See teek hõlbustab mudeliga ühenduse loomist ja viipade saatmist.
 
-- **Langchain**. Langchain on tuntud ja toetab Pythoni.
-- **Semantic Kernel**. Semantic Kernel on Microsofti raamatukogu, mis toetab keeli C#, Python ja Java.
+Samuti on kõrgema taseme teeke, näiteks:
 
-## Esimene rakendus openai abil
+- **Langchain**. Langchain on tuntud teek, mis toetab Pythonit.
+- **Semantic Kernel**. Semantic Kernel on Microsofti teek, mis toetab keeli C#, Python ja Java.
 
-Vaatame, kuidas me saame luua oma esimese rakenduse, mida raamatukogusid meil vaja on, kui palju on vaja ja rohkem.
+## Esimene rakendus teegiga openai
 
-### paigalda openai
+Vaatame, kuidas luua oma esimene rakendus, milliseid teeke vajame ja kui palju muud selleks tarvis on.
 
-On palju raamatukogusid OpenAI või Azure OpenAI-ga suhtlemiseks. Võimalik on kasutada erinevaid programmeerimiskeeli nagu C#, Python, JavaScript, Java ja rohkem. Me valisime kasutada `openai` Python raamatukogu, seega kasutame `pip` selle paigaldamiseks.
+### Teegi openai installimine
+
+OpenAI või Azure OpenAI-ga suhtlemiseks on saadaval palju teeke. Kasutada saab ka mitut programmeerimiskeelt, näiteks C#, Python, JavaScript, Java ja muud. Valisime kasutamiseks `openai` Pythoni teegi, seega kasutame selle installimiseks `pip` .
 
 ```bash
 pip install openai
 ```
 
-### Loo ressurss
+### Ressursi loomine
 
-Pead täitma järgmised sammud:
+Peate tegema järgmist:
 
-- Loo konto Azure'is [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-- Saa ligipääs Azure OpenAI-le. Mine [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) ja taotle juurdepääsu.
+- Looge Azure'i konto [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
+- Taotlege juurdepääsu Azure OpenAI-le. Minge aadressile [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) ja taotlege juurdepääsu.
 
   > [!NOTE]
-  > Kirjutamise hetkel pead saotma Azure OpenAI kasutamiseks taotluse.
+  > Selle kirjutamise ajal tuleb Azure OpenAI-le juurdepääsu taotleda.
 
-- Paigalda Python <https://www.python.org/>
-- Loo Azure OpenAI teenuse ressurss. Vaata juhtnööre, kuidas [luua ressurssi](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
+- Installige Python <https://www.python.org/>
+- Looge Azure OpenAI Service'i ressurss. Ressursi loomise kohta leiate juhised siit: [ressursi loomine](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
 
-### Leia API võti ja lõpp-punkt
+### API-võtme ja lõpp-punkti leidmine
 
-Nüüd pead sa ütlema oma `openai` raamatukogule, millist API võtit kasutada. API võtme leidmiseks mine oma Azure OpenAI ressursi jaotisse "Keys and Endpoint" ja kopeeri sealt "Key 1" väärtus.
+Nüüd tuleb teegile `openai` öelda, millist API-võtit kasutada. API-võtme leidmiseks avage Azure OpenAI ressursi jaotis „Keys and Endpoint“ ning kopeerige väärtus „Key 1“.
 
-![Keys and Endpoint ressurss Azure portaalis](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
+![Azure'i portaali ressursivaade „Keys and Endpoint“](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
 
-Nüüd, kui sul on see info kopeeritud, juhendame raamatukogusid selle kasutamiseks.
+Nüüd, kui see teave on kopeeritud, määrame teekidele selle kasutamise.
 
 > [!NOTE]
-> Tasub hoida oma API võti eraldi koodist. Seda saab teha keskkonnamuutujate abil.
+> API-võti tasub koodist eraldi hoida. Selleks saate kasutada keskkonnamuutujaid.
 >
-> - Sea keskkonnamuutuja `OPENAI_API_KEY` oma API võtmele.
+> - Määrake keskkonnamuutuja `OPENAI_API_KEY` oma API-võtme väärtuseks.
 >   `export OPENAI_API_KEY='sk-...'`
 
-### Azure konfiguratsiooni seadistamine
+### Azure'i konfiguratsiooni seadistamine
 
-Kui kasutad Azure OpenAI-d (nüüd osa Microsoft Foundryst), siis nii seadistad konfiguratsiooni. Kasutame standardset `OpenAI` klienti, mis osutab Azure OpenAI `/openai/v1/` lõpp-punktile, mis töötab Responses API-ga ja mis ei vaja `api_version`:
+Kui kasutate Azure OpenAI-t, (mis kuulub nüüd Microsoft Foundry alla,)saate konfiguratsiooni seadistada järgmiselt. Kasutame standardset `OpenAI` klienti, mis on suunatud Azure OpenAI `/openai/v1/` lõpp-punktile, mis töötab Responses API-ga ega vaja `api_version`:
 
 ```python
 import os
@@ -123,50 +129,50 @@ client = OpenAI(
 )
 ```
 
-Ülal seadistame järgmist:
+Ülal määrame järgmised väärtused:
 
-- `api_key`, see on sinu API võti, mida leiad Azure Portaalist või Microsoft Foundry portaalist.
-- `base_url`, see on sinu Foundry ressursi lõpp-punkt, mille lõpus on `/openai/v1/`. Stabiilne v1 lõpp-punkt töötab nii OpenAI kui Azure OpenAI puhul ilma `api_version` halduseta.
+- `api_key`, see on Azure'i portaalist või Microsoft Foundry portaalist leitud API-võti.
+- `base_url`, see on teie Foundry ressursi lõpp-punkt, millele on lisatud `/openai/v1/` . Stabiilne v1 lõpp-punkt töötab nii OpenAI kui ka Azure OpenAI-ga ega vaja `api_version` haldamist.
 
-> [!NOTE] > `os.environ` loeb keskkonnamuutujad. Sa võid seda kasutada keskkonnamuutujate nagu `AZURE_OPENAI_API_KEY` ja `AZURE_OPENAI_ENDPOINT` lugemiseks. Sea need keskkonnamuutujad oma terminalis või kasuta raamatukogu nagu `dotenv`.
+> [!NOTE] > `os.environ` loeb keskkonnamuutujaid. Selle abil saate lugeda keskkonnamuutujaid, näiteks `AZURE_OPENAI_API_KEY` ja `AZURE_OPENAI_ENDPOINT`. Määrake need keskkonnamuutujad terminalis või teegi abil, näiteks `dotenv`.
 
 ## Teksti genereerimine
 
-Teksti genereerimise viis on kasutada Responses API-d meetodi `responses.create` kaudu. Näide:
+Teksti genereerimiseks kasutage Responses API-t meetodi `responses.create` kaudu. Siin on näide:
 
 ```python
 prompt = "Complete the following: Once upon a time there was a"
 
 response = client.responses.create(
-    model="gpt-5-mini",  # this is your model deployment name
+    model="gpt-6-luna",  # this is your model deployment name
     input=prompt,
     store=False,
 )
 print(response.output_text)
 ```
 
-Ülaltoodud koodis loome vastuse ja edastame mudeli, mida soovime kasutada ja prompti. Siis trükime genereeritud teksti läbi `response.output_text`.
+Ülalolevas koodis loome vastuse ning anname ette mudeli, mida soovime kasutada, ja viiba. Seejärel väljastame genereeritud teksti käsuga `response.output_text`.
 
-### Mitme sammuga vestlused
+### Mitmevoorulised vestlused
 
-Responses API sobib hästi nii ühe sammuga teksti genereerimiseks kui mitme sammuga vestlusrobotiteks - sa annad sõnumite nimekirja `input`, et üles ehitada vestlus:
+Responses API sobib nii ühevooruliseks tekstigenereerimiseks kui ka mitmevooruliste vestlusrobotite loomiseks – vestluse koostamiseks edastate sõnumite loendi kujul `input` :
 
 ```python
 from openai import OpenAI
 
 client = OpenAI(api_key="sk-...")
 
-response = client.responses.create(model="gpt-5-mini", input="Hello world", store=False)
+response = client.responses.create(model="gpt-6-luna", input="Hello world", store=False)
 print(response.output_text)
 ```
 
-Selle funktsionaalsuse kohta rohkem tulevases peatükis.
+Lisateavet selle funktsiooni kohta leiate järgmises peatükis.
 
-## Harjutus - sinu esimene teksti genereerimise rakendus
+## Harjutus – esimene tekstigenereerimisrakendus
 
-Nüüd, kui oleme õppinud openai seadistamist ja konfigureerimist, on aeg ehitada oma esimene teksti genereerimise rakendus. Rakenduse ehitamiseks järgi neid samme:
+Nüüd, kui oleme õppinud teeki openai seadistama ja konfigureerima, on aeg luua esimene tekstigenereerimisrakendus. Rakenduse loomiseks toimige järgmiselt:
 
-1. Loo virtuaalne keskkond ja paigalda openai:
+1. Looge virtuaalkeskkond ja installige openai:
 
    ```bash
    python -m venv venv
@@ -175,12 +181,12 @@ Nüüd, kui oleme õppinud openai seadistamist ja konfigureerimist, on aeg ehita
    ```
 
    > [!NOTE]
-   > Kui kasutad Windowsi, kirjuta `venv\Scripts\activate` asemel `source venv/bin/activate`.
+   > Kui kasutate Windowsi, tippige `venv\Scripts\activate` asemel `source venv/bin/activate`.
 
    > [!NOTE]
-   > Leia oma Azure OpenAI võti, minnes [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) ja otsides `Open AI`, vali `Open AI resource` ja seejärel vali `Keys and Endpoint` ning kopeeri `Key 1` väärtus.
+   > Otsige oma Azure OpenAI võti, minnes aadressile [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) ja otsides `Open AI` ning valides `Open AI resource` seejärel valige `Keys and Endpoint` ja kopeerige `Key 1` väärtus.
 
-1. Loo fail _app.py_ ja pane sinna järgmine kood:
+1. Looge fail _app.py_ ja lisage sinna järgmine kood:
 
    ```python
    import os
@@ -203,9 +209,9 @@ Nüüd, kui oleme õppinud openai seadistamist ja konfigureerimist, on aeg ehita
    ```
 
    > [!NOTE]
-   > Kui kasutad puhtalt OpenAI-d (mitte Azure), kasuta `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (ilma `base_url`) ja edasta mudeli nimi nagu `gpt-5-mini` mitte paigutuse nimi.
+   > Kui kasutate tavalist OpenAI-t (mitte Azure'it,)kasutage `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (mitte `base_url`) ja sisestage juurutusnime asemel mudeli nimi, näiteks `gpt-6-luna` . Vaadake [teenusepakkuja elutsükli ülevaadet](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review); Azure'il ja otse OpenAI-l on erinevad ajakavad.
 
-   Sa peaksid nägema väljundit nagu allpool:
+   Väljund peaks olema umbes järgmine:
 
    ```output
     very unhappy _____.
@@ -213,25 +219,25 @@ Nüüd, kui oleme õppinud openai seadistamist ja konfigureerimist, on aeg ehita
    Once upon a time there was a very unhappy mermaid.
    ```
 
-## Erinevat tüüpi promptid, erinevate asjade jaoks
+## Erinevat tüüpi viibad eri ülesannete jaoks
 
-Nüüd, kui nägid, kuidas genereerida teksti prompti abil. Sul on isegi programm käimas, mida saad muuta ja kohandada, et genereerida erinevat tüüpi tekste.
+Nüüd olete näinud, kuidas viiba abil teksti genereerida. Teil on isegi töötav programm, mida saate muuta ja kohandada, et genereerida eri tüüpi teksti.
 
-Promptid sobivad kõiksugu ülesanneteks. Näiteks:
+Viipasid saab kasutada igasuguste ülesannete jaoks. Näiteks:
 
-- **Genereeri tekstiliik**. Näiteks võid genereerida luuletust, viktoriiniküsimusi jne.
-- **Otsi infot**. Kasuta prompti info otsimiseks, nagu näiteks 'Mida tähendab CORS veebiarenduses?'.
-- **Genereeri koodi**. Kasuta prompti koodi genereerimiseks, näiteks regulaaravaldiste juurde e-kirjade valideerimiseks või miks mitte kogu programmi genereerimiseks, nagu veebirakendus?
+- **Tekstiliigi genereerimine**. Näiteks saate genereerida luuletuse, viktoriini küsimusi ja muud.
+- **Teabe otsimine**. Viipade abil saate teavet otsida, näiteks küsida: „Mida tähendab CORS veebiarenduses?“
+- **Koodi genereerimine**. Viipade abil saate koodi genereerida, näiteks luua e-posti aadresside valideerimiseks regulaaravaldise või miks mitte genereerida terve programmi, näiteks veebirakenduse?
 
-## Praktilisem näide: retseptide generaator
+## Praktilisem kasutusjuht: retseptide generaator
 
-Kujuta ette, et sul on kodus koostisosad ja tahad midagi süüa teha. Selleks vajad retsepti. Retseptide leidmiseks võid kasutada otsingumootorit või kasutada suure keelemudeli abi.
+Kujutage ette, et teil on kodus koostisosi ja soovite midagi valmistada. Selleks vajate retsepti. Retsepte saate otsida otsingumootoriga või kasutada selleks suurt keelemudelit.
 
-Sa võid kirjutada prompti nii:
+Võiksite kirjutada näiteks sellise viiba:
 
-> "Näita mulle 5 retsepti roale järgmiste koostisosadega: kana, kartulid ja porgandid. Iga retsepti kohta loetle kõik kasutatud koostisosad."
+> „Näita mulle viit retsepti roale, mille koostisosad on kana, kartulid ja porgandid. Loetle iga retsepti puhul kõik kasutatavad koostisosad.“
 
-Selle prompti sisendi põhjal võid saada vastuse, mis on sarnane:
+Ülaltoodud viibale võite saada näiteks järgmise vastuse:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -295,16 +301,16 @@ Ingredients:
 - 1 teaspoon dried oregano
 ```
 
-Selle tulemusega on suurepärane, ma tean, mida süüa teha. Sellel hetkel, mis võiks olla kasulikud täiustused, on:
+See tulemus on suurepärane – nüüd tean, mida valmistada. Mõned kasulikud täiendused võiksid olla järgmised:
 
-- Filtreerida välja koostisosad, mida ma ei armasta või millele olen allergiline.
-- Genereerida ostunimekiri juhuks, kui mul ei ole kõiki koostisosi kodus.
+- Jätta välja koostisosad, mis mulle ei meeldi või mille suhtes olen allergiline.
+- Koostada ostunimekiri juhuks, kui kõiki koostisosi pole kodus olemas.
 
-Nende juhtumite jaoks lisame järgmise prompti:
+Lisame ülaltoodud juhtude jaoks täiendava viiba:
 
-> "Palun eemalda retseptid, mis sisaldavad küüslauku, kuna olen selle suhtes allergiline, asenda see millegi muuga. Samuti palun genereeri ostunimekiri retseptide jaoks, arvestades, et mul on juba kana, kartulid ja porgandid kodus olemas."
+> „Palun eemalda retseptid, milles on küüslauku, sest olen selle suhtes allergiline, ja asenda see millegi muuga. Koosta ka retseptide jaoks ostunimekiri, arvestades, et mul on kana, kartulid ja porgandid juba kodus olemas.“
 
-Nüüd on sul uus tulemus, nimelt:
+Nüüd on teil uus tulemus, nimelt:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -371,20 +377,20 @@ Shopping List:
 - Pepper
 ```
 
-Need on sinu viis retsepti, kuhu ei sisaldu küüslauk ja sul on ka ostunimekiri lähtudes sellest, mis sul juba kodus olemas on.
+Need on teie viis retsepti, milles pole küüslauku mainitud, ja lisaks on olemas ostunimekiri, mis arvestab juba kodus olevate koostisosadega.
 
-## Harjutus - ehita retseptide generaator
+## Harjutus – retseptide generaatori loomine
 
-Nüüd, kui mängisime läbi stsenaariumi, kirjutame koodi, mis vastab demonstreeritud situatsioonile. Selleks järgi neid samme:
+Nüüd, kui oleme ühe stsenaariumi läbi mänginud, kirjutame selle järgi koodi. Selleks toimige järgmiselt:
 
-1. Kasuta olemasolevat _app.py_ faili lähtepunktina
-1. Leia muutuja `prompt` ja muuda selle koodi järgmiselt:
+1. Kasutage olemasolevat faili _app.py_ lähtepunktina
+1. Leidke muutuja `prompt` ja asendage selle kood järgmisega:
 
    ```python
    prompt = "Show me 5 recipes for a dish with the following ingredients: chicken, potatoes, and carrots. Per recipe, list all the ingredients used"
    ```
 
-   Kui nüüd koodi jooksutad, peaksid nägema väljundit, mis on umbes selline:
+   Koodi käivitamisel peaksite nägema umbes järgmist väljundit:
 
    ```output
    -Chicken Stew with Potatoes and Carrots: 3 tablespoons oil, 1 onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 bay leaf, 1 thyme sprig, 1/2 teaspoon salt, 1/4 teaspoon black pepper, 1 1/2 cups chicken broth, 1/2 cup dry white wine, 2 tablespoons chopped fresh parsley, 2 tablespoons unsalted butter, 1 1/2 pounds boneless, skinless chicken thighs, cut into 1-inch pieces
@@ -396,9 +402,9 @@ Nüüd, kui mängisime läbi stsenaariumi, kirjutame koodi, mis vastab demonstre
    -Chicken, Potato, and Carrot Curry: 1 tablespoon vegetable oil, 1 large onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 teaspoon ground coriander, 1 teaspoon ground cumin, 1/2 teaspoon ground turmeric, 1/2 teaspoon ground ginger, 1/4 teaspoon cayenne pepper, 2 cups chicken broth, 1/2 cup dry white wine, 1 (15-ounce) can chickpeas, drained and rinsed, 1/2 cup raisins, 1/2 cup chopped fresh cilantro
    ```
 
-   > MÄRKUS, sinu LLM on mittedeterministlik, seega võid saada iga programmi jooksmisega erinevaid tulemusi.
+   > MÄRKUS. Teie suur keelemudel on mittedeterministlik, seega võite programmi igal käivitamisel saada erinevaid tulemusi.
 
-   Suurepärane, vaatame, kuidas saame asju parandada. Asjade parandamiseks tahame, et kood oleks paindlik, nii et koostisosade ja retseptide arv oleks muudetav.
+   Vaatame, kuidas saaksime seda paremaks muuta. Soovime, et kood oleks paindlik ning koostisosade ja retseptide arvu saaks muuta.
 
 1. Muudame koodi järgmiselt:
 
@@ -411,7 +417,7 @@ Nüüd, kui mängisime läbi stsenaariumi, kirjutame koodi, mis vastab demonstre
    prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used"
    ```
 
-   Koodi testimiseks võiks see välja näha nii:
+   Koodi testimisel võib tulemus olla järgmine:
 
    ```output
    No of recipes (for example, 5): 3
@@ -422,13 +428,13 @@ Nüüd, kui mängisime läbi stsenaariumi, kirjutame koodi, mis vastab demonstre
    -Strawberry milk: milk, strawberries, sugar, vanilla extract
    ```
 
-### Täienda lisades filtrit ja ostunimekirja
+### Täiustamine filtri ja ostunimekirja lisamisega
 
-Nüüd on sul töötav rakendus, mis suudab retsepte koostada ning on paindlik, kuna tugineb kasutaja sisendile nii retseptide arvu kui kasutatud koostisosade kohta.
+Nüüd on meil töötav rakendus, mis suudab retsepte koostada ja on paindlik, sest kasutaja saab sisestada nii retseptide arvu kui ka kasutatavad koostisosad.
 
-Edasiseks täiustamiseks tahame lisada järgmist:
+Edasiseks täiustamiseks soovime lisada järgmise:
 
-- **Filtreeri välja koostisosad**. Tahame olla võimelised välja filtreerima koostisosad, mida me ei armasta või mille suhtes oleme allergilised. Selle muudatuse saavutamiseks saame oma olemasolevat prompti redigeerida ja lisada lõpule filtritingimuse järgmiselt:
+- **Koostisosade väljafiltreerimine**. Soovime võimalust välja filtreerida koostisosad, mis meile ei meeldi või mille suhtes oleme allergilised. Selle muudatuse tegemiseks saame olemasolevat viipa muuta ja lisada selle lõppu filtritingimuse, näiteks nii:
 
   ```python
   filter = input("Filter (for example, vegetarian, vegan, or gluten-free): ")
@@ -436,9 +442,9 @@ Edasiseks täiustamiseks tahame lisada järgmist:
   prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used, no {filter}"
   ```
 
-  Ülal lisame prompti lõppu `{filter}` ja võtame ka kasutaja filtriväärtuse.
+  Ülal lisame `{filter}` viiba lõppu ning võtame kasutajalt filtri väärtuse.
 
-  Selle programmi käivitamise näidis sisend võib nüüd välja näha selline:
+  Nüüd võib programmi käivitamise näidissisend välja näha näiteks selline:
 
   ```output
   No of recipes (for example, 5): 3
@@ -505,41 +511,41 @@ Edasiseks täiustamiseks tahame lisada järgmist:
   5. Add to soup and simmer for an additional 5 minutes, or until soup has thickened.
   ```
 
-  Nagu näha, kõik retseptid, mis sisaldasid piima, on välja filtreeritud. Kui oled laktoosi talumatu, võid tahtagi filtreerida ka juustu sisaldavad retseptid, seega on tähtis olla konkreetne.
+  Nagu näete, on kõik piima sisaldavad retseptid välja filtreeritud. Kui teil on aga laktoositalumatus, võiksite välja filtreerida ka juustu sisaldavad retseptid, seega tuleb oma soov täpselt sõnastada.
 
-- **Genereeri ostunimekiri**. Tahame genereerida ostunimekirja, võttes arvesse, mis meil juba kodus olemas on.
+- **Ostunimekirja koostamine**. Soovime koostada ostunimekirja, võttes arvesse seda, mis meil juba kodus olemas on.
 
-  Selle funktsionaalsuse jaoks võime kas proovida lahendada see kõik ühes promptis või jagada kaheks promptiks. Proovime teist lähenemist. Siin soovitame lisada lisaprompti, kuid selleks, et see töötaks, peame esimese prompti tulemuse lisama kontekstina teise prompti juurde.
+  Selle funktsiooni jaoks võime proovida kõike lahendada ühe viibaga või jagada selle kaheks viibaks. Proovime viimast lähenemisviisi. Soovitame lisada täiendava viiba, kuid selle toimimiseks tuleb esimese viiba tulemus lisada teise viiba konteksti.
 
-  Leia koodist osa, mis trükib välja esimese prompti tulemuse ja lisa järgmine kood sellele alla:
+  Leidke koodist koht, kus väljastatakse esimese viiba tulemus, ja lisage selle alla järgmine kood:
 
   ```python
   old_prompt_result = response.output_text
   prompt = "Produce a shopping list for the generated recipes and please don't include ingredients that I already have."
 
   new_prompt = f"{old_prompt_result} {prompt}"
-  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
 
   # print response
   print("Shopping list:")
   print(response.output_text)
   ```
 
-  Pane tähele järgmist:
+  Pange tähele järgmist:
 
-  1. Ehitasime uue prompti, lisades esimese prompti tulemus uue prompti sisse:
+  1. Koostame uue prompti, lisades uuele promptile esimese prompti tulemuse:
 
      ```python
      new_prompt = f"{old_prompt_result} {prompt}"
      ```
 
-  1. Teeme uue päringu, võttes arvesse ka esimese prompti puhul soovitud tokenite arvu, sel korral ütleme, et `max_output_tokens` on 1200.
+  1. Loome uue päringu, võttes arvesse ka esimeses promptis küsitud tokenite arvu, seega ütleme seekord `max_output_tokens` on 1200.
 
      ```python
-     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
      ```
 
-     Selle koodi proovides jõuame nüüd järgmise väljundini:
+     Proovime seda koodi ja saame järgmise väljundi:
 
      ```output
      No of recipes (for example, 5): 2
@@ -553,19 +559,19 @@ Edasiseks täiustamiseks tahame lisada järgmist:
      -Flour, baking powder, baking soda, salt, sugar, egg, buttermilk, butter, apple, nutmeg, cinnamon, allspice
      ```
 
-## Paranda oma seadistust
+## Täiustage seadistust
 
-Seni oleme teinud koodi, mis töötab, kuid on mõned parandused, mida peaksime tegema, et asju veelgi paremini muuta. Mõned asjad, mida peaksime tegema, on:
+Praeguseks on meil töötav kood, kuid saame teha mõned muudatused, et seda veelgi paremaks muuta. Näiteks võiksime teha järgmist:
 
-- **Saladuste eraldamine koodist**, nagu API võti. Saladused ei kuulu koodi ja neid peaks hoidma turvalises kohas. Saladuste eraldamiseks koodist saame kasutada keskkonnamuutujaid ja teeke nagu `python-dotenv`, et laadida neid failist. Siin on, kuidas see koodis välja näeks:
+- **Eraldage saladused koodist**, näiteks API-võti. Saladused ei kuulu koodi ja neid tuleks hoida turvalises kohas. Saladuste koodist eraldamiseks saame kasutada keskkonnamuutujaid ja teeke, näiteks `python-dotenv` et laadida need failist. Koodis näeks see välja nii:
 
-  1. Loo `.env` fail järgmise sisuga:
+  1. Looge `.env` fail järgmise sisuga:
 
      ```bash
      OPENAI_API_KEY=sk-...
      ```
 
-     > Märkus, Azure OpenAI puhul Microsoft Foundrys peate selle asemel seadistama järgmised keskkonnamuutujad:
+     > Pange tähele, et Microsoft Foundry Azure OpenAI puhul tuleb selle asemel määrata järgmised keskkonnamuutujad:
 
      ```bash
      AZURE_OPENAI_API_KEY=<replace>
@@ -573,7 +579,7 @@ Seni oleme teinud koodi, mis töötab, kuid on mõned parandused, mida peaksime 
      AZURE_OPENAI_API_VERSION=2024-10-21
      ```
 
-     Koodis laadiksite keskkonnamuutujad niimoodi:
+     Koodis laadiksite keskkonnamuutujad näiteks nii:
 
      ```python
      import os
@@ -585,45 +591,45 @@ Seni oleme teinud koodi, mis töötab, kuid on mõned parandused, mida peaksime 
      client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
      ```
 
-- **Sõna tokenite pikkusest**. Peaksime arvestama, kui palju tokeneid vajame teksti genereerimiseks, mida soovime. Tokendid maksavad raha, seega peaksime võimalikult vähe tokeneid kasutama. Näiteks, kas saame prompti nii sõnastada, et kasutada vähem tokeneid?
+- **Paar sõna tokenite pikkuse kohta**. Peaksime arvestama, mitu tokenit on vaja soovitud teksti loomiseks. Tokenid maksavad raha, seega peaksime võimaluse korral kasutatavate tokenite arvu vähendama. Näiteks kas saame prompti sõnastada nii, et kasutaksime vähem tokeneid?
 
-  Tokside arvu muutmiseks võite kasutada parameetrit `max_output_tokens`. Näiteks, kui soovite kasutada 100 tokenit, teeksite nii:
-
-  ```python
-  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, store=False)
-  ```
-
-- **Temperatuuri katsetamine**. Temperatuur on asi, millest me pole seni rääkinud, kuid see on oluline meie programmi töö kontekstis. Kõrgem temperatuur teeb väljundi juhuslikumaks. Vastupidi, madalam temperatuur teeb väljundi ettearvamatumaks. Mõelge, kas soovite, et väljund varieeruks või mitte.
-
-  Temperatuuri muutmiseks võite kasutada parameetrit `temperature`. Näiteks, kui soovite kasutada temperatuuri 0.5, teeksite nii:
+  Kasutatavate tokenite arvu muutmiseks saate kasutada `max_output_tokens` parameetrit. Näiteks kui soovite kasutada 100 tokenit, toimige nii:
 
   ```python
-  response = client.responses.create(model=deployment, input=prompt, temperature=0.5, store=False)
+  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, reasoning={"effort": "none"}, store=False)
   ```
 
-  > Märkus, mida lähemal 1.0, seda varieeruvam on väljund.
+- **Temperatuuriga katsetamine**. Me pole temperatuuri seni maininud, kuid see mõjutab oluliselt meie programmi toimimist. Mida suurem on temperatuuri väärtus, seda juhuslikum on väljund. Mida väiksem on temperatuuri väärtus, seda ennustatavam on väljund. Mõelge, kas soovite väljundisse varieeruvust või mitte.
 
-- **Loogikamudelid ei kasuta `temperature`**. See on oluline 2026. aasta muudatus. Praegused, mittepõhjendatud mudelid Microsoft Foundry's on **loogikamudelid** (GPT-5 perekond, o-seeria) - ja need **ei toeta `temperature` ega `top_p`** (ega ka `max_tokens`; kasuta `max_output_tokens`). Kui sa saadad `temperature` aadressile `gpt-5-mini`, saad veateate "parameeter ei ole toetatud". Nii et selleks, et proovida ülaltoodud temperatuuri näidet, suuna see mudelile, mis toetab ikka veel proovivõtu juhtnuppe - näiteks avatud **Llama** mudel nagu `Llama-3.3-70B-Instruct` Microsoft Foundry mudeli kataloogist [Microsoft Foundry model catalog](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), kasutades Foundry Models / Azure AI Inference lõpp-punkti (samal viisil nagu `githubmodels-*` näidised). Loogikamudelite puhul nagu GPT-5 juhid väljundit teistmoodi:
-  - **Käsu konstrueerimine** - selged juhised, näited ja struktureeritud väljund (vt õppetund [04 - Prompt Engineering](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) täidavad töö, mida proovivõtu nupud varem tegid.
-  - **Loogikajuhid** - parameetrid nagu arutluspüüe/volüümsus tasakaalustavad mõtlemise sügavust latentsuse ja kulu vastu.
+  Temperatuuri muutmiseks saate kasutada `temperature` parameetrit. Näiteks kui soovite kasutada temperatuuri 0,5, toimige nii:
 
-  Lühidalt: `temperature`/`top_p` on endiselt kehtivad paljudel mudelitel (Llama, Mistral, Phi ja GPT-4.x perekond - kuigi GPT-4.x on vananemas), kuid suund on käsu konstrueerimine + loogikajuhid loogikamudelitele nagu GPT-5.
+  ```python
+  response = client.responses.create(model=deployment, input=prompt, reasoning={"effort": "none"}, temperature=0.5, store=False)
+  ```
+
+  > Pange tähele, et mida lähemal väärtus on 1,0-le, seda varieeruvam on väljund.
+
+- **Valimi moodustamine sõltub mudelist ja arutluse seadetest**. Nendes näidetes kasutatakse `gpt-6-luna` nii, et arutlus on keelatud. Temperatuuri `githubmodels-*` märkmikud ja JavaScripti näide kasutavad Chat Completionsi, seega määravad need `reasoning_effort="none"` ja `max_completion_tokens` selle asemel. Vanemad `gpt-5-mini` näidised ei toetanud neid valimi moodustamise seadeid ning varasem majutatud Llama valik eemaldatakse kasutuselt enne meie ülevaate tähtaega. Kui mudelis on arutlus lubatud, kasutage järgmist:
+  - **Promptide koostamine** – selged juhised, näited ja struktureeritud väljund (vaata õppetundi [04 – promptide koostamine](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) täidavad nüüd ülesande, mida varem täitsid valimi seaded.
+  - **Arutluse seaded** – parameetrid, nagu arutluse põhjalikkus/ja vastuse põhjalikkus tasakaalustavad arutluse sügavust latentsuse ja kuludega.
+
+  Vaadake [GPT-6 parameetrite juhendit](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra) ja [Azure'i arutluse tuge](https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning?WT.mc_id=academic-105485-koreyst) enne mudelite vahetamist. Arutlusvõimeline mudel ei pruugi automaatselt valimi moodustamise seadeid toetada. Väike tokenite ülempiir hõlmab ka arutlustokeneid, seega keelame nendes lühikestes harjutustes arutluse, et nähtava väljundi jaoks ruumi jääks.
 
 ## Ülesanne
 
-Selle ülesande jaoks võid valida, mida ehitada.
+Selle ülesande jaoks võite ise valida, mida ehitada.
 
 Siin on mõned soovitused:
 
-- Täienda retseptide generaatori rakendust, et seda veelgi paremaks teha. Mängi temperatuuriga ja promptidega, et näha, mida saad luua.
-- Ehita "õppekaaslane". Selle rakenduse peaks suutma vastata küsimustele teema kohta, näiteks Python, võid kasutada prompt'e nagu "Mis on teatud teema Pythoni keeles?", või võid lisada prompti, mis ütleb, näita mulle koodi teatud teema kohta jne.
-- Ajaloo bot, too ajalugu ellu, palu botil mängida teatud ajaloolist tegelast ja esita talle küsimusi tema elu ja aja kohta.
+- Täiustage retseptide koostamise rakendust. Katsetage erinevaid temperatuuri väärtusi ja prompte, et näha, mida suudate välja mõelda.
+- Looge „õpisõber“. See rakendus peaks suutma vastata teema kohta esitatud küsimustele, näiteks Pythoni kohta. Võite kasutada prompte nagu „Mis on üks Pythoni teema?“ või paluda näiteks ühe teema kohta koodi näidata.
+- Ajaloo vestlusbot: muutke ajalugu elavaks, andke botile juhised kehastada mõnda ajaloolist tegelast ja küsige temalt tema elu ja ajastu kohta.
 
 ## Lahendus
 
-### Õppekaaslane
+### Õpisõber
 
-Allpool on stardiprompt, vaata, kuidas saad seda kasutada ja kohandada vastavalt oma soovile.
+Allpool on alustav prompt. Vaadake, kuidas seda kasutada ja oma soovi järgi kohandada.
 
 ```text
 - "You're an expert on the Python language
@@ -636,9 +642,9 @@ Allpool on stardiprompt, vaata, kuidas saad seda kasutada ja kohandada vastavalt
     - exercise in code with solutions"
 ```
 
-### Ajaloo bot
+### Ajaloo vestlusbot
 
-Siin on mõned prompt'id, mida sa võiksid kasutada:
+Võiksite kasutada näiteks järgmisi prompte:
 
 ```text
 - "You are Abe Lincoln, tell me about yourself in 3 sentences, and respond using grammar and words like Abe would have used"
@@ -649,21 +655,21 @@ Siin on mõned prompt'id, mida sa võiksid kasutada:
 
 ## Teadmiste kontroll
 
-Mida teeb mõiste temperatuur?
+Mida teeb temperatuuri mõiste?
 
-1. See kontrollib, kui juhuslik väljund on.
-1. See kontrollib, kui pikk vastus on.
-1. See kontrollib, kui palju tokeneid kasutatakse.
+1. See määrab, kui juhuslik on väljund.
+1. See määrab, kui pikk on vastus.
+1. See määrab, mitu tokenit kasutatakse.
 
 ## 🚀 Väljakutse
 
-Töö käigus proovi temperatuuri varieerida, seadista see 0, 0.5 ja 1 peale. Pea meeles, et 0 on kõige vähem varieeruv ja 1 kõige rohkem. Milline väärtus töötab sinu rakenduse puhul kõige paremini?
+Ülesannet lahendades proovige temperatuuri muuta: katsetage väärtustega 0, 0,5 ja 1. Pidage meeles, et 0 annab kõige vähem varieeruva ja 1 kõige varieeruvama tulemuse. Milline väärtus sobib teie rakendusele kõige paremini?
 
-## Väga hea töö! Jätka õppimist
+## Tubli töö! Jätka õppimist
 
-Pärast selle õppetunni lõpetamist vaata meie [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et jätkata oma Generatiivse AI teadmiste täiustamist!
+Pärast selle õppetunni läbimist tutvuge meie [generatiivse tehisintellekti õpperessursside kogumikuga](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) et oma generatiivse tehisintellekti alaseid teadmisi edasi arendada!
 
-Mine üle õppetund 7 juurde, kus vaatame, kuidas [ehitada vestlusrakendusi](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Liikuge edasi 7. õppetüki juurde, kus vaatame, kuidas [vestlusrakendusi luua](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

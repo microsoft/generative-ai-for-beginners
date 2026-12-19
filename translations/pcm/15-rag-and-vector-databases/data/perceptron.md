@@ -1,47 +1,47 @@
 # Introduction to Neural Networks: Perceptron
 
-One of di first try wey dem do to create somtin wey resemble modern neural network na Frank Rosenblatt from Cornell Aeronautical Laboratory for 1957. E be hardware wey dem call "Mark-1", e dey designed to sabi primitive geometric shapes like triangle, square and circle.
+One of di first tries to make something wey resemble modern neural network happen for 1957, na Frank Rosenblatt from Cornell Aeronautical Laboratory do am. Na hardware implementation wey dem call "Mark-1", dem design am to sabi simple geometric shapes, like triangle, square and circle.
 
 |      |      |
 |--------------|-----------|
-|<img src='../../../../translated_images/Rosenblatt-wikipedia.1d205667acda28c0f97ad594eb6dadfa0485605f3fb2155eca46a0255e98efac.pcm.jpg' alt='Frank Rosenblatt'/> | <img src='../../../../translated_images/Mark_I_perceptron_wikipedia.434e46ca39e2be801976110f8b1b75b13d1197f69e3a5f8b7537b43d35413e6f.pcm.jpg' alt='The Mark 1 Perceptron' />|
+|<img src='../../../../translated_images/pcm/Rosenblatt-wikipedia.1d205667acda28c0.webp' alt='Frank Rosenblatt'/> | <img src='../../../../translated_images/pcm/Mark_I_perceptron_wikipedia.434e46ca39e2be80.webp' alt='The Mark 1 Perceptron' />|
 
-> Images from Wikipedia
+> Pictures from Wikipedia
 
-Di input image na 20x20 photocell array, so di neural network get 400 inputs and one binary output. Di simple network get one neuron, wey dem dey call **threshold logic unit**. Di neural network weights dey act like potentiometers wey dem go need adjust manually during di training phase.
+Dem represent input image with 20x20 photocell array, so di neural network get 400 inputs and one binary output. Simple network get one neuron, wey dem still dey call **threshold logic unit**. Weights for di neural network work like potentiometers wey need person adjust by hand during di training stage.
 
-> ✅ Potentiometer na device wey dey allow person adjust di resistance for circuit.
+> ✅ Potentiometer na device wey dey allow user adjust di resistance for circuit.
 
-> Di New York Times write about perceptron for dat time: *di embryo of an electronic computer wey [di Navy] dey expect go fit waka, talk, see, write, reproduce itself and sabi say e dey exist.*
+> New York Times write about perceptron for dat time: *di embryo of an electronic computer wey [the Navy] dem expect say go fit waka, talk, see, write, reproduce itself and sabi say e dey exist.*
 
 ## Perceptron Model
 
-Make we assume say we get N features for our model, for dis case di input vector go be vector wey get size N. Perceptron na **binary classification** model, e mean say e fit separate two classes of input data. We go assume say for each input vector x, di output of our perceptron go be either +1 or -1, depending on di class. Di output go dey calculate using dis formula:
+Make we assume say our model get N features; for dat case, di input vector go be vector wey size na N. Perceptron na **binary classification** model, meaning say e fit separate input data into two classes. We go assume say for every input vector x, di output of our perceptron go be either +1 or -1, depending on di class. Dem go calculate di output with dis formula:
 
 y(x) = f(w<sup>T</sup>x)
 
 where f na step activation function
 
-## Training di Perceptron
+## Training the Perceptron
 
-To train perceptron, we need find weights vector w wey go classify most of di values correct, e mean say e go give di smallest **error**. Dis error dey defined by **perceptron criterion** like dis:
+To train perceptron, we need find weights vector w wey go classify most values correctly, meaning say e go produce di smallest **error**. Dem define dis error with **perceptron criterion** in dis way:
 
 E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 where:
 
-* di sum dey for di training data points i wey dey give wrong classification
-* x<sub>i</sub> na di input data, and t<sub>i</sub> na either -1 or +1 for negative and positive examples as e dey.
+* Dem take di sum over di training data points i wey cause wrong classification
+* x<sub>i</sub> na di input data, and t<sub>i</sub> na either -1 or +1 for negative and positive examples, as e fit.
 
-Dis criteria na function of weights w, and we need minimize am. Most times, dem dey use method wey dem dey call **gradient descent**, wey we go start with some initial weights w<sup>(0)</sup>, and then for each step we go update di weights with dis formula:
+Dem treat dis criterion as function of weights w, and we need minimize am. Dem dey often use method wey dem call **gradient descent** Dem dey use am by starting with some initial weights w<sup>(0)</sup>, then for every step dem update di weights according to dis formula:
 
 w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Here &eta; na di **learning rate**, and &nabla;E(w) mean di **gradient** of E. After we calculate di gradient, we go get:
+For here &eta; na wetin dem dey call **learning rate**, and &nabla;E(w) mean **gradient** of E. After we calculate di gradient, we end up with
 
 w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
-Di algorithm for Python go look like dis:
+Di algorithm for Python be like dis:
 
 ```python
 def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
@@ -65,21 +65,22 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Conclusion
 
-For dis lesson, you don learn about perceptron, wey be binary classification model, and how to train am by using weights vector.
+For dis lesson, you learn about perceptron, wey be binary classification model, and how to train am by using weights vector.
 
 ## 🚀 Challenge
 
-If you wan try build your own perceptron, try dis lab for Microsoft Learn wey dey use Azure ML designer.
+If you wan try build your own perceptron, try dis lab for Microsoft Learn wey dey use Azure ML designer
+
 
 ## Review & Self Study
 
-To see how we fit use perceptron solve toy problem and real-life problems, and to continue di learning - go Perceptron notebook.
+To see how we fit use perceptron solve small toy problem plus real-life problems, and continue to learn, go to Perceptron notebook.
 
-Here na one interesting article about perceptrons too.
+Dis article about perceptrons dey interesting too.
 
 ## Assignment
 
-For dis lesson, we don implement perceptron for binary classification task, and we don use am classify between two handwritten digits. For dis lab, dem dey ask you to solve di problem of digit classification completely, e mean say make you determine which digit dey most likely correspond to di given image.
+For dis lesson, we don implement perceptron for binary classification task, and we don use am classify between two handwritten digits. For dis lab, dem ask you solve di whole digit classification problem, meaning say determine which digit most likely match one given image.
 
 * Instructions
 * Notebook
@@ -87,6 +88,6 @@ For dis lesson, we don implement perceptron for binary classification task, and 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go trust. For important information, e better make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

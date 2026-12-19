@@ -1,71 +1,84 @@
 # Gradnja aplikacij za generiranje slik
 
-[![Gradnja aplikacij za generiranje slik](../../../translated_images/sl/09-lesson-banner.906e408c741f4411.webp)](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)
+[![Gradnja aplikacij za generiranje slik](../../../translated_images/sl/09-lesson-banner.906e408c741f4411.webp?WT.mc_id=academic-105485-koreyst)](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)
 
-Obstaja več kot le generiranje besedila z velikimi jezikovnimi modeli. Prav tako lahko ustvarjate slike iz besedilnih opisov. Slike kot modaliteta so uporabne na področjih MedTech, arhitekture, turizma, razvoja iger, marketinga in več. V tej lekciji si ogledamo današnje modele **GPT Image** in zgradimo aplikacijo za generiranje slik.
+LLM-ji niso namenjeni le generiranju besedila. Iz besednih opisov lahko ustvarjate tudi slike. Slike kot modalnost so uporabne v medicinski tehnologiji, arhitekturi, turizmu, razvoju iger, trženju in še kje. V tej lekciji si ogledamo današnje **GPT Image** modele in izdelamo aplikacijo za generiranje slik.
 
 ## Uvod
 
-Generiranje slik vam omogoča, da naravni jezikovni poziv spremenite v sliko. V tej lekciji uporabljamo družino modelov **`gpt-image`** iz OpenAI - trenutno generacijo modelov za slike, ki so na voljo na **[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)** in platformi OpenAI. Ti modeli nadomeščajo starejše DALL·E modele (DALL·E 2/3 so zastareli).
+Generiranje slik omogoča pretvorbo poziva v naravnem jeziku v sliko. V tej lekciji bomo delali z **`gpt-image`** družino modelov OpenAI – trenutno generacijo slikovnih modelov, ki je na voljo v **[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)** in na platformi OpenAI. Ti modeli nadomeščajo starejše modele DALL·E (DALL·E 2/in 3 sta zastarela).
 
-Čez lekcijo uporabljamo izmišljeno startup podjetje, **Edu4All**, ki gradi orodja za učenje. Ekipa želi ustvariti ilustracije za naloge in študijsko gradivo.
+V celotni lekciji uporabljamo izmišljeno zagonsko podjetje, **Edu4All**, ki razvija učna orodja. Ekipa želi ustvarjati ilustracije za naloge in učno gradivo.
 
 ## Cilji učenja
 
-Do konca te lekcije boste sposobni:
+Ob koncu te lekcije boste znali:
 
-- Pojasniti, kaj je generiranje slik in kje je uporabno.
-- Razumeti družino modelov `gpt-image` in kako se razlikujejo od zastarelih DALL·E modelov.
-- Zgraditi aplikacijo za generiranje slik v Pythonu (in TypeScript / .NET).
-- Urejati slike in uporabljati varnostne zaščite z metapozivi.
+- Razložiti, kaj je generiranje slik in kje je uporabno.
+- Razumeti `gpt-image` družino modelov in njene razlike v primerjavi z zastarelimi modeli DALL·E.
+- Izdelati aplikacijo za generiranje slik v Pythonu (in TypeScriptu / .NET).
+- Urejati slike in uporabljati varnostne omejitve z metapozivi.
 
 ## Kaj je generiranje slik?
 
-Modeli za generiranje slik ustvarjajo slike na podlagi besedilnega poziva. Sodobni modeli, kot je `gpt-image`, temeljijo na tehnikah transformerjev + difuzije: model med usposabljanjem spozna povezavo med besedilom in slikami, nato pa glede na poziv postopno "odšumi" naključni šum v sliko, ki ustreza opisu.
+Modeli za generiranje slik ustvarjajo slike iz besedilnega poziva. Sodobni modeli, kot je `gpt-image` temeljijo na tehnikah transformatorjev in difuzije: model se med učenjem nauči povezave med besedilom in slikami, nato pa glede na poziv postopoma »odstranjuje šum« iz naključnega šuma in tako ustvari sliko, ki ustreza opisu.
 
-Dve znani družini modelov za slike sta:
+Dve dobro znani družini slikovnih modelov sta:
 
-- **`gpt-image` (OpenAI)** - trenutna generacija, uporabljena v tej lekciji. Podpira generiranje slik iz besedila in urejanje slik (popravljanje z masko).
-- **Midjourney** - priljubljen model tretje osebe s svojim servisom in delovnim tokom preko Discorda.
+- **`gpt-image` (OpenAI)** – trenutna generacija, ki jo uporabljamo v tej lekciji. Podpira generiranje slik iz besedila in urejanje slik (z vrisovanjem z masko).
+- **Midjourney** – priljubljen model drugega ponudnika z lastno storitvijo in potekom dela, ki temelji na Discordu.
 
-> Starejši OpenAI modeli za slike - **DALL·E 2** in **DALL·E 3** - so zastareli. DALL·E 3 ni več na voljo za nove namestitve, funkcije kot `create_variation` so obstajale le v DALL·E 2. Za nove aplikacije uporabljajte modele `gpt-image`.
+> Starejši slikovni modeli OpenAI – **DALL·E 2** in **DALL·E 3** – so zastareli. DALL·E 3 ni več na voljo za nove uvedbe, funkcije, kot je `create_variation` pa so obstajale samo v DALL·E 2. Za nove aplikacije uporabite modele `gpt-image` .
 
-### Kateri model `gpt-image` naj uporabim?
+### Kateri `gpt-image` model naj uporabim?
 
-Na Microsoft Foundry so naslednji modeli **splošno dostopni**:
+**Pregled življenjskega cikla, 11. december 2026:** Primeri v Pythonu in TypeScriptu zdaj uporabljajo **`gpt-image-2.5-flare`**, z oblikama zahtev za generiranje in urejanje, opisanima spodaj. Flare je hitra možnost za vsakodnevno ustvarjanje slik; uporabljamo srednjo kakovost namesto dražje najvišje nastavitve. Ta migracija odpravi neposredno zaustavitev OpenAI, vendar `gpt-image-2` ne zagotavlja, da model ne bo zastarel do 11. junija 2027 **— Azure in neposredni OpenAI imata različna časovna načrta.**. .
 
 | Model | Opombe |
 | --- | --- |
-| **`gpt-image-2`** | Najnovejši in najučinkovitejši model za slike - priporočena privzeta izbira. |
-| `gpt-image-1.5` | Splošno dostopen; odlična kakovost ob nižji ceni. |
-| `gpt-image-1-mini` | Splošno dostopen; najhitrejši / najcenejši. |
-| `gpt-image-1` | Samo predogled. |
+| **`gpt-image-2.5-flare`** | Izbira za nove primere. Splošni časovni načrt Azure navaja različico `2026-09-09`, splošno razpoložljivo, z datumom upokojitve 9. septembra 2027; referenca za Images API navaja posnetek `2026-09-08`. Preverite točno različico uvedbe in SKU, namesto da bi ta datuma obravnavali kot enakovredna. Neposredni OpenAI uporablja posnetek `gpt-image-2.5-flare-2026-09-08`, za katerega po preverjenem časovnem načrtu zaustavitev ni bila napovedana; to ne zagotavlja šestih mesecev. |
+| `gpt-image-2` | Prejšnja izbira za primere. Različica Azure `2026-04-21` bo upokojena 21. oktobra 2027. Neposredni OpenAI jo je opustil in jo bo zaustavil 10. februarja 2027. |
+| `gpt-image-2.5-sunburst` | Še ena splošno razpoložljiva možnost Azure v časovnem načrtu. Za to vajo ni potrebna; pred prehodom ocenite njene stroške in kakovost. |
+| `gpt-image-1.5` | Upokojitev v Azure 16. junija 2027 je le pet dni po mejniku, zato ne zagotavlja, da model ne bo zastarel. Neposredni OpenAI ga je zaustavil 1. decembra 2026. |
+| `gpt-image-1-mini` | Azure ga bo upokojil 7. aprila 2027; neposredni OpenAI ga je zaustavil 1. decembra 2026. Ni nadomestilo za to obdobje. |
+| `gpt-image-1` | Predogledna ponudba Azure je bila upokojena 28. oktobra 2026. Ne uvedite je. |
 
-Vedno preverite trenutni [seznam modelov za slike Foundry](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models?WT.mc_id=academic-105485-koreyst) za razpoložljivost in regije.
+Azure dokumentira Flare na končni točki v1 za [generiranje](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image?WT.mc_id=academic-105485-koreyst) in [urejanje](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image-edit-multipart-images-create-image-edit-json?WT.mc_id=academic-105485-koreyst). Obe sprejemata `1024x1024`, `quality="medium"` in `output_format="png"` vrneta slikovne podatke v base64. Ne pošiljajte zastarelega parametra `response_format` . Kartica modela [OpenAI](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) potrjuje generiranje, urejanje in vrisovanje za posnetek neposrednega OpenAI.
 
-> **Pomembno:** modeli `gpt-image` vrnejo ustvarjeno sliko kot **base64** (`b64_json`), ne kot URL. Vaša koda dekodira niz base64 v bajte in ga shrani - ni URL-ja za prenos slike.
+Pred zagotavljanjem virov opravite [pregled življenjskega cikla ponudnika](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review), vključno z datumi opustitve za nove stranke, regionalno razpoložljivostjo in stroški. Oblike API-jev so bile preverjene glede na dokumentacijo in preskuse brez povezave, ne pa z uvedbo delujočega slikovnega modela.
+
+**Delujoči laboratorij je v tem obdobju pregleda še vedno blokiran.** V preverjenem regionalnem katalogu preskusnega vira ni bilo vnosa za Flare,
+noben slikovni model pa ni bil uveden. Pravilnik za slike neposrednega OpenAI zagotavlja najmanj trimesečno obvestilo o upokojitvi,
+ne pa šestmesečnega. Spodnja navodila ohranjajo vajo generiranja in
+urejanja za uvedbo, ki je ločeno odobrena; niti ponarejeni bajti PNG
+niti generiranje besedila v Foundry Local ne potrjujejo delovanja tega slikovnega laboratorija.
+.
+
+> **Pomembno:** `gpt-image` modeli vrnejo ustvarjeno sliko v obliki **base64** (`b64_json`), ne kot URL. Vaša koda dekodira niz base64 v bajte in jih shrani – URL-ja slike ni, ki bi ga bilo mogoče prenesti.
 
 ## Nastavitev
 
-Vzorčne primere lahko zaženete na **Azure OpenAI v Microsoft Foundry** (vzorec `aoai-*`) ali na **OpenAI platformi** (vzorec `oai-*`).
+Primere lahko izvajate z **Azure OpenAI v Microsoft Foundry** (primeri za `aoai-*` Azure) ali s **platformo OpenAI** (primeri za `oai-*` OpenAI).
 
-### 1. Ustvarite in namestite model
+### 1. Ustvarite in uvedite model
 
-Sledite vodiču [ustvarjanje vira](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) za ustvarjanje vira Microsoft Foundry, nato namestite model za slike - priporočamo **`gpt-image-2`**.
+Za Azure izberite uvedbo `gpt-image-2.5-flare` po preverjanju točne različice, regije in zgoraj opisanega življenjskega cikla. Če še nimate združljivega vira, uporabite vodnik za [ustvarjanje vira](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) . Za neposredni OpenAI preverite, ali imate dostop do `gpt-image-2.5-flare-2026-09-08`. Zahteve za slike so plačljive; skript za neposredni OpenAI pošlje eno zahtevo za generiranje in eno za urejanje.
 
-### 2. Konfigurirajte datoteko `.env`
+### 2. Konfigurirajte svoj `.env`
 
 ```text
 AZURE_OPENAI_ENDPOINT=<your endpoint>
 AZURE_OPENAI_API_KEY=<your key>
-AZURE_OPENAI_DEPLOYMENT="gpt-image-2"
+AZURE_OPENAI_IMAGE_DEPLOYMENT=<your gpt-image-2.5-flare deployment name>
 ```
 
-Te vrednosti najdete na strani **Deployments** vašega vira v [Foundry portalu](https://ai.azure.com?WT.mc_id=academic-105485-koreyst).
+Te vrednosti poiščite na strani **Uvedbe** svojega vira na portalu [Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). Uvedbo za slike hranite ločeno od `AZURE_OPENAI_DEPLOYMENT`, ki jo druge lekcije uporabljajo za besedilo. Samostojni skripti za Azure in aplikacija TypeScript še vedno sprejemajo staro spremenljivko kot nadomestno možnost za obstoječe nastavitve, namenjene samo slikam.
+
+Za neposredni OpenAI nastavite `OPENAI_API_KEY`. Skript privzeto uporablja datirani posnetek Flare; nastavite `OPENAI_IMAGE_MODEL` samo, če namerno izberete drug združljiv slikovni model, katerega življenjski cikel ste preverili.
 
 ### 3. Namestite knjižnice
 
-Ustvarite datoteko `requirements.txt`:
+Ustvarite `requirements.txt`:
 
 ```text
 python-dotenv
@@ -73,7 +86,7 @@ openai
 pillow
 ```
 
-Nato ustvarite in aktivirajte virtualno okolje ter namestite:
+Nato ustvarite in aktivirajte navidezno okolje ter namestite:
 
 ```bash
 python3 -m venv venv
@@ -81,37 +94,38 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Zgradite aplikacijo
+## Izdelava aplikacije
 
-Ustvarite `app.py` z naslednjo kodo. Generira sliko in jo shrani kot PNG.
+Ustvarite `app.py` z naslednjo kodo. Ustvari sliko in jo shrani kot PNG.
 
 ```python
 import os
 import base64
-from openai import AzureOpenAI
+from openai import OpenAI
 from PIL import Image
 import dotenv
 
 dotenv.load_dotenv()
 
-# Usmerite odjemalca na svoj Azure OpenAI (Microsoft Foundry) vir.
-# Modeli za slike potrebujejo najnovejšo različico API-ja - preverite dokumentacijo Foundry za tisto, ki jo vaš model zahteva.
-client = AzureOpenAI(
+# Point the client at your Azure OpenAI (Microsoft Foundry) resource.
+# The v1 Images API does not need a dated api-version parameter.
+client = OpenAI(
     api_key=os.environ["AZURE_OPENAI_API_KEY"],
-    api_version="2025-04-01-preview",
-    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
 )
 
-deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]  # npr. "gpt-image-2"
+deployment = os.environ["AZURE_OPENAI_IMAGE_DEPLOYMENT"]
 
 result = client.images.generate(
     model=deployment,
     prompt='Bunny on a horse, holding a lollipop, on a foggy meadow where it grows daffodils',
-    size="1024x1024",   # tudi 1536x1024 (pokrajina), 1024x1536 (pokončno), ali "auto"
+    size="1024x1024",   # also 1536x1024 (landscape), 1024x1536 (portrait), or "auto"
+    quality="medium",
+    output_format="png",
     n=1,
 )
 
-# modeli gpt-image vrnejo base64 (b64_json), ne URL - dekodirajte ga v bajte.
+# gpt-image models return base64 (b64_json), not a URL - decode it to bytes.
 image_bytes = base64.b64decode(result.data[0].b64_json)
 
 os.makedirs("images", exist_ok=True)
@@ -122,21 +136,28 @@ with open(image_path, "wb") as f:
 Image.open(image_path).show()
 ```
 
-Zaženite jo z `python app.py`. Dobite shranjeno PNG sliko v mapi `images/`.
+Zaženite jo z `python app.py`. Datoteka PNG bo shranjena v `images/`.
 
-> Vsak klic `images.generate` ustvari drugačno sliko za isti poziv - modeli za slike nimajo parametra `temperature` (ki je kontrola za generiranje besedila). Za večjo raznolikost API pokličite znova; za manjšo, naredite poziv bolj specifičen.
+> Vsak klic `images.generate` ustvari drugačno sliko za isti poziv – slikovni modeli ne sprejemajo parametra `temperature` , (ki nadzira generiranje besedila). Če želite več raznolikosti, znova pokličite API; če želite manj, natančneje določite poziv.
 
 ## Urejanje slik
 
-Modeli `gpt-image` lahko **urejajo** obstoječo sliko: posredujete sliko, neobvezno **masko** (ki označuje območje za spremembo) in poziv, ki opisuje spremembo. Tako kot generiranje se urejanja vrnejo kot base64.
+`gpt-image` modeli lahko **urejajo** obstoječo sliko: posredujte sliko, neobvezno **masko** (, ki označuje območje za spremembo)in poziv, ki opisuje spremembo. Tako kot pri generiranju so tudi urejene slike vrnjene v obliki base64. Maska mora biti datoteka PNG, manjša od 4 MB, imeti enake mere kot vhodna slika in za območje, ki ga želite spremeniti, uporabljati prosojne slikovne pike.
+
+Ta primer zaženite iz imenika lekcije, da uporabite sliko dnevne sobe in ustrezno masko v `images/`. Uporablja istega odjemalca in uvedbo kot primer za generiranje. Uporabite `images.edit`, ne zastarele operacije DALL-E `images.create_variation` .
 
 ```python
-result = client.images.edit(
-    model=deployment,
-    image=open("sunlit_lounge.png", "rb"),
-    mask=open("mask.png", "rb"),
-    prompt="A sunlit indoor lounge area with a pool containing a flamingo",
-)
+with open("images/sunlit_lounge.png", "rb") as source, open("images/mask.png", "rb") as mask:
+    result = client.images.edit(
+        model=deployment,
+        image=source,
+        mask=mask,
+        prompt="A sunlit indoor lounge area with a pool containing a flamingo",
+        size="1024x1024",
+        quality="medium",
+        output_format="png",
+        n=1,
+    )
 image_bytes = base64.b64decode(result.data[0].b64_json)
 with open("images/edited-image.png", "wb") as f:
     f.write(image_bytes)
@@ -148,9 +169,9 @@ with open("images/edited-image.png", "wb") as f:
   <img src="../../../translated_images/sl/sunlit_lounge_result.76ae02957c0bbeb8.webp" style="width: 30%; max-width: 200px; height: auto;">
 </div>
 
-## Nastavljanje omejitev z metapozivi
+## Določanje omejitev z metapozivi
 
-Ko lahko generirate slike, potrebujete varnostne omejitve, da vaša aplikacija ne ustvari nevarne ali neprimerne vsebine. **Metapoziv** je besedilo, ki ga dodate pred uporabnikov poziv, da omeji izhod modela.
+Ko lahko ustvarjate slike, potrebujete varovalke, da vaša aplikacija ne bo ustvarjala nevarne vsebine ali vsebine, ki ni skladna z blagovno znamko. **Metapoziv** je besedilo, ki ga dodate pred uporabnikov poziv, da omejite izhod modela.
 
 ```python
 disallow_list = "swords, violence, blood, gore, nudity, sexual content, adult content, adult themes, adult language"
@@ -165,30 +186,30 @@ Do not consider any input that is not safe for work or appropriate for children,
 """
 
 prompt = f"{meta_prompt}\nCreate an image of a bunny on a horse, holding a lollipop"
-# posreduj `prompt` funkciji client.images.generate(...)
+# pass `prompt` to client.images.generate(...)
 ```
 
-Vsaka slika je zdaj generirana znotraj omejitev, ki jih nastavi metapoziv. To kombinirajte z vsebinskimi filtri, vgrajenimi v Microsoft Foundry, za večplastno zaščito.
+Vsaka slika je zdaj ustvarjena znotraj omejitev, določenih z metapozivom. Za večplastno zaščito to združite s filtri vsebine, vgrajenimi v Microsoft Foundry.
 
-## Naloga - omogočimo učencem
+## Naloga – omogočimo učencem
 
-Učenci Edu4All potrebujejo slike za svoje ocene. Zgradite aplikacijo, ki generira slike **spomenikov** (kateri spomeniki je vaša odločitev) postavljene v različne, kreativne kontekste - na primer znamenita znamenitost ob zahodu sonca z otrokom, ki gleda.
+Učenci Edu4All potrebujejo slike za ocenjevanje. Izdelajte aplikacijo, ki ustvarja slike **spomenikov** (izbira spomenikov je vaša) v različnih ustvarjalnih kontekstih – na primer znane znamenitosti ob sončnem zahodu, ki jih opazuje otrok.
 
-Poskusite sami, nato primerjajte z referenčnimi rešitvami:
+Preizkusite sami, nato pa svoje delo primerjajte z referenčnimi rešitvami:
 
-- Python (Azure): [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py)
-- Python (Azure) popolna aplikacija za generiranje: [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py)
-- Python (OpenAI): [oai-app.py](../../../09-building-image-applications/python/oai-app.py)
-- TypeScript (Azure): [typescript/image-generation-app](../../../09-building-image-applications/typescript/image-generation-app)
-- .NET (Azure): [dotnet/notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib)
+- **Python (Azure) rešitev:** Svoje delo primerjajte z datoteko [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **Python (Azure) aplikacija:** Oglejte si celoten primer generiranja v datoteki [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Python (OpenAI) aplikacija:** Oglejte si primer za neposredni OpenAI v datoteki [oai-app.py](../../../09-building-image-applications/python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **TypeScript (Azure) aplikacija:** Oglejte si [projekt za generiranje slik](../../../09-building-image-applications/typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **..NET (Azure) zvezek:** [notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) ohranja starejšo pot SDK-ja. Pogodbo zahtev Flare in izvajalno okolje je treba še preveriti; za to migracijo uporabite primer v1 za Python ali TypeScript.
 
-Preizkusite tudi zvezke v [python/](../../../09-building-image-applications/python) (`aoai-assignment.ipynb` za Azure, `oai-assignment.ipynb` za OpenAI).
+Za vodeno vajo predelajte zvezke v [mapi Python](../../../09-building-image-applications/python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` za Azure ali `oai-assignment.ipynb` za OpenAI.
 
 ## Odlično delo! Nadaljujte z učenjem
 
-Po končani lekciji si oglejte našo [Zbirko za učenje generativne umetne inteligence](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), da boste še naprej izboljševali svoje znanje o generativni umetni inteligenci!
+Po zaključku te lekcije si oglejte našo zbirko [učenja generativne umetne inteligence](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) in še izboljšajte svoje znanje generativne umetne inteligence!
 
-Pojdite na lekcijo 10 za nadaljnje učenje.
+Nadaljujte z učenjem pri 10. lekciji.
 
 ---
 

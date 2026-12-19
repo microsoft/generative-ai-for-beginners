@@ -1,8 +1,8 @@
 # Herramientas del repositorio
 
-## Exportar el plan de estudios a PDF
+## Exportar el currículo a PDF
 
-Usa Node.js 22 o posterior. Desde la raíz del repositorio, ejecuta:
+Use Node.js 22 o posterior. Desde la raíz del repositorio, ejecute:
 
 ```shell
 npm ci
@@ -10,23 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-En Linux, Playwright también puede requerir dependencias del sistema para los navegadores. Instálalas
+En Linux, es posible que Playwright también requiera dependencias del sistema para el navegador. Instálelas
 con `npx playwright install --with-deps chromium`.
 
-El convertidor lee los enlaces de capítulos en Markdown en `docs/_sidebar.md`, en orden,
-y escribe `pdf/readme.pdf`. Edita `docsifytopdf.js` para cambiar los archivos de contenido,
-la ruta de salida, los márgenes de impresión o el modo media. Las imágenes relativas de capítulos se resuelven desde
-sus directorios originales. El HTML temporal siempre se elimina, incluso en caso de error.
+El convertidor lee los enlaces a capítulos de Markdown en `docs/_sidebar.md`, en orden,
+y escribe `pdf/readme.pdf`. Edite `docsifytopdf.js` para cambiar los archivos de contenido,
+la ruta de salida, los márgenes de impresión o el modo de medios. Las imágenes relativas de los capítulos se resuelven desde
+sus directorios originales. El HTML temporal siempre se elimina, incluso si ocurre un error.
 
-La exportación usa Markdown-it y Chromium de Playwright en lugar de la cadena de herramientas retirada
-docsify-to-pdf. El JavaScript en el documento renderizado está deshabilitado.
+La exportación usa Markdown-it y Chromium de Playwright en lugar de la cadena de herramientas obsoleta
+docsify-to-pdf. JavaScript en el documento renderizado está deshabilitado.
 
-## Dependencias de la lección de TypeScript
+## Dependencias de las lecciones de TypeScript
 
-Las aplicaciones de la lección de TypeScript requieren Node.js 20 o 22 y posteriores. Temporalmente
-sobreescriben solamente la dependencia minimatch de nodemon a la versión 11.0.8 o posterior porque
-nodemon 3.1.14 todavía solicita la versión vulnerable 10. Elimina la sobreescritura cuando
-nodemon soporte una versión parchada de minimatch en upstream.
+Las aplicaciones de las lecciones de TypeScript requieren Node.js 20 o 22 y versiones posteriores. Temporalmente
+reemplazan solo la dependencia minimatch de nodemon por la versión 11 porque nodemon 3.1.14
+todavía solicita la versión 10. Mantenga todas las copias bloqueadas de minimatch en la versión 11.0.10 o
+posterior, incluida la dependencia transitiva de glob, que la sustitución de nodemon no
+cubre. Las versiones 11.0.6 a 11.0.9 están afectadas por
+[GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
+Elimine la sustitución cuando nodemon admita una versión corregida de minimatch en origen.
 
 ---
 

@@ -73,11 +73,11 @@ LLM 模型有很多不同类型，你选择哪种模型取决于你的使用目�
 
 还可以根据 LLM 生成的输出对其进行分类。
 
-嵌入模型是一类能够将文本转换为称为嵌入的数值形式的模型，它是对输入文本的数值表示。嵌入有助于机器理解词语或句子之间的关系，并可作为其他模型的输入，例如分类模型或聚类模型；这些模型在处理数值数据时性能更好。嵌入模型通常用于迁移学习：先针对数据丰富的替代任务构建模型，然后将模型权重（嵌入）重新用于其他下游任务。此类别的一个示例是 [OpenAI 嵌入](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst)。
+嵌入是一类模型，可以将文本转换为一种称为嵌入的数值形式，即输入文本的数值表示。嵌入让机器更容易理解词语或句子之间的关系，并且可以作为其他模型的输入，例如分类模型，或在数值数据上表现更好的聚类模型。嵌入模型通常用于迁移学习：先针对数据丰富的代理任务构建模型，然后将模型权重 (嵌入) 重新用于其他下游任务。此类别的一个示例是 [OpenAI 嵌入](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
 
 ![嵌入](../../../translated_images/zh-CN/Embedding.c3708fe988ccf760.webp?WT.mc_id=academic-105485-koreyst)
 
-图像生成模型是生成图像的模型。这些模型通常用于图像编辑、图像合成和图像转换。图像生成模型通常使用大型图像数据集进行训练，例如 [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst)，并可用于生成新图像，或通过图像修复、超分辨率和着色技术编辑现有图像。示例包括 [GPT Image 模型](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst)、[Stable Diffusion 模型](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst)和 Imagen 模型。
+图像生成模型是用于生成图像的模型。这些模型通常用于图像编辑、图像合成和图像转换。图像生成模型通常使用大型图像数据集进行训练，例如 [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst)，并可用于生成新图像，或使用图像修复、超分辨率和色彩化技术编辑现有图像。示例包括 [GPT Image 模型](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusion 模型](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst)，以及 Imagen 模型。
 
 ![图像生成](../../../translated_images/zh-CN/Image.349c080266a763fd.webp?WT.mc_id=academic-105485-koreyst)
 

@@ -1,6 +1,6 @@
-# Bevezetés a neurális hálózatokba: Perceptron
+# Bevezetés a neurális hálózatokba: perceptron
 
-Az egyik első kísérlet arra, hogy valami hasonlót hozzanak létre a modern neurális hálózathoz, Frank Rosenblatt nevéhez fűződik, aki 1957-ben a Cornell Aeronautical Laboratory-nál dolgozott. Ez egy hardveres megvalósítás volt, amit "Mark-1"-nek neveztek, és primitív geometriai alakzatok, például háromszögek, négyzetek és körök felismerésére tervezték.
+A modern neurális hálózathoz hasonló megoldás megvalósítására tett első kísérletek egyikét Frank Rosenblatt végezte a Cornell Repüléstechnikai Laboratóriumban 1957-ben. Ez egy „Mark-1” nevű hardveres megvalósítás volt, amelyet egyszerű geometriai alakzatok, például háromszögek, négyzetek és körök felismerésére terveztek.
 
 |      |      |
 |--------------|-----------|
@@ -8,15 +8,15 @@ Az egyik első kísérlet arra, hogy valami hasonlót hozzanak létre a modern n
 
 > Képek a Wikipédiáról
 
-A bemeneti képet egy 20x20-as fotocella-rács reprezentálta, így a neurális hálózatnak 400 bemenete és egy bináris kimenete volt. Egy egyszerű hálózat egyetlen neuront tartalmazott, amit **küszöblogikai egységnek** is neveznek. A neurális hálózat súlyai potméterekhez hasonlóan működtek, amelyeket a tanulási fázis során kézzel kellett beállítani.
+A bemeneti képet egy 20×20-as fotocella-tömb reprezentálta, így a neurális hálózatnak 400 bemenete és egy bináris kimenete volt. Az egyszerű hálózat egyetlen neuront tartalmazott, amelyet más néven **küszöblogikai egységnek**. is neveznek. A neurális hálózat súlyai potenciométerekként működtek, amelyeket a tanítási szakaszban kézzel kellett beállítani.
 
-> ✅ A potméter egy olyan eszköz, amely lehetővé teszi a felhasználó számára az áramkör ellenállásának állítását.
+> ✅ A potenciométer olyan eszköz, amely lehetővé teszi a felhasználó számára egy áramkör ellenállásának beállítását.
 
-> A New York Times akkoriban így írt a perceptronról: *az elektronikus számítógép embriója, amelyről a [Haditengerészet] azt várja, hogy képes lesz járni, beszélni, látni, írni, önmagát reprodukálni és tudatában lenni a létezésének.*
+> A New York Times akkoriban így írt a perceptronról: *egy elektronikus számítógép embriója, amelyről [the Navy] a haditengerészet azt reméli, hogy képes lesz járni, beszélni, látni, írni, szaporodni, és tudatában lesz saját létezésének.*
 
-## Perceptron modell
+## A perceptron modellje
 
-Tegyük fel, hogy a modellünkben N jellemző van, ekkor a bemeneti vektor mérete N lesz. A perceptron egy **bináris osztályozó** modell, vagyis képes megkülönböztetni két osztályba tartozó bemeneti adatot. Feltételezzük, hogy minden bemeneti vektor x esetén a perceptron kimenete vagy +1, vagy -1 lesz, az osztálytól függően. A kimenetet a következő képlettel számítjuk ki:
+Tegyük fel, hogy a modellünkben N jellemző van, ebben az esetben a bemeneti vektor N méretű vektor lesz. A perceptron egy **bináris osztályozási** modell, azaz két bemeneti adatosztályt tud megkülönböztetni. Feltételezzük, hogy a perceptron kimenete minden x bemeneti vektor esetén vagy +1, vagy -1 lesz, az osztálytól függően. A kimenetet a következő képlettel számítjuk ki:
 
 y(x) = f(w<sup>T</sup>x)
 
@@ -24,22 +24,22 @@ ahol f egy lépcsős aktivációs függvény
 
 ## A perceptron tanítása
 
-A perceptron tanításához meg kell találnunk egy w súlyvektort, amely a legtöbb értéket helyesen osztályozza, vagyis a legkisebb **hibát** eredményezi. Ezt a hibát a **perceptron kritérium** a következőképpen definiálja:
+A perceptron tanításához olyan w súlyvektort kell találnunk, amely az értékek többségét helyesen osztályozza, azaz a lehető legkisebb **hibát**. Ez a hiba a **perceptron-kritérium** szerint a következőképpen van meghatározva:
 
-E(w) = -∑w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
+E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 ahol:
 
-* az összeg azokból a tanító adatpontokból i származik, amelyek helytelen osztályozást eredményeznek
-* x<sub>i</sub> a bemeneti adat, t<sub>i</sub> pedig -1 vagy +1 a negatív és pozitív példák esetén.
+* az összegzés azokra az i tanítópontokra vonatkozik, amelyek helytelen osztályozást eredményeznek
+* x<sub>i</sub> a bemeneti adat, t<sub>i</sub> pedig -1 vagy +1, a negatív, illetve pozitív példáknak megfelelően.
 
-Ezt a kritériumot a súlyok w függvényének tekintjük, és minimalizálni szeretnénk. Gyakran alkalmazzák a **gradiens csökkenés** nevű módszert, amely során egy kezdeti súlyvektorral w<sup>(0)</sup> indulunk, majd minden lépésben a súlyokat a következő képlettel frissítjük:
+Ezt a kritériumot a w súlyok függvényének tekintjük, és minimalizálnunk kell. Ehhez gyakran a **gradienscsökkentés** nevű módszert használjuk: ilyenkor kezdeti w súlyokat választunk<sup>(0)</sup>, majd minden lépésben a következő képlet szerint frissítjük a súlyokat:
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> - η∇E(w)
+w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Itt η az úgynevezett **tanulási ráta**, ∇E(w) pedig E gradiensét jelöli. A gradiens kiszámítása után a képlet a következő lesz:
+Itt &eta; az úgynevezett **tanulási ráta**, és &nabla;E(w) az E **gradiensét** jelöli. A gradiens kiszámítása után a következő eredményt kapjuk:
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> + ∑ηx<sub>i</sub>t<sub>i</sub>
+w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
 Az algoritmus Pythonban így néz ki:
 
@@ -65,24 +65,29 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Összefoglalás
 
-Ebben a leckében megismerted a perceptront, amely egy bináris osztályozó modell, és azt, hogyan tanítható egy súlyvektor segítségével.
+Ebben a leckében megismerkedtél a perceptronnal, amely egy bináris osztályozási modell, és azzal, hogyan taníthatod be egy súlyvektor használatával.
 
 ## 🚀 Kihívás
 
-Ha szeretnéd kipróbálni a saját perceptronod megépítését, próbáld ki ezt a Microsoft Learn laboratóriumot, amely az Azure ML designer-t használja.
+Ha szeretnéd kipróbálni egy saját perceptron megépítését, végezd el ezt a Microsoft Learn-labort, amely az Azure ML designert használja
+
 
 ## Áttekintés és önálló tanulás
 
-Ahhoz, hogy megtudd, hogyan használhatjuk a perceptront játékos problémák és valós életbeli feladatok megoldására, és hogy tovább tanulhass, látogass el a Perceptron jegyzetfüzethez.
+Ha látni szeretnéd, hogyan használhatjuk a perceptront egy egyszerű, illetve valós problémák megoldására, és folytatnád a tanulást, nyisd meg a Perceptron-jegyzetfüzetet.
 
-Itt egy érdekes cikk is a perceptronokról.
+Íme egy érdekes cikk a perceptronokról is.
 
 ## Feladat
 
-Ebben a leckében egy bináris osztályozási feladatra implementáltunk egy perceptront, és két kézzel írt számjegy osztályozására használtuk. Ebben a laborban azt a feladatot kell megoldanod, hogy teljes egészében osztályozd a számjegyeket, vagyis határozd meg, melyik számjegy valószínűleg melyik képen szerepel.
+Ebben a leckében megvalósítottunk egy perceptront bináris osztályozási feladathoz, és két kézzel írt számjegy megkülönböztetésére használtuk. Ebben a laborban a teljes számjegyosztályozási problémát kell megoldanod, vagyis meg kell határoznod, hogy egy adott kép nagy valószínűséggel melyik számjegyet ábrázolja.
 
-* Utasítások
+* Útmutató
 * Jegyzetfüzet
 
-**Jogi nyilatkozat**:  
-Ez a dokumentum az AI fordító szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár a pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Kritikus információk esetén professzionális emberi fordítást javaslunk. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

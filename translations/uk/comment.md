@@ -1,11 +1,11 @@
-# Перевірте Неробочі URL-адреси
+# Перевірка непрацюючих URL-адрес
 
-Ми автоматично виявили наступні неробочі URL-адреси у ваших файлах. Перевірте та виправте шляхи, щоб усунути цю проблему.
+Ми автоматично виявили у ваших файлах такі непрацюючі URL-адреси. Перевірте шляхи та виправте їх, щоб усунути цю проблему.
 
-Перевірте файлові шляхи та пов'язані з ними неробочі URL-адреси.
- Для отримання додаткової інформації перегляньте наш Посібник для учасників.
+Перевірте шляхи до файлів і непрацюючі URL-адреси, що містяться в них.
+ Докладніше див. у нашому Посібнику для учасників.
 
-| Повний шлях файлу | Проблеми |
+| Повний шлях до файлу | Проблеми |
 |--------|--------|
 | [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Посилання</th><th>Номер рядка</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 

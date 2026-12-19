@@ -1,8 +1,8 @@
-# Værktøjer til repositoryet
+# Værktøjer til repository
 
 ## Eksportér pensum til PDF
 
-Brug Node.js 22 eller nyere. Kør følgende fra repositoryets rod:
+Brug Node.js 22 eller nyere. Kør følgende fra repository-roden:
 
 ```shell
 npm ci
@@ -10,26 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-På Linux kan Playwright også kræve browserens systemafhængigheder. Installer dem
+På Linux kan Playwright også kræve systemafhængigheder for browseren. Installér dem
 med `npx playwright install --with-deps chromium`.
 
-Konverteringsværktøjet læser Markdown-kapitellinkene i `docs/_sidebar.md`, i rækkefølge,
-og skriver `pdf/readme.pdf`. Rediger `docsifytopdf.js` for at ændre indholdsfilerne,
-outputstien, udskriftsmargenerne eller medietilstanden. Relative kapitelbilleder indlæses fra
-deres oprindelige mapper. Midlertidig HTML fjernes altid, også hvis der opstår en fejl.
+Konverteren læser Markdown-linksene til kapitlerne i `docs/_sidebar.md`, i rækkefølge,
+og skriver `pdf/readme.pdf`. Redigér `docsifytopdf.js` for at ændre indholdsfilerne,
+outputstien, udskriftsmargenerne eller medietilstanden. Relative billeder til kapitlerne hentes fra
+deres oprindelige mapper. Midlertidig HTML fjernes altid, også ved fejl.
 
 Eksporten bruger Markdown-it og Playwrights Chromium i stedet for den udfasede
-docsify-to-pdf-værktøjskæde. JavaScript i det renderede dokument er deaktiveret.
+værktøjskæde docsify-to-pdf. JavaScript i det gengivne dokument er deaktiveret.
 
 ## TypeScript-lektionernes afhængigheder
 
-TypeScript-lektionernes apps kræver Node.js 20 eller 22 og nyere versioner. De tilsidesætter midlertidigt
-kun nodemons minimatch-afhængighed med version 11, fordi nodemon 3.1.14
-stadig anmoder om version 10. Sørg for, at alle låste kopier af minimatch er version 11.0.10 eller
-nyere, inklusive den transitive afhængighed til glob, som nodemon-tilsidesættelsen ikke
-omfatter. Version 11.0.6 til og med 11.0.9 er berørt af
+TypeScript-lektionsappsene kræver Node.js 20 eller 22 og nyere. De tilsidesætter midlertidigt
+kun nodemons minimatch-afhængighed til version 11, fordi nodemon 3.1.14
+stadig anmoder om version 10. Behold alle låste kopier af minimatch på version 11.0.10 eller
+nyere, inklusive globs transitive afhængighed, som nodemon-tilsidesættelsen ikke
+omfatter. Versionerne 11.0.6 til og med 11.0.9 er berørt af
 [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
-Fjern tilsidesættelsen, når nodemon understøtter en rettet version af minimatch upstream.
+Fjern tilsidesættelsen, når nodemon upstream understøtter en rettet version af minimatch.
 
 ---
 

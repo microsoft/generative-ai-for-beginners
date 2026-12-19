@@ -263,7 +263,6 @@ GPT モデルは膨大なデータで学習されており、プロンプトに�
 
 ![create a prompt](../../../translated_images/ja/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 Power AutomateでこのAIモデルの使い方を学ぶには、[Add intelligence with AI Builder and GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) モジュールを通して学習してください。
 
 ## 素晴らしい！学習を続けましょう

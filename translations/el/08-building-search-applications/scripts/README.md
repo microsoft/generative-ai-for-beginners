@@ -1,20 +1,20 @@
 # Προετοιμασία δεδομένων απομαγνητοφώνησης
 
-Τα σκριπτ προετοιμασίας δεδομένων απομαγνητοφώνησης κατεβάζουν απομαγνητοφωνήσεις βίντεο YouTube και τις προετοιμάζουν για χρήση με το δείγμα Semantic Search with OpenAI Embeddings and Functions.
+Τα σενάρια προετοιμασίας δεδομένων απομαγνητοφώνησης κατεβάζουν τις απομαγνητοφωνήσεις βίντεο από το YouTube και τις προετοιμάζουν για χρήση με το δείγμα Semantic Search with OpenAI Embeddings and Functions.
 
-Τα σκριπτ προετοιμασίας δεδομένων απομαγνητοφώνησης έχουν δοκιμαστεί στις πιο πρόσφατες εκδόσεις των Windows 11, macOS Ventura και Ubuntu 22.04 (και νεότερες).
+Τα σενάρια προετοιμασίας δεδομένων απομαγνητοφώνησης έχουν δοκιμαστεί στις πιο πρόσφατες εκδόσεις των Windows 11, macOS Ventura και Ubuntu 22.04 (και νεότερες).
 
-## Δημιουργία απαιτούμενων πόρων Azure OpenAI Service
+## Δημιουργία των απαιτούμενων πόρων Azure OpenAI Service
 
 > [!IMPORTANT]
-> Σας προτείνουμε να ενημερώσετε το Azure CLI στην πιο πρόσφατη έκδοση, για να διασφαλίσετε τη συμβατότητα με το OpenAI
-> Δείτε [την τεκμηρίωση](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Συνιστούμε να ενημερώσετε το Azure CLI στην πιο πρόσφατη έκδοση, ώστε να διασφαλίσετε τη συμβατότητα με το OpenAI
+> Ανατρέξτε στην [τεκμηρίωση](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Δημιουργήστε μια ομάδα πόρων
 
 > [!NOTE]
-> Για αυτές τις οδηγίες χρησιμοποιούμε την ομάδα πόρων με όνομα «semantic-video-search» στις Ανατολικές ΗΠΑ.
-> Μπορείτε να αλλάξετε το όνομα της ομάδας πόρων, αλλά όταν αλλάζετε την τοποθεσία των πόρων, 
+> Για αυτές τις οδηγίες χρησιμοποιούμε την ομάδα πόρων με το όνομα "semantic-video-search" στην περιοχή East US.
+> Μπορείτε να αλλάξετε το όνομα της ομάδας πόρων, αλλά αν αλλάξετε την τοποθεσία των πόρων, 
 > ελέγξτε τον [πίνακα διαθεσιμότητας μοντέλων](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Αναπτύξτε τα ακόλουθα μοντέλα:
-   - `text-embedding-3-small` έκδοση `1`, με όνομα `text-embedding-3-small`
-   - `gpt-5-mini` με όνομα `gpt-5-mini`
+   - `text-embedding-3-small` έκδοσης `1`, με όνομα `text-embedding-3-small`
+   - `gpt-6-luna` έκδοσης `2026-09-22`, με όνομα `gpt-6-luna`· ελέγξτε πρώτα την [ανασκόπηση κύκλου ζωής του παρόχου](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) και τη διαθεσιμότητα στην περιοχή
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,20 +53,21 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## Απαιτούμενο λογισμικό
 
-- [Python 3.12 ή νεότερη έκδοση](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst)· Συνιστάται η Python 3.14.11 για ένα νέο περιβάλλον.
+- [Python 3.12 ή νεότερη έκδοση](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst)· συνιστάται η Python 3.14.11 για ένα νέο περιβάλλον.
 
 ## Μεταβλητές περιβάλλοντος
 
-Για την εκτέλεση των σκριπτ προετοιμασίας δεδομένων απομαγνητοφώνησης YouTube απαιτούνται οι ακόλουθες μεταβλητές περιβάλλοντος.
+Για την εκτέλεση των σεναρίων προετοιμασίας δεδομένων απομαγνητοφώνησης από το YouTube απαιτούνται οι ακόλουθες μεταβλητές περιβάλλοντος.
 
 ### Στα Windows
 
@@ -76,14 +77,14 @@ az cognitiveservices account deployment create \
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
 ### Σε Linux και macOS
 
-Συνιστάται να προσθέσετε τις ακόλουθες εντολές export στο `~/.bashrc` ή `~/.zshrc` αρχείο.
+Συνιστάται να προσθέσετε τις ακόλουθες εντολές export στο αρχείο `~/.bashrc` ή στο `~/.zshrc` .
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,9 +96,9 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Εγκατάσταση των απαιτούμενων βιβλιοθηκών Python
 
-Τα σκριπτ προετοιμασίας δεδομένων περιλαμβάνονται σε αυτό το αποθετήριο· δεν χρειάζεται να κλωνοποιήσετε ξεχωριστό αποθετήριο δείγματος. Από τη ρίζα του αποθετηρίου, μεταβείτε στον φάκελο scripts και δημιουργήστε ένα εικονικό περιβάλλον.
+Τα σενάρια προετοιμασίας δεδομένων περιλαμβάνονται σε αυτό το αποθετήριο· δεν χρειάζεται να κλωνοποιήσετε ξεχωριστό αποθετήριο δείγματος. Από τη ρίζα του αποθετηρίου, μεταβείτε στον φάκελο scripts και δημιουργήστε ένα εικονικό περιβάλλον.
 
-Σε Windows:
+Στα Windows:
 
 ```powershell
 cd .\08-building-search-applications\scripts
@@ -115,11 +116,11 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Εκτέλεση των σκριπτ προετοιμασίας δεδομένων απομαγνητοφώνησης YouTube
+## Εκτέλεση των σεναρίων προετοιμασίας δεδομένων απομαγνητοφώνησης από το YouTube
 
-Εκτελέστε την εντολή για το λειτουργικό σας σύστημα από τον `08-building-search-applications/scripts` φάκελο. Τα σκριπτ καλούν το YouTube Data API και το Azure OpenAI, κάτι που ενδέχεται να επιφέρει χρεώσεις.
+Εκτελέστε την εντολή για το λειτουργικό σας σύστημα από τον φάκελο `08-building-search-applications/scripts` . Τα σενάρια καλούν το YouTube Data API και το Azure OpenAI, κάτι που ενδέχεται να επιφέρει χρεώσεις.
 
-### Σε Windows
+### Στα Windows
 
 ```powershell
 .\prepare_transcripts_ai_show.ps1
@@ -131,7 +132,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-Ο δείκτης αναζήτησης τριών λεπτών αποθηκεύεται στο `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Το ευρετήριο αναζήτησης τριών λεπτών αποθηκεύεται στο `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

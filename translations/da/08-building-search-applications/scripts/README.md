@@ -1,8 +1,8 @@
-# Forberedelse af transskriptionsdata
+# Klargøring af transskriptionsdata
 
-Scripts til forberedelse af transskriptionsdata downloader transskriptioner af YouTube-videoer og klargør dem til brug med eksemplet Semantic Search with OpenAI Embeddings and Functions.
+Scripts til klargøring af transskriptionsdata henter transskripter fra YouTube-videoer og forbereder dem til brug med eksemplet Semantic Search with OpenAI Embeddings and Functions.
 
-Scripts til forberedelse af transskriptionsdata er blevet testet på de seneste udgivelser af Windows 11, macOS Ventura og Ubuntu 22.04 (og nyere).
+Scripts til klargøring af transskriptionsdata er blevet testet på de seneste udgivelser af Windows 11, macOS Ventura og Ubuntu 22.04 (og nyere).
 
 ## Opret de nødvendige Azure OpenAI Service-ressourcer
 
@@ -15,7 +15,7 @@ Scripts til forberedelse af transskriptionsdata er blevet testet på de seneste 
 > [!NOTE]
 > I denne vejledning bruger vi ressourcegruppen med navnet "semantic-video-search" i East US.
 > Du kan ændre navnet på ressourcegruppen, men hvis du ændrer placeringen af ressourcerne, 
-> skal du kontrollere [tabellen over modeltilgængelighed](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> skal du tjekke [tabellen over modeltilgængelighed](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Hent endpointet og nøglerne til brug i denne applikation
+1. Hent slutpunktet og nøglerne til brug i denne applikation
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -39,7 +39,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 
 1. Udrul følgende modeller:
    - `text-embedding-3-small` version `1`, med navnet `text-embedding-3-small`
-   - `gpt-5-mini` med navnet `gpt-5-mini`
+   - `gpt-6-luna` version `2026-09-22`, med navnet `gpt-6-luna`; tjek [gennemgangen af udbyderens livscyklus](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) og den regionale tilgængelighed først
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,37 +53,38 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
-## Påkrævet software
+## Nødvendig software
 
 - [Python 3.12 eller nyere](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); Python 3.14.11 anbefales til et nyt miljø.
 
 ## Miljøvariabler
 
-Følgende miljøvariabler er nødvendige for at køre scripts til forberedelse af YouTube-transskriptionsdata.
+Følgende miljøvariabler er nødvendige for at køre scripts til klargøring af YouTube-transskriptionsdata.
 
 ### På Windows
 
-Vi anbefaler, at du føjer variablerne til dine `user` miljøvariabler.
+Det anbefales at føje variablerne til dine `user` miljøvariabler.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` for [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
 ### På Linux og macOS
 
-Vi anbefaler, at du føjer følgende eksportkommandoer til din `~/.bashrc` eller `~/.zshrc` fil.
+Det anbefales at føje følgende eksportkommandoer til din `~/.bashrc` eller `~/.zshrc` fil.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +96,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Installer de nødvendige Python-biblioteker
 
-Scripts til dataforberedelse er inkluderet i dette lager; du behøver ikke klone et separat eksempellager. Gå til scripts-mappen fra lagerets rodmappe, og opret et virtuelt miljø.
+Scripts til klargøring af data findes i dette repository; du behøver ikke at klone et separat eksempelrepository. Gå fra roden af repositoryet ind i mappen scripts, og opret et virtuelt miljø.
 
 På Windows:
 
@@ -115,7 +116,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Kør scripts til forberedelse af YouTube-transskriptionsdata
+## Kør scripts til klargøring af YouTube-transskriptionsdata
 
 Kør kommandoen for dit operativsystem fra mappen `08-building-search-applications/scripts` . Scriptsene kalder YouTube Data API og Azure OpenAI, hvilket kan medføre omkostninger.
 
@@ -131,7 +132,7 @@ Kør kommandoen for dit operativsystem fra mappen `08-building-search-applicatio
 ./prepare_transcripts_ai_show.sh
 ```
 
-Søgeindekset for tre minutter skrives til `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Søgeindekset på tre minutter skrives til `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

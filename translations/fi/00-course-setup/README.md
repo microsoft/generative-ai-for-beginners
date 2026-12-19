@@ -1,51 +1,62 @@
-# Aloitus tällä kurssilla
+# Kurssin aloittaminen
 
-Olemme todella innoissamme siitä, että aloitat tämän kurssin ja näemme, mitä inspiroidut rakentamaan generatiivisen tekoälyn avulla!
+Olemme todella innoissamme siitä, että aloitat tämän kurssin ja näemme, mitä innostut rakentamaan generatiivisen tekoälyn avulla!
 
-Varmistaaksemme onnistumisesi tällä sivulla kerrotaan käyttöönoton vaiheet, tekniset vaatimukset ja mistä saat tarvittaessa apua.
+Varmistaaksemme onnistumisesi tällä sivulla kuvataan käyttöönoton vaiheet, tekniset vaatimukset ja se, mistä saat tarvittaessa apua.
 
 ## Käyttöönoton vaiheet
 
 Aloittaaksesi kurssin sinun on suoritettava seuraavat vaiheet.
 
-### 1. Haarauta tämä repositorio
+Valitse ensin, missä **mallisi** suoritetaan. Pythonin suorittaminen kannettavallasi ei
+tee oppitunnista automaattisesti offline-tilassa käytettävää: pilvinäytteet lähettävät edelleen pyyntöjä
+määritetylle palveluntarjoajalle. Tarkista [palveluntarjoajan ja elinkaaren opas](./03-providers.md?WT.mc_id=academic-105485-koreyst)
+ennen mallin valitsemista tai käyttöönotosta maksamista.
 
-[Haarauta koko tämä repositorio](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) omaan GitHub-tiliisi, jotta voit muokata koodia ja suorittaa haasteet. Voit myös [lisätä tähden (🌟) tälle repositoriolle](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) jotta löydät sen ja siihen liittyvät repositoriot helpommin.
+| Tavoitteesi | Lähtökohta |
+| --- | --- |
+| Käytä Microsoft Foundryn pilvimalleja | Seuraa [pilvipalveluntarjoajan käyttöönotto-ohjetta](./03-providers.md?WT.mc_id=academic-105485-koreyst#configure-microsoft-foundry-models-from-portal). Jokainen malli tarvitsee käyttöönoton, sallitun todennusmenetelmän ja elinkaaren tarkistuksen. |
+| Käytä Foundry-resurssia, jossa API-avaimet on poistettu käytöstä | Käytä [Lesson 06:n avaimetonta Python-näytettä](./03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation) tai Lesson 17:n omaa käyttöönottoa. Muut avainpohjaiset näytteet vaativat mukauttamista; pelkkä CLI-kirjautuminen ei muuta niiden todennusta. |
+| Tarkastele ladattua mallia omalla laitteellasi | Seuraa [Foundry Localin tekstidiagnostiikkaa](../19-slm/README.md?WT.mc_id=academic-105485-koreyst#foundry-local-text-diagnostic). Se on valinnainen esikatselutarkistus, ei kuuden kuukauden ajan hyväksytty korvaaja pilvilaboratorioille. Suorita se paikallisesti, Codespacesin ulkopuolella. |
 
-### 2. Luo Codespace
+### 1. Forkkaa tämä repositorio
 
-Jotta välttyisit koodin suorittamiseen liittyviltä riippuvuusongelmilta, suosittelemme suorittamaan tämän kurssin [GitHub Codespacesissa](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
+[Forkkaa koko tämä repositorio](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) omaan GitHub-tiliisi, jotta voit muuttaa koodia ja suorittaa haasteet. Voit myös [tähdätä (🌟) tämän repositorion](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) löytääksesi sen ja siihen liittyvät repositoriot helpommin.
 
-Omassa haarautetussa repositoriossasi: **Code -> Codespaces -> New on main**
+### 2. Luo codespace
 
-![Valintaikkuna, jossa näkyvät Codespacen luomispainikkeet](../../../translated_images/fi/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
+Koodia suoritettaessa ilmenevien riippuvuusongelmien välttämiseksi suosittelemme suorittamaan tämän kurssin [GitHub Codespacesissa](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
+
+Forkissasi: **Code -> Codespaces -> New on main**
+
+![Valintaikkuna, jossa näkyvät codespacen luomiseen tarkoitetut painikkeet](../../../translated_images/fi/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
 #### 2.1 Lisää salaisuus OpenAI-esimerkkejä varten
 
-1. ⚙️ rataskuvake -> Command Pallete-> Codespaces : Manage user secret -> Lisää uusi salaisuus.
+1. ⚙️ Rataskuvake -> Komentopaletti-> Codespaces : Hallitse käyttäjän salaisuutta -> Lisää uusi salaisuus.
 2. Nimi OPENAI_API_KEY, liitä avaimesi ja valitse Save.
 
-Oppitunnin [17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)kohdalla ohita tämä API-avainta koskeva vaihe. Sen Python- ja .NET-esimerkeissä kirjaudutaan Microsoft Entra ID:llä Foundry-projektiin. Noudata oppitunnin omia riippuvuus- ja ympäristöasetuksia, mukaan lukien Python 3.12+ (suositus on 3.14.11) tai .NET 8 SDK tai uudempi.
+Jos käytät [Lesson 17:ää](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), ohita tämä API-avaimen vaihe. Sen Python- ja .NET-näytteissä kirjaudutaan Microsoft Entra ID:llä Foundry-projektiin. Noudata oppitunnin omia riippuvuus- ja ympäristöasetuksia, mukaan lukien Python 3.12+ (suositus on 3.14.11) tai .NET 8 SDK:ta tai uudempaa.
 
 ### 3. Mitä seuraavaksi?
 
 | Haluan…          | Siirry…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Aloittaa oppitunnin 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
-| Työskennellä offline-tilassa        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
-| Määrittää LLM-palveluntarjoajan | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
-| Tavata muita oppijoita | [Liity Discord-palvelimellemme](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Aloita Lesson 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Työskentele offline-tilassa        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| Määritä LLM-palveluntarjoaja | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| Tutustu muihin oppijoihin | [Liity Discordiin](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## Vianmääritys
 
 
-| Ongelma                                   | Korjaus                                                             |
+| Oire                                   | Korjaus                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
-| Säilön koonti jumissa > 10 min            | **Codespaces ➜ ”Rebuild Container”**                            |
-| `python: command not found`               | Päätettä ei liitetty; napsauta **+** ➜ *bash*                    |
-| `401 Unauthorized` OpenAIsta            | Virheellinen / vanhentunut `OPENAI_API_KEY`                                |
+| Kontin muodostaminen jumissa > 10 min            | **Codespaces ➜ ”Muodosta kontti uudelleen”**                            |
+| `python: command not found`               | Pääte ei avautunut; napsauta **+** ➜ *bash*                    |
+| `401 Unauthorized` OpenAI:lta            | Väärä / vanhentunut `OPENAI_API_KEY`                                |
 | VS Code näyttää ”Dev container mounting…”   | Päivitä selaimen välilehti — Codespaces-yhteys katkeaa toisinaan   |
-| Notebook-ydin puuttuu                   | Notebook-valikko ➜ **Kernel ▸ Select Kernel ▸ Python 3**           |
+| Notebook-ydin puuttuu                   | Notebook-valikko ➜ **Ydin ▸ Valitse ydin ▸ Python 3**           |
 
    Unix-pohjaiset järjestelmät:
 
@@ -59,9 +70,9 @@ Oppitunnin [17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)kohda
    echo . > .env
    ```
 
-3. **Muokkaa `.env` tiedostoa**: Avaa `.env` tiedosto tekstieditorissa (esim. VS Codessa, Notepad++:ssa tai missä tahansa muussa editorissa). Lisää tiedostoon seuraavat rivit ja korvaa paikkamerkit Microsoft Foundry Models -päätepisteelläsi ja avaimellasi (katso [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) ohjeet niiden hankkimiseen):
+3. **Muokkaa `.env` Tiedosto**: Avaa `.env` tiedosto tekstieditorissa (esim. VS Codessa, Notepad++:ssa tai missä tahansa muussa editorissa). Lisää tiedostoon seuraavat rivit ja korvaa paikkamerkit omalla Microsoft Foundry Models -päätepisteelläsi ja avaimellasi (katso [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) ohjeet niiden hankkimiseen):
 
-   > **Huomautus:** Käytä [Microsoft Foundry Modelsia](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) isännöidyille malleille. [Oppitunnissa 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) käytetään Microsoft Entra ID:tä mallien API-avainten sijasta; noudata oppitunnin omia määritysohjeita.
+   > **Huomautus:** Käytä [Microsoft Foundry Modelsia](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) isännöityihin malleihin. [Lesson 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) käyttää mallin API-avainten sijasta Microsoft Entra ID:tä; noudata sen oppituntikohtaisia määritysohjeita.
 
    ```env
    AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
@@ -70,13 +81,13 @@ Oppitunnin [17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)kohda
 
 4. **Tallenna tiedosto**: Tallenna muutokset ja sulje tekstieditori.
 
-5. **Asenna `python-dotenv`**: Jos et ole vielä tehnyt niin, sinun on asennettava `python-dotenv` paketti, jolla ympäristömuuttujat ladataan `.env` tiedostosta Python-sovellukseesi. Voit asentaa sen komennolla `pip`:
+5. **Asenna `python-dotenv`**: Jos et ole jo tehnyt niin, sinun on asennettava `python-dotenv` paketti ympäristömuuttujien lataamiseksi `.env` tiedostosta Python-sovellukseesi. Voit asentaa sen komennolla `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Lataa ympäristömuuttujat Python-komentosarjassasi**: Käytä Python-komentosarjassasi `python-dotenv` pakettia ympäristömuuttujien lataamiseen `.env` tiedostosta:
+6. **Lataa ympäristömuuttujat Python-skriptissäsi**: Käytä Python-skriptissäsi `python-dotenv` pakettia ympäristömuuttujien lataamiseen `.env` tiedostosta:
 
    ```python
    from dotenv import load_dotenv
@@ -96,9 +107,9 @@ Siinä kaikki! Olet luonut onnistuneesti `.env` tiedoston, lisännyt siihen Micr
 
 ## Suorittaminen paikallisesti tietokoneellasi
 
-Suorittaaksesi Python-esimerkkejä paikallisesti [asenna Python 3.14.11](https://www.python.org/downloads/release/python-31411/) ja noudata [paikallisen käyttöönoton opasta](./02-setup-local.md?WT.mc_id=academic-105485-koreyst). Python 3.12 on kurssin vähimmäisversio. Oppitunnilla 17 on omat riippuvuutensa; sen .NET-vaihtoehto edellyttää .NET 8 SDK:ta tai uudempaa.
+Suorita Python-esimerkkejä paikallisesti [asentamalla Python 3.14.11](https://www.python.org/downloads/release/python-31411/) ja noudattamalla [paikallisen käyttöönoton ohjetta](./02-setup-local.md?WT.mc_id=academic-105485-koreyst). Python 3.12 on kurssin vähimmäisvaatimus. Lesson 17:llä on omat riippuvuutensa; sen .NET-vaihtoehto vaatii .NET 8 SDK:n tai uudemman.
 
-Käyttääksesi repositoriota sinun on ensin kloonattava se:
+Jotta voit käyttää repositoriota, sinun on kloonattava se:
 
 ```shell
 git clone https://github.com/microsoft/generative-ai-for-beginners
@@ -111,15 +122,15 @@ Kun olet saanut kaiken haettua, voit aloittaa!
 
 ### Minicondan asentaminen
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) on kevyt asennusohjelma, jolla voit asentaa [Condan](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Pythonin ja muutamia paketteja.
-Conda on itsessään paketinhallintaohjelma, jonka avulla on helppo määrittää ja vaihtaa eri Python- [**virtuaaliympäristöjen**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) ja pakettien välillä. Se on kätevä myös sellaisten pakettien asentamiseen, joita ei ole saatavilla `pip`.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) on kevyt asennusohjelma, jolla asennetaan [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python sekä muutamia paketteja.
+Conda on pakettienhallintaohjelma, jonka avulla on helppo määrittää ja vaihtaa eri Python- [**virtuaaliympäristöjen**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) ja pakettien välillä. Se on kätevä myös sellaisten pakettien asentamiseen, joita ei ole saatavilla `pip`.
 
-Voit noudattaa [MiniCondan asennusopasta](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) sen määrittämiseksi.
+Voit määrittää sen seuraamalla [Minicondan asennusopasta](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) .
 
 Kun Miniconda on asennettu, sinun on kloonattava [repositorio](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (jos et ole jo tehnyt niin)
 
 Käytä mukana toimitettua `.devcontainer/environment.yml` tiedostoa. Se valitsee Condan
-kanavasta uusimman saatavilla olevan Pythonin 3.14-korjausversion `defaults` :
+kanavasta uusimman saatavilla olevan Pythonin `defaults` 3.14-korjausversion:
 
 ```yml
 name: dev
@@ -130,12 +141,12 @@ dependencies:
   - pip
 ```
 
-Conda-julkaisut voivat laahata Python.orgin julkaisujen perässä. Jos haluat käyttää täsmälleen Python 3.14.11 -versiota,
+Condan julkaisut voivat laahata Python.orgin perässä. Jos haluat käyttää täsmälleen Python 3.14.11 -versiota,
 noudata [paikallisen käyttöönoton oppaan](./02-setup-local.md?WT.mc_id=academic-105485-koreyst).
-natiivin Pythonin ohjeita. Jos oppitunnilla on oma vaatimustiedostonsa, luo erillinen ympäristö ja
-asenna kyseiset vaatimukset sen sijaan, että sekoittaisit SDK-pinoja.
+Pythonin natiiviasennusta koskevaa vaihtoehtoa. Jos oppitunnilla on oma vaatimustiedostonsa, luo erillinen ympäristö ja
+asenna sen vaatimukset sen sijaan, että sekoittaisit SDK-pinoja.
 
-Nyt voit luoda Conda-ympäristön suorittamalla alla olevat komennot komentorivilläsi/päätteessä
+Kun tämä on tehty, voit luoda Conda-ympäristön suorittamalla alla olevat komennot komentorivin/päätteessä
 
 ```bash
 conda env create --name ai4beg --file .devcontainer/environment.yml
@@ -144,23 +155,23 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Katso [Conda-ympäristöjen opasta](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) jos kohtaat ongelmia.
+Jos kohtaat ongelmia, katso [Conda-ympäristöjen opasta](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) .
 
-### Visual Studio Coden käyttäminen Python-tukilaajennuksen kanssa
+### Visual Studio Coden käyttö Python-tukilaajennuksen kanssa
 
 Suosittelemme käyttämään [Visual Studio Codea (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) -editoria, johon on asennettu [Python-tukilaajennus](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) tätä kurssia varten. Tämä on kuitenkin vain suositus, ei ehdoton vaatimus
 
-> **Huomautus**: Kun avaat kurssin repositorion VS Codessa, voit määrittää projektin säilön sisälle. Tämä johtuu repositorion [erityisestä `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) kansiosta. Tästä lisää myöhemmin.
+> **Huomautus**: Kun avaat kurssirepositorion VS Codessa, voit halutessasi määrittää projektin konttiin. Tämä johtuu kurssirepositorion [erityisestä `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) hakemistosta. Tästä lisää myöhemmin.
 
-> **Huomautus**: Kun kloonaat kansion ja avaat sen VS Codessa, ohjelma ehdottaa automaattisesti Python-tukilaajennuksen asentamista.
+> **Huomautus**: Kun kloonaat hakemiston ja avaat sen VS Codessa, ohjelma ehdottaa automaattisesti Python-tukilaajennuksen asentamista.
 
-> **Huomautus**: Jos VS Code ehdottaa repositorion avaamista uudelleen säilössä, hylkää ehdotus, jotta voit käyttää paikallisesti asennettua Python-versiota.
+> **Huomautus**: Jos VS Code ehdottaa repositorion avaamista uudelleen kontissa, hylkää pyyntö, jotta voit käyttää paikallisesti asennettua Python-versiota.
 
 ### Jupyterin käyttäminen selaimessa
 
 Voit työskennellä projektin parissa myös käyttämällä [Jupyter-ympäristöä](https://jupyter.org?WT.mc_id=academic-105485-koreyst) suoraan selaimessasi. Sekä perinteinen Jupyter että [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) tarjoavat varsin miellyttävän kehitysympäristön, jossa on esimerkiksi automaattinen täydennys ja koodin korostus.
 
-Käynnistä Jupyter paikallisesti avaamalla pääte/siirry komentorivillä kurssin kansioon ja suorita:
+Käynnistä Jupyter paikallisesti siirtymällä pääteikkunaan/komentorivillä, siirtymällä kurssihakemistoon ja suorittamalla:
 
 ```bash
 jupyter notebook
@@ -172,58 +183,62 @@ tai
 jupyterhub
 ```
 
-Tämä käynnistää Jupyter-instanssin, ja sen käyttöön tarvittava URL-osoite näkyy komentorivi-ikkunassa.
+Tämä käynnistää Jupyter-instanssin, ja sen käyttöön tarvittava URL-osoite näytetään komentorivi-ikkunassa.
 
-Kun avaat URL-osoitteen, sinun pitäisi nähdä kurssin sisällysluettelo ja voida siirtyä mihin tahansa `*.ipynb` tiedostoon. Esimerkiksi `08-building-search-applications/python/oai-solution.ipynb`.
+Kun avaat URL-osoitteen, näet kurssin sisällysluettelon ja voit siirtyä mihin tahansa `*.ipynb` tiedostoon. Esimerkiksi `08-building-search-applications/python/oai-solution.ipynb`.
 
-### Suorittaminen säilössä
+### Suorittaminen kontissa
 
-Vaihtoehtona kaiken asentamiselle tietokoneellesi tai Codespaceen voit käyttää [säilöä](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Kurssirepositorion erityisen `.devcontainer` kansion avulla VS Code voi määrittää projektin säilön sisälle. Codespacesin ulkopuolella tämä edellyttää Dockerin asentamista, ja rehellisesti sanottuna siinä on hieman työtä, joten suosittelemme tätä vain säilöjen kanssa työskentelyyn perehtyneille.
+Vaihtoehto kaiken määrittämiselle tietokoneellasi tai Codespacessa on käyttää [konttia](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Repositorion erityisen `.devcontainer` kansion avulla VS Code voi määrittää projektin konttiin. Codespacesin ulkopuolella tämä edellyttää Dockerin asentamista ja, rehellisesti sanottuna, vaatii hieman työtä, joten suosittelemme tätä vain niille, joilla on kokemusta konteista.
 
-Yksi parhaista tavoista suojata API-avaimet GitHub Codespacesia käyttäessäsi on Codespace-salaisuuksien käyttäminen. Lue lisää [Codespaces-salaisuuksien hallintaoppaasta](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) .
+Yksi parhaista tavoista pitää API-avaimet turvassa GitHub Codespacesia käytettäessä on käyttää Codespace Secrets -salaisuuksia. Lisätietoja saat tutustumalla [Codespaces-salaisuuksien hallintaoppaaseen](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) .
 
 
 ## Oppitunnit ja tekniset vaatimukset
 
-Kurssilla on generatiivisen tekoälyn käsitteitä selittäviä ”Learn”-oppitunteja ja käytännön koodiesimerkkejä sisältäviä ”Build”-oppitunteja sekä **Pythonilla** että **TypeScriptillä** silloin kun mahdollista.
+Kurssilla on generatiivisen tekoälyn käsitteitä selittäviä ”Learn”-oppitunteja sekä käytännön koodiesimerkkejä sisältäviä ”Build”-oppitunteja, joissa käytetään mahdollisuuksien mukaan sekä **Pythonia** että **TypeScriptiä** .
 
-Koodausoppitunneilla käytämme Azure OpenAIta Microsoft Foundryssa. Tarvitset Azure-tilauksen ja API-avaimen. Käyttöoikeus on avoin eikä hakemusta tarvita, joten voit [luoda Microsoft Foundry -resurssin ja ottaa mallin käyttöön](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) saadaksesi päätepisteen ja avaimen.
+Monissa koodausoppitunneissa käytetään Azure OpenAIta Microsoft Foundryssa. Tarvitset Azure-
+tilauksen, kelvollisen mallin käyttöönoton ja esimerkin tukeman todennusmenetelmän. Mallien käyttöoikeudet, alueet, kiintiöt ja elinkaaret vaihtelevat. Noudata
+palveluntarjoajan määritysohjetta
+[sen sijaan, että](./03-providers.md?WT.mc_id=academic-105485-koreyst) olettaisit jokaisen resurssin sallivan API-avaimet tai jokaisen luettelon mallin olevan käyttöönotettavissa.
+Jokaisen koodausoppitunnin yhteydessä on myös
 
-Jokaisella koodausoppitunnilla on myös `README.md` tiedosto, josta voit tarkastella koodia ja tuloksia suorittamatta mitään.
+tiedosto, josta voit tarkastella koodia ja tuloksia suorittamatta mitään. `README.md` Azure OpenAI -palvelun käyttäminen ensimmäistä kertaa
 
-## Azure OpenAI -palvelun käyttäminen ensimmäistä kertaa
+## Jos käytät Azure OpenAI -palvelua ensimmäistä kertaa, seuraa tätä ohjetta, jossa neuvotaan, miten
 
-Jos käytät Azure OpenAI -palvelua ensimmäistä kertaa, tutustu tähän oppaaseen, jossa kerrotaan, miten voit [luoda ja ottaa käyttöön Azure OpenAI -palveluresurssin.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
+luot ja otat käyttöön Azure OpenAI -palveluresurssin. [OpenAI API:n käyttäminen ensimmäistä kertaa](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
 
-## OpenAI API:n käyttäminen ensimmäistä kertaa
+## Jos käytät OpenAI API:a ensimmäistä kertaa, seuraa ohjetta, jossa neuvotaan, miten
 
-Jos käytät OpenAI API:a ensimmäistä kertaa, tutustu oppaaseen, jossa kerrotaan, miten voit [luoda ja käyttää käyttöliittymää.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
+luot ja käytät rajapintaa. [Tutustu muihin oppijoihin](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
 
-## Tapaa muita oppijoita
+## Olemme luoneet kanavia viralliselle
 
-Olemme luoneet kanavia viralliselle [AI Community Discord -palvelimellemme](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) muiden oppijoiden tapaamista varten. Se on loistava tapa verkostoitua muiden samanhenkisten yrittäjien, rakentajien, opiskelijoiden ja kaikkien generatiivisen tekoälyn osaamistaan kehittävien kanssa.
+AI Community Discord -palvelimellemme [muiden oppijoiden tapaamista varten. Tämä on erinomainen tapa verkostoitua samanhenkisten yrittäjien, rakentajien, opiskelijoiden ja kaikkien generatiivisen tekoälyn osaamistaan kehittävien kanssa.](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) Liity Discord-kanavalle
 
-[![Liity Discord-kanavalle](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+[![Projektiryhmä on myös tällä Discord-palvelimella auttamassa oppijoita.](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 
-Myös projektitiimi on tällä Discord-palvelimella auttamassa oppijoita.
+Osallistu
 
-## Osallistu
+## Tämä kurssi on avoimen lähdekoodin hanke. Jos huomaat parannettavaa tai ongelmia, luo
 
-Tämä kurssi on avoimen lähdekoodin hanke. Jos huomaat parannettavaa tai ongelmia, luo [vetopyyntö](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) tai tee [GitHub-ongelmailmoitus](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
+vetopyyntö [tai tee](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) GitHub-ongelmailmoitus [.](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
 
-Projektitiimi seuraa kaikkia osallistumisia. Osallistuminen avoimen lähdekoodin projekteihin on loistava tapa edistää uraasi generatiivisen tekoälyn alalla.
+Projektiryhmä seuraa kaikkia osallistumisia. Osallistuminen avoimen lähdekoodin projekteihin on erinomainen tapa edistää uraasi generatiivisen tekoälyn alalla.
 
-Useimmat osallistumiset edellyttävät osallistujan lisenssisopimuksen hyväksymistä (CLA) jossa vakuutat, että sinulla on oikeus myöntää meille oikeudet käyttää osallistumistasi ja että todella myönnät ne. Lisätietoja saat sivustolta [CLA, osallistujan lisenssisopimuksen verkkosivusto](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
+Useimpien osallistumistapojen yhteydessä sinun on hyväksyttävä osallistujan lisenssisopimus (CLA) , jossa vakuutat, että sinulla on oikeus myöntää meille oikeudet käyttää osallistumistasi ja että todella myönnät nämä oikeudet. Lisätietoja on osoitteessa [CLA-sivusto, osallistujan lisenssisopimus](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
 
-Tärkeää: Kun käännät tämän repositorion tekstiä, älä käytä konekäännöstä. Yhteisö tarkistaa käännökset, joten ilmoittaudu kääntämään vain kielille, joita osaat hyvin.
+Tärkeää: kun käännät tämän repositorion tekstiä, älä käytä konekäännöstä. Yhteisö tarkistaa käännökset, joten ilmoittaudu kääntämään vain kieliä, joita osaat hyvin.
 
-Kun lähetät vetopyynnön, CLA-botti selvittää automaattisesti, pitääkö sinun toimittaa CLA-sopimus, ja merkitsee vetopyynnön asianmukaisesti (esim. tunnisteella tai kommentilla). Noudata vain botin antamia ohjeita. Tämä tarvitsee tehdä vain kerran kaikissa repositorioissa, jotka käyttävät CLA-sopimustamme.
+Kun lähetät vetopyynnön, CLA-botti selvittää automaattisesti, pitääkö sinun toimittaa CLA, ja merkitsee vetopyynnön asianmukaisesti (esim. tunnisteella tai kommentilla). Noudata vain botin antamia ohjeita. Tämä tarvitsee tehdä vain kerran kaikissa repositorioissa, joissa käytetään CLA:ta.
 
-Tässä projektissa on otettu käyttöön [Microsoftin avoimen lähdekoodin käytännesäännöt](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Lisätietoja saat käytännesääntöjen usein kysytyistä kysymyksistä tai ottamalla yhteyttä osoitteeseen [Lähetä sähköpostia opencode-osoitteeseen](mailto:opencode@microsoft.com) jos sinulla on kysyttävää tai kommentoitavaa.
+Tässä projektissa noudatetaan [Microsoftin avoimen lähdekoodin toimintatapoja](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Lisätietoja saat lukemalla toimintatapaohjeiden usein kysytyt kysymykset tai ottamalla yhteyttä osoitteeseen [Lähetä sähköpostia opencode-osoitteeseen](mailto:opencode@microsoft.com) jos sinulla on lisäkysymyksiä tai kommentteja.
 
 ## Aloitetaan
 
-Nyt kun olet suorittanut kurssin suorittamiseen tarvittavat vaiheet, aloitetaan tutustumalla [generatiiviseen tekoälyyn ja LLM-malleihin.](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
+Nyt kun olet suorittanut tämän kurssin suorittamiseen tarvittavat vaiheet, aloitetaan tutustumalla aiheeseen [generatiivinen tekoäly ja suuret kielimallit](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
 
 ---
 

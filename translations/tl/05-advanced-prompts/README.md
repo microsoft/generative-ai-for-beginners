@@ -1,126 +1,126 @@
-# Paglikha ng mga Advanced na prompt
+# Paggawa ng mga advanced na prompt
 
-[![Paglikha ng mga Advanced na Prompt](../../../translated_images/tl/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
+[![Paggawa ng mga Advanced na Prompt](../../../translated_images/tl/05-lesson-banner.522610fd4a2cd82d.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/BAjzkaCdRok?si=NmUIyRf7-cDgbjtt)
 
-Balikan natin ang ilan sa mga natutuhan natin sa nakaraang kabanata:
+Balikan natin ang ilang natutuhan sa nakaraang kabanata:
 
-> Ang _engineering_ ng prompt ay ang proseso kung saan **ginagabayan natin ang modelo tungo sa mga tugong mas may kaugnayan** sa pamamagitan ng pagbibigay ng mas kapaki-pakinabang na mga tagubilin o konteksto.
+> Ang _pagdidisenyo ng prompt_ ay ang prosesong ginagamit natin upang **gabayan ang modelo tungo sa mas may-kaugnayang mga sagot** sa pamamagitan ng pagbibigay ng mas kapaki-pakinabang na mga tagubilin o konteksto.
 
-Mayroon ding dalawang hakbang sa pagsulat ng mga prompt: pagbuo ng prompt sa pamamagitan ng pagbibigay ng kaugnay na konteksto, at _pag-optimize_ nito, o kung paano unti-unting pagandahin ang prompt.
+Mayroon ding dalawang hakbang sa pagsulat ng mga prompt: pagbuo ng prompt sa pamamagitan ng pagbibigay ng may-kaugnayang konteksto, at _pag-optimize_, kung paano unti-unting pagbutihin ang prompt.
 
-Sa puntong ito, mayroon na tayong batayang pag-unawa kung paano magsulat ng mga prompt, pero kailangan pa nating talaliman ito. Sa kabanatang ito, lilipat ka mula sa pagsubok ng iba't ibang prompt tungo sa pag-unawa kung bakit mas mahusay ang isang prompt kaysa sa iba. Matututuhan mo kung paano bumuo ng mga prompt gamit ang ilang batayang pamamaraan na maaaring ilapat sa anumang LLM.
+Sa puntong ito, mayroon na tayong pangunahing pag-unawa sa pagsulat ng mga prompt, pero kailangan pa nating pag-aralan ito nang mas malalim. Sa kabanatang ito, lilipat ka mula sa pagsubok ng iba't ibang prompt tungo sa pag-unawa kung bakit mas mahusay ang isang prompt kaysa sa iba. Matututuhan mo kung paano bumuo ng mga prompt gamit ang ilang pangunahing teknik na magagamit sa anumang LLM.
 
 ## Panimula
 
 Tatalakayin natin sa kabanatang ito ang mga sumusunod na paksa:
 
-- Palawakin ang iyong kaalaman sa engineering ng prompt sa pamamagitan ng paglalapat ng iba't ibang pamamaraan sa iyong mga prompt.
-- I-configure ang iyong mga prompt upang mag-iba ang output.
+- Palawakin ang kaalaman mo sa pagdidisenyo ng prompt sa pamamagitan ng paggamit ng iba't ibang teknik sa mga prompt mo.
+- I-configure ang mga prompt mo upang mag-iba-iba ang output.
 
 ## Mga layunin sa pagkatuto
 
 Pagkatapos makumpleto ang araling ito, magagawa mong:
 
-- Ilapat ang mga pamamaraan sa engineering ng prompt na nagpapahusay sa resulta ng iyong mga prompt.
-- Gumawa ng mga prompt na may pabagu-bago o tiyak na resulta.
+- Gumamit ng mga teknik sa pagdidisenyo ng prompt na nagpapahusay sa resulta ng mga prompt mo.
+- Gumamit ng mga prompt na nagbubunga ng iba't ibang output o ng tiyak na output.
 
-## Engineering ng prompt
+## Pagdidisenyo ng prompt
 
-Ang engineering ng prompt ay ang proseso ng paglikha ng mga prompt na magbibigay ng ninanais na resulta. Higit pa sa basta pagsulat ng text prompt ang engineering ng prompt. Hindi ito isang disiplina ng engineering; isa itong hanay ng mga pamamaraan na maaari mong ilapat upang makuha ang ninanais na resulta.
+Ang pagdidisenyo ng prompt ay proseso ng paggawa ng mga prompt na magbibigay ng ninanais na resulta. Higit pa sa basta pagsulat ng text prompt ang pagdidisenyo ng prompt. Hindi ito isang disiplina ng inhinyeriya; sa halip, isa itong hanay ng mga teknik na magagamit mo upang makuha ang ninanais na resulta.
 
-### Halimbawa ng prompt
+### Halimbawa ng isang prompt
 
 Tingnan natin ang isang payak na prompt na tulad nito:
 
 > Bumuo ng 10 tanong tungkol sa heograpiya.
 
-Sa prompt na ito, aktuwal kang gumagamit ng iba't ibang pamamaraan sa pagbuo ng prompt.
+Sa prompt na ito, gumagamit ka pala ng iba't ibang teknik sa pagdidisenyo ng prompt.
 
 Himayin natin ito.
 
-- **Konteksto**, tinutukoy mo na dapat itong tungkol sa "heograpiya".
+- **Konteksto**, tinutukoy mong tungkol ito sa "heograpiya".
 - **Paglilimita sa output**, ayaw mo ng mahigit sa 10 tanong.
 
 ### Mga limitasyon ng payak na pag-prompt
 
-Maaari mong makuha o hindi makuha ang ninanais na resulta. Mabubuo ang mga tanong mo, pero malawak na paksa ang heograpiya at maaaring hindi mo makuha ang gusto mo dahil sa mga sumusunod:
+Maaaring makuha o hindi ang ninanais mong resulta. Mabubuo ang mga tanong mo, pero malawak na paksa ang heograpiya at maaaring hindi mo makuha ang gusto mo dahil sa mga sumusunod na dahilan:
 
 - **Malawak na paksa**, hindi mo alam kung tungkol ba ito sa mga bansa, kabisera, ilog, at iba pa.
 - **Format**, paano kung gusto mong nakaayos sa isang partikular na paraan ang mga tanong?
 
-Gaya ng nakikita mo, maraming bagay ang dapat isaalang-alang kapag gumagawa ng mga prompt.
+Gaya ng nakikita mo, maraming dapat isaalang-alang kapag gumagawa ng mga prompt.
 
-Sa ngayon, nakakita na tayo ng halimbawa ng payak na prompt, pero higit pa rito ang kayang gawin ng generative AI upang makatulong sa mga tao sa iba't ibang tungkulin at industriya. Tuklasin naman natin ang ilang batayang pamamaraan.
+Sa ngayon, nakakita na tayo ng halimbawa ng payak na prompt, pero higit pa rito ang kayang gawin ng generative AI upang makatulong sa mga tao sa iba't ibang tungkulin at industriya. Suriin natin ang ilang pangunahing teknik.
 
-### Mga pamamaraan sa pag-prompt
+### Mga teknik sa pag-prompt
 
-Una, kailangan nating maunawaan na ang pag-prompt ay isang _emergent_ na katangian ng isang LLM. Ibig sabihin, hindi ito feature na nakapaloob sa modelo, kundi isang bagay na natutuklasan natin habang ginagamit ang modelo.
+Una, kailangan nating maunawaan na ang pag-prompt ay isang _umuusbong na_ katangian ng isang LLM. Ibig sabihin, hindi ito feature na nakapaloob sa modelo; sa halip, natutuklasan natin ito habang ginagamit natin ang modelo.
 
-May ilang batayang pamamaraan tayong magagamit sa pag-prompt sa isang LLM. Tuklasin natin ang mga ito.
+May ilang pangunahing teknik tayong magagamit sa pag-prompt sa isang LLM. Suriin natin ang mga ito.
 
-- **Zero-shot prompting**, ito ang pinakapayak na anyo ng pag-prompt. Isa itong prompt na humihingi ng tugon mula sa LLM batay lamang sa datos na ginamit sa pagsasanay dito.
-- **Few-shot prompting**, ginagabayan ng ganitong uri ng pag-prompt ang LLM sa pamamagitan ng pagbibigay ng isa o higit pang halimbawang magagamit nito sa pagbuo ng tugon.
+- **Zero-shot prompting**, ito ang pinakapayak na anyo ng pag-prompt. Isa itong prompt na humihingi ng sagot mula sa LLM batay lamang sa datos na ginamit sa pagsasanay nito.
+- **Few-shot prompting**, ginagabayan ng ganitong uri ng pag-prompt ang LLM sa pamamagitan ng pagbibigay ng isa o higit pang halimbawang magagamit nito sa pagbuo ng sagot.
 - **Chain-of-thought**, sinasabi ng ganitong uri ng pag-prompt sa LLM kung paano hatiin ang isang problema sa mga hakbang.
-- **Generated knowledge**, upang mapahusay ang tugon sa isang prompt, maaari kang magdagdag ng mga nalikhang katotohanan o kaalaman sa iyong prompt.
-- **Least to most**, tulad ng chain-of-thought, hinahati ng pamamaraang ito ang isang problema sa sunod-sunod na hakbang at pagkatapos ay hinihiling na isagawa ang mga hakbang na ito nang sunuran.
-- **Self-refine**, pagpuna sa output ng LLM at pagkatapos ay paghiling dito na pagandahin ito ang ginagawa sa pamamaraang ito.
-- **Maieutic prompting**. Tinitiyak mo rito na tama ang sagot ng LLM at hinihiling mo ritong ipaliwanag ang iba't ibang bahagi ng sagot. Isa itong uri ng self-refine.
+- **Generated knowledge**, upang mapahusay ang sagot sa isang prompt, maaari kang magdagdag ng mga nabuong katotohanan o kaalaman sa prompt mo.
+- **Mula sa pinakamadali tungo sa pinakamahirap**, tulad ng chain-of-thought, hinahati ng teknik na ito ang isang problema sa magkakasunod na hakbang at pagkatapos ay ipinagagawa ang mga hakbang na ito ayon sa pagkakasunod-sunod.
+- **Self-refine**, sinusuri ng teknik na ito ang output ng LLM at pagkatapos ay hinihiling dito na pagbutihin ito.
+- **Maieutic prompting**. Ang layunin dito ay matiyak na tama ang sagot ng LLM, kaya hinihiling mo rito na ipaliwanag ang iba't ibang bahagi ng sagot. Isa itong anyo ng self-refine.
 
 ### Zero-shot prompting
 
-Napakapayak ng ganitong istilo ng pag-prompt; iisa lang itong prompt. Malamang na ito ang pamamaraang ginagamit mo habang nagsisimula kang matuto tungkol sa mga LLM. Narito ang isang halimbawa:
+Napakasimple ng ganitong uri ng pag-prompt; iisang prompt lamang ang ginagamit dito. Malamang na ito ang teknik na ginagamit mo habang nagsisimula kang matuto tungkol sa mga LLM. Narito ang isang halimbawa:
 
 - Prompt: "Ano ang Algebra?"
-- Sagot: "Sangay ng matematika ang algebra na nag-aaral sa mga simbolong matematika at sa mga tuntunin sa pagmamanipula sa mga simbolong ito."
+- Sagot: "Sangay ng matematika ang Algebra na nag-aaral ng mga simbolong matematikal at mga tuntunin sa pagmamanipula sa mga simbolong ito."
 
 ### Few-shot prompting
 
-Tinutulungan ng ganitong istilo ng pag-prompt ang modelo sa pamamagitan ng pagbibigay ng ilang halimbawa kasama ng kahilingan. Binubuo ito ng iisang prompt na may karagdagang datos na partikular sa gawain. Narito ang isang halimbawa:
+Tinutulungan ng ganitong uri ng pag-prompt ang modelo sa pamamagitan ng pagbibigay ng ilang halimbawa kasama ng kahilingan. Binubuo ito ng iisang prompt na may karagdagang datos na partikular sa gawain. Narito ang isang halimbawa:
 
 - Prompt: "Sumulat ng tula sa estilo ni Shakespeare. Narito ang ilang halimbawa ng mga soneto ni Shakespeare.:
-  Soneto 18: 'Ihahambing ba kita sa araw ng tag-init? Higit kang marikit at banayad...'
-  Soneto 116: 'Huwag sanang humadlang sa pagsasama ng dalawang tapat na puso. Hindi pag-ibig ang pag-ibig na nagbabago kapag may nagbago...'
-  Soneto 132: 'Mahal ko ang iyong mga mata, at sila, na tila naaawa sa akin, ay alam na ang puso mo'y nagpapahirap sa akin sa pamamagitan ng paghamak,...'
+  Soneto 18: 'Ihahambing ba kita sa isang araw ng tag-init? Mas kaibig-ibig at maamo ka...'
+  Soneto 116: 'Huwag nawang maging hadlang sa pagsasama ng mga tapat na puso ang anumang balakid. Hindi tunay na pag-ibig ang pag-ibig na nagbabago kapag may pagbabagong naganap...'
+  Soneto 132: 'Mahal ko ang mga mata mo, at sila, na tila nahahabag sa akin, ay nakaaalam na pinahihirapan ng iyong puso ang puso ko sa pamamagitan ng paghamak...'
   Ngayon, sumulat ng soneto tungkol sa kagandahan ng buwan."
-- Sagot: "Sa kalangitan, marahang kumikinang ang buwan, sa pilak na liwanag na banayad na nagliliwanag,..."
+- Sagot: "Sa kalangitan, marahang kumikinang ang buwan, at ang pilak nitong liwanag ay banayad na biyaya..."
 
-Nagbibigay ang mga halimbawa sa LLM ng konteksto, format, o estilo ng ninanais na output. Tinutulungan ng mga ito ang modelo na maunawaan ang partikular na gawain at makabuo ng mga tugong mas tumpak at may kaugnayan.
+Nagbibigay ang mga halimbawa sa LLM ng konteksto, format, o estilo ng ninanais na output. Tinutulungan ng mga ito ang modelo na maunawaan ang partikular na gawain at makabuo ng mas tumpak at may-kaugnayang mga sagot.
 
 ### Chain-of-thought
 
-Napakainteresanteng pamamaraan ang chain-of-thought dahil ginagabayan nito ang LLM sa sunod-sunod na mga hakbang. Layunin nitong turuan ang LLM sa paraang mauunawaan nito kung paano gumawa ng isang bagay. Isaalang-alang ang sumusunod na halimbawa, mayroon man o walang chain-of-thought:
+Napakakawili-wiling teknik ng chain-of-thought dahil ginagabayan nito ang LLM sa magkakasunod na hakbang. Layunin nitong turuan ang LLM sa paraang mauunawaan nito kung paano gawin ang isang bagay. Isaalang-alang ang sumusunod na halimbawa, na mayroon at walang chain-of-thought:
 
     - Prompt: "Alice has 5 apples, throws 3 apples, gives 2 to Bob and Bob gives one back, how many apples does Alice have?"
     - Answer: 5
 
-Sumagot ang LLM ng 5, na mali. Ang tamang sagot ay 1 mansanas, batay sa kalkulasyong ito (5 -3 -2 + 1 = 1).
+5 ang sagot ng LLM, na mali. Ang tamang sagot ay 1 mansanas, batay sa pagkukuwenta (5 -3 -2 + 1 = 1).
 
-Kung gayon, paano natin maituturo sa LLM na gawin ito nang tama?
+Kung gayon, paano natin tuturuan ang LLM na gawin ito nang tama?
 
-Subukan natin ang chain-of-thought. Kabilang sa paglalapat ng chain-of-thought ang:
+Subukan natin ang chain-of-thought. Kabilang sa paggamit ng chain-of-thought ang:
 
 1. Pagbibigay sa LLM ng katulad na halimbawa.
-1. Pagpapakita ng kalkulasyon at kung paano ito wastong kalkulahin.
+1. Pagpapakita ng pagkukuwenta at kung paano ito gawin nang tama.
 1. Pagbibigay ng orihinal na prompt.
 
-Ganito ito:
+Ganito ito gawin:
 
-- Prompt: "May 7 mansanas si Lisa, itinapon niya ang 1 mansanas, ibinigay niya kay Bart ang 4 na mansanas at may ibinalik si Bart na isa:
+- Prompt: "May 7 mansanas si Lisa. Itinapon niya ang 1 mansanas, ibinigay niya kay Bart ang 4 na mansanas, at nagsauli si Bart ng isa:
   7 -1 = 6
   6 -4 = 2
   2 +1 = 3  
-  May 5 mansanas si Alice, itinapon niya ang 3 mansanas, ibinigay niya kay Bob ang 2 at may ibinalik si Bob na isa. Ilang mansanas ang mayroon si Alice?"
+  May 5 mansanas si Alice. Itinapon niya ang 3 mansanas, ibinigay niya kay Bob ang 2, at nagsauli si Bob ng isa. Ilang mansanas na ang mayroon si Alice?"
   Sagot: 1
 
-Pansinin na mas mahaba nang husto ang prompt dahil nagdagdag tayo ng isa pang halimbawa, isang kalkulasyon, at pagkatapos ay ang orihinal na prompt; nakuha natin ang tamang sagot na 1.
+Pansinin na mas mahaba nang malaki ang mga prompt na isinusulat natin kapag may kasama itong isa pang halimbawa, pagkukuwenta, at pagkatapos ay ang orihinal na prompt. Sa ganitong paraan, nakukuha natin ang tamang sagot na 1.
 
-Gaya ng nakikita mo, napakamakapangyarihang pamamaraan ang chain-of-thought.
+Gaya ng nakikita mo, napakamabisang teknik ng chain-of-thought.
 
 ### Generated knowledge
 
-Madalas, kapag gusto mong bumuo ng prompt, nais mong gamitin ang sarili mong datos ng kompanya. Gusto mong mula sa kompanya ang isang bahagi ng prompt, at ang isa pang bahagi ay ang mismong prompt na interesado ka.
+Madalas, kapag gumagawa ka ng prompt, gusto mong gumamit ng datos mula sa sarili mong kumpanya. Gusto mong mula sa kumpanya ang isang bahagi ng prompt, at ang isa pang bahagi naman ay ang mismong prompt na kailangan mo.
 
-Halimbawa, ganito ang maaaring maging prompt mo kung nasa negosyo ka ng insurance:
+Halimbawa, ganito ang maaaring hitsura ng prompt mo kung nasa negosyo ka ng insurance:
 
 ```text
 {{company}}: {{company_name}}
@@ -131,9 +131,9 @@ Budget: {{budget}}
 Requirements: {{requirements}}
 ```
 
-Makikita mo sa itaas kung paano binubuo ang prompt gamit ang isang template. May ilang variable sa template, na tinutukoy ng `{{variable}}`, na papalitan ng mga aktuwal na value mula sa API ng kompanya.
+Makikita sa itaas kung paano binuo ang prompt gamit ang isang template. May ilang variable sa template na tinutukoy ng `{{variable}}`, at papalitan ng mga ito ang mga aktuwal na value mula sa API ng kumpanya.
 
-Narito ang halimbawa kung ano ang maaaring hitsura ng prompt kapag napalitan na ang mga variable ng nilalaman mula sa kompanya mo:
+Narito ang isang halimbawa kung ano ang maaaring hitsura ng prompt matapos palitan ang mga variable ng nilalaman mula sa kumpanya mo:
 
 ```text
 Insurance company: ACME Insurance
@@ -149,7 +149,7 @@ Budget: $1000
 Requirements: Car, Home, and Life insurance
 ```
 
-Magbibigay ng ganitong tugon ang pagpapatakbo ng prompt na ito sa isang LLM:
+Kapag pinatakbo ang prompt na ito sa isang LLM, magbibigay ito ng ganitong sagot:
 
 ```output
 Given the budget and requirements, we suggest the following insurance package from ACME Insurance:
@@ -159,7 +159,7 @@ Given the budget and requirements, we suggest the following insurance package fr
 Total cost: $1,200 USD
 ```
 
-Gaya ng nakikita mo, iminumungkahi rin nito ang Life insurance, na hindi naman dapat. Ipinapakita ng resultang ito na kailangan nating i-optimize ang prompt at baguhin ito upang mas malinaw na tukuyin kung ano ang pinahihintulutan nito. Pagkatapos ng ilang _pagsubok at pagkakamali_, nabuo natin ang sumusunod na prompt:
+Gaya ng nakikita mo, iminumungkahi rin nito ang Life insurance, na hindi dapat nitong gawin. Ipinakikita ng resultang ito na kailangan nating i-optimize ang prompt sa pamamagitan ng paglilinaw kung ano ang pinapayagan nito. Pagkatapos ng ilang _pagsubok at pagkakamali_, nakarating tayo sa sumusunod na prompt:
 
 ```text
 Insurance company: ACME Insurance
@@ -174,46 +174,46 @@ Please suggest an insurance given the following budget and requirements:
 Budget: $1000 restrict choice to types: Car, Home
 ```
 
-Pansinin na nakatutulong sa LLM na maunawaan ang gusto natin ang pagdaragdag ng _type_ at _cost_, at paggamit din ng keyword na _restrict_.
+Pansinin na ang pagdaragdag ng _uri_ at _gastos_ at paggamit din sa salitang-susi na _limitahan_ ay nakatutulong sa LLM na maunawaan kung ano ang gusto natin.
 
-Ngayon, ganito na ang makukuha nating tugon:
+Ngayon, ganito na ang sagot na nakukuha natin:
 
 ```output
 Given the budget and requirements, we suggest the Car, Cheap insurance product which costs 500 USD per month.
 ```
 
-Layunin ng halimbawang ito na ipakita na kahit gumagamit tayo ng batayang pamamaraan gaya ng _generated knowledge_, kailangan pa rin nating i-optimize ang prompt sa karamihan ng pagkakataon upang makuha ang ninanais na resulta.
+Layunin ng halimbawang ito na ipakita na kahit gumagamit tayo ng payak na teknik gaya ng _generated knowledge_, kailangan pa rin nating i-optimize ang prompt sa karamihan ng mga pagkakataon upang makuha ang ninanais na resulta.
 
-### Least-to-most
+### Mula sa pinakamadali tungo sa pinakamahirap
 
-Ang ideya sa Least-to-most prompting ay hatiin ang mas malaking problema sa maliliit na problema. Sa ganitong paraan, nagagabayan mo ang LLM kung paano "lutasin" ang mas malaking problema. Maaaring maging magandang halimbawa rito ang data science: maaari mong hilingin sa LLM na hatiin ang problema nang ganito:
+Layunin ng least-to-most prompting na hatiin ang mas malaking problema sa maliliit na problema. Sa ganitong paraan, natutulungan mong gabayan ang LLM kung paano "lupigin" ang mas malaking problema. Halimbawa, sa data science, maaari mong hilingin sa LLM na hatiin ang problema gaya nito:
 
-> Prompt: Paano isagawa ang data science sa 5 hakbang?
+> Prompt: Paano isasagawa ang data science sa 5 hakbang?
 
-Ganito ang maaaring maging sagot ng iyong AI assistant:
+At ganito ang isasagot ng AI assistant mo:
 
 1. Mangolekta ng datos
 1. Linisin ang datos
 1. Suriin ang datos
-1. I-plot ang datos
-1. Ilahad ang datos
+1. Gumawa ng grap ng datos
+1. Iharap ang datos
 
-### Self-refine, punahin ang mga resulta
+### Self-refine: suriin nang mapanuri ang mga resulta
 
-Hindi mo mapagkakatiwalaan ang output ng generative AI at mga LLM. Kailangan mo itong beripikahin. Tutal, inilalahad lang sa iyo ng LLM kung ano ang susunod na malamang na sabihin, hindi kung ano ang tama. Kaya magandang ideya na hilingin sa LLM na punahin ang sarili nito. Dito pumapasok ang pamamaraang self-refine.
+Hindi mapagkakatiwalaan ang output ng generative AI at mga LLM; kailangan mo itong beripikahin. Kung tutuusin, ipinakikita lamang sa iyo ng LLM kung ano ang pinakamalamang na susunod nitong sasabihin, hindi kung ano ang tama. Kaya magandang ideya na hilingin sa LLM na suriin ang sarili nito. Dito pumapasok ang teknik na self-refine.
 
-Ganito ang proseso; sundin ang mga hakbang na ito:
+Ganito ito gumagana: sundin ang mga sumusunod na hakbang:
 
-1. Paunang prompt na humihiling sa LLM na lutasin ang isang problema
-1. Sasagot ang LLM
-1. Pumuna sa sagot at hilingin sa AI na pagandahin ito
-1. Muling sasagot ang LLM, at isasaalang-alang nito sa pagkakataong ito ang puna at magmumungkahi ng mga solusyong naisip nito
+1. Magbigay ng paunang prompt na humihiling sa LLM na lutasin ang isang problema
+1. Sumasagot ang LLM
+1. Suriin ang sagot at hilingin sa AI na pagbutihin ito
+1. Muling sumasagot ang LLM, sa pagkakataong ito ay isinasaalang-alang ang pagsusuri at nagmumungkahi ng mga solusyong naisip nito
 
-Maaari mong ulitin ang prosesong ito nang ilang beses hangga't gusto mo.
+Maaari mong ulitin ang prosesong ito nang maraming beses hangga't gusto mo.
 
-Narito ang isang halimbawa ng paggamit sa pamamaraang ito:
+Narito ang isang halimbawang gumagamit ng teknik na ito:
 
-> Prompt: "Gumawa ng Python Web API na may mga rutang products at customers"
+> Prompt: "Gumawa ng Python Web API na may mga route para sa products at customers"
 
 Sagot ng AI:
 
@@ -230,7 +230,7 @@ def customers():
     return 'Customers'
 ```
 
-> Prompt: magmungkahi ng 3 pagpapahusay sa code sa itaas
+> Prompt: Magmungkahi ng 3 pagpapahusay para sa code sa itaas
 
 Sagot ng AI:
 
@@ -261,21 +261,21 @@ if __name__ == '__main__':
     app.run()
 ```
 
-Gaya ng nakikita mo, napahusay ng tugon ng AI sa itaas ang unang iminungkahing code dahil sa pagpuna sa unang sagot.
+Gaya ng nakikita mo, napahusay ng sagot ng AI sa itaas ang unang iminumungkahing code dahil sa pagsusuri nito sa unang sagot.
 
 ### Maieutic prompting
 
-Katulad ng self-refine ang maieutic prompting, pero mas nakatuon ito sa paghiling sa LLM na ipaliwanag ang sarili nito. Layunin nitong bawasan ang mga hindi pagkakatugma sa output ng LLM upang matiyak na makakarating ito sa tamang sagot. Ganito ang prosesong susundin:
+Katulad ng self-refine ang maieutic prompting, pero mas nakatuon ito sa paghiling sa LLM na ipaliwanag ang sarili nito. Layunin nitong mabawasan ang mga hindi pagkakatugma sa output ng LLM upang matiyak na makararating ito sa tamang sagot. Narito ang prosesong susundin:
 
 1. Hilingin sa LLM na sagutin ang isang tanong
-1. Para sa bawat bahagi ng sagot, hilingin sa LLM na ipaliwanag ito nang mas detalyado.
-1. Kung may mga hindi pagkakatugma, alisin ang mga bahaging hindi magkakatugma.
+1. Para sa bawat bahagi ng sagot, hilingin sa LLM na ipaliwanag ito nang mas malalim.
+1. Kung may mga hindi pagkakatugma, huwag isama ang mga bahaging hindi magkakatugma.
 
-Ulitin ang 2 at 3 hanggang masuri mo ang lahat ng bahagi at masiyahan ka sa sagot.
+Ulitin ang mga hakbang 2 at 3 hanggang masuri mo ang lahat ng bahagi at masiyahan ka sa sagot.
 
 Narito ang isang halimbawang prompt:
 
-> prompt: Paano ako makakagawa ng planong pangkrisis upang mabawasan ang epekto ng isang pandemya sa 5 hakbang?
+> prompt: Paano ako makagagawa ng planong pangkrisis upang mabawasan ang epekto ng isang pandemya sa 5 hakbang?
 > Sagot ng LLM:
 
 ```text
@@ -288,7 +288,7 @@ Narito ang isang halimbawang prompt:
 
 Natukoy nito ang 5 hakbang, pero matitiyak ba nating tama ang mga ito? Hilingin natin sa LLM na ipaliwanag ang bawat hakbang:
 
-> prompt: Ipaliwanag nang mas detalyado ang unang hakbang. Ano ang mga panganib na kaugnay ng isang pandemya?
+> prompt: Ipaliwanag nang mas detalyado ang unang hakbang. Ano ang mga panganib ng pandemya? Ipaliwanag nang detalyado.
 
 ```text
 The risks are the following:
@@ -300,9 +300,9 @@ The risks are the following:
 - Loss of employees
 ```
 
-Sa puntong ito, gusto nating matiyak na tama ang LLM, kaya hinihiling natin dito na ipaliwanag nang mas detalyado ang unang panganib at umaasang tugma ito sa sagot sa itaas:
+Sa puntong ito, gusto nating matiyak na tama ang LLM, kaya hinihiling natin dito na ipaliwanag nang mas detalyado ang unang panganib at umaasang hindi ito sasalungat sa sagot sa itaas:
 
-> prompt: Sa isang Pandemya, alin ang pinakamalaking panganib at bakit?
+> prompt: Sa isang pandemya, ano ang pinakamalaking panganib at bakit?
 
 ```text
 The biggest risk is loss of life because it's the most important thing to protect.
@@ -314,11 +314,11 @@ The biggest risk is loss of life because it's the most important thing to protec
 The two biggest risks are loss of life and loss of business.
 ```
 
-Sa puntong ito, magkakatugma ang mga sagot ng LLM at tinutukoy nito ang "buhay" at "negosyo" bilang dalawang pinakamalaking panganib. Maaari na tayong magpatuloy sa susunod na hakbang nang may sapat na kumpiyansa. Gayunpaman, hindi natin dapat basta-bastang pagkatiwalaan ang LLM; dapat nating palaging beripikahin ang output.
+Sa puntong ito, hindi sumasalungat sa sarili ang LLM at binabanggit nito ang "buhay" at "negosyo" bilang dalawang pinakamalaking panganib. Maaari na tayong magpatuloy sa susunod na hakbang nang may sapat na kumpiyansa. Gayunman, hindi tayo dapat basta-basta magtiwala sa LLM; dapat nating palaging beripikahin ang output.
 
-## Pag-iba-ibahin ang output mo
+## Pag-ibahin ang output mo
 
-Hindi deterministiko ang mga LLM, kaya magkakaiba ang makukuha mong resulta sa bawat pagpapatakbo mo ng iisang prompt. Halimbawa, subukan ang sumusunod na prompt:
+Hindi tiyak ang mga LLM dahil sa likas na katangian ng mga ito, ibig sabihin, magkakaiba ang mga resultang makukuha mo sa bawat pagpapatakbo ng parehong prompt. Subukan, halimbawa, ang sumusunod na prompt:
 
 > "Bumuo ng code para sa isang Python Web API"
 
@@ -356,7 +356,7 @@ if __name__ == '__main__':
 
 ```
 
-Bahagyang naiibang tugon ang mabubuo kung patatakbuhin muli ang parehong prompt:
+Bahagyang naiibang sagot ang mabubuo kapag pinatakbo uli ang parehong prompt:
 
 ```python
 #import necessary packages
@@ -424,15 +424,15 @@ def api_id():
 app.run()
 ```
 
-> Problema ba kung pabagu-bago ang output?
+> Problema ba kung nag-iiba-iba ang output?
 
-Depende ito sa sinusubukan mong gawin. Kung gusto mo ng partikular na tugon, problema ito. Kung ayos lang sa iyo ang pabagu-bagong output gaya ng "Bumuo ng anumang 3 tanong tungkol sa heograpiya", hindi ito problema.
+Depende ito sa gusto mong gawin. Problema ito kung partikular na sagot ang gusto mo. Kung ayos lang sa iyo ang pabago-bagong output gaya ng "Bumuo ng kahit anong 3 tanong tungkol sa heograpiya", hindi ito problema.
 
-### Paggamit ng temperature upang pag-iba-ibahin ang output
+### Paggamit ng temperature upang pag-ibahin ang output
 
-Sige, napagpasyahan na nating limitahan ang output upang maging mas mahuhulaan, o mas deterministiko. Paano natin ito gagawin?
+Sige, napagpasyahan nating limitahan ang output upang maging mas mahuhulaan, o mas tiyak. Paano natin ito gagawin?
 
-Halaga sa pagitan ng 0 at 1 ang temperature, kung saan pinakadeterministiko ang 0 at pinakapabagu-bago naman ang 1. 0.7 ang default na halaga. Tingnan natin ang mangyayari sa dalawang pagpapatakbo ng parehong prompt kapag itinakda ang temperature sa 0.1:
+Ang temperature ay value sa pagitan ng 0 at 1. Pinakatiyak ang output sa 0, at pinakamalaki naman ang pagkakaiba-iba nito sa 1. Ang default na value ay 0.7. Tingnan natin ang mangyayari sa dalawang pagpapatakbo ng parehong prompt kapag itinakda ang temperature sa 0.1:
 
 > "Bumuo ng code para sa isang Python Web API"
 
@@ -470,7 +470,7 @@ if __name__ == '__main__':
 
 ```
 
-Ganito ang magiging resulta kapag pinatakbo muli ang prompt:
+Ganito ang kalalabasan kapag pinatakbo uli ang prompt:
 
 ```python
 #import necessary libraries
@@ -506,7 +506,7 @@ if __name__ == '__main__':
 
 ```
 
-Napakaliit lang ng pagkakaiba ng dalawang output na ito. Gawin naman natin ang kabaligtaran sa pagkakataong ito: itakda natin ang temperature sa 0.9:
+Napakaliit lamang ng pagkakaiba ng dalawang output na ito. Subukan naman natin ang kabaligtaran: itakda natin ang temperature sa 0.9:
 
 ```python
 # Import necessary libraries
@@ -542,7 +542,7 @@ if __name__ == '__main__':
 
 ```
 
-at ang pangalawang pagsubok na may halagang 0.9 para sa temperature:
+at ang ikalawang pagsubok gamit ang 0.9 bilang value ng temperature:
 
 ```python
 import flask
@@ -568,11 +568,11 @@ def home():
 
 ```
 
-Gaya ng nakikita mo, halos wala nang mas pabagu-bago pa sa mga resultang ito.
+Gaya ng nakikita mo, halos hindi na maaaring maging higit na magkakaiba ang mga resulta.
 
-> Tandaan na may iba pang parameter kang maaaring baguhin upang pag-iba-ibahin ang output, gaya ng top-k, top-p, repetition penalty, length penalty at diversity penalty, pero hindi saklaw ng kurikulum na ito ang mga ito.
+> Tandaan na may iba pang parameter na maaari mong baguhin upang pag-ibahin ang output, gaya ng top-k, top-p, repetition penalty, length penalty, at diversity penalty, pero hindi saklaw ng kurikulum na ito ang mga ito.
 
-## Mabubuting gawain
+## Mahuhusay na kasanayan
 
 Maraming kasanayan ang maaari mong gamitin upang subukang makuha ang gusto mo. Mahahanap mo ang sarili mong estilo habang mas madalas kang gumagamit ng prompting.
 
@@ -580,15 +580,15 @@ Bukod sa mga teknik na natalakay na natin, may ilang mabubuting kasanayang dapat
 
 Narito ang ilang mabubuting kasanayang dapat isaalang-alang:
 
-- **Tukuyin ang konteksto**. Mahalaga ang konteksto; mas mainam kung mas marami kang matutukoy gaya ng domain, paksa, atbp.
-- Limitahan ang output. Kung gusto mo ng partikular na bilang ng mga item o haba, tukuyin ito.
-- **Tukuyin kapwa kung ano at paano**. Tandaan na banggitin kapwa kung ano ang gusto mo at kung paano mo ito gusto; halimbawa, "Gumawa ng Python Web API na may mga route para sa mga produkto at customer, at hatiin ito sa 3 file".
-- **Gumamit ng mga template**. Kadalasan, gugustuhin mong dagdagan ang mga prompt mo ng datos mula sa kumpanya mo. Gumamit ng mga template para gawin ito. Maaaring magkaroon ng mga variable ang mga template na papalitan mo ng aktuwal na datos.
-- **Baybayin nang wasto**. Maaaring magbigay sa iyo ng tamang sagot ang mga LLM, pero kung wasto ang baybay mo, makakakuha ka ng mas mahusay na sagot.
+- **Tukuyin ang konteksto**. Mahalaga ang konteksto; kung mas marami kang matutukoy, gaya ng domain, paksa, at iba pa, mas mabuti.
+- Limitahan ang output. Kung gusto mo ng partikular na bilang ng mga item o partikular na haba, tukuyin ito.
+- **Tukuyin kapwa kung ano at paano**. Tandaang banggitin kapwa kung ano ang gusto mo at kung paano mo ito gusto, halimbawa, "Gumawa ng Python Web API na may mga route na products at customers, at hatiin ito sa 3 file."
+- **Gumamit ng mga template**. Madalas, gugustuhin mong dagdagan ng datos mula sa kumpanya mo ang mga prompt mo. Gumamit ng mga template para gawin ito. Maaaring may mga variable ang mga template na papalitan mo ng aktuwal na datos.
+- **Tamang pagbaybay**. Maaaring magbigay sa iyo ang mga LLM ng tamang sagot, pero kung tama ang pagbaybay mo, makakakuha ka ng mas mahusay na sagot.
 
-## Takdang-Aralin
+## Gawain
 
-Mula sa ugat ng repository, i-install ang mga dependency para sa takdang-aralin sa Flask at sa reference solution.
+Mula sa ugat ng repository, i-install ang mga dependency para sa gawain sa Flask at sa reference solution.
 
 ```bash
 python -m pip install -r 05-advanced-prompts/python/requirements.txt
@@ -600,7 +600,7 @@ Patakbuhin ang starter mula sa ugat ng repository.
 python 05-advanced-prompts/python/aoai-assignment.py
 ```
 
-Narito ang code sa Python na nagpapakita kung paano bumuo ng simpleng API gamit ang Flask:
+Narito ang Python code na nagpapakita kung paano gumawa ng simpleng API gamit ang Flask:
 
 ```python
 from flask import Flask, request
@@ -620,14 +620,14 @@ Gumamit ng AI assistant gaya ng GitHub Copilot o ChatGPT at ilapat ang teknik na
 
 ## Solusyon
 
-Subukang lutasin ang takdang-aralin sa pamamagitan ng pagdaragdag ng mga angkop na prompt sa code.
+Subukang lutasin ang gawain sa pamamagitan ng pagdaragdag ng mga angkop na prompt sa code.
 
 > [!TIP]
-> Bumuo ng prompt na humihiling dito na pagandahin ang code; magandang ideya na limitahan ang bilang ng mga pagpapahusay. Maaari mo ring hilinging pagandahin ito sa isang partikular na paraan, halimbawa sa arkitektura, performance, seguridad, atbp.
+> Bumuo ng prompt para hilingin dito na pagandahin ang code. Magandang ideya na limitahan ang bilang ng mga pagpapahusay. Maaari mo ring hilinging pagandahin ito sa isang partikular na paraan, halimbawa, sa arkitektura, performance, seguridad, at iba pa.
 
 [Solusyon](../../../05-advanced-prompts/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst)
 
-Pagkatapos ihinto ang starter server, patakbuhin ang solusyon gamit ang parehong kapaligiran ng Python.
+Pagkatapos ihinto ang starter server, patakbuhin ang solution gamit ang parehong Python environment.
 
 ```bash
 python 05-advanced-prompts/python/aoai-solution.py
@@ -635,23 +635,23 @@ python 05-advanced-prompts/python/aoai-solution.py
 
 ## Pagsusuri ng kaalaman
 
-Bakit ako gagamit ng chain-of-thought prompting? Ipakita sa akin ang 1 tamang sagot at 2 maling sagot.
+Bakit ako gagamit ng chain-of-thought prompting? Magpakita sa akin ng 1 tamang sagot at 2 maling sagot.
 
-1. Para turuan ang LLM kung paano lumutas ng problema.
+1. Para ituro sa LLM kung paano lutasin ang isang problema.
 1. B, Para turuan ang LLM na maghanap ng mga error sa code.
 1. C, Para utusan ang LLM na bumuo ng iba't ibang solusyon.
 
-A: 1, dahil tungkol ang chain-of-thought sa pagpapakita sa LLM kung paano lumutas ng problema sa pamamagitan ng pagbibigay rito ng sunod-sunod na hakbang, pati ng mga katulad na problema at kung paano nilutas ang mga ito.
+A: 1, dahil tungkol ang chain-of-thought sa pagpapakita sa LLM kung paano lutasin ang isang problema sa pamamagitan ng pagbibigay dito ng sunod-sunod na hakbang, pati ng mga kahalintulad na problema at kung paano nilutas ang mga ito.
 
 ## 🚀 Hamon
 
-Ginamit mo lang ang teknik na self-refine sa takdang-aralin. Pumili ng anumang programang binuo mo at pag-isipan kung anong mga pagpapahusay ang gusto mong ilapat dito. Ngayon, gamitin ang teknik na self-refine para ilapat ang mga iminungkahing pagbabago. Ano sa palagay mo ang kinalabasan—mas maganda ba o mas masama?
+Kakagamit mo lang ng teknik na self-refine sa gawain. Pumili ng anumang program na ginawa mo at pag-isipan kung anong mga pagpapahusay ang gusto mong ilapat dito. Pagkatapos, gamitin ang teknik na self-refine para ilapat ang mga iminungkahing pagbabago. Ano sa palagay mo ang naging resulta—mas mabuti o mas masama?
 
-## Mahusay! Ipagpatuloy ang Pag-aaral
+## Mahusay na ginawa!! Ipagpatuloy ang pagkatuto
 
-Pagkatapos makumpleto ang araling ito, tingnan ang aming [koleksyon ng Pag-aaral ng Generative AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) upang patuloy na palalimin ang kaalaman mo sa Generative AI!
+Pagkatapos makumpleto ang araling ito, tingnan ang aming [koleksiyon ng pagkatuto tungkol sa Generative AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) upang patuloy na palalimin ang kaalaman mo tungkol sa Generative AI!
 
-Tumungo sa Aralin 6 kung saan ilalapat natin ang kaalaman natin sa Prompt Engineering sa pamamagitan ng [pagbuo ng mga app para sa pagbuo ng teksto](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
+Pumunta sa Aralin 6, kung saan ilalapat natin ang kaalaman natin sa Prompt Engineering sa pamamagitan ng [pagbuo ng mga app para sa pagbuo ng teksto](../06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)
 
 ---
 

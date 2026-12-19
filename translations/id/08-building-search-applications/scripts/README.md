@@ -1,8 +1,8 @@
 # Persiapan data transkripsi
 
-Skrip persiapan data transkripsi mengunduh transkrip video YouTube dan menyiapkannya untuk digunakan dengan sampel Semantic Search with OpenAI Embeddings and Functions.
+Skrip persiapan data transkripsi mengunduh transkrip video YouTube dan menyiapkannya untuk digunakan dengan contoh Pencarian Semantik menggunakan Embedding dan Fungsi OpenAI.
 
-Skrip persiapan data transkripsi telah diuji pada rilis terbaru Windows 11, macOS Ventura, dan Ubuntu 22.04 (dan yang lebih baru).
+Skrip persiapan data transkripsi telah diuji pada rilis terbaru Windows 11, macOS Ventura, dan Ubuntu 22.04 (dan versi yang lebih baru).
 
 ## Buat sumber daya Azure OpenAI Service yang diperlukan
 
@@ -14,7 +14,7 @@ Skrip persiapan data transkripsi telah diuji pada rilis terbaru Windows 11, macO
 
 > [!NOTE]
 > Untuk petunjuk ini, kami menggunakan grup sumber daya bernama "semantic-video-search" di East US.
-> Anda dapat mengubah nama grup sumber daya, tetapi saat mengubah lokasi sumber daya, 
+> Anda dapat mengubah nama grup sumber daya, tetapi jika mengubah lokasi sumber daya, 
 > periksa [tabel ketersediaan model](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
@@ -39,7 +39,7 @@ az cognitiveservices account keys list --name semantic-video-openai \
 
 1. Terapkan model berikut:
    - `text-embedding-3-small` versi `1`, bernama `text-embedding-3-small`
-   - `gpt-5-mini` bernama `gpt-5-mini`
+   - `gpt-6-luna` versi `2026-09-22`, bernama `gpt-6-luna`; periksa [tinjauan siklus hidup penyedia](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) dan ketersediaan regional terlebih dahulu
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,16 +53,17 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## Perangkat lunak yang diperlukan
 
-- [Python 3.12 atau lebih baru](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); Python 3.14.11 direkomendasikan untuk lingkungan baru.
+- [Python 3.12 atau yang lebih baru](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); Python 3.14.11 direkomendasikan untuk lingkungan baru.
 
 ## Variabel lingkungan
 
@@ -70,20 +71,20 @@ Variabel lingkungan berikut diperlukan untuk menjalankan skrip persiapan data tr
 
 ### Di Windows
 
-Sebaiknya tambahkan variabel ke `user` variabel lingkungan.
+Disarankan untuk menambahkan variabel ke `user` variabel lingkungan Anda.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` untuk [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
 ### Di Linux dan macOS
 
-Sebaiknya tambahkan ekspor berikut ke `~/.bashrc` atau `~/.zshrc` file.
+Disarankan untuk menambahkan ekspor berikut ke `~/.bashrc` atau `~/.zshrc` file.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +96,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## Instal pustaka Python yang diperlukan
 
-Skrip persiapan data disertakan dalam repositori ini; Anda tidak perlu mengkloning repositori sampel terpisah. Dari akar repositori, buka folder scripts dan buat lingkungan virtual.
+Skrip persiapan data disertakan dalam repositori ini; Anda tidak perlu mengkloning repositori contoh terpisah. Dari root repositori, buka folder skrip dan buat lingkungan virtual.
 
 Di Windows:
 
@@ -117,7 +118,7 @@ python -m pip install -r requirements.txt
 
 ## Jalankan skrip persiapan data transkripsi YouTube
 
-Jalankan perintah untuk sistem operasi Anda dari `08-building-search-applications/scripts` folder. Skrip memanggil YouTube Data API dan Azure OpenAI, yang mungkin menimbulkan biaya.
+Jalankan perintah untuk sistem operasi Anda dari folder `08-building-search-applications/scripts` . Skrip memanggil YouTube Data API dan Azure OpenAI, yang dapat menimbulkan biaya.
 
 ### Di Windows
 

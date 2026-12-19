@@ -1,34 +1,34 @@
 # הכנת נתוני תמלול
 
-סקריפטי הכנת נתוני התמלול מורידים תמלולים של סרטוני YouTube ומכינים אותם לשימוש בדוגמה Semantic Search with OpenAI Embeddings and Functions.
+הסקריפטים להכנת נתוני תמלול מורידים תמלילים של סרטוני YouTube ומכינים אותם לשימוש בדוגמה של חיפוש סמנטי באמצעות הטמעות ופונקציות של OpenAI.
 
-סקריפטי הכנת נתוני התמלול נבדקו במהדורות העדכניות ביותר של Windows 11, macOS Ventura ו-Ubuntu 22.04 (ואילך).
+הסקריפטים להכנת נתוני תמלול נבדקו במהדורות העדכניות ביותר של Windows 11, macOS Ventura ו-Ubuntu 22.04 (ומעלה).
 
 ## יצירת משאבי Azure OpenAI Service הנדרשים
 
 > [!IMPORTANT]
-> אנו ממליצים לעדכן את Azure CLI לגרסה העדכנית ביותר כדי להבטיח תאימות ל-OpenAI
+> מומלץ לעדכן את Azure CLI לגרסה העדכנית ביותר כדי להבטיח תאימות ל-OpenAI
 > עיינו ב [תיעוד](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. יצירת קבוצת משאבים
+1. צרו קבוצת משאבים
 
 > [!NOTE]
-> בהוראות אלה אנו משתמשים בקבוצת המשאבים בשם "semantic-video-search" באזור East US.
-> אפשר לשנות את שם קבוצת המשאבים, אך בעת שינוי המיקום של המשאבים, 
+> בהוראות האלה נשתמש בקבוצת המשאבים בשם "semantic-video-search" באזור East US.
+> אפשר לשנות את שם קבוצת המשאבים, אך כשמשנים את המיקום של המשאבים, 
 > בדקו את [טבלת זמינות המודלים](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. יצירת משאב Azure OpenAI Service.
+1. צרו משאב של Azure OpenAI Service.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. קבלת נקודת הקצה והמפתחות לשימוש ביישום זה
+1. אחזרו את נקודת הקצה ואת המפתחות לשימוש ביישום הזה
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -37,9 +37,9 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. פריסת המודלים הבאים:
+1. פרסו את המודלים הבאים:
    - `text-embedding-3-small` גרסה `1`, בשם `text-embedding-3-small`
-   - `gpt-5-mini` בשם `gpt-5-mini`
+   - `gpt-6-luna` גרסה `2026-09-22`, בשם `gpt-6-luna`; בדקו תחילה את [סקירת מחזור החיים של הספק](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) ואת הזמינות האזורית
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,20 +53,21 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## תוכנות נדרשות
 
-- [Python 3.12 ואילך](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); מומלץ להשתמש ב-Python 3.14.11 עבור סביבה חדשה.
+- [Python 3.12 ואילך](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); מומלץ להשתמש ב-Python 3.14.11 בסביבה חדשה.
 
 ## משתני סביבה
 
-כדי להפעיל את סקריפטי הכנת נתוני תמלול YouTube נדרשים משתני הסביבה הבאים.
+משתני הסביבה הבאים נדרשים להפעלת הסקריפטים להכנת נתוני תמלול של YouTube.
 
 ### ב-Windows
 
@@ -76,14 +77,14 @@ az cognitiveservices account deployment create \
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
 ### ב-Linux וב-macOS
 
-מומלץ להוסיף את פקודות ה-export הבאות אל `~/.bashrc` או `~/.zshrc` קובץ.
+מומלץ להוסיף את פקודות הייצוא הבאות אל `~/.bashrc` או `~/.zshrc` קובץ.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +96,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## התקנת ספריות Python הנדרשות
 
-סקריפטי הכנת הנתונים כלולים במאגר זה; אין צורך לשכפל מאגר דוגמה נפרד. משורש המאגר, היכנסו לתיקיית scripts וצרו סביבה וירטואלית.
+הסקריפטים להכנת הנתונים כלולים במאגר הזה; אין צורך לשכפל מאגר דוגמה נפרד. משורש המאגר, היכנסו לתיקיית הסקריפטים וצרו סביבה וירטואלית.
 
 ב-Windows:
 
@@ -115,9 +116,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## הפעלת סקריפטי הכנת נתוני תמלול YouTube
+## הפעלת הסקריפטים להכנת נתוני תמלול של YouTube
 
-הפעילו את הפקודה המתאימה למערכת ההפעלה שלכם מתוך התיקייה `08-building-search-applications/scripts` תיקייה. הסקריפטים קוראים ל-YouTube Data API ול-Azure OpenAI, והדבר עשוי להיות כרוך בחיובים.
+הפעילו את הפקודה המתאימה למערכת ההפעלה שלכם מתוך תיקיית `08-building-search-applications/scripts` . הסקריפטים משתמשים ב-YouTube Data API וב-Azure OpenAI, והשימוש בהם עשוי להיות כרוך בתשלום.
 
 ### ב-Windows
 
@@ -131,7 +132,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-אינדקס החיפוש לשלוש דקות נכתב אל `transcripts_the_ai_show/output/embedding_index_3m.json`.
+אינדקס החיפוש של שלוש הדקות נכתב אל `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

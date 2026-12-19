@@ -263,7 +263,6 @@ GPT మోడళ్లు విస్తృత డేటా మీద సుద
 
 ![create a prompt](../../../translated_images/te/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 Power Automateలో ఈ AI మోడల్‌ను ఎలా ఉపయోగించాలో తెలుసుకోవడానికి, [AI బిల్డర్ మరియు GPTతో తెలివితేటలు జోడించండి](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) మాడ్యూల్‌ని చూడండి.
 
 ## గొప్ప పని! మీ అభ్యాసం కొనసాగించండి

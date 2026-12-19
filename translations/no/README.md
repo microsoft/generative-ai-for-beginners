@@ -9,21 +9,21 @@
 [![Pullforespørsler ønskes velkommen](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
 
 [![GitHub-følgere](https://img.shields.io/github/watchers/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Watch)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![GitHub-forgreninger](https://img.shields.io/github/forks/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/network/?WT.mc_id=academic-105485-koreyst)
+[![GitHub-forgreininger](https://img.shields.io/github/forks/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/network/?WT.mc_id=academic-105485-koreyst)
 [![GitHub-stjerner](https://img.shields.io/github/stars/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Star)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-### 🌐 Flerspråklig støtte
+### 🌐 Støtte for flere språk
 
-#### Oversettelser vedlikeholdes med [Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst)
+#### Oversettelser vedlikeholdt med [Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
 [Arabisk](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarsk](../bg/README.md) | [Burmesisk (Myanmar)](../my/README.md) | [Kinesisk (Forenklet)](../zh-CN/README.md) | [Kinesisk (Tradisjonell, Hongkong)](../zh-HK/README.md) | [Kinesisk (Tradisjonell, Macao)](../zh-MO/README.md) | [Kinesisk (Tradisjonell, Taiwan)](../zh-TW/README.md) | [Kroatisk](../hr/README.md) | [Tsjekkisk](../cs/README.md) | [Dansk](../da/README.md) | [Nederlandsk](../nl/README.md) | [Estisk](../et/README.md) | [Finsk](../fi/README.md) | [Fransk](../fr/README.md) | [Tysk](../de/README.md) | [Gresk](../el/README.md) | [Hebraisk](../he/README.md) | [Hindi](../hi/README.md) | [Ungarsk](../hu/README.md) | [Indonesisk](../id/README.md) | [Italiensk](../it/README.md) | [Japansk](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Koreansk](../ko/README.md) | [Litauisk](../lt/README.md) | [Malayisk](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigeriansk pidgin](../pcm/README.md) | [Norsk](./README.md) | [Persisk (Farsi)](../fa/README.md) | [Polsk](../pl/README.md) | [Portugisisk (Brasil)](../pt-BR/README.md) | [Portugisisk (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Rumensk](../ro/README.md) | [Russisk](../ru/README.md) | [Serbisk (Kyrillisk)](../sr/README.md) | [Slovakisk](../sk/README.md) | [Slovensk](../sl/README.md) | [Spansk](../es/README.md) | [Swahili](../sw/README.md) | [Svensk](../sv/README.md) | [Tagalog (Filippinsk)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Tyrkisk](../tr/README.md) | [Ukrainsk](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamesisk](../vi/README.md)
 
 > **Foretrekker du å klone lokalt??**
 >
-> Dette repositoriet inneholder oversettelser til mer enn 50 språk, noe som øker nedlastingsstørrelsen betydelig. Hvis du vil klone uten oversettelsene, kan du bruke sparse checkout:
+> Dette repositoriet inneholder oversettelser til over 50 språk, noe som øker nedlastingsstørrelsen betydelig. Hvis du vil klone uten oversettelsene, bruker du sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -39,100 +39,100 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Da får du alt du trenger for å fullføre kurset, med en mye raskere nedlasting.
+> Dette gir deg alt du trenger for å fullføre kurset, med en mye raskere nedlasting.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
 # Generativ KI for nybegynnere (Versjon 3) – et kurs
 
-Lær det grunnleggende om å bygge generative KI-applikasjoner med vårt omfattende kurs på 21 leksjoner, laget av Microsoft Cloud Advocates.
+Lær det grunnleggende om å bygge generative KI-applikasjoner med dette omfattende kurset på 21 leksjoner fra Microsoft Cloud Advocates.
 
 ## 🌱 Kom i gang
 
-Dette kurset består av 21 leksjoner. Hver leksjon tar for seg sitt eget emne, så du kan begynne hvor du vil!
+Dette kurset består av 21 leksjoner. Hver leksjon dekker sitt eget emne, så begynn der du vil!
 
-Leksjonene er enten «Lær»-leksjoner, som forklarer et generativt KI-konsept, eller «Bygg»-leksjoner, som forklarer et konsept ved hjelp av kodeeksempler i **Python** og **TypeScript** der det er relevant. Leksjon 17 inneholder **Python** og **.NET** -agenteeksempler.
+Leksjonene er merket enten «Lær», som forklarer et konsept innen generativ KI, eller «Bygg», som forklarer et konsept med kodeeksempler i **Python** og **TypeScript** der det er aktuelt. Leksjon 17 inneholder **Python** og **.NET** agenteksempler.
 
-For .NET-utviklere: ta en titt på [Generativ KI for nybegynnere (-utgaven for .NET)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)!
+For .NET-utviklere: se [Generativ KI for nybegynnere (.NET-utgaven)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)!
 
 Hver leksjon inneholder også en «Fortsett å lære»-del med flere læringsverktøy.
 
 ## Dette trenger du
 ### For å kjøre koden i dette kurset kan du bruke enten: 
- - [Azure OpenAI Service](https://aka.ms/genai-beginners/azure-open-ai?WT.mc_id=academic-105485-koreyst) - **leksjoner:** «aoai-assignment»
- - [Microsoft Foundry-modeller](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) – Inkluderer eksempler med det eldre `githubmodels` filnavnprefikset
- - [OpenAI API](https://aka.ms/genai-beginners/open-ai?WT.mc_id=academic-105485-koreyst) - **leksjoner:** «oai-assignment» 
+ - [Azure OpenAI Service](https://aka.ms/genai-beginners/azure-open-ai?WT.mc_id=academic-105485-koreyst) - **leksjonene:** «aoai-assignment»
+ - [Microsoft Foundry-modeller](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) – Inneholder eksempler med det eldre `githubmodels` filnavnprefikset
+ - [OpenAI API](https://aka.ms/genai-beginners/open-ai?WT.mc_id=academic-105485-koreyst) - **leksjonene:** «oai-assignment» 
  - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) – Kjør modeller helt frakoblet på din egen enhet, uten behov for et skyabonnement
    
-- Det er nyttig å ha grunnleggende kunnskap om Python eller TypeScript – \*For deg som er helt nybegynner, kan du ta en titt på disse [Python-](https://aka.ms/genai-beginners/python?WT.mc_id=academic-105485-koreyst) og [TypeScript-](https://aka.ms/genai-beginners/typescript?WT.mc_id=academic-105485-koreyst) kursene
-- En GitHub-konto for å [lage en forgrening av hele dette repositoriet](https://aka.ms/genai-beginners/github?WT.mc_id=academic-105485-koreyst) til din egen GitHub-konto
+- Grunnleggende kunnskaper i Python eller TypeScript er nyttig – \*For helt nybegynnere anbefaler vi disse [Python-](https://aka.ms/genai-beginners/python?WT.mc_id=academic-105485-koreyst) og [TypeScript-](https://aka.ms/genai-beginners/typescript?WT.mc_id=academic-105485-koreyst) kursene
+- En GitHub-konto for å [lage en forgreining av hele dette repositoriet](https://aka.ms/genai-beginners/github?WT.mc_id=academic-105485-koreyst) til din egen GitHub-konto
 
-Vi har laget en **[Kursoppsett](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)** -leksjon som hjelper deg med å sette opp utviklingsmiljøet ditt.
+Vi har laget en **[Klargjøring av kurset](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)** leksjon som hjelper deg med å konfigurere utviklingsmiljøet ditt.
 
-Kurset anbefaler **Python 3.14.11**, med **Python 3.12** som minimumsversjon. [Leksjon 17](./17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) krever også egne avhengigheter, et Microsoft Foundry-prosjekt og pålogging med Microsoft Entra ID. Alternativt kan du bruke **.NET 8 SDK eller nyere**. Følg instruksjonene for avhengigheter og miljø i selve leksjonen, ikke bare oppsettet i rotmappen.
+Kurset anbefaler **Python 3.14.11**, med **Python 3.12** som minimumsversjon. [Leksjon 17](./17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) krever også egne avhengigheter, et Microsoft Foundry-prosjekt og pålogging med Microsoft Entra ID. Alternativt trenger du **.NET 8 SDK eller nyere**. Følg instruksjonene for avhengigheter og miljø i selve leksjonen, ikke bare oppsettet i rotmappen.
 
-Ikke glem å [gi en stjerne til (🌟) dette repositoriet](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) så blir det enklere å finne igjen senere.
+Ikke glem å [gi repositoriet en stjerne (🌟) til dette repositoriet](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) så blir det enklere å finne igjen senere.
 
-## 🧠 Klar til å distribuere?
+## 🧠 Klar for utrulling?
 
-Hvis du er på utkikk etter mer avanserte kodeeksempler, kan du ta en titt på vår [samling av kodeeksempler for generativ KI](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst) i både **Python** og **TypeScript**.
+Hvis du ser etter mer avanserte kodeeksempler, kan du ta en titt på vår [samling av kodeeksempler for generativ KI](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst) i både **Python** og **TypeScript**.
 
-## 🗣️ Møt andre deltakere og få støtte
+## 🗣️ Møt andre elever og få støtte
 
-Bli med i vår [offisielle Microsoft Foundry Discord-server](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) for å møte og komme i kontakt med andre som tar dette kurset, og få støtte.
+Bli med i vår [offisielle Microsoft Foundry Discord-server](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) for å møte og bli kjent med andre som tar dette kurset, og få støtte.
 
-Still spørsmål eller del tilbakemeldinger om produktet i vårt [Microsoft Foundry-utviklerforum](https://aka.ms/azureaifoundry/forum?WT.mc_id=academic-105485-koreyst) på GitHub.
+Still spørsmål eller del tilbakemeldinger om produkter i vårt [Microsoft Foundry-utviklerforum](https://aka.ms/azureaifoundry/forum?WT.mc_id=academic-105485-koreyst) på GitHub.
 
 ## 🚀 Bygger du en oppstartsbedrift?
 
-Besøk [Microsoft for Startups](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) for å finne ut hvordan du kan komme i gang med å bygge ved hjelp av Azure-kreditter allerede i dag.
+Besøk [Microsoft for Startups](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) for å finne ut hvordan du kan komme i gang med Azure-kreditter allerede i dag.
 
-## 🙏 Vil du hjelpe til?
+## 🙏 Vil du bidra?
 
 Har du forslag, eller har du funnet stavefeil eller feil i koden? [Opprett en sak](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) eller [opprett en pullforespørsel](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
 
 ## 📂 Hver leksjon inneholder:
 
-- En kort videointroduksjon til emnet
+- En kort introduksjonsvideo om emnet
 - En skriftlig leksjon i README-filen
-- Kodeeksempler der det er relevant: Python og TypeScript med leksjonens modelltilbyder, eller Python og .NET for leksjon 17
-- Lenker til ekstra ressurser som hjelper deg med å fortsette læringen
+- Kodeeksempler der det er aktuelt: Python og TypeScript med leksjonens modelltilbyder, eller Python og .NET for leksjon 17
+- Lenker til flere ressurser for videre læring
 
 ## 🗃️ Leksjoner
 
-| #   | **Lenke til leksjon**                                                                                                                              | **Beskrivelse**                                                                                 | **Video**                                                                   | **Mer læring**                                                             |
+| #   | **Lenke til leksjonen**                                                                                                                              | **Beskrivelse**                                                                                 | **Video**                                                                   | **Mer læring**                                                             |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| 00  | [Kursoppsett](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)                                                                 | **Lær:** Slik setter du opp utviklingsmiljøet ditt                                            | Video kommer snart                                                                 | [Les mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 01  | [Introduksjon til generativ KI og store språkmodeller](./01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)                              | **Lær:** Forstå hva generativ KI er, og hvordan store språkmodeller (LLM-er) fungerer.       | [Video](https://aka.ms/gen-ai-lesson-1-gh?WT.mc_id=academic-105485-koreyst) | [Les mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 02  | [Utforske og sammenligne ulike LLM-er](./02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)             | **Lær:** Slik velger du riktig modell for ditt bruksområde                                      | [Video](https://aka.ms/gen-ai-lesson2-gh?WT.mc_id=academic-105485-koreyst)  | [Les mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 03  | [Ansvarlig bruk av generativ KI](./03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)                           | **Lær:** Slik bygger du generative KI-applikasjoner på en ansvarlig måte                                  | [Video](https://aka.ms/gen-ai-lesson3-gh?WT.mc_id=academic-105485-koreyst)  | [Les mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 04  | [Forstå det grunnleggende om promptutforming](./04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)             | **Lær:** Beste praksis for praktisk promptutforming                                           | [Video](https://aka.ms/gen-ai-lesson4-gh?WT.mc_id=academic-105485-koreyst)  | [Les mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 05  | [Lage avanserte prompter](./05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)                                                | **Lær:** Slik bruker du promptteknikker som forbedrer resultatet av promptene dine. | [Video](https://aka.ms/gen-ai-lesson5-gh?WT.mc_id=academic-105485-koreyst)  | [Les mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 06  | [Bygge applikasjoner for tekstgenerering](./06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)                                | **Bygg:** En app for tekstgenerering med Azure OpenAI / OpenAI API                                | [Video](https://aka.ms/gen-ai-lesson6-gh?WT.mc_id=academic-105485-koreyst)  | [Les mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 07  | [Bygge chatteapplikasjoner](./07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)                                     | **Bygg:** Teknikker for effektiv bygging og integrering av chatteapplikasjoner.               | [Video](https://aka.ms/gen-ai-lessons7-gh?WT.mc_id=academic-105485-koreyst) | [Les mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 08  | [Bygge søkeapper med vektordatabaser](./08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)                        | **Bygg:** En søkeapplikasjon som bruker innbygginger til å søke etter data.                        | [Video](https://aka.ms/gen-ai-lesson8-gh?WT.mc_id=academic-105485-koreyst)  | [Les mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 09  | [Bygge applikasjoner for bildegenerering](./09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)                        | **Bygg:** En applikasjon for bildegenerering                                                       | [Video](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)  | [Les mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 10  | [Bygge KI-applikasjoner med lite kode](./10-building-low-code-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                       | **Bygg:** En generativ KI-applikasjon med verktøy for lite kode                                     | [Video](https://aka.ms/gen-ai-lesson10-gh?WT.mc_id=academic-105485-koreyst) | [Les mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 11  | [Integrere eksterne applikasjoner med funksjonskall](./11-integrating-with-function-calling/README.md?WT.mc_id=academic-105485-koreyst) | **Bygg:** Hva funksjonskall er, og hvordan det kan brukes i applikasjoner                          | [Video](https://aka.ms/gen-ai-lesson11-gh?WT.mc_id=academic-105485-koreyst) | [Les mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 12  | [Utforming av UX for KI-applikasjoner](./12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                         | **Lær:** Slik bruker du prinsipper for UX-design når du utvikler generative KI-applikasjoner         | [Video](https://aka.ms/gen-ai-lesson12-gh?WT.mc_id=academic-105485-koreyst) | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 13  | [Sikring av generative KI-applikasjoner](./13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                         | **Lær:** Truslene og risikoene KI-systemer står overfor, og metoder for å sikre disse systemene.             | [Video](https://aka.ms/gen-ai-lesson13-gh?WT.mc_id=academic-105485-koreyst) | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 14  | [Livssyklusen for generative KI-applikasjoner](./14-the-generative-ai-application-lifecycle/README.md?WT.mc_id=academic-105485-koreyst)           | **Lær:** Verktøyene og måleverdiene for å administrere LLM-livssyklusen og LLMOps                         | [Video](https://aka.ms/gen-ai-lesson14-gh?WT.mc_id=academic-105485-koreyst) | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 00  | [Klargjøring av kurset](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)                                                                 | **Lær:** Slik konfigurerer du utviklingsmiljøet                                            | Video kommer snart                                                                 | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 01  | [Introduksjon til generativ KI og LLM-er](./01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)                              | **Lær:** Forstå hva generativ KI er, og hvordan store språkmodeller (LLM-er) fungerer.       | [Video](https://aka.ms/gen-ai-lesson-1-gh?WT.mc_id=academic-105485-koreyst) | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 02  | [Utforsk og sammenlign ulike LLM-er](./02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)             | **Lær:** Slik velger du riktig modell for ditt bruksområde                                      | [Video](https://aka.ms/gen-ai-lesson2-gh?WT.mc_id=academic-105485-koreyst)  | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 03  | [Ansvarlig bruk av generativ KI](./03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)                           | **Lær:** Slik bygger du generative KI-applikasjoner på en ansvarlig måte                                  | [Video](https://aka.ms/gen-ai-lesson3-gh?WT.mc_id=academic-105485-koreyst)  | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 04  | [Forstå grunnleggende prinsipper for promptutforming](./04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)             | **Lær:** Beste praksis for praktisk promptutforming                                           | [Video](https://aka.ms/gen-ai-lesson4-gh?WT.mc_id=academic-105485-koreyst)  | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 05  | [Lag avanserte prompter](./05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)                                                | **Lær:** Slik bruker du promptteknikker som forbedrer resultatene av promptene dine. | [Video](https://aka.ms/gen-ai-lesson5-gh?WT.mc_id=academic-105485-koreyst)  | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 06  | [Bygg applikasjoner for tekstgenerering](./06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)                                | **Bygg:** En app for tekstgenerering med Azure OpenAI / OpenAI API                                | [Video](https://aka.ms/gen-ai-lesson6-gh?WT.mc_id=academic-105485-koreyst)  | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 07  | [Bygg chatteapplikasjoner](./07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)                                     | **Bygg:** Teknikker for effektiv bygging og integrering av chatteapplikasjoner.               | [Video](https://aka.ms/gen-ai-lessons7-gh?WT.mc_id=academic-105485-koreyst) | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 08  | [Bygg søkeapper med vektordatabaser](./08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)                        | **Bygg:** En søkeapplikasjon som bruker innebygginger til å søke etter data.                        | [Video](https://aka.ms/gen-ai-lesson8-gh?WT.mc_id=academic-105485-koreyst)  | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 09  | [Bygg applikasjoner for bildegenerering](./09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)                        | **Bygg:** En applikasjon for bildegenerering                                                       | [Video](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)  | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 10  | [Bygg KI-applikasjoner med lite kode](./10-building-low-code-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                       | **Bygg:** En generativ KI-applikasjon med verktøy for lite kode                                     | [Video](https://aka.ms/gen-ai-lesson10-gh?WT.mc_id=academic-105485-koreyst) | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 11  | [Integrer eksterne applikasjoner med funksjonskall](./11-integrating-with-function-calling/README.md?WT.mc_id=academic-105485-koreyst) | **Bygg:** Hva funksjonskall er, og hvordan det kan brukes i applikasjoner                          | [Video](https://aka.ms/gen-ai-lesson11-gh?WT.mc_id=academic-105485-koreyst) | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 12  | [Utforming av UX for KI-applikasjoner](./12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                         | **Lær:** Hvordan bruke prinsipper for UX-design når du utvikler generative KI-applikasjoner         | [Video](https://aka.ms/gen-ai-lesson12-gh?WT.mc_id=academic-105485-koreyst) | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 13  | [Sikring av generative KI-applikasjoner](./13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                         | **Lær:** Truslene og risikoene for KI-systemer, og metoder for å sikre disse systemene.             | [Video](https://aka.ms/gen-ai-lesson13-gh?WT.mc_id=academic-105485-koreyst) | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 14  | [Livssyklusen til generative KI-applikasjoner](./14-the-generative-ai-application-lifecycle/README.md?WT.mc_id=academic-105485-koreyst)           | **Lær:** Verktøyene og måleparameterne for å administrere LLM-livssyklusen og LLMOps                         | [Video](https://aka.ms/gen-ai-lesson14-gh?WT.mc_id=academic-105485-koreyst) | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 | 15  | [Retrieval Augmented Generation (RAG) og vektordatabaser](./15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst)        | **Bygg:** En applikasjon som bruker et RAG-rammeverk til å hente innbygginger fra vektordatabaser  | [Video](https://aka.ms/gen-ai-lesson15-gh?WT.mc_id=academic-105485-koreyst) | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 16  | [Åpen kildekode-modeller og Hugging Face](./16-open-source-models/README.md?WT.mc_id=academic-105485-koreyst)                                    | **Bygg:** En applikasjon som bruker modeller med åpen kildekode tilgjengelige på Hugging Face                    | [Video](https://aka.ms/gen-ai-lesson16-gh?WT.mc_id=academic-105485-koreyst) | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 16  | [Åpne kildekodemodeller og Hugging Face](./16-open-source-models/README.md?WT.mc_id=academic-105485-koreyst)                                    | **Bygg:** En applikasjon som bruker modeller med åpen kildekode som er tilgjengelige på Hugging Face                    | [Video](https://aka.ms/gen-ai-lesson16-gh?WT.mc_id=academic-105485-koreyst) | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 | 17  | [Bygging av KI-agenter](./17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Bygg:** Agenter med Microsoft Agent Framework og Foundry Agent Service                      | [Video (tidligere rammeverk)](https://aka.ms/gen-ai-lesson17-gh?WT.mc_id=academic-105485-koreyst) | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 18  | [Finjustering av LLM-er](./18-fine-tuning/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Lær:** Hva finjustering av LLM-er er, hvorfor det gjøres og hvordan det gjøres                                            | [Video](https://aka.ms/gen-ai-lesson18-gh?WT.mc_id=academic-105485-koreyst) | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 18  | [Finjustering av LLM-er](./18-fine-tuning/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Lær:** Hva, hvorfor og hvordan ved finjustering av LLM-er                                            | [Video](https://aka.ms/gen-ai-lesson18-gh?WT.mc_id=academic-105485-koreyst) | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 | 19  | [Bygging med SLM-er](./19-slm/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Lær:** Fordelene ved å bygge med små språkmodeller                                            | Video kommer snart | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 | 20  | [Bygging med Mistral-modeller](./20-mistral/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Lær:** Funksjonene og forskjellene mellom modellene i Mistral-familien                                           | Video kommer snart | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 | 21  | [Bygging med Meta-modeller](./21-meta/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **Lær:** Funksjonene og forskjellene mellom modellene i Meta-familien                                           | Video kommer snart | [Finn ut mer](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 
 ### 🌟 En spesiell takk
 
-En spesiell takk til [**John Aziz**](https://github.com/john0isaac?WT.mc_id=academic-105485-koreyst) for å ha laget alle GitHub Actions-arbeidsflytene
+En spesiell takk til [**John Aziz**](https://github.com/john0isaac?WT.mc_id=academic-105485-koreyst) for å ha laget alle GitHub Actions og arbeidsflytene
 
-[**Bernhard Merkle**](https://github.com/bmerkle?WT.mc_id=academic-105485-koreyst) for å ha gitt viktige bidrag til hver leksjon og dermed forbedret opplevelsen for både lærende og utviklere.
+[**Bernhard Merkle**](https://github.com/bmerkle?WT.mc_id=academic-105485-koreyst) for viktige bidrag til hver leksjon som forbedrer opplevelsen for både elever og utviklere.
 
 ## 🎒 Andre kurs
 
-Teamet vårt lager andre kurs! Sjekk ut:
+Teamet vårt lager også andre kurs! Ta en titt:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -149,7 +149,7 @@ Teamet vårt lager andre kurs! Sjekk ut:
 
 ---
  
-### Serie om generativ KI
+### Generativ KI-serie
 [![Generativ KI for nybegynnere](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Generativ KI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
 [![Generativ KI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
@@ -176,13 +176,13 @@ Teamet vårt lager andre kurs! Sjekk ut:
 
 ## Få hjelp
 
-Hvis du står fast eller har spørsmål om å bygge KI-apper, kan du bli med andre lærende og erfarne utviklere i diskusjoner om MCP. Dette er et støttende fellesskap der spørsmål er velkomne og kunnskap deles fritt.
+Hvis du står fast eller har spørsmål om å bygge KI-apper, kan du bli med andre elever og erfarne utviklere i diskusjoner om MCP. Dette er et støttende fellesskap der spørsmål er velkomne, og kunnskap deles fritt.
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Hvis du har tilbakemeldinger om produktet eller oppdager feil under utviklingen, kan du besøke:
+Hvis du har tilbakemeldinger om produktet eller oppdager feil mens du bygger, kan du besøke:
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum?WT.mc_id=academic-105485-koreyst)
+[![Microsoft Foundry-utviklerforum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum?WT.mc_id=academic-105485-koreyst)
 
 ---
 

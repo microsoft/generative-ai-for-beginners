@@ -2,21 +2,21 @@
 
 [![Integration med funktionskald](../../../translated_images/da/11-lesson-banner.d78860d3e1f041e2.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/DgUdCLX8qYQ?si=f1ouQU5HQx6F8Gl2)
 
-Du har lært en hel del i de foregående lektioner. Men vi kan forbedre det yderligere. Nogle ting, vi kan tage fat på, er, hvordan vi kan få et mere ensartet svarformat, så det bliver nemmere at arbejde videre med svaret. Vi vil måske også tilføje data fra andre kilder for at berige vores applikation yderligere.
+Du har allerede lært en hel del i de foregående lektioner. Men vi kan gøre det endnu bedre. Vi kan blandt andet sørge for et mere ensartet svarformat, så det bliver lettere at behandle svaret efterfølgende. Vi vil måske også tilføje data fra andre kilder for at berige vores applikation yderligere.
 
-Dette kapitel tager fat på de ovennævnte problemer.
+Dette kapitel handler om at løse de ovennævnte problemer.
 
 ## Introduktion
 
 Denne lektion gennemgår:
 
-- Forklaring af, hvad funktionskald er, og hvordan de kan bruges.
+- Forklare, hvad funktionskald er, og hvilke anvendelsesområder det har.
 - Oprettelse af et funktionskald ved hjælp af Azure OpenAI.
 - Sådan integrerer du et funktionskald i en applikation.
 
 ## Læringsmål
 
-Når lektionen er slut, vil du kunne:
+Når du er færdig med denne lektion, kan du:
 
 - Forklare formålet med at bruge funktionskald.
 - Konfigurere funktionskald ved hjælp af Azure OpenAI-tjenesten.
@@ -24,34 +24,34 @@ Når lektionen er slut, vil du kunne:
 
 ## Scenarie: Forbedring af vores chatbot med funktioner
 
-I denne lektion vil vi bygge en funktion til vores uddannelsesstartup, der gør det muligt for brugere at finde tekniske kurser ved hjælp af en chatbot. Vi anbefaler kurser, der passer til deres færdighedsniveau, nuværende rolle og interesse for teknologi.
+I denne lektion vil vi udvikle en funktion til vores uddannelsesstartup, som gør det muligt for brugerne at finde tekniske kurser ved hjælp af en chatbot. Vi anbefaler kurser, der passer til deres færdighedsniveau, nuværende rolle og de teknologier, de er interesserede i.
 
 For at gennemføre dette scenarie bruger vi en kombination af:
 
 - `Azure OpenAI` til at skabe en chatoplevelse for brugeren.
-- `Microsoft Learn Catalog API` til at hjælpe brugere med at finde kurser baseret på brugerens anmodning.
+- `Microsoft Learn Catalog API` til at hjælpe brugerne med at finde kurser ud fra deres anmodning.
 - `Function Calling` til at tage brugerens forespørgsel og sende den til en funktion, der foretager API-anmodningen.
 
-Lad os først se på, hvorfor vi overhovedet skulle bruge funktionskald:
+Lad os først se på, hvorfor vi overhovedet ville bruge funktionskald:
 
 ## Hvorfor funktionskald
 
-Før funktionskald var svar fra en LLM ustrukturerede og inkonsistente. Udviklere var nødt til at skrive kompleks valideringskode for at sikre, at de kunne håndtere alle variationer af et svar. Brugere kunne ikke få svar på spørgsmål som "Hvordan er vejret i Stockholm lige nu?". Det skyldes, at modellerne var begrænset til det tidspunkt, hvor dataene blev brugt til træning.
+Før funktionskald var svar fra en LLM ustrukturerede og inkonsistente. Udviklere var nødt til at skrive kompleks valideringskode for at sikre, at de kunne håndtere alle variationer af et svar. Brugerne kunne ikke få svar på spørgsmål som "Hvad er det aktuelle vejr i Stockholm?". Det skyldes, at modellerne var begrænset til de data, de var blevet trænet på.
 
 Funktionskald er en funktion i Azure OpenAI-tjenesten, der overvinder følgende begrænsninger:
 
-- **Ensartet svarformat**. Hvis vi bedre kan styre svarformatet, kan vi nemmere integrere svaret med andre systemer efterfølgende.
+- **Ensartet svarformat**. Hvis vi bedre kan styre svarformatet, kan vi lettere integrere svaret med andre systemer efterfølgende.
 - **Eksterne data**. Mulighed for at bruge data fra andre kilder i en applikation i en chatsammenhæng.
 
 ## Illustration af problemet gennem et scenarie
 
-> Vi anbefaler, at du bruger [den medfølgende notesbog](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst), hvis du vil køre scenariet nedenfor. Du kan også bare følge med i teksten, mens vi illustrerer et problem, som funktioner kan hjælpe med at løse.
+> Vi anbefaler, at du bruger den [medfølgende notesbog](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) hvis du vil køre scenariet nedenfor. Du kan også blot læse med, mens vi illustrerer et problem, som funktioner kan hjælpe med at løse.
 
-Lad os se på eksemplet, der illustrerer problemet med svarformatet:
+Lad os se på et eksempel, der illustrerer problemet med svarformatet:
 
-Lad os sige, at vi vil oprette en database med elevdata, så vi kan foreslå det rette kursus til dem. Nedenfor har vi to beskrivelser af elever, der ligner hinanden meget med hensyn til de data, de indeholder.
+Lad os sige, at vi vil oprette en database med elevdata, så vi kan foreslå dem det rette kursus. Nedenfor har vi to beskrivelser af elever, som indeholder meget lignende data.
 
-1. Opret en forbindelse til vores Azure OpenAI-ressource:
+1. Opret en forbindelse til din Azure OpenAI-ressource:
 
    ```python
    import os
@@ -71,9 +71,9 @@ Lad os sige, at vi vil oprette en database med elevdata, så vi kan foreslå det
    deployment=os.environ['AZURE_OPENAI_DEPLOYMENT']
    ```
 
-   Nedenfor er noget Python-kode til konfiguration af vores forbindelse til Azure OpenAI. Fordi vi bruger v1-endpointet, behøver vi kun at angive `api_key` og `base_url` (der kræves ikke noget `api_version`).
+   Nedenfor er noget Python-kode til konfiguration af forbindelsen til Azure OpenAI. Da vi bruger v1-slutpunktet, behøver vi kun at angive `api_key` og `base_url` (ingen `api_version` er påkrævet).
 
-1. Opret to elevbeskrivelser ved hjælp af variablerne `student_1_description` og `student_2_description`.
+1. Oprettelse af to elevbeskrivelser ved hjælp af variabler `student_1_description` og `student_2_description`.
 
    ```python
    student_1_description="Emily Johnson is a sophomore majoring in computer science at Duke University. She has a 3.7 GPA. Emily is an active member of the university's Chess Club and Debate Team. She hopes to pursue a career in software engineering after graduating."
@@ -81,9 +81,9 @@ Lad os sige, at vi vil oprette en database med elevdata, så vi kan foreslå det
    student_2_description = "Michael Lee is a sophomore majoring in computer science at Stanford University. He has a 3.8 GPA. Michael is known for his programming skills and is an active member of the university's Robotics Club. He hopes to pursue a career in artificial intelligence after finishing his studies."
    ```
 
-   Vi vil sende ovenstående elevbeskrivelser til en LLM for at parse dataene. Disse data kan senere bruges i vores applikation og sendes til et API eller gemmes i en database.
+   Vi vil sende elevbeskrivelserne ovenfor til en LLM for at analysere dataene. Disse data kan senere bruges i vores applikation og sendes til en API eller gemmes i en database.
 
-1. Lad os oprette to identiske prompter, hvor vi instruerer LLM'en i, hvilke oplysninger vi er interesserede i:
+1. Lad os oprette to identiske prompts, hvor vi instruerer LLM'en i, hvilke oplysninger vi er interesserede i:
 
    ```python
    prompt1 = f'''
@@ -113,9 +113,9 @@ Lad os sige, at vi vil oprette en database med elevdata, så vi kan foreslå det
    '''
    ```
 
-   Ovenstående prompter instruerer LLM'en i at udtrække oplysninger og returnere svaret i JSON-format.
+   Prompterne ovenfor instruerer LLM'en i at udtrække oplysninger og returnere svaret i JSON-format.
 
-1. Når vi har konfigureret prompterne og forbindelsen til Azure OpenAI, sender vi nu prompterne til LLM'en ved hjælp af `client.responses.create`. Vi gemmer prompten i variablen `input` og tildeler den rollen `user`. Det skal efterligne en besked fra en bruger, der skrives til en chatbot.
+1. Når prompterne og forbindelsen til Azure OpenAI er konfigureret, sender vi nu prompterne til LLM'en ved hjælp af `client.responses.create`Vi gemmer prompten i variablen `input` og tildeler rollen til `user`Dette efterligner, at en bruger skriver en besked til en chatbot.
 
    ```python
    # response from prompt one
@@ -135,7 +135,7 @@ Lad os sige, at vi vil oprette en database med elevdata, så vi kan foreslå det
    openai_response2.output_text
    ```
 
-Nu kan vi sende begge anmodninger til LLM'en og undersøge det svar, vi modtager, ved at finde det sådan her `openai_response1.output_text`.
+Nu kan vi sende begge anmodninger til LLM'en og undersøge det svar, vi modtager, ved at hente det sådan her `openai_response1.output_text`.
 
 1. Til sidst kan vi konvertere svaret til JSON-format ved at kalde `json.loads`:
 
@@ -169,53 +169,53 @@ Nu kan vi sende begge anmodninger til LLM'en og undersøge det svar, vi modtager
    }
    ```
 
-   Selvom prompterne er ens, og beskrivelserne ligner hinanden, ser vi, at værdierne for egenskaben `Grades` er formateret forskelligt. Vi kan for eksempel nogle gange få formatet `3.7` eller `3.7 GPA`.
+   Selvom prompterne er ens, og beskrivelserne ligner hinanden, ser vi, at værdierne for egenskaben `Grades` er formateret forskelligt, da vi nogle gange kan få formatet `3.7` eller `3.7 GPA` for eksempel.
 
-   Dette resultat skyldes, at LLM'en modtager ustrukturerede data i form af den skrevne prompt og også returnerer ustrukturerede data. Vi har brug for et struktureret format, så vi ved, hvad vi kan forvente, når vi gemmer eller bruger disse data
+   Dette resultat skyldes, at LLM'en tager ustrukturerede data i form af den skrevne prompt og også returnerer ustrukturerede data. Vi har brug for et struktureret format, så vi ved, hvad vi kan forvente, når vi gemmer eller bruger disse data
 
-Hvordan løser vi så formateringsproblemet? Ved at bruge funktionskald kan vi sikre, at vi modtager strukturerede data. Når vi bruger funktionskald, kalder eller kører LLM'en faktisk ikke nogen funktioner. I stedet opretter vi en struktur, som LLM'en skal følge i sine svar. Derefter bruger vi disse strukturerede svar til at finde ud af, hvilken funktion der skal køres i vores applikationer.
+Hvordan løser vi så formateringsproblemet? Ved at bruge funktionskald kan vi sikre, at vi modtager strukturerede data. Når vi bruger funktionskald, kalder eller kører LLM'en faktisk ikke nogen funktioner. I stedet opretter vi en struktur, som LLM'en skal følge i sine svar. Derefter bruger vi disse strukturerede svar til at afgøre, hvilken funktion der skal køres i vores applikationer.
 
 ![funktionsflow](../../../translated_images/da/Function-Flow.083875364af4f4bb.webp?WT.mc_id=academic-105485-koreyst)
 
-Derefter kan vi tage det, der returneres fra funktionen, og sende det tilbage til LLM'en. LLM'en svarer så på brugerens forespørgsel på naturligt sprog.
+Derefter kan vi tage det, som funktionen returnerer, og sende det tilbage til LLM'en. LLM'en vil så svare på brugerens forespørgsel med naturligt sprog.
 
 ## Anvendelsesområder for funktionskald
 
 Der er mange forskellige anvendelsesområder, hvor funktionskald kan forbedre din app, f.eks.:
 
-- **Kald af eksterne værktøjer**. Chatbots er gode til at besvare brugernes spørgsmål. Ved at bruge funktionskald kan chatbots bruge beskeder fra brugere til at udføre bestemte opgaver. En elev kan for eksempel bede chatbotten om at "Sende en e-mail til min underviser om, at jeg har brug for mere hjælp til dette emne". Dette kan foretage et funktionskald til `send_email(to: string, body: string)`
+- **Kald af eksterne værktøjer**. Chatbots er gode til at besvare brugernes spørgsmål. Ved hjælp af funktionskald kan chatbots bruge beskeder fra brugerne til at udføre bestemte opgaver. En elev kan for eksempel bede chatbotten om at "Sende en e-mail til min underviser om, at jeg har brug for mere hjælp til dette emne". Dette kan foretage et funktionskald til `send_email(to: string, body: string)`
 
-- **Oprettelse af API- eller databaseforespørgsler**. Brugere kan finde oplysninger ved hjælp af naturligt sprog, der konverteres til en formateret forespørgsel eller API-anmodning. Det kan for eksempel være en lærer, der spørger "Hvem er de elever, der har gennemført den seneste opgave", hvilket kan kalde en funktion ved navn `get_completed(student_name: string, assignment: int, current_status: string)`
+- **Oprettelse af API- eller databaseforespørgsler**. Brugere kan finde oplysninger ved hjælp af naturligt sprog, som konverteres til en formateret forespørgsel eller API-anmodning. Et eksempel kunne være en lærer, der spørger "Hvilke elever har gennemført den seneste opgave?", hvilket kunne kalde en funktion med navnet `get_completed(student_name: string, assignment: int, current_status: string)`
 
-- **Oprettelse af strukturerede data**. Brugere kan tage en tekstblok eller en CSV-fil og bruge LLM'en til at udtrække vigtige oplysninger. En elev kan for eksempel konvertere en Wikipedia-artikel om fredsaftaler til AI-flashcards. Det kan gøres ved hjælp af en funktion kaldet `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
+- **Oprettelse af strukturerede data**. Brugere kan tage en tekstblok eller CSV-fil og bruge LLM'en til at udtrække vigtige oplysninger. En elev kan for eksempel omdanne en Wikipedia-artikel om fredsaftaler til AI-flashcards. Det kan gøres ved hjælp af en funktion kaldet `get_important_facts(agreement_name: string, date_signed: string, parties_involved: list)`
 
 ## Oprettelse af dit første funktionskald
 
 Processen med at oprette et funktionskald består af 3 hovedtrin:
 
-1. **Kald** Responses API med en liste over dine funktioner (værktøjer) og en brugerbesked.
-2. **Læs** modellens svar for at udføre en handling, dvs. køre en funktion eller et API-kald.
-3. **Foretag** endnu et kald til Responses API med svaret fra din funktion for at bruge oplysningerne til at oprette et svar til brugeren.
+1. **Foretag** et kald til Responses API med en liste over dine funktioner (værktøjer) og en brugerbesked.
+2. **Læs** modellens svar for at udføre en handling, dvs. køre en funktion eller foretage et API-kald.
+3. **Foretag** endnu et kald til Responses API med svaret fra din funktion for at bruge disse oplysninger til at skabe et svar til brugeren.
 
 ![LLM-flow](../../../translated_images/da/LLM-Flow.3285ed8caf4796d7.webp?WT.mc_id=academic-105485-koreyst)
 
-### Trin 1 - oprettelse af beskeder
+### Trin 1 – oprettelse af beskeder
 
-Det første trin er at oprette en brugerbesked. Den kan tildeles dynamisk ved at tage værdien fra et tekstinput, eller du kan angive en værdi her. Hvis det er første gang, du arbejder med Responses API, skal vi definere `role` og `content` for beskeden.
+Det første trin er at oprette en brugerbesked. Den kan tildeles dynamisk ved at hente værdien fra et tekstfelt, eller du kan angive en værdi her. Hvis det er første gang, du arbejder med Responses API, skal vi definere `role` og `content` for beskeden.
 
-`role` kan være enten `system` (oprettelse af regler), `assistant` (modellen) eller `user` (slutbrugeren). Ved funktionskald tildeler vi rollen `user` og et eksempel på et spørgsmål.
+Rollen `role` kan enten være `system` (oprettelse af regler), `assistant` (modellen) eller `user` (slutbrugeren). Ved funktionskald angiver vi dette som `user` og et eksempel på et spørgsmål.
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Ved at tildele forskellige roller bliver det tydeligt for LLM'en, om det er systemet eller brugeren, der siger noget. Det hjælper med at opbygge en samtalehistorik, som LLM'en kan bygge videre på.
+Ved at tildele forskellige roller gøres det tydeligt for LLM'en, om det er systemet eller brugeren, der siger noget. Det hjælper med at opbygge en samtalehistorik, som LLM'en kan bygge videre på.
 
-### Trin 2 - oprettelse af funktioner
+### Trin 2 – oprettelse af funktioner
 
-Derefter definerer vi en funktion og dens parametre. Her bruger vi kun én funktion, der hedder `search_courses`, men du kan oprette flere funktioner.
+Derefter definerer vi en funktion og dens parametre. Her bruger vi kun én funktion, der hedder `search_courses` men du kan oprette flere funktioner.
 
-> **Vigtigt** : Funktioner indgår i systembeskeden til LLM'en og tæller med i det antal tilgængelige tokens, du har.
+> **Vigtigt** : Funktioner inkluderes i systembeskeden til LLM'en og tæller med i det tilgængelige antal tokens.
 
 Nedenfor opretter vi funktionerne som et array af elementer. Hvert element er et værktøj i det flade Responses API-format med egenskaberne `type`, `name`, `description` og `parameters`:
 
@@ -249,26 +249,26 @@ functions = [
 ]
 ```
 
-Lad os beskrive hver funktionsforekomst mere detaljeret nedenfor:
+Nedenfor beskriver vi hver enkelt funktionsinstans mere detaljeret:
 
 - `name` - Navnet på den funktion, vi vil have kaldt.
-- `description` - Beskrivelse af, hvordan funktionen fungerer. Her er det vigtigt at være specifik og tydelig.
-- `parameters` - En liste over værdier og formater, som du vil have modellen til at producere i sit svar. Parametrene består af elementer, som har følgende egenskaber:
-  1.  `type` - Den datatype, som egenskaberne gemmes med.
-  1.  `properties` - Liste over de specifikke værdier, som modellen bruger i sit svar
-      1. `name` - Nøglen er navnet på den egenskab, som modellen bruger i sit formaterede svar, f.eks. `product`.
-      1. `type` - Datatypen for denne egenskab, f.eks. `string`.
+- `description` - Dette er en beskrivelse af, hvordan funktionen fungerer. Her er det vigtigt at være præcis og tydelig.
+- `parameters` - En liste over værdier og formater, som du vil have modellen til at generere i sit svar. Parameterarrayet består af elementer med følgende egenskaber:
+  1.  `type` - Datatypen for de egenskaber, der skal gemmes i.
+  1.  `properties` - Liste over de specifikke værdier, som modellen skal bruge i sit svar
+      1. `name` - Nøglen er navnet på den egenskab, som modellen skal bruge i sit formaterede svar, for eksempel `product`.
+      1. `type` - Datatypen for denne egenskab, for eksempel `string`.
       1. `description` - Beskrivelse af den specifikke egenskab.
 
-Der er også en valgfri egenskab, `required` - obligatorisk egenskab for at funktionskaldet kan fuldføres.
+Der findes også en valgfri egenskab `required` - en påkrævet egenskab, for at funktionskaldet kan gennemføres.
 
-### Trin 3 - udførelse af funktionskaldet
+### Trin 3 – foretagelse af funktionskaldet
 
-Når vi har defineret en funktion, skal vi inkludere den i kaldet til Responses API. Det gør vi ved at tilføje `tools` til anmodningen. I dette tilfælde `tools=functions`.
+Når en funktion er defineret, skal vi inkludere den i kaldet til Responses API. Det gør vi ved at føje `tools` til anmodningen. I dette tilfælde `tools=functions`.
 
-Der er også mulighed for at indstille `tool_choice` til `auto`. Det betyder, at vi lader LLM'en vælge, hvilken funktion der skal kaldes, ud fra brugerbeskeden i stedet for selv at vælge den.
+Der er også mulighed for at angive `tool_choice` til `auto`. Det betyder, at vi lader LLM'en afgøre, hvilken funktion der skal kaldes ud fra brugerbeskeden, i stedet for selv at vælge den.
 
-Nedenfor er noget kode, hvor vi kalder `client.responses.create`. Bemærk, hvordan vi indstiller `tools=functions` og `tool_choice="auto"` og dermed lader LLM'en vælge, hvornår den skal kalde de funktioner, vi giver den:
+Her er noget kode nedenfor, hvor vi kalder `client.responses.create`. Bemærk, hvordan vi angiver `tools=functions` og `tool_choice="auto"` og dermed giver LLM'en mulighed for at vælge, hvornår den skal kalde de funktioner, vi har stillet til rådighed:
 
 ```python
 response = client.responses.create(model=deployment,
@@ -280,7 +280,7 @@ response = client.responses.create(model=deployment,
 print(response.output)
 ```
 
-Svaret indeholder nu et element af typen `function_call` i `response.output`, som ser sådan ud:
+Svaret indeholder nu et `function_call` element i `response.output` som ser sådan ud:
 
 ```json
 {
@@ -291,17 +291,17 @@ Svaret indeholder nu et element af typen `function_call` i `response.output`, so
 }
 ```
 
-Her kan vi se, at funktionen `search_courses` blev kaldt, og hvilke argumenter der blev brugt, som angivet i egenskaben `arguments` i JSON-svaret.
+Her kan vi se, hvordan funktionen `search_courses` blev kaldt, og med hvilke argumenter, som angivet i egenskaben `arguments` i JSON-svaret.
 
-LLM'en fandt de data, der passede til funktionens argumenter, ved at udtrække dem fra værdien i parameteren `input` i Responses API-kaldet. Nedenfor er en påmindelse om værdien af `messages`:
+LLM'en kunne finde data, der passede til funktionens argumenter, ved at udtrække dem fra værdien, der blev angivet til parameteren `input` i Responses API-kaldet. Her er en påmindelse om værdien `messages` :
 
 ```python
 messages= [ {"role": "user", "content": "Find me a good course for a beginner student to learn Azure."} ]
 ```
 
-Som du kan se, blev `student`, `Azure` og `beginner` udtrukket fra `messages` og angivet som input til funktionen. At bruge funktioner på denne måde er en god måde at udtrække oplysninger fra en prompt på, samtidig med at LLM'en får en struktur og genanvendelige funktioner.
+Som du kan se, blev `student`, `Azure` og `beginner` udtrukket fra `messages` og angivet som input til funktionen. At bruge funktioner på denne måde er en god måde at udtrække oplysninger fra en prompt på, samtidig med at LLM'en får en struktur og genanvendelig funktionalitet.
 
-Derefter skal vi se, hvordan vi kan bruge dette i vores app.
+Nu skal vi se, hvordan vi kan bruge dette i vores app.
 
 ## Integration af funktionskald i en applikation
 
@@ -311,14 +311,14 @@ Når vi har testet det formaterede svar fra LLM'en, kan vi nu integrere det i en
 
 Følg disse trin for at integrere dette i vores applikation:
 
-1. Først kalder vi OpenAI-tjenesterne og udtrækker funktionskaldselementerne fra svaret `output`.
+1. Først foretager vi kaldet til OpenAI-tjenesterne og udtrækker funktionskaldselementerne fra svaret `output`.
 
    ```python
    response_items = response.output
    tool_calls = [item for item in response_items if item.type == "function_call"]
    ```
 
-1. Nu definerer vi den funktion, der kalder Microsoft Learn API for at hente en liste over kurser:
+1. Nu definerer vi funktionen, der kalder Microsoft Learn API for at hente en liste over kurser:
 
    ```python
    import requests
@@ -340,11 +340,11 @@ Følg disse trin for at integrere dette i vores applikation:
      return str(results)
    ```
 
-   Bemærk, hvordan vi nu opretter en faktisk Python-funktion, der knyttes til funktionsnavnene, som blev introduceret i variablen `functions`. Vi foretager også rigtige eksterne API-kald for at hente de data, vi har brug for. I dette tilfælde bruger vi Microsoft Learn API til at søge efter læringsmoduler.
+   Bemærk, at vi nu opretter en faktisk Python-funktion, der svarer til funktionsnavnene, som blev introduceret i variablen `functions` . Vi foretager også rigtige eksterne API-kald for at hente de data, vi har brug for. I dette tilfælde bruger vi Microsoft Learn API til at søge efter læringsmoduler.
 
-Okay, vi har altså oprettet variablerne `functions` og en tilsvarende Python-funktion. Hvordan fortæller vi LLM'en, hvordan de to skal knyttes sammen, så vores Python-funktion bliver kaldt?
+Okay, vi har oprettet `functions` variabler og en tilsvarende Python-funktion. Hvordan fortæller vi LLM'en, at de to skal knyttes sammen, så vores Python-funktion bliver kaldt?
 
-1. For at finde ud af, om vi skal kalde en Python-funktion, skal vi undersøge LLM-svaret og se, om det indeholder et `function_call`-element, og derefter kalde den angivne funktion. Sådan udfører du kontrollen:
+1. For at se, om vi skal kalde en Python-funktion, skal vi undersøge LLM-svaret og se, om det indeholder et `function_call` element, og kalde den angivne funktion. Sådan foretager du kontrollen:
 
    ```python
    # Check if the model wants to call a function
@@ -390,7 +390,7 @@ Okay, vi har altså oprettet variablerne `functions` og en tilsvarende Python-fu
    function_response = function_to_call(**function_args)
    ```
 
-   Nedenfor er outputtet fra kørsel af vores kode:
+   Nedenfor ses resultatet af at køre vores kode:
 
    **Output**
 
@@ -411,7 +411,7 @@ Okay, vi har altså oprettet variablerne `functions` og en tilsvarende Python-fu
    <class 'str'>
    ```
 
-1. Nu sender vi den opdaterede besked, `messages`, til LLM'en, så vi kan modtage et svar på naturligt sprog i stedet for et API-svar formateret som JSON.
+1. Nu sender vi den opdaterede besked, `messages` til LLM'en, så vi kan modtage et svar i naturligt sprog i stedet for et API-svar formateret som JSON.
 
    ```python
    print("Messages in next request:")
@@ -446,19 +446,19 @@ Okay, vi har altså oprettet variablerne `functions` og en tilsvarende Python-fu
 
 ## Opgave
 
-For at fortsætte din læring om Azure OpenAI-funktionskald kan du bygge:
+For at fortsætte din læring om Azure OpenAI Function Calling kan du bygge:
 
-- Flere funktionsparametre, der kan hjælpe elever med at finde flere kurser.
-- Opret et andet funktionskald, der indhenter flere oplysninger fra eleven, f.eks. deres modersmål
-- Opret fejlhåndtering, når funktionskaldet og/eller API-kaldet ikke returnerer nogen passende kurser
+- Flere parametre til funktionen, som kan hjælpe kursister med at finde flere kurser.
+- Opret et nyt funktionskald, der indsamler flere oplysninger fra kursisten, f.eks. vedkommendes modersmål
+- Opret fejlhåndtering, når funktionskaldet og/eller API-kaldet ikke returnerer nogen egnede kurser
 
-Tip: Følg siden med [Learn API-referencedokumentationen](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) for at se, hvordan og hvor disse data er tilgængelige.
+Tip: Følg [dokumentationen til Learn API-referencen](https://learn.microsoft.com/training/support/catalog-api-developer-reference?WT.mc_id=academic-105485-koreyst) for at se, hvordan og hvor disse data er tilgængelige.
 
 ## Godt arbejde! Fortsæt rejsen
 
-Når du har gennemført denne lektion, kan du besøge vores [samling af læringsressourcer om generativ AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) for at fortsætte med at udvide din viden om generativ AI!
+Når du har gennemført denne lektion, kan du se nærmere på vores [læringsmateriale om generativ AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) for at udvide din viden om generativ AI!
 
-Gå videre til lektion 12, hvor vi ser på, hvordan man [designer UX til AI-applikationer](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Gå videre til lektion 12, hvor vi ser på, hvordan man [designer brugeroplevelser til AI-applikationer](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

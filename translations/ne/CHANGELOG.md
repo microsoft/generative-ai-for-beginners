@@ -1,213 +1,213 @@
-# परिवर्तन अभिलेख
+# परिवर्तन इतिहास
 
-Generative AI for Beginners पाठ्यक्रमका सबै उल्लेखनीय परिवर्तनहरू यस फाइलमा अभिलेखित छन्।
+Generative AI for Beginners पाठ्यक्रममा भएका सबै उल्लेखनीय परिवर्तनहरू यस फाइलमा अभिलेख गरिएको छ।
 
-ढाँचा आधारित छ [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)मा। यो
-संस्करणयुक्त सफ्टवेयर प्याकेज नभई सिकाइ पाठ्यक्रम भएकाले, प्रविष्टिहरू मितिअनुसार समूहबद्ध छन्।
+यो ढाँचा आधारित छ [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)। यो
+संस्करणयुक्त सफ्टवेयर प्याकेज नभई सिकाइ पाठ्यक्रम भएकाले, प्रविष्टिहरू मितिअनुसार समूहबद्ध गरिएका छन्।
 
-## [2026-12-04] — पाठ १७ को एजेन्ट विकास अद्यावधिक
+## [2026-12-04] — पाठ 17 एजेन्ट विकासको अद्यावधिक
 
-### परिवर्तित
+### परिवर्तनहरू
 
-- पाठ १७ को प्राथमिक फ्रेमवर्क Microsoft Agent Framework बनाइयो, र पुराना
-  executor र अनुसन्धान परियोजनाका ट्युटोरियलहरूको सट्टा Foundry Models, व्यवस्थित एजेन्ट
-  जीवनचक्र, उपकरण अनुमतिहरू, अवलोकनयोग्यता र शिक्षा स्टार्टअपको कार्यप्रवाह राखियो।
+- पाठ 17 को प्राथमिक फ्रेमवर्कका रूपमा Microsoft Agent Framework बनाइयो र पुरानो
+  executor तथा research-project ट्युटोरियलहरूको सट्टा Foundry Models, व्यवस्थित एजेन्ट
+  जीवनचक्र, उपकरण अनुमतिहरू, अवलोकनीयता र शिक्षा स्टार्टअप कार्यप्रवाह समावेश गरियो।
 - Entra ID, टाइप गरिएका उपकरणहरू
-  र सुरक्षित गरिएका सत्रहरू प्रयोग गर्ने, Python 3.11+ का निश्चित नमुना र .NET समकक्ष थपियो; साझा सेटअप निर्देशन र छविको वैकल्पिक पाठ अद्यावधिक गरियो।
-- कार्यप्रवाह पुनः चलाउनका लागि उत्पन्न अनुवाद र छवि मेटाडेटा चिन्हित गरियो;
-  अनुवाद गरिएका फाइलहरू अपरिवर्तित रहे।
+  र सुरक्षित गरिएका सत्रहरू प्रयोग गर्ने पिन गरिएका Python 3.11+ नमुनाहरू र समकक्ष .NET संस्करण थपियो; साझा सेटअप निर्देशन र छविका वैकल्पिक पाठ अद्यावधिक गरियो।
+- स्वचालित अनुवाद र छवि मेटाडेटालाई कार्यप्रवाहबाट पुनः सिर्जना गर्नुपर्ने भनेर चिन्ह लगाइयो;
+  अनुवादित फाइलहरू अपरिवर्तित राखिए।
 
-## [2026-11-03] — अवकाशप्राप्त Azure AI Inference SDK बाट स्थानान्तरण
+## [2026-11-03] — हटाइएको Azure AI Inference SDK को प्रयोग बन्द
 
-### परिवर्तित
+### परिवर्तनहरू
 
-- बिटा `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK लाई
-  [2026-08-26 मा अवकाश दिइयो](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/endpoints?WT.mc_id=academic-105485-koreyst).
+- बेटा `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK लाई
+  [2026-08-26 मा हटाइयो](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/endpoints?WT.mc_id=academic-105485-koreyst).
   पाठ 04, 06, 07, 08, 11 र 21 का Microsoft Foundry Models नमुनाहरू (`githubmodels-*` र
-  `js-githubmodels`) अब स्थिर SDK प्रयोग गर्छन् `openai` Foundry अन्तबिन्दुसँग: `/openai/v1/` का लागि
-  `client.responses.create()` र `gpt-5-mini`का लागि `client.chat.completions.create()` को
-  Llama `temperature` डेमो र पाठ 21 का Llama मोडेलहरू। पाठ 11 को JS उपकरण-कल नमुनाले अब
+  `js-githubmodels`) अब स्थिर `openai` SDK लाई Foundry `/openai/v1/` एन्डपोइन्टसँग प्रयोग गर्छन्:
+  `client.responses.create()` का लागि `gpt-5-mini`, र `client.chat.completions.create()` का लागि
+  Llama `temperature` डेमोहरू र पाठ 21 का Llama मोडेलहरू। पाठ 11 को JS टुल-कॉलिङ नमुनाले अब
   Responses API `function_call` / `function_call_output` आइटमहरू प्रयोग गर्छ।
 - `AZURE_INFERENCE_ENDPOINT` अब Foundry स्रोतको आधार URL हो
-  (`https://<resource-name>.services.ai.azure.com`, कुनै `/models` प्रत्यय बिना); नमुनाहरूले थप्छन् `/openai/v1/`.
-- हटाइयो `azure-ai-inference` बाट `requirements.txt`, `pyproject.toml`, र dev container
-  वातावरणबाट, र `@azure-rest/ai-inference` / `@azure/core-auth` मूल रूटबाट
-  `js-githubmodels` `package.json` फाइलहरू। Python को न्यूनतम संस्करण बढाएर `openai` बनाइयो `>=1.66.0` (Responses API).
+  (`https://<resource-name>.services.ai.azure.com`, कुनै `/models` suffix)छैन; नमुनाहरूले थप्छन् `/openai/v1/`.
+- हटाइयो `azure-ai-inference` बाट `requirements.txt`, `pyproject.toml`र dev container
+  वातावरण, र `@azure-rest/ai-inference` / `@azure/core-auth` मूल रूटबाट
+  `js-githubmodels` `package.json` फाइलहरू। Python को न्यूनतम संस्करण `openai` सम्म बढाइयो `>=1.66.0` (Responses API).
 
-## [2026-07-16] — सामग्री प्रमाणीकरण + पाठ ०९ का छवि सम्पत्तिहरू
+## [2026-07-16] — सामग्री प्रमाणीकरण + पाठ 09 का छवि सम्पत्तिहरू
 
-### परिवर्तित
+### परिवर्तनहरू
 
-- **पाठ १० (कम-कोड AI एपहरू):** अप्रचलित दुईवटा `docs.microsoft.com/powerapps/...` Dataverse
-  लिङ्कहरू हालका `learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro`
-  (सक्रिय प्रमाणित लिङ्कहरूसँग अद्यावधिक गरियो).
-- **पाठ १७ (AI एजेन्टहरू):** पुरानो मोडेलको उदाहरण र (`GPT-3.5, GPT-4, Llama-2` →
-  `GPT-5, GPT-4o, and Llama 3.3`) Agent Framework नमुनामा प्लेसहोल्डर डिप्लोयमेन्ट नामलाई आधुनिक बनाइयो
+- **पाठ 10 का (कम-कोड AI एपहरू):** दुईवटा हटाइएका `docs.microsoft.com/powerapps/...` Dataverse
+  लिङ्कहरू हालका लिङ्कहरूमा अद्यावधिक गरिए `learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro`
+  (प्रत्यक्ष रूपमा प्रमाणित).
+- **पाठ 17 का (AI एजेन्टहरू):** पुरानो मोडेलको उदाहरणलाई आधुनिक बनाइयो (`GPT-3.5, GPT-4, Llama-2` →
+  `GPT-5, GPT-4o, and Llama 3.3`) र Agent Framework नमुनामा रहेको प्लेसहोल्डर डिप्लोयमेन्ट नाम अद्यावधिक गरियो
   (`my-gpt-4o-deployment` → `my-gpt-5-mini-deployment`).
-- **रूटमा `README.md`:** छुटेको `?WT.mc_id=academic-105485-koreyst` ट्र्याकिङ ID थपियो
-  *Microsoft for Startups* लिङ्कमा।
-- **पाठ ०९ का छवि सम्पत्तिहरू** यो मोडेल प्रयोग गरेर पुनः उत्पन्न गरियो: `gpt-image` मोडेल: `images/generated-image.png`,
-  `images/sunlit_lounge.png`, `images/mask.png`, `images/sunlit_lounge_result.png`, र
-  `images/startup.png` (सम्पादनको उदाहरणमा परिवर्तनअघि र/पछिको छवि वास्तविक
-  `client.images.edit` कलबाट उत्पन्न मास्क प्रयोग गरी बनाइयो).
+- **रूटमा `README.md`:** छुटेको `?WT.mc_id=academic-105485-koreyst` ट्र्याकिङ ID
+  *Microsoft for Startups* लिङ्कमा थपियो।
+- **पाठ 09 का छवि सम्पत्तिहरू** यस मोडेल प्रयोग गरी पुनः सिर्जना गरियो: `gpt-image` मोडेल: `images/generated-image.png`,
+  `images/sunlit_lounge.png`, `images/mask.png`, `images/sunlit_lounge_result.png`र
+  `images/startup.png` (सम्पादन उदाहरणको पहिले र/पछिको जोडी वास्तविक
+  `client.images.edit` कलबाट सिर्जना गरिएको मास्क प्रयोग गरी बनाइयो).
 
 ### प्रमाणीकरण गरियो
 
-- पाठ ०१, ०३, ०५, १२, १४ र १६ का README हरू जाँच गरियो — सबै अद्यावधिक छन् (सही Microsoft Foundry नामकरण
-  र लिङ्कहरू सहित); कुनै परिवर्तन आवश्यक थिएन।
-- रिपोजिटरीभित्रका सबै ४१ Markdown फाइलको पूर्ण प्रमाणीकरण चलाइयो (अनुवादहरू बाहेक) यीका लागि
-  अप्रचलित दस्तावेज मार्गहरू, `/en-us/` Microsoft स्थानीयकरणहरू, पुराना उत्पादन/मोडेल नामहरू, हराएका ट्र्याकिङ
-  ID र बिग्रिएका सापेक्ष लिङ्कहरू/र छविहरू। एउटा मात्रै *Microsoft for Startups* ट्र्याकिङ ID को कमी
-  सुधारयोग्य थियो; अन्य सबै सूचनाहरू गलत सकारात्मक भएको पुष्टि गरियो (स्वतः उत्पन्न अनुवाद लिङ्कहरू,
-  टिप्पणीका रूपमा राखिएका प्लेसहोल्डरहरू र तेस्रो-पक्षका `/en/` संरचनात्मक URL हरू).
+- पाठ 01, 03, 05, 12, 14 र 16 का README हरू जाँच गरियो — सबै अद्यावधिक छन् (Microsoft Foundry का सही
+  नाम र लिङ्कहरू); कुनै परिवर्तन आवश्यक थिएन।
+- रिपोजिटरीभित्रका सबै 41 Markdown फाइलहरूको पूर्ण प्रमाणीकरण चलाइयो (अनुवादहरू समावेश नगरी) का लागि
+  हटाइएका कागजात पथहरू, `/en-us/` Microsoft लोकेलहरू, पुराना उत्पादन/मोडेल नामहरू, छुटेका ट्र्याकिङ
+  ID र बिग्रेका सापेक्ष लिङ्कहरू/छविहरू। केवल एउटा *Microsoft for Startups* ट्र्याकिङ-ID को कमी
+  कारबाही गर्नुपर्ने विषय थियो; अन्य सबै चेतावनी गलत सकारात्मक भएको पुष्टि गरियो (स्वचालित रूपमा सिर्जना गरिएका अनुवाद लिङ्कहरू,
+  टिप्पणी गरेर निष्क्रिय बनाइएका प्लेसहोल्डरहरू र तेस्रो-पक्षका `/en/` संरचनात्मक URL हरू).
 
-## [2026-07-15] — पाठ ०९ (छवि अनुप्रयोगहरू) GPT Image Models का लागि पुनर्लेखन
+## [2026-07-15] — पाठ 09 (छवि अनुप्रयोगहरू) GPT Image Models का लागि पुनर्लेखन
 
-### परिवर्तित
+### परिवर्तनहरू
 
-- **पाठ ०९ को "Building Image Generation Applications" पुनर्लेखन गरियो"** हालको **`gpt-image`**
-  मोडेल परिवारअनुसार (पूर्वनिर्धारित **`gpt-image-2`**; `gpt-image-1.5` / `gpt-image-1-mini` साथै GA)बनाउँदै, र
+- **पाठ 09 "छवि निर्माण अनुप्रयोगहरू बनाउने"** हालको **`gpt-image`**
+  मोडेल परिवार (पूर्वनिर्धारित **`gpt-image-2`**; `gpt-image-1.5` / `gpt-image-1-mini` सामान्य उपलब्धता पनि)अनुसार पुनर्लेखन गरियो, र
   पुरानो DALL·E 2/3 सामग्री प्रतिस्थापन गरियो। मुख्य सुधारहरू:
-  - `gpt-image` मोडेलहरूले छवि यस रूपमा फर्काउँछन् **base64 (`b64_json`)**, URL होइन। सबै नमुनाहरू अद्यावधिक गरी
-    `base64.b64decode(...)` डाउनलोड गर्नुको सट्टा `url` यससँग `requests`.
-  - छवि API संस्करण बढाएर `2025-04-01-preview`.
-  - बनावटी "temperature" खण्ड हटाइयो (छवि मोडेलहरूले `temperature`) लिँदैनन्, र
-    DALL·E-2 मा मात्र उपलब्ध छवि **भिन्नताहरू** सम्बन्धी सामग्रीको सट्टा **छवि सम्पादन** (मास्क/इनपेन्टिङ) खण्ड राखियो।
+  - `gpt-image` मोडेलहरूले छवि यस रूपमा फर्काउँछन् **base64 (`b64_json`)**, URL का रूपमा होइन। सबै नमुनाहरू अद्यावधिक गरी
+    `base64.b64decode(...)` डाउनलोड गर्नुको सट्टा `url` सहित `requests`.
+  - छवि API संस्करण बढाइयो `2025-04-01-preview`.
+  - बनावटी "temperature" खण्ड हटाइयो (छवि मोडेलहरूले लिँदैनन् `temperature`) र
+    DALL·E-2-मात्रका छवि **भेरिएसनहरू** सामग्रीलाई **छवि सम्पादन** (मास्क/इनपेन्टिङ) खण्डले प्रतिस्थापन गर्‍यो।
   - अद्यावधिक गरियो `README.md`, `python/aoai-app.py`, `python/oai-app.py`, `python/aoai-solution.py`, दुवै
     असाइनमेन्ट नोटबुकहरू (`aoai-assignment.ipynb`, `oai-assignment.ipynb`),
     `typescript/image-generation-app` (`main.ts`, `.env-sample`), र .NET `.dib` नोटबुक।
 
 ### हटाइयो
 
-- अप्रचलित `python/aoai-app-variation.py` र `python/oai-app-variation.py` नमुना मेटाइयो
-  (`images.create_variation` DALL·E-2 मा मात्र उपलब्ध छ र `gpt-image`).
-- हटाइएको temperature तुलना खण्डसँग सम्बन्धित ४ वटा अनाथ छवि सम्पत्ति मेटाइयो
+- पुरानो `python/aoai-app-variation.py` र `python/oai-app-variation.py` नमुनाहरू मेटाइयो
+  (`images.create_variation` DALL·E-2-मात्रको हो र यसले समर्थन गर्दैन `gpt-image`).
+- हटाइएको temperature-तुलना खण्डसँग सम्बन्धित 4 वटा अनाथ छवि सम्पत्तिहरू मेटाइयो
   (`v1-generated-image.png`, `v2-generated-image.png`, `v1-temp-generated-image.png`,
   `v2-temp-generated-image.png`).
 - अनावश्यक `requests` निर्भरता पाठका Python नमुना र requirements बाट हटाइयो।
 
 ### प्रमाणीकरण गरियो
 
-- डिप्लोय गरिएको `aoai-app.py` मोडेलसँग अन्त्यदेखि अन्त्यसम्म चलाएर `gpt-image-1.5` base64
-  डिकोड/र सेभ गर्ने प्रक्रियाले PNG उत्पादन गर्छ भन्ने पुष्टि गरियो। नोटबुकहरू वैध JSON भएको पुष्टि गरियो।
+- चलाइयो `aoai-app.py` डिप्लोय गरिएको `gpt-image-1.5` मोडेलसँग अन्त्यदेखि अन्त्यसम्म परीक्षण गरी base64
+  डिकोड/र सुरक्षित गर्ने प्रक्रियाले PNG बनाउने पुष्टि गरियो। नोटबुकहरू वैध JSON भएको पुष्टि गरियो।
 
 ## [2026-07-14] — पूर्वनिर्धारित मोडेल अद्यावधिक + तर्क गर्ने मोडेलसम्बन्धी निर्देशन
 
-### परिवर्तित
+### परिवर्तनहरू
 
-- **पूर्वनिर्धारित च्याट मोडेल `gpt-4o-mini` → `gpt-5-mini`** पाठ्यक्रमभरका चलाउन मिल्ने नमुनाहरूमा,
-  दस्तावेज र कन्फिगरेसन अद्यावधिक गरियो। मोडेलको जीवनचक्र स्थितिका कारण यस्तो गरिएको हो: Microsoft Foundry मा,
-  `gpt-4o-mini` (2026-10-01 मा अवकाश पाउँछ) र सम्पूर्ण `gpt-4.1` परिवार (`gpt-4.1`, `gpt-4.1-mini`,
-  `gpt-4.1-nano`, 2026-10-14 मा अवकाश पाउँछन्) जबकि **अवमूल्यन हुँदैछन्**, र **GPT-5 परिवार
-  (`gpt-5-mini`, `gpt-5`, `gpt-5-nano`) सामान्य उपलब्धतामा छ** (2027-02-06 मा अवकाश पाउँछ). अद्यावधिक गरिएका:
+- **पूर्वनिर्धारित च्याट मोडेल `gpt-4o-mini` → `gpt-5-mini`** पाठ्यक्रमका चलाउन मिल्ने नमुनाहरूमा,
+  कागजातहरू र कन्फिगरेसनमा। यो मोडेलको जीवनचक्र अवस्थाका कारण गरिएको हो: Microsoft Foundry मा,
+  `gpt-4o-mini` (2026-10-01 मा हटाइन्छ) र सम्पूर्ण `gpt-4.1` परिवार (`gpt-4.1`, `gpt-4.1-mini`,
+  `gpt-4.1-nano`2026-10-14 मा हटाइन्छ) छन् **बहिष्कृत हुँदै**, जबकि **GPT-5 परिवार
+  (`gpt-5-mini`, `gpt-5`, `gpt-5-nano`) सामान्य उपलब्ध छ** (2027-02-06 मा हटाइन्छ)। अद्यावधिक गरिएका:
   - `.env.copy`, `00-course-setup/03-providers.md` (सिफारिस गरिएका डिप्लोयमेन्ट र `az cognitiveservices`
     डिप्लोय आदेशहरू)र पाठ 04, 06, 07 र 15 का README हरू।
-  - पाठ ०६ का Python नमुनाहरू (`oai-app.py`, `oai-app-recipe.py`, `oai-history-bot.py`,
-    `oai-study-buddy.py`, `githubmodels-app.py`) र पाठ ०८ का स्क्रिप्टहरू।
-  - TypeScript / पाठ ०६, ०७ र ११ का JavaScript नमुनाहरू, साथै `.dib` यीका .NET नोटबुकहरू
-    पाठ ०६ र ०७।
-  - पाठ ०४, ०६, ०७ र ११ का असाइनमेन्ट नोटबुकहरू (कोड सेलहरू)साथै `shared/python/api_utils.py`
+  - पाठ 06 का Python नमुनाहरू (`oai-app.py`, `oai-app-recipe.py`, `oai-history-bot.py`,
+    `oai-study-buddy.py`, `githubmodels-app.py`) र पाठ 08 का स्क्रिप्टहरू।
+  - TypeScript / पाठ 06, 07 र 11 का JavaScript नमुनाहरू, साथै `.dib` का .NET नोटबुकहरू
+    पाठ 06 र 07।
+  - पाठ 04, 06, 07 र 11 का असाइनमेन्ट नोटबुकहरू (कोड सेलहरू)र `shared/python/api_utils.py`
     docstring उदाहरणहरू।
-- **तर्क गर्ने मोडेलका प्यारामिटरसम्बन्धी निर्देशन (नयाँ).** `gpt-5-mini` तर्क गर्ने *मोडेल हो: यसले* समर्थन गर्दैन **।**
-  समर्थन `temperature`/`top_p`र यसको सट्टा प्रयोग गर्छ `max_completion_tokens` (च्याट कम्प्लिसन्स) /
-  `max_output_tokens` (Responses API) को सट्टा `max_tokens`. त्यसअनुसार:
-  - हटाइयो `temperature`/`top_p`/`max_tokens` त्यस्ता नमुनाहरूबाट, जसले अब पूर्वनिर्धारित रूपमा प्रयोग गर्छन् `gpt-5-mini`
-    (`githubmodels-app.py`, `aoai-app-recipe.py`, `oai-app-recipe.py`, पाठ १५ को RAG README).
-  - थपियो **"तर्क गर्ने मोडेलहरूले `temperature`"** सम्बन्धी टिप्पणी पाठ ०६ मा, जसले व्याख्या गर्छ कि
-    तर्क गर्ने मोडेलहरूलाई यसमार्फत निर्देशित गरिन्छ **प्रम्प्ट इन्जिनियरिङ + तर्क नियन्त्रणहरू** को सट्टा
-    नमुना छनोटका नियन्त्रणहरू, जबकि `temperature`/`top_p` तर्क नगर्ने मोडेलहरूमा मान्य रहन्छन्
+- **तर्क गर्ने मोडेलका प्यारामिटरसम्बन्धी निर्देशन (नयाँ).** `gpt-5-mini` एउटा *तर्क गर्ने* मोडेल हो: यसले **समर्थन गर्दैन**
+  र समर्थन गर्छ `temperature`/`top_p`, र प्रयोग गर्छ `max_completion_tokens` (chat completions) /
+  `max_output_tokens` (Responses API) को सट्टा `max_tokens`। त्यसअनुसार:
+  - हटाइयो `temperature`/`top_p`/`max_tokens` बाट, जुन अब पूर्वनिर्धारित रूपमा प्रयोग गर्छन् `gpt-5-mini`
+    (`githubmodels-app.py`, `aoai-app-recipe.py`, `oai-app-recipe.py`, पाठ 15 को RAG README).
+  - थपियो **"तर्क गर्ने मोडेलहरूले प्रयोग गर्दैनन् `temperature`"** भन्ने टिप्पणी पाठ 06 मा राखियो, जसमा व्याख्या गरिएको छ कि
+    तर्क गर्ने मोडेलहरूलाई निर्देशन दिन **prompt engineering + reasoning controls** प्रयोग गरिन्छ,
+    sampling knobs को सट्टा; जबकि `temperature`/`top_p` तर्क नगर्ने मोडेलहरूमा अझै पनि मान्य छन्
     (GPT-4.x, Mistral, Llama, Phi, खुला मोडेलहरू).
-- **`gpt-5-mini` फाइन-ट्युनिङ ट्युटोरियलमा प्रयोग गरिएको छैन (पाठ १८).** GPT-5 ले मात्र समर्थन गर्छ
-  सुदृढीकरण फाइन-ट्युनिङ (RFT); पाठ १८ को सुपरभाइज्ड फाइन-ट्युनिङ (SFT) को चरणबद्ध अभ्यासमा
-  `gpt-4.1-mini`प्रयोग हुन्छ, जसले SFT समर्थन गर्छ/DPO।
-- **Temperature डेमोमा Llama मोडेल प्रयोग गरिन्छ.** सिकाइ जारी राख्न `temperature` (तर्क गर्ने मोडेलहरूले कुन कुरा
-  अस्वीकार गर्छन्)भनी देखाउन, एउटा `Llama-3.3-70B-Instruct` मोडेल Foundry Models अन्तबिन्दुमार्फत प्रयोग गरिन्छ। एउटा नयाँ
-  `AZURE_INFERENCE_CHAT_MODEL` चल थपियो `.env.copy`; पाठ ०४ का/06 `githubmodels` नोटबुक र
-  नमुना `06` `js-githubmodels` यसलाई पढ्छ (को सट्टा प्रयोगमा फर्कँदै `Llama-3.3-70B-Instruct`) र आफ्ना
-  `temperature`/`top_p`/`max_tokens` डेमोहरू जारी राख्छन्।
+- **`gpt-5-mini` fine-tuning ट्युटोरियलमा प्रयोग गरिएको छैन (पाठ 18).** GPT-5 ले मात्र समर्थन गर्छ
+  reinforcement fine-tuning (RFT); पाठ 18 को supervised fine-tuning (SFT) सम्बन्धी चरणबद्ध अभ्यासमा यथावत् राखिएको छ
+  `gpt-4.1-mini`, जसले SFT समर्थन गर्छ/DPO।
+- **Temperature डेमोहरूले Llama मोडेल प्रयोग गर्छन्.** शिक्षणका लागि `temperature` (तर्क गर्ने मोडेलहरूले कुन कुरा
+  अस्वीकार गर्छन्)भन्ने देखाउन, `Llama-3.3-70B-Instruct` Foundry Models एन्डपोइन्टमार्फत मोडेल प्रयोग गरिन्छ। नयाँ
+  `AZURE_INFERENCE_CHAT_MODEL` चर थपियो `.env.copy`; पाठ 04 का/06 `githubmodels` नोटबुकहरू र
+  त्यस `06` `js-githubmodels` नमुनाले यसलाई पढ्छ (को सट्टा प्रयोग गरी `Llama-3.3-70B-Instruct`) आफ्ना
+  `temperature`/`top_p`/`max_tokens` डेमोहरू कायम राख्छन्।
 - **JS / GPT-5 का लागि .NET नमुनाहरू अद्यावधिक गरियो.** हटाइयो `temperature`/`top_p`/`max_tokens` GPT-5 का
-  नमुनाहरूबाट (`06` `recipe-app` TypeScript, `06` `.dib` .NET — यसले पनि बढाउँछ `MaxOutputTokenCount`
-  ताकि तर्कको आउटपुट काटिएर नजाओस्). `06` `js-githubmodels` नमुनाले अब Llama प्रयोग गर्छ, ताकि यसको
-  temperature डेमो। `.dib` ले उल्लेख गर्छ कि `Azure.AI.Inference` + Llama मोडेल नै
-  देखाउने तरिका हो `Temperature` .NET मा।
-- यथावत् राखियो `gpt-4o-mini` / `gpt-5-mini` जहाँ तिनीहरू अझै सही छन्: `tiktoken` टोकन इन्कोडिङ
-  सन्दर्भ, मोडेल क्याटलगमा उपलब्धताका सूचीहरू र पाठ ०२ का स्पीच मोडेलहरू (`gpt-4o-transcribe`).
-- पाठ २० को (Mistral) र पाठ २१ का (Meta) नमुनाहरूमा `temperature`/`max_tokens` यथावत् राखियो, किनकि तिनीहरू लक्षित छन्
-  Mistral/र ती प्यारामिटरहरू समर्थन गर्ने Llama मोडेलहरूलाई।
+  नमुनाहरूबाट (`06` `recipe-app` TypeScript, `06` `.dib` .NET — जसले `MaxOutputTokenCount`
+  तर्कसम्बन्धी आउटपुट काटिन नदिन)पनि बढाउँछ। `06` `js-githubmodels` नमुनाले अब Llama प्रयोग गर्छ, ताकि यसको
+  temperature डेमो कायम रहोस्। `.dib` टिप्पणीले बताउँछ कि `Azure.AI.Inference` + Llama मोडेल .NET मा
+  देखाउने `Temperature` तरिका हो।
+- जस्ताको तस्तै राखियो `gpt-4o-mini` / `gpt-5-mini` जहाँ ती अझै सही छन्: `tiktoken` टोकन इन्कोडिङसम्बन्धी
+  सन्दर्भहरू, मोडेल क्याटलगमा उपलब्ध मोडेलहरूको सूची र पाठ 02 का speech models (`gpt-4o-transcribe`).
+- पाठ 20 का (Mistral) र 21 का (Meta) नमुनाहरूले `temperature`/`max_tokens` कायम राख्छन्, किनकि ती लक्षित छन्
+  Mistral/Llama मोडेलहरूका लागि, जसले ती प्यारामिटरहरू समर्थन गर्छन्।
 
 ## [2026-07-06] — सामग्रीको व्यापक आधुनिकीकरण
 
-पाठ्यक्रमलाई २०२६ का लागि सही राख्न व्यापक अद्यावधिक: आधुनिक API हरू, हालका उत्पादन र
-मोडेल नामहरू, अद्यावधिक प्रदायक निर्देशन र नयाँ विकासकर्ता-अनुभव उपकरणहरू।
+2026 का लागि पाठ्यक्रमलाई सही र अद्यावधिक राख्ने व्यापक सुधार: आधुनिक API हरू, हालका उत्पादन र
+मोडेलका नामहरू, अद्यावधिक गरिएको प्रदायकसम्बन्धी निर्देशन र विकासकर्ताको अनुभव सुधार्ने नयाँ उपकरणहरू।
 
 ### थपियो
 
-- **Microsoft Agent Framework** पाठमा खण्ड `17-ai-agents` एकल च्याट एजेन्टहरू,
-  उपकरणहरू/फङ्सन कलिङ, Azure OpenAI (Microsoft Foundry) कन्फिगरेसन र बहु-एजेन्ट
-  कार्यप्रवाह समन्वय समेट्ने (`SequentialBuilder` / `ConcurrentBuilder`).
-- **Foundry Local** अफलाइन / यन्त्रमै चल्ने प्रदायकका रूपमा (Ollama सँगै) पाठ
+- **Microsoft Agent Framework** पाठ `17-ai-agents` मा खण्ड, जसमा एकल च्याट एजेन्टहरू,
+  उपकरणहरू/function calling, Azure OpenAI (Microsoft Foundry) कन्फिगरेसन र बहु-एजेन्ट
+  कार्यप्रवाह सञ्चालन समावेश छन् (`SequentialBuilder` / `ConcurrentBuilder`).
+- **Foundry Local** अफलाइन / यन्त्रमै चल्ने प्रदायकका रूपमा (Ollama सँगै) यसमा
   `00-course-setup/03-providers.md` र पाठ `19-slm`.
-- **निरन्तर एकीकरणका कार्यप्रवाहहरू**:
-  - `.github/workflows/code-quality.yml` — Ruff + Black (सक्रिय रूपमा मर्मत गरिने `shared/`
-    मोड्युलमा अनिवार्य, पाठ्यक्रमका अन्य भागमा सुझावात्मक), सुझावात्मक ESLint जाँच र pytest कार्य।
+- **निरन्तर एकीकरण कार्यप्रवाहहरू**:
+  - `.github/workflows/code-quality.yml` — Ruff + Black (सम्बन्धित नियमहरू अनुरक्षित `shared/`
+    मोड्युलमा अनिवार्य छन् र पाठ्यक्रमका अन्य भागमा सुझावका रूपमा लागू हुन्छन्); ESLint जाँच सुझावका रूपमा र pytest कार्य पनि थपियो।
   - `.github/workflows/security.yml` — CodeQL विश्लेषण (Python + JavaScript/TypeScript) र
     पुल अनुरोधहरूमा निर्भरता समीक्षा।
-- **परीक्षण समूह** अन्तर्गत `tests/` — साझा उपयोगिता मोड्युललाई समेट्ने ४१ pytest परीक्षणहरू।
-- **Azure OpenAI → Responses API स्थानान्तरण सीप** अन्तर्गत
-  `.github/skills/azure-openai-to-responses/` API स्थानान्तरणलाई मार्गदर्शन गर्न प्रयोग गरियो।
+- **परीक्षण समूह** अन्तर्गत `tests/` — साझा उपयोगिता मोड्युललाई समेट्ने 41 वटा pytest परीक्षण।
+- **Azure OpenAI → Responses API माइग्रेसन सीप** अन्तर्गत
+  `.github/skills/azure-openai-to-responses/` API माइग्रेसनलाई मार्गदर्शन गर्न प्रयोग गरियो।
 
-### परिवर्तित
+### परिवर्तनहरू
 
 - **Chat Completions API → Responses API** सबै Python र TypeScript च्याट नमुनाहरूमा
-  (`client.responses.create(...)` → `response.output_text`), पाठ 04, 06, 07, 11,
-  15 र 18 सहित, साथै तिनका README हरूमा।
-- **GitHub Models → Microsoft Foundry Models** गद्य, लिङ्कहरू र नमूनाहरूमा। GitHub Models
-  जुलाई २०२६ को अन्त्यमा बन्द हुँदैछ; नमूनाहरूले अब Microsoft Foundry मोडेल क्याटलगलाई देखाउँछन् र प्रयोग गर्छन्
-  यी `AZURE_INFERENCE_ENDPOINT` / `AZURE_INFERENCE_CREDENTIAL` वातावरण चरहरू।
-- **`.env.copy`, `AGENTS.md`र प्रदायकसम्बन्धी कागजातहरू** Azure OpenAI अब Microsoft Foundry को हिस्सा भएको कुरा देखाउन अद्यावधिक गरिएका छन्
-  Microsoft Foundry को र पूर्वनिर्धारित API संस्करण बढाएर `2024-10-21`.
-- **TypeScript नमूनाहरू** (पाठहरू ०६, ०७, ०८, ११) पदावनत `@azure/openai`
-  बीटा SDK बाट `openai` प्याकेजमा (च्याट एपहरूले Responses API प्रयोग गर्छन्; खोज एपले प्रयोग गर्छ
-  embeddings क्लाइन्ट।).
-- **.NET नोटबुकहरू** (`dotnet/*.dib`) मानकीकृत गरिएका छन् `Azure.AI.OpenAI` **2.1.0**: पाठहरू ०६ र ०७
-  प्रयोग गर्छन् `ChatClient` API, पाठ ०८ ले प्रयोग गर्छ `EmbeddingClient` (`GenerateEmbedding` / `ToFloats`)र
-  पाठ ०९ ले प्रयोग गर्छ `ImageClient` (`GenerateImage`) प्रयोग गरेर `gpt-image-1`पुरानो
+  (`client.responses.create(...)` → `response.output_text`), पाठ 04, 06, 07, 11 लगायत
+  15 र 18, साथै तिनका README हरू।
+- **GitHub Models → Microsoft Foundry Models** गद्य, लिङ्कहरू र नमुनाहरूभरि। GitHub Models
+  जुलाई २०२६ को अन्त्यमा सेवा बन्द हुँदैछ; अब नमुनाहरू Microsoft Foundry मोडेल सूचीमा निर्देशित छन् र प्रयोग गर्छन्
+  यी `AZURE_INFERENCE_ENDPOINT` / `AZURE_INFERENCE_CREDENTIAL` पर्यावरणीय चरहरू।
+- **`.env.copy`, `AGENTS.md`, र प्रदायकका कागजातहरू** Azure OpenAI अब Microsoft Foundry को हिस्सा भएको कुरा झल्काउन अद्यावधिक गरिएका छन्
+  Microsoft Foundry को, र पूर्वनिर्धारित API संस्करण बढाएर `2024-10-21`.
+- **TypeScript नमुनाहरू** (पाठ ०६, ०७, ०८, ११) बहिष्कृत `@azure/openai`
+  बीटा SDK बाट `openai` प्याकेजमा स्थानान्तरण गरिएका छन् (च्याट एपहरूले Responses API प्रयोग गर्छन्; खोज एपले प्रयोग गर्छ
+  embeddings क्लाइन्ट).
+- **..NET नोटबुकहरू** (`dotnet/*.dib`) मानकीकृत गरिएका छन् `Azure.AI.OpenAI` **2.1.0**: पाठ ०६ र ०७
+  प्रयोग गर्छन् `ChatClient` API, पाठ ०८ ले प्रयोग गर्छ `EmbeddingClient` (`GenerateEmbedding` / `ToFloats`), र
+  पाठ ०९ ले प्रयोग गर्छ `ImageClient` (`GenerateImage`) सहित `gpt-image-1`, पुरानो हटाउँदै
   `OpenAIClient` / `GetEmbeddingsAsync` / `GetImageGenerationsAsync` बाट `1.0.0-beta.9`.
-- **उत्पादनको नामको आधुनिकीकरण**: "Azure AI Studio” / “Azure AI Foundry” → **Microsoft Foundry**
-  (पाठहरू १४, १६, १७) र “Bing” → **Microsoft Copilot** (पाठ १२)जहाँ ती नामहरूले जनाउँथे
-  हालका उत्पादनहरूलाई।
-- **DevContainer** (`.devcontainer/`) अब Pylance, Black, Ruff, ESLint, Prettier र Copilot पठाउँछ
-  एक्सटेन्सनहरू, सेभ गर्दा फर्म्याट गर्ने सुविधा सक्षम गर्छ र स्थापना गर्छ `ruff`, `black`, `mypy`र `pytest` त्यसैले CI
+- **उत्पादनको नाम आधुनिकीकरण**: "Azure AI Studio" / "Azure AI Foundry" → **Microsoft Foundry**
+  (पाठ १४, १६, १७) र "Bing" → **Microsoft Copilot** (पाठ १२), जहाँ ती शब्दहरूले
+  हालका उत्पादनहरूलाई जनाउँथे।
+- **DevContainer** (`.devcontainer/`) अब Pylance, Black, Ruff, ESLint, Prettier, र Copilot पठाउँछ
+  एक्सटेन्सनहरू, सेभ गर्दा ढाँचा मिलाउने सुविधा सक्षम गर्छ, र स्थापना गर्छ `ruff`, `black`, `mypy`, र `pytest` त्यसैले CI
   जाँचहरू स्थानीय रूपमा दोहोर्‍याउन सकिन्छ।
-- **छवि सिर्जना** (पाठ ०९) सिफारिस गर्छ `gpt-image-1` Azure का लागि (Azure क्याटलगबाट हटाइएको
+- **छवि सिर्जना** (पाठ ०९) सिफारिस गर्छ `gpt-image-1` Azure का लागि (Azure सूचीबाट हटाइएका
   `dall-e-3`).
-- **`docs/ENHANCED_FEATURES_ROADMAP.md`** पूरा भएका कामहरू देखाउन अद्यावधिक गरिएको (API स्थानान्तरण, CI,
-  DevContainer, परीक्षणहरू) र हालका तथ्यहरू (अनुवादहरू स्वतः तयार पारिन्छन्, यसबाट:
-  Azure Co-op Translator; Assistants API को ठाउँ Responses API ले लिएको छ).
+- **`docs/ENHANCED_FEATURES_ROADMAP.md`** पूरा भएका कामहरू झल्काउन अद्यावधिक गरिएका छन् (API स्थानान्तरण, CI,
+  DevContainer, परीक्षणहरू) र हालका तथ्यहरू (अनुवादहरू Azure Co-op Translator द्वारा स्वतः तयार गरिन्छन्; Assistants API को ठाउँ Responses API ले लिएको छ
+  Responses API ले प्रतिस्थापन गरेको छ).
 
-### सुधारिएको
+### सुधार गरिएका समस्याहरू
 
 - **`shared/python/input_validation.py`** — `validate_text_input(allow_empty=True)` अब फर्काउँछ
-  खाली ठाउँ मात्र भएको इनपुटका लागि खाली स्ट्रिङ, “too short” त्रुटि देखाउनुको सट्टा (यससँग मेल खाने
-  `None` अवस्था)। नयाँ परीक्षण सुइटले यो समस्या फेला पारेको र समेटेको छ।
-- **पाठ ०९ का छवि नमूनाहरू** — वास्तविक त्रुटिहरू सच्याइएका छन्: `InvalidRequestError` → `BadRequestError`,
+  खाली स्ट्रिङ, खाली ठाउँ मात्र भएको इनपुटका लागि "धेरै छोटो" त्रुटि दिनुको सट्टा (सँग मेल खाने
+  `None` अवस्था)। नयाँ परीक्षण सुइटले यो समस्या पत्ता लगाई समेटेको छ।
+- **पाठ ०९ का छवि नमुनाहरू** — वास्तविक त्रुटिहरू सच्याइएका छन्: `InvalidRequestError` → `BadRequestError`,
   `images.create` → `images.generate`, `Image.create_variation` → `client.images.create_variation`,
-  र अर्को मोड्युललाई छायामा पार्ने एउटा चल `openai` मोड्युललाई।
-- **पाठ १५ को RAG नोटबुक** — क्लाइन्ट सेटअप मर्मत गरियो, हटाइएकोलाई प्रतिस्थापन गरियो `DataFrame.append`
-  सट्टा `pd.concat`र पुरानो SDK को प्रयोगलाई आधुनिक बनाइयो।
-- पदावनत / बन्द गरिएका मोडेल नामहरू (`gpt-3.5-turbo`, `gpt-35-turbo`) ले प्रतिस्थापन गरिएका छन् `gpt-4o-mini`
-  सक्रिय नमूनाहरूमा; पाठ १८ का ऐतिहासिक fine-tuning नतिजाहरू सुरक्षित राखेर टिप्पणी थपिएको छ
+  र एउटा भेरिएबलले छायामा पारेको `openai` मोड्युल।
+- **पाठ १५ को RAG नोटबुक** — क्लाइन्ट सेटअप मर्मत गरियो, हटाइएको कुरालाई प्रतिस्थापन गरियो `DataFrame.append`
+  यसले `pd.concat`र पुरानो SDK को प्रयोगलाई आधुनिकीकरण गरियो।
+- बहिष्कृत / सेवा निवृत्त मोडेल नामहरू (`gpt-3.5-turbo`, `gpt-35-turbo`) ले प्रतिस्थापन गरिएका छन् `gpt-4o-mini`
+  सक्रिय नमुनाहरूमा; पाठ १८ का ऐतिहासिक fine-tuning नतिजाहरू सुरक्षित राखी तिनमा टिप्पणी थपिएको छ
   पुनर्लेखन गर्नुको सट्टा।
 
-### पदावनत / टिप्पणीहरू
+### बहिष्कृत / टिप्पणीहरू
 
-- **Microsoft Foundry Models का नमूनाहरू** जसले प्रयोग गर्छन् `azure-ai-inference` / `@azure-rest/ai-inference`
-  SDK (`client.complete()`) — `githubmodels-*` र `js-githubmodels` नमूनाहरू तथा पाठहरू १९, २०,
-  र २१ — Model Inference API मै छन्, जसले **समर्थन गर्दैन** Responses API लाई। यी
+- **Microsoft Foundry Models का नमुनाहरू** जसले प्रयोग गर्छन् `azure-ai-inference` / `@azure-rest/ai-inference`
+  SDK (`client.complete()`) — ती `githubmodels-*` र `js-githubmodels` नमुनाहरू र पाठ १९, २०,
+  र २१ अझै Model Inference API मै छन्, जसले **गर्दैन** Responses API लाई समर्थन। यी नमुनाहरू
   जानाजानी त्यही SDK मै राखिएका छन्।
-- `AzureOpenAI()` अझै उपयुक्त हुने ठाउँमा जानाजानी कायम राखिएको छ (embeddings र छवि सिर्जना),
-  किनकि ती कार्यप्रवाहहरू Responses API स्थानान्तरणको भाग होइनन्।
-- `text-embedding-ada-002` पहिल्यै गणना गरिएको embedding index तिनमा निर्भर हुने ठाउँमा सन्दर्भहरू राखिएका छन्।
+- `AzureOpenAI()` अझै उपयुक्त भएका ठाउँमा जानाजानी राखिएको छ (embeddings र छवि सिर्जना),
+  किनभने ती कार्यप्रवाहहरू Responses API स्थानान्तरणको भाग होइनन्।
+- `text-embedding-ada-002` पूर्वगणना गरिएको embedding अनुक्रमणिका तिनमा निर्भर हुने ठाउँमा सन्दर्भहरू राखिएका छन्।
 
 ---
 

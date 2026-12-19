@@ -2,7 +2,7 @@
 
 ## 커리큘럼을 PDF로 내보내기
 
-Node.js 22 이상을 사용하세요. 저장소 루트에서 다음을 실행하세요:
+Node.js 22 이상을 사용하세요. 저장소 루트에서 다음을 실행합니다:
 
 ```shell
 npm ci
@@ -10,13 +10,13 @@ npm run pdf:install
 npm run convert
 ```
 
-Linux에서는 Playwright에 브라우저 시스템 종속성이 필요할 수도 있습니다. 이를 설치하려면 다음 명령어를
-사용하세요 `npx playwright install --with-deps chromium`.
+설치하려면
+다음 명령을 실행합니다: `npx playwright install --with-deps chromium`.
 
-변환기는 다음 파일에 있는 Markdown 장 링크를 읽고 `docs/_sidebar.md`순서대로
-다음 파일에 저장합니다 `pdf/readme.pdf`. 다음 파일을 편집하여 `docsifytopdf.js` 콘텐츠 파일,
-출력 경로, 인쇄 여백 또는 미디어 모드를 변경하세요. 상대 경로로 지정된 장 이미지는
-원래 디렉터리를 기준으로 확인됩니다. 실패한 경우를 포함해 임시 HTML은 항상 삭제됩니다.
+변환기는 `docs/_sidebar.md`에 있는 Markdown 챕터 링크를 순서대로 읽고,
+그리고 `pdf/readme.pdf`에 기록합니다. `docsifytopdf.js` 콘텐츠 파일, 출력 경로, 인쇄 여백 또는 미디어 모드를 변경하려면
+상대 경로로 지정된 챕터 이미지는 원래 디렉터리를 기준으로 해석됩니다. 임시 HTML은 실패한 경우에도 항상 삭제됩니다.
+내보내기에는 더 이상 사용되지 않는 docsify-to-pdf 도구 체인 대신 Markdown-it과 Playwright의 Chromium을 사용합니다. 렌더링된 문서의 JavaScript는 비활성화됩니다.
 
 내보내기에는 더 이상 사용되지 않는
 docsify-to-pdf 도구 체인 대신 Markdown-it과 Playwright의 Chromium을 사용합니다. 렌더링된 문서의 JavaScript는 비활성화됩니다.
@@ -24,10 +24,10 @@ docsify-to-pdf 도구 체인 대신 Markdown-it과 Playwright의 Chromium을 사
 ## TypeScript 강의 종속성
 
 TypeScript 강의 앱에는 Node.js 20 또는 22 이상이 필요합니다. 일시적으로
-nodemon의 minimatch 종속성만 버전 11로 재정의합니다. nodemon 3.1.14가
-아직 버전 10을 요청하기 때문입니다. 잠금 파일에 포함된 모든 minimatch 버전을 11.0.10 이상으로 유지하세요.
-여기에는 glob의 전이 종속성도 포함됩니다. nodemon 재정의로는 이 종속성을
-해결할 수 없습니다. 11.0.6부터 11.0.9까지의 버전은 다음 보안 취약점의 영향을 받습니다:
+nodemon 3.1.14가 여전히 버전 10을 요청하므로 nodemon의 minimatch 종속성만 버전 11로 재정의합니다.
+glob의 전이 종속성을 포함해 잠금 파일에 고정된 모든 minimatch 버전은 11.0.10 이상이어야 합니다.
+nodemon 재정의는 이 종속성을
+포함하지 않으므로, 11.0.6부터 11.0.9까지의 버전은 다음 취약점의 영향을 받습니다:
 [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
 nodemon이 업스트림에서 패치된 minimatch 버전을 지원하면 재정의를 제거하세요.
 

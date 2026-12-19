@@ -1,11 +1,11 @@
-# Vérifier les URL cassées
+# Vérifier les URL rompues
 
-Nous avons automatiquement détecté les URL cassées suivantes dans vos fichiers. Veuillez vérifier et corriger les chemins pour résoudre ce problème.
+Nous avons automatiquement détecté les URL rompues suivantes dans vos fichiers. Vérifiez et corrigez les chemins pour résoudre ce problème.
 
-Vérifiez les chemins de fichiers et les URL cassées qui leur sont associées.
- Pour plus de détails, consultez notre Guide de Contribution.
+Vérifiez les chemins des fichiers et les URL rompues qu’ils contiennent.
+ Pour plus de détails, consultez notre guide de contribution.
 
-| Chemin complet du fichier | Problèmes |
+| Chemin d’accès complet du fichier | Problèmes |
 |--------|--------|
 | [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Lien</th><th>Numéro de ligne</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 

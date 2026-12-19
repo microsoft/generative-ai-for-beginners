@@ -2,214 +2,221 @@
 
 ## Projektoversigt
 
-Dette repository indeholder et omfattende kursus med 21 lektioner, der underviser i grundlæggende generativ AI og applikationsudvikling. Kurset er designet til begyndere og dækker alt fra grundlæggende koncepter til opbygning af produktionsklare applikationer.
+Dette repository indeholder et omfattende pensum med 21 lektioner, der underviser i grundlæggende generativ AI og udvikling af applikationer. Kurset er designet til begyndere og dækker alt fra grundlæggende begreber til udvikling af produktionsklare applikationer.
 
-**Nøgle-teknologier:**
+**Nøgleteknologier:**
 - Python 3.12+ (Python 3.14.11 anbefales) med biblioteker: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript med Node.js og biblioteker: `openai` (Azure OpenAI og Microsoft Foundry Models, begge via `/openai/v1/` endepunktet)
-- Betaversionen `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK'et blev udfaset den 26. august 2026; brug det ikke – brug `openai` SDK'et mod Foundry `/openai/v1/` endepunktet i stedet
+- TypeScript/JavaScript med Node.js og biblioteker: `openai` (Azure OpenAI og Microsoft Foundry Models, begge via `/openai/v1/` slutpunktet)
+- Betaen `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK'et blev udfaset den 2026-08-26; brug det ikke – brug `openai` SDK'et mod Foundry `/openai/v1/` slutpunktet i stedet
 - Azure OpenAI Service, OpenAI API og Microsoft Foundry Models (GitHub Models blev udfaset i slutningen af juli 2026)
 - Jupyter Notebooks til interaktiv læring
 - Dev Containers til et ensartet udviklingsmiljø
 
-**Repository struktur:**
-- 21 nummererede lektionsmapper (00-21) indeholdende README-filer, kodeeksempler og opgaver
-- Flere implementeringer: Python, TypeScript og nogle gange .NET eksempler
-- Oversættelsesmappe med over 40 sprogversioner
-- Centraliseret konfiguration via `.env` fil (brug `.env.copy` som skabelon)
+**Repository-struktur:**
+- 21 nummererede lektionsmapper (00-21) med README-filer, kodeeksempler og opgaver
+- Flere implementeringer: eksempler i Python, TypeScript og nogle gange .NET
+- Oversættelsesmappe med versioner på mere end 40 sprog
+- Centraliseret konfiguration via `.env` filen (brug `.env.copy` som skabelon)
 
 ## Opsætningskommandoer
 
-### Initial opsætning af repository
+### Indledende opsætning af repository
 
 ```bash
-# Klon depotet
+# Clone the repository
 git clone https://github.com/microsoft/generative-ai-for-beginners.git
 cd generative-ai-for-beginners
 
-# Kopier miljøskabelon
+# Copy environment template
 cp .env.copy .env
-# Rediger .env med dine API-nøgler og slutpunkter
+# Edit .env with your API keys and endpoints
 ```
 
-### Python miljøopsætning
+### Opsætning af Python-miljø
 
-Brug Python 3.14.11 til nye miljøer. Python 3.12 er den mindste understøttede version.
-Opret et separat miljø til lektionerne med deres egen requirements-fil.
+Brug Python 3.14.11 til nye miljøer. Python 3.12 er den ældste understøttede version.
+Opret et separat miljø til lektioner med deres egen requirements-fil.
 
 ```bash
-# Opret virtuel miljø
+# Create virtual environment
 python3 -m venv venv
 
-# Aktivér virtuel miljø
-# På macOS/Linux:
+# Activate virtual environment
+# On macOS/Linux:
 source venv/bin/activate
-# På Windows:
+# On Windows:
 venv\Scripts\activate
 
-# Installer afhængigheder
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-### Node.js/TypeScript opsætning
+### Node.js/Opsætning af TypeScript
 
 ```bash
-# Installer afhængigheder på rodbaseniveau (til dokumentationsværktøjer)
+# Install root-level dependencies (for documentation tooling)
 npm install
 
-# For individuelle lektioners TypeScript-eksempler, naviger til den specifikke lektion:
+# For individual lesson TypeScript examples, navigate to the specific lesson:
 cd 06-text-generation-apps/typescript/recipe-app
 npm install
 ```
 
-### Dev Container opsætning (anbefalet)
+### Opsætning af Dev Container (Anbefalet)
 
-Repository indeholder en `.devcontainer` konfiguration til GitHub Codespaces eller VS Code Dev Containers:
+Repository'et indeholder en `.devcontainer` konfiguration til GitHub Codespaces eller VS Code Dev Containers:
 
-1. Åbn repository i GitHub Codespaces eller VS Code med Dev Containers-udvidelsen
+1. Åbn repository'et i GitHub Codespaces eller VS Code med udvidelsen Dev Containers
 2. Dev Container vil automatisk:
    - Installere Python-afhængigheder fra `requirements.txt`
-   - Køre efter-oprettelses script (`.devcontainer/post-create.sh`)
-   - Sætte Jupyter kernel op
+   - Køre efteroprettelsesscriptet (`.devcontainer/post-create.sh`)
+   - Konfigurere Jupyter-kernen
 
-## Udviklingsworkflow
+## Udviklingsarbejdsgang
 
 ### Miljøvariabler
 
-Alle lektioner der kræver API-adgang bruger miljøvariabler defineret i `.env`:
+Alle lektioner, der kræver API-adgang, bruger miljøvariabler, som er defineret i `.env`:
 
 - `OPENAI_API_KEY` - Til OpenAI API
+- `OPENAI_IMAGE_MODEL` - Valgfri direkte tilsidesættelse af OpenAI-billedsnapshot (standard: `gpt-image-2.5-flare-2026-09-08`; livscyklusporten forbliver åben)
 - `AZURE_OPENAI_API_KEY` - Til Azure OpenAI i Microsoft Foundry (Azure OpenAI Service er nu en del af Microsoft Foundry: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI-slutpunktets URL (Foundry-ressourceslutpunkt)
-- `AZURE_OPENAI_DEPLOYMENT` - Navn på udrulning af chat completion-model (standard i kurset: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Navn på udrulning af embeddings-model (standard i kurset: `text-embedding-3-small`)
+- `AZURE_OPENAI_ENDPOINT` - URL til Azure OpenAI-slutpunkt (Foundry-ressourceslutpunkt)
+- `AZURE_OPENAI_DEPLOYMENT` - Navn på tekmodelimplementering (kursuskandidat: `gpt-6-luna`, Azure-version `2026-09-22`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Navn på indlejringsmodelimplementering (standard for kurset: `text-embedding-3-small`)
+- `AZURE_OPENAI_IMAGE_DEPLOYMENT` - Separat billedimplementering til lektion 09; brug aldrig tekstimplementeringen
 - `AZURE_OPENAI_API_VERSION` - API-version (standard: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Til Hugging Face-modeller
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry-ressourcens basis-URL (f.eks. `https://<resource-name>.services.ai.azure.com`, uden `/models` suffiks) for kataloget over modeller fra flere udbydere; eksemplerne tilføjer `/openai/v1/` og bruger `openai` SDK'et
-- `AZURE_INFERENCE_CREDENTIAL` - API-nøgle til Microsoft Foundry Models (erstatter den udfasede `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - En model uden ræsonnering (f.eks. `Llama-3.3-70B-Instruct`) brugt af `temperature` eksemplerne, da ræsonneringsmodeller ikke understøtter samplingkontroller
+- `AZURE_INFERENCE_ENDPOINT` - Basis-URL til Microsoft Foundry-ressource (f.eks. `https://<resource-name>.services.ai.azure.com`, intet `/models` suffiks) til modelkataloget med flere udbydere; eksemplerne tilføjer `/openai/v1/` og bruger `openai` SDK'et
+- `AZURE_INFERENCE_CREDENTIAL` - API-nøgle til Microsoft Foundry Models (erstatter det udfasede `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_AUTH` - Kun til den selvstændige Python-opskriftseksempel i lektion 06: `key` (standard) eller `entra` med Azure CLI-legitimationsoplysninger. Andre eksempler, der bruger nøgler, læser ikke denne indstilling.
+- `AZURE_INFERENCE_CHAT_MODEL` - `gpt-6-luna` implementering, der bruges af den selvstændige opskrift i lektion 06 og `temperature` eksempler med deaktiveret ræsonnering
+- `AZURE_INFERENCE_EMBEDDINGS_MODEL` - `text-embedding-3-small` implementering, der bruges til både dokument- og forespørgselsindlejringer i lektion 20
 
-### Modelkonventioner (vigtige)
+### Modelkonventioner (vigtigt)
 
-- **Standard chatmodel er `gpt-5-mini`** - en aktuel, ikke-udgået **begrundende** model. Fra 2026 udfases de ældre temperatur-kompatible "mini" modeller (`gpt-4o-mini`, `gpt-4.1-mini`), så pensum standardiserer på GPT-5 familien.
-- **Begrundende modeller afviser `temperature` og `top_p`**, og bruger `max_output_tokens` (Responses API) / `max_completion_tokens` (chat completions) i stedet for `max_tokens`. Tilføj **ikke** `temperature`/`top_p`/`max_tokens` i eksempler der kalder `gpt-5-mini`.
-- **For at demonstrere `temperature`**, bruger eksempler en **Llama** model (`Llama-3.3-70B-Instruct`) via Microsoft Foundry Models endpoint (`AZURE_INFERENCE_CHAT_MODEL`). Styr begrundende modeller med prompt-udformning + begrundelseskontroller i stedet for sampling-indstillinger.
-- **Finjustering (lektion 18)** beholder `gpt-4.1-mini`: GPT-5 understøtter kun reinforcement finjustering (RFT), ikke superviseret finjustering (SFT) som vist der.
-- Lektion 20 (Mistral) og 21 (Meta) beholder `temperature`/`max_tokens`, da de retter sig mod Mistral/Llama modeller, som understøtter det.
+- **Gennemgå udfasning og ophør separat.** Gennemgangen dateret **2026-12-11** sigter mod **2027-06-11**. Registrér udbyderen, hostingstien, den nøjagtige version, implementeringstypen, livscyklusfasen og datoerne. En GA-mærkning eller manglende dato er ingen garanti for support. Se [udbyderens livscyklustjekliste](./00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review).
+- **Kandidaten til tekstmigrering er `gpt-6-luna`**, med Responses API. Den verificerede GA-lancering på Azure den `2026-09-22` giver sammen med den normale tolvmånederspolitik en politikbaseret grænse for udfasning på `2027-09-22`; planlagt ophør er separat `2028-03-11`. Dette understøtter gennemgangsperioden, ikke gennemførelsen af det praktiske laboratoriearbejde. Udled ikke datoer alene fra versionsstrenge. Ophørsdatoen for indlejringsversion 1 fastslår ikke tilgængelighed for nye abonnementer i hele perioden. Direkte OpenAI har en separat livscyklus.
+- **Understøttelse af sampling er modelspecifik.** Lektion 04/06-øvelserne bruger `gpt-6-luna` via Chat Completions med `reasoning_effort="none"`, `temperature`/`top_p` og `max_completion_tokens`. Send ikke `max_tokens` og antag ikke, at andre ræsonneringsmodeller accepterer disse indstillinger.
+- **Sørg for, at små outputbudgetter kan bruges.** Simple tekstøvelser med stramme tokenbegrænsninger deaktiverer ræsonnering (`reasoning={"effort": "none"}` for Responses). Ved øvelser, der kræver ræsonnering, skal der afsættes tokens til ræsonnering såvel som synligt output. Bevar alle responselementer, når funktionsresultater returneres.
+- **Bevar blokerede læringsmål.** SFT-øvelsen i lektion 18 og lektion 20/21's Mistral/Meta-generering er fortsat blokeret i gennemgangsperioden. Inferencesupport eller RFT kan ikke erstatte SFT; en anden udgiver giver ikke et tilsvarende Mistral/Meta-laboratoriearbejde. Lektion 20 genskaber alle dokument-/og forespørgselsvektorer samt FAISS-indekset med den samme indlejringsimplementering.
+- **Billeder bruger en separat implementering og API.** Kandidaten i Python til lektion 09/TypeScript-migreringen bruger `gpt-image-2.5-flare` med v1 Images API, medium kvalitet og PNG/base64-output uden en dateret API-version eller den ældre `response_format`. Den nøjagtige livscyklus og validering af billeder i drift er fortsat blokeret; .NET-stien er ikke valideret.
+- **Foundry Local er ikke et direkte substitut for et cloud-slutpunkt.** Den verificerede tekstd diagnosticering i CLI 0.14.0 bruger `/v1/chat/completions`, ikke cloud `/openai/v1/responses`. Supporthorisonten for preview er uafklaret. Et cachelagret Phi-tekstresultat validerer ikke indlejringer, billeder, hostede agenter, SFT, Mistral eller Meta. Anvend aldrig ophørsdatoer for Azure-hostede tjenester på downloadede vægte.
+- **Hold lokal diagnostik afgrænset.** `19-slm/python/foundrylocal-chat.py` finder den eksisterende servers dynamiske port og et cachelagret model-id uden at starte en server eller downloade modeller. Brug den oprindelige værtsmaskine, ikke loopback-grænsefladen i et Codespace eller en container.
 
 ### Kørsel af Python-eksempler
 
 ```bash
-# Naviger til lektionsmappen
+# Navigate to lesson directory
 cd 06-text-generation-apps/python
 
-# Kør et Python-script
+# Run a Python script
 python aoai-app.py
 ```
 
 ### Kørsel af TypeScript-eksempler
 
 ```bash
-# Naviger til TypeScript-appmappen
+# Navigate to TypeScript app directory
 cd 06-text-generation-apps/typescript/recipe-app
 
-# Byg TypeScript-koden
+# Build the TypeScript code
 npm run build
 
-# Kør applikationen
+# Run the application
 npm start
 ```
 
 ### Kørsel af Jupyter Notebooks
 
 ```bash
-# Start Jupyter i rodmappen for depotet
+# Start Jupyter in the repository root
 jupyter notebook
 
-# Eller brug VS Code med Jupyter-udvidelsen
+# Or use VS Code with Jupyter extension
 ```
 
 ### Arbejde med forskellige lektionstyper
 
-- **"Lær" lektioner**: Fokus på README.md dokumentation og koncepter
-- **"Byg" lektioner**: Indeholder fungerende kodeeksempler i Python og TypeScript
-- Hver lektion har en README.md med teori, kodegennemgange og links til videoindhold
+- **"Læringslektioner**: Fokusér på README.md-dokumentation og begreber
+- **"Byggelektionsforløb**: Medtag fungerende kodeeksempler i Python og TypeScript
+- Hver lektion har en README.md med teori, gennemgang af kode og links til videoindhold
 
-## Kode stil retningslinjer
+## Retningslinjer for kodestil
 
 ### Python
 
 - Brug `python-dotenv` til håndtering af miljøvariabler
-- Importer `openai` bibliotek til API-interaktioner
-- Brug `pylint` til kodeanalyse (nogle eksempler inkluderer `# pylint: disable=all` for enkelhed)
-- Følg PEP 8 navngivningskonventioner
-- Opbevar API legitimationsoplysninger i `.env` fil, aldrig i koden
+- Importér `openai` biblioteket til API-interaktioner
+- Brug `pylint` til linting (nogle eksempler indeholder `# pylint: disable=all` for enkelhedens skyld)
+- Følg PEP 8-navngivningskonventionerne
+- Gem API-legitimationsoplysninger i `.env` filen, aldrig i kode
 
 ### TypeScript
 
-- Brug `dotenv` pakke til miljøvariabler
+- Brug `dotenv` pakken til miljøvariabler
 - TypeScript-konfiguration i `tsconfig.json` for hver app
-- Brug `openai` pakke til både Azure OpenAI og Microsoft Foundry Models (peg klienten på `/openai/v1/` endpointet). Kald `client.responses.create` til OpenAI-modeller som `gpt-5-mini`; brug `client.chat.completions.create` til ikke-OpenAI-modeller (f.eks. Llama, Mistral) og til `temperature` demoerne
+- Brug `openai` pakken til Azure OpenAI og Microsoft Foundry Models (ret klienten mod `/openai/v1/` slutpunktet). Kald `client.responses.create` til tekste- og funktionskaldseksempler med `gpt-6-luna`; brug `client.chat.completions.create` til udbyderspecifikke modeller og demonstrationer med eksplicit konfigureret temperatur
 - Brug `nodemon` til udvikling med automatisk genindlæsning
 - Byg før kørsel: `npm run build` derefter `npm start`
 
 ### Generelle konventioner
 
-- Hold kodeeksempler simple og pædagogiske
-- Inkluder kommentarer der forklarer nøglekoncepter
-- Hver lektions kode bør være selvstændig og kørbar
-- Brug konsistent navngivning: `aoai-` præfiks for Azure OpenAI, `oai-` for OpenAI API, `githubmodels-` for Microsoft Foundry Models (arvet præfiks fra GitHub Models æraen)
+- Hold kodeeksempler enkle og lærerige
+- Medtag kommentarer, der forklarer centrale begreber
+- Koden i hver lektion skal være selvstændig og kunne køres
+- Brug ensartet navngivning: `aoai-` præfiks til Azure OpenAI, `oai-` til OpenAI API, `githubmodels-` til Microsoft Foundry Models (ældre præfiks fra GitHub Models-perioden)
 
-## Dokumentationsretningslinjer
+## Retningslinjer for dokumentation
 
-### Markdown stil
+### Markdown-stil
 
 - Brug beskrivende Markdown-links med linktekst i kantede parenteser og URL'en i parenteser
 - Relative links skal begynde med `./` eller `../`
-- Alle links til Microsoft-domæner skal indeholde sporings-id'et: `?WT.mc_id=academic-105485-koreyst`
-- Links til den genererede `translations/` mappe behøver ikke sporings-id'er; målfilernes eksistens er dog stadig påkrævet
-- Ingen landespecifikke sprogvarianter i URL'er (undgå `/en-us/`)
-- Billeder, der er gemt i `./images` mappen med beskrivende navne
-- Brug engelske tegn, tal og bindestreger i filnavne
+- Alle links til Microsoft-domæner skal indeholde sporings-id: `?WT.mc_id=academic-105485-koreyst`
+- Links til den genererede `translations/` mappe behøver ikke sporings-id'er; målfilerne skal stadig findes
+- Brug ikke landespecifikke lokaliteter i URL'er (undgå `/en-us/`)
+- Billeder gemmes i `./images` mappen med beskrivende navne
+- Brug engelske bogstaver, tal og bindestreger i filnavne
 
-### Oversættelsesstøtte
+### Understøttelse af oversættelser
 
-- Repository understøtter 40+ sprog via automatiserede GitHub Actions
+- Repository'et understøtter mere end 40 sprog via automatiserede GitHub Actions
 - Oversættelser gemmes i `translations/` mappen
 - Indsend ikke delvise oversættelser
 - Maskinoversættelser accepteres ikke
 - Oversatte billeder gemmes i `translated_images/` mappen
 
-## Testning og validering
+## Test og validering
 
-### Tjek før indsendelse
+### Kontroller før indsendelse
 
-Dette repository bruger GitHub Actions til validering. Før PR'er indsendes:
+Dette repository bruger GitHub Actions til validering. Før du indsender pull requests:
 
-1. **Tjek Markdown links**:
+1. **Kontrollér Markdown-links**:
    ```bash
-   # Validate-markdown.yml-arbejdsgangen kontrollerer:
-   # - Ødelagte relative stier
-   # - Manglende sporings-ID'er på stier
-   # - Manglende sporings-ID'er på URL'er
-   # - URL'er med landelokalisering
-   # - Ødelagte eksterne URL'er
+   # The validate-markdown.yml workflow checks:
+   # - Broken relative paths
+   # - Missing tracking IDs on paths
+   # - Missing tracking IDs on URLs
+   # - URLs with country locale
+   # - Broken external URLs
    ```
 
 2. **Manuel test**:
-   - Test Python-eksempler: Aktivér venv og kør scripts
+   - Test Python-eksempler: Aktivér venv, og kør scripts
    - Test TypeScript-eksempler: `npm install`, `npm run build`, `npm start`
-   - Bekræft at miljøvariabler er korrekt konfigureret
-   - Tjek at API nøgler fungerer med kodeeksempler
+   - Kontrollér, at miljøvariablerne er konfigureret korrekt
+   - Kontrollér, at API-nøglerne fungerer med kodeeksemplerne
 
 3. **Kodeeksempler**:
-   - Sørg for at al kode kører uden fejl
-   - Test med både Azure OpenAI og OpenAI API hvor relevant
-   - Bekræft at eksempler fungerer med Microsoft Foundry Models hvor understøttet
+   - Sørg for, at al kode kører uden fejl
+   - Test med både Azure OpenAI og OpenAI API, hvor det er relevant
+   - Kontrollér, at eksempler fungerer med Microsoft Foundry Models, hvor det understøttes
 
 ### Automatiserede tests
 
-Kør de fælles hjælpefunktionstests og regressionstjek af videnskabelige eksempler fra repository-roden:
+Kør testene af delte hjælpeprogrammer og regressionstjek af videnskabelige eksempler fra repository'ets rodmappe:
 
 ```bash
 python -m pip install -r tests/requirements.txt
@@ -217,76 +224,78 @@ python -m pip check
 python -m pytest tests/
 ```
 
-De videnskabelige kontroller afvikler notebook-kode med reelle numeriske biblioteker og syntetiske
-udbydersvar. De validerer ikke tilgængeligheden af live-modeller, adgangsoplysninger eller
-tjenesteadfærd. Hold kontroller af live-udbydere adskilt, og commit aldrig deres hemmeligheder.
+De videnskabelige kontroller kører notebook-kode med rigtige numeriske biblioteker og syntetiske
+udbydersvar. De validerer ikke tilgængeligheden af live-modeller, legitimationsoplysninger eller
+tjenesteadfærd. Hold kontroller af live-udbydere adskilt, og indsend aldrig deres hemmeligheder.
+Modelanmodningstestene bruger det rigtige Python OpenAI SDK med en mock HTTP-transport;
+de validerer serialisering af anmodninger og håndtering af svar, ikke hostet inferens.
 
-## Retningslinjer for Pull Requests
+## Retningslinjer for pull requests
 
 ### Før indsendelse
 
-1. Test kodeændringer i både Python og TypeScript hvor relevant
-2. Kør Markdown validering (udløses automatisk ved PR)
-3. Sikr at tracking IDs er til stede på alle Microsoft URLs
-4. Tjek at relative links er gyldige
-5. Bekræft at billeder er korrekt refererede
+1. Test kodeændringer i både Python og TypeScript, hvor det er relevant
+2. Kør Markdown-validering (startes automatisk ved en pull request)
+3. Sørg for, at sporings-id'er findes i alle Microsoft-URL'er
+4. Kontrollér, at relative links er gyldige
+5. Kontrollér, at billeder er refereret korrekt
 
-### PR titelformat
+### Format for pull request-titel
 
 - Brug beskrivende titler: `[Lesson 06] Fix Python example typo` eller `Update README for lesson 08`
-- Referer til issues hvor relevant: `Fixes #123`
+- Henvis til sagsnumre, hvor det er relevant: `Fixes #123`
 
-### PR beskrivelse
+### Beskrivelse af pull request
 
-- Forklar hvad der er ændret og hvorfor
-- Link til relaterede issues
-- For kodeændringer, angiv hvilke eksempler der er testet
-- For oversættelses PR'er, inkluder alle filer for en komplet oversættelse
+- Forklar, hvad der er ændret, og hvorfor
+- Link til relaterede sager
+- Angiv, hvilke eksempler der er testet ved kodeændringer
+- Medtag alle filer for en fuldstændig oversættelse i oversættelses-pull requests
 
-### Bidragskrav
+### Krav til bidrag
 
-- Underskriv Microsoft CLA (automatisk ved første PR)
-- Fork repository til din konto før ændringer foretages
-- Én PR per logisk ændring (kombinér ikke upassende rettelser)
-- Hold PR'er fokuserede og små når muligt
+- Underskriv Microsoft CLA (automatisk ved den første pull request)
+- Fork repository'et til din konto, før du foretager ændringer
+- Én pull request pr. logisk ændring (saml ikke uvedkommende rettelser)
+- Hold pull requests fokuserede og små, når det er muligt
 
-## Almindelige workflows
+## Almindelige arbejdsgange
 
-### Tilføjelse af nyt kodeeksempel
+### Tilføjelse af et nyt kodeeksempel
 
-1. Naviger til den relevante lektionsmappe
-2. Opret eksempel i `python/` eller `typescript/` undermappe
-3. Følg navngivningskonvention: `{provider}-{example-name}.{py|ts|js}`
-4. Test med faktiske API legitimationsoplysninger
-5. Dokumenter nye miljøvariabler i lektions README
+1. Gå til den relevante lektionsmappe
+2. Opret eksemplet i `python/` eller `typescript/` undermappen
+3. Følg navngivningskonventionen: `{provider}-{example-name}.{py|ts|js}`
+4. Test med faktiske API-legitimationsoplysninger
+5. Dokumentér eventuelle nye miljøvariabler i lektionens README
 
 ### Opdatering af dokumentation
 
 1. Rediger README.md i lektionsmappen
-2. Følg Markdown retningslinjer (tracking IDs, relative links)
-3. Opdateringer til oversættelser håndteres af GitHub Actions (rediger ikke manuelt)
-4. Test at alle links er gyldige
+2. Følg retningslinjerne for Markdown (sporings-id'er, relative links)
+3. Opdatering af oversættelser håndteres af GitHub Actions (redigér dem ikke manuelt)
+4. Kontrollér, at alle links er gyldige
 
 ### Arbejde med Dev Containers
 
-1. Repositoryet indeholder `.devcontainer/devcontainer.json`
-2. Post-create-scriptet installerer automatisk Python-afhængigheder
+1. Repository'et indeholder `.devcontainer/devcontainer.json`
+2. Efteroprettelsesscriptet installerer automatisk Python-afhængigheder
 3. Udvidelser til Python og Jupyter er forudkonfigureret
-4. Miljøet er baseret på `mcr.microsoft.com/devcontainers/universal:2.13`, hvor Python 3.14.11 er valgt via Python-funktionen
+4. Miljøet er baseret på `mcr.microsoft.com/devcontainers/universal:2.13`, med Python 3.14.11 valgt af Python-funktionen
 
-## Udrulning og publicering
+## Implementering og publicering
 
-Dette er et læringsrepository - der findes ingen udrulningsproces. Pensum forbruges via:
+Dette er et læringsrepository – der er ingen implementeringsproces. Pensummet bruges via:
 
-1. **GitHub Repository**: Direkte adgang til kode og dokumentation
-2. **GitHub Codespaces**: Øjeblikkeligt dev-miljø med forudkonfigureret setup
-3. **Microsoft Learn**: Indhold kan blive syndikeret til officiel læringsplatform
-4. **docsify**: Dokumentationsside bygget fra Markdown (se `docsifytopdf.js` og `package.json`)
+1. **GitHub-repository**: Direkte adgang til kode og dokumentation
+2. **GitHub Codespaces**: Øjeblikkeligt udviklingsmiljø med forudkonfigureret opsætning
+3. **Microsoft Learn**: Indholdet kan syndikeres til den officielle læringsplatform
+4. **docsify**: Dokumentationswebsted bygget fra Markdown (se `docsifytopdf.js` og `package.json`)
 
-### Bygning af dokumentationsside
+### Opbygning af dokumentationswebsted
 
 ```bash
-# Generer PDF fra dokumentation (hvis nødvendigt)
+# Generate PDF from documentation (if needed)
 npm run convert
 ```
 
@@ -294,25 +303,25 @@ npm run convert
 
 ### Almindelige problemer
 
-**Python importfejl**:
+**Python-importfejl**:
 - Sørg for, at det virtuelle miljø er aktiveret
 - Kør `pip install -r requirements.txt`
 - Kontrollér, at Python-versionen er 3.12 eller nyere (3.14.11 anbefales)
 
-**TypeScript byggefejl**:
-- Kør `npm install` i den specifikke app-mappe
-- Tjek at Node.js version er kompatibel
+**TypeScript-buildfejl**:
+- Kør `npm install` i den pågældende appmappe
+- Kontrollér, at Node.js-versionen er kompatibel
 - Ryd `node_modules` og geninstaller om nødvendigt
 
-**API autentificeringsfejl**:
-- Bekræft `.env` fil findes og har korrekte værdier
-- Tjek at API nøgler er gyldige og ikke udløbet
-- Sørg for at endpoint URLs er korrekte for din region
+**API-godkendelsesfejl**:
+- Kontrollér, at `.env` filen findes og har de korrekte værdier
+- Kontrollér, at API-nøglerne er gyldige og ikke er udløbet
+- Sørg for, at endpoint-URL'erne er korrekte for din region
 
 **Manglende miljøvariabler**:
 - Kopiér `.env.copy` til `.env`
-- Udfyld alle nødvendige værdier for lektionen du arbejder på
-- Genstart din applikation efter opdatering af `.env`
+- Udfyld alle obligatoriske værdier for den lektion, du arbejder på
+- Genstart programmet efter opdateringen `.env`
 
 ## Yderligere ressourcer
 
@@ -323,14 +332,14 @@ npm run convert
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 - [Samling af avancerede kodeeksempler](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
-## Projektspecifikke noter
+## Projektspecifikke bemærkninger
 
-- Dette er et **undervisningsrepository** fokuseret på læring, ikke produktionskode
-- Eksempler er bevidst simple og fokuserer på at lære koncepter
-- Kodekvaliteten balanceres med pædagogisk klarhed
+- Dette er et **uddannelsesrepo** med fokus på læring, ikke produktionskode
+- Eksemplerne er bevidst enkle og fokuserer på at lære begreberne
+- Kodekvalitet afvejes i forhold til pædagogisk tydelighed
 - Hver lektion er selvstændig og kan gennemføres uafhængigt
-- Repository understøtter flere API-udbydere: Azure OpenAI, OpenAI, Microsoft Foundry Models og offline-udbydere som Foundry Local og Ollama
-- Indhold er flersproget med automatiserede oversættelses-workflows
+- Repoet understøtter flere API-udbydere: Azure OpenAI, OpenAI, Microsoft Foundry Models og offlineudbydere som Foundry Local og Ollama
+- Indholdet er flersproget med automatiserede oversættelsesarbejdsgange
 - Aktivt fællesskab på Discord til spørgsmål og support
 
 ---

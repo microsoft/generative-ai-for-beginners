@@ -1,9 +1,9 @@
-# Kiểm tra URL bị hỏng
+# Kiểm tra các URL bị hỏng
 
-Chúng tôi đã tự động phát hiện các URL bị hỏng sau đây trong tệp của bạn. Hãy kiểm tra và sửa các đường dẫn để khắc phục sự cố này.
+Chúng tôi đã tự động phát hiện các URL bị hỏng sau đây trong tệp của bạn. Hãy xem lại và sửa các đường dẫn để khắc phục sự cố này.
 
-Kiểm tra đường dẫn tệp và các URL bị hỏng bên trong chúng.
- Để biết thêm chi tiết, hãy xem Hướng dẫn Đóng góp của chúng tôi.
+Kiểm tra đường dẫn tệp và các URL bị hỏng liên quan trong đó.
+ Để biết thêm chi tiết, hãy xem Hướng dẫn đóng góp của chúng tôi.
 
 | Đường dẫn đầy đủ của tệp | Sự cố |
 |--------|--------|

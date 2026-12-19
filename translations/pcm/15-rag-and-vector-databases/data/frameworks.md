@@ -1,51 +1,53 @@
-# Neural Network Frameworks
+# Framework dem for Neural Network
 
-As we don learn already, to fit train neural networks well well, we need do two things:
+As we don learn already, to fit train neural network well, we need do two things:
 
-* Work with tensors, like multiply, add, and calculate some functions like sigmoid or softmax
-* Calculate gradients for all expressions, so we fit use am do gradient descent optimization
+* To work with tensors, for example to multiply, add, and calculate some functions like sigmoid or softmax
+* To calculate gradients for all expressions, so we fit use gradient descent optimization
 
-Even though `numpy` library fit do the first part, we need one way to calculate gradients. For the framework we don develop for the previous section, we bin dey manually program all the derivative functions inside the `backward` method wey dey do backpropagation. Ideally, framework suppose give us chance to calculate gradients for *any expression* wey we fit define.
 
-Another important thing na to fit run calculations for GPU, or any other special compute units, like TPU. Training deep neural networks dey need *plenty* calculations, and e dey very important to fit share those calculations for GPUs.
 
-> ✅ The word 'parallelize' mean say to share the calculations for plenty devices.
+Even though di `numpy` library fit do the first part, we need some way to calculate gradients. For the framework we develop for the previous section, we need write all the derivative functions by hand inside the `backward` method, wey dey do backpropagation. Ideally, framework suppose give us chance to calculate gradients for *any expression* wey we fit define.
 
-Right now, the two most popular neural frameworks na TensorFlow and PyTorch. Both dey provide low-level API to work with tensors for both CPU and GPU. On top the low-level API, e get higher-level API, wey dem dey call Keras and PyTorch Lightning.
+Another important thing na to fit do calculations for GPU, or any other special compute unit like TPU. Training deep neural network need *plenty* calculations, and e important well-well to fit run those calculations at the same time for GPUs.
+
+> ✅ The word 'parallelize' mean to spread the calculations across plenty devices.
+
+For now, the two neural frameworks wey people use pass na TensorFlow and PyTorch. Both get low-level API to work with tensors for CPU and GPU. Apart from the low-level API, dem also get higher-level API, wey dem call Keras and PyTorch Lightning respectively.
 
 Low-Level API | TensorFlow| PyTorch
 --------------|-------------------------------------|--------------------------------
 High-level API| Keras| Pytorch
 
-**Low-level APIs** for both frameworks dey allow you build wetin dem dey call **computational graphs**. This graph dey show how to calculate the output (normally na the loss function) with the input parameters wey you give, and e fit run for GPU if e dey available. E get functions to differentiate this computational graph and calculate gradients, wey fit dey used to optimize model parameters.
+**Low-level APIs** for both frameworks let you build wetin dem call **computational graphs**. This graph show how to calculate the output (wey na usually the loss function) with the input parameters wey dem give, and you fit run am for GPU if e dey available. Some functions fit differentiate this computational graph and calculate gradients, wey you fit use later to optimize model parameters.
 
-**High-level APIs** dey see neural networks as **sequence of layers**, and e dey make am easy to build most neural networks. To train the model, you go just prepare the data and call `fit` function to do the work.
+**High-level APIs** more or less see neural networks as **sequence of layers**, and dem make am much easier to build most neural networks. To train the model, you usually need prepare the data, then call one `fit` function to do the work.
 
-High-level API dey allow you build normal neural networks fast fast without stress about plenty details. But low-level API dey give you more control for the training process, so dem dey use am well well for research, especially when you dey work with new neural network architectures.
+The high-level API let you build the kind neural networks wey people dey use quickly, without worrying about plenty details. At the same time, low-level API give you much more control over the training process, so people dey use am plenty for research when dem dey work with new neural network designs.
 
-E dey important to understand say you fit use both APIs together. For example, you fit create your own network layer architecture with low-level API, then use am inside bigger network wey you build and train with high-level API. Or you fit define network with high-level API as sequence of layers, then use your own low-level training loop to do optimization. Both APIs dey use the same basic ideas, and dem dey designed to work well together.
+E important too to understand say you fit use both APIs together. For example, you fit use low-level API develop your own network layer design, then use am inside the bigger network wey you build and train with high-level API. Or you fit define network as sequence of layers with high-level API, then use your own low-level training loop to do optimization. Both APIs use the same basic ideas underneath, and dem design am to work well together.
 
 ## Learning
 
-For this course, we go provide most of the content for both PyTorch and TensorFlow. You fit choose the framework wey you like and focus on the notebooks for that one. If you no sure which one to choose, you fit read discussions online about **PyTorch vs. TensorFlow**. You fit also check both frameworks to understand dem better.
+For this course, we provide most of the content for both PyTorch and TensorFlow. You fit choose the framework wey you prefer and go through only the notebooks for am. If you no sure which framework to choose, read some discussions for internet about **PyTorch vs. TensorFlow**. You fit also check both frameworks to understand dem better.
 
-Where e possible, we go use High-Level APIs to make things simple. But we believe say e dey important to understand how neural networks dey work from scratch, so we go start with low-level API and tensors. But if you wan start fast and no wan spend plenty time to learn all these details, you fit skip am and go straight to high-level API notebooks.
+Where we fit, we go use High-Level APIs to make things simple. But we believe say e important to understand how neural networks work from the beginning, so we go start by working with low-level API and tensors. But if you wan start quickly and no wan spend plenty time learning these details, you fit skip dem and go straight to the high-level API notebooks.
 
 ## ✍️ Exercises: Frameworks
 
-Continue your learning for the notebooks wey dey below:
+Continue your learning with these notebooks:
 
 Low-Level API | TensorFlow+Keras Notebook | PyTorch
 --------------|-------------------------------------|--------------------------------
 High-level API| Keras | *PyTorch Lightning*
 
-After you don master the frameworks, make we talk about overfitting.
+After you don sabi the frameworks, make we recap wetin overfitting mean.
 
 # Overfitting
 
-Overfitting na one very important thing for machine learning, and e dey very important make we understand am well!
+Overfitting na very important idea for machine learning, and e important well-well to understand am correctly!
 
-Look this problem wey dey try to fit 5 dots (we mark am with `x` for the graphs below):
+Make we look this problem of approximating 5 dots (wey dem represent with `x` for the graphs wey dey below):
 
 !linear | overfit
 -------------------------|--------------------------
@@ -53,51 +55,51 @@ Look this problem wey dey try to fit 5 dots (we mark am with `x` for the graphs 
 Training error = 5.3 | Training error = 0
 Validation error = 5.1 | Validation error = 20
 
-* For the left side, we see say the straight line fit the points well. Because the number of parameters dey okay, the model understand the way the points dey.
-* For the right side, the model too strong. Because we only get 5 points and the model get 7 parameters, e fit adjust to pass through all the points, making training error be 0. But this one no allow the model understand the correct pattern for the data, so validation error go high.
+* For the left side, we see one good straight line approximation. Because the number of parameters dey okay, the model understand the pattern of how the points spread.
+* For the right side, the model too powerful. Because we get only 5 points and the model get 7 parameters, e fit adjust so e go pass through all the points, making the training error zero. But this one stop the model from understanding the correct pattern inside the data, so the validation error high well-well.
 
-E dey very important to balance the power of the model (number of parameters) and the number of training samples.
+E important well-well to find the right balance between how complex the model be (number of parameters) and how many training samples dey.
 
 ## Why overfitting dey happen
 
-  * Training data no plenty
-  * Model too strong
-  * Input data get too much noise
+  * Training data no plenty enough
+  * Model too powerful
+  * Too much noise for input data
 
 ## How to detect overfitting
 
-As you see for the graph above, overfitting fit show when training error dey very low, but validation error dey high. Normally, during training, you go see both training and validation errors dey reduce, but at one point validation error fit stop to reduce and start to rise. This one na sign of overfitting, and e mean say we suppose stop training for that point (or at least save the model snapshot).
+As you fit see for the graph above, you fit detect overfitting when training error low well-well but validation error high. Normally as we dey train, both training and validation errors go start to reduce, then at some point validation error fit stop reducing and begin to rise. This one show say overfitting dey happen, and e mean say we suppose probably stop training at this point (or at least save one snapshot of the model).
 
 overfitting
 
 ## How to prevent overfitting
 
-If you see say overfitting dey happen, you fit do one of these:
+If you see say overfitting dey happen, you fit do one of these things:
 
- * Add more training data
- * Reduce the complexity of the model
- * Use regularization techniques like Dropout, wey we go talk about later.
+ * Increase the amount of training data
+ * Reduce how complex the model be
+ * Use some regularization method, like Dropout, wey we go look later.
 
 ## Overfitting and Bias-Variance Tradeoff
 
-Overfitting na one example of one bigger problem for statistics wey dem dey call Bias-Variance Tradeoff. If we look the possible sources of error for our model, we go see two types of errors:
+Overfitting na one example of a more general problem for statistics wey dem call Bias-Variance Tradeoff. If we look the possible things wey dey cause error for our model, we go see two kinds of errors:
 
-* **Bias errors** dey happen when our algorithm no fit capture the relationship for training data well. E fit happen because our model no strong enough (**underfitting**).
-* **Variance errors**, dey happen when the model dey fit noise for the input data instead of meaningful relationship (**overfitting**).
+* **Bias errors** dey happen when our algorithm no fit capture the relationship between training data correctly. E fit happen because our model no powerful enough (**underfitting**).
+* **Variance errors**, wey dey happen when the model dey approximate noise inside the input data instead of meaningful relationship (**overfitting**).
 
-During training, bias error dey reduce (as our model dey learn to fit the data), and variance error dey increase. E dey important to stop training - either manually (when we see overfitting) or automatically (by using regularization) - to stop overfitting.
+As we dey train, bias error dey reduce (as our model dey learn how to approximate the data), and variance error dey increase. E important to stop training—either by hand (when we detect overfitting) or automatically (by adding regularization) —to prevent overfitting.
 
 ## Conclusion
 
-For this lesson, you don learn the difference between the different APIs for the two most popular AI frameworks, TensorFlow and PyTorch. You don also learn about one very important topic, overfitting.
+For this lesson, you learn about the differences between the different APIs for the two neural frameworks wey people use pass, TensorFlow and PyTorch. You also learn about one very important topic, overfitting.
 
 ## 🚀 Challenge
 
-For the notebooks wey follow, you go see 'tasks' for the bottom; work through the notebooks and complete the tasks.
+For the notebooks wey come with this, you go find 'tasks' for the bottom; work through the notebooks and complete the tasks.
 
 ## Review & Self Study
 
-Do small research for these topics:
+Do some research on these topics:
 
 - TensorFlow
 - PyTorch
@@ -110,11 +112,11 @@ Ask yourself these questions:
 
 ## Assignment
 
-For this lab, dem ask you to solve two classification problems using single- and multi-layered fully-connected networks with PyTorch or TensorFlow.
+For this lab, dem ask you to solve two classification problems with single- and multi-layered fully-connected networks, using PyTorch or TensorFlow.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleto service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am correct, abeg sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di main source wey you go trust. For important mata, e good make professional human transleto check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
