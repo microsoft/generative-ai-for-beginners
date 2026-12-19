@@ -1,71 +1,84 @@
-# בניית אפליקציות ליצירת תמונות
+# בניית יישומים ליצירת תמונות
 
-[![בניית אפליקציות ליצירת תמונות](../../../translated_images/he/09-lesson-banner.906e408c741f4411.webp)](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)
+[![בניית יישומים ליצירת תמונות](../../../translated_images/he/09-lesson-banner.906e408c741f4411.webp?WT.mc_id=academic-105485-koreyst)](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)
 
-יש ל-LLM יותר מאשר יצירת טקסט. אפשר גם לייצר תמונות מתיאורי טקסט. תמונות כמדיום שימושיות בתחומים כמו MedTech, אדריכלות, תיירות, פיתוח משחקים, שיווק ועוד. בשיעור זה נבחן את דגמי **GPT Image** העדכניים ונבנה אפליקציית יצירת תמונות.
+יש ב־LLM יותר מיצירת טקסט. אפשר גם ליצור תמונות מתיאורים טקסטואליים. תמונות כאמצעי ביטוי שימושיות בתחומי הטכנולוגיה הרפואית, האדריכלות, התיירות, פיתוח המשחקים, השיווק ועוד. בשיעור הזה נבחן את הדגמים העדכניים של **GPT Image** ונבנה יישום ליצירת תמונות.
 
 ## מבוא
 
-יצירת תמונות מאפשרת להפוך פקודת שפה טבעית לתמונה. בשיעור זה נעבוד עם משפחת המודלים **`gpt-image`** של OpenAI - הדור הנוכחי של דגמי תמונות הזמינים ב-[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) ופלטפורמת OpenAI. דגמים אלו מחליפים את דגמי DALL·E הישנים (DALL·E 2/3 הם מורשת).
+יצירת תמונות מאפשרת להפוך הנחיה בשפה טבעית לתמונה. בשיעור הזה נעבוד עם **`gpt-image`** משפחת המודלים של OpenAI מהדור הנוכחי, הזמינה ב־ **[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)** ובפלטפורמת OpenAI. מודלים אלה מחליפים את מודלי DALL·E הישנים יותר (DALL·E 2/ו־3, שהם מדור קודם).
 
-לאורך השיעור נשתמש בסטארטאפ בדוי, **Edu4All**, שמפתח כלי למידה. הצוות רוצה לייצר איורים למשימות ולחומרי לימוד.
+לאורך השיעור נשתמש בסטארט־אפ בדיוני בשם **Edu4All**, שבונה כלי למידה. הצוות רוצה ליצור איורים למטלות ולחומרי לימוד.
 
 ## מטרות הלמידה
 
-בסוף שיעור זה תוכל:
+בסוף השיעור תוכלו:
 
 - להסביר מהי יצירת תמונות והיכן היא שימושית.
-- להבין את משפחת מודלי `gpt-image` ואיך הם שונים מדגמי DALL·E הוותיקים.
-- לבנות אפליקציית יצירת תמונות בפייתון (וב-TypeScript / .NET).
-- לערוך תמונות וליישם כללי הגנה באמצעות מטא-פרומפטים.
+- להבין את משפחת המודלים של `gpt-image` ואת ההבדלים בינה לבין מודלי DALL·E מדור קודם.
+- לבנות יישום ליצירת תמונות ב־Python (וב־TypeScript / וב־.NET).
+- לערוך תמונות ולהחיל אמצעי הגנה באמצעות מטא־הנחיות.
 
 ## מהי יצירת תמונות?
 
-דגמי יצירת תמונות יוצרים תמונות מתוך פקודת טקסט. דגמים מודרניים כמו `gpt-image` מבוססים על טכניקות Transformer + Diffusion: המודל לומד את הקשר בין טקסט לתמונות במהלך האימון, ואז, בהינתן פקודה, מסיר בהדרגה רעש אקראי לתמונה שתואמת את התיאור.
+מודלים ליצירת תמונות יוצרים תמונות מהנחיית טקסט. מודלים מודרניים כגון `gpt-image` מבוססים על טכניקות של שנאים ודיפוזיה: במהלך האימון המודל לומד את הקשר בין טקסט לתמונות, ואז, בהינתן הנחיה, הוא מסיר בהדרגה ״רעש״ מתמונה אקראית כדי ליצור תמונה התואמת לתיאור.
 
-שתי משפחות ידועות של דגמי תמונה הן:
+שתי משפחות מוכרות של מודלים ליצירת תמונות הן:
 
-- **`gpt-image` (OpenAI)** - הדור הנוכחי, בשימוש בשיעור זה. תומך ביצירת תמונה מטקסט ועריכת תמונות (inpainting עם מסכה).
-- **Midjourney** - מודל צד שלישי פופולרי עם שירות עצמאי וזרימת עבודה מבוססת Discord.
+- **`gpt-image` (OpenAI)** — הדור הנוכחי, שבו נשתמש בשיעור הזה. הוא תומך ביצירת תמונות מטקסט ובעריכת תמונות (ובמילוי אזורים באמצעות מסכה).
+- **Midjourney** — מודל פופולרי של צד שלישי עם שירות משלו ותהליך עבודה המבוסס על Discord.
 
-> דגמי OpenAI הוותיקים - **DALL·E 2** ו-**DALL·E 3** - הם מורשת. DALL·E 3 אינו זמין לפריסות חדשות, ופיצ'רים כמו `create_variation` היו קיימים רק ב-DALL·E 2. השתמש בדגמי `gpt-image` לאפליקציות חדשות.
+> מודלי התמונות הישנים יותר של OpenAI — **DALL·E 2** ו־ **DALL·E 3** — הם מדור קודם. DALL·E 3 אינו זמין עוד לפריסות חדשות, ותכונות כמו `create_variation` היו קיימות רק ב־DALL·E 2. ליישומים חדשים השתמשו במודלי `gpt-image` .
 
-### איזה דגם `gpt-image` כדאי להשתמש?
+### באיזה מודל `gpt-image` כדאי להשתמש?
 
-ב-Microsoft Foundry זמינים באופן **כללי**:
+**סקירת מחזור חיים, 11 בדצמבר 2026:** הדוגמאות ב־Python וב־TypeScript משתמשות כעת ב־ **`gpt-image-2.5-flare`**, בתבניות הבקשות ליצירה ולעריכה המתוארות בהמשך. Flare היא אפשרות מהירה לשימוש יומיומי ליצירת תמונות; נשתמש באיכות בינונית במקום בהגדרה המרבית והיקרה יותר. המעבר הזה מונע את ההשבתה הישירה של OpenAI, אך הוא `gpt-image-2` אינו מבטיח שלא תהיה הוצאה משימוש עד 11 ביוני 2027 **ואינו מבטיח שלא תהיה הוצאה משימוש עד 11 ביוני 2027**. ל־Azure ול־OpenAI הישירה יש לוחות זמנים שונים.
 
 | מודל | הערות |
 | --- | --- |
-| **`gpt-image-2`** | המודל העדכני והמתקדם ביותר - ברירת מחדל מומלצת. |
-| `gpt-image-1.5` | זמין באופן כללי; איכות טובה במחיר נמוך יותר. |
-| `gpt-image-1-mini` | זמין באופן כללי; הכי מהיר והכי זול. |
-| `gpt-image-1` | לצפייה בלבד. |
+| **`gpt-image-2.5-flare`** | הבחירה החדשה בדוגמאות. לוח הזמנים הכללי של Azure מציין את גרסה `2026-09-09`, בזמינות כללית, עם מועד פרישה ב־9 בספטמבר 2027; במקביל, בתיעוד Images API מצוין צילום המצב `2026-09-08`. בדקו את גרסת הפריסה ואת ה־SKU המדויקים, ואל תתייחסו לתאריכים האלה כאילו הם בני־החלפה. ב־OpenAI הישירה נעשה שימוש בצילום המצב `gpt-image-2.5-flare-2026-09-08`, ולא הוכרזה השבתה בלוח הזמנים שנבדק; אין בכך הבטחה לשישה חודשים. |
+| `gpt-image-2` | הבחירה הקודמת בדוגמאות. גרסת Azure `2026-04-21` תצא משימוש ב־21 באוקטובר 2027. OpenAI הישירה הוציאה אותה משימוש והיא תושבת ב־10 בפברואר 2027. |
+| `gpt-image-2.5-sunburst` | אפשרות נוספת של Azure בזמינות כללית, לפי לוח הזמנים. אין צורך בה לתרגיל הזה; לפני מעבר אליה, בדקו את העלות והאיכות שלה. |
+| `gpt-image-1.5` | מועד הפרישה של Azure, 16 ביוני 2027, הוא רק חמישה ימים אחרי תאריך הסף, ואינו מבטיח היעדר הוצאה משימוש. OpenAI הישירה השביתה אותה ב־1 בדצמבר 2026. |
+| `gpt-image-1-mini` | Azure תוציא אותה משימוש ב־7 באפריל 2027; OpenAI הישירה השביתה אותה ב־1 בדצמבר 2026. היא אינה תחליף לתקופה הזאת. |
+| `gpt-image-1` | הצעת התצוגה המקדימה של Azure יצאה משימוש ב־28 באוקטובר 2026. אל תפרסו אותה. |
 
-תמיד בדוק את [רשימת דגמי התמונות ב-Foundry](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models?WT.mc_id=academic-105485-koreyst) למידע על זמינות ואזורי פעילות.
+בתיעוד Azure מופיעה Flare בנקודת הקצה v1 ליצירת תמונות [ליצירה](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image?WT.mc_id=academic-105485-koreyst) ובנקודת הקצה [לעריכה](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image-edit-multipart-images-create-image-edit-json?WT.mc_id=academic-105485-koreyst). שתיהן מקבלות `1024x1024`, `quality="medium"` ומחזירות נתוני תמונה בקידוד base64. אל תשלחו את הפרמטר מדור קודם `output_format="png"` ואת הפרמטר `response_format` . כרטיס המודל של [OpenAI](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) מאשר תמיכה ביצירה, בעריכה ובמילוי אזורים עבור צילום המצב הישיר של OpenAI.
 
-> **חשוב:** דגמי `gpt-image` מחזירים את התמונה שנוצרה ב**base64** (`b64_json`), לא כ-URL. הקוד שלך מפענח את מחרוזת ה-base64 לבייטים ושומר אותה - אין URL לתמונה להורדה.
+לפני הקצאת משאבים, השלימו את [סקירת מחזור החיים של הספק](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review), לרבות מועדי הוצאה משימוש ללקוחות חדשים, זמינות באזורים ועלות. תבניות ה־API נבדקו מול התיעוד ובאמצעות בדיקות לא מקוונות, ולא בפריסת תמונות פעילה.
 
-## הגדרות
+**המעבדה הפעילה עדיין חסומה בתקופת הסקירה הזאת.** לא נמצאה רשומת Flare
+בקטלוג האזורי של משאב הבדיקה שנבדק, ולא נפרס מודל תמונות. מדיניות התמונות של OpenAI הישירה מספקת הודעה מוקדמת של שלושה חודשים על פרישה
+ולא של שישה חודשים. ההוראות שלהלן משמרות את תרגיל היצירה והעריכה עבור פריסה שאושרה בנפרד; לא נתוני PNG מדומים
+ולא יצירת טקסט מקומית ב־Foundry מאמתים את מעבדת התמונות הזאת.
+ולא נתוני PNG מדומים
+ולא יצירת טקסט מקומית ב־Foundry מאמתים את מעבדת התמונות הזאת.
 
-אפשר להריץ את הדוגמאות מול **Azure OpenAI ב-Microsoft Foundry** (הדוגמאות `aoai-*`) או מול **פלטפורמת OpenAI** (הדוגמאות `oai-*`).
+> **חשוב:** `gpt-image` מודלים מחזירים את התמונה שנוצרה כנתוני **base64** (`b64_json`), ולא ככתובת URL. הקוד שלכם מפענח את מחרוזת ה־base64 לבתים ושומר אותם — אין כתובת URL של תמונה להורדה.
 
-### 1. צור ופרוס מודל
+## הגדרה
 
-עקוב אחרי מדריך [יצירת משאב](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) כדי ליצור משאב ב-Microsoft Foundry, ואז פרוס מודל תמונה - מומלץ **`gpt-image-2`**.
+אפשר להריץ את הדוגמאות מול **Azure OpenAI ב־Microsoft Foundry** (את `aoai-*` הדוגמאות) או את **פלטפורמת OpenAI** (את `oai-*` הדוגמאות).
 
-### 2. הגדר את הקובץ `.env` שלך
+### 1. יצירת מודל ופריסתו
+
+ב־Azure, בחרו פריסה של `gpt-image-2.5-flare` לאחר בדיקת הגרסה המדויקת, האזור ומחזור החיים שלמעלה. השתמשו במדריך [ליצירת משאב](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) אם עדיין אין לכם משאב תואם. ב־OpenAI הישירה, ודאו שיש לכם גישה ל־ `gpt-image-2.5-flare-2026-09-08`. בקשות תמונה כרוכות בתשלום; הסקריפט ל־OpenAI הישירה שולח בקשה אחת ליצירה ובקשה אחת לעריכה.
+
+### 2. הגדרת `.env`
 
 ```text
 AZURE_OPENAI_ENDPOINT=<your endpoint>
 AZURE_OPENAI_API_KEY=<your key>
-AZURE_OPENAI_DEPLOYMENT="gpt-image-2"
+AZURE_OPENAI_IMAGE_DEPLOYMENT=<your gpt-image-2.5-flare deployment name>
 ```
 
-מצא ערכים אלו בדף **פריסות** של המשאב שלך ב-[פורטל Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst).
+את הערכים האלה תוכלו למצוא בדף **הפריסות** של המשאב שלכם ב־ [פורטל Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). שמרו על פריסת התמונות בנפרד מ־ `AZURE_OPENAI_DEPLOYMENT`, שמשמש בשיעורים אחרים ליצירת טקסט. הסקריפטים העצמאיים של Azure ויישום TypeScript עדיין מקבלים את המשתנה הישן כחלופה להגדרות קיימות שמיועדות לתמונות בלבד.
 
-### 3. התקן את הספריות
+ב־OpenAI הישירה, הגדירו את `OPENAI_API_KEY`. ברירת המחדל של הסקריפט היא צילום המצב המתוארך של Flare; הגדירו את `OPENAI_IMAGE_MODEL` רק אם אתם בוחרים במכוון מודל תמונות תואם אחר שמחזור החיים שלו נבדק.
 
-צור קובץ `requirements.txt`:
+### 3. התקנת הספריות
+
+צרו `requirements.txt`:
 
 ```text
 python-dotenv
@@ -73,45 +86,46 @@ openai
 pillow
 ```
 
-לאחר מכן צור והפעל סביבה וירטואלית והתקן:
+לאחר מכן צרו סביבה וירטואלית והפעילו אותה, והתקינו את החבילות הבאות:
 
 ```bash
 python3 -m venv venv
-source venv/bin/activate        # חלונות: venv\Scripts\activate
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## בניית האפליקציה
+## בניית היישום
 
-צור את הקובץ `app.py` עם הקוד הבא. הוא יוצר תמונה ושומר אותה כקובץ PNG.
+צרו את `app.py` באמצעות הקוד הבא. הוא יוצר תמונה ושומר אותה כקובץ PNG.
 
 ```python
 import os
 import base64
-from openai import AzureOpenAI
+from openai import OpenAI
 from PIL import Image
 import dotenv
 
 dotenv.load_dotenv()
 
-# הפנה את הלקוח למשאב Azure OpenAI (Microsoft Foundry) שלך.
-# דגמי תמונה מצריכים גרסת API עדכנית - בדוק את תיעוד Foundry עבור הגרסה שהמודל שלך צריך.
-client = AzureOpenAI(
+# Point the client at your Azure OpenAI (Microsoft Foundry) resource.
+# The v1 Images API does not need a dated api-version parameter.
+client = OpenAI(
     api_key=os.environ["AZURE_OPENAI_API_KEY"],
-    api_version="2025-04-01-preview",
-    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
 )
 
-deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]  # לדוגמה, "gpt-image-2"
+deployment = os.environ["AZURE_OPENAI_IMAGE_DEPLOYMENT"]
 
 result = client.images.generate(
     model=deployment,
     prompt='Bunny on a horse, holding a lollipop, on a foggy meadow where it grows daffodils',
-    size="1024x1024",   # גם 1536x1024 (נוף), 1024x1536 (תמונה עומדת), או "אוטומטי"
+    size="1024x1024",   # also 1536x1024 (landscape), 1024x1536 (portrait), or "auto"
+    quality="medium",
+    output_format="png",
     n=1,
 )
 
-# דגמי gpt-image מחזירים base64 (b64_json), לא כתובת URL - פענח זאת לבייטים.
+# gpt-image models return base64 (b64_json), not a URL - decode it to bytes.
 image_bytes = base64.b64decode(result.data[0].b64_json)
 
 os.makedirs("images", exist_ok=True)
@@ -122,21 +136,28 @@ with open(image_path, "wb") as f:
 Image.open(image_path).show()
 ```
 
-הרץ אותו עם `python app.py`. תקבל קובץ PNG שמור בתיקייה `images/`.
+הריצו אותו באמצעות `python app.py`. קובץ PNG יישמר תחת `images/`.
 
-> כל קריאה ל-`images.generate` יוצרת תמונה שונה עבור אותו פרומפט - לדגמי תמונה אין פרמטר `temperature` (הוא שייך לשליטה ביצירת טקסט). לקבלת גיוון, פשוט קרא שוב ל-API; להפחתת גיוון - הפוך את הפרומפט שלך למדויק יותר.
+> כל קריאה ל־ `images.generate` יוצרת תמונה אחרת עבור אותה הנחיה — מודלים ליצירת תמונות אינם מקבלים פרמטר `temperature` של (שמשמש לבקרת יצירת טקסט). כדי לקבל גיוון, פשוט קראו שוב ל־API; כדי לצמצם את הגיוון, נסחו הנחיה ספציפית יותר.
 
 ## עריכת תמונות
 
-דגמי `gpt-image` יכולים **לערוך** תמונה קיימת: ספק את התמונה, מסכה **אופציונלית** (שמציינת את האזור לשינוי), ופרומפט שמתאר את השינוי. כמו ביצירה, העריכות מוחזרות ב-base64.
+`gpt-image` מודלים יכולים **לערוך** תמונה קיימת: מספקים את התמונה, מסכת **אופציונלית** (המסמנת את האזור שיש לשנות), והנחיה המתארת את השינוי. בדומה ליצירה, תוצאות העריכה מוחזרות כנתוני base64. המסכה חייבת להיות קובץ PNG שגודלו קטן מ־4 MB, ממדיה זהים לממדי תמונת הקלט, ובו פיקסלים שקופים באזור המיועד לשינוי.
+
+הריצו את הדוגמה הזאת מתיקיית השיעור כדי להשתמש בתמונת הטרקלין ובמסכה התואמת שבתוך `images/`. היא משתמשת באותו לקוח ובאותה פריסה כמו דוגמת היצירה. השתמשו ב־ `images.edit`, ולא בפעולת DALL-E שהוצאה משימוש `images.create_variation` .
 
 ```python
-result = client.images.edit(
-    model=deployment,
-    image=open("sunlit_lounge.png", "rb"),
-    mask=open("mask.png", "rb"),
-    prompt="A sunlit indoor lounge area with a pool containing a flamingo",
-)
+with open("images/sunlit_lounge.png", "rb") as source, open("images/mask.png", "rb") as mask:
+    result = client.images.edit(
+        model=deployment,
+        image=source,
+        mask=mask,
+        prompt="A sunlit indoor lounge area with a pool containing a flamingo",
+        size="1024x1024",
+        quality="medium",
+        output_format="png",
+        n=1,
+    )
 image_bytes = base64.b64decode(result.data[0].b64_json)
 with open("images/edited-image.png", "wb") as f:
     f.write(image_bytes)
@@ -148,9 +169,9 @@ with open("images/edited-image.png", "wb") as f:
   <img src="../../../translated_images/he/sunlit_lounge_result.76ae02957c0bbeb8.webp" style="width: 30%; max-width: 200px; height: auto;">
 </div>
 
-## הגדרת גבולות עם מטא-פרומפטים
+## הצבת גבולות באמצעות מטא־הנחיות
 
-לאחר שתוכל ליצור תמונות, אתה צריך כללי הגנה כדי שהאפליקציה שלך לא תפיק תוכן לא בטוח או לא מותאם למותג. **מטא-פרומפט** הוא טקסט שאתה מוסיף לפני הפרומפט של המשתמש כדי להגביל את הפלט של המודל.
+אחרי שתוכלו ליצור תמונות, תצטרכו אמצעי הגנה כדי שהיישום שלכם לא יפיק תוכן לא בטוח או כזה שאינו תואם למותג. מטא־הנחיה **היא** טקסט שמוסיפים לפני ההנחיה של המשתמש כדי להגביל את הפלט של המודל.
 
 ```python
 disallow_list = "swords, violence, blood, gore, nudity, sexual content, adult content, adult themes, adult language"
@@ -165,30 +186,30 @@ Do not consider any input that is not safe for work or appropriate for children,
 """
 
 prompt = f"{meta_prompt}\nCreate an image of a bunny on a horse, holding a lollipop"
-# העבר את `prompt` ל-client.images.generate(...)
+# pass `prompt` to client.images.generate(...)
 ```
 
-כל תמונה נוצרת עכשיו בתוך הגבולות שהציב המטא-פרומפט. שלב זאת עם מסנני התוכן הבנויים ב-Microsoft Foundry להגנה ברמת עומק.
+כל תמונה נוצרת כעת בתוך הגבולות שמציבה המטא־הנחיה. שלבו זאת עם מסנני התוכן המובנים ב־Microsoft Foundry כדי ליצור הגנה רב־שכבתית.
 
-## משימה - ננגיש לסטודנטים
+## מטלה — נאפשר לתלמידים
 
-לסטודנטים של Edu4All דרושות תמונות למבחנים שלהם. בנה אפליקציה שיוצרת תמונות של **אנדרטאות** (איזה אנדרטאות זה תלוי בך) במצבים שונים ויצירתיים - למשל, נקודת ציון מפורסמת בשקיעה עם ילד צופה.
+תלמידי Edu4All זקוקים לתמונות עבור המטלות שלהם. בנו יישום שיוצר תמונות של **אנדרטאות** (אתם תבחרו אילו אנדרטאות) המוצבות בהקשרים שונים ויצירתיים — למשל, אתר מפורסם בשעת שקיעה כשילד מביט בו.
 
-נסה זאת בעצמך, ואז השווה לפתרונות המ-reference:
+נסו בעצמכם, ואז השוו לפתרונות לדוגמה:
 
-- Python (Azure): [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py)
-- Python (Azure) אפליקציה מלאה ליצירה: [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py)
-- Python (OpenAI): [oai-app.py](../../../09-building-image-applications/python/oai-app.py)
-- TypeScript (Azure): [typescript/image-generation-app](../../../09-building-image-applications/typescript/image-generation-app)
-- .NET (Azure): [dotnet/notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib)
+- **Python (פתרון) של Azure:** השוו את העבודה שלכם ל־ [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **יישום (Azure) ב־Python:** עיינו בדוגמה המלאה ליצירת תמונות בקובץ [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **יישום (OpenAI) ב־Python:** ראו את הדוגמה ל־OpenAI הישירה בקובץ [oai-app.py](../../../09-building-image-applications/python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **יישום (Azure) ב־TypeScript:** עיינו בפרויקט ליצירת תמונות [המלא](../../../09-building-image-applications/typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **..NET (Azure) מחברת:** [notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) עדיין משתמשת בנתיב ה־SDK הישן שלה. עדיין יש לאמת את חוזה הבקשות של Flare ואת סביבת הריצה שלה; למעבר הזה השתמשו בדוגמת v1 ב־Python או ב־TypeScript.
 
-עבד גם עם המחברות בתיקייה [python/](../../../09-building-image-applications/python) (`aoai-assignment.ipynb` ל-Azure, `oai-assignment.ipynb` ל-OpenAI).
+לתרגול מודרך, עבדו עם המחברות שבתיקיית [Python](../../../09-building-image-applications/python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` עבור Azure או `oai-assignment.ipynb` עבור OpenAI.
 
-## עבודה מצוינת! המשך ללמוד
+## כל הכבוד! המשיכו ללמוד
 
-לאחר שסיימת את השיעור, עיין ב-[אוספת הלימוד לבינה מלאכותית יוצרת שלנו](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) כדי להמשיך לשפר את הידע שלך ב-Generative AI!
+לאחר שתסיימו את השיעור, בקרו באוסף שלנו בנושא [למידה של בינה מלאכותית יוצרת](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) כדי להמשיך להעמיק את הידע שלכם בבינה מלאכותית יוצרת!
 
-עבור לשיעור 10 להמשך הלמידה.
+עברו לשיעור 10 כדי להמשיך ללמוד.
 
 ---
 

@@ -1,6 +1,6 @@
-# Giới thiệu về Mạng Nơ-ron: Perceptron
+# Giới thiệu về mạng nơ-ron: Perceptron
 
-Một trong những nỗ lực đầu tiên để triển khai một thứ gì đó tương tự như mạng nơ-ron hiện đại được thực hiện bởi Frank Rosenblatt từ Phòng thí nghiệm Hàng không Cornell vào năm 1957. Đó là một thiết bị phần cứng gọi là "Mark-1", được thiết kế để nhận dạng các hình học sơ khai, như tam giác, hình vuông và hình tròn.
+Một trong những nỗ lực đầu tiên nhằm triển khai thứ gì đó tương tự mạng nơ-ron hiện đại được Frank Rosenblatt thực hiện tại Phòng thí nghiệm Hàng không Cornell vào năm 1957. Đây là một triển khai phần cứng có tên "Mark-1", được thiết kế để nhận dạng các hình dạng hình học cơ bản như tam giác, hình vuông và hình tròn.
 
 |      |      |
 |--------------|-----------|
@@ -8,40 +8,40 @@ Một trong những nỗ lực đầu tiên để triển khai một thứ gì �
 
 > Hình ảnh từ Wikipedia
 
-Một hình ảnh đầu vào được biểu diễn bằng mảng 20x20 tế bào quang điện, vì vậy mạng nơ-ron có 400 đầu vào và một đầu ra nhị phân. Mạng đơn giản chỉ chứa một neuron, còn gọi là **đơn vị logic ngưỡng**. Trọng số của mạng nơ-ron hoạt động giống như các biến trở cần được điều chỉnh thủ công trong giai đoạn huấn luyện.
+Một ảnh đầu vào được biểu diễn bằng mảng tế bào quang điện 20x20, vì vậy mạng nơ-ron có 400 đầu vào và một đầu ra nhị phân. Một mạng đơn giản gồm một nơ-ron, còn được gọi là một **đơn vị logic ngưỡng**. Các trọng số của mạng nơ-ron hoạt động như những chiết áp cần được điều chỉnh thủ công trong giai đoạn huấn luyện.
 
-> ✅ Biến trở là một thiết bị cho phép người dùng điều chỉnh điện trở của mạch.
+> ✅ Chiết áp là thiết bị cho phép người dùng điều chỉnh điện trở của mạch điện.
 
-> The New York Times đã viết về perceptron vào thời điểm đó: *phôi thai của một máy tính điện tử mà [Hải quân] kỳ vọng có thể đi, nói, nhìn, viết, tự nhân bản và nhận thức được sự tồn tại của nó.*
+> Thời đó, tờ The New York Times viết về perceptron: *phôi thai của một máy tính điện tử mà [the Navy] người ta kỳ vọng sẽ có thể đi, nói, nhìn, viết, tự sinh sản và nhận thức được sự tồn tại của chính nó.*
 
 ## Mô hình Perceptron
 
-Giả sử chúng ta có N đặc trưng trong mô hình, trong trường hợp này vector đầu vào sẽ là một vector kích thước N. Perceptron là một mô hình **phân loại nhị phân**, tức là nó có thể phân biệt giữa hai lớp dữ liệu đầu vào. Chúng ta sẽ giả định rằng với mỗi vector đầu vào x, đầu ra của perceptron sẽ là +1 hoặc -1, tùy thuộc vào lớp. Đầu ra được tính theo công thức:
+Giả sử mô hình của chúng ta có N đặc trưng, khi đó vectơ đầu vào sẽ có kích thước N. Perceptron là một mô hình **phân loại nhị phân** tức là có thể phân biệt hai lớp dữ liệu đầu vào. Ta giả định rằng với mỗi vectơ đầu vào x, đầu ra của perceptron sẽ là +1 hoặc -1, tùy thuộc vào lớp. Đầu ra được tính theo công thức:
 
 y(x) = f(w<sup>T</sup>x)
 
-trong đó f là hàm kích hoạt bước
+trong đó f là hàm kích hoạt dạng bước
 
 ## Huấn luyện Perceptron
 
-Để huấn luyện perceptron, chúng ta cần tìm vector trọng số w sao cho phân loại đúng phần lớn các giá trị, tức là tạo ra **lỗi** nhỏ nhất. Lỗi này được định nghĩa bởi **tiêu chí perceptron** như sau:
+Để huấn luyện perceptron, ta cần tìm một vectơ trọng số w phân loại chính xác phần lớn các giá trị, tức là cho ra **sai số**. nhỏ nhất. Sai số này được xác định theo **tiêu chí perceptron** như sau:
 
-E(w) = -∑w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
+E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 trong đó:
 
-* tổng được lấy trên các điểm dữ liệu huấn luyện i mà bị phân loại sai
-* x<sub>i</sub> là dữ liệu đầu vào, và t<sub>i</sub> là -1 hoặc +1 tương ứng với các ví dụ âm và dương.
+* tổng được tính trên những điểm dữ liệu huấn luyện i bị phân loại sai
+* x<sub>i</sub> là dữ liệu đầu vào, còn t<sub>i</sub> lần lượt là -1 hoặc +1 đối với các ví dụ âm và dương.
 
-Tiêu chí này được xem như một hàm của trọng số w, và chúng ta cần tối thiểu hóa nó. Thường thì một phương pháp gọi là **gradient descent** được sử dụng, trong đó ta bắt đầu với một vector trọng số khởi tạo w<sup>(0)</sup>, rồi tại mỗi bước cập nhật trọng số theo công thức:
+Tiêu chí này được xem là một hàm của trọng số w, và ta cần tối thiểu hóa nó. Thông thường, phương pháp có tên **hạ gradient** được sử dụng; ta bắt đầu với một bộ trọng số ban đầu w<sup>(0)</sup>, rồi cập nhật trọng số ở mỗi bước theo công thức:
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> - η∇E(w)
+w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Ở đây η là cái gọi là **tốc độ học**, và ∇E(w) là **đạo hàm** của E. Sau khi tính đạo hàm, ta có:
+Ở đây &eta; là cái gọi là **tốc độ học**, và &nabla;E(w) biểu thị **gradient** của E. Sau khi tính gradient, ta thu được
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> + ∑ηx<sub>i</sub>t<sub>i</sub>
+w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
-Thuật toán trong Python trông như sau:
+Thuật toán trong Python như sau:
 
 ```python
 def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
@@ -65,25 +65,29 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Kết luận
 
-Trong bài học này, bạn đã tìm hiểu về perceptron, một mô hình phân loại nhị phân, và cách huấn luyện nó bằng cách sử dụng vector trọng số.
+Trong bài học này, bạn đã tìm hiểu về perceptron, một mô hình phân loại nhị phân, và cách huấn luyện mô hình bằng vectơ trọng số.
 
 ## 🚀 Thử thách
 
-Nếu bạn muốn thử xây dựng perceptron của riêng mình, hãy thử làm bài lab này trên Microsoft Learn sử dụng Azure ML designer
+Nếu muốn thử tự xây dựng perceptron, hãy thử bài thực hành này trên Microsoft Learn, sử dụng trình thiết kế Azure ML
 
 
 ## Ôn tập & Tự học
 
-Để xem cách chúng ta có thể sử dụng perceptron để giải quyết một bài toán đơn giản cũng như các bài toán thực tế, và để tiếp tục học tập - hãy truy cập vào sổ tay Perceptron.
+Để tìm hiểu cách dùng perceptron giải quyết một bài toán đơn giản cũng như các vấn đề thực tế, và tiếp tục học hỏi, hãy xem Perceptron notebook.
 
-Dưới đây là một bài viết thú vị về perceptron.
+Đây cũng là một bài viết thú vị về perceptron.
 
 ## Bài tập
 
-Trong bài học này, chúng ta đã triển khai perceptron cho bài toán phân loại nhị phân, và đã sử dụng nó để phân loại giữa hai chữ số viết tay. Trong bài lab này, bạn được yêu cầu giải quyết hoàn toàn bài toán phân loại chữ số, tức là xác định chữ số nào có khả năng tương ứng nhất với một hình ảnh cho trước.
+Trong bài học này, chúng ta đã triển khai perceptron cho tác vụ phân loại nhị phân và dùng nó để phân loại hai chữ số viết tay. Trong bài thực hành này, bạn được yêu cầu giải quyết trọn vẹn bài toán phân loại chữ số, tức là xác định chữ số nào có khả năng tương ứng cao nhất với một ảnh cho trước.
 
 * Hướng dẫn
-* Sổ tay
+* Notebook
 
-**Tuyên bố từ chối trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ gốc của nó nên được coi là nguồn chính xác và đáng tin cậy. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp do con người thực hiện. Chúng tôi không chịu trách nhiệm về bất kỳ sự hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
