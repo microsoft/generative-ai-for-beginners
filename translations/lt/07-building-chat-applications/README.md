@@ -1,66 +1,66 @@
-# Generatyviosios AI pagrindu veikiančių pokalbių programėlių kūrimas
+# Generatyviniu DI paremtų pokalbių programų kūrimas
 
-[![Generatyviosios AI pagrindu veikiančių pokalbių programėlių kūrimas](../../../translated_images/lt/07-lesson-banner.a279b937f2843833.webp)](https://youtu.be/R9V0ZY1BEQo?si=IHuU-fS9YWT8s4sA)
+[![Generatyviniu DI paremtų pokalbių programų kūrimas](../../../translated_images/lt/07-lesson-banner.a279b937f2843833.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/R9V0ZY1BEQo?si=IHuU-fS9YWT8s4sA)
 
-> _(Paspauskite aukščiau esančią nuotrauką, kad peržiūrėtumėte šios pamokos vaizdo įrašą)_
+> _(Spustelėkite pirmiau esantį vaizdą, kad peržiūrėtumėte šios pamokos vaizdo įrašą)_
 
-Kadangi jau matėme, kaip galime kurti teksto generavimo programas, pažvelkime į pokalbių programėles.
+Dabar, kai jau matėme, kaip kurti tekstą generuojančias programas, panagrinėkime pokalbių programas.
 
-Pokalbių programėlės tapo neatsiejama mūsų kasdienio gyvenimo dalimi, siūlančios ne tik paprastą laisva besikeičiančią komunikaciją. Jos yra svarbi klientų aptarnavimo, techninės pagalbos ir net sudėtingų konsultacinių sistemų dalis. Tikėtina, kad neseniai gavote pagalbą iš pokalbių programėlės. Integruodami pažangias technologijas, tokias kaip generatyvioji AI, į šias platformas, didėja sudėtingumas ir iššūkiai.
+Pokalbių programos tapo mūsų kasdienio gyvenimo dalimi ir atlieka daugiau funkcijų nei vien padeda palaikyti neįpareigojantį pokalbį. Jos yra neatsiejama klientų aptarnavimo, techninės pagalbos ir net pažangių konsultavimo sistemų dalis. Tikėtina, kad visai neseniai esate gavę pagalbos iš pokalbių programos. Į šias platformas integruojant vis pažangesnes technologijas, pavyzdžiui, generatyvinį DI, didėja ir jų sudėtingumas, o kartu daugėja iššūkių.
 
-Kai kuriuos klausimus turime išspręsti:
+Turime atsakyti į kelis klausimus:
 
-- **Programėlės kūrimas**. Kaip efektyviai sukurti ir sklandžiai integruoti šias AI pagrindu veikiančias programėles specifiniams naudojimo atvejams?
-- **Stebėsena**. Įdiegus, kaip galime stebėti ir užtikrinti, kad programėlės veikia aukščiausio kokybės lygio, tiek funkcionalumo, tiek laikantis [atsakingos AI šešių principų](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst)?
+- **Programos kūrimas**. Kaip veiksmingai kurti ir sklandžiai integruoti šias DI pagrįstas programas konkretiems naudojimo atvejams?
+- **Stebėsena**. Kaip, įdiegę programas, galime stebėti jų veikimą ir užtikrinti aukščiausią kokybę tiek funkcionalumo, tiek atitikties [šešiems atsakingo DI principams](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst)?
 
-Žengdami į automatizacijos ir sklandžios žmogaus ir mašinos sąveikos amžių, tampa esminė supratimas, kaip generatyvioji AI keičia pokalbių programėlių apimtį, gylį ir prisitaikomumą. Šioje pamokoje išnagrinėsime architektūros aspektus, kurie palaiko šias sudėtingas sistemas, gilinsimės į metodus jas tobulinti specifiniams uždaviniams ir įvertinsime matavimus bei kritinius aspektus, svarbius atsakingam AI taikymui.
+Vis labiau įžengdami į automatizavimo ir sklandžios žmogaus bei mašinos sąveikos amžių, turime suprasti, kaip generatyvinis DI keičia pokalbių programų apimtį, gilumą ir pritaikomumą. Šioje pamokoje nagrinėsime architektūros aspektus, palaikančius šias sudėtingas sistemas, aptarsime jų pritaikymo konkrečios srities užduotims metodus ir įvertinsime metrikas bei aspektus, svarbius siekiant užtikrinti atsakingą DI diegimą.
 
 ## Įvadas
 
-Ši pamoka apima:
+Šioje pamokoje aptariama:
 
-- Technikas, kaip efektyviai kurti ir integruoti pokalbių programėles.
-- Kaip pritaikyti personalizavimą ir tobulinimą programėlėms.
-- Strategijas ir svarstymus, kaip efektyviai stebėti pokalbių programėles.
+- Veiksmingo pokalbių programų kūrimo ir integravimo būdai.
+- Kaip pritaikyti programas ir jas tiksliai suderinti.
+- Pokalbių programų veiksmingos stebėsenos strategijos ir aspektai.
 
 ## Mokymosi tikslai
 
-Pamokos pabaigoje galėsite:
+Baigę šią pamoką galėsite:
 
-- Apibūdinti svarstymus, kaip kurti ir integruoti pokalbių programėles į esamas sistemas.
-- Personalizuoti pokalbių programėles konkretiems naudojimo atvejams.
-- Nustatyti pagrindinius rodiklius ir svarstymus efektyviai stebėti ir palaikyti AI pagrindu veikiančių pokalbių programėlių kokybę.
-- Užtikrinti, kad pokalbių programėlės atsakingai naudotų AI.
+- Apibūdinti aspektus, į kuriuos reikia atsižvelgti kuriant pokalbių programas ir integruojant jas į esamas sistemas.
+- Pritaikyti pokalbių programas konkretiems naudojimo atvejams.
+- Nustatyti pagrindines metrikas ir aspektus, padedančius veiksmingai stebėti ir palaikyti DI pagrįstų pokalbių programų kokybę.
+- Užtikrinti, kad pokalbių programose DI būtų naudojamas atsakingai.
 
-## Generatyviosios AI integravimas į pokalbių programėles
+## Generatyvinio DI integravimas į pokalbių programas
 
-Pokalbių programėlių tobulinimas generatyviosios AI pagalba nėra tik apie jų sumanumo didinimą; tai optimizuojamos jų architektūros, veikimo ir vartotojo sąsajos aspektai, siekiant užtikrinti kokybišką vartotojo patirtį. Tai apima architektūros pagrindus, API integracijas ir vartotojo sąsajos svarstymus. Ši dalis pateiks išsamų žemėlapį, kaip naviguoti sudėtingose srityse, nesvarbu, ar prisijungiate prie esamų sistemų, ar kuriate nepriklausomas platformas.
+Generatyvinis DI padeda pokalbių programoms tobulėti ne vien dėl didesnio jų išmanumo – svarbu optimizuoti jų architektūrą, našumą ir naudotojo sąsają, kad naudotojams būtų suteikta kokybiška patirtis. Tam reikia nagrinėti architektūros pagrindus, API integravimą ir naudotojo sąsajos aspektus. Šiame skyriuje pateikiamas išsamus vadovas, padėsiantis susigaudyti šiose sudėtingose srityse, nesvarbu, ar integruojate programas į esamas sistemas, ar kuriate jas kaip atskiras platformas.
 
-Šios dalies pabaigoje būsite įgudę efektyviai kurti ir integruoti pokalbių programėles.
+Baigę šį skyrių turėsite reikiamų žinių, kad galėtumėte veiksmingai kurti ir integruoti pokalbių programas.
 
-### Pokalbių robotas ar pokalbių programėlė?
+### Pokalbių robotas ar pokalbių programa?
 
-Prieš pradedant kurti pokalbių programėles, palyginkime „pokalbių robotus“ ir „AI pagrindu veikiančias pokalbių programėles“, kurios atlieka skirtingas funkcijas ir vaidmenis. Pokalbių roboto pagrindinis tikslas – automatizuoti specifines pokalbių užduotis, tokias kaip dažniausiai užduodamų klausimų atsakymai ar siuntos sekimas. Paprastai jis veikia pagal taisykles arba sudėtingus AI algoritmus. Priešingai, AI pagrindu veikianti pokalbių programėlė yra daug platesnė aplinka, skirta įvairių skaitmeninių komunikacijos formų, tokių kaip tekstiniai, balso ir vaizdo pokalbiai tarp žmonių, facilitatavimui. Jos pagrindinis bruožas – generatyviosios AI modelio integracija, kuri sukuria niuansuotas, žmogaus kalbą primenančias diskusijas, generuodama atsakymus pagal įvairiausius įvesties ir kontekstinius signalus. Generatyviosios AI pagrindu veikianti pokalbių programėlė gali vykdyti atvirus diskursus, prisitaikyti prie kintančių pokalbių kontekstų bei kurti kūrybiškus ar sudėtingus dialogus.
+Prieš pradėdami kurti pokalbių programas, palyginkime „pokalbių robotus“ ir „DI pagrįstas pokalbių programas“, kurių paskirtis ir funkcijos skiriasi. Pagrindinė pokalbių roboto paskirtis – automatizuoti konkrečias pokalbio užduotis, pavyzdžiui, atsakyti į dažnai užduodamus klausimus arba sekti siuntą. Paprastai jo veikimą lemia taisyklėmis pagrįsta logika arba sudėtingi DI algoritmai. O DI pagrįsta pokalbių programa yra kur kas platesnė aplinka, skirta įvairiems skaitmeninio bendravimo būdams, pavyzdžiui, žmonių tekstiniams, balso ir vaizdo pokalbiams. Išskirtinis jos bruožas – integruotas generatyvinio DI modelis, imituojantis niuansuotus, į žmogaus panašius pokalbius ir generuojantis atsakymus pagal įvairius įvesties duomenis bei kontekstinius signalus. Generatyviniu DI pagrįsta pokalbių programa gali dalyvauti atviro temų spektro diskusijose, prisitaikyti prie kintančio pokalbio konteksto ir net kurti kūrybiškus ar sudėtingus dialogus.
 
-Žemiau pateikta lentelė išdėsto pagrindinius skirtumus ir panašumus, kad geriau suprastume jų unikalius vaidmenis skaitmeninėje komunikacijoje.
+Toliau pateiktoje lentelėje apibendrinami pagrindiniai skirtumai ir panašumai, padėsiantys suprasti unikalią šių priemonių paskirtį skaitmeninėje komunikacijoje.
 
-| Pokalbių robotas                   | Generatyviosios AI pagrindu veikianti pokalbių programėlė    |
-| --------------------------------- | ----------------------------------------------------------- |
-| Užduotims skirtas ir taisyklių valdomas | Konteksto suvokimas                                         |
-| Dažnai integruotas į didesnes sistemas | Gali talpinti vieną ar kelis pokalbių robotus                |
-| Ribotas į programą įtrauktų funkcijų   | Apima generatyviosios AI modelius                            |
-| Specializuotos ir struktūruotos sąveikos | Geba vykdyti atvirus diskursus                                |
+| Pokalbių robotas                               | Generatyviniu DI pagrįsta pokalbių programa |
+| ------------------------------------- | -------------------------------------- |
+| Orientuotas į užduotis, pagrįstas taisyklėmis           | Atsižvelgia į kontekstą                          |
+| Dažnai integruojamas į didesnes sistemas  | Gali apimti vieną ar kelis pokalbių robotus      |
+| Apribotas užprogramuotomis funkcijomis       | Naudoja generatyvinio DI modelius      |
+| Specializuotos ir struktūruotos sąveikos | Gali dalyvauti įvairių temų diskusijose     |
 
 ### Iš anksto sukurtų funkcijų naudojimas su SDK ir API
 
-Kuriant pokalbių programėlę, puikus pirmas žingsnis yra įvertinti, kas jau yra pasiekiama rinkoje. Naudojant SDK ir API, kad sukurtumėte pokalbių programėles, yra naudingas strateginis pasirinkimas dėl įvairių priežasčių. Integruodami gerai dokumentuotas SDK ir API, strategiškai pozicionuojate savo programėlę ilgalaikei sėkmei, spręsdami skalės didėjimo ir priežiūros klausimus.
+Kuriant pokalbių programą, pirmiausia verta įvertinti, kas jau yra sukurta. SDK ir API naudojimas pokalbių programoms kurti yra naudinga strategija dėl įvairių priežasčių. Integruodami gerai dokumentuotus SDK ir API, sudarote palankias sąlygas ilgalaikei programos sėkmei ir sprendžiate mastelio keitimo bei priežiūros klausimus.
 
-- **Pagreitina kūrimo procesą ir sumažina apkrovą**: Pasikliovimas jau sukurtomis funkcijomis vietoj brangaus jų kūrimo leidžia sutelkti dėmesį į svarbesnius programėlės aspektus, pavyzdžiui, verslo logiką.
-- **Geresnis našumas**: Kuriant funkcionalumą nuo nulio, anksčiau ar vėliau kyla klausimas: „Kaip tai išsiplės? Ar ši programėlė gali tvarkyti staigų vartotojų antplūdį?“ Gerai prižiūrimi SDK ir API dažnai turi įmontuotus sprendimus šiems klausimams.
-- **Lengvesnė priežiūra**: Atnaujinimai ir patobulinimai paprastai valdomi lengvai, kadangi dauguma API ir SDK tiesiog reikalauja bibliotekos atnaujinimo, kai pasirodo naujesnė versija.
-- **Prieiga prie pažangiausių technologijų**: Naudojant modelius, kurie buvo tiksliai paruošti ir apmokyti plačiuose duomenų rinkiniuose, jūsų programėlė įgyja natūralios kalbos galimybių.
+- **Paspartina kūrimo procesą ir sumažina papildomas sąnaudas**: Naudodami iš anksto sukurtas funkcijas, užuot patys ėmęsi brangaus jų kūrimo, galėsite skirti dėmesio kitiems, galbūt svarbesniems programos aspektams, pavyzdžiui, verslo logikai.
+- **Geresnis našumas**: Kurdami funkcijas nuo nulio, anksčiau ar vėliau savęs paklausite: „Kaip tai plečiasi? Ar ši programa pajėgi atlaikyti staigų naudotojų antplūdį?“ Gerai prižiūrimi SDK ir API dažnai turi integruotų šių problemų sprendimų.
+- **Paprastesnė priežiūra**: Atnaujinimus ir patobulinimus lengviau valdyti, nes išleidus naujesnę versiją dažniausiai tereikia atnaujinti API arba SDK biblioteką.
+- **Prieiga prie pažangiausių technologijų**: Naudodami modelius, kurie buvo tiksliai suderinti ir apmokyti su dideliais duomenų rinkiniais, suteikiate programai natūralios kalbos apdorojimo galimybių.
 
-Funkcijų prieigos prie SDK ar API dažniausiai reikalauja leidimo naudotis teikiamomis paslaugomis, dažnai per unikalų raktą arba autentifikavimo žetoną. Naudosime OpenAI Python biblioteką, kad pamatytume, kaip tai atrodo. Taip pat galite išbandyti šią pamoką savarankiškai toliau pateiktuose [OpenAI užduoties užduotyne](./python/oai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) arba [Azure OpenAI užduoties užduotyne](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreys).
+Norint naudotis SDK ar API funkcijomis, paprastai reikia gauti leidimą naudotis teikiamomis paslaugomis. Dažniausiai tam naudojamas unikalus raktas arba autentifikavimo prieigos raktas. Panagrinėkime tai naudodami OpenAI Python biblioteką. Taip pat galite patys išbandyti šios pamokos [OpenAI bloknotą](./python/oai-assignment.ipynb?WT.mc_id=academic-105485-koreyst) arba [Azure OpenAI Services bloknotą](./python/aoai-assignment.ipynb?WT.mc_id=academic-105485-koreys) pamokoje.
 
 ```python
 import os
@@ -72,117 +72,117 @@ client = OpenAI(
     api_key=API_KEY
     )
 
-response = client.responses.create(model="gpt-5-mini", input="Suggest two titles for an instructional lesson on chat applications for generative AI.", store=False)
+response = client.responses.create(model="gpt-6-luna", input="Suggest two titles for an instructional lesson on chat applications for generative AI.", store=False)
 print(response.output_text)
 ```
 
-Aukščiau pateiktame pavyzdyje naudojamas GPT-5 mini modelis su Responses API užbaigia paraginimą, tačiau atkreipkite dėmesį, kad API raktas nustatomas iš anksto. Jei rakto nenustatytumėte, gautumėte klaidą.
+Pirmiau pateiktame pavyzdyje užklausai įvykdyti naudojamas modelis GPT-5 mini ir Responses API, tačiau atkreipkite dėmesį, kad prieš tai nustatomas API raktas. Jei rakto nenustatytumėte, gautumėte klaidos pranešimą.
 
-## Vartotojo patirtis (UX)
+## Naudotojo patirtis (UX)
 
-Bendro pobūdžio UX principai taikomi pokalbių programėlėms, tačiau čia yra papildomų svarstymų, kurie tampa ypač svarbūs dėl įtrauktų mašininio mokymosi komponentų.
+Pokalbių programoms taikomi bendrieji UX principai, tačiau dėl jose naudojamų mašininio mokymosi komponentų ypač svarbūs ir keli papildomi aspektai.
 
-- **Mechanizmas neaiškumams spręsti**: Generatyviosios AI modeliai kartais sukuria dviprasmius atsakymus. Funkcija, leidžianti vartotojams prašyti paaiškinimų, gali būti naudinga susidūrus su šia problema.
-- **Konteksto išlaikymas**: Pažangūs generatyviosios AI modeliai sugeba prisiminti kontekstą pokalbyje, tai gali būti vertingas vartotojo patirties priedas. Leidimas vartotojams valdyti ir kontroliuoti kontekstą gerina patirtį, bet įveda riziką saugoti jautrią informaciją. Svarstymai, kiek ilgai ši informacija saugoma, pavyzdžiui, įvedant saugojimo politiką, gali subalansuoti konteksto poreikį su privatumu.
-- **Personalizavimas**: Gebėjimas mokytis ir prisitaikyti leidžia AI modeliams pasiūlyti individualią vartotojo patirtį. Vartotojo patirties pritaikymas per funkcijas, tokias kaip vartotojo profiliai, ne tik suteikia vartotojui supratimo jausmą, bet ir padeda efektyviau rasti konkrečius atsakymus, taip sukuriant efektyvesnę ir malonesnę sąveiką.
+- **Neaiškumų išaiškinimo būdas**: Generatyvinio DI modeliai kartais pateikia dviprasmiškus atsakymus. Jei naudotojai susidurtų su tokia problema, būtų naudinga suteikti jiems galimybę paprašyti paaiškinimo.
+- **Konteksto išsaugojimas**: Pažangūs generatyvinio DI modeliai geba įsiminti pokalbio kontekstą, o tai gali būti svarbu naudotojo patirčiai. Suteikus naudotojams galimybę valdyti kontekstą, jų patirtis pagerėja, tačiau kyla rizika išsaugoti jautrią naudotojų informaciją. Sprendžiant, kiek laiko ši informacija saugoma, pavyzdžiui, nustatant saugojimo politiką, galima suderinti konteksto poreikį ir privatumą.
+- **Personalizavimas**: Gebėdami mokytis ir prisitaikyti, DI modeliai gali suteikti naudotojui individualizuotą patirtį. Pritaikius naudotojo patirtį, pavyzdžiui, naudojant naudotojų profilius, ne tik sukuriamas supratimo jausmas, bet ir padedama rasti konkrečius atsakymus, todėl sąveika tampa veiksmingesnė ir malonesnė.
 
-Vienas tokių personalizavimo pavyzdžių yra „Custom instructions“ nustatymai OpenAI ChatGPT. Jie leidžia pateikti informaciją apie save, kuri gali būti svarbus kontekstas jūsų paraginimams. Štai pavyzdys, kaip veikia vartotojo instrukcija.
+Vienas iš personalizavimo pavyzdžių – „Custom instructions“ nustatymai OpenAI ChatGPT. Jie leidžia pateikti informaciją apie save, kuri gali būti svarbus jūsų užklausų kontekstas. Štai tinkintų instrukcijų pavyzdys.
 
-![Custom Instructions Settings in ChatGPT](../../../translated_images/lt/custom-instructions.b96f59aa69356fcf.webp)
+![ChatGPT tinkintų instrukcijų nustatymai](../../../translated_images/lt/custom-instructions.b96f59aa69356fcf.webp?WT.mc_id=academic-105485-koreyst)
 
-Šis „profilis“ skatina ChatGPT paruošti pamokos planą apie susietas eilutes. Pastebėkite, kad ChatGPT atsižvelgia į tai, kad vartotojas gali norėti giliau išsamios pamokos pagal jos patirtį.
+Šis „profilis“ nurodo ChatGPT parengti pamokos planą apie susietuosius sąrašus. Atkreipkite dėmesį, kad ChatGPT atsižvelgia į tai, jog naudotoja, remdamasi savo patirtimi, gali pageidauti išsamesnio pamokos plano.
 
-![Komentaras ChatGPT, prašantis pamokos plano apie susietas eilutes](../../../translated_images/lt/lesson-plan-prompt.cc47c488cf1343df.webp)
+![ChatGPT užklausa parengti pamokos planą apie susietuosius sąrašus](../../../translated_images/lt/lesson-plan-prompt.cc47c488cf1343df.webp?WT.mc_id=academic-105485-koreyst)
 
-### Microsoft sistemos žinutės karkasas dideliems kalbos modeliams
+### Microsoft didelių kalbos modelių sistemos pranešimų sistema
 
-[Microsoft pateikė rekomendacijas](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/system-message#define-the-models-output-format?WT.mc_id=academic-105485-koreyst), kaip efektyviai rašyti sistemos žinutes generuojant atsakymus iš LLM, suskirstytas į 4 sritis:
+[Microsoft pateikė rekomendacijas](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/system-message#define-the-models-output-format?WT.mc_id=academic-105485-koreyst) kaip rašyti veiksmingus sistemos pranešimus, generuojant LLM atsakymus. Rekomendacijos suskirstytos į 4 sritis:
 
-1. Apibrėžti, kam modelis skirtas, taip pat jo galimybes ir ribotumus.
+1. Apibrėžti, kam skirtas modelis, taip pat jo galimybes ir apribojimus.
 2. Apibrėžti modelio išvesties formatą.
-3. Pateikti specifinius pavyzdžius, iliustruojančius modelio numatomą elgesį.
-4. Pateikti papildomas elgesio apsaugas.
+3. Pateikti konkrečių pavyzdžių, parodančių numatytą modelio elgseną.
+4. Nustatyti papildomas elgsenos apsaugos priemones.
 
 ### Prieinamumas
 
-Nesvarbu, ar vartotojas turi regos, klausos, motorikos ar pažinimo sutrikimų, gerai sukurta pokalbių programėlė turėtų būti prieinama visiems. Žemiau pateikiamas sąrašas specifinių funkcijų, skirtų pagerinti prieinamumą įvairiems vartotojų sutrikimams.
+Gerai sukurta pokalbių programa turi būti tinkama visiems naudotojams, įskaitant turinčius regos, klausos, judėjimo ar kognityvinių sutrikimų. Toliau išvardytos konkrečios funkcijos, skirtos įvairių sutrikimų turinčių žmonių prieinamumui pagerinti.
 
-- **Funkcijos regos sutrikimams**: Aukšto kontrasto temos ir keičiamo dydžio tekstas, suderinamumas su ekrano skaitytuvais.
-- **Funkcijos klausos sutrikimams**: Teksto į kalbą ir kalbos į tekstą funkcijos, vizualiniai signalai garso pranešimams.
-- **Funkcijos motorikos sutrikimams**: Palaikymas klaviatūros navigacijai, balso komandos.
-- **Funkcijos pažinimo sutrikimams**: Supaprastintos kalbos parinktys.
+- **Funkcijos regos sutrikimų turintiems žmonėms**: Didelio kontrasto temos ir keičiamo dydžio tekstas, suderinamumas su ekrano skaitytuvais.
+- **Funkcijos klausos sutrikimų turintiems žmonėms**: Teksto vertimo į kalbą ir kalbos vertimo į tekstą funkcijos, vaizdiniai garso pranešimų signalai.
+- **Funkcijos judėjimo sutrikimų turintiems žmonėms**: Klaviatūros naršymo palaikymas, valdymas balsu.
+- **Funkcijos kognityvinių sutrikimų turintiems žmonėms**: Supaprastintos kalbos parinktys.
 
-## Personalizavimas ir tobulinimas domenui specifiniams kalbos modeliams
+## Konkrečios srities kalbos modelių pritaikymas ir tikslus suderinimas
 
-Įsivaizduokite pokalbių programėlę, kuri supranta jūsų įmonės žargoną ir numato specifinius klausimus, kuriuos dažnai užduoda vartotojai. Yra keli būdai, verti paminėjimo:
+Įsivaizduokite pokalbių programą, kuri supranta jūsų įmonės žargoną ir numato dažniausiai naudotojams kylančius konkrečius klausimus. Verta paminėti du būdus:
 
-- **Naudojimasis DSL modeliais**. DSL reiškia domenui specifinę kalbą. Galite naudoti vadinamąjį DSL modelį, apmokytą konkrečiame domene, kad jis suprastų jo sąvokas ir scenarijus.
-- **Taikyti tobulinimą (fine-tuning)**. Tobulinimas yra procesas, kai modelis toliau mokomas su specifiniais duomenimis.
+- **Konkrečios srities kalbos modelių naudojimas**. DSL reiškia konkrečios srities kalbą. Galite naudoti konkrečiai sričiai apmokytą DSL modelį, kad jis suprastų tos srities sąvokas ir scenarijus.
+- **Taikyti tikslų suderinimą**. Tikslus suderinimas – tai papildomas modelio apmokymas naudojant konkrečius duomenis.
 
-## Personalizavimas: DSL naudojimas
+## Pritaikymas: DSL naudojimas
 
-Naudojimasis domenui specifiniais kalbos modeliais (DSL modeliais) gali pagerinti vartotojo įsitraukimą, suteikiant specializuotą, kontekstualiai reikšmingą sąveiką. Tai modelis, apmokytas arba tobulintas suprasti ir generuoti tekstus, susijusius su konkrečia sritimi, industrija ar tema. DSL modelio naudojimo galimybės svyruoja nuo pilno mokymo nuo nulio iki jau esamų modelių naudojimo per SDK ir API. Kita galimybė – tobulinimas, kai paimamas jau iš anksto apmokytas modelis ir pritaikomas specifiniam domenui.
+Konkrečios srities kalbos modelių naudojimas (DSL modeliai) gali padidinti naudotojų įsitraukimą, nes užtikrina specializuotą, kontekstui aktualią sąveiką. Tai modelis, apmokytas arba tiksliai suderintas taip, kad suprastų ir generuotų tekstą, susijusį su konkrečia sritimi, pramonės šaka ar tema. DSL modelį galima naudoti įvairiai: nuo jo apmokymo nuo nulio iki jau sukurtų modelių naudojimo pasitelkiant SDK ir API. Kitas būdas – tikslus suderinimas, kai esamas iš anksto apmokytas modelis pritaikomas konkrečiai sričiai.
 
-## Personalizavimas: taikyti tobulinimą
+## Pritaikymas: taikyti tikslų suderinimą
 
-Tobulinimas dažnai svarstomas, kai iš anksto apmokytas modelis nepakankamai gerai veikia specializuotoje srityje ar konkrečioje užduotyje.
+Tikslus suderinimas dažnai taikomas, kai iš anksto apmokytas modelis nepakankamai gerai veikia specializuotoje srityje arba atlikdamas konkrečią užduotį.
 
-Pavyzdžiui, medicinos užklausos yra sudėtingos ir reikalauja daug konteksto. Kai medikas diagnozuoja pacientą, tai remiasi įvairiais veiksniais, tokiais kaip gyvenimo būdas ar esamos ligos, ir gali net remtis naujausiais medicinos žurnalais savo diagnozei pagrįsti. Tokiuose niuansuotuose scenarijuose bendros paskirties AI pokalbių programėlė negali būti patikimu šaltiniu.
+Pavyzdžiui, medicininiai klausimai yra sudėtingi ir jiems atsakyti reikia daug konteksto. Diagnozuodamas pacientą medicinos specialistas atsižvelgia į įvairius veiksnius, pavyzdžiui, gyvenimo būdą ar esamas ligas, ir net gali remtis naujausiais medicinos žurnalų straipsniais, kad patvirtintų diagnozę. Tokiais niuansų kupinais atvejais bendrosios paskirties DI pokalbių programa negali būti patikimas informacijos šaltinis.
 
-### Scenarijus: medicinos programėlė
+### Scenarijus: medicininė programa
 
-Įsivaizduokite pokalbių programėlę, skirtą padėti medicinos specialistams greitai rasti gydymo gaires, vaistų sąveiką ar naujausius tyrimų rezultatus.
+Įsivaizduokite pokalbių programą, skirtą padėti medicinos specialistams greitai rasti gydymo rekomendacijas, informaciją apie vaistų sąveiką ar naujausius tyrimų rezultatus.
 
-Bendros paskirties modelis gali tikti, atsakant į pagrindinius medicinos klausimus ar teikiant bendrą patarimą, tačiau gali susidurti su sunkumais šiais atvejais:
+Bendrosios paskirties modelio gali pakakti atsakant į paprastus medicininius klausimus ar teikiant bendro pobūdžio patarimus, tačiau jis gali susidurti su sunkumais šiais atvejais:
 
-- **Labai specifinės ar sudėtingos situacijos**. Pavyzdžiui, neurologas gali paklausti programėlės: „Kokios yra dabartinės geriausios praktikos gydant vaikus, kuriems pasireiškia vaistams atspari epilepsija?“
-- **Trūksta naujausių pasiekimų**. Bendros paskirties modelis gali nepavykti pateikti naujausiais neurologijos ir farmakologijos pasiekimais pagrįsto atsakymo.
+- **Labai konkretūs arba sudėtingi atvejai**. Pavyzdžiui, neurologas gali paklausti programos: „Kokia šiuo metu geriausia praktika gydant vaistams atsparią vaikų epilepsiją?“
+- **Naujausių pasiekimų trūkumas**. Bendrosios paskirties modeliui gali būti sunku pateikti aktualų atsakymą, kuriame būtų atsižvelgta į naujausius neurologijos ir farmakologijos pasiekimus.
 
-Tokiais atvejais modelio papildomas apmokymas specializuotame medicininiame duomenų rinkinyje žymiai pagerina jo gebėjimą tiksliai ir patikimai spręsti sudėtingus medicininius klausimus. Tam reikia turėti prieigą prie didelio ir aktualaus duomenų rinkinio, atspindinčio domenui būdingus iššūkius ir klausimus.
+Tokiais atvejais tiksliai suderinus modelį su specializuotu medicininių duomenų rinkiniu, galima gerokai pagerinti jo gebėjimą tiksliau ir patikimiau atsakyti į sudėtingus medicininius klausimus. Tam reikia turėti didelį, aktualų duomenų rinkinį, atspindintį konkrečiai sričiai būdingus iššūkius ir klausimus, į kuriuos reikia atsakyti.
 
-## Aukštos kokybės AI pagrįstos pokalbių patirties svarstymai
+## Kokybiškos DI pagrįstos pokalbių patirties aspektai
 
-Šiame skyriuje aprašomi kriterijai „aukštos kokybės“ pokalbių programėlėms, įskaitant veiksmingų rodiklių fiksavimą ir atsakingą AI technologijos taikymo sistemą.
+Šiame skyriuje apibrėžiami kokybiškų pokalbių programų kriterijai: renkami praktiškai panaudojami rodikliai ir laikomasi sistemos, padedančios atsakingai naudoti DI technologiją.
 
-### Pagrindiniai rodikliai
+### Pagrindinės metrikos
 
-Norint palaikyti aukštos kokybės programėlės veikimą, būtina stebėti pagrindinius rodiklius ir svarstymus. Šie matavimai ne tik užtikrina programėlės funkcionalumą, bet ir vertina AI modelio kokybę bei vartotojo patirtį. Žemiau pateiktas sąrašas apima bazinius, AI ir vartotojo patirties rodiklius, į kuriuos reikėtų atkreipti dėmesį.
+Norint palaikyti aukštą programos veikimo kokybę, būtina stebėti pagrindines metrikas ir atsižvelgti į svarbius aspektus. Šie matavimai padeda įvertinti ne tik programos funkcionalumą, bet ir DI modelio bei naudotojo patirties kokybę. Toliau pateiktas sąrašas apima pagrindines, DI ir naudotojo patirties metrikas, į kurias reikėtų atsižvelgti.
 
-| Rodiklis                     | Apibrėžimas                                                                                                           | Svarstymai pokalbių programėlės kūrėjui                         |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| **Veikimo laikas**           | Matuoja laiką, kiek programėlė yra veikianti ir prieinama vartotojams.                                                | Kaip sumažinsite neveikimo laiką?                              |
-| **Atsakymo laikas**           | Laikas nuo vartotojo užklausos iki programėlės atsakymo.                                                              | Kaip optimizuosite užklausų apdorojimą, kad pagerintumėte atsakymų laiką? |
-| **Tikslumas (Precision)**     | Tikrųjų teigiamų prognozių santykis su visomis teigiamomis prognozėmis.                                              | Kaip patikrinsite savo modelio tikslumą?                        |
-| **Atgavimas (Recall)**        | Tikrųjų teigiamų prognozių santykis su realiu teigiamų atvejų skaičiumi.                                            | Kaip matuosite ir gerinsite atkūrimą?                           |
-| **F1 balas**                  | Tikslumo ir atgavimo harmoninis vidurkis, balansuojantis abu aspektus.                                               | Koks jūsų tikslinis F1 balas? Kaip subalansuosite tikslumą ir atkūrimą? |
-| **Sutrikimo lygis (Perplexity)** | Matuoja, kaip gerai modelio prognozuojamas tikimybių pasiskirstymas atitinka faktinį duomenų pasiskirstymą.           | Kaip mažinsite sutrikimo lygį?                                 |
-| **Vartotojo pasitenkinimo rodikliai** | Matuoja vartotojo požiūrį į programėlę. Dažnai renkama apklausų būdu.                                                | Kaip dažnai rinksite vartotojų atsiliepimus? Kaip prisitaikysite pagal juos? |
-| **Klaidų dažnis**             | Modelio klaidų suprantant arba kuriant išvestį dažnis.                                                               | Kokias strategijas turite klaidų dažnio mažinimui?             |
-| **Permokymo ciklai**          | Dažnis, kuriuo modelis atnaujinamas, įtraukiant naujus duomenis ir įžvalgas.                                          | Kaip dažnai perkursite modelį? Kas inicijuoja modelio perkūrimą?  |
-| **Anomalijų nustatymas**    | Įrankiai ir technikos nustatyti neįprastus modelius, kurie nesilaiko numatytos elgsenos.                                   | Kaip reaguosite į anomalijas?                                            |
+| Metrika                        | Apibrėžtis                                                                                                             | Aspektai pokalbių programos kūrėjui                                         |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| **Veikimo laikas**                    | Laikas, kurį programa veikia ir yra prieinama naudotojams.                                              | Kaip sumažinsite prastovų trukmę?                                           |
+| **Atsako laikas**             | Laikas, per kurį programa atsako į naudotojo užklausą.                                                          | Kaip optimizuosite užklausų apdorojimą, kad atsakymo laikas sutrumpėtų?           |
+| **Tikslumas**                 | Tikrai teigiamų prognozių ir visų teigiamų prognozių santykis                                     | Kaip patikrinsite savo modelio tikslumą?                        |
+| **Išsamumas (Jautrumas)**      | Tikrai teigiamų prognozių ir faktinio teigiamų atvejų skaičiaus santykis                                               | Kaip matuosite ir didinsite išsamumą?                                  |
+| **F1 įvertis**                  | Tikslumo ir išsamumo harmoninis vidurkis, subalansuojantis šių dviejų rodiklių kompromisą.                                   | Koks jūsų tikslinis F1 įvertis? Kaip suderinsite tikslumą ir išsamumą?  |
+| **Sutrikumo matas**                | Matuoja, kaip gerai modelio prognozuojamas tikimybių pasiskirstymas atitinka faktinį duomenų pasiskirstymą. | Kaip sumažinsite sutrikumo matą?                                         |
+| **Naudotojų pasitenkinimo metrikos** | Matuoja, kaip naudotojai vertina programą. Dažnai šis rodiklis nustatomas apklausomis.                                     | Kaip dažnai rinksitės naudotojų atsiliepimus? Kaip pagal juos koreguosite programą? |
+| **Klaidų dažnis**                | Dažnis, kuriuo modelis klaidingai supranta įvestį arba pateikia klaidingą išvestį.                                                 | Kokių strategijų taikysite klaidų dažniui sumažinti?               |
+| **Pakartotinio apmokymo ciklai**         | Dažnis, kuriuo modelis atnaujinamas įtraukiant naujus duomenis ir įžvalgas.                                    | Kaip dažnai iš naujo apmokysite modelį? Kas paskatins pradėti pakartotinio apmokymo ciklą?   |
+| **Anomalijų aptikimas**         | Įrankiai ir metodai, skirti neįprastiems, numatytos elgsenos neatitinkantiems dėsningumams nustatyti.                        | Kaip reaguosite į anomalijas?                                        |
 
-### Atsakingos dirbtinio intelekto praktikos įgyvendinimas pokalbių programėlėse
+### Atsakingo DI taikymo principų įgyvendinimas pokalbių programose
 
-„Microsoft“ požiūris į atsakingą DI nustatė šešis principus, kurie turėtų vadovauti DI kūrimui ir naudojimui. Žemiau pateikti principai, jų apibrėžimai ir dalykai, kuriuos pokalbių programėlės kūrėjas turėtų apsvarstyti bei kodėl jie turėtų būti rimtai vertinami.
+Microsoft atsakingo DI strategijoje išskirti šeši principai, kuriais turėtų būti vadovaujamasi kuriant ir naudojant DI. Toliau pateikiami šie principai, jų apibrėžtys ir aspektai, į kuriuos turėtų atsižvelgti pokalbių programų kūrėjai, taip pat paaiškinama, kodėl į juos svarbu rimtai žiūrėti.
 
-| Principai             | „Microsoft“ apibrėžimas                               | Apsvarstymai pokalbių programėlės kūrėjui                            | Kodėl tai svarbu                                                                       |
-| ---------------------- | ----------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Teisingumas           | DI sistemos turėtų visus žmones vertinti teisingai. | Užtikrinti, kad pokalbių programėlė nediskriminuotų pagal naudotojo duomenis. | Sukurti pasitikėjimą ir įtrauktį tarp naudotojų; išvengti teisinių pasekmių.           |
-| Patikimumas ir saugumas | DI sistemos turėtų veikti patikimai ir saugiai.       | Vykdyti testavimą ir avarinius sprendimus, kad sumažintumėte klaidų ir rizikų.  | Užtikrinti naudotojų pasitenkinimą ir išvengti galimos žalos.                          |
-| Privatumas ir saugumas | DI sistemos turi būti saugios ir gerbti privatumo taisykles.  | Įdiegti stiprią šifravimą ir duomenų apsaugos priemones.              | Apsaugoti jautrius naudotojų duomenis ir laikytis privatumo įstatymų.                  |
-| Įtrauktis              | DI sistemos turi suteikti galią visiems ir įtraukti žmones. | Kurti sąsajas, patogias ir prieinamas įvairioms auditorijoms.         | Užtikrinti, kad platesnis žmonių ratas galėtų efektyviai naudotis programėle.          |
-| Skaidrumas             | DI sistemos turi būti suprantamos.                    | Teikti aiškią dokumentaciją ir paaiškinimus dėl DI atsakymų.          | Naudotojai labiau pasitiki sistema, jei supranta, kaip priimami sprendimai.            |
-| Atsakomybė             | Žmonės turi būti atsakingi už DI sistemas.            | Nustatyti aiškų procesą DI sprendimų tikrinimui ir tobulinimui.       | Leidžia nuolat gerinti ir koreguoti, jei padaromos klaidos.                            |
+| Principai             | Microsoft apibrėžtis                                | Aspektai pokalbių programos kūrėjui                                      | Kodėl tai svarbu                                                                     |
+| ---------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Sąžiningumas               | DI sistemos turėtų vienodai sąžiningai elgtis su visais žmonėmis.            | Užtikrinkite, kad pokalbių programa nediskriminuotų pagal naudotojų duomenis.  | Tai padeda kurti pasitikėjimą ir įtrauktį tarp naudotojų bei išvengti teisinių pasekmių.                |
+| Patikimumas ir sauga | DI sistemos turėtų veikti patikimai ir saugiai.        | Atlikite bandymus ir įdiekite apsaugos nuo gedimų priemones, kad sumažintumėte klaidų ir rizikų tikimybę.         | Tai užtikrina naudotojų pasitenkinimą ir padeda išvengti galimos žalos.                                 |
+| Privatumas ir saugumas   | DI sistemos turėtų būti saugios ir gerbti privatumą.      | Taikykite patikimą šifravimą ir duomenų apsaugos priemones.              | Siekiant apsaugoti jautrius naudotojų duomenis ir laikytis privatumo įstatymų.                         |
+| Įtrauktis          | DI sistemos turėtų suteikti galimybių visiems ir įtraukti žmones. | Sukurkite UI/UX, kuris būtų prieinamas ir lengvai naudojamas įvairioms auditorijoms. | Tai užtikrina, kad programa galėtų veiksmingai naudotis įvairesni žmonės.                   |
+| Skaidrumas           | DI sistemos turėtų būti suprantamos.                  | Pateikite aiškią dokumentaciją ir paaiškinimus apie DI atsakymus.            | Naudotojai labiau pasitiki sistema, jei supranta, kaip priimami sprendimai. |
+| Atskaitomybė         | Žmonės turėtų būti atsakingi už DI sistemas.          | Nustatykite aiškią DI sprendimų audito ir tobulinimo tvarką.     | Tai leidžia nuolat tobulinti sistemą ir imtis taisomųjų veiksmų padarius klaidų.               |
 
 ## Užduotis
 
-Žr. [assignment](../../../07-building-chat-applications/python). Ji jus ves per seriją pratimų – nuo pirmųjų pokalbių užklausų vykdymo iki teksto klasifikavimo ir santraukų sudarymo bei daugiau. Atkreipkite dėmesį, kad užduotys prieinamos skirtingomis programavimo kalbomis!
+Peržiūrėkite [užduotį](../../../07-building-chat-applications/python?WT.mc_id=academic-105485-koreyst). Joje atliksite įvairias užduotis: nuo pirmųjų pokalbių užklausų vykdymo iki teksto klasifikavimo, apibendrinimo ir kitų veiklų. Atkreipkite dėmesį, kad užduotys pateikiamos įvairiomis programavimo kalbomis!
 
-## Puikiai! Tęskite kelionę
+## Puikus darbas! Tęskite kelionę
 
-Baigę šią pamoką, peržiūrėkite mūsų [Generatyvinio DI mokymosi kolekciją](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), kad toliau gilintumėte savo žinias apie generatyvinį DI!
+Baigę šią pamoką, peržiūrėkite mūsų [generatyvinio DI mokymosi rinkinį](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ir toliau gilinkite savo generatyvinio DI žinias!
 
-Eikite į 8-ą pamoką, kur sužinosite, kaip pradėti [kurti paieškos programėles](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Pereikite prie 8 pamokos ir sužinokite, kaip galite pradėti [kurti paieškos programas](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 
