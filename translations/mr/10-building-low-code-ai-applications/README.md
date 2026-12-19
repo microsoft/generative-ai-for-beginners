@@ -263,7 +263,6 @@ GPT मॉडेल्स मोठ्या प्रमाणात डेट�
 
 ![create a prompt](../../../translated_images/mr/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 Power Automate मध्ये हा AI मॉडेल कसा वापरायचा हे जाणून घेण्यासाठी, [AI बिल्डर आणि GPT सह बुद्धिमत्ता जोडा](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) हा मॉड्यूल पाहा.
 
 ## छान काम! आपले शिक्षण सुरू ठेवा

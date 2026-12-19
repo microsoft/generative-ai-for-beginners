@@ -263,7 +263,6 @@ GPT मोडेलहरू विशाल तथ्यांकमा नि�
 
 ![create a prompt](../../../translated_images/ne/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 Power Automate मा यो AI मोडेल कसरी प्रयोग गर्ने सिक्नको लागि, [AI Builder र GPT सँग बुद्धिमत्ता थप्नुहोस्](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) मोड्युल हेर्नुहोस्।
 
 ## महान काम! तपाईंको सिकाइ जारी राख्नुहोस्

@@ -263,7 +263,6 @@ GPT মডেলগুলো ব্যাপক পরিমাণ ডেটা�
 
 ![create a prompt](../../../translated_images/bn/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 Power Automate-এ এই AI মডেলটি কীভাবে ব্যবহার করবেন তা জানতে, [Add intelligence with AI Builder and GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) মডিউলটি দেখে নিন।
 
 ## চমৎকার কাজ! আপনার শেখা চালিয়ে যান
