@@ -1,46 +1,62 @@
-# Kujenga kwa kutumia Modeli za Mistral 
+# Kutengeneza kwa kutumia Miundo ya Mistral 
 
 ## Utangulizi 
 
 Somo hili litashughulikia: 
-- Kuchunguza Modeli mbalimbali za Mistral 
-- Kuelewa matumizi na hali za matumizi kwa kila modeli 
+- Kuchunguza Miundo tofauti ya Mistral 
+- Kuelewa matumizi na hali zinazofaa kwa kila modeli 
 - Kuchunguza sampuli za msimbo zinazoonyesha vipengele vya kipekee vya kila modeli. 
 
-## Modeli za Mistral 
+## Miundo ya Mistral 
 
-Katika somo hili, tutachunguza modeli 3 tofauti za Mistral: 
+Katika somo hili, tutachunguza miundo 3 tofauti ya Mistral: 
 **Mistral Large**, **Mistral Small** na **Mistral Nemo**. 
 
-Mistral Large na Mistral Small zinapatikana kwenye [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) na hutozwa kwa matumizi kulingana na matumizi kwenye usajili wako wa Azure. Mistral NeMo haitolewi tena kwenye Foundry, kwa hiyo somo hili linatumia tu tokeniza yake, inayoendeshwa ndani ya kifaa bila kupiga simu ya API.
+Mazoezi ya Mistral yanayopangishwa hapa chini yanahitaji kusasishwa kwa mzunguko wa maisha kabla ya kutumika katika kipindi chote cha ukaguzi cha miezi sita. Kama ilivyokaguliwa tarehe **11 Desemba 2026**, `Mistral-Large-3` iko katika toleo la onyesho la kukagua bila tarehe iliyochapishwa ya kustaafishwa, na `mistral-small-2503` tayari imeacha kutumika na itastaafishwa tarehe **15 Februari 2027**. Tazama [ukaguzi wa mzunguko wa maisha wa mtoa huduma](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) kabla ya kusambaza.
 
-> **Kumbuka:** GitHub Models ilisitishwa mwishoni mwa Julai 2026, kwa hiyo somo hili linatumia Microsoft Foundry Models. Haya hapa maelezo zaidi kuhusu kutumia [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) kutengeneza mifano ya majaribio kwa kutumia modeli za AI. 
+Chaguo za modeli ya uzalishaji hazijabadilika hadi mbadala inayooana ya Mistral ithibitishwe. Mbadala wa Small unaopendekezwa, `mistralai-mistral-small-4-119b-2603`, hutumia kompyuta inayodhibitiwa. Mwongozo wa [kompyuta inayodhibitiwa](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed?WT.mc_id=academic-105485-koreyst) unaeleza muundo huohuo wa `/openai/v1/` ombi, lakini maombi lazima yatumie **jina la usambazaji**, badala ya Kitambulisho cha modeli kwenye katalogi. Muundo huo wa API unaoshirikiwa hauthibitishi tabia ya sampuli za modeli hii mahususi au usaidizi wake hadi **11 Juni 2027**.
+
+Ili kufungua zoezi linalopangishwa, msimamizi anahitaji toleo la modeli ya Mistral lililoidhinishwa/na kiolezo cha wakati wa utekelezaji, mgao wa vichapuzi vya kompyuta inayodhibitiwa, bajeti ya uelekezaji hitimisho na ushahidi wa mzunguko wa maisha wa njia hiyo ya upangishaji. Kompyuta inayodhibitiwa hutoza gharama kwa vichapuzi vilivyotengewa na ina majukumu tofauti ya uchujaji wa maudhui ikilinganishwa na toleo la sasa linalopangishwa; usiitenge kwa madhumuni ya kufanya jina la zamani la modeli lifanye kazi tu. `mistral-large-4-latest` pia iko katika toleo la onyesho la kukagua kulingana na ratiba iliyokaguliwa, kwa hiyo si mbadala uliothibitishwa kwa kipindi cha miezi sita. Mazoezi ya tokenizer ya NeMo ya/Large ni tofauti: kustaafishwa kwa huduma inayopangishwa hakumaanishi kuwa faili za tokenizer zilizopakuliwa zitaondolewa.
+
+Katalogi ya Foundry Local inajumuisha `mistral-nemo-12b-instruct`. Tarehe 11 Desemba 2026,
+tulipakua toleo lake la CPU, lenye ukubwa wa `mistral-nemo-12b-instruct-generic-cpu:1` (takribani
+GB 7), na kulijaribu kwa Foundry Local CLI 0.14.0 na kifurushi cha wakati wa utekelezaji 2.4.1. Lili
+jibu kidokezo kifupi na kutafsiri kifungu kwenda Kihispania. Ombi lililompa modeli zana ya utendaji
+lilifeli na kutoa hitilafu ya seva, kwa hiyo usitegemee matumizi ya zana za ndani katika toleo hili katika toleo hilo. Majaribio haya mafupi haya
+thibitishi ulinganisho wa Large na
+Small/au zoezi kamili la urejeshaji. Jedwali la
+[uoanifu wa ndani](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers)
+hutenganisha mipaka hii ya uwezo na mzunguko wa maisha.
+
+> **Dokezo:** GitHub Models ilistaafishwa mwishoni mwa Julai 2026, kwa hiyo somo hili linatumia Microsoft Foundry Models. Haya hapa maelezo zaidi kuhusu kutumia [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) kutengeneza mifano ya awali kwa modeli za AI. 
 
 
 ## Mistral Large 3
-Mistral Large 3 ndiyo modeli kuu ya Mistral kwa sasa na imeundwa kwa matumizi ya biashara. Kwenye Microsoft Foundry inapatikana kwa kitambulisho cha modeli `Mistral-Large-3`.
+Mistral Large 3 kwa sasa ndiyo modeli bora zaidi ya Mistral na imeundwa kwa matumizi ya biashara. Kwenye Microsoft Foundry inapatikana kwa kutumia Kitambulisho cha modeli `Mistral-Large-3`.
 
-> **Kumbuka:** Matoleo ya awali ya somo hili yalitumia Mistral Large 2 (`Mistral-large-2407`). Modeli hiyo na mrithi wake `Mistral-large-2411` zimeondolewa kwenye Microsoft Foundry, kwa hiyo sampuli sasa zinatumia Mistral Large 3.
+> **Dokezo:** Matoleo ya awali ya somo hili yalitumia Mistral Large 2 (`Mistral-large-2407`). Modeli hiyo pamoja na mrithi wake `Mistral-large-2411` yameondolewa kwenye Microsoft Foundry, kwa hiyo sampuli sasa zinatumia Mistral Large 3.
 
-Ikilinganishwa na matoleo ya awali ya Mistral Large, modeli hii inatoa
+Ikilinganishwa na matoleo ya awali ya Mistral Large, modeli hii ina
 -  Dirisha kubwa zaidi la muktadha - hadi tokeni 256k
--  Uzani ulio wazi chini ya Leseni ya Apache 2.0, unaotumia usanifu wa Sparse Mixture-of-Experts (MoE)
--  Utendaji imara katika lugha nyingi - lugha zake ni pamoja na: Kiingereza, Kifaransa, Kijerumani, Kihispania, Kiitaliano, Kireno, Kiholanzi, Kirusi, Kichina, Kijapani, Kikorea, Kiarabu na Kihindi.
+-  Uzani wazi chini ya Leseni ya Apache 2.0, ikitumia usanifu wa Mchanganyiko wa Wataalamu wenye uchache (MoE) unaotumia usanifu
+-  Utendaji mzuri katika lugha nyingi - lugha zinazojumuishwa ni: Kiingereza, Kifaransa, Kijerumani, Kihispania, Kiitaliano, Kireno, Kiholanzi, Kirusi, Kichina, Kijapani, Kikorea, Kiarabu na Kihindi.
 
-Kwa vipengele hivi, Mistral Large hufanya vizuri katika 
-- *Uzalishaji Ulioimarishwa kwa Urejeshaji (RAG)* - kutokana na dirisha kubwa zaidi la muktadha
-- *Kuita Vitendaji* - modeli hii ina uwezo asilia wa kuita vitendaji unaowezesha muunganisho na zana na API za nje. Miito hii inaweza kufanywa sambamba au mmoja baada ya mwingine kwa mfuatano. 
-- *Uzalishaji wa Msimbo* - modeli hii hufanya vizuri katika uzalishaji wa msimbo wa Python, Java, TypeScript na C++. 
+Kwa vipengele hivi, Mistral Large hufanya vyema katika 
+- *Uzalishaji Ulioboreshwa kwa Urejeshaji (RAG)* - kutokana na dirisha kubwa zaidi la muktadha
+- *Utendaji wa Kazi* - modeli hii ina utendaji wa asili wa kazi unaowezesha kuunganishwa na zana na API za nje. Miito hii inaweza kufanywa sambamba au mmoja baada ya mwingine kwa mpangilio wa mfuatano. 
+- *Uzalishaji wa Msimbo* - modeli hii hufanya vyema katika uzalishaji wa Python, Java, TypeScript na C++. 
 
-### Mfano wa RAG unaotumia Mistral Large 3 
+### Mfano wa RAG kwa kutumia Mistral Large 3 
 
 Katika mfano huu, tunatumia Mistral Large 3 kutekeleza muundo wa RAG kwenye hati ya maandishi. Swali limeandikwa kwa Kikorea na linauliza kuhusu shughuli za mwandishi kabla ya chuo kikuu. 
 
-Inatumia modeli ya Cohere Embed v4 (`embed-v-4-0`) kuunda vekta za upachikaji za hati ya maandishi pamoja na swali. Kwa sampuli hii, inatumia kifurushi cha Python cha faiss kama hifadhi ya vekta. 
+Inatumia `text-embedding-3-small` (toleo la Azure `1`) kuunda embedding za hati na swali. An **embedding** ni orodha ya nambari zinazowakilisha maana ya maandishi; FAISS hutafuta orodha hizo ili kupata vifungu vinavyofanana. Hii inachukua nafasi ya huduma ya Cohere inayopangishwa `embed-v-4-0` ambayo itastaafishwa **1 Juni 2027**, bila kubadilisha zoezi la uzalishaji la Mistral.
 
-Sampuli zinaita Microsoft Foundry Models kwa kutumia kifurushi cha Python cha `openai` (`pip install openai`) kupitia kituo cha mwisho cha `/openai/v1/` kinachooana na OpenAI cha rasilimali ya Foundry. 
+Sambaza modeli ya embedding katika rasilimali iyo hiyo ya Foundry na uweke `AZURE_INFERENCE_EMBEDDINGS_MODEL` kuwa jina lake la usambazaji. Tekeleza upya kisanduku kizima cha urejeshaji ili kuzalisha upya **vektori zote za** hati na hoja na kujenga upya faharasa. Hata modeli mbili zikizalisha idadi sawa ya thamani, vektori zake haziwezi kutumika badala ya nyingine. Mabadiliko haya ya embedding hayatatui kizuizi cha mzunguko wa maisha cha uzalishaji wa Mistral.
 
-Kidokezo kinachotumwa kwa modeli ya Mistral kinajumuisha maswali pamoja na vipande vilivyorejeshwa vinavyofanana na swali. Kisha Modeli hutoa jibu la lugha ya kawaida. 
+Sampuli huita Microsoft Foundry Models kwa kutumia kifurushi cha `openai` Python (`pip install openai`) kupitia endpoint inayooana na OpenAI ya rasilimali ya Foundry. `/openai/v1/` endpoint. 
+
+Kidokezo kinachotumwa kwa modeli ya Mistral kinajumuisha maswali na vipande vilivyorejeshwa vinavyofanana na swali. Kisha Modeli hutoa jibu kwa lugha ya kawaida. 
 
 ```python 
 pip install faiss-cpu
@@ -80,7 +96,8 @@ chunk_size = 2048
 chunks = [text[i:i + chunk_size] for i in range(0, len(text), chunk_size)]
 len(chunks)
 
-embed_model_name = "embed-v-4-0" # Cohere Embed v4
+# Deploy text-embedding-3-small version 1; use it for both documents and queries.
+embed_model_name = os.environ.get("AZURE_INFERENCE_EMBEDDINGS_MODEL", "text-embedding-3-small")
 
 # The same client is used to create embeddings
 embed_response = client.embeddings.create(
@@ -94,10 +111,11 @@ text_embeddings = []
 for item in embed_response.data:
     length = len(item.embedding)
     text_embeddings.append(item.embedding)
-text_embeddings = np.array(text_embeddings)
+text_embeddings = np.array(text_embeddings, dtype=np.float32)
 
 
 d = text_embeddings.shape[1]
+# Rebuild from these new document vectors; do not reuse an index from another model.
 index = faiss.IndexFlatL2(d)
 index.add(text_embeddings)
 
@@ -108,7 +126,7 @@ question_embedding = client.embeddings.create(
     model=embed_model_name
 )
 
-question_embeddings = np.array(question_embedding.data[0].embedding)
+question_embeddings = np.array(question_embedding.data[0].embedding, dtype=np.float32)
 
 
 D, I = index.search(question_embeddings.reshape(1, -1), k=2) # distance, index
@@ -140,24 +158,24 @@ print(chat_response.choices[0].message.content)
 ```
 
 ## Mistral Small 
-Mistral Small ni modeli nyingine katika familia ya modeli za Mistral zilizo katika kundi la kwanza/biashara. Kama jina lake linavyodokeza, modeli hii ni Modeli Ndogo ya Lugha (SLM). Faida za kutumia Mistral Small ni kwamba: 
-- Huokoa Gharama ikilinganishwa na modeli za LLM za Mistral kama Mistral Large na NeMo - punguzo la bei la 80%
-- Muda mfupi wa kusubiri - majibu ya haraka ikilinganishwa na modeli za LLM za Mistral
-- Inayoweza kubadilika - inaweza kutekelezwa katika mazingira tofauti bila vizuizi vingi kuhusu rasilimali zinazohitajika. 
+Mistral Small ni modeli nyingine katika familia ya modeli za Mistral, katika kitengo cha/biashara cha kiwango cha juu. Kama jina linavyodokeza, modeli hii ni Modeli Ndogo ya Lugha (SLM). Faida za kutumia Mistral Small ni kwamba: 
+- Huokoa gharama ikilinganishwa na LLM za Mistral kama Mistral Large na NeMo - punguzo la bei la 80%
+- Muda mfupi wa kusubiri - majibu ya haraka ikilinganishwa na LLM za Mistral
+- Inabadilika - inaweza kusambazwa katika mazingira tofauti bila vikwazo vingi kuhusu rasilimali zinazohitajika. 
 
 
-Mistral Small inafaa sana kwa: 
-- Kazi zinazotegemea maandishi kama vile kufupisha, kuchanganua hisia na kutafsiri. 
-- Programu zinazopokea maombi ya mara kwa mara kutokana na gharama yake nafuu 
-- Kazi za msimbo zenye muda mfupi wa kusubiri kama vile ukaguzi na mapendekezo ya msimbo 
+Mistral Small inafaa kwa: 
+- Kazi zinazotegemea maandishi kama vile muhtasari, uchanganuzi wa hisia na tafsiri. 
+- Programu zinazopokea maombi ya mara kwa mara kutokana na ufanisi wake wa gharama 
+- Kazi za msimbo zinazohitaji muda mfupi wa kusubiri, kama vile ukaguzi na mapendekezo ya msimbo 
 
-> **Kumbuka:** Modeli asilia ya `Mistral-small` imeondolewa kwenye Microsoft Foundry. Sampuli zinatumia `mistral-small-2503` (Mistral Small 3.1). Modeli huondolewa kadri muda unavyopita, kwa hiyo angalia [ratiba ya kuondolewa kwa modeli za Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst) na utumie Mistral Small mpya zaidi inayopatikana kwenye katalogi yako ya Foundry ikiwa hii imeondolewa.
+> **Kizuizi cha mzunguko wa maisha:** `mistral-small-2503` iliondolewa tarehe **9 Oktoba 2026** na itastaafishwa tarehe **15 Februari 2027**. Usianzishe usambazaji mpya kwa zoezi hili. Angalia [ratiba ya kustaafishwa kwa modeli za Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst); mbadala lazima udumishe lengo la Mistral la ulinganisho huu na uwe na mkataba wa API uliothibitishwa.
 
 ## Kulinganisha Mistral Small na Mistral Large 
 
-Ili kuonyesha tofauti ya muda wa kusubiri kati ya Mistral Small na Large, endesha seli zilizo hapa chini. 
+Ili kuonyesha tofauti za muda wa kusubiri kati ya Mistral Small na Large, endesha visanduku vilivyo hapa chini. 
 
-Unapaswa kuona tofauti ya nyakati za majibu ya sekunde 3-5. Pia zingatia urefu na mtindo wa majibu kwa kidokezo kilekile.  
+Unapaswa kuona tofauti katika muda wa majibu wa sekunde 3-5. Pia zingatia urefu na mtindo wa majibu kwa kutumia kidokezo hicho hicho.  
 
 ```python 
 
@@ -237,22 +255,22 @@ Mistral NeMo ni modeli huria iliyotolewa chini ya Leseni ya Apache 2.0.
 
 Inachukuliwa kuwa toleo lililoboreshwa la LLM huria ya awali kutoka Mistral, Mistral 7B. 
 
-Baadhi ya vipengele vingine vya modeli ya NeMo ni: 
+Vipengele vingine vya modeli ya NeMo ni: 
 
-- *Uwekaji tokeni wenye ufanisi zaidi:* Modeli hii hutumia tokeniza ya Tekken badala ya tiktoken inayotumika zaidi. Hii huwezesha utendaji bora zaidi katika lugha na msimbo zaidi. 
+- *Uwekaji tokeni wenye ufanisi zaidi:* Modeli hii hutumia tokenizer ya Tekken badala ya tiktoken inayotumiwa zaidi. Hii huwezesha utendaji bora katika lugha na msimbo mwingi zaidi. 
 
-- *Urekebishaji-faini:* Modeli msingi inapatikana kwa ajili ya urekebishaji-faini. Hii huleta unyumbufu zaidi kwa hali za matumizi zinazoweza kuhitaji urekebishaji-faini. 
+- *Urekebishaji wa kina:* Modeli ya msingi inapatikana kwa urekebishaji wa kina. Hii huongeza unyumbufu kwa hali za matumizi zinazoweza kuhitaji urekebishaji wa kina. 
 
-- *Uwezo Asilia wa Kuita Vitendaji* - Kama Mistral Large, modeli hii imefunzwa kutumia kuita vitendaji. Hii huifanya kuwa ya kipekee kama mojawapo ya modeli huria za kwanza kufanya hivyo. 
+- *Utendaji wa kuita kazi:* Mistral iliifunza NeMo kutumia utendaji wa kuita kazi, kumaanisha kuwa modeli inaweza kuiomba misimbo yako itekeleze zana. Mazingira yako ya wakati wa utekelezaji lazima yaunge mkono miito ya zana pia. Katika ukaguzi huu, Foundry Local ilikataa ombi la zana ya utendaji kwa toleo la NeMo la CPU, kwa hiyo jaribu usanidi wako kwanza.
 
 
-### Kulinganisha Tokeniza 
+### Kulinganisha Tokenizer 
 
 Katika sampuli hii, tutaangalia jinsi Mistral NeMo inavyoshughulikia uwekaji tokeni ikilinganishwa na Mistral Large. 
 
-Sampuli zote mbili hutumia kidokezo kilekile. Mistral NeMo ilianzisha tokeniza ya Tekken, ambayo huhitaji tokeni chache kuliko tokeniza ya zamani ya SentencePiece iliyotumiwa na matoleo ya awali ya Mistral Large. Mistral Large 3 sasa pia hutumia Tekken, kwa hiyo unapaswa kuona sampuli zote mbili zikirejesha idadi sawa ya tokeni. 
+Sampuli zote mbili hutumia kidokezo kilekile. Mistral NeMo ilianzisha tokenizer ya Tekken, inayohitaji tokeni chache kuliko tokenizer ya zamani ya SentencePiece iliyotumiwa na matoleo ya awali ya Mistral Large. Mistral Large 3 sasa pia hutumia Tekken, kwa hiyo sampuli zote mbili zinapaswa kurudisha idadi sawa ya tokeni. 
 
-> **Kumbuka:** Mistral NeMo haitolewi tena katika katalogi ya modeli za Microsoft Foundry. Sampuli za tokeniza zilizo hapa chini huendeshwa ndani ya kifaa kwa kutumia kifurushi cha `mistral-common`, ambacho hupakua faili ya tokeniza ya kila modeli kutoka Hugging Face, kwa hiyo hazihitaji utumiaji wa modeli wala ufunguo wa API.
+> **Dokezo:** Mistral NeMo haitolewi tena katika katalogi ya modeli za Microsoft Foundry. Sampuli za tokenizer zilizo hapa chini huendeshwa ndani kwa kutumia `mistral-common` kifurushi, ambacho hupakua faili ya tokenizer ya kila modeli kutoka Hugging Face, kwa hiyo hazihitaji usambazaji wa modeli au ufunguo wa API.
 
 ```bash
 pip install "mistral-common[hf-hub]"
@@ -372,7 +390,7 @@ print(len(tokens))
 
 ## Kujifunza hakuishii hapa, endelea na safari
 
-Baada ya kukamilisha somo hili, tembelea [mkusanyiko wetu wa Mafunzo ya AI Zalishi](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili kuendelea kukuza maarifa yako kuhusu AI Zalishi!
+Baada ya kukamilisha somo hili, angalia [mkusanyiko wetu wa Kujifunza AI Zalishi](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili kuendelea kuongeza maarifa yako kuhusu AI Zalishi!!
 
 ---
 

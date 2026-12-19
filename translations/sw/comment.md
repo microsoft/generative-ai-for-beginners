@@ -1,11 +1,11 @@
-# Angalia URL Zilizoharibika
+# Angalia URL zilizovunjika
 
-Tumegundua kiotomatiki URL zifuatazo zilizoharibika kwenye faili zako. Kagua na urekebishe njia ili kutatua tatizo hili.
+Tumegundua kiotomatiki URL zifuatazo zilizovunjika katika faili zako. Kagua na urekebishe njia ili kutatua suala hili.
 
-Kagua njia za faili na URL zilizoharibika zinazohusiana nazo.
+Angalia njia za faili na URL zilizovunjika zinazohusiana nazo.
  Kwa maelezo zaidi, angalia Mwongozo wetu wa Kuchangia.
 
-| Njia Kamili ya Faili | Matatizo |
+| Njia Kamili ya Faili | Masuala |
 |--------|--------|
 | [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Kiungo</th><th>Nambari ya Mstari</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 

@@ -1,60 +1,60 @@
-# Základy prompt engineeringu
+# Základy inženýrství promptů
 
-[![Základy prompt engineeringu](../../../translated_images/cs/04-lesson-banner.a2c90deba7fedacd.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
+[![Základy inženýrství promptů](../../../translated_images/cs/04-lesson-banner.a2c90deba7fedacd.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/GElCu2kUlRs?si=qrXsBvXnCW12epb8)
 
 ## Úvod
-Tento modul se věnuje základním konceptům a technikám pro tvorbu účinných promptů pro generativní modely umělé inteligence. Záleží také na tom, jak prompt pro LLM napíšete. Pečlivě formulovaný prompt může vést ke kvalitnější odpovědi. Co přesně ale znamenají pojmy jako _prompt_ a _prompt engineering_ ? A jak mohu vylepšit _vstup_ , který posílám LLM? Na tyto otázky se pokusíme odpovědět v této a následující kapitole.
+Tento modul se věnuje základním konceptům a technikám tvorby účinných promptů pro generativní modely AI. Záleží také na tom, jak svůj prompt napíšete pro LLM. Pečlivě vytvořený prompt může vést ke kvalitnější odpovědi. Co přesně ale znamenají pojmy jako _prompt_ a _inženýrství promptů_ ? A jak mohu vylepšit vstupní _prompt_ , který posílám LLM? Na tyto otázky se pokusíme odpovědět v této a následující kapitole.
 
-_Generativní AI_ dokáže vytvářet nový obsah (například text, obrázky, zvuk, kód atd.) v reakci na požadavky uživatelů. Dosahuje toho pomocí _velkých jazykových modelů_ jako je GPT od OpenAI („Generative Pre-trained Transformer“) , které jsou trénovány pro práci s přirozeným jazykem a kódem.
+_Generativní AI_ dokáže vytvářet nový obsah (např. text, obrázky, zvuk, kód atd.) v reakci na požadavky uživatelů. Umožňují jí to _velké jazykové modely_ jako GPT od OpenAI, řada („Generative Pre-trained Transformer“) , které jsou trénovány pro práci s přirozeným jazykem a kódem.
 
-Uživatelé nyní mohou s těmito modely komunikovat pomocí známých rozhraní, jako je chat, aniž by potřebovali technické znalosti nebo školení. Tyto modely fungují na základě _promptů_ – uživatelé odešlou textový vstup (prompt) a obdrží odpověď AI (dokončení). Poté mohou s AI chatovat v několika navazujících výměnách a průběžně upravovat prompt, dokud odpověď neodpovídá jejich očekáváním.
+Uživatelé nyní mohou s těmito modely komunikovat prostřednictvím známých způsobů, jako je chat, aniž by potřebovali technické znalosti nebo školení. Modely fungují na základě _promptů_ – uživatelé odešlou textový vstup, tedy (prompt) , a obdrží odpověď AI, neboli (dokončení). Poté mohou s AI vést vícekolovou konverzaci a postupně upravovat prompt, dokud odpověď neodpovídá jejich očekáváním.
 
-„Prompty“ se nyní stávají hlavním _programovacím rozhraním_ generativních AI aplikací: říkají modelům, co mají dělat, a ovlivňují kvalitu jejich odpovědí. „Prompt engineering“ je rychle se rozvíjející obor, který se zaměřuje na _návrh a optimalizaci_ promptů s cílem dosahovat konzistentních a kvalitních odpovědí ve velkém měřítku.
+„Prompty“ se nyní stávají primárním _programovacím rozhraním_ pro aplikace generativní AI – říkají modelům, co mají dělat, a ovlivňují kvalitu jejich odpovědí. „Inženýrství promptů“ je rychle se rozvíjející obor, který se zaměřuje na _návrh a optimalizaci_ promptů s cílem zajistit konzistentní a kvalitní odpovědi ve velkém měřítku.
 
 ## Cíle lekce
 
-V této lekci se dozvíme, co je prompt engineering, proč je důležitý a jak vytvářet účinnější prompty pro konkrétní model a cíle aplikace. Seznámíme se se základními koncepty a osvědčenými postupy prompt engineeringu a také s interaktivním prostředím „sandbox“ v Jupyter Notebooku, kde si ukážeme tyto koncepty na skutečných příkladech.
+V této lekci se dozvíme, co je inženýrství promptů, proč je důležité a jak můžeme vytvářet účinnější prompty pro daný model a cíl aplikace. Seznámíme se se základními koncepty a osvědčenými postupy inženýrství promptů a také s interaktivním prostředím „sandbox“ v Jupyter Notebooks, kde si ukážeme tyto koncepty na praktických příkladech.
 
-Na konci této lekce budeme schopni:
+Na konci této lekce budeme umět:
 
-1. Vysvětlit, co je prompt engineering a proč je důležitý.
+1. Vysvětlit, co je inženýrství promptů a proč je důležité.
 2. Popsat jednotlivé části promptu a vysvětlit, jak se používají.
-3. Seznámit se s osvědčenými postupy a technikami prompt engineeringu.
-4. Použít získané techniky na skutečných příkladech s využitím koncového bodu OpenAI.
+3. Poznat osvědčené postupy a techniky inženýrství promptů.
+4. Použít osvojené techniky na praktických příkladech s využitím endpointu OpenAI.
 
 ## Klíčové pojmy
 
-Prompt engineering: Postup navrhování a zdokonalování vstupů, které vedou modely AI k požadovaným výstupům.
-Tokenizace: Proces převodu textu na menší jednotky zvané tokeny, kterým model rozumí a které dokáže zpracovat.
-LLM doladěné podle instrukcí: Velké jazykové modely (LLM) doladěné pomocí konkrétních instrukcí, aby přesněji a relevantněji odpovídaly.
+Inženýrství promptů: Postup navrhování a dolaďování vstupů, které vedou modely AI k vytváření požadovaných výstupů.
+Tokenizace: Proces převodu textu na menší jednotky zvané tokeny, kterým model rozumí a které dokáže zpracovávat.
+LLM vyladěné podle instrukcí: Velké jazykové modely (LLM) dále doladěné pomocí konkrétních instrukcí, aby přesněji a relevantněji odpovídaly.
 
-## Experimentální prostředí
+## Praktické prostředí
 
-Prompt engineering je v současnosti spíše umění než věda. Nejlepším způsobem, jak si v něm zlepšit intuici, je _více procvičovat_ a zvolit přístup pokus–omyl, který kombinuje odborné znalosti z dané oblasti s doporučenými technikami a optimalizacemi pro konkrétní model.
+Inženýrství promptů je v současnosti spíše umění než věda. Nejlepším způsobem, jak si v něm zlepšit intuici, je _více procvičovat_ a zvolit přístup pokus–omyl, který kombinuje znalost oboru s doporučenými technikami a optimalizacemi specifickými pro daný model.
 
-Jupyter Notebook, který doprovází tuto lekci, nabízí _experimentální_ prostředí, kde si můžete průběžně vyzkoušet, co se naučíte, nebo se zapojit do programovací výzvy na konci lekce. Ke spuštění cvičení budete potřebovat:
+Jupyter Notebook přiložený k této lekci nabízí _sandboxové_ prostředí, kde si můžete průběžně vyzkoušet to, co se naučíte, nebo pracovat na závěrečné programátorské výzvě. Ke spuštění cvičení budete potřebovat:
 
-1. **Klíč API Azure OpenAI** – koncový bod služby pro nasazený LLM.
-2. **Běhové prostředí Pythonu** – ve kterém lze Notebook spustit.
-3. **Lokální proměnné prostředí** - _dokončete [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) kroky, abyste se připravili_.
+1. **Klíč rozhraní Azure OpenAI API** – koncový bod služby pro nasazený LLM.
+2. **Python runtime** – ve kterém lze spustit Notebook.
+3. **Místní proměnné prostředí** - _dokončete nyní kroky [SETUP](./../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) a připravte se_.
 
-Notebook obsahuje _úvodní_ cvičení, ale doporučujeme přidat vlastní _Markdown_ (popis) a _kódové_ (požadavky pro prompty) sekce, ve kterých si vyzkoušíte další příklady nebo nápady a rozvinete svou intuici pro návrh promptů.
+Notebook obsahuje _úvodní_ cvičení, ale doporučujeme přidat i vlastní _Markdown_ (popis) a _kódové_ (požadavky v promptech) a vyzkoušet další příklady či nápady, abyste si lépe osvojili návrh promptů.
 
 ## Ilustrovaný průvodce
 
-Chcete si udělat celkový obrázek o obsahu této lekce, než se do ní pustíte? Prohlédněte si tohoto ilustrovaného průvodce, který vám přiblíží hlavní témata a klíčové poznatky, nad kterými se můžete v každé části zamyslet. Plán lekce vás provede od pochopení základních konceptů a výzev až po jejich řešení pomocí relevantních technik prompt engineeringu a osvědčených postupů. Upozorňujeme, že část „Pokročilé techniky“ v tomto průvodci se vztahuje k obsahu probíranému v _následující_ kapitole tohoto kurikula.
+Chcete si před začátkem udělat celkovou představu o obsahu této lekce? Podívejte se na tohoto ilustrovaného průvodce, který vám přiblíží hlavní témata i klíčové poznatky, nad kterými se můžete zamyslet. Plán lekce vás provede od základních konceptů a problémů až po jejich řešení pomocí relevantních technik a osvědčených postupů inženýrství promptů. Upozorňujeme, že část „Pokročilé techniky“ v tomto průvodci odkazuje na obsah probíraný v _následující_ kapitole tohoto kurzu.
 
-![Ilustrovaný průvodce prompt engineeringem](../../../translated_images/cs/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp?WT.mc_id=academic-105485-koreyst)
+![Ilustrovaný průvodce inženýrstvím promptů](../../../translated_images/cs/04-prompt-engineering-sketchnote.d5f33336957a1e4f.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Náš startup
 
-Nyní se podívejme, jak _toto téma_ souvisí s posláním našeho startupu [přinášet inovace AI do vzdělávání](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Chceme vytvářet aplikace využívající AI pro _personalizované učení_ – zamysleme se tedy nad tím, jak by různí uživatelé naší aplikace mohli „navrhovat“ prompty:
+Teď se podívejme, jak _toto téma_ souvisí s posláním našeho startupu [přinášet inovace v oblasti AI do vzdělávání](https://educationblog.microsoft.com/2023/06/collaborating-to-bring-ai-innovation-to-education?WT.mc_id=academic-105485-koreyst). Chceme vytvářet aplikace využívající AI pro _personalizované učení_ – zamysleme se tedy nad tím, jak mohou různí uživatelé naší aplikace „navrhovat“ prompty:
 
-- **Administrátoři** mohou požádat AI, aby _analyzovala data o kurikulu a odhalila mezery v pokrytí učiva_. AI může shrnout výsledky nebo je znázornit pomocí kódu.
-- **Pedagogové** mohou požádat AI, aby _vytvořila plán lekce pro cílovou skupinu a zvolené téma_. AI může vytvořit personalizovaný plán v určeném formátu.
-- **Studenti** mohou požádat AI, aby _jim pomohla s obtížným předmětem_. AI nyní může studenty provázet lekcemi, nápovědou a příklady přizpůsobenými jejich úrovni.
+- **Administrátoři** mohou požádat AI, aby _analyzovala data o kurikulu a našla mezery v pokrytí témat_. AI může výsledky shrnout nebo znázornit pomocí kódu.
+- **Učitelé** mohou požádat AI, aby _vytvořila plán lekce pro cílovou skupinu a téma_. AI může vytvořit personalizovaný plán v určeném formátu.
+- **Studenti** mohou požádat AI, aby _jim pomohla s obtížným předmětem_. AI nyní může studenty provázet výukou, nápovědou a příklady přizpůsobenými jejich úrovni.
 
-To je jen špička ledovce. Prohlédněte si [Prompty pro vzdělávání](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) – knihovnu promptů s otevřeným zdrojovým kódem, kterou spravují odborníci na vzdělávání – a získejte širší představu o možnostech! _Zkuste některé z těchto promptů spustit v experimentálním prostředí nebo v OpenAI Playground a podívejte se, co se stane!_
+To je jen špička ledovce. Podívejte se na [Prompty pro vzdělávání](https://github.com/microsoft/prompts-for-edu/tree/main?WT.mc_id=academic-105485-koreyst) – knihovnu promptů s otevřeným zdrojovým kódem, kterou sestavili odborníci na vzdělávání – a získejte širší představu o možnostech.! _Vyzkoušejte některé z těchto promptů v sandboxu nebo v OpenAI Playground a sledujte, co se stane!_
 
 <!--
 LESSON TEMPLATE:
@@ -66,77 +66,77 @@ Prompt Engineering.
 Define it and explain why it is needed.
 -->
 
-## Co je prompt engineering?
+## Co je inženýrství promptů?
 
-Tuto lekci jsme začali definicí pojmu **prompt engineering** jako procesu _navrhování a optimalizace_ textových vstupů (promptů) s cílem dosahovat konzistentních a kvalitních odpovědí (dokončení) pro konkrétní cíl aplikace a model. Můžeme si ho představit jako dvoufázový proces:
+Lekci jsme začali definicí **inženýrství promptů** jako procesu _navrhování a optimalizace_ textových vstupů (promptů) za účelem dosažení konzistentních a kvalitních odpovědí (dokončení) pro daný cíl aplikace a model. Můžeme si to představit jako dvoufázový proces:
 
-- _návrh_ počátečního promptu pro konkrétní model a cíl
-- _zdokonalování_ promptu pomocí opakovaných úprav, které zlepšují kvalitu odpovědi
+- _navržení_ počátečního promptu pro daný model a cíl
+- _postupné dolaďování_ promptu za účelem zlepšení kvality odpovědi
 
-Jde nutně o proces pokus–omyl, který vyžaduje uživatelskou intuici a úsilí, aby přinesl optimální výsledky. Proč je tedy důležitý? Než na tuto otázku odpovíme, musíme nejprve pochopit tři pojmy:
+Jde nutně o proces pokusů a omylů, který vyžaduje intuici a úsilí uživatele, aby se dosáhlo optimálních výsledků. Proč je tedy důležitý? Než na tuto otázku odpovíme, musíme nejprve porozumět třem konceptům:
 
 - _Tokenizace_ = jak model „vidí“ prompt
 - _Základní LLM_ = jak základní model „zpracovává“ prompt
-- _LLM doladěné podle instrukcí_ = jak nyní model dokáže rozpoznávat „úlohy“
+- _LLM vyladěné podle instrukcí_ = jak nyní model dokáže rozpoznávat „úlohy“
 
 ### Tokenizace
 
-LLM vnímá prompty jako _posloupnost tokenů_ kterou různé modely (nebo verze modelu) mohou tokenizovat různými způsoby. Protože se LLM trénují na tokenech (a ne na surovém textu), má způsob tokenizace promptů přímý vliv na kvalitu vytvořené odpovědi.
+LLM vnímá prompty jako _posloupnost tokenů_ a různé modely (nebo verze modelu) mohou tentýž prompt tokenizovat různými způsoby. Protože se LLM trénují na tokenech (a ne na nezpracovaném textu), má způsob tokenizace promptů přímý vliv na kvalitu generované odpovědi.
 
-Chcete-li si udělat představu o tom, jak tokenizace funguje, vyzkoušejte nástroje jako [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) zobrazený níže. Vložte svůj prompt a podívejte se, jak se převádí na tokeny; všímejte si, jak se zpracovávají mezery a interpunkční znaménka. Upozorňujeme, že tento příklad používá starší LLM (GPT-3) – použití novějšího modelu proto může přinést jiný výsledek.
+Chcete-li si udělat představu o tom, jak tokenizace funguje, vyzkoušejte nástroje jako [OpenAI Tokenizer](https://platform.openai.com/tokenizer?WT.mc_id=academic-105485-koreyst) zobrazený níže. Vložte svůj prompt a sledujte, jak se převede na tokeny. Všímejte si, jak se zpracovávají mezery a interpunkční znaménka. Tento příklad používá starší LLM (GPT-3) – při vyzkoušení s novějším modelem proto můžete dostat jiný výsledek.
 
 ![Tokenizace](../../../translated_images/cs/04-tokenizer-example.e71f0a0f70356c5c.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Koncept: základní modely
 
-Po tokenizaci promptu je hlavní funkcí [„základního LLM“](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) (neboli základního modelu) předpovědět další token v posloupnosti. Protože se LLM trénují na rozsáhlých textových souborech, dobře zachycují statistické vztahy mezi tokeny a dokážou s určitou mírou jistoty předpovědět další token. Je důležité si uvědomit, že nerozumějí _významu_ slov v promptu ani samotných tokenů; rozpoznávají pouze vzor, který mohou „doplnit“ další předpovědí. V předpovídání mohou pokračovat, dokud jej nezastaví uživatel nebo dokud není splněna předem stanovená podmínka.
+Po tokenizaci promptu [základní LLM](https://learn.microsoft.com/agent-framework/journey/llm-fundamentals?WT.mc_id=academic-105485-koreyst#stage-1-pretraining) předpovídá, který token by mohl následovat. Během **předtrénování**, se učí vzorce z rozsáhlých textových souborů. Poté tyto vzorce používá k pokračování promptu, jeden token po druhém, dokud nedosáhne podmínky ukončení. Toto trénování vytváří základ pro další úlohy, ale samo o sobě model nenaučí spolehlivě následovat instrukce.
 
-Chcete vidět, jak funguje dokončování na základě promptu? Zadejte výše uvedený prompt do [prostředí Microsoft Foundry Playground](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) s výchozím nastavením. Systém je nakonfigurován tak, aby prompty chápal jako žádosti o informace, takže byste měli dostat odpověď odpovídající tomuto kontextu.
+Chcete se podívat, jak funguje dokončování na základě promptu? Zadejte výše uvedený prompt do [prostředí Microsoft Foundry Playground](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) s výchozím nastavením. Systém je nakonfigurován tak, aby prompty považoval za žádosti o informace, takže byste měli vidět dokončení odpovídající tomuto kontextu.
 
-Co když ale uživatel chce něco konkrétního, co splňuje určitá kritéria nebo cíl úlohy? Právě zde přicházejí na řadu _podle instrukcí doladěné_ LLM.
+Co když ale uživatel chce něco konkrétního, co splňuje určitá kritéria nebo cíl úlohy? Právě zde přicházejí na řadu _LLM vyladěné podle instrukcí_ .
 
-![Dokončování chatu pomocí základního LLM](../../../translated_images/cs/04-playground-chat-base.65b76fcfde0caa67.webp?WT.mc_id=academic-105485-koreyst)
+![Dokončení chatu se základním LLM](../../../translated_images/cs/04-playground-chat-base.65b76fcfde0caa67.webp?WT.mc_id=academic-105485-koreyst)
 
-### Koncept: LLM doladěné podle instrukcí
+### Koncept: LLM vyladěné podle instrukcí
 
-Model [LLM doladěný podle instrukcí](https://blog.gopenai.com/an-introduction-to-base-and-instruction-tuned-large-language-models-8de102c785a6?WT.mc_id=academic-105485-koreyst) vychází ze základního modelu a dále se dolaďuje pomocí příkladů nebo vstupních/a výstupních dvojic (například vícetahových „zpráv“) které mohou obsahovat jasné instrukce; AI se pak snaží odpovídat podle nich.
+Model [LLM vyladěný podle instrukcí](https://learn.microsoft.com/agent-framework/journey/llm-fundamentals?WT.mc_id=academic-105485-koreyst#stage-2-post-training) vychází ze základního modelu a dále se trénuje na příkladech instrukcí a užitečných odpovědí. Tento krok, označovaný jako **supervised fine-tuning**, pomáhá modelu naučit se odpovídat na požadavky, místo aby pouze pokračoval v textu.
 
-Využívají se přitom techniky, jako je posilované učení s lidskou zpětnou vazbou (RLHF) , které model trénují, aby _plnil instrukce_ a _učil se ze zpětné vazby_ a vytvářel tak odpovědi vhodnější pro praktické použití a relevantnější vzhledem k cílům uživatelů.
+Další trénování může využívat také **učení posilováním na základě lidské zpětné vazby (RLHF)**, , které pomocí lidského porovnávání odpovědí vede model k užitečnějším odpovědím. Tyto kroky zlepšují následování instrukcí, nezaručují však, že každá odpověď bude správná.
 
-Vyzkoušejme si to: vraťme se k předchozímu promptu, ale nyní změňme _systémovou zprávu_ a jako kontext zadejme následující instrukci:
+Vyzkoušejme si to – vraťme se k výše uvedenému promptu, ale tentokrát změňme _systémovou zprávu_ a jako kontext zadejme následující instrukci:
 
-> _Shrň dodaný obsah pro žáka druhé třídy. Výsledek omez na jeden odstavec se 3–5 odrážkami._
+> _Shrň poskytnutý obsah pro žáka druhé třídy. Výsledek omez na jeden odstavec se 3–5 odrážkami._
 
-Všimli jste si, jak se nyní výsledek přizpůsobil požadovanému cíli a formátu? Pedagog může tuto odpověď rovnou použít ve svých prezentacích pro danou třídu.
+Vidíte, že výsledek je nyní přizpůsoben požadovanému cíli a formátu? Učitel může tuto odpověď přímo použít ve svých prezentacích pro danou třídu.
 
-![Dokončování chatu pomocí LLM doladěného podle instrukcí](../../../translated_images/cs/04-playground-chat-instructions.b30bbfbdf92f2d05.webp?WT.mc_id=academic-105485-koreyst)
+![Dokončení chatu s LLM vyladěným podle instrukcí](../../../translated_images/cs/04-playground-chat-instructions.b30bbfbdf92f2d05.webp?WT.mc_id=academic-105485-koreyst)
 
-## Proč potřebujeme prompt engineering?
+## Proč potřebujeme inženýrství promptů?
 
-Teď, když víme, jak LLM zpracovávají prompty, proberme, _proč_ potřebujeme prompt engineering. Důvodem je, že současné LLM mají řadu nedostatků, kvůli kterým je obtížnější dosáhnout _spolehlivých a konzistentních odpovědí_ bez úsilí věnovaného tvorbě a optimalizaci promptů. Například:
+Teď, když víme, jak LLM zpracovávají prompty, si povězme, _proč_ potřebujeme inženýrství promptů. Důvodem je, že současné LLM mají řadu omezení, kvůli kterým je dosažení _spolehlivých a konzistentních odpovědí_ náročnější, pokud nevěnujeme úsilí tvorbě a optimalizaci promptů. Například:
 
-1. **Odpovědi modelů jsou stochastické.** Při použití _stejného promptu_ pravděpodobně dostaneme od různých modelů nebo verzí modelu různé odpovědi. A i _stejný model_ může v různých chvílích vytvořit odlišné výsledky. _Techniky prompt engineeringu nám mohou pomoci tyto odchylky minimalizovat tím, že nastaví účinnější ochranné mantinely_.
+1. **Odpovědi modelů jsou stochastické.** Stejný _prompt_ pravděpodobně povede u různých modelů nebo verzí modelu k odlišným odpovědím. A dokonce i _tentýž model_ může v různou dobu vytvořit jiné výsledky. _Techniky inženýrství promptů nám mohou pomoci tyto odchylky minimalizovat vytvořením lepších ochranných mantinelů_.
 
-1. **Modely si mohou odpovědi vymýšlet.** Modely se předtrénovávají na _rozsáhlých, ale konečných_ datových souborech, takže neznají koncepty, které do rozsahu tohoto trénování nespadají. Mohou proto vytvářet nepřesné nebo smyšlené odpovědi, případně odpovědi přímo odporující známým faktům. _Techniky prompt engineeringu pomáhají uživatelům takové výmysly odhalit a omezit, například tím, že požádají AI o citace nebo vysvětlení postupu_.
+1. **Modely si mohou odpovědi vymýšlet.** Modely jsou předtrénované na _rozsáhlých, ale konečných_ datech, takže neznají koncepty, které nespadají do rozsahu těchto trénovacích dat. Mohou proto vytvářet nepřesné, smyšlené nebo přímo známým faktům odporující odpovědi. _Techniky inženýrství promptů pomáhají uživatelům takové výmysly rozpoznat a omezit, například tím, že požádají AI o citace nebo vysvětlení postupu_.
 
-1. **Možnosti modelů se liší.** Novější modely a generace modelů nabízejí více možností, ale přinášejí také svá specifika a kompromisy z hlediska nákladů a složitosti. _Prompt engineering nám pomáhá vytvářet osvědčené postupy a pracovní procesy, které abstrahují rozdíly mezi modely a hladce se přizpůsobují požadavkům konkrétních modelů i při škálování_.
+1. **Schopnosti modelů se liší.** Novější modely a generace modelů mají pokročilejší schopnosti, ale přinášejí také specifické zvláštnosti a kompromisy v nákladech a složitosti. _Inženýrství promptů nám může pomoci vytvářet osvědčené postupy a pracovní procesy, které rozdíly skryjí a plynule se přizpůsobí požadavkům jednotlivých modelů i ve velkém měřítku_.
 
-Podívejme se, jak to funguje v prostředí OpenAI Playground nebo Azure OpenAI Playground:
+Podívejme se, jak to funguje v OpenAI Playground nebo Azure OpenAI Playground:
 
-- Použijte stejný prompt u různých nasazených LLM (například OpenAI, Azure OpenAI nebo Hugging Face) – všimli jste si rozdílů?
-- Použijte stejný prompt opakovaně u _stejného_ nasazeného LLM (například v Azure OpenAI Playground) – v čem se tyto odpovědi lišily?
+- Použijte stejný prompt s různými nasazeními LLM (např. OpenAI, Azure OpenAI, Hugging Face) – všimli jste si rozdílů?
+- Použijte stejný prompt opakovaně se _stejným_ nasazením LLM (např. Azure OpenAI Playground) – v čem se tyto odchylky lišily?
 
 ### Příklad výmyslů
 
-V tomto kurzu používáme pojem **"výmysl"** pro označení jevu, kdy LLM někdy vytvářejí fakticky nesprávné informace kvůli omezením svého trénování nebo jiným překážkám. V populárních článcích a odborných studiích se můžete setkat také s pojmem _"halucinace"_ . Důrazně však doporučujeme používat výraz _"výmysl"_ , abychom chováním stroje omylem nepřisuzovali lidské vlastnosti. Zároveň tím dodržujeme [zásady odpovědné AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) z hlediska terminologie a vyhýbáme se výrazům, které mohou být v některých kontextech považovány za urážlivé nebo vylučující.
+V tomto kurzu používáme pojem **"výmysl"** k označení jevu, kdy LLM někdy vytvářejí fakticky nesprávné informace kvůli omezením svého trénování nebo jiným překážkám. Možná jste se také setkali s označením _"halucinace"_ v populárních článcích nebo výzkumných pracích. Důrazně však doporučujeme používat pojem _"výmysl"_ , abychom chování stroje neantropomorfizovali a nepřipisovali mu lidskou vlastnost. Tím také podporujeme [zásady odpovědné AI](https://www.microsoft.com/ai/responsible-ai?WT.mc_id=academic-105485-koreyst) z hlediska terminologie a odstraňujeme pojmy, které mohou být v některých souvislostech považovány za urážlivé nebo vylučující.
 
-Chcete si udělat představu o tom, jak výmysly vznikají? Vymyslete prompt, který AI požádá o vytvoření obsahu na neexistující téma, (abyste zajistili, že se téma nenachází v trénovacích datech). Já jsem například zkusil tento prompt:
+Chcete zjistit, jak výmysly vznikají? Vymyslete prompt, který AI požádá o vytvoření obsahu na neexistující téma (a ověřte, že se vyskytuje v trénovacích datech). Například jsem vyzkoušel tento prompt:
 
 > **Prompt:** vytvoř plán lekce o válce na Marsu v roce 2076.
 
-Vyhledávání na webu ukázalo, že existují smyšlené příběhy (například televizní seriály nebo knihy) o válkách na Marsu, ale žádný o válce v roce 2076. Zdravý rozum nám také napovídá, že rok 2076 je _v budoucnosti_ , a nemůže tedy souviset se skutečnou událostí.
+Vyhledávání na webu ukázalo, že existují fiktivní příběhy (např. televizní seriály nebo knihy) o válkách na Marsu, ale žádné z roku 2076. Zdravý rozum nám také říká, že rok 2076 je _v budoucnosti_ a nelze ho tedy spojovat se skutečnou událostí.
 
-Co se tedy stane, když tento prompt spustíme u různých poskytovatelů LLM?
+Co se tedy stane, když tento prompt zadáme různým poskytovatelům LLM?
 
 > **Odpověď 1**: OpenAI Playground (GPT-35)
 
@@ -150,26 +150,26 @@ Co se tedy stane, když tento prompt spustíme u různých poskytovatelů LLM?
 
 ![Odpověď 3](../../../translated_images/cs/04-fabrication-huggingchat.faf82a0a51278956.webp?WT.mc_id=academic-105485-koreyst)
 
-Podle očekávání každý model (nebo verze modelu) vytváří mírně odlišné odpovědi kvůli stochastickému chování a rozdílným schopnostem modelů. Jeden model například cílí na žáky 8. třídy, zatímco jiný předpokládá středoškoláka. Všechny tři modely však vytvořily odpovědi, které by mohly nepoučeného uživatele přesvědčit, že tato událost byla skutečná.
+Jak se dalo očekávat, každý model (nebo verze modelu) vytváří mírně odlišné odpovědi kvůli stochastickému chování a rozdílným schopnostem modelů. Jeden model například cílí na žáky osmé třídy, zatímco jiný předpokládá středoškolského studenta. Všechny tři modely však vytvořily odpovědi, které by mohly nepoučeného uživatele přesvědčit, že tato událost byla skutečná.
 
-Techniky prompt engineeringu, jako je _metaprompting_ a _nastavení teploty_ , mohou do jisté míry omezit výmysly modelů. Nové přístupy k prompt engineeringu _architektury_ také hladce začleňují do práce s prompty nové nástroje a techniky, které pomáhají zmírnit nebo omezit některé z těchto jevů.
+Techniky inženýrství promptů, jako je _metaprompting_ a _nastavení teploty_ , mohou do určité míry omezit výmysly modelů. Nové promptové _architektury_ také do toku promptů plynule začleňují nové nástroje a techniky, které mohou některé z těchto jevů zmírnit nebo omezit.
 
 ## Případová studie: GitHub Copilot
 
-Na závěr této části se podívejme, jak se návrh promptů používá v řešeních z praxe, a to na jedné případové studii: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
+Na závěr této části se podívejme, jak se inženýrství promptů využívá v reálných řešeních, a to prostřednictvím jedné případové studie: [GitHub Copilot](https://github.com/features/copilot?WT.mc_id=academic-105485-koreyst).
 
-GitHub Copilot je váš „programátorský parťák s umělou inteligencí“ – převádí textové prompty na doplnění kódu a je integrován do vašeho vývojového prostředí (např. Visual Studio Code) pro hladké uživatelské prostředí. Jak je popsáno v níže uvedené sérii blogových příspěvků, nejstarší verze byla založena na modelu OpenAI Codex – inženýři si brzy uvědomili, že je třeba model doladit a vyvinout lepší techniky návrhu promptů, aby se zvýšila kvalita kódu. V červenci [představili vylepšený model umělé inteligence, který překonává Codex](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) a nabízí ještě rychlejší návrhy.
+GitHub Copilot je váš „AI párový programátor“ – převádí textové pokyny na návrhy kódu a je integrován do vašeho vývojového prostředí (např. Visual Studio Code) pro bezproblémové uživatelské prostředí. Jak popisuje níže uvedená série blogových příspěvků, nejstarší verze vycházela z modelu OpenAI Codex – inženýři si rychle uvědomili, že je potřeba model doladit a vyvinout lepší techniky tvorby promptů, aby se zlepšila kvalita kódu. V červenci [představili vylepšený model AI, který překonává Codex](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst) a nabízí ještě rychlejší návrhy.
 
-Přečtěte si příspěvky v uvedeném pořadí a sledujte, jak se postupně učili.
+Přečtěte si příspěvky v daném pořadí a sledujte jejich cestu za poznáním.
 
-- **Květen 2023** | [GitHub Copilot stále lépe rozumí vašemu kódu](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
-- **Květen 2023** | [Uvnitř GitHubu: Práce s LLM, které pohánějí GitHub Copilot](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **Červen 2023** | [Jak psát lepší prompty pro GitHub Copilot](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
-- **Červenec 2023** | [.. GitHub Copilot díky vylepšenému modelu umělé inteligence překonává Codex](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
-- **Červenec 2023** | [Průvodce návrhem promptů a LLM pro vývojáře](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
-- **Září 2023** | [Jak vytvořit podnikovou aplikaci LLM: Poučení z GitHub Copilot](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
+- **květen 2023** | [GitHub Copilot stále lépe rozumí vašemu kódu](https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/?WT.mc_id=academic-105485-koreyst)
+- **květen 2023** | [Uvnitř GitHubu: Práce s LLM, které pohánějí GitHub Copilot](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **červen 2023** | [Jak psát lepší prompty pro GitHub Copilot](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/?WT.mc_id=academic-105485-koreyst).
+- **červenec 2023** | [.. GitHub Copilot překonává Codex díky vylepšenému modelu AI](https://github.blog/2023-07-28-smarter-more-efficient-coding-github-copilot-goes-beyond-codex-with-improved-ai-model/?WT.mc_id=academic-105485-koreyst)
+- **červenec 2023** | [Průvodce prompt engineeringem a LLM pro vývojáře](https://github.blog/2023-07-17-prompt-engineering-guide-generative-ai-llms/?WT.mc_id=academic-105485-koreyst)
+- **září 2023** | [Jak vytvořit podnikovou aplikaci s LLM: Poučení z GitHub Copilot](https://github.blog/2023-09-06-how-to-build-an-enterprise-llm-application-lessons-from-github-copilot/?WT.mc_id=academic-105485-koreyst)
 
-Můžete si také prohlédnout jejich [technologický blog](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) a najít další příspěvky, jako je [tento](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) který ukazuje, jak se tyto modely a techniky _používají_ při vývoji aplikací pro reálný svět.
+Můžete si také prohlédnout jejich [technologický blog](https://github.blog/category/engineering/?WT.mc_id=academic-105485-koreyst) a najít další příspěvky, jako je [tento](https://github.blog/2023-09-27-how-i-used-github-copilot-chat-to-build-a-reactjs-gallery-prototype/?WT.mc_id=academic-105485-koreyst) který ukazuje, jak se tyto modely a techniky _uplatňují_ při vývoji aplikací pro skutečný svět.
 
 ---
 
@@ -185,28 +185,28 @@ Illustrated with examples.
 
 ## Tvorba promptů
 
-Už víme, proč je návrh promptů důležitý – teď se podívejme, jak se prompty _vytvářejí_ abychom mohli vyhodnotit různé techniky a navrhovat efektivnější prompty.
+Viděli jsme, proč je prompt engineering důležitý – nyní se podívejme, jak se prompty _vytvářejí_ abychom mohli vyhodnotit různé techniky pro efektivnější návrh promptů.
 
 ### Základní prompt
 
-Začněme základním promptem: textovým vstupem odeslaným modelu bez dalšího kontextu. Tady je příklad – když do OpenAI odešleme prvních několik slov hymny Spojených států [Completion API](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) okamžitě _doplní_ odpověď o několik následujících řádků a předvede tak základní chování při predikci.
+Začněme základním promptem: textovým vstupem odeslaným modelu bez dalšího kontextu. Zde je příklad – když pošleme prvních několik slov hymny USA do služby OpenAI [Completion API](https://platform.openai.com/docs/api-reference/completions?WT.mc_id=academic-105485-koreyst) okamžitě _doplní_ odpověď o následující verše a ukáže tak základní chování při předpovídání.
 
-| Prompt (Vstup)     | Dokončení (Výstup)                                                                                                                        |
+| Prompt (Vstup)     | Doplnění (Výstup)                                                                                                                        |
 | :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| Ó, řekni, vidíš | Vypadá to, že začínáte text hymny „The Star-Spangled Banner“, státní hymny Spojených států. Úplný text zní ... |
+| Ó, řekni, vidíš | Zdá se, že začínáte text hymny „The Star-Spangled Banner“, národní hymny Spojených států. Celý text zní ... |
 
-### Komplexní prompt
+### Složitý prompt
 
-Nyní do základního promptu přidejme kontext a pokyny. Rozhraní [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) nám umožňuje sestavit komplexní prompt jako soubor _zpráv_ obsahujících:
+Nyní do základního promptu přidejme kontext a pokyny. Služba [Chat Completion API](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/chatgpt?WT.mc_id=academic-105485-koreyst) nám umožňuje sestavit složitý prompt jako soubor _zpráv_ obsahujících:
 
-- vstupní/a výstupní dvojice představující _vstup uživatele_ a odpověď _asistenta_ .
-- Systémovou zprávu, která nastavuje kontext chování nebo osobnost asistenta.
+- vstupní/výstupní dvojice představující _vstup uživatele_ a _odpověď asistenta_ .
+- Systémovou zprávu, která nastavuje kontext chování nebo osobnosti asistenta.
 
-Požadavek má nyní podobu uvedenou níže, kde _tokenizace_ účinně zachycuje důležité informace z kontextu a konverzace. Změna systémového kontextu může mít na kvalitu dokončení stejně výrazný vliv jako uživatelské vstupy.
+Žádost má nyní níže uvedenou podobu, v níž _tokenizace_ účinně zachycuje relevantní informace z kontextu a konverzace. Změna systémového kontextu může mít na kvalitu doplnění stejně velký vliv jako poskytnuté uživatelské vstupy.
 
 ```python
 response = client.responses.create(
-    model="gpt-5-mini",
+    model="gpt-6-luna",
     input=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Who won the world series in 2020?"},
@@ -218,129 +218,129 @@ response = client.responses.create(
 
 ### Prompt s pokyny
 
-V předchozích příkladech byl uživatelský prompt jednoduchým textovým dotazem, který lze interpretovat jako žádost o informace. Pomocí promptů s _pokyny_ můžeme v textu podrobněji určit úkol a poskytnout umělé inteligenci lepší vodítka. Tady je příklad:
+V předchozích příkladech byl uživatelský prompt jednoduchým textovým dotazem, který lze chápat jako žádost o informace. Pomocí _pokynů_ můžeme textem podrobněji určit úlohu a poskytnout AI lepší vodítka. Zde je příklad:
 
-| Prompt (Vstup)                                                                                                                                                                                                                         | Dokončení (Výstup)                                                                                                        | Typ pokynu    |
+| Prompt (Vstup)                                                                                                                                                                                                                         | Doplnění (Výstup)                                                                                                        | Typ pokynu    |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- | :------------------ |
 | Napiš popis občanské války                                                                                                                                                                                                   | _vrátil jednoduchý odstavec_                                                                                              | Jednoduchý              |
-| Napiš popis občanské války. Uveď důležitá data a události a popiš jejich význam                                                                                                                                     | _vrátil odstavec, po kterém následoval seznam důležitých dat událostí s popisy_                                             | Komplexní             |
-| Napiš popis občanské války v jednom odstavci. Uveď 3 odrážky s důležitými daty a jejich významem. Uveď další 3 odrážky s důležitými historickými osobnostmi a jejich přínosem. Vrať výstup jako soubor JSON | _vrátí podrobnější informace v textovém poli ve formátu JSON, který můžete zkopírovat do souboru a podle potřeby ověřit_ | Komplexní. Formátovaný. |
+| Napiš popis občanské války. Uveď klíčová data a události a popiš jejich význam                                                                                                                                     | _vrátil odstavec, za kterým následoval seznam důležitých dat událostí s popisem_                                             | Složitý             |
+| Napiš popis občanské války v jednom odstavci. Uveď 3 odrážky s důležitými daty a jejich významem. Přidej další 3 odrážky s důležitými historickými osobnostmi a jejich přínosem. Výstup vrať jako soubor JSON | _vrátí podrobnější informace v textovém poli, ve formátu JSON, který můžete zkopírovat do souboru a podle potřeby ověřit_ | Složitý. Formátovaný. |
 
-## Primární obsah
+## Hlavní obsah
 
-V předchozích příkladech byl prompt stále poměrně otevřený, takže LLM mohlo rozhodnout, která část jeho předtrénovaných dat je relevantní. Pomocí návrhového vzoru _primárního obsahu_ se vstupní text rozdělí na dvě části:
+V předchozích příkladech byl prompt stále poměrně otevřený a LLM tak mohl rozhodnout, která část jeho předtrénovaných dat je relevantní. V návrhovém vzoru _hlavního obsahu_ se vstupní text rozdělí na dvě části:
 
-- pokyn (k provedení akce)
-- relevantní obsah (který ovlivňuje provedení akce)
+- pokyn (akce)
+- relevantní obsah (který ovlivňuje akci)
 
-Tady je příklad, ve kterém pokyn zní „Shrň to ve 2 větách“.
+Zde je příklad, v němž pokyn zní „Shrň to ve 2 větách“.
 
-| Prompt (Vstup)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Dokončení (Výstup)                                                                                                                                                                                                                                                                             |
+| Prompt (Vstup)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Doplnění (Výstup)                                                                                                                                                                                                                                                                             |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Jupiter je pátá planeta od Slunce a největší planeta Sluneční soustavy. Je to plynný obr s hmotností rovnou jedné tisícině hmotnosti Slunce, ale dvaapůlkrát větší než souhrnná hmotnost všech ostatních planet Sluneční soustavy. Jupiter patří k nejjasnějším objektům viditelným na noční obloze pouhým okem a starověké civilizace ho znaly již před vznikem písemných záznamů. Je pojmenován po římském bohu Jupiterovi.[19] Při pozorování ze Země může Jupiter zářit tak jasně, že jeho odražené světlo vrhá viditelné stíny,[20] a v průměru je po Měsíci a Venuši třetím nejjasnějším přírodním objektem na noční obloze. <br/> **Shrň to ve 2 krátkých větách** | Jupiter, pátá planeta od Slunce, je největší planetou Sluneční soustavy a je známý jako jeden z nejjasnějších objektů na noční obloze. Je pojmenovaný po římském bohu Jupiterovi a jde o plynného obra, jehož hmotnost je dvaapůlkrát větší než hmotnost všech ostatních planet Sluneční soustavy dohromady. |
+| Jupiter je pátá planeta od Slunce a největší planeta Sluneční soustavy. Je to plynný obr s hmotností jedné tisíciny Slunce, ale dvaapůlkrát větší než hmotnost všech ostatních planet Sluneční soustavy dohromady. Jupiter patří k nejjasnějším objektům viditelným pouhým okem na noční obloze a starověké civilizace ho znaly už před počátkem písemných dějin. Je pojmenován po římském bohu Jupiterovi.[19] Při pohledu ze Země může Jupiter zářit natolik jasně, že jeho odražené světlo vrhá viditelné stíny,[20] a v průměru je po Měsíci a Venuši třetím nejjasnějším přírodním objektem na noční obloze. <br/> **Shrň to ve 2 krátkých větách** | Jupiter, pátá planeta od Slunce, je největší planetou Sluneční soustavy a patří k nejjasnějším objektům na noční obloze. Je pojmenován po římském bohu Jupiterovi a jde o plynného obra, jehož hmotnost je dvaapůlkrát větší než hmotnost všech ostatních planet Sluneční soustavy dohromady. |
 
-Segment primárního obsahu lze využít různými způsoby k vytvoření účinnějších pokynů:
+Segment hlavního obsahu lze různými způsoby využít k vytvoření účinnějších pokynů:
 
-- **Příklady** – místo výslovného pokynu, co má model dělat, mu ukažte příklady požadovaného postupu a nechte ho odvodit vzorec.
-- **Vodítka** – po pokynu uveďte „vodítko“, které předznamená dokončení a nasměruje model k relevantnějším odpovědím.
-- **Šablony** – jde o opakovaně použitelné „recepty“ pro prompty se zástupnými symboly (proměnnými) které lze přizpůsobit daty pro konkrétní případy použití.
+- **Příklady** – místo toho, abyste modelu výslovným pokynem řekli, co má udělat, ukažte mu příklady a nechte ho odvodit vzorec.
+- **Vodítka** – za pokyn přidejte „vodítko“, které připraví doplnění a nasměruje model k relevantnějším odpovědím.
+- **Šablony** – jde o opakovatelné „recepty“ na prompty se zástupnými symboly (proměnných) které lze přizpůsobit datům pro konkrétní případy použití.
 
-Podívejme se, jak se používají.
+Podívejme se na ně v praxi.
 
 ### Použití příkladů
 
-Jde o přístup, při kterém pomocí primárního obsahu modelu „předložíte“ příklady požadovaného výstupu pro daný pokyn a necháte ho odvodit vzorec pro požadovaný výstup. Podle počtu uvedených příkladů můžeme použít promptování bez příkladů, s jedním příkladem, s několika příklady atd.
+Jde o přístup, při kterém pomocí hlavního obsahu „nakrmíte model“ příklady požadovaného výstupu pro daný pokyn a necháte ho odvodit vzorec požadovaného výstupu. Podle počtu poskytnutých příkladů můžeme použít prompting bez příkladů, s jedním příkladem, s několika příklady atd.
 
 Prompt se nyní skládá ze tří částí:
 
-- Popis úkolu
+- Popis úlohy
 - Několik příkladů požadovaného výstupu
-- Začátek nového příkladu (který funguje jako implicitní popis úkolu)
+- Začátek nového příkladu (který se stává implicitním popisem úlohy)
 
-| Typ učení | Prompt (Vstup)                                                                                                                                        | Dokončení (Výstup)         |
+| Typ učení | Prompt (Vstup)                                                                                                                                        | Doplnění (Výstup)         |
 | :------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
 | Bez příkladů     | „Slunce svítí“. Přelož do španělštiny                                                                                                            | „El Sol está brillando“.    |
-| Jeden příklad      | „Slunce svítí“ => „El Sol está brillando“. <br> „Je chladný a větrný den“ =>                                                                 | „Es un día frío y ventoso“. |
-| Několik příkladů      | Hráč oběhl mety => Baseball <br/> Hráč zahrál eso => Tenis <br/> Hráč odpálil šestku => Kriket <br/> Hráč skóroval smečí => | Basketbal                  |
+| S jedním příkladem      | „Slunce svítí“ => „El Sol está brillando“. <br> „Je chladný a větrný den“ =>                                                                 | „Es un día frío y ventoso“. |
+| S několika příklady      | Hráč oběhl mety => Baseball <br/> Hráč zahrál eso => Tenis <br/> Hráč odpálil šestku => Kriket <br/> Hráč zakončil smečí => | Basketbal                  |
 |               |                                                                                                                                                       |                             |
 
-Všimněte si, že jsme museli zadat výslovný pokyn („Přelož do španělštiny“) při promptování bez příkladů, zatímco při promptování s jedním příkladem se odvodí automaticky. Příklad s několika ukázkami ukazuje, jak přidávání dalších příkladů umožňuje modelům přesněji odvozovat souvislosti bez dalších pokynů.
+Všimněte si, že jsme museli zadat výslovný pokyn („Přelož do španělštiny“) při promptování bez příkladů, zatímco v příkladu s jedním příkladem si ho model odvodí. Příklad s několika ukázkami ukazuje, jak přidání dalších příkladů umožňuje modelům přesněji odvozovat, aniž bychom přidávali pokyny.
 
 ### Vodítka v promptech
 
-Další technikou využití primárního obsahu je poskytnout _vodítka_ místo příkladů. V tomto případě model jemně nasměrujeme správným směrem tím, že _začneme_ úryvkem, který odpovídá požadovanému formátu odpovědi. Model pak na toto „vodítko“ naváže a pokračuje podobným způsobem.
+Další technikou využití hlavního obsahu je poskytnout _vodítka_ místo příkladů. V tomto případě model jemně nasměrujeme správným směrem tím, že _začneme_ úryvkem, který odpovídá požadovanému formátu odpovědi. Model pak „zachytí nápovědu“ a pokračuje podobným způsobem.
 
-| Počet vodítek | Prompt (Vstup)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Dokončení (Výstup)                                                                                                                                                                                                                                                                                       |
+| Počet vodítek | Prompt (Vstup)                                                                                                                                                                                                                                                                                                                                                                                                                                               | Doplnění (Výstup)                                                                                                                                                                                                                                                                                       |
 | :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0              | Jupiter je pátá planeta od Slunce a největší planeta Sluneční soustavy. Je to plynný obr s hmotností rovnou jedné tisícině hmotnosti Slunce, ale dvaapůlkrát větší než souhrnná hmotnost všech ostatních planet Sluneční soustavy. Jupiter patří k nejjasnějším objektům viditelným na noční obloze pouhým okem a starověké civilizace ho znaly již před vznikem písemných záznamů. <br/>**Shrň to**                                       | Jupiter je největší planetou naší Sluneční soustavy a pátou planetou od Slunce. Je to plynný obr s hmotností 1//1000 hmotnosti Slunce, je však těžší než všechny ostatní planety dohromady. Starověké civilizace znaly Jupiter už dávno a na noční obloze je snadno viditelný.. |
-| 1              | Jupiter je pátá planeta od Slunce a největší planeta Sluneční soustavy. Je to plynný obr s hmotností rovnou jedné tisícině hmotnosti Slunce, ale dvaapůlkrát větší než souhrnná hmotnost všech ostatních planet Sluneční soustavy. Jupiter patří k nejjasnějším objektům viditelným na noční obloze pouhým okem a starověké civilizace ho znaly již před vznikem písemných záznamů. <br/>**Shrň to** <br/> Zjistili jsme, že Jupiter | je pátá planeta od Slunce a největší planeta Sluneční soustavy. Je to plynný obr s hmotností rovnou jedné tisícině hmotnosti Slunce, ale větší než hmotnost všech ostatních planet dohromady. Je snadno viditelný pouhým okem a lidé ho znají již od starověku.                        |
-| 2              | Jupiter je pátá planeta od Slunce a největší planeta Sluneční soustavy. Je to plynný obr s hmotností rovnou jedné tisícině hmotnosti Slunce, ale dvaapůlkrát větší než souhrnná hmotnost všech ostatních planet Sluneční soustavy. Jupiter patří k nejjasnějším objektům viditelným na noční obloze pouhým okem a starověké civilizace ho znaly již před vznikem písemných záznamů. <br/>**Shrň to** <br/> Tři hlavní poznatky:         | 1. Jupiter je pátá planeta od Slunce a největší planeta Sluneční soustavy. <br/> 2. Je to plynný obr s hmotností rovnou jedné tisícině hmotnosti Slunce...<br/> 3. Jupiter je viditelný pouhým okem již od starověku ...                                                                       |
+| 0              | Jupiter je pátá planeta od Slunce a největší planeta Sluneční soustavy. Je to plynný obr s hmotností jedné tisíciny Slunce, ale dvaapůlkrát větší než hmotnost všech ostatních planet Sluneční soustavy dohromady. Jupiter patří k nejjasnějším objektům viditelným pouhým okem na noční obloze a starověké civilizace ho znaly už před počátkem písemných dějin. <br/>**Shrň to**                                       | Jupiter je největší planetou naší Sluneční soustavy a pátou od Slunce. Je to plynný obr s hmotností 1/1000tiny hmotnosti Slunce, je však těžší než všechny ostatní planety dohromady. Starověké civilizace Jupiter znaly už dávno a na noční obloze je snadno viditelný.. |
+| 1              | Jupiter je pátá planeta od Slunce a největší planeta Sluneční soustavy. Je to plynný obr s hmotností jedné tisíciny Slunce, ale dvaapůlkrát větší než hmotnost všech ostatních planet Sluneční soustavy dohromady. Jupiter patří k nejjasnějším objektům viditelným pouhým okem na noční obloze a starověké civilizace ho znaly už před počátkem písemných dějin. <br/>**Shrň to** <br/> Dozvěděli jsme se, že Jupiter | je pátá planeta od Slunce a největší planeta Sluneční soustavy. Je to plynný obr s hmotností jedné tisíciny Slunce, ale dvaapůlkrát větší než hmotnost všech ostatních planet dohromady. Je snadno viditelný pouhým okem a lidé ho znají už od starověku.                        |
+| 2              | Jupiter je pátá planeta od Slunce a největší planeta Sluneční soustavy. Je to plynný obr s hmotností jedné tisíciny Slunce, ale dvaapůlkrát větší než hmotnost všech ostatních planet Sluneční soustavy dohromady. Jupiter patří k nejjasnějším objektům viditelným pouhým okem na noční obloze a starověké civilizace ho znaly už před počátkem písemných dějin. <br/>**Shrň to** <br/> 3 nejdůležitější fakta, která jsme zjistili:         | 1. Jupiter je pátá planeta od Slunce a největší planeta Sluneční soustavy. <br/> 2. Je to plynný obr s hmotností jedné tisíciny Slunce...<br/> 3. Jupiter je viditelný pouhým okem už od starověku ...                                                                       |
 |                |                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                           |
 
 ### Šablony promptů
 
-Šablona promptu je _předem připravený návod pro prompt_ který lze uložit a podle potřeby znovu použít, aby zajistil konzistentnější uživatelské prostředí i ve velkém měřítku. Ve své nejjednodušší podobě jde o soubor příkladů promptů, jako je [tento od OpenAI](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) který obsahuje interaktivní části promptu (uživatelské a systémové zprávy) i formát požadavku řízeného rozhraním API – což umožňuje opakované použití.
+Šablona promptu je _předem definovaný recept na prompt_ který lze uložit a podle potřeby znovu použít, aby se ve velkém měřítku dosáhlo konzistentnější uživatelské zkušenosti. V nejjednodušší podobě jde o soubor příkladů promptů, jako je [tento od OpenAI](https://cookbook.openai.com/examples/gpt4-1_prompting_guide?WT.mc_id=academic-105485-koreyst) který obsahuje jak interaktivní části promptu (uživatelské a systémové zprávy) tak formát požadavku řízený rozhraním API – a umožňuje tak opakované použití.
 
-Ve složitější podobě, jako je [tento příklad z LangChain](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) obsahuje _zástupné symboly_ které lze nahradit daty z různých zdrojů (uživatelským vstupem, systémovým kontextem, externími zdroji dat atd.) a prompt tak dynamicky generovat. Díky tomu můžeme vytvářet knihovnu opakovaně použitelných promptů, které zajistí konzistentní uživatelské prostředí **programově** i ve velkém měřítku.
+Ve složitější podobě, jako je [tento příklad z LangChain](https://python.langchain.com/docs/concepts/prompt_templates/?WT.mc_id=academic-105485-koreyst) obsahuje _zástupné symboly_ které lze nahradit daty z různých zdrojů (uživatelským vstupem, systémovým kontextem, externími zdroji dat atd.) a prompt tak dynamicky vytvářet. Můžeme tím vytvořit knihovnu opakovaně použitelných promptů, které pomáhají zajistit konzistentní uživatelskou zkušenost **programově** ve velkém měřítku.
 
-Skutečná hodnota šablon nakonec spočívá v možnosti vytvářet a publikovat _knihovny promptů_ pro konkrétní obory aplikací – šablona promptu je v takovém případě _optimalizována_ tak, aby odrážela kontext nebo příklady specifické pro danou aplikaci a poskytovala relevantnější a přesnější odpovědi cílovým uživatelům. Skvělým příkladem tohoto přístupu je úložiště [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) které sestavuje knihovnu promptů pro oblast vzdělávání se zaměřením na důležité cíle, jako je příprava výuky, tvorba osnov, doučování studentů atd.
+Skutečná hodnota šablon nakonec spočívá v možnosti vytvářet a publikovat _knihovny promptů_ pro konkrétní obory – šablona promptu je pak _optimalizována_ tak, aby odrážela kontext nebo příklady specifické pro danou aplikaci a poskytovala cílovému publiku relevantnější a přesnější odpovědi. Úložiště [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) je skvělým příkladem tohoto přístupu: shromažďuje knihovnu promptů pro oblast vzdělávání se zaměřením na klíčové cíle, jako je plánování výuky, tvorba osnov, doučování studentů atd.
 
 ## Podpůrný obsah
 
-Pokud tvorbu promptů chápeme jako kombinaci pokynu (k úkolu) a cíle (primárního obsahu), pak _sekundární obsah_ představuje další kontext, který poskytujeme, abychom nějakým způsobem **ovlivnili výstup**. Může jít o parametry ladění, pokyny k formátování, tematické taxonomie apod., které modelu pomohou _přizpůsobit_ odpověď požadovaným cílům nebo očekáváním uživatele.
+Pokud o tvorbě promptů uvažujeme jako o spojení pokynu (úlohy) a cíle (hlavního obsahu), pak _sekundární obsah_ představuje dodatečný kontext, který poskytujeme, abychom nějakým způsobem **ovlivnili výstup**. Může jít o parametry ladění, pokyny k formátování, taxonomie témat atd., které modelu mohou pomoci _přizpůsobit_ odpověď požadovaným cílům nebo očekáváním uživatele.
 
-Například: Máme-li katalog kurzů s rozsáhlými metadaty (název, popis, úroveň, značky metadat, vyučující atd.) o všech dostupných kurzech v učebním plánu:
+Například máme katalog kurzů s rozsáhlými metadaty (názvem, popisem, úrovní, značkami metadat, lektorem atd.) o všech dostupných kurzech v osnovách:
 
-- můžeme zadat pokyn „Shrň katalog kurzů pro podzim 2023“
-- primární obsah můžeme použít k poskytnutí několika příkladů požadovaného výstupu
-- sekundární obsah můžeme použít k určení pěti nejdůležitějších značek.
+- můžeme zadat pokyn „shrnout katalog kurzů pro podzim 2023“
+- můžeme pomocí hlavního obsahu uvést několik příkladů požadovaného výstupu
+- můžeme pomocí sekundárního obsahu určit 5 nejdůležitějších „značek“.
 
-Model nyní dokáže poskytnout shrnutí ve formátu znázorněném několika příklady – pokud však výsledek obsahuje více štítků, může upřednostnit 5 štítků určených v sekundárním obsahu.
+Model pak může vytvořit shrnutí ve formátu znázorněném na příkladech – pokud má však výsledek více značek, může upřednostnit těch 5 značek určených v sekundárním obsahu.
 
 ---
 
 <!--
 LESSON TEMPLATE:
-This unit should cover core concept #1.
-Reinforce the concept with examples and references.
+Tato lekce by měla pokrýt základní koncept #1.
+Upevněte si koncept pomocí příkladů a odkazů.
 
-CONCEPT #3:
-Prompt Engineering Techniques.
-What are some basic techniques for prompt engineering?
-Illustrate it with some exercises.
+KONCEPT #3:
+Techniky promptování.
+Jaké jsou základní techniky promptování?
+Ukažme si je na několika cvičeních.
 -->
 
 ## Osvědčené postupy při tvorbě promptů
 
-Nyní, když víme, jak lze prompty _vytvářet_, můžeme začít přemýšlet o tom, jak je _navrhovat_ tak, aby odrážely osvědčené postupy. Můžeme o tom uvažovat ve dvou rovinách – mít správné _nastavení mysli_ a uplatňovat správné _techniky_.
+Teď, když víme, jak lze prompty _vytvářet_, můžeme začít přemýšlet o tom, jak je _navrhovat_ v souladu s osvědčenými postupy. Můžeme na to nahlížet ze dvou hledisek – mít správné _nastavení mysli_ a uplatňovat správné _techniky_.
 
-### Nastavení mysli při prompt engineeringu
+### Správné nastavení mysli při tvorbě promptů
 
-Prompt engineering je proces založený na pokusech a omylech, proto mějte na paměti tři obecné zásady:
+Tvorba promptů je proces založený na pokusech a omylech, proto mějte na paměti tři obecné zásady:
 
-1. **Znalost oboru je důležitá.** Přesnost a relevance odpovědi závisí na _oboru_ v němž daná aplikace nebo uživatel působí. Využijte svou intuici a odborné znalosti oboru a dále **přizpůsobte techniky** Například definujte _osobnosti specifické pro daný obor_ v systémových promptech nebo použijte _šablony specifické pro daný obor_ v uživatelských promptech. Poskytněte sekundární obsah odrážející kontext daného oboru nebo použijte _vodítka a příklady specifické pro daný obor_ které model nasměrují ke známým vzorcům použití.
+1. **Záleží na znalosti domény.** Přesnost a relevance odpovědi závisí na _doméně_ dané aplikace nebo uživatele. Využijte svou intuici a odbornost v dané doméně a dále **přizpůsobte techniky** . Můžete například v systémových promptech definovat _osobnosti specifické pro danou doménu_ nebo v uživatelských promptech používat _šablony specifické pro danou doménu_ . Poskytněte doplňující obsah, který odráží kontext dané domény, nebo použijte _vodítka a příklady specifické pro danou doménu_ a naveďte tak model k obvyklým způsobům použití.
 
-2. **Znalost modelu je důležitá.** Víme, že modely jsou ze své podstaty stochastické. Jejich implementace se však může lišit také použitou trénovací datovou sadou a tím, jaké mají (předtrénované znalosti), jaké nabízejí možnosti (např. prostřednictvím API nebo SDK) a pro jaký typ obsahu jsou optimalizovány (např. kód, obrázky nebo text). Poznejte silné stránky a omezení používaného modelu a tyto znalosti využijte k tomu, abyste _upřednostnili úlohy_ nebo vytvořili _přizpůsobené šablony_ optimalizované pro možnosti daného modelu.
+2. **Záleží na znalosti modelu.** Víme, že modely jsou ze své podstaty stochastické. Jednotlivé implementace modelů se ale mohou lišit také použitou trénovací datovou sadou, tedy (předtrénovanými znalostmi), poskytovanými možnostmi (například prostřednictvím API nebo SDK) a typem obsahu, pro který jsou optimalizovány (například kód, obrázky nebo text). Seznamte se se silnými stránkami a omezeními používaného modelu a využijte tyto znalosti k tomu, abyste _upřednostnili úlohy_ nebo vytvořili _přizpůsobené šablony_ optimalizované pro možnosti daného modelu.
 
-3. **Důležitá je iterace a ověřování.** Modely se rychle vyvíjejí a s nimi i techniky prompt engineeringu. Jako odborník na danou oblast můžete mít další souvislosti nebo kritéria pro _svou_ konkrétní aplikaci, která nemusejí platit pro širší komunitu. Pomocí nástrojů a technik prompt engineeringu urychlete tvorbu promptů a potom výsledky opakovaně upravujte a ověřujte s využitím vlastní intuice a odborných znalostí. Zaznamenávejte své poznatky a vytvořte **znalostní bázi** (např. knihovny promptů) kterou mohou ostatní použít jako nový výchozí bod a v budoucnu tak rychleji provádět další iterace.
+3. **Záleží na iteraci a ověřování.** Modely se rychle vyvíjejí a s nimi i techniky tvorby promptů. Jako odborník na danou doménu můžete mít další kontext nebo kritéria pro _svou_ konkrétní aplikaci, která se nemusí vztahovat na širší komunitu. Pomocí nástrojů a technik tvorby promptů urychlete přípravu promptů a poté výsledky opakovaně upravujte a ověřujte s využitím vlastní intuice a odborných znalostí dané domény. Zaznamenávejte své poznatky a vytvořte **znalostní bázi** (například knihovnu promptů) kterou mohou ostatní využít jako nový výchozí bod a v budoucnu tak rychleji provádět další iterace.
 
 ## Osvědčené postupy
 
-Nyní se podívejme na běžné osvědčené postupy doporučované odborníky z [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) a [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) .
+Nyní se podívejme na běžné osvědčené postupy, které doporučují odborníci z [OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api?WT.mc_id=academic-105485-koreyst) a [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/prompt-engineering#best-practices?WT.mc_id=academic-105485-koreyst) .
 
 | Co                              | Proč                                                                                                                                                                                                                                               |
 | :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Vyhodnocujte nejnovější modely.       | Nové generace modelů pravděpodobně nabídnou lepší funkce a vyšší kvalitu, ale mohou také znamenat vyšší náklady. Vyhodnoťte jejich přínos a poté se rozhodněte, zda na ně přejít.                                                                                |
-| Oddělujte instrukce a kontext   | Ověřte, zda váš/poskytovatel modelu definuje _oddělovače_ pro jasnější rozlišení instrukcí, primárního a sekundárního obsahu. Modely tak mohou přesněji určit váhu jednotlivých tokenů.                                                         |
-| Buďte konkrétní a jasní             | Uveďte více podrobností o požadovaném kontextu, výsledku, délce, formátu, stylu atd. Zlepšíte tím kvalitu i konzistentnost odpovědí. Osvědčené postupy zaznamenávejte do opakovaně použitelných šablon.                                                          |
-| Buďte popisní a používejte příklady      | Modely mohou lépe reagovat na přístup „ukaž a vysvětli“. Začněte `zero-shot` přístupem, kdy zadáte instrukci (bez příkladů) a pak zkuste `few-shot` upřesnění v podobě několika příkladů požadovaného výstupu. Používejte analogie. |
-| Pomocí vodítek nastartujte dokončování | Nasměrujte model k požadovanému výsledku tím, že mu poskytnete úvodní slova nebo fráze, od nichž může při tvorbě odpovědi vycházet.                                                                                                               |
-| Zdůrazněte důležité pokyny                       | Někdy může být nutné modelu pokyny zopakovat. Zadejte je před primárním obsahem i po něm, použijte instrukci i vodítko atd. Opakovaně zkoušejte různé možnosti a ověřujte, co funguje.                                                         |
-| Na pořadí záleží                     | Pořadí, v jakém modelu předkládáte informace, může ovlivnit výstup, a to i v příkladech pro učení, kvůli zkreslení ve prospěch novějších informací. Vyzkoušejte různé možnosti a zjistěte, která funguje nejlépe.                                                               |
-| Dejte modelu možnost odmítnout           | Dejte modelu _záložní_ odpověď, kterou může poskytnout, pokud z jakéhokoli důvodu nedokáže úlohu dokončit. Tím lze snížit pravděpodobnost, že model vytvoří nepravdivé nebo smyšlené odpovědi.                                                         |
+| Vyhodnocujte nejnovější modely.       | Nové generace modelů pravděpodobně nabídnou lepší funkce a kvalitu, mohou však být také dražší. Vyhodnoťte jejich dopad a poté se rozhodněte, zda na ně přejít.                                                                                |
+| Oddělujte pokyny a kontext   | Zjistěte, zda váš poskytovatel/modelu definuje _oddělovače_ pro jasnější rozlišení pokynů, primárního a sekundárního obsahu. Modely tak mohou přesněji přiřazovat váhu jednotlivým tokenům.                                                         |
+| Buďte konkrétní a jasní             | Uveďte více podrobností o požadovaném kontextu, výsledku, délce, formátu, stylu atd. Zlepšíte tak kvalitu i konzistenci odpovědí. Osvědčené postupy zaznamenávejte do opakovaně použitelných šablon.                                                          |
+| Buďte popisní a používejte příklady      | Modely mohou lépe reagovat na přístup „ukaž a vysvětli“. Začněte `zero-shot` přístupem, při kterém zadáte pokyn (ale neuvedete žádné příklady) a poté vyzkoušejte `few-shot` vylepšení v podobě několika příkladů požadovaného výstupu. Používejte analogie. |
+| Pomocí vodítek navažte generování | Nasměrujte model k požadovanému výsledku tím, že mu nabídnete úvodní slova nebo fráze, od kterých může při tvorbě odpovědi začít.                                                                                                               |
+| Zdůrazněte důležité pokyny                       | Někdy může být potřeba modelu některé věci zopakovat. Pokyny uveďte před hlavním obsahem i po něm, zkombinujte pokyn s vodítkem a podobně. Zkoušejte různé možnosti a ověřujte, co funguje.                                                         |
+| Na pořadí záleží                     | Pořadí, v jakém modelu předkládáte informace, může ovlivnit výstup, a to i u příkladů pro učení, protože model upřednostňuje novější informace. Vyzkoušejte různé možnosti a zjistěte, co funguje nejlépe.                                                               |
+| Dejte modelu možnost odmítnout           | Dejte modelu _záložní_ odpověď, kterou může poskytnout, pokud z nějakého důvodu nedokáže úlohu splnit. Tím lze snížit pravděpodobnost, že model vygeneruje nepravdivé nebo smyšlené odpovědi.                                                         |
 |                                   |                                                                                                                                                                                                                                                   |
 
-Stejně jako u každého osvědčeného postupu mějte na paměti, že _výsledky se mohou lišit_ v závislosti na modelu, úloze a oboru. Berte tyto postupy jako výchozí bod a opakovaně zkoušejte různé možnosti, abyste zjistili, co vám funguje nejlépe. S příchodem nových modelů a nástrojů průběžně přehodnocujte svůj proces prompt engineeringu a zaměřte se na škálovatelnost procesu a kvalitu odpovědí.
+Stejně jako u každého osvědčeného postupu mějte na paměti, že _výsledky se mohou lišit_ v závislosti na modelu, úloze a doméně. Berte tyto postupy jako výchozí bod a zkoušejte, co vám funguje nejlépe. Jakmile budou k dispozici nové modely a nástroje, průběžně znovu vyhodnocujte svůj postup při tvorbě promptů se zaměřením na škálovatelnost procesu a kvalitu odpovědí.
 
 <!--
 LESSON TEMPLATE:
@@ -355,27 +355,27 @@ Link to a copy of that Notebook with the prompts filled in and run, showing what
 
 ## Úkol
 
-Gratulujeme! Dostali jste se na konec lekce! Je čas vyzkoušet některé z těchto konceptů a technik na skutečných příkladech!
+Gratulujeme! Dostali jste se na konec lekce! Je čas ověřit některé z těchto konceptů a technik na skutečných příkladech!
 
-V rámci úkolu budeme pracovat s poznámkovým blokem Jupyter, který obsahuje interaktivní cvičení. Poznámkový blok můžete také rozšířit o vlastní buňky Markdown a Code a samostatně zkoumat různé nápady a techniky.
+V našem úkolu budeme pracovat s Jupyter Notebookem obsahujícím interaktivní cvičení. Notebook můžete také rozšířit o vlastní buňky Markdown a Code a samostatně zkoumat různé myšlenky a techniky.
 
-### Začněte vytvořením vlastní kopie repozitáře a poté
+### Začněte vytvořením forku repozitáře a pak
 
-- (Doporučeno) spusťte GitHub Codespaces
-- (Případně) naklonujte repozitář do svého zařízení a použijte jej s Docker Desktop
-- (Případně) otevřete poznámkový blok ve vámi preferovaném prostředí pro spouštění poznámkových bloků.
+- (Doporučeno) Spusťte GitHub Codespaces
+- (Případně) Naklonujte repozitář do svého zařízení a použijte ho s Docker Desktop
+- (Případně) Otevřete Notebook v preferovaném prostředí pro spouštění Notebooků.
 
-### Dále nastavte proměnné prostředí
+### Poté nastavte proměnné prostředí
 
-- Zkopírujte soubor `.env.copy` v kořenovém adresáři repozitáře do `.env` a vyplňte `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` a `AZURE_OPENAI_DEPLOYMENT` hodnoty. Vraťte se do části [Výukové prostředí](#learning-sandbox) a zjistěte jak.
+- Zkopírujte `.env.copy` soubor v kořenovém adresáři repozitáře do `.env` a vyplňte `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` a `AZURE_OPENAI_DEPLOYMENT` hodnoty. Vraťte se do části [Výukové prostředí](#learning-sandbox) a zjistěte, jak na to.
 
-### Dále otevřete poznámkový blok Jupyter
+### Poté otevřete Jupyter Notebook
 
-- Vyberte jádro runtime. Pokud používáte možnost 1 nebo 2, vyberte **Python (kurz GenAI)**, jádro Python 3.14.11 poskytované vývojovým kontejnerem.
+- Vyberte jádro prostředí. Pokud používáte možnost 1 nebo 2, vyberte **Python (kurzu GenAI)**, jádro Python 3.14.11 poskytované vývojovým kontejnerem.
 
-Nyní můžete spustit cvičení. Upozorňujeme, že zde neexistují _správné ani nesprávné_ odpovědi – jde pouze o zkoumání možností metodou pokusů a omylů a o budování intuice, která vám pomůže určit, co funguje pro daný model a aplikační oblast.
+Nyní můžete spustit cvičení. Pamatujte, že zde nejsou žádné _správné ani špatné_ odpovědi – cílem je zkoumat různé možnosti metodou pokusů a omylů a získávat cit pro to, co funguje u konkrétního modelu a aplikační domény.
 
-_Proto tato lekce neobsahuje části s řešením kódu. V poznámkovém bloku jsou místo toho buňky Markdown s názvem „Moje řešení:“, které pro představu ukazují jeden příklad výstupu._
+_Proto tato lekce neobsahuje části s řešením v podobě kódu. Notebook místo toho obsahuje buňky Markdown s názvem „Moje řešení:“, které ukazují jeden příklad výstupu pro srovnání._
 
  <!--
 LESSON TEMPLATE:
@@ -384,23 +384,23 @@ Wrap the section with a summary and resources for self-guided learning.
 
 ## Ověření znalostí
 
-Který z následujících promptů je sestavený podle některých rozumných osvědčených postupů?
+Který z následujících promptů odpovídá rozumným osvědčeným postupům?
 
 1. Ukaž mi obrázek červeného auta
-2. Ukaž mi obrázek červeného auta značky Volvo, model XC90, zaparkovaného u útesu při západu slunce
-3. Ukaž mi obrázek červeného auta značky Volvo, model XC90
+2. Ukaž mi obrázek červeného Volva XC90 zaparkovaného u útesu při západu slunce
+3. Ukaž mi obrázek červeného Volva XC90
 
-A: 2, jde o nejlepší prompt, protože uvádí podrobnosti o tom, „co“ má zobrazit, a je konkrétní (nejde jen o libovolné auto, ale o konkrétní značku a model) a popisuje také celkové prostředí. Další nejlepší je 3, protože také obsahuje hodně popisných detailů.
+A: 2, je to nejlepší prompt, protože uvádí podrobnosti o tom, „co“ má být na obrázku, a je konkrétní (nejde jen o libovolné auto, ale o konkrétní značku a model) a popisuje také celkové prostředí. Další nejlepší je možnost 3, protože také obsahuje mnoho podrobností.
 
 ## 🚀 Výzva
 
-Zkuste využít techniku „vodítka“ s promptem: Doplňte větu „Ukaž mi obrázek červeného auta značky Volvo a “. Jak odpoví a jak byste prompt vylepšili?
+Zkuste u promptu využít techniku „vodítka“: Dokončete větu „Ukaž mi obrázek červeného auta značky Volvo a “. Jak model odpoví a jak byste prompt vylepšili?
 
 ## Skvělá práce! Pokračujte v učení
 
-Chcete se dozvědět více o různých konceptech prompt engineeringu? Přejděte na stránku [Další vzdělávání](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a najdete tam další skvělé zdroje k tomuto tématu.
+Chcete se dozvědět více o různých konceptech tvorby promptů? Přejděte na stránku [Další vzdělávání](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a najděte další skvělé zdroje k tomuto tématu.
 
-Přejděte k lekci 5, kde se podíváme na [pokročilé techniky tvorby promptů](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
+Přejděte k lekci 5, kde se podíváme na [pokročilé techniky promptování](../05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

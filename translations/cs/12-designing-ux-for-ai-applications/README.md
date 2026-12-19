@@ -1,123 +1,123 @@
-# Návrh UX pro AI aplikace
+# Návrh uživatelského prostředí aplikací s AI
 
-[![Návrh UX pro AI aplikace](../../../translated_images/cs/12-lesson-banner.c53c3c7c802e8f56.webp)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
+[![Návrh uživatelského prostředí aplikací s AI](../../../translated_images/cs/12-lesson-banner.c53c3c7c802e8f56.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
 
-> _(Klikněte na obrázek výše pro zobrazení videa této lekce)_
+> _(Kliknutím na obrázek výše zobrazíte video k této lekci)_
 
-Uživatelská zkušenost je velmi důležitý aspekt při vytváření aplikací. Uživatelé musí být schopni vaši aplikaci používat efektivním způsobem pro plnění úkolů. Efektivita je jedna věc, ale zároveň je třeba navrhnout aplikace tak, aby je mohl používat každý, aby byly _přístupné_. Tato kapitola se zaměří na tuto oblast, abyste nakonec navrhli aplikaci, kterou lidé mohou a chtějí používat.
+Uživatelská zkušenost je při vytváření aplikací velmi důležitá. Uživatelé musí být schopni aplikaci efektivně používat k plnění úkolů. Efektivita je jedna věc, ale aplikace je také třeba navrhovat tak, aby je mohl používat každý, a byly díky tomu _přístupné_. Tato kapitola se zaměří na tuto oblast, abyste snad navrhli aplikaci, kterou lidé mohou a chtějí používat.
 
 ## Úvod
 
-Uživatelská zkušenost je to, jak uživatel interaguje a používá konkrétní produkt nebo službu, ať už jde o systém, nástroj nebo design. Při vývoji AI aplikací se vývojáři soustředí nejen na to, aby uživatelská zkušenost byla efektivní, ale také etická. V této lekci se zabýváme tím, jak vytvářet aplikace umělé inteligence (AI), které odpovídají potřebám uživatelů.
+Uživatelská zkušenost popisuje, jak uživatel komunikuje s konkrétním produktem či službou a jak je používá, ať už jde o systém, nástroj, nebo návrh. Při vývoji aplikací s AI se vývojáři zaměřují nejen na to, aby byla uživatelská zkušenost efektivní, ale také etická. V této lekci se budeme věnovat tomu, jak vytvářet aplikace umělé inteligence (AI) zaměřené na potřeby uživatelů.
 
-Lekce bude pokrývat následující oblasti:
+Lekce se zaměří na následující oblasti:
 
-- Úvod do uživatelské zkušenosti a pochopení potřeb uživatelů
-- Návrh AI aplikací pro důvěru a transparentnost
-- Návrh AI aplikací pro spolupráci a zpětnou vazbu
+- Úvod do uživatelské zkušenosti a poznávání potřeb uživatelů
+- Návrh aplikací s AI, kterým lze důvěřovat a které jsou transparentní
+- Návrh aplikací s AI pro spolupráci a zpětnou vazbu
 
-## Cíle učení
+## Cíle výuky
 
 Po absolvování této lekce budete schopni:
 
-- Pochopit, jak vytvářet AI aplikace, které splňují potřeby uživatelů.
-- Navrhnout AI aplikace, které podporují důvěru a spolupráci.
+- Porozumět tomu, jak vytvářet aplikace s AI, které naplňují potřeby uživatelů.
+- Navrhovat aplikace s AI, které podporují důvěru a spolupráci.
 
-### Požadované znalosti
+### Předpoklady
 
-Věnujte čas a přečtěte si více o [uživatelské zkušenosti a designovém myšlení](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
+Věnujte chvíli času dalšímu čtení o [uživatelské zkušenosti a designovém myšlení.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
 
-## Úvod do uživatelské zkušenosti a pochopení potřeb uživatelů
+## Úvod do uživatelské zkušenosti a poznávání potřeb uživatelů
 
-V našem fiktivním startupu zabývajícím se vzděláváním máme dva hlavní uživatele, učitele a studenty. Každý z těchto uživatelů má jedinečné potřeby. Uživatelsky orientovaný design dává na první místo uživatele a zajišťuje, že jsou produkty relevantní a prospěšné pro ty, pro které jsou určeny.
+V našem fiktivním vzdělávacím startupu máme dvě hlavní skupiny uživatelů: učitele a studenty. Každá z nich má jedinečné potřeby. Uživatelsky orientovaný návrh klade uživatele na první místo a zajišťuje, že produkty jsou relevantní a přínosné pro ty, jimž jsou určeny.
 
-Aplikace by měla být **užitečná, spolehlivá, přístupná a příjemná**, aby poskytla dobrou uživatelskou zkušenost.
+Aplikace by měla být **užitečná, spolehlivá, přístupná a příjemná** a poskytovat tak dobrou uživatelskou zkušenost.
 
-### Použitelnost
+### Užitečnost
 
-Být užitečný znamená, že aplikace má funkce odpovídající svému zamýšlenému účelu, například automatizaci procesu hodnocení nebo generování učebních kartiček pro opakování. Aplikace, která automatizuje hodnocení, by měla být schopna přesně a efektivně přiřadit skóre práci studentů na základě předem stanovených kritérií. Stejně tak aplikace generující opakovací kartičky by měla být schopná vytvářet relevantní a různorodé otázky na základě svých dat.
+Užitečnost znamená, že aplikace nabízí funkce odpovídající jejímu zamýšlenému účelu, například automatizaci známkování nebo vytváření kartiček k opakování. Aplikace, která automatizuje známkování, by měla umět přesně a efektivně hodnotit práce studentů podle předem stanovených kritérií. Podobně by aplikace pro tvorbu kartiček k opakování měla na základě svých dat vytvářet relevantní a různorodé otázky.
 
 ### Spolehlivost
 
-Být spolehlivý znamená, že aplikace dokáže vykonávat svůj úkol konzistentně a bez chyb. Nicméně AI, stejně jako lidé, není dokonalá a může podléhat chybám. Aplikace mohou narazit na chyby nebo neočekávané situace, které vyžadují lidský zásah nebo opravu. Jak řešíte chyby? V poslední části této lekce pokryjeme, jak jsou systémy a aplikace AI navrženy pro spolupráci a zpětnou vazbu.
+Spolehlivost znamená, že aplikace dokáže svůj úkol plnit konzistentně a bez chyb. AI však není dokonalá, stejně jako lidé, a může se dopouštět chyb. Aplikace mohou narazit na chyby nebo neočekávané situace, které vyžadují zásah či opravu člověkem. Jak chyby řešit? V poslední části této lekce se budeme věnovat tomu, jak se systémy a aplikace s AI navrhují pro spolupráci a zpětnou vazbu.
 
 ### Přístupnost
 
-Být přístupný znamená rozšířit uživatelskou zkušenost i na uživatele s různými schopnostmi, včetně těch se zdravotním postižením, aby nikdo nebyl vynechán. Dodržováním zásad a pravidel přístupnosti se AI řešení stávají více inkluzivními, používatelnými a prospěšnými pro všechny uživatele.
+Přístupnost znamená zpřístupnit uživatelskou zkušenost lidem s různými schopnostmi, včetně lidí se zdravotním postižením, a zajistit, aby nikdo nebyl opomenut. Dodržováním pokynů a zásad přístupnosti se řešení s AI stávají inkluzivnějšími, lépe použitelnými a přínosnějšími pro všechny uživatele.
 
 ### Příjemnost
 
-Být příjemný znamená, že je aplikace radost ji používat. Příjemná uživatelská zkušenost může mít pozitivní dopad na uživatele, povzbuzovat je k opakovanému použití aplikace a zvyšovat příjmy podniku.
+Příjemnost znamená, že se aplikace používá s radostí. Příjemná uživatelská zkušenost může mít na uživatele pozitivní vliv, motivovat ho k návratu do aplikace a zvýšit příjmy firmy.
 
-![obrázek ilustrující úvahy o UX v AI](../../../translated_images/cs/uxinai.d5b4ed690f5cefff.webp)
+![obrázek znázorňující aspekty UX v aplikacích s AI](../../../translated_images/cs/uxinai.d5b4ed690f5cefff.webp?WT.mc_id=academic-105485-koreyst)
 
-Ne všechny problémy lze vyřešit pomocí AI. AI pomáhá rozšířit vaši uživatelskou zkušenost, ať už automatizací manuálních úkolů nebo personalizací uživatelských zážitků.
+Ne každou výzvu lze vyřešit pomocí AI. AI přichází na pomoc a vylepšuje uživatelskou zkušenost, například automatizací manuálních úkolů nebo personalizací uživatelského prostředí.
 
-## Návrh AI aplikací pro důvěru a transparentnost
+## Návrh aplikací s AI, kterým lze důvěřovat a které jsou transparentní
 
-Budování důvěry je klíčové při návrhu AI aplikací. Důvěra zajišťuje, že uživatel je přesvědčen, že aplikace zvládne práci, bude konzistentně dodávat výsledky a výsledky odpovídají potřebám uživatele. Riziko v této oblasti spočívá v nedůvěře a přílišné důvěře. Nedůvěra nastává, když uživatel nemá téměř žádnou důvěru v AI systém, což vede k odmítnutí vaší aplikace. Přílišná důvěra nastává, když uživatel přeceňuje schopnosti AI systému, což vede k přílišné důvěře uživatelů v AI systém. Například u automatizovaného systému hodnocení by přílišná důvěra mohla vést k tomu, že učitel nezkontroluje některé práce, aby se ujistil, že systém funguje správně. To by mohlo mít za následek nespravedlivé nebo nepřesné známky pro studenty či promarněné příležitosti pro zpětnou vazbu a zlepšení.
+Při navrhování aplikací s AI je zásadní budovat důvěru. Díky důvěře si uživatel může být jistý, že aplikace práci zvládne, bude konzistentně poskytovat výsledky a že tyto výsledky odpovídají jeho potřebám. V této oblasti hrozí nedůvěra i přehnaná důvěra. K nedůvěře dochází, když uživatel systému AI důvěřuje jen málo nebo vůbec; následkem může být, že vaši aplikaci odmítne. K přehnané důvěře dochází, když uživatel přeceňuje schopnosti systému AI a důvěřuje mu příliš. Například při přehnané důvěře v automatizovaný systém známkování by učitel nemusel některé práce kontrolovat, aby se ujistil, že systém funguje správně. Studenti by tak mohli dostat nespravedlivé či nepřesné známky, případně by přišli o příležitost získat zpětnou vazbu a zlepšit se.
 
-Dva způsoby, jak zajistit, aby byla důvěra středem návrhu, jsou vysvětlitelnost a kontrola.
+Dvěma způsoby, jak zajistit, aby důvěra byla středobodem návrhu, jsou vysvětlitelnost a možnost kontroly.
 
 ### Vysvětlitelnost
 
-Když AI pomáhá informovat rozhodnutí, například předávání znalostí budoucím generacím, je klíčové, aby učitelé a rodiče rozuměli tomu, jak jsou AI rozhodnutí přijímána. To je vysvětlitelnost – porozumění tomu, jak AI aplikace přijímají rozhodnutí. Návrh s ohledem na vysvětlitelnost zahrnuje přidání detailů, které ukazují, jak AI dospěla k výsledku. Publikum musí být informováno, že výstup je generován AI a nikoliv člověkem. Například namísto „Začněte nyní chatovat se svým lektorem“ říct „Použijte AI lektora, který se přizpůsobí vašim potřebám a pomáhá vám učit se vlastním tempem.“
+Když AI pomáhá při rozhodování, například při předávání znalostí budoucím generacím, je zásadní, aby učitelé a rodiče rozuměli tomu, jak se rozhodnutí AI přijímají. To je vysvětlitelnost – porozumění tomu, jak aplikace s AI rozhodují. Návrh s ohledem na vysvětlitelnost zahrnuje doplnění informací, které ukazují, jak AI dospěla k výsledku. Uživatelé musí vědět, že výsledek vytvořila AI, nikoli člověk. Místo „Začněte si hned povídat se svým doučovatelem“ například řekněte „Použijte doučovatele s AI, který se přizpůsobí vašim potřebám a pomůže vám učit se vlastním tempem.“
 
-![uvodní stránka aplikace s jasnou ilustrací vysvětlitelnosti v AI aplikacích](../../../translated_images/cs/explanability-in-ai.134426a96b498fbf.webp)
+![úvodní stránka aplikace s názorným vysvětlením vysvětlitelnosti aplikací s AI](../../../translated_images/cs/explanability-in-ai.134426a96b498fbf.webp?WT.mc_id=academic-105485-koreyst)
 
-Dalším příkladem je, jak AI používá uživatelská a osobní data. Například uživatel s personou studenta může mít omezení vyplývající z jeho persony. AI nemusí být schopna odhalit odpovědi na otázky, ale může uživatele vést, aby přemýšlel o tom, jak problém vyřešit.
+Dalším příkladem je způsob, jakým AI využívá uživatelská a osobní data. Například uživatel s personou studenta může mít určitá omezení vyplývající ze své persony. AI nemusí být schopna prozradit odpovědi na otázky, ale může uživatele vést k tomu, aby promyslel, jak problém vyřešit.
 
-![AI odpovídající na otázky na základě persony](../../../translated_images/cs/solving-questions.b7dea1604de0cbd2.webp)
+![AI odpovídá na otázky podle persony](../../../translated_images/cs/solving-questions.b7dea1604de0cbd2.webp?WT.mc_id=academic-105485-koreyst)
 
-Poslední klíčovou částí vysvětlitelnosti je zjednodušení vysvětlení. Studenti a učitelé nemusí být odborníky na AI, proto by vysvětlení toho, co aplikace může nebo nemůže dělat, měla být zjednodušená a snadno pochopitelná.
+Poslední důležitou součástí vysvětlitelnosti je zjednodušování vysvětlení. Studenti a učitelé nemusí být odborníky na AI, proto by vysvětlení toho, co aplikace umí a neumí, měla být jednoduchá a srozumitelná.
 
-![zjednodušená vysvětlení o schopnostech AI](../../../translated_images/cs/simplified-explanations.4679508a406c3621.webp)
+![zjednodušená vysvětlení schopností AI](../../../translated_images/cs/simplified-explanations.4679508a406c3621.webp?WT.mc_id=academic-105485-koreyst)
 
-### Kontrola
+### Možnost kontroly
 
-Generativní AI vytváří spolupráci mezi AI a uživatelem, kde například uživatel může upravovat podněty pro různé výsledky. Navíc jakmile je výstup vygenerován, uživatelé by měli mít možnost výsledek upravit, čímž získávají pocit kontroly. Například při použití Microsoft Copilot (dříve Bing Chat) můžete upravit svůj podnět podle formátu, tónu a délky. Také můžete přidat změny do svého výstupu a modifikovat ho, jak je ukázáno níže:
+Generativní AI umožňuje spolupráci mezi AI a uživatelem; uživatel může například upravovat zadání a získávat tak různé výsledky. Jakmile je výsledek vytvořen, uživatelé by také měli mít možnost jej upravovat, aby měli pocit, že nad ním mají kontrolu. Například při používání Microsoft Copilot (dříve Bing Chat), můžete zadání přizpůsobit formátu, tónu i délce. Výsledek můžete také upravovat a měnit, jak je znázorněno níže:
 
-![Výsledky vyhledávání Bing s možnostmi upravit podnět a výstup](../../../translated_images/cs/bing1.293ae8527dbe2789.webp)
+![výsledky vyhledávání Bing s možnostmi úpravy zadání a výstupu](../../../translated_images/cs/bing1.293ae8527dbe2789.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-Další funkcí v Microsoft Copilot, která uživateli umožňuje mít kontrolu nad aplikací, je možnost zapnout a vypnout používání dat AI. Pro školní aplikaci může student chtít použít své poznámky i zdroje učitele jako materiály pro opakování.
+Další funkcí Microsoft Copilot, která uživateli umožňuje mít nad aplikací kontrolu, je možnost zvolit, zda chce povolit používání dat AI, či nikoli. U školní aplikace může student chtít k opakování využívat své poznámky i materiály od učitele.
 
-![Výsledky vyhledávání Bing s možnostmi upravit podnět a výstup](../../../translated_images/cs/bing2.309f4845528a88c2.webp)
+![výsledky vyhledávání Bing s možnostmi úpravy zadání a výstupu](../../../translated_images/cs/bing2.309f4845528a88c2.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-> Při navrhování AI aplikací je klíčové úmyslné jednání, aby uživatelé nepřeceňovali důvěru a nesetkávali se s nereálnými očekáváními schopností. Jedním ze způsobů, jak toho dosáhnout, je vytvořit tření mezi podněty a výsledky. Připomínat uživateli, že jde o AI a nikoliv o jiného člověka.
+> Při navrhování aplikací s AI je zásadní jednat záměrně, aby uživatelé systému příliš nedůvěřovali a neměli nerealistická očekávání ohledně jeho schopností. Jedním ze způsobů, jak toho dosáhnout, je vytvořit mezi zadáním a výsledkem určitý odstup. Připomínejte uživateli, že komunikuje s AI, nikoli s jiným člověkem
 
-## Návrh AI aplikací pro spolupráci a zpětnou vazbu
+## Návrh aplikací s AI pro spolupráci a zpětnou vazbu
 
-Jak již bylo zmíněno, generativní AI vytváří spolupráci mezi uživatelem a AI. Většina interakcí spočívá v tom, že uživatel zadá podnět a AI vygeneruje výstup. Co když je výstup nesprávný? Jak aplikace zvládá chyby, pokud k nim dojde? Viní AI uživatele nebo si vezme čas na vysvětlení chyby?
+Jak už bylo zmíněno, generativní AI umožňuje spolupráci mezi uživatelem a AI. Většinou uživatel zadá pokyn a AI vytvoří výstup. Co když je výstup nesprávný? Jak aplikace řeší případné chyby? Obviňuje AI uživatele, nebo si najde čas chybu vysvětlit?
 
-AI aplikace by měly být navrženy tak, aby přijímaly a poskytovaly zpětnou vazbu. To nejen pomáhá systému AI zlepšovat se, ale také buduje důvěru uživatelů. V designu by měla být zahrnuta zpětnovazební smyčka, například jednoduchý palec nahoru nebo dolů k výstupu.
+Aplikace s AI by měly být navrženy tak, aby přijímaly zpětnou vazbu a samy ji poskytovaly. Pomáhá to nejen zlepšovat systém AI, ale také budovat důvěru uživatelů. Do návrhu by měla být zahrnuta smyčka zpětné vazby; příkladem může být jednoduché označení výstupu palcem nahoru nebo dolů.
 
-Dalším způsobem, jak to řešit, je jasně komunikovat schopnosti a omezení systému. Když uživatel udělá chybu a požaduje něco, co přesahuje možnosti AI, měl by existovat způsob, jak to řešit, jak je ukázáno níže.
+Dalším způsobem, jak situaci řešit, je jasně sdělit schopnosti a omezení systému. Když uživatel požádá o něco, co přesahuje možnosti AI, měla by aplikace umět situaci řešit také, jak je znázorněno níže.
 
-![Poskytování zpětné vazby a řešení chyb](../../../translated_images/cs/feedback-loops.7955c134429a9466.webp)
+![poskytování zpětné vazby a řešení chyb](../../../translated_images/cs/feedback-loops.7955c134429a9466.webp?WT.mc_id=academic-105485-koreyst)
 
-Chyby systému jsou běžné u aplikací, kde uživatel může potřebovat pomoc s informacemi mimo rozsah AI nebo může existovat limit na počet otázek/předmětů, pro které může uživatel generovat souhrny. Například AI aplikace trénovaná na omezených předmětech, například Historii a Matematiku, nemusí být schopna zpracovat otázky z oblasti Geografie. Aby se tomu zabránilo, může AI systém reagovat například takto: „Omlouváme se, náš produkt byl natrénován na data z následujících předmětů....., nemohu odpovědět na vámi položenou otázku.“
+Chyby systému jsou u aplikací běžné. Uživatel může potřebovat pomoc s informacemi, které nespadají do oblasti působnosti AI, nebo aplikace může omezovat počet otázek či/témat, ke kterým může uživatel vytvářet shrnutí. Například aplikace s AI trénovaná na datech z omezeného počtu témat, například z dějepisu a matematiky, nemusí zvládat otázky ze zeměpisu. Systém AI může v takovém případě odpovědět například takto: „Omlouváme se, náš produkt byl natrénován na datech z následujících předmětů: … Na vaši otázku nedokážu odpovědět.“
 
-AI aplikace nejsou dokonalé, proto mohou dělat chyby. Při navrhování aplikací byste měli zajistit prostor pro zpětnou vazbu od uživatelů a řešení chyb způsobem, který je jednoduchý a snadno vysvětlitelný.
+Aplikace s AI nejsou dokonalé, a proto se v nich mohou vyskytovat chyby. Při návrhu aplikací byste měli vytvořit prostor pro zpětnou vazbu od uživatelů a zajistit jednoduché a snadno srozumitelné řešení chyb.
 
 ## Zadání
 
-Vezměte jakékoli AI aplikace, které jste dosud vytvořili, a zvažte implementaci níže uvedených kroků ve vaší aplikaci:
+Vyberte některou z aplikací s AI, které jste dosud vytvořili, a zvažte, zda v ní můžete provést následující kroky:
 
-- **Příjemnost:** Zvažte, jak můžete svou aplikaci udělat příjemnější. Přidáváte vysvětlení všude? Podporujete uživatele v prozkoumávání? Jak formulujete chybové zprávy?
+- **Příjemnost:** Zvažte, jak aplikaci zpříjemnit. Přidáváte vysvětlení všude, kde je to potřeba? Podporujete uživatele v objevování funkcí? Jak formulujete chybová hlášení?
 
-- **Použitelnost:** Budujete webovou aplikaci. Ujistěte se, že je vaše aplikace ovladatelná myší i klávesnicí.
+- **Použitelnost:** Vytvořte webovou aplikaci. Zajistěte, aby se v ní dalo pohybovat pomocí myši i klávesnice.
 
-- **Důvěra a transparentnost:** Nedůvěřujte AI a jejím výsledkům úplně, zvažte, jak byste přidali člověka do procesu pro ověření výsledků. Také zvažte a implementujte jiné způsoby, jak dosáhnout důvěry a transparentnosti.
+- **Důvěra a transparentnost:** Nedůvěřujte AI ani jejím výstupům bezvýhradně. Zvažte, jak do procesu zapojit člověka, který výstupy ověří. Zamyslete se také nad dalšími způsoby, jak dosáhnout důvěry a transparentnosti, a zaveďte je.
 
-- **Kontrola:** Dejte uživateli kontrolu nad daty, která do aplikace poskytuje. Umožněte uživateli přihlásit se k odebírání dat a odhlásit se od sběru dat v AI aplikaci.
+- **Možnost kontroly:** Dejte uživateli kontrolu nad daty, která aplikaci poskytuje. Umožněte mu v aplikaci s AI zvolit, zda chce sběr dat povolit, či nikoli.
 
 <!-- ## [Post-lecture quiz](../../../12-designing-ux-for-ai-applications/quiz-url) -->
 
-## Pokračujte ve svém učení!
+## Pokračujte v učení!
 
-Po dokončení této lekce si prohlédněte naši [kolekci Generative AI Learning](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), abyste pokračovali ve zdokonalování svých znalostí generativní AI!
+Po dokončení této lekce se podívejte na naši kolekci [Výuka generativní AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a dále rozvíjejte své znalosti generativní AI!
 
-Přejděte k lekci 13, kde se podíváme na to, jak [zajišťovat AI aplikace](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Přejděte k lekci 13, ve které se podíváme na to, jak [zabezpečit aplikace s AI](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

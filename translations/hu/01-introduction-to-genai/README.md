@@ -1,140 +1,139 @@
-# Bevezetés a Generatív MI-be és a Nagy Nyelvi Modellekbe
+# Bevezetés a generatív MI-be és a nagy nyelvi modellekbe
 
-[![Bevezetés a Generatív MI-be és a Nagy Nyelvi Modellekbe](../../../translated_images/hu/01-lesson-banner.2424cfd092f43366.webp)](https://youtu.be/lFXQkBvEe0o?si=6ZBcQTwLJJDpnX0K)
+[![Bevezetés a generatív MI-be és a nagy nyelvi modellekbe](../../../translated_images/hu/01-lesson-banner.2424cfd092f43366.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/lFXQkBvEe0o?si=6ZBcQTwLJJDpnX0K)
 
-_(Kattints a fenti képre a tanóra videójának megtekintéséhez)_
+_(Kattints a fenti képre a lecke videójának megtekintéséhez)_
 
-A generatív MI olyan mesterséges intelligencia, amely képes szövegek, képek és más típusú tartalmak generálására. Azért fantasztikus technológia, mert demokratizálja az MI használatát, bárki használhatja egy egyszerű szöveges parancssal, egy természetes nyelven írt mondattal. Nem kell megtanulnod olyan nyelveket, mint a Java vagy az SQL ahhoz, hogy értékes dolgot érj el, csak a saját nyelvedet kell használnod, meg kell mondanod, mit szeretnél, és az MI modell javaslatot tesz rá. Az alkalmazások és hatások óriásiak lehetnek, írhat vagy érthet meg beszámolókat, írhat alkalmazásokat és még sok mást, mindez másodpercek alatt.
+A generatív MI olyan mesterséges intelligencia, amely szöveg, képek és más típusú tartalmak létrehozására képes. Fantasztikus technológiává az teszi, hogy demokratizálja az MI-t: bárki használhatja, akár egyetlen szöveges utasítással, vagyis természetes nyelven írt mondattal. Nem kell olyan nyelvet megtanulnod, mint a Java vagy az SQL, hogy valami hasznosat hozz létre: elég, ha a saját nyelveden megfogalmazod, mit szeretnél, és az MI-modell máris javaslatot tesz. Ennek a technológiának óriásiak az alkalmazási lehetőségei és a hatásai: másodpercek alatt írhatunk vagy értelmezhetünk jelentéseket, készíthetünk alkalmazásokat és még sok minden mást.
 
-Ebben a tananyagban megvizsgáljuk, hogyan használja a startupunk a generatív MI-t, hogy új forgatókönyveket nyisson meg az oktatás világában, és hogyan kezeljük az alkalmazás szociális hatásaival és a technológiai korlátokkal kapcsolatos elkerülhetetlen kihívásokat.
+Ebben a tananyagban megvizsgáljuk, hogyan használja startupunk a generatív MI-t az oktatás új lehetőségeinek kiaknázására, és hogyan kezeljük az alkalmazás társadalmi következményeivel, valamint a technológia korlátaival járó elkerülhetetlen kihívásokat.
 
 ## Bevezetés
 
-Ez az óra a következőket fogja bemutatni:
+Ebben a leckében a következőkről lesz szó:
 
-- Bevezetés az üzleti helyzetbe: a startupunk ötlete és missziója.
-- A generatív MI és hogyan jutottunk el a jelenlegi technológiai helyzethez.
-- Egy nagy nyelvi modell belső működése.
+- Bevezetés az üzleti helyzetbe: startupötletünk és küldetésünk.
+- A generatív MI, és hogy miként jutottunk el a jelenlegi technológiai környezethez.
+- A nagy nyelvi modellek működése.
 - A nagy nyelvi modellek fő képességei és gyakorlati felhasználási esetei.
 
 ## Tanulási célok
 
-Az óra elvégzése után érteni fogod:
+A lecke elvégzése után meg fogod érteni:
 
-- Mi az a generatív MI, és hogyan működnek a nagy nyelvi modellek.
-- Hogyan használhatod a nagy nyelvi modelleket különböző feladatokra, különös tekintettel az oktatási helyzetekre.
+- Mi a generatív MI, és hogyan működnek a nagy nyelvi modellek.
+- Hogyan használhatod ki a nagy nyelvi modelleket különböző felhasználási esetekben, különös tekintettel az oktatási helyzetekre.
 
-## Forgatókönyv: az oktatási startupunk
+## A helyzet: oktatási startupunk
 
-A generatív mesterséges intelligencia (MI) az MI-technológia csúcsa, amely átlépi korábbi határait. A generatív MI modellek számos képességgel és alkalmazással rendelkeznek, de ebben a tananyagban azt mutatjuk be, hogyan forradalmasítja az oktatást egy fiktív startupon keresztül. Ezt a startupot _startupunknak_ nevezzük. A startupunk az oktatási területen dolgozik, ambiciózus misszióval,
+A generatív mesterséges intelligencia ((MI)) a MI-technológia csúcsát képviseli, és olyan lehetőségek határait feszegeti, amelyeket korábban lehetetlennek tartottunk. A generatív MI-modellek számos képességgel és alkalmazási lehetőséggel rendelkeznek, de ebben a tananyagban egy fiktív startup példáján keresztül azt vizsgáljuk meg, hogyan alakítja át az oktatást. Ezt a startupot _startupunknak_. nevezzük. Startupunk az oktatás területén működik, és ambiciózus küldetése:
 
-> _a tanuláshoz való hozzáférés javítása globális szinten, az oktatáshoz való egyenlő hozzáférés biztosítása, valamint személyre szabott tanulási élmények nyújtása minden tanulónak az igényei szerint_.
+> _az oktatás hozzáférhetőségének javítása világszerte, az oktatáshoz való egyenlő hozzáférés biztosítása, valamint személyre szabott tanulási élmények nyújtása minden tanulónak az igényeik szerint_.
 
-Csapatunk tisztában van azzal, hogy ezt a célt csak a modern idők egyik legerősebb eszközének – a nagy nyelvi modelleknek (LLM-eknek) – az alkalmazásával érhetjük el.
+Startupunk csapata tisztában van vele, hogy e cél eléréséhez ki kell használnunk korunk egyik leghatékonyabb eszközét – a nagy nyelvi modelleket ((LLM-eket)).
 
-A generatív MI várhatóan forradalmasítja majd a tanulást és az oktatást, hiszen a diákok egész nap virtuális tanárokat használhatnak, akik rengeteg információt és példát szolgáltatnak, míg a tanárok innovatív eszközökkel értékelhetik diákjaikat és visszajelzést adhatnak.
+A generatív MI várhatóan forradalmasítja a tanulás és a tanítás mai módját: a diákok számára a nap 24 órájában elérhető virtuális tanárok nyújthatnak hatalmas mennyiségű információt és példát, a tanárok pedig innovatív eszközökkel értékelhetik diákjaikat és adhatnak nekik visszajelzést.
 
-![Öt fiatal diák néz egy monitort - kép: DALLE2](../../../translated_images/hu/students-by-DALLE2.b70fddaced1042ee.webp)
+![Öt fiatal diák egy monitort néz – a kép a DALLE2 segítségével készült](../../../translated_images/hu/students-by-DALLE2.b70fddaced1042ee.webp?WT.mc_id=academic-105485-koreyst)
 
-Először is definiáljunk néhány alapfogalmat és terminológiát, amelyeket a tananyag során fogunk használni.
+Kezdésként határozzunk meg néhány alapfogalmat és kifejezést, amelyeket a tananyag során használni fogunk.
 
-## Hogyan jutottunk el a Generatív MI-hez?
+## Hogyan jutottunk el a generatív MI-ig?
 
-Annak ellenére, hogy az utóbbi időben óriási _hype_ alakult ki a generatív MI modellek körül, ez a technológia évtizedek óta fejlődik, az első kutatási erőfeszítések az 1960-as évekre nyúlnak vissza. Ma már ott tartunk, hogy az MI rendelkezik emberi kognitív képességekkel, mint például a beszélgetés, amint azt például az [OpenAI ChatGPT](https://openai.com/chatgpt) vagy a [Microsoft Copilot](https://copilot.microsoft.com/?WT.mc_id=academic-105485-koreyst) példája is mutatja, amely GPT modellt is használ a beszélgetős webes keresési élményhez.
+A generatív MI-modellek bejelentése által nemrég keltett rendkívüli _felhajtás_ ellenére ez a technológia évtizedek munkájának eredménye: az első kutatások egészen a hatvanas évekre nyúlnak vissza. Mostanra az MI olyan emberi kognitív képességekkel rendelkezik, mint például a beszélgetés, ahogy azt többek között a [OpenAI ChatGPT](https://openai.com/chatgpt) vagy a [Microsoft Copilot](https://copilot.microsoft.com/?WT.mc_id=academic-105485-koreyst)példája is mutatja; ez utóbbi a webes keresési élményét biztosító beszélgetésekhez szintén GPT-modellt használ.
 
-Egy kicsit visszalépve az időben, az első MI prototípusok típusírt chatbotok voltak, amelyek szakértőcsoportok tudásbázisára épültek, és ezt számítógépen reprezentálták. A tudásbázisban lévő válaszokat a bemeneti szövegben megjelenő kulcsszavak váltották ki.
-Azonban hamar kiderült, hogy az ilyen típusú chatbotok nem skálázhatók jól.
+Ha egy kicsit visszatekintünk, az MI legelső prototípusai gépelt chatbotok voltak, amelyek egy szakértői csoporttól származó és számítógépen reprezentált tudásbázisra támaszkodtak. A tudásbázisban szereplő válaszokat a bemeneti szövegben megjelenő kulcsszavak hívták elő.
+Hamar világossá vált azonban, hogy ez a gépelt chatbotokra épülő megközelítés nem skálázható jól.
 
-### Statisztikai megközelítés az MI-ben: gépi tanulás
+### Statisztikai megközelítés az MI-hez: gépi tanulás
 
-A 90-es években fordulópont következett, amikor a szövegelemzésben statisztikai megközelítést alkalmaztak. Ez új algoritmusok kifejlesztéséhez vezetett – melyeket gépi tanulásnak nevezünk –, amelyek képesek voltak mintákat tanulni az adatokból anélkül, hogy kifejezetten programoznák őket. Ez a megközelítés lehetővé teszi, hogy a gépek szimulálják az emberi nyelv megértését: egy statisztikai modellt szöveg-címkepárokon képeznek, amelynek segítségével a modell képes ismeretlen bemeneti szöveget előre definiált címkével kategorizálni, amely a szándékot jelöli.
+Fordulópontot jelentett a kilencvenes évek, amikor a szövegelemzésben statisztikai megközelítést kezdtek alkalmazni. Ennek nyomán új algoritmusok születtek – ezeket gépi tanulásnak nevezzük –, amelyek explicit programozás nélkül képesek mintákat tanulni az adatokból. Ez a megközelítés lehetővé teszi, hogy a gépek szimulálják az emberi nyelv megértését: egy statisztikai modellt szöveg–címke párokon tanítanak be, így a modell egy előre meghatározott, az üzenet szándékát jelölő címkével tudja osztályozni az ismeretlen bemeneti szöveget.
 
-### Neurális hálózatok és a modern virtuális asszisztensek
+### Neurális hálózatok és modern virtuális asszisztensek
 
-Az elmúlt években a hardver technológiai fejlődése, amely nagyobb mennyiségű adatot és összetettebb számításokat tudott kezelni, további kutatásokat ösztönzött az MI terén, ami fejlett gépi tanulási algoritmusok, úgynevezett neurális hálózatok vagy mélytanulási algoritmusok kifejlesztéséhez vezetett.
+Az elmúlt években a hardver technológiai fejlődése – amely lehetővé tette nagyobb adatmennyiségek kezelését és összetettebb számítások elvégzését – ösztönözte az MI-kutatást, és olyan fejlett gépi tanulási algoritmusok kifejlesztéséhez vezetett, amelyeket neurális hálózatoknak vagy mélytanulási algoritmusoknak nevezünk.
 
-A neurális hálózatok (különösen a rekurzív neurális hálózatok - RNN-ek) jelentősen javították a természetes nyelvfeldolgozást, lehetővé téve a szöveg jelentésének értelmesebb reprezentálását, figyelembe véve a szó kontextusát a mondaton belül.
+A neurális hálózatok (és különösen a rekurrens neurális hálózatok (RNN-ek)) jelentősen továbbfejlesztették a természetesnyelv-feldolgozást, lehetővé téve a szöveg jelentésének árnyaltabb reprezentálását és a szavak mondatbeli kontextusának figyelembevételét.
 
-Ez a technológia hajtotta az új évezred első évtizedében született virtuális asszisztenseket, amelyek nagyon jól értették az emberi nyelvet, azonosították a szükségletet, és cselekedtek annak kielégítésére – például előre megírt válasszal vagy egy harmadik fél szolgáltatásának igénybevételével.
+Ez a technológia működtette az új évszázad első évtizedében megjelent virtuális asszisztenseket, amelyek igen jól értelmezték az emberi nyelvet, azonosították az igényeket, és az azok kielégítéséhez szükséges műveleteket is végrehajtották – például előre megírt válasszal feleltek, vagy igénybe vettek egy külső szolgáltatást.
 
-### Mai napig, Generatív MI
+### A generatív MI napjainkban
 
-Így jutottunk el a mai generatív MI-hez, amely a mélytanulás egyik alfaja is.
+Így jutottunk el a mai generatív MI-hez, amely a mélytanulás egyik részterületének tekinthető.
 
-![MI, gépi tanulás, mélytanulás és generatív MI](../../../translated_images/hu/AI-diagram.c391fa518451a40d.webp)
+![MI, gépi tanulás, mélytanulás és generatív MI](../../../translated_images/hu/AI-diagram.c391fa518451a40d.webp?WT.mc_id=academic-105485-koreyst)
 
-Évtizednyi kutatás után az MI területén egy új modellarchitektúra – az úgynevezett _Transformer_ – leküzdötte az RNN-ek korlátait, és képes sokkal hosszabb szövegszekvenciákat befogadni bemenetként. A transzformerek az attention mechanizmusra épülnek, amely lehetővé teszi a modell számára, hogy különböző súlyt adjon a bemeneteknek, „több figyelmet szentelve” ott, ahol a legrelevánsabb információk koncentrálódnak, függetlenül attól, hogy milyen sorrendben vannak a szövegszekvenciában.
+Az MI területén folytatott évtizedes kutatások után egy új modellarchitektúra – a _Transformer_ – túllépett az RNN-ek korlátain, és jóval hosszabb szövegsorozatokat is képes bemenetként kezelni. A Transformer-architektúrák a figyelmi mechanizmuson alapulnak, amely lehetővé teszi, hogy a modell eltérő súlyokat rendeljen a kapott bemenetekhez, vagyis „nagyobb figyelmet fordítson” azokra a részekre, ahol a legfontosabb információ található, függetlenül attól, hogy hol helyezkednek el a szövegsorozatban.
 
-A legtöbb új generatív MI modell – más néven nagy nyelvi modellek (LLM-ek), mivel szöveges bemenetekkel és kimenetekkel dolgoznak – valóban ezen az architektúrán alapul. Ami érdekes ezekben a modellekben – amelyeket óriási mennyiségű, címkézetlen, különböző forrásokból származó adatból, például könyvekből, cikkekből, weboldalakból tanítottak – hogy könnyen alkalmazhatók számos feladatra, és képesek grammatikailag helyes, kreativitás látszatát keltő szöveget generálni. Tehát nem csak hihetetlenül megnövelték a gép képességét a bemeneti szöveg „megértésére”, de képessé tették a modell eredeti embernyelvű válasz generálására is.
+A legtöbb újabb generatív MI-modell – amelyeket nagy nyelvi modelleknek is nevezünk ((LLM-eknek),)mivel szöveges bemenetekkel és kimenetekkel dolgoznak – valóban ezen az architektúrán alapul. Ezeket a modelleket hatalmas mennyiségű, változatos forrásokból – például könyvekből, cikkekből és webhelyekről – származó, címkézetlen adaton tanították be. Érdekességük, hogy számos különböző feladathoz alkalmazhatók, és a kreativitás látszatát keltő, nyelvtanilag helyes szöveget tudnak létrehozni. Nemcsak a gépek bemeneti szöveg „megértésére” való képességét növelték rendkívüli mértékben, hanem azt is lehetővé tették, hogy eredeti, emberi nyelvű válaszokat hozzanak létre.
 
 ## Hogyan működnek a nagy nyelvi modellek?
 
-A következő fejezetben különféle generatív MI modelleket fogunk áttekinteni, de most nézzük meg, hogyan működnek a nagy nyelvi modellek, fókuszálva az OpenAI GPT (Generative Pre-trained Transformer) modellekre.
+A következő fejezetben a generatív MI-modellek különböző típusait vizsgáljuk meg, most azonban nézzük meg, hogyan működnek a nagy nyelvi modellek, különös tekintettel az OpenAI GPT ((Generative Pre-trained Transformer, azaz előtanított generatív Transformer)) modelljeire.
 
-- **Tokenizáló, szöveg számokká**: A nagy nyelvi modellek szöveget kapnak bemenetként, és szöveget adnak ki. Azonban statisztikai modellek lévén sokkal jobban működnek számokkal, mint szövegszekvenciákkal. Ezért minden bemenetet egy tokenizáló dolgoz fel a magmodelltől való használat előtt. Egy token egy szövegrészlet – változó számú karakterből áll, így a tokenizáló fő feladata a bemenet feldarabolása tokenek tömbjére. Ezután minden tokenhöz hozzárendelnek egy tokenindexet, ami az eredeti szövegrészlet egész számú kódolása.
+- **Tokenizáló: a szöveg számokká alakítása**: A nagy nyelvi modellek szöveget kapnak bemenetként, és szöveget állítanak elő kimenetként. Statisztikai modellekként azonban sokkal jobban működnek számokkal, mint szövegsorozatokkal. Ezért a modell minden bemenetét egy tokenizáló dolgozza fel, mielőtt az a központi modellhez kerül. A token egy változó számú karakterből álló szövegrészlet; így a tokenizáló fő feladata, hogy a bemenetet tokenek tömbjére bontsa. Ezután minden tokenhez egy tokenindexet rendel, amely az eredeti szövegrészlet egész számokkal való kódolása.
 
-![Tokenizálás példája](../../../translated_images/hu/tokenizer-example.80a5c151ee7d1bd4.webp)
+![Példa a tokenizálásra](../../../translated_images/hu/tokenizer-example.80a5c151ee7d1bd4.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Kimeneti tokenek előrejelzése**: Adott n token bemenetként (maximális n modellfüggően változik), a modell képes egy token kimenetet előrejelezni. Ez a token beépítésre kerül a következő iteráció bemenetébe, egy bővülő ablak mintázatban, lehetővé téve, hogy a felhasználó egy (vagy több) mondatot kapjon válaszként. Ez magyarázza, hogy ha valaha játszottál a ChatGPT-vel, észrevehetted, hogy néha úgy tűnik, mintha egy mondat közepén megállna.
+- **A kimeneti tokenek előrejelzése**: A bemenetként kapott n token alapján (ahol az n maximális értéke modellenként eltérő,)a modell egyetlen tokent tud kimenetként előrejelezni. Ez a token aztán bekerül a következő iteráció bemenetébe, egy bővülő ablakot alkotva. Ez jobb felhasználói élményt biztosít, hiszen egy (vagy több) mondatos választ kaphatunk. Ez magyarázza, hogy ha használtad már a ChatGPT-t, észrevehetted: néha úgy tűnik, mintha a mondat közepén állna le.
 
-- **Kiválasztási folyamat, valószínűségi eloszlás**: A kimeneti token a modell által az aktuális szövegszekvencia utáni előfordulási valószínűség alapján kerül kiválasztásra. Ez azért van, mert a modell valószínűségi eloszlást jósol az összes lehetséges „következő tokenre”, amit a képzés alapján számol ki. Azonban nem mindig a legmagasabb valószínűségű tokent választják ki az eredményül kapott eloszlásból. Ebbe a választásba véletlenségi tényezőt is beépítenek, így a modell nem determinisztikus módon működik - nem kapjuk ugyanazt a pontos kimenetet ugyanarra a bemenetre. Ez a véletlenség a kreatív gondolkodás folyamatának utánzására készült, és egy, az ún. hőmérsékletnek nevezett modellparaméterrel szabályozható.
+- **Kiválasztás: valószínűségi eloszlás**: A modell az aktuális szövegsorozat után várható előfordulásának valószínűsége alapján választja ki a kimeneti tokent. Ennek oka, hogy a modell a tanítása alapján valószínűségi eloszlást rendel az összes lehetséges „következő tokenhez”. Az eredményül kapott eloszlásból azonban nem mindig a legnagyobb valószínűségű tokent választja ki. A választásba bizonyos fokú véletlenszerűség kerül, így a modell nem determinisztikusan működik – vagyis ugyanarra a bemenetre nem mindig pontosan ugyanazt a kimenetet kapjuk. Ez a véletlenszerűség a kreatív gondolkodás folyamatának szimulálását szolgálja, és a temperature nevű modellparaméterrel szabályozható.
 
-## Hogyan használhatja a startupunk a nagy nyelvi modelleket?
+## Hogyan használhatja ki startupunk a nagy nyelvi modelleket?
 
-Most, hogy jobban értjük egy nagy nyelvi modell belső működését, nézzünk néhány gyakorlati példát a leggyakoribb feladatokról, amelyeket elég jól el tudnak látni, figyelembe véve az üzleti helyzetünket.
-Azt mondtuk, hogy egy nagy nyelvi modell fő képessége _szöveg generálása a semmiből, egy természetes nyelven írt szöveges bemenet alapján_.
+Most, hogy jobban értjük, hogyan működik egy nagy nyelvi modell, nézzünk meg néhány gyakorlati példát a leggyakoribb feladatokra, amelyeket jól el tudnak végezni, szem előtt tartva üzleti helyzetünket.
+Azt mondtuk, hogy egy nagy nyelvi modell fő képessége a _szöveg létrehozása a semmiből, természetes nyelven megfogalmazott szöveges bemenet alapján_.
 
-De milyen típusú szöveges bemenet és kimenet?
-Egy nagy nyelvi modell bemenetét promptnak, kimenetét pedig completionnak (befejezésnek) nevezzük, amely a modell mechanizmusára utal, amivel következő tokent generál, hogy kiegészítse a jelenlegi bemenetet. Mélyebben megvizsgáljuk, mi az a prompt, és hogyan lehet úgy megtervezni, hogy a legtöbbet hozhassuk ki a modellből. De egyelőre csak annyit mondunk, hogy egy prompt tartalmazhat:
+De milyen típusú szöveges bemenetről és kimenetről van szó?
+A nagy nyelvi modell bemenetét promptnak, a kimenetét pedig completionnek nevezzük. Ez utóbbi elnevezés arra utal, hogy a modell a következő token előállításával egészíti ki az aktuális bemenetet. Részletesen megvizsgáljuk, mi az a prompt, és hogyan lehet úgy megtervezni, hogy a legtöbbet hozzuk ki a modellünkből. Egyelőre elég annyit tudnunk, hogy egy prompt tartalmazhatja a következőket:
 
-- Egy **utasítást**, amely meghatározza, milyen típusú kimenetet várunk a modelltől. Ez az utasítás néha tartalmazhat példákat vagy kiegészítő adatokat is.
+- Egy **utasítás,** amely meghatározza, milyen kimenetet várunk a modelltől. Az utasítás néha példákat vagy további adatokat is tartalmazhat.
 
-  1. Egy cikk, könyv, termékértékelések összefoglalását, valamint betekintések kinyerését strukturálatlan adatokból.
+  1. Cikkek, könyvek és termékértékelések összefoglalása, valamint további feladatok, illetve információk kinyerése strukturálatlan adatokból.
     
-    ![Összefoglalás példája](../../../translated_images/hu/summarization-example.7b7ff97147b3d790.webp)
+    ![Példa összefoglalásra](../../../translated_images/hu/summarization-example.7b7ff97147b3d790.webp?WT.mc_id=academic-105485-koreyst)
   
-  2. Kreatív ötletelés és egy cikk, esszé, házi feladat vagy más szöveg megtervezése.
+  2. Cikkek, esszék, feladatok és más tartalmak kreatív megtervezése és megírása.
       
-     ![Kreatív írás példája](../../../translated_images/hu/creative-writing-example.e24a685b5a543ad1.webp)
+     ![Példa kreatív írásra](../../../translated_images/hu/creative-writing-example.e24a685b5a543ad1.webp?WT.mc_id=academic-105485-koreyst)
 
-- Egy **kérdést**, amelyet egy ügynökkel folytatott beszélgetés formájában teszünk fel.
+- Egy **kérdés,**, amelyet egy ügynökkel folytatott beszélgetés formájában tesznek fel.
   
-  ![Beszélgetés példája](../../../translated_images/hu/conversation-example.60c2afc0f595fa59.webp)
+  ![Példa beszélgetésre](../../../translated_images/hu/conversation-example.60c2afc0f595fa59.webp?WT.mc_id=academic-105485-koreyst)
 
-- Egy **kiegészítendő szövegrészletet**, ami implicit módon írásbeli segítségkérés.
+- Egy szövegrészlet, **amelyet ki kell egészíteni,**, ami közvetett módon írási segítség kérését jelenti.
   
-  ![Szövegkiegészítés példája](../../../translated_images/hu/text-completion-example.cbb0f28403d42752.webp)
+  ![Példa szövegkiegészítésre](../../../translated_images/hu/text-completion-example.cbb0f28403d42752.webp?WT.mc_id=academic-105485-koreyst)
 
-- Egy **kódrészletet**, amelyhez magyarázatot vagy dokumentációt kérnek, vagy egy megjegyzést, amely egy adott feladatot ellátó kód generálását kéri.
+- Egy kódrészlet, **kód** az elmagyarázására és dokumentálására vonatkozó kéréssel együtt, vagy egy olyan megjegyzés, amely egy adott feladatot végrehajtó kódrészlet létrehozását kéri.
   
-  ![Kódolási példa](../../../translated_images/hu/coding-example.50ebabe8a6afff20.webp)
+  ![Példa programozásra](../../../translated_images/hu/coding-example.50ebabe8a6afff20.webp?WT.mc_id=academic-105485-koreyst)
 
-A fenti példák elég egyszerűek, és nem akarják teljes körűen bemutatni a nagy nyelvi modellek képességeit. Ezek arra szolgálnak, hogy megmutassák a generatív MI használatának potenciálját, különösen, de nem kizárólagosan oktatási környezetben.
+A fenti példák meglehetősen egyszerűek, és nem mutatják be kimerítően a nagy nyelvi modellek képességeit. Azt szemléltetik, milyen lehetőségeket rejt a generatív MI használata, különösen – de nem kizárólag – oktatási környezetben.
 
-Emellett egy generatív MI modell kimenete nem tökéletes, és néha a modell kreativitása ellene dolgozhat, olyasmi kimenetet eredményezve, amely szavak összekapcsolásából áll, amit az emberi felhasználó a valóság eltorzításaként vagy sértőnek értelmezhet. A generatív MI nem intelligens – legalábbis az intelligencia átfogóbb értelmezésében, amelybe beletartozik a kritikus és kreatív érvelés vagy az érzelmi intelligencia; nem determinisztikus, és nem megbízható, mivel az előállított kimenetben hibás hivatkozások, tartalmak és állítások keveredhetnek helyes információkkal, és kifejező és magabiztos módon jelenhetnek meg. A következő órákban ezekkel a korlátokkal foglalkozunk, és megnézzük, mit tehetünk ezek enyhítésére.
+A generatív MI-modellek kimenete nem tökéletes, és a modell kreativitása néha visszaüthet: az eredmény olyan szavak kombinációja lehet, amelyet az ember valóságtorzításként értelmezhet, vagy akár sértő is lehet. A generatív MI nem intelligens – legalábbis az intelligencia tágabb értelmében, amely magában foglalja a kritikai és kreatív gondolkodást, valamint az érzelmi intelligenciát. Nem determinisztikus és nem megbízható, hiszen a helyes információk közé téves hivatkozások, tartalmak és állítások is keveredhetnek, mégpedig meggyőző és magabiztos formában. A következő leckékben foglalkozunk ezekkel a korlátokkal, és megvizsgáljuk, hogyan enyhíthetjük őket.
 
 ## Feladat
 
-A feladatod, hogy olvass utána többet a [generatív MI-nek](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst), és próbálj meg azonosítani egy területet, ahol ma még nincs generatív MI, de te bevezetnéd. Miben lenne más a hatás, mint a „régi módszerrel”? Tudnál olyasmit megtenni, amit előtte nem tudtál, vagy gyorsabb lennél? Írj egy 300 szavas összefoglalót arról, hogy milyen lenne az álom MI startupod, és tartalmazzon fejléceket, mint „Probléma”, „Hogyan használnám az MI-t”, „Hatás”, és opcionálisan egy üzleti tervet.
+Olvass utána részletesebben a [generatív MI-nek,](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) és próbálj meg azonosítani egy olyan területet, ahol ma bevezetnéd a generatív MI-t, de még nem használják. Miben lenne más a hatása a „hagyományos” megoldáshoz képest? Lehetővé tenne olyasmit, amit korábban nem tudtál megtenni, vagy gyorsabbá tenne valamit? Írj egy 300 szavas összefoglalót arról, hogyan képzeled el az ideális MI-startupodat, és használj olyan címsorokat, mint „Probléma”, „Hogyan használnám az MI-t”, „Hatás”, valamint – ha szeretnéd – egy üzleti tervet is.
 
-Ha ezt a feladatot elvégezted, akár már készen is állhatsz jelentkezni a Microsoft inkubátorába, a [Microsoft for Startups Founders Hubra](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst), ahol krediteket kínálunk az Azure-hoz, OpenAI-hoz, mentoráláshoz és még sok máshoz, nézd meg!
+Ha elvégezted ezt a feladatot, akár a Microsoft inkubátorprogramjába is jelentkezhetsz: [Microsoft for Startups Founders Hub.](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) Azure- és OpenAI-krediteket, mentorálást és még sok mást kínálunk – nézz utána!
 
 ## Tudásellenőrzés
 
-Mi igaz a nagy nyelvi modellekről?
+Melyik állítás igaz a nagy nyelvi modellekre?
 
 1. Minden alkalommal pontosan ugyanazt a választ kapod.
-1. Tökéletes dolgokat csinál, nagyszerű a számok összeadásában, működő kódot állít elő stb.
-1. A válasz eltérhet, még ha ugyanazt a promptot használod is. Jól használható vázlat elkészítésére is, legyen az szöveg vagy kód. De a kapott eredményt javítani kell.
+1. Mindent tökéletesen csinál; például kiválóan összead, működő kódot készít stb.
+1. Ugyanazt a promptot használva is eltérhet a válasz. Arra is kiváló, hogy elkészítse valaminek az első vázlatát, legyen az szöveg vagy kód. Az eredményt azonban tovább kell javítanod.
 
-V: 3, egy LLM nem determinisztikus, a válasz változik, de szabályozhatod változékonyságát egy hőmérséklet beállítással. Nem szabad elvárni, hogy tökéletes legyen; arra van, hogy elvégezze a nehéz munkát, ami gyakran azt jelenti, hogy kapsz egy jó első kísérletet, amit fokozatosan fejlesztened kell.
+A: 3. Az LLM nem determinisztikus, ezért a válasza változhat, de a változékonyság hőmérsékleti beállítással szabályozható. Azt sem szabad elvárnod tőle, hogy mindent tökéletesen csináljon: arra való, hogy levegye a válladról a munka nehezét. Így gyakran kapsz egy jó első változatot, amelyet fokozatosan tovább kell javítanod.
 
 ## Nagyszerű munka! Folytasd az utat
 
-Az óra elvégzése után nézd meg a [Generatív MI Tanulási gyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), hogy tovább fejleszd generatív MI tudásod!
+A lecke elvégzése után nézd meg a [Generatív MI-tananyaggyűjteményünket,](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) hogy tovább mélyítsd a generatív MI-vel kapcsolatos ismereteidet!
 
-
-Lépj tovább a 2. leckéhez, ahol megnézzük, hogyan lehet [felfedezni és összehasonlítani különböző LLM típusokat](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
+A 2. leckében megtudhatod, hogyan [vizsgálhatod meg és hasonlíthatod össze a különböző LLM-típusokat](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

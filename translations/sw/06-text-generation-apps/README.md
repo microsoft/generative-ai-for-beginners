@@ -1,88 +1,94 @@
-# Kujenga Programu za Uzalishaji wa Maandishi
+# Kuunda Programu za Kuzalisha Maandishi
 
-[![Kujenga Programu za Uzalishaji wa Maandishi](../../../translated_images/sw/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
+[![Kuunda Programu za Kuzalisha Maandishi](../../../translated_images/sw/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
 
 > _(Bofya picha iliyo hapo juu ili kutazama video ya somo hili)_
 
-Kufikia sasa katika mtaala huu, umeona kwamba kuna dhana za msingi kama vile vidokezo na hata taaluma nzima inayoitwa "uhandisi wa vidokezo". Zana nyingi unazoweza kutumia kama ChatGPT, Office 365, Microsoft Power Platform na nyinginezo, hukuwezesha kutumia vidokezo ili kutimiza jambo fulani.
+Kufikia sasa katika mtaala huu umeona dhana za msingi kama vile vidokezo (prompts) na hata taaluma nzima inayoitwa "uhandisi wa vidokezo". Zana nyingi unazoweza kutumia, kama ChatGPT, Office 365, Microsoft Power Platform na nyinginezo, hukuwezesha kutumia vidokezo ili kutimiza jambo fulani.
 
-Ili kuongeza matumizi kama hayo kwenye programu, unahitaji kuelewa dhana kama vile vidokezo, ukamilishaji na kuchagua maktaba ya kutumia. Hayo ndiyo hasa utakayojifunza katika sura hii.
+Ili kuongeza matumizi ya aina hii kwenye programu, unahitaji kuelewa dhana kama vile vidokezo, ukamilishaji wa maandishi na kuchagua maktaba ya kutumia. Hayo ndiyo hasa utakayojifunza katika sura hii.
 
 ## Utangulizi
 
-Katika sura hii, utajifunza:
+Katika sura hii, utafanya yafuatayo:
 
-- Kuhusu maktaba ya openai na dhana zake za msingi.
-- Kujenga programu ya uzalishaji wa maandishi kwa kutumia openai.
-- Kuelewa jinsi ya kutumia dhana kama kidokezo, halijoto na tokeni ili kujenga programu ya uzalishaji wa maandishi.
+- Jifunze kuhusu maktaba ya openai na dhana zake za msingi.
+- Unda programu ya kuzalisha maandishi kwa kutumia openai.
+- Elewa jinsi ya kutumia dhana kama vile kidokezo, halijoto na tokeni ili kuunda programu ya kuzalisha maandishi.
 
 ## Malengo ya kujifunza
 
 Mwishoni mwa somo hili, utaweza:
 
-- Kueleza programu ya uzalishaji wa maandishi ni nini.
-- Kujenga programu ya uzalishaji wa maandishi kwa kutumia openai.
-- Kusanidi programu yako ili itumie tokeni nyingi au chache, na pia kubadilisha halijoto ili kupata matokeo mbalimbali.
+- Kueleza programu ya kuzalisha maandishi ni nini.
+- Kuunda programu ya kuzalisha maandishi kwa kutumia openai.
+- Kusanidi programu yako itumie tokeni nyingi au chache, na pia kubadilisha halijoto ili kupata matokeo tofauti.
 
-## Programu ya uzalishaji wa maandishi ni nini?
+## Programu ya kuzalisha maandishi ni nini?
 
-Kwa kawaida unapojenga programu, huwa na aina fulani ya kiolesura kama hiki:
+Kwa kawaida unapounda programu, huwa na aina fulani ya kiolesura kama hiki:
 
-- Inayotegemea amri. Programu za koni ni programu za kawaida ambamo unaandika amri nayo hutekeleza kazi. Kwa mfano, `git` ni programu inayotegemea amri.
-- Kiolesura cha mtumiaji (UI). Baadhi ya programu zina violesura vya picha vya mtumiaji (GUIs) ambapo unabofya vitufe, unaingiza maandishi, unachagua chaguo na mengineyo.
+- Inayotumia amri. Programu za koni ni programu za kawaida ambamo unaandika amri na kutekeleza kazi. Kwa mfano, `git` ni programu inayotumia amri.
+- Kiolesura cha mtumiaji (UI). Baadhi ya programu zina violesura vya picha vya mtumiaji (GUIs) ambamo unabofya vitufe, unaingiza maandishi, unachagua chaguo na mengineyo.
 
 ### Programu za koni na za kiolesura cha mtumiaji zina mipaka
 
-Linganisha na programu inayotegemea amri ambamo unaandika amri:
+Linganisha na programu inayotumia amri ambamo unaandika amri:
 
-- **Ina mipaka**. Huwezi tu kuandika amri yoyote, ni zile tu zinazotumika na programu.
-- **Hutegemea lugha mahususi**. Baadhi ya programu hutumia lugha nyingi, lakini kwa chaguomsingi programu huundwa kwa ajili ya lugha mahususi, hata kama unaweza kuongeza usaidizi wa lugha nyingine.
+- **Ina mipaka**. Huwezi kuandika amri yoyote tu, ni zile tu zinazotumika na programu.
+- **Lugha mahususi**. Baadhi ya programu zinaunga mkono lugha nyingi, lakini kwa chaguo-msingi programu huundwa kwa lugha mahususi, hata kama unaweza kuongeza usaidizi wa lugha nyingine.
 
-### Faida za programu za uzalishaji wa maandishi
+### Faida za programu za kuzalisha maandishi
 
-Kwa hiyo, programu ya uzalishaji wa maandishi inatofautianaje?
+Basi, programu ya kuzalisha maandishi inatofautianaje?
 
-Katika programu ya uzalishaji wa maandishi, una uwezo mpana zaidi wa kubadilika; hufungwi na seti ya amri au lugha mahususi ya ingizo. Badala yake, unaweza kutumia lugha ya kawaida kuwasiliana na programu. Faida nyingine ni kwamba tayari unaingiliana na chanzo cha data kilichofunzwa kwa mkusanyiko mkubwa wa taarifa, ilhali programu ya kawaida inaweza kuwa na mipaka ya taarifa zilizo kwenye hifadhidata.
+Katika programu ya kuzalisha maandishi, una unyumbufu zaidi; huna mipaka ya seti ya amri au lugha mahususi ya kuingiza. Badala yake, unaweza kutumia lugha ya kawaida kuwasiliana na programu. Faida nyingine ni kwamba tayari unatumia chanzo cha data kilichofunzwa kwa mkusanyiko mkubwa wa taarifa, ilhali programu ya kawaida inaweza kuwa na mipaka ya taarifa zilizo kwenye hifadhidata.
 
-### Ninaweza kujenga nini kwa kutumia programu ya uzalishaji wa maandishi?
+### Ninaweza kuunda nini kwa kutumia programu ya kuzalisha maandishi?
 
-Kuna mambo mengi unayoweza kujenga. Kwa mfano:
+Kuna mambo mengi unayoweza kuunda. Kwa mfano:
 
-- **Chatbot**. Chatbot inayojibu maswali kuhusu mada kama vile kampuni yako na bidhaa zake inaweza kufaa.
-- **Msaidizi**. LLMs hufanya vizuri sana katika mambo kama kufupisha maandishi, kupata maarifa kutoka kwenye maandishi, kutengeneza maandishi kama wasifu na mengineyo.
-- **Msaidizi wa msimbo**. Kulingana na modeli ya lugha unayotumia, unaweza kujenga msaidizi wa msimbo anayekusaidia kuandika msimbo. Kwa mfano, unaweza kutumia bidhaa kama GitHub Copilot pamoja na ChatGPT kukusaidia kuandika msimbo.
+- **Chatbot**. Chatbot inayojibu maswali kuhusu mada, kama vile kampuni yako na bidhaa zake, inaweza kufaa sana.
+- **Msaidizi**. LLM zinafaa sana kwa mambo kama kufupisha maandishi, kupata maarifa kutoka kwenye maandishi, kuandika maandishi kama wasifu na mengineyo.
+- **Msaidizi wa msimbo**. Kulingana na modeli ya lugha unayotumia, unaweza kuunda msaidizi wa msimbo unaokusaidia kuandika msimbo. Kwa mfano, unaweza kutumia bidhaa kama GitHub Copilot na pia ChatGPT kukusaidia kuandika msimbo.
 
 ## Ninawezaje kuanza?
 
-Unahitaji kutafuta njia ya kuunganishwa na LLM, ambayo kwa kawaida huhusisha mbinu mbili zifuatazo:
+Unahitaji kutafuta njia ya kuunganisha na LLM, jambo ambalo kwa kawaida huhusisha mbinu mbili zifuatazo:
 
-- Tumia API. Hapa unatengeneza maombi ya wavuti pamoja na kidokezo chako na kupata maandishi yaliyotengenezwa.
-- Tumia maktaba. Maktaba huficha maelezo ya miito ya API na kuifanya iwe rahisi zaidi kuitumia.
+- Tumia API. Hapa unatuma maombi ya wavuti yenye kidokezo chako na kupokea maandishi yaliyotengenezwa.
+- Tumia maktaba. Maktaba huficha ugumu wa miito ya API na kurahisisha matumizi yake.
 
-## Maktaba/SDKs
+Kwa Microsoft Foundry, fuata [usanidi wa mtoa huduma na mzunguko wa maisha](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+kabla ya kusambaza. Sampuli ya [mapishi ya Python inayojitegemea](../../../06-text-generation-apps/python/githubmodels-app.py?WT.mc_id=academic-105485-koreyst)
+inaunga mkono ufunguo wa rasilimali unaoruhusiwa au [uthibitishaji usiotumia ufunguo wa Microsoft Entra ID](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation).
+Mabadiliko hayo ya uthibitishaji yanatumika kwa hati hii pekee; daftari na
+mifano ya TypeScript itaendelea kutumia usanidi wake wa ufunguo ulioandikwa kwenye nyaraka.
 
-Kuna maktaba kadhaa zinazojulikana za kufanya kazi na LLMs kama vile:
+## Maktaba/SDK
 
-- **openai**, maktaba hii hurahisisha kuunganisha kwenye modeli yako na kutuma vidokezo.
+Kuna maktaba kadhaa zinazojulikana za kufanya kazi na LLM, kama vile:
 
-Kisha kuna maktaba zinazofanya kazi katika kiwango cha juu zaidi kama vile:
+- **openai**, maktaba hii hurahisisha kuunganisha na modeli yako na kutuma vidokezo.
 
-- **Langchain**. Langchain inajulikana sana na hutumia Python.
-- **Semantic Kernel**. Semantic Kernel ni maktaba ya Microsoft inayotumia lugha za C#, Python na Java.
+Pia kuna maktaba zinazofanya kazi katika kiwango cha juu zaidi, kama vile:
 
-## Programu ya kwanza kwa kutumia openai
+- **Langchain**. Langchain inajulikana sana na inasaidia Python.
+- **Semantic Kernel**. Semantic Kernel ni maktaba ya Microsoft inayounga mkono lugha za C#, Python na Java.
 
-Hebu tuone jinsi tunavyoweza kujenga programu yetu ya kwanza, maktaba tunazohitaji, kiasi kinachohitajika na kadhalika.
+## Programu yako ya kwanza kwa kutumia openai
 
-### Kusakinisha openai
+Hebu tuone jinsi tunavyoweza kuunda programu yetu ya kwanza, maktaba tunazohitaji, kiasi kinachohitajika na kadhalika.
 
-Kuna maktaba nyingi za kuwasiliana na OpenAI au Azure OpenAI. Pia inawezekana kutumia lugha nyingi za programu kama C#, Python, JavaScript, Java na nyinginezo. Tumechagua kutumia maktaba ya Python ya `openai`, kwa hiyo tutatumia `pip` kuisakinisha.
+### Sakinisha openai
+
+Kuna maktaba nyingi za kuwasiliana na OpenAI au Azure OpenAI. Pia inawezekana kutumia lugha nyingi za programu kama C#, Python, JavaScript, Java na nyinginezo. Tumechagua kutumia maktaba ya `openai` Python, kwa hivyo tutaitumia `pip` kuisakinisha.
 
 ```bash
 pip install openai
 ```
 
-### Kuunda rasilimali
+### Unda rasilimali
 
 Unahitaji kutekeleza hatua zifuatazo:
 
@@ -90,18 +96,18 @@ Unahitaji kutekeleza hatua zifuatazo:
 - Pata ufikiaji wa Azure OpenAI. Nenda kwenye [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) na uombe ufikiaji.
 
   > [!NOTE]
-  > Wakati wa kuandika haya, unahitaji kuomba ufikiaji wa Azure OpenAI.
+  > Wakati wa kuandika haya, unahitaji kutuma ombi la ufikiaji wa Azure OpenAI.
 
 - Sakinisha Python <https://www.python.org/>
-- Uwe umeunda rasilimali ya Azure OpenAI Service. Tazama mwongozo huu wa jinsi ya [kuunda rasilimali](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
+- Umeunda rasilimali ya Azure OpenAI Service. Tazama mwongozo huu wa jinsi ya [kuunda rasilimali](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
 
-### Kutafuta ufunguo wa API na sehemu ya mwisho
+### Tafuta ufunguo wa API na sehemu ya mwisho
 
-Kwa hatua hii, unahitaji kuiambia maktaba yako ya `openai` itumie ufunguo gani wa API. Ili kupata ufunguo wako wa API, nenda kwenye sehemu ya "Keys and Endpoint" ya rasilimali yako ya Azure OpenAI na unakili thamani ya "Key 1".
+Katika hatua hii, unahitaji kuiambia maktaba yako ya `openai` jinsi ya kutumia ufunguo wa API. Ili kupata ufunguo wako wa API, nenda kwenye sehemu ya "Keys and Endpoint" ya rasilimali yako ya Azure OpenAI na unakili thamani ya "Key 1".
 
-![Kidirisha cha rasilimali cha Keys and Endpoint katika Azure Portal](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
+![Paneli ya rasilimali ya Keys and Endpoint kwenye Azure Portal](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
 
-Sasa kwa kuwa umenakili maelezo haya, hebu tuyaelekeze maktaba iyatumie.
+Sasa kwa kuwa umenakili taarifa hizi, hebu tuzielekeze maktaba zitumie taarifa hizo.
 
 > [!NOTE]
 > Ni vyema kutenganisha ufunguo wako wa API na msimbo wako. Unaweza kufanya hivyo kwa kutumia vigeu vya mazingira.
@@ -109,9 +115,9 @@ Sasa kwa kuwa umenakili maelezo haya, hebu tuyaelekeze maktaba iyatumie.
 > - Weka kigeu cha mazingira `OPENAI_API_KEY` kiwe na ufunguo wako wa API.
 >   `export OPENAI_API_KEY='sk-...'`
 
-### Kusanidi Azure
+### Sanidi usanidi wa Azure
 
-Ikiwa unatumia Azure OpenAI (sasa ni sehemu ya Microsoft Foundry), hivi ndivyo unavyosanidi. Tunatumia mteja wa kawaida wa `OpenAI` unaoelekezwa kwenye sehemu ya mwisho ya Azure OpenAI `/openai/v1/`, ambayo hufanya kazi na Responses API na haihitaji `api_version`:
+Ikiwa unatumia Azure OpenAI (ambayo sasa ni sehemu ya Microsoft Foundry), hivi ndivyo unavyosanidi. Tunatumia `OpenAI` client ya kawaida iliyoelekezwa kwenye sehemu ya mwisho ya Azure OpenAI `/openai/v1/` , inayofanya kazi na Responses API na haihitaji `api_version`:
 
 ```python
 import os
@@ -123,22 +129,22 @@ client = OpenAI(
 )
 ```
 
-Hapo juu tunaweka yafuatayo:
+Katika msimbo ulio hapo juu tunaweka yafuatayo:
 
 - `api_key`, huu ni ufunguo wako wa API unaopatikana kwenye Azure Portal au Microsoft Foundry portal.
-- `base_url`, hii ni sehemu ya mwisho ya rasilimali yako ya Foundry ikiwa na `/openai/v1/` iliyoongezwa. Sehemu ya mwisho thabiti ya v1 hufanya kazi kwenye OpenAI na Azure OpenAI bila usimamizi wa `api_version`.
+- `base_url`, hii ni sehemu ya mwisho ya rasilimali yako ya Foundry iliyo na `/openai/v1/` imeongezwa. Sehemu ya mwisho thabiti ya v1 hufanya kazi kwenye OpenAI na Azure OpenAI bila usimamizi wa `api_version` .
 
-> [!NOTE] > `os.environ` husoma vigeu vya mazingira. Unaweza kuitumia kusoma vigeu vya mazingira kama `AZURE_OPENAI_API_KEY` na `AZURE_OPENAI_ENDPOINT`. Weka vigeu hivi vya mazingira kwenye terminal yako au kwa kutumia maktaba kama `dotenv`.
+> [!NOTE] > `os.environ` husoma vigeu vya mazingira. Unaweza kuitumia kusoma vigeu vya mazingira kama vile `AZURE_OPENAI_API_KEY` na `AZURE_OPENAI_ENDPOINT`. Weka vigeu hivi vya mazingira kwenye terminal yako au kwa kutumia maktaba kama `dotenv`.
 
-## Kuzalisha maandishi
+## Zalisha maandishi
 
-Njia ya kuzalisha maandishi ni kutumia Responses API kupitia mbinu ya `responses.create`. Huu hapa mfano:
+Njia ya kuzalisha maandishi ni kutumia Responses API kupitia mbinu ya `responses.create` . Huu hapa mfano:
 
 ```python
 prompt = "Complete the following: Once upon a time there was a"
 
 response = client.responses.create(
-    model="gpt-5-mini",  # this is your model deployment name
+    model="gpt-6-luna",  # this is your model deployment name
     input=prompt,
     store=False,
 )
@@ -149,22 +155,22 @@ Katika msimbo ulio hapo juu, tunaunda jibu na kupitisha modeli tunayotaka kutumi
 
 ### Mazungumzo ya zamu nyingi
 
-Responses API inafaa sana kwa uzalishaji wa maandishi wa zamu moja na chatbot za zamu nyingi - unatoa orodha ya ujumbe katika `input` ili kuunda mazungumzo:
+Responses API inafaa kwa uzalishaji wa maandishi wa zamu moja na chatbots za zamu nyingi pia - unatoa orodha ya ujumbe katika `input` ili kuendeleza mazungumzo:
 
 ```python
 from openai import OpenAI
 
 client = OpenAI(api_key="sk-...")
 
-response = client.responses.create(model="gpt-5-mini", input="Hello world", store=False)
+response = client.responses.create(model="gpt-6-luna", input="Hello world", store=False)
 print(response.output_text)
 ```
 
-Tutazungumzia zaidi utendaji huu katika sura ijayo.
+Tutazungumzia zaidi utendaji huu katika sura inayofuata.
 
-## Zoezi - programu yako ya kwanza ya uzalishaji wa maandishi
+## Zoezi - programu yako ya kwanza ya kuzalisha maandishi
 
-Sasa kwa kuwa tumejifunza jinsi ya kusanidi na kuweka openai, ni wakati wa kujenga programu yako ya kwanza ya uzalishaji wa maandishi. Ili kujenga programu yako, fuata hatua hizi:
+Sasa kwa kuwa tumejifunza jinsi ya kusanidi na kuweka mipangilio ya openai, ni wakati wa kuunda programu yako ya kwanza ya kuzalisha maandishi. Ili kuunda programu yako, fuata hatua hizi:
 
 1. Unda mazingira pepe na usakinishe openai:
 
@@ -178,9 +184,9 @@ Sasa kwa kuwa tumejifunza jinsi ya kusanidi na kuweka openai, ni wakati wa kujen
    > Ikiwa unatumia Windows, andika `venv\Scripts\activate` badala ya `source venv/bin/activate`.
 
    > [!NOTE]
-   > Tafuta ufunguo wako wa Azure OpenAI kwa kwenda kwenye [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) na utafute `Open AI`, uchague `Open AI resource` kisha uchague `Keys and Endpoint` na unakili thamani ya `Key 1`.
+   > Tafuta ufunguo wako wa Azure OpenAI kwa kwenda kwenye [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) na utafute `Open AI` kisha uchague `Open AI resource` halafu uchague `Keys and Endpoint` na unakili thamani ya `Key 1` .
 
-1. Unda faili ya _app.py_ na uweke msimbo ufuatao:
+1. Unda faili ya _app.py_ na uiweke msimbo ufuatao:
 
    ```python
    import os
@@ -203,9 +209,9 @@ Sasa kwa kuwa tumejifunza jinsi ya kusanidi na kuweka openai, ni wakati wa kujen
    ```
 
    > [!NOTE]
-   > Ikiwa unatumia OpenAI ya kawaida (si Azure), tumia `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (bila `base_url`) na upitishe jina la modeli kama `gpt-5-mini` badala ya jina la deployment.
+   > Ikiwa unatumia OpenAI ya kawaida (si Azure), tumia `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (bila `base_url`) na upitishe jina la modeli kama vile `gpt-6-luna` badala ya jina la deployment. Angalia [ukaguzi wa mzunguko wa maisha wa mtoa huduma husika](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review); Azure na OpenAI ya moja kwa moja zina ratiba tofauti.
 
-   Unapaswa kuona matokeo kama yafuatayo:
+   Unapaswa kuona matokeo kama haya:
 
    ```output
     very unhappy _____.
@@ -215,23 +221,23 @@ Sasa kwa kuwa tumejifunza jinsi ya kusanidi na kuweka openai, ni wakati wa kujen
 
 ## Aina tofauti za vidokezo kwa mambo tofauti
 
-Sasa umeona jinsi ya kuzalisha maandishi kwa kutumia kidokezo. Pia una programu inayofanya kazi ambayo unaweza kurekebisha na kubadilisha ili kuzalisha aina tofauti za maandishi.
+Sasa umeona jinsi ya kuzalisha maandishi kwa kutumia kidokezo. Hata una programu inayofanya kazi ambayo unaweza kurekebisha na kubadilisha ili kuzalisha aina tofauti za maandishi.
 
-Vidokezo vinaweza kutumika kwa kazi za aina mbalimbali. Kwa mfano:
+Vidokezo vinaweza kutumika kwa kazi za aina nyingi. Kwa mfano:
 
-- **Kuzalisha aina fulani ya maandishi**. Kwa mfano, unaweza kuzalisha shairi, maswali ya jaribio na kadhalika.
-- **Kutafuta taarifa**. Unaweza kutumia vidokezo kutafuta taarifa kama katika mfano ufuatao: 'CORS inamaanisha nini katika uendelezaji wa wavuti?'.
-- **Kuzalisha msimbo**. Unaweza kutumia vidokezo kuzalisha msimbo, kwa mfano kutengeneza usemi wa kawaida unaotumika kuthibitisha barua pepe, au kwa nini usizalishe programu nzima, kama programu ya wavuti?
+- **Zalisha aina fulani ya maandishi**. Kwa mfano, unaweza kuzalisha shairi, maswali ya chemsha bongo na kadhalika.
+- **Tafuta taarifa**. Unaweza kutumia vidokezo kutafuta taarifa kama katika mfano ufuatao: 'CORS inamaanisha nini katika uundaji wa wavuti?'.
+- **Zalisha msimbo**. Unaweza kutumia vidokezo kuzalisha msimbo, kwa mfano kuunda usemi wa kawaida wa kuthibitisha barua pepe, au hata kuzalisha programu nzima kama programu ya wavuti.
 
-## Matumizi ya vitendo zaidi: programu ya kutengeneza mapishi
+## Matumizi ya vitendo zaidi: jenereta ya mapishi
 
-Fikiria una viungo vya chakula nyumbani na unataka kupika kitu. Kwa hilo, unahitaji kichocheo. Njia moja ya kupata mapishi ni kutumia injini ya utafutaji au unaweza kutumia LLM kufanya hivyo.
+Fikiria una viungo nyumbani na unataka kupika kitu. Kwa hilo, unahitaji kichocheo. Njia moja ya kupata mapishi ni kutumia injini ya utafutaji, au unaweza kutumia LLM.
 
 Unaweza kuandika kidokezo kama hiki:
 
 > "Nionyeshe mapishi 5 ya mlo wenye viungo vifuatavyo: kuku, viazi na karoti. Kwa kila kichocheo, orodhesha viungo vyote vilivyotumika"
 
-Kwa kuzingatia kidokezo kilicho hapo juu, unaweza kupata jibu linalofanana na:
+Kwa kuzingatia kidokezo kilicho hapo juu, unaweza kupata jibu linalofanana na hili:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -295,16 +301,16 @@ Ingredients:
 - 1 teaspoon dried oregano
 ```
 
-Matokeo haya ni mazuri, sasa najua cha kupika. Kwa hatua hii, maboresho yafuatayo yanaweza kuwa na manufaa:
+Matokeo haya ni mazuri, najua cha kupika. Katika hatua hii, maboresho yanayoweza kusaidia ni:
 
-- Kuondoa viungo nisivyovipenda au vinavyonisababishia mzio.
-- Kutengeneza orodha ya ununuzi, ikiwa sina viungo vyote nyumbani.
+- Kuondoa viungo nisivyovipenda au ambavyo nina mzio navyo.
+- Kutengeneza orodha ya ununuzi endapo sina viungo vyote nyumbani.
 
-Kwa hali zilizo hapo juu, hebu tuongeze kidokezo kingine:
+Kwa hali zilizo hapo juu, tuongeze kidokezo kingine:
 
-> "Tafadhali ondoa mapishi yenye kitunguu saumu kwa kuwa nina mzio nacho na ukibadilishe na kitu kingine. Pia, tafadhali tengeneza orodha ya ununuzi ya mapishi hayo, ukizingatia kwamba tayari nina kuku, viazi na karoti nyumbani."
+> "Tafadhali ondoa mapishi yenye kitunguu saumu kwa kuwa nina mzio nacho na ukibadilishe na kitu kingine. Pia, tafadhali tengeneza orodha ya ununuzi ya mapishi hayo ukizingatia kwamba tayari nina kuku, viazi na karoti nyumbani."
 
-Sasa una matokeo mapya, ambayo ni:
+Sasa una matokeo mapya, yaani:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -373,18 +379,18 @@ Shopping List:
 
 Hayo ndiyo mapishi yako matano, bila kutaja kitunguu saumu, na pia una orodha ya ununuzi inayozingatia vitu ambavyo tayari unavyo nyumbani.
 
-## Zoezi - jenga programu ya kutengeneza mapishi
+## Zoezi - unda jenereta ya mapishi
 
-Sasa kwa kuwa tumejaribu hali fulani, hebu tuandike msimbo unaolingana na hali iliyoonyeshwa. Ili kufanya hivyo, fuata hatua hizi:
+Sasa kwa kuwa tumejaribu hali fulani, hebu tuandike msimbo unaotekeleza hali iliyoonyeshwa. Ili kufanya hivyo, fuata hatua hizi:
 
-1. Tumia faili iliyopo ya _app.py_ kama mwanzo
-1. Tafuta kigeu cha `prompt` na ubadilishe msimbo wake kuwa huu ufuatao:
+1. Tumia faili iliyopo ya _app.py_ kama mahali pa kuanzia
+1. Tafuta kigeu cha `prompt` na ubadilishe msimbo wake uwe kama ifuatavyo:
 
    ```python
    prompt = "Show me 5 recipes for a dish with the following ingredients: chicken, potatoes, and carrots. Per recipe, list all the ingredients used"
    ```
 
-   Ukiendesha msimbo sasa, unapaswa kuona matokeo yanayofanana na:
+   Ukiendesha msimbo sasa, unapaswa kuona matokeo yanayofanana na haya:
 
    ```output
    -Chicken Stew with Potatoes and Carrots: 3 tablespoons oil, 1 onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 bay leaf, 1 thyme sprig, 1/2 teaspoon salt, 1/4 teaspoon black pepper, 1 1/2 cups chicken broth, 1/2 cup dry white wine, 2 tablespoons chopped fresh parsley, 2 tablespoons unsalted butter, 1 1/2 pounds boneless, skinless chicken thighs, cut into 1-inch pieces
@@ -396,9 +402,9 @@ Sasa kwa kuwa tumejaribu hali fulani, hebu tuandike msimbo unaolingana na hali i
    -Chicken, Potato, and Carrot Curry: 1 tablespoon vegetable oil, 1 large onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 teaspoon ground coriander, 1 teaspoon ground cumin, 1/2 teaspoon ground turmeric, 1/2 teaspoon ground ginger, 1/4 teaspoon cayenne pepper, 2 cups chicken broth, 1/2 cup dry white wine, 1 (15-ounce) can chickpeas, drained and rinsed, 1/2 cup raisins, 1/2 cup chopped fresh cilantro
    ```
 
-   > KUMBUKA, LLM yako haibainiki kwa uhakika, kwa hiyo unaweza kupata matokeo tofauti kila wakati unapoendesha programu.
+   > KUMBUKA, LLM yako haina matokeo yanayobainika kwa uhakika, kwa hivyo unaweza kupata matokeo tofauti kila unapotekeleza programu.
 
-   Vizuri, hebu tuone jinsi tunavyoweza kuboresha mambo. Ili kufanya maboresho, tunataka kuhakikisha msimbo unaweza kubadilika kwa urahisi, ili viungo na idadi ya mapishi viweze kurekebishwa na kubadilishwa.
+   Vizuri, hebu tuone jinsi tunavyoweza kuboresha mambo. Ili kuyaboresha, tunataka kuhakikisha kwamba msimbo unaweza kunyumbulika, ili viungo na idadi ya mapishi viweze kubadilishwa na kurekebishwa.
 
 1. Hebu tubadilishe msimbo kwa njia ifuatayo:
 
@@ -411,7 +417,7 @@ Sasa kwa kuwa tumejaribu hali fulani, hebu tuandike msimbo unaolingana na hali i
    prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used"
    ```
 
-   Ukiendesha msimbo huu kwa majaribio, unaweza kupata matokeo kama haya:
+   Ukiendesha msimbo kwa majaribio, matokeo yanaweza kuwa hivi:
 
    ```output
    No of recipes (for example, 5): 3
@@ -424,11 +430,11 @@ Sasa kwa kuwa tumejaribu hali fulani, hebu tuandike msimbo unaolingana na hali i
 
 ### Boresha kwa kuongeza kichujio na orodha ya ununuzi
 
-Sasa tuna programu inayofanya kazi na inayoweza kutengeneza mapishi, na inaweza kubadilika kwa kuwa inategemea ingizo la mtumiaji, kwa idadi ya mapishi na pia viungo vinavyotumika.
+Sasa tuna programu inayofanya kazi na inayoweza kuzalisha mapishi, na inaweza kunyumbulika kwa kuwa hutegemea maingizo kutoka kwa mtumiaji, kwa idadi ya mapishi na pia viungo vinavyotumika.
 
 Ili kuiboresha zaidi, tunataka kuongeza yafuatayo:
 
-- **Chuja viungo**. Tunataka kuweza kuchuja viungo tusivyovipenda au vinavyotusababishia mzio. Ili kufanya mabadiliko haya, tunaweza kuhariri kidokezo chetu kilichopo na kuongeza sharti la kichujio mwishoni kama hivi:
+- **Chuja viungo**. Tunataka kuweza kuchuja viungo tusivyovipenda au ambavyo tuna mzio navyo. Ili kufanya mabadiliko haya, tunaweza kuhariri kidokezo chetu kilichopo na kuongeza sharti la kuchuja mwishoni mwake kama hivi:
 
   ```python
   filter = input("Filter (for example, vegetarian, vegan, or gluten-free): ")
@@ -436,9 +442,9 @@ Ili kuiboresha zaidi, tunataka kuongeza yafuatayo:
   prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used, no {filter}"
   ```
 
-  Hapo juu, tunaongeza `{filter}` mwishoni mwa kidokezo na pia tunachukua thamani ya kichujio kutoka kwa mtumiaji.
+  Hapo juu, tunaongeza `{filter}` mwishoni mwa kidokezo na pia tunanasa thamani ya kichujio kutoka kwa mtumiaji.
 
-  Ingizo la mfano wakati wa kuendesha programu sasa linaweza kuwa hivi:
+  Mfano wa ingizo la kuendesha programu sasa unaweza kuwa hivi:
 
   ```output
   No of recipes (for example, 5): 3
@@ -505,20 +511,20 @@ Ili kuiboresha zaidi, tunataka kuongeza yafuatayo:
   5. Add to soup and simmer for an additional 5 minutes, or until soup has thickened.
   ```
 
-  Kama unavyoona, mapishi yoyote yenye maziwa yamechujwa. Lakini, ikiwa huvumilii lactose, huenda ukataka pia kuchuja mapishi yenye jibini, kwa hiyo unahitaji kueleza wazi.
+  Kama unavyoona, mapishi yoyote yenye maziwa yamechujwa na kuondolewa. Lakini ikiwa huvumilii lactose, unaweza pia kutaka kuchuja mapishi yenye jibini, kwa hivyo unahitaji kubainisha hilo wazi.
 
-- **Tengeneza orodha ya ununuzi**. Tunataka kutengeneza orodha ya ununuzi, tukizingatia vitu ambavyo tayari tunavyo nyumbani.
+- **Tengeneza orodha ya ununuzi**. Tunataka kutengeneza orodha ya ununuzi kwa kuzingatia vitu ambavyo tayari tunavyo nyumbani.
 
-  Kwa utendaji huu, tunaweza kujaribu kutatua kila kitu kwa kidokezo kimoja au kugawanya katika vidokezo viwili. Hebu tujaribu njia ya pili. Hapa tunapendekeza kuongeza kidokezo kingine, lakini ili kifanye kazi, tunahitaji kuongeza matokeo ya kidokezo cha kwanza kama muktadha wa kidokezo cha pili.
+  Kwa utendaji huu, tunaweza kujaribu kutatua kila kitu kwa kidokezo kimoja au kukigawanya katika vidokezo viwili. Hebu tujaribu mbinu ya pili. Hapa tunapendekeza kuongeza kidokezo kingine, lakini ili kifanye kazi, tunahitaji kuongeza matokeo ya kidokezo cha kwanza kama muktadha wa kidokezo cha pili.
 
-  Tafuta sehemu ya msimbo inayochapisha matokeo ya kidokezo cha kwanza na uongeze msimbo ufuatao chini yake:
+  Tafuta sehemu ya msimbo inayochapisha matokeo kutoka kwa kidokezo cha kwanza na uongeze msimbo ufuatao chini yake:
 
   ```python
   old_prompt_result = response.output_text
   prompt = "Produce a shopping list for the generated recipes and please don't include ingredients that I already have."
 
   new_prompt = f"{old_prompt_result} {prompt}"
-  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
 
   # print response
   print("Shopping list:")
@@ -527,16 +533,16 @@ Ili kuiboresha zaidi, tunataka kuongeza yafuatayo:
 
   Zingatia yafuatayo:
 
-  1. Tunaunda kidokezo kipya kwa kuongeza matokeo ya kidokezo cha kwanza kwenye kidokezo kipya:
+  1. Tunaunda kidokezo kipya kwa kuongeza matokeo kutoka kwenye kidokezo cha kwanza kwenye kidokezo kipya:
 
      ```python
      new_prompt = f"{old_prompt_result} {prompt}"
      ```
 
-  1. Tunatuma ombi jipya, huku pia tukizingatia idadi ya tokeni tulizoomba katika kidokezo cha kwanza, kwa hiyo safari hii tunasema `max_output_tokens` ni 1200.
+  1. Tunatuma ombi jipya, huku pia tukizingatia idadi ya tokeni tulizoomba kwenye kidokezo cha kwanza, kwa hiyo wakati huu tunasema `max_output_tokens` ni 1200.
 
      ```python
-     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
      ```
 
      Tukijaribu msimbo huu, sasa tunapata matokeo yafuatayo:
@@ -555,9 +561,9 @@ Ili kuiboresha zaidi, tunataka kuongeza yafuatayo:
 
 ## Boresha usanidi wako
 
-Tulicho nacho kufikia sasa ni msimbo unaofanya kazi, lakini kuna marekebisho kadhaa tunayopaswa kufanya ili kuboresha mambo zaidi. Baadhi ya mambo tunayopaswa kufanya ni:
+Kufikia hapa tuna msimbo unaofanya kazi, lakini kuna marekebisho kadhaa tunayopaswa kufanya ili kuboresha mambo zaidi. Baadhi ya mambo tunayopaswa kufanya ni:
 
-- **Tenganisha siri na msimbo**, kama vile ufunguo wa API. Siri hazipaswi kuwekwa kwenye msimbo na zinapaswa kuhifadhiwa mahali salama. Ili kutenganisha siri na msimbo, tunaweza kutumia vigezo vya mazingira na maktaba kama `python-dotenv` ili kuzipakia kutoka kwenye faili. Hivi ndivyo ambavyo hilo lingeonekana kwenye msimbo:
+- **Tenganisha siri na msimbo**, kama vile ufunguo wa API. Siri hazipaswi kuwekwa kwenye msimbo na zinapaswa kuhifadhiwa mahali salama. Ili kutenganisha siri na msimbo, tunaweza kutumia vigezo vya mazingira na maktaba kama vile `python-dotenv` ili kuzipakia kutoka kwenye faili. Hivi ndivyo hilo lingeonekana kwenye msimbo:
 
   1. Unda faili ya `.env` yenye maudhui yafuatayo:
 
@@ -573,7 +579,7 @@ Tulicho nacho kufikia sasa ni msimbo unaofanya kazi, lakini kuna marekebisho kad
      AZURE_OPENAI_API_VERSION=2024-10-21
      ```
 
-     Kwenye msimbo, ungepakia vigezo vya mazingira kama hivi:
+     Kwenye msimbo, ungepakia vigezo vya mazingira hivi:
 
      ```python
      import os
@@ -585,39 +591,39 @@ Tulicho nacho kufikia sasa ni msimbo unaofanya kazi, lakini kuna marekebisho kad
      client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
      ```
 
-- **Neno moja kuhusu urefu wa tokeni**. Tunapaswa kuzingatia ni tokeni ngapi tunazohitaji ili kuzalisha maandishi tunayotaka. Tokeni hugharimu pesa, kwa hivyo inapowezekana tunapaswa kujaribu kutumia tokeni chache kadiri iwezekanavyo. Kwa mfano, je, tunaweza kuandika kidokezo kwa namna itakayotuwezesha kutumia tokeni chache?
+- **Neno kuhusu urefu wa tokeni**. Tunapaswa kuzingatia ni tokeni ngapi tunahitaji ili kutoa maandishi tunayotaka. Tokeni hugharimu pesa, kwa hiyo inapowezekana, tunapaswa kujaribu kutumia tokeni chache kadiri iwezekanavyo. Kwa mfano, je, tunaweza kuandika kidokezo kwa namna ambayo itaturuhusu kutumia tokeni chache?
 
-  Ili kubadilisha idadi ya tokeni zinazotumika, unaweza kutumia kigezo cha `max_output_tokens`. Kwa mfano, ukitaka kutumia tokeni 100, ungefanya hivi:
-
-  ```python
-  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, store=False)
-  ```
-
-- **Kujaribu viwango tofauti vya joto**. Joto ni jambo ambalo hatujalitaja kufikia sasa, lakini ni muktadha muhimu wa jinsi programu yetu inavyofanya kazi. Kadiri thamani ya joto inavyokuwa juu, ndivyo matokeo yatakavyokuwa ya nasibu zaidi. Kinyume chake, kadiri thamani ya joto inavyokuwa chini, ndivyo matokeo yatakavyokuwa yanayotabirika zaidi. Fikiria kama unataka matokeo yako yawe na utofauti au la.
-
-  Ili kubadilisha joto, unaweza kutumia kigezo cha `temperature`. Kwa mfano, ukitaka kutumia joto la 0.5, ungefanya hivi:
+  Ili kubadilisha tokeni zinazotumika, unaweza kutumia kigezo cha `max_output_tokens` Kwa mfano, ikiwa unataka kutumia tokeni 100, ungefanya hivi:
 
   ```python
-  response = client.responses.create(model=deployment, input=prompt, temperature=0.5, store=False)
+  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, reasoning={"effort": "none"}, store=False)
   ```
 
-  > Kumbuka, kadiri thamani inavyokaribia 1.0, ndivyo matokeo yanavyokuwa na utofauti zaidi.
+- **Kufanya majaribio ya halijoto**. Hatujataja halijoto hadi sasa, lakini ni kipengele muhimu kinachoathiri utendaji wa programu yetu. Kadiri thamani ya halijoto inavyokuwa juu, ndivyo matokeo yanavyokuwa ya nasibu zaidi. Kinyume chake, kadiri thamani ya halijoto inavyokuwa chini, ndivyo matokeo yanavyotabirika zaidi. Fikiria kama unataka matokeo yako yawe na tofauti au la.
 
-- **Miundo ya modeli za kutoa hoja haitumii `temperature`**. Hili ni badiliko muhimu la mwaka 2026. Modeli za sasa kwenye Microsoft Foundry ambazo hazijaondolewa ni **modeli za kutoa hoja** (familia ya GPT-5, mfululizo wa o) - na **hazitumii `temperature` au `top_p`** (wala `max_tokens`; tumia `max_output_tokens`). Ukituma `temperature` kwa `gpt-5-mini` utapata hitilafu ya "parameter not supported". Kwa hiyo, ili kujaribu mfano wa joto ulio hapo juu, elekeza ombi kwenye modeli ambayo bado inasaidia vidhibiti vya sampuli - kwa mfano, modeli huria ya **Llama** kama vile `Llama-3.3-70B-Instruct` kutoka kwenye [orodha ya modeli za Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), inayoitwa kupitia kituo cha mwisho cha Foundry Models / Azure AI Inference (kwa njia ileile na sampuli za `githubmodels-*`). Kwa modeli za kutoa hoja kama GPT-5, unaelekeza matokeo kwa njia tofauti:
-  - **Uhandisi wa vidokezo** - maagizo yaliyo wazi, mifano, na matokeo yaliyopangwa (tazama somo [04 - Uhandisi wa Vidokezo](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) hufanya kazi iliyokuwa ikifanywa na vidhibiti vya sampuli.
-  - **Vidhibiti vya kutoa hoja** - vigezo kama vile juhudi/urefu wa kutoa hoja huweka uwiano kati ya kina cha kutoa hoja na muda wa kusubiri pamoja na gharama.
+  Ili kubadilisha halijoto, unaweza kutumia kigezo cha `temperature` Kwa mfano, ikiwa unataka kutumia halijoto ya 0.5, ungefanya hivi:
 
-  Kwa kifupi: `temperature`/`top_p` bado zinafaa kutumiwa kwenye modeli nyingi (Llama, Mistral, Phi, na familia ya GPT-4.x - ingawa GPT-4.x inakaribia kuondolewa), lakini mwelekeo ni kuelekea uhandisi wa vidokezo + vidhibiti vya kutoa hoja kwenye modeli za kutoa hoja kama GPT-5.
+  ```python
+  response = client.responses.create(model=deployment, input=prompt, reasoning={"effort": "none"}, temperature=0.5, store=False)
+  ```
 
-## Kazi
+  > Kumbuka, kadiri thamani inavyokaribia 1.0, ndivyo matokeo yanavyokuwa na tofauti zaidi.
 
-Kwa kazi hii, unaweza kuchagua utakachounda.
+- **Uchukuaji sampuli hutegemea modeli na mipangilio ya reasoning**. Mifano hii hutumia `gpt-6-luna` huku reasoning ikiwa imezimwa. Daftari za `githubmodels-*` temperature na sampuli ya JavaScript hutumia Chat Completions, kwa hiyo huweka `reasoning_effort="none"` na `max_completion_tokens` badala yake. Tumia mipangilio hiyo unapolinganisha halijoto. Sampuli za zamani za `gpt-5-mini` hazikuunga mkono vidhibiti hivi vya uchukuaji sampuli, na chaguo la awali la Llama lililopangishwa linaondolewa kabla ya tarehe ya mwisho ya ukaguzi wetu. Kwa modeli inayotumia reasoning, tumia:
+  - **Uhandisi wa vidokezo** - maagizo yaliyo wazi, mifano na matokeo yaliyopangwa (tazama somo [04 - Uhandisi wa Vidokezo](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) ndizo hufanya kazi iliyokuwa ikifanywa na vidhibiti vya uchukuaji sampuli.
+  - **Vidhibiti vya reasoning** - vigezo kama vile kiwango cha reasoning/na verbosity hupima kina cha reasoning dhidi ya ucheleweshaji na gharama.
+
+  Angalia [mwongozo wa vigezo wa GPT-6](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra) na [usaidizi wa Azure kwa reasoning](https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning?WT.mc_id=academic-105485-koreyst) kabla ya kubadilisha modeli. Modeli inayoweza kutumia reasoning haikubali vidhibiti vya uchukuaji sampuli moja kwa moja. Kikomo kidogo cha tokeni pia huhesabu tokeni za reasoning, kwa hiyo mazoezi haya mafupi huzima reasoning ili kubakisha nafasi kwa matokeo yanayoonekana.
+
+## Kazi ya kufanya
+
+Kwa kazi hii, unaweza kuchagua unachotaka kujenga.
 
 Haya hapa baadhi ya mapendekezo:
 
-- Rekebisha programu ya kuzalisha mapishi ili kuiboresha zaidi. Jaribu thamani tofauti za joto na vidokezo ili kuona unachoweza kubuni.
-- Unda "msaidizi wa masomo". Programu hii inapaswa kuweza kujibu maswali kuhusu mada fulani, kwa mfano Python. Unaweza kuwa na vidokezo kama "Mada fulani katika Python ni nini?", au unaweza kuwa na kidokezo kinachosema, nionyeshe msimbo wa mada fulani n.k.
-- Roboti ya historia: fanya historia iwe hai, agiza roboti icheze nafasi ya mhusika fulani wa kihistoria na uiulize maswali kuhusu maisha yake na nyakati alizoishi.
+- Boresha zaidi programu ya kutengeneza mapishi. Jaribu thamani mbalimbali za halijoto na vidokezo ili kuona utakachoweza kupata.
+- Tengeneza "msaidizi wa masomo". Programu hii inapaswa kuweza kujibu maswali kuhusu mada fulani, kwa mfano Python. Unaweza kutumia vidokezo kama "Mada fulani katika Python ni nini?" au kidokezo kinachosema, nionyeshe msimbo kuhusu mada fulani, na kadhalika.
+- Boti ya historia: ifanye historia iwe hai. Ielekeze boti icheze nafasi ya mhusika fulani wa kihistoria, kisha iulize maswali kuhusu maisha na nyakati zake.
 
 ## Suluhisho
 
@@ -636,7 +642,7 @@ Hapa chini kuna kidokezo cha kuanzia; angalia jinsi unavyoweza kukitumia na kuki
     - exercise in code with solutions"
 ```
 
-### Roboti ya historia
+### Boti ya historia
 
 Hapa kuna baadhi ya vidokezo unavyoweza kutumia:
 
@@ -649,21 +655,21 @@ Hapa kuna baadhi ya vidokezo unavyoweza kutumia:
 
 ## Jaribio la maarifa
 
-Dhana ya joto hufanya nini?
+Dhana ya halijoto hufanya nini?
 
-1. Hudhibiti jinsi matokeo yanavyokuwa ya nasibu.
+1. Hudhibiti kiwango cha nasibu cha matokeo.
 1. Hudhibiti ukubwa wa jibu.
 1. Hudhibiti idadi ya tokeni zinazotumika.
 
 ## 🚀 Changamoto
 
-Unapofanya kazi hii, jaribu kubadilisha joto na kulipangia 0, 0.5, na 1. Kumbuka kwamba 0 ina utofauti mdogo zaidi na 1 ina utofauti mkubwa zaidi. Ni thamani gani inayofaa zaidi kwa programu yako?
+Unapofanya kazi ya kufanya, jaribu kubadilisha halijoto; jaribu kuiweka kuwa 0, 0.5 na 1. Kumbuka kwamba 0 ina tofauti chache zaidi na 1 ina tofauti nyingi zaidi. Ni thamani gani inayofanya kazi vizuri zaidi kwa programu yako?
 
-## Hongera kwa Kazi Nzuri! Endelea Kujifunza
+## Kazi nzuri! Endelea na masomo yako
 
-Baada ya kukamilisha somo hili, tembelea [mkusanyiko wetu wa Mafunzo ya AI Zalishi](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili kuendelea kuongeza maarifa yako kuhusu AI Zalishi!
+Baada ya kukamilisha somo hili, angalia [mkusanyiko wetu wa mafunzo ya Generative AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili kuendelea kuongeza ujuzi wako wa Generative AI!
 
-Nenda kwenye Somo la 7 ambapo tutaangalia jinsi ya [kuunda programu za mazungumzo](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Nenda kwenye Somo la 7, ambako tutaangalia jinsi ya [kujenga programu za mazungumzo](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

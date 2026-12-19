@@ -2,21 +2,21 @@
 
 ## A projekt áttekintése
 
-Ez a tárház egy átfogó, 21 leckéből álló tananyagot tartalmaz, amely a generatív MI alapjait és az alkalmazásfejlesztést tanítja. A kurzus kezdőknek készült, és az alapfogalmaktól az éles környezetben használható alkalmazások létrehozásáig terjed.
+Ez a tárház egy átfogó, 21 leckéből álló tananyagot tartalmaz, amely a generatív MI alapjait és az alkalmazásfejlesztést tanítja. A kezdőknek szánt kurzus az alapfogalmaktól az éles környezetben használható alkalmazások készítéséig mindent lefed.
 
 **Főbb technológiák:**
-- Python 3.12 vagy újabb (A Python 3.14.11 ajánlott) a következő könyvtárakkal: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript Node.js-szel és a következő könyvtárakkal: `openai` (Azure OpenAI és Microsoft Foundry Models, mindkettő a `/openai/v1/` végponton keresztül)
-- A béta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK kivezetésre került 2026-08-26-án; ne használd – helyette a `openai` SDK-t használd a Foundry `/openai/v1/` végponton keresztül
-- Azure OpenAI Service, OpenAI API és Microsoft Foundry Models (A GitHub Models szolgáltatás 2026. július végén megszűnt)
+- Python 3.12+ (A Python 3.14.11 ajánlott) az alábbi könyvtárakkal: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript Node.js-szel és az alábbi könyvtárakkal: `openai` (Azure OpenAI és Microsoft Foundry Models, mindkettő a következőn keresztül: `/openai/v1/` végpont)
+- A béta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK-t 2026-08-26-án kivezették; ne használd – helyette a `openai` SDK-t használd a Foundry `/openai/v1/` végponttal
+- Azure OpenAI Service, OpenAI API és Microsoft Foundry Models (A GitHub Models 2026. július végén megszűnt)
 - Jupyter Notebooks az interaktív tanuláshoz
-- Dev Containers az egységes fejlesztési környezethez
+- Dev Containers az egységes fejlesztői környezetért
 
 **A tárház felépítése:**
-- 21 számozott leckekönyvtár (00-21) README-fájlokkal, kódpéldákkal és feladatokkal
+- 21 számozott leckekönyvtár (00-21) README-kkel, kódpéldákkal és feladatokkal
 - Többféle megvalósítás: Python-, TypeScript- és esetenként .NET-példák
-- Translations könyvtár több mint 40 nyelvi változattal
-- Központi konfiguráció a `.env` fájlon keresztül (használd a `.env.copy` fájlt sablonként)
+- Fordításokat tartalmazó könyvtár, több mint 40 nyelvi változattal
+- Központosított konfiguráció a `.env` fájl használatával (használd a `.env.copy` sablonjaként)
 
 ## Beállítási parancsok
 
@@ -64,38 +64,45 @@ npm install
 
 ### Dev Container beállítása (Ajánlott)
 
-A tárház tartalmaz egy `.devcontainer` konfigurációt a GitHub Codespaceshez vagy a VS Code Dev Containers bővítményéhez:
+A tárház tartalmaz egy `.devcontainer` konfigurációt a GitHub Codespaceshez vagy a VS Code Dev Containershez:
 
-1. Nyisd meg a tárházat GitHub Codespacesben vagy VS Code-ban a Dev Containers bővítménnyel
+1. Nyisd meg a tárházat a GitHub Codespacesben, vagy a Dev Containers bővítménnyel rendelkező VS Code-ban
 2. A Dev Container automatikusan:
    - Telepíti a Python-függőségeket innen: `requirements.txt`
    - Futtatja a létrehozás utáni szkriptet (`.devcontainer/post-create.sh`)
-   - Beállítja a Jupyter kernelt
+   - Beállítja a Jupyter-kernelt
 
 ## Fejlesztési munkafolyamat
 
 ### Környezeti változók
 
-Az API-hozzáférést igénylő leckék mind a következőben megadott környezeti változókat használják: `.env`:
+Az API-hozzáférést igénylő leckék mindegyike a következőben meghatározott környezeti változókat használja: `.env`:
 
 - `OPENAI_API_KEY` - OpenAI API-hoz
-- `AZURE_OPENAI_API_KEY` - Azure OpenAI-hoz a Microsoft Foundryban (Az Azure OpenAI Service mostantól a Microsoft Foundry része: https://ai.azure.com)
+- `OPENAI_IMAGE_MODEL` - Opcionális, közvetlen OpenAI-kép-pillanatfelvétel felülbírálásához (alapértelmezés: `gpt-image-2.5-flare-2026-09-08`; az életciklusra vonatkozó korlátozás továbbra is érvényes)
+- `AZURE_OPENAI_API_KEY` - Azure OpenAIhoz a Microsoft Foundryban (Az Azure OpenAI Service már a Microsoft Foundry része: https://ai.azure.com)
 - `AZURE_OPENAI_ENDPOINT` - Azure OpenAI-végpont URL-je (Foundry-erőforrás végpontja)
-- `AZURE_OPENAI_DEPLOYMENT` - Chat completions modelltelepítés neve (a kurzus alapértelmezése: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Embeddings modelltelepítés neve (a kurzus alapértelmezése: `text-embedding-3-small`)
+- `AZURE_OPENAI_DEPLOYMENT` - Szöveges modell telepítési neve (a kurzusban használt jelölt: `gpt-6-luna`, Azure-verzió `2026-09-22`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Beágyazási modell telepítési neve (a kurzus alapértelmezése: `text-embedding-3-small`)
+- `AZURE_OPENAI_IMAGE_DEPLOYMENT` - Külön képi telepítés a 09. leckéhez; soha ne használd a szöveges telepítést
 - `AZURE_OPENAI_API_VERSION` - API-verzió (alapértelmezés: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - Hugging Face-modellekhez
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry-erőforrás alap-URL-je (pl. `https://<resource-name>.services.ai.azure.com`, nincs `/models` utótag) a több szolgáltatót támogató modellkatalógushoz; a példák hozzáfűzik a `/openai/v1/` értéket, és a `openai` SDK-t használják
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API-kulcs (a kivezetett `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - Egy nem következtető modell (pl. `Llama-3.3-70B-Instruct`) amelyet a `temperature` példák használnak, mivel a következtető modellek nem támogatják a mintavételezési vezérlőket
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry-erőforrás alap URL-je (például `https://<resource-name>.services.ai.azure.com`, nincs `/models` utótag) a több szolgáltatót támogató modellkatalógushoz; a minták hozzáfűzik a `/openai/v1/` értéket, és a `openai` SDK-t használják
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API-kulcs (a megszűnt `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_AUTH` helyébe lép `key` (alapértelmezés) vagy `entra` Azure CLI-hitelesítő adatok használatával. A többi, kulcsalapú minta nem olvassa ezt a kapcsolót.
+- `AZURE_INFERENCE_CHAT_MODEL` - `gpt-6-luna` a 06. lecke önálló receptjében használt telepítés, valamint `temperature` kikapcsolt következtetéssel futó példák
+- `AZURE_INFERENCE_EMBEDDINGS_MODEL` - `text-embedding-3-small` a 20. leckében dokumentum- és lekérdezés-beágyazásokhoz egyaránt használt telepítés
 
 ### Modellhasználati konvenciók (fontos)
 
-- **Az alapértelmezett chatmodell egy `gpt-5-mini`** - aktuális, nem elavult **következtető** modell. 2026-ban a régebbi, hőmérséklet-beállítást támogató „mini” modellek (`gpt-4o-mini`, `gpt-4.1-mini`) éppen *kivezetés alatt állnak*, ezért a tananyag a GPT-5 családot használja szabványként.
-- **A következtető modellek elutasítják a `temperature` és a `top_p`**, használják a `max_output_tokens` (Responses API-t) / `max_completion_tokens` (chat completions helyett) a `max_tokens`helyett. Ne **add** hozzá a `temperature`/`top_p`/`max_tokens` értéket azokhoz a példákhoz, amelyek a következőt hívják meg: `gpt-5-mini`.
-- **A `temperature`**, bemutatására a példák egy **Llama** modellt (`Llama-3.3-70B-Instruct`) használnak a Microsoft Foundry Models végponton keresztül (`AZURE_INFERENCE_CHAT_MODEL`). A következtető modelleket mintavételezési beállítások helyett prompttervezéssel és következtetési vezérlőkkel irányítsd.
-- **Finomhangolás (A 18. lecke)** a következőt tárgyalja: `gpt-4.1-mini`: a GPT-5 csak a megerősítéses finomhangolást támogatja (RFT-t)nem pedig a felügyelt finomhangolást (SFT-t) amelyet ott mutatunk be.
-- A 20. lecke (Mistral) és a 21. lecke (Meta) esetében megtartja `temperature`/`max_tokens` mert ezek a Mistral- és/Llama-modelleket célozzák, amelyek támogatják ezeket.
+- **A kivezetést és a megszűnést külön vizsgáld.** A felülvizsgálat dátuma **2026-12-11** célként határozza meg **2027-06-11**. Rögzítsd a szolgáltatót, a tárhelyszolgáltatás módját, a pontos verziót, a telepítés típusát, az életciklus szakaszát és a dátumokat. A GA-címke vagy a dátum hiánya nem jelent támogatási garanciát. Lásd [a szolgáltatói életciklus-ellenőrzőlistát](./00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review).
+- **A szöveges migrációhoz javasolt modell a következő: `gpt-6-luna`**, a Responses API használatával. Az Azure GA-kiadása igazoltan ekkor indult: `2026-09-22` a szokásos tizenkét hónapos szabállyal együtt a szabályzat alapján számított kivezetési határ `2027-09-22`; a tervezett megszűnés ettől különálló `2028-03-11`. Ez a felülvizsgálati időszakot támasztja alá, nem az élő laborfeladatok elvégzését. Ne következtess dátumokra pusztán a verziókarakterláncok alapján. Az 1-es beágyazási verzió megszűnési dátuma nem bizonyítja, hogy az időszak egészében elérhető lesz az új előfizetések számára. A közvetlen OpenAI külön életciklussal rendelkezik.
+- **A mintavételezés támogatása modellenként eltér.** A 04. lecke/06. feladatai a következőt használják: `gpt-6-luna` Chat Completions a következővel: `reasoning_effort="none"`, `temperature`/`top_p` és `max_completion_tokens`. Ne küldj `max_tokens` értékeket, és ne feltételezd, hogy más következtető modellek elfogadják ezeket a beállításokat.
+- **A kis kimeneti keretek is legyenek használhatók.** A szűk tokenkorlátos, egyszerű szöveges feladatoknál kapcsold ki a következtetést (`reasoning={"effort": "none"}` a Responses esetében). A következtetést igénylő feladatoknál a következtetési tokenekkel és a látható kimenettel is számolj. A függvényeredmények visszaadásakor őrizd meg a teljes válaszkimenetet.
+- **Őrizd meg a blokkolt tanulási célokat.** A 18. lecke SFT-feladata, valamint a 20. és/21. lecke Mistral- és/Meta-generálása a felülvizsgálati időszakban blokkolva marad. A következtetési támogatás vagy az RFT nem helyettesíti az SFT-t; egy másik kiadó nem jelent egyenértékű Mistral-/Meta-labort. A 20. lecke minden dokumentum- és/lekérdezési vektort, valamint a FAISS-indexet is újragenerálja ugyanazzal a beágyazási telepítéssel.
+- **A képekhez külön telepítés és API szükséges.** A 09. lecke jelölt Python-/és TypeScript-migrációja a következőt használja: `gpt-image-2.5-flare` a v1 Images API-val, közepes minőséggel és PNG/base64-kimenettel, dátummal ellátott API-verzió vagy régi `response_format`nélkül. A pontos életciklus és az élő képekkel végzett ellenőrzés továbbra is blokkolva van; a .NET-útvonal nincs ellenőrizve.
+- **A Foundry Local nem közvetlenül behelyettesíthető felhőbeli végpont.** Az ellenőrzött 0.14.0-s CLI szöveges diagnosztikája ezt használja: `/v1/chat/completions`, nem a felhőbeli `/openai/v1/responses`. Az előzetes verzió támogatási időtávja nem tisztázott. Egy gyorsítótárazott Phi szöveges válasz nem igazolja a beágyazások, képek, hosztolt ügynökök, az SFT, a Mistral vagy a Meta működését. Soha ne alkalmazd az Azure által hosztolt szolgáltatások megszűnési dátumait a letöltött súlyokra.
+- **A helyi diagnosztikát tartsd korlátozott keretek között.** `19-slm/python/foundrylocal-chat.py` megkeresi a meglévő kiszolgáló dinamikus portját és egy gyorsítótárazott modellazonosítót anélkül, hogy kiszolgálót indítana vagy modelleket töltene le. A natív gazdagépet használd, ne a Codespace vagy a konténer loopback interfészét.
 
 ### Python-példák futtatása
 
@@ -120,7 +127,7 @@ npm run build
 npm start
 ```
 
-### Jupyter Notebooks-füzetek futtatása
+### Jupyter Notebookok futtatása
 
 ```bash
 # Start Jupyter in the repository root
@@ -129,36 +136,36 @@ jupyter notebook
 # Or use VS Code with Jupyter extension
 ```
 
-### Különböző lecketípusok használata
+### Különböző típusú leckék használata
 
-- **"„Learn” leckék**: A README.md dokumentációra és a fogalmakra összpontosítanak
-- **"„Build” leckék**: Működő Python- és TypeScript-kódpéldákat tartalmaznak
-- Minden leckéhez tartozik egy README.md, amely elméletet, kódismertetőt és videótartalmakra mutató hivatkozásokat tartalmaz
+- **"Tanulj**: A README.md dokumentációra és a fogalmakra összpontosít
+- **"Építs**: Működő Python- és TypeScript-kódpéldákat tartalmaz
+- Minden leckéhez tartozik egy README.md, amely elméletet, kódmagyarázatot és videótartalmakra mutató hivatkozásokat tartalmaz
 
 ## Kódstílus-irányelvek
 
 ### Python
 
-- Használd a `python-dotenv` környezeti változók kezelésére
-- Importáld az `openai` API-műveletekhez használható könyvtárat
-- Használd a `pylint` linteléshez (néhány példa az egyszerűség kedvéért tartalmazza a `# pylint: disable=all` használatát)
+- Használd a `python-dotenv` környezeti változók kezeléséhez
+- Importáld a `openai` könyvtárat az API-val való interakcióhoz
+- Használd a `pylint` linteléshez (egyes példák az egyszerűség kedvéért a `# pylint: disable=all` értéket tartalmazzák)
 - Kövesd a PEP 8 elnevezési konvencióit
 - Az API-hitelesítő adatokat a `.env` fájlban tárold, soha ne a kódban
 
 ### TypeScript
 
-- Használd a `dotenv` csomagot a környezeti változók kezelésére
-- A TypeScript konfigurációja a `tsconfig.json` minden alkalmazásnál
-- Használd a `openai` csomagot az Azure OpenAI és a Microsoft Foundry Models esetében is (irányítsd az ügyfelet a `/openai/v1/` végpontra). Az olyan OpenAI-modellekhez, mint a `client.responses.create` , használd a `gpt-5-mini`-t; a nem OpenAI-modellekhez pedig a `client.chat.completions.create` -t ((pl. Llama, Mistral)) és a `temperature` bemutatókhoz
-- Használd a `nodemon` csomagot automatikus újratöltéssel történő fejlesztéshez
+- Használd a `dotenv` csomagot a környezeti változókhoz
+- A TypeScript konfigurációja az `tsconfig.json` fájlban legyen minden alkalmazásnál
+- Használd a `openai` csomagot az Azure OpenAIhoz és a Microsoft Foundry Modelshoz (Irányítsd az ügyfelet a `/openai/v1/` végpontra). Szöveges és függvényhívási példákhoz hívd meg a `client.responses.create` függvényt a következő használatával: `gpt-6-luna`; szolgáltatóspecifikus modellekhez és a kifejezetten konfigurált hőmérséklet-bemutatókhoz használd a `client.chat.completions.create` értéket
+- Használd a `nodemon` csomagot automatikus újratöltéssel végzett fejlesztéshez
 - Futtatás előtt készítsd el a buildet: `npm run build` majd `npm start`
 
 ### Általános konvenciók
 
 - A kódpéldák legyenek egyszerűek és oktató jellegűek
-- A kulcsfontosságú fogalmakat magyarázd megjegyzésekkel
-- Minden lecke kódja legyen önálló és futtatható
-- Használj következetes elnevezéseket: `aoai-` előtag Azure OpenAI-hoz, `oai-` OpenAI API-hoz, `githubmodels-` Microsoft Foundry Modelshez (a GitHub Models korszakából megmaradt régi előtag)
+- A főbb fogalmakat magyarázó megjegyzéseket fűzz hozzájuk
+- Minden lecke kódja legyen önállóan futtatható
+- Használj következetes elnevezéseket: `aoai-` Azure OpenAIhoz használt előtag, `oai-` OpenAI API-hoz használt előtag, `githubmodels-` Microsoft Foundry Modelshoz használt előtag (a GitHub Models korszakából megőrzött régi előtag)
 
 ## Dokumentációs irányelvek
 
@@ -166,19 +173,19 @@ jupyter notebook
 
 - Használj leíró Markdown-hivatkozásokat: a hivatkozás szövege szögletes zárójelbe, az URL pedig kerek zárójelbe kerüljön
 - A relatív hivatkozásoknak ezzel kell kezdődniük: `./` vagy `../`
-- Minden Microsoft-tartományra mutató hivatkozásnak tartalmaznia kell a követési azonosítót: `?WT.mc_id=academic-105485-koreyst`
-- A létrehozott `translations/` könyvtárra mutató hivatkozásokhoz nem kell követési azonosító; a célfájloknak azonban létezniük kell
-- Ne használj országonként eltérő területi beállításokat az URL-ekben (kerüld ezt: `/en-us/`)
-- A képeket a `./images` mappában tárold, leíró nevekkel
+- A Microsoft-tartományokra mutató összes hivatkozásnak tartalmaznia kell a követési azonosítót: `?WT.mc_id=academic-105485-koreyst`
+- A generált `translations/` könyvtárra mutató hivatkozásokhoz nem szükséges követési azonosító; a célfájloknak azonban létezniük kell
+- Ne használj országspecifikus területi beállításokat az URL-ekben (kerüld a `/en-us/`)
+- A képeket a `./images` könyvtárban tárold, leíró nevekkel
 - A fájlnevekben angol karaktereket, számokat és kötőjeleket használj
 
-### Fordítási támogatás
+### Fordítások támogatása
 
-- A tárház automatikus GitHub Actions-munkafolyamatokkal több mint 40 nyelvet támogat
-- A fordításokat a `translations/` könyvtár tárolja
+- A tárház több mint 40 nyelvet támogat automatizált GitHub Actions-munkafolyamatokkal
+- A fordításokat a `translations/` könyvtárban tárolja
 - Ne küldj be részleges fordításokat
 - Gépi fordításokat nem fogadunk el
-- A lefordított képeket a `translated_images/` könyvtár tárolja
+- A lefordított képeket a `translated_images/` könyvtárban tárold
 
 ## Tesztelés és ellenőrzés
 
@@ -186,7 +193,7 @@ jupyter notebook
 
 Ez a tárház GitHub Actions-munkafolyamatokat használ az ellenőrzéshez. PR beküldése előtt:
 
-1. **Markdown-hivatkozások ellenőrzése**:
+1. **Ellenőrizd a Markdown-hivatkozásokat**:
    ```bash
    # The validate-markdown.yml workflow checks:
    # - Broken relative paths
@@ -197,15 +204,15 @@ Ez a tárház GitHub Actions-munkafolyamatokat használ az ellenőrzéshez. PR b
    ```
 
 2. **Kézi tesztelés**:
-   - Python-példák tesztelése: aktiváld a venvet, majd futtasd a szkripteket
-   - TypeScript-példák tesztelése: `npm install`, `npm run build`, `npm start`
-   - Ellenőrizd, hogy a környezeti változók megfelelően vannak-e beállítva
+   - Teszteld a Python-példákat: aktiváld a venv-et, és futtasd a szkripteket
+   - Teszteld a TypeScript-példákat: `npm install`, `npm run build`, `npm start`
+   - Ellenőrizd, hogy a környezeti változók helyesen vannak-e beállítva
    - Ellenőrizd, hogy az API-kulcsok működnek-e a kódpéldákkal
 
 3. **Kódpéldák**:
-   - Győződj meg arról, hogy minden kód hibamentesen fut
-   - Ha alkalmazható, tesztelj az Azure OpenAI-jal és az OpenAI API-val is
-   - Ellenőrizd, hogy a példák működnek-e a Microsoft Foundry Modelsszel, ha támogatott
+   - Győződj meg róla, hogy minden kód hiba nélkül fut
+   - Ha alkalmazható, teszteld Azure OpenAIjal és OpenAI API-val is
+   - Ahol támogatott, ellenőrizd, hogy a példák működnek-e a Microsoft Foundry Modelsszel
 
 ### Automatizált tesztek
 
@@ -218,72 +225,74 @@ python -m pytest tests/
 ```
 
 A tudományos ellenőrzések valódi numerikus könyvtárakkal és szintetikus
-szolgáltatói válaszokkal futtatják a notebookok kódját. Nem ellenőrzik az élő modellek elérhetőségét, a hitelesítő adatokat vagy
-a szolgáltatás működését. Az élő szolgáltatókat ellenőrző teszteket külön kezeld, és soha ne véglegesítsd a titkaikat.
+szolgáltatói válaszokkal futtatják a notebookok kódját. Nem ellenőrzik az élő modellek elérhetőségét, a hitelesítő adatokat vagy a
+szolgáltatás viselkedését. Az élő szolgáltatói ellenőrzéseket külön végezd, és soha ne véglegesítsd a titkaikat.
+A modellkérések tesztjei a valódi Python OpenAI SDK-t használják egy szimulált HTTP-átvitellel;
+a kérések szerializálását és a válaszok kezelését ellenőrzik, nem a hosztolt következtetést.
 
-## Pull requestekre vonatkozó irányelvek
+## Pull request irányelvek
 
 ### Beküldés előtt
 
 1. Ha alkalmazható, teszteld a kódmódosításokat Pythonban és TypeScriptben is
-2. Futtasd a Markdown-ellenőrzést (PR esetén automatikusan elindul)
-3. Győződj meg arról, hogy minden Microsoft-URL tartalmaz követési azonosítót
+2. Futtasd a Markdown-ellenőrzést (amely PR esetén automatikusan elindul)
+3. Győződj meg róla, hogy minden Microsoft-URL tartalmaz követési azonosítót
 4. Ellenőrizd, hogy a relatív hivatkozások érvényesek-e
 5. Ellenőrizd, hogy a képekre megfelelően hivatkoznak-e
 
 ### PR-cím formátuma
 
 - Használj leíró címeket: `[Lesson 06] Fix Python example typo` vagy `Update README for lesson 08`
-- Ha alkalmazható, hivatkozz a probléma számára: `Fixes #123`
+- Ha alkalmazható, hivatkozz a hibajegyek számára: `Fixes #123`
 
 ### PR leírása
 
-- Magyarázd el, mi változott és miért
-- Hivatkozz a kapcsolódó problémákra
+- Magyarázd el, mi változott, és miért
+- Hivatkozz a kapcsolódó hibajegyekre
 - Kódmódosítás esetén sorold fel, mely példákat tesztelted
-- Fordítási PR esetén a teljes fordításhoz szükséges összes fájlt mellékeld
+- Fordítási PR esetén a teljes fordítás minden fájlját mellékeld
 
 ### Közreműködési követelmények
 
-- Írd alá a Microsoft CLA-t (az első PR beküldésekor automatikusan)
-- Módosítások előtt forkoljad a tárházat a saját fiókodba
-- Logikai módosításonként egy PR-t küldj be (ne vonj össze egymástól független javításokat)
-- Amikor csak lehet, a PR-ek maradjanak célzottak és kis méretűek
+- Írd alá a Microsoft CLA-t (az első PR során automatikusan)
+- Módosítások előtt forkasd a tárházat a saját fiókodba
+- Logikai változtatásonként egy PR-t nyiss (ne vonj össze egymástól független javításokat)
+- Amikor csak lehet, tartsd a PR-eket célirányosnak és kisméretűnek
 
 ## Gyakori munkafolyamatok
 
 ### Új kódpélda hozzáadása
 
 1. Lépj a megfelelő leckekönyvtárba
-2. Hozz létre egy példát a `python/` vagy `typescript/` alkönyvtárban
+2. Hozz létre példát a következőben: `python/` vagy `typescript/` alkönyvtár
 3. Kövesd az elnevezési konvenciót: `{provider}-{example-name}.{py|ts|js}`
-4. Teszteld érvényes API-hitelesítő adatokkal
+4. Teszteld valódi API-hitelesítő adatokkal
 5. Az új környezeti változókat dokumentáld a lecke README-fájljában
 
 ### Dokumentáció frissítése
 
-1. Szerkeszd a README.md fájlt a leckekönyvtárban
+1. Szerkeszd a README.md fájlt a lecke könyvtárában
 2. Kövesd a Markdown-irányelveket (követési azonosítók, relatív hivatkozások)
-3. A fordítások frissítését a GitHub Actions kezeli (ne szerkeszd őket kézzel)
+3. A fordításokat a GitHub Actions frissíti (ne szerkeszd őket kézzel)
 4. Ellenőrizd, hogy minden hivatkozás érvényes-e
 
 ### Dev Containerek használata
 
-1. A tárház tartalmazza a `.devcontainer/devcontainer.json`
+1. A tárház tartalmazza a következőt: `.devcontainer/devcontainer.json`
 2. A létrehozás utáni szkript automatikusan telepíti a Python-függőségeket
-3. A Pythonhoz és a Jupyterhez tartozó bővítmények előre be vannak állítva
-4. A környezet alapja: `mcr.microsoft.com/devcontainers/universal:2.13`, a Python feature a Python 3.14.11-et választja ki
+3. A Pythonhoz és a Jupyterhez szükséges bővítmények előre be vannak állítva
+4. A környezet alapja: `mcr.microsoft.com/devcontainers/universal:2.13`, a Python funkcióval kiválasztott Python 3.14.11-gyel
 
-## Üzembe helyezés és közzététel
+## Telepítés és közzététel
 
-Ez egy tanulási célú tárház – nincs üzembe helyezési folyamat. A tananyagot a következők használják fel:
+Ez egy tanulási célú tárház – nincs telepítési folyamat. A tananyagot a következők használják:
 
 1. **GitHub-tárház**: Közvetlen hozzáférés a kódhoz és a dokumentációhoz
-2. **GitHub Codespaces**: Azonnal használható fejlesztői környezet előre konfigurált beállításokkal
-3. **Microsoft Learn**: A tartalom átkerülhet a hivatalos tanulási platformra
-4. **docsify**: Markdownból létrehozott dokumentációs webhely (lásd: `docsifytopdf.js` és `package.json`)
+2. **GitHub Codespaces**: Azonnali fejlesztői környezet előre konfigurált beállításokkal
+3. **Microsoft Learn**: A tartalom megjelenhet a hivatalos oktatási platformon
+4. **docsify**: Markdownból készült dokumentációs webhely (lásd `docsifytopdf.js` és `package.json`)
 
-### Dokumentációs webhely összeállítása
+### Dokumentációs webhely készítése
 
 ```bash
 # Generate PDF from documentation (if needed)
@@ -294,24 +303,24 @@ npm run convert
 
 ### Gyakori problémák
 
-**Python importálási hibák**:
-- Győződj meg arról, hogy a virtuális környezet aktiválva van
-- Futtasd a `pip install -r requirements.txt`
-- Ellenőrizd, hogy a Python verziója legalább 3.12-e (A 3.14.11 ajánlott)
+**Python-importálási hibák**:
+- Győződj meg róla, hogy a virtuális környezet aktiválva van
+- Futtasd `pip install -r requirements.txt`
+- Ellenőrizd, hogy a Python verziója 3.12-es vagy újabb (A 3.14.11 ajánlott)
 
-**TypeScript buildhibák**:
-- Futtasd a `npm install` az adott alkalmazás könyvtárában
+**TypeScript-fordítási hibák**:
+- Futtasd `npm install` az adott alkalmazás könyvtárában
 - Ellenőrizd, hogy a Node.js verziója kompatibilis-e
-- Töröld a `node_modules` mappát, majd szükség esetén telepítsd újra
+- Töröld a `node_modules` tartalmát, majd szükség esetén telepítsd újra
 
 **API-hitelesítési hibák**:
-- Ellenőrizd, hogy a `.env` fájl létezik-e, és a megfelelő értékeket tartalmazza-e
-- Ellenőrizd, hogy az API-kulcsok érvényesek-e és nem jártak-e le
-- Győződj meg arról, hogy a végpont URL-jei a régiódnak megfelelőek
+- Ellenőrizd, hogy a `.env` fájl létezik, és megfelelő értékeket tartalmaz
+- Ellenőrizd, hogy az API-kulcsok érvényesek és nem jártak le
+- Győződj meg róla, hogy a végpont URL-címei helyesek a régiódhoz
 
 **Hiányzó környezeti változók**:
-- Másold át a `.env.copy` fájlba `.env`
-- Töltsd ki a munkádhoz kapcsolódó lecke összes kötelező értékét
+- Másold `.env.copy` ide: `.env`
+- Tölts ki minden kötelező értéket az éppen feldolgozott leckéhez
 - A módosítások után indítsd újra az alkalmazást `.env`
 
 ## További források
@@ -321,17 +330,17 @@ npm run convert
 - [Magatartási kódex](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
 - [Biztonsági szabályzat](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [Speciális kódminták gyűjteménye](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [Haladó kódminták gyűjteménye](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
 ## A projektre vonatkozó megjegyzések
 
-- Ez egy **oktatási célú tárház** amely a tanulásra, nem pedig éles kódra összpontosít
+- Ez egy **oktatási célú adattár** amely a tanulásra, nem pedig az éles környezetben való használatra összpontosít
 - A példák szándékosan egyszerűek, és a fogalmak tanítására összpontosítanak
-- A kód minőségét az oktatási célú érthetőséggel egyensúlyozzuk
-- Minden lecke önálló, és külön is elvégezhető
-- A tárház több API-szolgáltatót támogat: Azure OpenAI, OpenAI, Microsoft Foundry Models, valamint olyan offline szolgáltatókat, mint a Foundry Local és az Ollama
-- A tartalom többnyelvű, automatizált fordítási munkafolyamatokkal
-- Aktív Discord-közösség kérdések és támogatás céljából
+- A kódminőség és az oktatási célú érthetőség között egyensúlyt tartunk
+- Minden lecke önálló, és külön-külön elvégezhető
+- Az adattár több API-szolgáltatót is támogat: Azure OpenAI, OpenAI, Microsoft Foundry Models, valamint offline szolgáltatók, például a Foundry Local és az Ollama
+- A tartalom többnyelvű, automatikus fordítási munkafolyamatokkal
+- Aktív közösség a Discordon, ahol kérdéseket tehetsz fel és támogatást kaphatsz
 
 ---
 

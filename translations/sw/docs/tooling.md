@@ -1,8 +1,8 @@
-# Zana za hazina
+# Zana za hazina ya msimbo
 
 ## Hamisha mtaala hadi PDF
 
-Tumia Node.js 22 au toleo jipya zaidi. Ukiwa kwenye mzizi wa hazina, endesha:
+Tumia Node.js 22 au matoleo mapya zaidi. Kutoka kwenye mzizi wa hazina, endesha:
 
 ```shell
 npm ci
@@ -11,25 +11,25 @@ npm run convert
 ```
 
 Kwenye Linux, Playwright inaweza pia kuhitaji vitegemezi vya mfumo vya kivinjari. Visakinishe
-kwa `npx playwright install --with-deps chromium`.
+kwa kutumia `npx playwright install --with-deps chromium`.
 
-Kigeuzi husoma viungo vya sura za Markdown ndani ya `docs/_sidebar.md`, kwa mpangilio,
-na kuandika `pdf/readme.pdf`. Hariri `docsifytopdf.js` ili kubadilisha faili za maudhui,
-njia ya matokeo, pambizo za uchapishaji au hali ya midia. Picha za sura zinazotumia njia zinazohusiana hutatuliwa kutoka
-kwenye saraka zake za awali. HTML ya muda huondolewa kila wakati, hata hitilafu inapotokea.
+Kigeuzi husoma viungo vya sura vya Markdown katika `docs/_sidebar.md`, kwa mpangilio,
+kisha huandika `pdf/readme.pdf`. Hariri `docsifytopdf.js` ili kubadilisha faili za yaliyomo,
+njia ya matokeo, pambizo za uchapishaji, au hali ya midia. Picha za sura zenye njia linganishi hutatuliwa kutoka
+saraka zake za awali. HTML ya muda huondolewa kila wakati, hata hitilafu ikitokea.
 
-Uhamishaji huu hutumia Markdown-it na Chromium ya Playwright badala ya mnyororo wa zana wa docsify-to-pdf ambao umeachwa kutumika. JavaScript katika hati iliyowasilishwa imezimwa.
-JavaScript katika hati iliyowasilishwa imezimwa.
+Uhamishaji huu hutumia Markdown-it na Chromium ya Playwright badala ya mnyororo wa zana uliostaafishwa wa
+docsify-to-pdf. JavaScript katika hati iliyowasilishwa imezimwa.
 
 ## Vitegemezi vya masomo ya TypeScript
 
-Programu za masomo ya TypeScript zinahitaji Node.js 20 au 22 na matoleo mapya zaidi. Kwa muda,
-hubatilisha tu kitegemezi cha minimatch cha nodemon na kuweka toleo la 11, kwa sababu nodemon 3.1.14
-bado huomba toleo la 10. Hakikisha kila nakala ya minimatch iliyofungwa kwenye matoleo inatumia toleo la 11.0.10 au
-toleo jipya zaidi, ikijumuisha kitegemezi cha glob kinachotegemea vingine, ambacho ubatilishaji wa nodemon haukijumuishi.
-Matoleo ya 11.0.6 hadi 11.0.9 yameathiriwa na
+Programu za masomo ya TypeScript zinahitaji Node.js 20 au 22 na matoleo mapya zaidi. Kwa muda, zin
+abadilisha utegemezi wa minimatch wa nodemon pekee na kuuweka toleo la 11, kwa sababu nodemon 3.1.14
+bado inaomba toleo la 10. Hakikisha kila nakala ya minimatch iliyofungwa ni toleo la 11.0.10 au
+mapya zaidi, ikijumuisha kitegemezi cha mpito cha glob, ambacho ubatilishaji wa nodemon
+haujumuishi. Matoleo ya 11.0.6 hadi 11.0.9 yanaathiriwa na
 [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
-Ondoa ubatilishaji huo nodemon itakapoauni toleo la minimatch lililorekebishwa katika mradi wake wa chanzo.
+Ondoa ubatilishaji huo pindi nodemon itakapounga mkono toleo la minimatch lenye marekebisho katika mradi wa upstream.
 
 ---
 

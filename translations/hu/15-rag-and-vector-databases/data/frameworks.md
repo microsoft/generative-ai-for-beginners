@@ -1,116 +1,122 @@
-# Neurális Hálózat Keretrendszerek
+# Neurális hálózati keretrendszerek
 
-Ahogy már megtanultuk, a neurális hálózatok hatékony tanításához két dolgot kell tudnunk:
+Amint azt már megtanultuk, a neurális hálózatok hatékony tanításához két dolgot kell tennünk:
 
-* Műveleteket végezni tenzorokon, például szorzás, összeadás, illetve olyan függvények kiszámítása, mint a sigmoid vagy softmax
-* Kiszámítani az összes kifejezés gradiensét, hogy elvégezhessük a gradiens csökkenéses optimalizációt
+* Műveleteket kell végeznünk tenzorokon, például szoroznunk, összeadnunk, és függvényeket, például szigmoidot vagy softmaxot kell kiszámítanunk
+* Ki kell számítanunk az összes kifejezés gradiensét a gradienscsökkenéses optimalizálás elvégzéséhez
 
-Míg a `numpy` könyvtár az első részhez elegendő, szükségünk van egy mechanizmusra a gradiensszámításhoz. A korábbi szakaszban fejlesztett keretrendszerünkben manuálisan kellett megírnunk az összes derivált függvényt a `backward` metódusban, amely a visszaterjesztést végzi. Ideális esetben egy keretrendszer lehetőséget kell adjon bármilyen általunk definiált kifejezés gradiensének kiszámítására.
 
-Egy másik fontos szempont, hogy képesek legyünk számításokat végezni GPU-n vagy más speciális számítóegységeken, például TPU-n. A mély neurális hálózatok tanítása *rengeteg* számítást igényel, és nagyon fontos, hogy ezeket a számításokat párhuzamosítani tudjuk GPU-kon.
 
-> ✅ A 'párhuzamosítás' azt jelenti, hogy a számításokat több eszköz között osztjuk meg.
+Míg a `numpy` könyvtár képes elvégezni az első feladatot, a gradiensek kiszámításához szükségünk van valamilyen mechanizmusra. Az előző részben kifejlesztett keretrendszerünkben kézzel kellett megírnunk az összes deriváltfüggvényt a `backward` metódusban, amely elvégzi a hibaterjesztést. Ideális esetben egy keretrendszer lehetővé teszi, hogy kiszámítsuk bármely általunk definiálható *kifejezés* gradiensét.
 
-Jelenleg a két legnépszerűbb neurális keretrendszer a TensorFlow és a PyTorch. Mindkettő alacsony szintű API-t biztosít tenzorok kezelésére CPU-n és GPU-n egyaránt. Az alacsony szintű API fölött magasabb szintű API is elérhető, ezek a Keras és a PyTorch Lightning.
+Egy másik fontos szempont, hogy GPU-n vagy más speciális számítási egységeken, például TPU-n is végre tudjuk hajtani a számításokat. A mély neurális hálózatok tanítása *nagyon sok* számítást igényel, ezért rendkívül fontos, hogy ezeket a számításokat párhuzamosítani tudjuk a GPU-kon.
 
-Alacsony szintű API | TensorFlow | PyTorch
--------------------|------------|---------
-Magas szintű API   | Keras      | PyTorch
+> ✅ A „párhuzamosítás” azt jelenti, hogy a számításokat több eszköz között osztjuk el.
 
-**Az alacsony szintű API-k** mindkét keretrendszerben lehetővé teszik úgynevezett **számítási gráfok** építését. Ez a gráf meghatározza, hogyan számoljuk ki a kimenetet (általában a veszteségfüggvényt) adott bemeneti paraméterekkel, és ha elérhető, GPU-n is futtatható. Vannak függvények, amelyek képesek differenciálni ezt a számítási gráfot és kiszámítani a gradienseket, amelyeket aztán a modellparaméterek optimalizálására használhatunk.
+Jelenleg a két legnépszerűbb neurális hálózati keretrendszer a TensorFlow és a PyTorch. Mindkettő alacsony szintű API-t biztosít a tenzorok CPU-n és GPU-n történő kezeléséhez. Az alacsony szintű API mellett magas szintű API is rendelkezésre áll: ezek rendre a Keras és a PyTorch Lightning.
 
-**A magas szintű API-k** a neurális hálózatokat jellemzően **rétegek sorozataként** kezelik, és megkönnyítik a legtöbb hálózat felépítését. A modell tanítása általában az adatok előkészítését, majd a `fit` függvény meghívását jelenti.
+Alacsony szintű API | TensorFlow| PyTorch
+--------------|-------------------------------------|--------------------------------
+Magas szintű API| Keras| Pytorch
 
-A magas szintű API lehetővé teszi, hogy tipikus neurális hálózatokat nagyon gyorsan építsünk anélkül, hogy sok részlettel kellene foglalkoznunk. Ugyanakkor az alacsony szintű API sokkal nagyobb kontrollt ad a tanítási folyamat felett, ezért kutatásokban gyakran használják, amikor új neurális hálózati architektúrákkal dolgozunk.
+**Mindkét keretrendszer alacsony szintű API-ja** lehetővé teszi úgynevezett **számítási gráfok**. A gráf határozza meg, hogyan számítható ki a kimenet (általában a veszteségfüggvény) a megadott bemeneti paraméterekből, és ha rendelkezésre áll, GPU-n történő számításra is átadható. A számítási gráf deriválására és a gradiensek kiszámítására is vannak függvények, amelyek aztán felhasználhatók a modellparaméterek optimalizálására.
 
-Fontos megérteni, hogy mindkét API-t együtt is használhatjuk, például saját hálózati rétegarchitektúrát fejleszthetünk alacsony szintű API-val, majd ezt beilleszthetjük egy nagyobb, magas szintű API-val épített és tanított hálózatba. Vagy definiálhatunk egy hálózatot magas szintű API-val rétegek sorozataként, majd saját alacsony szintű tanítási ciklust használhatunk az optimalizációhoz. Mindkét API ugyanazokon az alapelveken nyugszik, és úgy tervezték, hogy jól működjenek együtt.
+**A magas szintű API-k** a neurális hálózatokat lényegében **rétegek sorozatának**, tekintik, így a legtöbb neurális hálózat összeállítása sokkal egyszerűbb. A modell tanításához általában elő kell készíteni az adatokat, majd meg kell hívni egy `fit` függvényt, amely elvégzi a feladatot.
+
+A magas szintű API-val nagyon gyorsan összeállíthatók a szokásos neurális hálózatok, anélkül, hogy sok részlettel kellene foglalkozni. Az alacsony szintű API ugyanakkor jóval nagyobb irányítást biztosít a tanítási folyamat felett, ezért gyakran használják kutatásban, amikor új neurális hálózati architektúrákkal dolgozunk.
+
+Fontos azt is megérteni, hogy a két API együtt is használható. Például alacsony szintű API-val kifejleszthetjük a saját hálózati rétegarchitektúránkat, majd felhasználhatjuk egy magas szintű API-val összeállított és betanított nagyobb hálózatban. Vagy definiálhatunk egy hálózatot magas szintű API-val, rétegek sorozataként, majd saját, alacsony szintű tanítási ciklust használhatunk az optimalizáláshoz. Mindkét API ugyanazokra az alapvető fogalmakra épül, és úgy tervezték őket, hogy jól működjenek együtt.
 
 ## Tanulás
 
-Ebben a tanfolyamban a tartalom nagy részét mind PyTorch, mind TensorFlow esetén kínáljuk. Választhatod a neked tetsző keretrendszert, és csak a hozzá tartozó jegyzeteket nézheted át. Ha nem vagy biztos, melyik keretrendszert válaszd, olvass el néhány internetes vitát a **PyTorch vs. TensorFlow** témában. Érdemes mindkettőt megnézni, hogy jobban megértsd őket.
+Ebben a kurzusban a legtöbb tananyagot PyTorchhoz és TensorFlow-hoz is biztosítjuk. Kiválaszthatod a számodra megfelelő keretrendszert, és csak a hozzá tartozó jegyzetfüzeteket dolgozhatod fel. Ha nem tudod, melyik keretrendszert válaszd, olvass el néhány internetes összehasonlítást a következőkről: **PyTorch vagy TensorFlow**. A jobb megértés érdekében mindkét keretrendszert kipróbálhatod.
 
-Ahol csak lehet, egyszerűség miatt magas szintű API-kat használunk. Ugyanakkor fontosnak tartjuk, hogy az alapoktól értsd meg a neurális hálózatok működését, ezért az elején alacsony szintű API-val és tenzorokkal dolgozunk. Ha viszont gyorsan szeretnél haladni, és nem akarsz sok időt tölteni ezeknek a részleteknek a tanulásával, átugorhatod ezt, és egyből a magas szintű API-s jegyzetekhez mehetsz.
+Ahol csak lehet, az egyszerűség kedvéért magas szintű API-kat használunk. Ugyanakkor fontosnak tartjuk, hogy megértsük a neurális hálózatok működését az alapoktól, ezért kezdetben alacsony szintű API-val és tenzorokkal dolgozunk. Ha viszont gyorsan szeretnél haladni, és nem akarsz sok időt tölteni ezeknek a részleteknek a tanulásával, kihagyhatod őket, és rögtön a magas szintű API-kat bemutató jegyzetfüzetekkel folytathatod.
 
-## ✍️ Gyakorlatok: Keretrendszerek
+## ✍️ Gyakorlatok: keretrendszerek
 
-Folytasd a tanulást a következő jegyzetekben:
+A tanulást a következő jegyzetfüzetekkel folytasd:
 
-Alacsony szintű API | TensorFlow+Keras jegyzet | PyTorch
---------------------|----------------------------|---------
-Magas szintű API    | Keras                      | *PyTorch Lightning*
+Alacsony szintű API | TensorFlow+Keras jegyzetfüzet | PyTorch
+--------------|-------------------------------------|--------------------------------
+Magas szintű API| Keras | *PyTorch Lightning*
 
-Miután elsajátítottad a keretrendszereket, tekintsük át az overfitting fogalmát.
+Miután megismerkedtünk a keretrendszerekkel, tekintsük át újra a túlillesztés fogalmát.
 
-# Overfitting (Túltanulás)
+# Túlillesztés
 
-Az overfitting rendkívül fontos fogalom a gépi tanulásban, és nagyon lényeges, hogy helyesen értsük meg!
+A túlillesztés rendkívül fontos fogalom a gépi tanulásban, és nagyon fontos, hogy helyesen értsük.!
 
-Vegyük az alábbi problémát, ahol 5 pontot kell közelítenünk (a grafikonokon `x` jelöli őket):
+Tekintsük az alábbi feladatot: 5 pont közelítése (amelyeket a grafikonokon `x` jelöl):
 
-!linear | overfit
+!lineáris | túlillesztett
 -------------------------|--------------------------
 **Lineáris modell, 2 paraméter** | **Nemlineáris modell, 7 paraméter**
-Tanulási hiba = 5.3 | Tanulási hiba = 0
-Validációs hiba = 5.1 | Validációs hiba = 20
+Tanítási hiba = 5,3 | Tanítási hiba = 0
+Validációs hiba = 5,1 | Validációs hiba = 20
 
-* Bal oldalon egy jó egyenes vonal közelítést látunk. Mivel a paraméterek száma megfelelő, a modell jól megragadja a pontok eloszlásának lényegét.
-* Jobb oldalon a modell túl erős. Mivel csak 5 pont van, de a modellnek 7 paramétere, képes úgy igazodni, hogy átmenjen az összes ponton, így a tanulási hiba 0 lesz. Ez azonban megakadályozza, hogy a modell megértse az adatok mögötti helyes mintázatot, ezért a validációs hiba nagyon magas.
+* A bal oldalon egy jó közelítést látunk egy egyenes vonallal. Mivel a paraméterek száma megfelelő, a modell helyesen ragadja meg a pontok eloszlásának lényegét.
+* A jobb oldalon a modell túl összetett. Mivel csak 5 pontunk van, a modellnek pedig 7 paramétere, úgy tudja alakítani a paramétereit, hogy minden ponton áthaladjon, így a tanítási hiba 0 lesz. Ez azonban megakadályozza, hogy a modell felismerje az adatok mögötti helyes mintázatot, ezért a validációs hiba nagyon magas.
 
-Nagyon fontos megtalálni a megfelelő egyensúlyt a modell komplexitása (paraméterek száma) és a tanító minták száma között.
+Nagyon fontos megtalálni a megfelelő egyensúlyt a modell összetettsége ((a paraméterek száma)) és a tanítóminták száma között.
 
-## Miért alakul ki az overfitting?
+## Miért fordul elő túlillesztés?
 
-  * Nem elég tanító adat áll rendelkezésre
-  * Túl erős modell
-  * Túl sok zaj van a bemeneti adatokban
+  * Nincs elegendő tanítóadat
+  * Túl összetett modell
+  * Túl sok zaj a bemeneti adatokban
 
-## Hogyan ismerhető fel az overfitting?
+## Hogyan ismerhető fel a túlillesztés?
 
-Ahogy a fenti grafikonon is látható, az overfittinget nagyon alacsony tanulási hiba és magas validációs hiba jellemzi. Általában a tanítás során mind a tanulási, mind a validációs hiba csökken, majd egy ponton a validációs hiba megáll a csökkenésben, és elkezd nőni. Ez az overfitting jele, és arra utal, hogy valószínűleg itt kellene leállítani a tanítást (vagy legalább készíteni egy pillanatképet a modellről).
+Ahogy a fenti grafikonon látható, a túlillesztést az alacsony tanítási hiba és a magas validációs hiba jelezheti. A tanítás során általában azt látjuk, hogy a tanítási és a validációs hiba is csökkenni kezd, majd egy bizonyos ponton a validációs hiba csökkenése megállhat, és emelkedni kezdhet. Ez a túlillesztés jele, és azt mutatja, hogy valószínűleg itt kell abbahagynunk a tanítást (vagy legalább pillanatfelvételt kell készítenünk a modellről).
 
-overfitting
+a túlillesztés
 
-## Hogyan előzhető meg az overfitting?
+## Hogyan előzhető meg a túlillesztés?
 
-Ha észleled az overfittinget, a következők egyikét teheted:
+Ha azt látod, hogy túlillesztés történik, a következők egyikét teheted:
 
- * Növeld a tanító adatok mennyiségét
- * Csökkentsd a modell komplexitását
- * Használj valamilyen regularizációs technikát, például Dropout-ot, amit később tárgyalunk
+ * Növeld a tanítóadatok mennyiségét
+ * Csökkentsd a modell összetettségét
+ * Használj valamilyen regularizációs technikát, például a Dropoutot, amelyet később tárgyalunk.
 
-## Overfitting és a Bias-Variance kompromisszum
+## Túlillesztés és a torzítás-variancia kompromisszum
 
-Az overfitting valójában egy általánosabb statisztikai probléma, az úgynevezett Bias-Variance kompromisszum esete. Ha megnézzük a modell hibáinak lehetséges forrásait, két típust különböztethetünk meg:
+A túlillesztés valójában egy általánosabb statisztikai probléma, a torzítás-variancia kompromisszum egyik esete. Ha megvizsgáljuk a modellünk hibáinak lehetséges forrásait, kétféle hibát különböztethetünk meg:
 
-* **Bias hibák** abból adódnak, hogy az algoritmus nem képes helyesen megragadni a tanító adatok közötti összefüggést. Ez abból fakadhat, hogy a modell nem elég erős (**alultanulás**).
-* **Variance hibák** abból erednek, hogy a modell a bemeneti adatok zaját közelíti, nem pedig a valódi összefüggést (**túltanulás**).
+* **Torzítási hibák** akkor keletkeznek, ha az algoritmusunk nem képes helyesen megragadni a tanítóadatok közötti összefüggéseket. Ennek oka lehet, hogy a modellünk nem elég összetett (**alultanulás**).
+* **Varianciahibák**, akkor keletkeznek, ha a modell a bemeneti adatokban lévő zajt közelíti ahelyett, hogy az érdemi összefüggést ragadná meg (**túlillesztés**).
 
-A tanítás során a bias hiba csökken (ahogy a modell megtanulja az adatokat), míg a variance hiba nő. Fontos, hogy a tanítást időben leállítsuk – akár manuálisan (amikor észleljük az overfittinget), akár automatikusan (regularizáció bevezetésével) –, hogy megelőzzük a túlillesztést.
+A tanítás során a torzítási hiba csökken (ahogy a modellünk megtanulja közelíteni az adatokat), a varianciahiba pedig növekszik. Fontos abbahagyni a tanítást – akár manuálisan (amikor észleljük a túlillesztést) akár automatikusan (regularizáció bevezetésével) – a túlillesztés megelőzése érdekében.
 
 ## Összefoglalás
 
-Ebben a leckében megismerted a két legnépszerűbb AI keretrendszer, a TensorFlow és a PyTorch különböző API-jainak különbségeit. Emellett egy nagyon fontos témáról, az overfittingről is tanultál.
+Ebben a leckében megismerted a két legnépszerűbb MI-keretrendszer, a TensorFlow és a PyTorch különböző API-jai közötti eltéréseket. Emellett egy rendkívül fontos témáról, a túlillesztésről is tanultál.
 
-## 🚀 Feladat
+## 🚀 Kihívás
 
-A mellékelt jegyzetek alján találsz 'feladatokat'; dolgozd végig a jegyzeteket, és oldd meg a feladatokat.
+A mellékelt jegyzetfüzetek alján „feladatokat” találsz; dolgozd végig a jegyzetfüzeteket, és oldd meg a feladatokat.
 
-## Áttekintés és önálló tanulás
+## Ismétlés és önálló tanulás
 
-Kutatásokat végezhetsz a következő témákban:
+Nézz utána a következő témáknak:
 
 - TensorFlow
 - PyTorch
-- Overfitting
+- Túlillesztés
 
 Tedd fel magadnak a következő kérdéseket:
 
 - Mi a különbség a TensorFlow és a PyTorch között?
-- Mi a különbség az overfitting és az underfitting között?
+- Mi a különbség a túlillesztés és az alultanulás között?
 
-## Házi feladat
+## Feladat
 
-Ebben a laborban két osztályozási problémát kell megoldanod egy- és többrétegű, teljesen összekapcsolt hálózatokkal PyTorch vagy TensorFlow használatával.
+Ebben a laborban két osztályozási feladatot kell megoldanod teljesen összekapcsolt, egy- és többrétegű hálózatok használatával, PyTorch vagy TensorFlow segítségével.
 
-**Jogi nyilatkozat**:  
-Ez a dokumentum az AI fordító szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár a pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén szakmai, emberi fordítást javaslunk. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

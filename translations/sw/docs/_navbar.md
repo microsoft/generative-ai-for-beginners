@@ -1,11 +1,11 @@
 <!-- _navbar.md -->
 
-* Chagua Lugha
+* Chagua lugha
 
     * [Kiingereza](../../..)
-    * [Kichina Rahisi](../../zh-CN)
-    * [Kichina cha Jadi (Taiwan)](../../zh-TW)
-    * [Kireno (Brazil)](../../pt-BR)
+    * [Kichina Kilichorahisishwa](../../zh-CN)
+    * [Kichina cha Jadi (Taiwani)](../../zh-TW)
+    * [Kireno (Brazili)](../../pt-BR)
     * [Kireno (Ureno)](../../pt-PT)
     * [Kijapani](../../ja)
     * [Kikorea](../../ko)
