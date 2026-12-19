@@ -263,7 +263,6 @@
 
 ![create a prompt](../../../translated_images/el/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 Για να μάθετε πώς να χρησιμοποιείτε αυτό το Μοντέλο AI στο Power Automate, μελετήστε το module [Προσθήκη νοημοσύνης με AI Builder και GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko).
 
 ## Καλή δουλειά! Συνεχίστε τη μάθησή σας

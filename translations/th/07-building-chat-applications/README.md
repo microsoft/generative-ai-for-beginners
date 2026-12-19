@@ -72,10 +72,10 @@ client = OpenAI(
     api_key=API_KEY
     )
 
-response = client.responses.create(model="gpt-5-mini", input="Suggest two titles for an instructional lesson on chat applications for generative AI.", store=False)
+response = client.responses.create(model="gpt-6-luna", input="Suggest two titles for an instructional lesson on chat applications for generative AI.", store=False)
 print(response.output_text)
 ```
-  
+
 ตัวอย่างด้านบนใช้โมเดล GPT-5 mini กับ Responses API เพื่อทำคำร้องให้สมบูรณ์ แต่สังเกตว่ามีการตั้งค่า API key ก่อน หากไม่ตั้งค่าจะเกิดข้อผิดพลาด  
 
 ## ประสบการณ์ผู้ใช้ (UX)  

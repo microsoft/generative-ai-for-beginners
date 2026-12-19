@@ -263,7 +263,6 @@ Till exempel kan du bygga flöden för att automatiskt generera text för olika 
 
 ![create a prompt](../../../translated_images/sv/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 För att lära dig hur du använder denna AI-modell i Power Automate, gå igenom modulen [Lägg till intelligens med AI Builder och GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko).
 
 ## Bra jobbat! Fortsätt din inlärning
