@@ -1,34 +1,34 @@
-# ٹرانسکرپشن ڈیٹا کی تیاری
+# نقلِ صوت کے ڈیٹا کی تیاری
 
-ٹرانسکرپشن ڈیٹا کی تیاری کے اسکرپٹس YouTube ویڈیو ٹرانسکرپٹس ڈاؤن لوڈ کرتے ہیں اور انہیں OpenAI ایمبیڈنگز اور فنکشنز کے ساتھ سیمینٹک سرچ کے نمونے میں استعمال کے لیے تیار کرتے ہیں۔
+نقلِ صوت کے ڈیٹا کی تیاری کے اسکرپٹس YouTube ویڈیوز کے ٹرانسکرپٹس ڈاؤن لوڈ کرتے ہیں اور انہیں OpenAI Embeddings اور Functions کے ساتھ Semantic Search کے نمونے میں استعمال کے لیے تیار کرتے ہیں۔
 
-ٹرانسکرپشن ڈیٹا کی تیاری کے اسکرپٹس کو Windows 11، macOS Ventura اور Ubuntu 22.04 کے تازہ ترین ریلیزز پر آزمایا گیا ہے (اور اس کے بعد کے ورژنز).
+نقلِ صوت کے ڈیٹا کی تیاری کے اسکرپٹس کو Windows 11، macOS Ventura اور Ubuntu 22.04 کے تازہ ترین ریلیزز پر آزمایا گیا ہے (اور اس کے بعد کے ورژنز).
 
-## مطلوبہ Azure OpenAI Service وسائل بنائیں
+## Azure OpenAI Service کے مطلوبہ وسائل بنائیں
 
 > [!IMPORTANT]
 > ہم مطابقت یقینی بنانے کے لیے Azure CLI کو تازہ ترین ورژن پر اپ ڈیٹ کرنے کا مشورہ دیتے ہیں
-> دیکھیں [دستاویزات](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> ملاحظہ کریں [دستاویزات](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. ایک ریسورس گروپ بنائیں
+1. ایک resource group بنائیں
 
 > [!NOTE]
-> ان ہدایات میں ہم East US میں "semantic-video-search" نامی ریسورس گروپ استعمال کر رہے ہیں۔
-> آپ ریسورس گروپ کا نام تبدیل کر سکتے ہیں، لیکن وسائل کا مقام تبدیل کرتے وقت، 
-> دستیابی کی [ماڈلز کی جدول دیکھیں](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> ان ہدایات میں ہم East US میں "semantic-video-search" نام کا resource group استعمال کر رہے ہیں۔
+> آپ resource group کا نام تبدیل کر سکتے ہیں، لیکن وسائل کے لیے مقام تبدیل کرتے وقت، 
+> یہ دیکھیں [ماڈلز کی دستیابی کا جدول](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Azure OpenAI Service کا ایک وسیلہ بنائیں۔
+1. ایک Azure OpenAI Service resource بنائیں۔
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. اس ایپلیکیشن میں استعمال کے لیے اینڈپوائنٹ اور کیز حاصل کریں
+1. اس ایپلیکیشن میں استعمال کے لیے endpoint اور keys حاصل کریں
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -37,9 +37,9 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. درج ذیل ماڈلز ڈیپلائے کریں:
-   - `text-embedding-3-small` ورژن `1`، جس کا نام ہے `text-embedding-3-small`
-   - `gpt-5-mini` نامی `gpt-5-mini`
+1. درج ذیل ماڈلز deploy کریں:
+   - `text-embedding-3-small` ورژن `1`، جس کا نام `text-embedding-3-small`
+   - `gpt-6-luna` ورژن `2026-09-22`، جس کا نام `gpt-6-luna`؛ پہلے یہ دیکھیں کہ [فراہم کنندہ کے لائف سائیکل کا جائزہ](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) اور علاقائی دستیابی کیا ہے
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,37 +53,38 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## مطلوبہ سافٹ ویئر
 
-- [Python 3.12 یا اس کے بعد کا ورژن](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst)؛ نئے ماحول کے لیے Python 3.14.11 تجویز کیا جاتا ہے۔
+- [Python 3.12 یا اس کے بعد کا ورژن](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst)؛ نئی ماحول سازی کے لیے Python 3.14.11 تجویز کیا جاتا ہے۔
 
 ## ماحولیاتی متغیرات
 
-YouTube ٹرانسکرپشن ڈیٹا کی تیاری کے اسکرپٹس چلانے کے لیے درج ذیل ماحولیاتی متغیرات درکار ہیں۔
+YouTube نقلِ صوت کے ڈیٹا کی تیاری کے اسکرپٹس چلانے کے لیے درج ذیل ماحولیاتی متغیرات درکار ہیں۔
 
 ### Windows پر
 
-تجویز ہے کہ متغیرات کو اپنے `user` ماحولیاتی متغیرات میں شامل کریں۔
+متغیرات کو اپنے `user` ماحولیاتی متغیرات میں شامل کرنے کی تجویز ہے۔
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` کے لیے [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
 ### Linux اور macOS پر
 
-تجویز ہے کہ درج ذیل ایکسپورٹس اپنی `~/.bashrc` یا `~/.zshrc` فائل میں شامل کریں۔
+درج ذیل exports کو اپنی `~/.bashrc` یا `~/.zshrc` فائل میں شامل کرنے کی تجویز ہے۔
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -95,7 +96,7 @@ export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 
 ## مطلوبہ Python لائبریریاں انسٹال کریں
 
-ڈیٹا کی تیاری کے اسکرپٹس اس ریپوزٹری میں شامل ہیں؛ آپ کو الگ نمونہ ریپوزٹری کلون کرنے کی ضرورت نہیں۔ ریپوزٹری کی جڑ سے، scripts فولڈر میں جائیں اور ایک ورچوئل ماحول بنائیں۔
+ڈیٹا کی تیاری کے اسکرپٹس اس repository میں شامل ہیں؛ آپ کو نمونے کی کوئی الگ repository clone کرنے کی ضرورت نہیں۔ repository کے مرکزی فولڈر سے scripts فولڈر میں جائیں اور ایک virtual environment بنائیں۔
 
 Windows پر:
 
@@ -115,9 +116,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## YouTube ٹرانسکرپشن ڈیٹا کی تیاری کے اسکرپٹس چلائیں
+## YouTube نقلِ صوت کے ڈیٹا کی تیاری کے اسکرپٹس چلائیں
 
-اپنے آپریٹنگ سسٹم کے لیے کمانڈ `08-building-search-applications/scripts` فولڈر سے چلائیں۔ اسکرپٹس YouTube Data API اور Azure OpenAI کو کال کرتے ہیں، جس پر چارجز لگ سکتے ہیں۔
+اپنے آپریٹنگ سسٹم کے لیے کمانڈ `08-building-search-applications/scripts` فولڈر سے چلائیں۔ یہ اسکرپٹس YouTube Data API اور Azure OpenAI کو کال کرتی ہیں، جس پر اخراجات ہو سکتے ہیں۔
 
 ### Windows پر
 
@@ -131,7 +132,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-تین منٹ کا سرچ انڈیکس یہاں لکھا جاتا ہے `transcripts_the_ai_show/output/embedding_index_3m.json`.
+تین منٹ کا search index یہاں لکھا جاتا ہے `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

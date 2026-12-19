@@ -263,7 +263,6 @@ GPT ماڈلز وسیع ڈیٹا پر تربیت یافتہ ہوتے ہیں، ج
 
 ![create a prompt](../../../translated_images/ur/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 اس AI ماڈل کو Power Automate میں استعمال کرنے کا طریقہ سیکھنے کے لیے، [AI Builder اور GPT کے ساتھ ذہانت شامل کریں](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) ماڈیول کا جائزہ لیں۔
 
 ## شاندار کام! اپنی تعلیم جاری رکھیں

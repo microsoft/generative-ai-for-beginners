@@ -133,7 +133,6 @@ _(点击上方图片观看本课程视频)_
 
 完成本课后，请访问我们的[生成式 AI 学习合集](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst)，继续提升您的生成式 AI 知识！
 
-
 前往第2课，我们将探讨如何[探索和比较不同类型的LLM](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)！
 
 ---

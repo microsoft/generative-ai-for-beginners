@@ -119,7 +119,6 @@ LLM 可能对其所用数据的隐私和安全造成风险。例如，LLM 可能
 
 ### 模拟现实威胁 - AI 红队测试
 
-
 模拟现实威胁现在被视为构建有韧性的 AI 系统的标准做法，通过使用类似的工具、战术和程序来识别系统风险并测试防御者的响应。
 
 > AI 红队实践已演变为更广泛的含义：它不仅涵盖探索安全漏洞，还包括探索其他系统故障，例如生成潜在有害内容。AI 系统带来新的风险，红队是理解这些新风险的核心，例如提示注入和产生无依据的内容。- [微软 AI 红队构建更安全 AI 的未来](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)

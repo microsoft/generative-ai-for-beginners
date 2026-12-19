@@ -1,67 +1,73 @@
-# 使用 Meta 家族模型构建
+# 使用 Meta 系列模型进行构建 
 
-## 介绍
+## 简介 
 
-本课程将涵盖：
+本课将介绍： 
 
-- 探索 Meta 两个主要系列模型——Llama 3.1 和 Llama 3.2，以及代码示例中使用的当前可用替代模型（Llama 3.3 和 Llama 4） 
-- 了解每个模型的用例和适用场景 
-- 展示每个模型独特功能的代码示例 
+- 探索 Meta 系列的两款主要模型——Llama 3.1 和 Llama 3.2，以及代码示例中使用的当前可用替代方案 (Llama 3.3 和 Llama 4) 
+- 了解各模型的适用场景和使用情境 
+- 展示各模型独特功能的代码示例 
 
 
-## Meta 家族模型
+## Meta 系列模型 
 
-在本课中，我们将探索 Meta 系列（或称“Llama Herd”）中的 2 个模型——Llama 3.1 和 Llama 3.2。可运行的代码示例使用 Llama 3.3 和 Llama 4，它们是 Microsoft Foundry Models 目录中目前可用的替代选项。
+本课将探索 Meta 系列（即“Llama Herd”）中的两款模型——Llama 3.1 和 Llama 3.2。现有代码示例使用托管版 Llama 3.3 和 Llama 4，但在下文所述的六个月学习窗口内，这些示例仍无法运行。
 
-这些模型有不同的变体，并且可以在[Microsoft Foundry Models 目录](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst)中找到。
+这些模型有不同的变体，可在 [Microsoft Foundry Models 目录](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
-> **注意：** GitHub Models 已于 2026 年 7 月底停用。有关如何使用 [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) 借助 AI 模型进行原型设计的更多详情，请参阅此处。
+> **注意:** GitHub Models 已于 2026 年 7 月底退役。以下是有关如何使用 [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) 借助 AI 模型进行原型设计的更多详情。
 
-> **注意：** 本课程最初编写时针对的特定模型版本（Llama 3.1 70B/405B Instruct、Llama 3.2 11B/90B Vision Instruct）已从 Microsoft Foundry Models 目录中退役。以下代码示例使用 `Llama-3.3-70B-Instruct` 和 `Llama-4-Scout-17B-16E-Instruct` 作为 Microsoft Foundry Models 目录中当前可用的替代选项，因此现在仍可运行。
+> **生命周期阻碍 (核查日期：2026 年 12 月 11 日):** 以下使用的托管版 `Llama-3.3-70B-Instruct` 和 `Llama-4-Scout-17B-16E-Instruct` 产品将于 **2027 年 2 月 3 日**, 早于 **2027 年 6 月 11 日** 截止日期退役。由于尚未验证存在符合所需期限的兼容 Meta 替代方案，因此其生成选项保持不变。请参阅 [提供商生命周期审查](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review)。这并不意味着可下载的 Llama 权重也将退役，也不意味着其他发布方的产品可作为本 Meta 课程的等效替代品。
 
-模型变体（如本课程最初所涵盖的内容）： 
-- Llama 3.1 - 70B Instruct（已退役） 
-- Llama 3.1 - 405B Instruct（已退役） 
-- Llama 3.2 - 11B Vision Instruct（已退役） 
-- Llama 3.2 - 90B Vision Instruct（已退役） 
+若要解除托管实验的阻碍，维护人员需要选择同一发布方提供且生命周期有文档说明的托管方式：经批准的托管计算部署，或单独支持的本地运行时。在更改代码之前，请确认 Llama 许可证、加速器或本地硬件要求、费用，以及下文使用的工具调用和图像输入行为。经核查的计划中未列出这些托管产品的替代方案；请勿切换到其他发布方，也不要假定下载权重就能证明托管实验仍可运行。
 
-目前代码示例中使用的可用替代方案： 
+经核查的 Foundry Local 目录中没有返回任何 Meta/Llama 条目。本次
+审查中也未确认有 Foundry Local 替代品或可运行的本地工具/视觉实验。
+请参阅 [本地兼容性矩阵](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers).
+
+模型变体 (本课程最初涵盖的模型): 
+- Llama 3.1 - 70B Instruct (已退役) 
+- Llama 3.1 - 405B Instruct (已退役) 
+- Llama 3.2 - 11B Vision Instruct (已退役) 
+- Llama 3.2 - 90B Vision Instruct (已退役) 
+
+代码示例中使用的当前可用替代方案： 
 - Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
 - Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
 
-*注意：上文讨论的 Llama 3 变体仅为提供历史背景而保留，现已无法在 Microsoft Foundry Models 中使用。*
+*注意：上文讨论的 Llama 3 变体仅作历史参考，目前已无法通过 Microsoft Foundry Models 使用.*
 
-## Llama 3.1
+## Llama 3.1 
 
-Llama 3.1 拥有 4050 亿参数，属于开源大型语言模型类别。
+Llama 3.1 拥有 4050 亿个参数，属于开源大型语言模型类别。 
 
-该模型是早期发布的 Llama 3 的升级版，提供了：
+与早期发布的 Llama 3 相比，该模型进行了升级，提供了以下改进： 
 
-- 更大的上下文窗口 - 128k 令牌对比 8k 令牌
-- 更大的最大输出令牌数 - 4096 对比 2048
-- 更好的多语言支持 - 由于训练令牌数量增加
+- 更大的上下文窗口——128k 个 token，而非 8k 个 token 
+- 更大的最大输出 token 数——4096，而非 2048 
+- 更好的多语言支持——得益于训练 token 数量的增加 
 
-这些改进使得 Llama 3.1 能够处理更复杂的构建生成式 AI 应用的用例，包括：
-- 原生函数调用 - 能够调用 LLM 工作流程之外的外部工具和函数
-- 更好的检索增强生成（RAG）性能 - 受益于更大的上下文窗口
-- 合成数据生成 - 能够为微调等任务创建有效数据
+这些特性使 Llama 3.1 能够处理更复杂的用例，助力构建生成式 AI 应用，包括： 
+- 原生函数调用——能够在大型语言模型工作流之外调用外部工具和函数
+- 更出色的 RAG 性能——得益于更大的上下文窗口 
+- 合成数据生成——能够为微调等任务创建有效数据 
 
-### 原生函数调用
+### 原生函数调用 
 
-Llama 3.1 进行了微调，以更有效地进行函数或工具调用。它还内置了两个工具，模型可以根据用户的提示识别出需要使用这些工具。它们是：
+Llama 3.1 经过微调，更擅长进行函数或工具调用。它还内置了两个工具，模型可根据用户提示判断是否需要使用这些工具。它们是： 
 
-- **Brave Search** - 可以通过网络搜索获取最新信息，比如天气
-- **Wolfram Alpha** - 可以进行更复杂的数学计算，因此无需编写您自己的函数
+- **Brave Search** - 可通过网页搜索获取最新信息，例如天气情况 
+- **Wolfram Alpha** - 可用于执行更复杂的数学计算，因此无需自行编写函数。 
 
-您也可以创建自己的自定义工具，供 LLM 调用。
+你还可以创建自己的自定义工具，供大型语言模型调用。 
 
-在下面的代码示例中：
+在下面的代码示例中： 
 
-- 我们在系统提示中定义可用工具（brave_search, wolfram_alpha）。
-- 发送一个用户提示，询问某个城市的天气。
-- LLM 将以调用 Brave Search 工具的形式响应，类似 `<|python_tag|>brave_search.call(query="Stockholm weather")`
+- 我们定义了可用工具 (brave_search, wolfram_alpha) 并在系统提示中进行说明。 
+- 发送一个用户提示，询问某个城市的天气。 
+- 大型语言模型会调用 Brave Search 工具，响应形式如下 `<|python_tag|>brave_search.call(query="Stockholm weather")` 
 
-*注意：此示例仅调用工具，若想获取结果，您需要在 Brave API 页面创建免费账户并定义该函数本身。*
+*注意：此示例仅发起工具调用。若要获取结果，需要在 Brave API 页面创建免费帐户并定义函数本身。
 
 ```python 
 import os
@@ -104,18 +110,18 @@ response = client.chat.completions.create(messages=messages, model=model_name)
 print(response.choices[0].message.content)
 ```
 
-## Llama 3.2
+## Llama 3.2 
 
-尽管属于大型语言模型，Llama 3.1 的一个限制是缺乏多模态能力。也就是说，它不能使用图像等不同类型的输入作为提示并提供响应。而这正是 Llama 3.2 的主要特性之一。这些特征还包括：
+尽管 Llama 3.1 是大型语言模型，但其一项局限是缺乏多模态能力。也就是说，它无法使用图像等不同类型的输入作为提示并提供响应。这正是 Llama 3.2 的主要特性之一。其他特性还包括： 
 
-- 多模态能力 - 能够处理文本和图像提示
-- 小到中等规模变体（11B 和 90B） - 提供灵活的部署选项
-- 纯文本变体（1B 和 3B） - 允许模型在边缘/移动设备上部署，并提供低延迟
+- 多模态能力——能够评估文本和图像提示 
+- 提供小型到中型的不同规格 (11B 和 90B) ——提供灵活的部署选项， 
+- 纯文本变体 (1B 和 3B) ——可将模型部署在边缘设备上 / 以及移动设备上，并提供低延迟 
 
-多模态支持代表着开源模型领域迈出了一大步。下面的代码示例同时使用图像和文本提示来分析图像。由于 Llama 3.2 90B Vision Instruct 已停止使用，此示例使用 `Llama-4-Scout-17B-16E-Instruct`，这是一个目前可用的原生多模态替代方案。 
+多模态支持代表着开源模型领域的一大进步。下面的代码示例同时使用图像和文本提示来分析图像。由于 Llama 3.2 90B Vision Instruct 已退役，示例改用 `Llama-4-Scout-17B-16E-Instruct`，这是一款目前可用且原生支持多模态的替代方案。 
 
 
-### 多模态支持（Llama 3.2 概念；示例使用 `Llama-4-Scout-17B-16E-Instruct`）
+### 多模态支持 (Llama 3.2 的概念；示例使用 `Llama-4-Scout-17B-16E-Instruct`)
 
 ```python 
 import base64
@@ -166,9 +172,9 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## 学习永不止步，继续前行
+## 学习之旅并未止步于此，继续探索吧
 
-完成本课程后，请查看我们的[生成式 AI 学习合集](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst)，继续提升您的生成式 AI 知识！
+完成本课程后，请浏览我们的 [生成式 AI 学习合集](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) 继续提升你的生成式 AI 知识！!
 
 ---
 

@@ -35,7 +35,6 @@
 ![هزینه مدل](../../../translated_images/fa/model-price.3f5a3e4d32ae00b4.webp)
 منبع: Artificial Analysis
 
-
 **انعطاف‌پذیری** - کار با مدل‌های باز به شما این امکان را می‌دهد که در استفاده از مدل‌های مختلف یا ترکیب آنها انعطاف‌پذیر باشید. نمونه‌ای از این مورد [دستیاران HuggingChat](https://huggingface.co/chat?WT.mc_id=academic-105485-koreyst) است که کاربر می‌تواند مدل مورد استفاده را مستقیماً در رابط کاربری انتخاب کند:
 
 ![انتخاب مدل](../../../translated_images/fa/choose-model.f095d15bbac92214.webp)
@@ -57,7 +56,6 @@
 ### Falcon
 
 [Falcon](https://huggingface.co/tiiuae?WT.mc_id=academic-105485-koreyst) یک LLM ساخته شده توسط مؤسسه نوآوری فناوری (**TII**) است. Falcon-40B بر روی ۴۰ میلیارد پارامتر آموزش دیده است که نشان داده شده عملکرد بهتری نسبت به GPT-3 با بودجه محاسباتی کمتر دارد. این به دلیل استفاده از الگوریتم FlashAttention و توجه چند-درخواستی است که به آن اجازه می‌دهد نیازمندی‌های حافظه هنگام استنتاج را کاهش دهد. با این کاهش زمان استنتاج، Falcon-40B برای برنامه‌های چت مناسب است.
-
 
 برخی نمونه‌ها از نسخه‌های تنظیم شده دقیق فالکون عبارتند از [OpenAssistant](https://huggingface.co/OpenAssistant/falcon-40b-sft-top1-560?WT.mc_id=academic-105485-koreyst)، دستیار ساخته شده بر اساس مدل‌های باز و [GPT4ALL](https://huggingface.co/nomic-ai/gpt4all-falcon?WT.mc_id=academic-105485-koreyst)، که عملکردی بهتر از مدل پایه ارائه می‌دهد.
 
