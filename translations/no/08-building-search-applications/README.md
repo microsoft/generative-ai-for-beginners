@@ -89,7 +89,7 @@ Fra et matematisk perspektiv måler cosinuslikhet cosinus til vinkelen mellom to
 
 Nå skal vi lære hvordan man bygger en søkeapplikasjon ved bruk av Embeddings. Søkeapplikasjonen vil tillate studenter å søke etter en video ved å skrive inn et spørsmål. Søkeapplikasjonen vil returnere en liste over videoer som er relevante for spørsmålet. Søkeapplikasjonen vil også returnere en lenke til stedet i videoen hvor svaret på spørsmålet er.
 
-Bruk Python 3.12 eller nyere for denne løsningen; Python 3.14.11 anbefales for et nytt miljø. Følg [veiledningen for lokalt oppsett](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) på Windows, macOS eller Linux, og installer pakkene som kreves for denne leksjonen i et eget miljø.
+Bruk Python 3.12 eller nyere for denne løsningen; Python 3.14.11 anbefales for et nytt miljø. Følg [veiledningen for lokalt oppsett](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) på Windows, macOS eller Linux, og installer kravene for denne leksjonen i et separat miljø.
 
 ## Oppgave – bygge en søkeapplikasjon for å hjelpe studenter
 

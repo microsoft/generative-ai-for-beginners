@@ -89,7 +89,7 @@ Fra et matematisk perspektiv måler cosinus-similaritet cosinus til vinklen mell
 
 Næste trin er at lære at bygge en søgeapplikation ved hjælp af embeddings. Søgeapplikationen vil tillade studerende at søge efter en video ved at skrive et spørgsmål. Søgeapplikationen vil returnere en liste over videoer, der er relevante for spørgsmålet. Søgeapplikationen vil også returnere et link til det sted i videoen, hvor svaret på spørgsmålet findes.
 
-Brug Python 3.12 eller nyere til denne løsning; Python 3.14.11 anbefales til et nyt miljø. Følg den [lokale opsætningsvejledning](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) på Windows, macOS eller Linux, og installér denne lektions afhængigheder i et separat miljø.
+Brug Python 3.12 eller nyere til denne løsning; Python 3.14.11 anbefales til et nyt miljø. Følg den [lokale opsætningsvejledning](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) på Windows, macOS eller Linux, og installer denne lektions afhængigheder i et separat miljø.
 
 ## Opgave - byg en søgeapplikation, så studerende kan bruge den
 

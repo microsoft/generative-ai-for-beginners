@@ -2,89 +2,89 @@
 
 [![Generovanie rozšírené o vyhľadávanie (RAG) a vektorové databázy](../../../translated_images/sk/15-lesson-banner.ac49e59506175d4f.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/4l8zhHUBeyI?si=BmvDmL1fnHtgQYkL)
 
-V lekcii o vyhľadávacích aplikáciách sme sa stručne naučili, ako integrovať vlastné údaje do veľkých jazykových modelov (LLM). V tejto lekcii sa podrobnejšie pozrieme na koncepty ukotvenia vašich údajov vo vašej aplikácii LLM, mechaniku tohto procesu a metódy ukladania údajov vrátane vektorových reprezentácií aj textu.
+V lekcii o vyhľadávacích aplikáciách sme sa stručne naučili, ako integrovať vlastné údaje do veľkých jazykových modelov (LLM). V tejto lekcii sa podrobnejšie pozrieme na koncept ukotvenia údajov v aplikácii LLM, fungovanie tohto procesu a metódy ukladania údajov vrátane vektorových reprezentácií aj textu.
 
 > **Video bude čoskoro k dispozícii**
 
 ## Úvod
 
-V tejto lekcii sa budeme venovať:
+V tejto lekcii sa budeme venovať týmto témam:
 
-- úvodu do RAG, tomu, čo to je a prečo sa používa v AI (umelej inteligencii).
+- Úvod do RAG, čo to je a prečo sa používa v umelej inteligencii (umelej inteligencie).
 
-- pochopeniu vektorových databáz a vytvoreniu jednej pre našu aplikáciu.
+- Pochopenie vektorových databáz a vytvorenie databázy pre našu aplikáciu.
 
-- praktickému príkladu integrácie RAG do aplikácie.
+- Praktický príklad integrácie RAG do aplikácie.
 
 ## Ciele vzdelávania
 
-Po dokončení tejto lekcie budete vedieť:
+Po absolvovaní tejto lekcie budete vedieť:
 
-- vysvetliť význam RAG pri vyhľadávaní a spracovaní údajov.
+- Vysvetliť význam RAG pri získavaní a spracúvaní údajov.
 
-- nastaviť aplikáciu RAG a ukotviť LLM pomocou vlastných údajov
+- Nastaviť aplikáciu RAG a ukotviť LLM vo vlastných údajoch
 
-- efektívne integrovať RAG a vektorové databázy do aplikácií LLM.
+- Efektívne integrovať RAG a vektorové databázy do aplikácií LLM.
 
-## Náš scenár: vylepšenie našich LLM pomocou vlastných údajov
+## Náš scenár: rozšírenie našich LLM o vlastné údaje
 
-V tejto lekcii chceme do vzdelávacieho startupu pridať vlastné poznámky, aby chatbot získal viac informácií o rôznych predmetoch. Pomocou našich poznámok sa budú môcť študenti lepšie učiť a porozumieť rôznym témam, čo im uľahčí opakovanie pred skúškami. Na vytvorenie nášho scenára použijeme:
+V tejto lekcii chceme pridať vlastné poznámky do vzdelávacej startupovej aplikácie, aby chatbot získal viac informácií o rôznych predmetoch. Vďaka týmto poznámkam sa budú môcť študenti lepšie učiť a porozumieť jednotlivým témam, čo im uľahčí prípravu na skúšky. Na vytvorenie nášho scenára použijeme:
 
 - `Azure OpenAI:` LLM, ktorý použijeme na vytvorenie chatbota
 
-- `AI for beginners' lesson on Neural Networks`: údaje, pomocou ktorých ukotvíme náš LLM
+- `AI for beginners' lesson on Neural Networks`: práve tieto údaje budú slúžiť na ukotvenie nášho LLM
 
-- vektorovú databázu `Azure AI Search` a `Azure Cosmos DB:` na ukladanie našich údajov a vytvorenie vyhľadávacieho indexu
+- `Azure AI Search` a `Azure Cosmos DB:` vektorovú databázu na ukladanie našich údajov a vytvorenie vyhľadávacieho indexu
 
-Používatelia budú môcť zo svojich poznámok vytvárať cvičné kvízy a kartičky na opakovanie a zhrnúť ich do stručných prehľadov. Začnime tým, že sa pozrieme na to, čo je RAG a ako funguje:
+Používatelia budú môcť z poznámok vytvárať cvičné kvízy a kartičky na opakovanie učiva a tiež ich zhrnúť do stručných prehľadov. Na začiatok sa pozrime, čo je RAG a ako funguje:
 
 ## Generovanie rozšírené o vyhľadávanie (RAG)
 
-Chatbot využívajúci LLM spracúva podnety používateľov a generuje odpovede. Je navrhnutý tak, aby bol interaktívny a zapájal sa do konverzácie s používateľmi o širokej škále tém. Jeho odpovede sú však obmedzené kontextom, ktorý dostane, a jeho základnými tréningovými údajmi. Napríklad znalosti GPT-4 končia v septembri 2021, čo znamená, že nemá informácie o udalostiach, ktoré nastali po tomto období. Okrem toho údaje použité na trénovanie LLM nezahŕňajú dôverné informácie, ako sú osobné poznámky alebo produktová príručka spoločnosti.
+Chatbot využívajúci LLM spracúva výzvy používateľov a generuje odpovede. Je navrhnutý tak, aby umožňoval interakciu a zapájal sa s používateľmi do rozhovorov o širokej škále tém. Jeho odpovede sú však obmedzené kontextom a údajmi, na ktorých bol pôvodne natrénovaný. Napríklad znalosti modelu GPT-4 končia v septembri 2021, takže nepozná udalosti, ku ktorým došlo po tomto dátume. Okrem toho údaje použité na trénovanie LLM nezahŕňajú dôverné informácie, ako sú osobné poznámky alebo produktová príručka spoločnosti.
 
-### Ako funguje RAG (generovanie rozšírené o vyhľadávanie)
+### Ako funguje (generovanie rozšírené o vyhľadávanie) (RAG)
 
-![znázornenie fungovania RAG](../../../translated_images/sk/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
+![nákres znázorňujúci fungovanie RAG](../../../translated_images/sk/how-rag-works.f5d0ff63942bd3a6.webp?WT.mc_id=academic-105485-koreyst)
 
 Predstavte si, že chcete nasadiť chatbota, ktorý vytvára kvízy z vašich poznámok. Budete potrebovať pripojenie k znalostnej báze. Tu prichádza na pomoc RAG. RAG funguje takto:
 
-- **Znalostná báza:** Pred vyhľadávaním je potrebné tieto dokumenty načítať a predspracovať. Zvyčajne sa rozsiahle dokumenty rozdelia na menšie časti, prevedú sa na textové vektorové reprezentácie a uložia do databázy.
+- **Znalostná báza:** Pred vyhľadávaním je potrebné tieto dokumenty načítať a predspracovať. Zvyčajne sa veľké dokumenty rozdelia na menšie časti, prevedú sa na textové vektorové reprezentácie a uložia do databázy.
 
 - **Dopyt používateľa:** používateľ položí otázku
 
-- **Vyhľadávanie:** Keď používateľ položí otázku, model vektorových reprezentácií vyhľadá relevantné informácie v našej znalostnej báze, aby poskytol ďalší kontext, ktorý sa zahrnie do podnetu.
+- **Vyhľadávanie:** Keď používateľ položí otázku, model vektorových reprezentácií vyhľadá v našej znalostnej báze relevantné informácie, ktoré poskytnú ďalší kontext na zahrnutie do výzvy.
 
-- **Rozšírené generovanie:** LLM vylepší svoju odpoveď na základe získaných údajov. Vďaka tomu sa odpoveď zakladá nielen na predtrénovaných údajoch, ale aj na relevantných informáciách z pridaného kontextu. Získané údaje rozširujú odpovede LLM. LLM potom odpovie na otázku používateľa.
+- **Generovanie rozšírenej odpovede:** LLM vylepší svoju odpoveď na základe získaných údajov. Vďaka tomu môže odpoveď vychádzať nielen z predtrénovaných údajov, ale aj z relevantných informácií v dodatočnom kontexte. Získané údaje rozširujú odpovede LLM. LLM potom vráti odpoveď na otázku používateľa.
 
-![Diagram zobrazujúci architektúru RAG](../../../translated_images/sk/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
+![Diagram znázorňujúci architektúru RAG](../../../translated_images/sk/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-RAG kombinuje vyhľadávací modul a generátor: dopyt sa prevedie na vektor, porovná sa s indexom dokumentov, aby sa našli relevantné textové časti, a tieto časti sa poskytnú ako kontext LLM, ktorý vygeneruje odpoveď. Vyhľadávací modul a generátor môžu používať rôzne modely; RAG nevyžaduje transformačnú architektúru enkodér-dekodér.
+RAG spája vyhľadávací modul s generátorom: dopyt sa prevedie na vektor, porovná sa s indexom dokumentov a nájdu sa relevantné textové úseky. Tieto úseky sa potom poskytnú LLM ako kontext, na základe ktorého vygeneruje odpoveď. Vyhľadávací modul a generátor môžu používať rôzne modely; RAG nevyžaduje transformátor typu enkodér-dekodér.
 
-Podľa navrhovanej práce [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) existujú pri implementácii RAG dva prístupy:
+Podľa navrhovanej štúdie existujú pri implementácii RAG dva prístupy: [Generovanie odpovedí pomocou vyhľadávania pre úlohy NLP náročné na znalosti (spracovanie prirodzeného jazyka) úlohy](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) sú:
 
-- **_RAG-Sequence_** využíva získané dokumenty na predpovedanie čo najlepšej odpovede na dopyt používateľa
+- **_RAG-Sequence_** použitie získaných dokumentov na predpovedanie najlepšej možnej odpovede na dopyt používateľa
 
-- **RAG-Token** využíva dokumenty na vygenerovanie nasledujúceho tokenu a potom ich vyhľadá, aby odpovedal na dopyt používateľa
+- **RAG-Token** použitie dokumentov na generovanie nasledujúceho tokenu a následné vyhľadanie dokumentov na zodpovedanie dopytu používateľa
 
-### Prečo používať RAG?
+### Prečo používať RAG? 
 
-- **Bohatstvo informácií:** zabezpečuje, že textové odpovede sú aktuálne. Zlepšuje tak výkon pri úlohách špecifických pre danú doménu tým, že umožňuje prístup k internej znalostnej báze.
+- **Bohatstvo informácií:** zabezpečuje, že textové odpovede sú aktuálne. Zlepšuje tak výkon pri úlohách špecifických pre danú oblasť tým, že čerpá z internej znalostnej bázy.
 
-- Obmedzuje vymýšľanie informácií využívaním **overiteľných údajov** v znalostnej báze, ktoré poskytujú kontext pre dopyty používateľov.
+- Obmedzuje vymýšľanie faktov využitím **overiteľných údajov** v znalostnej báze, ktoré poskytujú kontext pre dopyty používateľov.
 
-- Je **nákladovo efektívny**, pretože je ekonomickejší než dolaďovanie LLM
+- Je **nákladovo efektívny** pretože je ekonomickejší než dolaďovanie LLM
 
 ## Vytvorenie znalostnej bázy
 
-Naša aplikácia vychádza z našich osobných údajov, konkrétne z lekcie o neurónových sieťach z učebných osnov AI for Beginners.
+Naša aplikácia vychádza z našich osobných údajov, konkrétne z lekcie o neurónových sieťach v učebnom pláne AI for Beginners.
 
 ### Vektorové databázy
 
-Vektorová databáza je na rozdiel od tradičných databáz špecializovaná databáza určená na ukladanie, správu a vyhľadávanie vektorových reprezentácií. Ukladá číselné reprezentácie dokumentov. Prevod údajov na číselné vektorové reprezentácie uľahčuje našim systémom AI porozumieť údajom a spracovať ich.
+Na rozdiel od tradičných databáz je vektorová databáza špecializovaná databáza určená na ukladanie, správu a vyhľadávanie vektorových reprezentácií. Ukladá číselné reprezentácie dokumentov. Prevod údajov na číselné vektorové reprezentácie uľahčuje našim systémom umelej inteligencie ich pochopenie a spracovanie.
 
-Keďže LLM majú obmedzený počet vstupných tokenov, pred vytvorením vektorových reprezentácií rozdeľujeme dokumenty na časti. Ak pracujete s rozsiahlymi dokumentmi alebo dlhými textami, môžete ich rozdeliť podľa dopytov, ktoré očakávate. Rozdeľovanie možno vykonať na úrovni viet alebo odsekov. Keďže významy jednotlivých slov vyplývajú z ich okolia, môžete do časti pridať ďalší kontext, napríklad názov dokumentu alebo text pred ňou či za ňou. Údaje môžete rozdeliť takto:
+Keďže počet vstupných tokenov pre LLM je obmedzený, pred vytvorením vektorových reprezentácií rozdeľujeme dokumenty na menšie časti. Keď používateľ položí otázku, vektorové reprezentácie najpodobnejšie dopytu pomôžu nájsť relevantné textové úseky, ktoré sa vrátia spolu s výzvou. Rozdelením sa tiež zníži počet tokenov odovzdávaných LLM, a tým sa môžu znížiť náklady.
 
-Medzi obľúbené vektorové databázy patria Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant a DeepLake. Model Azure Cosmos DB môžete vytvoriť pomocou Azure CLI týmto príkazom:
+Medzi obľúbené vektorové databázy patria Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant a DeepLake. Model Azure Cosmos DB môžete vytvoriť pomocou Azure CLI nasledujúcim príkazom:
 
 ```bash
 az login
@@ -95,7 +95,7 @@ az cosmosdb list-keys -n <cosmos-db-name> -g <resource-group-name>
 
 ### Od textu k vektorovým reprezentáciám
 
-Pred uložením údajov ich musíme previesť na vektorové reprezentácie. Ak pracujete s rozsiahlymi dokumentmi alebo dlhými textami, môžete ich rozdeliť podľa dopytov, ktoré očakávate. Rozdeľovanie možno vykonať na úrovni viet alebo odsekov. Keďže významy jednotlivých slov vyplývajú z ich okolia, môžete do časti pridať ďalší kontext, napríklad názov dokumentu alebo text pred ňou či za ňou. Údaje môžete rozdeliť takto:
+Pred uložením údajov ich musíme previesť na vektorové reprezentácie. Pri práci s veľkými dokumentmi alebo dlhými textami ich môžete rozdeliť na menšie časti podľa dopytov, ktoré očakávate. Časti možno vytvárať na úrovni viet alebo odsekov. Keďže význam jednotlivých častí závisí od okolitých slov, môžete k nim pridať ďalší kontext, napríklad názov dokumentu alebo text pred danou časťou či za ňou. Údaje môžete rozdeliť takto:
 
 ```python
 def split_text(text, max_length, min_length):
@@ -116,38 +116,38 @@ def split_text(text, max_length, min_length):
     return chunks
 ```
 
-Po rozdelení môžeme text previesť na vektorové reprezentácie pomocou rôznych modelov. Môžete použiť napríklad word2vec, ada-002 od OpenAI, Azure Computer Vision a mnohé ďalšie. Výber modelu závisí od používaných jazykov, typu kódovaného obsahu (text/obrázky/zvuk), veľkosti vstupu, ktorý dokáže zakódovať, a dĺžky výstupnej vektorovej reprezentácie.
+Po rozdelení môžeme text previesť na vektorové reprezentácie pomocou rôznych modelov. Môžete použiť napríklad word2vec, ada-002 od OpenAI, Azure Computer Vision a mnohé ďalšie. Výber modelu závisí od používaných jazykov, typu kódovaného obsahu (textu/obrázkov/zvuku), veľkosti vstupu, ktorý dokáže zakódovať, a dĺžky výstupnej vektorovej reprezentácie.
 
-Príklad vektorovej reprezentácie textu vytvorenej pomocou modelu OpenAI `text-embedding-ada-002`:
+Príklad vektorovej reprezentácie textu vytvorenej pomocou modelu `text-embedding-ada-002` od OpenAI:
 ![vektorová reprezentácia slova cat](../../../translated_images/sk/cat.74cbd7946bc9ca38.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Vyhľadávanie a vektorové vyhľadávanie
 
-Keď používateľ položí otázku, vyhľadávací modul ju pomocou kodéra dopytu prevedie na vektor a potom vo vyhľadávacom indexe dokumentov vyhľadá relevantné vektory v dokumente, ktoré súvisia so vstupom. Po dokončení prevedie vstupný vektor aj vektory dokumentov na text a odovzdá ich LLM.
+Keď používateľ položí otázku, vyhľadávací modul ju pomocou enkodéra dopytov prevedie na vektor a potom v indexe vyhľadávania dokumentov hľadá relevantné vektory súvisiace so vstupom. Následne prevedie vstupný vektor aj vektory dokumentov na text a odovzdá ich LLM.
 
 ### Vyhľadávanie
 
-K vyhľadávaniu dochádza vtedy, keď sa systém pokúša rýchlo nájsť v indexe dokumenty, ktoré spĺňajú kritériá vyhľadávania. Cieľom vyhľadávacieho modulu je získať dokumenty, ktoré poslúžia ako kontext a ukotvia LLM vo vašich údajoch.
+Vyhľadávanie prebieha vtedy, keď sa systém pokúša rýchlo nájsť v indexe dokumenty, ktoré spĺňajú kritériá vyhľadávania. Cieľom vyhľadávacieho modulu je získať dokumenty, ktoré poskytnú kontext a ukotvia LLM vo vašich údajoch.
 
 V našej databáze môžeme vyhľadávať viacerými spôsobmi, napríklad:
 
 - **Vyhľadávanie podľa kľúčových slov** – používa sa na vyhľadávanie textu
 
-- **Vektorové vyhľadávanie** – prevádza dokumenty z textu na vektorové reprezentácie pomocou modelov na tvorbu vektorových reprezentácií, čo umožňuje **sémantické vyhľadávanie** na základe významu slov. Vyhľadávanie prebieha v dokumentoch, ktorých vektorové reprezentácie sú najbližšie k otázke používateľa.
+- **Vektorové vyhľadávanie** – prevádza dokumenty z textu na vektorové reprezentácie pomocou modelov na vytváranie vektorových reprezentácií, čo umožňuje **sémantické vyhľadávanie** založené na význame slov. Vyhľadávanie sa vykoná dopytovaním dokumentov, ktorých vektorové reprezentácie sú najbližšie k otázke používateľa.
 
-- **Kombinované vyhľadávanie** – kombinácia vyhľadávania podľa kľúčových slov a vektorového vyhľadávania.
+- **Hybridné vyhľadávanie** – kombinácia vyhľadávania podľa kľúčových slov a vektorového vyhľadávania.
 
-Problém pri vyhľadávaní nastáva vtedy, keď v databáze nie je žiadna odpoveď podobná dopytu. Systém potom vráti najlepšie informácie, ktoré dokáže nájsť. Môžete však použiť postupy, ako je nastavenie maximálnej vzdialenosti na určenie relevantnosti alebo kombinované vyhľadávanie, ktoré spája vyhľadávanie podľa kľúčových slov a vektorové vyhľadávanie. V tejto lekcii použijeme kombinované vyhľadávanie, ktoré spája vektorové vyhľadávanie a vyhľadávanie podľa kľúčových slov. Údaje uložíme do dátového rámca so stĺpcami obsahujúcimi časti textu aj ich vektorové reprezentácie.
+Problém pri vyhľadávaní nastáva vtedy, keď databáza neobsahuje podobnú odpoveď na dopyt. Systém potom vráti najlepšie dostupné informácie. Môžete však použiť postupy, ako je nastavenie maximálnej vzdialenosti pre relevanciu alebo hybridné vyhľadávanie, ktoré kombinuje vyhľadávanie podľa kľúčových slov a vektorové vyhľadávanie. V tejto lekcii použijeme hybridné vyhľadávanie, ktoré kombinuje oba spôsoby. Údaje uložíme do dátového rámca so stĺpcami obsahujúcimi jednotlivé časti a ich vektorové reprezentácie.
 
 ### Vektorová podobnosť
 
-Vyhľadávací modul vyhľadá v znalostnej databáze vektorové reprezentácie, ktoré sú blízko pri sebe – najbližších susedov –, pretože predstavujú podobné texty. V tomto scenári sa dopyt používateľa najprv prevedie na vektorovú reprezentáciu a potom sa porovná s podobnými vektorovými reprezentáciami. Najbežnejšou metrikou na porovnávanie vektorovej podobnosti je kosínusová podobnosť, ktorá vychádza z uhla medzi dvoma vektormi.
+Vyhľadávací modul prehľadá znalostnú databázu a nájde blízke vektorové reprezentácie – najbližších susedov –, pretože predstavujú podobné texty. V tomto scenári sa dopyt používateľa najprv prevedie na vektorovú reprezentáciu a potom sa porovná s podobnými reprezentáciami. Najbežnejšou mierou na porovnávanie vektorovej podobnosti je kosínusová podobnosť, ktorá vychádza z uhla medzi dvoma vektormi.
 
-Medzi ďalšie metriky na meranie podobnosti patrí euklidovská vzdialenosť, ktorá predstavuje priamu vzdialenosť medzi koncovými bodmi vektorov, a skalárny súčin, ktorý meria súčet súčinov zodpovedajúcich prvkov dvoch vektorov.
+Na meranie podobnosti môžeme použiť aj ďalšie metriky, napríklad euklidovskú vzdialenosť, ktorá predstavuje priamu vzdialenosť medzi koncovými bodmi vektorov, a skalárny súčin, ktorý meria súčet súčinov zodpovedajúcich prvkov dvoch vektorov.
 
 ### Vyhľadávací index
 
-Pred vyhľadávaním musíme pre našu znalostnú bázu vytvoriť vyhľadávací index. Index bude uchovávať naše vektorové reprezentácie a dokáže rýchlo získať najpodobnejšie časti textu aj z rozsiahlej databázy. Index môžeme vytvoriť lokálne pomocou:
+Pred vyhľadávaním musíme pre našu znalostnú bázu vytvoriť vyhľadávací index. Index bude uchovávať naše vektorové reprezentácie a umožní rýchlo načítať najpodobnejšie časti aj z veľkej databázy. Index môžeme vytvoriť lokálne pomocou:
 
 ```python
 from sklearn.neighbors import NearestNeighbors
@@ -161,9 +161,9 @@ nbrs = NearestNeighbors(n_neighbors=5, algorithm='ball_tree').fit(embeddings)
 distances, indices = nbrs.kneighbors(embeddings)
 ```
 
-### Zmena poradia výsledkov
+### Opätovné zoradenie
 
-Po vyhľadaní v databáze možno budete musieť výsledky zoradiť podľa relevantnosti. LLM na zmenu poradia využíva strojové učenie na zlepšenie relevantnosti výsledkov vyhľadávania tým, že ich zoradí od najrelevantnejších. V Azure AI Search sa poradie mení automaticky pomocou sémantického modulu na zmenu poradia. Príklad fungovania zmeny poradia pomocou najbližších susedov:
+Po vyhľadaní v databáze možno bude potrebné zoradiť výsledky od najrelevantnejších. Model LLM na opätovné zoradenie využíva strojové učenie na zvýšenie relevancie výsledkov vyhľadávania tým, že ich zoradí podľa relevantnosti. V službe Azure AI Search sa výsledky automaticky opätovne zoraďujú pomocou sémantického modelu na opätovné zoradenie. Príklad fungovania opätovného zoradenia pomocou najbližších susedov:
 
 ```python
 # Find the most similar documents
@@ -176,20 +176,20 @@ for distance, index in zip(distances[0][:3], indices[0][:3]):
     print(distance)
 ```
 
-### Voliteľné cvičenie: odmietnutie otázok bez podporných pasáží
+### Voliteľné cvičenie: odmietanie otázok bez podporných pasáží
 
-Vyššie uvedený index používa predvolenú euklidovskú vzdialenosť: **menšie vzdialenosti sú lepšie**. `kneighbors` stále vracia najbližšie pasáže, aj keď žiadna z nich neodpovedá na otázku. Skúste pred použitím týchto pasáží nastaviť maximálnu vzdialenosť:
+Vyššie uvedený index používa predvolenú euklidovskú vzdialenosť: **menšie vzdialenosti sú lepšie**. `kneighbors` stále však vráti najbližšie pasáže, aj keď žiadna z nich neodpovedá na otázku. Skúste pred použitím pasáží nastaviť maximálnu vzdialenosť:
 
-1. Vytvorte označenú kalibračnú množinu s niekoľkými otázkami, na ktoré odpovedajú údaje z lekcie, napríklad „Aký typ klasifikácie vykonáva perceptrón?“ a „O ktorých frameworkoch neurónových sietí sa hovorí?“, a s niekoľkými otázkami, na ktoré zámerne nemožno nájsť odpoveď, napríklad „Aké je hlavné mesto Japonska?“ a „Ako upiecť kváskový chlieb?“. Skontrolujte zdrojové pasáže a potvrďte označenia.
-2. Vytvorte vektorovú reprezentáciu každej otázky pomocou `create_embeddings`, vykonajte dopyt v `nbrs.kneighbors([query_vector])` a zaznamenajte najbližšiu vzdialenosť (`distances[0][0]`) spolu s jej označením. Porovnajte vzdialenosti a vyberte maximálnu hodnotu z týchto označených príkladov; hodnoty sa môžu prekrývať, preto zvážte otázky s podporou, ktoré boli odmietnuté, aj otázky bez podpory, ktoré boli prijaté.
-3. Otestujte zvolenú maximálnu hodnotu na samostatných otázkach s podporou aj bez podpory, ktoré sa nepoužili pri kalibrácii. Skontrolujte získané pasáže a porovnajte rozhodnutia s označeniami. Ak sú výsledky slabé, upravte kalibračnú množinu a znova vyhodnoťte nové odložené otázky.
-4. Ako rozšírenie nižšie uvedeného chatbota priraďte každú vrátenú vzdialenosť k jej indexu a zahrňte iba časti, ktorých vzdialenosť je **menšia alebo rovná** maximálnej hodnote. Ak žiadna časť podmienku nespĺňa, pred zavolaním modelu vráťte správu, napríklad „V poskytnutých dokumentoch nie je dostatok dôkazov na zodpovedanie tejto otázky.“ V opačnom prípade použite ako kontext iba časti, ktoré podmienku spĺňajú.
+1. Vytvorte označenú kalibračnú množinu s niekoľkými otázkami, na ktoré odpovedajú údaje z lekcie, napríklad „Aký typ klasifikácie vykonáva perceptrón?“ a „Ktoré rámce neurónových sietí sa v lekcii spomínajú?“, a s niekoľkými otázkami, na ktoré tieto údaje zámerne neodpovedajú, napríklad „Aké je hlavné mesto Japonska?“ a „Ako upiecť kváskový chlieb?“. Skontrolujte zdrojové pasáže a overte označenia.
+2. Preveďte každú otázku na vektorovú reprezentáciu pomocou `create_embeddings`, použite ju ako dopyt `nbrs.kneighbors([query_vector])`a zaznamenajte najbližšiu vzdialenosť (`distances[0][0]`) spolu s jej označením. Porovnajte vzdialenosti a na základe týchto označených príkladov vyberte maximálnu hodnotu; výsledky sa môžu prekrývať, preto zohľadnite aj otázky s podpornými údajmi, ktoré boli odmietnuté, aj otázky bez podpory, ktoré boli prijaté.
+3. Otestujte zvolenú maximálnu hodnotu na samostatných otázkach s podporou aj bez nej, ktoré sa nepoužili pri kalibrácii. Skontrolujte získané pasáže a porovnajte rozhodnutia s označeniami. Ak sú výsledky slabé, upravte kalibračnú množinu a znova vyhodnoťte nové odložené otázky.
+4. Ako rozšírenie nižšie uvedeného chatbota priraďte každú vrátenú vzdialenosť k jej indexu a zahrňte iba časti, ktorých vzdialenosť je **menšia alebo rovná** zvolenej maximálnej hodnote. Ak túto podmienku nespĺňa žiadna časť, pred zavolaním modelu vráťte napríklad správu „V poskytnutých dokumentoch nie je dostatok dôkazov na zodpovedanie tejto otázky.“ V opačnom prípade použite ako kontext iba vyhovujúce časti.
 
 Vzdialenosť je heuristika, nie dôkaz, že pasáž odpovedá na otázku. Ak sa zmení korpus alebo vektorové reprezentácie, maximálnu hodnotu znova kalibrujte; nepoužívajte prahovú hodnotu z inej metriky vzdialenosti alebo podobnosti.
 
 ## Spojenie všetkých častí
 
-Posledným krokom je pridať do tejto kombinácie náš LLM, aby sme získali odpovede ukotvené v našich údajoch. Môžeme to implementovať takto:
+Posledným krokom je pridať do riešenia náš LLM, aby sme získali odpovede ukotvené v našich údajoch. Môžeme to implementovať takto:
 
 ```python
 user_input = "what is a perceptron?"
@@ -217,8 +217,9 @@ def chatbot(user_input):
 
     # use the Responses API to generate a response
     response = client.responses.create(
-        model="gpt-5-mini",
+        model="gpt-6-luna",
         max_output_tokens=800,
+        reasoning={"effort": "none"},
         input=messages,
         store=False,
     )
@@ -232,43 +233,43 @@ chatbot(user_input)
 
 ### Metriky vyhodnotenia
 
-- Kvalita poskytnutých odpovedí: overenie, či znejú prirodzene, plynulo a ľudsky
+- Kvalita poskytnutých odpovedí – či znejú prirodzene, plynulo a ľudsky
 
-- Ukotvenie v údajoch: vyhodnotenie, či odpoveď vychádza z poskytnutých dokumentov
+- Ukotvenie v údajoch: posúdenie, či odpoveď vychádza z poskytnutých dokumentov
 
-- Relevantnosť: vyhodnotenie, či odpoveď zodpovedá položenej otázke a súvisí s ňou
+- Relevantnosť: posúdenie, či odpoveď zodpovedá položenej otázke a súvisí s ňou
 
-- Plynulosť – či je odpoveď gramaticky správna
+- Plynulosť – či je odpoveď gramaticky zmysluplná
 
-## Prípady použitia RAG (generovania rozšíreného o vyhľadávanie) a vektorových databáz
+## Prípady použitia RAG (Generovanie rozšírené o vyhľadávanie) a vektorové databázy
 
-Existuje mnoho rôznych prípadov použitia, v ktorých môže RAG vylepšiť vašu aplikáciu, napríklad:
+Existuje mnoho prípadov použitia, v ktorých môže RAG vylepšiť vašu aplikáciu, napríklad:
 
-- Otázky a odpovede: ukotvenie údajov spoločnosti v chate, ktorý môžu zamestnanci používať na kladenie otázok.
+- Otázky a odpovede: ukotvenie chatu vo firemných údajoch, aby ho zamestnanci mohli využívať na kladenie otázok.
 
-- Odporúčacie systémy: vytvorenie systému, ktorý vyhľadáva najpodobnejšie položky, napr. filmy, reštaurácie a mnohé ďalšie.
+- Odporúčacie systémy: vytvorenie systému, ktorý vyhľadáva najpodobnejšie položky, napríklad filmy, reštaurácie a mnoho ďalšieho.
 
-- Chatboty: ukladanie histórie chatu a prispôsobenie konverzácie na základe údajov používateľa.
+- Chatboty: môžete ukladať históriu chatu a prispôsobovať konverzáciu na základe údajov používateľa.
 
 - Vyhľadávanie obrázkov na základe vektorových reprezentácií, užitočné pri rozpoznávaní obrázkov a detekcii anomálií.
 
 ## Zhrnutie
 
-V tejto lekcii sme prebrali základy RAG, od pridávania údajov do aplikácie až po spracovanie dopytu a generovanie odpovede. Frameworky ako Semantic Kernel a LangChain môžu pomôcť s organizáciou procesov vyhľadávania. Ak vaša aplikácia potrebuje agenta, ktorý rozhodne, kedy vyhľadávať informácie alebo volať iné nástroje, pokračujte lekciou [Lekcia 17: Tvorba agentov AI](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), ktorá využíva Microsoft Agent Framework a Microsoft Foundry.
+V tejto lekcii sme prebrali základy RAG – od pridávania údajov do aplikácie až po spracovanie dopytu a generovanie odpovede. Rámce ako Semantic Kernel a LangChain vám môžu pomôcť usporiadať procesy vyhľadávania. Ak vaša aplikácia potrebuje agenta, ktorý rozhoduje, kedy vyhľadávať informácie alebo volať ďalšie nástroje, pokračujte lekciou [Lekcia 17: Vytváranie agentov umelej inteligencie](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), v ktorej sa používajú Microsoft Agent Framework a Microsoft Foundry.
 
 ## Zadanie
 
-Ak chcete pokračovať v štúdiu generovania rozšíreného o vyhľadávanie (RAG), môžete vytvoriť:
+Ak chcete pokračovať v štúdiu generovania rozšíreného o vyhľadávanie (RAG) môžete vytvoriť:
 
-- používateľské rozhranie aplikácie pomocou frameworku podľa vlastného výberu
+- Vytvorte front-end aplikácie pomocou rámca podľa vlastného výberu
 
-- aplikáciu nanovo pomocou frameworku LangChain alebo Semantic Kernel.
+- Použite rámec LangChain alebo Semantic Kernel a vytvorte vlastnú verziu aplikácie.
 
-Gratulujeme k dokončeniu lekcie 👏.
+Gratulujeme k absolvovaniu lekcie 👏.
 
-## Učenie sa nekončí tu – pokračujte ďalej
+## Učenie sa tu nekončí, pokračujte ďalej
 
-Po dokončení tejto lekcie si pozrite našu [kolekciu vzdelávacích materiálov o generatívnej AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a pokračujte v prehlbovaní svojich znalostí generatívnej AI!
+Po absolvovaní tejto lekcie si pozrite našu kolekciu [Vzdelávacia kolekcia o generatívnej umelej inteligencii](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a pokračujte v rozširovaní svojich znalostí o generatívnej umelej inteligencii!
 
 ---
 

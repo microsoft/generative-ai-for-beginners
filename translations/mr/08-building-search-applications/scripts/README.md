@@ -1,8 +1,8 @@
-# ट्रान्सक्रिप्शन डेटा तयार करणे
+# ट्रान्सक्रिप्शन डेटाची पूर्वतयारी
 
-ट्रान्सक्रिप्शन डेटा तयार करण्याच्या स्क्रिप्ट YouTube व्हिडिओंचे ट्रान्सक्रिप्ट डाउनलोड करतात आणि OpenAI एम्बेडिंग्ज व फंक्शन्ससह सिमँटिक सर्च या नमुन्यात वापरण्यासाठी ते तयार करतात.
+ट्रान्सक्रिप्शन डेटाच्या पूर्वतयारीसाठीच्या स्क्रिप्ट YouTube व्हिडिओंचे ट्रान्सक्रिप्ट डाउनलोड करतात आणि Semantic Search with OpenAI Embeddings and Functions नमुन्यासोबत वापरण्यासाठी ती तयार करतात.
 
-ट्रान्सक्रिप्शन डेटा तयार करण्याच्या स्क्रिप्टची Windows 11, macOS Ventura आणि Ubuntu 22.04 च्या नवीनतम आवृत्त्यांवर चाचणी घेण्यात आली आहे (आणि त्यावरील आवृत्त्यांवर).
+ट्रान्सक्रिप्शन डेटाच्या पूर्वतयारीसाठीच्या स्क्रिप्टची चाचणी Windows 11, macOS Ventura आणि Ubuntu 22.04 च्या नवीनतम आवृत्त्यांवर (आणि त्यानंतरच्या आवृत्त्यांवर).
 
 ## आवश्यक Azure OpenAI Service संसाधने तयार करा
 
@@ -13,9 +13,9 @@
 1. संसाधन गट तयार करा
 
 > [!NOTE]
-> या सूचनांसाठी, आम्ही East US मध्ये "semantic-video-search" नावाचा संसाधन गट वापरत आहोत.
+> या सूचनांसाठी आम्ही East US मधील "semantic-video-search" नावाचा संसाधन गट वापरत आहोत.
 > तुम्ही संसाधन गटाचे नाव बदलू शकता; परंतु संसाधनांचे स्थान बदलताना, 
-> तपासा [मॉडेल उपलब्धता तक्ता](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> तपासा [मॉडेल उपलब्धता सारणी](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -37,9 +37,9 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. पुढील मॉडेल्स तैनात करा:
-   - `text-embedding-3-small` आवृत्ती `1`, नावाचे `text-embedding-3-small`
-   - `gpt-5-mini` नावाचे `gpt-5-mini`
+1. पुढील मॉडेल तैनात करा:
+   - `text-embedding-3-small` आवृत्ती `1`नावाचे `text-embedding-3-small`
+   - `gpt-6-luna` आवृत्ती `2026-09-22`नावाचे `gpt-6-luna`; तपासा [प्रदाता जीवनचक्र पुनरावलोकन](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) आणि प्रादेशिक उपलब्धता आधी
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,37 +53,38 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## आवश्यक सॉफ्टवेअर
 
 - [Python 3.12 किंवा त्यानंतरची आवृत्ती](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); नवीन वातावरणासाठी Python 3.14.11 ची शिफारस केली जाते.
 
-## पर्यावरण व्हेरिएबल्स
+## पर्यावरणीय व्हेरिएबल्स
 
-YouTube ट्रान्सक्रिप्शन डेटा तयार करण्याच्या स्क्रिप्ट चालवण्यासाठी पुढील पर्यावरण व्हेरिएबल्स आवश्यक आहेत.
+YouTube ट्रान्सक्रिप्शन डेटाच्या पूर्वतयारीसाठीच्या स्क्रिप्ट चालवण्यासाठी पुढील पर्यावरणीय व्हेरिएबल्स आवश्यक आहेत.
 
 ### Windows वर
 
-व्हेरिएबल्स तुमच्या `user` पर्यावरण व्हेरिएबल्समध्ये जोडण्याची शिफारस आहे.
+व्हेरिएबल्स तुमच्या `user` पर्यावरणीय व्हेरिएबल्समध्ये जोडण्याची शिफारस केली जाते.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` साठी [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
 ### Linux आणि macOS वर
 
-पुढील exports तुमच्या `~/.bashrc` किंवा `~/.zshrc` फाइलमध्ये जोडण्याची शिफारस आहे.
+पुढील export आदेश तुमच्या `~/.bashrc` किंवा `~/.zshrc` फाइलमध्ये जोडण्याची शिफारस केली जाते.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -93,9 +94,9 @@ export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
 export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## आवश्यक Python लायब्ररी इंस्टॉल करा
+## आवश्यक Python लायब्ररी स्थापित करा
 
-डेटा तयार करण्याच्या स्क्रिप्ट्स या रिपॉझिटरीमध्ये समाविष्ट आहेत; तुम्हाला वेगळी नमुना रिपॉझिटरी क्लोन करण्याची गरज नाही. रिपॉझिटरीच्या रूटमधून scripts फोल्डरमध्ये जा आणि व्हर्च्युअल एन्व्हायर्नमेंट तयार करा.
+डेटा-पूर्वतयारीच्या स्क्रिप्ट या रिपॉझिटरीमध्ये समाविष्ट आहेत; तुम्हाला वेगळी नमुना रिपॉझिटरी क्लोन करण्याची गरज नाही. रिपॉझिटरीच्या मूळ फोल्डरमधून scripts फोल्डरमध्ये जा आणि व्हर्च्युअल एन्व्हायर्नमेंट तयार करा.
 
 Windows वर:
 
@@ -115,9 +116,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## YouTube ट्रान्सक्रिप्शन डेटा तयार करण्याच्या स्क्रिप्ट चालवा
+## YouTube ट्रान्सक्रिप्शन डेटाच्या पूर्वतयारीसाठीच्या स्क्रिप्ट चालवा
 
-तुमच्या ऑपरेटिंग सिस्टिमसाठीची कमांड `08-building-search-applications/scripts` फोल्डरमधून चालवा. या स्क्रिप्ट YouTube Data API आणि Azure OpenAI ला कॉल करतात, ज्यासाठी शुल्क लागू शकते.
+तुमच्या ऑपरेटिंग सिस्टमसाठीची कमांड `08-building-search-applications/scripts` फोल्डरमधून चालवा. या स्क्रिप्ट YouTube Data API आणि Azure OpenAI ला कॉल करतात, ज्यासाठी शुल्क आकारले जाऊ शकते.
 
 ### Windows वर
 
@@ -131,7 +132,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-तीन मिनिटांचा शोध इंडेक्स येथे लिहिला जातो `transcripts_the_ai_show/output/embedding_index_3m.json`.
+तीन-मिनिटांचा शोध निर्देशांक येथे लिहिला जातो `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

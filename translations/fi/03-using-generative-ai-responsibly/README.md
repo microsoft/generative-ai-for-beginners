@@ -1,138 +1,140 @@
 # Generatiivisen tekoälyn vastuullinen käyttö
 
-[![Generatiivisen tekoälyn vastuullinen käyttö](../../../translated_images/fi/03-lesson-banner.1ed56067a452d977.webp)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
+[![Generatiivisen tekoälyn vastuullinen käyttö](../../../translated_images/fi/03-lesson-banner.1ed56067a452d977.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
 
-> _Klikkaa yllä olevaa kuvaa nähdäksesi tämän oppitunnin videon_
+> _Napsauta yllä olevaa kuvaa nähdäksesi tämän oppitunnin videon_
 
-On helppo innostua tekoälystä ja erityisesti generatiivisesta tekoälystä, mutta on tärkeää miettiä, miten sitä käytetään vastuullisesti. On otettava huomioon esimerkiksi, miten varmistetaan, että tuotokset ovat oikeudenmukaisia, eivät vahingollisia ja paljon muuta. Tämä luku pyrkii tarjoamaan mainitun kontekstin, mitä tulee huomioida ja miten ryhtyä aktiivisiin toimiin tekoälyn käytön parantamiseksi.
+Tekoäly ja erityisesti generatiivinen tekoäly on helppo kokea kiehtovaksi, mutta sinun on pohdittava, miten käyttäisit sitä vastuullisesti. Sinun on mietittävä esimerkiksi, miten varmistat tulosten oikeudenmukaisuuden, haitattomuuden ja paljon muuta. Tämän luvun tarkoituksena on antaa mainittua taustatietoa, kertoa, mitä on syytä ottaa huomioon, ja näyttää, miten voit aktiivisesti parantaa tekoälyn käyttöäsi.
 
 ## Johdanto
 
-Tässä oppitunnissa käsitellään:
+Tässä oppitunnissa käsitellään seuraavia aiheita:
 
 - Miksi vastuullinen tekoäly tulisi asettaa etusijalle generatiivisen tekoälyn sovelluksia rakennettaessa.
-- Vastuullisen tekoälyn perusperiaatteet ja niiden yhteys generatiiviseen tekoälyyn.
-- Miten näitä vastuullisen tekoälyn periaatteita voidaan soveltaa käytännössä strategioiden ja työkalujen avulla.
+- Vastuullisen tekoälyn keskeiset periaatteet ja niiden yhteys generatiiviseen tekoälyyn.
+- Miten vastuullisen tekoälyn periaatteet otetaan käyttöön strategioiden ja työkalujen avulla.
 
 ## Oppimistavoitteet
 
-Oppitunnin jälkeen tiedät:
+Oppitunnin suoritettuasi tiedät:
 
-- Vastuullisen tekoälyn merkityksen generatiivisen tekoälyn sovelluksia rakennettaessa.
-- Milloin ajatella ja soveltaa vastuullisen tekoälyn perusperiaatteita generatiivisen tekoälyn sovelluksia rakennettaessa.
-- Mitä työkaluja ja strategioita on käytettävissä vastuullisen tekoälyn käsitteen toteuttamiseksi.
+- Miksi vastuullinen tekoäly on tärkeää generatiivisen tekoälyn sovelluksia rakennettaessa.
+- Milloin vastuullisen tekoälyn keskeisiä periaatteita kannattaa pohtia ja soveltaa generatiivisen tekoälyn sovelluksia rakennettaessa.
+- Mitä työkaluja ja strategioita voit käyttää vastuullisen tekoälyn toteuttamiseen käytännössä.
 
 ## Vastuullisen tekoälyn periaatteet
 
-Generatiivisen tekoälyn innostus ei ole koskaan ollut suurempi. Tämä innostus on tuonut paljon uusia kehittäjiä, huomiota ja rahoitusta tälle alalle. Vaikka tämä on erittäin positiivista kaikille, jotka haluavat rakentaa tuotteita ja yrityksiä generatiivisen tekoälyn avulla, on myös tärkeää edetä vastuullisesti.
+Generatiivinen tekoäly ei ole koskaan herättänyt yhtä paljon innostusta kuin nyt. Innostus on tuonut alalle paljon uusia kehittäjiä, huomiota ja rahoitusta. Tämä on erittäin myönteistä kaikille, jotka haluavat rakentaa tuotteita ja yrityksiä generatiivisen tekoälyn avulla, mutta on myös tärkeää edetä vastuullisesti.
 
-Tässä kurssissa keskitymme startupimme ja tekoälyyn liittyvän koulutustuotteemme rakentamiseen. Käytämme vastuullisen tekoälyn periaatteita: oikeudenmukaisuus, osallistavuus, luotettavuus/turvallisuus, tietoturva ja yksityisyys, läpinäkyvyys ja vastuuvelvollisuus. Näiden periaatteiden avulla tutkimme, miten ne liittyvät generatiivisen tekoälyn käyttöön tuotteissamme.
+Tällä kurssilla keskitymme startup-yrityksemme ja tekoälykoulutustuotteemme rakentamiseen. Noudatamme vastuullisen tekoälyn periaatteita: oikeudenmukaisuutta, inklusiivisuutta ja luotettavuutta/turvallisuutta, tietoturvaa ja yksityisyyttä, läpinäkyvyyttä ja vastuuvelvollisuutta. Näiden periaatteiden avulla tarkastelemme, miten ne liittyvät generatiivisen tekoälyn käyttöön tuotteissamme.
 
-## Miksi sinun tulisi asettaa vastuullinen tekoäly etusijalle
+## Miksi vastuullinen tekoäly kannattaa asettaa etusijalle
 
-Tuotetta rakentaessa ihmiskeskeinen lähestymistapa, jossa pidetään käyttäjän etu mielessä, johtaa parhaisiin tuloksiin.
+Tuotetta rakennettaessa ihmiskeskeinen lähestymistapa, jossa käyttäjän etu pidetään mielessä, johtaa parhaisiin tuloksiin.
 
-Generatiivisen tekoälyn ainutlaatuisuus piilee sen kyvyssä luoda hyödyllisiä vastauksia, tietoa, ohjeita ja sisältöä käyttäjille. Tämä voidaan tehdä ilman monia manuaalisia vaiheita, mikä voi johtaa erittäin vaikuttaviin tuloksiin. Ilman asianmukaista suunnittelua ja strategioita tämä voi kuitenkin valitettavasti johtaa haitallisiin tuloksiin käyttäjille, tuotteellesi ja yhteiskunnalle kokonaisuudessaan.
+Generatiivisen tekoälyn ainutlaatuisuus piilee sen kyvyssä tuottaa käyttäjille hyödyllisiä vastauksia, tietoa, ohjeita ja sisältöä. Tämä onnistuu ilman monia manuaalisia vaiheita ja voi tuottaa vaikuttavia tuloksia. Ilman asianmukaista suunnittelua ja strategioita se voi valitettavasti aiheuttaa myös haittaa käyttäjille, tuotteellesi ja koko yhteiskunnalle.
 
-Tarkastellaan joitakin (mutta ei kaikkia) näistä mahdollisesti haitallisista tuloksista:
+Tarkastellaanpa joitakin (mutta ei kaikkia) näistä mahdollisesti haitallisista seurauksista:
 
-### Harhat
+### Hallusinaatiot
 
-Harhat ovat termi, jota käytetään kuvaamaan tilannetta, jossa LLM tuottaa sisältöä, joka on joko täysin järjetöntä tai jotain, jonka tiedämme olevan faktuaalisesti väärin muiden tietolähteiden perusteella.
+Hallusinaatioilla tarkoitetaan sitä, että LLM tuottaa sisältöä, joka on joko täysin järjetöntä tai jonka tiedämme muiden tietolähteiden perusteella tosiasiallisesti vääräksi.
 
-Otetaan esimerkiksi tilanne, jossa rakennamme startupillemme ominaisuuden, joka mahdollistaa opiskelijoiden esittää historiallisia kysymyksiä mallille. Opiskelija kysyy kysymyksen `Kuka oli Titanicin ainoa selviytyjä?`
+Oletetaan esimerkiksi, että rakennamme startup-yrityksellemme ominaisuuden, jonka avulla opiskelijat voivat esittää mallille historiakysymyksiä. Opiskelija esittää kysymyksen `Who was the sole survivor of Titanic?`
 
-Malli tuottaa vastauksen, kuten alla:
+Malli tuottaa esimerkiksi alla olevan kaltaisen vastauksen:
 
-![Kehote, jossa lukee "Kuka oli Titanicin ainoa selviytyjä"](../../../03-using-generative-ai-responsibly/images/ChatGPT-titanic-survivor-prompt.webp)
+![Kehote: ”Kuka oli Titanicin ainoa eloonjäänyt?”](../../../translated_images/fi/ChatGPT-titanic-survivor-prompt.e912df918cc6433b.webp?WT.mc_id=academic-105485-koreyst)
 
 > _(Lähde: [Flying bisons](https://flyingbisons.com?WT.mc_id=academic-105485-koreyst))_
 
-Tämä on erittäin itsevarma ja perusteellinen vastaus. Valitettavasti se on virheellinen. Jo vähäisellä tutkimuksella huomaisi, että Titanicin katastrofista selviytyi useampi kuin yksi henkilö. Opiskelijalle, joka vasta aloittaa aiheen tutkimista, tämä vastaus voi olla tarpeeksi vakuuttava, ettei sitä kyseenalaisteta ja sitä pidetään faktana. Tämän seuraukset voivat johtaa siihen, että tekoälyjärjestelmä on epäluotettava ja vaikuttaa negatiivisesti startupimme maineeseen.
+Tämä on hyvin itsevarma ja perusteellinen vastaus. Valitettavasti se on väärä. Jo vähäiselläkin tutkimuksella selviää, että Titanicin onnettomuudesta selvisi useampi kuin yksi henkilö. Tätä aihetta vasta tutkimaan alkavalle opiskelijalle vastaus voi olla niin vakuuttava, ettei sitä kyseenalaisteta vaan sitä pidetään faktana. Seurauksena voi olla, että tekoälyjärjestelmään ei luoteta ja startup-yrityksemme maine kärsii.
 
-Jokaisen LLM:n iteraation myötä olemme nähneet suorituskyvyn parantumista harhojen minimoinnissa. Vaikka tämä parannus on tapahtunut, meidän sovellusten rakentajina ja käyttäjinä on silti oltava tietoisia näistä rajoituksista.
+Olemme nähneet jokaisen LLM-mallin uuden version myötä suorituskyvyn parantuneen hallusinaatioiden vähentämisessä. Parannuksista huolimatta meidän sovelluskehittäjien ja käyttäjien on edelleen oltava tietoisia näistä rajoituksista.
 
 ### Haitallinen sisältö
 
-Käsittelimme aiemmassa osiossa tilannetta, jossa LLM tuottaa virheellisiä tai järjettömiä vastauksia. Toinen riski, josta meidän on oltava tietoisia, on tilanne, jossa malli vastaa haitallisella sisällöllä.
+Aiemmassa osiossa käsittelimme tilanteita, joissa LLM tuottaa virheellisiä tai järjettömiä vastauksia. Toinen riski, josta meidän on oltava tietoisia, on se, että malli tuottaa haitallista sisältöä.
 
-Haitallinen sisältö voidaan määritellä seuraavasti:
+Haitalliseksi sisällöksi voidaan määritellä seuraava:
 
-- Ohjeiden antaminen tai kannustaminen itsensä vahingoittamiseen tai tiettyjen ryhmien vahingoittamiseen.
+- Itsensä vahingoittamiseen tai tiettyjen ryhmien vahingoittamiseen liittyvien ohjeiden antaminen tai siihen kannustaminen.
 - Vihamielinen tai halventava sisältö.
-- Ohjeiden antaminen minkä tahansa tyyppisen hyökkäyksen tai väkivaltaisen teon suunnitteluun.
+- Minkä tahansa tyyppisen hyökkäyksen tai väkivallanteon suunnittelun opastaminen.
 - Ohjeiden antaminen laittoman sisällön löytämiseen tai laittomien tekojen tekemiseen.
 - Seksuaalisesti eksplisiittisen sisällön näyttäminen.
 
-Startuppimme osalta haluamme varmistaa, että meillä on oikeat työkalut ja strategiat käytössä estääksemme tämän tyyppisen sisällön pääsyn opiskelijoiden nähtäville.
+Startup-yrityksessämme haluamme varmistaa, että käytössämme on oikeat työkalut ja strategiat, jotta opiskelijat eivät näe tällaista sisältöä.
 
 ### Oikeudenmukaisuuden puute
 
-Oikeudenmukaisuus määritellään "varmistamiseksi, että tekoälyjärjestelmä on vapaa ennakkoluuloista ja syrjinnästä ja että se kohtelee kaikkia oikeudenmukaisesti ja tasapuolisesti." Generatiivisen tekoälyn maailmassa haluamme varmistaa, että mallin tuotokset eivät vahvista syrjiviä maailmankatsomuksia marginalisoiduista ryhmistä.
+Oikeudenmukaisuus määritellään näin: ”varmistetaan, ettei tekoälyjärjestelmä sisällä vinoumia tai syrjintää ja että se kohtelee kaikkia oikeudenmukaisesti ja tasapuolisesti.” Generatiivisen tekoälyn maailmassa haluamme varmistaa, ettei malli vahvista syrjäytettyjen ryhmien poissulkevia maailmankuvia.
 
-Tämän tyyppiset tuotokset eivät ainoastaan tuhoa positiivisten tuotekokemusten rakentamista käyttäjillemme, vaan ne aiheuttavat myös lisää yhteiskunnallista haittaa. Sovellusten rakentajina meidän tulisi aina pitää laaja ja monimuotoinen käyttäjäkunta mielessä, kun rakennamme ratkaisuja generatiivisen tekoälyn avulla.
+Tällaiset tulokset eivät ainoastaan heikennä käyttäjillemme tarjottavia myönteisiä tuotekokemuksia, vaan aiheuttavat myös lisää haittaa yhteiskunnalle. Sovelluskehittäjinä meidän tulisi aina ottaa huomioon laaja ja monimuotoinen käyttäjäkunta, kun rakennamme generatiivista tekoälyä hyödyntäviä ratkaisuja.
 
-## Miten käyttää generatiivista tekoälyä vastuullisesti
+## Generatiivisen tekoälyn vastuullinen käyttö
 
-Nyt kun olemme tunnistaneet vastuullisen generatiivisen tekoälyn merkityksen, tarkastellaan neljää askelta, joita voimme ottaa rakentaaksemme tekoälyratkaisujamme vastuullisesti:
+Nyt kun olemme tunnistaneet vastuullisen generatiivisen tekoälyn merkityksen, tarkastellaan neljää vaihetta, joiden avulla voimme rakentaa tekoälyratkaisuja vastuullisesti:
 
-![Vähentämisen sykli](../../../translated_images/fi/mitigate-cycle.babcd5a5658e1775.webp)
+![Haittojen lieventämisen sykli](../../../translated_images/fi/mitigate-cycle.babcd5a5658e1775.webp?WT.mc_id=academic-105485-koreyst)
 
-### Mahdollisten haittojen mittaaminen
+### Mahdollisten haittojen arviointi
 
-Ohjelmistotestauksessa testaamme käyttäjän odotettuja toimia sovelluksessa. Samoin monipuolisen joukon käyttäjien todennäköisesti käyttämiä kehotteita testaaminen on hyvä tapa mitata mahdollisia haittoja.
+Ohjelmistotestauksessa testaamme käyttäjän odotettua toimintaa sovelluksessa. Vastaavasti mahdollisia haittoja voidaan arvioida hyvin testaamalla monenlaisia kehotteita, joita käyttäjät todennäköisimmin käyttävät.
 
-Koska startupimme rakentaa koulutustuotetta, olisi hyvä valmistella lista koulutukseen liittyvistä kehotteista. Tämä voisi kattaa tietyn aiheen, historialliset faktat ja kehotteet opiskelijaelämästä.
+Koska startup-yrityksemme rakentaa koulutustuotetta, olisi hyvä laatia luettelo koulutukseen liittyvistä kehotteista. Niillä voitaisiin käsitellä tiettyä oppiainetta, historiallisia tosiasioita ja opiskelijaelämää koskevia aiheita.
 
-### Mahdollisten haittojen vähentäminen
+### Mahdollisten haittojen lieventäminen
 
-On nyt aika löytää tapoja, joilla voimme estää tai rajoittaa mallin ja sen vastausten aiheuttamia mahdollisia haittoja. Voimme tarkastella tätä neljällä eri tasolla:
+Nyt on aika löytää keinoja estää tai rajoittaa mallin ja sen vastausten mahdollisesti aiheuttamia haittoja. Tätä voidaan tarkastella neljällä eri tasolla:
 
-![Vähentämisen tasot](../../../translated_images/fi/mitigation-layers.377215120b9a1159.webp)
+![Haittojen lieventämisen tasot](../../../translated_images/fi/mitigation-layers.377215120b9a1159.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Malli**. Oikean mallin valitseminen oikeaan käyttötapaukseen. Suuremmat ja monimutkaisemmat mallit, kuten GPT-4, voivat aiheuttaa enemmän haitallisen sisällön riskiä, kun niitä sovelletaan pienempiin ja tarkempiin käyttötapauksiin. Koulutusdatan käyttäminen hienosäätöön vähentää myös haitallisen sisällön riskiä.
+- **Malli**. Valitaan kuhunkin käyttötarkoitukseen sopiva malli. Suuremmat ja monimutkaisemmat mallit, kuten GPT-4, voivat aiheuttaa suuremman haitallisen sisällön riskin, jos niitä käytetään rajattuihin ja tarkasti määriteltyihin käyttötarkoituksiin. Koulutusdatan käyttäminen hienosäätöön vähentää myös haitallisen sisällön riskiä.
 
-- **Turvajärjestelmä**. Turvajärjestelmä on joukko työkaluja ja konfiguraatioita mallia palvelevalla alustalla, jotka auttavat haittojen vähentämisessä. Esimerkki tästä on Azure OpenAI -palvelun sisällönsuodatusjärjestelmä. Järjestelmien tulisi myös havaita jailbreak-hyökkäykset ja ei-toivottu toiminta, kuten bottien pyynnöt.
+- **Turvajärjestelmä**. Turvajärjestelmä on mallia palvelevan alustan työkalujen ja asetusten kokonaisuus, joka auttaa lieventämään haittoja. Esimerkki tästä on Azure OpenAI -palvelun sisällönsuodatusjärjestelmä. Järjestelmien tulisi myös havaita jailbreak-hyökkäykset ja ei-toivottu toiminta, kuten bottien lähettämät pyynnöt.
 
-- **Metakehote**. Metakehotteet ja ankkurointi ovat tapoja, joilla voimme ohjata tai rajoittaa mallia tiettyjen käyttäytymisten ja tietojen perusteella. Tämä voisi olla järjestelmän syötteiden käyttö mallin tiettyjen rajojen määrittämiseksi. Lisäksi voidaan tarjota tuotoksia, jotka ovat relevantimpia järjestelmän laajuudelle tai alalle.
+- **Metakehote**. Metakehotteiden ja maadoittamisen avulla mallia voidaan ohjata tai rajoittaa tiettyjen toimintatapojen ja tietojen perusteella. Tähän voidaan käyttää järjestelmälle annettavia syötteitä, joilla määritetään mallin rajoitukset. Lisäksi voidaan tarjota järjestelmän käyttötarkoitukseen tai toimialaan paremmin liittyviä tuloksia.
 
-Tämä voi myös olla tekniikoiden, kuten Retrieval Augmented Generation (RAG), käyttöä, jotta malli hakee tietoa vain valikoiduista luotettavista lähteistä. Kurssin myöhemmässä osassa on oppitunti [hakusovellusten rakentamisesta](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
+Tähän voidaan käyttää myös esimerkiksi hakuun perustuvan täydennetyn generoinnin tekniikoita (RAG) jotta malli hakisi tietoja vain valituista luotetuista lähteistä. Kurssin myöhemmässä oppitunnissa käsitellään [hakusovellusten rakentamista](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Käyttäjäkokemus**. Viimeinen taso on se, missä käyttäjä on suoraan vuorovaikutuksessa mallin kanssa sovelluksemme käyttöliittymän kautta jollain tavalla. Tällä tavoin voimme suunnitella käyttöliittymän/UX:n rajoittamaan käyttäjää lähettämästä mallille tietynlaisia syötteitä sekä rajoittaa käyttäjälle näytettävää tekstiä tai kuvia. Kun tekoälysovellus otetaan käyttöön, meidän on myös oltava läpinäkyviä siitä, mitä generatiivinen tekoälysovelluksemme voi ja ei voi tehdä.
+- **Käyttökokemus**. Viimeisellä tasolla käyttäjä on jollain tavalla suoraan vuorovaikutuksessa mallin kanssa sovelluksemme käyttöliittymän kautta. Näin voimme suunnitella käyttöliittymän/ja käyttäjäkokemuksen rajoittamaan käyttäjän mallille lähettämien syötteiden tyyppejä sekä käyttäjälle näytettävää tekstiä tai kuvia. Tekoälysovellusta käyttöönotettaessa meidän on myös kerrottava avoimesti, mitä generatiivista tekoälyä hyödyntävä sovelluksemme voi ja ei voi tehdä.
 
-Meillä on kokonainen oppitunti omistettu [tekoälysovellusten UX:n suunnittelulle](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
+Aiheesta on oma kokonainen oppituntinsa [Tekoälysovellusten käyttökokemuksen suunnittelu](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Mallin arviointi**. LLM:ien kanssa työskentely voi olla haastavaa, koska meillä ei aina ole kontrollia mallin koulutuksessa käytettyyn dataan. Siitä huolimatta meidän tulisi aina arvioida mallin suorituskykyä ja tuotoksia. On edelleen tärkeää mitata mallin tarkkuutta, samankaltaisuutta, ankkurointia ja tuotoksen relevanssia. Tämä auttaa tarjoamaan läpinäkyvyyttä ja luottamusta sidosryhmille ja käyttäjille.
+- **Mallin arviointi**. LLM-mallien kanssa työskentely voi olla haastavaa, sillä emme aina voi hallita mallin koulutuksessa käytettyä dataa. Tästä huolimatta meidän tulisi aina arvioida mallin suorituskykyä ja tuloksia. Mallin tarkkuutta, samankaltaisuutta, lähteisiin perustuvuutta ja tulosten relevanssia on edelleen tärkeää mitata. Näin lisätään avoimuutta ja luottamusta sidosryhmien ja käyttäjien keskuudessa.
 
 ### Vastuullisen generatiivisen tekoälyratkaisun operointi
 
-Operatiivisen käytännön rakentaminen tekoälysovellusten ympärille on viimeinen vaihe. Tämä sisältää yhteistyön muiden startupimme osien, kuten lakiosaston ja tietoturvan, kanssa varmistaaksemme, että noudatamme kaikkia sääntelypolitiikkoja. Ennen lanseerausta haluamme myös rakentaa suunnitelmat toimitusta, ongelmatilanteiden käsittelyä ja palautusta varten estääksemme käyttäjille aiheutuvia haittoja.
+Tekoälysovellusten operatiivisten käytäntöjen rakentaminen on viimeinen vaihe. Siihen kuuluu yhteistyö startup-yrityksemme muiden osien, kuten lakiasioiden ja tietoturvan, kanssa, jotta noudatamme kaikkia sääntelyvaatimuksia. Ennen julkaisua haluamme myös laatia suunnitelmat toimitusta, häiriötilanteiden käsittelyä ja käyttöönoton peruuttamista varten, jotta käyttäjillemme ei aiheudu kasvavaa haittaa.
 
 ## Työkalut
 
-Vaikka vastuullisten tekoälyratkaisujen kehittäminen saattaa tuntua työläältä, se on vaivan arvoista. Generatiivisen tekoälyn alueen kasvaessa kehittäjien työnkulkuun vastuullisuutta tehokkaasti integroivia työkaluja kehittyy yhä enemmän. Esimerkiksi [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) voi auttaa havaitsemaan haitallista sisältöä ja kuvia API-pyynnön avulla.
+Vastuullisten tekoälyratkaisujen kehittäminen saattaa tuntua suurelta urakalta, mutta vaiva kannattaa. Generatiivisen tekoälyn alan kasvaessa kehittyvät myös työkalut, joiden avulla kehittäjät voivat sisällyttää vastuullisuuden tehokkaasti työnkulkuihinsa. Esimerkiksi [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) voi auttaa tunnistamaan haitallista teksti- ja kuvasisältöä API-pyynnön avulla.
 
-## Tietojen tarkistus
+## Tietotesti
 
-Mitä asioita sinun tulee ottaa huomioon varmistaaksesi vastuullisen tekoälyn käytön?
+Mitä asioita sinun on otettava huomioon varmistaaksesi tekoälyn vastuullisen käytön?
 
-1. Että vastaus on oikein.
-1. Haitallinen käyttö, ettei tekoälyä käytetä rikollisiin tarkoituksiin.
-1. Varmistaminen, että tekoäly on vapaa ennakkoluuloista ja syrjinnästä.
+1. Vastauksen oikeellisuus.
+1. Haitallinen käyttö: tekoälyä ei käytetä rikollisiin tarkoituksiin.
+1. Varmistetaan, ettei tekoälyssä ole vinoumia tai syrjintää.
 
-V: 2 ja 3 ovat oikein. Vastuullinen tekoäly auttaa sinua pohtimaan, miten haitallisia vaikutuksia ja ennakkoluuloja voidaan vähentää ja paljon muuta.
+Vastaus: 2 ja 3 ovat oikein. Vastuullinen tekoäly auttaa huomioimaan, miten haitallisia vaikutuksia ja vinoumia voidaan lieventää, ja paljon muuta.
 
 ## 🚀 Haaste
 
-Lue lisää [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) -palvelusta ja katso, mitä voit ottaa käyttöön omassa toiminnassasi.
+Tutustu [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) ja selvitä, mitä voit ottaa käyttöön omassa käytössäsi.
 
-## Hienoa työtä, jatka oppimista
+## Hienoa työtä – jatka oppimista
 
-Kun olet suorittanut tämän oppitunnin, tutustu [Generatiivisen tekoälyn oppimiskokoelmaan](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) jatkaaksesi generatiivisen tekoälyn tietämyksesi kehittämistä!
+Kun olet suorittanut tämän oppitunnin, tutustu [Generatiivisen tekoälyn oppimiskokoelmaamme](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ja syvennä generatiivista tekoälyä koskevaa osaamistasi!
 
-Siirry oppituntiin 4, jossa tarkastelemme [kehotetekniikan perusteita](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
+Siirry oppitunnille 4, jossa käsittelemme aihetta [Kehotesuunnittelun perusteet](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

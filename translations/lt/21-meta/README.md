@@ -1,67 +1,73 @@
-# Darbas su Meta šeimos modeliais 
+# Kūrimas naudojant Meta šeimos modelius 
 
 ## Įvadas 
 
-Ši pamoka apims: 
+Šioje pamokoje aptarsime: 
 
-- Tyrinėjame du pagrindinius Meta šeimos modelius – Llama 3.1 ir Llama 3.2, taip pat šiuo metu naudojamus alternatyvius modelius kodo pavyzdžiuose (Llama 3.3 ir Llama 4) 
-- Suprantame kiekvieno modelio naudojimo atvejus ir scenarijus 
-- Kodo pavyzdį, rodantį kiekvieno modelio unikalias funkcijas 
+- Apžvelgsime du pagrindinius Meta šeimos modelius – Llama 3.1 ir Llama 3.2, taip pat šiuo metu prieinamas alternatyvas, naudojamas kodo pavyzdžiuose (Llama 3.3 ir Llama 4) 
+- Suprasime kiekvieno modelio naudojimo atvejus ir scenarijus 
+- Kodo pavyzdys, kuriame parodomos išskirtinės kiekvieno modelio funkcijos 
 
 
-## Meta šeimos modeliai 
+## Meta modelių šeima 
 
-Šioje pamokoje nagrinėsime 2 modelius iš Meta šeimos arba „Llama Herd“ – Llama 3.1 ir Llama 3.2. Veikiantys kodo pavyzdžiai naudoja Llama 3.3 ir Llama 4, kurie šiuo metu yra prieinami Microsoft Foundry Models kataloge.
+Šioje pamokoje apžvelgsime 2 Meta šeimos, arba „Llama bandos“, modelius – Llama 3.1 ir Llama 3.2. Esamuose kodo pavyzdžiuose naudojamos priglobtos Llama 3.3 ir Llama 4 pasiūlos, tačiau jos lieka neprieinamos toliau aprašytu šešių mėnesių mokymosi laikotarpiu.
 
-Šie modeliai yra skirtingų variantų ir yra prieinami [Microsoft Foundry Models kataloge](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+Šie modeliai siūlomi įvairiais variantais ir yra prieinami [Microsoft Foundry Models kataloge](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
-> **Pastaba:** GitHub Models buvo nutrauktas 2026 metų liepą. Daugiau informacijos apie [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) naudojimą AI modelių prototipavimui rasite čia.
+> **Pastaba:** GitHub Models veikla nutraukta 2026 m. liepos pabaigoje. Daugiau informacijos apie naudojimą rasite [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) kuriant prototipus su DI modeliais.
 
-> **Pastaba:** Konkrečios modelių versijos, prieš kuriuos ši pamoka buvo parašyta (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct), nuo to laiko buvo pašalintos iš Microsoft Foundry Models katalogo. Žemiau pateikti kodo pavyzdžiai naudoja `Llama-3.3-70B-Instruct` ir `Llama-4-Scout-17B-16E-Instruct` kaip šiuo metu prieinamas alternatyvas iš Microsoft Foundry Models katalogo, todėl jie vis dar veikia šiandien.
+> **Gyvavimo ciklo kliūtis (patikrinta 2026 m. gruodžio 11 d.):** Priglobtos `Llama-3.3-70B-Instruct` ir `Llama-4-Scout-17B-16E-Instruct` pasiūlos, naudojamos toliau, bus nutrauktos **2027 m. vasario 3 d.**, iki **2027 m. birželio 11 d.** ribinės datos. Jų generavimo parinktys nesikeičia, nes nepatvirtinta, kad yra suderinamas Meta pakaitalas, atitinkantis reikalaujamą laikotarpį. Žr. [teikėjo gyvavimo ciklo apžvalgą](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review). Tai nereiškia, kad nutraukiamas atsisiunčiamų Llama svorių teikimas, arba kad kitas leidėjas yra lygiavertis pakaitalas šiai Meta pamokai.
 
-Modelio variantai (kaip iš pradžių aptarta šioje pamokoje): 
-- Llama 3.1 - 70B Instruct (nutrauktas) 
-- Llama 3.1 - 405B Instruct (nutrauktas) 
-- Llama 3.2 - 11B Vision Instruct (nutrauktas) 
-- Llama 3.2 - 90B Vision Instruct (nutrauktas) 
+Kad priglobta laboratorija vėl veiktų, prižiūrėtojas turi pasirinkti to paties leidėjo priglobimo būdą su dokumentuotu gyvavimo ciklu: patvirtintą valdomos skaičiavimo aplinkos diegimą arba atskirai palaikomą vietinę vykdymo aplinką. Prieš keičiant kodą, patvirtinkite Llama licenciją, spartintuvo arba vietinės aparatinės įrangos reikalavimus, išlaidas, taip pat toliau naudojamą įrankių iškvietimo ir vaizdų įvesties veikimą. Patikrintame tvarkaraštyje šioms priglobtoms pasiūloms pakaitalas nenurodytas; nepereikite prie kito leidėjo ir nemanykite, kad atsisiuntus svorius priglobta laboratorija vis dar veikia.
 
-Šiuo metu kodo pavyzdžiuose naudojamos prieinamos alternatyvos: 
-- Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
-- Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
+Jokio Meta/Llama įrašo negrąžino šiai
+peržiūrai tikrintas Foundry Local katalogas. Netvirtinama, kad yra Foundry Local pakaitalas ar veikianti vietinė įrankių ir vaizdo/laboratorija.
+Žr. [vietinio suderinamumo matricą](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers).
 
-*Pastaba: Aukščiau aptarti Llama 3 variantai išlaikomi istoriniu kontekstu ir nebėra prieinami Microsoft Foundry Models kataloge.*
+Modelių variantai (kaip iš pradžių aptarta šioje pamokoje): 
+- Llama 3.1 – 70B Instruct (nebepasiekiamas) 
+- Llama 3.1 – 405B Instruct (nebepasiekiamas) 
+- Llama 3.2 – 11B Vision Instruct (nebepasiekiamas) 
+- Llama 3.2 – 90B Vision Instruct (nebepasiekiamas) 
+
+Šiuo metu prieinamos alternatyvos, naudojamos kodo pavyzdžiuose: 
+- Llama 3.3 – 70B Instruct (`Llama-3.3-70B-Instruct`) 
+- Llama 4 Scout – 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
+
+*Pastaba: pirmiau aptarti Llama 3 variantai palikti istoriniam kontekstui ir nebėra prieinami Microsoft Foundry Models.*
 
 ## Llama 3.1 
 
-Turint 405 milijardus parametrų, Llama 3.1 patenka į atviro kodo LLM kategoriją. 
+Turėdamas 405 milijardus parametrų, Llama 3.1 priskiriamas atvirojo kodo LLM kategorijai. 
 
-Modelis yra ankstesniojo Llama 3 atnaujinimas, siūlantis: 
+Šis modelis yra ankstesnės Llama 3 versijos patobulinimas, pasižymintis: 
 
-- Didesnį konteksto langą – 128 tūkst. žodžių vietoj 8 tūkst. žodžių 
-- Didesnį maksimalų išeities žodžių skaičių – 4096 vietoj 2048 
-- Geresnę daugiakalbę palaikymą – dėl padidinto treniruočių žodžių kiekio 
+- Didesniu konteksto langu – 128 tūkst. žetonų vietoj 8 tūkst. 
+- Didesniu maksimaliu išvesties žetonų skaičiumi – 4096 vietoj 2048 
+- Geresniu daugiakalbių kalbų palaikymu dėl didesnio mokymui naudotų žetonų skaičiaus 
 
-Tai leidžia Llama 3.1 efektyviau tvarkyti sudėtingesnius GenAI programų naudojimo atvejus, įskaitant: 
-- Vietinį funkcijų kvietimą – galimybę kviesti išorinius įrankius ir funkcijas už LLM darbo eigų ribų 
-- Geresnį RAG veikimą – dėl didesnio konteksto lango 
-- Sintetinį duomenų generavimą – galimybę kurti veiksmingus duomenis, skirtus užduočių, tokių kaip tobulinimas, atlikimui 
+Dėl šių savybių Llama 3.1 gali spręsti sudėtingesnius naudojimo atvejus kuriant generatyvinio DI programas, įskaitant: 
+- Integruotą funkcijų iškvietimą – galimybę iškviesti išorinius įrankius ir funkcijas už LLM darbo eigos ribų
+- Geresnį RAG veikimą dėl didesnio konteksto lango 
+- Sintetinių duomenų generavimą – galimybę kurti tinkamus duomenis tokioms užduotims kaip tikslinamasis mokymas 
 
-### Vietinis funkcijų kvietimas 
+### Integruotas funkcijų iškvietimas 
 
-Llama 3.1 yra tiksliau sureguliuotas efektyviau vykdyti funkcijų ar įrankių kvietimus. Taip pat jis turi du integruotus įrankius, kuriuos modelis gali identifikuoti kaip reikalingus naudoti pagal naudotojo užklausą. Šie įrankiai yra: 
+Llama 3.1 buvo tiksliai suderintas, kad galėtų veiksmingiau iškviesti funkcijas ar įrankius. Jame taip pat yra du integruoti įrankiai, kuriuos modelis gali atpažinti kaip reikalingus pagal naudotojo užklausą. Šie įrankiai: 
 
-- **Brave Search** – gali būti naudojamas gauti atnaujintą informaciją, pavyzdžiui, orų prognozę, atliekant internetinę paiešką 
-- **Wolfram Alpha** – gali būti naudojamas sudėtingesniems matematiniams skaičiavimams, todėl nebereikia rašyti savo funkcijų. 
+- **Brave Search** – galima naudoti naujausiai informacijai, pavyzdžiui, orams, gauti atliekant paiešką žiniatinklyje 
+- **Wolfram Alpha** – galima naudoti sudėtingesniems matematiniams skaičiavimams, todėl nereikia rašyti savo funkcijų. 
 
-Taip pat galite sukurti savo pritaikytus įrankius, kuriuos LLM gali kviesti. 
+Taip pat galite sukurti savo pasirinktinius įrankius, kuriuos LLM galės iškviesti. 
 
-Žemiau pateiktame kodo pavyzdyje: 
+Toliau pateiktame kodo pavyzdyje: 
 
-- Sistemos užklausoje apibrėžiame prieinamus įrankius (brave_search, wolfram_alpha). 
-- Išsiunčiame naudotojo užklausą, klausiant apie orą tam tikrame mieste. 
-- LLM atsakys įrankio kvietimu Brave Search įrankiui, kuris atrodys taip: `<|python_tag|>brave_search.call(query="Stockholm weather")` 
+- Apibrėžiame galimus įrankius (brave_search, wolfram_alpha) sistemos užklausoje. 
+- Siunčiame naudotojo užklausą apie orus nurodytame mieste. 
+- LLM atsakys iškviesdamas Brave Search įrankį; iškvietimas atrodys taip `<|python_tag|>brave_search.call(query="Stockholm weather")` 
 
-*Pastaba: šis pavyzdys tik kviečia įrankį, jei norite gauti rezultatus, turėsite susikurti nemokamą paskyrą Brave API puslapyje ir apibrėžti pačią funkciją. 
+*Pastaba: šiame pavyzdyje tik iškviečiamas įrankis. Jei norite gauti rezultatus, turėsite susikurti nemokamą paskyrą Brave API puslapyje ir apibrėžti pačią funkciją.
 
 ```python 
 import os
@@ -106,16 +112,16 @@ print(response.choices[0].message.content)
 
 ## Llama 3.2 
 
-Nors tai ir LLM, vienas iš Llama 3.1 trūkumų yra multimodalumo trūkumas. Tai reiškia, kad jis negali naudoti skirtingų tipus įvesties, pavyzdžiui, vaizdų kaip užklausų ir pateikti atsakymus. Ši galimybė yra viena pagrindinių Llama 3.2 savybių. Kitos savybės taip pat apima: 
+Nors Llama 3.1 yra LLM, vienas jo trūkumų – daugiarūšiškumo nebuvimas. Kitaip tariant, jis negali naudoti skirtingų tipų įvesties, pavyzdžiui, vaizdų kaip užklausų, ir pateikti atsakymų. Ši galimybė yra viena pagrindinių Llama 3.2 funkcijų. Tarp kitų funkcijų: 
 
-- Multimodalumas – gali įvertinti tiek teksto, tiek vaizdo užklausas 
-- Maži ir vidutiniai dydžio variantai (11B ir 90B) – tai suteikia lankstumo diegimo galimybes 
-- Tik teksto variantai (1B ir 3B) – leidžia modelį diegti prie vartų / mobiliuosiuose įrenginiuose ir užtikrina mažą delsą 
+- Daugiarūšiškumas – galimybė įvertinti ir tekstines, ir vaizdines užklausas 
+- Maži ir vidutinio dydžio variantai (11B ir 90B) – tai suteikia lanksčių diegimo galimybių, 
+- Tik tekstą apdorojantys variantai (1B ir 3B) – tai leidžia diegti modelį kraštiniuose įrenginiuose / ir mobiliuosiuose įrenginiuose, užtikrinant mažą delsą 
 
-Multimodalumo palaikymas yra didelis žingsnis atvirojo kodo modelių pasaulyje. Žemiau pateiktas kodo pavyzdys naudoja tiek vaizdą, tiek teksto užklausą vaizdo analizei. Kadangi Llama 3.2 90B Vision Instruct buvo nutrauktas, pavyzdyje naudojama `Llama-4-Scout-17B-16E-Instruct`, šiuo metu prieinama natūraliai multimodali alternatyva. 
+Daugiarūšio įvesties palaikymas yra didelis žingsnis atvirojo kodo modelių pasaulyje. Toliau pateiktame kodo pavyzdyje analizuojamas vaizdas, pateikiant ir vaizdą, ir tekstinę užklausą. Kadangi Llama 3.2 90B Vision Instruct nebepasiekiamas, pavyzdyje naudojama `Llama-4-Scout-17B-16E-Instruct`, šiuo metu prieinama iš prigimties daugiarūšė alternatyva. 
 
 
-### Multimodalo palaikymas (Llama 3.2 koncepcija; pavyzdyje naudojama `Llama-4-Scout-17B-16E-Instruct`)
+### Daugiarūšio įvesties palaikymas (Llama 3.2 koncepcija; pavyzdyje naudojama `Llama-4-Scout-17B-16E-Instruct`)
 
 ```python 
 import base64
@@ -166,9 +172,9 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## Mokymasis čia nesibaigia, tęskite kelionę
+## Mokymasis čia nesibaigia – tęskite kelionę
 
-Baigę šią pamoką, peržiūrėkite mūsų [Generatyviosios AI mokymosi kolekciją](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), kad toliau gilintumėtės į generatyviosios AI žinias!
+Baigę šią pamoką, peržiūrėkite mūsų [generatyvinio DI mokymosi rinkinį](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ir toliau gilinkite savo generatyvinio DI žinias!
 
 ---
 

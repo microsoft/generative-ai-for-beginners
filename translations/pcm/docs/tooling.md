@@ -1,8 +1,8 @@
-# Tools for repository
+# Tools for the repository
 
-## Export curriculum go PDF
+## Export the curriculum to PDF
 
-Use Node.js 22 or newer. From repository root, run:
+Use Node.js 22 or newer. From the repository root, run:
 
 ```shell
 npm ci
@@ -11,25 +11,25 @@ npm run convert
 ```
 
 For Linux, Playwright fit still need browser system dependencies. Install dem
-wit `npx playwright install --with-deps chromium`.
+using `npx playwright install --with-deps chromium`.
 
-Di converter dey read di Markdown chapter links wey dey inside `docs/_sidebar.md`, one after di oda,
-and e dey write `pdf/readme.pdf`. Edit `docsifytopdf.js` to change di content files,
-output path, print margins, or media mode. Relative chapter images dey resolve from
-dia original directories. Dem always dey remove temporary HTML, even if e fail.
+The converter dey read the Markdown chapter links wey dey inside `docs/_sidebar.md`, in order,
+and e dey write `pdf/readme.pdf`. Edit `docsifytopdf.js` to change the contents files,
+output path, print margins, or media mode. Images for chapters wey use relative paths dey resolve from
+their original folders. E always dey remove temporary HTML, even if something fail.
 
-Di export dey use Markdown-it and Playwright's Chromium instead of di retired
-docsify-to-pdf toolchain. Dem disable JavaScript for di rendered document.
+The export dey use Markdown-it and Playwright's Chromium instead of the old
+docsify-to-pdf toolchain. JavaScript no dey run for the rendered document.
 
 ## TypeScript lesson dependencies
 
-Di TypeScript lesson apps need Node.js 20 or 22 and newer. Dem temporarily
+The TypeScript lesson apps need Node.js 20 or 22 and newer. Dem temporarily
 override only nodemon's minimatch dependency to version 11 because nodemon 3.1.14
 still dey request version 10. Make sure every locked minimatch copy na version 11.0.10 or
-newer, including glob's transitive dependency, wey nodemon override no
-cover. Versions 11.0.6 through 11.0.9 get problem wey
+newer, including glob's transitive dependency, wey the nodemon override no
+cover. Versions 11.0.6 through 11.0.9 dey affected by
 [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
-Remove di override when nodemon support one patched minimatch version upstream.
+Remove the override when nodemon supports a patched minimatch version upstream.
 
 ---
 

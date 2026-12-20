@@ -1,26 +1,26 @@
 # AGENTS.md
 
-## Project Overview
+## Overview bilong Project
 
-Dis repository get complete curriculum wey get 21 lessons, wey dey teach Generative AI fundamentals and how to develop applications. Dem design di course for beginners, and e cover everything from basic concepts reach how to build applications wey ready for production.
+Dis repository get full curriculum wey get 21 lessons to teach Generative AI fundamentals and how to develop application. Dem design di course for beginners, e cover everything from basic concepts reach how to build applications wey ready for production.
 
 **Key Technologies:**
-- Python 3.12+ (Dem recommend Python 3.14.11) wey use these libraries: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript with Node.js and libraries: `openai` (Azure OpenAI and Microsoft Foundry Models, both through di `/openai/v1/` endpoint)
-- Di beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK stop to dey supported on 2026-08-26; no use am - use di `openai` SDK against di Foundry `/openai/v1/` endpoint instead
-- Azure OpenAI Service, OpenAI API, and Microsoft Foundry Models (GitHub Models stop to dey supported for end of July 2026)
+- Python 3.12+ (Dem recommend Python 3.14.11) wit libraries: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript wit Node.js and libraries: `openai` (Azure OpenAI and Microsoft Foundry Models, both through di `/openai/v1/` endpoint)
+- Di beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK don retire for 2026-08-26; no use am - use di `openai` SDK against Foundry `/openai/v1/` endpoint instead
+- Azure OpenAI Service, OpenAI API, and Microsoft Foundry Models (GitHub Models don retire for end of July 2026)
 - Jupyter Notebooks for interactive learning
-- Dev Containers for development environment wey dey consistent
+- Dev Containers to make development environment consistent
 
-**Repository Structure:**
-- 21 lesson folders wey get numbers (00-21) wey contain READMEs, code examples, and assignments
+**Structure bilong Repository:**
+- 21 lesson folders wey get number (00-21) wey contain READMEs, code examples, and assignments
 - Different implementations: Python, TypeScript, and sometimes .NET examples
-- Translations folder wey get versions for over 40 languages
-- Configuration wey dey one place through `.env` file (use `.env.copy` as template)
+- Translations folder wit versions for 40+ languages
+- Central configuration through `.env` file (use `.env.copy` as template)
 
-## Setup Commands
+## Commands to Set Up
 
-### How to Set Up Repository at First
+### Initial Setup bilong Repository
 
 ```bash
 # Clone the repository
@@ -34,7 +34,7 @@ cp .env.copy .env
 
 ### How to Set Up Python Environment
 
-Use Python 3.14.11 for new environments. Python 3.12 na di oldest version wey dem support.
+Use Python 3.14.11 for new environments. Python 3.12 na di minimum version wey dem support.
 Create separate environment for lessons wey get their own requirements file.
 
 ```bash
@@ -79,25 +79,32 @@ Di repository include `.devcontainer` configuration for GitHub Codespaces or VS 
 All lessons wey need API access dey use environment variables wey dem define for `.env`:
 
 - `OPENAI_API_KEY` - For OpenAI API
-- `AZURE_OPENAI_API_KEY` - For Azure OpenAI inside Microsoft Foundry (Azure OpenAI Service don become part of Microsoft Foundry now: https://ai.azure.com)
+- `OPENAI_IMAGE_MODEL` - Optional override for direct OpenAI image snapshot (default: `gpt-image-2.5-flare-2026-09-08`; lifecycle gate still dey open)
+- `AZURE_OPENAI_API_KEY` - For Azure OpenAI for Microsoft Foundry (Azure OpenAI Service don become part of Microsoft Foundry now: https://ai.azure.com)
 - `AZURE_OPENAI_ENDPOINT` - Azure OpenAI endpoint URL (Foundry resource endpoint)
-- `AZURE_OPENAI_DEPLOYMENT` - Chat completion model deployment name (course default: `gpt-5-mini`)
+- `AZURE_OPENAI_DEPLOYMENT` - Text model deployment name (course candidate: `gpt-6-luna`, Azure version `2026-09-22`)
 - `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Embeddings model deployment name (course default: `text-embedding-3-small`)
+- `AZURE_OPENAI_IMAGE_DEPLOYMENT` - Separate image deployment for lesson 09; no use di text deployment
 - `AZURE_OPENAI_API_VERSION` - API version (default: `2024-10-21`)
 - `HUGGING_FACE_API_KEY` - For Hugging Face models
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry resource base URL (for example `https://<resource-name>.services.ai.azure.com`, no `/models` suffix) for di multi-provider model catalog; samples add `/openai/v1/` and use di `openai` SDK
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API key (e replace di one wey stop to dey supported `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - Model wey no dey use reasoning (for example `Llama-3.3-70B-Instruct`) wey di `temperature` examples dey use, because reasoning models no support sampling controls
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry resource base URL (e.g. `https://<resource-name>.services.ai.azure.com`, no `/models` suffix) for multi-provider model catalog; samples add `/openai/v1/` and use di `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API key (e replace di retired `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_AUTH` - Only di standalone Lesson 06 Python recipe sample: `key` (default) or `entra` wey dey use Azure CLI credentials. Other samples wey use key no read dis switch.
+- `AZURE_INFERENCE_CHAT_MODEL` - `gpt-6-luna` deployment wey di standalone Lesson 06 recipe dey use and `temperature` examples wey reasoning dey off
+- `AZURE_INFERENCE_EMBEDDINGS_MODEL` - `text-embedding-3-small` deployment wey dem dey use for document and query embeddings for lesson 20
 
 ### Model conventions (important)
 
-- **Default chat model na `gpt-5-mini`** - current model wey no dey deprecated, and na **reasoning** model. As of 2026, di old "mini" models wey support temperature (`gpt-4o-mini`, `gpt-4.1-mini`) dey *deprecated*, so di curriculum dey standardize on di GPT-5 family.
-- **Reasoning models no accept `temperature` and `top_p`**, and dem dey use `max_output_tokens` (Responses API) / `max_completion_tokens` (chat completions) instead of `max_tokens`. No **add** to samples wey dey call `temperature`/`top_p`/`max_tokens` To show how `gpt-5-mini`.
-- **samples dey use `temperature`**, Llama **model** through Microsoft Foundry Models endpoint (`Llama-3.3-70B-Instruct`) . Use prompt engineering + reasoning controls to guide reasoning models, instead of sampling knobs. (`AZURE_INFERENCE_CHAT_MODEL`)Fine-tuning
-- **lesson 18 (dey keep)** : na only reinforcement fine-tuning GPT-5 support `gpt-4.1-mini`RFT (, e no support supervised fine-tuning)SFT (wey dem show there.) Lessons 20
-- Mistral (and 21) Meta (dey keep) because dem dey target Mistral `temperature`/`max_tokens` and Llama models, wey support dem./How to Run Python Examples
+- **Check deprecation and retirement separately.** Di review wey dem date **2026-12-11** na for **2027-06-11**. Record di provider, hosting path, exact version, deployment type, lifecycle stage and dates. GA label or missing date no be guarantee say dem still support am. See [di provider lifecycle checklist](./00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review).
+- **Di text migration candidate na `gpt-6-luna`**, wey dey use Responses API. Di verified Azure GA launch on `2026-09-22` plus di normal twelve-month policy mean say di policy-derived deprecation boundary na `2027-09-22`; dem schedule retirement separately for `2028-03-11`Dis support di review window, e no mean say live-lab don complete. No guess dates from version strings alone. Retirement date for Embedding version 1 no prove say new subscriptions go get am throughout di window. Direct OpenAI get separate lifecycle.
+- **Sampling support depend on model.** Lesson 04/06 exercises dey use `gpt-6-luna` through Chat Completions wit `reasoning_effort="none"`, `temperature`/`top_p` and `max_completion_tokens`. No send `max_tokens` or assume say other reasoning models go accept dis settings.
+- **Make small output budgets still dey useful.** Simple text exercises wey get tight token caps dey disable reasoning (`reasoning={"effort": "none"}` for Responses). For exercises wey need reasoning, budget for reasoning tokens plus visible output. Keep all response output items when you dey return function results.
+- **No remove objectives wey dey blocked.** Lesson 18 SFT exercise and lessons 20/21 Mistral/Meta generation go remain blocked for di review window. Inference support or RFT no fit replace SFT; another publisher no be equivalent Mistral/Meta lab. Lesson 20 dey regenerate all document/query vectors and e FAISS index wit di same embedding deployment.
+- **Images dey use separate deployment and API.** Lesson 09 candidate Python/TypeScript migration dey use `gpt-image-2.5-flare` wit v1 Images API, medium quality and PNG/base64 output, without dated API version or old `response_format`. Exact lifecycle and live-image validation still dey blocked; dem never validate di .NET path.
+- **Foundry Local no be drop-in cloud endpoint.** Di verified CLI 0.14.0 text diagnostic dey use `/v1/chat/completions`, no be cloud `/openai/v1/responses`. Dem never resolve di preview support horizon. Phi text response wey dem cache no validate embeddings, images, hosted agents, SFT, Mistral, or Meta. No use Azure-hosted retirement dates for downloaded weights.
+- **Keep local diagnostics within limits.** `19-slm/python/foundrylocal-chat.py` e dey find di existing server dynamic port and one cached model ID without starting server or downloading models. Use native host, no use loopback interface for Codespace or container.
 
-### How to Run TypeScript Examples
+### How to Run Python Examples
 
 ```bash
 # Navigate to lesson directory
@@ -107,7 +114,7 @@ cd 06-text-generation-apps/python
 python aoai-app.py
 ```
 
-### How to Run Jupyter Notebooks
+### How to Run TypeScript Examples
 
 ```bash
 # Navigate to TypeScript app directory
@@ -120,7 +127,7 @@ npm run build
 npm start
 ```
 
-### How to Work with Different Lesson Types
+### How to Run Jupyter Notebooks
 
 ```bash
 # Start Jupyter in the repository root
@@ -129,64 +136,64 @@ jupyter notebook
 # Or use VS Code with Jupyter extension
 ```
 
-### Learn" lessons
+### How to Work wit Different Lesson Types
 
-- **"Focus on README.md documentation and concepts**: Build" lessons
-- **"Include working code examples for Python and TypeScript**: Each lesson get README.md wey get theory, code explanation, and links to video content
-- Code Style Guidelines
+- **"Learn" lessons**: Focus on README.md documentation and concepts
+- **"Build" lessons**: Add working code examples for Python and TypeScript
+- Each lesson get README.md wit theory, code walkthroughs, and links to video content
 
-## Python
+## Guidelines for Code Style
 
-### Use
+### Python
 
-- for managing environment variables `python-dotenv` Import
-- library for API interactions `openai` Use
-- for linting `pylint` some examples get (for simplicity `# pylint: disable=all` Follow PEP 8 naming conventions)
-- Keep API credentials inside
-- file, no put dem inside code `.env` TypeScript
+- Use `python-dotenv` to manage environment variables
+- Import `openai` library for API interactions
+- Use `pylint` for linting (some examples include `# pylint: disable=all` for simplicity)
+- Follow PEP 8 naming conventions
+- Keep API credentials for `.env` file, no put dem for code
 
-### Use
+### TypeScript
 
-- package for environment variables `dotenv` TypeScript configuration inside
-- for each app `tsconfig.json` Use di
-- package for both Azure OpenAI and Microsoft Foundry Models `openai` point di client to di (endpoint `/openai/v1/` . Call)for OpenAI models like `client.responses.create` ; use `gpt-5-mini`for models wey no be OpenAI `client.chat.completions.create` for example Llama, Mistral (and for di) demos `temperature` Use
-- for development wey dey auto-reload `nodemon` Build before you run:
-- then `npm run build` General Conventions `npm start`
+- Use `dotenv` package for environment variables
+- Configure TypeScript for `tsconfig.json` for each app
+- Use di `openai` package for Azure OpenAI and Microsoft Foundry Models (point di client to di `/openai/v1/` endpoint). Call `client.responses.create` for text and function-calling samples wey dey use `gpt-6-luna`; use `client.chat.completions.create` for provider-specific models and demos wey configure temperature directly
+- Use `nodemon` for development wit auto-reload
+- Build before you run am: `npm run build` then `npm start`
 
-### Make code examples simple and useful for learning
+### General Conventions
 
-- Add comments wey explain important concepts
+- Make code examples simple and educational
+- Add comments wey explain key concepts
 - Code for each lesson suppose dey self-contained and fit run
-- Use naming wey dey consistent:
-- prefix for Azure OpenAI, `aoai-` for OpenAI API, `oai-` for Microsoft Foundry Models `githubmodels-` na old prefix wey dem keep from di GitHub Models time (Documentation Guidelines)
+- Use consistent naming: `aoai-` prefix for Azure OpenAI, `oai-` for OpenAI API, `githubmodels-` for Microsoft Foundry Models (na old prefix wey dem keep from di GitHub Models era)
 
-## Markdown Style
+## Guidelines for Documentation
 
-### Use links for Markdown wey describe wetin dem link to, with link text inside square brackets and URL inside parentheses
+### Markdown Style
 
-- Relative links must start with
-- or `./` All links to Microsoft domains must get tracking ID: `../`
-- Links wey go inside di generated `?WT.mc_id=academic-105485-koreyst`
-- directory no need tracking IDs; but di files dem dey point to must still dey `translations/` No use country-specific locales for URLs
-- avoid (Images dey inside `/en-us/`)
-- folder, and dem get names wey describe dem `./images` Use English letters, numbers, and dashes for file names
-- Translation Support
+- Use descriptive Markdown links, put link text inside square brackets and URL inside parentheses
+- Relative links must start wit `./` or `../`
+- All links to Microsoft domains must include tracking ID: `?WT.mc_id=academic-105485-koreyst`
+- Links wey go inside generated `translations/` directory no need tracking IDs; but di files wey dem point to must still dey
+- No use country-specific locales for URLs (avoid `/en-us/`)
+- Images dey inside `./images` folder wit descriptive names
+- Use English letters, numbers, and dashes for file names
 
-### Repository support over 40 languages through automated GitHub Actions
+### Translation Support
 
-- Translations dey inside
-- directory `translations/` No submit translations wey no complete
+- Repository dey support 40+ languages through automated GitHub Actions
+- Translations dey inside `translations/` directory
+- No submit translations wey no complete
 - Dem no accept machine translations
-- Translated images dey inside
-- directory `translated_images/` Testing and Validation
+- Translated images dey inside `translated_images/` directory
 
-## Checks Before You Submit
+## Testing and Validation
 
-### Dis repository dey use GitHub Actions for validation. Before you submit PRs:
+### Checks Before Submission
 
-Check Markdown Links
+Dis repository dey use GitHub Actions for validation. Before you submit PRs:
 
-1. **Manual Testing**:
+1. **Check Markdown Links**:
    ```bash
    # The validate-markdown.yml workflow checks:
    # - Broken relative paths
@@ -196,20 +203,20 @@ Check Markdown Links
    # - Broken external URLs
    ```
 
-2. **Test Python examples: Activate venv and run scripts**:
-   - Test TypeScript examples:
-   - Check say environment variables dey set up correctly `npm install`, `npm run build`, `npm start`
-   - Check say API keys dey work with di code examples
-   - Code Examples
+2. **Manual Testing**:
+   - Test Python examples: Activate venv and run scripts
+   - Test TypeScript examples: `npm install`, `npm run build`, `npm start`
+   - Check say environment variables don configure well
+   - Check say API keys dey work wit di code examples
 
-3. **Make sure all code dey run without errors**:
-   - Test with both Azure OpenAI and OpenAI API where e apply
-   - Check say examples dey work with Microsoft Foundry Models where dem support am
-   - Automated Tests
+3. **Code Examples**:
+   - Make sure all code dey run without errors
+   - Test wit both Azure OpenAI and OpenAI API where e apply
+   - Check say examples dey work wit Microsoft Foundry Models where dem support am
 
-### Run di shared utility tests and scientific sample regression checks from di repository root:
+### Automated Tests
 
-Di scientific checks dey run notebook code with real numerical libraries and synthetic
+Run shared utility tests and scientific sample regression checks from repository root:
 
 ```bash
 python -m pip install -r tests/requirements.txt
@@ -217,121 +224,123 @@ python -m pip check
 python -m pytest tests/
 ```
 
-provider responses. Dem no dey check whether live models dey available, credentials, or
-how service dey work. Keep checks for live providers separate and no ever commit their secrets.
-Pull Request Guidelines
+Di scientific checks dey run notebook code wit real numerical libraries and synthetic
+provider responses. Dem no dey validate live model availability, credentials, or
+how service dey work. Keep live-provider checks separate and no ever commit their secrets.
+Di model-request tests dey use real Python OpenAI SDK wit mock HTTP transport;
+dem dey validate request serialization and response handling, no be hosted inference.
 
-## Before You Submit
+## Guidelines for Pull Request
 
-### Test code changes for both Python and TypeScript where e apply
+### Before You Submit
 
-1. Run Markdown validation
-2. dem go run am automatically when person open PR (Make sure all Microsoft URLs get tracking IDs)
-3. Check say relative links dey valid
-4. Check say dem reference images correctly
-5. PR Title Format
+1. Test code changes for both Python and TypeScript where e apply
+2. Run Markdown validation (wey go start automatically for PR)
+3. Make sure all Microsoft URLs get tracking IDs
+4. Check say relative links dey valid
+5. Check say images get correct references
 
-### Use titles wey describe wetin change:
+### PR Title Format
 
-- or `[Lesson 06] Fix Python example typo` Mention issue numbers where e apply: `Update README for lesson 08`
-- PR Description `Fixes #123`
+- Use titles wey describe am well: `[Lesson 06] Fix Python example typo` or `Update README for lesson 08`
+- Add issue numbers where e apply: `Fixes #123`
 
-### Explain wetin change and why
+### PR Description
 
-- Link to related issues
+- Explain wetin change and why
+- Add link to related issues
 - For code changes, talk which examples you test
-- For translation PRs, include all files so di translation complete
-- Contribution Requirements
+- For translation PRs, include all files wey make translation complete
 
-### Sign Microsoft CLA
+### Requirements to Contribute
 
-- e go happen automatically for your first PR (Fork repository to your account before you make changes)
-- One PR for each change wey get one purpose
-- no join fixes wey no relate to each other (Make PRs focus and small where possible)
-- Common Workflows
+- Sign Microsoft CLA (e go happen automatically for first PR)
+- Fork repository to your account before you make changes
+- One PR for each logical change (no join fixes wey no relate)
+- Keep PRs focused and small when e possible
 
-## How to Add New Code Example
+## Common Workflows
 
-### Go to di correct lesson directory
+### How to Add New Code Example
 
-1. Create example inside
-2. or `python/` subdirectory `typescript/` Follow naming convention:
-3. Test with real API credentials `{provider}-{example-name}.{py|ts|js}`
-4. Write any new environment variables for lesson README
-5. How to Update Documentation
+1. Go to di correct lesson directory
+2. Create example for `python/` or `typescript/` subdirectory
+3. Follow naming convention: `{provider}-{example-name}.{py|ts|js}`
+4. Test wit real API credentials
+5. Write down any new environment variables for lesson README
 
-### Edit README.md for di lesson directory
+### How to Update Documentation
 
-1. Follow Markdown guidelines
-2. tracking IDs, relative links (GitHub Actions dey handle translation updates)
-3. no edit dem by hand (Test say all links dey valid)
-4. How to Work with Dev Containers
+1. Edit README.md for di lesson directory
+2. Follow Markdown guidelines (tracking IDs, relative links)
+3. GitHub Actions dey handle translation updates (no edit dem by hand)
+4. Test say all links dey valid
 
-### Repository include
+### How to Use Dev Containers
 
-1. Post-create script dey install Python dependencies automatically `.devcontainer/devcontainer.json`
-2. Extensions for Python and Jupyter don already configure
-3. Environment dey based on
-4. , and di Python feature don select Python 3.14.11 `mcr.microsoft.com/devcontainers/universal:2.13`Deployment and Publishing
+1. Repository get `.devcontainer/devcontainer.json`
+2. Post-create script dey install Python dependencies automatically
+3. Dem don configure extensions for Python and Jupyter before
+4. Environment dey based on `mcr.microsoft.com/devcontainers/universal:2.13`, and Python feature don select Python 3.14.11
 
-## Dis na learning repository - e no get deployment process. People dey use di curriculum through:
+## Deployment and Publishing
 
-GitHub Repository
+Dis na learning repository - e no get deployment process. People dey use di curriculum through:
 
-1. **Direct access to code and documentation**: GitHub Codespaces
-2. **Dev environment wey ready immediately with setup wey don configure**: Microsoft Learn
-3. **Dem fit share content to official learning platform**: docsify
-4. **Documentation site wey dem build from Markdown**: see (and `docsifytopdf.js` How to Build Documentation Site `package.json`)
+1. **GitHub Repository**: Direct access to code and documentation
+2. **GitHub Codespaces**: Dev environment wey ready sharp-sharp, wit setup don configure
+3. **Microsoft Learn**: Dem fit syndicate content go official learning platform
+4. **docsify**: Documentation website wey dem build from Markdown (check `docsifytopdf.js` and `package.json`)
 
-### Troubleshooting
+### Building Documentation Site
 
 ```bash
 # Generate PDF from documentation (if needed)
 npm run convert
 ```
 
-## Common Issues
+## Troubleshooting
 
-### Python Import Errors
+### Common Issues
 
-**Make sure say virtual environment dey active**:
-- Run
-- Check say Python version na 3.12 or newer `pip install -r requirements.txt`
-- Dem recommend 3.14.11 (TypeScript Build Errors)
+**Python Import Errors**:
+- Make sure say virtual environment dey active
+- Run `pip install -r requirements.txt`
+- Check say Python version na 3.12 or newer (3.14.11 na di one we recommend)
 
-**Run**:
-- inside di specific app directory `npm install` Check say Node.js version dey compatible
-- Clear
-- and install am again if e need `node_modules` API Authentication Errors
+**TypeScript Build Errors**:
+- Run `npm install` inside di particular app directory
+- Check say Node.js version dey compatible
+- Clear `node_modules` and install am again if e need am
 
-**Check say**:
-- file dey and e get correct values `.env` Check say API keys dey valid and never expire
+**API Authentication Errors**:
+- Verify `.env` file dey and say di values inside am correct
+- Check say API keys dey valid and never expire
 - Make sure say endpoint URLs correct for your region
-- Environment Variables Wey No Dey
 
-**Copy**:
-- go to `.env.copy` Fill all values wey di lesson you dey work on require `.env`
-- Restart your application after you update am
-- Additional Resources `.env`
+**Missing Environment Variables**:
+- Copy `.env.copy` go `.env`
+- Fill all di values wey di lesson wey you dey work on need
+- Restart your application after you update am `.env`
 
-## Course Setup Guide
+## Additional Resources
 
-- [Contributing Guidelines](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Code of Conduct](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
-- [Security Policy](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
-- [Collection of Advanced Code Samples](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [Project-Specific Notes](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [Course Setup Guide](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [Contributing Guidelines](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Code of Conduct](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Security Policy](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
+- [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+- [Collection of Advanced Code Samples](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
-## Dis na
+## Project-Specific Notes
 
-- educational repository **wey focus on learning, no be production code** Examples dey simple on purpose and focus on teaching concepts
-- Code quality dey balanced with clear teaching
-- You fit complete each lesson by itself, without doing other lessons
-- Repository support different API providers: Azure OpenAI, OpenAI, Microsoft Foundry Models, and offline providers like Foundry Local and Ollama
-- The repository supports multiple API providers: Azure OpenAI, OpenAI, Microsoft Foundry Models, and offline providers such as Foundry Local and Ollama
-- Content dey for different languages, with automated translation workflows
-- Community wey dey active for Discord to ask questions and get support
+- Dis na **educational repository** wey focus on learning, no be production code
+- Dem make examples simple on purpose, and dem focus on teaching concepts
+- Dem balance code quality wit clear teaching
+- Each lesson dey complete by itself, and you fit finish am independently
+- Di repository dey support plenty API providers: Azure OpenAI, OpenAI, Microsoft Foundry Models, and offline providers like Foundry Local and Ollama
+- Content dey for plenty languages, and automated translation workflows dey support am
+- Community dey active for Discord to answer questions and give support
 
 ---
 

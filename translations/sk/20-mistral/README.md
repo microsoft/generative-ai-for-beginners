@@ -2,45 +2,61 @@
 
 ## Úvod 
 
-Táto lekcia pokrýva: 
-- Preskúmanie rôznych modelov Mistral 
-- Pochopenie prípadov použitia a scenárov pre každý model 
-- Preskúmanie ukážok kódu, ktoré ukazujú jedinečné vlastnosti každého modelu. 
+Táto lekcia sa bude venovať: 
+- Skúmaniu rôznych modelov Mistral 
+- Pochopeniu prípadov použitia a scenárov pre jednotlivé modely 
+- Skúmaniu ukážok kódu, ktoré zobrazujú jedinečné funkcie každého modelu. 
 
 ## Modely Mistral 
 
 V tejto lekcii preskúmame 3 rôzne modely Mistral: 
 **Mistral Large**, **Mistral Small** a **Mistral Nemo**. 
 
-Mistral Large a Mistral Small sú dostupné na [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) a sú účtované podľa skutočného využitia na váš Azure predplatný. Mistral NeMo už nie je ponúkaný na Foundry, takže táto lekcia používa len jeho tokenizér, ktorý beží lokálne bez API volania.
+Nižšie uvedené cvičenia s hostovanými modelmi Mistral vyžadujú aktualizáciu vzhľadom na životný cyklus, aby sa dali používať počas celého šesťmesačného obdobia posudzovania. Podľa stavu overeného dňa **11. decembra 2026**, `Mistral-Large-3` je vo verzii Preview bez zverejneného dátumu ukončenia a `mistral-small-2503` je už zastaraný a jeho poskytovanie sa skončí **15. februára 2027**. Pred nasadením si pozrite [prehľad životného cyklu poskytovateľa](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) .
 
-> **Poznámka:** GitHub Models bol ukončený koncom júla 2026, takže táto lekcia používa Microsoft Foundry Models. Tu sú ďalšie detaily o používaní [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) na prototypovanie s AI modelmi. 
+Výber generačných modelov zostáva nezmenený, kým sa neoverí kompatibilná náhrada modelu Mistral. Navrhovaná náhrada modelu Small, `mistralai-mistral-small-4-119b-2603`, používa spravované výpočtové prostriedky. V [príručke k spravovaným výpočtovým prostriedkom](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed?WT.mc_id=academic-105485-koreyst) je zdokumentovaná rovnaká štruktúra požiadavky `/openai/v1/` , požiadavky však musia používať **názov nasadenia**, a nie ID modelu z katalógu. Táto spoločná štruktúra API sama osebe nepotvrdzuje správanie tohto konkrétneho modelu pri vzorkovaní ani jeho podporu do **11. júna 2027**.
+
+Na odstránenie prekážky v hostovanom cvičení potrebuje správca schválený model Mistral/verziu a šablónu runtime, kvótu akcelerátorov pre spravované výpočtové prostriedky, rozpočet na inferenciu a doklady o životnom cykle pre tento spôsob hostovania. Pri spravovaných výpočtových prostriedkoch sa účtujú pridelené akcelerátory a zodpovednosti za filtrovanie obsahu sa líšia od súčasnej hostovanej ponuky; nezriaďujte ich len preto, aby fungoval starý názov modelu. `mistral-large-4-latest` je podľa overeného harmonogramu tiež vo verzii Preview, preto nie je zdokumentovanou alternatívou na šesť mesiacov. Lokálne cvičenia s tokenizérmi NeMo/Large sú samostatné: ukončenie hostovanej ponuky neznamená ukončenie platnosti stiahnutých súborov tokenizéra.
+
+Katalóg Foundry Local obsahuje `mistral-nemo-12b-instruct`. Dňa 11. decembra 2026
+sme stiahli jeho CPU variant, `mistral-nemo-12b-instruct-generic-cpu:1` (približne
+7 GB), a otestovali ho pomocou Foundry Local CLI 0.14.0 a balíka runtime 2.4.1. Model
+odpovedal na krátky prompt a preložil frázu do španielčiny. Požiadavka, ktorá
+modelu ponúkla nástroj v podobe funkcie, zlyhala s chybou servera, preto sa v danom vydaní
+pri tomto variante nespoliehajte na lokálne volanie nástrojov. Tieto krátke kontroly
+neoverujú porovnanie Large/Small ani celé cvičenie s vyhľadávaním. Matica
+[lokálnej kompatibility](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers)
+uvádza tieto obmedzenia schopností a životného cyklu oddelene.
+
+> **Poznámka:** GitHub Models bol ukončený koncom júla 2026, preto táto lekcia používa Microsoft Foundry Models. Viac informácií o používaní [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) na tvorbu prototypov s modelmi AI. 
 
 
 ## Mistral Large 3
-Mistral Large 3 je aktuálne vlajkový model od Mistral a je navrhnutý pre podnikové využitie. Na Microsoft Foundry je dostupný s ID modelu `Mistral-Large-3`.
+Mistral Large 3 je v súčasnosti vlajkovým modelom spoločnosti Mistral a je určený na podnikové použitie. V Microsoft Foundry je dostupný pod ID modelu `Mistral-Large-3`.
 
-> **Poznámka:** Skoršie verzie tejto lekcie používali Mistral Large 2 (`Mistral-large-2407`). Tento model a jeho nástupca `Mistral-large-2411` boli ukončení z Microsoft Foundry, takže ukážky teraz používajú Mistral Large 3.
+> **Poznámka:** Staršie verzie tejto lekcie používali Mistral Large 2 (`Mistral-large-2407`). Tento model aj jeho nástupca `Mistral-large-2411` boli v Microsoft Foundry ukončené, preto teraz ukážky používajú Mistral Large 3.
 
-V porovnaní so skoršími verziami Mistral Large model ponúka
-- Väčšie kontextové okno - až do 256k tokenov
-- Otvorené váhy pod licenciou Apache 2.0, používajúce zriedkavú architektúru Mixture-of-Experts (MoE)
-- Silný výkon v mnohých jazykoch - podporované jazyky zahŕňajú: angličtinu, francúzštinu, nemčinu, španielčinu, taliančinu, portugalčinu, holandčinu, ruštinu, čínštinu, japončinu, kórejčinu, arabčinu a hindčinu.
+V porovnaní so staršími verziami Mistral Large model ponúka
+-  Väčšie kontextové okno – až 256 tisíc tokenov
+-  Otvorené váhy pod licenciou Apache 2.0 a riedku architektúru Mixture-of-Experts (MoE) .
+-  Silný výkon vo viacerých jazykoch – medzi podporované jazyky patria angličtina, francúzština, nemčina, španielčina, taliančina, portugalčina, holandčina, ruština, čínština, japončina, kórejčina, arabčina a hindčina.
 
-Vďaka týmto vlastnostiam Mistral Large vyniká v 
-- *Retrieval Augmented Generation (RAG)* - vďaka väčšiemu kontextovému oknu
-- *Volanie funkcií* - tento model má natívne volanie funkcií, čo umožňuje integráciu s externými nástrojmi a API. Tieto volania môžu prebiehať paralelne alebo postupne po sebe.
-- *Generovanie kódu* - model výborne generuje kód v jazykoch Python, Java, TypeScript a C++.
+Vďaka týmto vlastnostiam Mistral Large vyniká v oblastiach 
+- *Generovanie rozšírené o vyhľadávanie (RAG)* – vďaka väčšiemu kontextovému oknu
+- *Volanie funkcií* – tento model natívne podporuje volanie funkcií, čo umožňuje integráciu s externými nástrojmi a API. Tieto volania možno vykonávať paralelne aj postupne za sebou. 
+- *Generovanie kódu* – tento model vyniká v generovaní kódu v jazykoch Python, Java, TypeScript a C++. 
 
 ### Príklad RAG s použitím Mistral Large 3 
 
-V tomto príklade používame Mistral Large 3 na spustenie RAG vzoru na textovom dokumente. Otázka je napísaná v kórejčine a pýta sa na autorove aktivity pred vysokou školou. 
+V tomto príklade používame Mistral Large 3 na vykonanie postupu RAG nad textovým dokumentom. Otázka je napísaná v kórejčine a pýta sa na činnosti autora pred nástupom na vysokú školu. 
 
-Používa model Cohere Embed v4 (`embed-v-4-0`) na vytváranie embeddingov textového dokumentu aj otázky. Pre tento príklad používa Python balík faiss ako vektorové úložisko. 
+Používa `text-embedding-3-small` (verzia Azure `1`) na vytvorenie embeddingov dokumentu aj otázky. **Embedding** je zoznam čísel vyjadrujúci význam textu; FAISS v týchto zoznamoch vyhľadáva podobné pasáže. Toto nahrádza hostovanú ponuku Cohere `embed-v-4-0` , ktorej poskytovanie sa skončí **1. júna 2027**, , bez zmeny cvičenia na generovanie s modelom Mistral.
 
-Ukážky volajú Microsoft Foundry Models cez Python balík `openai` (`pip install openai`) prostredníctvom OpenAI-kompatibilného `/openai/v1/` endpointu Foundry zdroja. 
+Nasaďte model na tvorbu embeddingov v tom istom prostriedku Foundry a nastavte `AZURE_INFERENCE_EMBEDDINGS_MODEL` na názov jeho nasadenia. Znova spustite celú bunku vyhľadávania, aby sa znovu vygenerovali **všetky** vektory dokumentu a dotazu a znovu vytvoril index. Aj keď dva modely vytvárajú rovnaký počet hodnôt, ich vektory nie sú zameniteľné. Táto zmena embeddingov nerieši prekážku v životnom cykle generačného modelu Mistral.
 
-Prompt odoslaný modelu Mistral obsahuje otázky aj načítané časti, ktoré sú podobné otázke. Model potom poskytne odpoveď v prirodzenom jazyku. 
+Ukážky volajú Microsoft Foundry Models pomocou `openai` balíka pre Python (`pip install openai`) prostredníctvom koncového bodu prostriedku Foundry kompatibilného s OpenAI `/openai/v1/` . 
+
+Prompt odoslaný modelu Mistral obsahuje otázky aj vyhľadané úryvky podobné otázke. Model potom poskytne odpoveď v prirodzenom jazyku. 
 
 ```python 
 pip install faiss-cpu
@@ -80,7 +96,8 @@ chunk_size = 2048
 chunks = [text[i:i + chunk_size] for i in range(0, len(text), chunk_size)]
 len(chunks)
 
-embed_model_name = "embed-v-4-0" # Cohere Embed v4
+# Deploy text-embedding-3-small version 1; use it for both documents and queries.
+embed_model_name = os.environ.get("AZURE_INFERENCE_EMBEDDINGS_MODEL", "text-embedding-3-small")
 
 # The same client is used to create embeddings
 embed_response = client.embeddings.create(
@@ -94,10 +111,11 @@ text_embeddings = []
 for item in embed_response.data:
     length = len(item.embedding)
     text_embeddings.append(item.embedding)
-text_embeddings = np.array(text_embeddings)
+text_embeddings = np.array(text_embeddings, dtype=np.float32)
 
 
 d = text_embeddings.shape[1]
+# Rebuild from these new document vectors; do not reuse an index from another model.
 index = faiss.IndexFlatL2(d)
 index.add(text_embeddings)
 
@@ -108,7 +126,7 @@ question_embedding = client.embeddings.create(
     model=embed_model_name
 )
 
-question_embeddings = np.array(question_embedding.data[0].embedding)
+question_embeddings = np.array(question_embedding.data[0].embedding, dtype=np.float32)
 
 
 D, I = index.search(question_embeddings.reshape(1, -1), k=2) # distance, index
@@ -140,24 +158,24 @@ print(chat_response.choices[0].message.content)
 ```
 
 ## Mistral Small 
-Mistral Small je ďalší model z rodiny Mistral v kategórii prémiových/podnikových modelov. Ako názov naznačuje, ide o Small Language Model (SLM). Výhody používania Mistral Small sú: 
-- Úspora nákladov v porovnaní s Mistral LLM ako Mistral Large a NeMo - zníženie ceny o 80%
-- Nízka latencia - rýchlejšia odpoveď v porovnaní s Mistral LLM
-- Flexibilita - môže byť nasadený v rôznych prostrediach s menšími obmedzeniami na potrebné zdroje. 
+Mistral Small je ďalší model z rodiny Mistral v kategórii prémiových/podnikových modelov. Ako naznačuje názov, tento model je malý jazykový model (SLM). Výhody používania Mistral Small sú: 
+- Úspora nákladov v porovnaní s LLM modelmi Mistral, ako sú Mistral Large a NeMo – o 80 % nižšia cena
+- Nízka latencia – rýchlejšia odpoveď v porovnaní s LLM modelmi Mistral
+- Flexibilita – možno ho nasadiť v rôznych prostrediach s menšími obmedzeniami na požadované zdroje. 
 
 
-Mistral Small je vhodný pre: 
-- Úlohy na báze textu ako sumarizácia, sentimentálna analýza a preklad. 
+Mistral Small je vhodný na: 
+- Textové úlohy, ako sú sumarizácia, analýza sentimentu a preklad. 
 - Aplikácie s častými požiadavkami vďaka jeho nákladovej efektívnosti 
-- Úlohy kódu s nízkou latenciou ako kontrola a návrhy kódu 
+- Úlohy súvisiace s kódom, ktoré vyžadujú nízku latenciu, ako sú kontrola a návrhy kódu 
 
-> **Poznámka:** Pôvodný model `Mistral-small` bol z Microsoft Foundry odstránený. Ukážky používajú `mistral-small-2503` (Mistral Small 3.1). Modely sú postupne ukončované, takže si skontrolujte [plán ukončovania modelov Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst) a použite najnovší Mistral Small dostupný vo vašom Foundry katalógu, pokiaľ bol tento ukončený.
+> **Prekážka súvisiaca so životným cyklom:** `mistral-small-2503` bol označený ako zastaraný dňa **9. októbra 2026** a jeho poskytovanie sa skončí **15. februára 2027**. Pre toto cvičenie nezačínajte nové nasadenie. Pozrite si [harmonogram ukončovania modelov Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst); náhrada musí zachovať cieľ tohto porovnania zameraný na Mistral a mať overený kontrakt API.
 
 ## Porovnanie Mistral Small a Mistral Large 
 
 Na zobrazenie rozdielov v latencii medzi Mistral Small a Large spustite nasledujúce bunky. 
 
-Mali by ste vidieť rozdiel v dobách odozvy medzi 3-5 sekundami. Tiež si všimnite dĺžky a štýlu odpovedí na rovnaký prompt.  
+Mali by ste vidieť rozdiel v časoch odpovede 3 až 5 sekúnd. Všimnite si aj dĺžku a štýl odpovedí na rovnaký prompt.  
 
 ```python 
 
@@ -233,26 +251,26 @@ print(response.choices[0].message.content)
 
 ## Mistral NeMo
 
-Mistral NeMo je otvorený model uvoľnený pod licenciou Apache 2.0. 
+Mistral NeMo je otvorený model vydaný pod licenciou Apache 2.0. 
 
-Je vnímaný ako vylepšenie skoršieho open source LLM od Mistral, Mistral 7B. 
+Považuje sa za vylepšenie staršieho open-source LLM od spoločnosti Mistral, modelu Mistral 7B. 
 
-Niektoré ďalšie vlastnosti modelu NeMo sú: 
+Medzi ďalšie vlastnosti modelu NeMo patria: 
 
-- *Efektívnejšie tokenizovanie:* Tento model používa tokenizér Tekken namiesto bežnejšieho tiktoken. To umožňuje lepší výkon v rôznych jazykoch a kóde. 
+- *Efektívnejšia tokenizácia:* Tento model používa tokenizér Tekken namiesto častejšie používaného tiktoken. To umožňuje lepší výkon pri viacerých jazykoch a kóde. 
 
-- *Doladenie:* Základný model je dostupný na doladenie. To poskytuje väčšiu flexibilitu pre prípady, kde je doladenie potrebné. 
+- *Doladenie:* Základný model je dostupný na doladenie. To umožňuje väčšiu flexibilitu v prípadoch použitia, kde môže byť doladenie potrebné. 
 
-- *Natívne volanie funkcií* - Rovnako ako Mistral Large, aj tento model bol trénovaný na volanie funkcií. To ho robí jedinečným ako jeden z prvých open source modelov s touto vlastnosťou. 
+- *Volanie funkcií:* Mistral natrénoval NeMo na volanie funkcií, čo znamená, že model môže požiadať váš kód o spustenie nástroja. Vaše runtime prostredie musí tiež podporovať volanie nástrojov. Pri tomto overovaní Foundry Local zamietol požiadavku na nástroj v podobe funkcie pre CPU variant NeMo, preto najprv otestujte vlastné nastavenie.
 
 
 ### Porovnanie tokenizérov 
 
-V tejto ukážke uvidíme, ako Mistral NeMo spracováva tokenizáciu v porovnaní s Mistral Large. 
+V tejto ukážke sa pozrieme na to, ako Mistral NeMo spracúva tokenizáciu v porovnaní s Mistral Large. 
 
-Obe ukážky používajú rovnaký prompt. Mistral NeMo predstavil Tekken tokenizér, ktorý potrebuje menej tokenov ako starší SentencePiece tokenizér používaný skoršími verziami Mistral Large. Mistral Large 3 teraz používa tiež Tekken, takže by ste mali vidieť, že obe ukážky vrátia rovnaký počet tokenov. 
+Obe ukážky používajú rovnaký prompt. Mistral NeMo priniesol tokenizér Tekken, ktorý potrebuje menej tokenov než starší tokenizér SentencePiece používaný v skorších verziách Mistral Large. Mistral Large 3 teraz tiež používa Tekken, takže by obe ukážky mali vrátiť rovnaký počet tokenov. 
 
-> **Poznámka:** Mistral NeMo už nie je ponúkaný v katalógu modelov Microsoft Foundry. Ukážky tokenizéra nižšie bežia lokálne s balíkom `mistral-common`, ktorý sťahuje tokenizér súborov každého modelu z Hugging Face, takže nepotrebujú nasadenie modelu ani API kľúč.
+> **Poznámka:** Mistral NeMo sa už v katalógu modelov Microsoft Foundry neponúka. Nižšie uvedené ukážky tokenizérov sa spúšťajú lokálne s balíkom `mistral-common` , ktorý stiahne súbor tokenizéra každého modelu z Hugging Face, takže nepotrebujú nasadenie modelu ani kľúč API.
 
 ```bash
 pip install "mistral-common[hf-hub]"
@@ -370,9 +388,9 @@ tokens, text = tokenized.tokens, tokenized.text
 print(len(tokens))
 ```
 
-## Učenie tu nekončí, pokračujte v ceste
+## Učenie sa tu nekončí, pokračujte ďalej
 
-Po dokončení tejto lekcie si pozrite našu [kolekciu učenia o generatívnej AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), aby ste pokračovali v zdokonaľovaní svojich znalostí o generatívnej AI!
+Po dokončení tejto lekcie si pozrite našu [vzdelávaciu kolekciu Generative AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a pokračujte v rozvíjaní svojich znalostí o generatívnej AI!
 
 ---
 

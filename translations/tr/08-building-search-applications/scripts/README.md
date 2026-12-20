@@ -1,8 +1,8 @@
-# Transkripsiyon verisi hazırlama
+# Transkripsiyon verilerini hazırlama
 
-Transkripsiyon verisi hazırlama betikleri, YouTube video transkriptlerini indirir ve Semantic Search with OpenAI Embeddings and Functions örneğiyle kullanılmak üzere hazırlar.
+Transkripsiyon verilerini hazırlama betikleri, YouTube video transkriptlerini indirir ve OpenAI Embeddings ve Functions ile Anlamsal Arama örneğinde kullanılmak üzere hazırlar.
 
-Transkripsiyon verisi hazırlama betikleri, Windows 11, macOS Ventura ve Ubuntu 22.04'ün en son sürümlerinde test edilmiştir (ve üzeri).
+Transkripsiyon verilerini hazırlama betikleri, Windows 11, macOS Ventura ve Ubuntu 22.04'ün en son sürümlerinde test edilmiştir (ve üzeri).
 
 ## Gerekli Azure OpenAI Service kaynaklarını oluşturma
 
@@ -13,9 +13,9 @@ Transkripsiyon verisi hazırlama betikleri, Windows 11, macOS Ventura ve Ubuntu 
 1. Bir kaynak grubu oluşturun
 
 > [!NOTE]
-> Bu yönergelerde, East US bölgesindeki "semantic-video-search" adlı kaynak grubunu kullanıyoruz.
-> Kaynak grubunun adını değiştirebilirsiniz; ancak kaynakların konumunu değiştirirken, 
-> şunu kontrol edin: [model kullanılabilirliği tablosunu](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> Bu yönergelerde, Doğu ABD'de "semantic-video-search" adlı kaynak grubunu kullanıyoruz.
+> Kaynak grubunun adını değiştirebilirsiniz; ancak kaynakların konumunu değiştirirken 
+> şunu kontrol edin: [model kullanılabilirlik tablosu](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -38,8 +38,8 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Aşağıdaki modelleri dağıtın:
-   - `text-embedding-3-small` sürümü `1`, şu dağıtım adıyla `text-embedding-3-small`
-   - `gpt-5-mini` adıyla `gpt-5-mini`
+   - `text-embedding-3-small` sürüm `1`, adı `text-embedding-3-small`
+   - `gpt-6-luna` sürüm `2026-09-22`, adı `gpt-6-luna`; önce [sağlayıcı yaşam döngüsü incelemesini](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) ve bölgesel kullanılabilirliği kontrol edin
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,11 +53,12 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## Gerekli yazılımlar
@@ -66,24 +67,24 @@ az cognitiveservices account deployment create \
 
 ## Ortam değişkenleri
 
-YouTube transkripsiyon verisi hazırlama betiklerini çalıştırmak için aşağıdaki ortam değişkenleri gereklidir.
+YouTube transkripsiyon verilerini hazırlama betiklerini çalıştırmak için aşağıdaki ortam değişkenleri gereklidir.
 
 ### Windows'ta
 
-Değişkenleri şu konuma eklemeniz önerilir: `user` ortam değişkenleri.
+Değişkenleri şu ortama eklemeniz önerilir: `user` ortam değişkenleri.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` için [USER] > `New`.
 
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
 ### Linux ve macOS'te
 
-Aşağıdaki export komutlarını şuraya eklemeniz önerilir: `~/.bashrc` veya `~/.zshrc` dosyasına.
+Aşağıdaki dışa aktarma komutlarını şu dosyaya eklemeniz önerilir: `~/.bashrc` veya `~/.zshrc` dosyası.
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -93,7 +94,7 @@ export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
 export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Gerekli Python kitaplıklarını yükleyin
+## Gerekli Python kitaplıklarını yükleme
 
 Veri hazırlama betikleri bu depoda yer alır; ayrı bir örnek depoyu klonlamanız gerekmez. Depo kök dizininden betikler klasörüne girin ve bir sanal ortam oluşturun.
 
@@ -115,9 +116,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## YouTube transkripsiyon verisi hazırlama betiklerini çalıştırma
+## YouTube transkripsiyon verilerini hazırlama betiklerini çalıştırma
 
-İşletim sisteminize uygun komutu `08-building-search-applications/scripts` klasöründen çalıştırın. Betikler YouTube Data API'yi ve Azure OpenAI'yi çağırır; bu işlemler ücretlendirmeye tabi olabilir.
+İşletim sisteminize uygun komutu şu klasörden çalıştırın: `08-building-search-applications/scripts` Betikler YouTube Data API'yi ve Azure OpenAI'yi çağırır; bu işlemler ücretlendirmeye neden olabilir.
 
 ### Windows'ta
 
@@ -131,7 +132,7 @@ python -m pip install -r requirements.txt
 ./prepare_transcripts_ai_show.sh
 ```
 
-Üç dakikalık arama dizini şu konuma yazılır: `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Üç dakikalık arama dizini şuraya yazılır: `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

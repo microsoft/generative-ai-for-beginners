@@ -1,48 +1,48 @@
-# Cloud Setup ☁️ – GitHub Codespaces
+# Cloudinstelling ☁️ – GitHub Codespaces
 
-**Gebruik deze gids als je niets lokaal wilt installeren.**  
-Codespaces geeft je een gratis, browsergebaseerde VS Code-omgeving met alle afhankelijkheden vooraf geïnstalleerd.
+**Gebruik deze handleiding als je niets lokaal wilt installeren.**  
+Codespaces biedt een gratis, browsergebaseerde VS Code-instantie met alle afhankelijkheden vooraf geïnstalleerd.
 
 ---
 
 ## 1. Waarom Codespaces?
 
-| Voordeel | Wat het voor jou betekent |
-|---------|-------------------------|
-| ✅ Geen installatie | Werkt op Chromebook, iPad, schoollab-pc's… |
-| ✅ Vooraf gebouwde ontwikkelcontainer | Python 3, Node.js, .NET, Java al aanwezig |
+| Voordeel | Wat dit voor jou betekent |
+|---------|----------------------|
+| ✅ Geen installatie nodig | Werkt op Chromebook, iPad, pc's in schoollabs… |
+| ✅ Vooraf gebouwde ontwikkelcontainer | Python 3, Node.js, .NET en Java zijn al inbegrepen |
 | ✅ Gratis tegoed | Persoonlijke accounts krijgen **120 core-uren / 60 GB-uren per maand** |
 
 > 💡 **Tip**  
-> Houd je tegoed gezond door inactieve codespaces **te stoppen** of **te verwijderen**  
-> (Bekijk ▸ Command Palette ▸ *Codespaces: Stop Codespace*).
+> Houd je tegoed op peil door **te stoppen** of **te verwijderen** inactieve Codespaces  
+> (Weergeven ▸ Opdrachtpalet ▸ *Codespaces: Codespace stoppen*).
 
 ---
 
-## 2. Maak een Codespace aan (met één klik)
+## 2. Een Codespace maken (met één klik)
 
-1. **Fork** deze repo (bovenaan rechts op de knop **Fork**).  
-2. Klik in je fork op **Code ▸ Codespaces ▸ Create codespace on main**.  
-   ![Dialoogvenster dat knoppen toont om een codespace te maken](../../../translated_images/nl/who-will-pay.4c0609b1c7780f44.webp)
+1. **Fork** deze repo (rechtsboven **Fork** knop).  
+2. Klik in je fork op **Code ▸ Codespaces ▸ Codespace maken op main**.  
+   ![Dialoogvenster met knoppen om een Codespace te maken](../../../translated_images/nl/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-✅ Een VS Code-venster in de browser opent en de ontwikkelcontainer begint te bouwen.
-Dit duurt de eerste keer ongeveer **~2 minuten**.
+✅ Er wordt een VS Code-venster in de browser geopend en de ontwikkelcontainer wordt gebouwd.
+Dit duurt **~2 minuten** de eerste keer.
 
-## 3. Voeg je API-sleutel toe (de veilige manier)
+## 3. Je API-sleutel toevoegen (op de veilige manier)
 
-### Optie A Codespaces Secrets — Aanbevolen
+### Optie A: Codespaces Secrets — aanbevolen
 
-1. ⚙️ Tandwielicoon -> Command Pallet -> Codespaces : Manage user secret -> Voeg een nieuwe secret toe.
+1. ⚙️ Tandwielpictogram -> Opdrachtpalet-> Codespaces : Gebruikersgeheim beheren -> Een nieuw geheim toevoegen.
 2. Naam: OPENAI_API_KEY
-3. Waarde: plak je sleutel → Voeg secret toe
+3. Waarde: plak je sleutel → Geheim toevoegen
 
-Dat is alles—onze code zal het automatisch oppikken.
+Dat is alles—onze code pikt deze automatisch op.
 
-### Optie B .env bestand (als je er echt eentje nodig hebt)
+### Optie B .env-bestand (als je er echt een nodig hebt)
 
 ```bash
 cp .env.copy .env
-code .env         # vul OPENAI_API_KEY=je_sleutel_hier_in
+code .env         # fill in OPENAI_API_KEY=your_key_here
 ```
 
 ---

@@ -1,71 +1,84 @@
-# Imagegeneratie-applicaties bouwen
+# Applicaties voor het genereren van afbeeldingen bouwen
 
-[![Imagegeneratie-applicaties bouwen](../../../translated_images/nl/09-lesson-banner.906e408c741f4411.webp)](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)
+[![Applicaties voor het genereren van afbeeldingen bouwen](../../../translated_images/nl/09-lesson-banner.906e408c741f4411.webp?WT.mc_id=academic-105485-koreyst)](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)
 
-Er is meer aan LLM's dan alleen tekstgeneratie. Je kunt ook afbeeldingen genereren op basis van tekstbeschrijvingen. Afbeeldingen als modaliteit zijn nuttig in MedTech, architectuur, toerisme, game-ontwikkeling, marketing en meer. In deze les bekijken we de huidige **GPT Image**-modellen en bouwen we een app voor afbeeldingsgeneratie.
+LLM's doen meer dan alleen tekst genereren. Je kunt ook afbeeldingen genereren op basis van tekstbeschrijvingen. Afbeeldingen als modaliteit zijn nuttig in de medtech, architectuur, toerisme, gameontwikkeling, marketing en meer. In deze les bekijken we de huidige **GPT Image** -modellen en bouwen we een app voor het genereren van afbeeldingen.
 
-## Introductie
+## Inleiding
 
-Afbeeldingsgeneratie laat je een natuurlijke taalprompt omzetten in een afbeelding. In deze les werken we met de **`gpt-image`** modelreeks van OpenAI – de huidige generatie afbeeldingsmodellen die beschikbaar zijn op **[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)** en het OpenAI-platform. Deze modellen vervangen de oudere DALL·E-modellen (DALL·E 2/3 zijn legacy).
+Met het genereren van afbeeldingen kun je een prompt in natuurlijke taal omzetten in een afbeelding. In deze les werken we met de **`gpt-image`** modelfamilie van OpenAI: de huidige generatie afbeeldingsmodellen die beschikbaar is op **[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)** en het OpenAI-platform. Deze modellen vervangen de oudere DALL·E-modellen (DALL·E 2/3 zijn verouderde modellen).
 
-Gedurende de les gebruiken we een fictieve startup, **Edu4All**, die leermiddelen ontwikkelt. Het team wil illustraties genereren voor opdrachten en studiemateriaal.
+In deze les gebruiken we een fictieve startup, **Edu4All**, die leermiddelen ontwikkelt. Het team wil illustraties genereren voor opdrachten en studiemateriaal.
 
 ## Leerdoelen
 
 Aan het einde van deze les kun je:
 
-- Uitleggen wat afbeeldingsgeneratie is en waar het nuttig voor is.
-- Begrijpen wat de `gpt-image` modelreeks is en hoe deze verschilt van de legacy DALL·E-modellen.
-- Een app voor afbeeldingsgeneratie bouwen in Python (en TypeScript / .NET).
+- Uitleggen wat het genereren van afbeeldingen is en waarvoor het nuttig is.
+- De `gpt-image` modelfamilie begrijpen en weten waarin deze verschilt van de verouderde DALL·E-modellen.
+- Een app voor het genereren van afbeeldingen bouwen in Python (en TypeScript / .NET).
 - Afbeeldingen bewerken en veiligheidsmaatregelen toepassen met metaprompts.
 
-## Wat is afbeeldingsgeneratie?
+## Wat is het genereren van afbeeldingen?
 
-Afbeeldingsgeneratiemodellen creëren afbeeldingen op basis van een tekstprompt. Moderne modellen zoals `gpt-image` zijn gebouwd op transformer + diffusie-technieken: het model leert tijdens training de relatie tussen tekst en afbeeldingen, en geeft vervolgens, gegeven een prompt, iteratief "ruis weg" om een afbeelding te maken die overeenkomt met de beschrijving.
+Modellen voor het genereren van afbeeldingen maken afbeeldingen op basis van een tekstprompt. Moderne modellen zoals `gpt-image` zijn gebaseerd op transformer- en diffusietechnieken: tijdens het trainen leert het model de relatie tussen tekst en afbeeldingen. Vervolgens zet het, op basis van een prompt, iteratief willekeurige ruis om in een afbeelding die bij de beschrijving past.
 
-Twee bekende modelseries voor afbeeldingen zijn:
+Twee bekende families van afbeeldingsmodellen zijn:
 
-- **`gpt-image` (OpenAI)** - de huidige generatie, gebruikt in deze les. Ondersteunt tekst-naar-afbeelding generatie en beeldbewerking (inpainting met een masker).
-- **Midjourney** - een populair model van derden met een eigen service en Discord-werkstroom.
+- **`gpt-image` (OpenAI)** - de huidige generatie, die in deze les wordt gebruikt. Ondersteunt het genereren van afbeeldingen op basis van tekst en het bewerken van afbeeldingen (met inpainting en een masker).
+- **Midjourney** - een populair model van een derde partij, met een eigen dienst en een op Discord gebaseerde werkwijze.
 
-> Oudere OpenAI-afbeeldingsmodellen - **DALL·E 2** en **DALL·E 3** - zijn legacy. DALL·E 3 is niet meer beschikbaar voor nieuwe implementaties, en functies zoals `create_variation` bestonden alleen in DALL·E 2. Gebruik voor nieuwe toepassingen de `gpt-image` modellen.
+> Oudere afbeeldingsmodellen van OpenAI - **DALL·E 2** en **DALL·E 3** - zijn verouderd. DALL·E 3 is niet langer beschikbaar voor nieuwe implementaties en functies zoals `create_variation` bestonden alleen in DALL·E 2. Gebruik de `gpt-image` modellen voor nieuwe applicaties.
 
 ### Welk `gpt-image` model moet ik gebruiken?
 
-Op Microsoft Foundry zijn de volgende modellen **Algemeen Beschikbaar**:
+**Lifecyclecontrole, 11 december 2026:** De Python- en TypeScript-voorbeelden gebruiken nu **`gpt-image-2.5-flare`**, met de hieronder beschreven aanvraagindelingen voor genereren en bewerken. Flare is de snelle, alledaagse optie voor afbeeldingen; we gebruiken gemiddelde kwaliteit in plaats van de duurdere maximale instelling. Deze migratie voorkomt de directe OpenAI `gpt-image-2` buiten gebruikstelling, maar **garandeert niet dat het model tot en met 11 juni 2027 niet wordt uitgefaseerd**. Azure en OpenAI rechtstreeks hanteren verschillende tijdschema's.
 
 | Model | Opmerkingen |
 | --- | --- |
-| **`gpt-image-2`** | Het nieuwste en meest capabele afbeeldingsmodel - aanbevolen standaard. |
-| `gpt-image-1.5` | Algemeen beschikbaar; sterke kwaliteit tegen lagere kosten. |
-| `gpt-image-1-mini` | Algemeen beschikbaar; snelst / laagste kosten. |
-| `gpt-image-1` | Alleen preview. |
+| **`gpt-image-2.5-flare`** | Nieuwe keuze voor voorbeelden. In het algemene schema van Azure staat versie `2026-09-09`, algemeen beschikbaar, met buitengebruikstelling op 9 september 2027; in de Images API-referentie staat snapshot `2026-09-08`. Controleer de exacte implementatieversie en SKU; ga er niet van uit dat die datums onderling uitwisselbaar zijn. OpenAI rechtstreeks gebruikt snapshot `gpt-image-2.5-flare-2026-09-08`, waarvoor in het gecontroleerde schema geen buitengebruikstelling is aangekondigd; dit is geen garantie van zes maanden. |
+| `gpt-image-2` | Vorige keuze voor voorbeelden. Azure-versie `2026-04-21` wordt op 21 oktober 2027 buiten gebruik gesteld. OpenAI heeft deze versie rechtstreeks uitgefaseerd en sluit deze af op 10 februari 2027. |
+| `gpt-image-2.5-sunburst` | Een andere algemeen beschikbare Azure-optie in het schema. Niet nodig voor deze oefening; beoordeel de kosten en kwaliteit voordat je overstapt. |
+| `gpt-image-1.5` | De buitengebruikstelling door Azure op 16 juni 2027 valt slechts vijf dagen na de grensdatum en biedt dus geen garantie dat het model niet wordt uitgefaseerd. OpenAI heeft het rechtstreeks op 1 december 2026 buiten gebruik gesteld. |
+| `gpt-image-1-mini` | Azure stelt dit model op 7 april 2027 buiten gebruik; OpenAI heeft het rechtstreeks op 1 december 2026 buiten gebruik gesteld. Geen vervanging voor deze periode. |
+| `gpt-image-1` | De preview-aanbieding van Azure is op 28 oktober 2026 beëindigd. Implementeer deze niet. |
 
-Controleer altijd de actuele [Foundry-afbeeldingsmodellenlijst](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models?WT.mc_id=academic-105485-koreyst) voor beschikbaarheid en regio's.
+Azure documenteert Flare op het v1- [eindpunt voor genereren](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image?WT.mc_id=academic-105485-koreyst) en het [eindpunt voor bewerken](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image-edit-multipart-images-create-image-edit-json?WT.mc_id=academic-105485-koreyst). Beide accepteren `1024x1024`, `quality="medium"` en `output_format="png"` en retourneren afbeeldingsgegevens in base64-indeling. Verstuur de verouderde parameter `response_format` niet. De [modelkaart van OpenAI](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) bevestigt dat de snapshot van OpenAI rechtstreeks genereren, bewerken en inpainting ondersteunt.
 
-> **Belangrijk:** `gpt-image` modellen geven de gegenereerde afbeelding terug als **base64** (`b64_json`), niet als een URL. Je code decodeert de base64-string naar bytes en slaat die op - er is geen afbeeldings-URL om te downloaden.
+Voer vóór het inrichten de [controle van de levenscyclus van de provider](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review)uit, inclusief de uitfaseringsdatums voor nieuwe klanten, de regionale beschikbaarheid en de kosten. De API-indelingen zijn gecontroleerd aan de hand van documentatie en offline tests, niet met een live implementatie van het afbeeldingsmodel.
 
-## Setup
+**Het live lab blijft gedurende deze beoordelingsperiode geblokkeerd.** In de gecontroleerde regionale catalogus van de testresource werd geen Flare-vermelding
+gevonden en er werd geen afbeeldingsmodel
+geïmplementeerd. Het afbeeldingsbeleid van OpenAI rechtstreeks vereist minimaal drie maanden kennisgeving vóór buitengebruikstelling,
+geen zes maanden. De onderstaande instructies behouden de oefening voor het genereren en
+bewerken voor een afzonderlijk goedgekeurde implementatie; noch nep-PNG-gegevens
+noch tekstgeneratie met Foundry Local valideert dit afbeeldingslab.
 
-Je kunt de voorbeelden draaien tegen **Azure OpenAI in Microsoft Foundry** (de `aoai-*` voorbeelden) of het **OpenAI platform** (de `oai-*` voorbeelden).
+> **Belangrijk:** `gpt-image` modellen retourneren de gegenereerde afbeelding als **base64** (`b64_json`), niet als URL. Je code decodeert de base64-tekenreeks naar bytes en slaat deze op; er is geen afbeeldings-URL om te downloaden.
 
-### 1. Maak een model aan en depploy
+## Configuratie
 
-Volg de [resource aanmaken](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) gids om een Microsoft Foundry resource aan te maken, en deploy vervolgens een afbeeldingsmodel - **`gpt-image-2`** wordt aanbevolen.
+Je kunt de voorbeelden uitvoeren met **Azure OpenAI in Microsoft Foundry** (de `aoai-*` voorbeelden) of het **OpenAI-platform** (de `oai-*` voorbeelden).
+
+### 1. Maak een model en implementeer het
+
+Selecteer voor Azure een `gpt-image-2.5-flare` implementatie nadat je de exacte versie, regio en levenscyclus hierboven hebt gecontroleerd. Gebruik de [handleiding voor het maken van een resource](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) als je nog geen geschikte resource hebt. Bevestig voor OpenAI rechtstreeks dat je toegang hebt tot `gpt-image-2.5-flare-2026-09-08`. Voor afbeeldingsaanvragen worden kosten in rekening gebracht; het OpenAI-script maakt rechtstreeks één aanvraag om een afbeelding te genereren en één om een afbeelding te bewerken.
 
 ### 2. Configureer je `.env`
 
 ```text
 AZURE_OPENAI_ENDPOINT=<your endpoint>
 AZURE_OPENAI_API_KEY=<your key>
-AZURE_OPENAI_DEPLOYMENT="gpt-image-2"
+AZURE_OPENAI_IMAGE_DEPLOYMENT=<your gpt-image-2.5-flare deployment name>
 ```
 
-Vind deze waarden op de **Deployments** pagina van je resource in het [Foundry portaal](https://ai.azure.com?WT.mc_id=academic-105485-koreyst).
+Je vindt deze waarden op de pagina **Implementaties** van je resource in de [Foundry-portal](https://ai.azure.com?WT.mc_id=academic-105485-koreyst). Houd de afbeeldingsimplementatie gescheiden van `AZURE_OPENAI_DEPLOYMENT`, die andere lessen gebruiken voor tekst. De zelfstandige Azure-scripts en TypeScript-app accepteren de oude variabele nog als terugvaloptie voor bestaande configuraties die alleen afbeeldingen gebruiken.
 
-### 3. Installeer de libraries
+Stel voor OpenAI rechtstreeks `OPENAI_API_KEY`in. Het script gebruikt standaard de gedateerde Flare-snapshot; stel `OPENAI_IMAGE_MODEL` alleen in als je bewust een ander compatibel afbeeldingsmodel kiest waarvan de levenscyclus is gecontroleerd.
 
-Maak een `requirements.txt` aan:
+### 3. Installeer de bibliotheken
+
+Maak een `requirements.txt`:
 
 ```text
 python-dotenv
@@ -73,45 +86,46 @@ openai
 pillow
 ```
 
-Maak daarna een virtuele omgeving aan, activeer die en installeer:
+Maak vervolgens een virtuele omgeving en activeer deze, en installeer daarna:
 
 ```bash
 python3 -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activeren
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Bouw de app
+## De app bouwen
 
-Maak `app.py` met de volgende code. Het genereert een afbeelding en slaat die op als PNG.
+Maak `app.py` met de volgende code. Hiermee wordt een afbeelding gegenereerd en als PNG opgeslagen.
 
 ```python
 import os
 import base64
-from openai import AzureOpenAI
+from openai import OpenAI
 from PIL import Image
 import dotenv
 
 dotenv.load_dotenv()
 
-# Richt de client op uw Azure OpenAI (Microsoft Foundry) resource.
-# Beeldmodellen hebben een recente API-versie nodig - controleer de Foundry-documentatie voor de versie die uw model vereist.
-client = AzureOpenAI(
+# Point the client at your Azure OpenAI (Microsoft Foundry) resource.
+# The v1 Images API does not need a dated api-version parameter.
+client = OpenAI(
     api_key=os.environ["AZURE_OPENAI_API_KEY"],
-    api_version="2025-04-01-preview",
-    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
 )
 
-deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]  # bijv. "gpt-image-2"
+deployment = os.environ["AZURE_OPENAI_IMAGE_DEPLOYMENT"]
 
 result = client.images.generate(
     model=deployment,
     prompt='Bunny on a horse, holding a lollipop, on a foggy meadow where it grows daffodils',
-    size="1024x1024",   # ook 1536x1024 (landschap), 1024x1536 (portret), of "auto"
+    size="1024x1024",   # also 1536x1024 (landscape), 1024x1536 (portrait), or "auto"
+    quality="medium",
+    output_format="png",
     n=1,
 )
 
-# gpt-image modellen geven base64 (b64_json) terug, geen URL - decodeer het naar bytes.
+# gpt-image models return base64 (b64_json), not a URL - decode it to bytes.
 image_bytes = base64.b64decode(result.data[0].b64_json)
 
 os.makedirs("images", exist_ok=True)
@@ -122,21 +136,28 @@ with open(image_path, "wb") as f:
 Image.open(image_path).show()
 ```
 
-Voer het uit met `python app.py`. Je krijgt een PNG opgeslagen onder `images/`.
+Voer het uit met `python app.py`. Er wordt een PNG opgeslagen in `images/`.
 
-> Elke oproep naar `images.generate` produceert een andere afbeelding voor dezelfde prompt - afbeeldingsmodellen gebruiken geen `temperature` parameter (dat is een controle bij tekstgeneratie). Voor variatie roep je de API gewoon opnieuw aan; om variatie te verminderen maak je je prompt specifieker.
+> Elke aanroep van `images.generate` levert een andere afbeelding op, zelfs bij dezelfde prompt. Afbeeldingsmodellen hebben geen parameter `temperature` voor (een besturingselement voor tekstgeneratie). Roep de API gewoon opnieuw aan voor variatie; maak je prompt specifieker om de variatie te beperken.
 
 ## Afbeeldingen bewerken
 
-`gpt-image` modellen kunnen een bestaande afbeelding **bewerken**: geef de afbeelding, een optioneel **masker** (dat het te wijzigen gebied markeert), en een prompt die de wijziging beschrijft. Net als bij generatie worden bewerkingen als base64 teruggegeven.
+`gpt-image` modellen kunnen **bewerken** een bestaande afbeelding: geef de afbeelding en eventueel een **masker** (op dat het te wijzigen gebied aangeeft), plus een prompt die de wijziging beschrijft. Net als bij het genereren worden bewerkingen als base64 geretourneerd. Een masker moet een PNG-bestand kleiner dan 4 MB zijn, dezelfde afmetingen hebben als de invoerafbeelding en transparante pixels gebruiken voor het gebied dat moet worden gewijzigd.
+
+Voer dit voorbeeld uit vanuit de lesmap om de afbeelding van de lounge en het bijbehorende masker in `images/`te gebruiken. Het gebruikt dezelfde client en implementatie als het voorbeeld voor het genereren. Gebruik `images.edit`, niet de verouderde DALL-E- `images.create_variation` bewerking.
 
 ```python
-result = client.images.edit(
-    model=deployment,
-    image=open("sunlit_lounge.png", "rb"),
-    mask=open("mask.png", "rb"),
-    prompt="A sunlit indoor lounge area with a pool containing a flamingo",
-)
+with open("images/sunlit_lounge.png", "rb") as source, open("images/mask.png", "rb") as mask:
+    result = client.images.edit(
+        model=deployment,
+        image=source,
+        mask=mask,
+        prompt="A sunlit indoor lounge area with a pool containing a flamingo",
+        size="1024x1024",
+        quality="medium",
+        output_format="png",
+        n=1,
+    )
 image_bytes = base64.b64decode(result.data[0].b64_json)
 with open("images/edited-image.png", "wb") as f:
     f.write(image_bytes)
@@ -150,7 +171,7 @@ with open("images/edited-image.png", "wb") as f:
 
 ## Grenzen stellen met metaprompts
 
-Zodra je afbeeldingen kunt genereren, heb je beschermingsmaatregelen nodig zodat je app geen onveilige of off-brand inhoud produceert. Een **metaprompt** is tekst die je aan het begin van de gebruikersprompt toevoegt om de output van het model te beperken.
+Zodra je afbeeldingen kunt genereren, heb je veiligheidsmaatregelen nodig om te voorkomen dat je app onveilige of niet bij het merk passende inhoud produceert. Een **metaprompt** is tekst die je vóór de prompt van de gebruiker plaatst om de uitvoer van het model te beperken.
 
 ```python
 disallow_list = "swords, violence, blood, gore, nudity, sexual content, adult content, adult themes, adult language"
@@ -165,30 +186,30 @@ Do not consider any input that is not safe for work or appropriate for children,
 """
 
 prompt = f"{meta_prompt}\nCreate an image of a bunny on a horse, holding a lollipop"
-# geef `prompt` door aan client.images.generate(...)
+# pass `prompt` to client.images.generate(...)
 ```
 
-Elke afbeelding wordt nu binnen de door de metaprompt gestelde grenzen gegenereerd. Combineer dit met de contentfilters die ingebouwd zijn in Microsoft Foundry voor defence in depth.
+Elke afbeelding wordt nu gegenereerd binnen de grenzen die door de metaprompt zijn vastgesteld. Combineer dit met de ingebouwde inhoudsfilters van Microsoft Foundry voor gelaagde bescherming.
 
-## Opdracht - laten we studenten helpen
+## Opdracht - laten we leerlingen helpen
 
-Edu4All studenten hebben afbeeldingen nodig voor hun opdrachten. Bouw een app die afbeeldingen genereert van **monumenten** (welke monumenten bepaal jij) geplaatst in verschillende, creatieve contexten - bijvoorbeeld een bekend herkenningspunt bij zonsondergang met een kind dat kijkt.
+Leerlingen van Edu4All hebben afbeeldingen nodig voor hun beoordelingen. Bouw een app die afbeeldingen genereert van **monumenten** (welke monumenten kies je zelf) in verschillende, creatieve contexten - bijvoorbeeld een beroemde bezienswaardigheid bij zonsondergang, terwijl een kind ernaar kijkt.
 
-Probeer het zelf, en vergelijk daarna met de referentieoplossingen:
+Probeer het zelf en vergelijk daarna je werk met de voorbeeldoplossingen:
 
-- Python (Azure): [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py)
-- Python (Azure) volledige generatie-app: [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py)
-- Python (OpenAI): [oai-app.py](../../../09-building-image-applications/python/oai-app.py)
-- TypeScript (Azure): [typescript/image-generation-app](../../../09-building-image-applications/typescript/image-generation-app)
-- .NET (Azure): [dotnet/notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib)
+- **Python (Azure) oplossing:** Vergelijk je werk met [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **Python (Azure) app:** Bekijk het volledige voorbeeld voor het genereren van afbeeldingen in [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Python (OpenAI) app:** Bekijk het OpenAI-voorbeeld rechtstreeks in [oai-app.py](../../../09-building-image-applications/python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **TypeScript (Azure) app:** Bekijk [het project voor het genereren van afbeeldingen](../../../09-building-image-applications/typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **.NET (Azure) notebook:** [notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) maakt nog gebruik van het oudere SDK-pad. Het Flare-aanvraagcontract en de runtime moeten nog worden gevalideerd; gebruik voor deze migratie het Python- of TypeScript-voorbeeld voor v1.
 
-Werk ook door de notebooks in [python/](../../../09-building-image-applications/python) (`aoai-assignment.ipynb` voor Azure, `oai-assignment.ipynb` voor OpenAI).
+Werk voor begeleide oefening de notebooks door in [de Python-map](../../../09-building-image-applications/python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` voor Azure of `oai-assignment.ipynb` voor OpenAI.
 
-## Goed gedaan! Ga door met leren
+## Goed gedaan! Ga verder met leren
 
-Na het voltooien van deze les, bekijk onze [Generative AI Learning collectie](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) om je Generative AI-kennis verder te verdiepen!
+Bekijk na het voltooien van deze les onze [leercollectie over generatieve AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) om je kennis van generatieve AI verder uit te breiden!
 
-Ga door naar les 10 om verder te leren.
+Ga naar les 10 om verder te leren.
 
 ---
 

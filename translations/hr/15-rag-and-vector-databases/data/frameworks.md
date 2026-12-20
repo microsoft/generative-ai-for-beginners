@@ -1,116 +1,122 @@
-# Neural Network Frameworks
+# Okviri za neuronske mreže
 
-Kao što smo već naučili, da bismo mogli učinkovito trenirati neuronske mreže, potrebno je napraviti dvije stvari:
+Kao što smo već naučili, za učinkovito treniranje neuronskih mreža trebamo učiniti dvije stvari:
 
-* Raditi s tenzorima, npr. množiti, zbrajati i izračunavati funkcije poput sigmoid ili softmax
+* Operirati nad tenzorima, npr. množiti ih, zbrajati i izračunavati neke funkcije kao što su sigmoid ili softmax
 * Izračunati gradijente svih izraza kako bismo mogli provesti optimizaciju gradijentnim spustom
 
-Iako `numpy` biblioteka može obaviti prvi dio, potrebna nam je mehanika za izračun gradijenata. U našem okviru koji smo razvili u prethodnom poglavlju morali smo ručno programirati sve funkcije derivacija unutar metode `backward`, koja provodi backpropagation. Idealno bi bilo da nam okvir omogući izračun gradijenata *bilo kojeg izraza* koji definiramo.
 
-Još jedna važna stvar je mogućnost izvođenja izračuna na GPU-u ili drugim specijaliziranim računalnim jedinicama, poput TPU-a. Trening dubokih neuronskih mreža zahtijeva *puno* izračuna, a mogućnost paralelizacije tih izračuna na GPU-ima je vrlo važna.
 
-> ✅ Pojam 'paralelizirati' znači raspodijeliti izračune na više uređaja.
+Iako `numpy` biblioteka može obaviti prvi dio, potreban nam je neki mehanizam za izračun gradijenata. U okviru koji smo razvili u prethodnom odjeljku morali smo ručno programirati sve funkcije derivacija unutar `backward` metode koja izvodi propagaciju unatrag. U idealnom slučaju, okvir bi nam trebao omogućiti izračun gradijenata *bilo kojeg izraza* koji možemo definirati.
 
-Trenutno su dva najpopularnija okvira za neuronske mreže: TensorFlow i PyTorch. Oba nude niskorazinski API za rad s tenzorima na CPU-u i GPU-u. Iznad niskorazinskog API-ja nalaze se i viši API-ji, nazvani Keras i PyTorch Lightning.
+Još je jedna važna stvar mogućnost izvođenja izračuna na GPU-u ili nekoj drugoj specijaliziranoj računalnoj jedinici, kao što je TPU. Treniranje dubokih neuronskih mreža zahtijeva *mnogo* izračuna, a mogućnost paralelizacije tih izračuna na GPU-ima vrlo je važna.
 
-Niskorazinski API | TensorFlow | PyTorch
------------------|------------|---------
-Višerazinski API | Keras      | PyTorch
+> ✅ Pojam „paralelizirati” znači raspodijeliti izračune na više uređaja.
 
-**Niskorazinski API-ji** u oba okvira omogućuju izgradnju tzv. **računalnih grafova**. Taj graf definira kako izračunati izlaz (obično funkciju gubitka) za zadane ulazne parametre, i može se poslati na izračun na GPU ako je dostupan. Postoje funkcije za diferenciranje tog računalnog grafa i izračun gradijenata, koji se potom koriste za optimizaciju parametara modela.
+Trenutačno su dva najpopularnija okvira za neuronske mreže TensorFlow i PyTorch. Oba nude niskorazinski API za rad s tenzorima na CPU-u i GPU-u. Uz niskorazinski API postoji i API više razine, koji se nazivaju Keras, odnosno PyTorch Lightning.
 
-**Višerazinski API-ji** tretiraju neuronske mreže kao **niz slojeva** i znatno olakšavaju izgradnju većine neuronskih mreža. Trening modela obično zahtijeva pripremu podataka, a zatim pozivanje funkcije `fit` koja obavlja trening.
+Niskorazinski API | TensorFlow| PyTorch
+--------------|-------------------------------------|--------------------------------
+API više razine| Keras| Pytorch
 
-Višerazinski API omogućuje brzo sastavljanje tipičnih neuronskih mreža bez brige o mnogim detaljima. Istovremeno, niskorazinski API pruža puno veću kontrolu nad procesom treniranja, zbog čega se često koristi u istraživanjima i radu s novim arhitekturama neuronskih mreža.
+**Niskorazinski API-ji** u oba okvira omogućuju izradu takozvanih **računalnih grafova**. Taj graf definira način izračuna izlaza (obično funkcije gubitka) za zadane ulazne parametre, a može se proslijediti na izračun GPU-u, ako je dostupan. Postoje funkcije za diferenciranje tog računalnog grafa i izračun gradijenata, koji se zatim mogu upotrijebiti za optimizaciju parametara modela.
 
-Važno je razumjeti da se oba API-ja mogu koristiti zajedno, npr. možete razviti vlastitu arhitekturu sloja koristeći niskorazinski API, a zatim je koristiti unutar veće mreže sastavljene i trenirane višerazinskim API-jem. Ili možete definirati mrežu kao niz slojeva višerazinskim API-jem, a zatim koristiti vlastitu niskorazinsku petlju treniranja za optimizaciju. Oba API-ja dijele iste osnovne koncepte i dizajnirani su da dobro surađuju.
+**API-ji više razine** neuronske mreže uglavnom promatraju kao **niz slojeva**, i znatno olakšavaju sastavljanje većine neuronskih mreža. Treniranje modela obično zahtijeva pripremu podataka, a zatim pozivanje `fit` funkcije koja će obaviti posao.
+
+API više razine omogućuje vam vrlo brzu izradu uobičajenih neuronskih mreža bez brige o mnoštvu detalja. Istodobno, niskorazinski API pruža mnogo veću kontrolu nad postupkom treniranja pa se često upotrebljava u istraživanjima, kada radite s novim arhitekturama neuronskih mreža.
+
+Važno je i razumjeti da oba API-ja možete upotrebljavati zajedno: primjerice, možete razviti vlastitu arhitekturu sloja mreže niskorazinskim API-jem, a zatim je upotrijebiti unutar veće mreže izrađene i trenirane API-jem više razine. Ili možete definirati mrežu API-jem više razine kao niz slojeva, a zatim za optimizaciju upotrijebiti vlastitu niskorazinsku petlju treniranja. Oba API-ja upotrebljavaju iste osnovne koncepte i osmišljena su tako da dobro surađuju.
 
 ## Učenje
 
-U ovom tečaju nudimo većinu sadržaja za PyTorch i TensorFlow. Možete odabrati okvir koji vam više odgovara i pratiti samo pripadajuće bilježnice. Ako niste sigurni koji okvir odabrati, pročitajte rasprave na internetu o **PyTorch vs. TensorFlow**. Također možete pogledati oba okvira kako biste bolje razumjeli razlike.
+U ovom tečaju većinu sadržaja nudimo i za PyTorch i za TensorFlow. Možete odabrati okvir koji vam najviše odgovara i proučiti samo odgovarajuće bilježnice. Ako niste sigurni koji okvir odabrati, pročitajte rasprave na internetu o temi **PyTorch u odnosu na TensorFlow**. Možete proučiti i oba okvira kako biste ih bolje razumjeli.
 
-Kad god je moguće, koristit ćemo višerazinske API-je radi jednostavnosti. No smatramo da je važno razumjeti kako neuronske mreže funkcioniraju od samih početaka, pa stoga u početku radimo s niskorazinskim API-jem i tenzorima. Ako želite brzo krenuti i ne želite trošiti puno vremena na detalje, možete preskočiti taj dio i odmah prijeći na bilježnice s višerazinskim API-jem.
+Kad god je to moguće, radi jednostavnosti ćemo upotrebljavati API-je više razine. Međutim, smatramo da je važno razumjeti kako neuronske mreže funkcioniraju od samih temelja, stoga ćemo na početku raditi s niskorazinskim API-jem i tenzorima. No ako želite brzo početi i ne želite potrošiti mnogo vremena na učenje tih pojedinosti, možete ih preskočiti i prijeći izravno na bilježnice s API-jem više razine.
 
-## ✍️ Vježbe: Frameworks
+## ✍️ Vježbe: okviri
 
-Nastavite s učenjem u sljedećim bilježnicama:
+Nastavite učiti u sljedećim bilježnicama:
 
-Niskorazinski API | TensorFlow+Keras bilježnica | PyTorch
------------------|-------------------------------|---------
-Višerazinski API | Keras                         | *PyTorch Lightning*
+Niskorazinski API | Bilježnica za TensorFlow+Keras | PyTorch
+--------------|-------------------------------------|--------------------------------
+API više razine| Keras | *PyTorch Lightning*
 
-Nakon što savladate okvire, ponovimo pojam overfittinga.
+Nakon što savladamo okvire, ponovimo pojam prenaučenosti.
 
-# Overfitting
+# Prenaučenost
 
-Overfitting je iznimno važan pojam u strojnome učenju i važno ga je pravilno razumjeti!
+Prenaučenost je iznimno važan pojam u strojnom učenju i vrlo je važno dobro ga razumjeti!
 
-Razmotrimo problem aproksimacije 5 točaka (označenih s `x` na donjim grafovima):
+Razmotrimo sljedeći problem aproksimacije pet točaka (prikazanih pomoću `x` na grafovima u nastavku):
 
-!linear | overfit
+!linearni | prenaučeni
 -------------------------|--------------------------
 **Linearni model, 2 parametra** | **Nelinearni model, 7 parametara**
-Greška na treningu = 5.3 | Greška na treningu = 0
-Greška na validaciji = 5.1 | Greška na validaciji = 20
+Pogreška na skupu za treniranje = 5.3 | Pogreška na skupu za treniranje = 0
+Pogreška na skupu za validaciju = 5.1 | Pogreška na skupu za validaciju = 20
 
-* S lijeve strane vidimo dobru aproksimaciju pravom linijom. Budući da je broj parametara primjeren, model dobro hvata raspored točaka.
-* S desne strane model je premoćan. Budući da imamo samo 5 točaka, a model ima 7 parametara, može se prilagoditi tako da prođe kroz sve točke, čineći grešku na treningu 0. Međutim, to sprječava model da razumije pravi obrazac podataka, zbog čega je greška na validaciji vrlo visoka.
+* Lijevo vidimo dobru aproksimaciju ravnom crtom. Budući da je broj parametara primjeren, model ispravno shvaća raspored točaka.
+* Desno je model previše moćan. Budući da imamo samo 5 točaka, a model 7 parametara, može se prilagoditi tako da prolazi kroz sve točke, čime se pogreška na skupu za treniranje svodi na 0. Međutim, to modelu onemogućuje da razumije ispravan obrazac u podacima pa je pogreška na skupu za validaciju vrlo velika.
 
-Vrlo je važno pronaći pravi balans između složenosti modela (broja parametara) i broja uzoraka za trening.
+Vrlo je važno uspostaviti pravu ravnotežu između složenosti modela (broja parametara) i broja primjera za treniranje.
 
-## Zašto dolazi do overfittinga
+## Zašto dolazi do prenaučenosti
 
-  * Nedovoljno podataka za trening
-  * Premoćan model
+  * Premalo podataka za treniranje
+  * Previše moćan model
   * Previše šuma u ulaznim podacima
 
-## Kako otkriti overfitting
+## Kako prepoznati prenaučenost
 
-Kao što se vidi na gornjem grafu, overfitting se može prepoznati po vrlo niskoj grešci na treningu i visokoj grešci na validaciji. Tijekom treniranja obično vidimo da se greške na treningu i validaciji smanjuju, a zatim u nekom trenutku greška na validaciji prestane padati i počne rasti. To je znak overfittinga i pokazatelj da bismo vjerojatno trebali prekinuti treniranje u tom trenutku (ili barem napraviti snimku modela).
+Kao što možete vidjeti na gornjem grafu, prenaučenost se može prepoznati po vrlo maloj pogrešci na skupu za treniranje i velikoj pogrešci na skupu za validaciju. Tijekom treniranja obično ćemo vidjeti kako se obje pogreške počinju smanjivati, a zatim se u nekom trenutku pogreška na skupu za validaciju može prestati smanjivati i početi rasti. To je znak prenaučenosti i pokazatelj da bismo vjerojatno u tom trenutku trebali zaustaviti treniranje (ili barem snimiti trenutačno stanje modela).
 
-overfitting
+prenaučenost
 
-## Kako spriječiti overfitting
+## Kako spriječiti prenaučenost
 
-Ako primijetite da dolazi do overfittinga, možete učiniti jedno od sljedećeg:
+Ako primijetite da dolazi do prenaučenosti, možete učiniti nešto od sljedećeg:
 
- * Povećati količinu podataka za trening
+ * Povećati količinu podataka za treniranje
  * Smanjiti složenost modela
- * Koristiti neku tehniku regularizacije, poput Dropout-a, koju ćemo kasnije razmotriti.
+ * Upotrijebiti neku tehniku regularizacije, kao što je Dropout, koju ćemo razmotriti kasnije.
 
-## Overfitting i kompromis između pristranosti i varijance
+## Prenaučenost i kompromis pristranosti i varijance
 
-Overfitting je zapravo poseban slučaj općeg problema u statistici nazvanog kompromis između pristranosti i varijance (Bias-Variance Tradeoff). Ako razmotrimo moguće izvore pogreške u našem modelu, možemo razlikovati dvije vrste pogrešaka:
+Prenaučenost je zapravo primjer općenitijeg problema u statistici koji se naziva kompromis pristranosti i varijance. Ako razmotrimo moguće izvore pogreške u našem modelu, možemo uočiti dvije vrste pogrešaka:
 
-* **Pogreške pristranosti (Bias errors)** nastaju kada naš algoritam ne može pravilno uhvatiti odnos u podacima za trening. To može biti zato što model nije dovoljno moćan (**underfitting**).
-* **Pogreške varijance (Variance errors)** nastaju kada model aproksimira šum u ulaznim podacima umjesto stvarnog odnosa (**overfitting**).
+* **Pogreške pristranosti** nastaju zato što naš algoritam ne može ispravno obuhvatiti odnos između podataka za treniranje. Do njih može doći zato što naš model nije dovoljno moćan (**nedovoljno prilagođavanje**).
+* **Pogreške varijance**, nastaju kada model aproksimira šum u ulaznim podacima umjesto smislenog odnosa (**prenaučenost**).
 
-Tijekom treniranja, pogreška pristranosti opada (kako model uči podatke), a pogreška varijance raste. Važno je prekinuti treniranje – ručno (kad otkrijemo overfitting) ili automatski (uvođenjem regularizacije) – kako bismo spriječili overfitting.
+Tijekom treniranja pogreška pristranosti se smanjuje (dok naš model uči aproksimirati podatke), a pogreška varijance raste. Važno je zaustaviti treniranje, bilo ručno (kada uočimo prenaučenost) ili automatski (uvođenjem regularizacije) kako bi se spriječila prenaučenost.
 
 ## Zaključak
 
-U ovoj lekciji ste naučili o razlikama između različitih API-ja za dva najpopularnija AI okvira, TensorFlow i PyTorch. Također ste upoznati s vrlo važnom temom, overfittingom.
+U ovoj ste lekciji naučili o razlikama između različitih API-ja dvaju najpopularnijih okvira umjetne inteligencije, TensorFlow i PyTorch. Osim toga, naučili ste o vrlo važnoj temi, prenaučenosti.
 
 ## 🚀 Izazov
 
-U pratećim bilježnicama naći ćete 'zadace' na dnu; radite kroz bilježnice i dovršite zadatke.
+U priloženim bilježnicama na dnu ćete pronaći „zadatke”; prođite kroz bilježnice i riješite ih.
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
 Istražite sljedeće teme:
 
 - TensorFlow
 - PyTorch
-- Overfitting
+- Prenaučenost
 
 Postavite si sljedeća pitanja:
 
-- Koja je razlika između TensorFlow i PyTorch?
-- Koja je razlika između overfittinga i underfittinga?
+- Koja je razlika između TensorFlowa i PyTorcha?
+- Koja je razlika između prenaučenosti i nedovoljnog prilagođavanja?
 
 ## Zadatak
 
-U ovom laboratoriju trebate riješiti dva problema klasifikacije koristeći jednoslojne i višeslojne potpuno povezane mreže koristeći PyTorch ili TensorFlow.
+U ovoj laboratorijskoj vježbi trebate riješiti dva klasifikacijska problema koristeći potpuno povezane mreže s jednim i više slojeva, uz PyTorch ili TensorFlow.
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni ljudski prijevod. Ne snosimo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

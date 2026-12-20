@@ -1,11 +1,11 @@
-# Tarkista virheelliset URL-osoitteet
+# Tarkista rikkinäiset URL-osoitteet
 
-Tiedostoistasi on havaittu automaattisesti seuraavat virheelliset URL-osoitteet. Tarkista ja korjaa polut ratkaistaksesi tämän ongelman.
+Olemme havainneet tiedostoistasi automaattisesti seuraavat rikkinäiset URL-osoitteet. Tarkista polut ja korjaa ne ratkaistaksesi tämän ongelman.
 
-Tarkista tiedostopolut ja niissä olevat virheelliset URL-osoitteet.
- Lisätietoja saat osallistumisoppaastamme.
+Tarkista tiedostopolut ja niissä olevat rikkinäiset URL-osoitteet.
+ Lisätietoja saat tutustumalla osallistumisoppaaseemme.
 
-| Tiedoston koko polku | Ongelmat |
+| Tiedoston täydellinen polku | Ongelmat |
 |--------|--------|
 | [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Linkki</th><th>Rivinumero</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 

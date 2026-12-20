@@ -1,6 +1,6 @@
-# Panimula sa Neural Networks: Perceptron
+# Panimula sa mga Neural Network: Perceptron
 
-Isa sa mga unang pagsubok na gumawa ng katulad ng modernong neural network ay ginawa ni Frank Rosenblatt mula sa Cornell Aeronautical Laboratory noong 1957. Isa itong hardware implementation na tinawag na "Mark-1", na idinisenyo upang makilala ang mga simpleng hugis tulad ng tatsulok, parisukat, at bilog.
+Isa sa mga unang pagtatangkang magpatupad ng isang bagay na kahawig ng makabagong neural network ay ginawa ni Frank Rosenblatt mula sa Cornell Aeronautical Laboratory noong 1957. Isa itong implementasyong hardware na tinawag na "Mark-1", na idinisenyo upang kumilala ng mga payak na hugis-heometriko, gaya ng mga tatsulok, parisukat at bilog.
 
 |      |      |
 |--------------|-----------|
@@ -8,38 +8,38 @@ Isa sa mga unang pagsubok na gumawa ng katulad ng modernong neural network ay gi
 
 > Mga larawan mula sa Wikipedia
 
-Ang input na imahe ay kinakatawan ng 20x20 na photocell array, kaya ang neural network ay may 400 inputs at isang binary output. Ang simpleng network ay may isang neuron, na tinatawag ding **threshold logic unit**. Ang mga timbang ng neural network ay kumikilos tulad ng mga potentiometer na kailangang mano-manong i-adjust sa panahon ng training.
+Kinakatawan ang isang input image gamit ang hanay ng mga photocell na may sukat na 20x20, kaya 400 ang input ng neural network at mayroon itong isang binary output. Binubuo ang isang payak na network ng isang neuron, na tinatawag ding **threshold logic unit**. Kumikilos ang mga weight ng neural network na parang mga potentiometer na nangangailangan ng manu-manong pagsasaayos habang nagsasanay.
 
-> ✅ Ang potentiometer ay isang aparato na nagpapahintulot sa gumagamit na baguhin ang resistensya ng isang circuit.
+> ✅ Ang potentiometer ay isang aparatong nagbibigay-daan sa gumagamit na ayusin ang resistansiya ng isang circuit.
 
-> Sinulat ng The New York Times tungkol sa perceptron noong panahong iyon: *ang simula ng isang electronic computer na inaasahan ng Navy na kaya nang maglakad, magsalita, makakita, magsulat, magparami ng sarili, at maging mulat sa sariling pag-iral.*
+> Ganito ang isinulat ng The New York Times tungkol sa perceptron noon: *ang embryo ng isang elektronikong computer na [the Navy] inaasahan ng Hukbong-Dagat na makakalakad, makapagsasalita, makakakita, makasusulat, makapagpaparami ng sarili at magkakaroon ng kamalayan sa pag-iral nito.*
 
 ## Modelo ng Perceptron
 
-Ipagpalagay natin na mayroon tayong N na features sa ating modelo, kaya ang input vector ay isang vector na may sukat na N. Ang perceptron ay isang **binary classification** na modelo, ibig sabihin kaya nitong paghiwalayin ang dalawang klase ng input data. Ipagpalagay natin na para sa bawat input vector x, ang output ng ating perceptron ay +1 o -1, depende sa klase. Ang output ay kakalkulahin gamit ang pormula:
+Ipagpalagay na mayroon tayong N feature sa ating modelo; sa gayong kaso, magiging vector na may sukat na N ang input vector. Ang perceptron ay isang **binary classification** modelo, ibig sabihin, kaya nitong pag-ibahin ang dalawang klase ng input data. Ipagpapalagay natin na para sa bawat input vector x, ang output ng ating perceptron ay maaaring +1 o -1, depende sa klase. Kakalkulahin ang output gamit ang pormula:
 
 y(x) = f(w<sup>T</sup>x)
 
 kung saan ang f ay isang step activation function
 
-## Pagsasanay ng Perceptron
+## Pagsasanay sa Perceptron
 
-Para sanayin ang perceptron, kailangan nating hanapin ang weights vector w na tama ang pagklasipika sa karamihan ng mga halaga, ibig sabihin ay nagreresulta sa pinakamaliit na **error**. Ang error na ito ay tinutukoy ng **perceptron criterion** sa sumusunod na paraan:
+Upang sanayin ang isang perceptron, kailangan nating maghanap ng weight vector w na wastong nag-uuri sa karamihan ng mga value, ibig sabihin, nagbubunga ng pinakamaliit na **error**. Itinatakda ang error na ito ng **pamantayan ng perceptron** sa sumusunod na paraan:
 
-E(w) = -∑w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
+E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 kung saan:
 
-* ang suma ay kinukuha sa mga training data points i na nagreresulta sa maling klasipikasyon
-* ang x<sub>i</sub> ay input data, at ang t<sub>i</sub> ay -1 o +1 para sa mga negatibo at positibong halimbawa ayon sa pagkakasunod
+* kinukuha ang kabuuan para sa mga punto ng training data na i na nagresulta sa maling pag-uuri
+* x<sub>i</sub> ay ang input data, at ang t<sub>i</sub> ay alinman sa -1 o +1 para sa mga negatibo at positibong halimbawa, ayon sa pagkakasunod.
 
-Ang kriteriang ito ay itinuturing na isang function ng weights w, at kailangan natin itong i-minimize. Madalas, ginagamit ang isang paraan na tinatawag na **gradient descent**, kung saan nagsisimula tayo sa ilang initial weights w<sup>(0)</sup>, at sa bawat hakbang ay ina-update ang weights gamit ang pormula:
+Itinuturing na function ng mga weight w ang pamantayang ito, at kailangan natin itong bawasan. Kadalasang ginagamit ang paraang tinatawag na **gradient descent** kung saan nagsisimula tayo sa ilang paunang weight na w<sup>(0)</sup>, at pagkatapos ay ina-update ang mga weight sa bawat hakbang ayon sa pormula:
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> - η∇E(w)
+w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Dito, ang η ay tinatawag na **learning rate**, at ang ∇E(w) ay ang **gradient** ng E. Pagkatapos makalkula ang gradient, nagiging:
+Dito &eta; ay ang tinatawag na **bilis ng pagkatuto**, at &nabla;E(w) ay tumutukoy sa **gradient** ng E. Pagkatapos kalkulahin ang gradient, makukuha natin ang
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> + ∑ηx<sub>i</sub>t<sub>i</sub>
+w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
 Ganito ang hitsura ng algorithm sa Python:
 
@@ -65,25 +65,29 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Konklusyon
 
-Sa araling ito, natutunan mo ang tungkol sa perceptron, isang binary classification na modelo, at kung paano ito sanayin gamit ang weights vector.
+Sa araling ito, natutuhan mo ang tungkol sa perceptron, na isang modelong binary classification, at kung paano ito sanayin gamit ang weight vector.
 
 ## 🚀 Hamon
 
-Kung gusto mong subukan gumawa ng sarili mong perceptron, subukan ang lab na ito sa Microsoft Learn na gumagamit ng Azure ML designer
+Kung gusto mong subukang gumawa ng sarili mong perceptron, subukan ang lab na ito sa Microsoft Learn na gumagamit ng Azure ML designer
 
 
-## Review at Sariling Pag-aaral
+## Pagrepaso at Pag-aaral sa Sarili
 
-Para makita kung paano natin magagamit ang perceptron sa paglutas ng mga simpleng problema pati na rin sa mga totoong buhay na problema, at para magpatuloy sa pag-aaral - pumunta sa Perceptron notebook.
+Para makita kung paano natin magagamit ang perceptron sa paglutas ng isang payak na problema gayundin ng mga problemang mula sa totoong buhay, at upang magpatuloy sa pag-aaral, pumunta sa Perceptron notebook.
 
 Narito rin ang isang kawili-wiling artikulo tungkol sa mga perceptron.
 
-## Takdang-Aralin
+## Takdang-aralin
 
-Sa araling ito, nakagawa tayo ng perceptron para sa binary classification na gawain, at ginamit natin ito para magklasipika sa pagitan ng dalawang handwritten digits. Sa lab na ito, hihilingin kang lutasin ang problema ng digit classification nang buo, ibig sabihin ay tukuyin kung aling digit ang pinaka-malamang na tumutugma sa isang ibinigay na imahe.
+Sa araling ito, nagpatupad tayo ng perceptron para sa gawaing binary classification, at ginamit natin ito upang pag-ibahin ang dalawang sulat-kamay na digit. Sa lab na ito, hinihiling sa iyong lutasin ang buong problema ng pag-uuri ng digit, ibig sabihin, tukuyin kung aling digit ang pinakamalamang na tumutugma sa ibinigay na image.
 
-* Mga Tagubilin
+* Mga tagubilin
 * Notebook
 
-**Paalala**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagamat nagsusumikap kami para sa katumpakan, pakatandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o di-tumpak na impormasyon. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,48 +1,48 @@
 # Thiết lập trên đám mây ☁️ – GitHub Codespaces
 
-**Sử dụng hướng dẫn này nếu bạn không muốn cài đặt gì trên máy cục bộ.**  
-Codespaces cung cấp cho bạn một phiên bản VS Code miễn phí trên trình duyệt với tất cả các phụ thuộc đã được cài đặt sẵn.
+**Hãy dùng hướng dẫn này nếu bạn không muốn cài đặt bất cứ thứ gì trên máy.**  
+Codespaces cung cấp cho bạn một phiên bản VS Code miễn phí chạy trên trình duyệt, với tất cả các phần phụ thuộc đã được cài đặt sẵn.
 
 ---
 
-## 1.  Tại sao chọn Codespaces?
+## 1.  Vì sao chọn Codespaces?
 
 | Lợi ích | Ý nghĩa đối với bạn |
 |---------|----------------------|
-| ✅ Không cần cài đặt | Hoạt động trên Chromebook, iPad, máy tính phòng lab trường học… |
-| ✅ Container phát triển được xây dựng sẵn | Bao gồm Python 3, Node.js, .NET, Java |
-| ✅ Hạn mức miễn phí | Tài khoản cá nhân nhận được **120 giờ lõi / 60 GB-giờ mỗi tháng** |
+| ✅ Không cần cài đặt | Hoạt động trên Chromebook, iPad, máy tính ở phòng máy trường học… |
+| ✅ Dev container được tạo sẵn | Đã có sẵn Python 3, Node.js, .NET, Java |
+| ✅ Hạn mức miễn phí | Tài khoản cá nhân được **120 giờ lõi / 60 GB-giờ mỗi tháng** |
 
 > 💡 **Mẹo**  
-> Giữ hạn mức của bạn khỏe mạnh bằng cách **dừng** hoặc **xóa** các codespaces không sử dụng  
-> (Chọn ▸ Command Palette ▸ *Codespaces: Stop Codespace*).
+> Giữ hạn mức của bạn không bị cạn bằng cách **dừng** hoặc **xóa** các Codespace không hoạt động  
+> (Xem ▸ Bảng lệnh ▸ *Codespaces: Dừng Codespace*).
 
 ---
 
-## 2.  Tạo Codespace (một cú nhấp)
+## 2.  Tạo một Codespace (chỉ với một cú nhấp)
 
-1. **Fork** repo này (nút **Fork** bên trên bên phải).  
-2. Trong kho fork của bạn, nhấn **Code ▸ Codespaces ▸ Create codespace on main**.  
-   ![Hộp thoại hiển thị các nút để tạo codespace](../../../translated_images/vi/who-will-pay.4c0609b1c7780f44.webp)
+1. **Tạo bản fork** kho lưu trữ này (ở góc trên bên phải **Fork** nút).  
+2. Trong bản fork của bạn, hãy nhấp vào **Code ▸ Codespaces ▸ Create codespace on main**.  
+   ![Hộp thoại hiển thị các nút để tạo Codespace](../../../translated_images/vi/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-✅ Một cửa sổ VS Code trên trình duyệt sẽ mở ra và container phát triển sẽ bắt đầu xây dựng.
-Việc này mất khoảng **~2 phút** lần đầu tiên.
+✅ Cửa sổ VS Code trên trình duyệt sẽ mở ra và dev container bắt đầu được tạo.
+Việc này mất **~2 phút** trong lần đầu tiên.
 
-## 3. Thêm khóa API của bạn (cách an toàn)
+## 3. Thêm khóa API (theo cách an toàn)
 
-### Lựa chọn A Codespaces Secrets — Khuyên dùng
+### Tùy chọn A: Codespaces Secrets — Được khuyến nghị
 
-1. ⚙️ Biểu tượng bánh răng -> Command Palette -> Codespaces: Manage user secret -> Thêm bí mật mới.
+1. ⚙️ Biểu tượng bánh răng -> Bảng lệnh-> Codespaces : Quản lý bí mật người dùng -> Thêm bí mật mới.
 2. Tên: OPENAI_API_KEY
 3. Giá trị: dán khóa của bạn → Thêm bí mật
 
-Xong—mã của chúng tôi sẽ tự động nhận khóa.
+Vậy là xong—mã của chúng ta sẽ tự động nhận khóa.
 
-### Lựa chọn B Tệp .env (nếu bạn thực sự cần)
+### Tùy chọn B: tệp .env (nếu bạn thực sự cần dùng)
 
 ```bash
 cp .env.copy .env
-code .env         # điền vào OPENAI_API_KEY=your_key_here
+code .env         # fill in OPENAI_API_KEY=your_key_here
 ```
 
 ---

@@ -1,213 +1,213 @@
 # Talaan ng mga pagbabago
 
-Lahat ng mahahalagang pagbabago sa kurikulum ng Generative AI for Beginners ay nakadokumento sa file na ito.
+Nakadokumento sa file na ito ang lahat ng kapansin-pansing pagbabago sa kurikulum na Generative AI for Beginners.
 
-Ang format ay batay sa [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dahil ito ay isang
-kurikulum sa pag-aaral sa halip na isang software package na may bersyon, pinapangkat ang mga entry ayon sa petsa.
+Batay ang format sa [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dahil ito ay isang
+kurikulum sa pagkatuto sa halip na isang naka-bersyong software package, pinangkat ang mga entry ayon sa petsa.
 
-## [2026-12-04] — Pag-update sa pagbuo ng agent sa Lesson 17
+## [2026-12-04] — Pag-refresh sa pagbuo ng ahente sa Aralin 17
 
 ### Binago
 
-- Ginawang pangunahing framework sa Lesson 17 ang Microsoft Agent Framework, na pumalit sa mga lumang
-  tutorial sa executor at research project gamit ang Foundry Models, mga pinamamahalaang
-  lifecycle ng agent, pahintulot sa tool, observability at workflow para sa isang education start-up.
-- Nagdagdag ng mga sample para sa Python 3.11+ na may nakapirming bersyon at katumbas na .NET na gumagamit ng Entra ID, mga typed tool
-  at mga naka-save na session; na-update ang nakabahaging gabay sa pag-setup at alt text ng mga larawan.
-- Minarkahan ang mga awtomatikong nabuong salin at metadata ng larawan para muling buuin sa workflow;
+- Ginawang pangunahing framework sa Aralin 17 ang Microsoft Agent Framework, na pumalit sa mga lumang
+  tutorial tungkol sa executor at research project; pinalitan ang mga ito ng Foundry Models, pinamamahalaang lifecycle ng ahente,
+  mga pahintulot ng tool, observability, at workflow para sa isang startup sa edukasyon.
+- Nagdagdag ng mga naka-pin na sample para sa Python 3.11+ at katumbas na bersyon para sa .NET na gumagamit ng Entra ID, mga naka-type na tool
+  at mga nakaimbak na session; na-update ang nakabahaging gabay sa pag-setup at alt text ng larawan.
+- Minarkahan ang mga nabuong pagsasalin at metadata ng larawan para muling buuin sa workflow;
   hindi binago ang mga isinaling file.
 
-## [2026-11-03] — Paglipat mula sa hindi na ginagamit na Azure AI Inference SDK
+## [2026-11-03] — Paglipat mula sa itinigil nang Azure AI Inference SDK
 
 ### Binago
 
 - Ang beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK ay
   [itinigil noong 2026-08-26](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/endpoints?WT.mc_id=academic-105485-koreyst).
-  Ang mga sample ng Microsoft Foundry Models sa lessons 04, 06, 07, 08, 11, at 21 (`githubmodels-*` at
-  `js-githubmodels`) ay gumagamit na ngayon ng stable na `openai` SDK sa Foundry `/openai/v1/` endpoint:
-  `client.responses.create()` para sa `gpt-5-mini`, at `client.chat.completions.create()` para sa
-  Llama `temperature` mga demo at mga Llama model ng lesson 21. Ang JS tool-calling sample sa lesson 11 ay gumagamit na ngayon ng
-  Responses API `function_call` / `function_call_output` mga item.
-- `AZURE_INFERENCE_ENDPOINT` na ngayon ang base URL ng Foundry resource
-  (`https://<resource-name>.services.ai.azure.com`, walang `/models` suffix); idinaragdag ng mga sample ang `/openai/v1/`.
-- Inalis ang `azure-ai-inference` mula sa `requirements.txt`, `pyproject.toml`, at sa environment ng dev container
-  na environment, at `@azure-rest/ai-inference` / `@azure/core-auth` mula sa root at sa mga
-  `js-githubmodels` `package.json` file. Tinaasan ang minimum na Python `openai` sa `>=1.66.0` (Responses API).
+  Gumagamit na ngayon ng stable na (`githubmodels-*` at
+  `js-githubmodels`) SDK ang mga sample ng Microsoft Foundry Models sa mga aralin 04, 06, 07, 08, 11, at 21 `openai` endpoint ng Foundry: `/openai/v1/` para sa
+  `client.responses.create()` , at `gpt-5-mini`para sa `client.chat.completions.create()` mga demo ng
+  Llama `temperature` at mga Llama model sa Aralin 21. Gumagamit na ngayon ang sample na JS tool-calling sa Aralin 11 ng
+  mga item ng `function_call` / `function_call_output` .
+- `AZURE_INFERENCE_ENDPOINT` ay ang base URL na ngayon ng resource sa Foundry
+  (`https://<resource-name>.services.ai.azure.com`, walang `/models` sufix); idinadagdag ng mga sample ang `/openai/v1/`.
+- Inalis ang `azure-ai-inference` mula sa `requirements.txt`, `pyproject.toml`, at ang dev container
+  kapaligiran, at `@azure-rest/ai-inference` / `@azure/core-auth` mula sa root at mga
+  `js-githubmodels` `package.json` file. Itinaas ang minimum na bersyon ng Python sa `openai` API ng Responses `>=1.66.0` (— Pagpapatunay ng nilalaman + mga asset ng larawan sa Aralin 09).
 
-## [2026-07-16] — Pag-validate ng Nilalaman + Mga Image Asset ng Lesson 09
+## [2026-07-16] — Pagpapatunay ng Nilalaman + Mga Asset ng Larawan sa Aralin 09
 
 ### Binago
 
-- **Lesson 10 (mga low-code AI app):** na-update ang dalawang hindi na ginagamit na `docs.microsoft.com/powerapps/...` Dataverse
-  link sa kasalukuyang `learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro`
-  (na-verify na aktibo).
-- **Lesson 17 (mga AI agent):** na-modernize ang isang lumang halimbawa ng model (`GPT-3.5, GPT-4, Llama-2` →
-  `GPT-5, GPT-4o, and Llama 3.3`) at isang placeholder na pangalan ng deployment sa Agent Framework sample
+- **Aralin 10 (mga low-code na AI app):** na-update ang dalawang lumang link sa `docs.microsoft.com/powerapps/...` Dataverse
+  patungo sa kasalukuyang `learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro`
+  (na-verify na gumagana).
+- **Aralin 17 (mga AI agent):** na-moderno ang isang lumang halimbawa ng modelo (`GPT-3.5, GPT-4, Llama-2` →
+  `GPT-5, GPT-4o, and Llama 3.3`) at isang placeholder na pangalan ng deployment sa sample ng Agent Framework
   (`my-gpt-4o-deployment` → `my-gpt-5-mini-deployment`).
-- **Root `README.md`:** idinagdag ang nawawalang `?WT.mc_id=academic-105485-koreyst` tracking ID sa
-  *Microsoft for Startups* link.
-- **Mga image asset ng Lesson 09** muling binuo gamit ang `gpt-image` model: `images/generated-image.png`,
+- **Root `README.md`:** idinagdag ang nawawalang `?WT.mc_id=academic-105485-koreyst` tracking ID sa link ng
+  *Microsoft for Startups* .
+- **Mga asset ng larawan sa Aralin 09** muling ginawa gamit ang `gpt-image` modelo: `images/generated-image.png`,
   `images/sunlit_lounge.png`, `images/mask.png`, `images/sunlit_lounge_result.png`, at
-  `images/startup.png` (ang before/after na pares ng halimbawa ng pag-edit ay ginawa sa pamamagitan ng totoong
-  `client.images.edit` call na may nabuong mask).
+  `images/startup.png` (ang larawan bago ang pag-edit/at ang katapat nitong larawan pagkatapos ng pag-edit ay ginawa sa pamamagitan ng totoong
+  `client.images.edit` tawag gamit ang nabuong mask).
 
-### Na-validate
+### Napatunayan
 
-- Sinuri ang mga README para sa lessons 01, 03, 05, 12, 14, at 16 — lahat ay napapanahon (tamang Microsoft Foundry
-  pagpapangalan at mga link); walang kailangang baguhin.
-- Nagpatakbo ng buong markdown validation sa lahat ng 41 markdown file sa repo (hindi kasama ang mga salin) para sa
-  mga hindi na ginagamit na doc path, `/en-us/` Microsoft locale, lumang pangalan ng produkto/model, nawawalang tracking
-  ID, at sirang relative link/larawan. Ang nag-iisang *Microsoft for Startups* na kakulangan sa tracking ID lamang ang
-  kailangang aksyunan; nakumpirmang false positive ang lahat ng iba pang flag (mga awtomatikong nabuong link ng salin,
-  mga placeholder na ginawang komento, at mga third-party `/en/` structural URL).
+- Sinuri ang mga README para sa mga aralin 01, 03, 05, 12, 14, at 16 — napapanahon ang lahat (tamang pagpapangalan at mga link sa Microsoft Foundry
+  ; walang kailangang baguhin.)Nagsagawa ng buong pagpapatunay ng Markdown sa lahat ng 41 Markdown file sa repositoryo
+- hindi kasama ang mga pagsasalin (para sa) hindi na ginagamit na mga path ng dokumentasyon,
+  mga locale ng Microsoft, mga lumang pangalan ng produkto `/en-us/` at modelo, mga nawawalang tracking/ID, at sirang relatibong link
+  at larawan. Ang nag-iisang/Microsoft for Startups *kakulangan sa tracking ID ang tanging* nangangailangan ng aksyon; napatunayang maling positibo ang lahat ng iba pang flag
+  mga link sa awtomatikong nabuong pagsasalin, (mga placeholder na naka-komento, at mga URL ng istruktura ng third-party
+  — Aralin 09 `/en/` Mga aplikasyon ng larawan).
 
-## [2026-07-15] — Lesson 09 (Mga Image Application) Muling Pagsulat para sa mga GPT Image Model
+## [2026-07-15] Muling pagsulat para sa mga GPT Image Model (Binago) Muling isinulat ang Aralin 09 na “Pagbuo ng mga Application para sa Image Generation
 
-### Binago
+### gamit ang kasalukuyang
 
-- **Muling isinulat ang lesson 09 na "Building Image Generation Applications"** batay sa kasalukuyang **`gpt-image`**
-  model family (default **`gpt-image-2`**; `gpt-image-1.5` / `gpt-image-1-mini` GA na rin), na pumapalit sa
-  lumang DALL·E 2/3 na nilalaman. Mahahalagang pagwawasto:
-  - `gpt-image` ibinabalik ng mga model ang larawan bilang **base64 (`b64_json`)**, hindi bilang URL. Na-update ang lahat ng sample upang
-    `base64.b64decode(...)` sa halip na mag-download ng `url` gamit ang `requests`.
-  - Itinaas ang bersyon ng image API sa `2025-04-01-preview`.
-  - Pinalitan ang gawa-gawang seksyong "temperature" (hindi tumatanggap ang mga image model ng `temperature`) at ang
-    para lamang sa DALL·E-2 na image **variations** na nilalaman ng isang **image editing** (mask/inpainting) na seksyon.
-  - Na-update ang `README.md`, `python/aoai-app.py`, `python/oai-app.py`, `python/aoai-solution.py`, ang parehong
-    assignment notebook (`aoai-assignment.ipynb`, `oai-assignment.ipynb`),
-    `typescript/image-generation-app` (`main.ts`, `.env-sample`), at ang .NET `.dib` notebook.
+- **pamilya ng modelo"** default **`gpt-image`**
+  available na rin sa pangkalahatan (, pinalitan ang **`gpt-image-2`**; `gpt-image-1.5` / `gpt-image-1-mini` lumang nilalaman tungkol sa DALL·E 2)at DALL·E 3. Mga pangunahing pagwawasto:
+  ibinabalik ng mga modelo ang larawan bilang/base64
+  - `gpt-image` , hindi bilang URL. Na-update ang lahat ng sample upang **sa halip na mag-download ng (`b64_json`)**, gamit ang
+    `base64.b64decode(...)` Itinaas ang bersyon ng image API sa `url` Pinalitan ang ginawang seksyong “temperature” `requests`.
+  - hindi tumatanggap ng `2025-04-01-preview`.
+  - ang mga image model (at ang nilalaman tungkol sa `temperature`) mga variation ng larawan na para lang sa DALL·E 2
+    ng seksyong **pag-edit ng larawan** gamit ang mask **at inpainting.** (Na-update ang/, pati ang dalawang) notebook para sa takdang-aralin
+  - at ang `README.md`, `python/aoai-app.py`, `python/oai-app.py`, `python/aoai-solution.py`notebook para sa .NET.
+    Inalis (`aoai-assignment.ipynb`, `oai-assignment.ipynb`),
+    `typescript/image-generation-app` (`main.ts`, `.env-sample`)Tinanggal ang lipas na `.dib` at mga sample
 
-### Inalis
+### DALL·E-2 lang ito at hindi ito sinusuportahan ng
 
-- Tinanggal ang mga lipas na `python/aoai-app-variation.py` at `python/oai-app-variation.py` sample
-  (`images.create_variation` ay para lamang sa DALL·E-2 at hindi sinusuportahan ng `gpt-image`).
-- Tinanggal ang 4 na naiwang image asset na may kaugnayan sa inalis na seksyon ng paghahambing ng temperature
+- Tinanggal ang 4 na naiwang asset ng larawan na kaugnay ng inalis na seksyon ng paghahambing ng temperature `python/aoai-app-variation.py` Inalis ang hindi kailangang `python/oai-app-variation.py` dependency mula sa mga Python sample at requirements ng aralin.
+  (`images.create_variation` Napatunayan `gpt-image`).
+- Nagsagawa ng
   (`v1-generated-image.png`, `v2-generated-image.png`, `v1-temp-generated-image.png`,
   `v2-temp-generated-image.png`).
-- Inalis ang hindi kinakailangang `requests` dependency mula sa mga Python sample at requirement ng lesson.
+- end-to-end na pagsubok laban sa naka-deploy na `requests` modelo at kinumpirmang nakakagawa ng PNG ang daloy ng pag-decode at pag-save ng base64. Napatunayang valid na JSON ang mga notebook.
 
-### Na-validate
+### — Pag-update ng Default na Modelo + Gabay sa Reasoning Model
 
-- Pinatakbo ang `aoai-app.py` nang end-to-end laban sa isang naka-deploy na `gpt-image-1.5` model at nakumpirmang ang base64
-  decode/save na proseso ay gumagawa ng PNG. Nakumpirmang valid na JSON ang mga notebook.
+- Binago `aoai-app.py` Default na modelo ng chat `gpt-image-1.5` sa mga runnable sample,
+  dokumento, at configuration ng kurikulum. Dahil ito sa status ng lifecycle ng modelo: sa Microsoft Foundry,/hindi na gagamitin simula 2026-10-01
 
-## [2026-07-14] — Pag-update ng Default na Model + Gabay sa Reasoning Model
+## [2026-07-14] at ang buong
 
-### Binago
+### pamilya
 
-- **Default na chat model `gpt-4o-mini` → `gpt-5-mini`** sa mga napapatakbong sample,
-  dokumentasyon, at configuration ng kurikulum. Ito ay dahil sa lifecycle status ng mga model: sa Microsoft Foundry,
-  `gpt-4o-mini` (ititigil sa 2026-10-01) at ang buong `gpt-4.1` family (`gpt-4.1`, `gpt-4.1-mini`,
-  `gpt-4.1-nano`, ititigil sa 2026-10-14) ay **Deprecating**, samantalang ang **GPT-5 family
-  (`gpt-5-mini`, `gpt-5`, `gpt-5-nano`) ay Generally Available** (ititigil sa 2027-02-06). Na-update ang:
-  - `.env.copy`, `00-course-setup/03-providers.md` (inirerekomendang deployment at mga `az cognitiveservices`
-    deploy command), at ang mga README para sa lessons 04, 06, 07, at 15.
-  - Mga Python sample sa lesson 06 (`oai-app.py`, `oai-app-recipe.py`, `oai-history-bot.py`,
-    `oai-study-buddy.py`, `githubmodels-app.py`) at mga script sa lesson 08.
-  - TypeScript / JavaScript sample sa lessons 06, 07, at 11, at ang mga `.dib` .NET notebook para sa
-    lessons 06 at 07.
-  - Mga assignment notebook sa lessons 04, 06, 07, at 11 (mga code cell), pati ang mga `shared/python/api_utils.py`
-    halimbawa ng docstring.
-- **Gabay sa parameter ng reasoning model (bago).** `gpt-5-mini` ay isang *reasoning* model: **hindi**
-  nito sinusuportahan ang `temperature`/`top_p`, at ginagamit ang `max_completion_tokens` (chat completions) /
-  `max_output_tokens` (Responses API) sa halip na `max_tokens`. Alinsunod dito:
-  - Inalis ang `temperature`/`top_p`/`max_tokens` mula sa mga sample na default na ngayon sa `gpt-5-mini`
-    (`githubmodels-app.py`, `aoai-app-recipe.py`, `oai-app-recipe.py`, lesson 15 RAG README).
-  - Nagdagdag ng **"Hindi gumagamit ang mga reasoning model ng `temperature`"** na tala sa lesson 06, na nagpapaliwanag na ang
-    mga reasoning model ay ginagabayan gamit ang **prompt engineering + reasoning controls** sa halip na
-    mga sampling knob, habang ang `temperature`/`top_p` ay nananatiling valid sa mga non-reasoning model
-    (GPT-4.x, Mistral, Llama, Phi, mga open model).
-- **`gpt-5-mini` ay hindi ginagamit sa fine-tuning tutorial (lesson 18).** GPT-5 ay sumusuporta lamang sa
-  reinforcement fine-tuning (RFT); ang supervised fine-tuning sa lesson 18 (SFT) na walkthrough ay nagpapanatili ng
-  `gpt-4.1-mini`, na sumusuporta sa SFT/DPO.
-- **Gumagamit ang mga temperature demo ng Llama model.** Upang patuloy na maituro ang `temperature` (na tinatanggihan ng mga reasoning
-  model), isang `Llama-3.3-70B-Instruct` model ang ginagamit sa pamamagitan ng Foundry Models endpoint. Nagdagdag ng bagong
-  `AZURE_INFERENCE_CHAT_MODEL` variable sa `.env.copy`; ang mga notebook ng lesson 04 na/06 `githubmodels` at
-  ang `06` `js-githubmodels` sample ay nagbabasa nito (ginagamit bilang fallback ang `Llama-3.3-70B-Instruct`) at pinananatili ang kanilang mga
-  `temperature`/`top_p`/`max_tokens` demo.
-- **JS / .NET sample na na-update para sa GPT-5.** Inalis ang `temperature`/`top_p`/`max_tokens` mula sa mga GPT-5
-  sample (`06` `recipe-app` TypeScript, `06` `.dib` .NET - na nagtataas din ng `MaxOutputTokenCount`
-  upang hindi maputol ang reasoning output). Ang `06` `js-githubmodels` sample ay gumagamit na ngayon ng Llama upang mapanatili ang
-  temperature demo nito. Ang `.dib` ay nagsasaad na ang `Azure.AI.Inference` + isang Llama model ang paraan upang
-  ipakita ang `Temperature` sa .NET.
-- Pinanatili ang `gpt-4o-mini` / `gpt-5-mini` kung saan nananatiling tama ang mga ito: mga `tiktoken` token-encoding
-  na sanggunian, mga listahan ng availability sa model catalog, at mga speech model ng lesson 02 (`gpt-4o-transcribe`).
-- Ang mga sample ng lesson 20 (Mistral) at 21 (Meta) ay nagpapanatili ng `temperature`/`max_tokens` dahil ang mga ito ay para sa
-  Mistral/Llama model, na sumusuporta sa mga parameter na iyon.
+- **, hindi na gagamitin simula 2026-10-14 `gpt-4o-mini` → `gpt-5-mini`** ay
+  Itinitigil na
+  `gpt-4o-mini` (samantalang ang) pamilya ng GPT-5 `gpt-4.1` ay Pangkalahatang Magagamit na (`gpt-4.1`, `gpt-4.1-mini`,
+  `gpt-4.1-nano`hindi na gagamitin simula 2027-02-06) . Na-update ang: **inirerekomendang deployment at**, mga command sa pag-deploy **, at mga README para sa mga aralin 04, 06, 07, at 15.
+  (`gpt-5-mini`, `gpt-5`, `gpt-5-nano`) Mga Python sample sa Aralin 06** (at mga script sa Aralin 08.)Mga TypeScript
+  - `.env.copy`, `00-course-setup/03-providers.md` (at JavaScript sample sa mga aralin 06, 07, at 11, pati ang `az cognitiveservices`
+    mga .NET notebook para sa)mga aralin 06 at 07.
+  - Mga notebook ng takdang-aralin sa mga aralin 04, 06, 07, at 11 (`oai-app.py`, `oai-app-recipe.py`, `oai-history-bot.py`,
+    `oai-study-buddy.py`, `githubmodels-app.py`) mga cell ng code
+  - , pati ang / mga halimbawa sa docstring. `.dib` Gabay sa mga parameter ng reasoning model
+    bagong
+  - ay isang (reasoning)modelo: hindi ito `shared/python/api_utils.py`
+    sumusuporta sa
+- **, at gumagamit ito ng (chat completions).** `gpt-5-mini` sa halip na *Responses API* . Alinsunod dito: **Inalis ang**
+  mula sa mga sample na gumagamit na ngayon bilang default ng `temperature`/`top_p`, at sa README ng RAG sa Aralin 15 `max_completion_tokens` (Nagdagdag ng) /
+  `max_output_tokens` (paalala sa Aralin 06 na nagsasaad na) hindi gumagamit ng `max_tokens`mga reasoning model ng
+  - prompt engineering + mga reasoning control `temperature`/`top_p`/`max_tokens` sa halip na `gpt-5-mini`
+    (`githubmodels-app.py`, `aoai-app-recipe.py`, `oai-app-recipe.py`mga sampling knob, samantalang).
+  - ay nananatiling valid sa mga modelong hindi gumagamit ng reasoning **"GPT-4.x, Mistral, Llama, Phi, mga open model `temperature`"** ay hindi ginagamit para sa tutorial ng fine-tuning
+    Aralin 18 **Sinusuportahan lang ng GPT-5 ang** reinforcement fine-tuning
+    RFT `temperature`/`top_p` ; pinananatili ng walkthrough ng supervised fine-tuning
+    (SFT).
+- **`gpt-5-mini` sa Aralin 18 ang (, na sumusuporta sa SFT).** at DPO.
+  Gumagamit ng Llama model ang mga demo ng Temperature (Upang patuloy na maituro ang)mga modelong tumatanggi sa (, ginagamit ang isang) modelo sa pamamagitan ng endpoint ng Foundry Models. Nagdagdag ng bagong
+  `gpt-4.1-mini`variable sa/; binabasa ito ng mga
+- **notebook ng Aralin 04 at.** ng `temperature` (sample
+  at ginagamit ito)kapag wala, bumabalik sa `Llama-3.3-70B-Instruct` at pinananatili ang kanilang
+  `AZURE_INFERENCE_CHAT_MODEL` mga demo. `.env.copy`Mga sample na JS/06 `githubmodels` at .NET na na-update para sa GPT-5
+  Inalis ang `06` `js-githubmodels` mula sa mga sample ng GPT-5 (mga sample `Llama-3.3-70B-Instruct`) TypeScript,
+  `temperature`/`top_p`/`max_tokens` .NET — na nagtataas din sa
+- **upang hindi maputol ang output ng reasoning / . Gumagamit na ngayon ang.** sample ng Llama upang mapanatili ang demo nito ng `temperature`/`top_p`/`max_tokens` temperature. Isinasaad ng
+  mga tala na (`06` `recipe-app` + Llama model ang paraan upang `06` `.dib` ipakita ang `MaxOutputTokenCount`
+  sa .NET.)Pinanatili `06` `js-githubmodels` kung saan wasto pa rin ang mga ito:
+  mga sanggunian sa token-encoding `.dib` mga listahan ng availability sa model catalog, at mga speech model sa Aralin 02 `Azure.AI.Inference` Gumagamit pa rin ang mga sample sa Aralin 20 na
+  Mistral `Temperature` at Aralin 21 na
+- Meta `gpt-4o-mini` / `gpt-5-mini` ng `tiktoken` dahil para ang mga ito sa
+  mga modelong Mistral (`gpt-4o-transcribe`).
+- at Llama, na sumusuporta sa mga parameter na iyon. (— Pag-refresh para sa Modernisasyon ng Nilalaman) Malawakang pag-refresh upang matiyak na tumpak ang kurikulum para sa 2026: mga modernong API, kasalukuyang pangalan ng produkto at (modelo, na-update na gabay para sa mga provider, at mga bagong tool para sa karanasan ng developer.) Idinagdag `temperature`/`max_tokens` Seksyon ng Microsoft Agent Framework sa Aralin
+  na sumasaklaw sa mga single-chat agent,/mga tool
 
-## [2026-07-06] — Pag-modernize ng Nilalaman
+## [2026-07-06] function calling, Azure OpenAI
 
-Isang malawakang pag-update upang mapanatiling tama ang kurikulum para sa 2026: mga modernong API, kasalukuyang pangalan ng produkto at
-model, na-update na gabay sa provider, at mga bagong tool para sa developer experience.
+Microsoft Foundry
+configuration, at orkestrasyon ng workflow para sa maraming agent
 
-### Idinagdag
+### Dokumentado ang Foundry Local bilang isang offline na
 
-- **Microsoft Agent Framework** na seksyon sa lesson `17-ai-agents` na sumasaklaw sa mga single chat agent,
-  mga tool/function calling, Azure OpenAI (Microsoft Foundry) configuration, at multi-agent
-  workflow orchestration (`SequentialBuilder` / `ConcurrentBuilder`).
-- **Foundry Local** na nakadokumento bilang offline / on-device na provider (kasama ng Ollama) sa
-  `00-course-setup/03-providers.md` at lesson `19-slm`.
-- **Mga continuous integration workflow**:
-  - `.github/workflows/code-quality.yml` — Ruff + Black (ipinatutupad sa pinananatiling `shared/`
-    module, advisory sa natitirang bahagi ng kurikulum), isang advisory na ESLint pass, at isang pytest job.
-  - `.github/workflows/security.yml` — CodeQL analysis (Python + JavaScript/TypeScript) at
-    dependency review sa mga pull request.
-- **Test suite** sa ilalim ng `tests/` — 41 pytest test na sumasaklaw sa nakabahaging utility module.
-- **Azure OpenAI → Responses API migration skill** sa ilalim ng
-  `.github/skills/azure-openai-to-responses/` na ginamit bilang gabay sa API migration.
+- **provider sa device** kasama ng Ollama `17-ai-agents` sa
+  at Aralin/Mga workflow ng tuloy-tuloy na integrasyon (— Ipinatutupad ang Ruff + Black sa pinananatiling) module; gabay lamang ang mga ito sa iba pang bahagi ng kurikulum
+  , kasama ang advisory na ESLint pass at pytest job. (`SequentialBuilder` / `ConcurrentBuilder`).
+- **— Pagsusuri ng CodeQL** Python + JavaScript / TypeScript (at pagsusuri ng dependency sa mga pull request.) Test suite
+  `00-course-setup/03-providers.md` sa ilalim ng `19-slm`.
+- **— 41 pytest test na sumasaklaw sa nakabahaging utility module.**:
+  - `.github/workflows/code-quality.yml` Kasanayan sa paglipat mula Azure OpenAI → Responses API (sa ilalim ng `shared/`
+    ginamit upang gabayan ang paglipat ng API.)Binago
+  - `.github/workflows/security.yml` Chat Completions API → Responses API (sa lahat ng Python at TypeScript na sample ng chat/, kabilang ang mga aralin 04, 06, 07, 11,) 15, at 18, pati ang mga README ng mga ito.
+    x
+- **x** x `tests/` x
+- **x** x
+  `.github/skills/azure-openai-to-responses/` x
 
-### Binago
+### x
 
-- **Chat Completions API → Responses API** sa lahat ng Python at TypeScript chat sample
-  (`client.responses.create(...)` → `response.output_text`), kabilang ang lessons 04, 06, 07, 11,
-  15, at 18, pati ang kani-kanilang README.
-- **GitHub Models → Microsoft Foundry Models** sa buong prosa, mga link, at mga sample. GitHub Models
-  magreretiro sa katapusan ng Hulyo 2026; nakaturo na ngayon ang mga sample sa catalog ng modelo ng Microsoft Foundry at ginagamit ang
-  mga `AZURE_INFERENCE_ENDPOINT` / `AZURE_INFERENCE_CREDENTIAL` variable ng environment.
-- **`.env.copy`, `AGENTS.md`, at mga dokumentasyon ng provider** na-update upang ipakita na bahagi na ngayon ng
-  Microsoft Foundry ang Azure OpenAI, at itinaas ang default na bersyon ng API sa `2024-10-21`.
-- **Mga sample ng TypeScript** (mga lesson 06, 07, 08, 11) inilipat mula sa hindi na ginagamit na `@azure/openai`
+- **x** x
+  (`client.responses.create(...)` → `response.output_text`)x
+  x
+- **GitHub Models → Microsoft Foundry Models** sa buong teksto, mga link, at mga sample. Ititigil na ang GitHub Models
+  sa katapusan ng Hulyo 2026; nakaturo na ngayon ang mga sample sa catalog ng modelo ng Microsoft Foundry at ginagamit ang
+  mga `AZURE_INFERENCE_ENDPOINT` / `AZURE_INFERENCE_CREDENTIAL` environment variable.
+- **`.env.copy`, `AGENTS.md`at dokumentasyon ng provider** na bahagi na ngayon ng Microsoft Foundry
+  at itinaas ang default na bersyon ng API sa `2024-10-21`.
+- **Mga sample ng TypeScript** (mga aralin 06, 07, 08, 11) ay inilipat mula sa hindi na ginagamit na `@azure/openai`
   beta SDK papunta sa `openai` package (ginagamit ng mga chat app ang Responses API; ginagamit naman ng search app ang
-  client ng embeddings).
-- **.Mga notebook ng .NET** (`dotnet/*.dib`) isinantandardisa sa `Azure.AI.OpenAI` **2.1.0**: mga lesson 06 at 07
-  ginagamit ang `ChatClient` API, ginagamit naman ng lesson 08 ang `EmbeddingClient` (`GenerateEmbedding` / `ToFloats`), at
-  ginagamit ng lesson 09 ang `ImageClient` (`GenerateImage`) gamit ang `gpt-image-1`, bilang kapalit ng legacy
+  client para sa embeddings).
+- **.mga notebook ng NET** (`dotnet/*.dib`) ginawang pamantayan ang paggamit ng `Azure.AI.OpenAI` **2.1.0**: mga aralin 06 at 07
+  ginagamit ang `ChatClient` API, ginagamit naman ng aralin 08 ang `EmbeddingClient` (`GenerateEmbedding` / `ToFloats`)at
+  ginagamit ng aralin 09 ang `ImageClient` (`GenerateImage`) kasama ng `gpt-image-1`, bilang kapalit ng hindi na ginagamit na
   `OpenAIClient` / `GetEmbeddingsAsync` / `GetImageGenerationsAsync` mula sa `1.0.0-beta.9`.
-- **Pagbabago ng mga pangalan ng produkto**: "Azure AI Studio” / “Azure AI Foundry” → **Microsoft Foundry**
-  (mga lesson 14, 16, 17) at “Bing” → **Microsoft Copilot** (lesson 12), kung saan tumutukoy ang mga iyon sa
+- **Pagpapabago sa mga pangalan ng produkto**: "Azure AI Studio” / “Azure AI Foundry” → **Microsoft Foundry**
+  (mga aralin 14, 16, 17) at “Bing” → **Microsoft Copilot** (aralin 12), kung saan tumutukoy ang mga iyon sa
   mga kasalukuyang produkto.
-- **DevContainer** (`.devcontainer/`) may kasamang Pylance, Black, Ruff, ESLint, Prettier, at Copilot na ngayon
-  mga extension, pinapagana ang format-on-save, at ini-install ang `ruff`, `black`, `mypy`, at `pytest` upang ang mga pagsusuri sa CI
-  ay maisagawa rin nang lokal.
-- **Pagbuo ng larawan** (lesson 09) nagrerekomenda ng `gpt-image-1` para sa Azure (inalis sa catalog ng Azure ang
+- **DevContainer** (`.devcontainer/`) ay kasama na ngayon ang Pylance, Black, Ruff, ESLint, Prettier, at Copilot
+  mga extension, pinapagana ang pag-format sa bawat pag-save, at ini-install ang `ruff`, `black`, `mypy`, at `pytest` upang ang mga pagsusuri sa CI
+  ay maaaring ulitin nang lokal.
+- **Pagbuo ng larawan** (inirerekomenda ng aralin 09 ang) para sa Azure `gpt-image-1` dahil inalis na sa catalog ng Azure ang (Na-update upang ipakita ang natapos nang gawain
   `dall-e-3`).
-- **`docs/ENHANCED_FEATURES_ROADMAP.md`** na-update upang ipakita ang mga natapos na gawain (paglipat ng API, CI,
-  DevContainer, mga test) at mga kasalukuyang impormasyon (awtomatikong ginagawa ng
-  Azure Co-op Translator ang mga pagsasalin; pinalitan ng Responses API ang Assistants API).
+- **`docs/ENHANCED_FEATURES_ROADMAP.md`** paglipat ng API, CI, (DevContainer, mga pagsubok
+  at kasalukuyang mga katotohanan) awtomatikong ginagawa ng (Azure Co-op Translator ang mga pagsasalin; pinalitan na ng Responses API ang Assistants API
+  Naayos).
 
-### Inayos
+### nagbabalik na ngayon ng
 
-- **`shared/python/input_validation.py`** — `validate_text_input(allow_empty=True)` nagbabalik na ngayon ng
-  walang laman na string para sa input na puro whitespace sa halip na magbigay ng error na “masyadong maikli” (alinsunod sa
-  `None` kaso). Natukoy at nasaklaw ito ng bagong test suite.
-- **Mga sample ng larawan sa lesson 09** — inayos ang mga totoong bug: `InvalidRequestError` → `BadRequestError`,
+- **`shared/python/input_validation.py`** — `validate_text_input(allow_empty=True)` walang lamang string para sa input na puro whitespace sa halip na maglabas ng error na “masyadong maikli”
+  alinsunod sa (kaso
+  `None` . Natukoy at sinaklaw ito ng bagong hanay ng pagsubok.)Mga sample ng larawan sa Aralin 09
+- **— naitama ang mga totoong bug:** at isang variable na natabunan ang `InvalidRequestError` → `BadRequestError`,
   `images.create` → `images.generate`, `Image.create_variation` → `client.images.create_variation`,
-  at isang variable na nagtago sa `openai` module.
-- **RAG notebook ng lesson 15** — inayos ang pag-set up ng client, pinalitan ang inalis na `DataFrame.append`
-  ng `pd.concat`, at ginawang makabago ang paggamit sa legacy SDK.
-- Hindi na ginagamit na / mga retiradong pangalan ng modelo (`gpt-3.5-turbo`, `gpt-35-turbo`) pinalitan ng `gpt-4o-mini`
-  sa mga aktibong sample; pinanatili at nilagyan ng paliwanag ang mga dating output ng fine-tuning sa lesson 18
-  sa halip na muling isulat.
+  module. `openai` Notebook ng RAG sa Aralin 15
+- **— inayos ang setup ng client, pinalitan ang inalis na** ng `DataFrame.append`
+  , at ginawang makabago ang paggamit sa lumang SDK. `pd.concat`Hindi na ginagamit na
+- mga retiradong pangalan ng modelo / pinalitan ng (`gpt-3.5-turbo`, `gpt-35-turbo`) sa mga aktibong sample; pinanatili at nilagyan ng anotasyon ang mga makasaysayang output ng fine-tuning sa aralin 18 `gpt-4o-mini`
+  sa halip na isulat muli.
+  Hindi na ginagamit na
 
-### Hindi na ginagamit na / Mga tala
+### Mga tala / Mga sample ng Microsoft Foundry Models
 
-- **Mga sample ng Microsoft Foundry Models** na gumagamit ng `azure-ai-inference` / `@azure-rest/ai-inference`
-  SDK (`client.complete()`) — ang `githubmodels-*` at `js-githubmodels` mga sample at mga lesson 19, 20,
-  at 21 — ay gumagamit pa rin ng Model Inference API, na hindi **sumusuporta sa** Responses API. Sadyang
-  iniwang gumagamit ng SDK na iyon.
-- `AzureOpenAI()` sadyang pinananatili kung naaangkop pa rin (embeddings at pagbuo ng larawan),
-  dahil hindi saklaw ng paglipat sa Responses API ang mga prosesong ito.
-- `text-embedding-ada-002` pinananatili ang mga sanggunian kung nakadepende sa mga ito ang isang paunang nakuwentang index ng embedding.
+- **na gumagamit ng** SDK `azure-ai-inference` / `@azure-rest/ai-inference`
+  — nananatili sa Model Inference API ang mga (`client.complete()`) at `githubmodels-*` sample at mga aralin 19, 20, `js-githubmodels` at 21 — na hindi
+  sumusuporta sa Responses API. Sadyang **hindi** inilipat ang mga ito mula sa SDK na iyon.
+  sadyang pinanatili kung naaangkop pa rin
+- `AzureOpenAI()` ang embeddings at pagbuo ng larawan (dahil hindi saklaw ng paglipat sa Responses API ang mga workflow na iyon.),
+  pinananatili ang mga sanggunian kung nakasalalay sa mga ito ang isang paunang nakuwentang embedding index.
+- `text-embedding-ada-002` “NET notebooks”
 
 ---
 

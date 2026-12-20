@@ -1,36 +1,42 @@
-# Lokalt oppsett 🖥️
+# Lokal konfigurasjon 🖥️
 
 **Bruk denne veiledningen hvis du foretrekker å kjøre alt på din egen bærbare datamaskin.**   
 Du har to alternativer: **(A) opprinnelig Python + virtuelt miljø** eller **(B) VS Code Dev Container med Docker**.  
-Velg det som virker enklest – begge alternativene tar deg gjennom de samme leksjonene.
+Velg det som virker enklest – begge gir deg de samme leksjonene.
 
-## 1. Forutsetninger
+**Lokal kode og lokal inferens er forskjellig.** Alternativene nedenfor installerer kursets
+verktøy på maskinen din; skyeksempler krever fortsatt den aktuelle leverandøren. For inferens på enheten
+bruk det opprinnelige miljøet og [Foundry Local-diagnostikk](../19-slm/README.md?WT.mc_id=academic-105485-koreyst#foundry-local-text-diagnostic).
+Codespaces får ikke tilgang til loopback-adressen på den bærbare datamaskinen din, og en containers
+`localhost` viser til den containeren, ikke vertsmaskinen.
+
+## 1.  Forutsetninger
 
 | Verktøy               | Versjon / Merknader                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
 | **Python**         | [Python 3.14.11](https://www.python.org/downloads/release/python-31411/) anbefalt; Python 3.12 er minimum |
 | **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) for TypeScript-eksemplene i leksjon 6–9 og 11 |
-| **Git**            | Nyeste (følger med Xcode / Git for Windows / Linux-pakkeadministrator)                   |
+| **Git**            | Nyeste (følger med Xcode / Git for Windows / Linux-pakkebehandler)                   |
 | **VS Code**        | Valgfritt, men anbefalt <https://code.visualstudio.com>                             |
 | **Docker Desktop** | *Bare* for alternativ B. Gratis installasjon: <https://docs.docker.com/desktop/>                |
 
-> 💡 **Tips** – Kontroller verktøyene i en terminal:  
+> 💡 **Tips** – Bekreft verktøyene i en terminal:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-For TypeScript-eksemplene kontrollerer du `node --version` før du installerer avhengigheter. Kjør følgende i hver eksempelmappe: `npm ci`, `npm run build`, og `npm start`. Behold den medfølgende TypeScript 5-kompilatoren: Eksemplene bruker `ts-node`, som trenger et kompilator-API som TypeScript 7 ikke tilbyr.
+For TypeScript-eksemplene må du kontrollere `node --version` før du installerer avhengigheter. Kjør følgende i hver eksempelmappe `npm ci`, `npm run build`, og `npm start`. Behold den inkluderte TypeScript 5-kompilatoren: Eksemplene bruker `ts-node`, som krever et kompilator-API som TypeScript 7 ikke tilbyr.
 
-Python 3.14 mottar feilrettinger og sikkerhetsoppdateringer fra Python-prosjektet. Python
+Python 3.14 får feilrettinger og sikkerhetsoppdateringer fra Python-prosjektet. Python
 3.12 og 3.13 støttes fortsatt med sikkerhetsoppdateringer, men anbefales ikke som
-utgangspunkt for et nytt miljø. Se [status for Python-versjoner](https://devguide.python.org/versions/)
+utgangspunkt for et nytt miljø. Sjekk [status for Python-versjoner](https://devguide.python.org/versions/)
 når du velger en tolk.
 
 Begynn med den anbefalte versjonen i stedet for å anta at en nyere Python-versjon
-har pakker for alle leksjonene. FAISS-biblioteket som brukes i leksjon 20,
-trenger særlig en versjon som er bygget for din Python-versjon og ditt operativsystem.
+har pakker for alle leksjonene. FAISS-biblioteket som brukes i leksjon 20
+krever spesielt en versjon som er bygget for din Python-versjon og ditt operativsystem.
 
-## 2. Alternativ A – opprinnelig Python (raskest)
+## 2.  Alternativ A – Opprinnelig Python (raskest)
 
-### Trinn 1 Klon dette repoet
+### Trinn 1  Klon dette repositoriet
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
@@ -39,10 +45,10 @@ cd generative-ai-for-beginners
 
 ### Trinn 2 Opprett og aktiver et virtuelt miljø
 
-Kjør først `python --version` for å kontrollere hvilken tolk terminalen bruker.
+Kjør først `python --version` for å sjekke hvilken tolk terminalen bruker.
 Hvis du oppgraderer et eksisterende miljø, oppretter du et nytt med den nyere
 Python-installasjonen i stedet for å kopiere det gamle miljøet. Et virtuelt miljø
-holder pakkene for dette kurset adskilt fra andre prosjekter.
+holder pakkene for dette kurset atskilt fra andre prosjekter.
 
 ```bash
 python -m venv .venv          # make one
@@ -61,13 +67,13 @@ python -m pip check
 
 Hvis en leksjon har sin egen `requirements.txt`, oppretter du et eget virtuelt miljø
 for den leksjonen og installerer den filen i stedet. Da holdes SDK-versjonene samlet;
-for eksempel bruker leksjon 17 en separat, versjonslåst Agent Framework-stakk.
+for eksempel bruker leksjon 17 en egen, versjonslåst Agent Framework-stakk.
 
-Gå videre til del 3 om [API-nøkler](#3-add-your-api-keys)
+Gå til del 3 om [API-nøkler](#3-add-your-api-keys)
 
 ## 2. Alternativ B – VS Code Dev Container (Docker)
 
-Vi har satt opp dette repositoriet og kurset med en [utviklingscontainer](https://containers.dev?WT.mc_id=academic-105485-koreyst) som inneholder Universal-avbildningens .NET-, Node.js- og Java-verktøy, og velger Python 3.14.11. Konfigurasjonen finnes i `.devcontainer/devcontainer.json`. Når du åpner en notatbok, velger du kjernen **Python (GenAI-kurs)** .
+Vi har konfigurert dette repositoriet og kurset med en [utviklingscontainer](https://containers.dev?WT.mc_id=academic-105485-koreyst) som inkluderer .NET-, Node.js- og Java-verktøyene i Universal-avbildningen og velger Python 3.14.11. Konfigurasjonen finnes i `.devcontainer/devcontainer.json`. Når du åpner en notatblokk, velger du kjernen **Python (GenAI-kurset)** .
 
 >**Hvorfor velge dette?**
 >Identisk miljø som i Codespaces; ingen avvik i avhengighetene.
@@ -77,25 +83,25 @@ Vi har satt opp dette repositoriet og kurset med en [utviklingscontainer](https:
 Docker Desktop – bekreft at ```docker --version``` fungerer.
 VS Code-utvidelsen Remote – Containers (ID: ms-vscode-remote.remote-containers).
 
-### Trinn 1 Åpne repoet i VS Code
+### Trinn 1 Åpne repositoriet i VS Code
 
-Fil ▸ Åpne mappe… → generative-ai-for-beginners
+Fil ▸ Åpne mappe…  → generative-ai-for-beginners
 
 VS Code oppdager .devcontainer/ og viser en melding.
 
-### Trinn 2 Åpne på nytt i en container
+### Trinn 2 Åpne på nytt i containeren
 
-Klikk på «Åpne på nytt i en container». Det første bygget kan ta flere minutter mens Python og kurspakkene installeres.
+Klikk på «Åpne på nytt i container». Det første bygget kan ta flere minutter mens Python og pakkene for kurset installeres.
 Når terminalledeteksten vises, er du inne i containeren.
 
-## 2. Alternativ C – Miniconda
+## 2.  Alternativ C – Miniconda
 
 [Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) er et lettvektsinstallasjonsprogram for å installere [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python og noen få pakker.
-Conda er selv en pakkeadministrator som gjør det enkelt å sette opp og bytte mellom ulike Python- [**virtuelle miljøer**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) og pakker. Den er også nyttig for å installere pakker som ikke er tilgjengelige via `pip`.
+Conda er i seg selv en pakkebehandler som gjør det enkelt å konfigurere og bytte mellom ulike Python- [**virtuelle miljøer**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) og pakker. Den er også nyttig for å installere pakker som ikke er tilgjengelige via `pip`.
 
-### Trinn 0 Installer Miniconda
+### Trinn 0  Installer Miniconda
 
-Følg [installasjonsveiledningen for Miniconda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) for å sette det opp.
+Følg [installasjonsveiledningen for MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) for å konfigurere det.
 
 ```bash
 conda --version
@@ -103,13 +109,13 @@ conda --version
 
 ### Trinn 1 Opprett et virtuelt miljø
 
-Bruk den medfølgende `.devcontainer/environment.yml` filen fra roten av repoet.
+Bruk den medfølgende `.devcontainer/environment.yml` filen fra roten av repositoriet.
 
-### Trinn 2 Fyll ut miljøfilen
+### Trinn 2  Fyll ut miljøfilen
 
 Filen velger den nyeste Python 3.14-oppdateringen som er tilgjengelig i Condas `defaults`
 kanal. Conda-pakker kan bli tilgjengelige senere enn en Python.org-utgivelse; bruk alternativ A
-hvis du trenger Python 3.14.11-tolken med én gang.
+hvis du trenger Python 3.14.11-tolken med en gang.
 
 ```yml
 name: dev
@@ -122,7 +128,7 @@ dependencies:
 
 ### Trinn 3 Opprett Conda-miljøet ditt
 
-Kjør kommandoene nedenfor i kommandolinjens/terminal
+Kjør kommandoene nedenfor i kommandolinje-/terminalen
 
 ```bash 
 conda env create --name ai4beg --file .devcontainer/environment.yml
@@ -131,16 +137,16 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Se [veiledningen for Conda-miljøer](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) hvis du støter på problemer.
+Se veiledningen for [Conda-miljøer](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) hvis du får problemer.
 
-## 2. Alternativ D – klassisk Jupyter / Jupyter Lab (i nettleseren)
+## 2  Alternativ D – Klassisk Jupyter / Jupyter Lab (i nettleseren din)
 
 > **Hvem passer dette for?**  
-> Alle som liker det klassiske Jupyter-grensesnittet, eller vil kjøre notatbøker uten VS Code.  
+> Alle som liker det klassiske Jupyter-grensesnittet eller vil kjøre notatblokker uten VS Code.  
 
-### Trinn 1 Kontroller at Jupyter er installert
+### Trinn 1  Sørg for at Jupyter er installert
 
-For å starte Jupyter lokalt går du til/kommandolinjen, navigerer til kursmappen og kjører:
+Gå til terminalen for å starte Jupyter lokalt/og naviger til kursmappen på kommandolinjen. Kjør deretter:
 
 ```bash
 jupyter notebook
@@ -152,24 +158,24 @@ eller
 jupyterhub
 ```
 
-Dette starter en Jupyter-instans, og URL-en du bruker for å åpne den, vises i kommandolinjevinduet.
+Dette starter en Jupyter-instans, og nettadressen du bruker for å få tilgang til den, vises i kommandolinjevinduet.
 
-Når du åpner URL-en, skal du se kursoversikten og kunne navigere til hvilken som helst `*.ipynb` fil. For eksempel `08-building-search-applications/python/oai-solution.ipynb`.
+Når du åpner nettadressen, skal du se kursoversikten og kunne navigere til hvilken som helst `*.ipynb` fil. For eksempel, `08-building-search-applications/python/oai-solution.ipynb`.
 
 ## 3. Legg til API-nøklene dine
 
-Det er viktig å holde API-nøklene dine trygge når du bygger alle typer applikasjoner. Vi anbefaler at du ikke lagrer API-nøkler direkte i koden. Hvis du legger inn slike opplysninger i et offentlig repo, kan det føre til sikkerhetsproblemer og til og med uønskede kostnader hvis en ondsinnet aktør bruker dem.
-Her er en trinnvis veiledning i hvordan du oppretter en `.env` fil for Python og legger til legitimasjonen din for Microsoft Foundry Models:
+Det er viktig å holde API-nøklene dine trygge og sikre når du bygger alle typer applikasjoner. Vi anbefaler at du ikke lagrer API-nøkler direkte i koden. Hvis du legger inn slike opplysninger i et offentlig repositorium, kan det føre til sikkerhetsproblemer og til og med uønskede kostnader dersom en ondsinnet aktør bruker dem.
+Her er en trinnvis veiledning for hvordan du oppretter en `.env` fil for Python og legger til legitimasjonen din for Microsoft Foundry Models:
 
-> **Merk:** Denne veiledningen bruker [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [Leksjon 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) bruker det samme minimumskravet til Python og autentisering med Microsoft Entra ID i stedet for modell-API-nøkler; følg oppsettsveiledningen for den aktuelle leksjonen. Vil du jobbe helt frakoblet? Se [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Merk:** Denne delen konfigurerer eksempler som bruker nøkkelbasert tilgang til [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) . Hvis ressursen din ikke tillater API-nøkler, skal du ikke aktivere nøkler bare for dette kurset: Bruk det [nøkkelløse oppsettet i leksjon 06](./03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation) eller [leksjon 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst). Foundry Local trenger ingen skybasert nøkkel, men de første modell-/nedlastingene krever nettverkstilkobling, og det er ikke bekreftet hvor lenge forhåndsvisningsstøtten vil vare.
 
-1. **Gå til prosjektmappen**: Åpne terminalen eller kommandolinjen, og gå til rotmappen for prosjektet der du vil opprette `.env` filen.
+1. **Gå til prosjektmappen**: Åpne terminalen eller ledeteksten og gå til rotmappen for prosjektet der du vil opprette `.env` filen.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **Opprett `.env` filen**: Bruk tekstredigeringsprogrammet du foretrekker til å opprette en ny fil med navnet `.env`. Hvis du bruker kommandolinjen, kan du bruke `touch` (på Unix-baserte systemer) eller `echo` (på Windows):
+2. **Opprett `.env` filen**: Bruk tekstredigeringsprogrammet du foretrekker, til å opprette en ny fil med navnet `.env`. Hvis du bruker kommandolinjen, kan du bruke `touch` (på Unix-baserte systemer) eller `echo` (på Windows):
 
    Unix-baserte systemer:
 
@@ -183,7 +189,7 @@ Her er en trinnvis veiledning i hvordan du oppretter en `.env` fil for Python og
    echo . > .env
    ```
 
-3. **Rediger `.env` filen**: Åpne `.env` filen i et tekstredigeringsprogram (for eksempel VS Code, Notepad++ eller et annet redigeringsprogram). Legg til følgende linjer i filen, og erstatt plassholderne med endepunktet for Microsoft Foundry-prosjektet og API-nøkkelen din:
+3. **Rediger `.env` filen**: Åpne `.env` filen i et tekstredigeringsprogram (f.eks. VS Code, Notepad++ eller et annet redigeringsprogram). Legg til følgende linjer i filen, og erstatt plassholderne med endepunktet for Microsoft Foundry-prosjektet og API-nøkkelen din:
 
    ```env
    AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
@@ -192,7 +198,7 @@ Her er en trinnvis veiledning i hvordan du oppretter en `.env` fil for Python og
 
 4. **Lagre filen**: Lagre endringene og lukk tekstredigeringsprogrammet.
 
-5. **Installer `python-dotenv`**: Hvis du ikke allerede har gjort det, må du installere `python-dotenv` pakken for å laste miljøvariabler fra `.env` filen inn i Python-applikasjonen. Du kan installere den ved å bruke `pip`:
+5. **Installer `python-dotenv`**: Hvis du ikke allerede har gjort det, må du installere `python-dotenv` pakken for å laste inn miljøvariabler fra `.env` filen i Python-applikasjonen. Du kan installere den med `pip`:
 
    ```bash
    pip install python-dotenv
@@ -216,28 +222,28 @@ Her er en trinnvis veiledning i hvordan du oppretter en `.env` fil for Python og
 
 Det var det! Du har opprettet en `.env` fil, lagt til legitimasjonen din for Microsoft Foundry Models og lastet den inn i Python-applikasjonen.
 
-🔐 Aldri legg inn .env i repoet – filen er allerede oppført i .gitignore.
-Du finner fullstendige instruksjoner for leverandører i [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
+🔐 Aldri legg inn .env i et commit – den er allerede i .gitignore.
+Du finner fullstendige instruksjoner for leverandøren i [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. Hva nå?
 
 | Jeg vil …          | Gå til …                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Start leksjon 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Begynn på leksjon 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
 | Konfigurer en LLM-leverandør | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
-| Møt andre deltakere | [Bli med i Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Møt andre som lærer | [Bli med i Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## 5. Feilsøking
 
 | Symptom                                   | Løsning                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
 | `python not found`                        | Legg Python til i PATH, eller åpne terminalen på nytt etter installasjonen            |
-| `pip` kan ikke bygge hjul (Windows)       | `pip install --upgrade pip setuptools wheel` og prøv på nytt.        |
-| `ModuleNotFoundError: dotenv`             | Kjør `pip install -r requirements.txt` (miljøet ble ikke installert).   |
-| Docker-byggingen mislykkes *Ikke mer plass*        | Docker Desktop ▸ *Innstillinger* ▸ *Ressurser* → øk diskstørrelsen. |
+| `pip` kan ikke bygge hjul (Windows)       | `pip install --upgrade pip setuptools wheel` og prøv igjen.        |
+| `ModuleNotFoundError: dotenv`             | Kjør `pip install -r requirements.txt` (env ble ikke installert).   |
+| Docker-bygget mislykkes *Ikke mer diskplass*        | Docker Desktop ▸ *Innstillinger* ▸ *Ressurser* → øk diskstørrelsen. |
 | VS Code ber stadig om å åpne på nytt         | Du kan ha begge alternativene aktive; velg enten (venv **eller** container)|
-| OpenAI 401 / 429-feil                   | Kontroller `OPENAI_API_KEY` verdien / for forespørselsbegrensninger.             |
-| Conda finner ikke den forespurte Python-versjonen    | Kontroller hvilke versjoner som er tilgjengelige i den valgte kanalen, eller bruk alternativ A for Python.org-utgivelsen. |
+| OpenAI 401 / 429-feil                   | Kontroller `OPENAI_API_KEY` verdien / forespørselsgrensene.             |
+| Conda finner ikke den forespurte Python-versjonen    | Sjekk hvilke versjoner som er tilgjengelige i den valgte kanalen, eller bruk alternativ A for Python.org-utgivelsen. |
 
 ---
 

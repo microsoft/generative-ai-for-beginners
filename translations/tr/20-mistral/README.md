@@ -1,4 +1,4 @@
-# Mistral Modelleriyle Geliştirme 
+# Mistral Modelleriyle Oluşturma 
 
 ## Giriş 
 
@@ -12,35 +12,51 @@ Bu derste şunları ele alacağız:
 Bu derste 3 farklı Mistral modelini inceleyeceğiz: 
 **Mistral Large**, **Mistral Small** ve **Mistral Nemo**. 
 
-Mistral Large ve Mistral Small, şu platformda kullanılabilir: [Microsoft Foundry Modelleri](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ve kullandıkça öde modeliyle Azure aboneliğinize ücretlendirilir. Mistral NeMo artık Foundry'de sunulmadığından bu derste yalnızca API çağrısı yapmadan yerel olarak çalışan belirteçleyicisi kullanılır.
+Aşağıdaki barındırılan Mistral alıştırmalarının, altı aylık inceleme dönemi boyunca kullanılabilmeleri için yaşam döngüsü güncellemesi gerekiyor. Şu tarihte kontrol edildi: **11 Aralık 2026**, `Mistral-Large-3` önizleme aşamasındadır ve yayımlanmış bir kullanımdan kaldırılma tarihi yoktur; `mistral-small-2503` ise kullanımdan kaldırılmıştır ve şu tarihte hizmetten çıkarılacaktır: **15 Şubat 2027**. Dağıtıma geçmeden önce [sağlayıcı yaşam döngüsü incelemesine](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) bakın.
 
-> **Not:** GitHub Models, Temmuz 2026'nın sonunda kullanımdan kaldırıldı; bu nedenle bu derste Microsoft Foundry Modelleri kullanılıyor. Yapay zekâ modelleriyle prototip oluşturmak için [Microsoft Foundry Modelleri](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) kullanımı hakkında daha fazla bilgiye buradan ulaşabilirsiniz. 
+Uyumlu bir Mistral alternatifinin uygunluğu doğrulanana kadar üretim modeli seçenekleri değişmeden kalır. Önerilen Small alternatifi `mistralai-mistral-small-4-119b-2603`, yönetilen işlem gücü kullanır. [Yönetilen işlem gücü kılavuzu](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed?WT.mc_id=academic-105485-koreyst) aynı `/openai/v1/` istek yapısını açıklar; ancak isteklerde katalog model kimliği yerine bir **dağıtım adı**, kullanılmalıdır. API yapısının aynı olması, bu modele özgü örnekleme davranışını veya şu tarihe kadar desteği garanti etmez: **11 Haziran 2027**.
+
+Barındırılan alıştırmanın önünü açmak için bakım sorumlusunun onaylanmış bir Mistral model/sürümüne ve çalışma zamanı şablonuna, yönetilen işlem gücü için hızlandırıcı kotasına, çıkarım bütçesine ve bu barındırma yolu için yaşam döngüsü kanıtlarına ihtiyacı vardır. Yönetilen işlem gücü, ayrılan hızlandırıcılar için ücretlendirilir ve içerik filtreleme sorumlulukları mevcut barındırma teklifindekilerden farklıdır; eski model adını çalıştırmak uğruna bu kaynakları sağlamayın. `mistral-large-4-latest` da kontrol edilen programda hâlâ önizleme aşamasındadır; dolayısıyla belgelenmiş altı aylık bir alternatif değildir. Yerel NeMo/Large belirteçleyici alıştırmaları ayrı konudur: barındırılan bir teklifin hizmetten çıkarılması, indirilen belirteçleyici dosyalarının kullanım ömrünü sona erdirmez.
+
+Foundry Local kataloğunda `mistral-nemo-12b-instruct`bulunur. 11 Aralık 2026'da
+CPU varyantını indirdik, yaklaşık `mistral-nemo-12b-instruct-generic-cpu:1` (yaklaşık
+7 GB)boyutundaki bu varyantı Foundry Local CLI 0.14.0 ve çalışma zamanı paketi 2.4.1 ile test ettik. Kısa bir istemi yanıtladı ve bir ifadeyi İspanyolcaya çevirdi. Modele
+bir işlev aracı sunan istek sunucu hatası verdi; bu nedenle bu sürümdeki varyantla
+yerel araç çağrısına güvenmeyin. Bu kısa kontroller,
+Large ile Small karşılaştırmasını veya tüm bilgi getirme alıştırmasını
+doğrulamaz./Büyük
+[yerel uyumluluk matrisi](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers)
+bu yetenek ve yaşam döngüsü sınırlamalarını ayrı ayrı gösterir.
+
+> **Not:** GitHub Models, Temmuz 2026'nın sonunda kullanımdan kaldırıldı; bu nedenle bu derste Microsoft Foundry Models kullanılıyor. Yapay zekâ modelleriyle prototip oluşturmak için [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) kullanımıyla ilgili daha fazla ayrıntıyı burada bulabilirsiniz. 
 
 
 ## Mistral Large 3
 Mistral Large 3 şu anda Mistral'ın amiral gemisi modelidir ve kurumsal kullanım için tasarlanmıştır. Microsoft Foundry'de model kimliğiyle kullanılabilir: `Mistral-Large-3`.
 
-> **Not:** Bu dersin önceki sürümlerinde Mistral Large 2 kullanılıyordu (`Mistral-large-2407`). Bu model ve ardılı `Mistral-large-2411` Microsoft Foundry'den kaldırıldı; bu nedenle örneklerde artık Mistral Large 3 kullanılıyor.
+> **Not:** Bu dersin önceki sürümlerinde Mistral Large 2 kullanılıyordu (`Mistral-large-2407`). Bu model ve halefi `Mistral-large-2411` Microsoft Foundry'den kaldırıldı; bu nedenle örneklerde artık Mistral Large 3 kullanılıyor.
 
-Önceki Mistral Large sürümleriyle karşılaştırıldığında model şunları sunar:
--  Daha geniş bağlam penceresi: 256 bine kadar belirteç
--  Seyrek Uzman Karışımı mimarisi kullanan, Apache 2.0 Lisansı kapsamında açık ağırlıklar (MoE) mimarisi
--  Güçlü çok dilli performans: İngilizce, Fransızca, Almanca, İspanyolca, İtalyanca, Portekizce, Felemenkçe, Rusça, Çince, Japonca, Korece, Arapça ve Hintçe dillerini kapsar.
+Önceki Mistral Large sürümleriyle karşılaştırıldığında model şu özellikleri sunar:
+-  Daha geniş bağlam penceresi - 256 bin belirtece kadar
+-  Seyrek Uzmanlar Karışımı mimarisini kullanan, Apache 2.0 Lisansı kapsamında açık ağırlıklar (MoE) mimarisi
+-  Güçlü çok dilli performans - desteklenen diller arasında İngilizce, Fransızca, Almanca, İspanyolca, İtalyanca, Portekizce, Felemenkçe, Rusça, Çince, Japonca, Korece, Arapça ve Hintçe bulunur.
 
 Bu özellikleriyle Mistral Large şu alanlarda öne çıkar: 
-- *Geri Getirme Destekli Üretim (RAG)* - daha geniş bağlam penceresi sayesinde
-- *İşlev Çağırma* - bu model, harici araçlar ve API'lerle tümleştirmeye olanak tanıyan yerel işlev çağırma özelliğine sahiptir. Bu çağrılar paralel olarak veya sırayla, biri diğerinin ardından yapılabilir. 
-- *Kod Üretimi* - bu model Python, Java, TypeScript ve C++ kodu üretmede öne çıkar. 
+- *Getirim Destekli Üretim (RAG)* - daha geniş bağlam penceresi sayesinde
+- *İşlev Çağırma* - bu modelde harici araçlar ve API'lerle tümleştirme sağlayan yerel işlev çağırma özelliği vardır. Bu çağrılar paralel olarak veya sıralı biçimde art arda yapılabilir. 
+- *Kod Üretimi* - bu model Python, Java, TypeScript ve C++ kodu üretmede başarılıdır. 
 
 ### Mistral Large 3 ile RAG Örneği 
 
-Bu örnekte, bir metin belgesi üzerinde RAG kalıbını çalıştırmak için Mistral Large 3 kullanıyoruz. Soru Korece yazılmıştır ve yazarın üniversiteye başlamadan önceki etkinliklerini sorar. 
+Bu örnekte, bir metin belgesi üzerinde RAG örüntüsünü çalıştırmak için Mistral Large 3 kullanıyoruz. Soru Korece yazılmıştır ve yazarın üniversiteden önceki etkinliklerini sorar. 
 
-Cohere Embed v4 modelini kullanarak (`embed-v-4-0`) hem metin belgesinin hem de sorunun gömmelerini oluşturur. Bu örnekte vektör deposu olarak faiss Python paketini kullanır. 
+Belgenin ve sorunun gömmelerini oluşturmak için `text-embedding-3-small` (Azure sürümünü `1`) kullanır. Bir **gömme** metnin anlamını temsil eden sayı listesidir; FAISS benzer bölümleri bulmak için bu listeleri arar. Bu, kullanım süresi dolacak barındırılan Cohere `embed-v-4-0` teklifinin yerini alır **1 Haziran 2027**, ve Mistral üretim alıştırmasını değiştirmez.
 
-Örneklerde Microsoft Foundry Modelleri çağrılır ve `openai` Python paketi (`pip install openai`) Foundry kaynağının OpenAI uyumlu `/openai/v1/` uç noktası üzerinden kullanılır. 
+Gömme modelini aynı Foundry kaynağına dağıtın ve `AZURE_INFERENCE_EMBEDDINGS_MODEL` değerini dağıtım adı olarak ayarlayın. Tüm bilgi getirme hücresini yeniden çalıştırarak **tüm** belge ve sorgu vektörlerini yeniden oluşturun ve dizini baştan kurun. İki model aynı sayıda değer üretse bile vektörleri birbirinin yerine kullanılamaz. Bu gömme değişikliği, Mistral üretim modelinin yaşam döngüsüyle ilgili engeli çözmez.
 
-Mistral modeline gönderilen istem hem soruları hem de soruyla benzerlik gösteren, getirilmiş metin parçalarını içerir. Model daha sonra doğal dilde bir yanıt verir. 
+Örnekler, Microsoft Foundry Models'i Foundry kaynağının OpenAI uyumlu `openai` Python paketi (`pip install openai`) aracılığıyla `/openai/v1/` uç noktasıyla çağırır. 
+
+Mistral modeline gönderilen istem, hem soruları hem de soruyla benzerlik taşıyan, bilgi getirme işlemiyle bulunan parçaları içerir. Model daha sonra doğal dilde bir yanıt verir. 
 
 ```python 
 pip install faiss-cpu
@@ -80,7 +96,8 @@ chunk_size = 2048
 chunks = [text[i:i + chunk_size] for i in range(0, len(text), chunk_size)]
 len(chunks)
 
-embed_model_name = "embed-v-4-0" # Cohere Embed v4
+# Deploy text-embedding-3-small version 1; use it for both documents and queries.
+embed_model_name = os.environ.get("AZURE_INFERENCE_EMBEDDINGS_MODEL", "text-embedding-3-small")
 
 # The same client is used to create embeddings
 embed_response = client.embeddings.create(
@@ -94,10 +111,11 @@ text_embeddings = []
 for item in embed_response.data:
     length = len(item.embedding)
     text_embeddings.append(item.embedding)
-text_embeddings = np.array(text_embeddings)
+text_embeddings = np.array(text_embeddings, dtype=np.float32)
 
 
 d = text_embeddings.shape[1]
+# Rebuild from these new document vectors; do not reuse an index from another model.
 index = faiss.IndexFlatL2(d)
 index.add(text_embeddings)
 
@@ -108,7 +126,7 @@ question_embedding = client.embeddings.create(
     model=embed_model_name
 )
 
-question_embeddings = np.array(question_embedding.data[0].embedding)
+question_embeddings = np.array(question_embedding.data[0].embedding, dtype=np.float32)
 
 
 D, I = index.search(question_embeddings.reshape(1, -1), k=2) # distance, index
@@ -140,24 +158,24 @@ print(chat_response.choices[0].message.content)
 ```
 
 ## Mistral Small 
-Mistral Small, Mistral model ailesinin bir başka modelidir ve üst düzey/kurumsal kategorisinde yer alır. Adından da anlaşılacağı gibi bu model, Küçük Dil Modelidir (SLM). Mistral Small kullanmanın avantajları şunlardır: 
+Mistral Small, Mistral model ailesinin önde gelen/kurumsal kategorisindeki diğer bir modelidir. Adından da anlaşılacağı gibi bu model bir Küçük Dil Modelidir (SLM). Mistral Small kullanmanın avantajları şunlardır: 
 - Mistral Large ve NeMo gibi Mistral LLM'lerine kıyasla daha düşük maliyet - %80 fiyat düşüşü
 - Düşük gecikme - Mistral'ın LLM'lerine kıyasla daha hızlı yanıt
-- Esnek - gerekli kaynaklara yönelik daha az kısıtlamayla farklı ortamlarda dağıtılabilir. 
+- Esneklik - gerekli kaynaklarla ilgili daha az kısıtlamayla farklı ortamlara dağıtılabilir. 
 
 
 Mistral Small şu işler için idealdir: 
 - Özetleme, duygu analizi ve çeviri gibi metin tabanlı görevler. 
-- Maliyet etkinliği sayesinde sık istek yapılan uygulamalar 
-- Kod inceleme ve kod önerileri gibi düşük gecikme gerektiren kod görevleri 
+- Maliyet etkinliği sayesinde sık istek alan uygulamalar 
+- İnceleme ve kod önerileri gibi düşük gecikme gerektiren kod görevleri 
 
-> **Not:** Orijinal `Mistral-small` model Microsoft Foundry'den kaldırıldı. Örneklerde `mistral-small-2503` (Mistral Small 3.1)kullanılıyor. Modeller zaman içinde kullanımdan kaldırılır; bu nedenle [Foundry model kullanımdan kaldırma takvimini](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst) kontrol edin ve bu model kaldırılmışsa Foundry kataloğunuzda bulunan en yeni Mistral Small modelini kullanın.
+> **Yaşam döngüsü engeli:** `mistral-small-2503` şu tarihte kullanımdan kaldırıldı: **9 Ekim 2026** ve şu tarihte hizmetten çıkarılacak: **15 Şubat 2027**. Bu alıştırma için yeni bir dağıtım başlatmayın. [Foundry modelinin hizmetten çıkarılma takvimini](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst)kontrol edin; alternatif model bu karşılaştırmanın Mistral hedefini korumalı ve API sözleşmesi doğrulanmış olmalıdır.
 
-## Mistral Small ve Mistral Large Karşılaştırması 
+## Mistral Small ve Mistral Large'ı Karşılaştırma 
 
-Mistral Small ve Large arasındaki gecikme farklarını görmek için aşağıdaki hücreleri çalıştırın. 
+Mistral Small ve Large arasındaki gecikme farklarını göstermek için aşağıdaki hücreleri çalıştırın. 
 
-Yanıt sürelerinde 3-5 saniyelik bir fark görmeniz gerekir. Aynı istemle yanıt uzunluklarına ve üslubuna da dikkat edin.  
+Yanıt sürelerinde 3-5 saniyelik bir fark görmeniz gerekir. Ayrıca aynı istem için yanıt uzunluklarını ve biçemlerini de not edin.  
 
 ```python 
 
@@ -235,24 +253,24 @@ print(response.choices[0].message.content)
 
 Mistral NeMo, Apache 2.0 Lisansı kapsamında yayımlanmış açık bir modeldir. 
 
-Mistral'ın daha önceki açık kaynaklı LLM'si Mistral 7B'nin geliştirilmiş bir sürümü olarak görülür. 
+Mistral'ın önceki açık kaynaklı LLM'si Mistral 7B'nin yükseltilmiş sürümü olarak görülür. 
 
 NeMo modelinin diğer bazı özellikleri şunlardır: 
 
-- *Daha verimli belirteçleme:* Bu model, daha yaygın olarak kullanılan tiktoken yerine Tekken belirteçleyicisini kullanır. Bu, daha fazla dil ve kod için daha iyi performans sağlar. 
+- *Daha verimli belirteçleme:* Bu model, daha yaygın olarak kullanılan tiktoken yerine Tekken belirteçleyicisini kullanır. Bu sayede daha fazla dil ve kodda daha iyi performans sağlar. 
 
-- *İnce ayar:* Temel model ince ayar için kullanılabilir. Bu, ince ayarın gerekebileceği kullanım senaryolarında daha fazla esneklik sağlar. 
+- *İnce ayar:* Temel model ince ayar için kullanılabilir. Bu, ince ayarın gerekebileceği kullanım alanlarında daha fazla esneklik sağlar. 
 
-- *Yerel İşlev Çağırma* - Mistral Large gibi bu model de işlev çağırma konusunda eğitilmiştir. Bu özelliğiyle, bunu yapan ilk açık kaynaklı modellerden biri olarak öne çıkar. 
+- *İşlev çağırma:* Mistral, NeMo'yu işlev çağırma için eğitti; yani model, kodunuzdan bir araç çalıştırmasını isteyebilir. Çalışma zamanınızın da araç çağrılarını desteklemesi gerekir. Bu incelemede Foundry Local, NeMo'nun CPU varyantına yönelik bir işlev aracı isteğini reddetti; bu nedenle önce kendi kurulumunuzu test edin.
 
 
 ### Belirteçleyicileri Karşılaştırma 
 
-Bu örnekte, Mistral NeMo'nun belirteçlemeyi Mistral Large ile karşılaştırıldığında nasıl gerçekleştirdiğine bakacağız. 
+Bu örnekte Mistral NeMo'nun belirteçlemeyi Mistral Large'a kıyasla nasıl ele aldığını inceleyeceğiz. 
 
-Her iki örnekte de aynı istem kullanılır. Mistral NeMo, önceki Mistral Large sürümlerinde kullanılan eski SentencePiece belirteçleyicisinden daha az belirteç gerektiren Tekken belirteçleyicisini kullanıma sundu. Mistral Large 3 de artık Tekken kullandığından her iki örneğin de aynı sayıda belirteç döndürdüğünü görmeniz gerekir. 
+Her iki örnek de aynı istemi kullanır. Mistral NeMo, önceki Mistral Large sürümlerinde kullanılan eski SentencePiece belirteçleyicisine göre daha az belirteç gerektiren Tekken belirteçleyicisini kullanıma sundu. Mistral Large 3 de artık Tekken kullandığından, her iki örneğin de aynı sayıda belirteç döndürdüğünü görmeniz gerekir. 
 
-> **Not:** Mistral NeMo artık Microsoft Foundry model kataloğunda sunulmuyor. Aşağıdaki belirteçleyici örnekleri yerel olarak çalışan `mistral-common` paketi kullanır. Bu paket, her modelin belirteçleyici dosyasını Hugging Face'ten indirir; dolayısıyla model dağıtımına veya API anahtarına gerek yoktur.
+> **Not:** Mistral NeMo artık Microsoft Foundry model kataloğunda sunulmuyor. Aşağıdaki belirteçleyici örnekleri yerel olarak `mistral-common` paketiyle çalışır. Bu paket, her modelin belirteçleyici dosyasını Hugging Face'ten indirir; dolayısıyla model dağıtımı veya API anahtarı gerekmez.
 
 ```bash
 pip install "mistral-common[hf-hub]"
@@ -372,7 +390,7 @@ print(len(tokens))
 
 ## Öğrenme burada bitmiyor; yolculuğa devam edin
 
-Bu dersi tamamladıktan sonra, üretken yapay zekâ bilginizi geliştirmeye devam etmek için [Üretken Yapay Zekâ Öğrenme koleksiyonumuza](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) göz atın!!
+Bu dersi tamamladıktan sonra, öğrenmeye devam etmek için [Üretken Yapay Z zekâ Öğrenme koleksiyonumuza](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) göz atın!!
 
 ---
 

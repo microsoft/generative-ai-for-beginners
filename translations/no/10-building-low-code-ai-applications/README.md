@@ -263,7 +263,6 @@ For eksempel kan du bygge flyter som automatisk genererer tekst for ulike brukst
 
 ![create a prompt](../../../translated_images/no/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 For å lære hvordan du bruker denne AI-modellen i Power Automate, gå gjennom modulen [Legg til intelligens med AI Builder og GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko).
 
 ## Flott arbeid! Fortsett læringen din

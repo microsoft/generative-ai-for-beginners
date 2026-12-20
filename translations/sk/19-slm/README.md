@@ -1,148 +1,154 @@
-# Úvod do malých jazykových modelov pre generatívnu AI pre začiatočníkov
-Generatívna AI je fascinujúca oblasť umelej inteligencie, ktorá sa zameriava na vytváranie systémov schopných generovať nový obsah. Tento obsah môže byť text, obrázky, hudba, a dokonca celé virtuálne prostredia. Jednou z najzaujímavejších aplikácií generatívnej AI sú jazykové modely.
+# Úvod do malých jazykových modelov pre generatívnu umelú inteligenciu pre začiatočníkov
+Generatívna umelá inteligencia je fascinujúca oblasť umelej inteligencie, ktorá sa zameriava na vytváranie systémov schopných generovať nový obsah. Tento obsah môže siahať od textu a obrázkov až po hudbu či dokonca celé virtuálne prostredia. Jednou z najzaujímavejších aplikácií generatívnej umelej inteligencie sú jazykové modely.
 
 ## Čo sú malé jazykové modely?
 
-Malý jazykový model (SLM) predstavuje zmenšenú variantu veľkého jazykového modelu (LLM), ktorý využíva mnoho architektonických princípov a techník väčších modelov, pričom má výrazne nižšiu výpočtovú náročnosť.
+Malý jazykový model (SLM) predstavuje zmenšenú verziu veľkého jazykového modelu (LLM), ktorá využíva mnohé architektonické princípy a techniky modelov LLM, no zároveň má výrazne nižšie nároky na výpočtové zdroje. 
 
-SLM sú podmnožinou jazykových modelov navrhnutých na generovanie textu podobného ľudskému. Na rozdiel od ich väčších prototypov, ako je GPT-4, sú SLM kompaktnejšie a efektívnejšie, čo ich robí ideálnymi pre aplikácie s obmedzenými výpočtovými zdrojmi. Napriek malej veľkosti dokážu vykonávať rôzne úlohy. Zvyčajne sa SLM vytvárajú kompresiou alebo destiláciou LLM, pričom sa snažia zachovať podstatnú časť pôvodných funkcií a jazykových schopností modelu. Táto redukcia veľkosti modelu znižuje celkovú zložitosť, čím robí SLM efektívnejšími v použití pamäte aj výpočtových požiadaviek. Napriek týmto optimalizáciám môžu SLM vykonávať širokú škálu úloh spracovania prirodzeného jazyka (NLP):
+SLM sú podmnožinou jazykových modelov navrhnutých na generovanie textu podobného ľudskému. Na rozdiel od svojich väčších náprotivkov, ako je GPT-4, sú SLM kompaktnejšie a efektívnejšie, vďaka čomu sú ideálne pre aplikácie s obmedzenými výpočtovými zdrojmi. Napriek svojej menšej veľkosti dokážu stále vykonávať rôzne úlohy. SLM sa zvyčajne vytvárajú kompresiou alebo destiláciou modelov LLM s cieľom zachovať podstatnú časť funkčnosti a jazykových schopností pôvodného modelu. Zmenšením modelu sa znižuje jeho celková zložitosť, vďaka čomu sú SLM efektívnejšie z hľadiska využitia pamäte aj výpočtových nárokov. Napriek týmto optimalizáciám dokážu SLM stále vykonávať širokú škálu úloh spracovania prirodzeného jazyka (NLP) úlohy:
 
-- Generovanie textu: Vytváranie zrozumiteľných a kontextuálne relevantných viet alebo odstavcov.
-- Dokončenie textu: Predpovedanie a dopĺňanie viet na základe zadanej podnetu.
-- Preklad: Prevod textu z jedného jazyka do druhého.
-- Zhrnutie: Skracovanie dlhých textov do kratších, ľahšie stráviteľných súhrnov.
+- Generovanie textu: tvorba súvislých viet alebo odsekov, ktoré zodpovedajú kontextu.
+- Dokončovanie textu: predpovedanie a dopĺňanie viet na základe zadaného podnetu.
+- Preklad: prevod textu z jedného jazyka do druhého.
+- Zhrnutie: skrátenie dlhých textov na kratšie a ľahšie stráviteľné súhrny.
 
-Hoci s určitými kompromismi vo výkonnosti alebo hĺbke porozumenia v porovnaní s väčšími modelmi.
+Hoci v porovnaní s väčšími náprotivkami dochádza k určitým kompromisom vo výkone alebo hĺbke porozumenia. 
 
-## Ako malé jazykové modely fungujú?
-SLM sa trénujú na obrovských množstvách textových dát. Počas tréningu sa učia vzory a štruktúry jazyka, čo im umožňuje generovať text, ktorý je gramaticky správny a kontextuálne vhodný. Tréningový proces zahŕňa:
+## Ako fungujú malé jazykové modely?
+SLM sa trénujú na veľkom množstve textových údajov. Počas tréningu sa učia vzory a štruktúru jazyka, vďaka čomu dokážu generovať text, ktorý je gramaticky správny a vhodný vzhľadom na kontext. Proces tréningu zahŕňa:
 
-- Zber dát: Zhromažďovanie veľkých datasetov textu z rôznych zdrojov.
-- Predspracovanie: Čistenie a organizovanie dát, aby boli vhodné na tréning.
-- Tréning: Použitie algoritmov strojového učenia na naučenie modelu rozumieť a generovať text.
-- Doladenie: Úprava modelu pre zlepšenie jeho výkonu na špecifických úlohách.
+- Zber údajov: zhromažďovanie rozsiahlych textových súborov z rôznych zdrojov.
+- Predspracovanie: čistenie a usporiadanie údajov, aby boli vhodné na tréning.
+- Tréning: využitie algoritmov strojového učenia na to, aby sa model naučil rozumieť textu a generovať ho.
+- Doladenie: úprava modelu s cieľom zlepšiť jeho výkon pri konkrétnych úlohách.
 
-Vývoj SLM korešponduje so zvyšujúcou sa potrebou modelov nasaditeľných v prostrediach s obmedzenými zdrojmi, ako sú mobilné zariadenia alebo edge computing platformy, kde by plnohodnotné LLM nemuseli byť praktické kvôli ich veľkej náročnosti na zdroje. SLM sa zameriavajú na efektívnosť, čím vyvažujú výkon a dostupnosť a umožňujú širšie uplatnenie v rôznych oblastiach.
+Vývoj SLM zodpovedá rastúcej potrebe modelov, ktoré možno nasadiť v prostrediach s obmedzenými zdrojmi, napríklad v mobilných zariadeniach alebo na platformách edge computingu, kde môžu byť plnohodnotné modely LLM pre vysoké nároky na zdroje nepraktické. SLM sa zameriavajú na efektívnosť a vyvažujú výkon s dostupnosťou, čím umožňujú širšie využitie v rôznych oblastiach.
 
 ![slm](../../../translated_images/sk/slm.4058842744d0444a.webp?WT.mc_id=academic-105485-koreyst)
 
-## Ciele učenia
+## Ciele vzdelávania
 
-V tejto lekcii chceme predstaviť vedomosti o SLM a spojiť ich s Microsoft Phi-3, aby sme sa naučili rôzne scenáre v textovom obsahu, vizuálnej oblasti a MoE.
+V tejto lekcii vám chceme predstaviť poznatky o SLM a spojiť ich s modelom Microsoft Phi-3, aby sme preskúmali rôzne scenáre práce s textovým obsahom, obrazom a MoE.
 
-Na konci tejto lekcie by ste mali vedieť odpovedať na nasledujúce otázky:
+Na konci tejto lekcie by ste mali vedieť odpovedať na tieto otázky:
 
 - Čo je SLM?
 - Aký je rozdiel medzi SLM a LLM?
-- Čo je Microsoft Phi-3/3.5 rodina?
-- Ako spustiť inferenciu s Microsoft Phi-3/3.5 rodinou?
+- Čo je rodina Microsoft Phi-3/3.5?
+- Ako spustiť inferenciu s rodinou Microsoft Phi-3/3.5?
 
-Pripravení? Poďme na to.
+Ste pripravení? Začnime. Porovnania Phi-3/3.5 uvedené nižšie zostávajú vzdelávacími
+cieľmi lekcie. Textová diagnostika [Foundry Local](#foundry-local-text-diagnostic)
+kontroluje samostatný model Phi uložený vo vyrovnávacej pamäti; nevykonáva cvičenia zamerané na obraz ani
+na zmes expertov.
 
 ## Rozdiely medzi veľkými jazykovými modelmi (LLM) a malými jazykovými modelmi (SLM)
 
-Oba modely, LLM aj SLM, sú postavené na základných princípoch pravdepodobnostného strojového učenia, používajú podobné prístupy v architektúre, metodológiách tréningu, procesoch generovania dát a hodnotenia modelov. Avšak, niekoľko kľúčových faktorov tieto dva typy modelov odlišuje.
+Modely LLM aj SLM vychádzajú zo základných princípov pravdepodobnostného strojového učenia a využívajú podobné prístupy pri návrhu architektúry, metodikách tréningu, procesoch generovania údajov aj technikách vyhodnocovania modelov. Tieto dva typy modelov sa však líšia v niekoľkých kľúčových aspektoch.
 
 ## Aplikácie malých jazykových modelov
 
-SLM majú široké spektrum aplikácií, vrátane:
+SLM majú široké uplatnenie, napríklad:
 
-- Chatboti: Poskytovanie zákazníckej podpory a interakcia s užívateľmi v konverzačnej forme.
-- Tvorba obsahu: Pomoc spisovateľom generovaním nápadov alebo dokonca písaním celých článkov.
-- Vzdelávanie: Pomoc študentom pri písaní úloh alebo učení sa nových jazykov.
-- Prístupnosť: Vytváranie nástrojov pre osoby so zdravotným postihnutím, ako sú systémy text-na-reč.
+- Chatboty: poskytovanie zákazníckej podpory a konverzačná komunikácia s používateľmi.
+- Tvorba obsahu: pomoc autorom pri vytváraní nápadov alebo dokonca pri písaní celých článkov.
+- Vzdelávanie: pomoc študentom s písomnými úlohami alebo pri učení sa nových jazykov.
+- Prístupnosť: tvorba nástrojov pre ľudí so zdravotným postihnutím, napríklad systémov prevodu textu na reč.
 
 **Veľkosť**
   
-Hlavný rozdiel medzi LLM a SLM spočíva v mierke modelov. LLM, ako ChatGPT (GPT-4), môže obsahovať približne 1,76 bilióna parametrov, zatiaľ čo open-source SLM, ako Mistral 7B, obsahujú výrazne menej parametrov - približne 7 miliárd. Tento rozdiel je spôsobený najmä rozdielmi v architektúre a tréningových procesoch. Napríklad ChatGPT používa mechanizmus self-attention v rámci encoder-decoder architektúry, zatiaľ čo Mistral 7B využíva sliding window attention, čo umožňuje efektívnejší tréning v rámci decoder-only modelu. Táto architektonická odlišnosť má zásadný vplyv na zložitosť a výkon týchto modelov.
+Základným rozdielom medzi LLM a SLM je veľkosť modelov. Modely LLM, ako napríklad ChatGPT (GPT-4), môžu obsahovať odhadom 1,76 bilióna parametrov, zatiaľ čo modely SLM s otvoreným zdrojovým kódom, ako je Mistral 7B, sú navrhnuté s podstatne menším počtom parametrov — približne 7 miliardami. Tento rozdiel je spôsobený predovšetkým odlišnosťami v architektúre modelov a procesoch ich tréningu. ChatGPT napríklad používa mechanizmus self-attention v rámci architektúry enkodéra a dekodéra, zatiaľ čo Mistral 7B využíva pozornosť s posuvným oknom, ktorá umožňuje efektívnejší tréning v modeli pozostávajúcom iba z dekodéra. Tieto architektonické rozdiely výrazne ovplyvňujú zložitosť a výkon modelov.
 
 **Porozumenie**
 
-SLM sú typicky optimalizované pre výkon v špecifických oblastiach, čo ich robí vysoko špecializovanými, ale potenciálne obmedzenými v schopnosti poskytovať široké kontextuálne porozumenie naprieč viacerými oblasťami poznania. Naproti tomu LLM sa snažia simulovať ľudskú inteligenciu na komplexnejšej úrovni. Trénované na obrovských, rozmanitých datasetoch sú navrhnuté tak, aby dobre fungovali v rôznych oblastiach, ponúkajú väčšiu všestrannosť a prispôsobivosť. Preto sú LLM vhodnejšie pre širší rozsah následných úloh, ako je spracovanie prirodzeného jazyka alebo programovanie.
+SLM sa zvyčajne optimalizujú na výkon v konkrétnych oblastiach, vďaka čomu sú vysoko špecializované, no ich schopnosť poskytovať široké kontextové porozumenie naprieč viacerými oblasťami poznania môže byť obmedzená. Modely LLM sa naopak snažia simulovať ľudskú inteligenciu v širšom rozsahu. Trénujú sa na rozsiahlych a rozmanitých súboroch údajov a sú navrhnuté tak, aby dobre fungovali v rôznych oblastiach, pričom ponúkajú väčšiu všestrannosť a prispôsobivosť. Modely LLM sú preto vhodnejšie pre širšiu škálu nadväzujúcich úloh, napríklad spracovanie prirodzeného jazyka a programovanie.
 
-**Výpočty**
+**Výpočtové nároky**
 
-Tréning a nasadenie LLM sú náročné na zdroje, často vyžadujú rozsiahlu výpočtovú infraštruktúru vrátane veľkých klastrov GPU. Napríklad tréning modelu ako ChatGPT od základu môže potrebovať tisíce GPU počas dlhých období. Naopak, SLM, vzhľadom na svoj menší počet parametrov, sú dostupnejšie z hľadiska výpočtových zdrojov. Modely ako Mistral 7B sa dajú trénovať a prevádzkovať na miestnych strojoch s mierne výkonnými GPU, hoci samotný tréning stále vyžaduje niekoľko hodín na viacerých GPU.
+Tréning a nasadenie modelov LLM si vyžadujú veľa zdrojov a často aj rozsiahlu výpočtovú infraštruktúru vrátane veľkých klastrov GPU. Tréning modelu, ako je ChatGPT, od začiatku môže napríklad vyžadovať tisíce GPU počas dlhšieho obdobia. Modely SLM majú vďaka menšiemu počtu parametrov dostupnejšie výpočtové nároky. Modely ako Mistral 7B možno trénovať a spúšťať na lokálnych počítačoch s dostatočne výkonnými GPU, hoci samotný tréning si aj tak vyžaduje niekoľko hodín na viacerých GPU.
 
-**Bias**
+**Skreslenie**
 
-Bias je známy problém v LLM, primárne kvôli povahy tréningových dát. Tieto modely často využívajú surové, verejne dostupné dáta z internetu, ktoré môžu nedostatočne alebo nesprávne reprezentovať určité skupiny, zavádzať chybné označenia alebo odrážať jazykové predsudky ovplyvnené dialektmi, geografickými odchýlkami a gramatickými pravidlami. Okrem toho komplexnosť architektúry LLM môže neúmyselne zhoršiť bias, ktorý bez dôkladného doladenia môže zostať nepovšimnutý. Na druhej strane, SLM, trénované na obmedzených, doménovo špecifických datasetoch, sú inherentne menej náchylné na tieto predsudky, hoci nie sú imúnne.
+Skreslenie je známym problémom modelov LLM, ktorý súvisí najmä s povahou tréningových údajov. Tieto modely často využívajú nespracované a voľne dostupné údaje z internetu, v ktorých môžu byť niektoré skupiny nedostatočne zastúpené alebo nesprávne vykreslené, môžu sa v nich objaviť chybné označenia alebo jazykové skreslenia ovplyvnené nárečiami, geografickými odlišnosťami a gramatickými pravidlami. Zložitosť architektúr LLM môže skreslenie navyše neúmyselne zosilniť, pričom bez dôkladného doladenia môže zostať nepovšimnuté. SLM sa naopak trénujú na užšie vymedzených súboroch údajov špecifických pre danú oblasť, a preto sú vo svojej podstate menej náchylné na takéto skreslenia, hoci ani voči nim nie sú imúnne.
 
 **Inferencia**
 
-Zmenšená veľkosť SLM im poskytuje značnú výhodu z hľadiska rýchlosti inferencie, čo im umožňuje efektívne generovať výstupy na lokálnom hardvéri bez potreby rozsiahleho paralelného spracovania. Naopak, LLM kvôli svojej veľkosti a komplexnosti často vyžadujú významné paralelné výpočtové zdroje, aby dosiahli prijateľné časy inferencie. Prítomnosť viacerých súbežných užívateľov ešte viac spomaľuje reakčné časy LLM, najmä pri nasadení vo väčšom rozsahu.
+Menšia veľkosť SLM im poskytuje výraznú výhodu z hľadiska rýchlosti inferencie, pretože dokážu efektívne generovať výstupy na lokálnom hardvéri bez potreby rozsiahleho paralelného spracovania. Modely LLM naopak pre svoju veľkosť a zložitosť často vyžadujú značné paralelné výpočtové zdroje, aby dosiahli prijateľný čas inferencie. Viac súbežných používateľov navyše ešte viac spomaľuje odozvu modelov LLM, najmä pri nasadení vo veľkom rozsahu.
 
-Stručne povedané, hoci LLM aj SLM sú založené na rovnakých princípoch strojového učenia, významne sa líšia veľkosťou modelu, požiadavkami na zdroje, kontextuálnym porozumením, náchylnosťou na predsudky a rýchlosťou inferencie. Tieto rozdiely odrážajú ich vhodnosť pre rôzne použitia, pričom LLM sú univerzálnejšie, ale náročné na zdroje, a SLM ponúkajú efektívnosť špecifickú pre danú doménu s nižšími výpočtovými nárokmi.
+Zhrnuté, modely LLM aj SLM majú spoločný základ v strojovom učení, no výrazne sa líšia veľkosťou, nárokmi na zdroje, kontextovým porozumením, náchylnosťou na skreslenie a rýchlosťou inferencie. Tieto rozdiely určujú ich vhodnosť pre rôzne prípady použitia: LLM sú všestrannejšie, no náročnejšie na zdroje, zatiaľ čo SLM ponúkajú efektívnosť špecifickú pre danú oblasť a vyžadujú menej výpočtových zdrojov.
 
-***Poznámka: V tejto lekcii predstavíme SLM na príklade Microsoft Phi-3 / 3.5.***
+***Poznámka: V tejto lekcii predstavíme SLM na príklade modelu Microsoft Phi-3 / 3.5.***
 
-## Predstavenie rodiny Phi-3 / Phi-3.5
+## Predstavenie Phi-3 / rodiny Phi-3.5
 
-Rodina Phi-3 / 3.5 sa zameriava hlavne na textové, vizuálne a Agent (MoE) aplikačné scénare:
+Rodina Phi-3 / 3.5 sa zameriava najmä na scenáre aplikácií pre text, obraz a agentov (MoE) :
 
 ### Phi-3 / 3.5 Instruct
 
-Hlavne pre generovanie textu, dokončenie chatov a extrakciu obsahu informácií a pod.
+Predovšetkým na generovanie textu, dokončovanie konverzácií a extrakciu informácií z obsahu a podobne.
 
 **Phi-3-mini**
 
-Jazykový model s 3,8 miliardami parametrov je dostupný na Microsoft Foundry, Hugging Face a Ollama. Modely Phi-3 výrazne prekonávajú jazykové modely rovnakej alebo väčšej veľkosti v kľúčových benchmarkoch (pozri čísla benchmarkov nižšie, vyššie čísla sú lepšie). Phi-3-mini prekonáva modely dvojnásobnej veľkosti, zatiaľ čo Phi-3-small a Phi-3-medium prekonávajú väčšie modely, vrátane GPT-3.5.
+Jazykový model s 3,8 miliardy parametrov bol ponúkaný v službe Microsoft Foundry a distribuovaný prostredníctvom Hugging Face a Ollama. Jeho ponuka hostovaná spoločnosťou Microsoft je teraz ukončená; dostupnosť stiahnuteľných váh a lokálnych prostredí treba overiť osobitne. Modely Phi-3 výrazne prekonávajú jazykové modely rovnakej aj väčšej veľkosti v kľúčových benchmarkoch (pozrite si nižšie uvedené výsledky benchmarkov; vyššie hodnoty sú lepšie). Phi-3-mini prekonáva modely s dvojnásobným počtom parametrov a Phi-3-small aj Phi-3-medium prekonávajú väčšie modely vrátane GPT-3.5.
 
 **Phi-3-small a medium**
 
-S iba 7 miliardami parametrov Phi-3-small prekonáva GPT-3.5T v rôznych benchmarkoch pre jazyk, uvažovanie, kódovanie a matematiku.
+Phi-3-small so 7 miliardami parametrov prekonáva GPT-3.5T v rôznych benchmarkoch jazykových schopností, uvažovania, programovania a matematiky.
 
-Phi-3-medium s 14 miliardami parametrov pokračuje v tomto trende a prekonáva Gemini 1.0 Pro.
+Phi-3-medium so 14 miliardami parametrov nadväzuje na tento trend a prekonáva Gemini 1.0 Pro.
 
 **Phi-3.5-mini**
 
-Môžeme ho považovať za vylepšenú verziu Phi-3-mini. Parametre ostávajú nezmenené, ale zlepšuje schopnosť podporovať viacero jazykov (podpora viac než 20 jazykov: arabčina, čínština, čeština, dánčina, holandčina, angličtina, fínčina, francúzština, nemčina, hebrejčina, maďarčina, taliančina, japončina, kórejčina, norčina, poľština, portugalčina, ruština, španielčina, švédčina, thajčina, turečtina, ukrajinčina) a pridáva silnejšiu podporu pre dlhý kontext.
+Možno ho považovať za vylepšenú verziu Phi-3-mini. Počet parametrov zostal nezmenený, no zlepšila sa podpora viacerých jazykov (podporuje viac ako 20 jazykov: arabčinu, čínštinu, češtinu, dánčinu, holandčinu, angličtinu, fínčinu, francúzštinu, nemčinu, hebrejčinu, maďarčinu, taliančinu, japončinu, kórejčinu, nórčinu, poľštinu, portugalčinu, ruštinu, španielčinu, švédčinu, thajčinu, turečtinu a ukrajinčinu) ​​a pribudla lepšia podpora dlhého kontextu.
 
-Phi-3.5-mini s 3,8 miliardami parametrov prekonáva jazykové modely rovnakej veľkosti a je porovnateľný s modelmi dvojnásobnej veľkosti.
+Phi-3.5-mini s 3,8 miliardy parametrov prekonáva jazykové modely rovnakej veľkosti a dosahuje porovnateľné výsledky ako modely s dvojnásobným počtom parametrov.
 
 ### Phi-3 / 3.5 Vision
 
-Môžeme model Instruct Phi-3/3.5 považovať za schopnosť Phi rozumieť a Vision je to, čo dáva Phi oči na pochopenie sveta.
+Model Instruct Phi-3/3.5 možno považovať za schopnosť modelu Phi porozumieť; Vision mu dáva oči, aby dokázal porozumieť svetu.
 
 
 **Phi-3-Vision**
 
-Phi-3-vision s iba 4,2 miliardami parametrov pokračuje v tomto trende a prekonáva väčšie modely, ako sú Claude-3 Haiku a Gemini 1.0 Pro V v úlohách všeobecného vizuálneho uvažovania, OCR a porozumenia tabuliek a diagramov.
+Phi-3-vision má len 4,2 miliardy parametrov, no nadväzuje na tento trend a pri všeobecných úlohách vizuálneho uvažovania, OCR a porozumenia tabuľkám a diagramom prekonáva väčšie modely, ako sú Claude-3 Haiku a Gemini 1.0 Pro V.
 
 
 **Phi-3.5-Vision**
 
-Phi-3.5-Vision je tiež vylepšená verzia Phi-3-Vision, pridávajúca podporu viacerých obrázkov. Môžete to brať ako zlepšenie vo videní – nie len dokáže vidieť obrázky, ale aj videá.
+Phi-3.5-Vision je tiež vylepšenou verziou Phi-3-Vision a pridáva podporu viacerých obrázkov. Možno ho vnímať ako zdokonalenie vizuálnych schopností: model dokáže nielen vidieť obrázky, ale aj videá.
 
-Phi-3.5-vision prekonáva väčšie modely ako Claude-3.5 Sonnet a Gemini 1.5 Flash v úlohách OCR, porozumení tabuliek a grafov a dosahuje podobné výsledky v úlohách všeobecného vizuálneho uvažovania. Podporuje vstup viacerých snímok, teda vykonáva uvažovanie nad viacerými vstupnými obrázkami.
+Phi-3.5-vision prekonáva väčšie modely, ako sú Claude-3.5 Sonnet a Gemini 1.5 Flash, pri úlohách OCR a porozumenia tabuľkám a grafom a dosahuje porovnateľné výsledky pri úlohách všeobecného vizuálneho uvažovania. Podporuje vstup viacerých snímok, t. j. uvažovanie nad viacerými vstupnými obrázkami
 
 
 ### Phi-3.5-MoE
 
-***Mixture of Experts (MoE)*** umožňuje, aby sa modely predtrénovali s oveľa menším výpočtovým zaťažením, čo znamená, že môžete výrazne zväčšiť veľkosť modelu alebo datasetu so zachovaním rovnakého výpočtového rozpočtu ako hustý model. Konkrétne, MoE model by mal dosiahnuť rovnakú kvalitu ako jeho hustý náprotivok omnoho rýchlejšie počas predtrénovania.
+***zmes expertov(MoE)*** umožňuje predtrénovať modely s oveľa menšími výpočtovými nárokmi, čo znamená, že pri rovnakom výpočtovom rozpočte ako pri hustom modeli možno výrazne zväčšiť model alebo súbor údajov. Model MoE by mal najmä počas predtréningu dosiahnuť rovnakú kvalitu ako jeho hustý náprotivok oveľa rýchlejšie.
 
-Phi-3.5-MoE obsahuje 16x3,8B expertných modulov. Phi-3.5-MoE s iba 6,6 miliardami aktívnych parametrov dosahuje podobnú úroveň uvažovania, porozumenia jazyka a matematiky ako oveľa väčšie modely.
+Phi-3.5-MoE obsahuje 16 expertných modulov s 3,8 miliardy parametrov. Phi-3.5-MoE dosahuje iba so 6,6 miliardy aktívnych parametrov podobnú úroveň uvažovania, porozumenia jazyku a matematiky ako oveľa väčšie modely.
 
-Modely z rodiny Phi-3/3.5 môžeme používať podľa rôznych scenárov. Na rozdiel od LLM môžete nasadiť Phi-3/3.5-mini alebo Phi-3/3.5-Vision na edge zariadeniach.
+Môžeme použiť model rodiny Phi-3/3.5 pre rôzne scenáre. Na rozdiel od LLM možno Phi-3/3.5-mini alebo Phi-3/3.5-Vision nasadiť na okrajových zariadeniach.
 
 
 ## Ako používať modely rodiny Phi-3/3.5
 
-Chceme používať Phi-3/3.5 v rôznych scenároch. Ďalej použijeme Phi-3/3.5 podľa rôznych scenárov.
+Chceme používať Phi-3/3.5 v rôznych scenároch. Ďalej použijeme Phi-3/3.5 v rôznych scenároch.
 
 ![phi3](../../../translated_images/sk/phi3.655208c3186ae381.webp?WT.mc_id=academic-105485-koreyst)
 
-### Inferencia cez cloudové API
+### Inferencia prostredníctvom cloudových API
 
-**Microsoft Foundry Models**
+**Modely Microsoft Foundry**
 
-> **Poznámka:** GitHub Models bol ukončený na konci júla 2026. [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) je priamou náhradou.
+> **Poznámka:** GitHub Models bol ukončený koncom júla 2026. [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) je jeho priamou náhradou.
 
-> **Poznámka:** Celá rodina Phi-3/3.5 (Instruct, Vision a MoE verzie) bola ukončená v katalógu Microsoft Foundry Models ku dňu 30.08.2025. Miesto toho použite tam `Phi-4` (Instruct) alebo `Phi-4-mini-instruct` — príklady Phi-3/3.5 nižšie však stále fungujú cez Hugging Face, Ollama, ONNX Runtime a NVIDIA NIM.
+> **Blokujúci problém životného cyklu (overené 11. decembra 2026):** Modely Phi-3/3.5 hostované v službe Microsoft Foundry boli vyradené. Hostované nástupnícke modely Phi-4 budú vyradené **17. januára 2027**, preto nespĺňajú termín revízie kurzu **11. júna 2027** . Nenasadzujte ich ako náhradu na šesť mesiacov. Pozrite si [revíziu životného cyklu poskytovateľa](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review).
 
-Microsoft Foundry Models teraz poskytuje nástupcov Phi-4. Používajte `Phi-4` alebo `Phi-4-mini-instruct` namiesto ukončených modelov Phi-3/3.5 pri používaní príkladov cloudových API.
+Nasledujúce porovnania predstavujú pôvodné výučbové scenáre, nie aktuálne
+odporúčanie na nasadenie. Stiahnuteľné váhy, lokálne prostredia a hosting tretích strán
+majú samostatné licencie a pravidlá podpory; žiadne z nich nie je certifikované
+dátumom ukončenia ponuky hostovanej spoločnosťou Microsoft.
 
-- Demo: Porovnanie efektov Phi-3-mini a Phi-3.5-mini v čínskych scenároch
+- Ukážka: Porovnanie účinkov modelov Phi-3-mini a Phi-3.5-mini v scenároch v čínštine
 
 ![phi3](../../../translated_images/sk/gh1.126c6139713b622b.webp?WT.mc_id=academic-105485-koreyst)
 
@@ -151,54 +157,59 @@ Microsoft Foundry Models teraz poskytuje nástupcov Phi-4. Používajte `Phi-4` 
 
 **Microsoft Foundry**
 
-Ak chcete používať vizuálne (multimodálne) modely v cloude, použite aktuálne dostupné `Phi-4-multimodal-instruct` cez Microsoft Foundry namiesto ukončených modelov Phi-3/3.5 Vision; pre textové úlohy používajte `Phi-4` alebo `Phi-4-mini-instruct`. Model Phi-3.5 MoE bol z Microsoft Foundry ukončený, takže ak ho chcete skúšať, použite iné možnosti popísané v tejto lekcii (napríklad Hugging Face). Ak máte záujem, môžete si prečítať Phi Cookbook, ako volať Phi modely cez Microsoft Foundry [Kliknite na tento odkaz](https://github.com/microsoft/PhiCookBook/blob/main/md/02.QuickStart/AzureAIFoundry_QuickStart.md?WT.mc_id=academic-105485-koreyst)
+Cloudové cvičenia zamerané na text, obraz a MoE zostávajú zablokované, kým sa neoverí podporovaná cesta hostingu modelu Phi
+pre požadované obdobie vzdelávania. Model určený iba na text
+nemôže nahradiť model na prácu s obrazom a inferencia hustého modelu nepreukazuje
+MoE. Kniha [Phi Cookbook](https://github.com/microsoft/PhiCookBook/blob/main/md/02.QuickStart/AzureAIFoundry_QuickStart.md?WT.mc_id=academic-105485-koreyst)
+poskytuje kontext k implementácii, no aj jej príklady si vyžadujú vyššie uvedené kontroly životného cyklu
+a schopností.
 
 
 **NVIDIA NIM**
 
-Okrem cloudového katalógu Microsoft Foundry Models môžete tiež použiť [NVIDIA NIM](https://developer.nvidia.com/nim?WT.mc_id=academic-105485-koreyst) na dokončenie súvisiacich volaní. Navštívte NVIDIA NIM pre vykonanie API volaní pre rodinu Phi-3/3.5. NVIDIA NIM (NVIDIA Inference Microservices) je súbor zrýchlených mikroslužieb pre inferenciu navrhnutých na efektívne nasadenie AI modelov v rôznych prostrediach, vrátane cloudov, dátových centier a pracovných staníc.
+Okrem cloudového katalógu modelov Microsoft Foundry môžete použiť aj [NVIDIA NIM](https://developer.nvidia.com/nim?WT.mc_id=academic-105485-koreyst) na vykonanie súvisiacich volaní. Prostredníctvom NVIDIA NIM môžete vykonávať volania API rodiny Phi-3/3.5. NVIDIA NIM (mikroslužby NVIDIA Inference) je súbor akcelerovaných mikroslužieb inferencie navrhnutých tak, aby vývojárom pomáhali efektívne nasadzovať modely umelej inteligencie v rôznych prostrediach vrátane cloudov, dátových centier a pracovných staníc.
 
 Tu sú niektoré kľúčové funkcie NVIDIA NIM:
 
-- **Jednoduchosť nasadenia:** NIM umožňuje nasadenie AI modelov jedným príkazom, čo zjednodušuje integráciu do existujúcich pracovných postupov.
-- **Optimalizovaný výkon:** Využíva predoptimalizované inference engine od NVIDIA, ako sú TensorRT a TensorRT-LLM, aby zabezpečil nízku latenciu a vysokú priepustnosť.
-- **Škálovateľnosť:** NIM podporuje autoskalovanie na Kubernetes, čo mu umožňuje efektívne zvládať rôzne pracovné záťaže.
-- **Bezpečnosť a kontrola:** Organizácie môžu udržiavať kontrolu nad svojimi údajmi a aplikáciami tým, že si samostatne hosťujú NIM mikroslužby na vlastnej spravovanej infraštruktúre.
-- **Štandardné API:** NIM poskytuje priemyselné štandardné API, ktoré uľahčujú tvorbu a integráciu AI aplikácií, ako sú chatboty, AI asistenti a ďalšie.
+- **Jednoduché nasadenie:** NIM umožňuje nasadiť modely AI jediným príkazom, čo uľahčuje integráciu do existujúcich pracovných postupov.
+- **Optimalizovaný výkon:** Využíva vopred optimalizované inferenčné nástroje NVIDIA, ako sú TensorRT a TensorRT-LLM, aby zabezpečil nízku latenciu a vysokú priepustnosť.
+- **Škálovateľnosť:** NIM podporuje automatické škálovanie v Kubernetes, vďaka čomu dokáže efektívne zvládať meniace sa pracovné zaťaženie.
+- **Bezpečnosť a kontrola:** Organizácie si môžu zachovať kontrolu nad svojimi údajmi a aplikáciami tým, že mikroslužby NIM prevádzkujú na vlastnej spravovanej infraštruktúre.
+- **Štandardné API:** NIM poskytuje priemyselne štandardné API, ktoré uľahčujú tvorbu a integráciu aplikácií AI, ako sú chatboty, asistenti AI a ďalšie.
 
-NIM je súčasťou NVIDIA AI Enterprise, ktorý má za cieľ zjednodušiť nasadenie a prevádzkovanie AI modelov, zabezpečiť ich efektívny beh na GPU od NVIDIA.
+NIM je súčasťou NVIDIA AI Enterprise, ktorá má za cieľ zjednodušiť nasadenie a prevádzku modelov AI a zabezpečiť ich efektívne fungovanie na GPU NVIDIA.
 
-- Demo: Použitie NVIDIA NIM na volanie Phi-3.5-Vision-API [[Kliknite na tento odkaz](./python/Phi-3-Vision-Nividia-NIM.ipynb?WT.mc_id=academic-105485-koreyst)]
+- Ukážka: Použitie NVIDIA NIM na volanie Phi-3.5-Vision-API  [[Kliknite na tento odkaz](./python/Phi-3-Vision-Nividia-NIM.ipynb?WT.mc_id=academic-105485-koreyst)]
 
 
-### Spustenie Phi-3/3.5 lokálne
-Inferencia v súvislosti s Phi-3, alebo akýmkoľvek jazykovým modelom ako GPT-3, znamená proces generovania odpovedí alebo predpovedí na základe prijatého vstupu. Keď poskytnete prompt alebo otázku Phi-3, používa svoj trénovaný neurónový model na odvodenie najpravdepodobnejšej a relevantnej odpovede analýzou vzorov a vzťahov v dátach, na ktorých bol trénovaný.
+### Lokálne spustenie Phi-3/3.5
+Inferencia v súvislosti s Phi-3 alebo akýmkoľvek jazykovým modelom, ako je GPT-3, označuje proces generovania odpovedí alebo predpovedí na základe prijatého vstupu. Keď modelu Phi-3 zadáte výzvu alebo otázku, použije svoju natrénovanú neurónovú sieť na odvodenie najpravdepodobnejšej a najrelevantnejšej odpovede analýzou vzorcov a súvislostí v údajoch, na ktorých bol trénovaný.
 
 **Hugging Face Transformer**
-Hugging Face Transformers je výkonná knižnica určená na spracovanie prirodzeného jazyka (NLP) a ďalšie úlohy strojového učenia. Tu sú niektoré kľúčové body:
+Hugging Face Transformers je výkonná knižnica určená na spracovanie prirodzeného jazyka (NLP) a ďalšie úlohy strojového učenia. Tu sú jej hlavné vlastnosti:
 
-1. **Predtrénované modely:** Poskytuje tisíce predtrénovaných modelov, ktoré je možné použiť na rôzne úlohy, ako sú klasifikácia textu, rozpoznávanie pomenovaných entít, odpovedanie na otázky, zhrnutie, preklad a generovanie textu.
+1. **Predtrénované modely**: Poskytuje tisíce predtrénovaných modelov, ktoré možno použiť na rôzne úlohy, ako sú klasifikácia textu, rozpoznávanie pomenovaných entít, odpovedanie na otázky, sumarizácia, preklad a generovanie textu.
 
-2. **Interoperabilita rámcov:** Knižnica podporuje viaceré frameworky hlbokého učenia, vrátane PyTorch, TensorFlow a JAX. To umožňuje trénovať model v jednom frameworku a používať ho v inom.
+2. **Interoperabilita frameworkov**: Knižnica podporuje viacero frameworkov hlbokého učenia vrátane PyTorch, TensorFlow a JAX. Vďaka tomu môžete model natrénovať v jednom frameworku a použiť ho v inom.
 
-3. **Multimodálne schopnosti:** Okrem NLP podporuje Hugging Face Transformers aj úlohy v oblasti počítačového videnia (napr. klasifikácia obrazov, detekcia objektov) a spracovania zvuku (napr. rozpoznávanie reči, klasifikácia zvuku).
+3. **Multimodálne schopnosti**: Okrem NLP podporuje Hugging Face Transformers aj úlohy počítačového videnia (napr. klasifikáciu obrázkov a detekciu objektov) a spracovania zvuku (napr. rozpoznávanie reči a klasifikáciu zvuku).
 
-4. **Jednoduchosť použitia:** Knižnica ponúka API a nástroje na jednoduché sťahovanie a doladenie modelov, čo ju robí prístupnou pre začiatočníkov aj odborníkov.
+4. **Jednoduché používanie**: Knižnica ponúka API a nástroje na jednoduché sťahovanie a dolaďovanie modelov, vďaka čomu je prístupná začiatočníkom aj odborníkom.
 
-5. **Komunita a zdroje:** Hugging Face má živú komunitu a rozsiahlu dokumentáciu, tutoriály a návody, ktoré pomáhajú používateľom začať a maximálne využiť knižnicu.
-[oficiálna dokumentácia](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) alebo ich [GitHub repozitár](https://github.com/huggingface/transformers?WT.mc_id=academic-105485-koreyst).
+5. **Komunita a zdroje**: Hugging Face má aktívnu komunitu a rozsiahlu dokumentáciu, tutoriály a príručky, ktoré používateľom pomáhajú začať a naplno využiť knižnicu.
+[oficiálna dokumentácia](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) alebo ich [repozitár na GitHub](https://github.com/huggingface/transformers?WT.mc_id=academic-105485-koreyst).
 
-Toto je najbežnejšie používaná metóda, ale vyžaduje tiež GPU akceleráciu. Scenáre ako Vision a MoE totiž vyžadujú veľa výpočtov, ktoré budú na CPU veľmi pomalé, ak nie sú kvantizované.
+Toto je najčastejšie používaná metóda, vyžaduje však aj akceleráciu pomocou GPU. Scenáre ako Vision a MoE totiž vyžadujú veľa výpočtov, ktoré budú na CPU veľmi pomalé, ak nie sú kvantované.
 
 
-- Demo: Použitie Transformer na volanie Phi-3.5-Instruct [Kliknite na tento odkaz](./python/phi35-instruct-demo.ipynb?WT.mc_id=academic-105485-koreyst)
+- Ukážka: Použitie Transformer na volanie Phi-3.5-Instruct [Kliknite na tento odkaz](./python/phi35-instruct-demo.ipynb?WT.mc_id=academic-105485-koreyst)
 
-- Demo: Použitie Transformer na volanie Phi-3.5-Vision [Kliknite na tento odkaz](./python/phi35-vision-demo.ipynb?WT.mc_id=academic-105485-koreyst)
+- Ukážka: Použitie Transformer na volanie Phi-3.5-Vision [Kliknite na tento odkaz](./python/phi35-vision-demo.ipynb?WT.mc_id=academic-105485-koreyst)
 
-- Demo: Použitie Transformer na volanie Phi-3.5-MoE [Kliknite na tento odkaz](./python/phi35_moe_demo.ipynb?WT.mc_id=academic-105485-koreyst)
+- Ukážka: Použitie Transformer na volanie Phi-3.5-MoE [Kliknite na tento odkaz](./python/phi35_moe_demo.ipynb?WT.mc_id=academic-105485-koreyst)
 
 **Ollama**
-[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) je platforma navrhnutá na jednoduchšie spúšťanie veľkých jazykových modelov (LLM) lokálne na vašom zariadení. Podporuje rôzne modely, ako sú Llama 3.1, Phi 3, Mistral a Gemma 2, medzi inými. Platforma zjednodušuje proces tým, že kombinuje váhy modelu, konfiguráciu a dáta do jedného balíka, čo uľahčuje používateľom prispôsobovať a vytvárať vlastné modely. Ollama je dostupná pre macOS, Linux a Windows. Je to skvelý nástroj, ak chcete experimentovať s LLM alebo ich nasadiť bez nutnosti spoliehať sa na cloudové služby. Ollama je najpriamejšia cesta, stačí spustiť nasledujúci príkaz.
+[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) je platforma navrhnutá na jednoduchšie spúšťanie veľkých jazykových modelov (LLM) lokálne na vašom počítači. Podporuje rôzne modely, napríklad Llama 3.1, Phi 3, Mistral a Gemma 2. Platforma zjednodušuje tento proces tým, že váhy modelu, konfiguráciu a údaje zlučuje do jedného balíka, čo používateľom uľahčuje prispôsobovanie a vytváranie vlastných modelov. Ollama je dostupná pre macOS, Linux a Windows. Je to užitočný nástroj, ak chcete experimentovať s LLM alebo ich nasadzovať bez závislosti od cloudových služieb. Ollama predstavuje najpriamejší spôsob; stačí vykonať nasledujúci príkaz.
 
 
 ```bash
@@ -207,67 +218,99 @@ ollama run phi3.5
 
 ```
 
-**Foundry Local**
+### Diagnostika generovania textu vo Foundry Local
 
-[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) je offline runtime na zariadení od Microsoftu na spúšťanie modelov ako Phi výhradne na vašom vlastnom hardvéri – nie je potrebné predplatné Azure, API kľúč ani sieťové pripojenie. Automaticky zvolí najlepší dostupný vykonávací provider (NPU, GPU alebo CPU) a poskytuje OpenAI-kompatibilný endpoint, takže existujúci kód `openai`/Azure AI Inference SDK môže naň smerovať s minimálnymi zmenami. Viac informácií nájdete v [Foundry Local dokumentácii](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst).
+[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) vykonáva
+inferenciu na vašom vlastnom hardvéri bez cloudového predplatného alebo kľúča API pre model.
+Počiatočná inštalácia, sťahovanie modelov a poskytovateľov vykonávania vyžadujú
+sieťové pripojenie a dostatok miesta na disku. **Poskytovateľ vykonávania** je
+súčasť behového prostredia, ktorá spúšťa model na CPU, GPU alebo NPU.
 
-```bash
+Táto voliteľná diagnostika bola overená pomocou CLI **0.14.0** a uloženej CPU
+verzie **`Phi-4-mini-instruct-generic-cpu:5`**. Požiadavky cez CLI aj OpenAI SDK
+vrátili text. Rozhrania [CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli?WT.mc_id=academic-105485-koreyst)
+a [REST API](https://learn.microsoft.com/azure/foundry-local/reference/reference-rest?WT.mc_id=academic-105485-koreyst)
+sú v ukážkovej verzii: ich dokumentácia pripúšťa zásadné zmeny bez upozornenia.
+**Šesťmesačné obdobie podpory nie je overené.** Túto diagnostiku generovania textu berte
+ako aktuálnu pomôcku, nie ako dokončenie tejto lekcie ani náhradu cloudových laboratórií.
 
-winget install Microsoft.FoundryLocal
-foundry model run phi-3.5-mini
+Nainštalujte behové prostredie podľa [príručky na nastavenie Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst).
+Nasledujúce príkazy spustite priamo na svojom počítači, nie v Codespaces ani vo vývojovom
+kontajneri. V CLI 0.14.0 skontrolujte existujúci server a vybraný model:
 
+```shell
+foundry server status --output json
+foundry model info phi-4-mini --output json
 ```
 
-Alebo použite SDK priamo v Pythone:
+Ak nie je spustený žiadny server, spustite ho pomocou `foundry server start`. Ak vybraný
+model nie je uložený v lokálnej vyrovnávacej pamäti, najprv si overte jeho licenciu, veľkosť sťahovania a podporovaný
+hardvér. Sťahovanie je samostatná, explicitná operácia:
 
-```bash
-
-pip install foundry-local-sdk
-
+```shell
+foundry model download phi-4-mini
 ```
 
-```python
+Keď je model uložený lokálne, vyskúšajte jednu krátku požiadavku. Tým overíte generovanie, nie
+presnosť modelu ani dĺžku jeho podpory:
 
-from foundry_local import FoundryLocalManager
-
-manager = FoundryLocalManager("phi-3.5-mini")
-print(manager.endpoint, manager.api_key)
-
+```shell
+foundry complete phi-4-mini "Explain what a small language model is in one short sentence." --max-tokens 64 --temperature 0
 ```
 
-**ONNX Runtime pre GenAI**
+Potom použite prostredie Python z kurzu s nainštalovaným balíkom `openai` .
+V koreňovom adresári repozitára spustite [diagnostiku Python](../../../19-slm/python/foundrylocal-chat.py?WT.mc_id=academic-105485-koreyst):
 
-[ONNX Runtime](https://github.com/microsoft/onnxruntime-genai?WT.mc_id=academic-105485-koreyst) je multiplatformový akcelerátor pre inferenciu a trénovanie strojového učenia. ONNX Runtime pre Generatívnu AI (GENAI) je výkonný nástroj, ktorý vám pomáha efektívne spúšťať generatívne AI modely na rôznych platformách.
+```shell
+python 19-slm/python/foundrylocal-chat.py phi-4-mini
+```
+
+Skript načíta aktuálnu adresu loopback servera a skutočné ID modelu
+vybraného v CLI. Nesťahuje model, nespúšťa server ani nepoužíva cloudové
+prihlasovacie údaje. Port sa môže medzi spusteniami meniť, preto nekopírujte starú adresu.
+Ak vybraný model nie je uložený lokálne alebo server nie je pripravený, skript sa zastaví
+a zobrazí vysvetlenie.
+
+Foundry Local tu používa `/v1/chat/completions` , nie cloudovú
+`/openai/v1/responses` cestu. Zástupný kľúč vyžaduje iba klientske
+rozhranie OpenAI; nejde o tajný kľúč Azure. Samotná zmena koncového bodu
+neumožní preniesť cvičenia kurzu týkajúce sa histórie Responses, embeddingov, obrázkov, hostovaných agentov ani
+dolaďovania. V rámci tejto diagnostiky nebolo overené žiadne lokálne cvičenie zamerané na Vision, MoE ani vykonávanie nástrojov.
+Diagnostika tieto cvičenia neoverovala.
+
+**ONNX Runtime for GenAI**
+
+[ONNX Runtime](https://github.com/microsoft/onnxruntime-genai?WT.mc_id=academic-105485-koreyst) je multiplatformový akcelerátor strojového učenia na inferenciu a trénovanie. ONNX Runtime for Generative AI (GENAI) je výkonný nástroj, ktorý pomáha efektívne spúšťať generatívne modely AI na rôznych platformách. 
 
 ## Čo je ONNX Runtime?
-ONNX Runtime je open-source projekt umožňujúci vysoko výkonnú inferenciu modelov strojového učenia. Podporuje modely vo formáte Open Neural Network Exchange (ONNX), ktorý je štandardom pre reprezentáciu ML modelov. Inferenciu pomocou ONNX Runtime môžu umožniť rýchlejšie zákaznícke skúsenosti a nižšie náklady, podporuje modely z frameworkov ako PyTorch a TensorFlow/Keras, ako aj klasické ML knižnice ako scikit-learn, LightGBM, XGBoost a pod. ONNX Runtime je kompatibilný s rôznym hardvérom, ovládačmi a operačnými systémami a poskytuje optimálny výkon vďaka využitiu hardvérových akcelerátorov, ako aj optimalizáciám a transformáciám grafu.
+ONNX Runtime je open-source projekt, ktorý umožňuje vysoko výkonnú inferenciu modelov strojového učenia. Podporuje modely vo formáte Open Neural Network Exchange (ONNX) , ktorý je štandardom na reprezentáciu modelov strojového učenia. Inferencia pomocou ONNX Runtime môže urýchliť služby pre zákazníkov a znížiť náklady. Podporuje modely z frameworkov hlbokého učenia, ako sú PyTorch a TensorFlow/Keras, ako aj z klasických knižníc strojového učenia, ako sú scikit-learn, LightGBM, XGBoost a ďalšie. ONNX Runtime je kompatibilný s rôznym hardvérom, ovládačmi a operačnými systémami a optimálny výkon dosahuje využívaním hardvérových akcelerátorov tam, kde sú vhodné, spolu s optimalizáciami a transformáciami grafu.
 
-## Čo je Generatívna AI?
-Generatívna AI označuje systémy AI, ktoré dokážu generovať nový obsah, ako sú text, obrázky alebo hudba, na základe dát, na ktorých boli trénované. Príklady zahŕňajú jazykové modely ako GPT-3 a modely generovania obrázkov ako Stable Diffusion. Knižnica ONNX Runtime pre GenAI poskytuje generatívnu AI slučku pre ONNX modely, vrátane inference pomocou ONNX Runtime, spracovania logitov, vyhľadávania a vzorkovania, ako aj správy cache kľúč-hodnota.
+## Čo je generatívna AI?
+Generatívna AI označuje systémy AI, ktoré dokážu vytvárať nový obsah, napríklad text, obrázky alebo hudbu, na základe údajov, na ktorých boli natrénované. Príkladmi sú jazykové modely ako GPT-3 a modely na generovanie obrázkov ako Stable Diffusion. Knižnica ONNX Runtime for GenAI poskytuje generatívnu slučku AI pre modely ONNX vrátane inferencie pomocou ONNX Runtime, spracovania logitov, vyhľadávania a vzorkovania a správy vyrovnávacej pamäte KV.
 
-## ONNX Runtime pre GENAI
-ONNX Runtime pre GENAI rozširuje schopnosti ONNX Runtime na podporu generatívnych AI modelov. Tu sú niektoré kľúčové vlastnosti:
+## ONNX Runtime for GENAI
+ONNX Runtime for GENAI rozširuje možnosti ONNX Runtime o podporu generatívnych modelov AI. Tu sú niektoré kľúčové funkcie:
 
-- **Široká podpora platforiem:** Funguje na rôznych platformách, vrátane Windows, Linux, macOS, Android a iOS.
-- **Podpora modelov:** Podporuje mnoho populárnych generatívnych AI modelov, ako sú LLaMA, GPT-Neo, BLOOM a ďalšie.
-- **Optimalizácia výkonu:** Obsahuje optimalizácie pre rôzne hardvérové akcelerátory ako NVIDIA GPU, AMD GPU a ďalšie2.
-- **Jednoduchosť použitia:** Poskytuje API na jednoduchú integráciu do aplikácií, čo umožňuje generovať text, obrázky a iný obsah s minimálnym kódom.
-- Používatelia môžu volať vysokú úroveň metódy generate(), alebo spúšťať každú iteráciu modelu v cykle, generujúc jednu token naraz, a voliteľne meniť parametre generovania počas cyklu.
-- ONNX Runtime tiež podporuje greedy/beam search a vzorkovanie TopP, TopK na generovanie sekvencií tokenov a vstavané spracovanie logitov ako penalizácie opakovania. Ľahko môžete pridať aj vlastné hodnotenia.
+- **Široká podpora platforiem:** Funguje na rôznych platformách vrátane Windows, Linux, macOS, Android a iOS.
+- **Podpora modelov:** Podporuje mnoho populárnych generatívnych modelov AI, ako sú LLaMA, GPT-Neo, BLOOM a ďalšie.
+- **Optimalizácia výkonu:** Zahŕňa optimalizácie pre rôzne hardvérové akcelerátory, ako sú GPU NVIDIA, GPU AMD a ďalšie.
+- **Jednoduché používanie:** Poskytuje API na jednoduchú integráciu do aplikácií, čo umožňuje generovať text, obrázky a ďalší obsah s minimom kódu
+- Používatelia môžu zavolať vysokoúrovňovú metódu generate() alebo spustiť každú iteráciu modelu v slučke, generovať po jednom tokene a prípadne v rámci slučky aktualizovať parametre generovania.
+- ONNX Runtime tiež podporuje greedy/beam search a vzorkovanie TopP, TopK na generovanie sekvencií tokenov, ako aj vstavané spracovanie logitov, napríklad penalizáciu opakovaní. Jednoducho môžete pridať aj vlastné skórovanie.
 
 ## Začíname
-Ak chcete začať používať ONNX Runtime pre GENAI, môžete postupovať podľa týchto krokov:
+Ak chcete začať s ONNX Runtime for GENAI, postupujte podľa týchto krokov:
 
-### Inštalácia ONNX Runtime:
+### Nainštalujte ONNX Runtime:
 ```Python
 pip install onnxruntime
 ```
-### Inštalácia generatívnych AI rozšírení:
+### Nainštalujte rozšírenia pre generatívnu AI:
 ```Python
 pip install onnxruntime-genai
 ```
 
-### Spustenie modelu: Tu je jednoduchý príklad v Pythone:
+### Spustite model: Tu je jednoduchý príklad v Pythone:
 ```Python
 import onnxruntime_genai as og
 
@@ -285,7 +328,7 @@ output_text = tokenizer.decode(output_tokens)
 
 print(output_text) 
 ```
-### Demo: Použitie ONNX Runtime GenAI na volanie Phi-3.5-Vision
+### Ukážka: Použitie ONNX Runtime GenAI na volanie Phi-3.5-Vision
 
 
 ```python
@@ -339,14 +382,14 @@ while not generator.is_done():
 ```
 
 
-**Ostatné**
+**Ďalšie možnosti**
 
-Okrem ONNX Runtime, Ollama a Foundry Local referenčných metód môžeme taktiež doplniť referenciu kvantitatívnych modelov založených na referenčných metódach modelov poskytovaných rôznymi výrobcami. Napríklad Apple MLX framework s Apple Metal, Qualcomm QNN s NPU, Intel OpenVINO s CPU/GPU a pod. Viac obsahu nájdete v [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst)
+Okrem uvedených postupov s ONNX Runtime, Ollama a Foundry Local môžeme použiť aj kvantované modely pomocou postupov poskytovaných rôznymi výrobcami. Napríklad framework Apple MLX s Apple Metal, Qualcomm QNN s NPU alebo Intel OpenVINO s CPU/GPU a podobne. Viac informácií nájdete aj v [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst)
 
 
-## Viac
+## Viac informácií
 
-Naučili sme sa základy rodiny Phi-3/3.5, ale na získanie väčších znalostí o SLM potrebujeme viac vedomostí. Odpovede nájdete v Phi-3 Cookbook. Ak chcete vedieť viac, navštívte prosím [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst).
+Naučili sme sa základy rodiny Phi-3/3.5, ale na hlbšie pochopenie SLM potrebujeme ďalšie znalosti. Odpovede nájdete v Phi-3 Cookbook. Ak sa chcete dozvedieť viac, navštívte [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst).
 
 ---
 

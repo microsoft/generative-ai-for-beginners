@@ -1,4 +1,4 @@
-# Configurare Cloud ☁️ – GitHub Codespaces
+# Configurare în cloud ☁️ – GitHub Codespaces
 
 **Folosește acest ghid dacă nu vrei să instalezi nimic local.**  
 Codespaces îți oferă o instanță VS Code gratuită, în browser, cu toate dependențele preinstalate.
@@ -7,42 +7,42 @@ Codespaces îți oferă o instanță VS Code gratuită, în browser, cu toate de
 
 ## 1. De ce Codespaces?
 
-| Beneficiu | Ce înseamnă pentru tine |
-|---------|--------------------------|
-| ✅ Fără instalări | Funcționează pe Chromebook, iPad, PC-uri de laborator școlar… |
-| ✅ Container dev preconstruit | Python 3, Node.js, .NET, Java deja incluse |
-| ✅ Cotă gratuită | Conturile personale primesc **120 ore CPU / 60 GB-oră pe lună** |
+| Avantaj | Ce înseamnă pentru tine |
+|---------|----------------------|
+| ✅ Fără instalări | Funcționează pe Chromebook, iPad, PC-urile din laboratorul școlii… |
+| ✅ Container de dezvoltare preconfigurat | Python 3, Node.js, .NET și Java sunt deja incluse |
+| ✅ Cotă gratuită | Conturile personale primesc **120 core-hours / 60 GB-hours pe lună** |
 
 > 💡 **Sfat**  
-> Menține-ți cota sănătoasă prin **oprirea** sau **ștergerea** codespaces inactivi  
-> (Vizualizează ▸ Command Palette ▸ *Codespaces: Stop Codespace*).
+> Menține-ți cota în limite bune **oprind** sau **ștergând** codespace-urile inactive  
+> (Vizualizare ▸ Paleta de comenzi ▸ *Codespaces: Oprește codespace-ul*).
 
 ---
 
-## 2. Creează un Codespace (un singur clic)
+## 2. Creează un Codespace (cu un singur clic)
 
-1. **Fork** acest repo (butonul **Fork** din dreapta sus).  
-2. În forkul tău, apasă **Code ▸ Codespaces ▸ Create codespace on main**.  
-   ![Dialog care arată butoanele pentru crearea unui codespace](../../../translated_images/ro/who-will-pay.4c0609b1c7780f44.webp)
+1. **Creează un fork al** acestui depozit (din colțul din dreapta sus **butonul „Fork”** buton).  
+2. În fork-ul tău, dă clic pe **Code ▸ Codespaces ▸ Creează un codespace pe main**.  
+   ![Dialog cu butoanele pentru crearea unui codespace](../../../translated_images/ro/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-✅ Se deschide o fereastră VS Code în browser și începe construirea containerului dev.
+✅ Se deschide o fereastră VS Code în browser, iar containerul de dezvoltare începe să se construiască.
 Acest proces durează **~2 minute** prima dată.
 
 ## 3. Adaugă cheia API (în mod sigur)
 
-### Opțiunea A Secrets Codespaces — Recomandat
+### Opțiunea A: Secrete Codespaces — Recomandată
 
-1. ⚙️ Iconița setări -> Command Palette-> Codespaces : Manage user secret -> Add a new secret.
+1. ⚙️ Pictograma rotiță -> Paleta de comenzi-> Codespaces: Gestionează secretul utilizatorului -> Adaugă un secret nou.
 2. Nume: OPENAI_API_KEY
-3. Valoare: lipește cheia → Add secret
+3. Valoare: lipește cheia → Adaugă secret
 
-Gata—codul nostru o va prelua automat.
+Gata — codul nostru o va prelua automat.
 
-### Opțiunea B fișier .env (doar dacă chiar ai nevoie)
+### Opțiunea B: fișierul .env (dacă ai neapărat nevoie de unul)
 
 ```bash
 cp .env.copy .env
-code .env         # completați OPENAI_API_KEY=cheia_dumneavoastră_aici
+code .env         # fill in OPENAI_API_KEY=your_key_here
 ```
 
 ---

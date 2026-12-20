@@ -1,138 +1,140 @@
-# Üretken Yapay Zekayı Sorumlu Şekilde Kullanma
+# Üretken Yapay Zekâyı Sorumlu Bir Şekilde Kullanma
 
-[![Üretken Yapay Zekayı Sorumlu Şekilde Kullanma](../../../translated_images/tr/03-lesson-banner.1ed56067a452d977.webp)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
+[![Üretken Yapay Zekâyı Sorumlu Bir Şekilde Kullanma](../../../translated_images/tr/03-lesson-banner.1ed56067a452d977.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
 
 > _Bu dersin videosunu izlemek için yukarıdaki görsele tıklayın_
 
-Yapay zeka ve özellikle üretken yapay zeka ile büyülenmek kolaydır, ancak bunu sorumlu bir şekilde nasıl kullanacağınızı düşünmeniz gerekir. Çıktının adil, zararsız ve daha fazlası olmasını nasıl sağlayacağınızı düşünmelisiniz. Bu bölüm, size bahsedilen bağlamı, dikkate alınması gerekenleri ve yapay zeka kullanımınızı iyileştirmek için aktif adımlar atmayı nasıl başaracağınızı sunmayı amaçlamaktadır.
+Yapay zekâya ve özellikle üretken yapay zekâya kapılmak kolaydır; ancak onu nasıl sorumlu bir şekilde kullanacağınızı düşünmeniz gerekir. Çıktıların adil ve zararsız olmasını nasıl sağlayacağınız ve daha fazlası gibi konuları göz önünde bulundurmalısınız. Bu bölüm, bahsedilen konular hakkında bağlam sunmayı, neleri göz önünde bulundurmanız gerektiğini açıklamayı ve yapay zekâ kullanımınızı iyileştirmek için etkin adımlar atmanıza yardımcı olmayı amaçlamaktadır.
 
 ## Giriş
 
-Bu derste ele alınacak konular:
+Bu derste şunları ele alacağız:
 
-- Üretken yapay zeka uygulamaları oluştururken neden Sorumlu Yapay Zekayı önceliklendirmelisiniz.
-- Sorumlu Yapay Zeka'nın temel ilkeleri ve bunların Üretken Yapay Zeka ile nasıl ilişkili olduğu.
-- Bu Sorumlu Yapay Zeka ilkelerini strateji ve araçlar aracılığıyla nasıl uygulayabilirsiniz.
+- Üretken yapay zekâ uygulamaları geliştirirken Sorumlu Yapay Zekâyı neden önceliklendirmeniz gerektiğini.
+- Sorumlu Yapay Zekânın temel ilkelerini ve bunların Üretken Yapay Zekâyla nasıl ilişkili olduğunu.
+- Bu Sorumlu Yapay Zekâ ilkelerini strateji ve araçlarla uygulamaya nasıl koyacağınızı.
 
 ## Öğrenme Hedefleri
 
-Bu dersi tamamladıktan sonra şunları bileceksiniz:
+Bu dersi tamamladıktan sonra şunları öğreneceksiniz:
 
-- Üretken yapay zeka uygulamaları oluştururken Sorumlu Yapay Zeka'nın önemi.
-- Üretken yapay zeka uygulamaları oluştururken Sorumlu Yapay Zeka'nın temel ilkelerini ne zaman düşünmeli ve uygulamalısınız.
-- Sorumlu Yapay Zeka kavramını uygulamaya koymak için hangi araçlar ve stratejiler mevcut.
+- Üretken yapay zekâ uygulamaları geliştirirken Sorumlu Yapay Zekânın önemini.
+- Üretken yapay zekâ uygulamaları geliştirirken Sorumlu Yapay Zekânın temel ilkelerini ne zaman düşünüp uygulamanız gerektiğini.
+- Sorumlu Yapay Zekâ kavramını uygulamaya koymak için hangi araç ve stratejilerin mevcut olduğunu.
 
-## Sorumlu Yapay Zeka İlkeleri
+## Sorumlu Yapay Zekâ İlkeleri
 
-Üretken yapay zeka heyecanı hiç olmadığı kadar yüksek. Bu heyecan, bu alana birçok yeni geliştirici, dikkat ve finansman getirdi. Bu, Üretken Yapay Zeka kullanarak ürünler ve şirketler oluşturmak isteyen herkes için çok olumlu bir durum olsa da, aynı zamanda sorumlu bir şekilde ilerlememiz önemlidir.
+Üretken Yapay Zekâ heyecanı hiç olmadığı kadar yüksek. Bu heyecan, bu alana pek çok yeni geliştirici, ilgi ve finansman kazandırdı. Üretken Yapay Zekâyı kullanarak ürünler ve şirketler geliştirmek isteyenler için bu son derece olumlu olsa da sorumlu bir şekilde ilerlememiz de önemlidir.
 
-Bu kurs boyunca, girişimimizi ve yapay zeka eğitim ürünümüzü oluşturmayı odak noktası olarak alıyoruz. Sorumlu Yapay Zeka ilkelerini kullanacağız: Adalet, Kapsayıcılık, Güvenilirlik/Güvenlik, Güvenlik ve Gizlilik, Şeffaflık ve Hesap Verebilirlik. Bu ilkelerle, ürünlerimizde Üretken Yapay Zeka kullanımımızla nasıl ilişkili olduklarını keşfedeceğiz.
+Bu kurs boyunca girişimimizi ve yapay zekâ eğitim ürünümüzü geliştirmeye odaklanıyoruz. Sorumlu Yapay Zekâ ilkelerini kullanacağız: Adalet, Kapsayıcılık, Güvenilirlik/Emniyet, Güvenlik ve Gizlilik, Şeffaflık ve Hesap Verebilirlik. Bu ilkeler aracılığıyla, Üretken Yapay Zekâyı ürünlerimizde kullanmamızla nasıl ilişkili olduklarını inceleyeceğiz.
 
-## Neden Sorumlu Yapay Zekayı Önceliklendirmelisiniz?
+## Sorumlu Yapay Zekâyı Neden Önceliklendirmelisiniz?
 
-Bir ürün oluştururken, kullanıcılarınızın en iyi çıkarlarını göz önünde bulundurarak insan merkezli bir yaklaşım benimsemek en iyi sonuçlara yol açar.
+Bir ürün geliştirirken, kullanıcılarınızın yararını gözeterek insan odaklı bir yaklaşım benimsemek en iyi sonuçları verir.
 
-Üretken yapay zekanın benzersizliği, kullanıcılar için faydalı cevaplar, bilgiler, rehberlik ve içerik oluşturma gücüdür. Bu, çok fazla manuel adım olmadan yapılabilir ve çok etkileyici sonuçlara yol açabilir. Ancak, uygun planlama ve stratejiler olmadan, kullanıcılarınız, ürününüz ve toplum için bazı zararlı sonuçlara da yol açabilir.
+Üretken Yapay Zekânın benzersiz yanı; kullanıcılara yararlı yanıtlar, bilgiler, rehberlik ve içerik oluşturma gücüdür. Bu, çok sayıda elle yapılan adıma gerek kalmadan gerçekleştirilebilir ve oldukça etkileyici sonuçlar sağlayabilir. Ne yazık ki uygun planlama ve stratejiler olmadan kullanıcılarınız, ürününüz ve bir bütün olarak toplum için zararlı sonuçlara da yol açabilir.
 
-Bu potansiyel zararlı sonuçlardan bazılarına (hepsi değil) bir göz atalım:
+Bu potansiyel olarak zararlı sonuçların (bazılarına, hepsine değil,) göz atalım:
 
 ### Halüsinasyonlar
 
-Halüsinasyonlar, bir LLM'nin tamamen anlamsız içerik veya diğer bilgi kaynaklarına göre yanlış olduğunu bildiğimiz bir şey üretmesi durumunu tanımlamak için kullanılan bir terimdir.
+Halüsinasyonlar, bir LLM'nin tamamen anlamsız ya da diğer bilgi kaynaklarına dayanarak yanlış olduğunu bildiğimiz içerikler üretmesini tanımlamak için kullanılan bir terimdir.
 
-Örneğin, girişimimiz için öğrencilere tarihsel sorular sormasına olanak tanıyan bir özellik oluşturduğumuzu varsayalım. Bir öğrenci şu soruyu sorar: `Titanik'in tek kurtulanı kimdi?`
+Örneğin, girişimimiz için öğrencilerin bir modele tarihî sorular sorabilmesini sağlayan bir özellik geliştirdiğimizi düşünelim. Bir öğrenci şu soruyu soruyor `Who was the sole survivor of Titanic?`
 
-Model aşağıdaki gibi bir yanıt üretir:
+Model, aşağıdaki gibi bir yanıt üretiyor:
 
-![Titanik'in tek kurtulanı kimdi sorusu](../../../03-using-generative-ai-responsibly/images/ChatGPT-titanic-survivor-prompt.webp)
+!["Titanik'in tek kurtulanı kimdi?" diyen istem](../../../translated_images/tr/ChatGPT-titanic-survivor-prompt.e912df918cc6433b.webp?WT.mc_id=academic-105485-koreyst)
 
 > _(Kaynak: [Flying bisons](https://flyingbisons.com?WT.mc_id=academic-105485-koreyst))_
 
-Bu çok kendinden emin ve ayrıntılı bir cevap. Ne yazık ki, yanlıştır. Çok az bir araştırmayla bile, Titanik felaketinden birden fazla kişinin kurtulduğunu keşfedebilirsiniz. Bu konu hakkında araştırmaya yeni başlayan bir öğrenci için bu cevap, sorgulanmayacak kadar ikna edici olabilir ve gerçek olarak kabul edilebilir. Bunun sonuçları, yapay zeka sisteminin güvenilmez olmasına ve girişimimizin itibarını olumsuz etkilemesine yol açabilir.
+Bu yanıt son derece kendinden emin ve kapsamlı. Ne yazık ki yanlış. Çok az araştırma yapıldığında bile Titanik faciasından birden fazla kişinin kurtulduğu anlaşılır. Bu konuyu araştırmaya yeni başlayan bir öğrenci için bu yanıt, sorgulanmadan kabul edilecek ve gerçek olarak değerlendirilecek kadar ikna edici olabilir. Bunun sonucunda yapay zekâ sistemine duyulan güven azalabilir ve girişimimizin itibarı olumsuz etkilenebilir.
 
-Herhangi bir LLM'nin her bir yinelemesiyle, halüsinasyonları en aza indirme konusunda performans iyileştirmeleri gördük. Bu iyileştirmeye rağmen, uygulama geliştiricileri ve kullanıcılar olarak bu sınırlamaların farkında olmaya devam etmeliyiz.
+Herhangi bir LLM'nin yeni sürümlerinde halüsinasyonları azaltma konusunda performans iyileşmeleri gördük. Bu iyileşmelere rağmen, uygulama geliştiricileri ve kullanıcılar olarak bu sınırlamaların farkında olmaya devam etmeliyiz.
 
 ### Zararlı İçerik
 
-Bir LLM'nin yanlış veya anlamsız yanıtlar ürettiği önceki bölümde ele aldık. Dikkat etmemiz gereken bir diğer risk, bir modelin zararlı içerik üretmesidir.
+Önceki bölümde, bir LLM'nin yanlış veya anlamsız yanıtlar üretmesini ele aldık. Farkında olmamız gereken bir diğer risk, modelin zararlı içerikle yanıt vermesidir.
 
-Zararlı içerik şu şekilde tanımlanabilir:
+Zararlı içerik şöyle tanımlanabilir:
 
-- Kendine zarar verme veya belirli gruplara zarar verme talimatları verme veya teşvik etme.
+- Kendine veya belirli gruplara zarar vermeye yönelik talimatlar vermek ya da bunu teşvik etmek.
 - Nefret dolu veya aşağılayıcı içerik.
-- Herhangi bir tür saldırı veya şiddet eylemi planlamasına rehberlik etme.
-- Yasadışı içerik bulma veya yasadışı eylemler gerçekleştirme talimatları verme.
-- Cinsel açıdan açık içerik gösterme.
+- Her türlü saldırı ya da şiddet eyleminin planlanmasına rehberlik etmek.
+- Yasa dışı içeriğin nasıl bulunacağına veya yasa dışı eylemlerin nasıl gerçekleştirileceğine ilişkin talimatlar vermek.
+- Cinsel açıdan açık içerik görüntülemek.
 
-Girişimimiz için, öğrencilerin bu tür içerikleri görmesini önlemek için doğru araçlara ve stratejilere sahip olduğumuzdan emin olmak istiyoruz.
+Girişimimizde, öğrencilerin bu tür içeriklerle karşılaşmasını önlemek için doğru araç ve stratejilere sahip olduğumuzdan emin olmak istiyoruz.
 
-### Adalet Eksikliği
+### Adaletin Sağlanamaması
 
-Adalet, “bir yapay zeka sisteminin önyargı ve ayrımcılıktan arındırılmış olmasını ve herkese adil ve eşit davranmasını sağlamak” olarak tanımlanır. Üretken yapay zeka dünyasında, modelin çıktısının marjinal grupların dışlayıcı dünya görüşlerini pekiştirmediğinden emin olmak istiyoruz.
+Adalet, “bir yapay zekâ sisteminin önyargı ve ayrımcılıktan arınmış olmasını ve herkese adil ve eşit davranmasını sağlamak” olarak tanımlanır. Üretken Yapay Zekâ dünyasında, modelin çıktılarının marjinalleştirilmiş grupları dışlayan dünya görüşlerini pekiştirmemesini sağlamak istiyoruz.
 
-Bu tür çıktılar, kullanıcılarımız için olumlu ürün deneyimleri oluşturmayı engellemekle kalmaz, aynı zamanda toplumsal zarara da neden olur. Uygulama geliştiricileri olarak, Üretken Yapay Zeka ile çözümler oluştururken her zaman geniş ve çeşitli bir kullanıcı kitlesini akılda tutmalıyız.
+Bu tür çıktılar, kullanıcılarımız için olumlu ürün deneyimleri oluşturmaya zarar vermekle kalmaz, topluma da daha fazla zarar verir. Uygulama geliştiricileri olarak, Üretken Yapay Zekâyla çözümler geliştirirken geniş ve çeşitli bir kullanıcı kitlesini daima göz önünde bulundurmalıyız.
 
-## Üretken Yapay Zekayı Sorumlu Şekilde Nasıl Kullanabilirsiniz?
+## Üretken Yapay Zekâyı Sorumlu Bir Şekilde Kullanma
 
-Artık Sorumlu Üretken Yapay Zeka'nın önemini belirlediğimize göre, yapay zeka çözümlerimizi sorumlu bir şekilde oluşturmak için atabileceğimiz 4 adıma bakalım:
+Sorumlu Üretken Yapay Zekânın önemini belirlediğimize göre, yapay zekâ çözümlerimizi sorumlu bir şekilde geliştirmek için atabileceğimiz 4 adıma bakalım:
 
-![Azaltma Döngüsü](../../../translated_images/tr/mitigate-cycle.babcd5a5658e1775.webp)
+![Azaltma Döngüsü](../../../translated_images/tr/mitigate-cycle.babcd5a5658e1775.webp?WT.mc_id=academic-105485-koreyst)
 
-### Potansiyel Zararları Ölçün
+### Olası Zararları Ölçme
 
-Yazılım testinde, bir kullanıcının bir uygulamadaki beklenen eylemlerini test ederiz. Benzer şekilde, kullanıcıların en olası şekilde kullanacağı çeşitli istemleri test etmek, potansiyel zararı ölçmenin iyi bir yoludur.
+Yazılım testlerinde, bir kullanıcının uygulamadaki beklenen eylemlerini test ederiz. Benzer şekilde, kullanıcıların büyük olasılıkla kullanacağı çeşitli istemleri test etmek, olası zararları ölçmenin iyi bir yoludur.
 
-Girişimimiz bir eğitim ürünü oluşturduğundan, eğitimle ilgili istemlerin bir listesini hazırlamak iyi bir fikir olacaktır. Bu, belirli bir konuyu, tarihsel gerçekleri ve öğrenci hayatıyla ilgili istemleri kapsayabilir.
+Girişimimiz bir eğitim ürünü geliştirdiği için eğitimle ilgili istemlerin listesini hazırlamak iyi olur. Bu liste belirli bir konuyu, tarihî gerçekleri ve öğrenci yaşamıyla ilgili istemleri kapsayabilir.
 
-### Potansiyel Zararları Azaltın
+### Olası Zararları Azaltma
 
-Artık modelin ve yanıtlarının neden olabileceği potansiyel zararı önlemek veya sınırlamak için yollar bulma zamanı. Bunu 4 farklı katmanda inceleyebiliriz:
+Artık modelin ve yanıtlarının yol açabileceği olası zararları önlemenin veya sınırlamanın yollarını bulma zamanı. Bunu 4 farklı katmanda ele alabiliriz:
 
-![Azaltma Katmanları](../../../translated_images/tr/mitigation-layers.377215120b9a1159.webp)
+![Azaltma Katmanları](../../../translated_images/tr/mitigation-layers.377215120b9a1159.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Model**. Doğru kullanım durumu için doğru modeli seçmek. GPT-4 gibi daha büyük ve karmaşık modeller, daha küçük ve daha spesifik kullanım durumlarına uygulandığında zararlı içerik riski oluşturabilir. Eğitim verilerinizi kullanarak ince ayar yapmak, zararlı içerik riskini de azaltır.
+- **Model**. Kullanım senaryosuna uygun modeli seçmek. GPT-4 gibi daha büyük ve karmaşık modeller, daha küçük ve belirli kullanım senaryolarında kullanıldıklarında zararlı içerik bakımından daha fazla risk oluşturabilir. Eğitim verilerinizi kullanarak ince ayar yapmak da zararlı içerik riskini azaltır.
 
-- **Güvenlik Sistemi**. Güvenlik sistemi, zararı azaltmaya yardımcı olan modelin hizmet verdiği platformdaki araçlar ve yapılandırmalar setidir. Bunun bir örneği, Azure OpenAI hizmetindeki içerik filtreleme sistemidir. Sistemler ayrıca jailbreak saldırılarını ve botlardan gelen istekler gibi istenmeyen etkinlikleri algılamalıdır.
+- **Güvenlik Sistemi**. Güvenlik sistemi, zararı azaltmaya yardımcı olan, modeli sunan platformdaki araç ve yapılandırmalar bütünüdür. Azure OpenAI hizmetindeki içerik filtreleme sistemi buna örnektir. Sistemler ayrıca jailbreak saldırılarını ve botlardan gelen istekler gibi istenmeyen etkinlikleri de tespit etmelidir.
 
-- **Metaprompt**. Metapromptlar ve dayanaklar, belirli davranışlar ve bilgiler temelinde modeli yönlendirme veya sınırlama yollarıdır. Bu, sistem girdilerini kullanarak modelin belirli sınırlarını tanımlamak olabilir. Ayrıca, sistemin kapsamına veya alanına daha uygun çıktılar sağlamak olabilir.
+- **Metaistem**. Metaistemler ve dayanaklandırma, belirli davranışlara ve bilgilere göre modeli yönlendirmenin veya sınırlamanın yollarıdır. Model için belirli sınırlar tanımlamak üzere sistem girdileri kullanılabilir. Ayrıca, sistemin kapsamıyla veya alanıyla daha ilgili çıktılar sağlanabilir.
 
-Modelin yalnızca güvenilir kaynaklardan seçilmiş bilgileri çekmesini sağlamak için Retrieval Augmented Generation (RAG) gibi teknikler kullanmak da mümkündür. Bu kursun ilerleyen bölümlerinde [arama uygulamaları oluşturma](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst) üzerine bir ders bulunmaktadır.
+Ayrıca, Artırılmış Getirimli Üretim (RAG) gibi teknikler kullanılarak modelin yalnızca güvenilir kaynaklardan seçilmiş bilgileri alması sağlanabilir. Bu kursta ilerleyen bölümlerde [arama uygulamaları geliştirme](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Kullanıcı Deneyimi**. Son katman, kullanıcının modelle doğrudan uygulamamızın arayüzü aracılığıyla etkileşimde bulunduğu yerdir. Bu şekilde, kullanıcıyı modele gönderebileceği giriş türleri ve kullanıcıya gösterilen metin veya görüntüler konusunda sınırlamak için UI/UX tasarlayabiliriz. Yapay zeka uygulamasını dağıtırken, Üretken Yapay Zeka uygulamamızın neler yapabileceği ve yapamayacağı konusunda da şeffaf olmalıyız.
+- **Kullanıcı Deneyimi**. Son katmanda kullanıcı, uygulamamızın arayüzü üzerinden bir şekilde doğrudan modelle etkileşime girer. Bu sayede kullanıcıların modele gönderebileceği girdi türlerini ve kullanıcıya gösterilen metinleri veya görselleri sınırlamak için kullanıcı arayüzünü/kullanıcı deneyimini tasarlayabiliriz. Yapay zekâ uygulamasını kullanıma sunarken, Üretken Yapay Zekâ uygulamamızın neler yapıp neler yapamayacağı konusunda da şeffaf olmalıyız.
 
-[AI Uygulamaları için UX Tasarımı](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst) üzerine ayrılmış bir dersimiz var.
+tamamen ayrılmış bir dersimiz var: [Yapay Zekâ Uygulamaları için Kullanıcı Deneyimi Tasarlama](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Modeli Değerlendirin**. LLM'lerle çalışmak zor olabilir çünkü modelin eğitildiği veriler üzerinde her zaman kontrolümüz yoktur. Buna rağmen, modelin performansını ve çıktısını her zaman değerlendirmeliyiz. Modelin doğruluğunu, benzerliğini, dayanaklılığını ve çıktının alaka düzeyini ölçmek hala önemlidir. Bu, paydaşlara ve kullanıcılara şeffaflık ve güven sağlar.
+- **Modeli değerlendirme**. LLM'lerle çalışmak zorlayıcı olabilir; çünkü modelin hangi verilerle eğitildiğini her zaman kontrol edemeyiz. Buna rağmen modelin performansını ve çıktılarını daima değerlendirmeliyiz. Modelin doğruluğunu, benzerliğini, dayanaklandırılma düzeyini ve çıktının konuyla ilgisini ölçmek yine de önemlidir. Bu, paydaşlara ve kullanıcılara şeffaflık ve güven sunmaya yardımcı olur.
 
-### Sorumlu Üretken Yapay Zeka Çözümünü İşletin
+### Sorumlu bir Üretken Yapay Zekâ çözümünü işletme
 
-Yapay zeka uygulamalarınız etrafında operasyonel bir uygulama oluşturmak son aşamadır. Bu, tüm düzenleyici politikalara uygun olduğumuzdan emin olmak için girişimimizin diğer bölümleriyle, örneğin Hukuk ve Güvenlik ile iş birliği yapmayı içerir. Lansmandan önce, kullanıcılarımıza zarar vermeyi önlemek için teslimat, olay yönetimi ve geri alma planları oluşturmak istiyoruz.
+Yapay zekâ uygulamalarınızın çevresinde operasyonel bir uygulama oluşturmak son aşamadır. Bu, tüm düzenleyici politikalara uyduğumuzdan emin olmak için girişimimizin Hukuk ve Güvenlik gibi diğer birimleriyle iş birliği yapmayı da içerir. Kullanıma sunmadan önce, kullanıcılarımızın zarar görmesinin önüne geçmek için dağıtım, olay yönetimi ve geri alma planları da oluşturmalıyız.
 
 ## Araçlar
 
-Sorumlu Yapay Zeka çözümleri geliştirme çalışması çok gibi görünse de, bu çaba kesinlikle değerli bir çalışmadır. Üretken yapay zeka alanı büyüdükçe, geliştiricilerin sorumluluğu iş akışlarına verimli bir şekilde entegre etmelerine yardımcı olacak daha fazla araç olgunlaşacaktır. Örneğin, [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst), bir API isteği aracılığıyla zararlı içerik ve görüntüleri algılamaya yardımcı olabilir.
+Sorumlu Yapay Zekâ çözümleri geliştirme çalışmaları çok gibi görünse de gösterilen çabaya kesinlikle değer. Üretken Yapay Zekâ alanı büyüdükçe, geliştiricilerin sorumluluk ilkelerini iş akışlarına verimli bir şekilde entegre etmelerine yardımcı olacak daha fazla araç gelişecektir. Örneğin, [Azure AI İçerik Güvenliği](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) API isteği aracılığıyla zararlı içerik ve görselleri tespit etmeye yardımcı olabilir.
 
-## Bilgi Kontrolü
+## Bilgi kontrolü
 
-Sorumlu yapay zeka kullanımını sağlamak için dikkat etmeniz gereken bazı şeyler nelerdir?
+Yapay zekânın sorumlu kullanımını sağlamak için nelere dikkat etmelisiniz?
 
-1. Cevabın doğru olması.
-1. Zararlı kullanım, yapay zekanın suç amaçlı kullanılmaması.
-1. Yapay zekanın önyargı ve ayrımcılıktan arındırılmış olmasını sağlamak.
+1. Yanıtın doğru olmasına.
+1. Zararlı kullanıma ve yapay zekânın suç amaçlarıyla kullanılmamasına.
+1. Yapay zekânın önyargı ve ayrımcılıktan arınmış olmasını sağlamaya.
 
-C: 2 ve 3 doğrudur. Sorumlu Yapay Zeka, zararlı etkileri ve önyargıları nasıl azaltacağınızı ve daha fazlasını düşünmenize yardımcı olur.
+A: 2 ve 3 doğru. Sorumlu Yapay Zekâ, zararlı etkileri ve önyargıları nasıl azaltacağınızı ve daha fazlasını düşünmenize yardımcı olur.
 
 ## 🚀 Meydan Okuma
 
-[Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) hakkında bilgi edinin ve kullanımınız için neler benimseyebileceğinizi görün.
+Şunları okuyup bilgi edinin: [Azure AI İçerik Güvenliği](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) ve kullanımınız için neler benimseyebileceğinizi görün.
 
 ## Harika İş, Öğrenmeye Devam Edin
 
-Bu dersi tamamladıktan sonra, [Üretken Yapay Zeka Öğrenme koleksiyonumuza](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) göz atarak Üretken Yapay Zeka bilginizi geliştirmeye devam edin!
+Bu dersi tamamladıktan sonra şuraya göz atın: [Üretken Yapay Zekâ Öğrenme koleksiyonu](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) Üretken Yapay Zekâ bilginizi geliştirmeye devam etmek için!
 
-[İstek Mühendisliği Temelleri](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst) konusunu inceleyeceğimiz 4. Derse geçin!
+Üretken Yapay Zekâ konusunu ele alacağımız 4. Derse [göz atın: İstem Mühendisliğinin Temelleri](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

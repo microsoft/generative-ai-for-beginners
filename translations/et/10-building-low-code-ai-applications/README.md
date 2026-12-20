@@ -1,278 +1,276 @@
-# Vähe koodi AI rakenduste loomine
+# Vähese koodiga tehisintellektirakenduste loomine
 
-[![Vähe koodi AI rakenduste loomine](../../../translated_images/et/10-lesson-banner.a01ac8fe3fd86310.webp)](https://youtu.be/1vzq3Nd8GBA?si=h6LHWJXdmqf6mhDg)
+[![Vähese koodiga tehisintellektirakenduste loomine](../../../translated_images/et/10-lesson-banner.a01ac8fe3fd86310.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/1vzq3Nd8GBA?si=h6LHWJXdmqf6mhDg)
 
-> _(Klõpsake ülaloleval pildil, et vaadata selle õppetunni videot)_
+> _(Selle õppetunni video vaatamiseks klõpsake ülaloleval pildil)_
 
 ## Sissejuhatus
 
-Nüüd, kui oleme õppinud pildigeneratsiooni rakenduste loomist, räägime vähekoodist. Generatiivset tehisintellekti saab kasutada mitmesugustes valdkondades, sealhulgas vähekoodi puhul, kuid mis on vähekood ja kuidas saame AI selle hulka lisada?
+Nüüd, kui oleme õppinud pildigeneratsiooni rakendusi looma, räägime vähesest koodist. Generatiivset tehisintellekti saab kasutada paljudes valdkondades, sealhulgas vähese koodiga arenduses. Aga mis on vähese koodiga arendus ja kuidas saame sellele tehisintellekti lisada?
 
-Rakenduste ja lahenduste loomine on traditsioonilistele arendajatele ja mitte-arendajatele muutunud lihtsamaks tänu Vähe Koodi Arenduse Platvormidele. Vähe Koodi Arenduse Platvormid võimaldavad teil luua rakendusi ja lahendusi vähese või üldse mitte koodiga. See saavutatakse, pakkudes visuaalset arenduskeskkonda, kus saate lohistada komponente rakenduste ja lahenduste ehitamiseks. See võimaldab teil luua rakendusi ja lahendusi kiiremini ja vähemate ressurssidega. Selles õppetunnis sukeldume sügavale, kuidas kasutada Vähe Koodi ja kuidas täiustada vähekoodi arendust AI abil Power Platvormi kaudu.
+Rakenduste ja lahenduste loomine on Low Code Development Platformsi abil muutunud lihtsamaks nii traditsioonilistele arendajatele kui ka mittearendajatele. Low Code Development Platforms võimaldavad luua rakendusi ja lahendusi vähese koodi või üldse ilma koodita. Selleks pakutakse visuaalset arenduskeskkonda, kus saab rakenduste ja lahenduste loomiseks komponente pukseerida. Nii saab rakendusi ja lahendusi kiiremini ning vähemate ressurssidega luua. Selles õppetunnis uurime põhjalikult, kuidas kasutada Power Platformi vähese koodiga arenduseks ja kuidas seda tehisintellekti abil täiustada.
 
-Power Platform annab organisatsioonidele võimaluse anda oma meeskondadele võimu luua oma lahendusi intuitiivse vähekoodi või üldse mitte-koodi keskkonna kaudu. See keskkond aitab lihtsustada lahenduste loomise protsessi. Power Platformiga saab lahendusi luua päevade või nädalate jooksul, mitte kuude või aastate pärast. Power Platvorm koosneb viiest võtmetoodest: Power Apps, Power Automate, Power BI, Power Pages ja Copilot Studio.
+Power Platform annab organisatsioonidele võimaluse innustada oma meeskondi looma ise lahendusi intuitiivses vähese koodiga või koodivabas keskkonnas. See keskkond aitab lahenduste loomist lihtsustada. Power Platformi abil saab lahendusi luua päevade või nädalatega, mitte kuude või aastatega. Power Platform koosneb viiest põhitootest: Power Apps, Power Automate, Power BI, Power Pages ja Copilot Studio.
 
-Selles õppetunnis käsitletakse:
+Selles õppetunnis käsitletakse järgmist:
 
-- Sissejuhatus generatiivse AI kasutamisse Power Platvormil
-- Sissejuhatus Copilot'i ja kuidas seda kasutada
-- Generatiivse AI kasutamine rakenduste ja voogude ehitamiseks Power Platvormil
-- AI mudelite mõistmine Power Platvormis AI Builderi abil
-- Tarkade agentide loomine Microsoft Copilot Studio abil
+- Generatiivse tehisintellekti tutvustus Power Platformis
+- Copiloti tutvustus ja selle kasutamine
+- Generatiivse tehisintellekti kasutamine rakenduste ja voogude loomiseks Power Platformis
+- Power Platformi tehisintellekti mudelite mõistmine AI Builderi abil
+- Arukate agentide loomine Microsoft Copilot Studios
 
 ## Õpieesmärgid
 
-Selle õppetunni lõpuks suudate:
+Selle õppetunni lõpuks oskate:
 
-- Mõista, kuidas Copilot töötab Power Platvormis.
+- mõista, kuidas Copilot Power Platformis töötab.
 
-- Luua õppurite ülesannete jälgimise rakendus meie haridusettevõttele.
+- luua meie haridusiduettevõtte jaoks õpilaste ülesannete jälgimise rakenduse.
 
-- Luua arve töötlemise voog, mis kasutab AI andmete väljavõtmiseks arvete põhjal.
+- luua arvete töötlemise voo, mis kasutab tehisintellekti arvete teabe eraldamiseks.
 
-- Rakendada parimaid tavasid GPT AI malli "Create Text" kasutamisel.
+- rakendada GPT tehisintellekti mudeliga teksti loomisel parimaid tavasid.
 
-- Mõista, mis on Microsoft Copilot Studio ja kuidas luua sellega targad agentid.
+- mõista, mis on Microsoft Copilot Studio ja kuidas sellega arukaid agente luua.
 
-Selles õppetunnis kasutatavad tööriistad ja tehnoloogiad on:
+Selles õppetunnis kasutatavad tööriistad ja tehnoloogiad on järgmised:
 
-- **Power Apps**, õppurite ülesannete jälgimise rakenduse jaoks, mis pakub vähekoodi arenduskeskkonda rakenduste loomiseks andmete jälgimiseks, haldamiseks ja nendega suhtlemiseks.
+- **Power Apps**, õpilaste ülesannete jälgimise rakenduse jaoks; see pakub vähese koodiga arenduskeskkonda andmete jälgimise, haldamise ja nendega suhtlemise rakenduste loomiseks.
 
-- **Dataverse**, õppurite ülesannete jälgimise rakenduse andmete salvestamiseks, kus Dataverse pakub vähekoodi andmeplatvormi rakenduse andmete hoidmiseks.
+- **Dataverse**, õpilaste ülesannete jälgimise rakenduse andmete salvestamiseks; Dataverse pakub rakenduse andmete salvestamiseks vähese koodiga andmeplatvormi.
 
-- **Power Automate**, arve töötlemise voo jaoks, kus teil on vähekoodi arenduskeskkond töövoogude loomiseks arvete töötlemise protsessi automatiseerimiseks.
+- **Power Automate**, arvete töötlemise voo jaoks; see pakub vähese koodiga arenduskeskkonda töövoogude loomiseks, millega arvete töötlemist automatiseerida.
 
-- **AI Builder**, arve töötlemise AI mudeli jaoks, kus kasutate eelnevalt ehitatud AI mudeleid arvete töötlemiseks meie idufirma jaoks.
+- **AI Builder**, arvete töötlemise tehisintellekti mudeli jaoks; kasutate meie iduettevõtte arvete töötlemiseks valmis tehisintellekti mudeleid.
 
-## Generatiivne AI Power Platvormil
+## Generatiivne tehisintellekt Power Platformis
 
-Vähekoodi arenduse ja rakenduse täiustamine generatiivse AI abil on Power Platvormi peamine fookus. Eesmärk on võimaldada kõigil luua AI-toega rakendusi, saite, armatuurlauasid ja automatiseerida protsesse AI abil, _ilma vajaduseta andmeteaduse teadmiste järele_. See eesmärk saavutatakse generatiivse AI integreerimisega vähekoodi arenduskogemusse Power Platvormil Copilot'i ja AI Builderi vormis.
+Vähese koodiga arenduse ja rakenduste täiustamine generatiivse tehisintellektiga on Power Platformi üks põhifookusi. Eesmärk on võimaldada kõigil luua tehisintellektil põhinevaid rakendusi, saite ja armatuurlaudu ning automatiseerida tehisintellekti abil protsesse, _ilma et oleks vaja andmeteaduse alaseid teadmisi_. See eesmärk saavutatakse, lõimides generatiivse tehisintellekti Power Platformi vähese koodiga arenduskogemusse Copiloti ja AI Builderi kujul.
 
-### Kuidas see töötab?
+### Kuidas see toimib?
 
-Copilot on AI-assistent, mis võimaldab teil luua Power Platvormi lahendusi, kirjeldades oma nõudeid mitmes kõneluspõhises sammus loomulikus keeles. Näiteks võite juhendada oma AI-assistenti sõnastama, milliseid välju teie rakendus kasutab, ja see loob nii rakenduse kui ka aluseks oleva andmemudeli või võite täpsustada, kuidas seadistada voogu Power Automates.
+Copilot on tehisintellektil põhinev abiline, mis võimaldab teil Power Platformi lahendusi luua, kirjeldades oma nõudeid loomulikus keeles mitme vestlusliku sammuna. Näiteks võite paluda tehisintellekti abilisel määrata, milliseid välju rakendus kasutab, ning see loob nii rakenduse kui ka selle aluseks oleva andmemudeli. Võite ka täpsustada, kuidas Power Automates voogu seadistada.
 
-Võite kasutada Copilot'i võimalusi ka oma rakenduse ekraanidel funktsioonidena, võimaldades kasutajatel avastada teadmisi vestluslike interaktsioonide kaudu.
+Copiloti funktsioone saab kasutada rakenduse ekraanidel, et kasutajad saaksid vestlusliku suhtluse kaudu uusi teadmisi avastada.
 
-AI Builder on Power Platvormis saadaval olev vähekoodi AI-võimekus, mis võimaldab AI mudelite abil automatiseerida protsesse ja prognoosida tulemusi. AI Builderiga saate tuua AI oma rakendustesse ja voogudesse, mis ühenduvad teie andmetega Dataverse'is või erinevates pilvandmetöötluse allikates, nagu SharePoint, OneDrive või Azure.
+AI Builder on Power Platformis saadaval olev vähese koodiga tehisintellekti võimekus, mis võimaldab kasutada tehisintellekti mudeleid protsesside automatiseerimiseks ja tulemuste ennustamiseks. AI Builderi abil saate tuua tehisintellekti oma rakendustesse ja voogudesse, mis ühenduvad teie andmetega Dataverse'is või mitmesugustes pilvandmeallikates, näiteks SharePointis, OneDrive'is või Azure'is.
 
-Copilot on saadaval kõigis Power Platvormi toodetes: Power Apps, Power Automate, Power BI, Power Pages ja Copilot Studio (endine Power Virtual Agents). AI Builder on saadaval Power Appsis ja Power Automatess. Selles õppetunnis keskendume Copilot'i ja AI Builderi kasutamisele Power Appsis ja Power Automatess, et ehitada lahendus meie haridusstartupi jaoks.
+Copilot on saadaval kõigis Power Platformi toodetes: Power Appsis, Power Automates, Power BIs, Power Pagesis ja Copilot Studios (varem Power Virtual Agents). AI Builder on saadaval Power Appsis ja Power Automates. Selles õppetunnis keskendume sellele, kuidas kasutada Copiloti ja AI Builderit Power Appsis ja Power Automates, et luua lahendus meie haridusiduettevõttele.
 
 ### Copilot Power Appsis
 
-Power Apps on osa Power Platvormist ja pakub vähekoodi arenduskeskkonda rakenduste loomiseks andmete jälgimiseks, haldamiseks ja nendega suhtlemiseks. See on rakenduste arendamise teenuste komplekt koos skaleeruva andmeplatvormi ja võimalusega ühendada pilveteenuste ning kohalike andmetega. Power Apps võimaldab teil luua rakendusi, mis töötavad brauserites, tahvelarvutites ja telefonides ning mida saab jagada kolleegidega. Power Apps muudab rakenduste arendamise lihtsaks lihtsa liidese kaudu, nii et iga ärikasutaja või professionaalne arendaja saab luua kohandatud rakendusi. Rakenduse arenduse kogemust täiustatakse ka generatiivse AI abil Copilot'i kaudu.
+Power Platformi osana pakub Power Apps vähese koodiga arenduskeskkonda andmete jälgimise, haldamise ja nendega suhtlemise rakenduste loomiseks. See on rakenduste arendusteenuste komplekt, millel on skaleeritav andmeplatvorm ja võimalus luua ühendusi pilveteenuste ning kohapealsete andmetega. Power Apps võimaldab luua rakendusi, mis töötavad brauserites, tahvelarvutites ja telefonides ning mida saab töökaaslastega jagada. Power Apps muudab lihtsa kasutajaliidese abil rakenduste arendamise kasutajatele hõlpsasti omandatavaks, nii et kohandatud rakendusi saavad luua kõik ärikasutajad ja professionaalsed arendajad. Rakenduste arenduskogemust täiustab ka generatiivne tehisintellekt Copiloti kaudu.
 
-Copilot AI assistendi funktsioon Power Appsis võimaldab teil kirjeldada, millist rakendust vajate ja millist teavet soovite oma rakenduse kaudu jälgida, koguda või kuvada. Copilot genereerib seejärel teie kirjelduse põhjal vastava Canvas-rakenduse. Seda rakendust saate seejärel vastavalt vajadusele kohandada. AI Copilot genereerib ja soovitab ka Dataverse'i tabelit koos vajalike väljadega teie jälgitavate andmete salvestamiseks ja mõningate näidisandmetega. Selles õppetunnis vaatame hiljem, mis on Dataverse ja kuidas saate seda Power Appsis kasutada. Seejärel saate tabelit vastavalt vajadustele kohandada AI Copilot assistendi funktsiooni kaudu vestluslike sammude abil. See funktsioon on hõlpsasti kättesaadav Power Apps koduekraanilt.
+Power Appsi Copiloti tehisintellektil põhinev abiline võimaldab kirjeldada, millist rakendust vajate ja millist teavet soovite rakendusega jälgida, koguda või kuvada. Seejärel loob Copilot teie kirjelduse põhjal kohanduva Canvas-rakenduse. Seejärel saate rakendust oma vajadustele vastavaks kohandada. Tehisintellektil põhinev Copilot loob ja soovitab ka Dataverse'i tabelit koos väljadega, mida vajate jälgitavate andmete salvestamiseks, ning näidisandmetega. Vaatame selles õppetunnis hiljem, mis on Dataverse ja kuidas seda Power Appsis kasutada. Seejärel saate tabelit vestluslike sammude kaudu tehisintellekti abilisel põhineva Copiloti funktsiooni abil oma vajadustele vastavaks kohandada. See funktsioon on kohe saadaval Power Appsi avakuval.
 
-### Copilot Power Automatess
+### Copilot Power Automates
 
-Power Automate, mis on osa Power Platvormist, võimaldab kasutajatel luua automatiseeritud töövooge rakenduste ja teenuste vahel. See aitab automatiseerida korduvaid äriprotsesse, nagu kommunikatsioon, andmete kogumine ja otsuste kinnitamine. Selle lihtne liides lubab iga tasemega kasutajatel (alates algajatest kuni kogenud arendajateni) automatiseerida tööülesandeid. Töövoo loomise kogemust täiustatakse ka generatiivse AI abil Copilot'i kaudu.
+Power Platformi osana võimaldab Power Automate kasutajatel luua rakenduste ja teenuste vahel automatiseeritud töövooge. See aitab automatiseerida korduvaid äriprotsesse, näiteks suhtlust, andmete kogumist ja otsuste kinnitamist. Selle lihtsa kasutajaliidese abil saavad tööülesandeid automatiseerida igasuguse tehnilise pädevusega kasutajad, (algajatest kogenud arendajateni) . Töövoogude arenduskogemust täiustab ka generatiivne tehisintellekt Copiloti kaudu.
 
-Copilot AI assistendi funktsioon Power Automatess võimaldab teil kirjeldada, millist töövoogu vajate ja milliseid toiminguid soovite, et teie töövoog täidaks. Copilot genereerib seejärel teie kirjelduse põhjal töövoo. Seda töövoogu saate vastavalt oma vajadustele kohandada. AI Copilot genereerib ja soovitab ka toiminguid, mida vajate soovitud töö automatiseerimiseks. Selles õppetunnis vaatame hiljem, mis on töövood ja kuidas neid Power Automatess kasutada. Seejärel saate toiminguid AI Copilot assistendi funktsiooni kaudu vestluslike sammude abil kohandada. See funktsioon on hõlpsasti kättesaadav Power Automate koduekraanilt.
+Power Automate'i Copiloti tehisintellektil põhinev abiline võimaldab kirjeldada, millist voogu vajate ja milliseid toiminguid see tegema peab. Seejärel loob Copilot teie kirjelduse põhjal voo. Seejärel saate voogu oma vajadustele vastavaks kohandada. Tehisintellektil põhinev Copilot loob ja soovitab ka toiminguid, mida vajate automatiseeritava ülesande täitmiseks. Vaatame selles õppetunnis hiljem, mis on vood ja kuidas neid Power Automates kasutada. Seejärel saate toiminguid vestluslike sammude kaudu tehisintellekti abilisel põhineva Copiloti funktsiooni abil oma vajadustele vastavaks kohandada. See funktsioon on kohe saadaval Power Automate'i avakuval.
 
-## Tarkade agentide loomine Microsoft Copilot Studio abil
+## Arukate agentide loomine Microsoft Copilot Studio abil
 
-[Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio?WT.mc_id=academic-105485-koreyst) (endine Power Virtual Agents) on Power Platvormi vähekoodi liige, mis võimaldab ehitada **AI-agente** — vestluskaaslasi, kes suudavad vastata küsimustele, võtta meetmeid ja automatiseerida ülesandeid teie kasutajate nimel. Nagu ülejäänud Power Platvorm, ehitate neid agente visuaalse, loomulikul keelel põhineva kogemuse kaudu: kirjeldage, mida agent tegema peab, ja Copilot Studio aitab juhiste, teadmiste ja toimingute skeemi koostada.
+[Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio?WT.mc_id=academic-105485-koreyst) (varem Power Virtual Agents) on Power Platformi vähese koodiga liige, mille abil luua **tehisintellekti agente** — vestluslikke copilote, mis saavad kasutajate nimel küsimustele vastata, toiminguid teha ja ülesandeid automatiseerida. Nii nagu ülejäänud Power Platformi puhul, luuakse ka need agendid visuaalses, loomulikul keelel põhinevas keskkonnas: kirjeldate, mida soovite, et agent teeks, ja Copilot Studio aitab koostada selle juhised, teadmised ja toimingud.
 
-Meie haridusettevõtte jaoks võiksite ehitada agendi, kes vastab õpilaste küsimustele kursuste kohta, kontrollib ülesannete tähtaegu ja saadab isegi e-kirju juhendajale — kõik ilma koodi kirjutamata.
+Meie haridusiduettevõtte jaoks võiksite luua agendi, mis vastab õpilaste küsimustele kursuste kohta, kontrollib ülesannete tähtaegu ja saadab isegi õppejõule e-kirju — kõike seda ilma koodi kirjutamata.
 
-Siin on mõned uusimad võimalused, mis teevad Copilot Studio võimsaks:
+Siin on mõned uusimad võimalused, mis muudavad Copilot Studio võimsaks:
 
-- **Generatiivsed vastused teie teadmistest**. Selle asemel, et iga vestlust käsitsi kirjutada, saate ühendada **teadmiste allikad** — avalikud veebisaidid, SharePoint, OneDrive, Dataverse, üleslaaditud failid või ettevõtte andmed konnektorite kaudu — ja agent genereerib neist põhjendatud vastused.
+- **Teie teadmiste põhjal loodud vastused**. Selle asemel et iga vestlus käsitsi valmis kirjutada, saate ühendada **teadmiste allikad** — avalikud veebisaidid, SharePointi, OneDrive'i, Dataverse'i, üles laaditud failid või konnektorite kaudu kättesaadavad ettevõtteandmed — ja agent koostab nende põhjal allikatele tuginevaid vastuseid.
 
-- **Generatiivne orkestreerimine**. Selle asemel, et tugineda jäikadele käivitusfraasidele, kasutab agent AI-d päringu mõistmiseks ja dünaamiliselt otsustab, milliseid teadmisi, teemasid ja toiminguid kombineerida selle täitmiseks, sealhulgas mitme sammu ahelat.
+- **Generatiivne orkestreerimine**. Jäikade käivitusfraaside kasutamise asemel mõistab agent tehisintellekti abil päringut ning otsustab dünaamiliselt, milliseid teadmisi, teemasid ja toiminguid vastuse leidmiseks kombineerida, sealhulgas mitu sammu järjest ühendada.
 
-- **Toimingud ja konnektorid**. Agendid saavad *tegutseda*, mitte ainult vestelda. Võite anda agendile toiminguid, mida toetavad 1500+ eelnevalt ehitatud Power Platvormi konnektorid, Power Automate vood, kohandatud REST API-d, promptid või **Model Context Protocol (MCP)** serverid.
+- **Toimingud ja konnektorid**. Agendid saavad *teha* asju, mitte ainult vestelda. Agendile saab anda toiminguid, mida toetavad enam kui 1500 valmis Power Platformi konnektorit, Power Automate'i vood, kohandatud REST API-d, viibad või **Model Context Protocoli (MCP)** serverid.
 
-- **Iseseisvad agendid**. Agendid ei ole piiratud vaid vestlusaknas vastamisega. Võite ehitada **iseseisvaid agente**, keda käivitavad sündmused — näiteks uus e-kiri, uus kirje Dataverse'is või faili üleslaadimine — ja kes siis taustal tegutsevad, et ülesande lõpetada.
+- **Autonoomsed agendid**. Agendid ei piirdu vestlusaknas vastamisega. Saate luua **autonoomseid agente** mis käivituvad sündmuste peale — näiteks uue e-kirja, Dataverse'is loodud uue kirje või üles laaditud faili korral — ja tegutsevad seejärel taustal ülesande täitmiseks.
 
-- **Mitme agendi orkestreerimine**. Agendid saavad kutsuda teisi agente. Copilot Studio agent saab üle anda või seda laiendada teiste agentidega, sealhulgas agentidega, mis on avaldatud Microsoft 365 Copilot'is ja Microsoft Foundrys loodud agentidega.
+- **Mitme agendi orkestreerimine**. Agendid saavad kutsuda teisi agente. Copilot Studio agent saab suunata ülesande edasi teistele agentidele või lasta neil oma võimalusi täiendada. Nende hulka kuuluvad Microsoft 365 Copilotis avaldatud ja Microsoft Foundrys loodud agendid.
 
-- **Mudeli valik**. Lisaks sisseehitatud mudelitele saate tuua mudeleid Microsoft Foundry mudelikataloogist, et kohandada, kuidas teie agent mõtleb ja vastab.
+- **Mudeli valimine**. Lisaks sisseehitatud mudelitele saate kasutada Microsoft Foundry mudelikataloogi mudeleid, et kohandada seda, kuidas teie agent arutleb ja vastab.
 
-- **Avalda kõikjal**. Kui agent on loodud, saab selle avaldada mitmel kanalil — Microsoft Teams, Microsoft 365 Copilot, veebisaitil või kohandatud rakenduses ja mujal — koos turvalisuse, autentimise ja analüütika haldamisega läbi Power Platvormi haldustööriistade.
+- **Avaldamine kõikjal**. Pärast loomist saab agendi avaldada mitmes kanalis — Microsoft Teamsis, Microsoft 365 Copilotis, veebisaidil, kohandatud rakenduses ja mujal — ning turvet, autentimist ja analüütikat hallata Power Platformi halduskeskkonnas.
 
-Esimese agendi loomisega saate alustada aadressil [copilotstudio.microsoft.com](https://copilotstudio.microsoft.com?WT.mc_id=academic-105485-koreyst) ja lisateavet leiate [Microsoft Copilot Studio dokumentatsioonist](https://learn.microsoft.com/microsoft-copilot-studio/?WT.mc_id=academic-105485-koreyst).
+Esimese agendi loomist saate alustada aadressil [copilotstudio.microsoft.com](https://copilotstudio.microsoft.com?WT.mc_id=academic-105485-koreyst) ja lisateavet leiate [Microsoft Copilot Studio dokumentatsioonist](https://learn.microsoft.com/microsoft-copilot-studio/?WT.mc_id=academic-105485-koreyst).
 
-## Ülesanne: Halda meie idufirma õppurite ülesandeid ja arveid, kasutades Copilot'i
+## Ülesanne: hallake meie iduettevõtte õpilaste ülesandeid ja arveid Copiloti abil
 
-Meie idufirma pakub õppuritele veebikursusi. Ettevõte on kiiresti kasvanud ja kogu nõudlusega kursustele on raske sammu pidada. Idufirma palkas teid Power Platvormi arendajana, et aidata neil luua vähekoodi lahendus õppurite ülesannete ja arvete haldamiseks. Nende lahendus peaks aitama jälgida ja hallata õppurite ülesandeid rakenduse kaudu ning automatiseerida arve töötlemise protsessi töövoo kaudu. Teil palutakse kasutada generatiivset AI-d lahenduse väljatöötamiseks.
+Meie iduettevõte pakub õpilastele veebikursusi. Ettevõte on kiiresti kasvanud ja tal on nüüd raskusi kursuste nõudlusega sammu pidamisega. Ettevõte on palganud teid Power Platformi arendajaks, et aitaksite luua vähese koodiga lahenduse õpilaste ülesannete ja arvete haldamiseks. Lahendus peab aitama rakenduse kaudu õpilaste ülesandeid jälgida ja hallata ning töövoo abil arvete töötlemist automatiseerida. Teil paluti lahenduse arendamisel kasutada generatiivset tehisintellekti.
 
-Kui alustate Copilot'i kasutamist, võite alustada [Power Platform Copilot Prompt Library](https://github.com/pnp/powerplatform-prompts?WT.mc_id=academic-109639-somelezediko) abil. See teek sisaldab nimekirja promptidest, mida saate kasutada rakenduste ja voogude loomiseks Co-pilot'iga. Võite kasutada ka teegi prompte, et saada aimu, kuidas oma nõudeid Copilot'ile kirjeldada.
+Copiloti kasutamist alustades saate kasutada [Power Platformi Copiloti viipade teeki](https://github.com/pnp/powerplatform-prompts?WT.mc_id=academic-109639-somelezediko) viipade leidmiseks. See teek sisaldab viipade loendit, mida saate kasutada Copilotiga rakenduste ja voogude loomiseks. Samuti saate teegi viipade abil aimu, kuidas oma nõudeid Copilotile kirjeldada.
 
-### Looge meie idufirma jaoks õppurite ülesannete jälgimise rakendus
+### Looge meie iduettevõtte jaoks õpilaste ülesannete jälgimise rakendus
 
-Meie idufirma haridustöötajad on vaeva näinud õppurite ülesannete jälgimisega. Nad on kasutanud tabelarvutit ülesannete jälgimiseks, kuid see on muutunud keeruliseks hallata, kui õppurite arv on kasvanud. Nad palusid teil ehitada rakendus, mis aitab neil õppurite ülesandeid jälgida ja hallata. Rakendus peaks võimaldama lisada uusi ülesandeid, vaadata ülesandeid, uuendada ülesandeid ja kustutada ülesandeid. Rakendus peaks samuti võimaldama haridustöötajatel ja õppuritel vaadata hinnatud ja hindamata ülesandeid.
+Meie iduettevõtte õpetajatel on olnud raskusi õpilaste ülesannete jälgimisega. Nad on kasutanud ülesannete jälgimiseks arvutustabelit, kuid õpilaste arvu kasvades on selle haldamine muutunud keeruliseks. Nad palusid teil luua rakenduse, mis aitaks ülesandeid jälgida ja hallata. Rakendus peab võimaldama uusi ülesandeid lisada, ülesandeid vaadata, muuta ja kustutada. Samuti peab rakendus võimaldama õpetajatel ja õpilastel vaadata, millised ülesanded on hinnatud ja millised mitte.
 
-Loote rakenduse Copilot'i abil Power Appsis järgides alljärgnevaid samme:
+Loote rakenduse Power Appsi Copiloti abil, järgides alltoodud juhiseid:
 
-1. Navigeerige [Power Apps](https://make.powerapps.com?WT.mc_id=academic-105485-koreyst) avakuvale.
+1. Minge [Power Appsi](https://make.powerapps.com?WT.mc_id=academic-105485-koreyst) avakuvale.
 
-1. Kasutage avakuval tekstiala rakenduse kirjeldamiseks, mida soovite luua. Näiteks **_Ma tahan luua rakendust, et jälgida ja hallata õppurite ülesandeid_**. Klõpsake AI Copilot'ile prompti saatmiseks nuppu **Saada**.
+1. Kirjeldage avakuva tekstialal rakendust, mida soovite luua. Näiteks **_Soovin luua rakenduse õpilaste ülesannete jälgimiseks ja haldamiseks_**. Klõpsake nuppu **Saada** et saata viip tehisintellektil põhinevale Copilotile.
 
-![Kirjeldage rakendust, mida soovite luua](../../../translated_images/et/copilot-chat-prompt-powerapps.84250f341d060830.webp)
+![Kirjeldage rakendust, mida soovite luua](../../../translated_images/et/copilot-chat-prompt-powerapps.84250f341d060830.webp?WT.mc_id=academic-105485-koreyst)
 
-1. AI Copilot soovitab Dataverse'i tabelit koos vajalike väljadega teie jälgitavate andmete salvestamiseks ja mõningate näidisandmetega. Seejärel saate tabelit kohandada vastavalt oma vajadustele AI Copilot assistendi funktsiooni kaudu vestluslike sammude abil.
+1. Tehisintellektil põhinev Copilot soovitab Dataverse'i tabelit koos väljadega, mida vajate jälgitavate andmete salvestamiseks, ning näidisandmetega. Seejärel saate tabelit vestluslike sammude kaudu tehisintellekti abilisel põhineva Copiloti funktsiooni abil oma vajadustele vastavaks kohandada.
 
-   > **Tähtis**: Dataverse on Power Platvormi aluseks olev andmeplatvorm. See on vähekoodi andmeplatvorm rakenduse andmete hoidmiseks. See on täielikult hallatav teenus, mis salvestab andmeid turvaliselt Microsofti pilves ning on teie Power Platvormi keskkonnas. Sellega kaasnevad sisseehitatud andmehalduskeskused, nagu andmete klassifikatsioon, päritolu jälgimine, peenhäälestatud juurdepääsukontroll ja palju muud. Lisateavet Dataverse'i kohta leiate [siit](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro?WT.mc_id=academic-109639-somelezediko).
+   > **Tähtis**: Dataverse on Power Platformi aluseks olev andmeplatvorm. See on vähese koodiga andmeplatvorm rakenduse andmete salvestamiseks. See on täishallatud teenus, mis salvestab andmeid turvaliselt Microsofti pilve ja on ette nähtud teie Power Platformi keskkonnas kasutamiseks. Teenusel on sisseehitatud andmehalduse võimalused, näiteks andmete klassifitseerimine, andmete päritolu jälgimine, üksikasjalik juurdepääsukontroll ja palju muud. Dataverse'i kohta saate lisateavet [siit](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro?WT.mc_id=academic-109639-somelezediko).
 
-   ![Uue tabeli soovitatud väljad](../../../translated_images/et/copilot-dataverse-table-powerapps.f4cc07b5d5f9327b.webp)
+   ![Uue tabeli soovitatud väljad](../../../translated_images/et/copilot-dataverse-table-powerapps.f4cc07b5d5f9327b.webp?WT.mc_id=academic-105485-koreyst)
 
-1. Haridustöötajad soovivad saata e-kirju õppuritele, kes on ülesanded esitanud, et hoida neid kursis ülesannete edenemisega. Võite kasutada Copilot'i, et lisada tabelisse uus veerg õppuri e-posti aadressi salvestamiseks. Näiteks võite kasutada järgmist prompti: **_Ma tahan lisada veeru õppuri e-posti salvestamiseks_**. Klõpsake AI Copilot'ile prompti saatmiseks nuppu **Saada**.
+1. Õpetajad soovivad saata õpilastele, kes on oma ülesanded esitanud, e-kirju, et hoida neid kursis ülesannete edenemisega. Tabelisse õpilase e-posti aadressi salvestava uue välja lisamiseks saate kasutada Copiloti. Näiteks võite kasutada tabelisse uue välja lisamiseks järgmist viipa: **_Soovin lisada veeru õpilase e-posti aadressi salvestamiseks_**. Klõpsake nuppu **Saada** et saata viip tehisintellektil põhinevale Copilotile.
 
-![Uue välja lisamine](../../../translated_images/et/copilot-new-column.35e15ff21acaf274.webp)
+![Uue välja lisamine](../../../translated_images/et/copilot-new-column.35e15ff21acaf274.webp?WT.mc_id=academic-105485-koreyst)
 
-1. AI Copilot genereerib uue välja ja seejärel saate välja kohandada vastavalt oma vajadustele.
+1. Tehisintellektil põhinev Copilot loob uue välja, mida saate seejärel oma vajadustele vastavaks kohandada.
 
+1. Kui olete tabeliga valmis, klõpsake nuppu **Loo rakendus** rakenduse loomiseks.
 
-1. Kui olete tabeli koostamisega lõpetanud, klõpsake rakenduse loomiseks nuppu **Create app**.
+1. Tehisintellektil põhinev Copilot loob teie kirjelduse põhjal kohanduva Canvas-rakenduse. Seejärel saate rakendust oma vajadustele vastavaks kohandada.
 
-1. AI Copilot loob teie kirjelduse põhjal reageeriva Canvas rakenduse. Seejärel saate rakendust oma vajadustele kohandada.
+1. Et õpetajad saaksid õpilastele e-kirju saata, saate Copiloti abil lisada rakendusse uue kuva. Näiteks võite rakendusse uue kuva lisamiseks kasutada järgmist viipa: **_Soovin lisada kuva õpilastele e-kirjade saatmiseks_**. Klõpsake nuppu **Saada** et saata viip tehisintellektil põhinevale Copilotile.
 
-1. Õpetajate jaoks, kes soovivad saata õpilastele e-kirju, saate Copiloti abil rakendusele uue ekraani lisada. Näiteks võite järgmise juhise abil rakendusele ekraani lisada: **_Ma tahan lisada ekraani õpilastele e-kirjade saatmiseks_**. Klõpsake juhise saatmiseks AI Copilotile nuppu **Send**.
+![Uue kuva lisamine viibajuhise abil](../../../translated_images/et/copilot-new-screen.2e0bef7132a17392.webp?WT.mc_id=academic-105485-koreyst)
 
-![Uue ekraani lisamine juhise abil](../../../translated_images/et/copilot-new-screen.2e0bef7132a17392.webp)
+1. Tehisintellektil põhinev Copilot loob uue kuva, mida saate seejärel oma vajadustele vastavaks kohandada.
 
-1. AI Copilot loob uue ekraani ja seejärel saate seda vastavalt oma vajadustele kohandada.
+1. Kui olete rakendusega valmis, klõpsake **Salvesta** nuppu, et rakendus salvestada.
 
-1. Kui olete rakendusega valmis, klõpsake selle salvestamiseks nuppu **Save**.
+1. Rakenduse jagamiseks koolitajatega klõpsake **Jaga** nuppu ja seejärel klõpsake uuesti **Jaga** nuppu. Seejärel saate rakendust koolitajatega jagada, sisestades nende meiliaadressid.
 
-1. Rakenduse õpetajatega jagamiseks klõpsake nuppu **Share** ja seejärel uuesti nuppu **Share**. Seejärel saate rakenduse jagada, sisestades nende e-posti aadressid.
+> **Kodutöö**: Äsja loodud rakendus on hea algus, kuid seda saab täiustada. Meilifunktsiooni abil saavad koolitajad praegu õpilastele meile saata ainult käsitsi, sisestades nende meiliaadressid. Kas saate Copiloti abil luua automatiseerimise, mis võimaldab koolitajatel õpilastele automaatselt meile saata, kui nad ülesanded esitavad? Vihje: õige viiba abil saate Power Automate'is kasutada Copiloti selle loomiseks.
 
-> **Teie ülesanne**: äsjavalminud rakendus on hea algus, kuid seda saab täiustada. E-posti funktsiooni puhul saavad õpetajad saata e-kirju õpilastele käsitsi, sisestades nende e-posti aadresse. Kas saate Copiloti abil luua automatiseerimise, mis võimaldab õpetajatel saata e-kirju õpilastele automaatselt, kui nad esitlevad oma ülesandeid? Teie vihje on, et õige juhise abil saate Copiloti kasutada Power Automate'is selle ülesande lahendamiseks.
+### Looge meie idufirma jaoks arvete teabetabel
 
-### Arendame meie idufirmale arvete info tabeli
+Meie idufirma finantsmeeskonnal on olnud raskusi arvete üle arvestuse pidamisega. Nad on kasutanud arvete jälgimiseks arvutustabelit, kuid arvete arvu suurenedes on selle haldamine muutunud keeruliseks. Nad palusid teil luua tabeli, mis aitaks neil saadud arvete teavet talletada, jälgida ja hallata. Tabelit tuleks kasutada automatiseerimise loomiseks, mis eraldab kogu arveteabe ja salvestab selle tabelisse. Tabel peaks võimaldama finantsmeeskonnal vaadata nii tasutud kui ka tasumata arveid.
 
-Meie idufirma finantstiim on vaeva näinud arvete jälgimisega. Nad on kasutanud arvete jälgimiseks kalkuleerimislehte, kuid kui arvete arv on kasvanud, on hakanud see muutuma raskesti hallatavaks. Nad palusid teil üles ehitada tabel, mis aitab neil salvestada, jälgida ja hallata saabunud arvete andmeid. Tabelit tuleks kasutada automatiseerimise loomiseks, mis tõmbab kõik arveandmed välja ja salvestab need tabelisse. Samuti peaks tabel võimaldama finantstiimil näha, millised arved on tasutud ja millised mitte.
+Power Platformi aluseks on andmeplatvorm Dataverse, mis võimaldab talletada rakenduste ja lahenduste andmeid. Dataverse pakub vähe koodi nõudvat andmeplatvormi rakenduse andmete talletamiseks. See on täielikult hallatav teenus, mis talletab andmeid turvaliselt Microsofti pilves ja mis on ette nähtud teie Power Platformi keskkonnas. Teenusel on sisseehitatud andmehalduse võimalused, näiteks andmete klassifitseerimine, andmete päritolu jälgimine, üksikasjalik juurdepääsu reguleerimine ja palju muud. Lisateavet [Dataverse'i kohta leiate siit](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro?WT.mc_id=academic-109639-somelezediko).
 
-Power Platform sisaldab aluseks olevat andmeplatvormi nimega Dataverse, mis võimaldab teil oma rakenduste ja lahenduste andmeid talletada. Dataverse pakub madala koodiga andmeplatvormi rakenduseandmete salvestamiseks. See on täielikult hallatav teenus, mis turvaliselt salvestab andmed Microsofti pilves ja mis on häälestatud teie Power Platformi keskkonnas. See sisaldab sisseehitatud andmevalitsemise funktsioone, nagu andmete klassifikatsioon, andmejoonised, peenhäälestatud juurdepääsukontroll jpm. Lisateavet saate lugeda [Dataverse'i kohta siit](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intro?WT.mc_id=academic-109639-somelezediko).
+Miks peaksime oma idufirmas Dataverse'i kasutama? Dataverse'i standard- ja kohandatud tabelid pakuvad teie andmete jaoks turvalist pilvepõhist salvestusvõimalust. Tabelites saate talletada erinevat tüüpi andmeid, sarnaselt mitme töölehe kasutamisele ühes Exceli töövihikus. Tabelite abil saate talletada andmeid, mis on seotud teie organisatsiooni või ettevõtte vajadustega. Mõned eelised, mida Dataverse'i kasutamine meie idufirmale pakub, on järgmised:
 
-Miks peaksime meie idufirma jaoks kasutama Dataverse'i? Dataverse'i standard- ja kohandatud tabelid pakuvad teie andmete turvalist ja pilvepõhist salvestusvõimalust. Tabelid võimaldavad talletada erinevat tüüpi andmeid, sarnaselt mitme töölehe kasutamisele ühes Exceli töövihikus. Tabelid võimaldavad teil salvestada andmeid, mis on spetsiifilised teie organisatsiooni või ettevõtte vajadustele. Mõned eelised, mida meie idufirma Dataverse'i kasutamisest saab, on järgmised, kuid mitte ainult:
+- **Lihtne hallata**: Nii metaandmed kui ka andmed talletatakse pilves, seega ei pea te muretsema nende talletamise või haldamise üksikasjade pärast. Saate keskenduda rakenduste ja lahenduste loomisele.
 
-- **Lihtne hallata**: nii metaandmed kui ka andmed salvestatakse pilves, nii et te ei pea muretsema nende salvestamise ega haldamise detailide pärast. Võite keskenduda oma rakenduste ja lahenduste loomisele.
+- **Turvaline**: Dataverse pakub teie andmete jaoks turvalist pilvepõhist salvestusvõimalust. Saate rollipõhise turbe abil juhtida, kellel on juurdepääs teie tabelite andmetele ja kuidas nad neile juurde pääsevad.
 
-- **Turvaline**: Dataverse pakub teie andmete jaoks turvalist ja pilvepõhist salvestusvõimalust. Te saate kontrollida, kes pääseb teie tabelite andmetele ligi ja kuidas nad sellele ligi pääsevad, kasutades rollipõhist turvalisust.
+- **Rikkalikud metaandmed**: Andmetüüpe ja seoseid kasutatakse otse Power Appsis
 
-- **Rikkalikud metaandmed**: andmetüübid ja -seosed on kasutatavad otse Power Appsis.
+- **Loogika ja valideerimine**: Äriloogika jõustamiseks ja andmete täpsuse säilitamiseks saate kasutada ärireegleid, arvutatud välju ja valideerimisreegleid.
 
-- **Loogika ja valideerimine**: ärireeglite, arvutatud väljade ja valideerimisreeglite abil saate rakendada äriloogikat ja tagada andmete täpsuse.
+Nüüd, kui teate, mis on Dataverse ja miks seda kasutada, vaatame, kuidas saate Copiloti abil luua Dataverse'is tabeli, mis vastab meie finantsmeeskonna nõuetele.
 
-Nüüd, kui teate, mis on Dataverse ja miks seda kasutada, vaatame, kuidas saate Copiloti abil Dataverse'i tabeli luua meie finantstiimi vajaduste jaoks.
+> **Märkus** : kasutate seda tabelit järgmises jaotises automatiseerimise loomiseks, mis eraldab kogu arveteabe ja salvestab selle tabelisse.
 
-> **Märkus** : Järgmises osas kasutate seda tabelit automatiseerimise loomiseks, mis tõmbab kõik arveandmed välja ja salvestab need tabelisse.
+Dataverse'i tabeli loomiseks Copiloti abil järgige alltoodud juhiseid:
 
-Dataverse'is tabeli loomiseks Copiloti abil järgige alltoodud samme:
+1. Minge [Power Appsi](https://make.powerapps.com?WT.mc_id=academic-105485-koreyst) avakuvale.
 
-1. Minge [Power Apps](https://make.powerapps.com?WT.mc_id=academic-105485-koreyst) avalehele.
+2. Valige vasakpoolselt navigeerimisribalt **Tabelid** ja seejärel klõpsake **Kirjelda uut tabelit**.
 
-2. Vasakul navigeerimisribalt valige **Tables** ja seejärel klõpsake **Describe the new Table**.
+![Uue tabeli valimine](../../../translated_images/et/describe-new-table.0792373eb757281e.webp?WT.mc_id=academic-105485-koreyst)
 
-![Vali uus tabel](../../../translated_images/et/describe-new-table.0792373eb757281e.webp)
+1. Kuval **Kirjelda uut tabelit** kirjeldage tekstialal tabelit, mille soovite luua. Näiteks **_Soovin luua tabeli arveteabe talletamiseks_**. Viiba AI Copilotile saatmiseks klõpsake nuppu **Saada** .
 
-1. Ekraanil **Describe the new Table** kasutage tekstiala, et kirjeldada loodavat tabelit. Näiteks: **_Ma tahan luua tabeli arveandmete salvestamiseks_**. Klõpsake juhise AI Copilotile saatmiseks nuppu **Send**.
+![Tabeli kirjeldamine](../../../translated_images/et/copilot-chat-prompt-dataverse.feb2f81e5872b9d2.webp?WT.mc_id=academic-105485-koreyst)
 
-![Kirjelda tabelit](../../../translated_images/et/copilot-chat-prompt-dataverse.feb2f81e5872b9d2.webp)
+1. AI Copilot pakub Dataverse'i tabelit väljadega, mida vajate jälgitavate andmete talletamiseks, ning näidisandmetega. Seejärel saate tabelit vastavalt vajadustele kohandada, kasutades AI Copiloti abifunktsiooni vestluspõhiste sammude kaudu.
 
-1. AI Copilot pakub välja Dataverse tabeli koos väljadega, mida vajate andmete salvestamiseks, mida soovite jälgida, ning mõningate näidandmetega. Seejärel saate kasutades AI Copiloti vestlusassistendi funktsiooni tabelit vastavalt vajadusele kohandada.
+![Soovitatud Dataverse'i tabel](../../../translated_images/et/copilot-dataverse-table.b3bc936091324d9d.webp?WT.mc_id=academic-105485-koreyst)
 
-![Soovitatud Dataverse tabel](../../../translated_images/et/copilot-dataverse-table.b3bc936091324d9d.webp)
+1. Finantsmeeskond soovib saata tarnijale meili, et anda talle teada arve hetkeseisust. Copiloti abil saate lisada tabelisse uue välja tarnija meiliaadressi talletamiseks. Näiteks saate välja lisamiseks kasutada järgmist viipa: **_Soovin lisada veeru tarnija meiliaadressi talletamiseks_**. Viiba AI Copilotile saatmiseks klõpsake nuppu **Saada** .
 
-1. Finantstiim soovib saata tarnijale e-kirja, et neid teavitada arve hetkeseisust. Copiloti abil saate tabelile uue välja lisada, kuhu salvestada tarnija e-posti aadress. Näiteks võite kasutada järgmist juhist: **_Ma tahan lisada veeru tarnija e-posti salvestamiseks_**. Klõpsake juhise saatmiseks AI Copilotile nuppu **Send**.
+1. AI Copilot loob uue välja, mida saate seejärel vastavalt vajadustele kohandada.
 
-1. AI Copilot lisab uue välja ja seejärel saate seda vastavalt vajadusele kohandada.
+1. Kui olete tabeliga valmis, klõpsake nuppu **Loo** tabeli loomiseks.
 
-1. Kui olete tabeli koostamise lõpetanud, klõpsake tabeli loomiseks nuppu **Create**.
+## Power Platformi tehisintellekti mudelid AI Builderis
 
-## AI mudelid Power Platformis AI Builderiga
+AI Builder on Power Platformis saadaval olev vähe koodi nõudev tehisintellekti võimalus, mis lubab kasutada tehisintellekti mudeleid protsesside automatiseerimiseks ja tulemuste ennustamiseks. AI Builderi abil saate lisada tehisintellekti oma rakendustesse ja voogudesse, mis ühenduvad Dataverse'is või eri pilveandmeallikates (nt SharePointis, OneDrive'is või Azure'is) olevate andmetega.
 
-AI Builder on madala koodiga tehisintellekti võimekus Power Platformis, mis võimaldab kasutada AI-mudeleid protsesside automatiseerimiseks ja tulemuste ennustamiseks. AI Builderiga saate lisada tehisintellekti oma rakendustesse ja voogudesse, mis ühenduvad teie andmetega Dataverse'is või erinevates pilvandmeallikates, nagu SharePoint, OneDrive või Azure.
+## Eelehitatud tehisintellekti mudelid ja kohandatud tehisintellekti mudelid
 
-## Eelnevalt valmis AI mudelid vs kohandatud AI mudelid
+AI Builder pakub kahte tüüpi tehisintellekti mudeleid: eelehitatud tehisintellekti mudeleid ja kohandatud tehisintellekti mudeleid. Eelehitatud tehisintellekti mudelid on Microsofti treenitud ja Power Platformis saadaval olevad kasutusvalmis mudelid. Nende abil saate lisada oma rakendustesse ja voogudesse intelligentsust, ilma et peaksite andmeid koguma ning seejärel ise mudeleid looma, treenima ja avaldama. Saate nende mudelite abil protsesse automatiseerida ja tulemusi ennustada.
 
-AI Builder pakub kahte tüüpi AI mudeleid: eelnevalt valmiskujundatud AI mudelid ja kohandatud AI mudelid. Eelnevalt valmiskujundatud mudelid on Microsofti treenitud ja Power Platformis valmis kasutamiseks. Need aitavad teil lisada oma rakendustele ja voogudele intelligentsust ilma, et peaksite ise andmeid koguma ning oma mudeleid looma, treenima ja avaldama. Nende mudelite abil saate automatiseerida protsesse ja ennustada tulemusi.
+Power Platformis saadaolevate eelehitatud tehisintellekti mudelite hulka kuuluvad muu hulgas järgmised:
 
-Mõned eelnevalt valmis AI mudelid, mis on Power Platformis saadaval:
+- **Võtmefraaside eraldamine**: See mudel eraldab tekstist võtmefraasid.
+- **Keele tuvastamine**: See mudel tuvastab teksti keele.
+- **Tundeanalüüs**: See mudel tuvastab tekstis positiivse, negatiivse, neutraalse või segatunde.
+- **Visiitkaardilugeja**: See mudel eraldab visiitkaartidelt teavet.
+- **Tekstituvastus**: See mudel eraldab piltidelt teksti.
+- **Objektide tuvastamine**: See mudel tuvastab ja eraldab piltidelt objekte.
+- **Dokumenditöötlus**: See mudel eraldab vormidelt teavet.
+- **Arvete töötlemine**: See mudel eraldab arvetelt teavet.
 
-- **Põhiväljendite väljavõtmine**: see mudel väljastab tekstist põhilised väljendid.
-- **Keele tuvastamine**: see mudel tuvastab tekstikeele.
-- **Sentimendi analüüs**: see mudel tuvastab teksti positiivse, negatiivse, neutraalse või segatud meeleolu.
-- **Visiitkaardi lugeja**: see mudel väljastab infot visiitkaartidelt.
-- **Teksti äratundmine**: see mudel loeb tekstipilte.
-- **Objektide tuvastamine**: see mudel tuvastab ja eraldab objekte piltidelt.
-- **Dokumentide töötlemine**: see mudel väljastab infot vormidelt.
-- **Arvete töötlemine**: see mudel väljastab infot arvete põhjal.
+Kohandatud tehisintellekti mudelite abil saate tuua AI Builderisse oma mudeli, et see toimiks nagu mis tahes AI Builderi kohandatud mudel ja võimaldaks teil mudelit oma andmete abil treenida. Saate nende mudelite abil protsesse automatiseerida ja tulemusi ennustada nii Power Appsis kui ka Power Automate'is. Oma mudeli kasutamisel kehtivad teatud piirangud. Lisateavet nende [piirangute kohta](https://learn.microsoft.com/ai-builder/byo-model#limitations?WT.mc_id=academic-105485-koreyst).
 
-Kohandatud AI mudelitega saate tuua AI Builderisse oma mudeli, mis töötab nagu iga AI Builderi kohandatud mudel, võimaldades teil mudelit treenida oma andmete abil. Neid mudeleid saab kasutada nii Power Appsis kui ka Power Automates protsesside automatiseerimiseks ja tulemuste ennustamiseks. Oma mudeli kasutamisel kehtivad piirangud. Loe lisaks nendest [piirangutest](https://learn.microsoft.com/ai-builder/byo-model#limitations?WT.mc_id=academic-105485-koreyst).
+![AI Builderi mudelid](../../../translated_images/et/ai-builder-models.8069423b84cfc47f.webp?WT.mc_id=academic-105485-koreyst)
 
-![AI Builderi mudelid](../../../translated_images/et/ai-builder-models.8069423b84cfc47f.webp)
+## Ülesanne #2 – looge meie idufirma jaoks arvete töötlemise voog
 
-## Ülesanne #2 - arendage meie idufirma jaoks arve töötlemise voog
+Finantsmeeskonnal on olnud raskusi arvete töötlemisega. Nad on kasutanud arvete jälgimiseks arvutustabelit, kuid arvete arvu suurenedes on selle haldamine muutunud keeruliseks. Nad palusid teil luua töövoo, mis aitaks neil tehisintellekti abil arveid töödelda. Töövoog peaks võimaldama arvetelt teavet eraldada ja salvestada selle Dataverse'i tabelisse. Samuti peaks töövoog võimaldama saata finantsmeeskonnale meili eraldatud teabega.
 
-Finantstiim on vaeva näinud arvete töötlemisega. Nad on kasutanud arvete jälgimiseks kalkuleerimislehte, kuid suure arvearvu tõttu on see muutunud raskesti hallatavaks. Nad palusid teil luua töövoog, mis aitab neil AI abil arveid töödelda. Töövoog peaks võimaldama neil arveldokumentidest info välja võtta ja salvestada see Dataverse'i tabelisse. Samuti peaks töövoog võimaldama saata ekstraktitud teabega e-kirja finantstiimile.
+Nüüd, kui teate, mis on AI Builder ja miks seda kasutada, vaatame, kuidas saate kasutada varem käsitletud AI Builderi arvete töötlemise tehisintellekti mudelit töövoo loomiseks, mis aitab finantsmeeskonnal arveid töödelda.
 
-Nüüd, kui teate, mis on AI Builder ja miks kasutada, vaatame, kuidas kasutada varem käsitletud arve töötlemise AI mudelit AI Builderis, et arendada töövoog, mis aitab finantstiimil arveid töödelda.
+Finantsmeeskonna abistamiseks arvete töötlemisel AI Builderi arvete töötlemise tehisintellekti mudeli abil järgige töövoo loomiseks alltoodud juhiseid:
 
-Arve töötlemiseks AI mudelit kasutava töövoo loomiseks järgige alljärgnevaid samme:
+1. Minge [Power Automate'i](https://make.powerautomate.com?WT.mc_id=academic-105485-koreyst) avakuvale.
 
-1. Minge [Power Automate](https://make.powerautomate.com?WT.mc_id=academic-105485-koreyst) avalehele.
+2. Kirjeldage avakuva tekstialal töövoogu, mille soovite luua. Näiteks **_Töötle arve, kui see saabub minu postkasti_**. Viiba AI Copilotile saatmiseks klõpsake nuppu **Saada** .
 
-2. Kasutage avalehel tekstiala, et kirjeldada loomist soovitud töövoogu. Näiteks: **_Töötle arve, kui see jõuab minu postkasti_**. Klõpsake juhise AI Copilotile saatmiseks nuppu **Send**.
+   ![Copilot Power Automate'is](../../../translated_images/et/copilot-chat-prompt-powerautomate.f377e478cc8412de.webp?WT.mc_id=academic-105485-koreyst)
 
-   ![Copilot power automate](../../../translated_images/et/copilot-chat-prompt-powerautomate.f377e478cc8412de.webp)
+3. AI Copilot soovitab toiminguid, mida peate soovitud ülesande automatiseerimiseks tegema. Järgmiste sammude läbimiseks klõpsake nuppu **Edasi** .
 
-3. AI Copilot pakub ülesande täitmiseks vajalikke samme. Klõpsake edasiliikumiseks nuppu **Next**.
+4. Järgmises etapis palub Power Automate teil seadistada voo jaoks vajalikud ühendused. Kui olete valmis, klõpsake nuppu **Loo voog** voo loomiseks.
 
-4. Järgmisel sammul kutsub Power Automate teid üles seadistama ühendused, mida voog vajab. Kui olete lõpetanud, klõpsake nuppu **Create flow**, et voog luua.
+5. AI Copilot loob voo, mida saate seejärel vastavalt vajadustele kohandada.
 
-5. AI Copilot loob voo ning saate seda vastavalt oma vajadustele kohandada.
+6. Värskendage voo päästikut ja määrake **Kaust** kaustaks, kuhu arved salvestatakse. Näiteks saate määrata kaustaks **Sissetulevad**. Klõpsake nuppu **Kuva täpsemad suvandid** ja määrake **Ainult manustega** väärtuseks **Jah**. Nii käivitub voog ainult siis, kui kausta saabub manusega meil.
 
-6. Uuendage voo käivitajat, seadistades kaustaks selle kausta, kuhu arved salvestatakse. Näiteks seadistage kaustaks **Inbox**. Klõpsake **Show advanced options** ja seadistage **Only with Attachments** väärtuseks **Yes**. See tagab, et voog töötab ainult siis, kui kaustas saabub manus.
+7. Eemaldage voost järgmised toimingud: **HTML tekstiks**, **Koosta**, **Koosta 2**, **Koosta 3** ja **Koosta 4** sest te ei kasuta neid.
 
-7. Eemaldage voost järgmised toimingud: **HTML to text**, **Compose**, **Compose 2**, **Compose 3** ja **Compose 4**, sest neid te ei kasuta.
+8. Eemaldage voost **Tingimus** toiming, sest te ei kasuta seda. Tulemus peaks välja nägema nagu järgmisel ekraanipildil:
 
-8. Eemaldage voost ka toiming **Condition**, sest seda te ei kasuta. See peaks välja nägema nagu järgmises ekraanipildis:
+   ![Power Automate, toimingute eemaldamine](../../../translated_images/et/powerautomate-remove-actions.7216392fe684ceba.webp?WT.mc_id=academic-105485-koreyst)
 
-   ![power automate, eemalda toimingud](../../../translated_images/et/powerautomate-remove-actions.7216392fe684ceba.webp)
+9. Klõpsake nuppu **Lisa toiming** ja otsige **Dataverse'i**. Valige toiming **Lisa uus rida** .
 
-9. Klõpsake nuppu **Add an action** ja otsige **Dataverse**. Valige toiming **Add a new row**.
+10. Toimingus **Arvetelt teabe eraldamine** värskendage väärtust **Arvefail** nii, et see osutaks meilis oleva **Manuse sisule** . Nii eraldab voog teavet arve manusest.
 
-10. Toimingus **Extract Information from invoices** seadistage **Invoice File** viitama e-kirja manuselt pärit **Attachment Content** peale. See tagab, et voog tõmbab info välja arve manuselt.
-
-11. Valige tabel, mille varem lõite. Näiteks võite valida tabeli **Invoice Information**. Täitke alljärgnevad väljad eelneva toimingu dünaamilise sisuga:
+11. Valige varem loodud **Tabel** . Näiteks saate valida tabeli **Arveteave** . Järgmiste väljade täitmiseks valige eelmisest toimingust dünaamiline sisu:
 
     - ID
     - Summa
     - Kuupäev
     - Nimi
-    - Staatus - seadistage **Status** väärtuseks **Pending**.
-    - Tarnija e-post - kasutage dünaamilist sisu **From** **When a new email arrives** käivitajast.
+    - Olek – määrake **Olek** väärtuseks **Ootel**.
+    - Tarnija meiliaadress – kasutage **Saatja** dünaamilist sisu päästikust **Uue meili saabumisel** .
 
-    ![power automate lisa rida](../../../translated_images/et/powerautomate-add-row.5edce45e5dd3d51e.webp)
+    ![Power Automate, rea lisamine](../../../translated_images/et/powerautomate-add-row.5edce45e5dd3d51e.webp?WT.mc_id=academic-105485-koreyst)
 
-12. Kui voog on lõplikult valmis, klõpsake selle salvestamiseks nuppu **Save**. Voo testimiseks saatke e-kiri arvega kausta, mille varem käivitajas määrasite.
+12. Kui olete vooga valmis, klõpsake nuppu **Salvesta** voo salvestamiseks. Seejärel saate voogu testida, saates päästikus määratud kausta arvega meili.
 
-> **Teie ülesanne**: äsjaloodud voog on hea algus, nüüd peate välja mõtlema, kuidas luua automatiseerimine, mis võimaldab meie finantstiimil saata tarnijale e-kirja, et neid teavitada arve hetkeseisust. Vihje: voog peab käivituma siis, kui arve staatus muutub.
+> **Kodutöö**: Äsja loodud voog on hea algus. Nüüd mõelge, kuidas luua automatiseerimine, mis võimaldaks meie finantsmeeskonnal saata tarnijale meili, et anda talle teada arve hetkeseisust. Vihje: voog peab käivituma, kui arve olek muutub.
 
-## Kasutage Power Automate’is tekstigeneratsiooni AI mudelit
+## Kasutage Power Automate'is teksti genereerimise tehisintellekti mudelit
 
-AI Builderi GPT mudel Create Text võimaldab teil teksti genereerida juhise põhjal ning töötab Microsoft Azure OpenAI teenusega. Selle võimekuse abil saate integreerida GPT (Generative Pre-Trained Transformer) tehnoloogia oma rakendustesse ja voogudesse, luues mitmesuguseid automatiseeritud voo ja tarkarakendusi.
+AI Builderi tehisintellekti mudel Loo GPT abil tekst võimaldab viiba põhjal teksti genereerida ning selle toiteallikaks on Microsoft Azure OpenAI Service. Selle võimalusega saate lisada oma rakendustesse ja voogudesse GPT (generatiivse eeltreenitud trafo) tehnoloogia, et luua mitmesuguseid automatiseeritud vooge ja nutikaid rakendusi.
 
-GPT mudelid käivad läbi põhjaliku treeningu suurte andmehulkadega, võimaldades neil genereerida teksti, mis sarnaneb inimkeelele, kui neile antakse juhis. Töövoo automatiseerimisse ühendatuna saab GPT-tüüpi AI mudeleid kasutada paljude ülesannete efektiivseks automatiseerimiseks.
+GPT-mudeleid treenitakse põhjalikult suurte andmehulkadega, tänu millele suudavad need viiba põhjal luua teksti, mis sarnaneb väga inimkeelele. Töövoo automatiseerimisega integreerituna saab GPT-laadseid tehisintellekti mudeleid kasutada mitmesuguste ülesannete lihtsustamiseks ja automatiseerimiseks.
 
-Näiteks saate luua vooge, mis automaatselt genereerivad tekste mitmesugusteks eesmärkideks, nagu e-kirjade mustandid, toodete kirjeldused jms. Mudelit saate kasutada ka näiteks vestlusrobotites ja klienditeeninduse rakendustes, võimaldades tugispetsialistidel tõhusamalt ja kiiremini vastata klientide päringutele.
+Näiteks saate luua vooge, mis genereerivad automaatselt teksti eri kasutusjuhtudeks, näiteks meilide mustandeid, tootekirjeldusi ja muud. Samuti saate mudeli abil genereerida teksti mitmesuguste rakenduste jaoks, näiteks vestlusrobotite ja klienditeeninduse rakenduste jaoks, mis võimaldavad klienditeenindajatel klientide päringutele tõhusalt vastata.
 
-![loo juhis](../../../translated_images/et/create-prompt-gpt.69d429300c2e870a.webp)
+![viiba loomine](../../../translated_images/et/create-prompt-gpt.69d429300c2e870a.webp?WT.mc_id=academic-105485-koreyst)
 
+Selle tehisintellekti mudeli Power Automate'is kasutamise kohta lisateabe saamiseks läbige moodul [Lisage AI Builderi ja GPT abil intelligentsust](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) .
 
-Selle AI-mudeli kasutamise õppimiseks Power Automates, vaadake läbi [Lisa intelligentsust AI Builderi ja GPT abil](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) moodul.
+## Tubli töö! Jätkake õppimist
 
-## Suurepärane töö! Jätka õppimist
+Pärast selle õppetüki läbimist tutvuge meie [generatiivse tehisintellekti õpikoguga](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) et oma generatiivse tehisintellekti teadmisi edasi täiendada!
 
-Pärast selle õppetüki läbimist vaata meie [Generatiivse AI õppimise kollektsiooni](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et jätkata oma generatiivse AI teadmiste tõstmist!
+Kas soovite Copiloti kohandada ja sellest rohkem kasu saada? Tutvuge koguga [Äge Copilot](https://github.com/github/awesome-copilot?WT.mc_id=academic-105485-koreyst) — kogukonna loodud juhiste, agentide, oskuste ja konfiguratsioonide kogum, mis aitab teil GitHub Copilotist maksimumi võtta.
 
-Kas soovid kohandada ja saada Copilotist rohkem kasu? Avastage [Awesome Copilot](https://github.com/github/awesome-copilot?WT.mc_id=academic-105485-koreyst) — kogukonna panustatud juhiste, agentide, oskuste ja konfiguratsioonide kogu, mis aitab teil GitHub Copilotist maksimumi võtta.
-
-Liigu õppetüki 11 juurde, kus vaatame, kuidas [integreerida generatiivset AI funktsioonikõnega](../11-integrating-with-function-calling/README.md?WT.mc_id=academic-105485-koreyst)!
+Vaadake 11. õppetundi, kus käsitleme, kuidas [integreerida generatiivne tehisintellekt funktsioonide kutsumisega](../11-integrating-with-function-calling/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

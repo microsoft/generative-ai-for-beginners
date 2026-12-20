@@ -1,6 +1,6 @@
-# Introduktion till neurala nätverk: Perceptron
+# Introduktion till neurala nätverk: perceptron
 
-Ett av de första försöken att implementera något liknande ett modernt neuralt nätverk gjordes av Frank Rosenblatt från Cornell Aeronautical Laboratory år 1957. Det var en hårdvaruimplementation kallad "Mark-1", designad för att känna igen primitiva geometriska figurer, såsom trianglar, fyrkanter och cirklar.
+Ett av de första försöken att implementera något som liknar ett modernt neuralt nätverk gjordes av Frank Rosenblatt vid Cornell Aeronautical Laboratory år 1957. Det var en hårdvaruimplementering som kallades ”Mark-1” och var utformad för att känna igen enkla geometriska figurer, till exempel trianglar, kvadrater och cirklar.
 
 |      |      |
 |--------------|-----------|
@@ -8,38 +8,38 @@ Ett av de första försöken att implementera något liknande ett modernt neural
 
 > Bilder från Wikipedia
 
-En ingångsbild representerades av en 20x20 fotocellmatris, så det neurala nätverket hade 400 ingångar och en binär utgång. Ett enkelt nätverk innehöll en neuron, även kallad en **tröskellogikenhet**. De neurala nätverkets vikter fungerade som potentiometrar som krävde manuell justering under träningsfasen.
+En inmatad bild representerades av en fotocelluppsättning på 20 × 20, så det neurala nätverket hade 400 indata och en binär utdata. Ett enkelt nätverk innehöll en neuron, som också kallas en **tröskellogikenhet**. Det neurala nätverkets vikter fungerade som potentiometrar som krävde manuell justering under träningsfasen.
 
-> ✅ En potentiometer är en enhet som låter användaren justera motståndet i en krets.
+> ✅ En potentiometer är en enhet som gör det möjligt för användaren att justera motståndet i en krets.
 
-> The New York Times skrev om perceptron vid den tiden: *embryot till en elektronisk dator som [Marinen] förväntar sig ska kunna gå, prata, se, skriva, reproducera sig själv och vara medveten om sin existens.*
+> The New York Times skrev om perceptronen vid den tiden: *embryot till en elektronisk dator som [the Navy] förväntas kunna gå, tala, se, skriva, reproducera sig själv och vara medveten om sin existens.*
 
-## Perceptronmodell
+## Perceptronmodellen
 
-Anta att vi har N egenskaper i vår modell, i vilket fall ingångsvektorn skulle vara en vektor av storlek N. En perceptron är en **binär klassificeringsmodell**, dvs den kan skilja mellan två klasser av indata. Vi antar att för varje ingångsvektor x är utgången från vår perceptron antingen +1 eller -1, beroende på klassen. Utgången beräknas med formeln:
+Anta att vi har N egenskaper i vår modell. Då är indatavektorn en vektor av storlek N. En perceptron är en **binärklassificerings** modell, det vill säga en modell som kan skilja mellan två klasser av indata. Vi antar att utdata för varje indatavektor x är antingen +1 eller -1, beroende på klassen. Utdata beräknas med formeln:
 
 y(x) = f(w<sup>T</sup>x)
 
 där f är en stegaktiveringsfunktion
 
-## Träning av perceptron
+## Träning av perceptronen
 
-För att träna en perceptron behöver vi hitta en viktvektor w som klassificerar de flesta värden korrekt, dvs resulterar i minsta möjliga **fel**. Detta fel definieras av **perceptronkriteriet** på följande sätt:
+För att träna en perceptron behöver vi hitta en viktvektor w som klassificerar så många värden som möjligt korrekt, det vill säga ger det minsta **felet**. Detta fel definieras av **perceptronkriteriet** på följande sätt:
 
-E(w) = -∑w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
+E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 där:
 
-* summan tas över de träningsdata i som resulterar i felaktig klassificering
+* summan tas över de träningsdatapunkter i som leder till felklassificering
 * x<sub>i</sub> är indata, och t<sub>i</sub> är antingen -1 eller +1 för negativa respektive positiva exempel.
 
-Detta kriterium betraktas som en funktion av vikterna w, och vi behöver minimera det. Ofta används en metod som kallas **gradientnedstigning**, där vi börjar med några initiala vikter w<sup>(0)</sup>, och sedan vid varje steg uppdaterar vikterna enligt formeln:
+Detta kriterium betraktas som en funktion av vikterna w, och vi behöver minimera det. Ofta används en metod som kallas **gradientnedstigning** där vi börjar med några initiala vikter w<sup>(0)</sup>, och sedan uppdaterar vikterna vid varje steg enligt formeln:
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> - η∇E(w)
+w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Här är η den så kallade **inlärningshastigheten**, och ∇E(w) betecknar **gradienten** av E. Efter att vi beräknat gradienten får vi
+Här &eta; är den så kallade **inlärningshastigheten**, och &nabla;E(w) betecknar **gradienten** för E. När vi har beräknat gradienten får vi
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> + ∑ηx<sub>i</sub>t<sub>i</sub>
+w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
 Algoritmen i Python ser ut så här:
 
@@ -65,25 +65,29 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Slutsats
 
-I denna lektion lärde du dig om perceptron, som är en binär klassificeringsmodell, och hur man tränar den med hjälp av en viktvektor.
+I den här lektionen har du lärt dig om en perceptron, som är en modell för binär klassificering, och hur man tränar den med hjälp av en viktvektor.
 
 ## 🚀 Utmaning
 
-Om du vill prova att bygga din egen perceptron, testa detta labb på Microsoft Learn som använder Azure ML designer
+Om du vill prova att bygga en egen perceptron kan du testa den här labben på Microsoft Learn, där Azure ML-designern används
 
 
-## Genomgång & Självstudier
+## Repetition och självstudier
 
-För att se hur vi kan använda perceptron för att lösa ett enkelt problem såväl som verkliga problem, och för att fortsätta lära dig - gå till Perceptron notebook.
+Gå till Perceptron-anteckningsboken om du vill se hur vi kan använda en perceptron för att lösa både ett enkelt leksaksproblem och verkliga problem, och fortsätta lära dig.
 
-Här är också en intressant artikel om perceptroner.
+Här finns också en intressant artikel om perceptroner.
 
 ## Uppgift
 
-I denna lektion har vi implementerat en perceptron för en binär klassificeringsuppgift, och vi har använt den för att klassificera mellan två handskrivna siffror. I detta labb ombeds du lösa problemet med siffersklassificering helt och hållet, dvs avgöra vilken siffra som mest sannolikt motsvarar en given bild.
+I den här lektionen har vi implementerat en perceptron för en binär klassificeringsuppgift och använt den för att klassificera två handskrivna siffror. I den här labben ska du lösa hela problemet med sifferklassificering, det vill säga avgöra vilken siffra som mest sannolikt motsvarar en given bild.
 
 * Instruktioner
-* Notebook
+* Anteckningsbok
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen observera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

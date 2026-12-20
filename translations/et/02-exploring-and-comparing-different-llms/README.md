@@ -2,205 +2,205 @@
 
 [![Erinevate LLM-ide uurimine ja võrdlemine](../../../translated_images/et/02-lesson-banner.ef94c84979f97f60.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/KIRUeDKscfI?si=8BHX1zvwzQBn-PlK)
 
-> _Klõpsake üleval oleval pildil, et vaadata selle tunni videot_
+> _Klõpsake ülaloleval pildil, et vaadata selle õppetunni videot_
 
-Eelmise tunni põhjal oleme näinud, kuidas generatiivne tehisintellekt muudab tehnoloogiaalast maastikku, kuidas toimivad suured keelemudelid (LLMid) ja kuidas äriüksus – nagu meie idufirma – saab neid oma kasutusjuhtumite jaoks rakendada ja kasvada! Selles peatükis võrdleme ja vastandame erinevat tüüpi suuri keelemudeleid (LLMs), et mõista nende plusse ja miinuseid.
+Eelmises õppetunnis nägime, kuidas generatiivne tehisintellekt muudab tehnoloogiamaastikku, kuidas suured keelemudelid (LLM-id) töötavad ja kuidas ettevõte – nagu meie idufirma – saab neid oma kasutusjuhtudel rakendada ja kasvada! Selles peatükis võrdleme ja vastandame eri tüüpi suuri keelemudeleid (LLM-e) et mõista nende plusse ja miinuseid.
 
-Järgmine samm meie idufirma teekonnal on uurida praegust LLM-ide maastikku ja mõista, millised neist sobivad meie kasutusjuhtumiks.
+Meie idufirma teekonna järgmine samm on uurida praegust LLM-ide maastikku ja mõista, millised neist sobivad meie kasutusjuhtudeks.
 
 ## Sissejuhatus
 
-See tund hõlmab:
+Selles õppetunnis käsitletakse järgmist:
 
-- Erinevad LLM-tüübid praegusel maastikul.
-- Mudelite testimine, iteratsioon ja võrdlus teie kasutusjuhtumi jaoks Azure’is.
-- Kuidas LLM-i juurutada.
+- Praeguse maastiku eri tüüpi LLM-id.
+- Erinevate mudelite katsetamine, korduv täiustamine ja võrdlemine Azure’is teie kasutusjuhtude jaoks.
+- LLM-i juurutamine.
 
 ## Õpieesmärgid
 
-Selle tunni läbimisel saate:
+Pärast selle õppetunni läbimist oskate:
 
-- Valida oma kasutusjuhtumi jaoks sobiv mudel.
-- Mõista, kuidas testida, itereerida ja mudeli jõudlust parandada.
+- Valida oma kasutusjuhuks sobiva mudeli.
+- Mõista, kuidas mudeli jõudlust testida, täiustada ja parandada.
 - Teada, kuidas ettevõtted mudeleid juurutavad.
 
-## Mõista erinevaid LLM-tüüpe
+## Eri tüüpi LLM-ide mõistmine
 
-LLM-e saab kategooriateks jaotada nende arhitektuuri, treeningandmete ja kasutusjuhtumi põhjal. Nende erinevuste mõistmine aitab meie idufirmal valida olukorrale sobivaima mudeli ja aru saada, kuidas testida, itereerida ja jõudlust parandada.
+LLM-e saab liigitada mitmel viisil, lähtudes nende arhitektuurist, treeningandmetest ja kasutusjuhust. Nende erinevuste mõistmine aitab meie idufirmal valida olukorrale sobiva mudeli ning mõista, kuidas selle jõudlust testida, täiustada ja parandada.
 
-On palju erinevaid LLM-mudeleid, mudeli valik sõltub sellest, milleks neid kasutatakse, teie andmetest, sellest, kui palju olete valmis maksma, ja muudest teguritest.
+LLM-mudeleid on palju eri tüüpi. Mudeli valik sõltub sellest, milleks soovite neid kasutada, millised andmed teil on, kui palju olete valmis maksma ja paljust muust.
 
-Sõltuvalt sellest, kas soovite mudeleid kasutada teksti, heli, video, pildi genereerimiseks jne, võib valida erineva tüübi.
+Kui soovite kasutada mudeleid teksti, heli, video või piltide genereerimiseks ja muuks selliseks, võite valida erinevat tüüpi mudeleid.
 
-- **Heli ja kõnetuvastus**. Whisper-tüüpi mudelid on endiselt kasulikud üldotstarbelised kõnetuvastusmudelid, kuid tootmises valitakse ka uuemaid kõnelt tekstiks mudeleid nagu `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` ja diariseerimisvariandid. Hinnake keelekatvust, diariseerimist, reaalajas tuge, latentsust ja kulusid oma stsenaariumis. Lisateabe leiate [OpenAI kõnelt tekstiks dokumentatsioonist](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst).
+- **Helituvastus ja kõnetuvastus**. Whisperi-laadsed mudelid on endiselt kasulikud üldotstarbelised kõnetuvastusmudelid, kuid tootmiskeskkonna jaoks on nüüd saadaval ka uuemad kõne tekstiks teisendavad mudelid, näiteks `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, ja diariseerimise variandid. Hinnake oma kasutusjuhtu silmas pidades keelte tuge, diariseerimist, reaalajatuge, latentsust ja maksumust. Lisateavet leiate [OpenAI kõne tekstiks teisendamise dokumentatsioonist](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst).
 
-- **Pildigeneratsioon**. DALL-E ja Midjourney on tuntud pildigeneratsiooni valikud, kuid praegused OpenAI pildirakenduse API-d keskenduvad GPT pildimudelitele nagu `gpt-image-2`, samal ajal kui Stable Diffusion, Imagen, Flux ja teised mudelisarjad on samuti tavalised valikud. Võrrelge käsuviite täpsust, redigeerimistuge, stiilikontrolli, turvanõudeid ja litsentsimist. Lisateavet leiate [OpenAI pildigeneratsiooni juhendist](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) ja selle õppekava 9. peatükist.
+- **Piltide genereerimine**. DALL-E ja Midjourney on tuntud piltide genereerimise võimalused, kuid praegused OpenAI pildiliidesed keskenduvad GPT Image’i mudelitele, näiteks `gpt-image-2`, samas kui levinud valikute hulka kuuluvad ka Stable Diffusioni, Imageni, Fluxi ja teiste mudeliperede mudelid. Võrrelge viiba järgimist, redigeerimise tuge, stiili juhtimist, ohutusnõudeid ja litsentsitingimusi. Lisateavet leiate [OpenAI piltide genereerimise juhendist](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) ja selle õppekava 9. peatükist.
 
-- **Teksti genereerimine**. Tekstimudelid hõlmavad nüüd tipptasemel mudeleid, põhjendusmudeleid, väikse latentsusega mudeleid ja avatud kaaludega mudeleid. Praegused näited on OpenAI GPT-5.x mudelid, Anthropic Claude 4.x mudelid, Google Gemini 3.x mudelid, Meta Llama 4 mudelid ja Mistral mudelid. Ärge valige ainult väljaandmise kuupäeva või hinna järgi; võrrelge ülesande kvaliteeti, latentsust, kontekstiakent, tööriistade kasutamist, turvalisuse käitumist, piirkondlikku saadavust ja kogu kulu. [Microsoft Foundry mudelikataloog](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) on hea koht Azure'is saadaolevate mudelite võrdlemiseks.
+- **Teksti genereerimine**. Tekstimudelite hulka kuuluvad nüüd tipptasemel mudelid, arutlusmudelid, väiksemad ja väikese latentsusega mudelid ning avatud kaaludega mudelid. Praeguste näidete hulka kuuluvad OpenAI GPT-5.x mudelid, Anthropic Claude 4.x mudelid, Google Gemini 3.x mudelid, Meta Llama 4 mudelid ja Mistrali mudelid. Ärge tehke valikut ainult väljalaskekuupäeva või hinna põhjal; võrrelge ülesande kvaliteeti, latentsust, kontekstiakent, tööriistade kasutamist, ohutuskäitumist, piirkondlikku kättesaadavust ja kogukulu. Hea koht mudelite võrdlemiseks on [Microsoft Foundry mudelikataloog](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) kus saab võrrelda Azure’is saadaolevaid mudeleid.
 
-- **Mitmemodaalsus**. Paljud praegused mudelid saavad töödelda rohkem kui ainult teksti. Mõned aktsepteerivad pildi-, heli- või video sisendit; mõned saavad kutsuda tööriistu; ja spetsialiseeritud mudelid saavad genereerida pilte, heli või videot. Näiteks toetavad praegused OpenAI mudelid teksti ja pildi sisendit, Gemini mudelid toetavad sõltuvalt variandist teksti, koodi, pilti, heli ja videot ning Llama 4 Scout ja Maverick on avatud kaaludega loomupäraselt mitmemodaalsed mudelid. Enne töövoo ehitamist kontrollige alati iga mudeli kaardilt toetatud sisenemis- ja väljundmoodaalsusi.
+- **Multimodaalsus**. Paljud praegused mudelid suudavad töödelda enamat kui teksti. Mõned võtavad sisendina vastu pilte, heli või videot; mõned saavad kasutada tööriistu; spetsialiseeritud mudelid suudavad aga pilte, heli või videot genereerida. Näiteks toetavad praegused OpenAI mudelid teksti- ja pildisisendit, Gemini mudelid võivad olenevalt variandist toetada teksti, koodi, pildi, heli ja video sisendit ning Llama 4 Scout ja Maverick on avatud kaaludega algupäraselt multimodaalsed mudelid. Enne mudeli ümber töövoo loomist kontrollige alati mudelikaardilt toetatud sisend- ja väljundmodaliteete.
 
-Mudeli valimine tähendab, et saate mõned põhifunktsioonid, mis võivad siiski mitte piisata. Sageli on teil ettevõttes spetsiifilised andmed, millest peate LLM-ile kuidagi rääkima. Selleks on mitu erinevat valikut, neist tuleb juttu järgmistes jaotistes.
+Mudeli valimine annab teile teatud põhivõimalused, kuid neist ei pruugi piisata. Sageli on teil ettevõttespetsiifilisi andmeid, mida peate kuidagi LLM-ile edastama. Selleks on mitu võimalust, millest räägime järgmistes jaotistes.
 
-### Põhimudelite ja LLM-ide võrdlus
+### Alusmudelid ja LLM-id
 
-Mõistet Põhimudel [kasutasid Stanfordi teadlased](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) ja defineerisid selle kui AI mudel, mis järgib teatud kriteeriume, näiteks:
+Mõiste „alusmudel” [võtsid kasutusele Stanfordi teadlased](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) ning defineerisid selle kui tehisintellekti mudeli, mis vastab teatud kriteeriumidele, näiteks:
 
-- **Neid treenitakse järelevalveta või enesejuhitud õppe abil**, mis tähendab, et neid treenitakse märgistamata mitmemodaalsete andmete peal ning nende treeninguks ei ole vaja inimeste annotatsiooni ega märgistamist.
-- **Need on väga suured mudelid**, põhinedes väga sügavatel närvivõrkudel, mida on treenitud miljardite parameetritega.
-- **Tavaliselt on neid mõeldud alusteks teiste mudelite jaoks**, mida saab peenhäälestada, et ehitada nende peale teisi mudeleid.
+- **Neid treenitakse juhendamata või isejuhendatud õppe abil**, ehk neid treenitakse märgendamata multimodaalsete andmete põhjal ning nende treenimiseks pole vaja andmeid käsitsi annoteerida ega märgendada.
+- **Need on väga suured mudelid**, mis põhinevad väga sügavatel närvivõrkudel ja mida on treenitud miljardite parameetritega.
+- **Tavaliselt on need mõeldud teiste mudelite „aluseks”**, ehk neid saab kasutada lähtepunktina teiste mudelite loomiseks, näiteks peenhäälestuse abil.
 
-![Põhimudelid versus LLM-id](../../../translated_images/et/FoundationModel.e4859dbb7a825c94.webp?WT.mc_id=academic-105485-koreyst)
+![Alusmudelid ja LLM-id](../../../translated_images/et/FoundationModel.e4859dbb7a825c94.webp?WT.mc_id=academic-105485-koreyst)
 
-Pildi allikas: [Essential Guide to Foundation Models and Large Language Models | autor Babar M Bhatti | Medium
+Pildi allikas: [Alusmudelite ja suurte keelemudelite põhjalik juhend | autor Babar M Bhatti | Medium
 ](https://thebabar.medium.com/essential-guide-to-foundation-models-and-large-language-models-27dab58f7404)
 
-Selle eristuse selgitamiseks võtame ajaloolise näitena ChatGPT. Varasemad ChatGPT versioonid kasutasid baasina GPT-3.5 mudelit. OpenAI kasutas seejärel vestluspõhiseid andmeid ja joondustehnikaid, et luua peenhäälestatud versioon, mis toimis paremini vestlussituatsioonides, nagu chatbotid. Kaasaegsed tehisintellekti teenused suunavad sageli mitme mudelivariandi vahel, nii et teenuse nimi ja põhimudel ei ole alati samad.
+Selle erinevuse täpsustamiseks vaatleme ajaloolise näitena ChatGPT-d. ChatGPT varased versioonid kasutasid alusmudelina GPT-3.5 mudelit. Seejärel kasutas OpenAI vestluspõhiseid andmeid ja joondustehnikaid, et luua peenhäälestatud versioon, mis toimis vestlusolukordades, näiteks vestlusrobotites, paremini. Tänapäevased tehisintellektiteenused suunavad päringuid sageli mitme mudelivariandi vahel, mistõttu teenuse nimi ja selle aluseks oleva mudeli nimi ei pruugi olla samad.
 
-![Põhimudel](../../../translated_images/et/Multimodal.2c389c6439e0fc51.webp?WT.mc_id=academic-105485-koreyst)
+![Alusmudel](../../../translated_images/et/Multimodal.2c389c6439e0fc51.webp?WT.mc_id=academic-105485-koreyst)
 
 Pildi allikas: [2108.07258.pdf (arxiv.org)](https://arxiv.org/pdf/2108.07258.pdf?WT.mc_id=academic-105485-koreyst)
 
-### Avatud kaalude/avatud lähtekoodi versus patenteeritud mudelid
+### Avatud kaaludega/avatud lähtekoodiga ja omanduslikud mudelid
 
-Teine viis LLM-ide kategoriseerimiseks on see, kas need on avatud kaaludega, avatud lähtekoodiga või patenteeritud.
+Teine võimalus LLM-e liigitada on selle järgi, kas need on avatud kaaludega, avatud lähtekoodiga või omanduslikud.
 
-Avatud lähtekoodi ja avatud kaaludega mudelid võimaldavad mudeli artefakte uurida, alla laadida või kohandada, kuid nende litsentsid erinevad. Mõned on täielikult avatud lähtekoodiga, teised avatud kaaludega mudelid koos kasutuspiirangutega. Need võivad olla kasulikud, kui ettevõte vajab suuremat kontrolli juurutamise, andmete paiknemise, kulude või kohandamise üle. Kuid meeskonnad peavad enne tootmiskasutusse võttu alati läbi vaatama litsentsitingimused, teeninduskulud, hoolduse, turvavärskendused ja hindamiskvaliteedi. Näited on [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), mõned [Mistrali mudelid](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst) ja paljud mudelid, mis on hostitud [Hugging Face’is](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst).
+Avatud lähtekoodiga ja avatud kaaludega mudelite mudelifailid on vaatamiseks, allalaadimiseks või kohandamiseks saadaval, kuid nende litsentsid erinevad. Mõned on täielikult avatud lähtekoodiga, teised aga avatud kaaludega mudelid, mille kasutamisel kehtivad piirangud. Need võivad olla kasulikud, kui ettevõte vajab juurutamise, andmete asukoha, kulude või kohandamise üle suuremat kontrolli. Enne tootmiskeskkonnas kasutamist peavad meeskonnad siiski üle vaatama litsentsitingimused, teenindamise kulud, hoolduse, turvauuendused ja hindamise kvaliteedi. Näited on [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), mõned [Mistrali mudelid](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst)ning paljud mudelid, mida majutatakse platvormil [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst).
 
-Patenteeritud mudelid kuuluvad ja neid haldab teenusepakkuja. Need mudelid on sageli optimeeritud hallatud tootmiskasutuseks ning pakuvad tugevat tuge, turvasüsteeme, tööriistade integratsiooni ja ulatust. Kuid kliendid ei saa tavaliselt mudeli kaaludele ligi ega neid muuta ning nad peavad vaatama teenusepakkuja tingimusi privaatsuse, säilitamise, vastavuse ja lubatud kasutuse kohta. Näited on [OpenAI mudelid](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst) ja [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst).
+Omanduslikud mudelid kuuluvad teenusepakkujale ja neid majutab teenusepakkuja. Need mudelid on sageli optimeeritud hallatud tootmiskeskkonnas kasutamiseks ning võivad pakkuda tugevat tuge, ohutussüsteeme, tööriistade integratsiooni ja skaleeritavust. Kliendid ei saa aga tavaliselt mudelite kaale uurida ega muuta ning peavad üle vaatama teenusepakkuja privaatsuse, andmete säilitamise, nõuetele vastavuse ja lubatud kasutuse tingimused. Näited on [OpenAI mudelid](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst)ja [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst).
 
-### Embedding ehk sisendvektorite genereerimine versus pildigeneratsioon versus teksti- ja koodigeneratsioon
+### Manustused, piltide genereerimine ning teksti ja koodi genereerimine
 
-LLM-e võib kategoriseerida ka selle põhjal, millist väljundit nad genereerivad.
+LLM-e saab liigitada ka nende genereeritava väljundi järgi.
 
-Sisendvektorid on mudelid, mis suudavad teksti konverteerida numbrilisse vormi, mida nimetatakse embedding-uks ehk sisendvektoriks, mis on sisendteksti numbriline esitus. Embedding’d lihtsustavad masinatele sõnade või lausetevaheliste seoste mõistmist ning seda väljundit saab kasutada teiste mudelite, näiteks klassifitseerimis- või klasterdamismudelite sisendina, millel on parem jõudlus numbriliste andmete töötlemisel. Embedding-mudeleid kasutatakse sageli ülekandeõppes, kus mudel ehitatakse ümber liigülesande jaoks, millel on palju andmeid, ning seejärel kasutatakse mudeli kaalusid (embedding’e) uuesti teistes alamülesannetes. Selle kategooria näide on [OpenAI embedding’id](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
+Manustused on mudelite loodud arvulised esitusviisid, milleks tekst teisendatakse. Need hõlbustavad masinatel sõnade ja lausete vaheliste seoste mõistmist ning neid saab kasutada teiste mudelite sisendina, näiteks klassifitseerimis- või klasterdamismudelite puhul, mis toimivad arvandmetega paremini. Manustusmudeleid kasutatakse sageli ülekandeõppes: mudel treenitakse ülesande jaoks, mille kohta on palju andmeid, ning seejärel mudeli kaalud (manustused) kasutatakse uuesti muude järgnevate ülesannete jaoks. Selle kategooria üks näide on [OpenAI manustused](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
 
-![Embedding](../../../translated_images/et/Embedding.c3708fe988ccf760.webp?WT.mc_id=academic-105485-koreyst)
+![Manustus](../../../translated_images/et/Embedding.c3708fe988ccf760.webp?WT.mc_id=academic-105485-koreyst)
 
-Pildigeneratsiooni mudelid on mudelid, mis genereerivad pilte. Neid kasutatakse tihti piltide redigeerimiseks, sünteesimiseks ja teisendamiseks. Pildigeneratsiooni mudeleid treenitakse sageli suurte pildiainejooksude peal, nagu [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), ning neid saab kasutada uute piltide loomiseks või olemasolevate piltide muutmiseks, näiteks inpainting, superresolutsiooni ja värvimise tehnikaid kasutades. Näited on [GPT pildimudelid](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusion mudelid](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst) ja Imagen mudelid.
+Piltide genereerimise mudelid genereerivad pilte. Neid kasutatakse sageli piltide redigeerimiseks, sünteesimiseks ja teisendamiseks. Piltide genereerimise mudeleid treenitakse sageli suurte pildiandmestike, näiteks [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst)põhjal ning neid saab kasutada uute piltide genereerimiseks või olemasolevate piltide redigeerimiseks, kasutades näiteks pildi täitmise, ülieraldusvõime suurendamise ja värvimise tehnikaid. Näited on [GPT Image’i mudelid](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusioni mudelid](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst)ja Imageni mudelid.
 
-![Pildigeneratsioon](../../../translated_images/et/Image.349c080266a763fd.webp?WT.mc_id=academic-105485-koreyst)
+![Piltide genereerimine](../../../translated_images/et/Image.349c080266a763fd.webp?WT.mc_id=academic-105485-koreyst)
 
-Teksti- ja koodigeneratsiooni mudelid on mudelid, mis genereerivad teksti või koodi. Neid kasutatakse tihti tekstide kokkuvõtmiseks, tõlkimiseks ja küsimustele vastamiseks. Tekstigeneratsiooni mudeleid treenitakse suurte tekstikogumite peal, nagu [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst), ning neid saab kasutada uue teksti genereerimiseks või küsimustele vastamiseks. Koodigeneratsiooni mudelid, nagu [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst), on treenitud suurte koodikogumike peal, näiteks GitHubis, ning neid saab kasutada uue koodi kirjutamiseks või olemasolevates koodides vigade parandusena.
+Teksti ja koodi genereerimise mudelid genereerivad teksti või koodi. Neid kasutatakse sageli teksti kokkuvõtmiseks, tõlkimiseks ja küsimustele vastamiseks. Teksti genereerimise mudeleid treenitakse sageli suurte tekstiandmestike, näiteks [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst)põhjal ning neid saab kasutada uue teksti genereerimiseks või küsimustele vastamiseks. Koodi genereerimise mudeleid, näiteks [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst)treenitakse sageli suurtel koodiandmestikel, näiteks GitHubi andmetel, ning neid saab kasutada uue koodi genereerimiseks või olemasoleva koodi vigade parandamiseks.
 
 ![Teksti ja koodi genereerimine](../../../translated_images/et/Text.a8c0cf139e5cc2a0.webp?WT.mc_id=academic-105485-koreyst)
 
-### Kodeerija–dekodeerija versus ainult dekodeerija
+### Kodeerija-dekooder ja ainult dekooder
 
-Räägime erinevatest LLM-arhitektuuri tüüpidest analoogia abil.
+LLM-ide eri arhitektuuritüüpide kirjeldamiseks kasutame analoogiat.
 
-Kujutage ette, et teie juhi ülesandeks on teha viktoriin õpilastele. Teil on kaks kolleegi; üks loob sisu ja teine vaatab selle üle.
+Kujutage ette, et teie juht andis teile ülesande koostada õpilastele viktoriin. Teil on kaks kolleegi: üks vastutab sisu loomise ja teine selle ülevaatamise eest.
 
-Sisulooja on nagu ainult dekodeerija mudel: ta vaatab teemat, näeb, mida juba kirjutatud on, ja jätkab sisu genereerimist selle konteksti põhjal. Nad on väga head kaasahaarava ja informatiivse sisu kirjutamisel, kuid ei ole alati parim valik, kui ülesandeks on ainult klassifitseerimine, taastamine või info kodeerimine. Ainult dekodeerija mudeliperekondade näited on GPT ja Llama mudelid.
+Sisu looja sarnaneb ainult dekooderiga mudeliga: ta saab vaadata teemat, näha, mida olete juba kirjutanud, ja jätkata sisu loomist selle konteksti põhjal. Sellised mudelid sobivad hästi kaasahaarava ja informatiivse sisu kirjutamiseks, kuid pole alati parim valik, kui ülesandeks on ainult teabe klassifitseerimine, otsimine või kodeerimine. Ainult dekooderiga mudelite perekondade näited on GPT ja Llama mudelid.
 
-Ülevaataja on nagu ainult kodeerija mudel: ta vaatab kirjutatud kursust ja vastuseid, märkab nende omavahelist seost ja mõistab konteksti, kuid ei ole hea sisu genereerija. Kodeerija ainult mudeli näide on BERT.
+Ülevaataja sarnaneb ainult kodeerijaga mudeliga: ta vaatab kursuse sisu ja vastuseid, märkab nendevahelisi seoseid ning mõistab konteksti, kuid ei ole hea sisu genereerimises. Ainult kodeerijaga mudeli näide on BERT.
 
-Kujutage ette, et meil võib olla keegi, kes suudab nii viktoriini luua kui ka üle vaadata – see on kodeerija-dekodeerija mudel. Näideteks on BART ja T5.
+Kujutage ette, et meil on ka keegi, kes saaks viktoriini nii koostada kui ka üle vaadata. See oleks kodeerija-dekooderiga mudel. Näited on BART ja T5.
 
-### Teenus versus mudel
+### Teenus ja mudel
 
-Nüüd räägime teenuse ja mudeli erinevusest. Teenus on pilveteenuse pakkuja pakutav toode, tihti kombinatsioon mudelitest, andmetest ja muudest komponentidest. Mudel on teenuse põhikomponent, tihti põhimudel nagu LLM.
+Räägime nüüd teenuse ja mudeli erinevusest. Teenus on pilveteenusepakkuja pakutav toode, mis koosneb sageli mudelite, andmete ja muude komponentide kombinatsioonist. Mudel on teenuse põhikomponent ning sageli alusmudel, näiteks LLM.
 
-Teenused on sageli optimeeritud tootmiskasutuseks ja neid on tihti lihtsam kasutada kui mudeleid graafilise kasutajaliidese kaudu. Kuid teenused pole alati tasuta ning võivad nõuda tellimust või tasu kasutamise eest, võimaldades kasutada teenuse omaniku seadmeid ja ressursse, optimeerides kulusid ja võimaldades hõlpsat skaleerimist. Näiteks on [Azure OpenAI teenus](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst), mis pakub tasu vastavalt kasutusele plaani, kus kasutajatelt võetakse tasu proportsionaalselt teenuse kasutamise ulatusega. Azure OpenAI teenus pakub ka ettevõtte tasemel turvalisust ja vastutustundliku tehisintellekti raamistiku mudelite võimete peal.
+Teenused on sageli optimeeritud tootmiskeskkonnas kasutamiseks ja neid on graafilise kasutajaliidese kaudu tihti lihtsam kasutada kui mudeleid. Teenused pole aga alati tasuta ning nende kasutamiseks võib olla vaja tellimust või maksta tasu. Vastutasuks saab kasutada teenuse omaniku seadmeid ja ressursse, kulusid optimeerida ning hõlpsasti skaleerida. Üks teenuse näide on [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst), mis pakub kasutuspõhist hinnastust, mille puhul võetakse kasutajatelt tasu vastavalt teenuse kasutamise mahule. Azure OpenAI Service pakub lisaks mudelite võimalustele ka ettevõttetaseme turvalisust ja vastutustundliku tehisintellekti raamistikku.
 
-Mudelid on närvivõrgu artefaktid: parameetrid, kaalud, arhitektuur, tokeniseerija ja tugikonfiguratsioon. Mudeli kohalikuks või privaatseks jooksutamiseks on vaja sobivat riistvara, teenindusinfrastruktuuri, jälgimist ning kas ühilduvat avatud lähtekoodi/kaalude litsentsi või ärilist litsentsi. Avatud kaaludega mudelid nagu Llama 4 või Mistral mudelid saab self-hostida, kuid need nõuavad siiski arvutusvõimsust ja operatiivset ekspertiisi.
+Mudelid on närvivõrkude artefaktid: parameetrid, kaalud, arhitektuur, tokeniseerija ja toetav konfiguratsioon. Mudeli käitamine kohalikus või privaatses keskkonnas eeldab sobivat riistvara, teenindustaristut, seiret ning sobivat avatud lähtekoodiga/avatud kaaludega mudeli litsentsi või ärilitsentsi. Avatud kaaludega mudeleid, nagu Llama 4 või Mistrali mudelid, saab ise majutada, kuid selleks on siiski vaja arvutusvõimsust ja tehnilist asjatundlikkust.
 
-## Kuidas testida ja iteratsioonidega erinevate mudelite jõudlust mõista Azure’is
+## Erinevate mudelite testimine ja korduv täiustamine, et mõista nende jõudlust Azure’is
 
-Kui meie meeskond on uurinud praegust LLM-ide maastikku ja leidnud mõningad head kandidaadid oma stsenaariumite jaoks, on järgmine samm neid testida oma andmete ja töökoormuse peal. See on iteratiivne protsess, mis põhineb eksperimentidel ja mõõtmistel.
-Enamik mudeleid, mida eelnevalt mainiti (OpenAI mudelid, avatud kaaludega mudelid nagu Llama 4 ja Mistral, ning Hugging Face mudelid), on saadaval [Microsoft Foundry mudelites](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).
+Kui meie meeskond on tutvunud praeguse LLM-ide maastikuga ja leidnud oma olukordade jaoks sobivad kandidaadid, on järgmine samm katsetada neid oma andmete ja töökoormusega. See on korduv protsess, mis toimub katsete ja mõõtmiste abil.
+Enamik mudeleid, mida eelmistes lõikudes mainisime (OpenAI mudelid, avatud kaaludega mudelid, nagu Llama 4 ja Mistral, ning Hugging Face’i mudelid) on saadaval teenuses [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).
 
-[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), varem Azure AI Studio/Azure AI Foundry, on ühtne Azure platvorm AI rakenduste ja agentide loomiseks. See aitab arendajatel hallata elutsüklit alates katsetamisest ja hindamisest kuni juurutamise, jälgimise ja halduseni. Microsoft Foundry mudelikataloog võimaldab kasutajal:
+[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), endise nimega Azure AI Studio/Azure AI Foundry on ühtne Azure’i platvorm tehisintellektirakenduste ja agentide loomiseks. See aitab arendajatel hallata elutsüklit alates katsetamisest ja hindamisest kuni juurutamise, seire ja juhtimiseni. Microsoft Foundry mudelikataloog võimaldab kasutajal:
 
-- Leida kataloogist huvipakkuv põhimudel, kaasa arvatud Azure’i müüdavad mudelid ning partnerite ja kogukonna pakutavad mudelid. Kasutajad saavad filtreerida ülesande, pakkuja, litsentsi, juurutamisvaliku või nime järgi.
+- Leida kataloogist huvipakkuva alusmudeli, sealhulgas Azure’i müüdavad mudelid ning partnerite ja kogukonna pakkujate mudelid. Kasutajad saavad filtreerida ülesande, pakkuja, litsentsi, juurutusvõimaluse või nime järgi.
 
-![Mudelide kataloog](../../../translated_images/et/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp?WT.mc_id=academic-105485-koreyst)
+![Mudelikataloog](../../../translated_images/et/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp?WT.mc_id=academic-105485-koreyst)
 
-- Vaadata mudelikaarti, sealhulgas üksikasjalikku kirjeldust kavandatud kasutusest ja treeningandmetest, koodinäidiseid ja hindamistulemusi sisemise hindamise teegis.
+- Vaadata mudelikaarti, sealhulgas kasutusotstarbe ja treeningandmete üksikasjalikku kirjeldust, koodinäiteid ning sisemise hindamisteegi hindamistulemusi.
 
 ![Mudelikaart](../../../translated_images/et/ModelCard.598051692c6e400d.webp?WT.mc_id=academic-105485-koreyst)
 
-- Võrrelda tööstusharu olemasolevate mudelite ja andmekogumitega seotud võrdlusaluseid, et hinnata, milline mudel sobib äristsenaariumiga, kasutades [Mudelivõrdlusi](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst) paneeli.
+- Võrrelda valdkonnas saadaolevate mudelite ja andmestike võrdlusnäitajaid, et teha kindlaks, milline neist vastab ettevõtte vajadustele, kasutades [mudelite võrdlusnäitajate](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst) paani.
 
-![Mudelide võrdlus](../../../translated_images/et/ModelBenchmarks.254cb20fbd06c03a.webp?WT.mc_id=academic-105485-koreyst)
+![Mudelite võrdlusnäitajad](../../../translated_images/et/ModelBenchmarks.254cb20fbd06c03a.webp?WT.mc_id=academic-105485-koreyst)
 
-- Peenhäälestada toetatud mudeleid kohandatud treeningandmetega, et parandada mudeli jõudlust konkreetses töökoormuses, kasutades Microsoft Foundry katsetamise ja jälgimise võimalusi.
+- Peenhäälestada toetatud mudeleid kohandatud treeningandmetel, et parandada mudeli jõudlust kindla töökoormuse korral, kasutades Microsoft Foundry katsetamis- ja jälgimisvõimalusi.
 
-![Mudeli peenhäälestamine](../../../translated_images/et/FineTuning.aac48f07142e36fd.webp?WT.mc_id=academic-105485-koreyst)
+![Mudeli peenhäälestus](../../../translated_images/et/FineTuning.aac48f07142e36fd.webp?WT.mc_id=academic-105485-koreyst)
 
-- Juurutada algne eeltreenitud mudel või peenhäälestatud versioon kaugloendamise reaalajas lõpp-punkti, kasutades haldatud arvutus- või serverivabu juurutamisvõimalusi, et võimaldada rakendustel seda tarbida.
+- Juurutada algne eeltreenitud mudel või selle peenhäälestatud versioon kaugasukoha reaalaja järelduspunkti, kasutades hallatud arvutusressursse või serverita juurutusvõimalusi, et rakendused saaksid seda kasutada.
 
 ![Mudeli juurutamine](../../../translated_images/et/ModelDeploy.890da48cbd0bccdb.webp?WT.mc_id=academic-105485-koreyst)
 
 > [!NOTE]
-> Kõik kataloogis olevad mudelid ei ole praegu saadaval peenhäälestamiseks ja/või tasu järgi juurutamiseks. Kontrollige mudelikaarti, et saada teavet mudeli võimekuse ja piirangute kohta.
+> Kõik kataloogis olevad mudelid pole praegu peenhäälestuseks/ega tarbimispõhiseks juurutamiseks saadaval. Mudeli võimaluste ja piirangute kohta leiate üksikasju mudelikaardilt.
 
 ## LLM-i tulemuste parandamine
 
-Oleme oma idufirma meeskonnaga uurinud erinevaid LLM-e ja pilveplatvormi (Microsoft Foundry), mis võimaldab meil võrrelda erinevaid mudeleid, testandmete põhjal hinnata, parandada jõudlust ning juurutada neid järeldmispunktides.
+Oleme oma idufirmatiimiga uurinud eri tüüpi LLM-e ja pilveplatvormi (Microsoft Foundry) abil, mis võimaldab meil võrrelda eri mudeleid, hinnata neid katseandmetel, parandada jõudlust ja juurutada neid järelduspunktidesse.
 
-Kuid millal tasub mudelit peenhäälestada, mitte kasutada juba eelõpetatud mudelit? Kas on olemas muid lähenemisviise mudeli jõudluse parandamiseks konkreetsetes töökoormustes?
+Millal peaks aga kaaluma mudeli peenhäälestamist, mitte eeltreenitud mudeli kasutamist? Kas on muid viise mudeli jõudluse parandamiseks kindlate töökoormuste korral?
 
-Äridel on mitu võimalust, kuidas saada LLM-ist soovitud tulemusi. LLM-i tootmisse juurutamisel saab valida erinevat tüüpi mudeleid, mille treenitusaste, keerukus, hind ja kvaliteet erinevad. Siin on mõned erinevad lähenemisviisid:
+Ettevõte saab LLM-ilt vajalike tulemuste saamiseks kasutada mitut lähenemisviisi. LLM-i tootmiskeskkonnas juurutamisel saab valida eri tüüpi ja erineva treenitustasemega mudeleid, mille keerukus, maksumus ja kvaliteet erinevad. Siin on mõned lähenemisviisid:
 
-- **Kontekstiga promptide insenerlustöö**. Idee on anda päringul piisavalt konteksti, et saada vajalikud vastused.
+- **Kontekstiga viipade koostamine**. Eesmärk on anda viiba koostamisel piisavalt konteksti, et saada soovitud vastused.
 
-- **Tõmbepõhine täiendav genereerimine (Retrieval Augmented Generation, RAG)**. Sinu andmed võivad eksisteerida andmebaasis või veebipunktis, ja selleks, et need andmed või nende alamhulk oleksid päringu hetkeks kaasatud, võid sa vajalikud andmed pärida ja teha need kasutaja prompti osaks.
+- **Otsinguga täiendatud genereerimine (RAG)**. Teie andmed võivad näiteks asuda andmebaasis või veebiteenuse lõpp-punktis. Selleks et need andmed või nende alamhulk oleksid viiba koostamise ajal kaasatud, saate asjakohased andmed hankida ja lisada need kasutaja viiba osaks.
 
-- **Peenhäälestatud mudel**. Siin on mudelit edasi treenitud oma andmete peal, mis teeb mudeli täpsemaks ja paremini sinu vajadustele vastavaks, kuid see võib olla kulukas.
+- **Peenhäälestatud mudel**. Siin treenisite mudelit oma andmetel edasi, mis muutis selle täpsemaks ja teie vajadustele paremini vastavaks, kuid see võib olla kulukas.
 
-![LLMs deployment](../../../translated_images/et/Deploy.18b2d27412ec8c02.webp?WT.mc_id=academic-105485-koreyst)
+![LLM-ide juurutamine](../../../translated_images/et/Deploy.18b2d27412ec8c02.webp?WT.mc_id=academic-105485-koreyst)
 
-Pildi allikas: [Four Ways that Enterprises Deploy LLMs | Fiddler AI Blog](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
+Pildi allikas: [Neli viisi, kuidas ettevõtted LLM-e juurutavad | Fiddler AI ajaveeb](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
 
-### Kontekstiga promptide insenerlustöö
+### Kontekstiga viipade koostamine
 
-Eelõpetatud LLMid töötavad väga hästi üldistatud loomuliku keele ülesannetes, isegi kui neid kutsuda lühikese prompti ehk näiteks lause lõpetamiseks või küsimuseks – nn “null-sõrme” (zero-shot) õppimine.
+Eeltreenitud LLM-id toimivad üldiste loomuliku keele ülesannete puhul väga hästi ka lühikese viibaga, näiteks täiendamist vajava lause või küsimusega – seda nimetatakse „nullnäitega“ õppeks.
 
-Kuid mida enam kasutaja saab oma päringut raamistada, esitledes üksikasjalikku taotlust ja näiteid – Kontekst –, seda täpsem ja kasutaja ootustele lähem on vastus. Sellisel juhul nimetatakse seda “ühe-näite õppimiseks” (one-shot learning), kui prompt sisaldab vaid ühte näidet, ja “mitme-näite õppimiseks” (few-shot learning), kui on mitu näidet.
-Kontekstiga promptide insenerlustöö on kõige kulutõhusam lähenemisviis alustamiseks.
+Mida täpsemalt kasutaja oma päringu sõnastab, lisades üksikasjaliku ülesande ja näiteid – ehk konteksti –, seda täpsem ja kasutaja ootustele vastavam on vastus. Kui viip sisaldab ainult üht näidet, räägime „ühenäitelisest“ õppest; mitme näite korral „väheste näidetega“ õppest.
+Kontekstiga viipade koostamine on kõige kulutõhusam viis alustamiseks.
 
-### Tõmbepõhine täiendav genereerimine (RAG)
+### Otsinguga täiendatud genereerimine (RAG)
 
-LLM-idel on piirang, et nad saavad kasutusele võtta ainult andmeid, mida on treeningu ajal kasutatud vastuse genereerimiseks. See tähendab, et nad ei tea midagi pärast treeningut juhtunud faktidest ega pääse ligi mitteavalikele andmetele (näiteks ettevõtte andmed).
-Seda piirangut saab ületada RAG-i abil, mis täiendab päringut väliste andmetega dokumentide lõikudena, arvestades prompti pikkuse piiranguid. Selle toeks on vektoriandmebaasi tööriistad (nt [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)), mis otsivad kasulikke lõike erinevatest eeldefineeritud andmeallikatest ja lisavad need prompti konteksti.
+LLM-id saavad vastuse genereerimiseks kasutada ainult andmeid, mida kasutati nende treenimisel. See tähendab, et nad ei tea midagi faktidest, mis ilmnesid pärast treenimist, ega pääse ligi mitteavalikule teabele (näiteks ettevõtte andmetele).
+Seda saab lahendada RAG-i abil. See tehnika täiendab viipa väliste andmetega, mis esitatakse dokumendilõikudena, arvestades viiba pikkuse piiranguid. Seda toetavad vektorandmebaaside tööriistad (näiteks [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)) mis hangivad eri etteantud andmeallikatest kasulikud lõigud ja lisavad need viiba konteksti.
 
-See tehnika on väga kasulik olukorras, kus ettevõttel ei ole piisavalt andmeid, aega ega ressursse LLM-i peenhäälestamiseks, kuid ta soovib siiski parandada jõudlust konkreetse töökoormuse puhul ja vähendada hallutsineeritud, aegunud või toetamatute vastuste riski.
+See tehnika on väga kasulik siis, kui ettevõttel pole LLM-i peenhäälestamiseks piisavalt andmeid, aega ega ressursse, kuid ta soovib siiski konkreetse töökoormuse jõudlust parandada ning vähendada hallutsineeritud, aegunud või põhjendamata vastuste riski.
 
 ### Peenhäälestatud mudel
 
-Peenhäälestamine on protsess, mis kasutab ülekanneõpet (transfer learning), et “kohandada” mudelit allülesande jaoks või konkreetse probleemi lahendamiseks. Erinevalt vähese näitega õppimisest ja RAG-ist tekitab see uue mudeli, millel on uuendatud kaalud ja nihked. Selleks on vaja treeningnäidete komplekti, mis koosneb ühest sisendist (prompt) ja selle vastavast väljundist (täide).
-See on eelistatud lähenemisviis, kui:
+Peenhäälestamine on siirdeõpet kasutav protsess, mille käigus mudel „kohandatakse“ järgnevaks ülesandeks või kindla probleemi lahendamiseks. Erinevalt väheste näidetega õppest ja RAG-ist luuakse selle tulemusena uus mudel, mille kaalud ja nihked on uuendatud. Selleks on vaja treeningnäiteid, millest igaüks koosneb ühest sisendist ((viibast)) ja sellega seotud väljundist ((vastusest).).
+Seda lähenemisviisi tasub eelistada järgmistel juhtudel:
 
-- **Kasutatakse väiksemaid spetsiifilisi mudeleid.** Ettevõte soovib peenhäälestada väiksema mudeli kitsamaks ülesandeks, mitte pidevalt suuremat laiaulatuslikku mudelit kutsuda, mis annab kulutõhusama ja kiirem lahenduse.
+- **Väiksemate, kindla ülesande jaoks mõeldud mudelite kasutamine**. Ettevõte soovib suure ja tipptasemel mudeli korduva viipamise asemel peenhäälestada väiksemat mudelit kitsa ülesande jaoks, et saada kulutõhusam ja kiirem lahendus.
 
-- **Arvestatakse latentsusaega.** Latentsusaeg on konkreetse kasutusjuhtumi puhul oluline, seega ei saa kasutada väga pikki prompt’e või mudeli õppimiseks vajalike näidete hulka ei mahu prompti pikkuse piiridesse.
+- **Latentsusega arvestamine**. Latentsus on konkreetse kasutusjuhtumi puhul oluline, mistõttu ei saa kasutada väga pikki viipasid, või ei mahu mudelile õpetatavate näidete arv viiba pikkuse piirangu sisse.
 
-- **Stabiilse käitumise kohandamine.** Ettevõttel on palju kvaliteetseid näiteid ja soovib, et mudel järgiks järjekindlalt ülesande mustrit, väljundformaat, tooni või domeenispetsiifilist stiili. Kui peamiseks probleemiks on värsked faktid või pidevalt muutuv privaatteave, siis RAG on parem valik kui tugineda ainult peenhäälestamisele.
+- **Püsiva käitumise kohandamine**. Ettevõttel on palju kvaliteetseid näiteid ja ta soovib, et mudel järgiks järjepidevalt ülesande mustrit, väljundvormingut, tooni või valdkonnapõhist stiili. Kui peamine probleem on värsked faktid või sageli muutuv privaatne teave, kasutage RAG-i, selle asemel et loota üksnes peenhäälestamisele.
 
 ### Treenitud mudel
 
-LLM-i nullist treenimine on kahtlemata kõige keerulisem ja komplekssem meetod, mis nõuab tohutult andmeid, oskustega ressursse ja vastavat arvutusvõimsust. Seda varianti tasub kaaluda ainult olukorras, kus ettevõttel on domeenispetsiifiline kasutusjuhtum ja suur hulk domeenikeskseid andmeid.
+LLM-i nullist treenimine on kahtlemata kõige keerulisem ja nõudlikum lähenemisviis, mis vajab tohutul hulgal andmeid, oskuslikke spetsialiste ja sobivat arvutusvõimsust. Seda võimalust tasub kaaluda ainult siis, kui ettevõttel on valdkonnapõhine kasutusjuhtum ja suur hulk selle valdkonnaga seotud andmeid.
 
 ## Teadmiste kontroll
 
-Milline võiks olla hea lähenemisviis LLM-i täite tulemuste parandamiseks?
+Milline lähenemisviis võiks aidata LLM-i vastuste kvaliteeti parandada?
 
-1. Kontekstiga promptide insenerlustöö
+1. Kontekstiga viipade koostamine
 1. RAG
 1. Peenhäälestatud mudel
 
-V: Kõik kolm aitavad. Alustage kiireteks parandusteks kontektiga promptide insenerlusest ja kasutage RAG-i, kui mudel vajab värskeid fakte või ärisalajasi andmeid. Valige peenhäälestamine, kui teil on piisavalt kvaliteetseid näiteid ja mudel peab järjekindlalt jälgima ülesande, formaadi, tooni või domeenimustrit.
+V: Abiks võivad olla kõik kolm. Alustage kiirete paranduste saamiseks viipade koostamisest ja konteksti lisamisest ning kasutage RAG-i siis, kui mudel vajab värskeid fakte või ettevõtte privaatseid andmeid. Valige peenhäälestamine, kui teil on piisavalt kvaliteetseid näiteid ja soovite, et mudel järgiks järjepidevalt ülesannet, vormingut, tooni või valdkonnale omast mustrit.
 
 ## 🚀 Väljakutse
 
-Loe rohkem, kuidas saate [kasutada RAG-i](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst) oma äri jaoks.
+Lugege lähemalt, kuidas saate [RAG-i kasutada](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst) oma ettevõttes.
 
-## Suurepärane töö, jätka õppimist
+## Tubli töö! Jätkake õppimist
 
-Pärast selle õppetüki läbimist vaata meie [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), et oma generatiivse tehisintellekti teadmisi veelgi täiendada!
+Pärast selle õppetüki läbimist tutvuge meie [generatiivse tehisintellekti õppekogumikuga](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) et oma teadmisi generatiivsest tehisintellektist edasi täiendada!
 
-Mine edasi 3. õppetükki, kus vaatleme, kuidas [ehitada generatiivset tehisintellekti vastutustundlikult](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)!
+Liikuge edasi 3. õppetüki juurde, kus vaatame, kuidas [generatiivset tehisintellekti vastutustundlikult arendada](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

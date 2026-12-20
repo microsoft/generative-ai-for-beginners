@@ -1,6 +1,6 @@
 # Tietovaraston työkalut
 
-## Vie opetussuunnitelma PDF:ksi
+## Vie opetussuunnitelma PDF-tiedostoksi
 
 Käytä Node.js 22:ta tai uudempaa. Suorita tietovaraston juuresta:
 
@@ -10,26 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-Linuxissa Playwright saattaa tarvita myös selaimen järjestelmäriippuvuuksia. Asenna ne
+Linuxissa Playwright saattaa vaatia myös selaimen järjestelmäriippuvuuksia. Asenna ne
 komennolla `npx playwright install --with-deps chromium`.
 
 Muunnin lukee Markdown-lukujen linkit tiedostosta `docs/_sidebar.md`, järjestyksessä,
-ja kirjoittaa `pdf/readme.pdf`. Muokkaa tiedostoa `docsifytopdf.js` muuttaaksesi sisältötiedostoja,
-tulostuspolkua, tulostusmarginaaleja tai mediatilaa. Suhteelliset lukukuvat ratkaistaan
-niiden alkuperäisistä hakemistoista. Väliaikainen HTML poistetaan aina, myös virheen sattuessa.
+ja kirjoittaa tiedostoon `pdf/readme.pdf`. Muokkaa `docsifytopdf.js` muuttaaksesi sisältötiedostoja,
+tulostuspolkua, tulostusmarginaaleja tai mediatilaa. Lukujen suhteelliset kuvat ratkaistaan niiden
+alkuperäisistä hakemistoista. Väliaikainen HTML poistetaan aina, myös virhetilanteissa.
 
-Viennissä käytetään Markdown-it-kirjastoa ja Playwrightin Chromiumia vanhentuneen
+Vienti käyttää Markdown-it- ja Playwrightin Chromium -kirjastoja käytöstä poistetun
 docsify-to-pdf-työkaluketjun sijaan. Renderöidyn dokumentin JavaScript on poistettu käytöstä.
 
 ## TypeScript-oppituntien riippuvuudet
 
-TypeScript-oppituntien sovellukset edellyttävät Node.js 20:tä tai 22:ta tai uudempaa. Ne ohittavat tilapäisesti
-vain nodemonin minimatch-riippuvuuden ja asettavat sen versioksi 11, koska nodemon 3.1.14
-pyytää yhä versiota 10. Pidä jokainen lukittu minimatch-kopio versiossa 11.0.10 tai
-uudempana, mukaan lukien globin transitiivinen riippuvuus, jota nodemonin ohitus ei
+TypeScript-oppituntisovellukset vaativat Node.js 20:n tai 22:n tai uudemman. Ne tilapäisesti
+ohittavat vain nodemonin minimatch-riippuvuuden ja asettavat sen versioksi 11, koska nodemon 3.1.14
+vaatii edelleen versiota 10. Pidä jokaisen lukitun minimatch-kopion versiona 11.0.10 tai
+uudempaa, mukaan lukien globin transitiivinen riippuvuus, jota nodemonin ohitus ei
 kata. Versioissa 11.0.6–11.0.9 on haavoittuvuus
 [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
-Poista ohitus, kun nodemon tukee ylävirrassa korjattua minimatch-versiota.
+Poista ohitus, kun nodemon tukee upstreamissa korjattua minimatch-versiota.
 
 ---
 

@@ -1,67 +1,73 @@
-# Razvoj z modeli iz družine Meta 
+# Gradnja z modeli družine Meta 
 
 ## Uvod 
 
 V tej lekciji bomo obravnavali: 
 
-- Raziskali bomo dva glavna modela iz družine Meta – Llama 3.1 in Llama 3.2 ter trenutno razpoložljive alternative, uporabljene v vzorcih kode (Llama 3.3 in Llama 4) 
-- Razumeli bomo primere uporabe in scenarije za vsak model 
-- Vzorec kode, ki prikazuje edinstvene funkcije vsakega modela 
+- Raziskovanje dveh glavnih modelov družine Meta – Llama 3.1 in Llama 3.2 – ter trenutno razpoložljivih alternativ, uporabljenih v vzorcih kode (Llama 3.3 in Llama 4) 
+- Razumevanje primerov uporabe in scenarijev za posamezne modele 
+- Vzorec kode, ki prikazuje edinstvene funkcije posameznega modela 
 
 
 ## Družina modelov Meta 
 
-V tej lekciji bomo raziskali 2 modela iz družine Meta ali »črede Llama« – Llama 3.1 in Llama 3.2. Izvedljivi primeri kode uporabljajo Llama 3.3 in Llama 4, ki sta trenutno razpoložljivi alternativi v katalogu Microsoft Foundry Models.
+V tej lekciji bomo raziskali 2 modela iz družine Meta oziroma »črede Llama« – Llama 3.1 in Llama 3.2. Obstoječi primeri kode uporabljajo gostovani ponudbi Llama 3.3 in Llama 4, vendar sta do konca spodaj opisanega šestmesečnega obdobja za učenje še vedno blokirani.
 
-Ti modeli so na voljo v različnih različicah v [katalogu Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+Ti modeli so na voljo v različnih različicah in so na voljo v [katalogu modelov Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
-> **Opomba:** GitHub Models je bil ukinjen konec julija 2026. Več podrobnosti o uporabi [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) za izdelavo prototipov z modeli umetne inteligence najdete tukaj.
+> **Opomba:** GitHub Models je bil ukinjen konec julija 2026. Več podrobnosti o uporabi najdete v razdelku [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) za izdelavo prototipov z modeli umetne inteligence.
 
-> **Opomba:** Določene različice modelov, na katere se je ta lekcija prvotno nanašala (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct), so bile medtem odstranjene iz kataloga Microsoft Foundry Models. Spodnji primeri kode uporabljajo `Llama-3.3-70B-Instruct` in `Llama-4-Scout-17B-16E-Instruct` kot trenutno razpoložljivi alternativi v katalogu Microsoft Foundry Models, zato jih je še vedno mogoče zagnati.
+> **Omejitev življenjskega cikla (preverjeno 11. decembra 2026):** Gostovani `Llama-3.3-70B-Instruct` in `Llama-4-Scout-17B-16E-Instruct` ponudbi, uporabljeni spodaj, se umakneta **3. februarja 2027**, pred **11. junijem 2027** rokom. Njune možnosti generiranja ostajajo nespremenjene, saj ni bil preverjen noben združljiv nadomestni model Meta z zahtevanim obdobjem razpoložljivosti. Oglejte si [pregled življenjskega cikla ponudnika](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review). To ne pomeni ukinitve prenosljivih uteži Llama in tudi ne, da je drug založnik enakovredna zamenjava za to lekcijo o Meta.
 
-Različice modelov (kot so bile prvotno predstavljene v tej lekciji): 
-- Llama 3.1 - 70B Instruct (umaknjen) 
-- Llama 3.1 - 405B Instruct (umaknjen) 
-- Llama 3.2 - 11B Vision Instruct (umaknjen) 
-- Llama 3.2 - 90B Vision Instruct (umaknjen) 
+Za odblokiranje gostovanega laboratorija mora vzdrževalec izbrati pot gostovanja istega založnika z dokumentiranim življenjskim ciklom: odobreno uvedbo na upravljani računalniški infrastrukturi ali ločeno podprto lokalno izvajalno okolje. Pred spremembo kode preverite licenco Llama, zahteve glede pospeševalnika ali lokalne strojne opreme, stroške ter spodaj uporabljena načina klicanja orodij in sprejemanja slikovnih vhodov. V preverjenem časovnem načrtu za te gostovane ponudbe ni navedena nobena zamenjava; ne preklopite na drugega založnika in ne predpostavljajte, da prenos uteži dokazuje, da gostovani laboratorij še vedno deluje.
 
-Trenutno razpoložljivi alternativi, uporabljeni v primerih kode: 
-- Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
-- Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
+V katalogu Foundry Local, preverjenem za ta pregled, ni bilo vrnjenega nobenega vnosa Meta/Llama
+. Ne trdimo, da obstaja nadomestek Foundry Local ali delujoč lokalni laboratorij za/vision in orodja.
+Oglejte si [matriko lokalne združljivosti](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers).
 
-*Opomba: Zgoraj obravnavane različice Llama 3 so navedene zaradi zgodovinskega konteksta in niso več na voljo v Microsoft Foundry Models.*
+Različice modelov (kot so bile prvotno obravnavane v tej lekciji): 
+- Llama 3.1 – 70B Instruct (ukinjeno) 
+- Llama 3.1 – 405B Instruct (ukinjeno) 
+- Llama 3.2 – 11B Vision Instruct (ukinjeno) 
+- Llama 3.2 – 90B Vision Instruct (ukinjeno) 
+
+Trenutno razpoložljive alternative, uporabljene v primerih kode: 
+- Llama 3.3 – 70B Instruct (`Llama-3.3-70B-Instruct`) 
+- Llama 4 Scout – 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
+
+*Opomba: Različice Llama 3, obravnavane zgoraj, so navedene zaradi zgodovinskega konteksta in niso več na voljo v Microsoft Foundry Models.*
 
 ## Llama 3.1 
 
-S 405 milijardami parametrov Llama 3.1 spada v kategorijo odprtokodnih velikih jezikovnih modelov (LLM). 
+Llama 3.1 s 405 milijardami parametrov spada v kategorijo odprtokodnih LLM. 
 
 Model je nadgradnja prejšnje izdaje Llama 3, saj ponuja: 
 
-- Večje kontekstno okno – 128 tisoč žetonov namesto 8 tisoč 
+- Večje kontekstno okno – 128k žetonov namesto 8k žetonov 
 - Večje največje število izhodnih žetonov – 4096 namesto 2048 
-- Boljšo večjezično podporo – zaradi povečanja števila žetonov za učenje 
+- Boljšo večjezično podporo zaradi večjega števila učnih žetonov 
 
-Te izboljšave modelu Llama 3.1 omogočajo obravnavo zahtevnejših primerov uporabe pri razvoju aplikacij generativne umetne inteligence, vključno z: 
-- Izvornim klicanjem funkcij – možnostjo klicanja zunanjih orodij in funkcij zunaj poteka dela LLM
-- Boljšim delovanjem RAG – zaradi večjega kontekstnega okna 
-- Ustvarjanjem sintetičnih podatkov – možnostjo ustvarjanja učinkovitih podatkov za naloge, kot je natančna nastavitev 
+Te izboljšave omogočajo modelu Llama 3.1 obravnavo zahtevnejših primerov uporabe pri izdelavi aplikacij generativne umetne inteligence, med drugim: 
+- Izvorno klicanje funkcij – možnost klicanja zunanjih orodij in funkcij zunaj poteka dela LLM
+- Boljše delovanje RAG zaradi večjega kontekstnega okna 
+- Ustvarjanje sintetičnih podatkov – možnost ustvarjanja uporabnih podatkov za naloge, kot je fino prilagajanje 
 
 ### Izvorno klicanje funkcij 
 
-Llama 3.1 je bil natančno prilagojen, da učinkoviteje kliče funkcije ali orodja. Ima tudi dve vgrajeni orodji, ki ju model lahko prepozna kot potrebni glede na uporabnikov poziv. Ti orodji sta: 
+Llama 3.1 je bil dodatno izpopolnjen, da učinkoviteje kliče funkcije oziroma orodja. Vključuje tudi dve vgrajeni orodji, za kateri lahko model na podlagi uporabnikovega poziva prepozna, da ju mora uporabiti. Ti orodji sta: 
 
-- **Brave Search** – Uporabimo ga lahko za pridobivanje ažurnih informacij, na primer o vremenu, z iskanjem po spletu 
-- **Wolfram Alpha** – Uporabimo ga lahko za zahtevnejše matematične izračune, zato pisanje lastnih funkcij ni potrebno. 
+- **Brave Search** – Z njim lahko z iskanjem po spletu pridobite aktualne informacije, na primer vremensko napoved 
+- **Wolfram Alpha** – Uporabite ga lahko za zahtevnejše matematične izračune, zato vam ni treba pisati lastnih funkcij. 
 
-Ustvarite lahko tudi svoja orodja po meri, ki jih lahko pokliče LLM. 
+Ustvarite lahko tudi lastna orodja po meri, ki jih lahko pokliče LLM. 
 
 V spodnjem primeru kode: 
 
-- V sistemskem pozivu določimo razpoložljiva orodja (brave_search, wolfram_alpha). 
+- Določimo razpoložljiva orodja (brave_search, wolfram_alpha) v sistemskem pozivu. 
 - Pošljemo uporabniški poziv z vprašanjem o vremenu v določenem mestu. 
-- LLM bo odgovoril s klicem orodja Brave Search, ki bo videti takole `<|python_tag|>brave_search.call(query="Stockholm weather")` 
+- LLM se bo odzval s klicem orodja Brave Search, ki bo videti takole `<|python_tag|>brave_search.call(query="Stockholm weather")` 
 
-*Opomba: Ta primer izvede samo klic orodja. Če želite pridobiti rezultate, boste morali ustvariti brezplačen račun na strani Brave API in sami določiti funkcijo.
+*Opomba: Ta primer izvede samo klic orodja. Če želite pridobiti rezultate, morate ustvariti brezplačen račun na strani API-ja Brave in določiti samo funkcijo.
 
 ```python 
 import os
@@ -106,16 +112,16 @@ print(response.choices[0].message.content)
 
 ## Llama 3.2 
 
-Kljub temu, da je LLM, ima Llama 3.1 eno omejitev: nima večmodalnosti. To pomeni, da ne more uporabljati različnih vrst vhodov, kot so slike v pozivih, in nanje podajati odgovorov. Ta zmožnost je ena glavnih funkcij modela Llama 3.2. Med te funkcije spadajo tudi: 
+Čeprav je Llama 3.1 LLM, je ena od njegovih omejitev pomanjkanje večmodalnosti. To pomeni, da ne more uporabljati različnih vrst vhodov, kot so slike, kot pozive in nato ustvarjati odgovorov. Ta zmožnost je ena glavnih funkcij modela Llama 3.2. Med njegove funkcije spadajo tudi: 
 
-- Večmodalnost – zmožnost obravnave besedilnih in slikovnih pozivov 
-- Različice od majhne do srednje velikosti (11B in 90B) – zagotavljajo prilagodljive možnosti uvajanja, 
-- Različice, ki obravnavajo samo besedilo (1B in 3B) – omogočajo uvedbo modela na robnih napravah oziroma mobilnih napravah ter zagotavljajo majhno zakasnitev 
+- Večmodalnost – omogoča obdelavo besedilnih pozivov in pozivov s slikami 
+- Različice majhne do srednje velikosti (11B in 90B) – to omogoča prilagodljive možnosti uvedbe, 
+- Različice samo z besedilom (1B in 3B) – to omogoča uvedbo modela na robnih napravah / in mobilnih napravah ter zagotavlja nizko zakasnitev 
 
-Podpora za večmodalnost pomeni velik korak v svetu odprtokodnih modelov. Spodnji primer kode kot vhod uporabi sliko in besedilni poziv, da pridobi analizo slike. Ker je bil Llama 3.2 90B Vision Instruct umaknjen, primer uporablja `Llama-4-Scout-17B-16E-Instruct`, trenutno razpoložljivo izvorno večmodalno alternativo. 
+Podpora za večmodalnost pomeni velik korak v svetu odprtokodnih modelov. Spodnji primer kode za analizo slike uporabi tako sliko kot besedilni poziv. Ker je bil Llama 3.2 90B Vision Instruct ukinjen, primer uporablja `Llama-4-Scout-17B-16E-Instruct`, trenutno razpoložljivo izvorno večmodalno alternativo. 
 
 
-### Podpora za večmodalnost (koncept modela Llama 3.2; primer uporablja `Llama-4-Scout-17B-16E-Instruct`)
+### Podpora za večmodalnost (koncept Llama 3.2; primer uporablja `Llama-4-Scout-17B-16E-Instruct`)
 
 ```python 
 import base64
@@ -166,9 +172,9 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## Učenje se tu ne konča, nadaljujte svojo pot
+## Učenje se tu ne konča – nadaljujte svojo pot
 
-Ko končate to lekcijo, si oglejte našo [zbirko učnih vsebin o generativni umetni inteligenci](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) in še naprej nadgrajujte svoje znanje o generativni umetni inteligenci!
+Ko končate to lekcijo, si oglejte našo zbirko [učnih gradiv o generativni umetni inteligenci](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) in še poglobite svoje znanje o generativni umetni inteligenci!!
 
 ---
 

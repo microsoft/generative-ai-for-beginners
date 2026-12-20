@@ -1,142 +1,148 @@
-[![Mfano Wazi wa Chanzo](../../../translated_images/sw/18-lesson-banner.f30176815b1a5074.webp)](https://youtu.be/6UAwhL9Q-TQ?si=5jJd8yeQsCfJ97em)
+[![Miundo ya Chanzo Huria](../../../translated_images/sw/18-lesson-banner.f30176815b1a5074.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/6UAwhL9Q-TQ?si=5jJd8yeQsCfJ97em)
 
-# Kuimarisha LLM Yako
+# Ufundishaji Zaidi wa LLM Yako
 
-Kutumia mifano mikubwa ya lugha kujenga programu za AI zinazozalisha huleta changamoto mpya. Tatizo kuu ni kuhakikisha ubora wa majibu (usahihi na umuhimu) katika maudhui yanayozalishwa na mfano kwa ombi la mtumiaji fulani. Katika masomo yaliyopita, tulijadili mbinu kama uhandisi wa maelekezo na kizazi kilichoimarishwa kwa uvutaji ambacho kinajaribu kutatua tatizo kwa _kubadilisha maelekezo yaliyowekwa_ kwa mfano uliopo.
+Kutumia miundo mikubwa ya lugha kujenga programu za AI zalishi huleta changamoto mpya. Jambo muhimu ni kuhakikisha ubora wa majibu (usahihi na umuhimu) wa maudhui yanayozalishwa na modeli kwa ombi fulani la mtumiaji. Katika masomo yaliyotangulia, tulijadili mbinu kama uhandisi wa vidokezo na uzalishaji ulioboreshwa kwa urejeshaji, ambazo hujaribu kutatua tatizo hili kwa _kubadilisha ingizo la kidokezo_ kwa modeli iliyopo.
 
-Katika somo la leo, tunajadili mbinu ya tatu, **kuimarisha zaidi**, ambayo inajaribu kushughulikia changamoto hiyo kwa _kurejesha mafunzo ya mfano wenyewe_ na data mpya. Hebu tuchunguze maelezo zaidi.
+Katika somo la leo, tunajadili mbinu ya tatu, **ufundishaji zaidi kwa data maalum**, ambayo hujaribu kushughulikia changamoto hii kwa _kuifundisha upya modeli yenyewe_ kwa data ya ziada. Tuchunguze maelezo yake.
 
 ## Malengo ya Kujifunza
 
-Somo hili linaleta wazo la kuimarisha zaidi mifano ya lugha iliyofunzwa awali, linaangalia faida na changamoto za mbinu hii, na hutoa mwongozo juu ya wakati na jinsi ya kutumia kuimarisha ili kuboresha utendaji wa mifano yako ya AI inayozalisha.
+Somo hili linafafanua dhana ya ufundishaji zaidi kwa modeli za lugha zilizofunzwa awali, linachunguza faida na changamoto za mbinu hii, na linatoa mwongozo kuhusu lini na jinsi ya kutumia ufundishaji zaidi ili kuboresha utendakazi wa modeli zako za AI zalishi.
 
-Mwisho wa somo hili, unapaswa kuwa na uwezo wa kujibu maswali yafuatayo:
+Kufikia mwisho wa somo hili, unapaswa kuwa na uwezo wa kujibu maswali yafuatayo:
 
-- Kuimarisha zaidi ni nini katika mifano ya lugha?
-- Lini, na kwa nini, kuimarisha zaidi ni muhimu?
-- Ninawezaje kuimarisha mfano uliowekwa awali?
-- Ni vikwazo gani vya kuimarisha zaidi?
+- Ufundishaji zaidi wa modeli za lugha ni nini?
+- Ni lini, na kwa nini, ufundishaji zaidi ni muhimu?
+- Ninawezaje kufundisha zaidi modeli iliyofunzwa awali?
+- Ufundishaji zaidi una vikwazo gani?
 
-Tayari? Hebu tuanze.
+Uko tayari? Tuanze.
 
-## Mwongozo Uliochora
+## Mwongozo wa Vielelezo
 
-Unataka kuelewa picha kubwa ya tutakachojifunza kabla ya kuingia undani? Angalia mwongozo huu uliyochorwa unaoelezea safari ya kujifunza kwa somo hili - kutoka kwa kujifunza dhana kuu na motisha ya kuimarisha zaidi, hadi kuelewa mchakato na mbinu bora za kutekeleza kazi ya kuimarisha. Hili ni somo la kuvutia kwa uchunguzi, hivyo usisahau kuangalia ukurasa wa [Rasilimali](./RESOURCES.md?WT.mc_id=academic-105485-koreyst) kwa viungo vya ziada kusaidia safari yako ya kujifunza yenye mwongozo binafsi!
+Unataka kupata picha pana ya tutakayojifunza kabla hatujaanza? Tazama mwongozo huu wa vielelezo unaoeleza safari ya kujifunza ya somo hili — kuanzia kujifunza dhana kuu na sababu za ufundishaji zaidi, hadi kuelewa mchakato na mbinu bora za kutekeleza kazi hiyo. Hii ni mada ya kuvutia ya kuchunguza, kwa hiyo usisahau kutazama ukurasa wa [Nyenzo](./RESOURCES.md?WT.mc_id=academic-105485-koreyst) kwa viungo zaidi vitakavyokusaidia katika safari yako ya kujifunza binafsi!
 
-![Mwongozo uliyochora wa Kuimarisha Mifano ya Lugha](../../../translated_images/sw/18-fine-tuning-sketchnote.11b21f9ec8a70346.webp)
+![Mwongozo wa Vielelezo wa Ufundishaji Zaidi wa Modeli za Lugha](../../../translated_images/sw/18-fine-tuning-sketchnote.11b21f9ec8a70346.webp?WT.mc_id=academic-105485-koreyst)
 
-## Kuimarisha zaidi ni nini katika mifano ya lugha?
+## Ufundishaji zaidi wa modeli za lugha ni nini?
 
-Kwa ufafanuzi, mifano mikubwa ya lugha ni _iliyofunzwa awali_ na kiasi kikubwa cha maandishi kutoka vyanzo mbalimbali ikiwemo intaneti. Kama tulivyojifunza katika masomo yaliyopita, tunahitaji mbinu kama _uhandisi wa maelekezo_ na _kizazi kilichoimarishwa kwa uvutaji_ ili kuboresha ubora wa majibu ya mfano kwa maswali ya mtumiaji ("maelekezo").
+Kwa ufafanuzi, modeli kubwa za lugha huwa _zimefunzwa awali_ kwa kiasi kikubwa cha maandishi kutoka vyanzo mbalimbali, vikiwemo intaneti. Kama tulivyojifunza katika masomo yaliyotangulia, tunahitaji mbinu kama _uhandisi wa vidokezo_ na _uzalishaji ulioboreshwa kwa urejeshaji_ ili kuboresha ubora wa majibu ya modeli kwa maswali ya mtumiaji (“vidokezo”).
 
-Mbinu maarufu ya uhandisi wa maelekezo ni kumpa mfano mwongozo zaidi juu ya kinachotakiwa katika jibu kwa kutoa _maelekezo_ (mwongozo wazi) au _kumtoa baadhi ya mifano_ (mwongozo usio wazi). Hii huitwa _kujifunza kwa mifano michache_ lakini ina vikwazo viwili:
+Mbinu maarufu ya uhandisi wa vidokezo huhusisha kuipa modeli mwongozo zaidi kuhusu jibu linalotarajiwa, ama kwa kutoa _maagizo_ (mwongozo wa wazi) au _kuipa mifano michache_ (mwongozo usio wa moja kwa moja). Hii huitwa _ujifunzaji wa mifano michache_ lakini ina vikwazo viwili:
 
-- Mipaka ya tokeni ya mfano inaweza kupunguza idadi ya mifano unayoweza kutoa, na kupunguza ufanisi.
-- Gharama za tokeni za mfano zinaweza kufanya gharama kuwa kubwa kuongeza mifano kwa kila maelekezo, na kupunguza unyumbufu.
+- Vikomo vya tokeni vya modeli vinaweza kuzuia idadi ya mifano unayoweza kutoa na kupunguza ufanisi wake.
+- Gharama za tokeni za modeli zinaweza kufanya iwe ghali kuongeza mifano kwenye kila kidokezo na kupunguza unyumbufu.
 
-Kuimarisha zaidi ni mazoea ya kawaida katika mifumo ya mashine inayojifunza ambapo tunachukua mfano uliowekwa awali na kuurejesha mafunzo na data mpya ili kuboresha utendaji wake kwa kazi fulani. Katika muktadha wa mifano ya lugha, tunaweza kuimarisha mfano uliowekwa awali _na seti iliyochaguliwa ya mifano kwa kazi au eneo la matumizi fulani_ kuunda **mfano maalum** ambao unaweza kuwa sahihi zaidi na unaohusiana zaidi kwa kazi au eneo hilo. Faida ya pembeni ya kuimarisha zaidi ni kwamba pia inaweza kupunguza idadi ya mifano inayohitajika kwa kujifunza kwa mifano michache - kupunguza matumizi ya tokeni na gharama zinazohusiana.
+Ufundishaji zaidi ni zoezi la kawaida katika mifumo ya kujifunza kwa mashine ambapo tunachukua modeli iliyofunzwa awali na kuifundisha upya kwa data mpya ili kuboresha utendakazi wake katika kazi mahususi. Katika muktadha wa modeli za lugha, tunaweza kufundisha zaidi modeli iliyofunzwa awali _kwa seti iliyochaguliwa ya mifano ya kazi au eneo mahususi la matumizi_ ili kuunda **modeli maalum** ambayo inaweza kuwa sahihi na muhimu zaidi kwa kazi au eneo hilo mahususi. Faida ya ziada ya ufundishaji zaidi ni kwamba inaweza pia kupunguza idadi ya mifano inayohitajika kwa ujifunzaji wa mifano michache, na hivyo kupunguza matumizi ya tokeni na gharama zinazohusiana.
 
-## Lini na kwa nini tunapaswa kuimarisha zaidi mifano?
+## Ni lini na kwa nini tunapaswa kufundisha zaidi modeli?
 
-Katika _muktadha huu_, tunapotaja kuimarisha zaidi, tunarejelea **kuimarisha kwa usimamizi** ambapo urejeshaji wa mafunzo hufanywa kwa **kuongeza data mpya** ambayo haikuwa sehemu ya seti ya data ya mafunzo ya awali. Hii ni tofauti na mbinu isiyo na usimamizi ambapo mfano huwekwa mafunzo tena na data asilia, lakini kwa hyperparameter tofauti.
+Katika _muktadha huu_ tunapozungumzia ufundishaji zaidi, tunarejelea **ufundishaji unaosimamiwa** ambapo modeli hufundishwa upya kwa **kuongeza data mpya** ambayo haikuwa sehemu ya seti ya data ya awali ya mafunzo. Hii ni tofauti na mbinu ya ufundishaji zaidi usiosimamiwa, ambapo modeli hufundishwa upya kwa data ya awali lakini kwa vigezo tofauti vya hyperparameter.
 
-Kitu kikuu cha kukumbuka ni kwamba kuimarisha zaidi ni mbinu ya hali ya juu inayohitaji kiwango fulani cha utaalamu kupata matokeo yanayotarajiwa. Ikiwa itafanywa vibaya, inaweza isilete maboresho yanayotarajiwa, na hata kupunguza utendaji wa mfano kwa eneo lako linalolengwa.
+Jambo kuu la kukumbuka ni kwamba ufundishaji zaidi ni mbinu ya kiwango cha juu inayohitaji utaalamu fulani ili kupata matokeo yanayotarajiwa. Usipofanywa kwa usahihi, huenda usilete maboresho yaliyotarajiwa, na unaweza hata kupunguza utendakazi wa modeli katika eneo unalolenga.
 
-Hivyo, kabla hujajifunza "jinsi" ya kuimarisha zaidi mifano ya lugha, unahitaji kujua "kwa nini" unapaswa kuchukua njia hii, na "lini" kuanza mchakato wa kuimarisha. Anza kwa kujiuliza maswali haya:
+Kwa hiyo, kabla ya kujifunza “jinsi” ya kufundisha zaidi modeli za lugha, unahitaji kujua “kwa nini” uchague njia hii na “lini” uanze mchakato wa ufundishaji zaidi. Anza kwa kujiuliza maswali haya:
 
-- **Matumizi**: Ni _matumizi gani_ ya kuimarisha unayo? Ni kipengele gani cha mfano ulioko unayotaka kuboresha?
-- **Mbinu mbadala**: Je, umekuwa ukijaribu _mbinu nyingine_ kupata matokeo unayotaka? Zitumie kuanzisha msingi wa kulinganisha.
-  - Uhandisi wa maelekezo: Jaribu mbinu kama maelekezo ya mifano michache yenye majibu husika. Tathmini ubora wa majibu.
-  - Kizazi kilichoimarishwa kwa uvutaji: Jaribu kuongeza maelekezo na matokeo ya utafutaji kupitia data yako. Tathmini ubora wa majibu.
-- **Gharama**: Je, umebaini gharama za kuimarisha zaidi?
-  - Uwezekano wa kurekebisha - je mfano uliowekwa awali unapatikana kwa kuimarisha zaidi?
-  - Juhudi - kwa kuandaa data ya mafunzo, kutathmini na kuboresha mfano.
-  - Uwezeshaji wa kompyuta - kwa kuendesha kazi za kuimarisha, na kupeleka mfano ulioboreshwa
-  - Data - upatikanaji wa mifano ya ubora wa kutosha kwa athari ya kuimarisha
-- **Faida**: Je, umethibitisha faida za kuimarisha zaidi?
-  - Ubora - je mfano ulioboreshwa ulizidi msingi?
-  - Gharama - je inapunguza matumizi ya tokeni kwa kurahisisha maelekezo?
-  - Uwezo wa kupanua - je unaweza kutumia mfano wa msingi kwa maeneo mapya?
+- **Kisa cha Matumizi**: Kisa chako cha _matumizi_ cha ufundishaji zaidi ni kipi? Ni kipengele gani cha modeli ya sasa iliyofunzwa awali unachotaka kuboresha?
+- **Njia Mbadala**: Je, umejaribu _mbinu nyingine_ ili kufikia matokeo yanayotakiwa? Zitumiwe kuweka msingi wa kulinganisha.
+  - Uhandisi wa vidokezo: Jaribu mbinu kama vile vidokezo vya mifano michache vyenye mifano ya majibu yanayofaa kwa kidokezo. Tathmini ubora wa majibu.
+  - Uzalishaji Ulioboreshwa kwa Urejeshaji: Jaribu kuboresha vidokezo kwa matokeo ya hoja yaliyopatikana kwa kutafuta kwenye data yako. Tathmini ubora wa majibu.
+- **Gharama**: Je, umetambua gharama za ufundishaji zaidi?
+  - Uwezo wa kufundishwa zaidi — je, modeli iliyofunzwa awali inapatikana kwa ufundishaji zaidi?
+  - Juhudi — za kuandaa data ya mafunzo, kutathmini na kuboresha modeli.
+  - Rasilimali za kompyuta — za kuendesha kazi za ufundishaji zaidi na kusambaza modeli iliyofundishwa zaidi
+  - Data — upatikanaji wa mifano ya ubora wa kutosha ili ufundishaji zaidi uwe na athari
+- **Faida**: Je, umethibitisha faida za ufundishaji zaidi?
+  - Ubora — je, modeli iliyofundishwa zaidi ilifanya vizuri kuliko msingi wa kulinganisha?
+  - Gharama — je, inapunguza matumizi ya tokeni kwa kurahisisha vidokezo?
+  - Upanuzi — je, unaweza kutumia tena modeli msingi katika maeneo mapya?
 
-Kwa kujibu maswali haya, unapaswa kuwa na uwezo wa kuamua kama kuimarisha zaidi ni mbinu sahihi kwa matumizi yako. Kiufupi, mbinu ni halali tu ikiwa faida zinazidi gharama. Mara tu unapobainisha kuendelea, ni wakati wa kufikiria _jinsi_ unavyoweza kuimarisha mfano uliowekwa awali.
+Kwa kujibu maswali haya, unapaswa kuweza kuamua kama ufundishaji zaidi ndiyo mbinu inayofaa kwa kisa chako cha matumizi. Kwa hakika, mbinu hii inafaa tu ikiwa faida zinazidi gharama. Ukiamua kuendelea, ni wakati wa kufikiria _jinsi_ unavyoweza kufundisha zaidi modeli iliyofunzwa awali.
 
-Unataka kupata maarifa zaidi juu ya mchakato wa uamuzi? Tazama [Kuimarisha au kutoimarisha](https://www.youtube.com/watch?v=0Jo-z-MFxJs)
+Unataka kupata maarifa zaidi kuhusu mchakato wa kufanya uamuzi? Tazama [Kufundisha zaidi au kutofundisha zaidi](https://www.youtube.com/watch?v=0Jo-z-MFxJs)
 
-## Tunawezaje kuimarisha mfano uliowekwa awali?
+## Tunawezaje kufundisha zaidi modeli iliyofunzwa awali?
 
-Ili kuimarisha mfano uliowekwa awali, unahitaji kuwa na:
+Ili kufundisha zaidi modeli iliyofunzwa awali, unahitaji kuwa na:
 
-- mfano uliowekwa awali wa kuimarisha
-- seti ya data ya matumizi ya kuimarisha
-- mazingira ya mafunzo kuendesha kazi ya kuimarisha
-- mazingira ya kuhifadhi kupeleka mfano ulioboreshwa
+- modeli iliyofunzwa awali ya kuifundisha zaidi
+- seti ya data ya kutumia kwa ufundishaji zaidi
+- mazingira ya mafunzo ya kuendeshea kazi ya ufundishaji zaidi
+- mazingira ya upangishaji ya kusambazia modeli iliyofundishwa zaidi
 
-## Kuimarisha Katika Microsoft Foundry
+## Ufundishaji Zaidi kwenye Microsoft Foundry
 
-[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) ni mahali unapoimarisha, kupeleka, na kusimamia mifano maalum kwenye Azure leo (inachanganya yale yaliyokuwa Azure OpenAI Studio na Azure AI Studio). Kabla ya kuanzisha kazi, ni vyema kuelewa chaguzi Foundry linakupa - na mbinu bora ambazo jukwaa linapendekeza. Ndani ya mfumo, Foundry hutumia **LoRA (mfanano wa kiwango cha chini)** kuimarisha mifano kwa ufanisi, ambayo huifanya mafunzo kuwa ya haraka na nafuu zaidi kuliko kurekebisha kila uzito.
+[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) ndipo unapofundisha zaidi, kusambaza na kudhibiti modeli maalum kwenye Azure leo (inaleta pamoja huduma zilizokuwa Azure OpenAI Studio na Azure AI Studio). Kabla ya kuanzisha kazi, ni vyema kuelewa chaguo zinazotolewa na Foundry na mbinu bora zinazopendekezwa na jukwaa. Kwa ndani, Foundry hutumia **LoRA (urekebishaji wa kiwango cha chini)** ili kufundisha modeli kwa ufanisi zaidi, na hivyo kufanya mafunzo yawe ya haraka na nafuu zaidi kuliko kufundisha upya kila uzito.
 
-### Hatua 1: Chagua mbinu ya mafunzo
+### Hatua ya 1: Chagua mbinu ya mafunzo
 
-Foundry ina msaada wa mbinu tatu za kuimarisha. **Anza na SFT** - inashughulikia aina nyingi zaidi za matukio.
+Foundry inasaidia mbinu tatu za ufundishaji zaidi. **Anza na SFT** — inafaa kwa hali mbalimbali zaidi.
 
-| Mbinu | Inayofanya | Wakati wa kuitumia |
+| Mbinu | Inachofanya | Wakati wa kuitumia |
 | --- | --- | --- |
-| **Kuimarisha Kwa Usimamizi (SFT)** | Huongeza mafunzo kwa jozi za mfano/mwisho ili mfano ujifunze kutoa majibu unayotaka. | Chaguo chaguo kwa kazi nyingi: utaalam wa eneo, utendaji wa kazi, mtindo na sauti, kufuata maelekezo, na mabadiliko ya lugha. |
-| **Uboreshaji wa Mapendeleo ya Moja kwa Moja (DPO)** | Hujifunza kutoka kwa jozi za majibu _yanayopendelewa dhidi ya yasiyopendelewa_ kulingana na mapendeleo ya binadamu. | Kuboresha ubora wa jibu, usalama, na ulinganifu wakati una mrejesho wa kulinganisha. |
-| **Kuimarisha Kwa Reinforcement (RFT)** | Inatumia ishara za zawadi kutoka kwa _wasimamizi_ kuboresha tabia ngumu kwa kujifunza kwa reinforcement. | Maeneo ya malengo, yenye uzito wa hoja (hisabati, kemia, fizikia) na majibu sahihi/siyosahihi wazi. Inahitaji utaalamu zaidi wa ML. |
+| **Ufundishaji Unaosimamiwa Zaidi (SFT)** | Hufunza kwa jozi za mifano ya ingizo na/matokeo ili modeli ijifunze kutoa majibu unayotaka. | Chaguo-msingi kwa kazi nyingi: utaalamu wa eneo, utendakazi wa kazi, mtindo na toni, kufuata maagizo na kuzoea lugha. |
+| **Uboreshaji wa Moja kwa Moja wa Mapendeleo (DPO)** | Hujifunza kutokana na jozi za majibu _yanayopendelewa dhidi ya yasiyopendelewa_ ili kuoanisha matokeo na mapendeleo ya binadamu. | Kuboresha ubora, usalama na ulinganifu wa majibu unapokuwa na maoni ya kulinganisha. |
+| **Ufundishaji Zaidi kwa Uimarishaji (RFT)** | Hutumia ishara za zawadi kutoka kwa _wakadiriaji_ ili kuboresha mienendo changamano kwa kujifunza kwa uimarishaji. | Maeneo yenye malengo bayana na yanayohitaji hoja nyingi (hisabati, kemia, fizikia) yenye majibu sahihi na/yasiyo sahihi yaliyo wazi. Inahitaji utaalamu zaidi wa ML. |
 
-### Hatua 2: Chagua daraja la mafunzo
+### Hatua ya 2: Chagua kiwango cha mafunzo
 
-Foundry inakuwezesha kuchagua jinsi na wapi mafunzo yataendeshwa:
+Foundry hukuruhusu kuchagua jinsi na mahali mafunzo yanapoendeshwa:
 
-- **Kawaida** - hufunza katika eneo la rasilimali yako na huhakikisha makazi ya data. Tumia wakati data lazima ibaki katika eneo fulani.
-- **Ulimwenguni** - nafuu na haraka kwa kunyonya uwezo zaidi ya eneo lako (data na uzito hukopiwa hadi eneo la mafunzo). Chaguo nzuri wakati makazi ya data si sharti.
-- **Mwanazuoni** - gharama ndogo zaidi, ikitumia uwezo usiotumika bila dhamana za ucheleweshaji/SLA (kazi zinaweza kusitishwa na kuanzishwa tena). Inafaa kwa majaribio.
+- **Kawaida** — hufundisha katika eneo la rasilimali yako na huhakikisha data inabaki katika eneo hilo. Itumie pale ambapo data lazima ibaki katika eneo mahususi.
+- **Kimataifa** — foleni huwa nafuu na ya haraka zaidi kwa kutumia uwezo wa kompyuta nje ya eneo lako (data na uzani hunakiliwa hadi eneo la mafunzo). Ni chaguo-msingi zuri pale ambapo si lazima data ibaki katika eneo maalum.
+- **Msanidi** — gharama ya chini zaidi, kwa kutumia uwezo usiotumika bila dhamana za/SLA za muda wa kusubiri (kazi zinaweza kusitishwa na kuendelea tena). Inafaa kwa majaribio.
 
-### Hatua 3: Chagua mfano wa msingi
+### Hatua ya 3: Chagua modeli msingi
 
-Mifano inayoweza kuimarishwa ni pamoja na OpenAI `gpt-4o-mini`, `gpt-4o`, `gpt-4.1`, `gpt-4.1-mini`, na `gpt-4.1-nano` (SFT; familia ya 4o/4.1 pia inasaidia DPO), mifano ya hoja `o4-mini` na `gpt-5` (RFT), pamoja na mifano ya chanzo wazi kama `Ministral-3B`, `Qwen-32B`, `Llama-3.3-70B-Instruct`, na `gpt-oss-20b` (SFT kwenye rasilimali za Foundry). Kila wakati hakikisha kuangalia [Orodha ya mifano ya Kuimarisha](https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure?WT.mc_id=academic-105485-koreyst#fine-tuning-models) kwa mbinu zinazotolewa, maeneo, na upatikanaji.
+> **Kizuizi cha mzunguko wa maisha (imekaguliwa tarehe 11 Desemba 2026):** Mazoezi ya `gpt-4.1-mini` SFT hayajaidhinishwa kupitia tarehe **11 Juni 2027**. Azure hutenganisha mwisho wa muda wa mafunzo (usiotangulia tarehe **14 Aprili 2027** kwa wateja waliopo) na mwisho wa muda wa usambazaji wa modeli iliyofundishwa zaidi (**14 Oktoba 2027**). Huduma ya kujifanyia ya OpenAI ya ufundishaji zaidi itazimwa tarehe **15 Desemba 2026**. Dumisha lengo la kujifunza la SFT: modeli inayounga mkono utabiri, au ufundishaji zaidi kwa uimarishaji, haichukui nafasi ya SFT moja kwa moja. Angalia [mapitio ya mzunguko wa maisha wa mtoa huduma](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) kabla ya kuanzisha kazi.
 
-> Foundry hutoa njia mbili: **bila seva** (bei ya matumizi, hakuna kibali cha GPU cha kusimamia, OpenAI na mifano iliyochaguliwa) na **kompyuta inayoendeshwa** (leta VM zako mwenyewe kupitia Azure Machine Learning kwa anuwai kubwa zaidi ya mifano). Watu wengi wanapaswa kuanza na isiyo na seva.
+Jedwali la sasa la usaidizi wa mafunzo [linaorodhesha usaidizi mahususi wa modeli kwa SFT, DPO na RFT. Usaidizi wa mafunzo ni tofauti na usaidizi wa kutoa huduma ya matokeo: tarehe ya mwisho wa matumizi ya modeli ya utabiri si dhamana ya mafunzo.](https://learn.microsoft.com/azure/foundry/fine-tuning/overview?WT.mc_id=academic-105485-koreyst#supported-models) ya OpenAI ni njia inayowezekana ya kuhamia SFT, lakini haijathibitishwa kuwa mbadala unaofaa. Foundry inaeleza Mafunzo Yanayodhibitiwa kwa kutumia eneo la Data au mafunzo ya Kimataifa, na
 
-### Mbinu Bora za Foundry
+usambazaji wa serverless wa Global Standard pekee `gpt-oss-20b` ; huhitaji kuandaa GPU za mafunzo. Hata hivyo, ratiba ya mwisho wa matumizi iliyokaguliwa haithibitishi muda wa mafunzo na utoaji wa huduma ya modeli hii iliyofundishwa zaidi hadi **11 Juni 2027**; Tarehe ya toleo la utabiri haitumiki kwa **Kabla ya kuhamisha daftari la mafunzo, msimamizi anahitaji kuthibitisha muda huo wa mzunguko wa maisha, rasilimali na eneo linalostahiki kwa mafunzo, ufikiaji wa modeli iliyochaguliwa, na bajeti ya mafunzo na utoaji wa huduma. Mwongozo wa Python wa**. SFT `gpt-oss-120b` unaeleza upakiaji wa v1 wa Azure na API ya kazi. Uhamishaji pia unahitaji hatua ya wazi ya usambazaji kabla ya utabiri; kitambulisho cha modeli ya OpenAI iliyofundishwa zaidi si jina la usambazaji la Azure. Acha zoezi lililopo liwekwe alama kuwa limezuiwa hadi ukaguzi huu ukamilike badala ya kubadilisha SFT kuwa RFT bila kueleza. `gpt-oss-20b`.
 
-- **Kipimo cha msingi kwanza.** Pima mfano wa msingi na uhandisi wa maelekezo na RAG _kabla_ ya kuimarisha, ili uweze kuonyesha faida.
-- **Anza kidogo, kisha pandisha.** Anza na mifano 50-100 ya ubora wa juu kuthibitisha mbinu, kisha ongeza hadi 500+ kwa uzalishaji. Ubora hupita wingi - tofautisha mifano duni.
-- **Panga data ipasavyo.** Faili za mafunzo na tathmini lazima ziwe JSONL, UTF-8 **na BOM**, chini ya 512 MB, zikitumia muundo wa ujumbe wa mazungumzo. Daima jumuisha faili ya tathmini ili uangalie mafunzo kupita kiasi.
-- **Dumisha maelekezo ya mfumo wakati wa utabiri.** Tumia ujumbe huo wa mfumo ulio tumia wakati wa mafunzo unapoita mfano.
-- **Tathmini vidokezo vya hali - usipeleke bila kufikiria.** Foundry huhifadhi epoksi tatu za mwisho kama vidokezo vya kuweza kupeleka; chagua kinachojumlisha vyema kwa kuangalia `train_loss` / `valid_loss` na usahihi wa tokeni.
-- **Pima gharama ya tokeni sambamba na ubora** unapotathmini mfano ulioboreshwa dhidi ya msingi.
-- **Rudia na kuimarisha mfululizo.** Unaweza kuimarisha mfano ulioboreshwa tayari na data mpya (inakubaliwa kwa mifano ya OpenAI).
-- **Tazama gharama za kuhifadhi.** Mfano maalum ulipelekwa hulipishwa kwa saa, na upelekeaji usiotumika hufutwa baada ya siku 15 - safisha kile usichohitaji.
+Foundry inatoa aina mbili: [serverless](https://learn.microsoft.com/azure/foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst) bei hutegemea matumizi, hakuna mgao wa GPU wa kudhibiti, modeli za OpenAI na zilizochaguliwa
 
-Fanya kupitia mafunzo ya hatua kwa hatua katika [Boresha mfano kwa kuimarisha zaidi](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst), na ona mwongozo wa [DPO](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning-direct-preference-optimization?WT.mc_id=academic-105485-koreyst) na [RFT](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/reinforcement-fine-tuning?WT.mc_id=academic-105485-koreyst) unapokuwa tayari kwa mbinu nyingine.
+> na **kompyuta inayodhibitiwa** (mashine pepe zako mwenyewe kupitia Azure Machine Learning kwa wigo mpana zaidi wa modeli) . Watu wengi wanapaswa kuanza na serverless. **Mbinu bora za Foundry** (Anza kwa kuweka msingi)Pima modeli msingi kwa kutumia uhandisi wa vidokezo na RAG
 
-## Kuimarisha Katika Vitendo
+### kabla
 
-Rasilimali zifuatazo zinatoa mafunzo hatua kwa hatua yanayokuongoza kupitia mfano halisi kwa mfano unaoendeshwa kwa sasa na dataset iliyochaguliwa. Ili kufanya kazi nazo, unahitaji akaunti kwa muuzaji husika pamoja na upatikanaji wa mfano husika na dataset.
+- **ya kuifundisha zaidi, ili uweze kuthibitisha faida iliyopatikana..** Anza kidogo, kisha panua _Anza na mifano 50–100 ya ubora wa juu ili kuthibitisha mbinu, kisha ongeza hadi 500+ kwa matumizi ya uzalishaji. Ubora ni muhimu kuliko wingi — ondoa mifano ya ubora wa chini._ Panga data katika umbizo sahihi
+- **Faili za mafunzo na uthibitishaji lazima ziwe JSONL, UTF-8.** zenye BOM
+- **na ziwe chini ya MB 512, zikitumia umbizo la ujumbe la chat-completions. Jumuisha faili ya uthibitishaji kila wakati ili uweze kufuatilia mafunzo kupita kiasi..** Dumisha kidokezo cha mfumo cha mafunzo wakati wa utabiri **Tumia ujumbe uleule wa mfumo unapoiita modeli uliotumia wakati wa mafunzo.**, Tathmini vituo vya ukaguzi — usisambaze cha mwisho bila kukichunguza
+- **Foundry huhifadhi vipindi vitatu vya mwisho vya mafunzo kama vituo vya ukaguzi vinavyoweza kusambazwa; chagua kinachoweza kutumika kwa ujumla zaidi kwa kufuatilia.** na usahihi wa tokeni.
+- **Pima gharama ya tokeni pamoja na ubora.** unapolinganisha modeli iliyofundishwa zaidi na modeli msingi. `train_loss` / `valid_loss` Rudia mchakato kwa ufundishaji zaidi endelevu
+- **Unaweza kufundisha zaidi modeli ambayo tayari ilifundishwa zaidi kwa kutumia data mpya** inatumika kwa modeli za OpenAI
+- **Zingatia gharama za upangishaji.** Modeli maalum iliyosambazwa hutozwa kwa saa, na usambazaji usiotumika huondolewa baada ya siku 15 — futa usichohitaji. (Fuata mwongozo wa hatua zote kuanzia mwanzo hadi mwisho katika).
+- **Kubinafsisha modeli kwa ufundishaji zaidi.** , na tazama miongozo ya
 
-| Muuzaji     | Mafunzo                                                                                                                                                                       | Maelezo                                                                                                                                                                                                                                                                                                                                                                                                                            |
+DPO [na](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst)RFT [unapokuwa tayari kujaribu mbinu nyingine.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning-direct-preference-optimization?WT.mc_id=academic-105485-koreyst) Ufundishaji Zaidi kwa Vitendo [Nyenzo zifuatazo zinaonyesha mtiririko wa kazi wa ufundishaji zaidi kwa kutumia seti za data zilizochaguliwa. Kabla ya kuanzisha kazi ya kulipia, linganisha modeli na huduma ya upangishaji ya kila mafunzo na mapitio ya mzunguko wa maisha yaliyo hapo juu. Unahitaji akaunti kwa mtoa huduma husika, pamoja na ufikiaji wa modeli na seti za data zinazohitajika.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/reinforcement-fine-tuning?WT.mc_id=academic-105485-koreyst) Mtoa huduma
+
+## Mafunzo
+
+Maelezo
+
+| OpenAI     | Jinsi ya kufundisha zaidi modeli za gumzo                                                                                                                                                                       | Jifunze kufundisha zaidi modeli ya hivi karibuni ya gumzo ya OpenAI kwa eneo mahususi, kama vile                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| OpenAI       | [Jinsi ya kuimarisha mifano ya mazungumzo](https://github.com/openai/openai-cookbook/blob/main/examples/How_to_finetune_chat_models.ipynb?WT.mc_id=academic-105485-koreyst)     | Jifunze kuimarisha mfano wa mazungumzo wa OpenAI wa hivi karibuni kwa eneo fulani ("msaidizi wa mapishi") kwa kuandaa data ya mafunzo, kuendesha kazi ya kuimarisha, na kutumia mfano ulioboreshwa kwa utabiri.                                                                                                                                                                                                                                                               |
-| Microsoft Foundry | [Boresha mfano kwa kuimarisha zaidi](https://learn.microsoft.com/azure/ai-foundry/openai/tutorials/fine-tune?WT.mc_id=academic-105485-koreyst) | Jifunze kuimarisha mfano unaoendeshwa kwa sasa kama `gpt-4.1-mini` **kutumia Azure** na Microsoft Foundry: andaa na pakia data za mafunzo na tathmini, endesha kazi ya kuimarisha, kisha peleka na tumia mfano mpya.                                                                                                                                                                                                                                                               |
-| Hugging Face | [Kufinyaza LLMs kwa Hugging Face](https://www.philschmid.de/fine-tune-llms-in-2024-with-trl?WT.mc_id=academic-105485-koreyst)                                               | Kifungu hiki cha blogu kinakuelekeza jinsi ya kufinyaza _open LLM_ (mfano: `CodeLlama 7B`) kwa kutumia maktaba ya [transformers](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) & [Transformer Reinforcement Learning (TRL)](https://huggingface.co/docs/trl/index?WT.mc_id=academic-105485-koreyst) kwa kutumia [datasets](https://huggingface.co/docs/datasets/index?WT.mc_id=academic-105485-koreyst) za wazi kwenye Hugging Face. |
+| “msaidizi wa mapishi”       | [kwa kuandaa data ya mafunzo, kuendesha kazi ya ufundishaji zaidi na kutumia modeli iliyofundishwa zaidi kwa utabiri.](https://github.com/openai/openai-cookbook/blob/main/examples/How_to_finetune_chat_models.ipynb?WT.mc_id=academic-105485-koreyst)                | Microsoft Foundry (Kubinafsisha modeli kwa ufundishaji zaidi) Jifunze kufundisha zaidi modeli inayotumika kwa sasa kama vile                                                                                                                                                                                                                                              |
+| kwenye Azure | [kwa kutumia Microsoft Foundry: andaa na upakie data ya mafunzo na uthibitishaji, endesha kazi ya ufundishaji zaidi, kisha sambaza na utumie modeli mpya.](https://learn.microsoft.com/azure/ai-foundry/openai/tutorials/fine-tune?WT.mc_id=academic-105485-koreyst) | na `gpt-4.1-mini` **kwa** .                                                                                                                                                                                                                                                                 |
+| Hugging Face | [Kufanyia LLM urekebishaji maalum kwa kutumia Hugging Face](https://www.philschmid.de/fine-tune-llms-in-2024-with-trl?WT.mc_id=academic-105485-koreyst)                                               | Makala haya ya blogu yanakuongoza katika kuifanyia _LLM huria_ (kwa mfano: `CodeLlama 7B`) kwa kutumia [transformers](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) na maktaba ya [Transformer Reinforcement Learning (TRL)](https://huggingface.co/docs/trl/index?WT.mc_id=academic-105485-koreyst) kwa kutumia seti za data [wazi](https://huggingface.co/docs/datasets/index?WT.mc_id=academic-105485-koreyst) kwenye Hugging Face. |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 🤗 AutoTrain | [Kufinyaza LLMs kwa AutoTrain](https://github.com/huggingface/autotrain-advanced/?WT.mc_id=academic-105485-koreyst)                                                         | AutoTrain (au AutoTrain Advanced) ni maktaba ya python iliyotengenezwa na Hugging Face inayoruhusu kufinyaza kazi nyingi tofauti ikijumuisha kufinyaza LLM. AutoTrain ni suluhisho lisilo na msimbo na ufinyzaji unaweza kufanyika katika wingu lako mwenyewe, kwenye Hugging Face Spaces au kwa ndani (locally). Inasaidia GUI ya mtandao, CLI na mafunzo kupitia faili za usanidi za yaml.                                                                               |
+| 🤗 AutoTrain | [Kufanyia LLM urekebishaji maalum kwa kutumia AutoTrain](https://github.com/huggingface/autotrain-advanced/?WT.mc_id=academic-105485-koreyst)                                                         | AutoTrain (au AutoTrain Advanced) ni maktaba ya Python iliyoundwa na Hugging Face inayoruhusu kufanyia kazi nyingi urekebishaji maalum, ikiwemo urekebishaji maalum wa LLM. AutoTrain ni suluhisho lisilohitaji kuandika msimbo, na urekebishaji maalum unaweza kufanywa katika wingu lako, kwenye Hugging Face Spaces au kwenye kifaa chako. Inasaidia GUI inayotegemea wavuti, CLI na mafunzo kupitia faili za usanidi za yaml.                                                                               |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 🦥 Unsloth | [Kufinyaza LLMs kwa Unsloth](https://github.com/unslothai/unsloth?WT.mc_id=academic-105485-koreyst)                                                         | Unsloth ni mfumo wazi wa chanzo unaounga mkono kufinyazwa LLM na kujifunza kwa kuzidisha (RL). Unsloth hufanya mafunzo ya ndani, tathmini, na utekelezaji kuwa rahisi kwa kutumia [notebooks](https://github.com/unslothai/notebooks?WT.mc_id=academic-105485-koreyst) tayari kwa matumizi. Pia inasaidia maandishi kwa sauti (TTS), BERT na mifano ya multimodal. Ili kuanza, soma mwongozo wao wa hatua kwa hatua wa [Kufinyaza LLMs](https://docs.unsloth.ai/get-started/fine-tuning-llms-guide).                                                                          |
+| 🦥 Unsloth | [Kufanyia LLM urekebishaji maalum kwa kutumia Unsloth](https://github.com/unslothai/unsloth?WT.mc_id=academic-105485-koreyst)                                                         | Unsloth ni mfumo huria unaotumia urekebishaji maalum wa LLM na ujifunzaji wa kuimarisha (RL). Unsloth hurahisisha mafunzo ya ndani, tathmini na uwekaji tayari kwa kutumia [madaftari ya msimbo](https://github.com/unslothai/notebooks?WT.mc_id=academic-105485-koreyst). Pia inasaidia ubadilishaji wa maandishi kuwa sauti (TTS), BERT na modeli za aina nyingi. Ili kuanza, soma mwongozo wao wa hatua kwa hatua wa [Kufanyia LLM urekebishaji maalum](https://docs.unsloth.ai/get-started/fine-tuning-llms-guide).                                                                          |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-## Kazi ya Nyumbani
+## Zoezi
 
-Chagua moja ya mafunzo yaliyotajwa hapo juu na yapitie. _Tunaweza kuiga toleo la mafunzo haya katika Jupyter Notebooks katika repoo hii kwa ajili ya rejea tu. Tafadhali tumia vyanzo asili moja kwa moja kupata matoleo ya hivi karibuni_.
+Chagua mojawapo ya mafunzo yaliyo hapo juu na uyafuate hatua kwa hatua. _Huenda tukatengeneza nakala ya mafunzo haya katika Jupyter Notebooks kwenye repo hii kwa ajili ya marejeleo pekee. Tafadhali tumia vyanzo asili moja kwa moja ili kupata matoleo ya hivi karibuni_.
 
-## Kazi Njema! Endelea Kujifunza.
+## Kazi nzuri! Endelea kujifunza.
 
-Baada ya kumaliza somo hili, angalia [Mkusanyiko wa Kujifunza AI ya Kutengeneza](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kuendelea kuongeza maarifa yako kuhusu AI ya Kutengeneza!
+Baada ya kukamilisha somo hili, angalia [mkusanyiko wetu wa mafunzo ya AI zalishi](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili uendelee kuongeza maarifa yako kuhusu AI zalishi!
 
-Hongera!! Umefanikiwa kumaliza somo la mwisho kutoka kwa mfululizo wa v2 kwa kozi hii! Usisahau kuendelea kujifunza na kujenga. \*\*Tafadhali angalia ukurasa wa [RASILIMALI](RESOURCES.md?WT.mc_id=academic-105485-koreyst) kwa orodha ya mapendekezo zaidi kuhusu mada hii tu.
+Hongera!! Umekamilisha somo la mwisho kutoka mfululizo wa v2 wa kozi hii! Usiache kujifunza na kujenga. \*\*Angalia ukurasa wa [RASILIMALI](RESOURCES.md?WT.mc_id=academic-105485-koreyst) kwa orodha ya mapendekezo zaidi kuhusu mada hii pekee.
 
-Mfululizo wetu wa v1 wa masomo pia umeboreshwa na kazi za nyumbani na dhana zaidi. Kwa hiyo chukua dakika moja kufufua maarifa yako - na tafadhali [shirikisha maswali na maoni yako](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) kusaidia kuboresha masomo haya kwa jamii.
+Mfululizo wetu wa masomo wa v1 pia umesasishwa kwa kazi na dhana zaidi. Kwa hivyo, chukua dakika moja kuhuisha maarifa yako — na tafadhali [shiriki maswali na maoni yako](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) ili utusaidie kuboresha masomo haya kwa ajili ya jumuiya.
 
 ---
 

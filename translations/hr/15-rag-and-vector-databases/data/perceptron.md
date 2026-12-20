@@ -1,6 +1,6 @@
-# Uvod u neuronske mreže: Perceptron
+# Uvod u neuronske mreže: perceptron
 
-Jedan od prvih pokušaja implementacije nečega sličnog modernoj neuronskoj mreži napravio je Frank Rosenblatt iz Cornell Aeronautical Laboratory 1957. godine. Bila je to hardverska implementacija nazvana "Mark-1", dizajnirana za prepoznavanje primitivnih geometrijskih oblika, poput trokuta, kvadrata i krugova.
+Jedan od prvih pokušaja izrade nečega nalik modernoj neuronskoj mreži izveo je Frank Rosenblatt iz Cornellova aeronautičkog laboratorija 1957. godine. Riječ je o hardverskoj izvedbi nazvanoj „Mark-1”, osmišljenoj za prepoznavanje jednostavnih geometrijskih likova, poput trokuta, kvadrata i krugova.
 
 |      |      |
 |--------------|-----------|
@@ -8,38 +8,38 @@ Jedan od prvih pokušaja implementacije nečega sličnog modernoj neuronskoj mre
 
 > Slike s Wikipedije
 
-Ulazna slika predstavljena je nizom od 20x20 fotocelija, tako da je neuronska mreža imala 400 ulaza i jedan binarni izlaz. Jednostavna mreža sadržavala je jedan neuron, također nazvan **threshold logic unit**. Težine neuronske mreže djelovale su poput potenciometara koji su zahtijevali ručno podešavanje tijekom faze učenja.
+Ulazna slika predstavljena je nizom od 20 × 20 fotoćelija, pa je neuronska mreža imala 400 ulaza i jedan binarni izlaz. Jednostavna mreža sadržavala je jedan neuron, koji se naziva i **pragovnom logičkom jedinicom**. Težine neuronske mreže funkcionirale su poput potenciometara koje je tijekom faze treniranja trebalo ručno namještati.
 
-> ✅ Potenciometar je uređaj koji korisniku omogućuje podešavanje otpora u krugu.
+> ✅ Potenciometar je uređaj koji korisniku omogućuje podešavanje otpora u strujnom krugu.
 
-> The New York Times je tada pisao o perceptronu: *zametak elektroničkog računala za koje [Mornarica] očekuje da će moći hodati, govoriti, vidjeti, pisati, reproducirati se i biti svjesno svog postojanja.*
+> The New York Times tada je pisao o perceptronu: *zametak elektroničkog računala za koje [the Navy] očekuje da će moći hodati, govoriti, vidjeti, pisati, razmnožavati se i biti svjesno vlastitog postojanja.*
 
 ## Model perceptrona
 
-Pretpostavimo da u našem modelu imamo N značajki, u kojem slučaju bi ulazni vektor bio vektor veličine N. Perceptron je model **binarne klasifikacije**, tj. može razlikovati dvije klase ulaznih podataka. Pretpostavit ćemo da za svaki ulazni vektor x izlaz našeg perceptrona može biti +1 ili -1, ovisno o klasi. Izlaz se računa pomoću formule:
+Pretpostavimo da naš model ima N značajki; u tom bi slučaju ulazni vektor bio vektor veličine N. Perceptron je **binarni klasifikacijski** model, tj. može razlikovati dvije klase ulaznih podataka. Pretpostavit ćemo da će za svaki ulazni vektor x izlaz našeg perceptrona biti ili +1 ili -1, ovisno o klasi. Izlaz će se izračunati prema formuli:
 
 y(x) = f(w<sup>T</sup>x)
 
-gdje je f funkcija aktivacije stepenice
+gdje je f stepenasta aktivacijska funkcija
 
-## Trening perceptrona
+## Treniranje perceptrona
 
-Za treniranje perceptrona potrebno je pronaći vektor težina w koji ispravno klasificira većinu vrijednosti, tj. rezultira najmanjom **pogreškom**. Ta se pogreška definira pomoću **perceptron kriterija** na sljedeći način:
+Da bismo istrenirali perceptron, trebamo pronaći vektor težina w koji ispravno klasificira većinu vrijednosti, odnosno daje najmanju **pogrešku**. Ta je pogreška definirana **kriterijem perceptrona** na sljedeći način:
 
-E(w) = -∑w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
+E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
 gdje:
 
-* zbroj se računa preko onih podataka za učenje i koji rezultiraju pogrešnom klasifikacijom
-* x<sub>i</sub> su ulazni podaci, a t<sub>i</sub> je ili -1 ili +1 za negativne odnosno pozitivne primjere.
+* zbroj se računa za one podatkovne točke i iz skupa za treniranje koje su pogrešno klasificirane
+* x<sub>i</sub> je ulazni podatak, a t<sub>i</sub> za negativne i pozitivne primjere iznosi -1, odnosno +1.
 
-Ovaj kriterij se smatra funkcijom težina w, i potrebno ga je minimizirati. Često se koristi metoda zvana **gradijentni spust**, pri čemu započinjemo s nekim početnim težinama w<sup>(0)</sup>, a zatim na svakom koraku ažuriramo težine prema formuli:
+Ovaj se kriterij smatra funkcijom težina w i trebamo ga minimizirati. Često se primjenjuje metoda koja se naziva **gradijentni spust** pri čemu počinjemo s početnim težinama w<sup>(0)</sup>, a zatim u svakom koraku ažuriramo težine prema formuli:
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> - η∇E(w)
+w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Ovdje je η tzv. **stopa učenja**, a ∇E(w) označava **gradijent** funkcije E. Nakon izračuna gradijenta, dobivamo
+Ovdje &eta; je takozvana **stopa učenja**, a &nabla;E(w) označava **gradijent** od E. Nakon što izračunamo gradijent, dobivamo
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> + ∑ηx<sub>i</sub>t<sub>i</sub>
+w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
 Algoritam u Pythonu izgleda ovako:
 
@@ -65,25 +65,29 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Zaključak
 
-U ovoj lekciji ste naučili o perceptronu, modelu binarne klasifikacije, i kako ga trenirati koristeći vektor težina.
+U ovoj ste lekciji naučili što je perceptron, model binarne klasifikacije, i kako ga trenirati pomoću vektora težina.
 
 ## 🚀 Izazov
 
-Ako želite pokušati izgraditi vlastiti perceptron, isprobajte ovaj laboratorij na Microsoft Learn koji koristi Azure ML dizajner
+Ako želite pokušati izraditi vlastiti perceptron, isprobajte ovaj praktikum na Microsoft Learnu, koji upotrebljava Azure ML designer
 
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Da biste vidjeli kako možemo koristiti perceptron za rješavanje jednostavnih problema kao i problema iz stvarnog života, te nastavili s učenjem - posjetite Perceptron bilježnicu.
+Da biste vidjeli kako perceptronom možemo riješiti jednostavan, ali i stvarni problem te nastavili učiti, otvorite bilježnicu Perceptron.
 
-Evo i zanimljivog članka o perceptronima.
+Ovdje je i zanimljiv članak o perceptronima.
 
 ## Zadatak
 
-U ovoj lekciji implementirali smo perceptron za zadatak binarne klasifikacije i koristili ga za klasifikaciju između dvije rukom napisane znamenke. U ovom laboratoriju traži se da u potpunosti riješite problem klasifikacije znamenki, tj. odredite koja znamenka najvjerojatnije odgovara danoj slici.
+U ovoj smo lekciji implementirali perceptron za zadatak binarne klasifikacije i upotrijebili ga za razlikovanje dviju rukom napisanih znamenki. U ovoj vježbi trebate u potpunosti riješiti problem klasifikacije znamenki, tj. odrediti koja znamenka najvjerojatnije odgovara zadanoj slici.
 
 * Upute
 * Bilježnica
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni ljudski prijevod. Ne snosimo odgovornost za bilo kakve nesporazume ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

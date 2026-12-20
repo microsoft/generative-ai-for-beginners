@@ -1,8 +1,8 @@
 # Periksa URL Rusak
 
-Kami telah mendeteksi secara otomatis URL rusak berikut di file Anda. Tinjau dan perbaiki jalurnya untuk mengatasi masalah ini.
+Kami telah mendeteksi URL rusak berikut secara otomatis di file Anda. Tinjau dan perbaiki jalurnya untuk mengatasi masalah ini.
 
-Periksa jalur file dan URL rusak terkait di dalamnya.
+Periksa jalur file dan URL rusak yang terkait di dalamnya.
  Untuk detail selengkapnya, lihat Panduan Kontribusi kami.
 
 | Jalur Lengkap File | Masalah |

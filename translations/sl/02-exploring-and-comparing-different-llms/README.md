@@ -4,203 +4,203 @@
 
 > _Kliknite zgornjo sliko za ogled videoposnetka te lekcije_
 
-V prejšnji lekciji smo videli, kako generativna umetna inteligenca spreminja tehnološko okolje, kako delujejo veliki jezikovni modeli (LLM-ji) in kako jih lahko podjetje – kot je naše zagonsko podjetje – uporabi za svoje primere uporabe in rast! V tem poglavju želimo primerjati različne vrste velikih jezikovnih modelov (LLM-jev), da bi razumeli njihove prednosti in slabosti.
+V prejšnji lekciji smo videli, kako generativna umetna inteligenca spreminja tehnološko okolje, kako delujejo veliki jezikovni modeli (LLM-ji) in kako jih lahko podjetje – kot naše zagonsko podjetje – uporabi za svoje primere uporabe in raste! V tem poglavju bomo primerjali različne vrste velikih jezikovnih modelov (LLM-jev) da bi razumeli njihove prednosti in slabosti.
 
-Naslednji korak na poti našega zagonskega podjetja je raziskati trenutno okolje LLM-jev in ugotoviti, kateri so primerni za naš primer uporabe.
+Naslednji korak na poti našega zagonskega podjetja je raziskovanje trenutnega okolja LLM-jev in ugotavljanje, kateri modeli so primerni za naš primer uporabe.
 
 ## Uvod
 
-Ta lekcija obravnava:
+V tej lekciji bomo obravnavali:
 
 - Različne vrste LLM-jev v trenutnem okolju.
-- Preizkušanje, iteriranje in primerjanje različnih modelov za vaš primer uporabe v Azure.
-- Kako uvesti LLM.
+- Preizkušanje, iteriranje in primerjanje različnih modelov za vaš primer uporabe v okolju Azure.
+- Kako namestiti LLM.
 
-## Cilji učenja
+## Učni cilji
 
-Po koncu te lekcije boste znali:
+Po zaključku te lekcije boste znali:
 
-- Izbrati pravi model za svoj primer uporabe.
-- Razumeti, kako preizkusiti model, iterirati in izboljšati njegovo zmogljivost.
-- Vedeti, kako podjetja uvajajo modele.
+- Izbrati ustrezen model za svoj primer uporabe.
+- Razumeti, kako preizkušati, iterirati in izboljševati zmogljivost svojega modela.
+- Vedeti, kako podjetja nameščajo modele.
 
 ## Razumevanje različnih vrst LLM-jev
 
-LLM-je lahko razvrstimo na več načinov glede na njihovo arhitekturo, podatke za učenje in primer uporabe. Razumevanje teh razlik bo našemu zagonskemu podjetju pomagalo izbrati pravi model za določen scenarij ter razumeti, kako preizkušati model, iterirati in izboljševati njegovo zmogljivost.
+LLM-je lahko razvrščamo na več načinov glede na njihovo arhitekturo, učne podatke in primer uporabe. Razumevanje teh razlik bo našemu zagonskemu podjetju pomagalo izbrati ustrezen model za dani scenarij ter razumeti, kako preizkušati, iterirati in izboljševati zmogljivost.
 
-Obstaja veliko različnih vrst modelov LLM; izbira modela je odvisna od tega, za kaj ga nameravate uporabljati, kakšne podatke imate, koliko ste pripravljeni plačati in še več.
+Obstaja veliko različnih vrst modelov LLM; izbira modela je odvisna od tega, za kaj ga nameravate uporabljati, katere podatke imate, koliko ste pripravljeni plačati in še od česa.
 
-Glede na to, ali nameravate modele uporabljati za ustvarjanje besedila, zvoka, videa, slik in podobno, boste morda izbrali drugo vrsto modela.
+Glede na to, ali nameravate modele uporabljati za besedilo, zvok, video, ustvarjanje slik in podobno, se boste morda odločili za drugo vrsto modela.
 
-- **Prepoznavanje zvoka in govora**. Modeli tipa Whisper so še vedno uporabni splošnonamenski modeli za prepoznavanje govora, vendar so med novejšimi možnostmi za produkcijska okolja tudi novejši modeli za pretvorbo govora v besedilo, kot so `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` in različice za diarizacijo. Za svoj scenarij ocenite jezikovno pokritost, diarizacijo, podporo za sprotno obdelavo, zakasnitev in stroške. Več informacij najdete v [dokumentaciji za pretvorbo govora v besedilo OpenAI](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst).
+- **Prepoznavanje zvoka in govora**. Modeli v slogu Whisper so še vedno uporabni splošnonamenski modeli za prepoznavanje govora, vendar so med današnjimi možnostmi za produkcijsko uporabo tudi novejši modeli za pretvorbo govora v besedilo, kot je `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, ter različice z diarizacijo. Za svoj scenarij ocenite jezikovno pokritost, diarizacijo, podporo za sprotno obdelavo, zakasnitev in stroške. Več preberite v [dokumentaciji OpenAI za pretvorbo govora v besedilo](https://platform.openai.com/docs/guides/speech-to-text?WT.mc_id=academic-105485-koreyst).
 
-- **Ustvarjanje slik**. DALL-E in Midjourney sta znani možnosti za ustvarjanje slik, vendar se trenutni API-ji za slike OpenAI osredotočajo na modele GPT Image, kot je `gpt-image-2`, medtem ko so pogoste izbire tudi Stable Diffusion, Imagen, Flux in druge družine modelov. Primerjajte upoštevanje pozivov, podporo za urejanje, nadzor sloga, varnostne zahteve in licenciranje. Več informacij najdete v [vodniku za ustvarjanje slik OpenAI](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) in 9. poglavju tega učnega načrta.
+- **Ustvarjanje slik**. DALL-E in Midjourney sta dobro znani možnosti za ustvarjanje slik, vendar se današnji API-ji OpenAI za slike osredotočajo na modele GPT Image, kot je `gpt-image-2`, med pogostimi možnostmi pa so tudi Stable Diffusion, Imagen, Flux in druge družine modelov. Primerjajte upoštevanje pozivov, podporo za urejanje, nadzor sloga, varnostne zahteve in licenciranje. Več preberite v [vodniku OpenAI za ustvarjanje slik](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst) in 9. poglavju tega učnega načrta.
 
-- **Ustvarjanje besedila**. Besedilni modeli zdaj vključujejo najsodobnejše modele, modele za sklepanje, manjše modele z majhno zakasnitvijo in modele z odprtimi utežmi. Med trenutne primere spadajo modeli OpenAI GPT-5.x, modeli Anthropic Claude 4.x, modeli Google Gemini 3.x, modeli Meta Llama 4 in modeli Mistral. Modela ne izbirajte samo na podlagi datuma izdaje ali cene; primerjajte kakovost pri izvajanju nalog, zakasnitev, kontekstno okno, uporabo orodij, varnostno vedenje, regionalno razpoložljivost in skupne stroške. [Katalog modelov Microsoft Foundry](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) je dobro mesto za primerjavo modelov, ki so na voljo v Azure.
+- **Ustvarjanje besedila**. Besedilni modeli danes zajemajo najnaprednejše modele, modele za sklepanje, manjše modele z majhno zakasnitvijo in modele z odprtimi utežmi. Med aktualne primere spadajo modeli OpenAI GPT-5.x, Anthropic Claude 4.x, Google Gemini 3.x, Meta Llama 4 in modeli Mistral. Pri izbiri se ne ravnajte samo po datumu izdaje ali ceni; primerjajte kakovost pri posameznih nalogah, zakasnitev, velikost kontekstnega okna, uporabo orodij, varnostno vedenje, regionalno razpoložljivost in skupne stroške. Dober vir za primerjavo je [katalog modelov Microsoft Foundry](https://ai.azure.com/catalog?WT.mc_id=academic-105485-koreyst) v katerem lahko primerjate modele, ki so na voljo v okolju Azure.
 
-- **Večmodalnost**. Številni trenutni modeli lahko obdelujejo več kot le besedilo. Nekateri sprejemajo slikovne, zvočne ali video vhode; nekateri lahko kličejo orodja; specializirani modeli pa lahko ustvarjajo slike, zvok ali video. Trenutni modeli OpenAI na primer podpirajo besedilne in slikovne vhode, modeli Gemini lahko glede na različico podpirajo besedilne, kodne, slikovne, zvočne in video vhode, Llama 4 Scout in Maverick pa sta večmodalna modela z odprtimi utežmi, ki sta večmodalna že po zasnovi. Preden okoli modela zgradite potek dela, vedno preverite kartico modela in se prepričajte, katere vhodne in izhodne modalnosti podpira.
+- **Večmodalnost**. Številni današnji modeli lahko obdelujejo več kot le besedilo. Nekateri sprejemajo slikovne, zvočne ali video vhode, nekateri lahko kličejo orodja, specializirani modeli pa lahko ustvarjajo slike, zvok ali video. Današnji modeli OpenAI na primer podpirajo besedilne in slikovne vhode, modeli Gemini lahko glede na različico podpirajo besedilne, kodne, slikovne, zvočne in video vhode, Llama 4 Scout in Maverick pa sta večmodalna modela z odprtimi utežmi. Preden na določenem modelu zasnujete potek dela, vedno preverite njegovo kartico modela in podprte vhodne ter izhodne modalnosti.
 
-Z izbiro modela dobite nekaj osnovnih zmogljivosti, vendar te morda ne bodo zadostovale. Pogosto imate podatke, značilne za svoje podjetje, s katerimi morate nekako seznaniti LLM. Na voljo je več različnih pristopov; več o tem v naslednjih razdelkih.
+Z izbiro modela pridobite nekatere osnovne zmogljivosti, ki pa morda ne bodo zadostovale. Pogosto ima podjetje podatke, s katerimi morate nekako seznaniti LLM. Na voljo je več različnih pristopov; o njih več v naslednjih razdelkih.
 
-### Temeljni modeli v primerjavi z LLM-ji
+### Temeljni modeli in LLM-ji
 
-Izraz »temeljni model« so [uvedli raziskovalci z univerze Stanford](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) in ga opredelili kot model umetne inteligence, ki izpolnjuje nekatera merila, na primer:
+Izraz temeljni model so [uvedli raziskovalci univerze Stanford](https://arxiv.org/abs/2108.07258?WT.mc_id=academic-105485-koreyst) in ga opredelili kot model umetne inteligence, ki izpolnjuje nekatera merila, na primer:
 
-- **Učijo se z nenadzorovanim ali samonadzorovanim učenjem**, kar pomeni, da se učijo na neoznačenih večmodalnih podatkih in za učni proces ne potrebujejo človeškega označevanja podatkov.
-- **Gre za zelo velike modele**, ki temeljijo na zelo globokih nevronskih mrežah, naučenih na milijardah parametrov.
-- **Običajno so namenjeni temu, da služijo kot »temelj« za druge modele**, kar pomeni, da jih je mogoče uporabiti kot izhodišče za gradnjo drugih modelov, na primer z natančnim prilagajanjem.
+- **Učijo se z nenadzorovanim ali samonadzorovanim učenjem**, kar pomeni, da se učijo na neoznačenih večmodalnih podatkih in za njihov učni proces ni potrebno človeško označevanje podatkov.
+- **So zelo veliki modeli**, ki temeljijo na zelo globokih nevronskih mrežah, naučenih na milijardah parametrov.
+- **Običajno so namenjeni temu, da služijo kot »temelj« za druge modele**, kar pomeni, da se lahko uporabijo kot izhodišče za gradnjo drugih modelov, na primer z natančnim prilagajanjem.
 
-![Temeljni modeli v primerjavi z LLM-ji](../../../translated_images/sl/FoundationModel.e4859dbb7a825c94.webp?WT.mc_id=academic-105485-koreyst)
+![Temeljni modeli in LLM-ji](../../../translated_images/sl/FoundationModel.e4859dbb7a825c94.webp?WT.mc_id=academic-105485-koreyst)
 
-Vir slike: [Bistveni vodnik po temeljnih modelih in velikih jezikovnih modelih | avtor Babar M Bhatti | Medium
+Vir slike: [Essential Guide to Foundation Models and Large Language Models | avtorja Babarja M Bhattija | Medium
 ](https://thebabar.medium.com/essential-guide-to-foundation-models-and-large-language-models-27dab58f7404)
 
-Za dodatno pojasnitev te razlike si oglejmo ChatGPT kot zgodovinski primer. Zgodnje različice ChatGPT so kot temeljni model uporabljale GPT-3.5. OpenAI je nato uporabil podatke, značilne za klepet, in tehnike usklajevanja, da je ustvaril prilagojeno različico, ki se je bolje obnesla v pogovornih scenarijih, kot so klepetalni roboti. Sodobne storitve umetne inteligence pogosto preklapljajo med več različicami modelov, zato ime storitve in ime osnovnega modela nista vedno enaka.
+Za dodatno pojasnitev te razlike si oglejmo ChatGPT kot zgodovinski primer. Zgodnje različice ChatGPT so kot temeljni model uporabljale GPT-3.5. OpenAI je nato uporabil podatke, značilne za pogovore, in tehnike poravnave ter ustvaril prilagojeno različico, ki se je bolje obnesla v pogovornih scenarijih, na primer pri klepetalnih robotih. Sodobne storitve umetne inteligence pogosto preklapljajo med več različicami modelov, zato ime storitve in ime modela v njenem ozadju nista vedno enaka.
 
 ![Temeljni model](../../../translated_images/sl/Multimodal.2c389c6439e0fc51.webp?WT.mc_id=academic-105485-koreyst)
 
 Vir slike: [2108.07258.pdf (arxiv.org)](https://arxiv.org/pdf/2108.07258.pdf?WT.mc_id=academic-105485-koreyst)
 
-### Modeli z odprtimi utežmi/odprtokodni modeli v primerjavi z lastniškimi modeli
+### Odprte uteži/odprtokodni modeli in lastniški modeli
 
-LLM-je lahko razvrstimo tudi glede na to, ali imajo odprte uteži, so odprtokodni ali lastniški.
+LLM-je lahko razvrščamo tudi glede na to, ali imajo odprte uteži, so odprtokodni ali lastniški.
 
-Odprtokodni modeli in modeli z odprtimi utežmi omogočajo pregled, prenos ali prilagajanje artefaktov modela, vendar se njihove licence razlikujejo. Nekateri so v celoti odprtokodni, drugi pa so modeli z odprtimi utežmi, za katere veljajo omejitve uporabe. Uporabni so lahko, kadar podjetje potrebuje več nadzora nad uvedbo, lokacijo podatkov, stroški ali prilagajanjem. Vendar morajo ekipe pred uporabo v produkciji še vedno pregledati licenčne pogoje, stroške zagotavljanja storitve, vzdrževanje, varnostne posodobitve in kakovost vrednotenja. Med primere spadajo [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), nekateri [modeli Mistral](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst) in številni modeli, gostovani na [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst).
+Pri odprtokodnih modelih in modelih z odprtimi utežmi so artefakti modela na voljo za pregled, prenos ali prilagoditev, vendar se njihove licence razlikujejo. Nekateri so povsem odprtokodni, drugi pa so modeli z odprtimi utežmi, za katere veljajo omejitve uporabe. Uporabni so lahko, kadar podjetje potrebuje več nadzora nad uvajanjem, lokacijo podatkov, stroški ali prilagajanjem. Pred uporabo v produkciji pa morajo ekipe še vedno pregledati licenčne pogoje, stroške streženja, vzdrževanje, varnostne posodobitve in kakovost vrednotenja. Med primere spadajo [Meta Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/?WT.mc_id=academic-105485-koreyst), nekateri modeli [Mistral](https://docs.mistral.ai/models/overview?WT.mc_id=academic-105485-koreyst)in številni modeli, gostovani na platformi [Hugging Face](https://huggingface.co/models?WT.mc_id=academic-105485-koreyst).
 
-Lastniške modele ima v lasti in jih gosti ponudnik. Ti modeli so pogosto optimizirani za upravljano produkcijsko uporabo ter lahko ponujajo kakovostno podporo, varnostne sisteme, integracijo orodij in razširljivost. Vendar stranke običajno ne morejo pregledovati ali spreminjati uteži modela, zato morajo preveriti pogoje ponudnika glede zasebnosti, hrambe podatkov, skladnosti in sprejemljive uporabe. Med primere spadajo [modeli OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst) in [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst).
+Lastniške modele ima v lasti in jih gosti ponudnik. Ti modeli so pogosto optimizirani za upravljano produkcijsko uporabo ter lahko zagotavljajo dobro podporo, varnostne sisteme, integracijo orodij in razširljivost. Stranke običajno ne morejo pregledati ali spreminjati uteži modela, zato morajo preveriti ponudnikove pogoje glede zasebnosti, hrambe podatkov, skladnosti in sprejemljive uporabe. Med primere spadajo [modeli OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst), [Google Gemini](https://deepmind.google/models/gemini/pro/?WT.mc_id=academic-105485-koreyst), in [Anthropic Claude](https://platform.claude.com/docs/en/about-claude/models/overview?WT.mc_id=academic-105485-koreyst).
 
-### Vdelave v primerjavi z ustvarjanjem slik ter ustvarjanjem besedila in kode
+### Vdelave, ustvarjanje slik ter ustvarjanje besedila in kode
 
-LLM-je lahko razvrstimo tudi glede na to, kakšen izhod ustvarjajo.
+LLM-je lahko razvrščamo tudi glede na izhod, ki ga ustvarjajo.
 
-Vdelave so nabor modelov, ki lahko besedilo pretvorijo v številčno obliko, imenovano vdelava, ki je številčna predstavitev vhodnega besedila. Vdelave strojem olajšajo razumevanje odnosov med besedami ali stavki. Kot vhode jih lahko uporabljajo drugi modeli, na primer modeli za razvrščanje ali gručenje, ki se bolje obnesejo pri številčnih podatkih. Modeli za vdelave se pogosto uporabljajo pri prenosnem učenju, pri katerem je model naučen za nadomestno nalogo, za katero je na voljo veliko podatkov, nato pa se uteži modela (vdelave) znova uporabijo pri drugih nadaljnjih nalogah. Primer te kategorije so [vdelave OpenAI](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
+Vdelave so modeli, ki lahko besedilo pretvorijo v številsko obliko, imenovano vdelava, ki predstavlja številski prikaz vhodnega besedila. Vdelave strojem olajšajo razumevanje odnosov med besedami ali stavki, drugi modeli pa jih lahko uporabijo kot vhode, na primer modeli za razvrščanje ali gručenje, ki se bolje obnesejo pri numeričnih podatkih. Modeli za vdelave se pogosto uporabljajo pri prenosnem učenju: model se zgradi za nadomestno nalogo, za katero je na voljo veliko podatkov, nato pa se uteži modela (vdelav) znova uporabijo za druge nadaljnje naloge. Primer te kategorije so [vdelave OpenAI](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
 
 ![Vdelava](../../../translated_images/sl/Embedding.c3708fe988ccf760.webp?WT.mc_id=academic-105485-koreyst)
 
-Modeli za ustvarjanje slik so modeli, ki ustvarjajo slike. Pogosto se uporabljajo za urejanje slik, sintezo slik in pretvorbo slik. Običajno se učijo na velikih zbirkah slik, kot je [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), in jih je mogoče uporabiti za ustvarjanje novih slik ali urejanje obstoječih s tehnikami zapolnjevanja, superločljivosti in kolorizacije. Med primere spadajo [modeli GPT Image](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [modeli Stable Diffusion](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst) in modeli Imagen.
+Modeli za ustvarjanje slik so modeli, ki ustvarjajo slike. Pogosto se uporabljajo za urejanje, sintezo in pretvorbo slik. Ti modeli se pogosto učijo na velikih zbirkah slikovnih podatkov, kot je [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), in se lahko uporabljajo za ustvarjanje novih slik ali urejanje obstoječih z metodami, kot so zapolnjevanje, superločljivost in barvanje. Med primere spadajo [modeli GPT Image](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [modeli Stable Diffusion](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst)in modeli Imagen.
 
 ![Ustvarjanje slik](../../../translated_images/sl/Image.349c080266a763fd.webp?WT.mc_id=academic-105485-koreyst)
 
-Modeli za ustvarjanje besedila in kode so modeli, ki ustvarjajo besedilo ali kodo. Pogosto se uporabljajo za povzemanje besedila, prevajanje in odgovarjanje na vprašanja. Modeli za ustvarjanje besedila se običajno učijo na velikih zbirkah besedil, kot je [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst), in jih je mogoče uporabiti za ustvarjanje novega besedila ali odgovarjanje na vprašanja. Modeli za ustvarjanje kode, kot je [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst), se običajno učijo na velikih zbirkah kode, na primer iz GitHuba, in jih je mogoče uporabiti za ustvarjanje nove kode ali odpravljanje napak v obstoječi kodi.
+Modeli za ustvarjanje besedila in kode so modeli, ki ustvarjajo besedilo ali kodo. Pogosto se uporabljajo za povzemanje besedil, prevajanje in odgovarjanje na vprašanja. Modeli za ustvarjanje besedila se pogosto učijo na velikih zbirkah besedilnih podatkov, kot je [BookCorpus](https://www.cv-foundation.org/openaccess/content_iccv_2015/html/Zhu_Aligning_Books_and_ICCV_2015_paper.html?WT.mc_id=academic-105485-koreyst), in se lahko uporabljajo za ustvarjanje novega besedila ali odgovarjanje na vprašanja. Modeli za ustvarjanje kode, kot je [CodeParrot](https://huggingface.co/codeparrot?WT.mc_id=academic-105485-koreyst), se pogosto učijo na velikih zbirkah kode, kot je GitHub, in se lahko uporabljajo za ustvarjanje nove kode ali odpravljanje napak v obstoječi kodi.
 
 ![Ustvarjanje besedila in kode](../../../translated_images/sl/Text.a8c0cf139e5cc2a0.webp?WT.mc_id=academic-105485-koreyst)
 
-### Arhitektura kodirnik-dekodirnik v primerjavi z arhitekturo samo z dekodirnikom
+### Kodirnik–dekodirnik in samo dekodirnik
 
-Za razlago različnih vrst arhitektur LLM-jev uporabimo primerjavo.
+Za ponazoritev različnih vrst arhitektur LLM-jev uporabimo analogijo.
 
-Predstavljajte si, da vam je vodja dodelil nalogo, da za učence sestavite kviz. Imate dva sodelavca; eden skrbi za pripravo vsebine, drugi pa za njen pregled.
+Predstavljajte si, da vam je vodja zaupal pripravo kviza za študente. Imate dva sodelavca; eden skrbi za pripravo vsebine, drugi pa za njen pregled.
 
-Ustvarjalec vsebine je podoben modelu samo z dekodirnikom: lahko si ogleda temo, prebere že napisano in nato na podlagi tega konteksta nadaljuje ustvarjanje vsebine. Zelo dobro ustvarja privlačno in informativno vsebino, vendar ni vedno najboljša izbira, kadar je naloga zgolj razvrščanje, pridobivanje ali kodiranje informacij. Primera družin modelov samo z dekodirnikom sta GPT in Llama.
+Ustvarjalec vsebine je podoben modelu samo z dekodirnikom: lahko si ogleda temo in že napisano vsebino ter nato nadaljuje ustvarjanje na podlagi tega konteksta. Zelo dobro ustvarja privlačno in informativno vsebino, ni pa vedno najboljša izbira, kadar je naloga zgolj razvrščanje, pridobivanje ali kodiranje informacij. Primeri družin modelov samo z dekodirnikom so modeli GPT in Llama.
 
-Pregledovalec je podoben modelu samo s kodirnikom. Ogleda si napisano učno gradivo in odgovore, opazi povezave med njimi ter razume kontekst, vendar ni dober pri ustvarjanju vsebine. Primer modela samo s kodirnikom je BERT.
+Pregledovalec je podoben modelu samo s kodirnikom: pregleda napisano učno gradivo in odgovore, opazi povezave med njimi ter razume kontekst, ni pa dober pri ustvarjanju vsebine. Primer takega modela je BERT.
 
-Predstavljajte si, da bi lahko imeli tudi nekoga, ki bi kviz ustvaril in pregledal; to bi bil model s kodirnikom in dekodirnikom. Primeri takih modelov so BART in T5.
+Predstavljajte si, da imamo še nekoga, ki lahko kviz pripravi in pregleda; to je model kodirnik–dekodirnik. Primera sta BART in T5.
 
-### Storitev v primerjavi z modelom
+### Storitev in model
 
-Zdaj si oglejmo razliko med storitvijo in modelom. Storitev je izdelek, ki ga ponuja ponudnik storitev v oblaku in pogosto združuje modele, podatke ter druge komponente. Model je osrednja komponenta storitve in je pogosto temeljni model, kot je LLM.
+Zdaj si oglejmo razliko med storitvijo in modelom. Storitev je izdelek, ki ga ponuja ponudnik storitev v oblaku in je pogosto kombinacija modelov, podatkov ter drugih komponent. Model je osrednja komponenta storitve in je pogosto temeljni model, na primer LLM.
 
-Storitve so pogosto optimizirane za produkcijsko uporabo in jih je zaradi grafičnega uporabniškega vmesnika pogosto lažje uporabljati kot modele. Vendar storitve niso vedno na voljo brezplačno in lahko za uporabo zahtevajo naročnino ali plačilo, s čimer uporabnik izkoristi opremo in vire lastnika storitve, optimizira stroške in omogoči preprosto prilagajanje obsegu. Primer storitve je [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst), ki ponuja cenovni načrt s plačilom glede na porabo, kar pomeni, da uporabniki plačajo sorazmerno s tem, koliko storitev uporabljajo. Azure OpenAI Service poleg zmogljivosti modelov ponuja tudi varnost na ravni podjetij in okvir za odgovorno umetno inteligenco.
+Storitve so pogosto optimizirane za produkcijsko uporabo in jih je prek grafičnega uporabniškega vmesnika pogosto lažje uporabljati kot modele. Vendar niso vedno brezplačne; za njihovo uporabo je morda potrebna naročnina ali plačilo, s čimer izkoristite opremo in vire lastnika storitve ter optimizirate stroške in preprosto povečujete obseg. Primer storitve je [Azure OpenAI Service](https://learn.microsoft.com/azure/ai-foundry/openai/overview?WT.mc_id=academic-105485-koreyst), ki ponuja cenovni načrt s plačilom po porabi, kar pomeni, da uporabniki plačajo sorazmerno z obsegom uporabe storitve. Azure OpenAI Service poleg zmogljivosti modelov ponuja tudi varnost na ravni podjetij in okvir za odgovorno umetno inteligenco.
 
-Modeli so artefakti nevronske mreže: parametri, uteži, arhitektura, tokenizer in podporna konfiguracija. Za izvajanje modela lokalno ali v zasebnem okolju so potrebni ustrezna strojna oprema, infrastruktura za zagotavljanje storitve, nadzor ter združljiva odprtokodna licenca/licenca za odprte uteži ali komercialna licenca. Modele z odprtimi utežmi, kot so Llama 4 ali modeli Mistral, je mogoče gostiti samostojno, vendar za to še vedno potrebujete računsko moč in operativno znanje.
+Modeli so artefakti nevronske mreže: parametri, uteži, arhitektura, tokenizer in podporna konfiguracija. Za lokalno izvajanje modela ali izvajanje v zasebnem okolju so potrebni ustrezna strojna oprema, infrastruktura za streženje, nadzor in združljiva odprtokodna licenca/ali licenca za komercialno uporabo. Modele z odprtimi utežmi, kot sta Llama 4 ali modeli Mistral, je mogoče gostiti samostojno, vendar še vedno zahtevajo računsko moč in operativno strokovno znanje.
 
-## Kako v Azure preizkušati in iterirati z različnimi modeli ter razumeti njihovo zmogljivost
+## Kako preizkušati in iterirati z različnimi modeli ter razumeti njihovo zmogljivost v okolju Azure
 
-Ko naša ekipa razišče trenutno okolje LLM-jev in prepozna nekaj primernih kandidatov za svoje scenarije, je naslednji korak njihovo preizkušanje na lastnih podatkih in pri lastnih delovnih obremenitvah. Gre za iterativen proces, ki poteka z eksperimenti in meritvami.
-Večina modelov, ki smo jih omenili v prejšnjih odstavkih (modeli OpenAI, modeli z odprtimi utežmi, kot sta Llama 4 in Mistral, ter modeli Hugging Face), je na voljo v [modelih Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).
+Ko naša ekipa razišče trenutno okolje LLM-jev in za svoje scenarije določi nekaj ustreznih kandidatov, jih mora naslednji korak preizkusiti na svojih podatkih in v svoji delovni obremenitvi. Gre za iterativen proces, ki temelji na poskusih in meritvah.
+Večina modelov, ki smo jih omenili v prejšnjih odstavkih, (modeli OpenAI, modeli z odprtimi utežmi, kot sta Llama 4 in Mistral, ter modeli Hugging Face,) je na voljo v [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).
 
-[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), prej Azure AI Studio/Azure AI Foundry, je enotna platforma Azure za izdelavo aplikacij in agentov umetne inteligence. Razvijalcem pomaga upravljati celoten življenjski cikel, od eksperimentiranja in vrednotenja do uvajanja, nadzora in upravljanja. Katalog modelov v Microsoft Foundry uporabnikom omogoča:
+[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry?WT.mc_id=academic-105485-koreyst), prej Azure AI Studio/Azure AI Foundry je enotna platforma Azure za izdelavo aplikacij in agentov umetne inteligence. Razvijalcem pomaga upravljati celoten življenjski cikel, od eksperimentiranja in vrednotenja do uvajanja, nadzora in upravljanja. Katalog modelov v Microsoft Foundry uporabnikom omogoča:
 
-- V katalogu poiščejo želeni temeljni model, vključno z modeli, ki jih prodaja Azure, ter modeli partnerskih in skupnostnih ponudnikov. Uporabniki lahko filtrirajo po nalogi, ponudniku, licenci, možnosti uvedbe ali imenu.
+- V katalogu poiskati želeni temeljni model, vključno z modeli, ki jih prodaja Azure, ter modeli partnerjev in ponudnikov iz skupnosti. Uporabniki lahko filtrirajo po nalogi, ponudniku, licenci, možnosti uvajanja ali imenu.
 
 ![Katalog modelov](../../../translated_images/sl/AzureAIStudioModelCatalog.3cf8a499aa8ba031.webp?WT.mc_id=academic-105485-koreyst)
 
-- Pregledajo kartico modela, ki vključuje podroben opis predvidene uporabe in podatkov za učenje, vzorce kode ter rezultate vrednotenja v interni knjižnici vrednotenj.
+- Pregledati kartico modela, vključno s podrobnim opisom predvidene uporabe in učnih podatkov, vzorci kode ter rezultati vrednotenja v interni knjižnici vrednotenj.
 
 ![Kartica modela](../../../translated_images/sl/ModelCard.598051692c6e400d.webp?WT.mc_id=academic-105485-koreyst)
 
-- V podoknu [Primerjalna merila modelov](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst) primerjajo rezultate modelov na zbirkah podatkov, ki so na voljo v panogi, da ocenijo, kateri model ustreza poslovnemu scenariju.
+- Primerjati merila uspešnosti različnih modelov in zbirk podatkov, ki so na voljo v panogi, ter tako oceniti, kateri ustreza poslovnemu scenariju, in sicer prek podokna [Merila uspešnosti modelov](https://learn.microsoft.com/azure/ai-foundry/concepts/model-benchmarks?WT.mc_id=academic-105485-koreyst) .
 
-![Primerjalna merila modelov](../../../translated_images/sl/ModelBenchmarks.254cb20fbd06c03a.webp?WT.mc_id=academic-105485-koreyst)
+![Merila uspešnosti modelov](../../../translated_images/sl/ModelBenchmarks.254cb20fbd06c03a.webp?WT.mc_id=academic-105485-koreyst)
 
-- Podprte modele natančno prilagodijo na lastnih učnih podatkih, da izboljšajo njihovo zmogljivost pri določeni delovni obremenitvi, pri čemer izkoristijo zmožnosti Microsoft Foundry za eksperimentiranje in sledenje.
+- Podprte modele natančno prilagoditi na podlagi lastnih učnih podatkov in tako izboljšati njihovo zmogljivost pri določeni delovni obremenitvi, pri čemer lahko uporabite zmožnosti Microsoft Foundry za eksperimentiranje in sledenje.
 
 ![Natančno prilagajanje modela](../../../translated_images/sl/FineTuning.aac48f07142e36fd.webp?WT.mc_id=academic-105485-koreyst)
 
-- Izvirni predhodno naučeni model ali njegovo natančno prilagojeno različico uvedejo na oddaljeno končno točko za sprotno sklepanje z uporabo upravljanega računalništva ali možnosti uvedbe brez strežnika, da ga lahko uporabljajo aplikacije.
+- Izvirni vnaprej naučeni model ali njegovo natančno prilagojeno različico namestiti na oddaljeno končno točko za sklepanje v realnem času, pri čemer lahko uporabite upravljano računsko okolje ali možnosti brezstrežniške namestitve, da ga aplikacije lahko uporabljajo.
 
-![Uvedba modela](../../../translated_images/sl/ModelDeploy.890da48cbd0bccdb.webp?WT.mc_id=academic-105485-koreyst)
+![Namestitev modela](../../../translated_images/sl/ModelDeploy.890da48cbd0bccdb.webp?WT.mc_id=academic-105485-koreyst)
 
 > [!NOTE]
-> Vsi modeli v katalogu trenutno niso na voljo za fino prilagajanje in/ali uvajanje s plačilom po porabi. Podrobnosti o zmogljivostih in omejitvah modela najdete na kartici modela.
+> Vsi modeli v katalogu trenutno niso na voljo za fino nastavljanje in/ali uvedbo s sprotnim plačilom. Podrobnosti o zmogljivostih in omejitvah modela najdete na njegovi kartici.
 
 ## Izboljšanje rezultatov LLM-jev
 
-Z našo zagonsko ekipo smo raziskali različne vrste LLM-jev in platformo v oblaku (Microsoft Foundry), ki nam omogoča primerjavo različnih modelov, njihovo vrednotenje na testnih podatkih, izboljšanje zmogljivosti ter uvajanje na končne točke za sklepanje.
+Z našo zagonsko ekipo smo raziskali različne vrste LLM-jev in platformo v oblaku (Microsoft Foundry) ki nam omogoča primerjavo različnih modelov, njihovo vrednotenje na testnih podatkih, izboljšanje zmogljivosti in uvedbo na končnih točkah za sklepanje.
 
-Kdaj pa naj se odločijo za fino prilagajanje modela namesto uporabe vnaprej naučenega modela? Ali obstajajo drugi pristopi za izboljšanje zmogljivosti modela pri določenih delovnih obremenitvah?
+Kdaj pa naj razmislijo o finem nastavljanju modela namesto o uporabi predhodno naučenega modela? Ali obstajajo drugi pristopi za izboljšanje zmogljivosti modela pri specifičnih delovnih obremenitvah?
 
-Podjetje lahko za pridobitev želenih rezultatov z LLM-jem uporabi več pristopov. Pri uvajanju LLM-ja v produkcijo lahko izberete različne vrste modelov z različnimi stopnjami učenja ter različnimi stopnjami kompleksnosti, stroškov in kakovosti. Tukaj je nekaj različnih pristopov:
+Podjetje lahko na več načinov doseže želene rezultate z LLM-jem. Pri uvedbi LLM-ja v produkcijo lahko izberete različne vrste modelov z različnimi stopnjami naučenosti ter različnimi stopnjami kompleksnosti, stroškov in kakovosti. Tukaj je nekaj različnih pristopov:
 
-- **Oblikovanje pozivov s kontekstom**. Ideja je, da ob pozivu zagotovite dovolj konteksta, da dobite odgovore, ki jih potrebujete.
+- **Inženiring pozivov s kontekstom**. Ideja je, da v pozivu navedete dovolj konteksta, da dobite želene odgovore.
 
-- **Generiranje z razširitvijo iskanja, RAG**. Vaši podatki so lahko na primer v zbirki podatkov ali na spletni končni točki. Da zagotovite, da so ti podatki ali njihova podmnožica vključeni v poziv, lahko pridobite ustrezne podatke in jih vključite v uporabnikov poziv.
+- **Generiranje, podprto s pridobivanjem, RAG**. Vaši podatki so lahko na primer v zbirki podatkov ali na spletni končni točki. Če želite zagotoviti, da so ti podatki ali njihova podmnožica vključeni ob pošiljanju poziva, lahko pridobite ustrezne podatke in jih vključite v uporabnikov poziv.
 
-- **Fino prilagojen model**. Tukaj model dodatno naučite na lastnih podatkih, zaradi česar postane natančnejši in bolj odziven na vaše potrebe, vendar je to lahko drago.
+- **Fino nastavljeni model**. Pri tem model dodatno naučite na svojih podatkih, zaradi česar postane natančnejši in bolje prilagojen vašim potrebam, vendar je to lahko drago.
 
 ![Uvajanje LLM-jev](../../../translated_images/sl/Deploy.18b2d27412ec8c02.webp?WT.mc_id=academic-105485-koreyst)
 
-Vir slike: [Four Ways that Enterprises Deploy LLMs | Fiddler AI Blog](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
+Vir slike: [Štirje načini uvajanja LLM-jev v podjetjih | Spletni dnevnik Fiddler AI](https://www.fiddler.ai/blog/four-ways-that-enterprises-deploy-llms?WT.mc_id=academic-105485-koreyst)
 
-### Oblikovanje pozivov s kontekstom
+### Inženiring pozivov s kontekstom
 
-Vnaprej naučeni LLM-ji se zelo dobro obnesejo pri splošnih nalogah obdelave naravnega jezika, tudi če jih pozovemo s kratkim pozivom, na primer stavkom za dokončanje ali vprašanjem – tako imenovanim učenjem »zero-shot«.
+Predhodno naučeni LLM-ji se zelo dobro obnesejo pri splošnih nalogah obdelave naravnega jezika, tudi če jim podamo kratek poziv, na primer stavek za dokončanje ali vprašanje – takemu učenju pravimo učenje z nič primeri.
 
-Vendar pa bo odgovor tem natančnejši in bliže uporabnikovim pričakovanjem, čim bolje bo uporabnik oblikoval poizvedbo s podrobno zahtevo in primeri – to je kontekstom. V tem primeru govorimo o učenju »one-shot«, če poziv vsebuje samo en primer, in o učenju »few-shot«, če vsebuje več primerov.
-Oblikovanje pozivov s kontekstom je stroškovno najučinkovitejši pristop za začetek.
+Vendar pa bo odgovor tem natančnejši in bližji uporabnikovim pričakovanjem, čim bolje bo uporabnik opredelil svojo poizvedbo s podrobno zahtevo in primeri – torej s kontekstom. V tem primeru govorimo o učenju z enim primerom, če poziv vsebuje le en primer, in o učenju z nekaj primeri, če jih vsebuje več.
+Inženiring pozivov s kontekstom je stroškovno najučinkovitejši pristop za začetek.
 
-### Generiranje z razširitvijo iskanja (RAG)
+### Generiranje, podprto s pridobivanjem (RAG)
 
-LLM-ji imajo omejitev, saj lahko za ustvarjanje odgovora uporabijo samo podatke, uporabljene med učenjem. To pomeni, da ne poznajo dejstev, ki so se zgodila po koncu njihovega učnega procesa, in nimajo dostopa do nejavnih informacij (na primer podatkov podjetja).
-To je mogoče preseči z uporabo RAG, tehnike, ki poziv razširi z zunanjimi podatki v obliki kosov dokumentov, pri čemer upošteva omejitve dolžine poziva. To podpirajo orodja za vektorske zbirke podatkov (kot je [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)), ki iz različnih vnaprej določenih virov podatkov pridobijo uporabne kose in jih dodajo v kontekst poziva.
+LLM-ji imajo omejitev: za ustvarjanje odgovora lahko uporabijo le podatke, ki so bili uporabljeni med njihovim učenjem. To pomeni, da ne poznajo dejstev, ki so se zgodila po končanem učenju, in nimajo dostopa do nejavnih informacij (kot so podatki podjetja).
+To lahko presežemo z RAG-om, tehniko, ki poziv obogati z zunanjimi podatki v obliki odlomkov iz dokumentov, pri čemer upošteva omejitve dolžine poziva. To podpirajo orodja za vektorske zbirke podatkov, (kot je [Azure Vector Search](https://learn.microsoft.com/azure/search/vector-search-overview?WT.mc_id=academic-105485-koreyst)) ki iz različnih vnaprej določenih virov podatkov pridobijo uporabne odlomke in jih dodajo v kontekst poziva.
 
-Ta tehnika je zelo uporabna, kadar podjetje nima dovolj podatkov, časa ali virov za fino prilagajanje LLM-ja, vendar želi kljub temu izboljšati zmogljivost pri določeni delovni obremenitvi in zmanjšati tveganje za halucinirane, zastarele ali nepodprte odgovore.
+Ta tehnika je zelo uporabna, kadar podjetje nima dovolj podatkov, časa ali virov za fino nastavljanje LLM-ja, vendar želi izboljšati njegovo zmogljivost pri določeni delovni obremenitvi in zmanjšati tveganje za halucinirane, zastarele ali nepodprte odgovore.
 
-### Fino prilagojen model
+### Fino nastavljeni model
 
-Fino prilagajanje je proces, ki uporablja prenosno učenje za »prilagoditev« modela nadaljnji nalogi ali reševanju določenega problema. Za razliko od učenja »few-shot« in RAG se pri tem ustvari nov model s posodobljenimi utežmi in odmiki. Potreben je nabor učnih primerov, sestavljenih iz enega samega vhoda (poziva) in z njim povezanega izhoda (dopolnitve).
-Ta pristop je najprimernejši, če:
+Fino nastavljanje je postopek, pri katerem se s prenosnim učenjem model »prilagodi« nadaljnji nalogi ali reševanju določene težave. V nasprotju z učenjem z nekaj primeri in RAG-om se pri tem ustvari nov model s posodobljenimi utežmi in odmiki. Potreben je nabor učnih primerov, sestavljen iz enega samega vnosa (poziva) in z njim povezanega izhoda (dokončanja).
+Ta pristop je najprimernejši v naslednjih primerih:
 
-- **Uporabljate manjše modele za specifične naloge**. Podjetje želi fino prilagoditi manjši model za ozko usmerjeno nalogo, namesto da bi vedno znova pozivalo večji vrhunski model, s čimer bi dobilo stroškovno učinkovitejšo in hitrejšo rešitev.
+- **Uporaba manjših modelov, prilagojenih nalogi**. Podjetje želi za ozko opredeljeno nalogo fino nastaviti manjši model, namesto da bi večji vrhunski model vedno znova pozivalo, s čimer doseže stroškovno učinkovitejšo in hitrejšo rešitev.
 
-- **Upoštevate zakasnitev**. Zakasnitev je pomembna za določen primer uporabe, zato ni mogoče uporabiti zelo dolgih pozivov ali pa števila primerov, iz katerih naj bi se model učil, ni mogoče prilagoditi omejitvi dolžine poziva.
+- **Upoštevanje zakasnitve**. Zakasnitev je pri določenem primeru uporabe pomembna, zato ni mogoče uporabiti zelo dolgih pozivov, ali pa število primerov, iz katerih naj bi se model učil, presega omejitev dolžine poziva.
 
-- **Prilagajate stabilno vedenje**. Podjetje ima veliko kakovostnih primerov in želi, da model dosledno upošteva vzorec naloge, izhodno obliko, ton ali slog, specifičen za določeno področje. Če je glavna težava pridobivanje svežih dejstev ali zasebnega znanja, ki se pogosto spreminja, namesto da bi se zanašali samo na fino prilagajanje, uporabite RAG.
+- **Prilagajanje stabilnega vedenja**. Podjetje ima veliko kakovostnih primerov in želi, da model dosledno sledi vzorcu naloge, obliki izhoda, tonu ali slogu, specifičnemu za določeno področje. Če je glavna težava pridobivanje svežih dejstev ali zasebnega znanja, ki se pogosto spreminja, namesto da bi se zanašali samo na fino nastavljanje, uporabite RAG.
 
-### Naučen model
+### Naučeni model
 
-Učenje LLM-ja od začetka je nedvomno najtežji in najzahtevnejši pristop, saj zahteva ogromno podatkov, usposobljene kadre in ustrezno računsko moč. O tej možnosti je smiselno razmisliti le, če ima podjetje primer uporabe, specifičen za določeno področje, in veliko podatkov, osredotočenih na to področje.
+Učenje LLM-ja od začetka je nedvomno najtežji in najzahtevnejši pristop, saj zahteva ogromne količine podatkov, usposobljene strokovnjake in ustrezno računsko moč. O tej možnosti velja razmisliti le, če ima podjetje primer uporabe, specifičen za določeno področje, in veliko količino podatkov s tega področja.
 
 ## Preverjanje znanja
 
-Kateri pristop bi bil primeren za izboljšanje rezultatov dopolnjevanja LLM-ja?
+Kateri pristop bi bil primeren za izboljšanje rezultatov dokončanja LLM-ja?
 
-1. Oblikovanje pozivov s kontekstom
+1. Inženiring pozivov s kontekstom
 1. RAG
-1. Fino prilagojen model
+1. Fino nastavljeni model
 
-O: Pomagajo lahko vsi trije. Za hitre izboljšave najprej uporabite oblikovanje pozivov in kontekst, RAG pa takrat, ko model potrebuje aktualna dejstva ali zasebne poslovne podatke. Za fino prilagajanje se odločite, ko imate dovolj kakovostnih primerov in potrebujete, da model dosledno upošteva nalogo, obliko, ton ali vzorec, značilen za določeno področje.
+O: Pomagajo lahko vsi trije pristopi. Za hitre izboljšave začnite z inženiringom pozivov in kontekstom, RAG pa uporabite, kadar model potrebuje aktualna dejstva ali zasebne poslovne podatke. Fino nastavljanje izberite, kadar imate dovolj kakovostnih primerov in želite, da model dosledno sledi nalogi, obliki, tonu ali vzorcu, specifičnemu za določeno področje.
 
 ## 🚀 Izziv
 
-Preberite več o tem, kako lahko za svoje podjetje [uporabite RAG](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst).
+Preberite več o tem, kako lahko [uporabite RAG](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst) v svojem podjetju.
 
 ## Odlično opravljeno, nadaljujte z učenjem
 
-Po končani lekciji si oglejte našo [zbirko učnih gradiv o generativni umetni inteligenci](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) in še nadgradite svoje znanje o generativni umetni inteligenci!
+Po končani tej lekciji si oglejte našo [zbirko učnih gradiv o generativni UI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) in še naprej poglabljajte svoje znanje o generativni UI!
 
-Nadaljujte z lekcijo 3, kjer si bomo ogledali, kako [odgovorno graditi z generativno umetno inteligenco](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)!
+Nadaljujte z lekcijo 3, v kateri bomo pogledali, kako [odgovorno ustvarjati z generativno UI](../03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

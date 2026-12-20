@@ -2,13 +2,13 @@
 
 * Vali keel
 
-    * [English](../../..)
-    * [Simplified Chinese](../../zh-CN)
-    * [Traditional Chinese (Taiwan)](../../zh-TW)
-    * [Portuguese (Brazil)](../../pt-BR)
-    * [Portuguese (Portugal)](../../pt-PT)
-    * [Japanese](../../ja)
-    * [Korean](../../ko)
+    * [inglise keel](../../..)
+    * [lihtsustatud hiina keel](../../zh-CN)
+    * [traditsiooniline hiina keel (Taiwan)](../../zh-TW)
+    * [portugali keel (Brasiilia)](../../pt-BR)
+    * [portugali keel (Portugal)](../../pt-PT)
+    * [jaapani keel](../../ja)
+    * [korea keel](../../ko)
 
 ---
 

@@ -1,20 +1,20 @@
-# Priprava podatkov za transkripcijo
+# Priprava podatkov za prepis
 
-Skripti za pripravo podatkov za transkripcijo prenesejo prepise videoposnetkov YouTube in jih pripravijo za uporabo z vzorcem semantičnega iskanja z vdelavami in funkcijami OpenAI.
+Skripti za pripravo podatkov za prepis prenesejo prepise videoposnetkov YouTube in jih pripravijo za uporabo z vzorcem semantičnega iskanja z vdelavami in funkcijami OpenAI.
 
-Skripti za pripravo podatkov za transkripcijo so bili preizkušeni v najnovejših izdajah sistemov Windows 11, macOS Ventura in Ubuntu 22.04 (in novejših).
+Skripti za pripravo podatkov za prepis so bili preizkušeni v najnovejših izdajah sistemov Windows 11, macOS Ventura in Ubuntu 22.04 (ter novejših).
 
 ## Ustvarjanje zahtevanih virov Azure OpenAI Service
 
 > [!IMPORTANT]
-> Priporočamo, da Azure CLI posodobite na najnovejšo različico, da zagotovite združljivost z OpenAI.
+> Priporočamo, da posodobite Azure CLI na najnovejšo različico in tako zagotovite združljivost z OpenAI
 > Glejte [dokumentacijo](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Ustvarite skupino virov
 
 > [!NOTE]
 > V teh navodilih uporabljamo skupino virov z imenom »semantic-video-search« v regiji East US.
-> Ime skupine virov lahko spremenite, vendar pri spreminjanju lokacije virov 
+> Ime skupine virov lahko spremenite, če pa spreminjate lokacijo virov, 
 > preverite [tabelo razpoložljivosti modelov](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
@@ -37,9 +37,9 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. Namestite te modele:
-   - `text-embedding-3-small` različica `1`, z imenom `text-embedding-3-small`
-   - `gpt-5-mini` z imenom `gpt-5-mini`
+1. Namestite naslednje modele:
+   - `text-embedding-3-small` različica `1`z imenom `text-embedding-3-small`
+   - `gpt-6-luna` različica `2026-09-22`z imenom `gpt-6-luna`; najprej preverite [pregled življenjskega cikla ponudnika](../../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) in regionalno razpoložljivost
 
 ```console
 az cognitiveservices account deployment create \
@@ -53,11 +53,12 @@ az cognitiveservices account deployment create \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name gpt-5-mini \
-    --model-name gpt-5-mini \
+    --deployment-name gpt-6-luna \
+    --model-name gpt-6-luna \
+    --model-version "2026-09-22" \
     --model-format OpenAI \
     --sku-capacity 100 \
-    --sku-name "Standard"
+    --sku-name "GlobalStandard"
 ```
 
 ## Zahtevana programska oprema
@@ -66,7 +67,7 @@ az cognitiveservices account deployment create \
 
 ## Spremenljivke okolja
 
-Za izvajanje skriptov za pripravo podatkov za prepise videoposnetkov YouTube so potrebne te spremenljivke okolja.
+Za zagon skriptov za pripravo podatkov za prepis videoposnetkov YouTube so potrebne naslednje spremenljivke okolja.
 
 ### V sistemu Windows
 
@@ -76,14 +77,14 @@ Priporočamo, da spremenljivke dodate med svoje `user` spremenljivke okolja.
 ```text
 AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
 AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-6-luna>
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
 GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
 ### V sistemih Linux in macOS
 
-Priporočamo, da v svojo datoteko dodate naslednje ukaze za izvoz `~/.bashrc` ali `~/.zshrc` datoteko.
+Priporočamo, da naslednje izvoze dodate v svojo datoteko `~/.bashrc` ali `~/.zshrc` .
 
 ```bash
 export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
@@ -93,9 +94,9 @@ export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
 export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Namestite zahtevane knjižnice Python
+## Namestitev zahtevanih knjižnic Python
 
-Skripti za pripravo podatkov so vključeni v to skladišče, zato vam ni treba klonirati ločenega vzorčnega skladišča. V korenski mapi skladišča odprite mapo scripts in ustvarite navidezno okolje.
+Skripti za pripravo podatkov so vključeni v tem skladišču, zato vam ni treba klonirati ločenega vzorčnega skladišča. V korenski mapi skladišča odprite mapo s skripti in ustvarite navidezno okolje.
 
 V sistemu Windows:
 
@@ -115,7 +116,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Zaženite skripte za pripravo podatkov za prepise videoposnetkov YouTube
+## Zagon skriptov za pripravo podatkov za prepis videoposnetkov YouTube
 
 Zaženite ukaz za svoj operacijski sistem iz mape `08-building-search-applications/scripts` . Skripti kličejo YouTube Data API in Azure OpenAI, kar lahko povzroči stroške.
 
@@ -131,7 +132,7 @@ Zaženite ukaz za svoj operacijski sistem iz mape `08-building-search-applicatio
 ./prepare_transcripts_ai_show.sh
 ```
 
-Iskalni indeks za triminutni posnetek se zapiše v `transcripts_the_ai_show/output/embedding_index_3m.json`.
+Indeks iskanja za triminutni posnetek se zapiše v `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

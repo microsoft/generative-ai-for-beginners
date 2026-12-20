@@ -263,7 +263,6 @@ AI Builder มีโมเดล AI สองประเภท: โมเดล
 
 ![create a prompt](../../../translated_images/th/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 เพื่อเรียนรู้วิธีใช้โมเดล AI นี้ใน Power Automate ให้ผ่านโมดูล [เพิ่มความชาญฉลาดด้วย AI Builder และ GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko)
 
 ## ทำได้เยี่ยมมาก! เรียนรู้ต่อไป

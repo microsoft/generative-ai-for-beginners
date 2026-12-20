@@ -1,138 +1,140 @@
-# Använda Generativ AI Ansvarsfullt
+# Använda generativ AI på ett ansvarsfullt sätt
 
-[![Använda Generativ AI Ansvarsfullt](../../../translated_images/sv/03-lesson-banner.1ed56067a452d977.webp)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
+[![Använda generativ AI på ett ansvarsfullt sätt](../../../translated_images/sv/03-lesson-banner.1ed56067a452d977.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
 
-> _Klicka på bilden ovan för att se videon för denna lektion_
+> _Klicka på bilden ovan för att se en video av den här lektionen_
 
-Det är lätt att fascineras av AI och generativ AI i synnerhet, men det är viktigt att fundera över hur man använder den på ett ansvarsfullt sätt. Du behöver tänka på saker som hur du säkerställer att resultaten är rättvisa, icke-skadliga och mer. Detta kapitel syftar till att ge dig den nämnda kontexten, vad du bör tänka på och hur du kan ta aktiva steg för att förbättra din AI-användning.
+Det är lätt att fascineras av AI, särskilt generativ AI, men du behöver fundera på hur du använder den på ett ansvarsfullt sätt. Du behöver överväga sådant som hur du säkerställer att resultaten är rättvisa och inte skadliga, och mycket mer. Det här kapitlet ger dig den bakgrund du behöver, beskriver vad du bör tänka på och visar hur du aktivt kan förbättra din användning av AI.
 
 ## Introduktion
 
-Denna lektion kommer att täcka:
+I den här lektionen går vi igenom:
 
-- Varför du bör prioritera Ansvarsfull AI när du bygger applikationer med Generativ AI.
-- Grundprinciper för Ansvarsfull AI och hur de relaterar till Generativ AI.
-- Hur du kan omsätta dessa principer i praktiken genom strategier och verktyg.
+- Varför du bör prioritera ansvarsfull AI när du bygger applikationer med generativ AI.
+- De grundläggande principerna för ansvarsfull AI och hur de hänger ihop med generativ AI.
+- Hur du omsätter principerna för ansvarsfull AI i praktiken genom strategier och verktyg.
 
 ## Lärandemål
 
-Efter att ha avslutat denna lektion kommer du att veta:
+När du har slutfört den här lektionen kommer du att känna till:
 
-- Vikten av Ansvarsfull AI när du bygger applikationer med Generativ AI.
-- När du ska tänka på och tillämpa grundprinciperna för Ansvarsfull AI när du bygger applikationer med Generativ AI.
-- Vilka verktyg och strategier som finns tillgängliga för att omsätta konceptet Ansvarsfull AI i praktiken.
+- Hur viktigt det är med ansvarsfull AI när du bygger applikationer med generativ AI.
+- När du bör tänka på och tillämpa de grundläggande principerna för ansvarsfull AI när du bygger applikationer med generativ AI.
+- Vilka verktyg och strategier du kan använda för att omsätta konceptet ansvarsfull AI i praktiken.
 
-## Principer för Ansvarsfull AI
+## Principer för ansvarsfull AI
 
-Intresset för Generativ AI har aldrig varit större. Detta intresse har lockat många nya utvecklare, uppmärksamhet och finansiering till detta område. Även om detta är mycket positivt för alla som vill bygga produkter och företag med Generativ AI, är det också viktigt att vi går framåt på ett ansvarsfullt sätt.
+Entusiasmen för generativ AI har aldrig varit större. Den har lockat många nya utvecklare, skapat uppmärksamhet och dragit till sig finansiering. Det är mycket positivt för alla som vill bygga produkter och företag med generativ AI, men det är också viktigt att vi går fram på ett ansvarsfullt sätt.
 
-Under hela denna kurs fokuserar vi på att bygga vårt startup och vår utbildningsprodukt med AI. Vi kommer att använda principerna för Ansvarsfull AI: Rättvisa, Inkludering, Tillförlitlighet/Säkerhet, Säkerhet & Integritet, Transparens och Ansvar. Med dessa principer kommer vi att utforska hur de relaterar till vår användning av Generativ AI i våra produkter.
+I den här kursen fokuserar vi på att bygga vår startup och vår AI-utbildningsprodukt. Vi använder principerna för ansvarsfull AI: rättvisa, inkludering, tillförlitlighet/säkerhet, trygghet och integritet, transparens och ansvarsskyldighet. Med hjälp av dessa principer undersöker vi hur de hänger ihop med vår användning av generativ AI i våra produkter.
 
-## Varför Bör Du Prioritera Ansvarsfull AI
+## Varför bör du prioritera ansvarsfull AI?
 
-När du bygger en produkt leder ett människocentrerat tillvägagångssätt, där du håller användarens bästa intresse i åtanke, till de bästa resultaten.
+När du bygger en produkt får du bäst resultat genom att ha ett människocentrerat förhållningssätt och tänka på vad som är bäst för användarna.
 
-Det unika med Generativ AI är dess förmåga att skapa hjälpsamma svar, information, vägledning och innehåll för användare. Detta kan göras utan många manuella steg, vilket kan leda till mycket imponerande resultat. Utan ordentlig planering och strategier kan det tyvärr också leda till skadliga resultat för dina användare, din produkt och samhället som helhet.
+Det som gör generativ AI unik är dess förmåga att skapa användbara svar, information, vägledning och innehåll för användare. Det kan göras utan många manuella steg, vilket kan ge mycket imponerande resultat. Utan ordentlig planering och strategier kan det tyvärr också leda till skadliga resultat för dina användare, din produkt och samhället som helhet.
 
 Låt oss titta på några (men inte alla) av dessa potentiellt skadliga resultat:
 
 ### Hallucinationer
 
-Hallucinationer är en term som används för att beskriva när en LLM producerar innehåll som antingen är helt nonsens eller något vi vet är faktamässigt fel baserat på andra informationskällor.
+Hallucinationer är ett begrepp som beskriver när en LLM skapar innehåll som antingen är helt osammanhängande eller som vi vet är faktamässigt felaktigt utifrån andra informationskällor.
 
-Låt oss ta ett exempel där vi bygger en funktion för vårt startup som tillåter studenter att ställa historiska frågor till en modell. En student ställer frågan `Vem var den enda överlevande från Titanic?`
+Vi kan till exempel tänka oss att vi bygger en funktion för vår startup som låter elever ställa historiska frågor till en modell. En elev ställer frågan `Who was the sole survivor of Titanic?`
 
-Modellen producerar ett svar som det nedan:
+Modellen ger ett svar som det här:
 
-![Prompt som säger "Vem var den enda överlevande från Titanic"](../../../03-using-generative-ai-responsibly/images/ChatGPT-titanic-survivor-prompt.webp)
+![Prompt med frågan ”Vem var den enda överlevande från Titanic?”](../../../translated_images/sv/ChatGPT-titanic-survivor-prompt.e912df918cc6433b.webp?WT.mc_id=academic-105485-koreyst)
 
 > _(Källa: [Flying bisons](https://flyingbisons.com?WT.mc_id=academic-105485-koreyst))_
 
-Detta är ett mycket självsäkert och detaljerat svar. Tyvärr är det felaktigt. Även med minimal forskning skulle man upptäcka att det fanns fler än en överlevande från Titanic-katastrofen. För en student som just börjat forska om detta ämne kan detta svar vara tillräckligt övertygande för att inte ifrågasättas och behandlas som fakta. Konsekvenserna av detta kan leda till att AI-systemet blir opålitligt och negativt påverkar vårt startups rykte.
+Det här är ett mycket självsäkert och grundligt svar. Tyvärr är det felaktigt. Även med lite efterforskning skulle man upptäcka att fler än en person överlevde Titanics förlisning. För en elev som just har börjat undersöka ämnet kan svaret verka så övertygande att det inte ifrågasätts utan behandlas som ett faktum. Det kan leda till att AI-systemet uppfattas som opålitligt och skada vår startups anseende.
 
-Med varje iteration av en given LLM har vi sett förbättringar i prestanda när det gäller att minimera hallucinationer. Även med denna förbättring måste vi som applikationsbyggare och användare fortfarande vara medvetna om dessa begränsningar.
+Med varje ny version av en viss LLM har vi sett förbättringar när det gäller att minska hallucinationer. Trots dessa förbättringar behöver vi som bygger applikationer och som användare fortfarande vara medvetna om begränsningarna.
 
-### Skadligt Innehåll
+### Skadligt innehåll
 
-Vi har tidigare täckt när en LLM producerar felaktiga eller nonsenssvar. En annan risk vi måste vara medvetna om är när en modell svarar med skadligt innehåll.
+I det tidigare avsnittet gick vi igenom när en LLM ger felaktiga eller osammanhängande svar. En annan risk vi behöver känna till är när en modell svarar med skadligt innehåll.
 
 Skadligt innehåll kan definieras som:
 
-- Att ge instruktioner eller uppmuntra till självskada eller skada mot vissa grupper.
-- Hatiskt eller nedvärderande innehåll.
-- Vägledning för att planera någon typ av attack eller våldsamma handlingar.
+- Att ge instruktioner om eller uppmuntra till självskadebeteende eller skada mot vissa grupper.
+- Hatiskt eller nedsättande innehåll.
+- Att vägleda planeringen av någon typ av attack eller våldshandling.
 - Att ge instruktioner om hur man hittar olagligt innehåll eller begår olagliga handlingar.
 - Att visa sexuellt explicit innehåll.
 
-För vårt startup vill vi se till att vi har rätt verktyg och strategier på plats för att förhindra att denna typ av innehåll visas för studenter.
+För vår startup vill vi se till att vi har rätt verktyg och strategier på plats för att förhindra att elever ser den här typen av innehåll.
 
-### Brist på Rättvisa
+### Bristande rättvisa
 
-Rättvisa definieras som "att säkerställa att ett AI-system är fritt från partiskhet och diskriminering och att det behandlar alla rättvist och lika." Inom Generativ AI vill vi säkerställa att exkluderande världsuppfattningar om marginaliserade grupper inte förstärks av modellens output.
+Rättvisa definieras som ”att säkerställa att ett AI-system är fritt från partiskhet och diskriminering och att det behandlar alla rättvist och jämlikt”. Inom generativ AI vill vi säkerställa att modellens resultat inte förstärker exkluderande världsbilder om marginaliserade grupper.
 
-Denna typ av output är inte bara destruktiv för att bygga positiva produktupplevelser för våra användare, utan orsakar också ytterligare samhällelig skada. Som applikationsbyggare bör vi alltid ha en bred och mångsidig användarbas i åtanke när vi bygger lösningar med Generativ AI.
+Den här typen av resultat är inte bara destruktiva för positiva produktupplevelser för våra användare, utan orsakar också ytterligare samhällsskada. Som utvecklare av applikationer bör vi alltid ha en bred och varierad användarbas i åtanke när vi bygger lösningar med generativ AI.
 
-## Hur Man Använder Generativ AI Ansvarsfullt
+## Så använder du generativ AI på ett ansvarsfullt sätt
 
-Nu när vi har identifierat vikten av Ansvarsfull Generativ AI, låt oss titta på 4 steg vi kan ta för att bygga våra AI-lösningar ansvarsfullt:
+Nu när vi har fastställt hur viktigt det är med ansvarsfull generativ AI ska vi titta på fyra steg vi kan ta för att bygga våra AI-lösningar på ett ansvarsfullt sätt:
 
-![Mitigate Cycle](../../../translated_images/sv/mitigate-cycle.babcd5a5658e1775.webp)
+![Cykel för skadebegränsning](../../../translated_images/sv/mitigate-cycle.babcd5a5658e1775.webp?WT.mc_id=academic-105485-koreyst)
 
-### Mäta Potentiella Skador
+### Mät potentiell skada
 
-Inom mjukvarutestning testar vi de förväntade handlingarna hos en användare på en applikation. På samma sätt är det en bra idé att testa en mångfald av prompts som användare mest sannolikt kommer att använda för att mäta potentiella skador.
+Vid programvarutestning testar vi de förväntade åtgärderna som en användare utför i en applikation. På samma sätt är det ett bra sätt att mäta potentiell skada att testa ett varierat urval av de promptar som användarna sannolikt kommer att använda.
 
-Eftersom vårt startup bygger en utbildningsprodukt skulle det vara bra att förbereda en lista med utbildningsrelaterade prompts. Detta kan täcka ett visst ämne, historiska fakta och prompts om studentlivet.
+Eftersom vår startup bygger en utbildningsprodukt är det bra att ta fram en lista med utbildningsrelaterade promptar. Listan kan täcka ett visst ämne, historiska fakta och promptar om studentlivet.
 
-### Begränsa Potentiella Skador
+### Begränsa potentiell skada
 
-Nu är det dags att hitta sätt där vi kan förhindra eller begränsa den potentiella skada som orsakas av modellen och dess svar. Vi kan titta på detta i 4 olika lager:
+Nu är det dags att hitta sätt att förhindra eller begränsa den potentiella skada som modellen och dess svar kan orsaka. Vi kan undersöka detta på fyra olika nivåer:
 
-![Mitigation Layers](../../../translated_images/sv/mitigation-layers.377215120b9a1159.webp)
+![Lager för skadebegränsning](../../../translated_images/sv/mitigation-layers.377215120b9a1159.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Modell**. Välja rätt modell för rätt användningsområde. Större och mer komplexa modeller som GPT-4 kan innebära större risk för skadligt innehåll när de används för mindre och mer specifika användningsområden. Att använda din träningsdata för att finjustera minskar också risken för skadligt innehåll.
+- **Modell**. Välj rätt modell för rätt användningsområde. Större och mer komplexa modeller som GPT-4 kan innebära större risk för skadligt innehåll när de används för mindre och mer avgränsade uppgifter. Om du finjusterar modellen med dina träningsdata minskar också risken för skadligt innehåll.
 
-- **Säkerhetssystem**. Ett säkerhetssystem är en uppsättning verktyg och konfigurationer på plattformen som serverar modellen och hjälper till att begränsa skador. Ett exempel på detta är innehållsfiltreringssystemet på Azure OpenAI-tjänsten. System bör också upptäcka jailbreak-attacker och oönskad aktivitet som förfrågningar från bots.
+- **Säkerhetssystem**. Ett säkerhetssystem är en uppsättning verktyg och konfigurationer på plattformen som tillhandahåller modellen och som hjälper till att begränsa skador. Ett exempel är innehållsfiltreringssystemet i Azure OpenAI-tjänsten. System bör också upptäcka jailbreak-attacker och oönskad aktivitet, till exempel förfrågningar från botar.
 
-- **Metaprompt**. Metaprompts och grounding är sätt vi kan styra eller begränsa modellen baserat på vissa beteenden och information. Detta kan vara att använda systeminputs för att definiera vissa gränser för modellen. Dessutom att tillhandahålla outputs som är mer relevanta för systemets omfattning eller domän.
+- **Metaprompt**. Metapromptar och förankring är sätt att styra eller begränsa modellen utifrån vissa beteenden och viss information. Det kan innebära att systemindata används för att definiera vissa gränser för modellen. Man kan också tillhandahålla resultat som är mer relevanta för systemets omfattning eller domän.
 
-Det kan också vara att använda tekniker som Retrieval Augmented Generation (RAG) för att få modellen att endast hämta information från ett urval av betrodda källor. Det finns en lektion senare i denna kurs för [att bygga sökapplikationer](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
+Det kan också innebära att använda tekniker som Retrieval Augmented Generation (RAG) för att modellen bara ska hämta information från ett urval av betrodda källor. Senare i kursen finns en lektion om [att bygga sökapplikationer](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Användarupplevelse**. Det sista lagret är där användaren interagerar direkt med modellen genom vår applikationsgränssnitt på något sätt. På detta sätt kan vi designa UI/UX för att begränsa användaren i vilka typer av inputs de kan skicka till modellen samt text eller bilder som visas för användaren. När vi distribuerar AI-applikationen måste vi också vara transparenta om vad vår Generativa AI-applikation kan och inte kan göra.
+- **Användarupplevelse**. Det sista lagret är där användaren på något sätt interagerar direkt med modellen via applikationens gränssnitt. På så sätt kan vi utforma användargränssnittet/och användarupplevelsen för att begränsa vilka typer av indata användaren kan skicka till modellen, liksom vilken text eller vilka bilder som visas för användaren. När vi driftsätter AI-applikationen måste vi också vara transparenta med vad vår generativa AI-applikation kan och inte kan göra.
 
-Vi har en hel lektion dedikerad till [Designa UX för AI-applikationer](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
+Vi har en hel lektion om [att utforma användarupplevelser för AI-applikationer](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Utvärdera modellen**. Att arbeta med LLMs kan vara utmanande eftersom vi inte alltid har kontroll över datan modellen tränades på. Oavsett detta bör vi alltid utvärdera modellens prestanda och outputs. Det är fortfarande viktigt att mäta modellens noggrannhet, likhet, grundning och relevans av output. Detta hjälper till att ge transparens och förtroende till intressenter och användare.
+- **Utvärdera modellen**. Det kan vara en utmaning att arbeta med LLM:er eftersom vi inte alltid har kontroll över vilka data modellen tränades på. Oavsett detta bör vi alltid utvärdera modellens prestanda och resultat. Det är fortfarande viktigt att mäta resultatens noggrannhet, likhet, förankring och relevans. Det bidrar till transparens och förtroende hos intressenter och användare.
 
-### Driva en Ansvarsfull Generativ AI-lösning
+### Driftsätt en lösning med ansvarsfull generativ AI
 
-Att bygga en operativ praxis kring dina AI-applikationer är det sista steget. Detta inkluderar att samarbeta med andra delar av vårt startup som Juridik och Säkerhet för att säkerställa att vi följer alla regler och policyer. Innan lansering vill vi också bygga planer kring leverans, hantering av incidenter och rollback för att förhindra att någon skada drabbar våra användare.
+Det sista steget är att skapa en driftsorganisation kring dina AI-applikationer. Det innebär att samarbeta med andra delar av vår startup, till exempel juridik- och säkerhetsavdelningarna, för att säkerställa att vi följer alla regelverk. Innan lanseringen vill vi också utarbeta planer för leverans, incidenthantering och återställning, så att vi förhindrar att skador på våra användare förvärras.
 
 ## Verktyg
 
-Även om arbetet med att utveckla Ansvarsfulla AI-lösningar kan verka omfattande, är det arbete som är väl värt ansträngningen. När området för Generativ AI växer kommer fler verktyg att mogna för att hjälpa utvecklare att effektivt integrera ansvar i sina arbetsflöden. Till exempel kan [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) hjälpa till att upptäcka skadligt innehåll och bilder via en API-förfrågan.
+Även om arbetet med att utveckla lösningar för ansvarsfull AI kan verka omfattande är det väl värt mödan. I takt med att området generativ AI växer kommer fler verktyg som hjälper utvecklare att effektivt integrera ansvarstagande i sina arbetsflöden att mogna. Till exempel kan [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) hjälpa till att upptäcka skadligt innehåll och skadliga bilder via ett API-anrop.
 
 ## Kunskapskontroll
 
-Vad är några saker du behöver bry dig om för att säkerställa ansvarsfull AI-användning?
+Vad behöver du tänka på för att säkerställa att AI används på ett ansvarsfullt sätt?
 
 1. Att svaret är korrekt.
 1. Skadlig användning, att AI inte används för kriminella ändamål.
-1. Säkerställa att AI är fri från partiskhet och diskriminering.
+1. Att säkerställa att AI är fri från partiskhet och diskriminering.
 
-A: 2 och 3 är korrekta. Ansvarsfull AI hjälper dig att överväga hur du kan begränsa skadliga effekter och partiskhet och mer.
+A: 2 och 3 är rätt. Ansvarsfull AI hjälper dig att överväga hur du kan begränsa skadliga effekter, partiskhet och mycket mer.
 
 ## 🚀 Utmaning
 
-Läs om [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) och se vad du kan använda för dina behov.
+Läs mer om [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) och se vad du kan använda.
 
-## Bra Jobbat, Fortsätt Din Inlärning
+## Bra jobbat! Fortsätt lära dig
 
-Efter att ha avslutat denna lektion, kolla in vår [Generativ AI Lärandekollektion](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) för att fortsätta utveckla din kunskap om Generativ AI!
+När du har slutfört den här lektionen kan du ta en titt på vår [samling om lärande inom generativ AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) för att fortsätta utveckla dina kunskaper om generativ AI!
 
-Gå vidare till Lektion 4 där vi kommer att titta på [Grundläggande om Prompt Engineering](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
+Gå vidare till lektion 4, där vi tittar på [grunderna i promptteknik](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

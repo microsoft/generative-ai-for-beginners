@@ -73,11 +73,11 @@ Proprietära modeller ägs och hostas av en leverantör. Dessa modeller är ofta
 
 LLM:er kan också kategoriseras efter den output de genererar.
 
-Inbäddningar är en uppsättning modeller som kan omvandla text till en numerisk form, som kallas inbäddning och är en numerisk representation av inmatningstexten. Inbäddningar gör det enklare för maskiner att förstå sambanden mellan ord eller meningar och kan användas som indata av andra modeller, till exempel klassificeringsmodeller eller klustermodeller, som presterar bättre på numeriska data. Inbäddningsmodeller används ofta för överföringsinlärning, där en modell byggs för en surrogatuppgift som det finns gott om data för, och modellvikterna (inbäddningarna) sedan återanvänds för andra nedströmsuppgifter. Ett exempel på den här kategorin är [OpenAI-inbäddningar](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
+Inbäddningar är en uppsättning modeller som kan omvandla text till en numerisk form, kallad inbäddning, vilket är en numerisk representation av indatatexten. Inbäddningar gör det enklare för maskiner att förstå relationerna mellan ord eller meningar och kan användas som indata av andra modeller, till exempel klassificeringsmodeller eller klustringsmodeller, som presterar bättre på numeriska data. Inbäddningsmodeller används ofta för transfer learning, där en modell byggs för en surrogatuppgift där det finns gott om data, och modellvikterna (inbäddningar) återanvänds för andra nedströmsuppgifter. Ett exempel på den här kategorin är [OpenAI-inbäddningar](https://platform.openai.com/docs/guides/embeddings?WT.mc_id=academic-105485-koreyst).
 
 ![Embedding](../../../translated_images/sv/Embedding.c3708fe988ccf760.webp)
 
-Bildgenereringsmodeller är modeller som genererar bilder. Dessa modeller används ofta för bildredigering, bildsyntes och bildöversättning. Bildgenereringsmodeller tränas ofta på stora bilddatauppsättningar, till exempel [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), och kan användas för att generera nya bilder eller redigera befintliga bilder med tekniker för ifyllning, superupplösning och färgläggning. Exempel är [GPT Image-modeller](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusion-modeller](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst) och Imagen-modeller.
+Modeller för bildgenerering är modeller som genererar bilder. Dessa modeller används ofta för bildredigering, bildsyntes och bildöversättning. Modeller för bildgenerering tränas ofta på stora bilddataset, till exempel [LAION-5B](https://laion.ai/blog/laion-5b/?WT.mc_id=academic-105485-koreyst), och kan användas för att generera nya bilder eller redigera befintliga bilder med tekniker som ifyllning, superupplösning och färgläggning. Exempel är [GPT Image-modeller](https://platform.openai.com/docs/guides/images?WT.mc_id=academic-105485-koreyst), [Stable Diffusion-modeller](https://github.com/Stability-AI/generative-models?WT.mc_id=academic-105485-koreyst), och Imagen-modeller.
 
 ![Bildgenerering](../../../translated_images/sv/Image.349c080266a763fd.webp)
 
@@ -106,7 +106,6 @@ Tjänster är ofta optimerade för produktionsanvändning och är ofta enklare a
 Modeller är de neurala nätverksartefakter: parametrar, vikter, arkitektur, tokenizer och stödjande konfiguration. Att köra en modell lokalt eller i en privat miljö kräver lämplig hårdvara, serveringsinfrastruktur, övervakning och antingen en kompatibel öppen-källkod/öppen vikt-licens eller en kommersiell licens. Öppna viktmodeller såsom Llama 4 eller Mistral-modeller kan självhostas, men kräver ändå beräkningskraft och operativ expertis.
 
 ## Hur man testar och itererar med olika modeller för att förstå prestanda på Azure
-
 
 När vårt team har utforskat det nuvarande LLM-landskapet och identifierat några bra kandidater för deras scenarier är nästa steg att testa dem på deras data och arbetsbelastning. Detta är en iterativ process, gjord genom experiment och mätningar.
 De flesta av de modeller vi nämnde i tidigare stycken (OpenAI-modeller, öppenviktsmodeller som Llama 4 och Mistral, och Hugging Face-modeller) finns tillgängliga i [Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst).

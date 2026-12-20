@@ -263,7 +263,6 @@ Zum Beispiel können Sie Flows erstellen, die automatisch Texte für verschieden
 
 ![Eingabeaufforderung erstellen](../../../translated_images/de/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 Um zu lernen, wie Sie dieses KI-Modell in Power Automate verwenden, bearbeiten Sie das Modul [Intelligenz mit AI Builder und GPT hinzufügen](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko).
 
 ## Großartige Arbeit! Setzen Sie Ihr Lernen fort

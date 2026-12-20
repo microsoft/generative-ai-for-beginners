@@ -1,48 +1,48 @@
-# Pengaturan Cloud ☁️ – GitHub Codespaces
+# Penyiapan Cloud ☁️ – GitHub Codespaces
 
-**Gunakan panduan ini jika Anda tidak ingin menginstal apa pun secara lokal.**  
-Codespaces memberi Anda instance VS Code berbasis browser gratis dengan semua dependensi sudah terpasang.
+**Gunakan panduan ini jika Anda tidak ingin memasang apa pun secara lokal.**  
+Codespaces menyediakan instans VS Code gratis berbasis browser dengan semua dependensi yang sudah terpasang.
 
 ---
 
 ## 1.  Mengapa Codespaces?
 
-| Manfaat | Apa artinya untuk Anda |
+| Manfaat | Artinya bagi Anda |
 |---------|----------------------|
-| ✅ Tanpa instalasi | Berfungsi di Chromebook, iPad, PC lab sekolah… |
-| ✅ Kontainer dev pra-bangun | Python 3, Node.js, .NET, Java sudah termasuk |
-| ✅ Kuota gratis | Akun pribadi mendapatkan **120 core-hours / 60 GB-hours per bulan** |
+| ✅ Tanpa instalasi | Berfungsi di Chromebook, iPad, PC laboratorium sekolah… |
+| ✅ Kontainer pengembangan siap pakai | Python 3, Node.js, .NET, dan Java sudah tersedia |
+| ✅ Kuota gratis | Akun pribadi mendapatkan **120 jam inti / 60 GB-jam per bulan** |
 
-> 💡 **Tip**  
-> Jaga kesehatan kuota Anda dengan **menghentikan** atau **menghapus** codespaces yang tidak aktif  
-> (Lihat ▸ Command Palette ▸ *Codespaces: Stop Codespace*).
+> 💡 **Tips**  
+> Jaga kuota Anda agar tetap tersedia dengan cara **menghentikan** atau **menghapus** Codespaces yang tidak aktif  
+> (Lihat ▸ Palet Perintah ▸ *Codespaces: Hentikan Codespace*).
 
 ---
 
-## 2.  Membuat Codespace (satu klik)
+## 2.  Buat Codespace (satu klik)
 
-1. **Fork** repo ini (tombol **Fork** kanan atas).  
+1. **Fork** repositori ini (kanan atas **tombol Fork** tombol).  
 2. Di fork Anda, klik **Code ▸ Codespaces ▸ Create codespace on main**.  
-   ![Dialog showing buttons to create a codespace](../../../translated_images/id/who-will-pay.4c0609b1c7780f44.webp)
+   ![Dialog yang menampilkan tombol untuk membuat codespace](../../../translated_images/id/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-✅ Jendela VS Code di browser terbuka dan kontainer dev mulai dibuat.
-Ini memakan waktu sekitar **~2 menit** untuk pertama kali.
+✅ Jendela VS Code di browser akan terbuka dan kontainer pengembangan mulai dibuat.
+Proses ini memerlukan **~2 menit** pada kali pertama.
 
-## 3. Tambahkan kunci API Anda (dengan cara aman)
+## 3. Tambahkan kunci API Anda (dengan cara yang aman)
 
-### Opsi A Rahasia Codespaces — Direkomendasikan
+### Opsi A: Secrets Codespaces — Disarankan
 
-1. ⚙️ Ikon gear -> Command Palette -> Codespaces : Manage user secret -> Tambah rahasia baru.
+1. ⚙️ Ikon roda gigi -> Palet Perintah-> Codespaces : Kelola secret pengguna -> Tambahkan secret baru.
 2. Nama: OPENAI_API_KEY
-3. Nilai: tempel kunci Anda → Tambah rahasia
+3. Nilai: tempelkan kunci Anda → Tambahkan secret
 
-Selesai—kode kami akan mengaksesnya secara otomatis.
+Selesai—kode kami akan menggunakannya secara otomatis.
 
-### Opsi B file .env (jika benar-benar diperlukan)
+### Opsi B: file .env (jika Anda benar-benar memerlukannya)
 
 ```bash
 cp .env.copy .env
-code .env         # isi dengan OPENAI_API_KEY=kunci_anda_di_sini
+code .env         # fill in OPENAI_API_KEY=your_key_here
 ```
 
 ---

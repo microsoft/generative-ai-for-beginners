@@ -1,11 +1,11 @@
 # Kontrollera trasiga URL:er
 
-Vi har automatiskt upptäckt följande trasiga URL:er i dina filer. Granska och korrigera sökvägarna för att lösa problemet.
+Vi har automatiskt upptäckt följande trasiga URL:er i dina filer. Granska och åtgärda sökvägarna för att lösa problemet.
 
-Kontrollera filsökvägarna och de trasiga URL:er som finns i dem.
+Kontrollera filsökvägarna och de tillhörande trasiga URL:erna i dem.
  Mer information finns i vår guide för bidragsgivare.
 
-| Fullständig filsökväg | Problem |
+| Filens fullständiga sökväg | Problem |
 |--------|--------|
 | [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>Länk</th><th>Radnummer</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 

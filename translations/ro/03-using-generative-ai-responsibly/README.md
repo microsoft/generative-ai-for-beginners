@@ -1,138 +1,140 @@
-# Utilizarea AI Generativ în mod responsabil
+# Utilizarea responsabilă a IA generative
 
-[![Utilizarea AI Generativ în mod responsabil](../../../translated_images/ro/03-lesson-banner.1ed56067a452d977.webp)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
+[![Utilizarea responsabilă a IA generative](../../../translated_images/ro/03-lesson-banner.1ed56067a452d977.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
 
-> _Faceți clic pe imaginea de mai sus pentru a viziona videoclipul acestei lecții_
+> _Dă clic pe imaginea de mai sus pentru a viziona videoclipul acestei lecții_
 
-Este ușor să fii fascinat de AI și, în special, de AI generativ, dar trebuie să te gândești cum să îl folosești în mod responsabil. Trebuie să iei în considerare aspecte precum asigurarea că rezultatele sunt corecte, non-nocive și multe altele. Acest capitol își propune să îți ofere contextul menționat, ce să iei în considerare și cum să faci pași activi pentru a îmbunătăți utilizarea AI.
+Este ușor să fii fascinat de IA, în special de IA generativă, dar trebuie să te gândești cum să o folosești în mod responsabil. Trebuie să iei în considerare aspecte precum asigurarea echității rezultatelor, evitarea efectelor dăunătoare și multe altele. Acest capitol își propune să îți ofere contextul menționat, să explice ce trebuie luat în considerare și cum poți lua măsuri concrete pentru a-ți îmbunătăți utilizarea IA.
 
 ## Introducere
 
-Această lecție va acoperi:
+În această lecție vom aborda:
 
-- De ce ar trebui să prioritizezi AI Responsabil atunci când construiești aplicații de AI Generativ.
-- Principiile de bază ale AI Responsabil și cum se raportează acestea la AI Generativ.
-- Cum să aplici aceste principii ale AI Responsabil prin strategii și instrumente.
+- De ce ar trebui să acorzi prioritate IA responsabile atunci când creezi aplicații de IA generativă.
+- Principiile de bază ale IA responsabile și modul în care se aplică IA generative.
+- Cum să aplici în practică aceste principii ale IA responsabile prin strategie și instrumente.
 
 ## Obiective de învățare
 
-După finalizarea acestei lecții vei ști:
+După finalizarea acestei lecții, vei ști:
 
-- Importanța AI Responsabil atunci când construiești aplicații de AI Generativ.
-- Când să te gândești și să aplici principiile de bază ale AI Responsabil în construirea aplicațiilor de AI Generativ.
-- Ce instrumente și strategii sunt disponibile pentru a pune în practică conceptul de AI Responsabil.
+- Importanța IA responsabile în dezvoltarea aplicațiilor de IA generativă.
+- Când să te gândești la principiile de bază ale IA responsabile și să le aplici atunci când dezvolți aplicații de IA generativă.
+- Ce instrumente și strategii poți folosi pentru a pune în practică conceptul de IA responsabilă.
 
-## Principiile AI Responsabil
+## Principiile IA responsabile
 
-Entuziasmul pentru AI Generativ nu a fost niciodată mai mare. Acest entuziasm a atras mulți dezvoltatori noi, atenție și finanțare în acest domeniu. Deși acest lucru este foarte pozitiv pentru oricine dorește să construiască produse și companii folosind AI Generativ, este, de asemenea, important să procedăm responsabil.
+Entuziasmul pentru IA generativă nu a fost niciodată mai mare. Acest entuziasm a atras mulți dezvoltatori noi, atenție și finanțare în acest domeniu. Deși este un lucru foarte pozitiv pentru oricine dorește să creeze produse și companii folosind IA generativă, este important să procedăm în mod responsabil.
 
-Pe parcursul acestui curs, ne concentrăm pe construirea startup-ului nostru și a produsului nostru educațional bazat pe AI. Vom folosi principiile AI Responsabil: Echitate, Incluziune, Fiabilitate/Siguranță, Securitate și Confidențialitate, Transparență și Responsabilitate. Cu ajutorul acestor principii, vom explora cum se raportează acestea la utilizarea AI Generativ în produsele noastre.
+Pe parcursul acestui curs, ne concentrăm pe crearea startupului nostru și a produsului nostru educațional bazat pe IA. Vom folosi principiile IA responsabile: echitate, incluziune, fiabilitate/siguranță, securitate și confidențialitate, transparență și responsabilitate. Pornind de la aceste principii, vom explora modul în care se aplică utilizării IA generative în produsele noastre.
 
-## De ce ar trebui să prioritizezi AI Responsabil
+## De ce ar trebui să acorzi prioritate IA responsabile
 
-Atunci când construiești un produs, adoptarea unei abordări centrate pe om, având în vedere interesul cel mai bun al utilizatorului, duce la cele mai bune rezultate.
+Atunci când creezi un produs, abordarea centrată pe om, care pune pe primul loc interesele utilizatorilor, duce la cele mai bune rezultate.
 
-Unicitatea AI Generativ constă în puterea sa de a crea răspunsuri utile, informații, îndrumări și conținut pentru utilizatori. Acest lucru poate fi realizat fără prea mulți pași manuali, ceea ce poate duce la rezultate foarte impresionante. Fără o planificare și strategii adecvate, acest lucru poate, din păcate, să ducă și la rezultate nocive pentru utilizatori, produsul tău și societatea în ansamblu.
+Caracterul unic al IA generative constă în capacitatea sa de a crea răspunsuri, informații, îndrumări și conținut utile pentru utilizatori. Acest lucru se poate face fără mulți pași manuali, ceea ce poate duce la rezultate foarte impresionante. Din păcate, fără o planificare și strategii adecvate, poate duce și la rezultate dăunătoare pentru utilizatori, produs și societate în ansamblu.
 
-Să analizăm câteva (dar nu toate) dintre aceste rezultate potențial nocive:
+Să analizăm câteva (dar nu toate) dintre aceste rezultate potențial dăunătoare:
 
 ### Halucinații
 
-Halucinațiile sunt un termen folosit pentru a descrie momentul în care un LLM produce conținut care este fie complet lipsit de sens, fie ceva ce știm că este greșit din punct de vedere factual, bazat pe alte surse de informații.
+Halucinațiile sunt un termen folosit pentru a descrie situațiile în care un LLM generează conținut complet lipsit de sens sau despre care știm, pe baza altor surse de informații, că este incorect din punct de vedere factual.
 
-Să luăm, de exemplu, cazul în care construim o funcție pentru startup-ul nostru care permite studenților să pună întrebări istorice unui model. Un student întreabă: `Cine a fost singurul supraviețuitor al Titanicului?`
+Să presupunem, de exemplu, că dezvoltăm pentru startupul nostru o funcționalitate care le permite elevilor să pună unui model întrebări istorice. Un elev pune întrebarea `Who was the sole survivor of Titanic?`
 
-Modelul produce un răspuns precum cel de mai jos:
+Modelul generează un răspuns precum cel de mai jos:
 
-![Prompt care spune "Cine a fost singurul supraviețuitor al Titanicului"](../../../03-using-generative-ai-responsibly/images/ChatGPT-titanic-survivor-prompt.webp)
+![Promptul „Cine a fost singurul supraviețuitor al Titanicului?”](../../../translated_images/ro/ChatGPT-titanic-survivor-prompt.e912df918cc6433b.webp?WT.mc_id=academic-105485-koreyst)
 
 > _(Sursa: [Flying bisons](https://flyingbisons.com?WT.mc_id=academic-105485-koreyst))_
 
-Acesta este un răspuns foarte încrezător și detaliat. Din păcate, este incorect. Chiar și cu o cantitate minimă de cercetare, cineva ar descoperi că au existat mai mulți supraviețuitori ai dezastrului Titanic. Pentru un student care abia începe să cerceteze acest subiect, acest răspuns poate fi suficient de convingător încât să nu fie pus la îndoială și să fie tratat ca un fapt. Consecințele acestui lucru pot duce la un sistem AI nesigur și pot afecta negativ reputația startup-ului nostru.
+Acesta este un răspuns foarte sigur pe sine și amănunțit. Din păcate, este incorect. Chiar și cu o cercetare minimă, s-ar descoperi că a existat mai mult de un supraviețuitor al dezastrului Titanicului. Pentru un elev care abia începe să cerceteze acest subiect, răspunsul poate fi suficient de convingător încât să nu fie pus la îndoială și să fie tratat drept fapt. Consecințele pot fi un sistem de IA nefiabil și afectarea reputației startupului nostru.
 
-Cu fiecare iterație a unui LLM dat, am observat îmbunătățiri ale performanței în reducerea halucinațiilor. Chiar și cu această îmbunătățire, noi, ca dezvoltatori de aplicații și utilizatori, trebuie să rămânem conștienți de aceste limitări.
+Cu fiecare iterație a unui LLM, am observat îmbunătățiri ale performanței în ceea ce privește reducerea halucinațiilor. Chiar și cu aceste îmbunătățiri, noi, cei care dezvoltăm aplicații, și utilizatorii trebuie să rămânem conștienți de aceste limitări.
 
-### Conținut nociv
+### Conținut dăunător
 
-Am discutat în secțiunea anterioară despre momentul în care un LLM produce răspunsuri incorecte sau lipsite de sens. Un alt risc de care trebuie să fim conștienți este atunci când un model răspunde cu conținut nociv.
+În secțiunea anterioară am discutat despre situațiile în care un LLM generează răspunsuri incorecte sau lipsite de sens. Un alt risc de care trebuie să fim conștienți este situația în care un model răspunde cu conținut dăunător.
 
-Conținutul nociv poate fi definit ca:
+Conținutul dăunător poate fi definit astfel:
 
-- Oferirea de instrucțiuni sau încurajarea auto-vătămării sau vătămării anumitor grupuri.
-- Conținut ofensator sau denigrator.
-- Ghidarea planificării oricărui tip de atac sau acte violente.
+- Oferirea de instrucțiuni sau încurajarea automutilării ori a vătămării anumitor grupuri.
+- Conținut instigator la ură sau denigrator.
+- Îndrumarea planificării oricărui tip de atac sau act violent.
 - Oferirea de instrucțiuni despre cum să găsești conținut ilegal sau să comiți acte ilegale.
-- Afișarea de conținut explicit sexual.
+- Afișarea de conținut cu caracter sexual explicit.
 
-Pentru startup-ul nostru, dorim să ne asigurăm că avem instrumentele și strategiile potrivite pentru a preveni ca acest tip de conținut să fie văzut de studenți.
+Pentru startupul nostru, vrem să ne asigurăm că avem instrumentele și strategiile potrivite pentru a împiedica elevii să vadă acest tip de conținut.
 
 ### Lipsa echității
 
-Echitatea este definită ca „asigurarea că un sistem AI este lipsit de prejudecăți și discriminare și că tratează pe toată lumea în mod echitabil și egal.” În lumea AI Generativ, dorim să ne asigurăm că viziunile excluzive asupra grupurilor marginalizate nu sunt întărite de rezultatele modelului.
+Echitatea este definită ca „asigurarea faptului că un sistem de IA nu este părtinitor și discriminatoriu și că îi tratează pe toți în mod echitabil și egal”. În lumea IA generative, vrem să ne asigurăm că rezultatele modelului nu consolidează viziunile excluzive asupra lumii ale grupurilor marginalizate.
 
-Aceste tipuri de rezultate nu sunt doar distructive pentru construirea unor experiențe pozitive de produs pentru utilizatorii noștri, ci cauzează și daune sociale suplimentare. Ca dezvoltatori de aplicații, ar trebui să avem întotdeauna în vedere o bază largă și diversă de utilizatori atunci când construim soluții cu AI Generativ.
+Aceste tipuri de rezultate nu numai că împiedică crearea unor experiențe pozitive pentru utilizatorii produsului nostru, ci provoacă și mai mult rău societății. În calitate de dezvoltatori de aplicații, ar trebui să avem mereu în vedere o bază de utilizatori amplă și diversă atunci când creăm soluții cu IA generativă.
 
-## Cum să folosești AI Generativ în mod responsabil
+## Cum să folosești IA generativă în mod responsabil
 
-Acum că am identificat importanța AI Generativ Responsabil, să analizăm 4 pași pe care îi putem face pentru a construi soluții AI în mod responsabil:
+Acum că am identificat importanța IA generative responsabile, să analizăm 4 pași pe care îi putem urma pentru a crea soluțiile noastre de IA în mod responsabil:
 
-![Ciclul de atenuare](../../../translated_images/ro/mitigate-cycle.babcd5a5658e1775.webp)
+![Ciclul de atenuare](../../../translated_images/ro/mitigate-cycle.babcd5a5658e1775.webp?WT.mc_id=academic-105485-koreyst)
 
-### Măsurarea riscurilor potențiale
+### Măsoară riscurile potențiale
 
-În testarea software, testăm acțiunile așteptate ale unui utilizator pe o aplicație. În mod similar, testarea unui set divers de solicitări pe care utilizatorii sunt cel mai probabil să le folosească este o modalitate bună de a măsura riscurile potențiale.
+În testarea software, verificăm acțiunile pe care este de așteptat să le efectueze un utilizator într-o aplicație. În mod similar, testarea unei varietăți de prompturi pe care utilizatorii le vor folosi cel mai probabil este o metodă bună de a măsura riscurile potențiale.
 
-Deoarece startup-ul nostru construiește un produs educațional, ar fi bine să pregătim o listă de solicitări legate de educație. Acestea ar putea acoperi un anumit subiect, fapte istorice și solicitări despre viața studenților.
+Deoarece startupul nostru creează un produs educațional, ar fi bine să pregătim o listă de prompturi legate de educație. Lista ar putea include prompturi despre anumite materii, fapte istorice și viața elevilor.
 
-### Atenuarea riscurilor potențiale
+### Atenuează riscurile potențiale
 
-Este momentul să găsim modalități prin care putem preveni sau limita riscurile potențiale cauzate de model și de răspunsurile acestuia. Putem privi acest aspect în 4 straturi diferite:
+Acum este momentul să găsim modalități de a preveni sau limita potențialele efecte dăunătoare cauzate de model și de răspunsurile sale. Putem analiza acest aspect pe 4 niveluri diferite:
 
-![Straturi de atenuare](../../../translated_images/ro/mitigation-layers.377215120b9a1159.webp)
+![Niveluri de atenuare](../../../translated_images/ro/mitigation-layers.377215120b9a1159.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Model**. Alegerea modelului potrivit pentru cazul de utilizare potrivit. Modelele mai mari și mai complexe, cum ar fi GPT-4, pot prezenta un risc mai mare de conținut nociv atunci când sunt aplicate la cazuri de utilizare mai mici și mai specifice. Utilizarea datelor de antrenament pentru ajustare fină reduce, de asemenea, riscul de conținut nociv.
+- **Model**. Alegerea modelului potrivit pentru cazul de utilizare potrivit. Modelele mai mari și mai complexe, precum GPT-4, pot prezenta un risc mai mare de a genera conținut dăunător atunci când sunt folosite în cazuri de utilizare mai restrânse și mai specifice. Ajustarea fină cu ajutorul datelor tale de antrenare reduce, de asemenea, riscul de conținut dăunător.
 
-- **Sistem de siguranță**. Un sistem de siguranță este un set de instrumente și configurații pe platforma care servește modelul, care ajută la atenuarea riscurilor. Un exemplu este sistemul de filtrare a conținutului din serviciul Azure OpenAI. Sistemele ar trebui să detecteze atacurile de tip jailbreak și activitățile nedorite, cum ar fi cererile de la roboți.
+- **Sistem de siguranță**. Un sistem de siguranță este un set de instrumente și configurații pe platforma care găzduiește modelul și care contribuie la atenuarea riscurilor. Un exemplu este sistemul de filtrare a conținutului din serviciul Azure OpenAI. Sistemele ar trebui, de asemenea, să detecteze atacurile de tip jailbreak și activitățile nedorite, cum ar fi solicitările trimise de boți.
 
-- **Metaprompt**. Metaprompturile și ancorarea sunt modalități prin care putem direcționa sau limita modelul pe baza anumitor comportamente și informații. Acest lucru ar putea însemna utilizarea intrărilor de sistem pentru a defini anumite limite ale modelului. În plus, oferirea de rezultate mai relevante pentru domeniul sau scopul sistemului.
+- **Metaprompt**. Metaprompturile și ancorarea sunt modalități prin care putem direcționa sau limita modelul în funcție de anumite comportamente și informații. De exemplu, putem folosi intrări de sistem pentru a defini anumite limite ale modelului. În plus, putem furniza rezultate mai relevante pentru domeniul sau sfera sistemului.
 
-De asemenea, se pot folosi tehnici precum Generarea Augmentată prin Recuperare (RAG) pentru ca modelul să extragă informații doar dintr-o selecție de surse de încredere. Există o lecție mai târziu în acest curs despre [construirea aplicațiilor de căutare](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
+Se pot folosi și tehnici precum Retrieval Augmented Generation (RAG) pentru a face modelul să preia informații numai dintr-o selecție de surse de încredere. Mai târziu în acest curs există o lecție despre [crearea aplicațiilor de căutare](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Experiența utilizatorului**. Ultimul strat este acolo unde utilizatorul interacționează direct cu modelul prin interfața aplicației noastre într-un fel. În acest fel, putem proiecta UI/UX pentru a limita utilizatorul în privința tipurilor de intrări pe care le poate trimite modelului, precum și textul sau imaginile afișate utilizatorului. Când implementăm aplicația AI, trebuie să fim transparenți cu privire la ceea ce aplicația noastră AI Generativ poate și nu poate face.
+- **Experiența utilizatorului**. Ultimul nivel este cel în care utilizatorul interacționează direct, într-un fel, cu modelul prin interfața aplicației noastre. Astfel, putem proiecta interfața cu utilizatorul/și experiența utilizatorului pentru a limita tipurile de intrări pe care utilizatorul le poate trimite modelului, precum și textul sau imaginile afișate. Atunci când implementăm aplicația de IA, trebuie să fim transparenți și cu privire la ceea ce poate și nu poate face aplicația noastră de IA generativă.
 
-Avem o lecție dedicată [Proiectării UX pentru Aplicații AI](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
+Avem o lecție întreagă dedicată [Proiectării experienței utilizatorului pentru aplicațiile de IA](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Evaluarea modelului**. Lucrul cu LLM-uri poate fi provocator deoarece nu avem întotdeauna control asupra datelor pe care modelul a fost antrenat. Indiferent de acest aspect, ar trebui să evaluăm întotdeauna performanța și rezultatele modelului. Este important să măsurăm acuratețea, similaritatea, ancorarea și relevanța rezultatelor modelului. Acest lucru ajută la oferirea de transparență și încredere părților interesate și utilizatorilor.
+- **Evaluează modelul**. Lucrul cu LLM-uri poate fi dificil, deoarece nu avem întotdeauna control asupra datelor cu care a fost antrenat modelul. Indiferent de acest lucru, ar trebui să evaluăm întotdeauna performanța și rezultatele modelului. Este în continuare important să măsurăm acuratețea, similaritatea, gradul de ancorare și relevanța rezultatelor modelului. Acest lucru contribuie la transparență și la încrederea părților interesate și a utilizatorilor.
 
-### Operarea unei soluții AI Generativ Responsabile
+### Pune în funcțiune o soluție de IA generativă responsabilă
 
-Construirea unei practici operaționale în jurul aplicațiilor AI este etapa finală. Aceasta include colaborarea cu alte părți ale startup-ului nostru, cum ar fi departamentele juridice și de securitate, pentru a ne asigura că respectăm toate politicile de reglementare. Înainte de lansare, dorim, de asemenea, să construim planuri legate de livrare, gestionarea incidentelor și revenirea la o versiune anterioară pentru a preveni orice prejudiciu pentru utilizatorii noștri.
+Crearea unor practici operaționale pentru aplicațiile tale de IA este etapa finală. Aceasta include colaborarea cu alte departamente ale startupului, precum cele juridic și de securitate, pentru a ne asigura că respectăm toate politicile de reglementare. Înainte de lansare, vrem și să elaborăm planuri pentru livrare, gestionarea incidentelor și revenirea la o versiune anterioară, astfel încât să împiedicăm agravarea efectelor dăunătoare pentru utilizatori.
 
 ## Instrumente
 
-Deși munca de dezvoltare a soluțiilor AI Responsabile poate părea multă, este o muncă bine meritată. Pe măsură ce domeniul AI Generativ crește, mai multe instrumente care să ajute dezvoltatorii să integreze eficient responsabilitatea în fluxurile lor de lucru vor evolua. De exemplu, [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) poate ajuta la detectarea conținutului și imaginilor nocive printr-o cerere API.
+Deși dezvoltarea unor soluții de IA responsabilă poate părea o muncă îndelungată, efortul merită din plin. Pe măsură ce domeniul IA generative se dezvoltă, se vor maturiza și tot mai multe instrumente care îi vor ajuta pe dezvoltatori să integreze eficient responsabilitatea în fluxurile lor de lucru. De exemplu, [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) poate ajuta la detectarea conținutului și a imaginilor dăunătoare printr-o solicitare API.
 
 ## Verificarea cunoștințelor
 
-Care sunt câteva lucruri de care trebuie să ții cont pentru a asigura utilizarea responsabilă a AI?
+De ce ar trebui să ții cont pentru a te asigura că folosești IA în mod responsabil?
 
-1. Că răspunsul este corect.  
-1. Utilizarea nocivă, ca AI să nu fie folosit pentru scopuri ilegale.  
-1. Asigurarea că AI este lipsit de prejudecăți și discriminare.  
+1. Că răspunsul este corect.
+1. Utilizarea dăunătoare, astfel încât IA să nu fie folosită în scopuri infracționale.
+1. Asigurarea faptului că IA nu este părtinitoare și discriminatorie.
 
-R: 2 și 3 sunt corecte. AI Responsabil te ajută să iei în considerare cum să atenuezi efectele nocive și prejudecățile și multe altele.
+R: 2 și 3 sunt corecte. IA responsabilă te ajută să iei în considerare cum să atenuezi efectele dăunătoare, prejudecățile și multe altele.
 
 ## 🚀 Provocare
 
-Citește despre [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) și vezi ce poți adopta pentru utilizarea ta.
+Citește despre [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) și vezi ce poți adopta în cazul tău de utilizare.
 
-## Felicitări, continuă să înveți
+## Felicitări! Continuă să înveți
 
-După ce ai finalizat această lecție, consultă [colecția de învățare AI Generativ](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pentru a-ți îmbunătăți cunoștințele despre AI Generativ!
+După finalizarea acestei lecții, consultă [colecția de materiale de învățare despre IA generativă](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) pentru a-ți aprofunda în continuare cunoștințele despre IA generativă!
 
-Mergi la Lecția 4, unde vom analiza [Fundamentele Ingineriei Prompturilor](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
+Treci la Lecția 4, unde vom analiza [Bazele ingineriei prompturilor](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de oameni. Nu ne asumăm responsabilitatea pentru neînțelegerile sau interpretările greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

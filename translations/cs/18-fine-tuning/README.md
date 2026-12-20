@@ -1,142 +1,148 @@
-[![Open Source Models](../../../translated_images/cs/18-lesson-banner.f30176815b1a5074.webp)](https://youtu.be/6UAwhL9Q-TQ?si=5jJd8yeQsCfJ97em)
+[![Modely s otevřeným zdrojovým kódem](../../../translated_images/cs/18-lesson-banner.f30176815b1a5074.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/6UAwhL9Q-TQ?si=5jJd8yeQsCfJ97em)
 
-# Jemné doladění vašeho LLM
+# Doladění vašeho LLM
 
-Používání velkých jazykových modelů pro vytváření generativních aplikací AI přináší nové výzvy. Klíčovým problémem je zajištění kvality odpovědí (přesnost a relevance) v obsahu generovaném modelem pro daný uživatelský požadavek. V předchozích lekcích jsme diskutovali techniky jako inženýrství promptu a generování s doplněním vyhledáváním, které se snaží problém řešit _modifikací vstupního promptu_ do existujícího modelu.
+Používání velkých jazykových modelů k vytváření generativních aplikací AI přináší nové výzvy. Jedním z klíčových problémů je zajištění kvality odpovědí ((přesnosti a relevance)) v obsahu, který model vytvoří na základě konkrétního požadavku uživatele. V předchozích lekcích jsme probírali techniky, jako je návrh promptů a generování s podporou vyhledávání, které se snaží tento problém řešit _úpravou vstupního promptu_ pro stávající model.
 
-V dnešní lekci si představíme třetí techniku, **jemné doladění**, která se snaží tento problém řešit _znovuvytrénováním samotného modelu_ s dalšími daty. Pojďme se podívat na podrobnosti.
+V dnešní lekci probereme třetí techniku, **doladění**, která se pokouší tento problém řešit _opětovným trénováním samotného modelu_ na dalších datech. Pojďme se na to podívat podrobněji.
 
-## Výukové cíle
+## Cíle lekce
 
-Tato lekce představí koncept jemného doladění předtrénovaných jazykových modelů, prozkoumá přínosy a výzvy tohoto přístupu a poskytne doporučení, kdy a jak jemné doladění použít ke zlepšení výkonu vašich generativních AI modelů.
+Tato lekce představuje koncept dolaďování předtrénovaných jazykových modelů, zkoumá přínosy a výzvy tohoto přístupu a nabízí doporučení, kdy a jak dolaďování použít ke zlepšení výkonu vašich generativních modelů AI.
 
 Na konci této lekce byste měli být schopni odpovědět na následující otázky:
 
-- Co je to jemné doladění jazykových modelů?
-- Kdy a proč je jemné doladění užitečné?
-- Jak mohu jemně doladit předtrénovaný model?
-- Jaká jsou omezení jemného doladění?
+- Co znamená dolaďování jazykových modelů?
+- Kdy a proč je dolaďování užitečné?
+- Jak mohu doladit předtrénovaný model?
+- Jaká omezení má dolaďování?
 
-Jste připraveni? Pojďme začít.
+Připraveni? Pojďme začít.
 
 ## Ilustrovaný průvodce
 
-Chcete získat celkový přehled o tom, co pokryjeme, než se do toho pustíme? Podívejte se na tento ilustrovaný průvodce, který popisuje vzdělávací cestu pro tuto lekci – od naučení si základních konceptů a motivace pro jemné doladění až po pochopení procesu a osvědčených postupů pro realizaci úkolu jemného doladění. Toto je fascinující téma k prozkoumání, tak nezapomeňte navštívit stránku [Zdroje](./RESOURCES.md?WT.mc_id=academic-105485-koreyst) pro další odkazy, které podpoří vaši samostatnou studijní cestu!
+Chcete si před začátkem udělat celkovou představu o tom, čemu se budeme věnovat? Podívejte se na tohoto ilustrovaného průvodce, který popisuje cestu touto lekcí – od seznámení se základními pojmy a motivací k dolaďování až po pochopení procesu a osvědčených postupů při dolaďování. Je to fascinující téma, které stojí za prozkoumání, proto nezapomeňte navštívit stránku [Zdroje](./RESOURCES.md?WT.mc_id=academic-105485-koreyst) s dalšími odkazy, které podpoří vaše samostatné studium!
 
-![Ilustrovaný průvodce jemným doladěním jazykových modelů](../../../translated_images/cs/18-fine-tuning-sketchnote.11b21f9ec8a70346.webp)
+![Ilustrovaný průvodce dolaďováním jazykových modelů](../../../translated_images/cs/18-fine-tuning-sketchnote.11b21f9ec8a70346.webp?WT.mc_id=academic-105485-koreyst)
 
-## Co je jemné doladění jazykových modelů?
+## Co znamená dolaďování jazykových modelů?
 
-Velké jazykové modely jsou dle definice _předtrénované_ na velkém množství textu pocházejícím z rozmanitých zdrojů včetně internetu. Jak jsme se naučili v předchozích lekcích, potřebujeme techniky jako _inženýrství promptu_ a _generování s doplněním vyhledáváním_, abychom zlepšili kvalitu odpovědí modelu na otázky uživatele („prompty“).
+Velké jazykové modely jsou z definice _předtrénované_ na rozsáhlých souborech textů z různých zdrojů, včetně internetu. Jak jsme se dozvěděli v předchozích lekcích, ke zlepšení kvality odpovědí modelu na otázky uživatelů potřebujeme techniky, jako je _návrh promptů_ a _generování s podporou vyhledávání_ na otázky uživatelů („prompty“).
 
-Oblíbenou technikou inženýrství promptu je poskytnout modelu více vedení ohledně toho, co se očekává v odpovědi, buď prostřednictvím _instrukcí_ (explicitní vedení), nebo _dáním několika příkladů_ (implicitní vedení). Tomu se říká _few-shot learning_, ale má to dvě omezení:
+Oblíbená technika návrhu promptů spočívá v tom, že modelu poskytneme podrobnější pokyny ohledně očekávané odpovědi, a to buď tak, že uvedeme _instrukce_ (výslovné pokyny) nebo _mu dáme několik příkladů_ (nepřímé pokyny). Tomuto postupu se říká _učení z několika příkladů_ má však dvě omezení:
 
-- Limity počtu tokenů modelu mohou omezit počet příkladů, které můžete dát, a tím i účinnost.
-- Náklady na tokeny mohou být vysoké, pokud přidáváte příklady do každého promptu, což omezuje flexibilitu.
+- Limity počtu tokenů modelu mohou omezit počet příkladů, které lze zadat, a snížit tak účinnost.
+- Cena tokenů modelu může prodražit přidávání příkladů do každého promptu a omezit flexibilitu.
 
-Jemné doladění je běžná praktika v systémech strojového učení, kde vezmeme předtrénovaný model a znovu jej natrénujeme s novými daty, abychom zlepšili jeho výkon na konkrétním úkolu. V kontextu jazykových modelů můžeme předtrénovaný model jemně doladit _pomocí vybraných příkladů pro daný úkol nebo aplikační doménu_ a vytvořit tak **vlastní model**, který může být přesnější a relevantnější pro tento specifický úkol nebo oblast. Vedlejším přínosem jemného doladění je, že může také snížit počet příkladů potřebných pro few-shot learning – což snižuje využití tokenů a související náklady.
+Dolaďování je běžný postup v systémech strojového učení, kdy vezmeme předtrénovaný model a znovu jej trénujeme na nových datech, abychom zlepšili jeho výkon při konkrétním úkolu. V případě jazykových modelů můžeme předtrénovaný model doladit _pomocí pečlivě vybrané sady příkladů pro konkrétní úkol nebo oblast použití_ a vytvořit tak **model na míru** který může být pro daný úkol nebo oblast přesnější a relevantnější. Dalším přínosem dolaďování je, že může snížit počet příkladů potřebných pro učení z několika příkladů, a tím i spotřebu tokenů a související náklady.
 
-## Kdy a proč bychom měli jemně doladit modely?
+## Kdy a proč bychom měli modely dolaďovat?
 
-V _tomto_ kontextu, když mluvíme o jemném doladění, máme na mysli **supervidované** jemné doladění, kde se znovuvytrénování provádí **přidáním nových dat**, která nebyla součástí původního tréninkového datasetu. To se liší od nesupervidovaného jemného doladění, kdy se model trénuje znovu na původních datech, ale s odlišnými hyperparametry.
+V _tomto_ kontextu máme při hovoru o dolaďování na mysli **supervidované** dolaďování, při kterém se model znovu trénuje **přidáním nových dat** která nebyla součástí původní trénovací datové sady. To se liší od nesupervidovaného dolaďování, při němž se model znovu trénuje na původních datech, ale s jinými hyperparametry.
 
-Klíčové je si pamatovat, že jemné doladění je pokročilá technika vyžadující určitou úroveň odbornosti, aby přinesla požadované výsledky. Pokud je provedeno nesprávně, nemusí přinést očekávaná zlepšení a může dokonce zhoršit výkon modelu pro vaši cílovou oblast.
+Je důležité pamatovat na to, že dolaďování je pokročilá technika, která k dosažení požadovaných výsledků vyžaduje určitou úroveň odborných znalostí. Pokud se provede nesprávně, nemusí přinést očekávané zlepšení a může dokonce zhoršit výkon modelu ve vaší cílové oblasti.
 
-Než se tedy naučíte „jak“ jemně doladit jazykové modely, musíte vědět „proč“ byste tuto cestu měli zvolit a „kdy“ zahájit proces jemného doladění. Začněte tím, že si položíte tyto otázky:
+Než se tedy naučíte, „jak“ jazykové modely dolaďovat, musíte vědět, „proč“ byste měli zvolit tento postup a „kdy“ s dolaďováním začít. Začněte tím, že si položíte následující otázky:
 
-- **Případ použití:** Jaký je váš _případ použití_ pro jemné doladění? Který aspekt současného předtrénovaného modelu chcete zlepšit?
-- **Alternativy:** Zkoušeli jste _jiné techniky_ k dosažení požadovaných výsledků? Použijte je jako základ pro srovnání.
-  - Inženýrství promptu: Vyzkoušejte techniky jako few-shot prompting s příklady relevantních odpovědí. Zhodnoťte kvalitu odpovědí.
-  - Generování s doplněním vyhledáváním: Vyzkoušejte doplňování promptů výsledky z vyhledávání ve vašich datech. Zhodnoťte kvalitu odpovědí.
-- **Náklady:** Identifikovali jste náklady na jemné doladění?
-  - Možnost doladění - je předtrénovaný model dostupný pro jemné doladění?
-  - Úsilí - příprava tréninkových dat, vyhodnocení a zpřesnění modelu.
-  - Výpočetní výkon - pro běžecké úlohy jemného doladění a nasazení doladěného modelu.
-  - Data - přístup k dostatečně kvalitním příkladům pro dopad jemného doladění.
-- **Přínosy:** Potvrdili jste přínosy jemného doladění?
-  - Kvalita - překonal doladěný model základní model?
-  - Náklady - snižuje použití tokenů zjednodušením promptů?
-  - Rozšiřitelnost - lze základní model využít pro nové domény?
+- **Případ použití**: Jaký je váš _případ použití_ pro dolaďování? Kterou vlastnost současného předtrénovaného modelu chcete zlepšit?
+- **Alternativy**: Vyzkoušeli jste _jiné techniky_ k dosažení požadovaných výsledků? Využijte je k vytvoření výchozího srovnávacího základu.
+  - Návrh promptů: Vyzkoušejte techniky, jako je prompting s několika příklady relevantních odpovědí. Vyhodnoťte kvalitu odpovědí.
+  - Generování s podporou vyhledávání: Zkuste rozšířit prompty o výsledky vyhledávání ve vašich datech. Vyhodnoťte kvalitu odpovědí.
+- **Náklady**: Zjistili jste náklady na dolaďování?
+  - Možnost doladění – je předtrénovaný model k dispozici pro dolaďování?
+  - Úsilí – příprava trénovacích dat, vyhodnocování a úpravy modelu.
+  - Výpočetní kapacita – spouštění úloh dolaďování a nasazení doladěného modelu.
+  - Data – přístup k dostatečnému množství kvalitních příkladů, které ovlivní výsledek dolaďování.
+- **Přínosy**: Ověřili jste přínosy dolaďování?
+  - Kvalita – překonal doladěný model výchozí model?
+  - Náklady – snižuje zjednodušení promptů spotřebu tokenů?
+  - Rozšiřitelnost – můžete základní model upravit pro nové oblasti?
 
-Odpovědí na tyto otázky byste měli být schopni rozhodnout, zda je jemné doladění správný přístup pro váš případ použití. Ideálně je přístup platný jen tehdy, pokud přínosy převažují nad náklady. Jakmile se rozhodnete pokračovat, je čas přemýšlet o _jak_ jemně doladit předtrénovaný model.
+Odpovědi na tyto otázky by vám měly pomoci rozhodnout, zda je dolaďování pro váš případ použití tím správným přístupem. V ideálním případě je tento postup vhodný pouze tehdy, pokud přínosy převáží nad náklady. Jakmile se rozhodnete pokračovat, je čas zamyslet se nad tím, _jak_ můžete předtrénovaný model doladit.
 
-Chcete získat více informací o rozhodovacím procesu? Sledujte [Doladit, nebo nedoladit](https://www.youtube.com/watch?v=0Jo-z-MFxJs)
+Chcete se dozvědět více o rozhodovacím procesu? Podívejte se na video [Doladit, či nedolaďovat](https://www.youtube.com/watch?v=0Jo-z-MFxJs)
 
-## Jak můžeme jemně doladit předtrénovaný model?
+## Jak můžeme doladit předtrénovaný model?
 
-K jemnému doladění předtrénovaného modelu potřebujete:
+K doladění předtrénovaného modelu potřebujete:
 
-- předtrénovaný model k doladění
-- dataset pro jemné doladění
-- tréninkové prostředí pro spuštění úlohy jemného doladění
-- hostingové prostředí pro nasazení doladěného modelu
+- předtrénovaný model, který chcete doladit
+- datovou sadu pro dolaďování
+- trénovací prostředí, ve kterém spustíte úlohu dolaďování
+- hostitelské prostředí pro nasazení doladěného modelu
 
-## Jemné doladění na Microsoft Foundry
+## Dolaďování v Microsoft Foundry
 
-[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) je místo, kde dnes jemně doladíte, nasadíte a spravujete vlastní modely na Azure (spojuje to, co dříve bylo Azure OpenAI Studio a Azure AI Studio). Než spustíte úlohu, je užitečné pochopit možnosti, které vám Foundry nabízí, a osvědčené postupy doporučované platformou. Pod kapotou Foundry používá **LoRA (low-rank adaptation)** k efektivnímu jemnému doladění modelů, což udržuje trénink rychlejší a cenově dostupnější než přeškolování každé váhy.
+[Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) je prostředí, ve kterém dnes na Azure dolaďujete, nasazujete a spravujete vlastní modely (sdružuje funkce, které dříve nabízely Azure OpenAI Studio a Azure AI Studio). Než úlohu spustíte, je vhodné se seznámit s možnostmi, které Foundry nabízí, a s osvědčenými postupy doporučenými platformou. Foundry v pozadí používá **LoRA (adaptaci s nízkou hodností)** pro efektivní dolaďování modelů, díky čemuž je trénování rychlejší a dostupnější než opětovné trénování každé váhy.
 
-### Krok 1: Vyberte metodu tréninku
+### Krok 1: Vyberte techniku trénování
 
-Foundry podporuje tři techniky jemného doladění. **Začněte se SFT** - pokrývá nejširší spektrum scénářů.
+Foundry podporuje tři techniky dolaďování. **Začněte s SFT** – pokrývá nejširší škálu scénářů.
 
 | Technika | Co dělá | Kdy ji použít |
 | --- | --- | --- |
-| **Supervidované jemné doladění (SFT)** | Trénuje na párech vstup/výstup, aby se model naučil produkovat požadované odpovědi. | Výchozí volba pro většinu úkolů: specializace domény, výkon úkolu, styl a tón, dodržování instrukcí a adaptace jazyka. |
-| **Přímá optimalizace preferencí (DPO)** | Učí se z párů preferovaných vs. nepreferovaných odpovědí pro sladění výstupů s lidskými preferencemi. | Zlepšení kvality odpovědí, bezpečnosti a souladu, pokud máte srovnávací zpětnou vazbu. |
-| **Reinforcement Fine-Tuning (RFT)** | Používá odměnovací signály od _hodnotitelů_ k optimalizaci komplexního chování pomocí posilovaného učení. | Objektivní, na uvažování náročné domény (matematika, chemie, fyzika) s jasnými správnými/nesprávnými odpověďmi. Vyžaduje více znalostí ML. |
+| **Supervised Fine-Tuning (SFT)** | Trénuje se na dvojicích příkladů/vstupu a výstupu, aby se model naučil vytvářet požadované odpovědi. | Výchozí volba pro většinu úloh: specializace na obor, výkon při plnění úkolů, styl a tón, dodržování instrukcí a jazyková adaptace. |
+| **Direct Preference Optimization (DPO)** | Učí se z dvojic _preferovaných a méně preferovaných_ odpovědí, aby výstupy odpovídaly lidským preferencím. | Zlepšení kvality, bezpečnosti a souladu odpovědí, pokud máte k dispozici srovnávací zpětnou vazbu. |
+| **Reinforcement Fine-Tuning (RFT)** | Využívá signály odměny od _hodnotitelů_ k optimalizaci složitého chování pomocí posilovaného učení. | Oblasti s objektivními výsledky a náročným uvažováním (matematika, chemie, fyzika) s jednoznačně správnými/a nesprávnými odpověďmi. Vyžaduje větší odbornost v oblasti strojového učení. |
 
-### Krok 2: Vyberte úroveň tréninku
+### Krok 2: Vyberte úroveň trénování
 
-Foundry vám umožňuje vybrat, jak a kde trénink poběží:
+Foundry umožňuje zvolit, jak a kde bude trénování probíhat:
 
-- **Standardní** - trénink ve vaší oblasti zdrojů a zaručuje rezidenci dat. Použijte, když musí data zůstat v konkrétní oblasti.
-- **Globální** - levnější a rychlejší fronta použitím kapacity mimo vaši oblast (data a váhy jsou zkopírovány do oblasti tréninku). Dobrá výchozí volba, pokud není vyžadována rezidence dat.
-- **Vývojářská** - nejnižší náklady, využívá nevyužitou kapacitu bez záruk latence/SLA (úlohy mohou být přerušeny a obnoveny). Ideální pro experimentování.
+- **Standardní** – trénuje v oblasti vašeho prostředku a zaručuje umístění dat. Použijte, pokud data musí zůstat v určité oblasti.
+- **Globální** – levnější a rychlejší zařazení do fronty díky využití kapacity mimo vaši oblast (data a váhy se kopírují do oblasti trénování). Dobrá výchozí volba, pokud umístění dat není požadavkem.
+- **Vývojářská** – nejnižší náklady díky využití nečinné kapacity, bez záruk/SLA (úlohy mohou být přerušeny a později obnoveny). Ideální pro experimentování.
 
 ### Krok 3: Vyberte základní model
 
-Modely vhodné pro jemné doladění zahrnují OpenAI `gpt-4o-mini`, `gpt-4o`, `gpt-4.1`, `gpt-4.1-mini` a `gpt-4.1-nano` (SFT; rodina 4o/4.1 podporuje také DPO), modely pro odvozování `o4-mini` a `gpt-5` (RFT), plus open-source modely jako `Ministral-3B`, `Qwen-32B`, `Llama-3.3-70B-Instruct` a `gpt-oss-20b` (SFT na Foundry zdrojích). Vždy si zkontrolujte aktuální [Seznam modelů pro jemné doladění](https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure?WT.mc_id=academic-105485-koreyst#fine-tuning-models) pro podporované metody, regiony a dostupnost.
+> **Omezení životního cyklu (stav ověřený 11. prosince 2026):** Cvičení se `gpt-4.1-mini` SFT nemá potvrzenou podporu po **11. červnu 2027**. Azure uvádí ukončení podpory trénování (nejdříve **14. dubna 2027** pro stávající zákazníky) odděleně od ukončení podpory nasazení doladěných modelů (**14. října 2027**). Samoobslužné dolaďování OpenAI se přímo ukončuje **15. prosince 2026**. Zachovejte vzdělávací cíl SFT: model, který podporuje odvozování nebo dolaďování pomocí posilování, automaticky nenahrazuje SFT. Před spuštěním úlohy si ověřte [přehled životního cyklu poskytovatele](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review) .
 
-> Foundry nabízí dva režimy: **serverless** (platba podle spotřeby, bez správy kvóty GPU, OpenAI a vybrané modely) a **managed compute** (přinesete vlastní VMs přes Azure Machine Learning pro nejširší řadu modelů). Většina by měla začít se serverless.
+V [aktuální tabulce podpory trénování](https://learn.microsoft.com/azure/foundry/fine-tuning/overview?WT.mc_id=academic-105485-koreyst#supported-models) jsou uvedeny modely s podporou SFT, DPO a RFT. Podpora trénování je oddělená od podpory poskytování výsledného modelu: datum ukončení podpory odvozování modelu nezaručuje podporu trénování.
+
+Model OpenAI `gpt-oss-20b` je možnou cestou migrace pro SFT, nikoli potvrzenou náhradou. Foundry dokumentuje Managed Training s trénováním v zóně Data nebo Global a nasazení serverless s **Global Standard בלבד**; ; nemusíte zajišťovat GPU pro trénování. Ověřený harmonogram ukončení podpory však nepotvrzuje období podpory trénování a poskytování doladěného modelu až do **11. června 2027**. Datum nabídky `gpt-oss-120b` odvozování se na to nevztahuje `gpt-oss-20b`.
+
+Před migrací notebooku musí jeho správce potvrdit časový horizont podpory, způsobilý trénovací prostředek a oblast, přístup k vybranému modelu a rozpočet na trénování a poskytování modelu. Průvodce [SFT pro Python](https://learn.microsoft.com/azure/foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst) popisuje rozhraní API Azure v1 pro nahrávání a spouštění úloh. Migrace také vyžaduje explicitní krok nasazení před odvozováním; ID doladěného modelu OpenAI není názvem nasazení v Azure. Stávající cvičení ponechte označené jako blokované, dokud tyto kontroly nebudou dokončeny, místo abyste SFT bez upozornění změnili na RFT.
+
+> Foundry nabízí dva způsoby nasazení: **bezserverové** (cenové nastavení podle spotřeby, bez nutnosti spravovat kvótu GPU, pro modely OpenAI a vybrané modely) a **spravované výpočetní prostředí** (vlastní virtuální počítače přes Azure Machine Learning pro nejširší nabídku modelů). Většina uživatelů by měla začít s bezserverovým nasazením.
 
 ### Osvědčené postupy Foundry
 
-- **Nejprve základní měření.** Změřte základní model pomocí inženýrství promptu a RAG _před_ jemným doladěním, abyste mohli prokázat zlepšení.
-- **Začněte s malým množstvím, pak škálujte.** Začněte s 50-100 kvalitními příklady pro ověření přístupu, poté rozšiřte na 500+ pro produkci. Kvalita je důležitější než množství – odstraňujte nízkokvalitní příklady.
-- **Formátujte data správně.** Tréninkové a validační soubory musí být JSONL, UTF-8 **s BOM**, menší než 512 MB, používající formát zpráv chat-completions. Vždy zahrňte validační soubor, abyste mohli sledovat přeučení.
-- **Použijte při inferenci stejný systémový prompt jako při tréninku.**
-- **Vyhodnoťte kontrolní body – ne nasazujte slepě ten poslední.** Foundry uchovává poslední tři epochy jako nasaditelné kontrolní body; vyberte ten, který nejlépe generalizuje podle `train_loss` / `valid_loss` a přesnosti tokenů.
-- **Měřte náklady na tokeny spolu s kvalitou** při porovnávání doladěného modelu se základem.
-- **Iterujte s průběžným jemným doladěním.** Můžete doladit již doladěný model na nových datech (podporováno pro OpenAI modely).
-- **Dávejte pozor na náklady na hosting.** Nasazený vlastní model se účtuje na hodiny a neaktivní nasazení se po 15 dnech odstraní – odstraňte, co nepotřebujete.
+- **Nejprve určete výchozí stav.** Změřte výkon základního modelu pomocí návrhu promptů a RAG _ještě před_ dolaďováním, abyste mohli prokázat zlepšení.
+- **Začněte v malém a pak rozsah zvětšujte.** Začněte s 50–100 kvalitními příklady, abyste ověřili přístup, a poté počet pro produkční použití zvyšte na 500 a více. Kvalita je důležitější než množství – vyřaďte nekvalitní příklady.
+- **Správně naformátujte data.** Trénovací a validační soubory musí být ve formátu JSONL, kódované v UTF-8, **s BOM**, a mít méně než 512 MB. Použijte formát zpráv chat completions. Vždy připojte validační soubor, abyste mohli sledovat přeučení.
+- **Při odvozování zachovejte systémový prompt z trénování.** Při volání modelu použijte stejnou systémovou zprávu jako při jeho trénování.
+- **Vyhodnoťte kontrolní body – nenasazujte bez rozmyslu poslední.** Foundry uchovává poslední tři epochy jako nasaditelné kontrolní body. Sledujte `train_loss` / `valid_loss` a přesnost tokenů, abyste vybrali ten, který se nejlépe zobecňuje.
+- **Při měření kvality sledujte i náklady na tokeny** při porovnávání doladěného modelu s výchozím modelem.
+- **Opakujte dolaďování průběžně.** Již doladěný model můžete doladit znovu na nových datech (podporováno pro modely OpenAI).
+- **Nezapomeňte na náklady na hostování.** Za nasazený vlastní model se účtuje hodinová sazba a neaktivní nasazení se po 15 dnech odstraní – ukliďte vše, co nepotřebujete.
 
-Projděte kompletním návodem v [Přizpůsobení modelu jemným doladěním](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst) a podívejte se na návody pro [DPO](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning-direct-preference-optimization?WT.mc_id=academic-105485-koreyst) a [RFT](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/reinforcement-fine-tuning?WT.mc_id=academic-105485-koreyst), když budete připraveni vyzkoušet jiné techniky.
+Projděte si návod od začátku do konce v části [Přizpůsobení modelu pomocí dolaďování](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst)a až budete připraveni vyzkoušet další techniky, podívejte se na průvodce pro [DPO](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning-direct-preference-optimization?WT.mc_id=academic-105485-koreyst) a [RFT](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/reinforcement-fine-tuning?WT.mc_id=academic-105485-koreyst) .
 
-## Jemné doladění v praxi
+## Dolaďování v praxi
 
-Následující zdroje poskytují krok za krokem tutoriály, které vás provedou reálnými příklady na aktuálně podporovaném modelu s vybraným datasetem. Pro jejich použití potřebujete účet u příslušného poskytovatele spolu s přístupem k relevantnímu modelu a datasetům.
+Následující zdroje ukazují pracovní postup dolaďování s pečlivě vybranými datovými sadami. Než spustíte placenou úlohu, ověřte u každého výukového kurzu model a hostitelskou službu podle výše uvedeného přehledu životního cyklu. Budete potřebovat účet u konkrétního poskytovatele a přístup k příslušnému modelu a datovým sadám.
 
-| Poskytovatel     | Tutoriál                                                                                                                                                                       | Popis                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Poskytovatel     | Výukový kurz                                                                                                                                                                       | Popis                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| OpenAI       | [Jak jemně doladit chatovací modely](https://github.com/openai/openai-cookbook/blob/main/examples/How_to_finetune_chat_models.ipynb?WT.mc_id=academic-105485-koreyst)                | Naučte se jemně doladit nedávný chatovací model OpenAI pro specifickou doménu („asistent receptů“) přípravou tréninkových dat, spuštěním úlohy jemného doladění a používáním doladěného modelu pro inferenci.                                                                                                                                                                                                                                              |
-| Microsoft Foundry | [Přizpůsobení modelu jemným doladěním](https://learn.microsoft.com/azure/ai-foundry/openai/tutorials/fine-tune?WT.mc_id=academic-105485-koreyst) | Naučte se jemně doladit aktuálně podporovaný model jako `gpt-4.1-mini` **na Azure** s Microsoft Foundry: připravte a nahrajte tréninková a validační data, spusťte úlohu jemného doladění a poté nasadťe a používejte nový model.                                                                                                                                                                                                                                           |
-| Hugging Face | [Doladění LLM s Hugging Face](https://www.philschmid.de/fine-tune-llms-in-2024-with-trl?WT.mc_id=academic-105485-koreyst)                                               | Tento blogový příspěvek vás provede doladěním _otevřeného LLM_ (např. `CodeLlama 7B`) pomocí knihovny [transformers](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) a [Transformer Reinforcement Learning (TRL)](https://huggingface.co/docs/trl/index?WT.mc_id=academic-105485-koreyst) s otevřenými [datovými sadami](https://huggingface.co/docs/datasets/index?WT.mc_id=academic-105485-koreyst) na Hugging Face. |
+| OpenAI       | [Jak doladit chatovací modely](https://github.com/openai/openai-cookbook/blob/main/examples/How_to_finetune_chat_models.ipynb?WT.mc_id=academic-105485-koreyst)                | Naučte se doladit aktuální chatovací model OpenAI pro konkrétní oblast („asistent pro recepty“) přípravou trénovacích dat, spuštěním úlohy dolaďování a použitím doladěného modelu k odvozování.                                                                                                                                                                                                                                              |
+| Microsoft Foundry | [Přizpůsobení modelu pomocí dolaďování](https://learn.microsoft.com/azure/ai-foundry/openai/tutorials/fine-tune?WT.mc_id=academic-105485-koreyst) | Naučte se doladit aktuálně podporovaný model, například `gpt-4.1-mini` **v Azure** pomocí Microsoft Foundry: připravte a nahrajte trénovací a validační data, spusťte úlohu dolaďování a poté nasaďte a použijte nový model.                                                                                                                                                                                                                                                                 |
+| Hugging Face | [Dolaďování LLM s Hugging Face](https://www.philschmid.de/fine-tune-llms-in-2024-with-trl?WT.mc_id=academic-105485-koreyst)                                               | Tento blogový příspěvek vás provede dolaďováním _otevřeného LLM_ (např.: `CodeLlama 7B`) pomocí knihovny [transformers](https://huggingface.co/docs/transformers/index?WT.mc_id=academic-105485-koreyst) a [Transformer Reinforcement Learning (TRL)](https://huggingface.co/docs/trl/index?WT.mc_id=academic-105485-koreyst) s otevřenými [datovými sadami](https://huggingface.co/docs/datasets/index?WT.mc_id=academic-105485-koreyst) na Hugging Face. |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 🤗 AutoTrain | [Doladění LLM s AutoTrain](https://github.com/huggingface/autotrain-advanced/?WT.mc_id=academic-105485-koreyst)                                                         | AutoTrain (nebo AutoTrain Advanced) je python knihovna vyvinutá Hugging Face, která umožňuje doladění pro mnoho různých úkolů včetně doladění LLM. AutoTrain je řešení bez potřeby kódování a doladění lze provést ve vašem vlastním cloudu, na Hugging Face Spaces nebo lokálně. Podporuje webové GUI, CLI i trénink pomocí yaml konfiguračních souborů.                                                                               |
+| 🤗 AutoTrain | [Dolaďování LLM s AutoTrain](https://github.com/huggingface/autotrain-advanced/?WT.mc_id=academic-105485-koreyst)                                                         | AutoTrain (nebo AutoTrain Advanced) je knihovna Pythonu vyvinutá společností Hugging Face, která umožňuje dolaďování pro mnoho různých úloh, včetně dolaďování LLM. AutoTrain je řešení bez nutnosti programování a dolaďování lze provádět ve vlastním cloudu, na Hugging Face Spaces nebo lokálně. Podporuje webové grafické rozhraní, CLI i trénování pomocí konfiguračních souborů YAML.                                                                               |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 🦥 Unsloth | [Doladění LLM s Unsloth](https://github.com/unslothai/unsloth?WT.mc_id=academic-105485-koreyst)                                                         | Unsloth je open-source rámec, který podporuje doladění LLM a posilované učení (RL). Unsloth zjednodušuje lokální trénink, vyhodnocování a nasazení s připravenými [notebooky](https://github.com/unslothai/notebooks?WT.mc_id=academic-105485-koreyst). Podporuje také převod textu na řeč (TTS), BERT a multimodální modely. Pro začátek si přečtěte jejich detailního průvodce [Fine-tuning LLMs Guide](https://docs.unsloth.ai/get-started/fine-tuning-llms-guide).                                                                          |
+| 🦥 Unsloth | [Dolaďování LLM s Unsloth](https://github.com/unslothai/unsloth?WT.mc_id=academic-105485-koreyst)                                                         | Unsloth je open-source framework, který podporuje dolaďování LLM a posilované učení (RL). Unsloth zjednodušuje lokální trénování, vyhodnocování a nasazování pomocí připravených [notebooků](https://github.com/unslothai/notebooks?WT.mc_id=academic-105485-koreyst). Podporuje také převod textu na řeč (TTS), modely BERT a multimodální modely. Chcete-li začít, přečtěte si jejich podrobný návod krok za krokem [Průvodce dolaďováním LLM](https://docs.unsloth.ai/get-started/fine-tuning-llms-guide).                                                                          |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-## Zadání
+## Úkol
 
-Vyberte si jeden z výše uvedených tutoriálů a projděte si ho. _Můžeme replikovat verzi těchto tutoriálů v Jupyter Noteboocích v tomto repozitáři pouze pro referenci. Pro nejaktuálnější verze prosím používejte přímo originální zdroje_.
+Vyberte si jeden z výše uvedených návodů a postupujte podle něj. _Pro referenci můžeme některé z těchto návodů zpracovat také ve verzi pro Jupyter Notebooks v tomto repozitáři. Nejnovější verze najdete přímo v původních zdrojích_.
 
-## Skvělá práce! Pokračujte ve studiu.
+## Skvělá práce! Pokračujte v učení.
 
-Po dokončení této lekce si prohlédněte naši [sbírku o Generativní AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), abyste dále rozšiřovali své znalosti v oblasti Generativní AI!
+Po dokončení této lekce se podívejte na naši [kolekci výukových materiálů o generativní AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a dále rozvíjejte své znalosti generativní AI!
 
-Gratulujeme!! Dokončili jste poslední lekci ze série v2 tohoto kurzu! Nepřestávejte se učit a tvořit. \*\*Podívejte se na stránku [ZDROJE](RESOURCES.md?WT.mc_id=academic-105485-koreyst) pro seznam dalších doporučení právě k tomuto tématu.
+Gratulujeme!! Dokončili jste poslední lekci kurzu ze série v2! Nepřestávejte se učit a tvořit. \*\*Podívejte se na stránku [ZDROJE](RESOURCES.md?WT.mc_id=academic-105485-koreyst) se seznamem dalších doporučení právě k tomuto tématu.
 
-Naše série lekcí v1 byla také aktualizována o další zadání a koncepty. Věnujte tedy chvilku obnovení svých znalostí – a prosím [sdílejte své otázky a zpětnou vazbu](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst), aby nám pomohly lekce zlepšit pro komunitu.
+Naše série lekcí v1 byla také aktualizována o další úkoly a koncepty. Věnujte tedy chvíli osvěžení svých znalostí – a prosíme, [podělte se o své otázky a zpětnou vazbu](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) abyste nám pomohli tyto lekce pro komunitu vylepšit.
 
 ---
 

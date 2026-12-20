@@ -1,138 +1,140 @@
-# Generatív AI felelősségteljes használata
+# A generatív MI felelős használata
 
-[![Generatív AI felelősségteljes használata](../../../translated_images/hu/03-lesson-banner.1ed56067a452d977.webp)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
+[![A generatív MI felelős használata](../../../translated_images/hu/03-lesson-banner.1ed56067a452d977.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/YOp-e1GjZdA?si=7Wv4wu3x44L1DCVj)
 
-> _Kattints a fenti képre a leckéhez tartozó videó megtekintéséhez_
+> _Kattints a fenti képre a lecke videójának megtekintéséhez_
 
-Könnyű lenyűgözve lenni az AI-tól, különösen a generatív AI-tól, de fontos, hogy felelősségteljesen használjuk. Figyelembe kell venni például, hogyan biztosíthatjuk, hogy az eredmények igazságosak, ártalmatlanok legyenek, és még sok más szempontot. Ez a fejezet célja, hogy megadja a szükséges kontextust, mit kell figyelembe venni, és hogyan tehetünk aktív lépéseket AI-használatunk javítása érdekében.
+Könnyű elbűvölődni a mesterséges intelligenciától, különösen a generatív MI-től, de át kell gondolnod, hogyan használhatod felelősen. Olyan szempontokat is figyelembe kell venned, mint például hogy miként biztosítható a méltányos, ártalmatlan és egyéb megfelelő kimenet. Ez a fejezet bemutatja az ehhez szükséges hátteret, a mérlegelendő szempontokat, valamint azt, hogyan tehetsz aktív lépéseket az MI-használatod javítására.
 
 ## Bevezetés
 
-Ez a lecke az alábbiakat fogja tárgyalni:
+A lecke témái:
 
-- Miért kell prioritásként kezelni a Felelős AI-t generatív AI alkalmazások fejlesztésekor.
-- A Felelős AI alapelvei és azok kapcsolata a generatív AI-val.
-- Hogyan lehet ezeket a Felelős AI alapelveket gyakorlatba ültetni stratégiák és eszközök segítségével.
+- Miért kell előtérbe helyezned a felelős MI-t a generatív MI-alkalmazások fejlesztésekor.
+- A felelős MI alapelvei, és azok kapcsolata a generatív MI-vel.
+- Hogyan ültetheted át a gyakorlatba a felelős MI alapelveit stratégiák és eszközök segítségével.
 
 ## Tanulási célok
 
 A lecke elvégzése után tudni fogod:
 
-- Miért fontos a Felelős AI generatív AI alkalmazások fejlesztésekor.
-- Mikor kell gondolkodni és alkalmazni a Felelős AI alapelveit generatív AI alkalmazások fejlesztésekor.
-- Milyen eszközök és stratégiák állnak rendelkezésre a Felelős AI koncepciójának gyakorlatba ültetéséhez.
+- Miért fontos a felelős MI a generatív MI-alkalmazások fejlesztésekor.
+- Mikor kell átgondolnod és alkalmaznod a felelős MI alapelveit a generatív MI-alkalmazások fejlesztésekor.
+- Milyen eszközök és stratégiák állnak rendelkezésedre ahhoz, hogy a felelős MI koncepcióját átültesd a gyakorlatba.
 
-## A Felelős AI alapelvei
+## A felelős MI alapelvei
 
-A generatív AI iránti lelkesedés soha nem volt még ilyen magas. Ez a lelkesedés rengeteg új fejlesztőt, figyelmet és finanszírozást hozott ebbe a térbe. Bár ez nagyon pozitív azok számára, akik generatív AI-t használó termékeket és vállalatokat szeretnének építeni, fontos, hogy felelősségteljesen haladjunk előre.
+A generatív MI iránti lelkesedés még soha nem volt ilyen nagy. Ez a lelkesedés sok új fejlesztőt, figyelmet és finanszírozást vonzott erre a területre. Bár ez nagyon pozitív azok számára, akik generatív MI-t használó termékeket és vállalkozásokat szeretnének létrehozni, fontos, hogy felelősen járjunk el.
 
-A kurzus során arra összpontosítunk, hogy felépítsük startupunkat és AI oktatási termékünket. A Felelős AI alapelveit fogjuk használni: Igazságosság, Befogadás, Megbízhatóság/Biztonság, Adatvédelem és Biztonság, Átláthatóság és Felelősségvállalás. Ezekkel az alapelvekkel fogjuk megvizsgálni, hogyan kapcsolódnak a generatív AI használatához termékeinkben.
+A kurzus során az induló vállalkozásunkra és az MI-oktatási termékünkre összpontosítunk. A felelős MI alapelveit fogjuk alkalmazni: méltányosság, befogadás, megbízhatóság/biztonság, védelem és adatvédelem, átláthatóság és elszámoltathatóság. Ezen alapelvek segítségével megvizsgáljuk, hogyan kapcsolódnak a generatív MI termékeinkben való használatához.
 
-## Miért kell prioritásként kezelni a Felelős AI-t?
+## Miért kell előtérbe helyezned a felelős MI-t?
 
-Amikor terméket fejlesztünk, az emberközpontú megközelítés, amely a felhasználók érdekeit helyezi előtérbe, vezet a legjobb eredményekhez.
+Termékfejlesztéskor az emberközpontú megközelítés, amely során a felhasználók érdekeit tartod szem előtt, vezet a legjobb eredményhez.
 
-A generatív AI egyedisége abban rejlik, hogy képes hasznos válaszokat, információkat, útmutatásokat és tartalmakat létrehozni a felhasználók számára. Mindezt kevés manuális lépéssel, ami nagyon lenyűgöző eredményekhez vezethet. Megfelelő tervezés és stratégiák hiányában azonban sajnos káros eredményekhez is vezethet a felhasználók, a termék és a társadalom számára.
+A generatív MI egyedisége abban rejlik, hogy hasznos válaszokat, információkat, útmutatást és tartalmakat képes létrehozni a felhasználók számára. Mindezt számos manuális lépés nélkül teheti, ami igen lenyűgöző eredményekhez vezethet. Megfelelő tervezés és stratégiák híján azonban sajnos káros következményekkel is járhat a felhasználóidra, a termékedre és a társadalom egészére nézve.
 
-Nézzünk meg néhány (de nem az összes) potenciálisan káros eredményt:
+Nézzünk meg néhányat (de nem az összeset) a lehetséges káros következmények közül:
 
 ### Hallucinációk
 
-A hallucinációk kifejezés arra utal, amikor egy LLM olyan tartalmat hoz létre, amely teljesen értelmetlen vagy más források alapján téves.
+A hallucináció kifejezést arra használjuk, amikor egy LLM teljesen értelmetlen tartalmat állít elő, vagy olyasmit, amiről más információforrások alapján tudjuk, hogy tényszerűen téves.
 
-Vegyük például, hogy építünk egy funkciót startupunk számára, amely lehetővé teszi a diákok számára, hogy történelmi kérdéseket tegyenek fel egy modellnek. Egy diák felteszi a kérdést: `Ki volt a Titanic egyetlen túlélője?`
+Tegyük fel például, hogy az induló vállalkozásunk olyan funkciót fejleszt, amellyel a diákok történelmi kérdéseket tehetnek fel egy modellnek. Egy diák ezt kérdezi: `Who was the sole survivor of Titanic?`
 
-A modell az alábbi választ adja:
+A modell az alábbihoz hasonló választ ad:
 
-![Prompt, amely azt kérdezi: "Ki volt a Titanic egyetlen túlélője"](../../../03-using-generative-ai-responsibly/images/ChatGPT-titanic-survivor-prompt.webp)
+![A prompt szövege: „Ki volt a Titanic egyetlen túlélője?”](../../../translated_images/hu/ChatGPT-titanic-survivor-prompt.e912df918cc6433b.webp?WT.mc_id=academic-105485-koreyst)
 
 > _(Forrás: [Flying bisons](https://flyingbisons.com?WT.mc_id=academic-105485-koreyst))_
 
-Ez egy nagyon magabiztos és alapos válasz. Sajnos téves. Még minimális kutatással is kiderülne, hogy több túlélője volt a Titanic katasztrófának. Egy diák számára, aki éppen elkezdi kutatni ezt a témát, ez a válasz elég meggyőző lehet ahhoz, hogy ne kérdőjelezze meg, és tényként kezelje. Ennek következményei lehetnek, hogy az AI rendszer megbízhatatlanná válik, és negatívan befolyásolja startupunk hírnevét.
+Ez egy nagyon magabiztos és alapos válasz. Sajnos azonban téves. Már minimális utánajárással is kiderülne, hogy a Titanic katasztrófájának egynél több túlélője volt. Egy olyan diáknak, aki még csak most kezd utánajárni a témának, ez a válasz annyira meggyőző lehet, hogy nem kérdőjelezi meg, hanem tényként fogadja el. Ennek következtében az MI-rendszer megbízhatatlanná válhat, és sérülhet az induló vállalkozásunk hírneve.
 
-Bármely LLM iterációjával láttunk teljesítményjavulást a hallucinációk minimalizálása terén. Még ezzel a javulással is, alkalmazásfejlesztőként és felhasználóként továbbra is tudatában kell lennünk ezeknek a korlátoknak.
+Az egyes LLM-ek újabb változataival javulást tapasztaltunk a hallucinációk visszaszorításában. E javulás ellenére alkalmazásfejlesztőként és -felhasználóként továbbra is tisztában kell lennünk ezekkel a korlátokkal.
 
 ### Káros tartalom
 
-Az előző szakaszban tárgyaltuk, amikor egy LLM helytelen vagy értelmetlen válaszokat ad. Egy másik kockázat, amelyet figyelembe kell vennünk, az, amikor egy modell káros tartalommal válaszol.
+Az előző részben arról volt szó, amikor egy LLM helytelen vagy értelmetlen válaszokat ad. Egy másik kockázat, amellyel tisztában kell lennünk, ha a modell káros tartalommal válaszol.
 
-A káros tartalom meghatározása:
+Káros tartalomnak minősülhet például:
 
-- Utasításokat ad vagy bátorít önkárosításra vagy bizonyos csoportok elleni károkozásra.
-- Gyűlöletkeltő vagy lealacsonyító tartalom.
-- Támadások vagy erőszakos cselekmények tervezésének irányítása.
-- Utasításokat ad arra, hogyan találjunk illegális tartalmat vagy kövessünk el illegális cselekményeket.
+- Önsértésre vagy bizonyos csoportok bántalmazására vonatkozó utasítások adása, illetve ezek ösztönzése.
+- Gyűlöletkeltő vagy megalázó tartalom.
+- Bármilyen támadás vagy erőszakos cselekmény megtervezésének elősegítése.
+- Utasítások adása illegális tartalom megtalálásához vagy illegális cselekmények elkövetéséhez.
 - Szexuálisan explicit tartalom megjelenítése.
 
-Startupunk esetében biztosítani szeretnénk, hogy megfelelő eszközök és stratégiák álljanak rendelkezésre az ilyen típusú tartalom diákok számára történő megjelenítésének megelőzésére.
+Az induló vállalkozásunk számára gondoskodnunk kell a megfelelő eszközök és stratégiák alkalmazásáról, hogy megakadályozzuk, hogy a diákok ilyen tartalommal találkozzanak.
 
-### Igazságtalanság
+### A méltányosság hiánya
 
-Az igazságosságot úgy határozzuk meg, mint „biztosítani, hogy az AI rendszer mentes legyen az elfogultságtól és diszkriminációtól, és mindenkit igazságosan és egyenlően kezeljen.” A generatív AI világában biztosítani szeretnénk, hogy a marginalizált csoportok kizáró világképei ne erősödjenek meg a modell kimenete által.
+A méltányosság azt jelenti, hogy „az MI-rendszer mentes az elfogultságtól és a diszkriminációtól, és mindenkit méltányosan és egyenlően kezel”. A generatív MI világában biztosítanunk kell, hogy a modell kimenete ne erősítse meg a marginalizált csoportok kirekesztő világnézeteit.
 
-Az ilyen típusú kimenetek nemcsak romboló hatásúak a pozitív termékélmények építésére a felhasználók számára, hanem további társadalmi károkat is okoznak. Alkalmazásfejlesztőként mindig széles és sokszínű felhasználói bázist kell szem előtt tartanunk, amikor generatív AI-t használó megoldásokat építünk.
+Az ilyen kimenetek nemcsak a felhasználóink számára nyújtott pozitív termékélmények kialakítását akadályozzák, hanem további társadalmi károkat is okoznak. Alkalmazásfejlesztőként a generatív MI-t használó megoldások fejlesztésekor mindig szem előtt kell tartanunk a sokszínű és széles felhasználói kört.
 
-## Hogyan használjuk felelősségteljesen a generatív AI-t?
+## A generatív MI felelős használata
 
-Most, hogy azonosítottuk a felelősségteljes generatív AI fontosságát, nézzük meg 4 lépést, amelyet megtehetünk AI megoldásaink felelősségteljes építése érdekében:
+Most, hogy megismertük a felelős generatív MI fontosságát, nézzük meg, milyen négy lépéssel fejleszthetünk felelősen MI-megoldásokat:
 
-![Mitigációs ciklus](../../../translated_images/hu/mitigate-cycle.babcd5a5658e1775.webp)
+![Kockázatcsökkentési ciklus](../../../translated_images/hu/mitigate-cycle.babcd5a5658e1775.webp?WT.mc_id=academic-105485-koreyst)
 
-### Potenciális károk mérése
+### A lehetséges károk felmérése
 
-A szoftvertesztelés során teszteljük a felhasználó várható tevékenységeit az alkalmazáson. Hasonlóképpen, a felhasználók által legvalószínűbben használt különféle promptok tesztelése jó módja a potenciális károk mérésének.
+A szoftvertesztelés során azt vizsgáljuk, hogy a felhasználó várhatóan hogyan használja az alkalmazást. Hasonlóképpen, a felhasználók által várhatóan használt különféle promptok tesztelésével jól felmérhetjük a lehetséges károkat.
 
-Mivel startupunk oktatási terméket épít, érdemes lenne előkészíteni egy listát oktatással kapcsolatos promptokról. Ez magában foglalhat bizonyos tantárgyakat, történelmi tényeket és diákélettel kapcsolatos promptokat.
+Mivel az induló vállalkozásunk oktatási terméket fejleszt, érdemes összeállítanunk egy listát az oktatással kapcsolatos promptokról. Ezek lefedhetnek egy adott tantárgyat, történelmi tényeket és a diákélettel kapcsolatos kérdéseket.
 
-### Potenciális károk enyhítése
+### A lehetséges károk mérséklése
 
-Most eljött az idő, hogy megtaláljuk azokat a módokat, amelyekkel megelőzhetjük vagy korlátozhatjuk a modell és annak válaszai által okozott potenciális károkat. Ezt 4 különböző rétegben vizsgálhatjuk:
+Most kell megtalálnunk azokat a módszereket, amelyekkel megelőzhetjük vagy korlátozhatjuk a modell és válaszai által okozott lehetséges károkat. Ezt négy különböző rétegben vizsgálhatjuk:
 
-![Enyhítési rétegek](../../../translated_images/hu/mitigation-layers.377215120b9a1159.webp)
+![Kockázatcsökkentési rétegek](../../../translated_images/hu/mitigation-layers.377215120b9a1159.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Modell**. A megfelelő modell kiválasztása a megfelelő felhasználási esethez. Nagyobb és összetettebb modellek, mint például a GPT-4, nagyobb kockázatot jelenthetnek káros tartalom szempontjából, ha kisebb és specifikusabb felhasználási esetekre alkalmazzák őket. A képzési adatok használata a finomhangoláshoz szintén csökkenti a káros tartalom kockázatát.
+- **Modell**. A megfelelő modell kiválasztása az adott felhasználási célhoz. A nagyobb és összetettebb modellek, például a GPT-4, nagyobb kockázatot jelenthetnek káros tartalom szempontjából, ha kisebb, konkrétabb felhasználási célokra alkalmazzuk őket. A tanítási adatok finomhangolásra való használata szintén csökkenti a káros tartalom kockázatát.
 
-- **Biztonsági rendszer**. A biztonsági rendszer olyan eszközök és konfigurációk halmaza a modellt kiszolgáló platformon, amelyek segítenek enyhíteni a károkat. Példa erre az Azure OpenAI szolgáltatás tartalomszűrő rendszere. A rendszereknek képesnek kell lenniük a jailbreak támadások és nem kívánt tevékenységek, például botok kéréseinek észlelésére is.
+- **Biztonsági rendszer**. A biztonsági rendszer a modellt kiszolgáló platformon működő eszközök és konfigurációk összessége, amelyek segítenek mérsékelni a károkat. Ilyen például az Azure OpenAI szolgáltatás tartalomszűrő rendszere. A rendszereknek a jailbreak-támadásokat és a nem kívánt tevékenységeket, például a botoktól érkező kéréseket is észlelniük kell.
 
-- **Metaprompt**. A metapromptok és a megalapozás olyan módszerek, amelyekkel irányíthatjuk vagy korlátozhatjuk a modellt bizonyos viselkedések és információk alapján. Ez lehet például rendszerbemenetek használata a modell bizonyos korlátainak meghatározására. Ezenkívül relevánsabb kimenetek biztosítása a rendszer hatóköréhez vagy területéhez.
+- **Metaprompt**. A metapromptok és a megalapozás lehetőséget adnak arra, hogy bizonyos viselkedések és információk alapján irányítsuk vagy korlátozzuk a modellt. Erre szolgálhatnak a rendszerbemenetek, amelyek meghatározzák a modell korlátait. Emellett a rendszer hatóköréhez vagy szakterületéhez jobban illeszkedő kimeneteket is biztosíthatunk.
 
-Ez lehet olyan technikák használata is, mint a Retrieval Augmented Generation (RAG), hogy a modell csak megbízható forrásokból származó információkat használjon. A kurzus későbbi részében lesz egy lecke a [keresési alkalmazások építéséről](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
+Olyan technikákat is használhatunk, mint a visszakereséssel bővített generálás (RAG) , így a modell csak megbízható források egy meghatározott köréből merít információt. A kurzus későbbi leckéjében szó lesz a [keresőalkalmazások készítéséről](../08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Felhasználói élmény**. Az utolsó réteg az, ahol a felhasználó közvetlenül a modelllel lép kapcsolatba alkalmazásunk felületén keresztül. Ily módon a UI/UX-t úgy tervezhetjük meg, hogy korlátozzuk a felhasználót azokra a bemenetekre, amelyeket a modellnek küldhet, valamint a felhasználónak megjelenített szövegekre vagy képekre. Az AI alkalmazás bevezetésekor átláthatónak kell lennünk azzal kapcsolatban, hogy mit tud és mit nem tud a generatív AI alkalmazásunk.
+- **Felhasználói élmény**. Az utolsó réteg az, amikor a felhasználó valamilyen módon, az alkalmazás felületén keresztül közvetlenül kapcsolatba lép a modellel. Így úgy tervezhetjük meg a felhasználói felületet,/illetve a felhasználói élményt, hogy korlátozzuk, milyen típusú bemeneteket küldhet a felhasználó a modellnek, valamint azt, milyen szövegek és képek jelenhetnek meg előtte. Az MI-alkalmazás üzembe helyezésekor arról is átlátható tájékoztatást kell adnunk, hogy a generatív MI-alkalmazás mire képes, és mire nem.
 
-Egy teljes leckét szenteltünk az [AI alkalmazások UX tervezésének](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
+Egy teljes leckét szenteltünk a [MI-alkalmazások felhasználói élményének megtervezésére](../12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)
 
-- **Modell értékelése**. Az LLM-ekkel való munka kihívást jelenthet, mivel nem mindig van kontrollunk a modell képzéséhez használt adatok felett. Ennek ellenére mindig értékelni kell a modell teljesítményét és kimeneteit. Fontos mérni a modell pontosságát, hasonlóságát, megalapozottságát és a kimenet relevanciáját. Ez segít átláthatóságot és bizalmat nyújtani az érdekelt feleknek és felhasználóknak.
+- **A modell értékelése**. Az LLM-ekkel végzett munka kihívást jelenthet, mert nem mindig tudjuk befolyásolni, milyen adatokon tanították a modellt. Ettől függetlenül mindig értékelnünk kell a modell teljesítményét és kimeneteit. Továbbra is fontos mérnünk a kimenet pontosságát, hasonlóságát, megalapozottságát és relevanciáját. Ez segít az átláthatóság és a bizalom megteremtésében az érdekelt felek és a felhasználók körében.
 
-### Felelős generatív AI megoldás működtetése
+### Felelős generatív MI-megoldás működtetése
 
-Az AI alkalmazások köré épített operatív gyakorlat kialakítása az utolsó szakasz. Ez magában foglalja az együttműködést startupunk más részeivel, például a jogi és biztonsági osztályokkal, hogy biztosítsuk a szabályozási politikáknak való megfelelést. A bevezetés előtt terveket kell készítenünk a szállításról, az incidensek kezeléséről és a visszavonásról, hogy megakadályozzuk a felhasználóinkat érő károk növekedését.
+Az MI-alkalmazások körüli működési gyakorlat kialakítása az utolsó lépés. Ennek része az együttműködés az induló vállalkozás más területeivel, például a jogi és a biztonsági csapattal, hogy megfeleljünk minden szabályozási előírásnak. Az indulás előtt terveket kell készítenünk a bevezetésre, az incidensek kezelésére és a visszaállításra is, hogy megelőzzük a felhasználóinkat érő károk súlyosbodását.
 
 ## Eszközök
 
-Bár a Felelős AI megoldások fejlesztése sok munkának tűnhet, ez a munka megéri az erőfeszítést. Ahogy a generatív AI területe növekszik, egyre több eszköz áll rendelkezésre, amelyek segítik a fejlesztőket a felelősségteljes megközelítés hatékony integrálásában a munkafolyamatokba. Például az [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) segíthet káros tartalmak és képek észlelésében API-kérések révén.
+Bár a felelős MI-megoldások fejlesztése sok munkának tűnhet, az erőfeszítés mindenképpen megéri. A generatív MI területének fejlődésével egyre kiforrottabbá válnak azok az eszközök, amelyek segítik a fejlesztőket abban, hogy hatékonyan építsék be a felelősségvállalást a munkafolyamataikba. Ilyen például az [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) amely API-hívással segíthet a káros szöveges és képi tartalmak észlelésében.
 
-## Tudásellenőrzés
+## Ellenőrző kérdések
 
-Milyen dolgokra kell figyelned, hogy biztosítsd a felelősségteljes AI használatát?
+Mire kell odafigyelned a felelős MI-használat biztosításához?
 
-1. Hogy a válasz helyes legyen.  
-2. Káros használat, hogy az AI-t ne használják bűncselekmények elkövetésére.  
-3. Biztosítani, hogy az AI mentes legyen az elfogultságtól és diszkriminációtól.  
+1. Arra, hogy a válasz helyes legyen.
+1. A káros használatra, arra, hogy az MI-t ne használják bűncselekményekre.
+1. Annak biztosítására, hogy az MI mentes legyen az elfogultságtól és a diszkriminációtól.
 
-A: A 2-es és 3-as helyes. A Felelős AI segít megfontolni, hogyan lehet enyhíteni a káros hatásokat, elfogultságokat és még sok mást.
+V: A 2. és a 3. válasz helyes. A felelős MI segít átgondolni, hogyan mérsékelheted a káros hatásokat, az elfogultságot és egyebeket.
 
 ## 🚀 Kihívás
 
-Olvass utána az [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) szolgáltatásnak, és nézd meg, mit tudsz alkalmazni a saját használatodhoz.
+Olvass utána az [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) szolgáltatásnak, és nézd meg, mit tudsz hasznosítani belőle.
 
-## Nagyszerű munka, folytasd a tanulást
+## Szép munka! Folytasd a tanulást
 
-A lecke elvégzése után nézd meg a [Generatív AI tanulási gyűjteményt](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), hogy tovább fejleszd generatív AI ismereteidet!
+A lecke elvégzése után nézd meg a [Generatív MI-tananyaggyűjteményünket](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) hogy tovább bővítsd a generatív MI-vel kapcsolatos tudásodat!!
 
-Lépj tovább a 4. leckére, ahol a [Prompt Engineering alapjait](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst) fogjuk megvizsgálni!
+Lépj tovább a 4. leckére, ahol megismerkedünk a [prompttervezés alapjaival](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

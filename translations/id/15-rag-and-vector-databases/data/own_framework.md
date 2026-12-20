@@ -1,87 +1,91 @@
-# Pengenalan Jaringan Syaraf Tiruan. Multi-Layered Perceptron
+# Pengantar Jaringan Saraf. Perceptron Berlapis
 
-Pada bagian sebelumnya, Anda telah mempelajari model jaringan syaraf paling sederhana - perceptron satu lapis, sebuah model klasifikasi dua kelas linier.
+Pada bagian sebelumnya, Anda telah mempelajari model jaringan saraf paling sederhana—perceptron satu lapis, model klasifikasi linear dua kelas.
 
-Pada bagian ini kita akan mengembangkan model ini menjadi kerangka kerja yang lebih fleksibel, memungkinkan kita untuk:
+Pada bagian ini, kita akan memperluas model ini menjadi kerangka kerja yang lebih fleksibel, sehingga kita dapat:
 
-* melakukan **klasifikasi multi-kelas** selain klasifikasi dua kelas
+* melakukan **klasifikasi multikelas** selain klasifikasi dua kelas
 * menyelesaikan **masalah regresi** selain klasifikasi
-* memisahkan kelas yang tidak dapat dipisahkan secara linier
+* memisahkan kelas yang tidak dapat dipisahkan secara linear
 
-Kita juga akan mengembangkan kerangka modular kita sendiri dalam Python yang memungkinkan kita membangun berbagai arsitektur jaringan syaraf.
+Kita juga akan mengembangkan kerangka kerja modular kita sendiri di Python yang memungkinkan kita membangun berbagai arsitektur jaringan saraf.
 
 ## Formalisasi Pembelajaran Mesin
 
-Mari kita mulai dengan memformalkan masalah Pembelajaran Mesin. Misalkan kita memiliki dataset pelatihan **X** dengan label **Y**, dan kita perlu membangun model *f* yang akan membuat prediksi paling akurat. Kualitas prediksi diukur dengan **fungsi Loss** ℒ. Fungsi loss berikut sering digunakan:
+Mari kita mulai dengan memformalkan masalah Pembelajaran Mesin. Misalkan kita memiliki himpunan data pelatihan **X** dengan label **Y**, dan kita perlu membangun model *f* yang akan menghasilkan prediksi seakurat mungkin. Kualitas prediksi diukur dengan **fungsi kerugian** &lagran;. Fungsi kerugian berikut sering digunakan:
 
-* Untuk masalah regresi, ketika kita perlu memprediksi sebuah angka, kita bisa menggunakan **absolute error** ∑<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, atau **squared error** ∑<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
-* Untuk klasifikasi, kita menggunakan **0-1 loss** (yang pada dasarnya sama dengan **akurasi** model), atau **logistic loss**.
+* Untuk masalah regresi, saat kita perlu memprediksi suatu angka, kita dapat menggunakan **galat absolut** &sum;<sub>i</sub>|f(x<sup>(i)</sup>)-y<sup>(i)</sup>|, atau **galat kuadrat** &sum;<sub>i</sub>(f(x<sup>(i)</sup>)-y<sup>(i)</sup>)<sup>2</sup>
+* Untuk klasifikasi, kita menggunakan **kerugian 0-1** (yang pada dasarnya sama dengan **akurasi** model), atau **kerugian logistik**.
 
-Untuk perceptron satu lapis, fungsi *f* didefinisikan sebagai fungsi linier *f(x)=wx+b* (di sini *w* adalah matriks bobot, *x* adalah vektor fitur input, dan *b* adalah vektor bias). Untuk arsitektur jaringan syaraf yang berbeda, fungsi ini bisa berbentuk lebih kompleks.
+Untuk perceptron satu lapis, fungsi *f* didefinisikan sebagai fungsi linear *f(x)=wx+b* (di sini *w* adalah matriks bobot, *x* adalah vektor fitur masukan, dan *b* adalah vektor bias). Untuk berbagai arsitektur jaringan saraf, fungsi ini dapat memiliki bentuk yang lebih kompleks.
 
-> Dalam kasus klasifikasi, seringkali diinginkan untuk mendapatkan probabilitas kelas yang sesuai sebagai output jaringan. Untuk mengubah angka sembarang menjadi probabilitas (misalnya untuk menormalkan output), kita sering menggunakan fungsi **softmax** σ, dan fungsi *f* menjadi *f(x)=σ(wx+b)*
+> Dalam kasus klasifikasi, sering kali kita ingin mendapatkan probabilitas kelas-kelas yang bersangkutan sebagai keluaran jaringan. Untuk mengubah angka sembarang menjadi probabilitas (misalnya, untuk menormalkan keluaran), kita sering menggunakan fungsi **softmax** , dan fungsi &sigma;, sementara fungsi *f* menjadi *f(x)=&sigma;(wx+b)*
 
-Dalam definisi *f* di atas, *w* dan *b* disebut **parameter** θ=⟨*w,b*⟩. Diberikan dataset ⟨**X**,**Y**⟩, kita dapat menghitung total error pada seluruh dataset sebagai fungsi dari parameter θ.
+Dalam definisi *f* di atas, *w* dan *b* disebut **parameter** &theta;=⟨*w,b*⟩. Dengan himpunan data ⟨**X**,**Y**⟩, kita dapat menghitung galat keseluruhan pada seluruh himpunan data sebagai fungsi dari parameter &theta;.
 
-> ✅ **Tujuan pelatihan jaringan syaraf adalah meminimalkan error dengan mengubah parameter θ**
+> ✅ **Tujuan pelatihan jaringan saraf adalah meminimalkan galat dengan mengubah-ubah parameter &theta;**
 
-## Optimasi Gradient Descent
+## Optimisasi Penurunan Gradien
 
-Ada metode optimasi fungsi yang terkenal bernama **gradient descent**. Idenya adalah kita dapat menghitung turunan (dalam kasus multi-dimensi disebut **gradien**) dari fungsi loss terhadap parameter, dan mengubah parameter sedemikian rupa sehingga error akan berkurang. Ini dapat diformalkan sebagai berikut:
+Ada metode optimisasi fungsi yang dikenal luas, yaitu **penurunan gradien**. Gagasannya adalah kita dapat menghitung turunan (yang dalam kasus multidimensi disebut **gradien**) fungsi kerugian terhadap parameter, lalu mengubah parameter sedemikian rupa agar galat berkurang. Hal ini dapat diformalkan sebagai berikut:
 
-* Inisialisasi parameter dengan nilai acak w<sup>(0)</sup>, b<sup>(0)</sup>
+* Inisialisasi parameter dengan beberapa nilai acak w<sup>(0)</sup>, b<sup>(0)</sup>
 * Ulangi langkah berikut berkali-kali:
-    - w<sup>(i+1)</sup> = w<sup>(i)</sup>-η∂ℒ/∂w
-    - b<sup>(i+1)</sup> = b<sup>(i)</sup>-η∂ℒ/∂b
+    - w<sup>(i+1)</sup> = w<sup>(i)</sup>-&eta;&part;&lagran;/&part;w
+    - b<sup>(i+1)</sup> = b<sup>(i)</sup>-&eta;&part;&lagran;/&part;b
 
-Selama pelatihan, langkah optimasi seharusnya dihitung dengan mempertimbangkan seluruh dataset (ingat bahwa loss dihitung sebagai jumlah dari semua sampel pelatihan). Namun, dalam praktik kita mengambil sebagian kecil dataset yang disebut **minibatches**, dan menghitung gradien berdasarkan subset data tersebut. Karena subset diambil secara acak setiap kali, metode ini disebut **stochastic gradient descent** (SGD).
+Selama pelatihan, langkah-langkah optimisasi seharusnya dihitung dengan mempertimbangkan seluruh himpunan data (ingat bahwa kerugian dihitung sebagai jumlah dari semua sampel pelatihan). Namun, dalam praktiknya kita mengambil sebagian kecil dari himpunan data yang disebut **minibatch**, dan menghitung gradien berdasarkan subset data. Karena subset diambil secara acak setiap kali, metode ini disebut **penurunan gradien stokastik** (SGD).
 
-## Multi-Layered Perceptrons dan Backpropagation
+## Perceptron Multilapis dan Propagasi Balik
 
-Jaringan satu lapis, seperti yang telah kita lihat di atas, mampu mengklasifikasikan kelas yang dapat dipisahkan secara linier. Untuk membangun model yang lebih kaya, kita dapat menggabungkan beberapa lapisan jaringan. Secara matematis ini berarti fungsi *f* akan memiliki bentuk yang lebih kompleks, dan akan dihitung dalam beberapa langkah:
+Seperti yang telah kita lihat di atas, jaringan satu lapis mampu mengklasifikasikan kelas-kelas yang terpisah secara linear. Untuk membangun model yang lebih kaya, kita dapat menggabungkan beberapa lapisan jaringan. Secara matematis, ini berarti fungsi *f* akan memiliki bentuk yang lebih kompleks dan dihitung dalam beberapa langkah:
 * z<sub>1</sub>=w<sub>1</sub>x+b<sub>1</sub>
-* z<sub>2</sub>=w<sub>2</sub>α(z<sub>1</sub>)+b<sub>2</sub>
-* f = σ(z<sub>2</sub>)
+* z<sub>2</sub>=w<sub>2</sub>&alpha;(z<sub>1</sub>)+b<sub>2</sub>
+* f = &sigma;(z<sub>2</sub>)
 
-Di sini, α adalah **fungsi aktivasi non-linier**, σ adalah fungsi softmax, dan parameter θ=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
+Di sini, &alpha; adalah **fungsi aktivasi nonlinier**, &sigma; adalah fungsi softmax, dan parameternya &theta;=<*w<sub>1</sub>,b<sub>1</sub>,w<sub>2</sub>,b<sub>2</sub>*>.
 
-Algoritma gradient descent tetap sama, tetapi akan lebih sulit menghitung gradien. Dengan aturan rantai diferensiasi, kita dapat menghitung turunan sebagai:
+Algoritme penurunan gradien tetap sama, tetapi gradien akan lebih sulit dihitung. Dengan aturan diferensiasi rantai, kita dapat menghitung turunan sebagai berikut:
 
-* ∂ℒ/∂w<sub>2</sub> = (∂ℒ/∂σ)(∂σ/∂z<sub>2</sub>)(∂z<sub>2</sub>/∂w<sub>2</sub>)
-* ∂ℒ/∂w<sub>1</sub> = (∂ℒ/∂σ)(∂σ/∂z<sub>2</sub>)(∂z<sub>2</sub>/∂α)(∂α/∂z<sub>1</sub>)(∂z<sub>1</sub>/∂w<sub>1</sub>)
+* &part;&lagran;/&part;w<sub>2</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;w<sub>2</sub>)
+* &part;&lagran;/&part;w<sub>1</sub> = (&part;&lagran;/&part;&sigma;)(&part;&sigma;/&part;z<sub>2</sub>)(&part;z<sub>2</sub>/&part;&alpha;)(&part;&alpha;/&part;z<sub>1</sub>)(&part;z<sub>1</sub>/&part;w<sub>1</sub>)
 
-> ✅ Aturan rantai diferensiasi digunakan untuk menghitung turunan fungsi loss terhadap parameter.
+> ✅ Aturan diferensiasi rantai digunakan untuk menghitung turunan fungsi kerugian terhadap parameter.
 
-Perhatikan bahwa bagian paling kiri dari semua ekspresi tersebut sama, sehingga kita dapat menghitung turunan secara efektif mulai dari fungsi loss dan berjalan "mundur" melalui grafik komputasi. Oleh karena itu metode pelatihan multi-layered perceptron disebut **backpropagation**, atau 'backprop'.
+Perhatikan bahwa bagian paling kiri dari semua ekspresi tersebut sama, sehingga kita dapat menghitung turunan secara efektif dengan memulai dari fungsi kerugian dan bergerak "mundur" melalui graf komputasi. Karena itu, metode pelatihan perceptron multilapis disebut **propagasi balik**, atau 'backprop'.
 
 
 
-> TODO: image citation
+> TODO: atribusi gambar
 
-> ✅ Kita akan membahas backprop dengan lebih detail dalam contoh notebook kita.  
+> ✅ Kita akan membahas backprop dengan lebih terperinci dalam contoh notebook.  
 
 ## Kesimpulan
 
-Dalam pelajaran ini, kita telah membangun perpustakaan jaringan syaraf kita sendiri, dan menggunakannya untuk tugas klasifikasi dua dimensi yang sederhana.
+Dalam pelajaran ini, kita telah membangun pustaka jaringan saraf sendiri dan menggunakannya untuk tugas klasifikasi dua dimensi sederhana.
 
 ## 🚀 Tantangan
 
-Dalam notebook pendamping, Anda akan mengimplementasikan kerangka kerja Anda sendiri untuk membangun dan melatih multi-layered perceptrons. Anda akan dapat melihat secara rinci bagaimana jaringan syaraf modern bekerja.
+Dalam notebook pendamping, Anda akan menerapkan kerangka kerja sendiri untuk membangun dan melatih perceptron multilapis. Anda akan dapat melihat secara terperinci cara kerja jaringan saraf modern.
 
-Lanjutkan ke notebook OwnFramework dan kerjakan di sana.
+Buka notebook OwnFramework dan ikuti langkah-langkah di dalamnya.
 
 
 
-## Review & Belajar Mandiri
+## Tinjauan & Belajar Mandiri
 
-Backpropagation adalah algoritma umum yang digunakan dalam AI dan ML, layak untuk dipelajari lebih mendalam
+Propagasi balik adalah algoritme umum yang digunakan dalam AI dan ML, dan patut dipelajari lebih terperinci
 
 ## Tugas
 
 Dalam lab ini, Anda diminta menggunakan kerangka kerja yang Anda bangun dalam pelajaran ini untuk menyelesaikan klasifikasi digit tulisan tangan MNIST.
 
-* Instruksi
+* Petunjuk
 * Notebook
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sahih. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

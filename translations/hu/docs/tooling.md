@@ -1,4 +1,4 @@
-# A tároló eszközei
+# Tárolóeszközök
 
 ## A tananyag exportálása PDF-be
 
@@ -10,26 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-Linuxon a Playwrightnek böngésző-rendszerfüggőségekre is szüksége lehet. Telepítse őket
-a következő paranccsal `npx playwright install --with-deps chromium`.
+Linuxon a Playwrightnak rendszerfüggőségekre is szüksége lehet. Telepítse őket
+a következővel `npx playwright install --with-deps chromium`.
 
-A konverter a Markdown-fejezetek hivatkozásait az alábbi fájl alapján olvassa be `docs/_sidebar.md`, sorrendben,
-és ide írja `pdf/readme.pdf`. `docsifytopdf.js` a tartalomfájlok módosításához,
-a kimeneti útvonal, a nyomtatási margók vagy a médiamód megváltoztatásához. A fejezetek relatív képeit az
-eredeti könyvtáraikhoz képest oldja fel. Az ideiglenes HTML-fájl mindig törlődik, hiba esetén is.
+A konverter a Markdown-fejezetek hivatkozásait a `docs/_sidebar.md`, sorrendben,
+és ide írja `pdf/readme.pdf`. Szerkessze a `docsifytopdf.js` tartalomfájlok, a kimeneti útvonal, a nyomtatási margók vagy a médiamód módosításához.
+A fejezetek relatív képeinek útvonalai az eredeti könyvtárukhoz viszonyítottak.
+Az ideiglenes HTML-fájlok mindig törlődnek, hiba esetén is.
 
-Az export a már nem használt
-docsify-to-pdf eszközlánc helyett Markdown-it és a Playwright Chromiumját használja. A renderelt dokumentumban a JavaScript le van tiltva.
+Az export a Markdown-it és a Playwright Chromiumját használja az elavult
+docsify-to-pdf eszközkészlet helyett. A renderelt dokumentumban a JavaScript végrehajtása le van tiltva.
 
-## A TypeScript-leckék függőségei
+## TypeScript-leckék függőségei
 
-A TypeScript-leckék alkalmazásaihoz Node.js 20 vagy újabb, illetve Node.js 22 vagy újabb szükséges. Ideiglenesen
-csak a nodemon minimatch-függőségét írják felül a 11-es verzióra, mivel a nodemon 3.1.14
-továbbra is a 10-es verziót kéri. Minden rögzített minimatch-példány maradjon a 11.0.10-es vagy
-újabb verzión, beleértve a glob tranzitív függőségét is, amelyre a nodemon felülírása nem
+A TypeScript-leckealkalmazásokhoz Node.js 20-as vagy 22-es, illetve újabb verzió szükséges. Ideiglenesen
+csak a nodemon minimatch függőségét írják felül a 11-es verzióra, mivel a nodemon 3.1.14
+továbbra is a 10-es verziót kéri. Minden zárolt minimatch-példány maradjon 11.0.10-es vagy
+újabb verziójú, beleértve a glob tranzitív függőségét is, amelyre a nodemon felülírása nem
 terjed ki. A 11.0.6–11.0.9 verziókat érinti a
 [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
-Távolítsa el a felülírást, amikor a nodemon upstream támogatni fog egy javított minimatch-verziót.
+Távolítsa el a felülírást, amikor a nodemon upstream verziója már javított minimatch-verziót támogat.
 
 ---
 

@@ -133,7 +133,6 @@ Vastaus: 3, suuri kielimalli on epädeterministinen, vastaus vaihtelee, mutta vo
 
 Oppitunnin suorittamisen jälkeen tutustu [Generatiivisen tekoälyn oppimiskokoelmaamme](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) jatkaaksesi generatiivisen tekoälyn tuntemuksesi kehittämistä!
 
-
 Siirry kohtaan Oppitunti 2, jossa tarkastelemme, miten [tutkia ja vertailla erilaisia LLM-tyyppejä](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---

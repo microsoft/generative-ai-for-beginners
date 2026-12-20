@@ -2,7 +2,7 @@
 
 Awtomatiko naming natukoy ang mga sumusunod na sirang URL sa iyong mga file. Suriin at ayusin ang mga path upang malutas ang isyung ito.
 
-Suriin ang mga path ng file at ang mga kaugnay na sirang URL sa mga ito.
+Suriin ang mga path ng file at ang mga sirang URL na kaugnay ng mga ito.
  Para sa higit pang detalye, tingnan ang aming Gabay sa Pag-aambag.
 
 | Buong Path ng File | Mga Isyu |

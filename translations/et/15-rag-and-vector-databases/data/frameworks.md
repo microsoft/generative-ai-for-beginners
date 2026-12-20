@@ -1,116 +1,122 @@
-# Neuraalvõrkude raamistikud
+# Närvivõrkude raamistikud
 
-Nagu me juba õppisime, on neuraalvõrkude tõhusaks treenimiseks vaja teha kahte asja:
+Nagu oleme juba õppinud, peame närvivõrkude tõhusaks treenimiseks tegema kahte asja:
 
-* Töötada tensoritega, näiteks korrutada, liita ja arvutada mõningaid funktsioone nagu sigmoid või softmax
-* Arvutada kõigi avaldiste tuletised, et teostada gradientide languse optimeerimist
+* Teisendama tensoreid, näiteks korrutama ja liitma ning arvutama funktsioone, nagu sigmoid või softmax
+* Arvutama kõigi avaldiste gradiendid, et teha gradientlaskumisega optimeerimist
 
-Kuigi `numpy` teek suudab täita esimest osa, vajame mehhanismi gradientide arvutamiseks. Eelmises osas välja töötatud raamistikus pidime kõik tuletisfunktsioonid käsitsi programmeerima `backward` meetodis, mis teostab tagasipropageerimist. Ideaalis peaks raamistik võimaldama arvutada gradienti *mis tahes avaldise* jaoks, mida suudame defineerida.
 
-Teine oluline aspekt on arvutuste tegemine GPU-l või mõnel muul spetsialiseeritud arvutusüksusel, näiteks TPU-l. Sügavate neuraalvõrkude treenimine nõuab *väga palju* arvutusi, ja nende arvutuste paralleelne teostamine GPU-l on väga oluline.
 
-> ✅ Termin 'paralleelne teostamine' tähendab arvutuste jaotamist mitme seadme vahel.
+Kuigi `numpy` teek suudab teha esimese osa, vajame gradientide arvutamiseks mingit mehhanismi. Eelmises jaotises loodud raamistikus pidime kõik tuletisfunktsioonid käsitsi programmeerima meetodisse `backward` meetod, mis teeb tagasilevi. Ideaalis peaks raamistik võimaldama arvutada gradienti *suvalise avaldise* jaoks, mida saame defineerida.
 
-Praegu on kaks kõige populaarsemat neuraalvõrkude raamistikku: TensorFlow ja PyTorch. Mõlemad pakuvad madala taseme API-d tensoritega töötamiseks nii CPU-l kui GPU-l. Madala taseme API peale on olemas ka kõrgema taseme API, vastavalt Keras ja PyTorch Lightning.
+Teine oluline asi on arvutuste tegemine GPU-l või mõnel muul spetsiaalsel arvutusüksusel, näiteks TPU-l. Sügavate närvivõrkude treenimine nõuab *palju* arvutusi ning nende arvutuste paralleelimine GPU-del on väga oluline.
 
-Madala taseme API | TensorFlow | PyTorch
-------------------|-----------------------|-----------------------
-Kõrgema taseme API | Keras | PyTorch Lightning
+> ✅ Mõiste „paralleelima” tähendab arvutuste jaotamist mitme seadme vahel.
 
-**Madala taseme API-d** mõlemas raamistikus võimaldavad luua nn **arvutusgraafikuid**. See graafik määratleb, kuidas arvutada väljundit (tavaliselt kaotuse funktsiooni) antud sisendparameetritega ja seda saab GPU-le arvutamiseks saata, kui see on saadaval. Graafiku diferentseerimiseks ja gradientide arvutamiseks on olemas funktsioonid, mida saab seejärel kasutada mudeli parameetrite optimeerimiseks.
+Praegu on kaks kõige populaarsemat närvivõrkude raamistikku TensorFlow ja PyTorch. Mõlemad pakuvad madala taseme API-t tensoritega töötamiseks nii protsessoril kui ka GPU-l. Madala taseme API kõrval on olemas ka kõrgema taseme API, mida nimetatakse vastavalt Keras ja PyTorch Lightning.
 
-**Kõrgema taseme API-d** käsitlevad neuraalvõrke peamiselt kui **kihtide järjestust** ja muudavad enamiku neuraalvõrkude konstrueerimise palju lihtsamaks. Mudeli treenimine nõuab tavaliselt andmete ettevalmistamist ja seejärel `fit` funktsiooni kutsumist, et töö ära teha.
+Madala taseme API | TensorFlow| PyTorch
+--------------|-------------------------------------|--------------------------------
+Kõrge taseme API| Keras| Pytorch
 
-Kõrgema taseme API võimaldab tüüpilisi neuraalvõrke väga kiiresti konstrueerida, muretsemata paljude detailide pärast. Samal ajal pakub madala taseme API palju rohkem kontrolli treenimisprotsessi üle ja seetõttu kasutatakse seda palju teadustöös, kui tegeletakse uute neuraalvõrkude arhitektuuridega.
+**Madala taseme API-d** mõlemas raamistikus võimaldavad luua niinimetatud **arvutusgraafe**. See graaf määratleb, kuidas arvutada väljundit (tavaliselt kadufunktsiooni) etteantud sisendparameetrite korral, ning selle saab arvutamiseks GPU-le saata, kui see on saadaval. Arvutusgraafi tuletamiseks ja gradientide arvutamiseks on olemas funktsioonid, mida saab seejärel kasutada mudeli parameetrite optimeerimiseks.
 
-Samuti on oluline mõista, et mõlemat API-d saab koos kasutada, näiteks saate madala taseme API abil välja töötada oma võrgu kihi arhitektuuri ja seejärel kasutada seda suuremas võrgus, mis on konstrueeritud ja treenitud kõrgema taseme API abil. Või saate defineerida võrgu kõrgema taseme API abil kihtide järjestusena ja seejärel kasutada oma madala taseme treenimistsüklit optimeerimise teostamiseks. Mõlemad API-d kasutavad samu põhilisi aluskontseptsioone ja on loodud hästi koos töötama.
+**Kõrge taseme API-d** käsitlevad närvivõrke üsna lihtsalt kui **kihtide jada**, ning muudavad enamiku närvivõrkude koostamise palju lihtsamaks. Mudeli treenimiseks tuleb tavaliselt andmed ette valmistada ja seejärel kutsuda välja `fit` funktsioon, mis teeb töö ära.
+
+Kõrge taseme API võimaldab tüüpilisi närvivõrke väga kiiresti luua, muretsemata paljude üksikasjade pärast. Samal ajal pakub madala taseme API treeninguprotsessi üle palju rohkem kontrolli, mistõttu kasutatakse seda sageli teadustöös, kui tegeletakse uute närvivõrguarhitektuuridega.
+
+Samuti on oluline mõista, et mõlemat API-t saab koos kasutada. Näiteks saab madala taseme API abil arendada oma võrgukihi arhitektuuri ning seejärel kasutada seda kõrge taseme API-ga loodud ja treenitud suuremas võrgus. Või saab võrgu määratleda kõrge taseme API abil kihtide jadana ning seejärel kasutada optimeerimiseks oma madala taseme treeningutsüklit. Mõlemad API-d kasutavad samu põhilisi aluskontseptsioone ning on loodud nii, et need töötaksid hästi koos.
 
 ## Õppimine
 
-Selles kursuses pakume enamikku sisust nii PyTorchile kui TensorFlowle. Saate valida oma eelistatud raamistikku ja läbida ainult vastavad märkmikud. Kui te pole kindel, millist raamistikku valida, lugege internetis arutelusid teemal **PyTorch vs. TensorFlow**. Samuti võite mõlemat raamistikku uurida, et paremini aru saada.
+Sellel kursusel pakume suurema osa sisust nii PyTorchi kui ka TensorFlow jaoks. Saate valida endale sobiva raamistiku ja läbida ainult sellele vastavad märkmikud. Kui te pole kindel, millist raamistikku valida, lugege internetist arutelusid teemal **PyTorch vs. TensorFlow**. Parema ülevaate saamiseks võite tutvuda ka mõlema raamistikuga.
 
-Võimaluse korral kasutame lihtsuse huvides kõrgema taseme API-sid. Kuid usume, et on oluline mõista, kuidas neuraalvõrgud töötavad algtasemel, seega alustame madala taseme API ja tensoritega töötamisest. Kui aga soovite kiiresti alustada ja ei taha nende detailide õppimisele palju aega kulutada, võite need vahele jätta ja minna otse kõrgema taseme API märkmike juurde.
+Võimaluse korral kasutame lihtsuse huvides kõrge taseme API-sid. Peame aga oluliseks mõista, kuidas närvivõrgud algusest peale töötavad, seetõttu alustame madala taseme API ja tensoritega. Kui soovite aga kiiresti alustada ega taha kulutada palju aega nende üksikasjade õppimisele, võite need vahele jätta ja minna otse kõrge taseme API märkmike juurde.
 
-## ✍️ Harjutused: Raamistikud
+## ✍️ Harjutused: raamistikud
 
 Jätkake õppimist järgmistes märkmikes:
 
 Madala taseme API | TensorFlow+Keras märkmik | PyTorch
-------------------|--------------------------|-----------------------
-Kõrgema taseme API | Keras | *PyTorch Lightning*
+--------------|-------------------------------------|--------------------------------
+Kõrge taseme API| Keras | *PyTorch Lightning*
 
-Pärast raamistikuga tutvumist vaatame üle üleliigse sobitamise (overfitting) mõiste.
+Pärast raamistike tundmaõppimist tuletame meelde üleõppimise mõiste.
 
-# Üleliigne sobitamine
+# Üleõppimine
 
-Üleliigne sobitamine on masinõppes äärmiselt oluline mõiste ja on väga tähtis sellest õigesti aru saada!
+Üleõppimine on masinõppes äärmiselt oluline mõiste ning selle õige mõistmine on väga tähtis!
 
-Vaatleme järgmist probleemi, kus tuleb ligikaudselt määrata 5 punkti (graafikutel tähistatud `x`-ga):
+Vaatleme järgmist ülesannet: lähendada 5 punkti (mis on esitatud kujul `x` allolevatel graafikutel):
 
-!lineaarne | üleliigne sobitamine
+!lineaarne | üleõppinud
 -------------------------|--------------------------
-**Lineaarne mudel, 2 parameetrit** | **Mitte-lineaarne mudel, 7 parameetrit**
-Treeningu viga = 5.3 | Treeningu viga = 0
-Valideerimise viga = 5.1 | Valideerimise viga = 20
+**Lineaarne mudel, 2 parameetrit** | **Mittelineaarne mudel, 7 parameetrit**
+Treeninguviga = 5,3 | Treeninguviga = 0
+Valideerimisviga = 5,1 | Valideerimisviga = 20
 
-* Vasakul näeme head sirgjoonelist ligikaudset määratlust. Kuna parameetrite arv on piisav, saab mudel punktide jaotuse olemusest õigesti aru.
-* Paremal on mudel liiga võimas. Kuna meil on ainult 5 punkti ja mudelil on 7 parameetrit, saab see kohanduda nii, et läbib kõik punktid, muutes treeningu vea nulliks. Kuid see takistab mudelil andmete õiget mustrit mõista, mistõttu valideerimise viga on väga suur.
+* Vasakul näeme head sirgjoonelist lähendust. Kuna parameetrite arv on sobiv, tabab mudel punktide jaotuse olemuse õigesti.
+* Paremal on mudel liiga võimas. Kuna meil on ainult 5 punkti ja mudelil 7 parameetrit, saab see kohanduda nii, et läbib kõiki punkte, mistõttu treeninguviga on 0. See aga takistab mudelil andmete taga peituvat õiget mustrit mõistmast, mistõttu on valideerimisviga väga suur.
 
-On väga oluline leida õige tasakaal mudeli rikkuse (parameetrite arv) ja treeningnäidiste arvu vahel.
+Väga oluline on leida õige tasakaal mudeli keerukuse (parameetrite arvu) ja treeningnäidete arvu vahel.
 
-## Miks üleliigne sobitamine tekib
+## Miks üleõppimine tekib
 
-  * Ebapiisav treeningandmete hulk
-  * Liiga võimas mudel
-  * Liiga palju müra sisendandmetes
+  * Treeningandmeid pole piisavalt
+  * Mudel on liiga võimas
+  * Sisendandmetes on liiga palju müra
 
-## Kuidas üleliigset sobitamist tuvastada
+## Kuidas üleõppimist tuvastada
 
-Nagu ülaltoodud graafikult näha, saab üleliigset sobitamist tuvastada väga madala treeningu vea ja kõrge valideerimise vea järgi. Tavaliselt näeme treenimise ajal, et nii treeningu kui valideerimise vead hakkavad vähenema, kuid mingil hetkel valideerimise viga võib lõpetada vähenemise ja hakata suurenema. See on märk üleliigsest sobitamisest ja indikaator, et treenimine tuleks tõenäoliselt lõpetada (või vähemalt mudelist hetkeseis salvestada).
+Nagu ülaltoodud graafikult näha, saab üleõppimist tuvastada väga väikese treeninguvea ja suure valideerimisvea järgi. Tavaliselt hakkavad treeningu ajal nii treeningu- kui ka valideerimisviga vähenema, kuid mingil hetkel võib valideerimisviga vähenemise lõpetada ja uuesti suurenema hakata. See viitab üleõppimisele ning annab märku, et tõenäoliselt peaksime treeningu selles punktis peatama (või vähemalt tegema mudelist hetktõmmise).
 
-## Kuidas üleliigset sobitamist vältida
+üleõppimise
 
-Kui näete, et üleliigne sobitamine toimub, saate teha järgmist:
+## Kuidas üleõppimist vältida
+
+Kui märkate üleõppimist, saate teha üht järgmistest:
 
  * Suurendage treeningandmete hulka
  * Vähendage mudeli keerukust
- * Kasutage mõnda regulatsioonitehnikat, näiteks Dropout, mida käsitleme hiljem.
+ * Kasutage mõnda regulariseerimistehnikat, näiteks Dropout’i, mida käsitleme hiljem.
 
-## Üleliigne sobitamine ja Bias-Variance Tradeoff
+## Üleõppimine ja nihe-variatsioon kompromiss
 
-Üleliigne sobitamine on tegelikult statistikas tuntud üldisema probleemi, Bias-Variance Tradeoff, juhtum. Kui kaalume oma mudeli võimalikke veallikaid, näeme kahte tüüpi vigu:
+Üleõppimine on tegelikult üldisema statistikaülesande üks juhtum, mida nimetatakse nihke-variatsiooni kompromissiks. Kui vaatleme oma mudeli võimalikke veaallikaid, näeme kahte tüüpi vigu:
 
-* **Bias-vead** tekivad siis, kui meie algoritm ei suuda treeningandmete seost õigesti tabada. See võib tuleneda sellest, et meie mudel pole piisavalt võimas (**alaliigne sobitamine**).
-* **Variance-vead**, mis tekivad mudeli poolt sisendandmete müra ligikaudse määratlemise asemel tähendusliku seose (**üleliigne sobitamine**) tõttu.
+* **Nihkevead** tekivad siis, kui meie algoritm ei suuda treeningandmete seost õigesti tabada. Selle põhjuseks võib olla, et meie mudel pole piisavalt võimas (**alatreenimine**).
+* **Variatsioonivead**, tekivad siis, kui mudel lähendab sisendandmete müra tähendusliku seose asemel (**üleõppimine**).
 
-Treeningu ajal bias-vead vähenevad (kuna meie mudel õpib andmeid ligikaudselt määratlema) ja variance-vead suurenevad. On oluline treenimine lõpetada - kas käsitsi (kui tuvastame üleliigse sobitamise) või automaatselt (regulatsiooni kasutuselevõtuga) - et vältida üleliigset sobitamist.
+Treenimise ajal nihkeviga väheneb (kui mudel õpib andmeid lähendama), variatsiooniviga aga suureneb. Oluline on treenimine peatada — kas käsitsi (kui tuvastame üleõppimise) või automaatselt (regulariseerimise kasutuselevõtuga) — et vältida üleõppimist.
 
 ## Kokkuvõte
 
-Selles õppetunnis õppisite erinevusi kahe kõige populaarsema AI-raamistiku, TensorFlow ja PyTorch, erinevate API-de vahel. Lisaks õppisite väga olulist teemat, üleliigset sobitamist.
+Selles õppetükis õppisite tundma kahe populaarseima tehisintellekti raamistiku, TensorFlow ja PyTorchi, erinevate API-de erinevusi. Lisaks õppisite väga olulist teemat: üleõppimist.
 
 ## 🚀 Väljakutse
 
-Kaasaolevates märkmikes leiate 'ülesanded' allosas; töötage märkmikud läbi ja täitke ülesanded.
+Kaasasolevate märkmike lõpust leiate ülesanded; töötage märkmikud läbi ja lahendage ülesanded.
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
-Tehke uurimistööd järgmiste teemade kohta:
+Uurige järgmisi teemasid:
 
 - TensorFlow
 - PyTorch
-- Üleliigne sobitamine
+- Üleõppimine
 
 Esitage endale järgmised küsimused:
 
-- Mis vahe on TensorFlow ja PyTorch vahel?
-- Mis vahe on üleliigsel sobitamisel ja alaliigsel sobitamisel?
+- Mis vahe on TensorFlow’l ja PyTorchil?
+- Mis vahe on üleõppimisel ja alatreenimisel?
 
 ## Ülesanne
 
-Selles laboris palutakse teil lahendada kaks klassifitseerimisprobleemi, kasutades ühe- ja mitmekihilisi täielikult ühendatud võrke PyTorch või TensorFlow abil.
+Selles laboris tuleb teil lahendada kaks klassifitseerimisülesannet, kasutades PyTorchi või TensorFlow’ga ühe- ja mitmekihilisi täisühendusega võrke.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -32,16 +32,27 @@
 
 ### 我应该使用哪款`gpt-image`模型？
 
-在Microsoft Foundry上，以下模型为<strong>普遍可用</strong>：
+**生命周期审查，2026年12月11日:** Python 和 TypeScript 示例现在使用 **`gpt-image-2.5-flare`**, 以及下文所述的生成和编辑请求格式。Flare 是快速、日常使用的图像选项；我们采用中等质量，而非成本更高的最高设置。此次迁移取消了直接 OpenAI `gpt-image-2` 停用，但它确实 **不保证截至 2027 年 6 月 11 日不会弃用**. Azure 和直接 OpenAI 的时间安排不同。
 
-| 模型 | 说明 |
+| 模型 | 备注 |
 | --- | --- |
-| **`gpt-image-2`** | 最新且功能最强的图像模型——推荐为默认选择。 |
-| `gpt-image-1.5` | 普遍可用；较低成本下高质量。 |
-| `gpt-image-1-mini` | 普遍可用；速度最快且成本最低。 |
-| `gpt-image-1` | 仅预览。 |
+| **`gpt-image-2.5-flare`** | 新示例选项。Azure 的常规时间表列出了版本 `2026-09-09`，该版本已正式发布，退役日期为 2027 年 9 月 9 日；其 Images API 参考文档列出的快照为 `2026-09-08`。请核实确切的部署版本和 SKU，不要将这些日期视为可以互换。直接使用 OpenAI 时采用快照 `gpt-image-2.5-flare-2026-09-08`，经核查的时间表中没有公布停用日期；这并不意味着有六个月的保证。 |
+| `gpt-image-2` | 之前的示例选项。Azure 版本 `2026-04-21` 将于 2027 年 10 月 21 日退役。直接使用 OpenAI 时，该版本已弃用，并将于 2027 年 2 月 10 日停用。 |
+| `gpt-image-2.5-sunburst` | 时间表中的另一个 Azure 正式发布选项。本练习不需要此选项；切换前请评估其成本和质量。 |
+| `gpt-image-1.5` | Azure 将于 2027 年 6 月 16 日退役，仅比截止日期晚五天，并不保证不会弃用。直接使用 OpenAI 时，该版本已于 2026 年 12 月 1 日停用。 |
+| `gpt-image-1-mini` | Azure 将于 2027 年 4 月 7 日退役；直接使用 OpenAI 时，该版本已于 2026 年 12 月 1 日停用。不能作为此时间窗口的替代方案。 |
+| `gpt-image-1` | Azure 预览版产品已于 2026 年 10 月 28 日退役。请勿部署。 |
 
-请始终查阅当前的 [Foundry图像模型列表](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models?WT.mc_id=academic-105485-koreyst) 以确认可用性及地区支持。
+Azure 文档说明 Flare 在 v1 [生成端点](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image?WT.mc_id=academic-105485-koreyst) 和 [编辑端点](https://learn.microsoft.com/azure/foundry/reference/rest/images-create-image-edit-multipart-images-create-image-edit-json?WT.mc_id=academic-105485-koreyst)。两者均接受 `1024x1024`, `quality="medium"` 和 `output_format="png"` 并返回 base64 图像数据。不要发送旧版 `response_format` 参数。该 [OpenAI 模型卡](https://developers.openai.com/api/docs/models/gpt-image-2.5-flare) 确认直接 OpenAI 快照支持生成、编辑和图像修复。
+
+在进行配置之前，请完成 [提供商生命周期审查](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review)，包括新客户弃用日期、区域可用性和成本。API 格式已根据文档和离线测试进行核对，并未进行实时镜像部署。
+
+**在本次评审窗口期间，实时实验仍受阻.** 未找到 Flare 条目
+在已检查的测试资源的区域目录中，且未
+部署任何图像模型。OpenAI 的图像政策规定，最低退役
+通知期限为三个月，而非六个月。以下说明保留了生成和
+编辑练习，供单独批准的部署使用；模拟 PNG 字节
+和 Foundry Local 文本生成都无法验证此图像实验。
 
 > **重要提示：** `gpt-image`模型以<strong>base64</strong>（`b64_json`）形式返回生成的图像，而不是URL。你的代码需要解码base64字符串成字节并保存——没有图像的下载链接。
 
@@ -51,17 +62,19 @@
 
 ### 1. 创建并部署模型
 
-按照[创建资源](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)指南创建Microsoft Foundry资源，然后部署图像模型——推荐使用**`gpt-image-2`**。
+对于 Azure，请选择一个 `gpt-image-2.5-flare` 部署，并先确认上方列出的确切版本、区域和生命周期。请使用 [创建资源指南](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) （如果您尚无兼容资源）。对于 OpenAI 直连，请确认您有权访问 `gpt-image-2.5-flare-2026-09-08`。图像请求会产生费用；OpenAI 直连脚本会发出一次生成请求和一次编辑请求。
 
 ### 2. 配置你的`.env`
 
 ```text
 AZURE_OPENAI_ENDPOINT=<your endpoint>
 AZURE_OPENAI_API_KEY=<your key>
-AZURE_OPENAI_DEPLOYMENT="gpt-image-2"
+AZURE_OPENAI_IMAGE_DEPLOYMENT=<your gpt-image-2.5-flare deployment name>
 ```
 
-在[Foundry门户](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)资源的<strong>部署</strong>页面找到这些值。
+在 <strong>部署</strong> 你的资源页面上（位于 [Foundry 门户](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)中）查找这些值。将图像部署与 `AZURE_OPENAI_DEPLOYMENT`，其他课程会将其用于文本。独立的 Azure 脚本和 TypeScript 应用仍会将旧变量用作现有纯图像配置的备用选项。
+
+对于直接使用 OpenAI，请设置 `OPENAI_API_KEY`。 `OPENAI_IMAGE_MODEL` 仅在有意选择另一个兼容且经过生命周期审查的图像模型时才设置。
 
 ### 3. 安装库
 
@@ -88,30 +101,31 @@ pip install -r requirements.txt
 ```python
 import os
 import base64
-from openai import AzureOpenAI
+from openai import OpenAI
 from PIL import Image
 import dotenv
 
 dotenv.load_dotenv()
 
-# 将客户端指向您的 Azure OpenAI（Microsoft Foundry）资源。
-# 图像模型需要较新的 API 版本 - 请查看 Foundry 文档中您的模型所需的版本。
-client = AzureOpenAI(
+# Point the client at your Azure OpenAI (Microsoft Foundry) resource.
+# The v1 Images API does not need a dated api-version parameter.
+client = OpenAI(
     api_key=os.environ["AZURE_OPENAI_API_KEY"],
-    api_version="2025-04-01-preview",
-    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
 )
 
-deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]  # 例如 "gpt-image-2"
+deployment = os.environ["AZURE_OPENAI_IMAGE_DEPLOYMENT"]
 
 result = client.images.generate(
     model=deployment,
     prompt='Bunny on a horse, holding a lollipop, on a foggy meadow where it grows daffodils',
-    size="1024x1024",   # 还支持 1536x1024（横向）、1024x1536（纵向）或 "auto"
+    size="1024x1024",   # also 1536x1024 (landscape), 1024x1536 (portrait), or "auto"
+    quality="medium",
+    output_format="png",
     n=1,
 )
 
-# gpt-image 模型返回的是 base64（b64_json），不是 URL - 需要将其解码为字节。
+# gpt-image models return base64 (b64_json), not a URL - decode it to bytes.
 image_bytes = base64.b64decode(result.data[0].b64_json)
 
 os.makedirs("images", exist_ok=True)
@@ -128,15 +142,22 @@ Image.open(image_path).show()
 
 ## 编辑图像
 
-`gpt-image`模型可以<strong>编辑</strong>已有图像：提供图像、可选的<strong>掩码</strong>（标记需更改区域），以及描述更改的提示。编辑同样以base64返回。
+`gpt-image` 模型可以 <strong>编辑</strong> 现有图像：提供图像，以及可选的 <strong>蒙版</strong> (用于标记要更改的区域)，以及描述所需更改的提示。与生成一样，编辑结果以 base64 格式返回。蒙版必须是小于 4 MB 的 PNG，尺寸与输入图像相同，并使用透明像素标记要更改的区域。
+
+从课程目录运行此示例，以在 `images/`。它使用与生成示例相同的客户端和部署。使用 `images.edit`，而不是已弃用的 DALL-E `images.create_variation` 操作。
 
 ```python
-result = client.images.edit(
-    model=deployment,
-    image=open("sunlit_lounge.png", "rb"),
-    mask=open("mask.png", "rb"),
-    prompt="A sunlit indoor lounge area with a pool containing a flamingo",
-)
+with open("images/sunlit_lounge.png", "rb") as source, open("images/mask.png", "rb") as mask:
+    result = client.images.edit(
+        model=deployment,
+        image=source,
+        mask=mask,
+        prompt="A sunlit indoor lounge area with a pool containing a flamingo",
+        size="1024x1024",
+        quality="medium",
+        output_format="png",
+        n=1,
+    )
 image_bytes = base64.b64decode(result.data[0].b64_json)
 with open("images/edited-image.png", "wb") as f:
     f.write(image_bytes)
@@ -176,13 +197,13 @@ Edu4All的学生需要图像来配合评估。构建一个应用，生成<strong
 
 试试自己实现，然后比对参考方案：
 
-- Python (Azure): [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py)
-- Python (Azure) 完整生成应用：[aoai-app.py](../../../09-building-image-applications/python/aoai-app.py)
-- Python (OpenAI): [oai-app.py](../../../09-building-image-applications/python/oai-app.py)
-- TypeScript (Azure): [typescript/image-generation-app](../../../09-building-image-applications/typescript/image-generation-app)
-- .NET (Azure): [dotnet/notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib)
+- **Python (Azure) 解决方案:** 将你的成果与 [aoai-solution.py](../../../09-building-image-applications/python/aoai-solution.py?WT.mc_id=academic-105485-koreyst).
+- **Python (Azure) 应用:** 探索完整生成示例，参见 [aoai-app.py](../../../09-building-image-applications/python/aoai-app.py?WT.mc_id=academic-105485-koreyst).
+- **Python (OpenAI) 应用:** 查看直接使用 OpenAI 的示例，参见 [oai-app.py](../../../09-building-image-applications/python/oai-app.py?WT.mc_id=academic-105485-koreyst).
+- **TypeScript (Azure) 应用:** 探索 [图像生成项目](../../../09-building-image-applications/typescript/image-generation-app?WT.mc_id=academic-105485-koreyst).
+- **.NET (Azure) 笔记本:** [notebook-azure-openai.dib](../../../09-building-image-applications/dotnet/notebook-azure-openai.dib?WT.mc_id=academic-105485-koreyst) 仍沿用旧版 SDK 路径。其 Flare 请求契约和运行时仍需验证；对于此次迁移，请使用 Python 或 TypeScript v1 示例。
 
-也可以完成[python/](../../../09-building-image-applications/python)中的笔记本练习（Azure 用`aoai-assignment.ipynb`，OpenAI 用`oai-assignment.ipynb`）。
+如需进行引导式练习，请完成 [Python 文件夹](../../../09-building-image-applications/python?WT.mc_id=academic-105485-koreyst): `aoai-assignment.ipynb` 适用于 Azure，或 `oai-assignment.ipynb` 适用于 OpenAI。
 
 ## 很棒！继续学习
 

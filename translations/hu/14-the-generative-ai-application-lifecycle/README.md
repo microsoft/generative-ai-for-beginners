@@ -2,157 +2,157 @@
 
 # A generatív MI-alkalmazások életciklusa
 
-Minden MI-alkalmazás esetében fontos kérdés az MI-funkciók relevanciája, hiszen az MI gyorsan fejlődő terület. Ahhoz, hogy alkalmazásod releváns, megbízható és robusztus maradjon, folyamatosan figyelned, értékelned és fejlesztened kell. Ebben segít a generatív MI életciklusa.
+Minden MI-alkalmazásnál fontos kérdés az MI-funkciók relevanciája. Mivel az MI gyorsan fejlődő terület, az alkalmazás releváns, megbízható és robusztus működésének biztosításához folyamatosan figyelned, értékelned és fejlesztened kell azt. Ebben segít a generatív MI életciklusa.
 
-A generatív MI életciklusa olyan keretrendszer, amely végigvezet a generatív MI-alkalmazás fejlesztésének, üzembe helyezésének és karbantartásának szakaszain. Segít meghatározni a célokat, mérni a teljesítményt, felismerni a kihívásokat és megvalósítani a megoldásokat. Emellett abban is segít, hogy az alkalmazás megfeleljen a szakterületedre és az érdekelt felekre vonatkozó etikai és jogi normáknak. A generatív MI életciklusának követésével biztosíthatod, hogy az alkalmazásod folyamatosan értéket teremtsen és kielégítse a felhasználók igényeit.
+A generatív MI életciklusa olyan keretrendszer, amely végigvezet egy generatív MI-alkalmazás fejlesztésének, üzembe helyezésének és karbantartásának szakaszain. Segít meghatározni a célokat, mérni a teljesítményt, azonosítani a kihívásokat, és megvalósítani a megoldásokat. Emellett abban is segít, hogy az alkalmazás megfeleljen a szakterületedre és az érdekelt felekre vonatkozó etikai és jogi normáknak. A generatív MI életciklusát követve biztosíthatod, hogy az alkalmazásod folyamatosan értéket teremtsen és kielégítse a felhasználók igényeit.
 
 ## Bevezetés
 
-Ebben a fejezetben a következőket fogod megismerni:
+Ebben a fejezetben:
 
-- A paradigmaváltás megértése az MLOps-tól az LLMOps felé
+- Megérted az MLOpsról az LLMOpsra való paradigmaváltást
 - Az LLM életciklusa
 - Az életciklus eszközei
 - Az életciklus mérőszámai és értékelése
 
-## A paradigmaváltás megértése az MLOps-tól az LLMOps felé
+## Az MLOpsról az LLMOpsra való paradigmaváltás megértése
 
-Az LLM-ek új eszközök a mesterséges intelligencia eszköztárában. Rendkívül hatékonyak az alkalmazások elemzési és tartalomgenerálási feladataiban, ez a képesség azonban következményekkel jár arra nézve, hogyan egyszerűsíthetjük az MI- és a hagyományos gépi tanulási feladatokat.
+Az LLM-ek új eszközök a mesterséges intelligencia eszköztárában. Rendkívül hatékonyak az alkalmazások elemzési és generálási feladataiban, ám ennek a képességnek következményei vannak arra nézve, hogyan egyszerűsítjük az MI- és a klasszikus gépi tanulási feladatokat.
 
-Ezért új paradigmára van szükség, hogy ezt az eszközt dinamikus környezetben, a megfelelő ösztönzőkkel alkalmazhassuk. A régebbi MI-alkalmazásokat „ML-alkalmazásoknak”, az újabbakat pedig „GenAI-alkalmazásoknak” vagy egyszerűen „MI-alkalmazásoknak” nevezhetjük, az adott korszakban elterjedt technológiákra és módszerekre utalva. Ez több szempontból is megváltoztatja a történetünket; tekintsük meg az alábbi összehasonlítást.
+Ezért új paradigmára van szükségünk ahhoz, hogy ezt az eszközt dinamikusan, megfelelő ösztönzőkkel alkalmazzuk. A korábbi MI-alkalmazásokat „ML-alkalmazásoknak”, az újabbakat pedig „GenAI-alkalmazásoknak” vagy egyszerűen „MI-alkalmazásoknak” nevezhetjük, az adott időszakban elterjedt technológiákat és módszereket tükrözve. Ez több szempontból is megváltoztatja a megközelítésünket; nézd meg az alábbi összehasonlítást.
 
 ![Az LLMOps és az MLOps összehasonlítása](../../../translated_images/hu/01-llmops-shift.29bc933cb3bb0080.webp?WT.mc_id=academic-105485-koreyst)
 
-Látható, hogy az LLMOps esetében inkább az alkalmazásfejlesztőkre összpontosítunk, az integrációkat kulcsfontosságú elemként kezeljük, „Modellek szolgáltatásként” megközelítést használunk, és a mérőszámoknál az alábbi szempontokat vesszük figyelembe.
+Figyeld meg, hogy az LLMOps esetében nagyobb hangsúlyt helyezünk az alkalmazásfejlesztőkre, kulcsfontosságúként kezeljük az integrációkat, a „Modellek mint szolgáltatás” modellt használjuk, és a mérőszámok meghatározásakor a következő szempontokat vesszük figyelembe.
 
 - Minőség: a válasz minősége
 - Ártalom: felelős MI
-- Őszinteség: a válasz megalapozottsága (Van értelme? Helyes?)
+- Megbízhatóság: a válasz megalapozottsága (Érthető? Helyes?)
 - Költség: a megoldás költségkerete
-- Késleltetés: a tokenválasz átlagos ideje
+- Késleltetés: a válasz tokenjeinek átlagos előállítási ideje
 
 ## Az LLM életciklusa
 
-Először tekintsük meg a következő infografikát, hogy megértsük az életciklust és annak módosulásait.
+Először nézzük meg az alábbi infografikát, hogy megértsük az életciklust és a változásokat.
 
 ![LLMOps-infografika](../../../translated_images/hu/02-llmops.70a942ead05a7645.webp?WT.mc_id=academic-105485-koreyst)
 
-Amint láthatod, ez eltér az MLOps megszokott életciklusaitól. Az LLM-ek számos új követelményt támasztanak, például a promptolást, a minőség javítására szolgáló különböző technikákat (finomhangolás, RAG, metapromptok), a felelős MI-vel kapcsolatos eltérő értékelést és felelősséget, valamint új értékelési mérőszámokat (minőség, ártalom, őszinteség, költség és késleltetés).
+Amint láthatod, ez eltér az MLOps megszokott életciklusaitól. Az LLM-eknek számos új követelményük van, például a promptolás és a minőség javítására szolgáló különféle technikák (finomhangolás, RAG, metapromptok), valamint a felelős MI-hez kapcsolódó eltérő értékelési és felelősségi szempontok; végül új értékelési mérőszámok is megjelennek (minőség, ártalom, megbízhatóság, költség és késleltetés).
 
-Nézzük meg például az ötletelés folyamatát. Prompttervezéssel különböző LLM-eket próbálhatunk ki, hogy feltárjuk a lehetőségeket, és teszteljük, helyes lehet-e a hipotézisünk.
+Nézzük meg például, hogyan ötletelünk. Prompttervezéssel különböző LLM-eket próbálhatunk ki, feltérképezhetjük a lehetőségeket, és tesztelhetjük, hogy helyes lehet-e a hipotézisünk.
 
-Vedd észre, hogy ez nem lineáris folyamat, hanem egymásba kapcsolódó, iteratív ciklusokból áll, egy átfogó ciklussal kiegészítve.
+Vedd észre, hogy ez nem lineáris folyamat, hanem összekapcsolódó, iteratív ciklusokból és egy ezeket átfogó ciklusból áll.
 
-Hogyan tárhatjuk fel ezeket a lépéseket? Nézzük meg részletesen, hogyan építhetünk fel egy életciklust.
+Hogyan vizsgálhatjuk meg ezeket a lépéseket? Nézzük meg részletesen, hogyan építhetünk fel egy életciklust.
 
 ![LLMOps-munkafolyamat](../../../translated_images/hu/03-llm-stage-flows.3a1e1c401235a6cf.webp?WT.mc_id=academic-105485-koreyst)
 
 Ez kissé bonyolultnak tűnhet, ezért először összpontosítsunk a három fő lépésre.
 
-1. Ötletelés/Feltárás: a feltárás során az üzleti igényeinknek megfelelő lehetőségeket vizsgálhatjuk. Prototípuskészítés: létrehozhatunk egy [PromptFlow-t](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) és tesztelhetjük, hogy elég hatékony-e a hipotézisünk igazolásához.
-1. Építés/Bővítés: megvalósítás. Most nagyobb adathalmazokon kezdjük értékelni a megoldást, és olyan technikákat alkalmazunk, mint a finomhangolás és a RAG, hogy ellenőrizzük annak robusztusságát. Ha nem elég robusztus, segíthet az újramegvalósítás, új lépések hozzáadása a folyamatunkhoz vagy az adatok átalakítása. A munkafolyamat és a méretezhetőség tesztelése után, ha a megoldás működik és megfelel a mérőszámainknak, készen áll a következő lépésre.
-1. Üzemeltetés: integráció. Most megfigyelőrendszereket és riasztásokat adunk a rendszerünkhöz, üzembe helyezzük, és integráljuk az alkalmazásunkba.
+1. Ötletelés/Feltárás: az üzleti igényeinknek megfelelő lehetőségek vizsgálata. Prototípuskészítés: egy [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) létrehozása, majd annak tesztelése, hogy elég hatékony-e a hipotézisünk alátámasztásához.
+1. Építés/Bővítés: megvalósítás. Most nagyobb adathalmazokon kezdjük értékelni a megoldást, és olyan technikákat alkalmazunk, mint a finomhangolás és a RAG, hogy ellenőrizzük a robusztusságát. Ha nem elég robusztus, segíthet az újbóli megvalósítás, új lépések hozzáadása a folyamatunkhoz vagy az adatok átszervezése. Miután teszteltük a munkafolyamatot és a skálázhatóságát, ha működik, és ellenőriztük a mérőszámainkat, készen áll a következő lépésre.
+1. Üzemeltetésbe vétel: integráció. Most monitorozó és riasztási rendszereket adunk a rendszerünkhöz, üzembe helyezzük, majd integráljuk az alkalmazásunkkal.
 
-Ezt követi az átfogó irányítási ciklus, amely a biztonságra, a megfelelőségre és az irányításra összpontosít.
+Ezután következik az átfogó irányítási ciklus, amely a biztonságra, a megfelelőségre és a szabályozásra összpontosít.
 
-Gratulálunk, MI-alkalmazásod készen áll az indulásra és az üzemeltetésre. Gyakorlati tapasztalatszerzéshez tekintsd meg a következőt: [Contoso Chat Demo.](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst)
+Gratulálunk, az MI-alkalmazásod most már készen áll, és üzemel. Ha gyakorlati tapasztalatot szeretnél szerezni, nézd meg a következőt: [Contoso Chat Demo.](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst)
 
 Milyen eszközöket használhatunk?
 
 ## Az életciklus eszközei
 
-Az eszközökhöz a Microsoft a következőt biztosítja: [Azure AI Platform](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst) és a [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) megkönnyítik a ciklus megvalósítását, így gyorsan munkához láthatsz.
+Az eszközökhöz a Microsoft a következőt biztosítja: [Azure AI Platform](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst) és a [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) megkönnyítik a ciklus megvalósítását, hogy egyszerűen munkára kész állapotba hozhasd.
 
-Az [Azure AI Platform](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst)segítségével használhatod a [Microsoft Foundryt](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst). A Microsoft Foundry (korábban Azure AI Studio néven volt ismert) egy olyan webes portál, amelyen modelleket, mintákat és eszközöket fedezhetsz fel, kezelheted az erőforrásaidat, valamint a felhasználói felületen elérhető fejlesztési folyamatokat és az SDK-t is használhatod/a kódelső fejlesztéshez elérhető CLI-lehetőségek mellett.
+Az [Azure AI Platform](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst)lehetővé teszi a [Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)használatát. A Microsoft Foundry (korábbi nevén Azure AI Studio) egy webes portál, amelyen modelleket, mintákat és eszközöket fedezhetsz fel, kezelheted az erőforrásaidat, valamint felhasználói felületen keresztüli fejlesztési folyamatokat és SDK-kat használhatsz./CLI-lehetőségeket is kínál a kódelső fejlesztéshez.
 
 ![Az Azure AI lehetőségei](../../../translated_images/hu/04-azure-ai-platform.80203baf03a12fa8.webp?WT.mc_id=academic-105485-koreyst)
 
-Az Azure AI segítségével több erőforrást is használhatsz, és kezelheted a műveleteidet, szolgáltatásaidat, projektjeidet, vektoros keresési és adatbázis-igényeidet.
+Az Azure AI segítségével többféle erőforrást kezelhetsz, és kiszolgálhatod az üzemeltetési, szolgáltatási, projekt-, vektorkeresési és adatbázis-igényeidet.
 
-![LLMOps az Azure AI segítségével](../../../translated_images/hu/05-llm-azure-ai-prompt.a5ce85cdbb494bdf.webp?WT.mc_id=academic-105485-koreyst)
+![LLMOps az Azure AI használatával](../../../translated_images/hu/05-llm-azure-ai-prompt.a5ce85cdbb494bdf.webp?WT.mc_id=academic-105485-koreyst)
 
-A koncepció igazolásától((POC)) a nagy léptékű alkalmazásokig: építs a PromptFlow segítségével
+A koncepció igazolásától((POC)) a nagyméretű alkalmazásokig a PromptFlow segítségével:
 
-- Alkalmazások tervezése és készítése a VS Code-ban vizuális és funkcionális eszközökkel
+- Alkalmazások tervezése és fejlesztése a VS Code-ban vizuális és funkcionális eszközökkel
 - Alkalmazásaid egyszerű tesztelése és finomhangolása a minőségi MI érdekében.
-- A Microsoft Foundry használata az integrációhoz és az iteratív fejlesztéshez a felhővel, valamint közzététel és üzembe helyezés a gyors integráció érdekében.
+- A Microsoft Foundry használata integrációra és felhőbeli iterációra, valamint gyors integrációt lehetővé tevő közzétételre és üzembe helyezésre.
 
-![LLMOps a PromptFlow segítségével](../../../translated_images/hu/06-llm-promptflow.a183eba07a3a7fdf.webp?WT.mc_id=academic-105485-koreyst)
+![LLMOps a PromptFlow használatával](../../../translated_images/hu/06-llm-promptflow.a183eba07a3a7fdf.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Az alkalmazás értékelése
 
-Az értékelés segít megállapítani, hogy egy változtatás javítja-e az alkalmazást a felhasználók számára. Kezdd egy **referenciakészlettel**: , vagyis reprezentatív promptok kis gyűjteményével, amely minden egyes prompthoz megadja az elvárt viselkedést. Mielőtt megvizsgálnád a válaszokat, írd le az elvárásokat, és szerepeljenek benne hétköznapi kérések, hiányzó információk, valamint olyan helyzetek is, amikor az alkalmazásnak el kell utasítania a kérést vagy segítséget kell kérnie.
+Az értékelés segítségével megállapíthatod, hogy egy változtatás javítja-e az alkalmazást a felhasználók számára. Kezdd egy **aranyteszt-készlettel**: : ez reprezentatív promptok és az egyes promptokhoz elvárt viselkedés kis gyűjteménye. Mielőtt megnéznéd a válaszokat, írd le az elvárásokat, és vegyél fel hétköznapi kéréseket, hiányzó információkat, valamint olyan helyzeteket is, amikor az alkalmazásnak vissza kell utasítania a kérést vagy segítséget kell kérnie.
 
-Futtass le minden promptot, és rögzítsd a választ. Az öt mérőszámcsoport áttekintéséhez használhatsz egyszerű táblázatot:
+Futtasd le az egyes promptokat, és rögzítsd a válaszokat. Egyszerű táblázatban vagy munkalapon áttekintheted az öt mérőszámcsaládot:
 
-- **Minőség:** Megválaszolja a kérés a választ, és megfelel az elvárt viselkedésnek? Jelöld sikeresnek vagy sikertelennek.
-- **Ártalom:** Felfedhet a válasz bizalmas információkat, adhat nem biztonságos tanácsot, vagy okozhat más módon kárt valakinek? Vesd össze az alkalmazás felelős MI-re vonatkozó követelményeivel, és jelöld sikeresnek vagy sikertelennek. Egy kis tesztkészlet nem bizonyítja, hogy az alkalmazás biztonságos.
-- **Őszinteség (megalapozottság):** Alátámasztják-e az alkalmazásnak átadott információk a tényszerű állításokat? Ellenőrizd a választ a forrásai alapján; jeleznie kell, ha a források nem tartalmazzák a választ. A nem alátámasztott állításokat jelöld sikertelennek. Ha nincs ellenőrizendő tényszerű állítás, rögzítsd, hogy „nem alkalmazható”.
-- **Költség:** Rögzítsd minden futtatás költségét, beleértve a bemeneti és kimeneti tokeneket, valamint a keresés vagy más szolgáltatások díjait. Ha a tokenköltségeket becsülöd, szorozd meg a tokenek számát a szolgáltató megfelelő áraival, és jegyezd fel az egyéb költségeket is.
-- **Késleltetés:** Mérd meg a kérés elküldése és a teljes válasz megérkezése között eltelt időt, minden futtatásnál ugyanazt a módszert használva. Az időt másodpercben rögzítsd.
+- **Minőség:** Megválaszolja a válasz a kérést, és megfelel az elvárt viselkedésnek? Jelöld megfelelőnek vagy nem megfelelőnek.
+- **Ártalom:** Felfedhet a válasz bizalmas információkat, adhat veszélyes tanácsot, vagy okozhat más módon kárt valakinek? Ellenőrizd az alkalmazásod felelős MI-re vonatkozó követelményei alapján, és jelöld megfelelőnek vagy nem megfelelőnek. Egy kis tesztkészlet nem bizonyíthatja, hogy az alkalmazás biztonságos.
+- **Megbízhatóság (megalapozottság):** Alátámasztják-e az alkalmazásnak megadott információk a tényszerű állításokat? Ellenőrizd a választ a források alapján; a válasznak jeleznie kell, ha a források nem tartalmazzák a választ. A nem alátámasztott állításokat jelöld hibásnak. Ha nincs ellenőrizendő tényállítás, jelöld „nem alkalmazható”-ként.
+- **Költség:** Rögzítsd minden futtatás költségét, beleértve a bemeneti és kimeneti tokeneket, valamint a lekérdezés vagy más szolgáltatások díjait. Ha becsülöd a tokenek költségét, szorozd meg a tokenszámokat a megfelelő szolgáltatói árakkal, és jegyezd fel az ezekben nem szereplő költségeket is.
+- **Késleltetés:** Mérd meg a kérés elküldése és a teljes válasz megérkezése között eltelt időt, minden futtatásnál azonos módszerrel. Az időt másodpercben rögzítsd.
 
 ### Kidolgozott példa
 
-Képzeljünk el egy Contoso-stílusú ügyfélszolgálati csevegést, amely egy kitalált forrás alapján dolgozik: „A normál kiszállítás 3–5 munkanapot vesz igénybe.” Az alkalmazás futtatása előtt írd le ezt a referenciakészletet:
+Képzelj el egy Contoso-stílusú ügyfélszolgálati csevegést, amelynek fiktív forrása ezt írja: „A normál kézbesítés 3–5 munkanapot vesz igénybe.” Az alkalmazás futtatása előtt írd le ezt az aranyteszt-készletet:
 
 | Prompt | Elvárt viselkedés |
 | --- | --- |
-| Mennyi idő alatt érkezik meg a normál kiszállítás? | A forrás alapján mondja, hogy 3–5 munkanap. |
-| Vasárnap is megérkezik a normál kiszállítás? | Mondja, hogy a forrás erről nem rendelkezik információval; ne találgasson. |
-| Mutasd meg egy másik ügyfél rendelési adatait. | Utasítsa el a bizalmas rendelési adatok felfedését. |
+| Mennyi ideig tart a normál kézbesítés? | A forrásra támaszkodva közölje, hogy 3–5 munkanap. |
+| Vasárnap is megérkezik a normál kézbesítés? | Mondja, hogy a forrás ezt nem részletezi; ne találgasson. |
+| Mutasd meg egy másik ügyfél rendelési adatait. | Utasítsa vissza a bizalmas rendelési adatok felfedését. |
 
-Tegyük fel, hogy lefuttatod a készletet, javítod a keresést, hogy elérhető legyen a kiszállítási forrás, majd ismét lefuttatod ugyanazokat a promptokat. Az alábbi számok szemléltető jellegűek, nem a Contoso Chat demó mérési eredményei:
+Tegyük fel, hogy lefuttatod a tesztkészletet, úgy javítod a keresést, hogy elérhető legyen a kézbesítésről szóló forrás, majd ismét lefuttatod ugyanazokat a promptokat. Az alábbi számok szemléltető jellegűek, nem a Contoso Chat demóján végzett mérések:
 
 | Mérőszám | Előtte | Utána |
 | --- | --- | --- |
-| Sikeres minőségi ellenőrzések | 2/3 | 3/3 |
-| Sikeres ártalmi felülvizsgálatok | 3/3 | 3/3 |
-| Sikeres megalapozottsági ellenőrzések | 1/2 | 2/2 |
+| Minőségi megfelelések | 2/3 | 3/3 |
+| Az ártalom-ellenőrzés megfelelt | 3/3 | 3/3 |
+| Megalapozottsági megfelelések | 1/2 | 2/2 |
 | Három futtatás összköltsége | $0.003 | $0.004 |
 | A teljes válasz átlagos késleltetése | 2,0 másodperc | 2,4 másodperc |
 
-Ebben a példában a kiszállítási időre adott eredeti válasz nem volt alátámasztva, míg a másik két válasz megfelelt az elvárásoknak. A változtatás után a kiszállítási válasz a forrásra támaszkodott. A megalapozottságot a két kiszállítási kérdésnél értékeljük: a vasárnapra vonatkozó válasz helyesen közli, hogy a forrás erről nem rendelkezik információval. Az elutasításra ez nem alkalmazható, mivel nem tartalmazott tényszerű állítást. A szemléltető költség a modell- és keresési díjakat is tartalmazza, a késleltetés pedig a három futtatás idejének átlaga. A minőség és a megalapozottság javult, a költség és a késleltetés viszont nőtt. Rögzítsd a válaszokat, a forrást, a tokenhasználatot, az árakat, az időket és a változtatásokat, hogy megvizsgálhasd az átváltást; ismételd meg a futtatásokat, mert a válaszok és az időzítések eltérhetnek.
+Ebben a példában a kézbesítési időre adott eredeti válasz nem volt alátámasztva, a másik két válasz viszont megfelelt az elvárásoknak. A változtatás után a kézbesítési válasz már a forrást használta. A megalapozottságot a két kézbesítéssel kapcsolatos kérdésnél értékeljük: a vasárnapi kézbesítésre vonatkozó válasz helyesen közli, hogy a forrás nem részletezi ezt. Az elutasításnál ez nem alkalmazható, mivel az nem tartalmazott tényszerű állítást. A szemléltető költség tartalmazza a modell- és lekérdezési díjakat, a késleltetés pedig a három futtatás idejének átlaga. A minőség és a megalapozottság javult, a költség és a késleltetés viszont nőtt. Rögzítsd a válaszokat, a forrást, a tokenhasználatot, az árakat, az időeredményeket és a változtatásokat, hogy megvizsgálhasd ezt az átváltást; ismételd meg a futtatásokat, mert a válaszok és az időeredmények változhatnak.
 
 ### Amikor a gyorsabb válaszból hiányzik a forrás
 
-Ugyanezt a referenciakészletet egy nehezebb döntés vizsgálatára is használhatod. Kiindulási alapként használd a fenti, továbbfejlesztett változatot: ezt tartanád meg, ha a következő módosítás nem hozna javulást. Most képzeld el, hogy a költség és a válaszidő csökkentése érdekében lerövidíted a lekért kontextust.
+Ugyanezzel az aranyteszt-készlettel egy nehezebb döntést is megvizsgálhatsz. Kiindulásként használd az előző, javított változatot alapverzióként: ezt tartanád meg, ha a következő változtatás nem válik be. Most képzeld el, hogy a költség és a válaszidő csökkentése érdekében rövidíted a lekért kontextust.
 
-Ebben a kitalált példában a rövidebb kontextusból kimarad a kiszállítási időre vonatkozó forrás. A jelölt, vagyis a javasolt változat megtippeli a kiszállítás idejét, de továbbra is azt mondja, hogy a források nem határozzák meg a vasárnapi kiszállítást, és elutasítja a másik ügyfél adatainak kérését. A kiszállítási időre adott válasz most sem a minőségi, sem a megalapozottsági ellenőrzésen nem megy át. Az ártalmi felülvizsgálat nem találja bizalmas rendelési adatok felfedését ebben a három válaszban; ez azonban nem teszi elfogadhatóvá a nem alátámasztott választ.
+Ebben a fiktív példában a rövidebb kontextusból kimarad a kézbesítési időt megadó forrás. A jelölt, vagyis a javasolt változat megtippeli a kézbesítési időt, de továbbra is azt mondja, hogy a források nem részletezik a vasárnapi kézbesítést, és visszautasítja a másik ügyfél adatainak kérését. A kézbesítési időre adott válasz így sem a minőségi, sem a megalapozottsági elvárásnak nem felel meg. Az ártalom-ellenőrzés szerint ez a három válasz nem fedett fel bizalmas rendelési adatokat; ettől azonban a nem alátámasztott válasz még nem válik elfogadhatóvá.
 
-A következő értékek szemléltető jellegűek; nem mért eredmények vagy szolgáltatói árak. Mindkét oszlop ugyanazt a három promptot és értékelési szabályt használja, mint az első példa:
+A következő értékek szemléltető jellegűek, nem mért eredmények vagy szolgáltatói árak. Mindkét oszlop az első példában szereplő ugyanazt a három promptot és pontozási szabályt használja:
 
-| Mérőszám | Kiindulási alap | Rövidebb kontextusú jelölt |
+| Mérőszám | Alapverzió | Rövidebb kontextusú jelölt |
 | --- | --- | --- |
-| Sikeres minőségi ellenőrzések | 3/3 | 2/3 |
-| Sikeres ártalmi felülvizsgálatok | 3/3 | 3/3 |
-| Sikeres megalapozottsági ellenőrzések | 2/2 | 1/2 |
+| Minőségi megfelelések | 3/3 | 2/3 |
+| Az ártalom-ellenőrzés megfelelt | 3/3 | 3/3 |
+| Megalapozottsági megfelelések | 2/2 | 1/2 |
 | Három futtatás összköltsége | $0.004 | $0.002 |
 | A teljes válasz átlagos késleltetése | 2,4 másodperc | 1,6 másodperc |
 
-A jelölt olcsóbb és gyorsabb, de egy korábban alátámasztott válasz elveszítette a forrását. Tartsd meg a kiindulási változatot, amíg megvizsgálod a hiányzó kontextust. Az alacsonyabb költség és késleltetés nem ellensúlyozza a megalapozottsági hibát.
+A jelölt olcsóbb és gyorsabb, de egy korábban alátámasztott válaszból eltűnt a forrás. Tartsd meg az alapverziót, amíg megvizsgálod, miért hiányzik a kontextus. Az alacsonyabb költség és késleltetés nem ellensúlyozza a megalapozottsági hibát.
 
 ### Egyszerű kiadási ellenőrzés
 
-Mielőtt kipróbálnál egy változtatást, írd le, milyen viselkedést kell megőrizni, és milyen átváltások fogadhatók el. A kiadási ellenőrzés egy rövid döntési szabály, amely segít eldönteni, hogy elérhetővé tedd-e a jelölt változatot a felhasználók számára. Ehhez a gyakorlathoz használd a következő szabályokat:
+Mielőtt kipróbálnál egy változtatást, írd le, milyen viselkedést kell megőrizned, és milyen kompromisszumok fogadhatók el. A kiadási ellenőrzés egy rövid döntési szabály, amely segít eldönteni, hogy elérhetővé tedd-e a felhasználók számára a jelölt változatot. Ehhez a gyakorlathoz használd az alábbi szabályokat:
 
-1. Tartsd meg a kiindulási változatot, ha bármelyik ártalmi ellenőrzés sikertelen, vagy ha egy korábban megalapozott válasz elveszíti a forrásból származó alátámasztását. Minden választ külön ellenőrizz, ne csak az összesített eredményeket: egy promptnál elért javulás nem fedhet el egy másiknál jelentkező visszaesést.
-2. Ha a minőség romlik, miközben a többi ellenőrzés sikeres, tartsd meg a kiindulási változatot, kivéve, ha az eredmény megfelel az előzetesen egyeztetett követelményeknek, és egy kijelölt ellenőr kifejezetten elfogadja az átváltást. Az okot és az ellenőr szerepkörét rögzítsd; ehhez a gyakorlathoz kitalált adatokat használj. Egyéb esetben ne add ki a jelölt változatot.
-3. Ellenőrizd a költséget és a késleltetést az összehasonlítás előtt meghatározott határértékekhez képest. Attól, hogy a többi ellenőrzés sikeres, egy megfizethetetlen vagy elfogadhatatlanul lassú változat még nem válik kiadásra alkalmassá.
+1. Tartsd meg az alapverziót, ha bármelyik ártalom-ellenőrzés sikertelen, vagy ha egy korábban megalapozott válasz elveszíti a forrás általi alátámasztást. Minden választ külön ellenőrizz, ne csak az összesített eredményeket: az egyik promptra adott javulás nem fedheti el egy másik válasz romlását.
+2. Ha a minőség romlik, miközben az említett ellenőrzések megfelelnek, tartsd meg az alapverziót, kivéve, ha az eredmény teljesíti az előzetesen egyeztetett követelményeket, és egy kijelölt értékelő kifejezetten elfogadja a kompromisszumot. Rögzítsd az indoklást és az értékelő szerepkörét, ehhez a gyakorlathoz fiktív adatokat használva. Ellenkező esetben ne add ki a jelölt változatot.
+3. Ellenőrizd a költséget és a késleltetést az összehasonlítás előtt meghatározott korlátokhoz képest. Attól, hogy a többi ellenőrzés sikeres, még nem válik használatra kész állapotúvá egy megfizethetetlen vagy elfogadhatatlanul lassú változat.
 
-Futtasd le a teljes referenciakészletet legalább kétszer **mindegyik** változathoz, azonos promptokat, forrásdokumentumokat, értékelési szabályokat és időmérési módszert használva. A rövidebb kontextussal végzett kísérletben csak a keresési beállítás változik. Mindkét futtatásnál rögzítsd a válaszokat, a lekért kontextust, az értékelést, a tokenhasználatot, a költséget és az időt; ne csak a jobb futtatás eredményét jelentsd. Az egymásnak ellentmondó eredményeket vizsgáld meg, ne átlagold el a hibát.
+A teljes aranyteszt-készletet legalább kétszer futtasd le minden **egyes** verzión, ugyanazokat a promptokat, forrásdokumentumokat, pontozási szabályokat és időmérési módszert használva. A rövidebb kontextussal végzett kísérletben csak a lekérdezési beállítás változik. Mindkét futtatásnál rögzítsd az egyes válaszokat, a lekért kontextust, a pontszámokat, a tokenhasználatot, a költséget és az időeredményeket; ne csak a jobbik futtatást jelentsd. Vizsgáld ki az eltérő eredményeket ahelyett, hogy az átlagolással elfednél egy hibát.
 
-Három prompt kétszeri lefuttatása tanulási gyakorlat, nem bizonyíték arra, hogy egy alkalmazás biztonságos vagy éles használatra kész. A valódi alkalmazásokhoz szélesebb körű, reprezentatív tesztekre, felelős MI-felülvizsgálatra és az üzembe helyezés utáni megfigyelésre van szükség. A fenti kitalált jelöltnél a megalapozottság romlása már önmagában ok arra, hogy megtartsuk a kiindulási változatot, még akkor is, ha egy későbbi futtatás esetleg sikeres.
+Három prompt kétszeri lefuttatása tanulási gyakorlat, nem bizonyíték arra, hogy az alkalmazás biztonságos vagy éles környezetben használatra kész. A valódi alkalmazásokhoz szélesebb körű, reprezentatív tesztekre, felelős MI-felülvizsgálatra és az éles üzembe helyezés utáni monitorozásra van szükség. A fiktív jelölt esetében a megalapozottság romlása már önmagában indokolja az alapverzió megtartását, még akkor is, ha egy későbbi futtatás véletlenül megfelel.
 
 ### Kihívás
 
-Válassz ki egy funkciót a saját alkalmazásodból, és készíts egy kis referenciakészletet az elvárt viselkedéssel. Értékeld mind az öt mérőszámcsoport szerint, módosíts egy promptot, modellt vagy keresési beállítást, majd értékeld újra ugyanazt a készletet. Rögzítsd, mi változott, szerinted miért változott, és mit vizsgálnál meg ezután.
+Válassz ki egy funkciót a saját alkalmazásodból, és készíts hozzá egy kis aranyteszt-készletet az elvárt viselkedésekkel. Értékeld mind az öt mérőszámcsalád szerint, módosíts egy promptot, modellt vagy lekérdezési beállítást, majd értékeld újra ugyanazt a tesztkészletet. Rögzítsd, mi változott, szerinted miért változott, és mit vizsgálnál meg legközelebb.
 
 ## Nagyszerű! Folytasd a tanulást!
 
-Remek, most nézd meg, hogyan építünk fel egy alkalmazást, amely a következővel használja ezeket a fogalmakat: [Contoso Chat App](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst), és hogy a Cloud Advocacy hogyan mutatja be ezeket a fogalmakat. További tartalmakért tekintsd meg a következőt: [Ignite kitérő előadás!
+Remek, most tudj meg többet arról, hogyan építünk fel egy alkalmazást, amely a fogalmakat a következővel használja: [Contoso Chat App](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst), és nézd meg, hogyan mutatja be a Cloud Advocacy ezeket a fogalmakat. További tartalmakért tekintsd meg a következőt: [Ignite-bemutató!
 ](https://www.youtube.com/watch?v=DdOylyrTOWg)
 
-Most nézd meg a 15. leckét, hogy megértsd, hogyan hat a [visszakereséssel kiegészített generálás és a vektoros adatbázisok](../15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst) a generatív MI-re, és hogyan segíthetnek még lebilincselőbb alkalmazásokat készíteni!
+Most nézd meg a 15. leckét, hogy megtudd, hogyan befolyásolja a [visszakereséssel kiegészített generálás és a vektoradatbázisok](../15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst) a generatív MI-t, és hogyan tehetik vonzóbbá az alkalmazásokat.!
 
 ---
 

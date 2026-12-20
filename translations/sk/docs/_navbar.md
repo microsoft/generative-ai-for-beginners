@@ -1,6 +1,6 @@
 <!-- _navbar.md -->
 
-* Vyberte jazyk
+* Vybrať jazyk
 
     * [Angličtina](../../..)
     * [Zjednodušená čínština](../../zh-CN)

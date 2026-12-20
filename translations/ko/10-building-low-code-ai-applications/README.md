@@ -263,7 +263,6 @@ GPT 모델은 방대한 데이터로 광범위하게 훈련되어 프롬프트�
 
 ![프롬프트 생성](../../../translated_images/ko/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 Power Automate에서 이 AI 모델을 사용하는 방법을 배우려면 [Add intelligence with AI Builder and GPT](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) 모듈을 확인하세요.
 
 ## 훌륭해요! 학습을 계속하세요

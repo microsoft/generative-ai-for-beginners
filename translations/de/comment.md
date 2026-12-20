@@ -3,7 +3,7 @@
 Wir haben automatisch die folgenden defekten URLs in Ihren Dateien erkannt. Überprüfen und korrigieren Sie die Pfade, um dieses Problem zu beheben.
 
 Überprüfen Sie die Dateipfade und die darin enthaltenen defekten URLs.
- Weitere Informationen finden Sie in unserem Leitfaden für Mitwirkende.
+ Weitere Informationen finden Sie in unserem Contributing Guide.
 
 | Vollständiger Dateipfad | Probleme |
 |--------|--------|

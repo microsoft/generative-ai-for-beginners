@@ -2,13 +2,13 @@
 
 * Pasirinkite kalbą
 
-    * [English](../../..)
-    * [Simplified Chinese](../../zh-CN)
-    * [Traditional Chinese (Taiwan)](../../zh-TW)
-    * [Portuguese (Brazil)](../../pt-BR)
-    * [Portuguese (Portugal)](../../pt-PT)
-    * [Japanese](../../ja)
-    * [Korean](../../ko)
+    * [Anglų](../../..)
+    * [Supaprastintoji kinų](../../zh-CN)
+    * [Tradicinė kinų (Taivanas)](../../zh-TW)
+    * [Portugalų (Brazilija)](../../pt-BR)
+    * [Portugalų (Portugalija)](../../pt-PT)
+    * [Japonų](../../ja)
+    * [Korėjiečių](../../ko)
 
 ---
 

@@ -1,11 +1,11 @@
-# 壊れたURLを確認
+# リンク切れURLを確認
 
-ファイル内に以下の壊れたURLが自動的に検出されました。この問題を解決するには、パスを確認して修正してください。
+ファイル内で次のリンク切れURLが自動的に検出されました。この問題を解決するには、パスを確認して修正してください。
 
-ファイルパスと、その中にある関連する壊れたURLを確認してください。
- 詳細については、貢献ガイドを確認してください。
+ファイルパスと、その中にあるリンク切れURLを確認してください。
+ 詳しくは、
 
-| ファイルのフルパス | 問題 |
+| ファイルの絶対パス | 問題 |
 |--------|--------|
 | [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>リンク</th><th>行番号</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 

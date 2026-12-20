@@ -1,16 +1,16 @@
 # Designing UX for AI Applications
 
-[![Designing UX for AI Applications](../../../translated_images/pcm/12-lesson-banner.c53c3c7c802e8f56.webp)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
+[![Designing UX for AI Applications](../../../translated_images/pcm/12-lesson-banner.c53c3c7c802e8f56.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/VKbCejSICA8?si=MKj7GQYHfXRZyWW6)
 
-> _(Click di bild we dey above to watch video for dis lesson)_
+> _(Click di image wey dey up to watch video of dis lesson)_
 
-User experience na one very important tin for building apps. Users need make dem fit use your app well to do things. To dey efficient na one mata but you sef need design apps so dat everybody fit use am, make e dey _accessible_. Dis chapter go focus on dis area so you go fit design app wey people fit and wan use.
+User experience na very important part of building apps. Users need fit use your app well to do dia tasks. To do tings well na one matter, but you still need design apps wey everybody fit use, make dem _easy for everybody to use_. Dis chapter go focus on dis area, so hopefully you go design app wey people fit use and go want to use.
 
 ## Introduction
 
-User experience na how person take interact wit and use one particular product or service like system, tool, or design. When people dey make AI applications, dem no go just focus to make user experience effective but make e sef be ethical. For dis lesson, we go talk how to build Artificial Intelligence (AI) applications wey dey meet user needs.
+User experience na how user dey interact with and use one particular product or service, whether na system, tool, or design. When dem dey develop Artificial Intelligence (AI) applications wey meet user needs.
 
-Dis lesson go cover dis kain tins:
+Dis lesson go cover dese areas:
 
 - Introduction to User Experience and Understanding User Needs
 - Designing AI Applications for Trust and Transparency
@@ -18,106 +18,106 @@ Dis lesson go cover dis kain tins:
 
 ## Learning goals
 
-After you don take dis lesson, you go fit:
+After you don finish dis lesson, you go fit:
 
-- Understand how to build AI applications wey go meet user needs.
-- Design AI applications wey go promote trust and collaboration.
+- Understand how to build AI applications wey meet user needs.
+- Design AI applications wey promote trust and collaboration.
 
 ### Prerequisite
 
-Take some time read more about [user experience and design thinking.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
+Take small time read more about [user experience and design thinking.](https://learn.microsoft.com/training/modules/ux-design?WT.mc_id=academic-105485-koreyst)
 
 ## Introduction to User Experience and Understanding User Needs
 
-For our fake education startup, we get two main users, teachers and students. Each user get their own special needs. User-centered design na to put user first make sure say products dey relevant and good for the people wey dem make am for.
+For our imaginary education startup, we get two main users: teachers and students. Each of dem get different needs. User-centered design dey put the user first, to make sure say the products dey relevant and useful to the people wey dem make am for.
 
-The application suppose be **useful, reliable, accessible and pleasant** to give good user experience.
+The application suppose be **useful, reliable, accessible and pleasant** so e go give good user experience.
 
 ### Usability
 
-To be useful mean say the app get work wey match di purpose, like to automate grading process or to generate flashcards for revision. One app wey dey automate grading suppose fit assign correct scores to students work based on criteria wey dem set before. Like-wise, one app wey dey generate revision flashcards suppose fit create correct and different questions from the data.
+To be useful mean say the application get functions wey match wetin dem design am to do, like automating marking or creating flashcards for revision. Application wey dey automate marking suppose fit give students correct scores quickly, based on rules wey dem set before. In the same way, application wey dey create revision flashcards suppose fit make relevant and different questions from the data wey e get.
 
 ### Reliability
 
-To be reliable mean say the app fit do e work steady steady without wahala. But, AI be like humans -- e no perfect and fit make mistake. The apps fit get error or come face wahala wey need human hand to fix am. How you go take handle errors? For last part of dis lesson, we go tok how AI systems and applications dey designed for collaboration and feedback.
+To be reliable mean say the application fit do im task every time without errors. But AI, just like people, no perfect and e fit make mistakes. The applications fit get errors or unexpected situations wey need human help or correction. How you go handle errors? For the last section of dis lesson, we go talk about how dem design AI systems and applications to support collaboration and feedback.
 
 ### Accessibility
 
-To be accessible mean say you go extend the user experience to users wey get different abilities, including people wey get disabilities, make sure say no pesin go left out. If you follow accessibility rules and principles, AI go dey more inclusive, easy to use, and good for everybody.
+To be accessible mean say users with different abilities, including people wey get disabilities, fit use am, so nobody go miss out. When we follow accessibility guidelines and principles, AI solutions go include more people, dey easier to use, and benefit all users.
 
 ### Pleasant
 
-To be pleasant mean say the app go sweet to use. One better user experience fit make user want come back again and e fit increase business money.
+To be pleasant mean say people enjoy using the application. User experience wey people like fit encourage dem to come back to the application and increase business income.
 
-![image illustrating UX considerations in AI](../../../translated_images/pcm/uxinai.d5b4ed690f5cefff.webp)
+![image wey dey show UX things to consider for AI](../../../translated_images/pcm/uxinai.d5b4ed690f5cefff.webp?WT.mc_id=academic-105485-koreyst)
 
-No be all problem dem fit solve with AI. AI dey come to support your user experience, whether na to automate manual work, or to personalize user experiences.
+No be every challenge AI fit solve. AI dey help improve user experience, whether na by automating manual tasks or personalizing user experiences.
 
 ## Designing AI Applications for Trust and Transparency
 
-To build trust na very important tin when you dey design AI applications. Trust mean say user get confidence say the app go do the work, go dey consistent with results and na di kind result wey user need. One risk for dis area na mistrust and overtrust. Mistrust na wen user no trust AI system at all, e fit make user reject your app. Overtrust na wen user overrate wetin AI system fit do, e fit make user trust AI system too much. Like automated grading system if user overtrust, teacher fit no want check some papers to see if grading system work well. Dis fit cause wrong or unfair grades for students or lose chance for feedback and improvement.
+Building trust na important thing when you dey design AI applications. Trust make user believe say the application go do the work, deliver results the same way every time, and give results wey the user need. Two risks for dis area na mistrust and overtrust. Mistrust happen when user get small or no trust at all for AI system, and dis fit make the user reject your application. Overtrust happen when user believe say AI system fit do pass wetin e really fit do, so dem trust am too much. For example, if teacher overtrust automated marking system, e fit make the teacher no check some of the papers to make sure say the system dey work well. Dis fit cause unfair or incorrect marks for students, or make dem miss chance to get feedback and improve.
 
-Two ways to make sure say trust dey important for design be explainability and control.
+Two ways to make sure say trust dey for the center of your design na explainability and control.
 
 ### Explainability
 
-When AI dey help decision making like to teach children, e important make teachers and parents understand how AI make decisions. Dis na explainability - to understand how AI applications make decision. Designing for explainability mean to add details wey show how AI land for the answer. Audience go sabi say na AI generate the output no be human. Example, instead of say "Start chatting with your tutor now" you fit talk "Use AI tutor wey dey adjust to your needs and help you learn at your own pace."
+When AI dey help make decisions, like teaching knowledge to future generations, e dey important make teachers and parents understand how AI dey make decisions. Dis na explainability—understanding how AI applications dey make decisions. To design for explainability, add details wey show how AI reach the result. The audience suppose know say AI generate the result, no be human. For example, instead of saying "Start chatting with your tutor now," say "Use AI tutor wey dey adjust to wetin you need and dey help you learn at your own pace."
 
-![an app landing page with clear illustration of explainability in AI applications](../../../translated_images/pcm/explanability-in-ai.134426a96b498fbf.webp)
+![app landing page wey clearly show explainability for AI applications](../../../translated_images/pcm/explanability-in-ai.134426a96b498fbf.webp?WT.mc_id=academic-105485-koreyst)
 
-Another example na how AI dey use user and personal data. For example, one user wey get persona student fit get limitation based on the persona. AI no fit just give answer to every question but fit guide the user how to reason the problem.
+Another example na how AI dey use user and personal data. For example, user wey get the student persona fit get some limits because of dat persona. AI fit no show answers to questions, but e fit guide the user to think about how to solve problem.
 
-![AI replying to questions based on persona](../../../translated_images/pcm/solving-questions.b7dea1604de0cbd2.webp)
+![AI dey answer questions based on persona](../../../translated_images/pcm/solving-questions.b7dea1604de0cbd2.webp?WT.mc_id=academic-105485-koreyst)
 
-One last penting part for explainability na to make explanation simple. Students and teachers no be AI experts, so explanation of wetin app fit do or no fit do suppose dey simple and easy to understand.
+One last important part of explainability na to make explanations simple. Students and teachers fit no be AI experts, so explanations of wetin the application fit or no fit do suppose simple and easy to understand.
 
-![simplified explanations on AI capabilities](../../../translated_images/pcm/simplified-explanations.4679508a406c3621.webp)
+![simple explanations of wetin AI fit do](../../../translated_images/pcm/simplified-explanations.4679508a406c3621.webp?WT.mc_id=academic-105485-koreyst)
 
 ### Control
 
-Generative AI dey create collaboration between AI and user, where user fit change prompts to get different results. After output don come, users suppose fit change am to get control. Like when you dey use Microsoft Copilot (wey dem bin dey call Bing Chat), you fit adjust your prompt based on format, tone and length. You fit also add changes to output and modify am like dis:
+Generative AI dey create collaboration between AI and user. For example, user fit change prompts to get different results. Plus, after dem don generate output, users suppose fit change the results so dem go feel say dem get control. For example, when you dey use Microsoft Copilot (wey dem bin dey call Bing Chat before), you fit adjust your prompt based on format, tone, and length. You fit also make changes to your output, as you fit see below:
 
-![Bing search results with options to modify the prompt and output](../../../translated_images/pcm/bing1.293ae8527dbe2789.webp)
+![Bing search results wey get options to change the prompt and output](../../../translated_images/pcm/bing1.293ae8527dbe2789.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-Another feature for Microsoft Copilot wey give user control na to fit opt in or opt out of the data wey AI dey use. For school app, student fit want use their notes plus teachers resources as revision materials.
+Another feature for Microsoft Copilot wey give user control over the application na the option to choose whether AI go use dia data or no. For school application, student fit want use dia notes together with teacher resources as revision materials.
 
-![Bing search results with options to modify the prompt and output](../../../translated_images/pcm/bing2.309f4845528a88c2.webp)
+![Bing search results wey get options to change the prompt and output](../../../translated_images/pcm/bing2.309f4845528a88c2.webp?WT.mc_id=academic-105485-koreyst "Bing search results with options to modify the prompt and output")
 
-> When you dey design AI applications, make sure say you dey intentional to stop users from overtrust, no to set unrealistic hopes for wetin e fit do. One way to do this na to create some small wahala between prompts and results. Remind user say dis na AI no be person.
+> When you dey design AI applications, you need plan well so users no go trust am too much or expect wetin e no fit do. One way na to put small space between the prompts and the results. Remind the user say na AI, no be another human being
 
 ## Designing AI Applications for Collaboration and Feedback
 
-Like we talk before, generative AI dey create collaboration between user and AI. Most times, user go put prompt and AI go give output. If output no correct, how app go handle errors? AI go blame user or e go try explain error?
+As we don talk before, generative AI dey create collaboration between user and AI. Most times, user enter prompt and AI generate output. Wetin if the output no correct? How the application go handle errors if dem happen? AI go blame the user, or e go take time explain the error?
 
-AI applications suppose dey built to receive and give feedback. Dis no only help AI system improve but go build trust with users. Feedback loop suppose dey for design, fit be simple thumbs up or down for output.
+Dem suppose build AI applications to collect and give feedback. Dis no only help the AI system improve, e also build trust with users. The design suppose include feedback loop. One example fit be simple thumbs up or thumbs down on the output.
 
-Another way to handle dis na to tok clearly about capabilities and limits of system. If user ask for something wey pass AI capability, suppose get way to handle am like dis below.
+Another way to handle dis na to clearly explain wetin the system fit and no fit do. When user make mistake by asking for something wey pass wetin AI fit do, the application suppose get way to handle am too, as you fit see below.
 
-![Giving feedback and handling errors](../../../translated_images/pcm/feedback-loops.7955c134429a9466.webp)
+![Giving feedback and handling errors](../../../translated_images/pcm/feedback-loops.7955c134429a9466.webp?WT.mc_id=academic-105485-koreyst)
 
-System errors dey happen for apps where user fit need info wey no dey for AI or app get limit on how many questions or subjects user fit generate summaries from. Like for example, AI app wey training data only get History and Math no fit answer Geography questions. To solve dis, AI system fit talk say: "Sorry, our product don train on these subjects....., I no fit answer your question."
+System errors dey happen often for applications. Sometimes user fit need help with information wey no dey inside the AI scope, or the application fit limit how many questions/or subjects wey user fit generate summaries for. For example, AI application wey dem train with data for only a few subjects, like History and Math, fit no fit answer questions about Geography. To reduce dis problem, the AI system fit reply like dis: "Sorry, dem train our product with data for dese subjects....., I no fit answer the question wey you ask."
 
-AI apps no perfect, so dem go make mistakes. When you dey design your apps, make sure say you create space for user feedback and easy way to handle errors wey easy to explain.
+AI applications no perfect, so dem go make mistakes sometimes. When you dey design your applications, make sure say you leave room for users to give feedback, and handle errors in simple way wey easy to explain.
 
 ## Assignment
 
-Take any AI apps wey you don build so far, think about how you fit do below steps for your app:
+Take any AI apps wey you don build so far, and think about how to add dese steps to your app:
 
-- **Pleasant:** Think how you fit make your app more pleasant. You dey add explanations everywhere? You dey encourage user to explore? How you dey talk your error messages?
+- **Pleasant:** Think about how you fit make your app more enjoyable. You dey add explanations everywhere? You dey encourage users to explore? How you dey write your error messages?
 
-- **Usability:** If you dey build web app. Make sure say both mouse and keyboard fit navigate your app.
+- **Usability:** Build web app. Make sure say people fit move around your app with both mouse and keyboard.
 
-- **Trust and transparency:** No just trust AI and output fully, think how you go fit add human to check output. Also think about other ways to get trust and transparency.
+- **Trust and transparency:** No trust AI and wetin e produce completely. Think about how you fit add human to the process to check the output. Also, think about and use other ways to build trust and transparency.
 
-- **Control:** Make user get control of data wey dem give app. Make way for user to opt-in or opt-out of data collection in AI app.
+- **Control:** Give users control over the data wey dem give the application. Add way wey user fit choose whether to allow or stop data collection for the AI application.
 
 <!-- ## [Post-lecture quiz](../../../12-designing-ux-for-ai-applications/quiz-url) -->
 
 ## Continue Your Learning!
 
-After you finish dis lesson, check our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue to sabi more about Generative AI!
+After you don finish dis lesson, check [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue improving your Generative AI knowledge!
 
-Go Lesson 13 next, where we go see how to [secure AI applications](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Go to Lesson 13, where we go look at how to [secure AI applications](../13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

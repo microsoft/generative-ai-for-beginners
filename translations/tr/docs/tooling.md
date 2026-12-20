@@ -1,8 +1,8 @@
 # Depo araçları
 
-## Müfredatı PDF'ye aktarın
+## Müfredatı PDF olarak dışa aktarın
 
-Node.js 22 veya üzerini kullanın. Depo kök dizininden şu komutu çalıştırın:
+Node.js 22 veya üzeri bir sürüm kullanın. Depo kök dizininde şu komutu çalıştırın:
 
 ```shell
 npm ci
@@ -10,26 +10,26 @@ npm run pdf:install
 npm run convert
 ```
 
-Linux'ta Playwright, tarayıcı için sistem bağımlılıkları da gerektirebilir. Bunları
-şu komutla yükleyin `npx playwright install --with-deps chromium`.
+Linux'ta Playwright ayrıca tarayıcı sistem bağımlılıklarını gerektirebilir. Bunları
+şu komutla `npx playwright install --with-deps chromium`.
 
-Dönüştürücü, şu dosyadaki Markdown bölüm bağlantılarını `docs/_sidebar.md`sırayla
-okur ve `pdf/readme.pdf`dosyasını yazar. İçerik dosyalarını, `docsifytopdf.js` çıktı yolunu, yazdırma kenar boşluklarını veya medya modunu değiştirmek için
-dosyasını düzenleyin. Bölümlerdeki göreli görseller,
-özgün dizinlerine göre çözülür. Geçici HTML, hata durumunda bile her zaman silinir.
+Dönüştürücü, içindeki Markdown bölüm bağlantılarını `docs/_sidebar.md`, sırasıyla,
+ve `pdf/readme.pdf`yazar. Şunu düzenleyin `docsifytopdf.js` içerik dosyalarını,
+çıktı yolunu, yazdırma kenar boşluklarını veya medya modunu değiştirmek için. Bölümlerdeki görsellerin göreli yolları
+özgün dizinlerine göre çözümlenir. Geçici HTML, hata durumunda da dâhil olmak üzere, her zaman silinir.
 
-Dışa aktarma işlemi, kullanımdan kaldırılan
-docsify-to-pdf araç zinciri yerine Markdown-it ve Playwright'ın Chromium'unu kullanır. Oluşturulan belgedeki JavaScript devre dışı bırakılır.
+Dışa aktarma işleminde artık kullanılmayan
+docsify-to-pdf araç zinciri yerine Markdown-it ve Playwright'ın Chromium'u kullanılır. Oluşturulan belgede JavaScript devre dışı bırakılır.
 
-## TypeScript ders bağımlılıkları
+## TypeScript derslerinin bağımlılıkları
 
-TypeScript ders uygulamaları Node.js 20 veya 22 ve üzeri sürümleri gerektirir. Geçici olarak
-yalnızca nodemon'un minimatch bağımlılığını 11. sürüme sabitlerler; çünkü nodemon 3.1.14
-hâlâ 10. sürümü istiyor. Kilitlenmiş her minimatch kopyasını 11.0.10 veya
-daha sonraki bir sürümde tutun; buna, nodemon geçersiz kılmasının kapsamadığı glob'un geçişli bağımlılığı da dahildir.
-sürümünü de kapsayın. 11.0.6 ile 11.0.9 arasındaki sürümler şu güvenlik açığından etkilenir:
+TypeScript ders uygulamaları Node.js 20 veya 22 ve üzeri bir sürüm gerektirir. Geçici olarak
+yalnızca nodemon'un minimatch bağımlılığı 11. sürüme yükseltilir; çünkü nodemon 3.1.14
+hâlâ 10. sürümü ister. Kilit dosyalarındaki tüm minimatch kopyalarını 11.0.10 veya
+daha sonraki bir sürümde tutun; buna nodemon geçersiz kılmasının kapsamadığı glob'un geçişli bağımlılığı da
+dâhildir. 11.0.6 ile 11.0.9 arasındaki sürümler şu güvenlik açığından
 [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w?WT.mc_id=academic-105485-koreyst).
-nodemon, upstream'de yamalı bir minimatch sürümünü desteklediğinde geçersiz kılmayı kaldırın.
+nodemon, yukarı akışta yamalı bir minimatch sürümünü desteklediğinde geçersiz kılmayı kaldırın.
 
 ---
 

@@ -1,140 +1,139 @@
 # Úvod do generativní AI a velkých jazykových modelů
 
-[![Úvod do generativní AI a velkých jazykových modelů](../../../translated_images/cs/01-lesson-banner.2424cfd092f43366.webp)](https://youtu.be/lFXQkBvEe0o?si=6ZBcQTwLJJDpnX0K)
+[![Úvod do generativní AI a velkých jazykových modelů](../../../translated_images/cs/01-lesson-banner.2424cfd092f43366.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/lFXQkBvEe0o?si=6ZBcQTwLJJDpnX0K)
 
-_(Klikněte na obrázek výše pro zhlédnutí videa této lekce)_
+_(Kliknutím na obrázek výše zobrazíte video k této lekci)_
 
-Generativní AI je umělá inteligence schopná generovat text, obrázky a další typy obsahu. To, co ji činí skvělou technologií, je, že demokratizuje AI - kdokoli ji může použít jen s textovým promptem, větou napsanou v přirozeném jazyce. Nemusíte se učit jazyk jako Java nebo SQL, abyste něco hodnotného dokázali, stačí použít svůj jazyk, napsat, co chcete, a dostanete návrh od AI modelu. Použití a dopad této technologie je obrovský: píšete nebo chápete reporty, vytváříte aplikace a mnohem více, vše během sekund.
+Generativní AI je umělá inteligence schopná vytvářet text, obrázky a další typy obsahu. Její velkou výhodou je, že zpřístupňuje AI všem: může ji používat kdokoli, stačí zadat textový prompt, tedy větu napsanou v přirozeném jazyce. Nemusíte se učit jazyk, jako je Java nebo SQL, abyste dosáhli něčeho užitečného. Stačí použít svůj jazyk, říct, co chcete, a model AI vám nabídne návrh. Možnosti využití i dopad jsou obrovské: během několika sekund můžete psát nebo porozumět zprávám, vytvářet aplikace a mnoho dalšího.
 
-V tomto kurzu prozkoumáme, jak náš startup využívá generativní AI pro odemykání nových scénářů ve světě vzdělávání a jak řešíme nevyhnutelné výzvy spojené se sociálními dopady jejího použití a technologickými omezeními.
+V tomto kurikulu se podíváme na to, jak náš startup využívá generativní AI k otevírání nových možností ve vzdělávání a jak řešíme nevyhnutelné výzvy spojené se společenskými dopady jejího využívání a omezeními této technologie.
 
 ## Úvod
 
-Tato lekce pokryje:
+V této lekci se budeme věnovat:
 
-- Úvod do obchodního scénáře: naše idea a mise startupu.
-- Generativní AI a jak jsme se dostali k současnému technologickému stavu.
-- Vnitřní fungování velkého jazykového modelu.
-- Hlavní schopnosti a praktické případy použití velkých jazykových modelů.
+- Úvodu do obchodního scénáře: nápadu a poslání našeho startupu.
+- Generativní AI a tomu, jak jsme dospěli k současné podobě této technologie.
+- Vnitřnímu fungování velkého jazykového modelu.
+- Hlavním schopnostem a praktickým případům použití velkých jazykových modelů.
 
-## Cíle učení
+## Cíle výuky
 
-Po dokončení této lekce budete rozumět:
+Po absolvování této lekce budete rozumět:
 
-- Co je generativní AI a jak fungují velké jazykové modely.
-- Jak můžete využít velké jazykové modely pro různé případy použití, se zaměřením na vzdělávací scénáře.
+- tomu, co je generativní AI a jak fungují velké jazykové modely.
+- tomu, jak lze velké jazykové modely využít v různých případech, zejména ve vzdělávání.
 
 ## Scénář: náš vzdělávací startup
 
-Generativní umělá inteligence (AI) představuje vrchol technologie AI, posouvajíc hranice toho, co bylo dříve považováno za nemožné. Generativní AI modely mají mnoho schopností a aplikací, ale v tomto kurzu se zaměříme na to, jak revolucionalizují vzdělávání prostřednictvím fiktivního startupu, který budeme nazývat _náš startup_. Náš startup působí v oblasti vzdělávání s ambiciózním posláním
+Generativní umělá inteligence ((AI)) představuje vrchol technologie AI a posouvá hranice toho, co se kdysi považovalo za nemožné. Modely generativní AI mají řadu schopností a možností využití, ale v tomto kurikulu se zaměříme na to, jak prostřednictvím fiktivního startupu mění vzdělávání. Tento startup budeme označovat jako _náš startup_. Náš startup působí v oblasti vzdělávání a jeho ambiciózní poslání zní:
 
-> _zlepšovat dostupnost vzdělávání na globální úrovni, zajišťovat rovný přístup ke vzdělání a poskytovat personalizované vzdělávací zážitky každému studentovi podle jeho potřeb_.
+> _zlepšovat dostupnost vzdělávání v celosvětovém měřítku, zajišťovat rovný přístup ke vzdělání a poskytovat každému studentovi personalizované vzdělávací zkušenosti podle jeho potřeb_.
 
-Náš tým si je vědom, že tohoto cíle nelze dosáhnout bez využití jednoho z nejsilnějších nástrojů moderní doby – velkých jazykových modelů (LLMs).
+Náš tým ví, že tohoto cíle nedosáhneme bez využití jednoho z nejmocnějších nástrojů současnosti – velkých jazykových modelů ((LLM)).
 
-Očekává se, že generativní AI revolucionalizuje způsob, jakým se dnes učíme a vyučujeme, kdy studenti mají k dispozici virtuální učitele 24 hodin denně, kteří poskytují obrovské množství informací a příkladů, a učitelé mohou využívat inovativní nástroje k hodnocení studentů a poskytování zpětné vazby.
+Očekává se, že generativní AI změní způsob, jakým se dnes učíme a vyučujeme. Studenti budou mít k dispozici virtuální učitele 24 hodin denně, kteří jim poskytnou obrovské množství informací a příkladů, a učitelé budou moci využívat inovativní nástroje k hodnocení studentů a poskytování zpětné vazby.
 
-![Pět mladých studentů dívajících se na monitor - obrázek od DALLE2](../../../translated_images/cs/students-by-DALLE2.b70fddaced1042ee.webp)
+![Pět mladých studentů sleduje monitor – obrázek vytvořený pomocí DALLE2](../../../translated_images/cs/students-by-DALLE2.b70fddaced1042ee.webp?WT.mc_id=academic-105485-koreyst)
 
-Na začátek si definujme základní pojmy a terminologii, kterou budeme v průběhu kurzu používat.
+Nejprve si definujme několik základních pojmů a termínů, které budeme v tomto kurikulu používat.
 
-## Jak jsme se dostali k Generativní AI?
+## Jak jsme dospěli ke generativní AI?
 
-Navzdory mimořádnému _hype_, který generovaly nedávné oznámení generativních AI modelů, tato technologie je ve vývoji desítky let, přičemž první výzkumy sahají do 60. let. Dnes jsme na úrovni AI s lidskými kognitivními schopnostmi, jako je konverzace, jak dokládají například [OpenAI ChatGPT](https://openai.com/chatgpt) nebo [Microsoft Copilot](https://copilot.microsoft.com/?WT.mc_id=academic-105485-koreyst), který také používá GPT model pro svou konverzační webovou vyhledávací zkušenost.
+Navzdory mimořádnému _nadšení_ vyvolanému nedávným oznámením modelů generativní AI se tato technologie vyvíjí už desítky let a první výzkumné snahy sahají až do 60. let. Dnes už má AI kognitivní schopnosti podobné lidským, například schopnost konverzace, jak ukazují třeba [OpenAI ChatGPT](https://openai.com/chatgpt) nebo [Microsoft Copilot](https://copilot.microsoft.com/?WT.mc_id=academic-105485-koreyst), který pro konverzační vyhledávání na webu také využívá model GPT.
 
-Trochu zpět, první prototypy AI sestávaly z psaných chatbotů, které se spoléhaly na znalostní bázi extrahovanou od skupiny expertů a reprezentovanou v počítači. Odpovědi ve znalostní bázi byly spouštěny klíčovými slovy obsaženými v textovém vstupu.
-Brzy však bylo jasné, že tento přístup, používající psané chatboty, není škálovatelný.
+Vraťme se o krok zpět: úplně první prototypy AI tvořili chatboti, s nimiž se komunikovalo psaním. Spoléhali na znalostní bázi sestavenou ze znalostí skupiny odborníků a uloženou v počítači. Odpovědi v této bázi se vybíraly podle klíčových slov v zadaném textu.
+Brzy se však ukázalo, že tento přístup založený na chatbotech ovládaných psaním nelze dobře škálovat.
 
 ### Statistický přístup k AI: strojové učení
 
-Obrat nastal v 90. letech zavedením statistického přístupu k analýze textu. Ten vedl k vývoji nových algoritmů - známých jako strojové učení - schopných učit se vzory z dat bez explicitního programování. Tento přístup umožňuje strojům simulovat porozumění lidskému jazyku: statistický model je trénován na párech text-štítek, což umožňuje modelu klasifikovat neznámý vstupní text s předem definovaným štítkem představujícím záměr zprávy.
+Zlom nastal v 90. letech, kdy se při analýze textu začal uplatňovat statistický přístup. Vedl k vývoji nových algoritmů, známých jako strojové učení, které se dokážou učit vzorce z dat, aniž by byly výslovně naprogramovány. Tento přístup umožňuje strojům napodobovat porozumění lidskému jazyku: statistický model se trénuje na dvojicích textů a štítků, takže pak dokáže klasifikovat neznámý vstupní text pomocí předem definovaného štítku, který vyjadřuje záměr zprávy.
 
 ### Neuronové sítě a moderní virtuální asistenti
 
-V posledních letech technologický vývoj hardwaru, schopného zvládat větší objemy dat a složitější výpočty, podnítil výzkum v oblasti AI a vedl k vývoji pokročilých algoritmů strojového učení známých jako neuronové sítě nebo hluboké učení.
+V posledních letech podnítil technologický vývoj hardwaru, který dokáže zpracovávat větší množství dat a provádět složitější výpočty, další výzkum v oblasti AI. Ten vedl k vývoji pokročilých algoritmů strojového učení známých jako neuronové sítě neboli algoritmy hlubokého učení.
 
-Neuronové sítě (zejména rekurentní neuronové sítě – RNN) výrazně zlepšily zpracování přirozeného jazyka tím, že umožnily reprezentovat význam textu smysluplnějším způsobem, a to oceněním kontextu slova ve větě.
+Neuronové sítě (a zejména rekurentní neuronové sítě – RNNs) výrazně zdokonalily zpracování přirozeného jazyka a umožnily smysluplnější reprezentaci významu textu tím, že zohledňují kontext slova ve větě.
 
-Tato technologie poháněla virtuální asistenty narozené v první dekádě nového století, velmi zdatné v interpretaci lidského jazyka, identifikaci potřeby a provádění činnosti, která ji uspokojuje – například odpověď předdefinovaným skriptem nebo využití služby třetí strany.
+Tato technologie poháněla virtuální asistenty, kteří se objevili v prvním desetiletí nového století. Velmi dobře rozuměli lidskému jazyku, dokázali rozpoznat potřebu a provést akci, která ji naplnila – například odpovědět pomocí předem připraveného scénáře nebo využít službu třetí strany.
 
-### Současnost, generativní AI
+### Současnost: generativní AI
 
-Tak jsme se dostali k dnešní generativní AI, která může být chápána jako podmnožina hlubokého učení.
+Tak jsme se dostali k dnešní generativní AI, kterou lze považovat za podmnožinu hlubokého učení.
 
-![AI, ML, DL a Generativní AI](../../../translated_images/cs/AI-diagram.c391fa518451a40d.webp)
+![AI, ML, DL a generativní AI](../../../translated_images/cs/AI-diagram.c391fa518451a40d.webp?WT.mc_id=academic-105485-koreyst)
 
-Po desetiletích výzkumu v oblasti AI nová architektura modelu – nazvaná _Transformer_ – překonala omezení RNN tím, že dokáže zpracovat mnohem delší sekvence textu jako vstup. Transformery jsou založeny na mechanismu pozornosti, který umožňuje modelu dávat různou váhu vstupům, 'věnovat větší pozornost' tam, kde je soustředěna nejdůležitější informace, bez ohledu na jejich pořadí v textové sekvenci.
+Po desítkách let výzkumu v oblasti AI se objevila nová architektura modelů nazývaná _Transformer_ – která překonala omezení RNNs a dokáže jako vstup zpracovat mnohem delší textové sekvence. Transformery jsou založeny na mechanismu pozornosti, který modelu umožňuje přikládat různou váhu jednotlivým vstupům a „věnovat větší pozornost“ místům s nejdůležitějšími informacemi bez ohledu na jejich pořadí v textové sekvenci.
 
-Většina nedávných generativních AI modelů – známých také jako velké jazykové modely (LLMs), protože pracují s textovými vstupy a výstupy – je skutečně založena na této architektuře. Co je zajímavé na těchto modelech, které jsou trénovány na obrovském množství neoznačených dat z různých zdrojů jako knihy, články a webové stránky – je, že je lze přizpůsobit širokému spektru úkolů a generovat gramaticky správný text s nádechem kreativity. Takže nejenže výrazně zlepšily schopnost stroje 'rozumět' vstupnímu textu, ale umožnily i generování originální odpovědi v lidském jazyce.
+Většina nedávných modelů generativní AI, známých také jako velké jazykové modely ((LLMs)), protože pracují s textovými vstupy a výstupy, je založena právě na této architektuře. Zajímavé je, že tyto modely, trénované na obrovském množství neoznačených dat z různých zdrojů, jako jsou knihy, články a webové stránky, lze přizpůsobit široké škále úloh a vytvářet text, který je gramaticky správný a působí kreativně. Nejenže výrazně zlepšily schopnost stroje „rozumět“ vstupnímu textu, ale také mu umožnily vytvářet originální odpovědi v lidském jazyce.
 
 ## Jak fungují velké jazykové modely?
 
-V následující kapitole budeme zkoumat různé typy generativních AI modelů, ale nyní si pojďme představit, jak fungují velké jazykové modely, se zaměřením na modely OpenAI GPT (Generative Pre-trained Transformer).
+V další kapitole se podíváme na různé typy modelů generativní AI. Zatím se ale zaměříme na to, jak fungují velké jazykové modely, a to zejména na GPT od OpenAI ((Generative Pre-trained Transformer)) modely.
 
-- **Tokenizer, text na čísla**: Velké jazykové modely přijímají text jako vstup a generují text jako výstup. Jako statistické modely však lépe pracují s čísly než s textovými sekvencemi. Proto je každý vstup před použitím v jádru modelu zpracován tokenizerem. Token je úsek textu – složený z proměnného počtu znaků, takže hlavním úkolem tokenizeru je rozdělit vstup do pole tokenů. Každý token je pak mapován na index tokenu, což je celočíselné kódování původního úseku textu.
+- **Tokenizer: převod textu na čísla**: Velké jazykové modely přijímají textový vstup a vytvářejí textový výstup. Jako statistické modely však mnohem lépe pracují s čísly než s textovými sekvencemi. Proto se každý vstup před zpracováním základním modelem nejprve převede pomocí tokenizeru. Token je část textu, která se skládá z proměnlivého počtu znaků. Hlavním úkolem tokenizeru je rozdělit vstup na pole tokenů. Každému tokenu se pak přiřadí index, tedy celočíselný kód původní části textu.
 
-![Příklad tokenizace](../../../translated_images/cs/tokenizer-example.80a5c151ee7d1bd4.webp)
+![Příklad tokenizace](../../../translated_images/cs/tokenizer-example.80a5c151ee7d1bd4.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Predikce výstupních tokenů**: Model dostane n tokenů jako vstup (s maximálním n lišícím se model od modelu) a dokáže na výstup predikovat jeden token. Tento token je pak začleněn do vstupu další iterace v rozšiřujícím okně, což umožňuje lepší uživatelský zážitek získání jedné (nebo více) vět jako odpovědi. To vysvětluje, proč pokud někdy pracujete s ChatGPT, může se zdát, že občas přestane uprostřed věty.
+- **Predikce výstupních tokenů**: Pokud model dostane jako vstup n tokenů (kde maximální hodnota n se u jednotlivých modelů liší), dokáže předpovědět jeden výstupní token. Tento token se pak přidá ke vstupu v další iteraci, čímž se postupně rozšiřuje vstupní okno. To uživateli umožňuje získat odpověď v podobě jedné (nebo několika) vět. Proto jste si možná při používání ChatGPT všimli, že někdy jako by uprostřed věty přestalo odpovídat.
 
-- **Proces výběru, pravděpodobnostní rozdělení**: Výstupní token vybírá model na základě pravděpodobnosti jeho výskytu po aktuální textové sekvenci. Model odhaduje pravděpodobnostní rozdělení pro všechny možné „následující tokeny“ získané z tréninku. Ne vždy však je z rozdělení vybrán token s nejvyšší pravděpodobností. Do výběru je přidána určitá náhodnost tak, že model jedná nedeterministicky – nedostaneme stejný výstup pro stejný vstup. Tato náhodnost simuluje proces kreativního myšlení a může být řízena parametrem modelu nazývaným teplota (temperature).
+- **Výběr: rozdělení pravděpodobnosti**: Výstupní token model vybírá podle pravděpodobnosti, že bude následovat po aktuální textové sekvenci. Model totiž na základě trénování předpovídá rozdělení pravděpodobnosti všech možných „následujících tokenů“. Z tohoto rozdělení se však nevybírá vždy token s nejvyšší pravděpodobností. Výběr je do určité míry náhodný, takže model pracuje nedeterministicky – při stejném vstupu nedostaneme pokaždé naprosto stejný výstup. Tato náhodnost má napodobit proces kreativního myšlení a lze ji upravit pomocí parametru modelu zvaného teplota.
 
 ## Jak může náš startup využít velké jazykové modely?
 
-Teď, když lépe rozumíme vnitřnímu fungování velkého jazykového modelu, podívejme se na některé praktické příklady běžných úkolů, které zvládají velmi dobře, s ohledem na náš obchodní scénář.
-Řekli jsme, že hlavní schopností velkého jazykového modelu je _generování textu od nuly, vycházejícího ze vstupu napsaného v přirozeném jazyce_.
+Teď, když lépe rozumíme tomu, jak velký jazykový model funguje, podívejme se na několik praktických příkladů běžných úloh, které zvládá poměrně dobře, a mějme přitom na paměti náš obchodní scénář.
+Řekli jsme si, že hlavní schopností velkého jazykového modelu je _vytvářet text od začátku na základě textového vstupu napsaného v přirozeném jazyce_.
 
-Ale jaký typ textového vstupu a výstupu?
-Vstup velkého jazykového modelu se nazývá prompt, zatímco výstup je completion, což je termín odkazující na mechanismus modelu generovat další token k doplnění aktuálního vstupu. Podíváme se podrobněji na to, co je prompt a jak ho navrhnout tak, abychom z modelu získali co nejvíce. Prozatím však řekněme, že prompt může obsahovat:
+Jaký textový vstup a výstup to ale může být?
+Vstup velkého jazykového modelu se nazývá prompt a jeho výstup completion. Tento termín označuje mechanismus modelu, který generuje další token a doplňuje tak aktuální vstup. Podrobně se podíváme na to, co je prompt a jak ho navrhnout, abychom z modelu získali co nejvíc. Prozatím si ale řekněme, že prompt může obsahovat:
 
-- **Instrukci** určující typ výstupu, který od modelu očekáváme. Tato instrukce může někdy obsahovat příklady nebo další data.
+- nějakou **instrukci** určující, jaký typ výstupu od modelu očekáváme. Tato instrukce může někdy zahrnovat příklady nebo další údaje.
 
-  1. Shrnutí článku, knihy, recenzí produktů a další, včetně extrakce poznatků z nestrukturovaných dat.
+  1. Shrnutí článku, knihy, recenzí produktů a dalších materiálů nebo získání poznatků z nestrukturovaných dat.
     
-    ![Příklad shrnutí](../../../translated_images/cs/summarization-example.7b7ff97147b3d790.webp)
+    ![Příklad shrnutí](../../../translated_images/cs/summarization-example.7b7ff97147b3d790.webp?WT.mc_id=academic-105485-koreyst)
   
-  2. Kreativní nápady a návrhy článku, eseje, zadání a dalších.
+  2. Vymýšlení kreativních nápadů a návrh článku, eseje, zadání nebo jiného textu.
       
-     ![Příklad kreativního psaní](../../../translated_images/cs/creative-writing-example.e24a685b5a543ad1.webp)
+     ![Příklad kreativního psaní](../../../translated_images/cs/creative-writing-example.e24a685b5a543ad1.webp?WT.mc_id=academic-105485-koreyst)
 
-- **Otázku** položenou ve formě konverzace s agentem.
+- nějakou **otázku**, položenou v rámci rozhovoru s agentem.
   
-  ![Příklad konverzace](../../../translated_images/cs/conversation-example.60c2afc0f595fa59.webp)
+  ![Příklad konverzace](../../../translated_images/cs/conversation-example.60c2afc0f595fa59.webp?WT.mc_id=academic-105485-koreyst)
 
-- Úsek **textu k doplnění**, což implicitně znamená žádost o pomoc s psaním.
+- část **textu k doplnění**, což je nepřímá žádost o pomoc s psaním.
   
-  ![Příklad doplnění textu](../../../translated_images/cs/text-completion-example.cbb0f28403d42752.webp)
+  ![Příklad doplnění textu](../../../translated_images/cs/text-completion-example.cbb0f28403d42752.webp?WT.mc_id=academic-105485-koreyst)
 
-- Úsek **kódu** spolu se žádostí o vysvětlení a dokumentaci, nebo komentář žádající vygenerovat kus kódu vykonávající specifický úkol.
+- část **kódu** spolu s žádostí o jeho vysvětlení a zdokumentování, případně komentářem s požadavkem na vytvoření kódu, který provede konkrétní úlohu.
   
-  ![Příklad kódování](../../../translated_images/cs/coding-example.50ebabe8a6afff20.webp)
+  ![Příklad programování](../../../translated_images/cs/coding-example.50ebabe8a6afff20.webp?WT.mc_id=academic-105485-koreyst)
 
-Výše uvedené příklady jsou poměrně jednoduché a nemají sloužit jako vyčerpávající demonstrace schopností velkých jazykových modelů. Mají ukázat potenciál generativní AI, zejména, ale nejen v kontextech vzdělávání.
+Uvedené příklady jsou poměrně jednoduché a nepředstavují vyčerpávající ukázku schopností velkých jazykových modelů. Mají ilustrovat možnosti využití generativní AI, zejména, nikoli však výhradně, ve vzdělávání.
 
-Také je třeba říci, že výstup generativního AI modelu není dokonalý a někdy může jeho kreativita pracovat proti němu, což vede k výstupu, který je kombinací slov, jež uživatel může vnímat jako mystifikaci reality nebo dokonce urážlivý. Generativní AI není inteligentní – alespoň ne ve smyslu komplexního pojetí inteligence zahrnující kritické a kreativní myšlení nebo emoční inteligenci; není deterministická a není spolehlivá, protože se mohou kombinovat falešné informace, například chybné odkazy, obsah a tvrzení, s pravdivými daty, prezentované přesvědčivě a sebevědomě. V následujících lekcích budeme tato omezení řešit a uvidíme, co pro jejich zmírnění můžeme udělat.
+Výstup modelu generativní AI navíc není dokonalý a jeho kreativita někdy může působit opačně, takže výsledkem je směs slov, kterou si uživatel může vyložit jako zkreslení skutečnosti, případně může být výstup urážlivý. Generativní AI není inteligentní – alespoň ne v širším smyslu tohoto slova, který zahrnuje kritické a kreativní uvažování nebo emoční inteligenci. Není deterministická ani důvěryhodná, protože může spojovat výmysly, například chybné odkazy, obsah a tvrzení, se správnými informacemi a předkládat je přesvědčivým a sebejistým způsobem. V dalších lekcích se budeme zabývat všemi těmito omezeními a podíváme se, jak můžeme jejich dopad zmírnit.
 
-## Zadání
+## Úkol
 
-Vaším úkolem je prostudovat více o [generativní AI](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) a pokusit se identifikovat oblast, kde byste dnes přidali generativní AI tam, kde ještě není. Jaký by byl dopad oproti "starému způsobu"? Můžete dělat něco, co předtím nebylo možné, nebo jste rychlejší? Napište 300 slov shrnutí, jak by vypadal váš vysněný AI startup, včetně nadpisů jako "Problém", "Jak bych použil AI", "Dopad" a volitelně i obchodní plán.
+Za úkol si zjistěte více o tématu [generativní AI](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) a zkuste najít oblast, do které byste dnes zavedli generativní AI, přestože se v ní zatím nepoužívá. V čem by se dopad lišil od dosavadního přístupu? Umožnila by vám dělat něco, co dříve nešlo, nebo byste pracovali rychleji? Napište třist slov o tom, jak by vypadal váš vysněný startup využívající AI. Uveďte nadpisy jako „Problém“, „Jak bych využil/a AI“, „Dopad“ a případně také podnikatelský plán.
 
-Pokud tento úkol splníte, můžete být dokonce připraveni podat žádost do inkubátoru Microsoftu, [Microsoft for Startups Founders Hub](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst), kde nabízíme kredity na Azure, OpenAI, mentoring a mnoho dalšího, podívejte se na to!
+Pokud jste úkol splnili, možná už se můžete přihlásit do podnikatelského inkubátoru Microsoftu, [Microsoft for Startups Founders Hub](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) který nabízí kredity na Azure a OpenAI, mentoring a mnoho dalšího. Podívejte se na něj!
 
-## Kontrola znalostí
+## Ověření znalostí
 
-Co je pravda o velkých jazykových modelech?
+Které tvrzení o velkých jazykových modelech je pravdivé?
 
-1. Dostanete pokaždé přesně stejnou odpověď.
-1. Dělají věci perfektně, jsou skvělí v sčítání čísel, generování funkčního kódu atd.
-1. Odpovědi se mohou lišit i při stejném promptu. Jsou také skvělí pro získání první verze něčeho, ať už textu nebo kódu. Výsledky ale je potřeba dále upravovat.
+1. Pokaždé dostanete naprosto stejnou odpověď.
+1. Všechno dělají dokonale: skvěle sčítají čísla, vytvářejí funkční kód a podobně.
+1. Odpověď se může lišit, i když použijete stejný prompt. Model je také skvělý při vytváření prvního návrhu textu nebo kódu. Výsledky ale musíte vylepšit.
 
-Odpověď: 3, LLM je nedeterministický, odpovědi se liší, ale variabilitu lze ovládat nastavením teploty. Neměli bychom od něj očekávat perfektní výsledky, je tu proto, aby zvládal náročné úkoly, což často znamená získání dobrého prvního pokusu, který je třeba postupně vylepšovat.
+A: 3. LLM je nedeterministický, takže se odpověď může měnit. Její proměnlivost však můžete ovlivnit nastavením teploty. Také byste neměli očekávat dokonalé výsledky. Model má převzít tu nejnáročnější práci, takže často získáte dobrý první návrh, který je potřeba postupně vylepšovat.
 
-## Výborně! Pokračujte dále
+## Skvělá práce! Pokračujte dál
 
-Po dokončení této lekce si prohlédněte naši [kolekci učení o generativní AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), abyste dále rozšiřovali své znalosti generativní AI!
+Po dokončení této lekce se podívejte na naši [kolekci výukových materiálů o generativní AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) a dále si prohlubujte znalosti generativní AI!
 
-
-Přejděte do Lekce 2, kde se podíváme, jak [prozkoumat a porovnat různé typy LLM](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
+Přejděte k lekci 2, kde se podíváme na to, jak [prozkoumat a porovnat různé typy LLM](../02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

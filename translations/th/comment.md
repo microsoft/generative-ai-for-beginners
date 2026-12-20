@@ -1,11 +1,11 @@
-# ตรวจสอบ URL ที่เสีย
+# ตรวจสอบ URL ที่ใช้งานไม่ได้
 
-เราตรวจพบ URL ที่เสียต่อไปนี้ในไฟล์ของคุณโดยอัตโนมัติ ตรวจสอบและแก้ไขเส้นทางเพื่อแก้ไขปัญหานี้
+เราตรวจพบ URL ที่ใช้งานไม่ได้ต่อไปนี้ในไฟล์ของคุณโดยอัตโนมัติ โปรดตรวจสอบและแก้ไขเส้นทางเพื่อแก้ปัญหานี้
 
-ตรวจสอบเส้นทางไฟล์และ URL ที่เสียซึ่งเกี่ยวข้องภายในไฟล์เหล่านั้น
- ดูรายละเอียดเพิ่มเติมได้ที่คู่มือการมีส่วนร่วม
+ตรวจสอบเส้นทางไฟล์และ URL ที่ใช้งานไม่ได้ที่เกี่ยวข้องภายในไฟล์เหล่านั้น
+ ดูรายละเอียดเพิ่มเติมได้ที่คู่มือการมีส่วนร่วมของเรา
 
-| เส้นทางไฟล์แบบเต็ม | ปัญหา |
+| เส้นทางเต็มของไฟล์ | ปัญหา |
 |--------|--------|
 | [`07-building-chat-applications/python/githubmodels-assignment.ipynb`](07-building-chat-applications/python/githubmodels-assignment.ipynb) |<table><thead><tr><th>#</th><th>ลิงก์</th><th>หมายเลขบรรทัด</th></tr></thead><tbody><tr><td>1</td><td>[`https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst`](https://github.com/Azure/azure-openai-samples?WT.mc_id=academic-105485-koreyst)</td><td>[`17`](07-building-chat-applications/python/githubmodels-assignment.ipynb#L17)</td></tr></tbody></table>|
 

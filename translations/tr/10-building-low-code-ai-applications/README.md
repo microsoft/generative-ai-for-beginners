@@ -263,7 +263,6 @@ GPT modelleri, geniş veri kümeleri üzerinde kapsamlı eğitimden geçer ve bi
 
 ![bir istem oluştur](../../../translated_images/tr/create-prompt-gpt.69d429300c2e870a.webp)
 
-
 Power Automate'te bu Yapay Zeka Modelini nasıl kullanacağınızı öğrenmek için [Yapay Zeka Oluşturucu ve GPT ile zekâ ekleme](https://learn.microsoft.com/training/modules/ai-builder-text-generation/?WT.mc_id=academic-109639-somelezediko) modülünü inceleyin.
 
 ## Harika İş! Öğrenmeninize Devam Edin

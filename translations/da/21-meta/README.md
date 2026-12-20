@@ -1,67 +1,73 @@
-# Bygning med Meta-familie modellerne 
+# Byg med Meta-familiens modeller 
 
 ## Introduktion 
 
-Denne lektion vil dække: 
+Denne lektion gennemgår: 
 
-- Udforskning af de to vigtigste modeller i Metas modelserie – Llama 3.1 og Llama 3.2 – samt de aktuelt tilgængelige alternativer, der bruges i kodeeksemplerne (Llama 3.3 og Llama 4) 
-- Forståelse af anvendelsesområderne og scenarierne for hver model 
-- Kodeeksempel, der viser de unikke funktioner i hver model 
+- En gennemgang af de to vigtigste modeller i Meta-familien – Llama 3.1 og Llama 3.2 – samt de aktuelt tilgængelige alternativer, der bruges i kodeeksemplerne (Llama 3.3 og Llama 4) 
+- Forstå anvendelsesområder og scenarier for hver model 
+- Kodeeksempler, der viser hver models særlige funktioner 
 
 
-## Meta-familien af modeller 
+## Meta-modelfamilien 
 
-I denne lektion udforsker vi 2 modeller fra Meta-familien eller "Llama Herd" – Llama 3.1 og Llama 3.2. De kørbare kodeeksempler bruger Llama 3.3 og Llama 4, som i øjeblikket er tilgængelige alternativer i kataloget over Microsoft Foundry-modeller.
+I denne lektion ser vi på 2 modeller fra Meta-familien eller "Llama-flokken" – Llama 3.1 og Llama 3.2. De eksisterende kodeeksempler bruger de hostede tilbud Llama 3.3 og Llama 4, men er fortsat blokeret i den seks måneder lange læringsperiode, der er beskrevet nedenfor.
 
-Disse modeller kommer i forskellige varianter og er tilgængelige i [Microsoft Foundry Models kataloget](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+Disse modeller findes i forskellige varianter og er tilgængelige i [kataloget over Microsoft Foundry-modeller](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
 
-> **Bemærk:** GitHub Models blev udfaset i slutningen af juli 2026. Her er flere oplysninger om, hvordan du bruger [Microsoft Foundry Models](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) til at lave prototyper med AI-modeller.
+> **Bemærk:** GitHub Models blev udfaset i slutningen af juli 2026. Her er flere oplysninger om brugen af [Microsoft Foundry-modeller](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) til at lave prototyper med AI-modeller.
 
-> **Bemærk:** De specifikke modelversioner, som denne lektion oprindeligt blev skrevet til (Llama 3.1 70B/405B Instruct, Llama 3.2 11B/90B Vision Instruct), er siden blevet fjernet fra kataloget over Microsoft Foundry Models. Kodeeksemplerne nedenfor bruger `Llama-3.3-70B-Instruct` og `Llama-4-Scout-17B-16E-Instruct` som aktuelt tilgængelige alternativer i kataloget over Microsoft Foundry Models, så de stadig kan køres i dag.
+> **Blokering på grund af livscyklus (kontrolleret 11. december 2026):** De hostede `Llama-3.3-70B-Instruct` og `Llama-4-Scout-17B-16E-Instruct` tilbud, der bruges nedenfor, udgår **3. februar 2027**, før **11. juni 2027** skæringsdatoen. De valgte generationer forbliver uændrede, fordi der ikke er verificeret en kompatibel Meta-erstatning med den krævede tidshorisont. Se [gennemgangen af udbydernes livscyklus](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review). Dette udfaser ikke Llama-vægte, der kan downloades, og betyder heller ikke, at en anden udgiver er en tilsvarende erstatning for denne Meta-lektion.
 
-Modelvarianter (som oprindeligt blev dækket i denne lektion): 
-- Llama 3.1 - 70B Instruct (udgået) 
-- Llama 3.1 - 405B Instruct (udgået) 
-- Llama 3.2 - 11B Vision Instruct (udgået) 
-- Llama 3.2 - 90B Vision Instruct (udgået) 
+For at fjerne blokeringen af det hostede laboratorium skal en vedligeholder vælge en hostingløsning fra samme udgiver med en dokumenteret livscyklus: en godkendt administreret beregningsinstallation eller et separat understøttet lokalt kørselsmiljø. Kontrollér Llama-licensen, kravene til acceleratorer eller lokal hardware, omkostningerne samt den værktøjskalds- og billedinputadfærd, der bruges nedenfor, før koden ændres. Der er ikke angivet nogen erstatning for disse hostede tilbud i den kontrollerede tidsplan; skift ikke til en anden udgiver, og gå ikke ud fra, at download af vægte beviser, at det hostede laboratorium stadig fungerer.
+
+Ingen Meta/Llama-post blev returneret af Foundry Local-kataloget, der blev kontrolleret i forbindelse med denne
+gennemgang. Der hævdes ikke at findes nogen Foundry Local-erstatning eller et fungerende lokalt værktøjs-/og visionslaboratorium.
+Se [matricen for lokal kompatibilitet](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#offline--local-providers).
+
+Modelvarianter (som oprindeligt dækket i denne lektion): 
+- Llama 3.1 - 70B Instruct (udfaset) 
+- Llama 3.1 - 405B Instruct (udfaset) 
+- Llama 3.2 - 11B Vision Instruct (udfaset) 
+- Llama 3.2 - 90B Vision Instruct (udfaset) 
 
 Aktuelt tilgængelige alternativer, der bruges i kodeeksemplerne: 
 - Llama 3.3 - 70B Instruct (`Llama-3.3-70B-Instruct`) 
 - Llama 4 Scout - 17B 16E Instruct (`Llama-4-Scout-17B-16E-Instruct`) 
 
-*Bemærk: Llama 3-varianterne, der er omtalt ovenfor, er bevaret af historiske hensyn og er ikke længere tilgængelige i Microsoft Foundry Models.*
+*Bemærk: Llama 3-varianterne, der er omtalt ovenfor, er medtaget af hensyn til den historiske kontekst og er ikke længere tilgængelige i Microsoft Foundry-modeller.*
 
 ## Llama 3.1 
 
-Med 405 milliarder parametre hører Llama 3.1 til kategorien af open source LLM'er. 
+Med 405 milliarder parametre hører Llama 3.1 til kategorien open source-LLM'er. 
 
-Modellen er en opgradering fra den tidligere udgivelse Llama 3 ved at tilbyde: 
+Modellen er en opgradering af den tidligere udgivelse Llama 3 og tilbyder: 
 
-- Større kontekstvindue - 128k tokens vs 8k tokens 
-- Større maks output tokens - 4096 vs 2048 
-- Bedre flersproget support - på grund af flere træningstokens 
+- Større kontekstvindue – 128k tokens mod 8k tokens 
+- Flere maksimale outputtokens – 4096 mod 2048 
+- Bedre flersproget understøttelse – takket være flere træningstokens 
 
-Disse gør det muligt for Llama 3.1 at håndtere mere komplekse anvendelsesscenarier ved opbygning af GenAI-applikationer inklusive: 
-- Indbygget funktion opkald - evnen til at kalde eksterne værktøjer og funktioner uden for LLM-arbejdsgangen
-- Bedre RAG-ydeevne - på grund af det større kontekstvindue 
-- Syntetisk datagenerering - evnen til at skabe effektiv data til opgaver som finjustering 
+Disse forbedringer gør Llama 3.1 i stand til at håndtere mere komplekse anvendelsestilfælde ved udvikling af GenAI-applikationer, herunder: 
+- Indbygget funktionskald – muligheden for at kalde eksterne værktøjer og funktioner uden for LLM-arbejdsgangen
+- Bedre RAG-ydeevne – takket være det større kontekstvindue 
+- Generering af syntetiske data – muligheden for at skabe effektive data til opgaver som finjustering 
 
-### Indbygget funktion opkald 
+### Indbygget funktionskald 
 
-Llama 3.1 er finjusteret til at være mere effektiv til funktion- eller værktøjsopkald. Den har også to indbyggede værktøjer, som modellen kan identificere som nødvendige at bruge baseret på brugerens prompt. Disse værktøjer er: 
+Llama 3.1 er blevet finjusteret til at være bedre til at foretage funktions- eller værktøjskald. Den har også to indbyggede værktøjer, som modellen kan identificere som relevante at bruge ud fra brugerens prompt. Disse værktøjer er: 
 
-- **Brave Search** - Kan bruges til at få opdaterede oplysninger som vejret via et web-søgning 
-- **Wolfram Alpha** - Kan bruges til mere komplekse matematiske beregninger, så det ikke er nødvendigt at skrive egne funktioner. 
+- **Brave Search** - Kan bruges til at hente opdaterede oplysninger, f.eks. om vejret, ved at søge på nettet 
+- **Wolfram Alpha** - Kan bruges til mere komplekse matematiske beregninger, så det er ikke nødvendigt at skrive sine egne funktioner. 
 
-Du kan også skabe dine egne brugerdefinerede værktøjer, som LLM kan kalde. 
+Du kan også oprette dine egne brugerdefinerede værktøjer, som LLM'en kan kalde. 
 
 I kodeeksemplet nedenfor: 
 
 - Definerer vi de tilgængelige værktøjer (brave_search, wolfram_alpha) i systemprompten. 
-- Sender et brugerprompt, som spørger om vejret i en bestemt by. 
-- LLM vil svare med et værktøjsopkald til Brave Search-værktøjet, som vil se sådan ud `<|python_tag|>brave_search.call(query="Stockholm weather")` 
+- Sender vi en brugerprompt, der spørger til vejret i en bestemt by. 
+- Vil LLM'en svare med et værktøjskald til Brave Search-værktøjet, som vil se sådan ud `<|python_tag|>brave_search.call(query="Stockholm weather")` 
 
-*Note: Dette eksempel foretager kun værktøjsopkaldet, hvis du ønsker at få resultaterne, skal du oprette en gratis konto på Brave API-siden og definere funktionen selv.
+*Bemærk: Dette eksempel foretager kun værktøjskaldet. Hvis du vil hente resultaterne, skal du oprette en gratis konto på Brave API-siden og selv definere funktionen.
 
 ```python 
 import os
@@ -106,13 +112,13 @@ print(response.choices[0].message.content)
 
 ## Llama 3.2 
 
-Selvom den er en LLM, er en begrænsning ved Llama 3.1 dens manglende multimodalitet. Det vil sige evnen til at bruge forskellige typer input som billeder som prompt og give svar. Denne evne er en af hovedfunktionerne i Llama 3.2. Andre funktioner inkluderer: 
+Selvom Llama 3.1 er en LLM, er en af dens begrænsninger manglen på multimodalitet. Det vil sige, at den ikke kan bruge forskellige typer input, f.eks. billeder, som prompts og give svar. Denne funktion er en af de vigtigste nyheder i Llama 3.2. Funktionerne omfatter også: 
 
-- Multimodalitet - har evnen til at evaluere både tekst- og billed frembringelser 
-- Små til mellemstore varianter (11B og 90B) - hvilket giver fleksible udrulningsmuligheder 
-- Tekst-only varianter (1B og 3B) - giver mulighed for udrulning på edge / mobile enheder og giver lav latenstid 
+- Multimodalitet – kan analysere både tekst- og billedprompts 
+- Varianter i små til mellemstore størrelser (11B og 90B) - dette giver fleksible implementeringsmuligheder, 
+- Varianter med kun tekst (1B og 3B) - dette gør det muligt at implementere modellen på edge-enheder / og mobilenheder og giver lav latenstid 
 
-Den multimodale understøttelse repræsenterer et stort skridt inden for open source-modeller. Kodeeksemplet nedenfor bruger både et billede og en tekstprompt til at få en analyse af billedet. Da Llama 3.2 90B Vision Instruct er blevet udfaset, bruger eksemplet `Llama-4-Scout-17B-16E-Instruct`, et aktuelt tilgængeligt, indbygget multimodalt alternativ. 
+Den multimodale understøttelse er et stort fremskridt inden for open source-modeller. Kodeeksemplet nedenfor bruger både et billede og en tekstprompt til at analysere billedet. Da Llama 3.2 90B Vision Instruct er udfaset, bruger eksemplet `Llama-4-Scout-17B-16E-Instruct`, et aktuelt tilgængeligt, indbygget multimodalt alternativ. 
 
 
 ### Multimodal understøttelse (Llama 3.2-koncept; eksemplet bruger `Llama-4-Scout-17B-16E-Instruct`)
@@ -166,9 +172,9 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## Læringen stopper ikke her, fortsæt rejsen
+## Læringen stopper ikke her – fortsæt rejsen
 
-Efter at have gennemført denne lektion, så tjek vores [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) for at fortsætte med at øge din viden om Generative AI!
+Når du har gennemført denne lektion, kan du se vores [samling af læringsressourcer om generativ AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) for at fortsætte med at udvide din viden om generativ AI!
 
 ---
 

@@ -1,48 +1,48 @@
-# Pilve seadistamine ☁️ – GitHub Codespaces
+# Pilvekeskkonna seadistamine ☁️ – GitHub Codespaces
 
-**Kasuta seda juhendit, kui sa ei taha midagi kohapeal installeerida.**  
-Codespaces annab sulle tasuta brauseripõhise VS Code' i eksemplari koos kõigi eelinstalleeritud sõltuvustega.
+**Kasutage seda juhendit, kui te ei soovi midagi kohapeal installida.**  
+Codespaces pakub tasuta brauseripõhist VS Code’i keskkonda, kuhu kõik sõltuvused on juba installitud.
 
 ---
 
-## 1.  Miks kasutada Codespaces?
+## 1. Miks Codespaces?
 
-| Kasu | Mida see sinu jaoks tähendab |
+| Eelis | Mida see teie jaoks tähendab |
 |---------|----------------------|
-| ✅ Installeerimist pole vaja | Toimib Chromebookil, iPad'il, koolilabori arvutites… |
-| ✅ Eelvalmistatud arenduskonteiner | Python 3, Node.js, .NET, Java juba sees |
-| ✅ Tasuta limiit | Isiklikud kontod saavad **120 tuum-tundi / 60 GB-tundi kuus** |
+| ✅ Paigaldusi pole | Töötab Chromebookis, iPadis, kooli arvutiklassi arvutites… |
+| ✅ Eelehitatud arenduskonteiner | Python 3, Node.js, .NET ja Java on juba olemas |
+| ✅ Tasuta kasutusmaht | Isiklikud kontod saavad **120 tuumatundi / 60 GB-tundi kuus** |
 
-> 💡 **Nipp**  
-> Hoia oma limiit korras, **peatades** või **kustutades** tühikäigul olevad codespaces'id  
-> (Vaata ▸ Command Palette ▸ *Codespaces: Stop Codespace*).
+> 💡 **Nõuanne**  
+> Hoidke oma kasutusmaht korras, **peatades** või **kustutades** jõudeolekus Codespace’id  
+> (Vaade ▸ käsupalett ▸ *Codespaces: peata Codespace*).
 
 ---
 
-## 2.  Loo Codespace (üks klõps)
+## 2. Codespace’i loomine (ühe klõpsuga)
 
-1. **Forki** see repo (paremas ülanurgas **Fork** nupp).  
-2. Oma forgis klõpsa **Code ▸ Codespaces ▸ Create codespace on main**.  
-   ![Dialoog, mis näitab koode ruumi loomiseks vajalikke nuppe](../../../translated_images/et/who-will-pay.4c0609b1c7780f44.webp)
+1. **Hargne** see repo (paremas ülanurgas asuvat **Hargne** nuppu).  
+2. Klõpsake oma harus **Kood ▸ Codespaces ▸ Loo Codespace haru main põhjal**.  
+   ![Dialoog, kus kuvatakse Codespace’i loomise nupud](../../../translated_images/et/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-✅ Avaneb brauseri VS Code aken ja arenduskonteiner hakkab ehitama.
-Esimene kord võtab see umbes **2 minutit**.
+✅ Avaneb brauseris VS Code’i aken ja arenduskonteinerit hakatakse looma.
+Selleks kulub **~2 minutit** esimesel korral.
 
-## 3. Lisa oma API võti (ohutu meetod)
+## 3. API-võtme lisamine (turvalisel viisil)
 
-### Variant A Codespaces Secrets — Soovitatav
+### Variant A: Codespacesi saladused — soovitatav
 
-1. ⚙️ Hammasratas -> Command Palette -> Codespaces : Manage user secret -> Lisa uus saladus.
+1. ⚙️ Hammasrattaikoon -> Käsupalett-> Codespaces : Kasutaja saladuse haldamine -> Lisa uus saladus.
 2. Nimi: OPENAI_API_KEY
-3. Väärtus: kleebi oma võti → Lisa saladus
+3. Väärtus: kleepige võti → Lisa saladus
 
-See on kõik—meie kood kasutab seda automaatselt.
+Valmis – meie kood leiab selle automaatselt.
 
-### Variant B .env fail (kui tõesti vajad)
+### Variant B .env-fail (kui teil seda tõesti vaja on)
 
 ```bash
 cp .env.copy .env
-code .env         # täitke OPENAI_API_KEY=teie_võti_siia
+code .env         # fill in OPENAI_API_KEY=your_key_here
 ```
 
 ---

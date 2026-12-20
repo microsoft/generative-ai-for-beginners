@@ -119,7 +119,6 @@ Datasäkerhet, styrning och efterlevnad är kritiska för alla organisationer so
 
 ### Efterlikna verkliga hot - AI red teaming
 
-
 Att efterlikna verkliga hot betraktas nu som en standardpraxis vid byggandet av robusta AI-system genom att använda liknande verktyg, taktiker och procedurer för att identifiera riskerna för system och testa försvararnas respons.
 
 > Praktiken med AI red teaming har utvecklats till att ta en mer utvidgad innebörd: det omfattar inte bara undersökning av säkerhetssårbarheter, utan inkluderar också undersökning av andra systemfel, såsom generering av potentiellt skadligt innehåll. AI-system medför nya risker, och red teaming är kärnan i att förstå dessa nya risker, såsom promptinjektion och produktion av ogrundat innehåll. - [Microsoft AI Red Team building future of safer AI](https://www.microsoft.com/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/?WT.mc_id=academic-105485-koreyst)

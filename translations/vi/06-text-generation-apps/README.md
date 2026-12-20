@@ -2,23 +2,23 @@
 
 [![Xây dựng ứng dụng tạo văn bản](../../../translated_images/vi/06-lesson-banner.a5c629f990a636c8.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/0Y5Luf5sRQA?si=t_xVg0clnAI4oUFZ)
 
-> _(Nhấp vào hình ảnh phía trên để xem video bài học này)_
+> _(Nhấp vào hình ảnh phía trên để xem video của bài học này)_
 
-Qua chương trình học này, bạn đã thấy có những khái niệm cốt lõi như prompt và thậm chí cả một lĩnh vực riêng gọi là "kỹ thuật prompt". Nhiều công cụ mà bạn có thể tương tác, chẳng hạn như ChatGPT, Office 365, Microsoft Power Platform và nhiều công cụ khác, hỗ trợ bạn sử dụng prompt để hoàn thành một việc nào đó.
+Qua chương trình học này, bạn đã thấy những khái niệm cốt lõi như lời nhắc và cả một lĩnh vực hoàn chỉnh có tên là "kỹ thuật viết lời nhắc". Nhiều công cụ mà bạn có thể tương tác như ChatGPT, Office 365, Microsoft Power Platform và nhiều công cụ khác hỗ trợ bạn sử dụng lời nhắc để hoàn thành một việc nào đó.
 
-Để thêm trải nghiệm như vậy vào ứng dụng, bạn cần hiểu các khái niệm như prompt, kết quả hoàn thành và chọn một thư viện để làm việc. Đó chính xác là những gì bạn sẽ học trong chương này.
+Để bổ sung trải nghiệm như vậy vào ứng dụng, bạn cần hiểu các khái niệm như lời nhắc, phần hoàn tất và chọn một thư viện để sử dụng. Đó chính là những gì bạn sẽ học trong chương này.
 
 ## Giới thiệu
 
 Trong chương này, bạn sẽ:
 
-- Tìm hiểu về thư viện openai và các khái niệm cốt lõi của thư viện này.
+- Tìm hiểu về thư viện openai và các khái niệm cốt lõi của thư viện.
 - Xây dựng ứng dụng tạo văn bản bằng openai.
-- Hiểu cách sử dụng các khái niệm như prompt, temperature và token để xây dựng ứng dụng tạo văn bản.
+- Hiểu cách sử dụng các khái niệm như lời nhắc, temperature và token để xây dựng ứng dụng tạo văn bản.
 
 ## Mục tiêu học tập
 
-Sau bài học này, bạn sẽ có thể:
+Khi kết thúc bài học này, bạn sẽ có thể:
 
 - Giải thích ứng dụng tạo văn bản là gì.
 - Xây dựng ứng dụng tạo văn bản bằng openai.
@@ -26,44 +26,50 @@ Sau bài học này, bạn sẽ có thể:
 
 ## Ứng dụng tạo văn bản là gì?
 
-Thông thường, khi xây dựng ứng dụng, nó có một dạng giao diện như sau:
+Thông thường, khi xây dựng một ứng dụng, ứng dụng sẽ có một dạng giao diện như sau:
 
-- Dựa trên lệnh. Ứng dụng bảng điều khiển là những ứng dụng điển hình mà bạn nhập một lệnh và ứng dụng thực hiện một tác vụ. Ví dụ, `git` là một ứng dụng dựa trên lệnh.
-- Giao diện người dùng (UI). Một số ứng dụng có giao diện người dùng đồ họa (GUI), nơi bạn nhấp vào nút, nhập văn bản, chọn tùy chọn và nhiều thao tác khác.
+- Dựa trên lệnh. Ứng dụng bảng điều khiển là những ứng dụng điển hình, trong đó bạn nhập một lệnh và ứng dụng thực hiện một tác vụ. Ví dụ, `git` là một ứng dụng dựa trên lệnh.
+- Giao diện người dùng (UI). Một số ứng dụng có giao diện người dùng đồ họa (GUI) cho phép bạn nhấp vào nút, nhập văn bản, chọn tùy chọn và nhiều thao tác khác.
 
-### Ứng dụng bảng điều khiển và UI có giới hạn
+### Ứng dụng bảng điều khiển và ứng dụng UI có giới hạn
 
-Hãy so sánh với ứng dụng dựa trên lệnh, nơi bạn nhập một lệnh:
+Hãy so sánh với một ứng dụng dựa trên lệnh, nơi bạn nhập lệnh:
 
-- **Có giới hạn**. Bạn không thể nhập bất kỳ lệnh nào, mà chỉ có thể nhập những lệnh được ứng dụng hỗ trợ.
-- **Phụ thuộc vào ngôn ngữ**. Một số ứng dụng hỗ trợ nhiều ngôn ngữ, nhưng theo mặc định, ứng dụng được xây dựng cho một ngôn ngữ cụ thể, ngay cả khi bạn có thể bổ sung hỗ trợ cho các ngôn ngữ khác.
+- **Có giới hạn**. Bạn không thể nhập bất kỳ lệnh nào mình muốn, mà chỉ có thể nhập những lệnh được ứng dụng hỗ trợ.
+- **Phụ thuộc vào ngôn ngữ**. Một số ứng dụng hỗ trợ nhiều ngôn ngữ, nhưng theo mặc định, ứng dụng được xây dựng cho một ngôn ngữ cụ thể, dù bạn có thể bổ sung hỗ trợ cho ngôn ngữ khác.
 
 ### Lợi ích của ứng dụng tạo văn bản
 
 Vậy ứng dụng tạo văn bản khác biệt như thế nào?
 
-Với ứng dụng tạo văn bản, bạn linh hoạt hơn và không bị giới hạn bởi một tập lệnh hoặc một ngôn ngữ đầu vào cụ thể. Thay vào đó, bạn có thể dùng ngôn ngữ tự nhiên để tương tác với ứng dụng. Một lợi ích khác là bạn đang tương tác với một nguồn dữ liệu đã được huấn luyện trên một kho thông tin khổng lồ, trong khi một ứng dụng truyền thống có thể bị giới hạn bởi những gì có trong cơ sở dữ liệu.
+Trong ứng dụng tạo văn bản, bạn linh hoạt hơn và không bị giới hạn bởi một tập hợp lệnh hay một ngôn ngữ đầu vào cụ thể. Thay vào đó, bạn có thể dùng ngôn ngữ tự nhiên để tương tác với ứng dụng. Một lợi ích khác là bạn đang tương tác với một nguồn dữ liệu đã được huấn luyện trên một kho thông tin khổng lồ, trong khi ứng dụng truyền thống có thể bị giới hạn bởi những gì có trong cơ sở dữ liệu.
 
 ### Tôi có thể xây dựng gì với ứng dụng tạo văn bản?
 
-Bạn có thể xây dựng nhiều thứ. Ví dụ:
+Có nhiều thứ bạn có thể xây dựng. Ví dụ:
 
-- **Chatbot**. Một chatbot trả lời câu hỏi về các chủ đề như công ty và sản phẩm của bạn có thể là một lựa chọn phù hợp.
-- **Trợ lý**. LLM rất giỏi trong những việc như tóm tắt văn bản, rút ra thông tin hữu ích từ văn bản, tạo văn bản như sơ yếu lý lịch và nhiều việc khác.
-- **Trợ lý lập trình**. Tùy thuộc vào mô hình ngôn ngữ bạn sử dụng, bạn có thể xây dựng một trợ lý lập trình giúp bạn viết mã. Ví dụ: bạn có thể dùng sản phẩm như GitHub Copilot cũng như ChatGPT để hỗ trợ viết mã.
+- **Chatbot**. Một chatbot trả lời câu hỏi về các chủ đề như công ty và sản phẩm của bạn có thể là lựa chọn phù hợp.
+- **Trợ lý**. LLM rất hữu ích cho những việc như tóm tắt văn bản, rút ra thông tin chuyên sâu từ văn bản, tạo văn bản như sơ yếu lý lịch và nhiều việc khác.
+- **Trợ lý lập trình**. Tùy thuộc vào mô hình ngôn ngữ bạn sử dụng, bạn có thể xây dựng một trợ lý lập trình giúp viết mã. Ví dụ: bạn có thể dùng sản phẩm như GitHub Copilot cũng như ChatGPT để hỗ trợ viết mã.
 
 ## Bắt đầu như thế nào?
 
-Bạn cần tìm cách tích hợp với một LLM, thường bằng một trong hai phương pháp sau:
+Trước hết, bạn cần tìm cách tích hợp với LLM, thường bằng một trong hai phương pháp sau:
 
-- Sử dụng API. Ở đây, bạn tạo các yêu cầu web kèm prompt và nhận lại văn bản được tạo.
-- Sử dụng thư viện. Thư viện giúp đóng gói các lệnh gọi API và làm cho chúng dễ sử dụng hơn.
+- Sử dụng API. Ở đây, bạn tạo các yêu cầu web kèm lời nhắc và nhận lại văn bản được tạo.
+- Sử dụng thư viện. Thư viện đóng gói các lệnh gọi API và giúp sử dụng chúng dễ dàng hơn.
+
+Đối với Microsoft Foundry, hãy làm theo hướng dẫn [thiết lập nhà cung cấp và vòng đời](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+trước khi triển khai. Mẫu [công thức Python độc lập](../../../06-text-generation-apps/python/githubmodels-app.py?WT.mc_id=academic-105485-koreyst)
+hỗ trợ sử dụng khóa tài nguyên được phép hoặc [xác thực Microsoft Entra ID không cần khóa](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation).
+Việc chuyển đổi phương thức xác thực đó chỉ áp dụng cho tập lệnh này; các sổ tay và ví dụ
+TypeScript vẫn sử dụng thiết lập dựa trên khóa như tài liệu đã ghi.
 
 ## Thư viện/SDK
 
-Có một vài thư viện nổi tiếng để làm việc với LLM, chẳng hạn như:
+Có một số thư viện nổi tiếng để làm việc với LLM, chẳng hạn như:
 
-- **openai**, thư viện này giúp bạn dễ dàng kết nối với mô hình và gửi prompt.
+- **openai**, thư viện này giúp bạn dễ dàng kết nối với mô hình và gửi lời nhắc.
 
 Ngoài ra còn có các thư viện hoạt động ở cấp độ cao hơn, chẳng hạn như:
 
@@ -72,11 +78,11 @@ Ngoài ra còn có các thư viện hoạt động ở cấp độ cao hơn, ch�
 
 ## Ứng dụng đầu tiên sử dụng openai
 
-Hãy cùng xem cách xây dựng ứng dụng đầu tiên, cần những thư viện nào, cần bao nhiêu thứ và những nội dung tương tự.
+Hãy xem cách xây dựng ứng dụng đầu tiên, cần những thư viện nào, cần bao nhiêu và những việc tương tự.
 
 ### Cài đặt openai
 
-Có rất nhiều thư viện để tương tác với OpenAI hoặc Azure OpenAI. Bạn cũng có thể sử dụng nhiều ngôn ngữ lập trình như C#, Python, JavaScript, Java và nhiều ngôn ngữ khác. Chúng ta chọn dùng thư viện Python `openai`, vì vậy sẽ dùng `pip` để cài đặt thư viện.
+Có nhiều thư viện để tương tác với OpenAI hoặc Azure OpenAI. Bạn cũng có thể sử dụng nhiều ngôn ngữ lập trình như C#, Python, JavaScript, Java và nhiều ngôn ngữ khác. Chúng ta chọn sử dụng thư viện `openai` Python, vì vậy chúng ta sẽ dùng `pip` để cài đặt thư viện.
 
 ```bash
 pip install openai
@@ -86,32 +92,32 @@ pip install openai
 
 Bạn cần thực hiện các bước sau:
 
-- Tạo tài khoản Azure tại [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
+- Tạo tài khoản trên Azure [https://azure.microsoft.com/free/](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
 - Đăng ký quyền truy cập Azure OpenAI. Truy cập [https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai](https://learn.microsoft.com/azure/ai-foundry/openai/overview#how-do-i-get-access-to-azure-openai?WT.mc_id=academic-105485-koreyst) và yêu cầu quyền truy cập.
 
   > [!NOTE]
-  > Tại thời điểm viết tài liệu này, bạn cần đăng ký để được cấp quyền truy cập Azure OpenAI.
+  > Tại thời điểm viết nội dung này, bạn cần đăng ký quyền truy cập Azure OpenAI.
 
 - Cài đặt Python <https://www.python.org/>
-- Đã tạo tài nguyên Azure OpenAI Service. Xem hướng dẫn này để biết cách [tạo tài nguyên](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
+- Tạo một tài nguyên Azure OpenAI Service. Xem hướng dẫn này để biết cách [tạo tài nguyên](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal?WT.mc_id=academic-105485-koreyst).
 
 ### Tìm khóa API và điểm cuối
 
-Lúc này, bạn cần cho thư viện `openai` biết nên sử dụng khóa API nào. Để tìm khóa API, hãy đến phần "Keys and Endpoint" của tài nguyên Azure OpenAI và sao chép giá trị "Key 1".
+Ở bước này, bạn cần cho thư viện `openai` biết cần sử dụng khóa API nào. Để tìm khóa API, hãy đi đến mục "Keys and Endpoint" trong tài nguyên Azure OpenAI rồi sao chép giá trị "Key 1".
 
 ![Ngăn tài nguyên Keys and Endpoint trong Azure Portal](https://learn.microsoft.com/azure/ai-foundry/openai/media/quickstarts/endpoint.png?WT.mc_id=academic-105485-koreyst)
 
-Sau khi sao chép thông tin này, hãy hướng dẫn các thư viện sử dụng thông tin đó.
+Sau khi sao chép thông tin này, hãy cấu hình để các thư viện sử dụng thông tin đó.
 
 > [!NOTE]
-> Nên tách khóa API khỏi mã của bạn. Bạn có thể làm điều này bằng cách sử dụng biến môi trường.
+> Bạn nên tách khóa API khỏi mã nguồn. Bạn có thể làm việc này bằng cách sử dụng các biến môi trường.
 >
 > - Đặt biến môi trường `OPENAI_API_KEY` thành khóa API của bạn.
 >   `export OPENAI_API_KEY='sk-...'`
 
 ### Thiết lập cấu hình Azure
 
-Nếu bạn đang sử dụng Azure OpenAI (hiện là một phần của Microsoft Foundry), sau đây là cách thiết lập cấu hình. Chúng ta sử dụng client `OpenAI` tiêu chuẩn, trỏ đến điểm cuối Azure OpenAI `/openai/v1/`, hoạt động với Responses API và không cần `api_version`:
+Nếu bạn đang sử dụng Azure OpenAI (hiện thuộc Microsoft Foundry), dưới đây là cách thiết lập cấu hình. Chúng ta sử dụng `OpenAI` client tiêu chuẩn trỏ đến điểm cuối Azure OpenAI `/openai/v1/` , hoạt động với Responses API và không cần `api_version`:
 
 ```python
 import os
@@ -123,48 +129,48 @@ client = OpenAI(
 )
 ```
 
-Ở trên, chúng ta đang thiết lập những nội dung sau:
+Ở trên, chúng ta thiết lập những mục sau:
 
-- `api_key`, đây là khóa API của bạn, tìm thấy trong Azure Portal hoặc cổng thông tin Microsoft Foundry.
-- `base_url`, đây là điểm cuối tài nguyên Foundry của bạn, có thêm `/openai/v1/` ở cuối. Điểm cuối v1 ổn định hoạt động trên cả OpenAI và Azure OpenAI mà không cần quản lý `api_version`.
+- `api_key`, đây là khóa API bạn tìm thấy trong Azure Portal hoặc cổng Microsoft Foundry.
+- `base_url`, đây là điểm cuối tài nguyên Foundry của bạn, có thêm `/openai/v1/` ở cuối. Điểm cuối v1 ổn định hoạt động trên cả OpenAI và Azure OpenAI mà không cần `api_version` quản lý.
 
-> [!NOTE] > `os.environ` đọc các biến môi trường. Bạn có thể dùng nó để đọc những biến môi trường như `AZURE_OPENAI_API_KEY` và `AZURE_OPENAI_ENDPOINT`. Đặt các biến môi trường này trong terminal hoặc dùng thư viện như `dotenv`.
+> [!NOTE] > `os.environ` đọc các biến môi trường. Bạn có thể dùng nó để đọc những biến môi trường như `AZURE_OPENAI_API_KEY` và `AZURE_OPENAI_ENDPOINT`. Đặt các biến môi trường này trong thiết bị đầu cuối hoặc sử dụng thư viện như `dotenv`.
 
 ## Tạo văn bản
 
-Cách tạo văn bản là sử dụng Responses API thông qua phương thức `responses.create`. Dưới đây là ví dụ:
+Để tạo văn bản, hãy sử dụng Responses API thông qua phương thức `responses.create` . Đây là một ví dụ:
 
 ```python
 prompt = "Complete the following: Once upon a time there was a"
 
 response = client.responses.create(
-    model="gpt-5-mini",  # this is your model deployment name
+    model="gpt-6-luna",  # this is your model deployment name
     input=prompt,
     store=False,
 )
 print(response.output_text)
 ```
 
-Trong đoạn mã trên, chúng ta tạo một phản hồi và truyền vào mô hình muốn sử dụng cùng với prompt. Sau đó, chúng ta in văn bản được tạo thông qua `response.output_text`.
+Trong đoạn mã trên, chúng ta tạo một phản hồi và truyền vào mô hình muốn sử dụng cùng lời nhắc. Sau đó, chúng ta in văn bản được tạo bằng `response.output_text`.
 
 ### Hội thoại nhiều lượt
 
-Responses API phù hợp cho cả việc tạo văn bản một lượt lẫn chatbot nhiều lượt - bạn cung cấp danh sách thông điệp trong `input` để xây dựng cuộc hội thoại:
+Responses API phù hợp cho cả việc tạo văn bản một lượt lẫn chatbot nhiều lượt — bạn cung cấp danh sách thông điệp trong `input` để xây dựng cuộc hội thoại:
 
 ```python
 from openai import OpenAI
 
 client = OpenAI(api_key="sk-...")
 
-response = client.responses.create(model="gpt-5-mini", input="Hello world", store=False)
+response = client.responses.create(model="gpt-6-luna", input="Hello world", store=False)
 print(response.output_text)
 ```
 
-Sẽ tìm hiểu thêm về chức năng này trong chương sắp tới.
+Chúng ta sẽ tìm hiểu thêm về chức năng này trong chương sắp tới.
 
 ## Bài tập - ứng dụng tạo văn bản đầu tiên của bạn
 
-Giờ đây, khi đã biết cách thiết lập và cấu hình openai, đã đến lúc xây dựng ứng dụng tạo văn bản đầu tiên. Để xây dựng ứng dụng, hãy làm theo các bước sau:
+Giờ đây, khi đã biết cách thiết lập và cấu hình openai, đã đến lúc xây dựng ứng dụng tạo văn bản đầu tiên. Hãy làm theo các bước sau:
 
 1. Tạo môi trường ảo và cài đặt openai:
 
@@ -175,12 +181,12 @@ Giờ đây, khi đã biết cách thiết lập và cấu hình openai, đã đ
    ```
 
    > [!NOTE]
-   > Nếu đang dùng Windows, hãy nhập `venv\Scripts\activate` thay vì `source venv/bin/activate`.
+   > Nếu bạn dùng Windows, hãy nhập `venv\Scripts\activate` thay cho `source venv/bin/activate`.
 
    > [!NOTE]
-   > Tìm khóa Azure OpenAI bằng cách truy cập [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst), tìm `Open AI`, chọn `Open AI resource`, sau đó chọn `Keys and Endpoint` và sao chép giá trị `Key 1`.
+   > Tìm khóa Azure OpenAI bằng cách truy cập [https://portal.azure.com/](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) và tìm `Open AI` rồi chọn `Open AI resource` sau đó chọn `Keys and Endpoint` và sao chép giá trị `Key 1` .
 
-1. Tạo tệp _app.py_ và thêm mã sau vào tệp:
+1. Tạo tệp _app.py_ và thêm đoạn mã sau vào tệp:
 
    ```python
    import os
@@ -203,9 +209,9 @@ Giờ đây, khi đã biết cách thiết lập và cấu hình openai, đã đ
    ```
 
    > [!NOTE]
-   > Nếu dùng OpenAI thông thường (không phải Azure), hãy sử dụng `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (không có `base_url`) và truyền tên mô hình như `gpt-5-mini` thay vì tên triển khai.
+   > Nếu bạn sử dụng OpenAI thông thường (không phải Azure), hãy dùng `client = OpenAI(api_key="<replace this value with your OpenAI key>")` (không dùng `base_url`) và truyền vào tên mô hình như `gpt-6-luna` thay vì tên triển khai. Hãy xem lại [hướng dẫn đánh giá vòng đời dành riêng cho nhà cung cấp](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst#model-lifecycle-review); Azure và OpenAI trực tiếp có lịch trình khác nhau.
 
-   Bạn sẽ thấy đầu ra như sau:
+   Bạn sẽ thấy đầu ra tương tự như sau:
 
    ```output
     very unhappy _____.
@@ -213,25 +219,25 @@ Giờ đây, khi đã biết cách thiết lập và cấu hình openai, đã đ
    Once upon a time there was a very unhappy mermaid.
    ```
 
-## Các loại prompt khác nhau cho những mục đích khác nhau
+## Các loại lời nhắc khác nhau cho những mục đích khác nhau
 
-Giờ đây, bạn đã biết cách tạo văn bản bằng prompt. Bạn thậm chí đã có một chương trình đang chạy mà bạn có thể sửa đổi để tạo ra nhiều loại văn bản khác nhau.
+Giờ đây, bạn đã biết cách tạo văn bản bằng lời nhắc. Bạn thậm chí đã có một chương trình đang chạy mà mình có thể sửa đổi để tạo ra nhiều loại văn bản khác nhau.
 
-Prompt có thể được sử dụng cho đủ loại tác vụ. Ví dụ:
+Lời nhắc có thể được sử dụng cho đủ loại tác vụ. Ví dụ:
 
-- **Tạo một loại văn bản**. Ví dụ, bạn có thể tạo một bài thơ, câu hỏi cho một bài trắc nghiệm, v.v.
-- **Tra cứu thông tin**. Bạn có thể dùng prompt để tìm thông tin, chẳng hạn như ví dụ sau: 'CORS có nghĩa là gì trong phát triển web?'.
-- **Tạo mã**. Bạn có thể dùng prompt để tạo mã, chẳng hạn như tạo biểu thức chính quy dùng để xác thực email, hoặc thậm chí tạo cả một chương trình như ứng dụng web.
+- **Tạo một loại văn bản**. Ví dụ: bạn có thể tạo một bài thơ, câu hỏi cho bài kiểm tra, v.v.
+- **Tra cứu thông tin**. Bạn có thể dùng lời nhắc để tìm kiếm thông tin, chẳng hạn như trong ví dụ sau: 'CORS có nghĩa là gì trong phát triển web?'.
+- **Tạo mã**. Bạn có thể dùng lời nhắc để tạo mã, chẳng hạn như viết biểu thức chính quy dùng để xác thực email, hoặc tạo hẳn một chương trình như ứng dụng web.
 
-## Trường hợp sử dụng thực tế hơn: công cụ tạo công thức nấu ăn
+## Trường hợp sử dụng thực tế hơn: trình tạo công thức nấu ăn
 
-Hãy tưởng tượng bạn có nguyên liệu ở nhà và muốn nấu món gì đó. Để làm vậy, bạn cần một công thức. Một cách tìm công thức là dùng công cụ tìm kiếm, hoặc bạn có thể dùng LLM.
+Hãy tưởng tượng bạn có nguyên liệu ở nhà và muốn nấu món gì đó. Để làm vậy, bạn cần một công thức. Bạn có thể tìm công thức bằng công cụ tìm kiếm hoặc dùng LLM.
 
-Bạn có thể viết prompt như sau:
+Bạn có thể viết lời nhắc như sau:
 
-> "Hãy cho tôi xem 5 công thức nấu món ăn với các nguyên liệu sau: thịt gà, khoai tây và cà rốt. Với mỗi công thức, hãy liệt kê tất cả nguyên liệu được sử dụng"
+> "Hãy cho tôi 5 công thức cho món ăn có các nguyên liệu sau: thịt gà, khoai tây và cà rốt. Với mỗi công thức, hãy liệt kê tất cả nguyên liệu được sử dụng"
 
-Với prompt trên, bạn có thể nhận được phản hồi tương tự như sau:
+Với lời nhắc trên, bạn có thể nhận được phản hồi tương tự như sau:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -295,16 +301,16 @@ Ingredients:
 - 1 teaspoon dried oregano
 ```
 
-Kết quả này rất hữu ích, tôi đã biết nên nấu món gì. Lúc này, những cải tiến hữu ích có thể là:
+Kết quả này rất hữu ích, giờ tôi biết nên nấu món gì. Ở bước này, những cải tiến hữu ích có thể là:
 
 - Loại bỏ những nguyên liệu tôi không thích hoặc bị dị ứng.
-- Tạo danh sách mua sắm, phòng trường hợp tôi không có đủ nguyên liệu ở nhà.
+- Tạo danh sách mua sắm phòng trường hợp tôi không có đủ nguyên liệu ở nhà.
 
-Với những trường hợp trên, hãy thêm một prompt nữa:
+Với những trường hợp trên, hãy thêm một lời nhắc nữa:
 
-> "Vui lòng loại bỏ các công thức có tỏi vì tôi bị dị ứng và thay thế bằng thứ khác. Ngoài ra, hãy tạo danh sách mua sắm cho các công thức, xét đến việc tôi đã có thịt gà, khoai tây và cà rốt ở nhà."
+> "Vui lòng loại bỏ các công thức có tỏi vì tôi bị dị ứng và thay bằng nguyên liệu khác. Ngoài ra, hãy tạo danh sách mua sắm cho các công thức, учиты rằng ở nhà tôi đã có thịt gà, khoai tây và cà rốt."
 
-Giờ bạn có kết quả mới, cụ thể là:
+Giờ đây, bạn có kết quả mới, cụ thể là:
 
 ```output
 1. Roasted Chicken and Vegetables:
@@ -371,20 +377,20 @@ Shopping List:
 - Pepper
 ```
 
-Đó là năm công thức của bạn, không có công thức nào nhắc đến tỏi, đồng thời bạn cũng có danh sách mua sắm đã tính đến những thứ bạn có sẵn ở nhà.
+Đó là năm công thức của bạn, không có tỏi và kèm theo danh sách mua sắm có tính đến những nguyên liệu bạn đã có ở nhà.
 
-## Bài tập - xây dựng công cụ tạo công thức nấu ăn
+## Bài tập - xây dựng trình tạo công thức nấu ăn
 
-Giờ đây, khi đã thử qua một tình huống, hãy viết mã để thực hiện tình huống đã minh họa. Để làm vậy, hãy làm theo các bước sau:
+Giờ đây, sau khi đã thử qua một tình huống, hãy viết mã để thực hiện tình huống đó. Hãy làm theo các bước sau:
 
-1. Dùng tệp _app.py_ hiện có làm điểm bắt đầu
-1. Tìm biến `prompt` và thay đổi mã của biến như sau:
+1. Sử dụng tệp _app.py_ hiện có làm điểm khởi đầu
+1. Tìm biến `prompt` và thay đổi mã của biến đó như sau:
 
    ```python
    prompt = "Show me 5 recipes for a dish with the following ingredients: chicken, potatoes, and carrots. Per recipe, list all the ingredients used"
    ```
 
-   Nếu chạy mã lúc này, bạn sẽ thấy đầu ra tương tự như:
+   Nếu chạy mã lúc này, bạn sẽ thấy đầu ra tương tự như sau:
 
    ```output
    -Chicken Stew with Potatoes and Carrots: 3 tablespoons oil, 1 onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 bay leaf, 1 thyme sprig, 1/2 teaspoon salt, 1/4 teaspoon black pepper, 1 1/2 cups chicken broth, 1/2 cup dry white wine, 2 tablespoons chopped fresh parsley, 2 tablespoons unsalted butter, 1 1/2 pounds boneless, skinless chicken thighs, cut into 1-inch pieces
@@ -396,11 +402,11 @@ Giờ đây, khi đã thử qua một tình huống, hãy viết mã để thự
    -Chicken, Potato, and Carrot Curry: 1 tablespoon vegetable oil, 1 large onion, chopped, 2 cloves garlic, minced, 1 carrot, peeled and chopped, 1 potato, peeled and chopped, 1 teaspoon ground coriander, 1 teaspoon ground cumin, 1/2 teaspoon ground turmeric, 1/2 teaspoon ground ginger, 1/4 teaspoon cayenne pepper, 2 cups chicken broth, 1/2 cup dry white wine, 1 (15-ounce) can chickpeas, drained and rinsed, 1/2 cup raisins, 1/2 cup chopped fresh cilantro
    ```
 
-   > NOTE, LLM của bạn không mang tính xác định, vì vậy mỗi lần chạy chương trình, bạn có thể nhận được kết quả khác nhau.
+   > LƯU Ý: LLM của bạn không mang tính xác định, vì vậy mỗi lần chạy chương trình, bạn có thể nhận được kết quả khác nhau.
 
-   Tuyệt, hãy cùng xem cách cải thiện. Để cải thiện, chúng ta muốn đảm bảo mã linh hoạt, để có thể điều chỉnh và thay đổi nguyên liệu cũng như số lượng công thức.
+   Tuyệt, hãy xem cách cải thiện thêm. Để cải thiện, chúng ta muốn đảm bảo mã linh hoạt, nhờ đó có thể điều chỉnh và thay đổi nguyên liệu cũng như số lượng công thức.
 
-1. Hãy thay đổi mã theo cách sau:
+1. Hãy thay đổi mã như sau:
 
    ```python
    no_recipes = input("No of recipes (for example, 5): ")
@@ -411,7 +417,7 @@ Giờ đây, khi đã thử qua một tình huống, hãy viết mã để thự
    prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used"
    ```
 
-   Chạy thử mã này, bạn có thể nhận được kết quả như sau:
+   Khi chạy thử đoạn mã, bạn có thể thấy kết quả như sau:
 
    ```output
    No of recipes (for example, 5): 3
@@ -424,11 +430,11 @@ Giờ đây, khi đã thử qua một tình huống, hãy viết mã để thự
 
 ### Cải thiện bằng cách thêm bộ lọc và danh sách mua sắm
 
-Hiện chúng ta có một ứng dụng hoạt động được, có khả năng tạo công thức và linh hoạt vì dựa vào thông tin đầu vào của người dùng, cả về số lượng công thức lẫn nguyên liệu được sử dụng.
+Giờ đây, chúng ta có một ứng dụng hoạt động tốt, có thể tạo công thức và linh hoạt vì ứng dụng sử dụng dữ liệu đầu vào từ người dùng, cả về số lượng công thức lẫn nguyên liệu được dùng.
 
-Để cải thiện hơn nữa, chúng ta muốn bổ sung những nội dung sau:
+Để cải thiện thêm, chúng ta muốn bổ sung những mục sau:
 
-- **Lọc bỏ nguyên liệu**. Chúng ta muốn có thể lọc bỏ những nguyên liệu mình không thích hoặc bị dị ứng. Để thực hiện thay đổi này, chúng ta có thể chỉnh sửa prompt hiện có và thêm điều kiện lọc vào cuối như sau:
+- **Lọc bỏ nguyên liệu**. Chúng ta muốn có thể lọc bỏ những nguyên liệu mình không thích hoặc bị dị ứng. Để thực hiện thay đổi này, ta có thể chỉnh sửa lời nhắc hiện có và thêm điều kiện lọc vào cuối như sau:
 
   ```python
   filter = input("Filter (for example, vegetarian, vegan, or gluten-free): ")
@@ -436,9 +442,9 @@ Hiện chúng ta có một ứng dụng hoạt động được, có khả năng
   prompt = f"Show me {no_recipes} recipes for a dish with the following ingredients: {ingredients}. Per recipe, list all the ingredients used, no {filter}"
   ```
 
-  Ở trên, chúng ta thêm `{filter}` vào cuối prompt và cũng lấy giá trị bộ lọc từ người dùng.
+  Ở trên, chúng ta thêm `{filter}` vào cuối lời nhắc và cũng lấy giá trị bộ lọc từ người dùng.
 
-  Ví dụ về dữ liệu đầu vào khi chạy chương trình lúc này có thể như sau:
+  Ví dụ về dữ liệu đầu vào khi chạy chương trình có thể như sau:
 
   ```output
   No of recipes (for example, 5): 3
@@ -505,41 +511,41 @@ Hiện chúng ta có một ứng dụng hoạt động được, có khả năng
   5. Add to soup and simmer for an additional 5 minutes, or until soup has thickened.
   ```
 
-  Như bạn thấy, mọi công thức có sữa đều đã bị lọc bỏ. Tuy nhiên, nếu bạn không dung nạp lactose, có thể bạn cũng muốn lọc bỏ các công thức có phô mai, vì vậy cần nêu rõ yêu cầu.
+  Như bạn thấy, mọi công thức có sữa đều đã bị lọc bỏ. Tuy nhiên, nếu bạn không dung nạp lactose, có thể bạn cũng muốn lọc bỏ các công thức có phô mai, vì vậy cần nêu rõ điều đó.
 
-- **Tạo danh sách mua sắm**. Chúng ta muốn tạo danh sách mua sắm, xét đến những thứ đã có ở nhà.
+- **Tạo danh sách mua sắm**. Chúng ta muốn tạo danh sách mua sắm có tính đến những thứ đã có ở nhà.
 
-  Để có chức năng này, chúng ta có thể thử giải quyết tất cả trong một prompt hoặc chia thành hai prompt. Hãy thử cách thứ hai. Ở đây, chúng ta đề xuất thêm một prompt nữa, nhưng để cách này hoạt động, cần thêm kết quả của prompt trước làm ngữ cảnh cho prompt sau.
+  Để thực hiện chức năng này, chúng ta có thể cố gắng giải quyết mọi thứ bằng một lời nhắc hoặc chia thành hai lời nhắc. Hãy thử cách thứ hai. Ở đây, chúng ta đề xuất thêm một lời nhắc nữa, nhưng để cách này hoạt động, cần thêm kết quả của lời nhắc trước làm ngữ cảnh cho lời nhắc sau.
 
-  Tìm phần mã in kết quả từ prompt đầu tiên và thêm đoạn mã sau bên dưới:
+  Tìm phần mã in kết quả từ lời nhắc đầu tiên và thêm đoạn mã sau bên dưới:
 
   ```python
   old_prompt_result = response.output_text
   prompt = "Produce a shopping list for the generated recipes and please don't include ingredients that I already have."
 
   new_prompt = f"{old_prompt_result} {prompt}"
-  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+  response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
 
   # print response
   print("Shopping list:")
   print(response.output_text)
   ```
 
-  Lưu ý những điều sau:
+  Lưu ý:
 
-  1. Chúng ta tạo một prompt mới bằng cách thêm kết quả từ prompt đầu tiên vào prompt mới:
+  1. Chúng ta đang tạo một prompt mới bằng cách thêm kết quả từ prompt đầu tiên vào prompt mới:
 
      ```python
      new_prompt = f"{old_prompt_result} {prompt}"
      ```
 
-  1. Chúng ta tạo một yêu cầu mới, đồng thời tính đến số lượng token đã yêu cầu trong prompt đầu tiên, vì vậy lần này chúng ta đặt `max_output_tokens` là 1200.
+  1. Chúng ta tạo một yêu cầu mới, đồng thời cân nhắc số lượng token đã yêu cầu trong prompt đầu tiên, vì vậy lần này chúng ta ghi `max_output_tokens` là 1200.
 
      ```python
-     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, store=False)
+     response = client.responses.create(model=deployment_name, input=new_prompt, max_output_tokens=1200, reasoning={"effort": "none"}, store=False)
      ```
 
-     Chạy thử đoạn mã này, giờ chúng ta sẽ nhận được đầu ra sau:
+     Chạy thử đoạn mã này, giờ đây chúng ta nhận được đầu ra sau:
 
      ```output
      No of recipes (for example, 5): 2
@@ -555,9 +561,9 @@ Hiện chúng ta có một ứng dụng hoạt động được, có khả năng
 
 ## Cải thiện thiết lập của bạn
 
-Những gì chúng ta có cho đến nay là đoạn mã hoạt động, nhưng có một vài điều chỉnh chúng ta nên thực hiện để cải thiện hơn nữa. Một số việc chúng ta nên làm là:
+Cho đến nay, chúng ta đã có đoạn mã hoạt động, nhưng có một số điều chỉnh nên thực hiện để cải thiện hơn nữa. Một số việc cần làm là:
 
-- **Tách bí mật khỏi mã nguồn**, chẳng hạn như khóa API. Bí mật không nên nằm trong mã nguồn và cần được lưu trữ ở một nơi an toàn. Để tách bí mật khỏi mã nguồn, chúng ta có thể dùng biến môi trường và các thư viện như `python-dotenv` để tải chúng từ một tệp. Sau đây là ví dụ về cách thực hiện trong mã nguồn:
+- **Tách riêng thông tin bí mật khỏi mã**, chẳng hạn như khóa API. Thông tin bí mật không nên nằm trong mã mà cần được lưu trữ ở nơi an toàn. Để tách thông tin bí mật khỏi mã, chúng ta có thể dùng biến môi trường và các thư viện như `python-dotenv` để tải chúng từ một tệp. Đoạn mã sẽ trông như sau:
 
   1. Tạo tệp `.env` với nội dung sau:
 
@@ -565,7 +571,7 @@ Những gì chúng ta có cho đến nay là đoạn mã hoạt động, nhưng 
      OPENAI_API_KEY=sk-...
      ```
 
-     > Lưu ý, đối với Azure OpenAI trong Microsoft Foundry, bạn cần đặt các biến môi trường sau:
+     > Lưu ý, với Azure OpenAI trong Microsoft Foundry, bạn cần thiết lập các biến môi trường sau:
 
      ```bash
      AZURE_OPENAI_API_KEY=<replace>
@@ -573,7 +579,7 @@ Những gì chúng ta có cho đến nay là đoạn mã hoạt động, nhưng 
      AZURE_OPENAI_API_VERSION=2024-10-21
      ```
 
-     Trong mã nguồn, bạn sẽ tải các biến môi trường như sau:
+     Trong mã, bạn sẽ tải các biến môi trường như sau:
 
      ```python
      import os
@@ -585,45 +591,45 @@ Những gì chúng ta có cho đến nay là đoạn mã hoạt động, nhưng 
      client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
      ```
 
-- **Đôi lời về độ dài token**. Chúng ta nên cân nhắc cần bao nhiêu token để tạo ra văn bản mong muốn. Token tốn tiền, vì vậy khi có thể, chúng ta nên cố gắng sử dụng số lượng token một cách tiết kiệm. Ví dụ, liệu chúng ta có thể diễn đạt prompt sao cho dùng ít token hơn không?
+- **Đôi lời về độ dài token**. Chúng ta nên cân nhắc cần tạo bao nhiêu token để sinh ra văn bản mong muốn. Token tốn tiền, vì vậy nếu có thể, chúng ta nên cố gắng sử dụng tiết kiệm số lượng token. Ví dụ, liệu chúng ta có thể diễn đạt prompt sao cho dùng ít token hơn không?
 
-  Để thay đổi số token được sử dụng, bạn có thể dùng tham số `max_output_tokens`. Ví dụ, nếu muốn dùng 100 token, bạn sẽ viết:
-
-  ```python
-  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, store=False)
-  ```
-
-- **Thử nghiệm với temperature**. Cho đến nay chúng ta chưa đề cập đến temperature, nhưng đây là yếu tố quan trọng ảnh hưởng đến cách chương trình hoạt động. Giá trị temperature càng cao thì đầu ra càng ngẫu nhiên. Ngược lại, giá trị temperature càng thấp thì đầu ra càng dễ dự đoán. Hãy cân nhắc xem bạn có muốn đầu ra đa dạng hay không.
-
-  Để thay đổi temperature, bạn có thể dùng tham số `temperature`. Ví dụ, nếu muốn đặt temperature là 0.5, bạn sẽ viết:
+  Để thay đổi số lượng token được sử dụng, bạn có thể dùng `max_output_tokens` tham số này. Ví dụ, nếu muốn dùng 100 token, bạn sẽ viết:
 
   ```python
-  response = client.responses.create(model=deployment, input=prompt, temperature=0.5, store=False)
+  response = client.responses.create(model=deployment, input=prompt, max_output_tokens=100, reasoning={"effort": "none"}, store=False)
   ```
 
-  > Lưu ý, càng gần 1.0 thì đầu ra càng đa dạng.
+- **Thử nghiệm với temperature**. Chúng ta chưa đề cập đến temperature, nhưng đây là một yếu tố quan trọng ảnh hưởng đến cách chương trình hoạt động. Giá trị temperature càng cao thì đầu ra càng ngẫu nhiên. Ngược lại, giá trị temperature càng thấp thì đầu ra càng dễ dự đoán. Hãy cân nhắc xem bạn có muốn đầu ra của mình đa dạng hay không.
 
-- **Các mô hình suy luận không dùng `temperature`**. Đây là một thay đổi quan trọng trong năm 2026. Các mô hình hiện hành, không bị khai tử trên Microsoft Foundry là **mô hình suy luận** (họ GPT-5, dòng o) - và chúng **không hỗ trợ `temperature` hoặc `top_p`** (cũng không hỗ trợ `max_tokens`; hãy dùng `max_output_tokens`). Nếu bạn gửi `temperature` đến `gpt-5-mini`, bạn sẽ gặp lỗi "parameter not supported". Vì vậy, để thử ví dụ temperature ở trên, hãy trỏ đến một mô hình vẫn hỗ trợ các tùy chọn điều khiển lấy mẫu - chẳng hạn như một mô hình **Llama** mở như `Llama-3.3-70B-Instruct` từ [danh mục mô hình Microsoft Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst), được gọi thông qua điểm cuối Foundry Models / Azure AI Inference (giống như các mẫu `githubmodels-*`). Với các mô hình suy luận như GPT-5, bạn điều hướng đầu ra theo cách khác:
-  - **Kỹ thuật prompt** - hướng dẫn rõ ràng, ví dụ và đầu ra có cấu trúc (xem bài học [04 - Kỹ thuật Prompt](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) đảm nhiệm vai trò trước đây của các nút điều chỉnh lấy mẫu.
-  - **Điều khiển suy luận** - các tham số như mức độ suy luận/độ dài câu trả lời tạo sự cân bằng giữa độ sâu suy luận với độ trễ và chi phí.
+  Để thay đổi temperature, bạn có thể dùng `temperature` tham số này. Ví dụ, nếu muốn đặt temperature là 0.5, bạn sẽ viết:
 
-  Tóm lại: `temperature`/`top_p` vẫn hợp lệ trên nhiều mô hình (Llama, Mistral, Phi và họ GPT-4.x - dù GPT-4.x đang dần bị khai tử), nhưng xu hướng đang chuyển sang kỹ thuật prompt + điều khiển suy luận trên các mô hình suy luận như GPT-5.
+  ```python
+  response = client.responses.create(model=deployment, input=prompt, reasoning={"effort": "none"}, temperature=0.5, store=False)
+  ```
+
+  > Lưu ý, giá trị càng gần 1.0 thì đầu ra càng đa dạng.
+
+- **Cách lấy mẫu phụ thuộc vào mô hình và thiết lập suy luận**. Các ví dụ này sử dụng `gpt-6-luna` với tính năng suy luận bị tắt. Các sổ tay về `githubmodels-*` temperature và ví dụ JavaScript sử dụng Chat Completions, vì vậy chúng đặt `reasoning_effort="none"` và `max_completion_tokens` thay thế. Hãy giữ nguyên thiết lập đó khi so sánh temperature. Các ví dụ `gpt-5-mini` cũ hơn không hỗ trợ những tùy chọn điều khiển lấy mẫu này, và lựa chọn Llama được lưu trữ trước đây sẽ ngừng hoạt động trước thời điểm chúng tôi chốt nội dung đánh giá. Với mô hình chạy khi bật suy luận, hãy dùng:
+  - **Kỹ thuật thiết kế prompt** - hướng dẫn rõ ràng, ví dụ và đầu ra có cấu trúc (xem bài học [04 - Kỹ thuật thiết kế prompt](../04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)) đảm nhiệm công việc mà trước đây các tùy chọn điều chỉnh lấy mẫu thực hiện.
+  - **Các tùy chọn điều khiển suy luận** - các tham số như mức độ suy luận/và độ chi tiết sẽ cân bằng độ sâu suy luận với độ trễ và chi phí.
+
+  Xem hướng dẫn về tham số [GPT-6](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra) và [hỗ trợ suy luận của Azure](https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning?WT.mc_id=academic-105485-koreyst) trước khi chuyển đổi mô hình. Mô hình có khả năng suy luận không tự động hỗ trợ các tùy chọn điều khiển lấy mẫu. Giới hạn token thấp cũng bao gồm token suy luận, vì vậy các bài tập ngắn này tắt tính năng suy luận để dành chỗ cho đầu ra hiển thị.
 
 ## Bài tập
 
-Với bài tập này, bạn có thể chọn nội dung mình muốn xây dựng.
+Với bài tập này, bạn có thể chọn nội dung muốn xây dựng.
 
-Dưới đây là một số gợi ý:
+Sau đây là một vài gợi ý:
 
-- Điều chỉnh ứng dụng tạo công thức nấu ăn để cải thiện hơn nữa. Thử các giá trị temperature và prompt để xem bạn có thể nghĩ ra những gì.
-- Xây dựng một "bạn học". Ứng dụng này có thể trả lời các câu hỏi về một chủ đề, chẳng hạn như Python. Bạn có thể dùng các prompt như "Một chủ đề nhất định trong Python là gì?", hoặc tạo prompt yêu cầu hiển thị mã cho một chủ đề cụ thể, v.v.
-- Bot lịch sử, khiến lịch sử trở nên sống động bằng cách hướng dẫn bot nhập vai một nhân vật lịch sử cụ thể rồi đặt câu hỏi về cuộc đời và thời đại của nhân vật đó.
+- Điều chỉnh ứng dụng tạo công thức để cải thiện hơn nữa. Thử nghiệm các giá trị temperature và prompt để xem bạn có thể tạo ra những gì.
+- Xây dựng một “người bạn học tập”. Ứng dụng này cần có khả năng trả lời câu hỏi về một chủ đề, chẳng hạn như Python. Bạn có thể tạo prompt kiểu “Một chủ đề nào đó trong Python là gì?” hoặc prompt yêu cầu hiển thị mã cho một chủ đề nào đó, v.v.
+- Bot lịch sử: làm cho lịch sử trở nên sống động bằng cách hướng dẫn bot nhập vai một nhân vật lịch sử cụ thể, rồi hỏi về cuộc đời và thời đại của nhân vật đó.
 
 ## Lời giải
 
-### Bạn học
+### Người bạn học tập
 
-Dưới đây là một prompt khởi đầu; hãy xem bạn có thể sử dụng và điều chỉnh nó theo ý mình như thế nào.
+Dưới đây là một prompt khởi đầu; hãy thử sử dụng và điều chỉnh theo ý thích của bạn.
 
 ```text
 - "You're an expert on the Python language
@@ -638,7 +644,7 @@ Dưới đây là một prompt khởi đầu; hãy xem bạn có thể sử dụ
 
 ### Bot lịch sử
 
-Dưới đây là một số prompt bạn có thể sử dụng:
+Sau đây là một số prompt bạn có thể sử dụng:
 
 ```text
 - "You are Abe Lincoln, tell me about yourself in 3 sentences, and respond using grammar and words like Abe would have used"
@@ -657,11 +663,11 @@ Khái niệm temperature có tác dụng gì?
 
 ## 🚀 Thử thách
 
-Khi thực hiện bài tập, hãy thử thay đổi temperature, đặt lần lượt là 0, 0.5 và 1. Hãy nhớ rằng 0 là ít đa dạng nhất và 1 là đa dạng nhất. Giá trị nào phù hợp nhất với ứng dụng của bạn?
+Khi thực hiện bài tập, hãy thử thay đổi temperature, đặt giá trị lần lượt là 0, 0.5 và 1. Hãy nhớ rằng 0 là mức ít đa dạng nhất, còn 1 là mức đa dạng nhất. Giá trị nào phù hợp nhất với ứng dụng của bạn?
 
-## Làm tốt lắm! Tiếp tục học hỏi
+## Làm tốt lắm! Tiếp tục học tập
 
-Sau khi hoàn thành bài học này, hãy xem [bộ sưu tập Học tập về AI tạo sinh](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) của chúng tôi để tiếp tục nâng cao kiến thức về AI tạo sinh!
+Sau khi hoàn thành bài học này, hãy xem [bộ sưu tập Học tập về AI tạo sinh](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) để tiếp tục nâng cao kiến thức về AI tạo sinh!
 
 Hãy chuyển đến Bài học 7, nơi chúng ta sẽ tìm hiểu cách [xây dựng ứng dụng trò chuyện](../07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 

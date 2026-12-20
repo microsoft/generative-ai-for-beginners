@@ -1,6 +1,6 @@
-# Pengenalan Jaringan Syaraf Tiruan: Perceptron
+# Pengantar Jaringan Saraf: Perceptron
 
-Salah satu upaya pertama untuk mengimplementasikan sesuatu yang mirip dengan jaringan syaraf modern dilakukan oleh Frank Rosenblatt dari Cornell Aeronautical Laboratory pada tahun 1957. Ini adalah implementasi perangkat keras yang disebut "Mark-1", dirancang untuk mengenali bentuk geometris primitif, seperti segitiga, persegi, dan lingkaran.
+Salah satu upaya pertama untuk menerapkan sesuatu yang mirip dengan jaringan saraf modern dilakukan oleh Frank Rosenblatt dari Cornell Aeronautical Laboratory pada tahun 1957. Implementasi perangkat keras ini disebut "Mark-1" dan dirancang untuk mengenali bentuk geometris sederhana, seperti segitiga, persegi, dan lingkaran.
 
 |      |      |
 |--------------|-----------|
@@ -8,40 +8,40 @@ Salah satu upaya pertama untuk mengimplementasikan sesuatu yang mirip dengan jar
 
 > Gambar dari Wikipedia
 
-Gambar input direpresentasikan oleh array fotocell 20x20, sehingga jaringan syaraf memiliki 400 input dan satu output biner. Jaringan sederhana ini hanya terdiri dari satu neuron, yang juga disebut **threshold logic unit**. Bobot jaringan syaraf berfungsi seperti potensiometer yang perlu disesuaikan secara manual selama fase pelatihan.
+Citra masukan direpresentasikan oleh susunan sel fotolistrik berukuran 20x20, sehingga jaringan saraf ini memiliki 400 masukan dan satu keluaran biner. Jaringan sederhana terdiri dari satu neuron, yang juga disebut **unit logika ambang**. Bobot jaringan saraf berfungsi seperti potensiometer yang perlu disesuaikan secara manual selama fase pelatihan.
 
-> ✅ Potensiometer adalah perangkat yang memungkinkan pengguna mengatur resistansi sebuah rangkaian.
+> ✅ Potensiometer adalah perangkat yang memungkinkan pengguna menyesuaikan resistansi suatu rangkaian.
 
-> The New York Times menulis tentang perceptron pada masa itu: *embrio dari komputer elektronik yang [Angkatan Laut] harapkan dapat berjalan, berbicara, melihat, menulis, mereproduksi dirinya sendiri, dan menyadari keberadaannya.*
+> The New York Times menulis tentang perceptron pada saat itu: *embrio komputer elektronik yang [the Navy] diperkirakan akan mampu berjalan, berbicara, melihat, menulis, bereproduksi, dan menyadari keberadaannya.*
 
 ## Model Perceptron
 
-Misalkan kita memiliki N fitur dalam model kita, sehingga vektor input adalah vektor berukuran N. Perceptron adalah model **klasifikasi biner**, artinya dapat membedakan antara dua kelas data input. Kita asumsikan bahwa untuk setiap vektor input x, output perceptron kita adalah +1 atau -1, tergantung kelasnya. Output dihitung menggunakan rumus:
+Misalkan model kita memiliki N fitur; dalam hal ini, vektor masukan berukuran N. Perceptron adalah sebuah **klasifikasi biner** model, yaitu model yang dapat membedakan dua kelas data masukan. Kita akan menganggap bahwa untuk setiap vektor masukan x, keluaran perceptron kita adalah +1 atau -1, bergantung pada kelasnya. Keluaran tersebut akan dihitung menggunakan rumus:
 
 y(x) = f(w<sup>T</sup>x)
 
-di mana f adalah fungsi aktivasi step
+dengan f adalah fungsi aktivasi langkah
 
 ## Melatih Perceptron
 
-Untuk melatih perceptron, kita perlu mencari vektor bobot w yang mengklasifikasikan sebagian besar nilai dengan benar, yaitu menghasilkan **error** terkecil. Error ini didefinisikan oleh **kriteria perceptron** sebagai berikut:
+Untuk melatih perceptron, kita perlu menemukan vektor bobot w yang mengklasifikasikan sebagian besar nilai dengan benar, yaitu menghasilkan **kesalahan**. terkecil. Kesalahan ini didefinisikan oleh **kriteria perceptron** sebagai berikut:
 
-E(w) = -∑w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
+E(w) = -&sum;w<sup>T</sup>x<sub>i</sub>t<sub>i</sub>
 
-di mana:
+dengan:
 
-* jumlah diambil dari data pelatihan i yang menghasilkan klasifikasi salah
-* x<sub>i</sub> adalah data input, dan t<sub>i</sub> adalah -1 atau +1 untuk contoh negatif dan positif secara berurutan.
+* penjumlahan dilakukan atas titik data pelatihan i yang menghasilkan klasifikasi yang salah
+* x<sub>i</sub> adalah data masukan, dan t<sub>i</sub> bernilai -1 atau +1 untuk contoh negatif dan positif.
 
-Kriteria ini dianggap sebagai fungsi dari bobot w, dan kita perlu meminimalkannya. Seringkali, metode yang digunakan adalah **gradient descent**, di mana kita mulai dengan bobot awal w<sup>(0)</sup>, lalu pada setiap langkah memperbarui bobot sesuai rumus:
+Kriteria ini dipandang sebagai fungsi dari bobot w, dan kita perlu meminimalkannya. Metode yang disebut **penurunan gradien** sering digunakan; kita memulai dengan bobot awal w<sup>(0)</sup>, lalu pada setiap langkah memperbarui bobot sesuai rumus:
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> - η∇E(w)
+w<sup>(t+1)</sup> = w<sup>(t)</sup> - &eta;&nabla;E(w)
 
-Di sini η adalah **learning rate**, dan ∇E(w) adalah **gradien** dari E. Setelah menghitung gradien, kita mendapatkan
+Di sini &eta; disebut **laju pembelajaran**, dan &nabla;E(w) menyatakan **gradien** dari E. Setelah menghitung gradien, kita memperoleh
 
-w<sup>(t+1)</sup> = w<sup>(t)</sup> + ∑ηx<sub>i</sub>t<sub>i</sub>
+w<sup>(t+1)</sup> = w<sup>(t)</sup> + &sum;&eta;x<sub>i</sub>t<sub>i</sub>
 
-Algoritma dalam Python terlihat seperti ini:
+Algoritmanya dalam Python terlihat seperti ini:
 
 ```python
 def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
@@ -65,25 +65,29 @@ def train(positive_examples, negative_examples, num_iterations = 100, eta = 1):
 
 ## Kesimpulan
 
-Dalam pelajaran ini, Anda belajar tentang perceptron, yang merupakan model klasifikasi biner, dan bagaimana melatihnya menggunakan vektor bobot.
+Dalam pelajaran ini, Anda telah mempelajari perceptron, yaitu model klasifikasi biner, serta cara melatihnya menggunakan vektor bobot.
 
 ## 🚀 Tantangan
 
-Jika Anda ingin mencoba membangun perceptron sendiri, coba lab ini di Microsoft Learn yang menggunakan Azure ML designer
+Jika Anda ingin mencoba membuat perceptron sendiri, cobalah lab di Microsoft Learn ini yang menggunakan desainer Azure ML
 
 
-## Review & Belajar Mandiri
+## Tinjauan & Belajar Mandiri
 
-Untuk melihat bagaimana kita dapat menggunakan perceptron untuk menyelesaikan masalah main-main maupun masalah nyata, dan untuk melanjutkan pembelajaran - kunjungi notebook Perceptron.
+Untuk melihat bagaimana kita dapat menggunakan perceptron untuk menyelesaikan masalah sederhana maupun masalah di dunia nyata, sekaligus melanjutkan pembelajaran, buka notebook Perceptron.
 
-Berikut artikel menarik tentang perceptron juga.
+Berikut juga sebuah artikel menarik tentang perceptron.
 
 ## Tugas
 
-Dalam pelajaran ini, kita telah mengimplementasikan perceptron untuk tugas klasifikasi biner, dan menggunakannya untuk mengklasifikasikan dua digit tulisan tangan. Dalam lab ini, Anda diminta untuk menyelesaikan masalah klasifikasi digit secara keseluruhan, yaitu menentukan digit mana yang paling mungkin sesuai dengan gambar yang diberikan.
+Dalam pelajaran ini, kita telah menerapkan perceptron untuk tugas klasifikasi biner dan menggunakannya untuk membedakan dua digit tulisan tangan. Dalam lab ini, Anda diminta menyelesaikan masalah klasifikasi digit sepenuhnya, yaitu menentukan digit mana yang paling mungkin sesuai dengan gambar yang diberikan.
 
-* Instruksi
+* Petunjuk
 * Notebook
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk akurasi, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sahih. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
