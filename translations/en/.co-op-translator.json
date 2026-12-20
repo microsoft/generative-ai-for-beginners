@@ -66,10 +66,10 @@
     "translation_date": "2026-12-19T05:03:09+00:00"
   },
   "05-advanced-prompts/README.md": {
-    "language_code": "en",
-    "original_hash": "b2651fb16bcfbc62b8e518751ed90fdb",
+    "original_hash": "12ded93f86a0e0269c00c2ffab6d9bd618ac47025feb40a1290b60c0084c435c",
+    "translation_date": "2026-12-20T03:21:28+00:00",
     "source_file": "05-advanced-prompts/README.md",
-    "translation_date": "2025-10-17T22:28:53+00:00"
+    "language_code": "en"
   },
   "06-text-generation-apps/README.md": {
     "language_code": "en",
@@ -388,19 +388,6 @@
     "original_hash": "430987b8c5f30c366ecd501bc344c8b29b6280e8a10174376a769f7443a187cd",
     "source_file": "SECURITY.md",
     "translation_date": "2026-12-19T05:35:15+00:00"
-  },
-  "__translation_failures__": {
-    "05-advanced-prompts/README.md": {
-      "error_message": "Provider blocked markdown translation at prompt 1/2 because finish_reason was 'content_filter'.",
-      "error_type": "TranslationContentFilterError",
-      "failure_date": "2026-12-10T10:23:21+00:00",
-      "failure_policy_version": 1,
-      "language_code": "en",
-      "original_hash": "94a70833382a4339c87494e7ee916011",
-      "source_file": "05-advanced-prompts/README.md",
-      "status": "failed",
-      "translator_version": "0.24.3"
-    }
   },
   "comment.md": {
     "language_code": "en",
