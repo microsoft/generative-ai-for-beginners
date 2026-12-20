@@ -120,10 +120,10 @@
     "translation_date": "2026-12-18T16:20:35+00:00"
   },
   "07-building-chat-applications/python/githubmodels-assignment.ipynb": {
-    "language_code": "ro",
-    "original_hash": "3902207fdd356a12fd5120f247a0e3a8",
+    "original_hash": "69e4180e1eb18691c8ae1a62c5a6f8a910688e1c1044dbd1d0c65e31ec3db0f7",
+    "translation_date": "2026-12-20T03:21:27+00:00",
     "source_file": "07-building-chat-applications/python/githubmodels-assignment.ipynb",
-    "translation_date": "2026-12-09T17:51:26+00:00"
+    "language_code": "ro"
   },
   "07-building-chat-applications/python/oai-assigment-simple.ipynb": {
     "language_code": "ro",
