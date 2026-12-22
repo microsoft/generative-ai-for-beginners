@@ -167,3 +167,6 @@ pdf/
 # downloaded stuff for 08-building-search-applications
 08-building-search-applications/scripts/transcripts_the_ai_show/
 .tool-versions
+
+# Report that markdown-checker writes in the Validate Markdown workflow
+/comment.md
