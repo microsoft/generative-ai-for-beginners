@@ -21,6 +21,7 @@ from tenacity import (
     retry,
     wait_random_exponential,
     stop_after_attempt,
+    stop_when_event_set,
     retry_if_not_exception_type,
 )
 from rich.progress import Progress
@@ -93,7 +94,7 @@ def normalize_text(s, sep_token=" \n "):
 
 @retry(
     wait=wait_random_exponential(min=6, max=30),
-    stop=stop_after_attempt(20),
+    stop=stop_after_attempt(20) | stop_when_event_set(config_error),
     retry=retry_if_not_exception_type(
         (BadRequestError, AuthenticationError, PermissionDeniedError, NotFoundError)
     ),

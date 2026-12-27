@@ -18,6 +18,7 @@ from tenacity import (
     retry,
     wait_random_exponential,
     stop_after_attempt,
+    stop_when_event_set,
     retry_if_not_exception_type,
 )
 from rich.progress import Progress
@@ -86,7 +87,7 @@ failed_counter = Counter()
 
 @retry(
     wait=wait_random_exponential(min=10, max=45),
-    stop=stop_after_attempt(20),
+    stop=stop_after_attempt(20) | stop_when_event_set(config_error),
     retry=retry_if_not_exception_type(
         (BadRequestError, AuthenticationError, PermissionDeniedError, NotFoundError)
     ),
@@ -113,6 +114,8 @@ def chatgpt_summary(text):
 
     # print(response)
 
+    if not response.output_text:
+        failed_counter.increment()
     text = response.output_text or text
     finish_reason = response.status
 

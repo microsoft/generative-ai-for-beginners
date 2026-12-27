@@ -21,6 +21,7 @@ from tenacity import (
     retry,
     wait_random_exponential,
     stop_after_attempt,
+    stop_when_event_set,
     retry_if_not_exception_type,
 )
 
@@ -113,7 +114,7 @@ counter = Counter()
 
 @retry(
     wait=wait_random_exponential(min=6, max=10),
-    stop=stop_after_attempt(4),
+    stop=stop_after_attempt(4) | stop_when_event_set(config_error),
     retry=retry_if_not_exception_type(
         (BadRequestError, AuthenticationError, PermissionDeniedError, NotFoundError)
     ),
