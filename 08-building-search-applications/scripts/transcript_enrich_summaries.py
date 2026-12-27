@@ -7,7 +7,13 @@ import threading
 import logging
 import argparse
 import dotenv
-from openai import OpenAI, BadRequestError
+from openai import (
+    OpenAI,
+    AuthenticationError,
+    BadRequestError,
+    NotFoundError,
+    PermissionDeniedError,
+)
 from tenacity import (
     retry,
     wait_random_exponential,
@@ -55,6 +61,9 @@ total_segments = 0
 
 errors = 0
 
+# set when the credentials or endpoint are rejected, retrying will not help
+config_error = threading.Event()
+
 
 class Counter:
     """thread safe counter"""
@@ -72,12 +81,15 @@ class Counter:
 
 
 counter = Counter()
+failed_counter = Counter()
 
 
 @retry(
     wait=wait_random_exponential(min=10, max=45),
     stop=stop_after_attempt(20),
-    retry=retry_if_not_exception_type(BadRequestError),
+    retry=retry_if_not_exception_type(
+        (BadRequestError, AuthenticationError, PermissionDeniedError, NotFoundError)
+    ),
 )
 def chatgpt_summary(text):
     """generate a summary using chatgpt"""
@@ -116,7 +128,7 @@ def chatgpt_summary(text):
 
 def process_queue(progress, task):
     """process the queue"""
-    while not q.empty():
+    while not q.empty() and not config_error.is_set():
         if errors > 100:
             logger.error("Too many errors. Exiting...")
             exit(1)
@@ -138,11 +150,22 @@ def process_queue(progress, task):
         # get a summary of the text using chatgpt
         try:
             summary = chatgpt_summary(text)
+        except (
+            AuthenticationError,
+            PermissionDeniedError,
+            NotFoundError,
+        ) as config_exception:
+            logger.error("Request rejected: %s", config_exception)
+            config_error.set()
+            # task_done() is not called for this segment, add it if q.join() is used
+            return
         except BadRequestError as invalid_request_error:
             logger.warning("Error: %s", invalid_request_error)
+            failed_counter.increment()
             summary = text
         except Exception as e:
             logger.warning("Error: %s", e)
+            failed_counter.increment()
             summary = text
 
         count = counter.increment()
@@ -186,6 +209,13 @@ with Progress() as progress:
     for t in threads:
         t.join()
 
+if config_error.is_set():
+    logger.error(
+        "Check AZURE_OPENAI_API_KEY, AZURE_OPENAI_ENDPOINT and "
+        "AZURE_OPENAI_MODEL_DEPLOYMENT_NAME. No summaries were saved."
+    )
+    exit(1)
+
 
 # convert time '00:01:20' to seconds
 def convert_time_to_seconds(value):
@@ -202,6 +232,13 @@ def convert_time_to_seconds(value):
 output_segments.sort(key=lambda x: (x["videoId"], convert_time_to_seconds(x["start"])))
 
 logger.debug("Total segments processed: %s", len(output_segments))
+
+if failed_counter.value:
+    logger.warning(
+        "%d of %d segments have no generated summary; their summary is the original text",
+        failed_counter.value,
+        total_segments,
+    )
 
 # save the output segments to a json file
 output_file = os.path.join(TRANSCRIPT_FOLDER, "output", "master_enriched.json")
