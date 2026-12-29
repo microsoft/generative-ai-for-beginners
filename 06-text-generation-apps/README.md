@@ -172,12 +172,12 @@ More on this functionality in an upcoming chapter.
 
 Now that we learned how to set up and configure openai, it's time to build your first text generation app. To build your app, follow these steps:
 
-1. Create a virtual environment and install openai:
+1. Create a virtual environment and install `openai` and `python-dotenv` for the API client and `.env` file:
 
    ```bash
    python -m venv venv
    source venv/bin/activate
-   pip install openai
+   python -m pip install openai python-dotenv
    ```
 
    > [!NOTE]
@@ -565,21 +565,21 @@ What we have so far is code that works, but there are some tweaks we should be d
 
 - **Separate secrets from code**, like the API key. Secrets do not belong in code and should be stored in a secure location. To separate secrets from code, we can use environment variables and libraries like `python-dotenv` to load them from a file. Here's how that would look like in code:
 
-  1. Create a `.env` file with the following content:
+  1. For direct OpenAI access, create a `.env` file with the following content:
 
      ```bash
      OPENAI_API_KEY=sk-...
      ```
 
-     > Note, for Azure OpenAI in Microsoft Foundry, you need to set the following environment variables instead:
+     For the [Azure OpenAI recipe example](./python/aoai-app-recipe.py?WT.mc_id=academic-105485-koreyst), use these variables instead. Set `AZURE_OPENAI_ENDPOINT` to the resource endpoint. The example appends `/openai/v1/`.
 
      ```bash
      AZURE_OPENAI_API_KEY=<replace>
      AZURE_OPENAI_ENDPOINT=<replace>
-     AZURE_OPENAI_API_VERSION=2024-10-21
+     AZURE_OPENAI_DEPLOYMENT=<your-deployment-name>
      ```
 
-     In code, you would load the environment variables like so:
+     For direct OpenAI access, load `OPENAI_API_KEY` from the file before creating the client:
 
      ```python
      import os
