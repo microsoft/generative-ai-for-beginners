@@ -113,7 +113,7 @@ export async function main() {
     ];
 
     // The SDK throws on non-2xx responses, so no manual status check is needed.
-    let response = await client.responses.create({
+    const response = await client.responses.create({
         input: input,
         tools: [tool, hotels],
         model: modelName,
@@ -121,14 +121,16 @@ export async function main() {
         include: ["reasoning.encrypted_content"],
     });
 
-    // We expect the model to ask for a tool call: look for `function_call` items in the output
     const toolCalls = response.output.filter((item) => item.type === "function_call");
+    if (toolCalls.length === 0) {
+        // The model may answer directly or ask for a departure city.
+        console.log(`Model response = ${response.output_text}`);
+        return;
+    }
 
-    // We expect a single tool call
-    if (toolCalls.length === 1) {
-
-        const toolCall = toolCalls[0];
-
+    // Replay the complete turn once, including any encrypted reasoning.
+    input.push(...response.output);
+    for (const toolCall of toolCalls) {
         // SECURITY: Validate function name exists in allowed functions map
         const functionName = toolCall.name;
         if (!Object.prototype.hasOwnProperty.call(namesToFunctions, functionName)) {
@@ -149,26 +151,23 @@ export async function main() {
         const callableFunc = namesToFunctions[functionName];
         const functionReturn = callableFunc(functionArgs);
         console.log(`Function returned = ${functionReturn}`);
-
-        // Keep encrypted reasoning and function-call items together for stateless continuation.
-        input.push(...response.output);
-        input.push(
-            {
-                "type": "function_call_output",
-                "call_id": toolCall.call_id,
-                "output": functionReturn,
-            }
-        );
-
-        response = await client.responses.create({
-            input: input,
-            tools: [tool, hotels],
-            model: modelName,
-            store: false,
-            include: ["reasoning.encrypted_content"],
+        input.push({
+            type: "function_call_output",
+            call_id: toolCall.call_id,
+            output: functionReturn,
         });
-        console.log(`Model response = ${response.output_text}`);
     }
+
+    // Ask for a final answer using all the results, without starting another tool round.
+    const answer = await client.responses.create({
+        input: input,
+        tools: [tool, hotels],
+        tool_choice: "none",
+        model: modelName,
+        store: false,
+        include: ["reasoning.encrypted_content"],
+    });
+    console.log(`Model response = ${answer.output_text}`);
 }
 
 main().catch((err) => {
