@@ -200,6 +200,7 @@ def test_faiss_index_and_query(monkeypatch):
 
     sdk.embeddings.create = record_embeddings
     essay = "".join(f"Synthetic paragraph {i} describes topic {i}. " * 20 for i in range(12))
+    monkeypatch.setattr("dotenv.load_dotenv", lambda: False)
     monkeypatch.setenv("AZURE_INFERENCE_ENDPOINT", "https://example.invalid")
     monkeypatch.setenv("AZURE_INFERENCE_CREDENTIAL", "synthetic-test-placeholder")
     monkeypatch.setenv("AZURE_INFERENCE_EMBEDDINGS_MODEL", "example-embedding-deployment")
