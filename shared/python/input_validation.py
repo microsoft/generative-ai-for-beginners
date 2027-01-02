@@ -131,12 +131,17 @@ def sanitize_prompt_input(value: str, max_length: int = 1000, strict: bool = Fal
         r"javascript:",  # JavaScript URLs
     ]
 
-    for pattern in dangerous_patterns:
-        sanitized = re.sub(pattern, "", sanitized, flags=re.IGNORECASE | re.DOTALL)
+    # Removing a match can join the text around it into a new one, so repeat until
+    # nothing changes
+    previous = None
+    while sanitized != previous:
+        previous = sanitized
+        for pattern in dangerous_patterns:
+            sanitized = re.sub(pattern, "", sanitized, flags=re.IGNORECASE | re.DOTALL)
 
-    if strict:
-        # In strict mode, only allow safe characters (the hyphen is escaped, not a range)
-        sanitized = re.sub(r"[^\w\s,.\'\"\-/?!@#$%&*()+=:;]", "", sanitized, flags=re.UNICODE)
+        if strict:
+            # In strict mode, only allow safe characters (the hyphen is escaped, not a range)
+            sanitized = re.sub(r"[^\w\s,.\'\"\-/?!@#$%&*()+=:;]", "", sanitized, flags=re.UNICODE)
 
     # Normalize line endings and collapse runs of spaces to a single space, but
     # preserve the newlines and tabs deliberately kept above so multi-line and
